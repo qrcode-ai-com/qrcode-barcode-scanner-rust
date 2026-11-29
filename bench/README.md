@@ -308,8 +308,10 @@ The caps outlive the harness:
   never a pid alone;
 - `bench run` handles SIGTERM, SIGHUP, SIGINT and SIGQUIT by killing every
   live child's group before it exits (128 + the signal), and SIGTSTP,
-  SIGTTIN and SIGTTOU by stopping every live child's group, then itself;
-  SIGCONT continues them all;
+  SIGTTIN and SIGTTOU by stopping every live child's group, then itself
+  once each child is seen stopped (a child that missed the stop is sent
+  it again, for at most about 100 ms); SIGCONT continues them all, and a
+  continue that lands during a pause ends that pause;
 - a child is registered with these handlers before any signal can act: a
   signal that lands while a child is being started is held until the
   child is in the table, then acted on with it;
