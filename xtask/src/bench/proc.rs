@@ -14,7 +14,8 @@
 //! The caps outlive the harness: [`guard_signals`] makes SIGTERM, SIGHUP,
 //! SIGINT and SIGQUIT kill every live child's group before the harness
 //! exits, and SIGTSTP, SIGTTIN and SIGTTOU stop every live child's group
-//! before the harness stops, SIGCONT continuing them; a one-shot child
+//! before the harness stops (each child seen stopped first, the stop sent
+//! again to one that missed it), SIGCONT continuing them; a one-shot child
 //! carries a kernel CPU-time limit at its wall cap; workers leave on their
 //! own when their parent changes (`worker.rs`, the Node drivers), told
 //! which parent to keep through [`super::worker::PARENT_ENV`]. A child is
@@ -437,6 +438,20 @@ mod sys {
     const WNOWAIT: i32 = 0x20;
     #[cfg(not(target_os = "macos"))]
     const WNOWAIT: i32 = 0x0100_0000;
+    #[cfg(target_os = "macos")]
+    const WSTOPPED: i32 = 0x08;
+    #[cfg(not(target_os = "macos"))]
+    const WSTOPPED: i32 = 2;
+    const WNOHANG: i32 = 1;
+    /// A pause looks this many times, [`STOP_LOOK_MS`] apart, for a child
+    /// not yet stopped before the harness stops all the same.
+    const STOP_LOOKS: u32 = 50;
+    const STOP_LOOK_MS: i32 = 2;
+    /// `nfds_t`: `unsigned int` on macOS, `unsigned long` on Linux.
+    #[cfg(target_os = "macos")]
+    type Nfds = u32;
+    #[cfg(not(target_os = "macos"))]
+    type Nfds = u64;
     /// The `si_code`s of a child still alive: trapped, stopped, continued.
     const CLD_TRAPPED: i32 = 4;
     const CLD_STOPPED: i32 = 5;
@@ -476,6 +491,7 @@ mod sys {
         fn waitid(idtype: i32, id: u32, info: *mut SigInfo, options: i32) -> i32;
         fn kill(pid: i32, signal: i32) -> i32;
         fn getpid() -> i32;
+        fn poll(fds: *mut std::ffi::c_void, nfds: Nfds, timeout: i32) -> i32;
         fn signal(signum: i32, handler: usize) -> usize;
         fn write(fd: i32, buf: *const std::ffi::c_void, count: usize) -> isize;
         fn _exit(status: i32) -> !;
@@ -621,12 +637,74 @@ mod sys {
         }
     }
 
-    /// A pause: every live child's group stopped, then the harness itself
-    /// (SIGSTOP, which nothing catches). Async-signal-safe.
+    /// A pause: every live child's group stopped, then, once each child is
+    /// seen stopped (or after [`STOP_LOOKS`] looks), the harness itself
+    /// (SIGSTOP, which nothing catches). A continue or another pause that
+    /// lands meanwhile moves the stop epoch and takes over: this pause ends
+    /// there, so the harness never stands stopped over running children.
+    /// Async-signal-safe.
     pub(super) fn pause() {
+        let epoch = super::STOPS.load(super::SeqCst);
         super::live::each(SIGSTOP);
-        // SAFETY: plain syscalls on our own pid.
-        unsafe { kill(getpid(), SIGSTOP) };
+        if confirm_stopped(epoch) {
+            // SAFETY: plain syscalls on our own pid.
+            unsafe { kill(getpid(), SIGSTOP) };
+        }
+    }
+
+    /// Whether child `pid` is stopped or gone: nothing left for a pause to
+    /// stop. `WNOHANG | WNOWAIT`: the look neither blocks nor takes the
+    /// state from the reaper. A plain syscall.
+    fn settled(pid: i32) -> bool {
+        let Ok(id) = u32::try_from(pid) else {
+            return true;
+        };
+        let mut info = SigInfo {
+            _signo: 0,
+            _errno: 0,
+            code: 0,
+            _rest: [0; 29],
+        };
+        // SAFETY: `info` outlives the call and is as large as either
+        // platform's siginfo_t; `pid` is our own unreaped child.
+        let done = unsafe {
+            waitid(
+                P_PID,
+                id,
+                &raw mut info,
+                WEXITED | WSTOPPED | WNOHANG | WNOWAIT,
+            )
+        };
+        // 0: no state to report, the child runs; a continued or trapped
+        // child runs too
+        done != 0 || !matches!(info.code, 0 | CLD_TRAPPED | CLD_CONTINUED)
+    }
+
+    /// Look for children not yet stopped and send each one's group SIGSTOP
+    /// again, at most [`STOP_LOOKS`] times [`STOP_LOOK_MS`] apart. A stop
+    /// sent to a child's group was seen lost on a hosted macOS runner: the
+    /// child ran on for fifteen seconds while the harness stood stopped.
+    /// False when the stop epoch moved meanwhile. Async-signal-safe.
+    pub(super) fn confirm_stopped(epoch: u64) -> bool {
+        for _ in 0..STOP_LOOKS {
+            if super::STOPS.load(super::SeqCst) != epoch {
+                return false;
+            }
+            let mut running = false;
+            super::live::leaders(|pid| {
+                if !settled(pid) {
+                    running = true;
+                    signal_group_raw(pid, SIGSTOP);
+                }
+            });
+            if !running {
+                break;
+            }
+            // SAFETY: poll(2) with no descriptor only sleeps; a plain
+            // syscall.
+            unsafe { poll(std::ptr::null_mut(), 0, STOP_LOOK_MS) };
+        }
+        super::STOPS.load(super::SeqCst) == epoch
     }
 
     /// SIGTERM, SIGHUP, SIGINT, SIGQUIT: the children die first; a spawn
@@ -939,6 +1017,27 @@ mod live {
     pub(super) fn each(signal: i32) {
         for slot in &GROUPS {
             super::sys::signal_group_raw(slot.load(SeqCst), signal);
+        }
+    }
+
+    /// Call `look` with the leader of every live group. Async-signal-safe:
+    /// atomic loads only.
+    #[cfg_attr(
+        not(all(
+            any(target_os = "macos", target_os = "linux"),
+            target_pointer_width = "64"
+        )),
+        allow(
+            dead_code,
+            reason = "only the caps platforms' pause looks at its children"
+        )
+    )]
+    pub(super) fn leaders(mut look: impl FnMut(i32)) {
+        for slot in &GROUPS {
+            let pid = slot.load(SeqCst);
+            if pid > 0 {
+                look(pid);
+            }
         }
     }
 
@@ -2272,6 +2371,58 @@ pub(crate) mod tests {
         signal(victim, 9);
         let failed: Vec<_> = seen.iter().filter(|(_, _, look)| look.is_err()).collect();
         assert!(failed.is_empty(), "{failed:?}");
+        assert_eq!((status.code(), went), (Some(143), true));
+    }
+
+    /// The helper side of the confirmation test: one supervised child that
+    /// no stop was sent to, then the pause's confirmation step alone. The
+    /// pid is printed once that step has returned.
+    #[test]
+    #[ignore = "a helper process of a_pause_stops_a_child_that_missed_its_stop"]
+    fn confirm_helper() {
+        if helper_role().as_deref() != Some("confirm") {
+            return;
+        }
+        guard_signals().expect("handlers");
+        let server = Server::spawn(sh("exec sleep 30"), "victim", 64 * MIB).expect("spawn");
+        let confirmed = sys::confirm_stopped(stop_epoch());
+        println!("victim {} {}", server.pid(), u8::from(confirmed));
+        std::thread::sleep(Duration::from_secs(30));
+        drop(server);
+    }
+
+    /// A child that missed the stop sent to its group is sent it again
+    /// before the harness stops: on a hosted macOS runner the first pause
+    /// once left a child running for fifteen seconds. Here no stop is sent
+    /// at all, so only the confirmation can stop the child, and it leaves
+    /// the harness running.
+    #[test]
+    fn a_pause_stops_a_child_that_missed_its_stop() {
+        let mut harness = helper("bench::proc::tests::confirm_helper", "confirm")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("helper");
+        let line = BufReader::new(harness.stdout.take().expect("stdout"))
+            .lines()
+            .map_while(Result::ok)
+            .find_map(|l| l.strip_prefix("victim ").map(str::to_owned))
+            .expect("a victim line");
+        let mut fields = line.split_whitespace();
+        let victim: u32 = fields.next().and_then(|n| n.parse().ok()).expect("pid");
+        let confirmed = fields.next() == Some("1");
+        let child = stopped_within(victim, true);
+        let pid = harness.id();
+        let harness_running = state(pid).starts_with(['S', 'R']);
+        signal(pid, 15);
+        let status = harness.wait().expect("the harness exits");
+        let went = gone_within(victim, Duration::from_secs(2));
+        signal(victim, 9);
+        assert_eq!(
+            (confirmed, child, harness_running),
+            (true, Ok(()), true),
+            "the confirmation stops the child and only the child"
+        );
         assert_eq!((status.code(), went), (Some(143), true));
     }
 
