@@ -321,6 +321,31 @@ protects reads it agrees with and keeps re-derivation running.
    The pinned rxing 0.9.3 permits this bounded confirmation for DataBar
    (RSS-14), including images below 640 px that the old pipeline could
    not confirm. A read still waiting when the walk ends is refused.
+3. **A second scan line.** A UPC-E read is collected only when its bytes
+   read again beside the line it was read on. rxing reads a linear symbol
+   along one row of the attempt's image or of its quarter turn; the first
+   two points of a UPC-E read lie on that row, in the middle of the start
+   guard and of the end pattern, 46.5 modules apart, which gives the
+   module (counted as one pixel at least); the two points of a five-digit
+   add-on, when rxing reads one, follow them. The scanner decodes UPC-E
+   alone in the two bands beside the row, one on each side: along it, from
+   ten modules before the first point to ten modules past the second;
+   across it, the rows from one module to five modules away. A band that
+   reads the same bytes keeps the read. With none, or when the read's
+   first two points lie on no such row, the read is refused before rule 2
+   weighs it: it confirms nothing, and it still counts in its stage's
+   `detections_found`. This is asked of every UPC-E read, those of the
+   confirmation decodes of rule 2 included, whatever the budget left. The
+   bars of a linear symbol are many modules tall, so every row across them
+   reads the same digits. The eight digits rxing reads out of one row
+   across a QR Code drawn with heart-shaped or round modules read on that
+   row alone, but at every scale of the image, so rule 2 confirmed them:
+   the report held a UPC-E inside the QR Code or, where no reader had
+   found the QR Code yet, the UPC-E in its place, the walk having ended on
+   it. Known loss: a UPC-E whose bars are about one module tall, which no
+   second row crosses; bars three modules tall are read. Score cells and
+   envelope probes (property 7) ask whether a published content still
+   reads, and do not apply this rule.
 
 ## S5 — the erasure rescue (what `engines: ["rescue"]` means)
 

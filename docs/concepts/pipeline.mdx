@@ -93,6 +93,12 @@ settle a stage, stop S5 or be published:
   read the scanner decodes that symbology once on the plane at three
   quarters of its size. The pinned rxing 0.9.3 enables this for small
   DataBar images too. A read still waiting when the walk ends is refused.
+- **A second scan line.** A UPC-E read is kept only when its digits read
+  again beside the line they were read on, between one and five modules
+  away on either side. The bars of a real symbol are many modules tall, so
+  any line across them reads; the digits a reader finds along one line of
+  a QR code drawn with heart-shaped or round modules read on that line
+  alone, at every scale. A UPC-E about one module tall is no longer read.
 - **Read checks.** A DataBar text is exactly fourteen digits; a plain port
   read whose bytes are not its text is refused.
 

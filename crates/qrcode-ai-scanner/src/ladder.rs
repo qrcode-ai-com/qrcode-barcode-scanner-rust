@@ -14,7 +14,10 @@
 //! noise gets one decode of that symbology alone on its attempt's plane at
 //! three quarters of its size, right after the attempt (at most one per
 //! content and `MAX_CONFIRMATIONS` per walk, past the deadline too, never
-//! after cancellation): the read at an independent scale it waits for.
+//! after cancellation): the read at an independent scale it waits for. A
+//! UPC-E read is first held to a second scan line: its bytes must read
+//! again in a band beside the row it was read on, in the attempt's image,
+//! or the read is dropped before anything collects or confirms it.
 //!
 //! Every attempt runs the engines, re-derives the grids rqrr detected but
 //! could not decode (at most `MAX_RESCUE_CANDIDATES`, while a QR Code read
@@ -1355,9 +1358,26 @@ impl Run<'_> {
             self.confirmations.push((symbology, raw));
             let longest = plane.width().max(plane.height());
             let small = transform::downscale_to(plane, longest * 3 / 4);
-            let outcome = engine::decode_filtered(&small, engine::FormatFilter::Only(symbology));
+            let mut outcome =
+                engine::decode_filtered(&small, engine::FormatFilter::Only(symbology));
+            let _ = self.hold_to_second_line(&small, &mut outcome);
             let _ = self.collect_attempt(&small, outcome, inverts);
         }
+    }
+
+    /// The second line of each read that needs one (07-pipeline
+    /// § Acceptance, rule 3): a read of `outcome` whose bytes no band beside
+    /// its scan line reads again ([`reads_beside_its_line`]) leaves the
+    /// outcome before anything collects or confirms it. Returns how many
+    /// left: reads the adapters delivered, which the trace still counts.
+    fn hold_to_second_line(&mut self, img: &LumaImage, outcome: &mut engine::EngineOutcome) -> u32 {
+        let mut panics = 0u8;
+        let delivered = outcome.detections.len();
+        outcome.detections.retain(|hit| {
+            !needs_second_line(hit.symbology) || reads_beside_its_line(img, hit, &mut panics)
+        });
+        self.panics = self.panics.saturating_add(panics);
+        u32::try_from(delivered - outcome.detections.len()).unwrap_or(u32::MAX)
     }
 
     /// The engines' pass over one attempt image under `filter`.
@@ -1418,16 +1438,19 @@ impl Run<'_> {
                 break;
             }
             let img = (attempt.build)();
-            let outcome = self.engine_pass(&img, filter);
+            let mut outcome = self.engine_pass(&img, filter);
+            let single_line = self.hold_to_second_line(&img, &mut outcome);
             let pending: Vec<(Symbology, Vec<u8>)> = outcome
                 .detections
                 .iter()
                 .filter(|hit| hit.needs_confirmation)
                 .map(|hit| (hit.symbology, hit.raw.clone()))
                 .collect();
-            // the trace counts the reads the adapters delivered
-            found_total =
-                found_total.saturating_add(self.collect_attempt(&img, outcome, attempt.inverts));
+            // the trace counts the reads the adapters delivered, those a
+            // second line refused included
+            found_total = found_total
+                .saturating_add(self.collect_attempt(&img, outcome, attempt.inverts))
+                .saturating_add(single_line);
             tried += 1;
             self.confirm(&img, pending, attempt.inverts);
         }
@@ -1544,6 +1567,120 @@ fn rescaled_pixel(p: Point, from: (u32, u32), to: (u32, u32)) -> Point {
         x: p.x * (to.0 as f32 / from.0 as f32),
         y: p.y * (to.1 as f32 / from.1 as f32),
     }
+}
+
+/// Whether a read of `symbology` is collected only once its bytes read
+/// again beside its scan line (07-pipeline § Acceptance, rule 3): UPC-E.
+/// rxing reads its eight digits out of one line across a matrix symbol
+/// drawn with round or heart-shaped modules, and reads them there at every
+/// scale of the image: a read at an independent scale confirms them.
+fn needs_second_line(symbology: Symbology) -> bool {
+    symbology == Symbology::UpcE
+}
+
+/// Modules between the two points rxing 0.9.3 reports for a UPC-E read
+/// (`upc_ean_reader.rs`): the middle of the start guard, three modules wide,
+/// and the middle of the end pattern, six modules wide, of a symbol of 51.
+const UPCE_POINT_SPAN: f32 = 46.5;
+
+/// Where a second line is looked for, in modules of the read: how far past
+/// each of its points along the scan line (half the end pattern, the quiet
+/// zone the reader requires after it, one module more), then from where to
+/// where across the line, on either side.
+const SECOND_LINE_REACH: f32 = 10.0;
+const SECOND_LINE_NEAR: f32 = 1.0;
+const SECOND_LINE_FAR: f32 = 5.0;
+
+/// Whether `hit` reads again beside its scan line: a decode of its symbology
+/// alone in one of the two bands of `img` ([`second_line_bands`]) carries
+/// its bytes. The bars of a linear symbol are many modules tall, so every
+/// line across them reads the same digits; digits read out of the modules
+/// of a matrix symbol hold on one line. The scan line is the read's first
+/// two points: those of a five-digit add-on, when rxing reads one after
+/// the symbol, follow them on the same line. A read with fewer points has
+/// no band and is not kept. Decoder panics caught in the bands are added
+/// to `panics`.
+fn reads_beside_its_line(img: &LumaImage, hit: &RawDetection, panics: &mut u8) -> bool {
+    let [a, b, ..] = hit.footprint.points.as_slice() else {
+        return false;
+    };
+    second_line_bands(img, *a, *b)
+        .into_iter()
+        .flatten()
+        .any(|band| {
+            let outcome = engine::decode_filtered(&band, engine::FormatFilter::Only(hit.symbology));
+            *panics = panics.saturating_add(outcome.panics);
+            outcome
+                .detections
+                .iter()
+                .any(|read| read.symbology == hit.symbology && read.raw == hit.raw)
+        })
+}
+
+/// The two bands of `img` beside the scan line whose points are `a` and
+/// `b`, one on each side: along the line, from [`SECOND_LINE_REACH`] modules
+/// before the first point to as many past the second; across it, the rows
+/// from [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`] modules away from the
+/// line's own. A module is the points' distance over [`UPCE_POINT_SPAN`],
+/// and no less than a pixel. A band the image does not hold is `None`, and
+/// so are both when the line is neither a row nor a column of the image:
+/// rxing's linear readers read the rows of an image and of its quarter
+/// turn, and nothing else.
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "finite pixel bounds clamped to the validated, engine-capped image"
+)]
+fn second_line_bands(img: &LumaImage, a: Point, b: Point) -> [Option<LumaImage>; 2] {
+    if ![a.x, a.y, b.x, b.y].iter().all(|v| v.is_finite()) {
+        return [None, None];
+    }
+    let (dx, dy) = ((b.x - a.x).abs(), (b.y - a.y).abs());
+    let (row, column) = (dy < 1.0 && dx >= 1.0, dx < 1.0 && dy >= 1.0);
+    if !(row || column) {
+        return [None, None];
+    }
+    // along the line and across it
+    let (first, last, line, along, across) = if row {
+        (a.x.min(b.x), a.x.max(b.x), a.y, img.width(), img.height())
+    } else {
+        (a.y.min(b.y), a.y.max(b.y), a.x, img.height(), img.width())
+    };
+    let module = ((last - first) / UPCE_POINT_SPAN).max(1.0);
+    let within = |v: f32, limit: u32| v.clamp(0.0, limit as f32) as u32;
+    let start = within((first - SECOND_LINE_REACH * module).floor(), along);
+    let end = within((last + SECOND_LINE_REACH * module).ceil(), along);
+    let line = line.floor();
+    let near = (SECOND_LINE_NEAR * module).ceil();
+    let far = (SECOND_LINE_FAR * module).ceil();
+    let band = |from: f32, to: f32| {
+        let (from, to) = (within(from, across), within(to, across));
+        (start < end && from < to).then(|| {
+            if row {
+                cropped(img, (start, from), (end, to))
+            } else {
+                cropped(img, (from, start), (to, end))
+            }
+        })
+    };
+    [
+        band(line + near, line + far),
+        band(line - far + 1.0, line - near + 1.0),
+    ]
+}
+
+/// The pixels of `img` from `(left, top)` to `(right, bottom)`, the latter
+/// excluded, both inside the image.
+fn cropped(img: &LumaImage, (left, top): (u32, u32), (right, bottom): (u32, u32)) -> LumaImage {
+    let stride = img.width() as usize;
+    let mut data = Vec::with_capacity((right - left) as usize * (bottom - top) as usize);
+    for y in top as usize..bottom as usize {
+        data.extend_from_slice(
+            &img.data()[y * stride + left as usize..y * stride + right as usize],
+        );
+    }
+    LumaImage::new(data, right - left, bottom - top)
 }
 
 /// The non-QR completion searches outside already decoded QR symbols.
@@ -4741,5 +4878,298 @@ mod plane_pass_reuse {
         for dir in ["clean", "degraded", "eci", "payloads"] {
             walks_agree(dir, &qr_only);
         }
+    }
+}
+
+#[cfg(test)]
+mod second_line {
+    //! A UPC-E read is held to a second scan line (07-pipeline § Acceptance,
+    //! rule 3): where the two bands lie, and what they keep and refuse.
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use super::*;
+    use pretty_assertions::assert_eq;
+
+    /// A plane whose every pixel says where it is: `x + 16 * y`, modulo 251.
+    fn addressed(width: u32, height: u32) -> LumaImage {
+        let data = (0..height)
+            .flat_map(|y| (0..width).map(move |x| u8::try_from((x + 16 * y) % 251).unwrap()))
+            .collect();
+        LumaImage::new(data, width, height)
+    }
+
+    /// The rectangle of `plane` from `(left, top)`, `width` by `height`.
+    fn rectangle(plane: &LumaImage, left: u32, top: u32, width: u32, height: u32) -> LumaImage {
+        let data = (top..top + height)
+            .flat_map(|y| (left..left + width).map(move |x| (x, y)))
+            .map(|(x, y)| plane.data()[(y * plane.width() + x) as usize])
+            .collect();
+        LumaImage::new(data, width, height)
+    }
+
+    fn at(x: f32, y: f32) -> Point {
+        Point { x, y }
+    }
+
+    #[test]
+    fn the_bands_lie_one_to_five_modules_from_a_row_and_ten_past_its_points() {
+        // points 93 px apart: a module of 2 px. Along the row, 20 px before
+        // the first point and 20 px past the second; across it, the rows 2
+        // to 9 below row 50 and the rows 2 to 9 above it
+        let plane = addressed(200, 100);
+        let [below, above] = second_line_bands(&plane, at(40.0, 50.5), at(133.0, 50.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 20, 52, 133, 8));
+        assert_eq!(above.unwrap(), rectangle(&plane, 20, 41, 133, 8));
+        // the points in the other order: the same bands
+        let [below, above] = second_line_bands(&plane, at(133.0, 50.5), at(40.0, 50.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 20, 52, 133, 8));
+        assert_eq!(above.unwrap(), rectangle(&plane, 20, 41, 133, 8));
+    }
+
+    #[test]
+    fn the_bands_of_a_column_lie_to_its_right_and_to_its_left() {
+        let plane = addressed(100, 200);
+        let [right, left] = second_line_bands(&plane, at(50.5, 40.0), at(50.5, 133.0));
+        assert_eq!(right.unwrap(), rectangle(&plane, 52, 20, 8, 133));
+        assert_eq!(left.unwrap(), rectangle(&plane, 41, 20, 8, 133));
+    }
+
+    #[test]
+    fn a_band_stops_at_the_edges_of_the_plane_and_a_band_outside_it_is_none() {
+        // row 4, a module of 2 px: the band above would hold rows -5 to 2,
+        // and holds rows 0 to 2; along the row the plane ends first
+        let plane = addressed(100, 30);
+        let [below, above] = second_line_bands(&plane, at(3.0, 4.5), at(96.0, 4.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 0, 6, 100, 8));
+        assert_eq!(above.unwrap(), rectangle(&plane, 0, 0, 100, 3));
+        // row 1: no row lies two rows above it
+        let [below, above] = second_line_bands(&plane, at(3.0, 1.5), at(96.0, 1.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 0, 3, 100, 8));
+        assert_eq!(above, None);
+        // the last row but one: none lies two rows below it
+        let [below, above] = second_line_bands(&plane, at(3.0, 28.5), at(96.0, 28.5));
+        assert_eq!(below, None);
+        assert_eq!(above.unwrap(), rectangle(&plane, 0, 19, 100, 8));
+    }
+
+    #[test]
+    fn a_module_counts_for_one_pixel_at_least() {
+        // points 20 px apart: under half a pixel per module, counted as one
+        let plane = addressed(100, 30);
+        let [below, above] = second_line_bands(&plane, at(40.0, 10.5), at(60.0, 10.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 30, 11, 40, 4));
+        assert_eq!(above.unwrap(), rectangle(&plane, 30, 6, 40, 4));
+    }
+
+    #[test]
+    fn a_line_that_is_no_row_and_no_column_has_no_band() {
+        let plane = addressed(100, 100);
+        for (a, b) in [
+            // a slope
+            (at(10.0, 10.5), at(60.0, 40.5)),
+            // one pixel off the row at its far end
+            (at(10.0, 10.5), at(60.0, 11.5)),
+            // no length
+            (at(10.0, 10.5), at(10.5, 10.5)),
+            (at(f32::NAN, 10.5), at(60.0, 10.5)),
+            (at(10.0, 10.5), at(f32::INFINITY, 10.5)),
+        ] {
+            assert_eq!(second_line_bands(&plane, a, b), [None, None], "{a:?} {b:?}");
+        }
+    }
+
+    /// The 51 modules of the UPC-E symbol `01234565`.
+    #[cfg(feature = "engine-rxing")]
+    const UPCE_01234565: &str = "101011001100100110111101001110101110010101111010101";
+
+    /// The 47 modules of the five-digit add-on `12345`: its guard, then the
+    /// digits with a separator between them, in the parities of its check
+    /// value 1 (even, odd, even, odd, odd).
+    #[cfg(feature = "engine-rxing")]
+    const ADD_ON_12345: &str = "10110110011010010011010100001010100011010110001";
+
+    /// A plane of `height` rows whose rows `bars` hold `modules`, 4 px per
+    /// module, 40 px of white before and after them.
+    #[cfg(feature = "engine-rxing")]
+    fn barred(modules: &str, height: u32, bars: std::ops::Range<u32>) -> LumaImage {
+        let width = u32::try_from(modules.len()).unwrap() * 4 + 80;
+        let data = (0..height)
+            .flat_map(|y| {
+                let bars = bars.clone();
+                (0..width).map(move |x| {
+                    let module = x.checked_sub(40).map(|inside| (inside / 4) as usize);
+                    let bar = bars.contains(&y)
+                        && module.and_then(|i| modules.as_bytes().get(i)) == Some(&b'1');
+                    if bar { 0 } else { 255 }
+                })
+            })
+            .collect();
+        LumaImage::new(data, width, height)
+    }
+
+    /// That plane for the UPC-E symbol alone.
+    #[cfg(feature = "engine-rxing")]
+    fn upce(height: u32, bars: std::ops::Range<u32>) -> LumaImage {
+        barred(UPCE_01234565, height, bars)
+    }
+
+    /// The UPC-E reads of a pass over `plane`.
+    #[cfg(feature = "engine-rxing")]
+    fn upce_reads(plane: &LumaImage) -> Vec<RawDetection> {
+        engine::decode_filtered(plane, engine::FormatFilter::Only(Symbology::UpcE)).detections
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_upce_with_bars_reads_beside_its_line_and_one_drawn_on_a_single_row_does_not() {
+        // 100 rows of bars: every row reads, the bands beside the first too
+        let tall = upce(140, 20..120);
+        let reads = upce_reads(&tall);
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].raw, b"01234565");
+        assert_eq!(reads[0].footprint.kind, Kind::Segment);
+        let mut panics = 0;
+        assert!(reads_beside_its_line(&tall, &reads[0], &mut panics));
+        // the same symbol on the one row the reader starts with: it reads
+        // there, and no band holds it
+        let flat = upce(140, 70..71);
+        let reads = upce_reads(&flat);
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].raw, b"01234565");
+        assert!(!reads_beside_its_line(&flat, &reads[0], &mut panics));
+        // a band that reads other digits keeps nothing: the read's own bytes
+        // are asked for
+        let mut other = reads[0].clone();
+        other.raw = b"01234572".to_vec();
+        assert!(!reads_beside_its_line(&tall, &other, &mut panics));
+        // nothing measured, nothing kept
+        let mut unmeasured = upce_reads(&tall).remove(0);
+        unmeasured.footprint = Footprint::unavailable();
+        assert!(!reads_beside_its_line(&tall, &unmeasured, &mut panics));
+        assert_eq!(panics, 0);
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_upce_turned_a_quarter_reads_beside_its_column() {
+        let tall = upce(140, 20..120);
+        // the transpose: bars along the rows, read down a column
+        let turned = LumaImage::new(
+            (0..tall.width())
+                .flat_map(|x| (0..tall.height()).map(move |y| (x, y)))
+                .map(|(x, y)| tall.data()[(y * tall.width() + x) as usize])
+                .collect(),
+            tall.height(),
+            tall.width(),
+        );
+        let reads = upce_reads(&turned);
+        assert_eq!(reads.len(), 1);
+        let [a, b] = reads[0].footprint.points[..] else {
+            panic!("a scan line has two points");
+        };
+        assert!((a.x - b.x).abs() < 1.0 && (a.y - b.y).abs() > 100.0);
+        assert!(reads_beside_its_line(&turned, &reads[0], &mut 0));
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn only_upce_is_held_to_a_second_line_and_a_refused_read_is_still_counted() {
+        assert!(needs_second_line(Symbology::UpcE));
+        for symbology in crate::report::Symbology::ALL {
+            assert_eq!(
+                needs_second_line(symbology),
+                symbology == Symbology::UpcE,
+                "{symbology:?}"
+            );
+        }
+        // a pass that delivered the single-row UPC-E and another read: the
+        // first leaves the outcome and is counted, the second stays
+        let flat = upce(140, 70..71);
+        let mut outcome = engine::decode_filtered(&flat, engine::FormatFilter::All);
+        assert_eq!(outcome.detections.len(), 1);
+        let mut kept = outcome.detections[0].clone();
+        kept.symbology = Symbology::Ean8;
+        outcome.detections.push(kept);
+        let cancel = CancelToken::new();
+        let mut run = Run::new(
+            &cancel,
+            None,
+            (flat.width(), flat.height()),
+            Seed::default(),
+        );
+        assert_eq!(run.hold_to_second_line(&flat, &mut outcome), 1);
+        assert_eq!(outcome.detections.len(), 1);
+        assert_eq!(outcome.detections[0].symbology, Symbology::Ean8);
+        // a read that has its second line is not counted out
+        let tall = upce(140, 20..120);
+        let mut outcome = engine::decode_filtered(&tall, engine::FormatFilter::All);
+        assert_eq!(run.hold_to_second_line(&tall, &mut outcome), 0);
+        assert_eq!(outcome.detections.len(), 1);
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_stage_counts_a_read_its_second_line_refused_and_confirms_nothing_for_it() {
+        // the single-row UPC-E, read on the stage's plane: counted in the
+        // trace, never collected, and no confirmation decode is spent on it
+        let flat = upce(140, 70..71);
+        let cancel = CancelToken::new();
+        let mut run = Run::new(
+            &cancel,
+            None,
+            (flat.width(), flat.height()),
+            Seed::default(),
+        );
+        let mut stages = Vec::new();
+        let attempts = vec![Attempt::plain(|| flat.clone())];
+        run.stage("direct", attempts, engine::FormatFilter::All, &mut stages)
+            .unwrap();
+        assert_eq!(stages[0].detections_found, 1);
+        assert_eq!(run.confirmations.len(), 0);
+        assert!(!run.store.settled());
+        assert!(!run.store.confirmed(Symbology::UpcE, b"01234565"));
+        // with its bars, the same stage collects it and confirms it
+        let tall = upce(140, 20..120);
+        let mut run = Run::new(
+            &cancel,
+            None,
+            (tall.width(), tall.height()),
+            Seed::default(),
+        );
+        let mut stages = Vec::new();
+        let attempts = vec![Attempt::plain(|| tall.clone())];
+        run.stage("direct", attempts, engine::FormatFilter::All, &mut stages)
+            .unwrap();
+        assert_eq!(stages[0].detections_found, 1);
+        assert_eq!(run.confirmations.len(), 1);
+        assert!(run.store.confirmed(Symbology::UpcE, b"01234565"));
+        assert!(run.store.settled());
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_upce_read_with_its_add_on_keeps_its_second_line() {
+        // rxing appends the two points of a five-digit add-on to the
+        // symbol's own: four points, no scan line by their count. The
+        // symbol's line is the first two, and the bands beside it stop
+        // before the add-on: they read the symbol's digits
+        let modules = format!("{UPCE_01234565}000000000{ADD_ON_12345}");
+        let tall = barred(&modules, 140, 20..120);
+        let reads = upce_reads(&tall);
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].raw, b"01234565");
+        assert_eq!(reads[0].footprint.kind, Kind::Partial);
+        assert_eq!(reads[0].footprint.points.len(), 4);
+        assert!(reads_beside_its_line(&tall, &reads[0], &mut 0));
+        // on a single row it has none, add-on or not
+        let flat = barred(&modules, 140, 70..71);
+        let reads = upce_reads(&flat);
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].footprint.points.len(), 4);
+        assert!(!reads_beside_its_line(&flat, &reads[0], &mut 0));
+        // one point is no line
+        let mut pointed = upce_reads(&tall).remove(0);
+        pointed.footprint.points.truncate(1);
+        assert!(!reads_beside_its_line(&tall, &pointed, &mut 0));
     }
 }

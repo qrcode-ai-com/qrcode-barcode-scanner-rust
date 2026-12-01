@@ -262,6 +262,127 @@ fn upscaled_fixture(rel: &str, factor: u32) -> image::GrayImage {
     )
 }
 
+/// How a heart-body QR Code draws the outline of its function patterns.
+#[derive(Clone, Copy)]
+enum Outline {
+    Square,
+    Ring,
+}
+
+/// Whether the point (`u`, `v`), in modules from a cell's centre with `v`
+/// growing downwards, lies in the heart drawn for that cell: two discs side
+/// by side and the pentagon that closes them to a tip. The heart is 1.13
+/// modules wide, so the hearts of neighbouring cells touch.
+fn in_heart(u: f64, v: f64) -> bool {
+    // half the distance between the disc centres, their height above the
+    // cell's centre, their radius, and the depth of the tip
+    const A: f64 = 0.265;
+    const B: f64 = 0.16;
+    const R: f64 = 0.30;
+    const T: f64 = 0.52;
+    // multiplications and a square root only: the same pixels on every target
+    let across = u.abs() - A;
+    if across * across + (v + B) * (v + B) <= R * R {
+        return true;
+    }
+    // the tangent from the tip to the right disc, u = s * (T - v), and the
+    // point where it touches
+    let h = T + B;
+    let s = (A * h + R * (A * A + h * h - R * R).sqrt()) / (h * h - R * R);
+    let norm = (1.0 + s * s).sqrt();
+    let (pu, pv) = (A + R / norm, -B + R * s / norm);
+    let pentagon = [(0.0, T), (pu, pv), (A, -B), (-A, -B), (-pu, pv)];
+    (0..5).all(|i| {
+        let ((x0, y0), (x1, y1)) = (pentagon[i], pentagon[(i + 1) % 5]);
+        (x1 - x0) * (v - y0) - (y1 - y0) * (u - x0) <= 0.0
+    })
+}
+
+/// A version-3 QR Code of `payload` at EC level H, drawn the way an artistic
+/// design draws one: a heart for each dark data module, `outline` for the
+/// three finder patterns and the alignment pattern, and a grey ring inside
+/// the centre of each. 31 px per module and 62 px of margin, 1023 px a side,
+/// 4 x 4 samples per pixel.
+fn heart_qr(payload: &str, outline: Outline) -> image::GrayImage {
+    const PITCH: f64 = 31.0;
+    const MARGIN: f64 = 62.0;
+    const RING_LUMA: u32 = 115;
+    let code = qrcode::QrCode::with_version(
+        payload.as_bytes(),
+        qrcode::Version::Normal(3),
+        qrcode::EcLevel::H,
+    )
+    .unwrap();
+    let n = i32::try_from(code.width()).unwrap();
+    let dark: Vec<bool> = code
+        .to_colors()
+        .into_iter()
+        .map(|color| color == qrcode::Color::Dark)
+        .collect();
+    let side = f64::from(n);
+    // the function patterns, by centre and half side in modules: three
+    // finders and the alignment pattern
+    let patterns = [
+        (3.5, 3.5, 3.5),
+        (side - 3.5, 3.5, 3.5),
+        (3.5, side - 3.5, 3.5),
+        (side - 6.5, side - 6.5, 2.5),
+    ];
+    let pattern_at = |mx: f64, my: f64| {
+        patterns
+            .into_iter()
+            .find(|(cx, cy, half)| (mx - cx).abs() <= *half && (my - cy).abs() <= *half)
+    };
+    // the luma of one sample, in module coordinates
+    let sample = |mx: f64, my: f64| -> u32 {
+        if let Some((cx, cy, half)) = pattern_at(mx, my) {
+            let (dx, dy) = ((mx - cx).abs(), (my - cy).abs());
+            let round = (dx * dx + dy * dy).sqrt();
+            // the grey ring inside the pattern's centre
+            let centre = half - 2.0;
+            if round > centre * 0.42 && round <= centre * 0.68 {
+                return RING_LUMA;
+            }
+            let ink = match outline {
+                Outline::Square => dx.max(dy) <= centre || dx.max(dy) > half - 1.0,
+                Outline::Ring => round <= centre || (round > half - 1.0 && round <= half),
+            };
+            return if ink { 0 } else { 255 };
+        }
+        // the hearts of this cell and of its neighbours
+        #[expect(clippy::cast_possible_truncation, reason = "a module index")]
+        let (column, row) = (mx.floor() as i32, my.floor() as i32);
+        for r in (row - 1..=row + 1).filter(|r| (0..n).contains(r)) {
+            for c in (column - 1..=column + 1).filter(|c| (0..n).contains(c)) {
+                let (centre_x, centre_y) = (f64::from(c) + 0.5, f64::from(r) + 0.5);
+                if dark[usize::try_from(r * n + c).unwrap()]
+                    && pattern_at(centre_x, centre_y).is_none()
+                    && in_heart(mx - centre_x, my - centre_y)
+                {
+                    return 0;
+                }
+            }
+        }
+        255
+    };
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a whole number of pixels"
+    )]
+    let pixels = (side * PITCH + 2.0 * MARGIN) as u32;
+    image::GrayImage::from_fn(pixels, pixels, |x, y| {
+        let sum: u32 = (0..16u32)
+            .map(|i| {
+                let fx = f64::from(x) + (f64::from(i % 4) + 0.5) / 4.0;
+                let fy = f64::from(y) + (f64::from(i / 4) + 0.5) / 4.0;
+                sample((fx - MARGIN) / PITCH, (fy - MARGIN) / PITCH)
+            })
+            .sum();
+        image::Luma([u8::try_from(sum / 16).unwrap()])
+    })
+}
+
 #[test]
 fn the_encoders_write_the_symbols_they_name() {
     let (text, modules) = ean13_modules(&EAN13[..12]);
@@ -362,4 +483,97 @@ fn a_databar_expanded_read_out_of_noise_is_not_published() {
         (direct.stage.as_str(), direct.detections_found),
         ("direct", 1)
     );
+}
+
+/// The payload of the heart-body renders: on the column between two of its
+/// columns of hearts, the dark and light runs are no wider than four
+/// modules of a UPC-E, and rxing reads the eight digits `07361120` out of
+/// them, at the 512 px pyramid and at three quarters of it alike: two
+/// independent scales. The digits read on that one column and on no line
+/// beside it.
+const HEART_URL: &str = "https://example.com/177";
+
+fn found(report: &ScanReport) -> Vec<u32> {
+    report
+        .trace
+        .stages
+        .iter()
+        .map(|stage| stage.detections_found)
+        .collect()
+}
+
+#[test]
+fn a_upce_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
+    // square finders with a grey ring in their centre: rqrr reads the QR
+    // Code at the pyramid and rxing does not, so rxing's pass holds no QR
+    // Code to tell it the digits are that symbol's texture. The report used
+    // to hold the QR Code and the UPC-E
+    let bytes = png(&heart_qr(HEART_URL, Outline::Square));
+    let report = scan(&bytes, ScanProfile::Full.config());
+    assert_eq!(
+        published(&report),
+        [(Symbology::QrCode, HEART_URL.to_owned())]
+    );
+    assert_eq!(stages(&report), ["pyramid", "direct"]);
+    // the read rxing delivered is still counted
+    assert_eq!(found(&report), [2, 0]);
+}
+
+#[test]
+fn a_upce_read_on_one_line_of_a_qr_code_does_not_hide_it() {
+    // ring finders with a grey centre keep both QR readers silent until the
+    // enhance stage: the digits used to settle the walk at the pyramid, and
+    // the report held a UPC-E and no QR Code. Refused, they settle nothing,
+    // and the walk goes on to the QR Code
+    let bytes = png(&heart_qr(HEART_URL, Outline::Ring));
+    let report = scan(&bytes, ScanProfile::Full.config());
+    assert_eq!(
+        published(&report),
+        [(Symbology::QrCode, HEART_URL.to_owned())]
+    );
+    assert_eq!(stages(&report), ["pyramid", "direct", "enhance"]);
+    assert_eq!(found(&report), [1, 0, 1]);
+}
+
+#[test]
+fn a_upce_keeps_being_published_down_to_bars_three_modules_tall() {
+    // the second line of a UPC-E read is looked for from one module to five
+    // modules away from the first, on either side: bars three modules tall
+    // leave room for it at the pyramid and at three quarters of it
+    let (text, modules) = upce_modules("123456");
+    let report = scan(
+        &png(&render_1d(&modules, 12, 36)),
+        ScanProfile::Full.config(),
+    );
+    assert_eq!(published(&report), [(Symbology::UpcE, text)]);
+    assert_eq!(stages(&report), ["pyramid"]);
+}
+
+#[test]
+fn a_upce_followed_by_a_five_digit_add_on_is_still_published() {
+    // rxing appends the two points of the add-on it reads to the symbol's
+    // own. The second line is looked for beside the symbol's line, its
+    // first two points, and the bands stop before the add-on
+    const ADD_ON_12345: &str = "10110110011010010011010100001010100011010110001";
+    let (text, mut modules) = upce_modules("123456");
+    modules.extend([false; 9]);
+    modules.extend(ADD_ON_12345.chars().map(|c| c == '1'));
+    let report = scan(
+        &png(&render_1d(&modules, 8, 160)),
+        ScanProfile::Full.config(),
+    );
+    assert_eq!(published(&report), [(Symbology::UpcE, text)]);
+    assert_eq!(stages(&report), ["pyramid"]);
+}
+
+#[test]
+fn a_upce_one_module_tall_is_not_published() {
+    // the named cost of the second line: bars no taller than one module hold
+    // no line a module away from the one that reads
+    let (_, modules) = upce_modules("123456");
+    let report = scan(
+        &png(&render_1d(&modules, 12, 12)),
+        ScanProfile::Full.config(),
+    );
+    assert_eq!(published(&report), Vec::<(Symbology, String)>::new());
 }
