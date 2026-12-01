@@ -21,6 +21,31 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   where the worker of 0.12.2 ignored it; so is an option of the wrong type.
   `examples/README.md` lists the requests.
 
+### Fixed
+
+- **A UPC-E read out of the modules of a QR code is no longer reported.** On a
+  QR code drawn with heart-shaped or round modules, the rxing reader can find
+  the eight digits of a UPC-E along one row or column of the modules, and
+  finds them there at every size of the image: the independent confirmation of
+  0.10.0 let them through. A scan without `formats` then reported a UPC-E
+  beside the QR Code, or the UPC-E alone when the finder patterns kept the QR
+  readers silent until a later stage, the scan having stopped on it. A UPC-E
+  read is now kept only when its digits read again beside the line it was read
+  on, between three and eight modules away on either side: the bars of a
+  printed symbol are tens of modules tall and read on every line across them,
+  where digits found in the modules of a QR code hold on one line, or on the
+  two sides of the same modules. Refused, the read settles nothing and the
+  scan goes on to the QR Code; `trace.stages[].detections_found` still counts
+  it. A scan whose `formats` leave UPC-E out never made such a read. Measured
+  on 1,400 synthetic QR codes with heart-shaped modules (700 payloads, each
+  with square and with ring finder patterns): 33 reports held a UPC-E, 18 of
+  them without the QR Code; none does now, and no QR Code read changed. The
+  reports of the 218 images of this repository are unchanged, durations aside.
+  Trade-off: a UPC-E whose bars are less than six modules tall is no longer
+  read. Not covered: EAN-8 and EAN-13 settle on their first read and are not
+  held to this rule; 12 of the same 1,400 reports hold one read out of the
+  modules, 7 of them without the QR Code.
+
 ## 0.12.2 — 2026-11-27
 
 ### Changed

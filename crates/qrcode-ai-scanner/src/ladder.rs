@@ -1586,16 +1586,21 @@ const UPCE_POINT_SPAN: f32 = 46.5;
 /// Where a second line is looked for, in modules of the read: how far past
 /// each of its points along the scan line (half the end pattern, the quiet
 /// zone the reader requires after it, one module more), then from where to
-/// where across the line, on either side.
+/// where across the line, on either side. A line across round or
+/// heart-shaped modules reads alike on the two sides of each module. The
+/// seventeen bars of the read are at least as many modules of the matrix
+/// along its 51 modules, so the two sides lie less than three of its
+/// modules apart: the bands start there, and are five modules deep.
 const SECOND_LINE_REACH: f32 = 10.0;
-const SECOND_LINE_NEAR: f32 = 1.0;
-const SECOND_LINE_FAR: f32 = 5.0;
+const SECOND_LINE_NEAR: f32 = 3.0;
+const SECOND_LINE_FAR: f32 = 8.0;
 
 /// Whether `hit` reads again beside its scan line: a decode of its symbology
 /// alone in one of the two bands of `img` ([`second_line_bands`]) carries
 /// its bytes. The bars of a linear symbol are many modules tall, so every
 /// line across them reads the same digits; digits read out of the modules
-/// of a matrix symbol hold on one line. The scan line is the read's first
+/// of a matrix symbol hold on one line, or on two that cross the same
+/// modules. The scan line is the read's first
 /// two points: those of a five-digit add-on, when rxing reads one after
 /// the symbol, follow them on the same line. A read with fewer points has
 /// no band and is not kept. Decoder panics caught in the bands are added
@@ -4912,44 +4917,53 @@ mod second_line {
     }
 
     #[test]
-    fn the_bands_lie_one_to_five_modules_from_a_row_and_ten_past_its_points() {
+    fn the_bands_lie_three_to_eight_modules_from_a_row_and_ten_past_its_points() {
         // points 93 px apart: a module of 2 px. Along the row, 20 px before
-        // the first point and 20 px past the second; across it, the rows 2
-        // to 9 below row 50 and the rows 2 to 9 above it
+        // the first point and 20 px past the second; across it, the rows 6
+        // to 15 below row 50 and the rows 6 to 15 above it
         let plane = addressed(200, 100);
         let [below, above] = second_line_bands(&plane, at(40.0, 50.5), at(133.0, 50.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 20, 52, 133, 8));
-        assert_eq!(above.unwrap(), rectangle(&plane, 20, 41, 133, 8));
+        assert_eq!(below.unwrap(), rectangle(&plane, 20, 56, 133, 10));
+        assert_eq!(above.unwrap(), rectangle(&plane, 20, 35, 133, 10));
         // the points in the other order: the same bands
         let [below, above] = second_line_bands(&plane, at(133.0, 50.5), at(40.0, 50.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 20, 52, 133, 8));
-        assert_eq!(above.unwrap(), rectangle(&plane, 20, 41, 133, 8));
+        assert_eq!(below.unwrap(), rectangle(&plane, 20, 56, 133, 10));
+        assert_eq!(above.unwrap(), rectangle(&plane, 20, 35, 133, 10));
     }
 
     #[test]
     fn the_bands_of_a_column_lie_to_its_right_and_to_its_left() {
         let plane = addressed(100, 200);
         let [right, left] = second_line_bands(&plane, at(50.5, 40.0), at(50.5, 133.0));
-        assert_eq!(right.unwrap(), rectangle(&plane, 52, 20, 8, 133));
-        assert_eq!(left.unwrap(), rectangle(&plane, 41, 20, 8, 133));
+        assert_eq!(right.unwrap(), rectangle(&plane, 56, 20, 10, 133));
+        assert_eq!(left.unwrap(), rectangle(&plane, 35, 20, 10, 133));
     }
 
     #[test]
     fn a_band_stops_at_the_edges_of_the_plane_and_a_band_outside_it_is_none() {
-        // row 4, a module of 2 px: the band above would hold rows -5 to 2,
-        // and holds rows 0 to 2; along the row the plane ends first
+        // row 9, a module of 2 px: the band above would hold rows -6 to 3,
+        // and holds rows 0 to 3; along the row the plane ends first
         let plane = addressed(100, 30);
-        let [below, above] = second_line_bands(&plane, at(3.0, 4.5), at(96.0, 4.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 0, 6, 100, 8));
-        assert_eq!(above.unwrap(), rectangle(&plane, 0, 0, 100, 3));
-        // row 1: no row lies two rows above it
-        let [below, above] = second_line_bands(&plane, at(3.0, 1.5), at(96.0, 1.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 0, 3, 100, 8));
+        let [below, above] = second_line_bands(&plane, at(3.0, 9.5), at(96.0, 9.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 0, 15, 100, 10));
+        assert_eq!(above.unwrap(), rectangle(&plane, 0, 0, 100, 4));
+        // row 20: the band below would hold rows 26 to 35, and holds 26 to 29
+        let [below, above] = second_line_bands(&plane, at(3.0, 20.5), at(96.0, 20.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 0, 26, 100, 4));
+        assert_eq!(above.unwrap(), rectangle(&plane, 0, 5, 100, 10));
+        // row 5: no row lies six rows above it
+        let [below, above] = second_line_bands(&plane, at(3.0, 5.5), at(96.0, 5.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 0, 11, 100, 10));
         assert_eq!(above, None);
-        // the last row but one: none lies two rows below it
-        let [below, above] = second_line_bands(&plane, at(3.0, 28.5), at(96.0, 28.5));
+        // row 6: one does
+        let [_, above] = second_line_bands(&plane, at(3.0, 6.5), at(96.0, 6.5));
+        assert_eq!(above.unwrap(), rectangle(&plane, 0, 0, 100, 1));
+        // row 24: none lies six rows below it; row 23: one does
+        let [below, above] = second_line_bands(&plane, at(3.0, 24.5), at(96.0, 24.5));
         assert_eq!(below, None);
-        assert_eq!(above.unwrap(), rectangle(&plane, 0, 19, 100, 8));
+        assert_eq!(above.unwrap(), rectangle(&plane, 0, 9, 100, 10));
+        let [below, _] = second_line_bands(&plane, at(3.0, 23.5), at(96.0, 23.5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 0, 29, 100, 1));
     }
 
     #[test]
@@ -4957,8 +4971,8 @@ mod second_line {
         // points 20 px apart: under half a pixel per module, counted as one
         let plane = addressed(100, 30);
         let [below, above] = second_line_bands(&plane, at(40.0, 10.5), at(60.0, 10.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 30, 11, 40, 4));
-        assert_eq!(above.unwrap(), rectangle(&plane, 30, 6, 40, 4));
+        assert_eq!(below.unwrap(), rectangle(&plane, 30, 13, 40, 5));
+        assert_eq!(above.unwrap(), rectangle(&plane, 30, 3, 40, 5));
     }
 
     #[test]
@@ -5037,6 +5051,15 @@ mod second_line {
         assert_eq!(reads.len(), 1);
         assert_eq!(reads[0].raw, b"01234565");
         assert!(!reads_beside_its_line(&flat, &reads[0], &mut panics));
+        // bars thirteen rows tall around that row, three modules and a
+        // quarter: the rows that read lie under two modules from the first,
+        // as the two sides of a round module do, and the bands start past
+        // them
+        let low = upce(140, 64..77);
+        let reads = upce_reads(&low);
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].raw, b"01234565");
+        assert!(!reads_beside_its_line(&low, &reads[0], &mut panics));
         // a band that reads other digits keeps nothing: the read's own bytes
         // are asked for
         let mut other = reads[0].clone();

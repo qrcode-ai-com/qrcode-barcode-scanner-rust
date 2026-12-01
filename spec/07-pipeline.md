@@ -330,22 +330,27 @@ protects reads it agrees with and keeps re-derivation running.
    add-on, when rxing reads one, follow them. The scanner decodes UPC-E
    alone in the two bands beside the row, one on each side: along it, from
    ten modules before the first point to ten modules past the second;
-   across it, the rows from one module to five modules away. A band that
-   reads the same bytes keeps the read. With none, or when the read's
-   first two points lie on no such row, the read is refused before rule 2
-   weighs it: it confirms nothing, and it still counts in its stage's
+   across it, the rows from three to eight modules away. A band that reads
+   the same bytes keeps the read. With none, or when the read's first two
+   points lie on no such row, the read is refused before rule 2 weighs it:
+   it confirms nothing, and it still counts in its stage's
    `detections_found`. This is asked of every UPC-E read, those of the
    confirmation decodes of rule 2 included, whatever the budget left. The
    bars of a linear symbol are many modules tall, so every row across them
-   reads the same digits. The eight digits rxing reads out of one row
-   across a QR Code drawn with heart-shaped or round modules read on that
-   row alone, but at every scale of the image, so rule 2 confirmed them:
-   the report held a UPC-E inside the QR Code or, where no reader had
-   found the QR Code yet, the UPC-E in its place, the walk having ended on
-   it. Known loss: a UPC-E whose bars are about one module tall, which no
-   second row crosses; bars three modules tall are read. Score cells and
-   envelope probes (property 7) ask whether a published content still
-   reads, and do not apply this rule.
+   reads the same digits. The bands start three modules away because a row
+   across round or heart-shaped modules reads alike on the two sides of
+   each module: the seventeen bars of the read are at least as many
+   modules of the matrix along its 51 modules, so the two sides lie less
+   than three of its modules apart. The eight digits rxing reads out of
+   one row across a QR Code drawn with heart-shaped or round modules read
+   on that row, at most on the other side of the same modules too, but at
+   every scale of the image, so rule 2 confirmed them: the report held a
+   UPC-E inside the QR Code or, where no reader had found the QR Code yet,
+   the UPC-E in its place, the walk having ended on it. Known loss: a
+   UPC-E whose bars are less than six modules tall (measured on clean
+   renders read at mid-height: five modules are refused, six are read).
+   Score cells and envelope probes (property 7) ask whether a published
+   content still reads, and do not apply this rule.
 
 ## S5 — the erasure rescue (what `engines: ["rescue"]` means)
 

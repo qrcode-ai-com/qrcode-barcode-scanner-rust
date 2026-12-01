@@ -536,13 +536,14 @@ fn a_upce_read_on_one_line_of_a_qr_code_does_not_hide_it() {
 }
 
 #[test]
-fn a_upce_keeps_being_published_down_to_bars_three_modules_tall() {
-    // the second line of a UPC-E read is looked for from one module to five
-    // modules away from the first, on either side: bars three modules tall
-    // leave room for it at the pyramid and at three quarters of it
+fn a_upce_keeps_being_published_down_to_bars_seven_modules_tall() {
+    // the second line of a UPC-E read is looked for from three to eight
+    // modules away from the first, on either side: read at mid-height, bars
+    // six modules tall leave room for it at the pyramid and at three
+    // quarters of it (measured: five do not), and seven do with a margin
     let (text, modules) = upce_modules("123456");
     let report = scan(
-        &png(&render_1d(&modules, 12, 36)),
+        &png(&render_1d(&modules, 12, 84)),
         ScanProfile::Full.config(),
     );
     assert_eq!(published(&report), [(Symbology::UpcE, text)]);
@@ -567,12 +568,12 @@ fn a_upce_followed_by_a_five_digit_add_on_is_still_published() {
 }
 
 #[test]
-fn a_upce_one_module_tall_is_not_published() {
-    // the named cost of the second line: bars no taller than one module hold
-    // no line a module away from the one that reads
+fn a_upce_four_modules_tall_is_not_published() {
+    // the named cost of the second line: bars four modules tall hold no
+    // line three modules away from the one that reads in their middle
     let (_, modules) = upce_modules("123456");
     let report = scan(
-        &png(&render_1d(&modules, 12, 12)),
+        &png(&render_1d(&modules, 12, 48)),
         ScanProfile::Full.config(),
     );
     assert_eq!(published(&report), Vec::<(Symbology, String)>::new());
