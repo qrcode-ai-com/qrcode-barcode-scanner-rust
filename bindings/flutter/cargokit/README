@@ -9,3 +9,41 @@ for a tutorial on how to use Cargokit.
 
 Example plugin available at https://github.com/irondash/hello_rust_ffi_plugin.
 
+This copy
+---------
+
+Origin: this directory was vendored while the package used
+flutter_rust_bridge 2.12.0, whose integration template pins
+https://github.com/fzyzcjy/cargokit, the maintained fork of irondash/cargokit,
+at revision 44d211ede157a72d8d7de88b4b4897039d97dbb5. Every file here equals
+that revision once the two-line "This is copied from Cargokit" header that
+flutter_rust_bridge adds is removed, except this section and the patch below.
+LICENSE keeps the upstream MIT notice.
+
+Local patch, gradle/plugin.gradle: CargoKitBuildTask runs its two commands
+(the chmod of run_build_tool.sh and the build-gradle call) through an injected
+ExecOperations service instead of Project.exec(). Gradle 9 removed
+Project.exec(), and Flutter 3.50 refuses an Android build below Gradle 9.3.1
+and AGP 9.1.1, so without the patch the build stops on the task
+cargokitCargoBuild<Lib><Variant> with "Could not find method exec()".
+ExecOperations exists since Gradle 6.0: AGP 8 / Gradle 8 builds are unchanged.
+
+Why upstream copies do not fix this directory: irondash/cargokit is archived,
+and its gradle/plugin.gradle still calls Project.exec(). fzyzcjy/cargokit made
+the same change in pull request 11 (commit e2b1bb48, 6 June 2026), and
+flutter_rust_bridge 2.13.0 pins a revision that has it (6f7144d1), but
+flutter_rust_bridge never rewrites a cargokit copy already vendored into a
+package: this one kept the old calls when the package moved to
+flutter_rust_bridge 2.13.0. At 6f7144d1, gradle/plugin.gradle differs from
+this file only in that change, written there with the closure's delegate
+instead of the explicit spec parameter used here. 6f7144d1 also changes seven
+build_tool and cmake files, which this copy does not take. Compare with
+upstream again before refreshing this directory, and drop the patch once the
+refreshed file has the fix.
+
+AGP 9 also needs its old DSL: this plugin reads android.applicationVariants
+and android.libraryVariants, which AGP 9 exposes only with
+android.newDsl=false. Flutter 3.50's app template sets that property, and
+`flutter build` adds it to an app's gradle.properties when it is missing,
+because Flutter's own Gradle plugin needs the old DSL too.
+

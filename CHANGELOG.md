@@ -54,6 +54,22 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   and stop at a cancellation. Not covered: EAN-8 and EAN-13 settle on their first read and are not
   held to this rule; 12 of the same 1,400 reports hold one read out of the
   modules, 7 of them without the QR Code.
+- **Flutter: the package builds for Android with Gradle 9 (Flutter 3.50).**
+  Flutter 3.50 refuses an Android build below AGP 9.1.1 and Gradle 9.3.1, and
+  Gradle 9 removed `Project.exec()`, which the vendored cargokit called to
+  start its build tool: up to 0.12.2, an app on Gradle 9 stopped on the task
+  `cargokitCargoBuildQrcode_ai_scanner<Variant>` with
+  `Could not find method exec()`. `bindings/flutter/cargokit/gradle/plugin.gradle`
+  now runs both commands through an injected `ExecOperations` service. The
+  cargokit fork that flutter_rust_bridge maintains made the same change in
+  June 2026, but flutter_rust_bridge does not update a cargokit copy already
+  vendored into a package, and this copy dates from flutter_rust_bridge
+  2.12.0 (`bindings/flutter/cargokit/README`). Apps on AGP 8 with Gradle 8
+  build as before. With AGP 9, the app keeps `android.newDsl=false`, which
+  Flutter 3.50's template sets and `flutter build` adds when it is missing.
+  `flutter.yml` › build-android now runs on pull requests too, in two legs:
+  the example on Flutter 3.47.9 with AGP 8.11.1 and Gradle 8.14.3, and a new
+  app from the template of Flutter 3.50.1 on AGP 9.3.1 and Gradle 9.5.0.
 
 ## 0.12.2 — 2026-11-27
 

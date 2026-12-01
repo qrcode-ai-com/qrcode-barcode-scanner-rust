@@ -498,6 +498,11 @@ paths = ["distribution/rpm/qrcode-barcode-scanner.spec"]
 match = '^\* \w{3} \w{3} \d{2} \d{4} |^- Package the published'
 
 [[line]]
+keep = "The last published Flutter versions whose vendored cargokit calls Project.exec(), which Gradle 9 removed."
+paths = ["bindings/flutter/README.md", "docs/api/flutter.mdx"]
+match = '^(> )?Versions 0\.12\.2 and earlier '
+
+[[line]]
 keep = "A measurement of a published 0.11.0 artifact: a later version needs its own."
 paths = ["crates/qrcode-ai-scanner-wasm/README.md", "bindings/flutter/rust/Cargo.toml"]
 match = "the 0\\.11\\.0 module's code uses|of published 0\\.11\\.0 took"

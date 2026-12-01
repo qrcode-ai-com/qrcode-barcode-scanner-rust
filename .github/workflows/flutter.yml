@@ -2,7 +2,8 @@ name: flutter
 
 # Flutter/Dart binding (bindings/flutter), built from the in-package Rust crate
 # (bindings/flutter/rust) via flutter_rust_bridge + cargokit. The host `test` job
-# runs on every push/PR; the native build jobs + pub.dev publish are tag-gated.
+# runs on every push/PR, and the Android builds on every PR too; the iOS build
+# runs on tags and dispatches, and the pub.dev publish on tags only.
 #
 # pub.dev publish uses OIDC automated publishing (no token) — configure it on the
 # package admin page first (bind this repo + tag pattern `v{{version}}` + the
@@ -44,6 +45,10 @@ env:
 # written out in each step because scripts/check-publish-guards.py reads the
 # publishing job's inputs literally. Bump them together, then regenerate
 # bindings/flutter/pubspec.lock with that SDK (RELEASING.md § Publishing).
+# One named exception: build-android's flutter-3.50 leg names 3.50.1, the
+# latest stable of the first Flutter line that requires AGP 9 and Gradle 9, to
+# build a new app that depends on the candidate. It publishes nothing and
+# resolves no tracked lockfile.
 
 jobs:
   stage:
@@ -136,10 +141,48 @@ jobs:
           diff -ru "$RUNNER_TEMP/frb-dart-before" lib/src/rust
           diff -u "$RUNNER_TEMP/frb-rust-before.rs" rust/src/frb_generated.rs
 
+  # `flutter build apk` drives cargokit, which cross-compiles the Rust crate
+  # per ABI and bundles the .so: the real end-to-end Android build. The
+  # package's Gradle glue (android/build.gradle, cargokit/gradle/plugin.gradle)
+  # runs inside the app's own AGP and Gradle, so it is built in two apps:
+  #   example       the example app on Flutter 3.47.9, AGP 8.11.1, Gradle
+  #                 8.14.3: apps that stay on AGP 8;
+  #   flutter-3.50  a new app from the template of Flutter 3.50.1, which
+  #                 refuses AGP below 9.1.1 and Gradle below 9.3.1 (its
+  #                 template: AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20,
+  #                 android.newDsl=false), with the candidate as a path
+  #                 dependency: apps on AGP 9 and Gradle 9.
+  # Both run on pull requests too: the vendored cargokit's Project.exec calls,
+  # which Gradle 9 removed, reached published packages because no Android
+  # build ran before a tag, and none on Gradle 9 at all. Each leg checks the
+  # Flutter, Gradle and AGP versions it was given, the cargokit task in the
+  # build log and the native library of each ABI in the APK.
+  # cargokit links with the NDK the app names (flutter.ndkVersion), not with
+  # one put on PATH: install exactly that one, as flutter-qualification.yml
+  # does. Both SDKs name 28.2.13676358. r28 aligns the 64-bit libraries for
+  # 16 KB pages (Android 15+); r27 aligns them to 4 KB.
   build-android:
+    name: build-android (${{ matrix.app }})
     needs: stage
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: example
+            flutter: 3.47.9
+            gradle: 8.14.3
+            agp: 8.11.1
+          - app: flutter-3.50
+            flutter: 3.50.1
+            gradle: 9.5.0
+            agp: 9.3.1
     runs-on: ubuntu-24.04
+    env:
+      APP: ${{ matrix.app }}
+      EXPECTED_FLUTTER: ${{ matrix.flutter }}
+      EXPECTED_GRADLE: ${{ matrix.gradle }}
+      EXPECTED_AGP: ${{ matrix.agp }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
@@ -151,7 +194,7 @@ jobs:
           workspaces: bindings/flutter/rust
       - uses: subosito/flutter-action@e938fdf56512cc96ef2f93601a5a40bde3801046 # v2.19.0
         with:
-          flutter-version: 3.47.9
+          flutter-version: ${{ matrix.flutter }}
           channel: stable
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -162,17 +205,82 @@ jobs:
         run: |
           (cd flutter-artifact && sha256sum -c flutter-stage.sha256)
           python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --output /tmp/flutter-validation/bindings/flutter
-      # `flutter build apk` drives cargokit, which cross-compiles the Rust crate
-      # per ABI and bundles the .so — the real end-to-end Android build.
-      # cargokit links with the NDK the app names (flutter.ndkVersion), not with
-      # one put on PATH: install exactly that one, as flutter-qualification.yml
-      # does. r28 aligns the 64-bit libraries for 16 KB pages (Android 15+);
-      # r27 aligns them to 4 KB.
-      - name: build the example APK (exercises cargokit android path)
-        working-directory: /tmp/flutter-validation/bindings/flutter/example
+      - name: install the NDK the apps name
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358"
-          flutter build apk --debug
+          mkdir -p "$RUNNER_TEMP/build-android"
+      - name: build the example APK (exercises cargokit android path)
+        if: matrix.app == 'example'
+        working-directory: /tmp/flutter-validation/bindings/flutter/example
+        run: |
+          set -euo pipefail
+          echo "APP_DIR=$PWD" >> "$GITHUB_ENV"
+          flutter build apk --debug -v > "$RUNNER_TEMP/build-android/build.log" 2>&1 \
+            || { tail -n 200 "$RUNNER_TEMP/build-android/build.log"; exit 1; }
+      # What a developer on Flutter 3.50 does: create an app, add the package,
+      # call it, build. The template and the migrations of `flutter build`
+      # write android/, untouched here.
+      - name: build a new Flutter 3.50 app that depends on the candidate
+        if: matrix.app == 'flutter-3.50'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          flutter create --platforms=android --org com.example --project-name agp9_consumer agp9_consumer
+          cd agp9_consumer
+          echo "APP_DIR=$PWD" >> "$GITHUB_ENV"
+          flutter pub add 'qr_barcode_scanner:{"path":"/tmp/flutter-validation/bindings/flutter"}'
+          rm -r test
+          cat > lib/main.dart <<'DART'
+          import 'package:flutter/widgets.dart';
+          import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
+
+          Future<void> main() async {
+            WidgetsFlutterBinding.ensureInitialized();
+            await QrcodeAiScanner.init();
+            runApp(const SizedBox.shrink());
+          }
+          DART
+          flutter build apk --debug -v > "$RUNNER_TEMP/build-android/build.log" 2>&1 \
+            || { tail -n 200 "$RUNNER_TEMP/build-android/build.log"; exit 1; }
+      - name: the versions the app built with, the cargokit task and the native libraries
+        run: |
+          set -euo pipefail
+          apk="$APP_DIR/build/app/outputs/flutter-apk/app-debug.apk"
+          task=':qr_barcode_scanner:cargokitCargoBuildQrcode_ai_scannerDebug'
+          # Collect everything first, assert after the summary is written.
+          flutter_line=$(flutter --version | sed -n '/^Flutter /p')
+          gradle_line=$(cd "$APP_DIR/android" && ./gradlew --version | sed -n '/^Gradle /p')
+          agp=$(unzip -p "$apk" META-INF/com/android/build/gradle/app-metadata.properties \
+            | sed -n 's/^androidGradlePluginVersion=//p' || true)
+          task_line=$(grep -F -m 1 "> Task $task" "$RUNNER_TEMP/build-android/build.log" || true)
+          libs=$(unzip -Z1 "$apk" | sed -n '/^lib\/[^/]*\/libqrcode_ai_scanner\.so$/p' || true)
+          {
+            echo "### build-android ($APP)"
+            echo
+            echo '```'
+            echo "$flutter_line"
+            echo "$gradle_line"
+            echo "androidGradlePluginVersion=$agp (APK META-INF/com/android/build/gradle/app-metadata.properties)"
+            grep -h -E 'id\("(com\.android\.application|org\.jetbrains\.kotlin\.android)"\)' "$APP_DIR/android/settings.gradle.kts"
+            grep -h -E '^android\.newDsl=' "$APP_DIR/android/gradle.properties" || echo 'android.newDsl not set'
+            echo "$task_line"
+            echo "$libs"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          case "$flutter_line" in "Flutter $EXPECTED_FLUTTER "*) ;; *) echo "expected Flutter $EXPECTED_FLUTTER"; exit 1 ;; esac
+          test "$gradle_line" = "Gradle $EXPECTED_GRADLE" || { echo "expected Gradle $EXPECTED_GRADLE"; exit 1; }
+          test "$agp" = "$EXPECTED_AGP" || { echo "expected AGP $EXPECTED_AGP"; exit 1; }
+          test -n "$task_line" || { echo "no '> Task $task' line in the build log"; exit 1; }
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            grep -q -x "lib/$abi/libqrcode_ai_scanner.so" <<< "$libs" || { echo "no libqrcode_ai_scanner.so for $abi"; exit 1; }
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: build-android-${{ matrix.app }}
+          path: ${{ runner.temp }}/build-android/
+          if-no-files-found: warn
+          retention-days: 14
 
   build-ios:
     needs: stage
