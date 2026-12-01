@@ -264,7 +264,10 @@ answers each request with `scan_frame(rgba, width, height)`, which uses the
 `frame` profile; `worker.scan()` returns a promise of that `ScanReport`.
 Transfer `rgba.buffer` to the worker rather than copying it. The package's
 `examples/scanner.worker.js` is such a worker, and `examples/camera.js` wires
-these parts in a page (see [Examples](#examples)).
+these parts in a page (see [Examples](#examples)). That worker takes the
+[named options](#named-options) as fields of each scan request, beside the
+pixels, so one worker can also read a single symbology or give a second scan
+its own budget; `examples/README.md` lists its requests.
 
 **Aztec codes.** The engine reads an Aztec code only when the code lies over
 the center of the image it scans, in every profile, so an Aztec code off to
@@ -1028,7 +1031,7 @@ or download.
 | --- | --- |
 | `examples/headless.html`, `examples/headless.js` | Scans an image you choose or drop, in a module worker on your device: the image is never uploaded and decoded links stay text. The page names the package version, the SHA-256 of its WASM module and the version the loaded module reports. |
 | `examples/camera.html`, `examples/camera.js` | Wires `createCameraScanner`, `createDetectionTracker` and `createCameraOverlay` as an application would: the camera opens only when you press its button, every tracker snapshot reaches `overlay.update(snapshot)`, a frame is copied only when `overlay.wantsFrameImage()` asks, and a hung frame replaces the worker through `recover`. Open is turned off, and destination checks stay off until you turn them on. |
-| `examples/scanner.worker.js` | The module worker both pages use: it owns one scanner and answers `load`, `scan_image` and `scan_frame` requests by `id`. |
+| `examples/scanner.worker.js` | The module worker both pages use: it owns one scanner and answers `load`, `scan_image` and `scan_frame` requests by `id`. A scan request carries the named options (`profile`, `formats`, `budgetMs`, `retryBudgetMs` and the others) as fields beside its pixels; a field that is not an option is refused, never ignored. |
 | `examples/ssr.mjs` | Imports `/camera`, `/camera-overlay` and `/destination` in Node, with each DOM, camera and network global it lists replaced by a trap, and prints what a server can compute with them. |
 
 Module scripts and module workers do not run from a `file://` page. Serve the
