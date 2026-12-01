@@ -4,6 +4,23 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Changed
+
+- **Browser package: the example worker takes the scan options by name.**
+  `examples/scanner.worker.js` reads the options of a scan request as fields
+  beside its pixels (`profile`, `formats`, `budgetMs`, `retryBudgetMs`,
+  `maxDimension`, `maxPixels`, the score options and the transparency options)
+  and calls the named `scan` and `scanFrame`. An application that reuses the
+  worker can then read QR codes only, or give the second scan its own budget,
+  without writing a second worker. A request without options behaves as
+  before, and the two example pages are unchanged. A field of a scan request
+  that is neither a request field nor an option is now refused as a malformed
+  request (`error.phase` is `'request'`, and the message lists the options),
+  where the worker of 0.12.2 ignored it; so is an option of the wrong type.
+  `examples/README.md` lists the requests.
+
 ## 0.12.2 — 2026-11-27
 
 ### Changed

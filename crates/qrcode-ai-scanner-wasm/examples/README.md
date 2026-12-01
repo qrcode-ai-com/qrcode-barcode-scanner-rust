@@ -274,8 +274,8 @@ Every request carries an `id`, and gets exactly one reply with the same `id`:
 | Request | Reply when it succeeds |
 | --- | --- |
 | `{ id, type: 'load' }` | `{ id, type, ok: true, version, variant, runtime, capabilities }` |
-| `{ id, type: 'scan_image', bytes, profile, budgetMs }` | `{ id, type, ok: true, report, ms }` |
-| `{ id, type: 'scan_frame', rgba, width, height, profile, budgetMs }` | `{ id, type, ok: true, report, ms }` |
+| `{ id, type: 'scan_image', bytes, ...options }` | `{ id, type, ok: true, report, ms }` |
+| `{ id, type: 'scan_frame', rgba, width, height, ...options }` | `{ id, type, ok: true, report, ms }` |
 
 In the load reply, `version` is the loaded module's version and `variant` the module the loader
 chose (`'portable'`). `runtime` is what this browser supports, `{ wasm, simd, baseline }`, as
@@ -283,18 +283,49 @@ chose (`'portable'`). `runtime` is what this browser supports, `{ wasm, simd, ba
 into the loaded module, `{ versions, engines, symbologies }`, as its `capabilities()` returns it.
 
 `bytes` is an encoded image and `rgba` holds `width * height * 4` bytes, row by row; either can
-be an `ArrayBuffer` or a typed array. `profile` is a profile name and `budgetMs` a number of
-milliseconds; either can be left out, and a `budgetMs` of `0` runs the scan to its end.
+be an `ArrayBuffer` or a typed array.
 Transfer a large buffer rather than copying it: `worker.postMessage(request, [bytes])` for an
 `ArrayBuffer`, `[bytes.buffer]` for a typed array (a typed array is not transferable itself).
 The transfer detaches the whole buffer, with every view on it.
+
+`options` are the package's named scan options (`ScanOptions`, the options of `scan` and
+`scanFrame`), each written as a field of the request. Every one can be left out, and a request
+without any scans as the engine does by default:
+
+| Option | Type | What it sets |
+| --- | --- | --- |
+| `profile` | string | `'full'`, `'fast'` or `'frame'`. Left out, `scan_image` uses `full` and `scan_frame` uses `frame`. |
+| `formats` | array of strings | The symbologies to read, by the names a report uses, such as `'qr_code'`. Left out or empty, every symbology is read. |
+| `budgetMs` | number | The time budget in milliseconds, in place of the profile's. `0` runs the scan to its end. |
+| `retryBudgetMs` | number | The budget of one second scan, which runs only when the time budget cut the first. `0` runs that scan to its end. |
+| `maxDimension`, `maxPixels` | number | The largest accepted width or height, and the largest pixel count. |
+| `scoreSkipAxes`, `scoreSkipChecks` | array of strings | The stress axes left out of the score, and the report sections withheld. |
+| `scorePreset` | string | `'design'` or `'capture'`. |
+| `alphaBackground` | string | The background under transparent pixels. |
+| `alphaPalette` | array of strings | The colors the placement envelope probes. |
+
+An editor that reads QR codes only, with a short first scan and one scan to the end when the
+budget cut it:
+
+```js
+worker.postMessage({ id, type: 'scan_image', bytes, formats: ['qr_code'], budgetMs: 800,
+  retryBudgetMs: 0 }, [bytes]);
+```
+
+Reading one symbology runs no reader of another, so the scan is shorter and cannot report a
+code of another kind. `report` is the report of the last scan the request ran, and `ms` the
+time of all of them. After a rerun with a budget of `0` the report is final; with any other
+rerun budget, `report.trace.budget_exhausted` says whether the second scan was cut too.
 
 A request that fails gets `{ id, type, ok: false, phase, error }`. `phase` is `'load'` when the
 scanner could not load (`error.code` names the loader's reason, and `error.status` the HTTP
 status when there is one), `'scan'` when the engine refused the call or its input, or stopped
 (`error.qrs` holds the `QRS-xxx` code its message carries, or `null`; `error.name` and
 `error.message` are the error's own), and `'request'` when the message itself is malformed: an
-unknown `type`, missing bytes, or a `profile` or `budgetMs` of the wrong type.
+unknown `type`, missing bytes, a field that is not an option (a misspelling such as `budget_ms`
+is refused, never ignored; `error.message` lists the options), or an option of the wrong type.
+An option of the right type whose value the engine refuses, such as an unknown `formats` name,
+is a `'scan'` failure.
 
 Requests run one at a time, in the order they arrive. A worker loads the scanner once and
 shares that attempt with every request, a failed one included: to retry, terminate the worker

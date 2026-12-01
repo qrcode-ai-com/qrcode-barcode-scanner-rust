@@ -29,9 +29,9 @@ compiles its Rust core. The [Flutter guide](docs/api/flutter.mdx) records the
 Android and iOS builds of its tag, with and without Rust, and the earlier
 emulator and simulator consumer run of the previous archive.
 Publication does not establish general device qualification. Kotlin/JitPack is
-unqualified. The Swift package `QRCodeBarcodeScanner` 0.12.0 is public from its
+unqualified. The Swift package `QRCodeBarcodeScanner` 0.12.2 is public from its
 own repository, [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
-whose tag `0.12.0` pins the xcframework of the release `swift-v0.12.0` by its
+whose tag `0.12.2` pins the xcframework of the release `swift-v0.12.2` by its
 checksum: SwiftPM adds it by repository URL. A macOS SwiftPM consumer of that tag
 scanned a QR code; a scan on an iOS simulator or device is not qualified. It is
 listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). JSR has no qualified

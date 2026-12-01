@@ -1019,14 +1019,26 @@ const exampleWitness = async (browser, name, site, runtimeSupport) => {
 const reportSchema = JSON.parse(readFileSync(join(root, 'spec/scan-report.schema.json')));
 const defaultBuild = { versions: { scanner: manifest.version, pipeline: 5, score_contract: 6 },
   engines: reportSchema.$defs.EngineKind.enum, symbologies: reportSchema.$defs.Symbology.enum };
+// The options the installed scan.js accepts, as its own refusal of an unknown key lists them:
+// the worker's refusal of a misspelled option must list the same ones.
+const { bindScanner: bindInstalledScanner } = await import(pathToFileURL(join(installed, 'scan.js')).href);
+const scanOptionList = (() => {
+  try { bindInstalledScanner({ scan_image() {}, scan_frame() {} }).scan(new Uint8Array(1), { 'no-such-option': 1 }); }
+  catch (error) { return error.message.split('the options are ')[1] ?? null; }
+  return null;
+})();
+assert.ok(scanOptionList, 'the installed scan.js lists its options when it refuses an unknown one');
 // The worker knows nothing of the page, so a camera page can share it: from the page's origin,
 // its load reply names what the browser supports (RUNTIME_SUPPORT) and the module's readers,
 // scan_frame decodes the control's canvas RGBA (transferred, not copied) and refuses a buffer
 // one byte short, and a malformed request (an option of the wrong type included) is a request
-// error, not a scan fault.
+// error, not a scan fault. A scan request carries the package's named options: with formats the
+// mixed image yields its QR code alone, and a scan that a 1 ms budget cuts is run again when the
+// request gives a rerun budget. An option the package does not have is a request error that
+// lists the package's own, and a value the engine refuses is a scan fault.
 const exampleFrameWitness = async (page, name, runtimeSupport) => {
-  const clean = exampleCases['qr-v5q-control'];
-  const replies = await page.evaluate(async ({ bytes }) => {
+  const clean = exampleCases['qr-v5q-control'], mixed = exampleCases['qr-and-code128'];
+  const replies = await page.evaluate(async ({ bytes, mixedBytes }) => {
     const worker = new Worker(new URL('./scanner.worker.js', location.href), { type: 'module' });
     const ask = (message, transfer) => new Promise(resolve => {
       worker.onmessage = event => resolve(event.data); worker.postMessage(message, transfer ?? []); });
@@ -1045,16 +1057,29 @@ const exampleFrameWitness = async (page, name, runtimeSupport) => {
       const noBytes = await ask({ id: 5, type: 'scan_image', profile: 'full' });
       const numberProfile = await ask({ id: 6, type: 'scan_image', bytes: new Uint8Array(bytes), profile: 5 });
       const textBudget = await ask({ id: 7, type: 'scan_image', bytes: new Uint8Array(bytes), profile: 'fast', budgetMs: '100' });
+      const qrOnly = await ask({ id: 8, type: 'scan_image', bytes: new Uint8Array(mixedBytes), budgetMs: 0, formats: ['qr_code'] });
+      const cut = await ask({ id: 9, type: 'scan_image', bytes: new Uint8Array(bytes), profile: 'full', budgetMs: 1 });
+      const rerun = await ask({ id: 10, type: 'scan_image', bytes: new Uint8Array(bytes), profile: 'full', budgetMs: 1,
+        retryBudgetMs: 0 });
+      const misspelled = await ask({ id: 11, type: 'scan_image', bytes: new Uint8Array(bytes), budget_ms: 100 });
+      const textFormats = await ask({ id: 12, type: 'scan_image', bytes: new Uint8Array(bytes), formats: 'qr_code' });
+      const unknownFormat = await ask({ id: 13, type: 'scan_image', bytes: new Uint8Array(bytes), formats: ['qr'] });
       const brief = reply => ({ id: reply.id, ok: reply.ok, phase: reply.phase ?? null, qrs: reply.error?.qrs ?? null });
+      const contents = reply => reply.report?.detections.map(detection => [detection.symbology, detection.content.text]) ?? null;
       const { versions, engines, symbologies } = loaded.capabilities ?? {};
       return { loaded: { ...brief(loaded), version: loaded.version, variant: loaded.variant, runtime: loaded.runtime ?? null,
         capabilities: { versions, engines, symbologies } },
-        scanned: { ...brief(scanned), contents: scanned.report?.detections.map(detection => [detection.symbology,
-          detection.content.text]) ?? null, transferred: data.byteLength === 0 },
+        scanned: { ...brief(scanned), contents: contents(scanned), transferred: data.byteLength === 0 },
         short: brief(short), unknown: brief(unknown), noBytes: brief(noBytes), numberProfile: brief(numberProfile),
-        textBudget: brief(textBudget) };
+        textBudget: brief(textBudget),
+        qrOnly: { ...brief(qrOnly), contents: contents(qrOnly), formats: qrOnly.report?.trace.formats ?? null },
+        cut: { ...brief(cut), cut: cut.report?.trace.budget_exhausted ?? null },
+        rerun: { ...brief(rerun), contents: contents(rerun), cut: rerun.report?.trace.budget_exhausted ?? null,
+          judged: rerun.report ? rerun.report.score !== null : null },
+        misspelled: { ...brief(misspelled), options: misspelled.error?.message.split('the options are ')[1] ?? null },
+        textFormats: brief(textFormats), unknownFormat: brief(unknownFormat) };
     } finally { worker.terminate(); }
-  }, { bytes: [...clean.bytes] });
+  }, { bytes: [...clean.bytes], mixedBytes: [...mixed.bytes] });
   assert.deepEqual(replies, {
     loaded: { id: 1, ok: true, phase: null, qrs: null, version: manifest.version, variant: 'portable', runtime: runtimeSupport,
       capabilities: defaultBuild },
@@ -1062,8 +1087,16 @@ const exampleFrameWitness = async (page, name, runtimeSupport) => {
       transferred: true },
     short: { id: 3, ok: false, phase: 'scan', qrs: 'QRS-004' }, unknown: { id: 4, ok: false, phase: 'request', qrs: null },
     noBytes: { id: 5, ok: false, phase: 'request', qrs: null }, numberProfile: { id: 6, ok: false, phase: 'request', qrs: null },
-    textBudget: { id: 7, ok: false, phase: 'request', qrs: null } },
-  `${name}: the example worker's load reply, frame path and request errors`);
+    textBudget: { id: 7, ok: false, phase: 'request', qrs: null },
+    qrOnly: { id: 8, ok: true, phase: null, qrs: null, contents: mixed.rows.filter(row => row.symbology === 'qr_code')
+      .map(row => [row.symbology, row.value]), formats: ['qr_code'] },
+    cut: { id: 9, ok: true, phase: null, qrs: null, cut: true },
+    rerun: { id: 10, ok: true, phase: null, qrs: null, contents: clean.rows.map(row => [row.symbology, row.value]), cut: false,
+      judged: true },
+    misspelled: { id: 11, ok: false, phase: 'request', qrs: null, options: scanOptionList },
+    textFormats: { id: 12, ok: false, phase: 'request', qrs: null },
+    unknownFormat: { id: 13, ok: false, phase: 'scan', qrs: 'QRS-006' } },
+  `${name}: the example worker's load reply, frame path, named options and request errors`);
   return replies;
 };
 // A module the page cannot load is a loading error, never an empty result, and an image chosen
@@ -1982,6 +2015,7 @@ try {
       passed.push(`${runtime.name}: examples/headless.html from a static loopback server names the installed package and WASM sha256, shows exactly ${mixedRows} as text with no link, and loads each package file once (one .wasm request) and nothing elsewhere`);
       passed.push(`${runtime.name}: the example tells a valid empty result, an input error (QRS-001) and a configuration error apart, decodes an image picked after the error and one dropped after it without a reload, and scans again for each profile; its summary is the only live region`);
       passed.push(`${runtime.name}: the example's module worker names the browser's support and the module's readers (versions, engines, symbologies), decodes transferred canvas RGBA through scan_frame, and refuses a short buffer (QRS-004) and malformed requests (an option of the wrong type included)`);
+      passed.push(`${runtime.name}: the example's module worker takes the package's named options in a scan request: formats reads the QR code of the mixed image alone, a scan a 1 ms budget cut is run again under retryBudgetMs and returns a final, judged report, an option the package does not have is a request error listing the package's own (${scanOptionList}), and a formats name the engine refuses is a scan fault (QRS-006)`);
       passed.push(`${runtime.name}: a WASM the example cannot load is a loading error (asset_http_failed), never an empty result, and its retry, pressed from the keyboard, loads and scans the chosen image with focus on the summary`);
       passed.push(`${runtime.name}: the example never shows a report a capacity cut, or one that leaves its flags out, as a complete list or a proven absence, and shows a copy count past a capacity as "at least N"`);
       passed.push(`${runtime.name}: the example lists invisible code points (separators, default-ignorable characters, the blank Braille pattern) by index, shows an unknown charset's bytes, and tells a scanner fault (RangeError, InternalError, a codeless Error, RuntimeError) from a configuration error (QRS-006, an unknown profile, a malformed request)`);
