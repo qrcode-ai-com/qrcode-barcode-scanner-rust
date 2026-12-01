@@ -37,6 +37,20 @@ candidate, follow the
 [separate packaging instructions](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/flutter/README.md#packaging-from-a-candidate-checkout);
 they do not replace or republish the archive on pub.dev.
 
+<Warning>
+Versions 0.12.2 and earlier do not build for Android with Gradle 9, which
+Flutter 3.50 requires (at least AGP 9.1.1 and Gradle 9.3.1). Their vendored
+cargokit calls `Project.exec()`, which Gradle 9 removed, and the build stops
+on the task `cargokitCargoBuildQrcode_ai_scanner<Variant>` with
+`Could not find method exec()`. Apps built with Gradle 8 are not affected. The
+source in this repository runs those commands through Gradle's
+`ExecOperations` service instead; the
+[package changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/flutter/CHANGELOG.md)
+names the first release that carries the fix. With AGP 9, the app keeps
+`android.newDsl=false` in `android/gradle.properties`: Flutter 3.50's
+template sets it, and `flutter build` adds it when it is missing.
+</Warning>
+
 ## Precompiled or built native library
 
 The package ships `rust/cargokit.yaml`. When your app builds, cargokit, which

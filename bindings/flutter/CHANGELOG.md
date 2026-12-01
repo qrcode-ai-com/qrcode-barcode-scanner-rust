@@ -1,3 +1,17 @@
+## Unreleased
+
+* The package builds for Android with Gradle 9, which Flutter 3.50 requires
+  (at least AGP 9.1.1 and Gradle 9.3.1). Gradle 9 removed `Project.exec()`,
+  which the vendored cargokit called twice, so up to 0.12.2 the build of an
+  app on Gradle 9 stopped on the task
+  `cargokitCargoBuildQrcode_ai_scanner<Variant>` with
+  `Could not find method exec()`. `cargokit/gradle/plugin.gradle` now runs
+  both commands through Gradle's `ExecOperations` service, a local patch that
+  `cargokit/README` describes. Apps on AGP 8 with Gradle 8 build as before.
+  With AGP 9, the app keeps `android.newDsl=false` in
+  `android/gradle.properties`, which Flutter 3.50's template sets. No Rust
+  source and no Dart API changes.
+
 ## 0.12.2
 
 * The bundled engine is 0.12.2. A scan does the same work in less time: an

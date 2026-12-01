@@ -625,7 +625,14 @@ check reads each point):
   to another Flutter SDK, change it in every job of flutter.yml and in
   flutter-qualification.yml, set the publish job's Dart SDK to the one it
   bundles, then run `flutter pub get` in `bindings/flutter` with that SDK
-  and commit both reviewed lockfiles.
+  and commit both reviewed lockfiles. One leg keeps its own SDK:
+  flutter.yml › build-android (flutter-3.50) builds a new app from the
+  template of Flutter 3.50.1, the first stable line that requires AGP 9 and
+  Gradle 9, beside the example's AGP 8 build. It publishes nothing and
+  resolves no tracked lockfile. Moving the pinned SDK to 3.50 or later also
+  moves the example to AGP 9, because Flutter 3.50 refuses AGP 8: keep one
+  Android leg on an older Flutter and AGP 8 for as long as the pubspec's
+  Flutter floor admits apps on AGP 8.
 
 The jobs whose outputs the publishing jobs upload (build-native,
 pack-native, build-wasm, wheels, sdist, ios, and cli-archives' build and
