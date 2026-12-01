@@ -93,18 +93,20 @@ settle a stage, stop S5 or be published:
   read the scanner decodes that symbology once on the plane at three
   quarters of its size. The pinned rxing 0.9.3 enables this for small
   DataBar images too. A read still waiting when the walk ends is refused.
-- **A second scan line.** A UPC-E read is kept only when its digits read
-  again on a second line: beside the line they were read on, between three
-  and eight modules away on either side, or on that line turned six
-  degrees either way about its middle, for bars too short or too turned to
-  hold a parallel line. The bars of a real symbol are many modules tall,
-  so lines across them read; the digits a reader finds along one line of a
-  QR code drawn with heart-shaped or round modules read on that line, or
-  on the other side of the same modules, at every scale. An upright UPC-E
-  with very short bars is no longer read: five modules or less when it is
-  read at mid-height, three or less when it is read at the edge of its
-  bars (measured on clean renders; from six modules up, every render read
-  before is still read, turned up to 25 degrees).
+- **A second scan line.** A UPC-E, EAN-8, EAN-13 or UPC-A read is kept
+  only when its digits read again on a second line: beside the line they
+  were read on, between about three and eight modules away on either side,
+  or on that line turned six degrees either way about its middle, for bars
+  too short or too turned to hold a parallel line. The bars of a real
+  symbol are many modules tall, so lines across them read; the digits a
+  reader finds along one line of a QR code drawn with heart-shaped or round
+  modules read on that line, or on the other side of the same modules, at
+  every scale. Refused, such a read does not end the walk, which goes on to
+  the QR code. An upright symbol of these four with very short bars is no
+  longer read: five modules or less for a UPC-E and six or less for an EAN
+  when it is read at mid-height, three or less when it is read at the edge
+  of its bars (measured on clean renders; every taller render read before
+  is still read, turned up to 25 degrees).
 - **Read checks.** A DataBar text is exactly fourteen digits; a plain port
   read whose bytes are not its text is refused.
 
@@ -160,7 +162,7 @@ makes the *cut point* machine-dependent, and the report says when it cut:
 a planned stage, attempt or rescue candidate the deadline prevents sets
 `trace.budget_exhausted: true` (partial); `false` is the unbounded report.
 The grid re-derivations, the re-read, the end-of-walk pass, the
-confirmation decodes, the second lines of a UPC-E read and the measurement
+confirmation decodes, the second lines of a UPC/EAN read and the measurement
 of the primary QR Code's correction margin in the image have no budget and
 never set it. Cross-platform, libm transcendentals may differ in
 the last ulp; rxing's PDF417 decoder breaks ties in randomized order (the

@@ -681,6 +681,79 @@ fn a_small_upce_keeps_its_second_line() {
     assert_eq!(published(&report), [(Symbology::UpcE, text)]);
 }
 
+/// What the full profile publishes, scored, with no wall clock: every
+/// detection, the score, and the stages the walk ran.
+fn judged(
+    bytes: &[u8],
+    formats: &[Symbology],
+) -> (Vec<(Symbology, String)>, Option<u8>, Vec<String>) {
+    let mut config = ScanProfile::Full.config();
+    config.budget_ms = None;
+    config.formats = formats.to_vec();
+    let report = Scanner::builder()
+        .profile(ScanProfile::Custom(config))
+        .build()
+        .scan(ImageInput::encoded(bytes))
+        .unwrap();
+    let stages = report
+        .trace
+        .stages
+        .iter()
+        .map(|s| s.stage.clone())
+        .collect();
+    (published(&report), report.score.map(|s| s.value), stages)
+}
+
+#[test]
+fn an_ean_read_on_one_line_of_a_qr_code_does_not_hide_it() {
+    // ring finders with a grey centre keep both QR readers silent until the
+    // enhance stage. rxing reads an EAN-8 out of one line of the hearts of
+    // the first payload, an EAN-13 out of the second's, at the pyramid and
+    // at three quarters of it: the digits used to settle the walk there,
+    // and the report held them and no QR Code. Held to a second line they
+    // settle nothing, and the QR Code is published as a scan asked for it
+    // alone publishes it: same stages, same score
+    for (payload, digits) in [
+        ("https://example.com/165", "42046363"),
+        ("https://example.com/355", "1876866222332"),
+    ] {
+        let bytes = png(&heart_qr(payload, Outline::Ring));
+        let unrestricted = judged(&bytes, &[]);
+        assert_eq!(
+            unrestricted.0,
+            [(Symbology::QrCode, payload.to_owned())],
+            "{payload}: not {digits}"
+        );
+        assert_eq!(
+            unrestricted.2,
+            ["pyramid", "direct", "enhance"],
+            "{payload}"
+        );
+        assert_eq!(
+            unrestricted,
+            judged(&bytes, &[Symbology::QrCode]),
+            "{payload}"
+        );
+    }
+}
+
+#[test]
+fn an_ean_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
+    // square finders with a grey centre: rqrr reads the QR Code at the
+    // pyramid and rxing does not, and rxing reads the same digits out of
+    // the hearts. The report used to hold both
+    for payload in ["https://example.com/165", "https://example.com/355"] {
+        let bytes = png(&heart_qr(payload, Outline::Square));
+        let report = scan(&bytes, ScanProfile::Full.config());
+        assert_eq!(
+            published(&report),
+            [(Symbology::QrCode, payload.to_owned())],
+            "{payload}"
+        );
+        assert_eq!(stages(&report), ["pyramid", "direct"], "{payload}");
+    }
+}
+
 #[test]
 fn a_qr_code_asked_for_upce_alone_publishes_no_digits() {
     // the scan restricted to UPC-E reads the same line of the same modules,
