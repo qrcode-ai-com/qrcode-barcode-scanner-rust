@@ -88,11 +88,11 @@ one process.
 
 | Language | Package | Version | Works with |
 | --- | --- | --- | --- |
-| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.0) | 0.12.0 | `qrscan` 0.12.x |
-| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.12.0) | 0.12.0 | `qrscan` 0.12.x |
+| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.2) | 0.12.2 | `qrscan` 0.12.x |
+| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.12.2) | 0.12.2 | `qrscan` 0.12.x |
 
 ```sh
-go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.0
+go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.2
 ```
 
 The Go package needs Go 1.24 or later, uses the standard library only and has no C code. Its
@@ -411,15 +411,16 @@ images stay available; see the [0.12.1](docker/v0.12.1/README.md#run-the-public-
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
 
-To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.12.0 behind
-`POST /scan` and answers with its report, unchanged. Its image 0.1.2 is public on GHCR for Linux
-AMD64 and ARM64, MIT: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.2`, index
-`sha256:66b6d22ce7c25b59ba6a9e5223d0e95498a506ca22e6a9621d7e01b3ef277cdb`; a request that names
+To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.12.2 behind
+`POST /scan` and answers with its report, unchanged. Its image 0.1.4 is public on GHCR for Linux
+AMD64 and ARM64, MIT: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.4`, index
+`sha256:3312c3e16a044cac2bfedbb3b57d0b7548ae48aad1294a2325c8bf90c5c6a58e`; a request that names
 no mode scans with `fast`. Its
-[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/45816473510)
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/46627045342)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on
-the mixed sample in the three profiles and with no mode, then pushed the judged images. The image
-0.1.1, whose default is `frame`, stays published. The Railway template, the Render Blueprint and
+the mixed sample in the three profiles and with no mode, then pushed the judged images. The images
+0.1.3, 0.1.2 and 0.1.1 stay published on the engines they were released with; 0.1.1 scans a
+request that names no mode with `frame`. The Railway template, the Render Blueprint and
 the DigitalOcean routes are prepared, not submitted.
 
 ## Recipes prepared for other package managers

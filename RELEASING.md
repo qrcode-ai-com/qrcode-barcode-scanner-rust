@@ -1982,6 +1982,33 @@ already public, so step 4 did not apply. The satellite
 `qrcode-ai-com/qrcode-barcode-scanner-http` was not staged again: it holds
 service 0.1.2. The deploy kits' owner steps are unchanged and not submitted.
 
+**Published: 0.1.4, 1 December 2026.** The annotated tag `http-v0.1.4` is on
+`a5da05bcc6d9ac4693b01798319942b80d2c3a0a`, the merge of pull request #297. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/46627045342)
+passed the service tests, both images, both clean consumers, the three deploy
+host profiles and the local registry rehearsal, then `publish`, approved in
+`container-http`, pushed `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`.
+The 1-Click Droplet job (`droplet`), which `publish` does not wait for, passed
+on the second attempt of that run; the first stopped at `packer init`, on the
+rate limit of the plugin getter of Packer, before it installed anything.
+Its receipt `http-published` records the index `0.1.4`,
+`sha256:3312c3e16a044cac2bfedbb3b57d0b7548ae48aad1294a2325c8bf90c5c6a58e`,
+with the AMD64 manifest
+`sha256:5d046ddb21faaee7a978f8dcb29786da00201f85d261121ef01c29125df02229`
+(config `sha256:dc338050e4a2f24c27072a6645f6b6666e4b1464c08f4177d7520cf9cc7a3811`)
+and the ARM64 manifest
+`sha256:04c929cb308110879863c259a6d3816a578d7246504010c803adb254d35c9067`
+(config `sha256:642a8f214029da923a1836276c5baef83e748585324f31362916ce993f03ef91`),
+version label 0.1.4, revision `a5da05bc`, user `1000:1000`, engine 0.12.2. A
+signed-out read of `0.1.4` returned that index digest with those two
+manifests, and their signed-out configs are the two above. An image pulled
+without credentials, run read-only and without capabilities, passed the 18
+checks of the consumer. The package was already public, so step 4 did not
+apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` was staged
+from that commit the same day and holds service 0.1.4; its `SOURCE.json`
+names the commit of its latest stage. The deploy kits' owner steps are
+unchanged and not submitted.
+
 ## Swift package — its own repository
 
 SwiftPM and the Swift Package Index read a package from the root of a
