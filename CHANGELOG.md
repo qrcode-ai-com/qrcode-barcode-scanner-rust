@@ -21,6 +21,40 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   where the worker of 0.12.2 ignored it; so is an option of the wrong type.
   `examples/README.md` lists the requests.
 
+### Fixed
+
+- **A UPC-E read out of the modules of a QR code is no longer reported.** On a
+  QR code drawn with heart-shaped or round modules, the rxing reader can find
+  the eight digits of a UPC-E along one row or column of the modules, and
+  finds them there at every size of the image: the independent confirmation of
+  0.10.0 let them through. A scan without `formats` then reported a UPC-E
+  beside the QR Code, or the UPC-E alone when the finder patterns kept the QR
+  readers silent until a later stage, the scan having stopped on it. A UPC-E
+  read is now kept only when its digits read again on a second line: beside
+  the line it was read on, between three and eight modules away on either
+  side, or on that line turned six degrees either way about its middle. The
+  bars of a printed symbol are tens of modules tall and read on the lines
+  across them, where digits found in the modules of a QR code hold on one
+  line, or on the two sides of the same modules. Refused, the read settles nothing and the
+  scan goes on to the QR Code; `trace.stages[].detections_found` still counts
+  it. A scan whose `formats` leave UPC-E out never made such a read. Measured
+  on 1,400 synthetic QR codes with heart-shaped modules (700 payloads, each
+  with square and with ring finder patterns): 33 reports held a UPC-E, 18 of
+  them without the QR Code; none does now, and no QR Code read changed. The
+  reports of the 221 images of this repository are unchanged, durations aside.
+  Trade-off: an upright UPC-E with very short bars is no longer read. Measured
+  on clean renders at 4, 8 and 12 px per module: read at mid-height, bars five
+  modules tall or less are refused and six are read; read at the edge of its
+  bars, a symbol off the middle row of its image, three or less are refused
+  and four are read. From six modules up, every render read before is still
+  read: bars of 6, 12, 20, 40 and 69 modules, turned 0 to 25 degrees, in the
+  middle of the image and off its middle row, upside down and on their side.
+  The second lines are decodes of UPC-E alone over strips of the image, at
+  most four per UPC-E read; like the confirmation decodes they have no budget
+  and stop at a cancellation. Not covered: EAN-8 and EAN-13 settle on their first read and are not
+  held to this rule; 12 of the same 1,400 reports hold one read out of the
+  modules, 7 of them without the QR Code.
+
 ## 0.12.2 — 2026-11-27
 
 ### Changed

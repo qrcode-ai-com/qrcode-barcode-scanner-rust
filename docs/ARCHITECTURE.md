@@ -90,8 +90,9 @@ ImageInput (Encoded | Rgba8 | Luma8)
                      parses) → the re-read at rxing's corner points →
                      refusals → the read set → confirmation decodes for
                      held reads
-  → acceptance       correction margins and independent confirmations,
-                     weighed over the whole walk (spec/07 § Acceptance)
+  → acceptance       correction margins, independent confirmations and the
+                     second scan line of a UPC-E read, weighed over the
+                     whole walk (spec/07 § Acceptance)
   → reconcile        the walk's read set → the distinct contents the scanner
                      can tell apart; each content read once → engines consensus
   → margin           the primary QR Code sampled where it lies in the image,

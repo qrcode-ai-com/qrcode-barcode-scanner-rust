@@ -321,6 +321,63 @@ protects reads it agrees with and keeps re-derivation running.
    The pinned rxing 0.9.3 permits this bounded confirmation for DataBar
    (RSS-14), including images below 640 px that the old pipeline could
    not confirm. A read still waiting when the walk ends is refused.
+3. **A second scan line.** A UPC-E read is collected only when its bytes
+   read again on a second line. rxing reads a linear symbol along one row
+   of the attempt's image or of its quarter turn; the first two points of
+   a UPC-E read lie on that row, in the middle of the start guard and of
+   the end pattern, 46.5 modules apart, which gives the module (counted as
+   one pixel at least); the two points of a five-digit add-on, when rxing
+   reads one, follow them. The scanner decodes UPC-E alone on up to four
+   second lines, in this order, each pass ended at the first read of the
+   same bytes, and stops at the first line that gives one:
+   - the two bands beside the row, one on each side: along it, from
+     fourteen modules before the first point to fourteen modules past the
+     second; across it, the rows from three to eight modules away;
+   - the row turned about the middle of its two points, one way then the
+     other, by 0.105 pixel across per pixel along (six degrees): the
+     turned row and the rows up to one module on either side of it, over
+     the same pixels along, the edge of the image standing for what a
+     turned row would read past it.
+
+   With no such line, or when the read's first two points lie on no row of
+   the image or of its quarter turn, the read is refused before rule 2
+   weighs it: it confirms nothing, and it still counts in its stage's
+   `detections_found`. This is asked of every UPC-E read, those of the
+   confirmation decodes of rule 2 included, whatever the budget left
+   (02-profiles.md § Budget semantics); once the scan is cancelled no line
+   is looked for and the read is not kept. The bars of a linear symbol are
+   many modules tall, so every row across them reads the same digits. The
+   bands start three modules away because a row across round or
+   heart-shaped modules reads alike on the two sides of each module: the
+   seventeen bars of the read are at least as many modules of the matrix
+   along its 51 modules, so the two sides lie less than three of its
+   modules apart. Fourteen
+   modules along are half the end pattern, the quiet zone the reader
+   requires after it, and five modules for a symbol turned from the rows,
+   which slides along them from one row to the next. A straight row
+   crosses every bar of a turned symbol over a height that shrinks with
+   the turn, and over none three modules from the row that read it once
+   that height is under six modules (bars 12 modules tall turned 10
+   degrees, 20 modules tall turned 20): such a symbol holds the row turned
+   toward its bars, and across a QR Code the turned row ends more than two
+   and a half of the read's modules from the first, in another row of the
+   matrix's modules. The eight digits rxing reads out of one row across a
+   QR Code drawn with heart-shaped or round modules read on that row, at
+   most on the other side of the same modules too, but at every scale of
+   the image, so rule 2 confirmed them: the report held a UPC-E inside the
+   QR Code or, where no reader had found the QR Code yet, the UPC-E in its
+   place, the walk having ended on it. Known loss: an upright UPC-E with
+   very short bars. Measured on clean renders at 4, 8 and 12 px per
+   module: read at mid-height (the symbol in the middle of its image),
+   bars five modules tall or less are refused and six are read; read at
+   the edge of its bars (the symbol off the middle row), bars three
+   modules tall or less are refused and four are read. From six modules
+   up, every render read without this rule is read with it: bars of 6, 12,
+   20, 40 and 69 modules, turned 0 to 25 degrees, in the middle of the
+   image and off its middle row, upside down and on their side, at 4 and
+   8 px per module.
+   Score cells and envelope probes (property 7) ask whether a published
+   content still reads, and do not apply this rule.
 
 ## S5 — the erasure rescue (what `engines: ["rescue"]` means)
 

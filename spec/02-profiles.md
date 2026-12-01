@@ -80,11 +80,15 @@ reading "NO" on valid product output is the documented trap.
   decoding (at most 4 per attempt, and once more at the end of the walk),
   the re-read (at most 16 per scan, the margin re-read among them: versions
   1 and 2 only, at most 12 format probes) — 07-pipeline.md property 6 —
-  and the confirmation decode of a read the acceptance holds for
+  the confirmation decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, 07-pipeline.md
-  § Acceptance). The end-of-walk pass may run after the deadline (at most
+  § Acceptance), and the second lines of a UPC-E read (at most four
+  decodes of UPC-E alone per read, each over a strip of the attempt's
+  image and ended at its first matching read, 07-pipeline.md § Acceptance
+  rule 3). The end-of-walk pass may run after the deadline (at most
   4 error corrections, no sampling) so that a refusal stays a refusal;
-  cancellation is checked before it and before every confirmation decode.
+  cancellation is checked before it, before every confirmation decode and
+  before every second line.
   A judgment whose every planned cell ran also completes its structural,
   UEC and ISO measurements (no decode) without waiting on the deadline.
   The measurement of the primary QR Code's correction margin in the image

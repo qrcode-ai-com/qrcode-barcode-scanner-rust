@@ -132,6 +132,14 @@
 # listing only: no mutant was run for this paragraph, and the next deep-checks
 # run is its measure. Still 46 equivalent · 13 timeout-structural · 1 debt.
 
+# Re-anchored (2026-12-01) on the tree of the commit that carries this
+# paragraph. The second scan line of a UPC-E read (07-pipeline § Acceptance,
+# rule 3) added lines to ladder.rs above its four entries: +5, +37, +284.
+# Each was matched to the one generated mutant with the same file, column,
+# mutation and source line, in the list of every mutant with exclusions off;
+# the statements they name are unchanged. The two ladder.rs exclusions of
+# .cargo/mutants.toml moved with their entries. No category changed.
+
 # Extended (2026-11-27) after deep-checks run 45939517883, the first to judge
 # the margin measure of score/margin.rs and the probe schedule of
 # score/mod.rs: 74 mutants came back missed with no disposition, 67 of them
@@ -401,7 +409,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1218
+line = 1223
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -413,7 +421,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1437
+line = 1474
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -425,7 +433,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1563
+line = 1847
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -792,7 +800,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1067
+line = 1072
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
