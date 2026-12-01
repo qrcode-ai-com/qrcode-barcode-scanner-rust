@@ -82,11 +82,11 @@ openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.5 --n
 openclaw plugins inspect qrcode-barcode-scanner
 ```
 
-Check the version the bundle page lists first. Until ClawHub lists 0.2.5, it
-serves 0.2.4: install `@0.2.4` instead. Bundle 0.2.5 holds the skill 0.2.3 and
-sets up MCP adapter 0.3.5 on engine 0.12.2, whose reports keep score contract
-6. Bundle 0.2.4, the latest on ClawHub since 27 November 2026, holds the skill
-0.2.2 and sets up MCP adapter 0.3.4 on engine 0.12.1. Bundle 0.2.3, published
+ClawHub has listed 0.2.5 as the latest bundle since 1 December 2026. Bundle
+0.2.5 holds the skill 0.2.3 and sets up MCP adapter 0.3.5 on engine 0.12.2,
+whose reports keep score contract 6. Bundle 0.2.4, published on ClawHub on
+27 November 2026, holds the skill 0.2.2 and sets up MCP adapter 0.3.4 on
+engine 0.12.1. Bundle 0.2.3, published
 on ClawHub on 26 November 2026, holds the skill
 0.2.1 and the setup of 0.2.2, with MCP adapter 0.3.3 and engine 0.12.0; ClawHub
 stores it as an npm-pack archive and 0.2.2 as a ZIP. Bundles 0.2.3 and later
