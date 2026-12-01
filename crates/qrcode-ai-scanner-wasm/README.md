@@ -402,7 +402,10 @@ answers each request with `scan_frame(rgba, width, height)`, which uses the
 `frame` profile; `worker.scan()` returns a promise of that `ScanReport`.
 Transfer `rgba.buffer` to the worker rather than copying it. The package's
 `examples/scanner.worker.js` is such a worker, and `examples/camera.js` wires
-these parts in a page (see Examples below). Keep one loaded scanner for every
+these parts in a page (see Examples below). That worker takes the named
+options of the table above as fields of each scan request, beside the pixels,
+so one worker can also read a single symbology or give a second scan its own
+budget; `examples/README.md` lists its requests. Keep one loaded scanner for every
 frame and every image you scan: image scanning and the camera then share one
 WASM module and one initialization.
 
@@ -762,6 +765,9 @@ or download.
   you turn them on.
 - `examples/scanner.worker.js` is the module worker both pages use: it owns one
   scanner and answers `load`, `scan_image` and `scan_frame` requests by `id`.
+  A scan request carries the named options (`profile`, `formats`, `budgetMs`,
+  `retryBudgetMs` and the others) as fields beside its pixels; a field that is
+  not an option is refused, never ignored.
 - `examples/ssr.mjs` imports `/camera`, `/camera-overlay` and `/destination` in
   Node, with each DOM, camera and network global it lists replaced by a trap,
   and prints what a server can compute with them.

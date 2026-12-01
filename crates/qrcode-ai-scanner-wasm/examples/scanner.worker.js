@@ -7,14 +7,22 @@
 //        runtime: what this browser supports, { wasm, simd, baseline } (scannerCapabilities()
 //        of ../auto.js); capabilities: the readers compiled into the loaded module,
 //        { versions, engines, symbologies } (its capabilities()).
-//   { id, type: 'scan_image', bytes, profile, budgetMs }
+//   { id, type: 'scan_image', bytes, ...options }
 //     -> { id, type, ok: true, report, ms }   bytes: the encoded image (an ArrayBuffer or a view)
-//   { id, type: 'scan_frame', rgba, width, height, profile, budgetMs }
+//   { id, type: 'scan_frame', rgba, width, height, ...options }
 //     -> { id, type, ok: true, report, ms }   rgba: width * height * 4 bytes, row by row
-// profile is a profile name and budgetMs a number of milliseconds (0: no time budget); either
-// may be left out. When a request fails, the reply is { id, type, ok: false, phase, error }
+// options are the named options of scan() and scanFrame() in ../scan.js (ScanOptions), each a
+// field of the request and each left out at will: profile, formats, budgetMs, retryBudgetMs,
+// maxDimension, maxPixels, scoreSkipAxes, scoreSkipChecks, scorePreset, alphaBackground and
+// alphaPalette. profile is a profile name and budgetMs a number of milliseconds (0: no time
+// budget); an editor that reads QR codes only, and scans once more with no limit when its
+// budget cut the first scan, posts
+//   { id, type: 'scan_image', bytes, formats: ['qr_code'], budgetMs: 800, retryBudgetMs: 0 }
+// report is the report of the last scan the request ran, and ms the time of all of them.
+// When a request fails, the reply is { id, type, ok: false, phase, error }
 // where phase is 'load' (the scanner could not load), 'scan' (the engine refused the call or
-// its input, or stopped) or 'request' (the message itself is malformed). Transfer a large buffer
+// its input, or stopped) or 'request' (the message itself is malformed: an unknown type, missing
+// bytes, a field that is no option, or an option of the wrong type). Transfer a large buffer
 // instead of copying it: postMessage(request, [bytes]) for an ArrayBuffer, [bytes.buffer] for a
 // typed array, which is not transferable itself. The transfer detaches the whole buffer, with
 // every view on it. Requests run one at a time, in the order they arrive.
@@ -64,24 +72,54 @@ function bytesOf(value, what) {
   throw malformed(`${what} must be an ArrayBuffer or a typed array`);
 }
 
-// An option of the wrong type is a malformed request: the binding would coerce it (a budget
+// The named options of scan() and scanFrame() in ../scan.js (ScanOptions), and the type this
+// worker checks before the scanner receives each: a string, a number or a list of names. The
+// engine judges the values.
+const OPTION_KINDS = Object.freeze({ profile: 'string', formats: 'names', budgetMs: 'number',
+  retryBudgetMs: 'number', maxDimension: 'number', maxPixels: 'number', scoreSkipAxes: 'names',
+  scoreSkipChecks: 'names', scorePreset: 'string', alphaBackground: 'string',
+  alphaPalette: 'names' });
+const OPTION_KEYS = Object.freeze(Object.keys(OPTION_KINDS));
+// The fields of each scan request that are not options.
+const REQUEST_FIELDS = Object.freeze({ scan_image: Object.freeze(['id', 'type', 'bytes']),
+  scan_frame: Object.freeze(['id', 'type', 'rgba', 'width', 'height']) });
+
+// The options of one scan request, checked. A field that is neither the request's own nor an
+// option is a malformed request: a misspelling such as budget_ms would otherwise run a default
+// scan without a word. So is an option of the wrong type: the binding would coerce it (a budget
 // given as text becomes NaN, which means no time budget) or fail with an unrelated error.
-function optional(value, kind, what) {
-  if (value !== undefined && typeof value !== kind) {
-    throw malformed(`${what} must be a ${kind} when given`);
+function optionsOf(message) {
+  const options = {};
+  for (const key of Object.keys(message)) {
+    if (REQUEST_FIELDS[message.type].includes(key)) continue;
+    if (!OPTION_KEYS.includes(key)) {
+      throw malformed(`${message.type}: unknown option ${JSON.stringify(key)}; the options are ` +
+        OPTION_KEYS.join(', '));
+    }
+    const value = message[key];
+    if (value === undefined) continue;
+    const kind = OPTION_KINDS[key];
+    if (kind === 'names') {
+      if (!Array.isArray(value) || !value.every((name) => typeof name === 'string')) {
+        throw malformed(`${message.type} ${key} must be an array of strings when given`);
+      }
+    } else if (typeof value !== kind) {
+      throw malformed(`${message.type} ${key} must be a ${kind} when given`);
+    }
+    options[key] = value;
   }
-  return value;
+  return options;
 }
 
+// One request through the scanner's named scan() or scanFrame(): one scan, and one more when the
+// request carries retryBudgetMs and the time budget cut the first.
 function scan(scanner, message) {
-  const profile = optional(message.profile, 'string', `${message.type} profile`);
-  const budgetMs = optional(message.budgetMs, 'number', `${message.type} budgetMs`);
+  const options = optionsOf(message);
   if (message.type === 'scan_image') {
-    const bytes = bytesOf(message.bytes, 'scan_image bytes');
-    return scanner.scan_image(bytes, profile, undefined, undefined, budgetMs);
+    return scanner.scan(bytesOf(message.bytes, 'scan_image bytes'), options);
   }
   const rgba = bytesOf(message.rgba, 'scan_frame rgba');
-  return scanner.scan_frame(rgba, message.width, message.height, profile, budgetMs);
+  return scanner.scanFrame({ data: rgba, width: message.width, height: message.height }, options);
 }
 
 self.onmessage = async (event) => {

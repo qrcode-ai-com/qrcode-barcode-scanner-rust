@@ -206,10 +206,10 @@ jobs:
       # The public adapter and the launch entry of bundles and install links: npx, an exact
       # version, no install script.
       ADAPTER: "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-      ADAPTER_VERSION: 0.3.4
+      ADAPTER_VERSION: 0.3.5
       # The engine that adapter runs, which its reports name: it moves with the adapter's own
       # release, not with the engine release above.
-      ADAPTER_ENGINE: 0.12.1
+      ADAPTER_ENGINE: 0.12.2
       NAME: mcp-npx-node${{ matrix.node }}-${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -343,11 +343,11 @@ jobs:
       TARGET: ${{ matrix.target }}
       # The published module and the exact version a user gets.
       MODULE: github.com/qrcode-ai-com/qrcode-barcode-scanner-go
-      MODULE_VERSION: v0.12.0
+      MODULE_VERSION: v0.12.2
       # The engine release that version supports, whose public CLI the consumer starts, and the
       # sha256 of its checksum list. It moves with MODULE_VERSION, after the mirror's own tag.
-      MODULE_ENGINE_TAG: v0.12.0
-      MODULE_ENGINE_SUMS: f3d7027a558992f9c07232110d06ee3c07e84d877120165b0e072429cb486691
+      MODULE_ENGINE_TAG: v0.12.2
+      MODULE_ENGINE_SUMS: ec20e99d1b1d26208afe4dec78625a0cc5cfafd4aef7bd1e4129ab3bbd98e573
       # Only through the public proxy, checked by the public checksum database, with the Go of
       # the host and no C code.
       GOPROXY: https://proxy.golang.org
