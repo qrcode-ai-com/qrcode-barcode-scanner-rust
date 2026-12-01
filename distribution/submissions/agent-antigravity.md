@@ -20,6 +20,12 @@ engine 0.12.1, whose reports carry score contract 6. The values to send below no
 and MCP 0.3.4: send them once `v0.3.3` is on the plugin repository, with the commit that tag then
 carries.
 
+Updated on 2026-12-01: `v0.3.3` has been on the plugin repository since 27 November 2026. The
+next release, `v0.3.4`, starts the MCP server 0.3.5 and carries skill 0.2.3, both on the MIT
+engine 0.12.2, whose reports keep score contract 6. The values to send below now name `v0.3.4`
+and MCP 0.3.5: send them once `v0.3.4` is on the plugin repository, with the commit that tag then
+carries.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
@@ -52,7 +58,7 @@ validated with `agy plugin validate`.
 | Primary Contact Name | the owner |
 | Primary Contact Email | the owner's address |
 | Public-facing support email or helpdesk URL | https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues |
-| Plugin Description | Read QR codes and barcodes in local images. The plugin adds the QR Code & Barcode Scanner skill and a local MCP server pinned to version 0.3.4. Both return the engine's JSON report: the exact payload, the format of each code and, for QR codes, a scannability judgment. Scanning runs on the user's computer. Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin |
+| Plugin Description | Read QR codes and barcodes in local images. The plugin adds the QR Code & Barcode Scanner skill and a local MCP server pinned to version 0.3.5. Both return the engine's JSON report: the exact payload, the format of each code and, for QR codes, a scannability judgment. Scanning runs on the user's computer. Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin |
 | Documentation URL | https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin |
 
 ## The owner's next action
