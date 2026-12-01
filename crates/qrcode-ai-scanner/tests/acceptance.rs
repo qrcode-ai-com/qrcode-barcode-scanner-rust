@@ -62,13 +62,24 @@ fn stages(report: &ScanReport) -> Vec<&str> {
         .collect()
 }
 
+/// The odd-parity (L) code of each digit in a UPC/EAN symbol; the R code is
+/// its complement and the even-parity (G) code its reversed complement.
+const L: [&str; 10] = [
+    "0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011",
+    "0110111", "0001011",
+];
+
+/// The R code of `digit`.
+fn right(digit: usize) -> String {
+    L[digit]
+        .chars()
+        .map(|c| if c == '0' { '1' } else { '0' })
+        .collect()
+}
+
 /// The 95 modules of an EAN-13 symbol (`true` = bar), its check digit
 /// computed.
 fn ean13_modules(twelve: &str) -> (String, Vec<bool>) {
-    const L: [&str; 10] = [
-        "0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011",
-        "0110111", "0001011",
-    ];
     const PARITY: [&str; 10] = [
         "LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL",
         "LGGLGL",
@@ -81,11 +92,6 @@ fn ean13_modules(twelve: &str) -> (String, Vec<bool>) {
         .sum();
     let check = (10 - sum % 10) % 10;
     let all: Vec<usize> = digits.iter().copied().chain([check]).collect();
-    let right = |d: usize| -> String {
-        L[d].chars()
-            .map(|c| if c == '0' { '1' } else { '0' })
-            .collect()
-    };
     let mut bits = String::from("101");
     for (parity, &d) in PARITY[all[0]].chars().zip(&all[1..7]) {
         if parity == 'L' {
@@ -103,13 +109,33 @@ fn ean13_modules(twelve: &str) -> (String, Vec<bool>) {
     (text, bits.chars().map(|c| c == '1').collect())
 }
 
+/// The 67 modules of an EAN-8 symbol (`true` = bar), its check digit
+/// computed.
+fn ean8_modules(seven: &str) -> (String, Vec<bool>) {
+    let digits: Vec<usize> = seven.bytes().map(|b| usize::from(b - b'0')).collect();
+    let sum: usize = digits
+        .iter()
+        .enumerate()
+        .map(|(i, d)| if i % 2 == 0 { 3 * d } else { *d })
+        .sum();
+    let check = (10 - sum % 10) % 10;
+    let all: Vec<usize> = digits.iter().copied().chain([check]).collect();
+    let mut bits = String::from("101");
+    for &d in &all[..4] {
+        bits.push_str(L[d]);
+    }
+    bits.push_str("01010");
+    for &d in &all[4..] {
+        bits.push_str(&right(d));
+    }
+    bits.push_str("101");
+    let text = all.iter().map(ToString::to_string).collect();
+    (text, bits.chars().map(|c| c == '1').collect())
+}
+
 /// The 51 modules of a UPC-E symbol of number system 0 (`true` = bar), its
 /// check digit computed over the UPC-A it expands to; and its 8-digit text.
 fn upce_modules(six: &str) -> (String, Vec<bool>) {
-    const L: [&str; 10] = [
-        "0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011",
-        "0110111", "0001011",
-    ];
     // number system 0: the parity of each digit, by check digit (E = even)
     const PARITY: [&str; 10] = [
         "EEEOOO", "EEOEOO", "EEOOEO", "EEOOOE", "EOEEOO", "EOOEEO", "EOOOEE", "EOEOEO", "EOEOOE",
@@ -436,6 +462,15 @@ fn the_encoders_write_the_symbols_they_name() {
     let (text, modules) = upce_modules("123456");
     assert_eq!(text, "01234565");
     assert_eq!(modules.len(), 51);
+    let (text, modules) = ean8_modules("9638507");
+    assert_eq!(text, "96385074");
+    assert_eq!(modules.len(), 67);
+    let [ean13, upca, ean8] = held_symbols();
+    assert_eq!(ean13.0, Symbology::Ean13);
+    assert_eq!(ean13.1, EAN13);
+    assert_eq!((upca.0, upca.1.as_str()), (Symbology::UpcA, "036000291452"));
+    assert_eq!(upca.2.len(), 95);
+    assert_eq!((ean8.0, ean8.1.as_str()), (Symbology::Ean8, "96385074"));
 }
 
 #[test]
@@ -600,7 +635,6 @@ fn a_upce_followed_by_a_five_digit_add_on_is_still_published() {
     // rxing appends the two points of the add-on it reads to the symbol's
     // own. The second line is looked for beside the symbol's line, its
     // first two points, and the bands stop before the add-on
-    const ADD_ON_12345: &str = "10110110011010010011010100001010100011010110001";
     let (text, mut modules) = upce_modules("123456");
     modules.extend([false; 9]);
     modules.extend(ADD_ON_12345.chars().map(|c| c == '1'));
@@ -679,6 +713,156 @@ fn a_small_upce_keeps_its_second_line() {
     assert!(img.width() <= 512 && img.height() <= 512);
     let report = scan(&png(&img), ScanProfile::Full.config());
     assert_eq!(published(&report), [(Symbology::UpcE, text)]);
+}
+
+/// The modules of the five-digit add-on `12345`, which follows a UPC/EAN
+/// symbol nine modules after its end.
+const ADD_ON_12345: &str = "10110110011010010011010100001010100011010110001";
+
+/// A real symbol of each symbology held to a second line besides UPC-E: its
+/// symbology, the text a read of it publishes, and its modules. A UPC-A is
+/// an EAN-13 led by a zero, published without it.
+fn held_symbols() -> [(Symbology, String, Vec<bool>); 3] {
+    let (ean13, ean13_bars) = ean13_modules(&EAN13[..12]);
+    let (upca, upca_bars) = ean13_modules("003600029145");
+    let (ean8, ean8_bars) = ean8_modules("9638507");
+    [
+        (Symbology::Ean13, ean13, ean13_bars),
+        (Symbology::UpcA, upca[1..].to_owned(), upca_bars),
+        (Symbology::Ean8, ean8, ean8_bars),
+    ]
+}
+
+/// The full profile's scan of `modules` drawn by [`render_turned`]: what it
+/// publishes and the stages the walk ran.
+fn scanned_turned(
+    modules: &[bool],
+    module: f64,
+    tall: f64,
+    degrees: f64,
+    top_third: bool,
+) -> (Vec<(Symbology, String)>, Vec<String>) {
+    let img = render_turned(modules, module, tall, degrees, top_third);
+    let report = scan(&png(&img), ScanProfile::Full.config());
+    let stages = stages(&report).into_iter().map(str::to_owned).collect();
+    (published(&report), stages)
+}
+
+/// `stages` as owned strings.
+fn owned(stages: &[&str]) -> Vec<String> {
+    stages.iter().map(|s| (*s).to_owned()).collect()
+}
+
+#[test]
+fn an_ean_or_upca_six_modules_tall_is_published_and_five_are_not() {
+    // the named loss of the second line, read at mid-height (07-pipeline §
+    // Acceptance, rule 3): the bands start three modules from the row that
+    // read the bars, for every symbology, so bars six modules tall hold one
+    // and bars five do not. Refused, the read settles nothing and the walk
+    // runs to its end. From 12 px per module the image is wide enough for
+    // the pyramid: bars six modules tall drawn that large hold no band at
+    // the pyramid's scale, and the full-resolution decode reads them
+    let none = Vec::<(Symbology, String)>::new();
+    for (symbology, text, modules) in held_symbols() {
+        for (module, read_at, walk) in [
+            (2.0, &["direct"][..], &["direct", "enhance", "deep"][..]),
+            (4.0, &["direct"][..], &["direct", "enhance", "deep"][..]),
+            (
+                12.0,
+                &["pyramid", "direct"][..],
+                &["pyramid", "direct", "enhance", "deep"][..],
+            ),
+        ] {
+            let at = format!("{symbology:?} at {module} px per module");
+            assert_eq!(
+                scanned_turned(&modules, module, 6.0, 0.0, false),
+                (vec![(symbology, text.clone())], owned(read_at)),
+                "{at}, six modules"
+            );
+            assert_eq!(
+                scanned_turned(&modules, module, 5.0, 0.0, false),
+                (none.clone(), owned(walk)),
+                "{at}, five modules"
+            );
+        }
+    }
+}
+
+#[test]
+fn an_ean_or_upca_off_the_middle_row_is_published_from_bars_four_modules_tall() {
+    // away from the middle row the reader meets the bars at their edge, and
+    // the band beside that row lies inside bars four modules tall. Bars
+    // three modules tall hold no second line there
+    for (symbology, text, modules) in held_symbols() {
+        assert_eq!(
+            scanned_turned(&modules, 4.0, 4.0, 0.0, true),
+            (vec![(symbology, text.clone())], owned(&["direct"])),
+            "{symbology:?}, four modules"
+        );
+        assert_eq!(
+            scanned_turned(&modules, 4.0, 3.0, 0.0, true).0,
+            [],
+            "{symbology:?}, three modules"
+        );
+    }
+}
+
+#[test]
+fn an_ean_turned_from_the_rows_is_still_published() {
+    // tall bars turned up to twenty degrees read again three modules away,
+    // further along the row; short ones leave no such row and read on the
+    // row turned toward them; upside down the row reads backwards. Each
+    // render is one the build without the second line read, at the same
+    // stage
+    let [ean13, _, ean8] = held_symbols();
+    for ((symbology, text, modules), tall, degrees, stage) in [
+        (&ean13, 69.0, 20.0, "pyramid"),
+        (&ean13, 40.0, 20.0, "direct"),
+        (&ean13, 20.0, 10.0, "direct"),
+        (&ean13, 12.0, 5.0, "direct"),
+        (&ean13, 20.0, 190.0, "direct"),
+        (&ean13, 69.0, 195.0, "pyramid"),
+        (&ean8, 69.0, 20.0, "direct"),
+        (&ean8, 40.0, 20.0, "direct"),
+        (&ean8, 20.0, 15.0, "direct"),
+        (&ean8, 12.0, 10.0, "direct"),
+        (&ean8, 20.0, 195.0, "direct"),
+        (&ean8, 69.0, 195.0, "direct"),
+    ] {
+        assert_eq!(
+            scanned_turned(modules, 4.0, tall, degrees, false),
+            (vec![(*symbology, text.clone())], owned(&[stage])),
+            "{symbology:?}: {tall} modules at {degrees} degrees"
+        );
+    }
+}
+
+#[test]
+fn a_small_ean13_keeps_its_second_line() {
+    // 2 px per module, turned ten degrees: a module of the read is two
+    // pixels and the bands a few rows
+    let [(symbology, text, modules), ..] = held_symbols();
+    let img = render_turned(&modules, 2.0, 69.0, 10.0, false);
+    assert!(img.width() <= 512 && img.height() <= 512);
+    assert_eq!(
+        scanned_turned(&modules, 2.0, 69.0, 10.0, false),
+        (vec![(symbology, text)], owned(&["direct"]))
+    );
+}
+
+#[test]
+fn an_ean13_followed_by_a_five_digit_add_on_is_still_published() {
+    // the bands lie beside the symbol's own two points and stop before the
+    // add-on, whose two points rxing appends to them
+    let (text, mut modules) = ean13_modules(&EAN13[..12]);
+    modules.extend([false; 9]);
+    modules.extend(ADD_ON_12345.chars().map(|c| c == '1'));
+    let report = scan(
+        &png(&render_1d(&modules, 8, 160)),
+        ScanProfile::Full.config(),
+    );
+    assert_eq!(published(&report), [(Symbology::Ean13, text)]);
+    assert_eq!(stages(&report), ["pyramid"]);
 }
 
 /// What the full profile publishes, scored, with no wall clock: every

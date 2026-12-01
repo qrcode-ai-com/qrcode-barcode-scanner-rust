@@ -71,36 +71,43 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   and stop at a cancellation. Not covered: EAN-8 and EAN-13 settle on their first read and are not
   held to this rule; 12 of the same 1,400 reports hold one read out of the
   modules, 7 of them without the QR Code. The next entry covers them.
-- **An EAN-8 or EAN-13 read out of the modules of a QR code is no longer
-  reported.** The rxing reader also finds the digits of an EAN-8 or an EAN-13
-  along one row of a QR code drawn with heart-shaped or round modules, at
-  every size of the image. An EAN needs no independent confirmation, so the
-  read settled the scan: the report held an EAN beside the QR Code, or the
-  EAN alone when the finder patterns kept the QR readers silent until a
+- **An EAN-8, EAN-13 or UPC-A read out of the modules of a QR code is no
+  longer reported.** The rxing reader also finds the digits of an EAN-8 or an
+  EAN-13 along one row of a QR code drawn with heart-shaped or round modules,
+  at every size of the image. An EAN needs no independent confirmation, so
+  the read settled the scan: the report held an EAN beside the QR Code, or
+  the EAN alone when the finder patterns kept the QR readers silent until a
   later stage. EAN-8, EAN-13 and UPC-A reads are now held to the second scan
-  line of UPC-E, with the geometry of their own symbol: the module comes
-  from the 64 modules between the two points rxing reports for an EAN-8, 92
-  for an EAN-13 or a UPC-A, and the bands beside the line start at the
-  symbol's modules over its bars (67/22 and 95/30 modules, where a UPC-E
-  has 51/17 = 3): a module of a matrix along that line is no wider, so a
-  band never holds the other side of the module the first line crossed.
-  Measured on the same 1,400 synthetic QR codes, full profile, no budget:
-  the 12 reports that held an EAN hold none, the 7 that lost the QR Code
-  hold it with the score, stages and payload a scan for `qr_code` alone
-  gives, and the 5 others keep their QR Code with its score unchanged.
-  With `formats: ["qr_code"]` no report changes. The reports of the 221
-  images of this repository are unchanged, durations aside. Trade-off,
-  measured on clean renders of an EAN-8 and an EAN-13 at 4, 8 and 12 px per
-  module, against the previous build: read at mid-height, bars six modules
-  tall or less are refused and seven are read (a UPC-E: five and six); read
-  at the edge of its bars, three modules or less are refused and four are
-  read. Every other render read before is still read: bars of 12, 20, 40 and
-  69 modules turned 0 to 25 degrees, in the middle of the image and off its
-  middle row, upside down and on their side, and 20 and 69 modules at 1.5,
-  2 and 3 px per module. A printed retail symbol has bars tens of modules
-  tall. The second lines cost at most four decodes of the read's symbology
-  over strips of the image per read, without a budget, like those of a
-  UPC-E.
+  line of UPC-E: the module comes from the 64 modules between the two points
+  rxing reports for an EAN-8, 92 for an EAN-13 or a UPC-A, and the bands
+  beside the line start three modules from it, as for a UPC-E. Three modules
+  is a measured choice, not a bound: a start at the symbol's modules over its
+  bars (67/22 and 95/30 modules) refused the same reads and lost 36 of the
+  real renders below where three modules lose 29. Measured on the same 1,400 synthetic QR codes, full profile, no
+  budget: the 12 reports that held an EAN hold none, the 7 that lost the QR
+  Code hold it with the score, stages and payload a scan for `qr_code` alone
+  gives, and the 5 others keep their QR Code with its score unchanged. With
+  `formats: ["qr_code"]` no report changes. The reports of the 221 images of
+  this repository are unchanged, durations aside, with and without
+  `formats`. A UPC-A turned about ten
+  degrees, which the previous build read as an EAN-8 of other digits, is no
+  longer misread (18 of 658 renders). **What you lose:** a UPC-E, EAN-8,
+  EAN-13 or UPC-A whose bars are shorter than N modules, read on one line
+  only, is no longer reported. Measured on clean upright renders against the
+  previous build: when the line that reads the symbol crosses the middle of
+  its bars, N = 6 (N = 7 for an EAN-8, EAN-13 or UPC-A drawn at 1.5 px per
+  module); when it crosses the bars at their edge (the symbol off the middle
+  row of its image), N = 4. That is 29 of 658 renders of each EAN-8, EAN-13
+  and UPC-A: bars 1 to 12, 20, 40 and 69 modules tall, turned 0 to 25
+  degrees, in the middle of the image and off its middle row, upside down
+  and on their side, at 1.5 to 12 px per module; every other render the
+  previous build read is still read. A UPC-E keeps the N of the entry above,
+  measured at 4 to 12 px per module. A printed retail symbol has bars tens of
+  modules tall. Blurred, compressed or noisy captures were not measured.
+  The second lines cost at most four decodes of the read's symbology over
+  strips of the image per read, without a budget, like those of a UPC-E; a
+  refused read no longer ends the walk, which goes on through the later
+  stages.
 
 ## 0.12.2 — 2026-11-27
 

@@ -134,12 +134,12 @@
 
 # Re-anchored (2026-12-01) on the tree of the commit that carries this
 # paragraph. Holding EAN-8, EAN-13 and UPC-A reads to the second scan line
-# (07-pipeline § Acceptance, rule 3) added 44 lines to ladder.rs above one of
-# its four entries, exclude_matrix_regions: 1847 -> 1891, the column and the
+# (07-pipeline § Acceptance, rule 3) added 29 lines to ladder.rs above one of
+# its four entries, exclude_matrix_regions: 1847 -> 1876, the column and the
 # statement unchanged. The other three lie above the change. No exclusion of
 # .cargo/mutants.toml moved; the Run::finish sibling its comment names and
 # the self-test anchor of scripts/check-mutants-outcome.py moved with it
-# (2144 -> 2188). No category changed.
+# (2144 -> 2173). No category changed.
 
 # Re-anchored (2026-12-01) on the tree of the commit that carries this
 # paragraph. The second scan line of a UPC-E read (07-pipeline § Acceptance,
@@ -442,7 +442,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1891
+line = 1876
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"

@@ -1601,30 +1601,17 @@ struct Bars {
     /// (`upc_ean_reader.rs`): the middle of the start guard, three modules
     /// wide, and the middle of the end pattern.
     span: f32,
-    /// The symbol's modules over its bars: the widest a module of a matrix
-    /// can be, in modules of the read, along a line whose every bar is at
-    /// least one of them. The bands beside the line start there.
-    near: f32,
 }
 
-/// UPC-E: an end pattern of six modules, 17 bars in 51 modules.
-const UPCE: Bars = Bars {
-    span: 46.5,
-    near: 51.0 / 17.0,
-};
+/// UPC-E: 51 modules, the last six its end pattern.
+const UPCE: Bars = Bars { span: 46.5 };
 
-/// EAN-8: an end guard of three modules, 22 bars in 67 modules.
-const EAN8: Bars = Bars {
-    span: 64.0,
-    near: 67.0 / 22.0,
-};
+/// EAN-8: 67 modules, the last three its end guard.
+const EAN8: Bars = Bars { span: 64.0 };
 
-/// EAN-13, and UPC-A, which is an EAN-13 led by a zero: an end guard of
-/// three modules, 30 bars in 95 modules.
-const EAN13: Bars = Bars {
-    span: 92.0,
-    near: 95.0 / 30.0,
-};
+/// EAN-13, and UPC-A, which is an EAN-13 led by a zero: 95 modules, the
+/// last three its end guard.
+const EAN13: Bars = Bars { span: 92.0 };
 
 /// The bars of a read of `symbology`; `None` for every symbology but the
 /// UPC/EAN ones.
@@ -1644,13 +1631,13 @@ fn bars(symbology: Symbology) -> Option<Bars> {
 /// it, and five modules for a symbol turned from the line, which slides
 /// along it from one line to the next.
 ///
-/// Beside the line, from [`Bars::near`] to [`SECOND_LINE_FAR`] modules
-/// away, on either side. A line across round or heart-shaped modules reads
-/// alike on the two sides of each module. The bars of the read are at least
-/// as many modules of the matrix along its own modules (17 along 51 for a
-/// UPC-E), so the two sides lie no further apart than its modules over its
-/// bars (three for a UPC-E, 3.05 for an EAN-8, 3.17 for an EAN-13): the
-/// bands start there, and end eight modules away.
+/// Beside the line, from [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`]
+/// modules away, on either side. A line across round or heart-shaped
+/// modules can read alike on the two sides of a module, so the bands start
+/// some way from it. Three modules, for every symbology, is a measured
+/// choice and not a bound (07-pipeline § Acceptance, rule 3): no width of a
+/// matrix module follows from the bars of the read, since a line can cross
+/// two lobes of one heart.
 ///
 /// Through the line, turned about the middle of its points by
 /// [`SECOND_LINE_TURN`] pixels across per pixel along (six degrees), either
@@ -1660,6 +1647,7 @@ fn bars(symbology: Symbology) -> Option<Bars> {
 /// half modules of the read from the first, in another row of the matrix's
 /// modules.
 const SECOND_LINE_REACH: f32 = 14.0;
+const SECOND_LINE_NEAR: f32 = 3.0;
 const SECOND_LINE_FAR: f32 = 8.0;
 const SECOND_LINE_TURN: f32 = 0.105;
 
@@ -1724,8 +1712,6 @@ struct ScanLine {
     /// The points' distance over the modules between them
     /// ([`Bars::span`]), and no less than a pixel.
     module: f32,
-    /// Where the bands beside the line start, in modules ([`Bars::near`]).
-    near: f32,
 }
 
 impl ScanLine {
@@ -1753,7 +1739,6 @@ impl ScanLine {
             last,
             line: line.floor(),
             module: ((last - first) / bars.span).max(1.0),
-            near: bars.near,
         })
     }
 
@@ -1776,13 +1761,13 @@ impl ScanLine {
     }
 
     /// The band of `img` beside the line: the rows from
-    /// [`Bars::near`] to [`SECOND_LINE_FAR`] modules away from a
+    /// [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`] modules away from a
     /// row's own, below it when `after` and above it otherwise; the columns
     /// to the right of a column, or to its left. `None` when the image
     /// holds none of it.
     fn beside(&self, img: &LumaImage, after: bool) -> Option<LumaImage> {
         let (start, end, across) = self.extent(img);
-        let near = (self.near * self.module).ceil();
+        let near = (SECOND_LINE_NEAR * self.module).ceil();
         let far = (SECOND_LINE_FAR * self.module).ceil();
         let (from, to) = if after {
             (self.line + near, self.line + far)
@@ -5074,8 +5059,9 @@ mod plane_pass_reuse {
 
 #[cfg(test)]
 mod second_line {
-    //! A UPC-E read is held to a second scan line (07-pipeline § Acceptance,
-    //! rule 3): where the two bands lie, and what they keep and refuse.
+    //! A UPC-E, EAN-8, EAN-13 or UPC-A read is held to a second scan line
+    //! (07-pipeline § Acceptance, rule 3): where the two bands lie, and what
+    //! they keep and refuse.
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
@@ -5388,11 +5374,8 @@ mod second_line {
             assert_eq!(bars(symbology), own, "{symbology:?}");
             assert_eq!(needs_second_line(symbology), own.is_some(), "{symbology:?}");
         }
-        // the points' modules, and each symbol's modules over its bars
+        // the modules between the points of each symbology's reads
         assert_eq!((UPCE.span, EAN8.span, EAN13.span), (46.5, 64.0, 92.0));
-        assert!((UPCE.near - 3.0).abs() < f32::EPSILON, "{UPCE:?}");
-        assert!((EAN8.near - 3.045).abs() < 0.001, "{EAN8:?}");
-        assert!((EAN13.near - 3.167).abs() < 0.001, "{EAN13:?}");
         // a pass that delivered the single-row UPC-E and another read: the
         // first leaves the outcome and is counted, the second stays
         let flat = upce(140, 70..71);

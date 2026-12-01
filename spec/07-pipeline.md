@@ -318,7 +318,7 @@ protects reads it agrees with and keeps re-derivation running.
    once per content and at most four times per walk, whatever the budget
    left and never after cancellation; the decode is an attempt of its own,
    its time counted in the stage, its reads in no `detections_found`.
-   The pinned rxing 0.9.3 permits this bounded confirmation for DataBar
+   The pinned rxing 0.9.4 permits this bounded confirmation for DataBar
    (RSS-14), including images below 640 px that the old pipeline could
    not confirm. A read still waiting when the walk ends is refused.
 3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13 or UPC-A is
@@ -334,9 +334,7 @@ protects reads it agrees with and keeps re-derivation running.
    line that gives one:
    - the two bands beside the row, one on each side: along it, from
      fourteen modules before the first point to fourteen modules past the
-     second; across it, the rows from the symbol's modules over its bars
-     (51/17 = 3 for a UPC-E, 67/22 for an EAN-8, 95/30 for an EAN-13 or a
-     UPC-A) to eight modules away;
+     second; across it, the rows from three to eight modules away;
    - the row turned about the middle of its two points, one way then the
      other, by 0.105 pixel across per pixel along (six degrees): the
      turned row and the rows up to one module on either side of it, over
@@ -350,12 +348,21 @@ protects reads it agrees with and keeps re-derivation running.
    of the confirmation decodes of rule 2 included, whatever the budget left
    (02-profiles.md § Budget semantics); once the scan is cancelled no line
    is looked for and the read is not kept. The bars of a linear symbol are
-   many modules tall, so every row across them reads the same digits. The
-   bands start at the symbol's modules over its bars because a row across
-   round or heart-shaped modules reads alike on the two sides of each
-   module: each bar of the read is at least one module of the matrix, so a
-   module of the matrix is at most that many modules of the read, and the
-   two sides of one lie no further apart. Fourteen
+   many modules tall, so every row across them reads the same digits. A
+   row across round or heart-shaped modules can read alike on the two
+   sides of a module, so the bands start some way from the row: three
+   modules of the read, for every symbology. That start is a measured
+   choice, not a bound. No width of a matrix module follows from the bars
+   of the read (a row can cross the two lobes of one heart and read two
+   bars there), so nothing proves that a band never holds the other side
+   of the module the row crossed. Measured on 1,400 synthetic QR Codes
+   drawn with heart-shaped modules (full profile, no budget): a start at
+   three modules refuses every UPC-E, EAN-8, EAN-13 and UPC-A read out of
+   the modules, as a start at the symbol's modules over its bars (67/22
+   for an EAN-8, 95/30 for an EAN-13 or a UPC-A) does, and on the real
+   symbols measured below it loses 29 renders of each EAN-8, EAN-13 and
+   UPC-A where the later start loses 36: it keeps bars six modules tall.
+   Fourteen
    modules along are half the end pattern, the quiet zone the reader
    requires after it, and five modules for a symbol turned from the rows,
    which slides along them from one row to the next. A straight row
@@ -373,16 +380,22 @@ protects reads it agrees with and keeps re-derivation running.
    confirmation. The report held the digits inside the QR Code or, where no
    reader had found the QR Code yet, the digits in its place, the walk
    having ended on them. Known loss: an upright symbol with very short
-   bars. Measured on clean renders at 4, 8 and 12 px per module: read at
-   mid-height (the symbol in the middle of its image), UPC-E bars five
-   modules tall or less are refused and six are read, EAN-8 and EAN-13
-   bars six or less are refused and seven are read (their bands start
-   further out); read at the edge of its bars (the symbol off the middle
-   row), bars three modules tall or less are refused and four are read.
-   Every other render read without this rule is read with it: bars of 12,
-   20, 40 and 69 modules (and 6 for a UPC-E), turned 0 to 25 degrees, in
-   the middle of the image and off its middle row, upside down and on
-   their side, at 4 and 8 px per module, and at 1.5 to 3 px per module.
+   bars, read on one row only. Measured on clean renders of an EAN-8, an
+   EAN-13 and a UPC-A against a build without the rule, 658 renders of
+   each: bars 1 to 12, 20, 40 and 69 modules tall, turned 0 to 25 degrees,
+   in the middle of the image and off its middle row, upside down and on
+   their side, at 1.5 to 12 px per module. Read at mid-height (the symbol
+   in the middle of its image), bars five modules tall or less are refused
+   and six or more are read, except at 1.5 px per module, where six are
+   refused too; read at the edge of its bars (the symbol off the middle
+   row), bars three modules tall or less are refused and four or more are
+   read. Those 29 renders of each symbology are the only ones lost: every
+   other render read without the rule is read with it. Measured the same
+   way at 4 to 12 px per module, a UPC-E loses bars five modules tall or
+   less at mid-height and three or less at its edge. The rule also refuses
+   a wrong read: 18 renders of the UPC-A, turned about ten degrees, that
+   the build without it read as an EAN-8 of other digits read as nothing.
+   Blurred, compressed and noisy captures were not measured.
    Score cells and envelope probes (property 7) ask whether a published
    content still reads, and do not apply this rule.
 
