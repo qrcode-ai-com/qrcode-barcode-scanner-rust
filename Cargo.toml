@@ -34,7 +34,7 @@ authors = [
 # wasm builds must add rxing `wasm_support` (chrono is an unconditional rxing dep).
 # Pin the RSS-14 underflow and Code 93 fixes; the adapter uses this version
 # of the luminance-source constructor. Consumers do not inherit our lock.
-rxing = { version = "=0.9.3", default-features = false, features = [
+rxing = { version = "=0.9.4", default-features = false, features = [
   "decoders",
   "multi_barcode_readers",
   "full_barcode_format_support",
