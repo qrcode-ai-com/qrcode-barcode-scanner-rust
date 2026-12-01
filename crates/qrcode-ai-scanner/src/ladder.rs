@@ -1644,8 +1644,8 @@ fn bars(symbology: Symbology) -> Option<Bars> {
 /// way. Bars that are short, or turned from the rows, hold no straight line
 /// three modules from the one that read them; they hold that line turned
 /// toward them. Across a matrix the turned line ends more than two and a
-/// half modules of the read from the first, in another row of the matrix's
-/// modules.
+/// half modules of the read from the first; that it then reads none of the
+/// matrix's digits is measured (07-pipeline § Acceptance, rule 3).
 const SECOND_LINE_REACH: f32 = 14.0;
 const SECOND_LINE_NEAR: f32 = 3.0;
 const SECOND_LINE_FAR: f32 = 8.0;

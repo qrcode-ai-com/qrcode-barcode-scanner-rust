@@ -370,9 +370,10 @@ protects reads it agrees with and keeps re-derivation running.
    the turn, and over none three modules from the row that read it once
    that height is under six modules (bars 12 modules tall turned 10
    degrees, 20 modules tall turned 20): such a symbol holds the row turned
-   toward its bars, and across a QR Code the turned row ends more than two
-   and a half of the read's modules from the first, in another row of the
-   matrix's modules. The digits rxing reads out of one row across a QR
+   toward its bars. Across a QR Code the turned row ends more than two and
+   a half of the read's modules from the first; that it then reads none of
+   the digits found in the modules is measured, as for the bands, not
+   derived. The digits rxing reads out of one row across a QR
    Code drawn with heart-shaped or round modules (the eight of a UPC-E or
    an EAN-8, the thirteen of an EAN-13) read on that row, at most on the
    other side of the same modules too, but at every scale of the image:
