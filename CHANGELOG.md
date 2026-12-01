@@ -20,6 +20,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   request (`error.phase` is `'request'`, and the message lists the options),
   where the worker of 0.12.2 ignored it; so is an option of the wrong type.
   `examples/README.md` lists the requests.
+- **The decoder dependencies move to rxing 0.9.4 and image 0.25.10.** The
+  core crate requires `rxing = "=0.9.4"` where it required `=0.9.3`, and the
+  five lockfiles hold image 0.25.10 with moxcms 0.8.1 (the Flutter and fuzz
+  lockfiles already did). rxing 0.9.4 brings its upstream corrections since
+  0.9.3: Code 128 (spaces in a forced code set B, texts over 80 characters,
+  function codes in the checksum), the two-digit EAN add-on, Codabar start
+  and stop characters, a MaxiCode detector that looped on an image narrower
+  than 13 px, ECI values in PDF417 and Data Matrix, the GS1 application
+  identifiers of DataBar Expanded, Telepen digit pairs, and the character set
+  its QR reader guesses for byte-mode text. The readers this crate copied
+  from rxing 0.9.3 (`src/engine/multi_reader.rs`,
+  `src/engine/databar_expanded.rs`) are unchanged. Measured against the
+  previous dependencies, full profile, no budget: the reports of the 221
+  images of this repository are the same, durations aside, and scanning them
+  one at a time takes the same time (37 to 39 s on one machine for either).
+  No read is gained or lost on those images, so this is an upkeep of the
+  dependencies, not an improvement of the reads.
 
 ### Fixed
 
