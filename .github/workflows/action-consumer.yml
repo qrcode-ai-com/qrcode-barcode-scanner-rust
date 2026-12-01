@@ -29,12 +29,12 @@ defaults:
 
 env:
   ACTION_REPOSITORY: qrcode-ai-com/qrcode-barcode-scanner-action
-  ACTION_TAG: v1.0.0
-  # The commit the release v1.0.0 and the tags v1.0.0 and v1 name, read on 21 November 2026.
-  ACTION_COMMIT: 564a6d64ef807423d07d2318b4d939ab453ebf09
+  ACTION_TAG: v1.1.1
+  # The commit the release v1.1.1 and the tags v1.1.1 and v1 name, read on 1 December 2026.
+  ACTION_COMMIT: cd9277ed83d2ac4353c77441a22fb329f9a7c6bb
   LISTING: https://github.com/marketplace/actions/qr-code-barcode-scanner
   # The qrscan release the action installs by default.
-  QRSCAN_VERSION: 0.11.0
+  QRSCAN_VERSION: 0.12.1
 
 jobs:
   scan:
@@ -60,7 +60,7 @@ jobs:
           test "$major" = "$ACTION_COMMIT"
       - name: Scan the mixed fixture · fast
         id: fast
-        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.0.0
+        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.1.1
         with:
           files: fixtures/symbology/mixed-code128-qr.png
           expected: |
@@ -69,7 +69,7 @@ jobs:
           profile: fast
       - name: Scan the mixed fixture · frame
         id: frame
-        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.0.0
+        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.1.1
         with:
           files: fixtures/symbology/mixed-code128-qr.png
           expected: |
@@ -78,7 +78,7 @@ jobs:
           profile: frame
       - name: Scan the mixed fixture · full
         id: full
-        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.0.0
+        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.1.1
         with:
           files: fixtures/symbology/mixed-code128-qr.png
           expected: |
@@ -88,14 +88,14 @@ jobs:
       - name: A payload that is not in the image
         id: mismatch
         continue-on-error: true
-        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.0.0
+        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.1.1
         with:
           files: fixtures/symbology/mixed-code128-qr.png
           expected: STOCK-0000
       - name: A file that is not an image
         id: unreadable
         continue-on-error: true
-        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.0.0
+        uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1.1.1
         with:
           files: LICENSE
       # The action's own judge, once per profile: both payloads, nothing cut, and the two failing

@@ -91,6 +91,18 @@ below instead. Working source and the published archive are separate candidates.
 > pages. A build with NDK r27 is aligned to 4 KB and does not meet that
 > requirement.
 
+> **Android with Gradle 9 (Flutter 3.50).** Flutter 3.50 refuses an Android
+> build below AGP 9.1.1 and Gradle 9.3.1, and Gradle 9 removed
+> `Project.exec()`. The vendored cargokit runs its commands through Gradle's
+> `ExecOperations` service instead, a local patch described in
+> `cargokit/README`, so the package builds both in apps on AGP 8 with Gradle 8
+> and in apps on AGP 9 with Gradle 9. With AGP 9, the app keeps
+> `android.newDsl=false` in `android/gradle.properties`: Flutter 3.50's
+> template sets it, and `flutter build` adds it when it is missing.
+> Versions 0.12.2 and earlier predate the patch: on Gradle 9, their build
+> stops on the task `cargokitCargoBuildQrcode_ai_scanner<Variant>` with
+> `Could not find method exec()`.
+
 ### Signed precompiled libraries
 
 A release that ships `rust/cargokit.yaml` lets your app skip the Rust build.

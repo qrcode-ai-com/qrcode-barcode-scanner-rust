@@ -12,9 +12,14 @@ buildscript {
     }
 
     dependencies {
-        // Match the example app's AGP (example/android/settings.gradle.kts) — a
-        // version skew between the plugin and the consuming app's AGP breaks the
-        // build. AGP 8.x is also what the vendored cargokit supports (not AGP 9).
+        // CI builds this module, with this line unchanged, inside the example
+        // app on AGP 8.11.1 / Gradle 8.14.3 and inside a new Flutter 3.50 app
+        // on AGP 9.3.1 / Gradle 9.5.0 (.github/workflows/flutter.yml). The
+        // vendored cargokit supports AGP 9 and Gradle 9, which Flutter 3.50
+        // requires (at least AGP 9.1.1 and Gradle 9.3.1), through its local
+        // patch (../cargokit/README), as long as the app keeps
+        // android.newDsl=false: Flutter 3.50's template sets it, and
+        // `flutter build` adds it when it is missing.
         classpath("com.android.tools.build:gradle:8.7.3")
     }
 }
