@@ -167,7 +167,8 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   `true` exactly when the deadline prevented a planned unit (spec/02 §
   Budget semantics); a judgment it interrupts is `score: null`. Bounded
   checks with no budget (grid re-derivations, the re-read, the end-of-walk
-  pass, the confirmation decodes) never set it. A test that asserts a score
+  pass, the confirmation decodes, the second lines of a UPC-E read) never
+  set it. A test that asserts a score
   runs unbounded, or asserts "absent with the flag set, or the unbounded
   value".
 - **Exact content, keyed by identity**: a QR-family `content.raw` is the

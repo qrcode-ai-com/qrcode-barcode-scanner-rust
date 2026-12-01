@@ -811,8 +811,10 @@ struct Run<'a> {
     /// The walk's working plane, once [`run_seeded`] built it: the image
     /// several attempts hand the engines unchanged ([`Run::engine_pass`]).
     plane: Option<&'a LumaImage>,
-    /// The engine passes made over the working plane, one per filter.
-    plane_passes: Vec<(engine::FormatFilter, engine::EngineOutcome)>,
+    /// The engine passes made over the working plane, one per filter: the
+    /// outcome its second lines left ([`Run::hold_to_second_line`]) and how
+    /// many reads they refused.
+    plane_passes: Vec<(engine::FormatFilter, engine::EngineOutcome, u32)>,
 }
 
 #[cfg(test)]
@@ -1366,17 +1368,22 @@ impl Run<'_> {
     }
 
     /// The second line of each read that needs one (07-pipeline
-    /// § Acceptance, rule 3): a read of `outcome` whose bytes no band beside
-    /// its scan line reads again ([`reads_beside_its_line`]) leaves the
-    /// outcome before anything collects or confirms it. Returns how many
-    /// left: reads the adapters delivered, which the trace still counts.
-    fn hold_to_second_line(&mut self, img: &LumaImage, outcome: &mut engine::EngineOutcome) -> u32 {
+    /// § Acceptance, rule 3): a read of `outcome` whose bytes no second line
+    /// reads again ([`reads_on_a_second_line`]) leaves the outcome before
+    /// anything caches, collects or confirms it. Returns how many left:
+    /// reads the adapters delivered, which the trace still counts. Decoder
+    /// panics caught on the second lines join those of the pass. Once the
+    /// walk is cancelled no line is looked for, and a read still held is not
+    /// kept.
+    fn hold_to_second_line(&self, img: &LumaImage, outcome: &mut engine::EngineOutcome) -> u32 {
         let mut panics = 0u8;
         let delivered = outcome.detections.len();
+        let cancelled = || self.cancel.is_cancelled();
         outcome.detections.retain(|hit| {
-            !needs_second_line(hit.symbology) || reads_beside_its_line(img, hit, &mut panics)
+            !needs_second_line(hit.symbology)
+                || reads_on_a_second_line(img, hit, &cancelled, &mut panics)
         });
-        self.panics = self.panics.saturating_add(panics);
+        outcome.panics = outcome.panics.saturating_add(panics);
         u32::try_from(delivered - outcome.detections.len()).unwrap_or(u32::MAX)
     }
 
@@ -1394,26 +1401,34 @@ impl Run<'_> {
     /// reader is not a function of its image — rxing's PDF417 tie-break,
     /// spec/04 § Determinism — the first pass's answer stands for the
     /// plane.)
+    ///
+    /// The second lines of the pass's reads are part of it
+    /// ([`Run::hold_to_second_line`]): they are looked for once, before the
+    /// outcome is kept for the plane, and the number of reads they refused
+    /// comes back beside it, the first time and every time after.
     fn engine_pass(
         &mut self,
         img: &LumaImage,
         filter: engine::FormatFilter,
-    ) -> engine::EngineOutcome {
+    ) -> (engine::EngineOutcome, u32) {
         let plain = self.plane.is_some_and(|plane| plane == img);
         #[cfg(test)]
         let plain = plain && !EVERY_PASS_RUNS.with(std::cell::Cell::get);
         if plain
-            && let Some((_, outcome)) = self.plane_passes.iter().find(|(own, _)| *own == filter)
+            && let Some((_, outcome, single_line)) =
+                self.plane_passes.iter().find(|(own, ..)| *own == filter)
         {
-            return outcome.clone();
+            return (outcome.clone(), *single_line);
         }
         #[cfg(test)]
         ENGINE_PASSES.with(|passes| passes.set(passes.get() + 1));
-        let outcome = engine::decode_filtered(img, filter);
+        let mut outcome = engine::decode_filtered(img, filter);
+        let single_line = self.hold_to_second_line(img, &mut outcome);
         if plain {
-            self.plane_passes.push((filter, outcome.clone()));
+            self.plane_passes
+                .push((filter, outcome.clone(), single_line));
         }
-        outcome
+        (outcome, single_line)
     }
 
     /// Run one stage as a fixed sequence of lazily-built attempts, each
@@ -1438,8 +1453,7 @@ impl Run<'_> {
                 break;
             }
             let img = (attempt.build)();
-            let mut outcome = self.engine_pass(&img, filter);
-            let single_line = self.hold_to_second_line(&img, &mut outcome);
+            let (outcome, single_line) = self.engine_pass(&img, filter);
             let pending: Vec<(Symbology, Vec<u8>)> = outcome
                 .detections
                 .iter()
@@ -1583,96 +1597,224 @@ fn needs_second_line(symbology: Symbology) -> bool {
 /// and the middle of the end pattern, six modules wide, of a symbol of 51.
 const UPCE_POINT_SPAN: f32 = 46.5;
 
-/// Where a second line is looked for, in modules of the read: how far past
-/// each of its points along the scan line (half the end pattern, the quiet
-/// zone the reader requires after it, one module more), then from where to
-/// where across the line, on either side. A line across round or
-/// heart-shaped modules reads alike on the two sides of each module. The
-/// seventeen bars of the read are at least as many modules of the matrix
-/// along its 51 modules, so the two sides lie less than three of its
-/// modules apart: the bands start there, and are five modules deep.
-const SECOND_LINE_REACH: f32 = 10.0;
+/// Where a second line is looked for, in modules of the read.
+///
+/// Along the scan line, [`SECOND_LINE_REACH`] modules past each of its
+/// points: half the end pattern, the quiet zone the reader requires after
+/// it, and five modules for a symbol turned from the line, which slides
+/// along it from one line to the next.
+///
+/// Beside the line, from [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`] modules
+/// away, on either side. A line across round or heart-shaped modules reads
+/// alike on the two sides of each module. The seventeen bars of the read
+/// are at least as many modules of the matrix along its 51 modules, so the
+/// two sides lie less than three of its modules apart: the bands start
+/// there, and are five modules deep.
+///
+/// Through the line, turned about the middle of its points by
+/// [`SECOND_LINE_TURN`] pixels across per pixel along (six degrees), either
+/// way. Bars that are short, or turned from the rows, hold no straight line
+/// three modules from the one that read them; they hold that line turned
+/// toward them. Across a matrix the turned line ends more than two and a
+/// half modules of the read from the first, in another row of the matrix's
+/// modules.
+const SECOND_LINE_REACH: f32 = 14.0;
 const SECOND_LINE_NEAR: f32 = 3.0;
 const SECOND_LINE_FAR: f32 = 8.0;
+const SECOND_LINE_TURN: f32 = 0.105;
 
-/// Whether `hit` reads again beside its scan line: a decode of its symbology
-/// alone in one of the two bands of `img` ([`second_line_bands`]) carries
-/// its bytes. The bars of a linear symbol are many modules tall, so every
-/// line across them reads the same digits; digits read out of the modules
-/// of a matrix symbol hold on one line, or on two that cross the same
-/// modules. The scan line is the read's first
-/// two points: those of a five-digit add-on, when rxing reads one after
-/// the symbol, follow them on the same line. A read with fewer points has
-/// no band and is not kept. Decoder panics caught in the bands are added
-/// to `panics`.
-fn reads_beside_its_line(img: &LumaImage, hit: &RawDetection, panics: &mut u8) -> bool {
+/// The second lines of a read, in the order they are tried: the two bands
+/// beside its scan line, then the line turned either way.
+const SECOND_LINES: [fn(&ScanLine, &LumaImage) -> Option<LumaImage>; 4] = [
+    |line, img| line.beside(img, true),
+    |line, img| line.beside(img, false),
+    |line, img| line.turned(img, SECOND_LINE_TURN),
+    |line, img| line.turned(img, -SECOND_LINE_TURN),
+];
+
+/// Whether `hit` reads again on a second line ([`SECOND_LINES`]): a pass of
+/// its symbology alone over one of them, ended at the first read that
+/// carries its bytes. The bars of a linear symbol are many modules tall, so
+/// every line across them reads the same digits; digits read out of the
+/// modules of a matrix symbol hold on one line, or on two that cross the
+/// same modules. The scan line is the read's first two points: those of a
+/// five-digit add-on, when rxing reads one after the symbol, follow them on
+/// the same line. A read with fewer points, or whose line is no row and no
+/// column of the image, has no second line and is not kept. Each line is
+/// cut out of `img` when its turn comes, and none once `cancelled` answers
+/// yes. Decoder panics caught on the lines are added to `panics`.
+fn reads_on_a_second_line(
+    img: &LumaImage,
+    hit: &RawDetection,
+    cancelled: &dyn Fn() -> bool,
+    panics: &mut u8,
+) -> bool {
     let [a, b, ..] = hit.footprint.points.as_slice() else {
         return false;
     };
-    second_line_bands(img, *a, *b)
-        .into_iter()
-        .flatten()
-        .any(|band| {
-            let outcome = engine::decode_filtered(&band, engine::FormatFilter::Only(hit.symbology));
-            *panics = panics.saturating_add(outcome.panics);
-            outcome
-                .detections
-                .iter()
-                .any(|read| read.symbology == hit.symbology && read.raw == hit.raw)
+    let Some(line) = ScanLine::through(*a, *b) else {
+        return false;
+    };
+    SECOND_LINES.iter().any(|second| {
+        if cancelled() {
+            return false;
+        }
+        second(&line, img).is_some_and(|band| {
+            let probe = engine::probe(&band, hit.symbology, EngineKind::Rxing, &|read| {
+                read.raw == hit.raw
+            });
+            *panics = panics.saturating_add(probe.panics);
+            probe.accepted
         })
+    })
 }
 
-/// The two bands of `img` beside the scan line whose points are `a` and
-/// `b`, one on each side: along the line, from [`SECOND_LINE_REACH`] modules
-/// before the first point to as many past the second; across it, the rows
-/// from [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`] modules away from the
-/// line's own. A module is the points' distance over [`UPCE_POINT_SPAN`],
-/// and no less than a pixel. A band the image does not hold is `None`, and
-/// so are both when the line is neither a row nor a column of the image:
-/// rxing's linear readers read the rows of an image and of its quarter
-/// turn, and nothing else.
+/// The scan line of a read in its image: a row or a column, where its two
+/// points lie along it, and a module of the read.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct ScanLine {
+    /// A row of the image; a column otherwise.
+    row: bool,
+    /// The first point along the line, in pixels.
+    first: f32,
+    /// The second point along the line.
+    last: f32,
+    /// The row, or the column, the line is.
+    line: f32,
+    /// The points' distance over [`UPCE_POINT_SPAN`], and no less than a
+    /// pixel.
+    module: f32,
+}
+
+impl ScanLine {
+    /// The line through `a` and `b`, when it is a row or a column of the
+    /// image: rxing's linear readers read the rows of an image and of its
+    /// quarter turn, and nothing else.
+    fn through(a: Point, b: Point) -> Option<Self> {
+        if ![a.x, a.y, b.x, b.y].iter().all(|v| v.is_finite()) {
+            return None;
+        }
+        let (dx, dy) = ((b.x - a.x).abs(), (b.y - a.y).abs());
+        let (row, column) = (dy < 1.0 && dx >= 1.0, dx < 1.0 && dy >= 1.0);
+        if !(row || column) {
+            return None;
+        }
+        let (first, last, line) = if row {
+            (a.x.min(b.x), a.x.max(b.x), a.y)
+        } else {
+            (a.y.min(b.y), a.y.max(b.y), a.x)
+        };
+        Some(Self {
+            row,
+            first,
+            last,
+            line: line.floor(),
+            module: ((last - first) / UPCE_POINT_SPAN).max(1.0),
+        })
+    }
+
+    /// The pixels of `img` a second line holds along this one, from
+    /// [`SECOND_LINE_REACH`] modules before the first point to as many past
+    /// the second, the latter excluded; then how many pixels the image
+    /// holds across the line.
+    fn extent(&self, img: &LumaImage) -> (u32, u32, u32) {
+        let (along, across) = if self.row {
+            (img.width(), img.height())
+        } else {
+            (img.height(), img.width())
+        };
+        let reach = SECOND_LINE_REACH * self.module;
+        (
+            within((self.first - reach).floor(), along),
+            within((self.last + reach).ceil(), along),
+            across,
+        )
+    }
+
+    /// The band of `img` beside the line: the rows from
+    /// [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`] modules away from a
+    /// row's own, below it when `after` and above it otherwise; the columns
+    /// to the right of a column, or to its left. `None` when the image
+    /// holds none of it.
+    fn beside(&self, img: &LumaImage, after: bool) -> Option<LumaImage> {
+        let (start, end, across) = self.extent(img);
+        let near = (SECOND_LINE_NEAR * self.module).ceil();
+        let far = (SECOND_LINE_FAR * self.module).ceil();
+        let (from, to) = if after {
+            (self.line + near, self.line + far)
+        } else {
+            (self.line - far + 1.0, self.line - near + 1.0)
+        };
+        let (from, to) = (within(from, across), within(to, across));
+        (start < end && from < to).then(|| {
+            if self.row {
+                cropped(img, (start, from), (end, to))
+            } else {
+                cropped(img, (from, start), (to, end))
+            }
+        })
+    }
+
+    /// The line turned about the middle of its points, `turn` pixels
+    /// across per pixel along: the pixels of `img` on the turned line and on
+    /// the lines a module either side of it, laid as the rows of a row's
+    /// band and the columns of a column's. Where a turned line leaves the
+    /// image across, it reads the image's edge. `None` when the image holds
+    /// nothing along the line.
+    #[expect(
+        clippy::cast_precision_loss,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "finite pixel bounds clamped to the validated, engine-capped image"
+    )]
+    fn turned(&self, img: &LumaImage, turn: f32) -> Option<LumaImage> {
+        let (start, end, across) = self.extent(img);
+        let middle = f32::midpoint(self.first, self.last);
+        let depth = self.module.ceil() as u32;
+        let stride = img.width() as usize;
+        let pixel = |along: u32, beside: u32| {
+            let rise = (turn * (along as f32 + 0.5 - middle)).round();
+            let at = within(
+                self.line + rise + beside as f32 - depth as f32,
+                across.saturating_sub(1),
+            ) as usize;
+            let (x, y) = if self.row {
+                (along as usize, at)
+            } else {
+                (at, along as usize)
+            };
+            img.data()[y * stride + x]
+        };
+        (start < end).then(|| {
+            let (width, height) = if self.row {
+                (end - start, 2 * depth + 1)
+            } else {
+                (2 * depth + 1, end - start)
+            };
+            let data = (0..height)
+                .flat_map(|y| (0..width).map(move |x| (x, y)))
+                .map(|(x, y)| {
+                    if self.row {
+                        pixel(start + x, y)
+                    } else {
+                        pixel(start + y, x)
+                    }
+                })
+                .collect();
+            LumaImage::new(data, width, height)
+        })
+    }
+}
+
+/// `v` as a pixel bound: no less than zero, no more than `limit`.
 #[expect(
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "finite pixel bounds clamped to the validated, engine-capped image"
 )]
-fn second_line_bands(img: &LumaImage, a: Point, b: Point) -> [Option<LumaImage>; 2] {
-    if ![a.x, a.y, b.x, b.y].iter().all(|v| v.is_finite()) {
-        return [None, None];
-    }
-    let (dx, dy) = ((b.x - a.x).abs(), (b.y - a.y).abs());
-    let (row, column) = (dy < 1.0 && dx >= 1.0, dx < 1.0 && dy >= 1.0);
-    if !(row || column) {
-        return [None, None];
-    }
-    // along the line and across it
-    let (first, last, line, along, across) = if row {
-        (a.x.min(b.x), a.x.max(b.x), a.y, img.width(), img.height())
-    } else {
-        (a.y.min(b.y), a.y.max(b.y), a.x, img.height(), img.width())
-    };
-    let module = ((last - first) / UPCE_POINT_SPAN).max(1.0);
-    let within = |v: f32, limit: u32| v.clamp(0.0, limit as f32) as u32;
-    let start = within((first - SECOND_LINE_REACH * module).floor(), along);
-    let end = within((last + SECOND_LINE_REACH * module).ceil(), along);
-    let line = line.floor();
-    let near = (SECOND_LINE_NEAR * module).ceil();
-    let far = (SECOND_LINE_FAR * module).ceil();
-    let band = |from: f32, to: f32| {
-        let (from, to) = (within(from, across), within(to, across));
-        (start < end && from < to).then(|| {
-            if row {
-                cropped(img, (start, from), (end, to))
-            } else {
-                cropped(img, (from, start), (to, end))
-            }
-        })
-    };
-    [
-        band(line + near, line + far),
-        band(line - far + 1.0, line - near + 1.0),
-    ]
+fn within(v: f32, limit: u32) -> u32 {
+    v.clamp(0.0, limit as f32) as u32
 }
 
 /// The pixels of `img` from `(left, top)` to `(right, bottom)`, the latter
@@ -4916,27 +5058,39 @@ mod second_line {
         Point { x, y }
     }
 
+    /// The pixel of `plane` at `(x, y)`.
+    fn pixel(plane: &LumaImage, x: u32, y: u32) -> u8 {
+        plane.data()[(y * plane.width() + x) as usize]
+    }
+
+    /// The two bands beside the scan line through `a` and `b`: after it,
+    /// then before it.
+    fn second_line_bands(plane: &LumaImage, a: Point, b: Point) -> [Option<LumaImage>; 2] {
+        let line = ScanLine::through(a, b).unwrap();
+        [line.beside(plane, true), line.beside(plane, false)]
+    }
+
     #[test]
-    fn the_bands_lie_three_to_eight_modules_from_a_row_and_ten_past_its_points() {
-        // points 93 px apart: a module of 2 px. Along the row, 20 px before
-        // the first point and 20 px past the second; across it, the rows 6
+    fn the_bands_lie_three_to_eight_modules_from_a_row_and_fourteen_past_its_points() {
+        // points 93 px apart: a module of 2 px. Along the row, 28 px before
+        // the first point and 28 px past the second; across it, the rows 6
         // to 15 below row 50 and the rows 6 to 15 above it
         let plane = addressed(200, 100);
         let [below, above] = second_line_bands(&plane, at(40.0, 50.5), at(133.0, 50.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 20, 56, 133, 10));
-        assert_eq!(above.unwrap(), rectangle(&plane, 20, 35, 133, 10));
+        assert_eq!(below.unwrap(), rectangle(&plane, 12, 56, 149, 10));
+        assert_eq!(above.unwrap(), rectangle(&plane, 12, 35, 149, 10));
         // the points in the other order: the same bands
         let [below, above] = second_line_bands(&plane, at(133.0, 50.5), at(40.0, 50.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 20, 56, 133, 10));
-        assert_eq!(above.unwrap(), rectangle(&plane, 20, 35, 133, 10));
+        assert_eq!(below.unwrap(), rectangle(&plane, 12, 56, 149, 10));
+        assert_eq!(above.unwrap(), rectangle(&plane, 12, 35, 149, 10));
     }
 
     #[test]
     fn the_bands_of_a_column_lie_to_its_right_and_to_its_left() {
         let plane = addressed(100, 200);
         let [right, left] = second_line_bands(&plane, at(50.5, 40.0), at(50.5, 133.0));
-        assert_eq!(right.unwrap(), rectangle(&plane, 56, 20, 10, 133));
-        assert_eq!(left.unwrap(), rectangle(&plane, 35, 20, 10, 133));
+        assert_eq!(right.unwrap(), rectangle(&plane, 56, 12, 10, 149));
+        assert_eq!(left.unwrap(), rectangle(&plane, 35, 12, 10, 149));
     }
 
     #[test]
@@ -4971,24 +5125,25 @@ mod second_line {
         // points 20 px apart: under half a pixel per module, counted as one
         let plane = addressed(100, 30);
         let [below, above] = second_line_bands(&plane, at(40.0, 10.5), at(60.0, 10.5));
-        assert_eq!(below.unwrap(), rectangle(&plane, 30, 13, 40, 5));
-        assert_eq!(above.unwrap(), rectangle(&plane, 30, 3, 40, 5));
+        assert_eq!(below.unwrap(), rectangle(&plane, 26, 13, 48, 5));
+        assert_eq!(above.unwrap(), rectangle(&plane, 26, 3, 48, 5));
     }
 
     #[test]
-    fn a_line_that_is_no_row_and_no_column_has_no_band() {
-        let plane = addressed(100, 100);
+    fn a_line_that_is_no_row_and_no_column_is_no_scan_line() {
         for (a, b) in [
             // a slope
             (at(10.0, 10.5), at(60.0, 40.5)),
             // one pixel off the row at its far end
             (at(10.0, 10.5), at(60.0, 11.5)),
+            // one pixel off the column at its far end
+            (at(10.5, 10.0), at(11.5, 60.0)),
             // no length
             (at(10.0, 10.5), at(10.5, 10.5)),
             (at(f32::NAN, 10.5), at(60.0, 10.5)),
             (at(10.0, 10.5), at(f32::INFINITY, 10.5)),
         ] {
-            assert_eq!(second_line_bands(&plane, a, b), [None, None], "{a:?} {b:?}");
+            assert_eq!(ScanLine::through(a, b), None, "{a:?} {b:?}");
         }
     }
 
@@ -5043,14 +5198,24 @@ mod second_line {
         assert_eq!(reads[0].raw, b"01234565");
         assert_eq!(reads[0].footprint.kind, Kind::Segment);
         let mut panics = 0;
-        assert!(reads_beside_its_line(&tall, &reads[0], &mut panics));
+        assert!(reads_on_a_second_line(
+            &tall,
+            &reads[0],
+            &|| false,
+            &mut panics
+        ));
         // the same symbol on the one row the reader starts with: it reads
         // there, and no band holds it
         let flat = upce(140, 70..71);
         let reads = upce_reads(&flat);
         assert_eq!(reads.len(), 1);
         assert_eq!(reads[0].raw, b"01234565");
-        assert!(!reads_beside_its_line(&flat, &reads[0], &mut panics));
+        assert!(!reads_on_a_second_line(
+            &flat,
+            &reads[0],
+            &|| false,
+            &mut panics
+        ));
         // bars thirteen rows tall around that row, three modules and a
         // quarter: the rows that read lie under two modules from the first,
         // as the two sides of a round module do, and the bands start past
@@ -5059,16 +5224,31 @@ mod second_line {
         let reads = upce_reads(&low);
         assert_eq!(reads.len(), 1);
         assert_eq!(reads[0].raw, b"01234565");
-        assert!(!reads_beside_its_line(&low, &reads[0], &mut panics));
+        assert!(!reads_on_a_second_line(
+            &low,
+            &reads[0],
+            &|| false,
+            &mut panics
+        ));
         // a band that reads other digits keeps nothing: the read's own bytes
         // are asked for
         let mut other = reads[0].clone();
         other.raw = b"01234572".to_vec();
-        assert!(!reads_beside_its_line(&tall, &other, &mut panics));
+        assert!(!reads_on_a_second_line(
+            &tall,
+            &other,
+            &|| false,
+            &mut panics
+        ));
         // nothing measured, nothing kept
         let mut unmeasured = upce_reads(&tall).remove(0);
         unmeasured.footprint = Footprint::unavailable();
-        assert!(!reads_beside_its_line(&tall, &unmeasured, &mut panics));
+        assert!(!reads_on_a_second_line(
+            &tall,
+            &unmeasured,
+            &|| false,
+            &mut panics
+        ));
         assert_eq!(panics, 0);
     }
 
@@ -5091,7 +5271,12 @@ mod second_line {
             panic!("a scan line has two points");
         };
         assert!((a.x - b.x).abs() < 1.0 && (a.y - b.y).abs() > 100.0);
-        assert!(reads_beside_its_line(&turned, &reads[0], &mut 0));
+        assert!(reads_on_a_second_line(
+            &turned,
+            &reads[0],
+            &|| false,
+            &mut 0
+        ));
     }
 
     #[test]
@@ -5114,7 +5299,7 @@ mod second_line {
         kept.symbology = Symbology::Ean8;
         outcome.detections.push(kept);
         let cancel = CancelToken::new();
-        let mut run = Run::new(
+        let run = Run::new(
             &cancel,
             None,
             (flat.width(), flat.height()),
@@ -5183,16 +5368,213 @@ mod second_line {
         assert_eq!(reads[0].raw, b"01234565");
         assert_eq!(reads[0].footprint.kind, Kind::Partial);
         assert_eq!(reads[0].footprint.points.len(), 4);
-        assert!(reads_beside_its_line(&tall, &reads[0], &mut 0));
+        assert!(reads_on_a_second_line(&tall, &reads[0], &|| false, &mut 0));
         // on a single row it has none, add-on or not
         let flat = barred(&modules, 140, 70..71);
         let reads = upce_reads(&flat);
         assert_eq!(reads.len(), 1);
         assert_eq!(reads[0].footprint.points.len(), 4);
-        assert!(!reads_beside_its_line(&flat, &reads[0], &mut 0));
+        assert!(!reads_on_a_second_line(&flat, &reads[0], &|| false, &mut 0));
         // one point is no line
         let mut pointed = upce_reads(&tall).remove(0);
         pointed.footprint.points.truncate(1);
-        assert!(!reads_beside_its_line(&tall, &pointed, &mut 0));
+        assert!(!reads_on_a_second_line(&tall, &pointed, &|| false, &mut 0));
+    }
+
+    #[test]
+    fn a_line_past_the_plane_has_no_second_line() {
+        // both points past the last column: the plane holds nothing along
+        // the line
+        let plane = addressed(100, 30);
+        let line = ScanLine::through(at(300.0, 10.5), at(393.0, 10.5)).unwrap();
+        assert_eq!(line.beside(&plane, true), None);
+        assert_eq!(line.beside(&plane, false), None);
+        assert_eq!(line.turned(&plane, 0.125), None);
+    }
+
+    #[test]
+    fn a_turned_line_rises_about_the_middle_of_its_points_a_module_deep_either_way() {
+        // points 93 px apart on row 50: a module of 2 px, the middle at
+        // column 86.5, the columns 12 to 160 of the bands. Five lines, from
+        // two rows above the turned one to two below it, an eighth of a
+        // pixel across per pixel along
+        let plane = addressed(200, 100);
+        let line = ScanLine::through(at(40.0, 50.5), at(133.0, 50.5)).unwrap();
+        for (turn, way) in [(0.125f32, 1i64), (-0.125, -1)] {
+            let band = line.turned(&plane, turn).unwrap();
+            assert_eq!((band.width(), band.height()), (149, 5));
+            for (x, y) in (0..149u32).flat_map(|x| (0..5u32).map(move |y| (x, y))) {
+                // eighths of the distance to the middle, rounded away from it
+                let along = i64::from(x) - 74;
+                let rise = way * along.signum() * ((along.abs() + 4) / 8);
+                let row = u32::try_from(48 + i64::from(y) + rise).unwrap();
+                assert_eq!(
+                    pixel(&band, x, y),
+                    pixel(&plane, 12 + x, row),
+                    "{turn} {x} {y}"
+                );
+            }
+        }
+        // the middle line of the five: nine rows up at its first column,
+        // on the row at its middle, nine rows down at its last
+        let down = line.turned(&plane, 0.125).unwrap();
+        assert_eq!(pixel(&down, 0, 2), pixel(&plane, 12, 41));
+        assert_eq!(pixel(&down, 74, 2), pixel(&plane, 86, 50));
+        assert_eq!(pixel(&down, 148, 2), pixel(&plane, 160, 59));
+        assert_eq!(pixel(&down, 74, 0), pixel(&plane, 86, 48));
+        assert_eq!(pixel(&down, 74, 4), pixel(&plane, 86, 52));
+        let up = line.turned(&plane, -0.125).unwrap();
+        assert_eq!(pixel(&up, 0, 2), pixel(&plane, 12, 59));
+        assert_eq!(pixel(&up, 148, 2), pixel(&plane, 160, 41));
+    }
+
+    #[test]
+    fn a_turned_column_leans_about_the_middle_of_its_points() {
+        let plane = addressed(100, 200);
+        let line = ScanLine::through(at(50.5, 40.0), at(50.5, 133.0)).unwrap();
+        for (turn, way) in [(0.125f32, 1i64), (-0.125, -1)] {
+            let band = line.turned(&plane, turn).unwrap();
+            assert_eq!((band.width(), band.height()), (5, 149));
+            for (x, y) in (0..5u32).flat_map(|x| (0..149u32).map(move |y| (x, y))) {
+                let along = i64::from(y) - 74;
+                let lean = way * along.signum() * ((along.abs() + 4) / 8);
+                let column = u32::try_from(48 + i64::from(x) + lean).unwrap();
+                assert_eq!(
+                    pixel(&band, x, y),
+                    pixel(&plane, column, 12 + y),
+                    "{turn} {x} {y}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_turned_line_reads_the_edge_of_the_plane_where_it_leaves_it() {
+        // row 5 of twelve: nine rows up at the first column of the line and
+        // nine down at its last, both past the plane
+        let plane = addressed(200, 12);
+        let line = ScanLine::through(at(40.0, 5.5), at(133.0, 5.5)).unwrap();
+        let band = line.turned(&plane, 0.125).unwrap();
+        assert_eq!((band.width(), band.height()), (149, 5));
+        for y in 0..5 {
+            assert_eq!(pixel(&band, 0, y), pixel(&plane, 12, 0), "{y}");
+            assert_eq!(pixel(&band, 148, y), pixel(&plane, 160, 11), "{y}");
+        }
+    }
+
+    /// The UPC-E symbol `01234565`, 4 px per module in a plane of 284 by
+    /// 140, its bars cut to a strip 27 rows deep that crosses the plane
+    /// 21 rows per 200 columns: downward to the right when `way` is 1,
+    /// upward when it is -1.
+    #[cfg(feature = "engine-rxing")]
+    fn slanted(way: i64) -> LumaImage {
+        let data = (0..140u32)
+            .flat_map(|y| (0..284u32).map(move |x| (x, y)))
+            .map(|(x, y)| {
+                let centre = 70 + way * (i64::from(x) - 142) * 21 / 200;
+                let module = x.checked_sub(40).map(|inside| (inside / 4) as usize);
+                let bar = (i64::from(y) - centre).abs() <= 13
+                    && module.and_then(|i| UPCE_01234565.as_bytes().get(i)) == Some(&b'1');
+                if bar { 0 } else { 255 }
+            })
+            .collect();
+        LumaImage::new(data, 284, 140)
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn bars_that_hold_no_line_beside_the_first_hold_it_turned_their_way() {
+        for (way, turn) in [(1, SECOND_LINE_TURN), (-1, -SECOND_LINE_TURN)] {
+            // five rows cross every bar of the strip, and no row three
+            // modules from one of them does
+            let plane = slanted(way);
+            let reads = upce_reads(&plane);
+            assert!(!reads.is_empty(), "{way}");
+            for read in &reads {
+                assert_eq!(read.raw, b"01234565");
+                let [a, b] = read.footprint.points[..] else {
+                    panic!("a scan line has two points");
+                };
+                let line = ScanLine::through(a, b).unwrap();
+                let holds = |band: Option<LumaImage>| {
+                    upce_reads(&band.unwrap())
+                        .iter()
+                        .any(|again| again.raw == read.raw)
+                };
+                assert!(!holds(line.beside(&plane, true)), "{way}");
+                assert!(!holds(line.beside(&plane, false)), "{way}");
+                // the line turned the strip's way reads it, the other does
+                // not
+                assert!(holds(line.turned(&plane, turn)), "{way}");
+                assert!(!holds(line.turned(&plane, -turn)), "{way}");
+                assert!(reads_on_a_second_line(&plane, read, &|| false, &mut 0));
+            }
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn the_first_line_that_reads_ends_the_search_and_a_cancelled_walk_looks_for_none() {
+        // the question is asked before each line: once when the first band
+        // reads, four times when no line does
+        let asked = std::cell::Cell::new(0u32);
+        let ask = || {
+            asked.set(asked.get() + 1);
+            false
+        };
+        let tall = upce(140, 20..120);
+        let reads = upce_reads(&tall);
+        assert!(reads_on_a_second_line(&tall, &reads[0], &ask, &mut 0));
+        assert_eq!(asked.replace(0), 1);
+        let flat = upce(140, 70..71);
+        let single = upce_reads(&flat);
+        assert!(!reads_on_a_second_line(&flat, &single[0], &ask, &mut 0));
+        assert_eq!(asked.replace(0), 4);
+        // cancelled: no line is looked for, and the read is not kept
+        assert!(!reads_on_a_second_line(&tall, &reads[0], &|| true, &mut 0));
+        let cancel = CancelToken::new();
+        cancel.cancel();
+        let run = Run::new(
+            &cancel,
+            None,
+            (tall.width(), tall.height()),
+            Seed::default(),
+        );
+        let mut outcome = engine::decode_filtered(&tall, engine::FormatFilter::All);
+        assert_eq!(outcome.detections.len(), 1);
+        assert_eq!(run.hold_to_second_line(&tall, &mut outcome), 1);
+        assert_eq!(outcome.detections.len(), 0);
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_pass_kept_for_the_plane_keeps_what_its_second_lines_left_and_their_count() {
+        // the single-row UPC-E on the walk's working plane: the pass is made
+        // once, its read refused once, and the pass an attempt reuses says
+        // the same as the first
+        let flat = upce(140, 70..71);
+        let cancel = CancelToken::new();
+        let mut run = Run::new(
+            &cancel,
+            None,
+            (flat.width(), flat.height()),
+            Seed::default(),
+        );
+        run.plane = Some(&flat);
+        let before = ENGINE_PASSES.with(std::cell::Cell::get);
+        let (first, refused) = run.engine_pass(&flat, engine::FormatFilter::All);
+        assert_eq!((first.detections.len(), refused), (0, 1));
+        assert_eq!(run.plane_passes.len(), 1);
+        assert_eq!(run.plane_passes[0].1.detections.len(), 0);
+        assert_eq!(run.plane_passes[0].2, 1);
+        let (again, refused) = run.engine_pass(&flat, engine::FormatFilter::All);
+        assert_eq!((again.detections.len(), refused), (0, 1));
+        assert_eq!(ENGINE_PASSES.with(std::cell::Cell::get), before + 1);
+        // an image that is not the plane is read for itself, and kept for
+        // no one
+        let tall = upce(140, 20..120);
+        let (other, refused) = run.engine_pass(&tall, engine::FormatFilter::All);
+        assert_eq!((other.detections.len(), refused), (1, 0));
+        assert_eq!(run.plane_passes.len(), 1);
     }
 }

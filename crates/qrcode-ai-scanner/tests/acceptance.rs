@@ -163,6 +163,51 @@ fn render_1d(modules: &[bool], module: u32, height: u32) -> image::GrayImage {
     })
 }
 
+/// A clean render of a 1D symbol turned `degrees` about its centre: `module`
+/// px per module, bars `tall` modules high, 10 quiet modules each side and
+/// 12 px of margin, each pixel the mean of nine samples. With `top_third`
+/// the canvas is three times as tall and the symbol in its top third: the
+/// reader starts at the middle row, off the bars.
+fn render_turned(
+    modules: &[bool],
+    module: f64,
+    tall: f64,
+    degrees: f64,
+    top_third: bool,
+) -> image::GrayImage {
+    let count = f64::from(u32::try_from(modules.len()).unwrap());
+    let (sin, cos) = degrees.to_radians().sin_cos();
+    let (half_u, half_v) = ((count / 2.0 + 10.0) * module, tall * module / 2.0);
+    let width = (2.0 * ((half_u * cos).abs() + (half_v * sin).abs())).ceil() + 24.0;
+    let frame = (2.0 * ((half_u * sin).abs() + (half_v * cos).abs())).ceil() + 24.0;
+    let height = if top_third { 3.0 * frame } else { frame };
+    let (cx, cy) = (width / 2.0, frame / 2.0);
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a positive canvas size"
+    )]
+    let (columns, rows) = (width as u32, height as u32);
+    image::GrayImage::from_fn(columns, rows, |x, y| {
+        let ink = (0..9u32)
+            .filter(|sample| {
+                let dx = f64::from(x) + (f64::from(sample % 3) + 0.5) / 3.0 - cx;
+                let dy = f64::from(y) + (f64::from(sample / 3) + 0.5) / 3.0 - cy;
+                let (u, v) = (dx * cos + dy * sin, dy * cos - dx * sin);
+                let index = (u / module + count / 2.0).floor();
+                #[expect(
+                    clippy::cast_possible_truncation,
+                    clippy::cast_sign_loss,
+                    reason = "a module index, checked not to be negative"
+                )]
+                let bar = index >= 0.0 && modules.get(index as usize).copied().unwrap_or(false);
+                bar && v.abs() <= half_v
+            })
+            .count();
+        image::Luma([u8::try_from((255 * (9 - ink) + 4) / 9).unwrap()])
+    })
+}
+
 /// One draw of the fixed generator: a 64-bit linear congruential sequence;
 /// the sum of twelve of its 16-bit uniforms, centred, is about N(0, 1).
 struct Noise(u64);
@@ -568,13 +613,82 @@ fn a_upce_followed_by_a_five_digit_add_on_is_still_published() {
 }
 
 #[test]
-fn a_upce_four_modules_tall_is_not_published() {
-    // the named cost of the second line: bars four modules tall hold no
-    // line three modules away from the one that reads in their middle
+fn a_upce_four_modules_tall_read_at_mid_height_is_not_published() {
+    // the named cost of the second line, for bars in the middle of their
+    // image: the row that reads them is at their mid-height, no line three
+    // modules from it crosses bars four modules tall, and that row turned
+    // six degrees leaves them before their guards
     let (_, modules) = upce_modules("123456");
     let report = scan(
         &png(&render_1d(&modules, 12, 48)),
         ScanProfile::Full.config(),
     );
     assert_eq!(published(&report), Vec::<(Symbology, String)>::new());
+}
+
+#[test]
+fn a_upce_off_the_middle_row_is_published_from_bars_four_modules_tall() {
+    // away from the middle row the reader meets the bars at their edge, and
+    // the band beside that row lies inside bars four modules tall. Bars
+    // three modules tall hold no second line there, and bars two modules
+    // tall hold none wherever they are
+    let (text, modules) = upce_modules("123456");
+    let scanned = |tall: f64, top_third: bool| {
+        let img = render_turned(&modules, 4.0, tall, 0.0, top_third);
+        published(&scan(&png(&img), ScanProfile::Full.config()))
+    };
+    assert_eq!(scanned(4.0, true), [(Symbology::UpcE, text.clone())]);
+    assert_eq!(scanned(3.0, true), []);
+    assert_eq!(scanned(2.0, true), []);
+    assert_eq!(scanned(2.0, false), []);
+}
+
+#[test]
+fn a_upce_turned_from_the_rows_is_still_published() {
+    // bars of the nominal height (69 modules), of 40, 20 and 12 modules, at
+    // the tilts where a straight row still crosses every one of them: the
+    // tall ones read again three modules away, further along the row; the
+    // short ones leave no such row and read on the first one turned toward
+    // them. Upside down the row reads backwards, and the same lines hold
+    let (text, modules) = upce_modules("123456");
+    for (tall, degrees) in [
+        (69.0, 15.0),
+        (69.0, 25.0),
+        (40.0, 25.0),
+        (20.0, 20.0),
+        (12.0, 10.0),
+        (20.0, 180.0),
+        (20.0, 195.0),
+    ] {
+        let img = render_turned(&modules, 4.0, tall, degrees, false);
+        let report = scan(&png(&img), ScanProfile::Full.config());
+        assert_eq!(
+            published(&report),
+            [(Symbology::UpcE, text.clone())],
+            "{tall} modules at {degrees} degrees"
+        );
+    }
+}
+
+#[test]
+fn a_small_upce_keeps_its_second_line() {
+    // 2 px per module, turned ten degrees, in an image 188 px wide: a
+    // module of the read is two pixels and the bands a few rows
+    let (text, modules) = upce_modules("123456");
+    let img = render_turned(&modules, 2.0, 69.0, 10.0, false);
+    assert!(img.width() <= 512 && img.height() <= 512);
+    let report = scan(&png(&img), ScanProfile::Full.config());
+    assert_eq!(published(&report), [(Symbology::UpcE, text)]);
+}
+
+#[test]
+fn a_qr_code_asked_for_upce_alone_publishes_no_digits() {
+    // the scan restricted to UPC-E reads the same line of the same modules,
+    // with no QR Code beside it: the second line refuses it there too
+    for outline in [Outline::Square, Outline::Ring] {
+        let mut config = ScanProfile::Full.config();
+        config.formats = vec![Symbology::UpcE];
+        let report = scan(&png(&heart_qr(HEART_URL, outline)), config);
+        assert_eq!(published(&report), Vec::<(Symbology, String)>::new());
+    }
 }
