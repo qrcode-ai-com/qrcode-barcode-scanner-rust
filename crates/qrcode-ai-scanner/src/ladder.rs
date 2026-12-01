@@ -5449,6 +5449,27 @@ mod second_line {
     }
 
     #[test]
+    fn a_turned_line_is_a_module_deep_on_either_side() {
+        // points 186 px apart: a module of 4 px, nine lines. Points 20 px
+        // apart: a module counted as one pixel, three lines
+        let plane = addressed(300, 60);
+        let line = ScanLine::through(at(57.0, 30.5), at(243.0, 30.5)).unwrap();
+        let band = line.turned(&plane, 0.125).unwrap();
+        assert_eq!((band.width(), band.height()), (298, 9));
+        let line = ScanLine::through(at(140.0, 30.5), at(160.0, 30.5)).unwrap();
+        let band = line.turned(&plane, 0.125).unwrap();
+        assert_eq!((band.width(), band.height()), (48, 3));
+        // the same down a column
+        let plane = addressed(60, 300);
+        let line = ScanLine::through(at(30.5, 57.0), at(30.5, 243.0)).unwrap();
+        let band = line.turned(&plane, 0.125).unwrap();
+        assert_eq!((band.width(), band.height()), (9, 298));
+        let line = ScanLine::through(at(30.5, 140.0), at(30.5, 160.0)).unwrap();
+        let band = line.turned(&plane, 0.125).unwrap();
+        assert_eq!((band.width(), band.height()), (3, 48));
+    }
+
+    #[test]
     fn a_turned_line_reads_the_edge_of_the_plane_where_it_leaves_it() {
         // row 5 of twelve: nine rows up at the first column of the line and
         // nine down at its last, both past the plane
