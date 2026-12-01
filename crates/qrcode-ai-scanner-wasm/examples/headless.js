@@ -13,8 +13,9 @@ const BUDGET_MS = 0;
 // listed by code point under the value.
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Z}\p{Default_Ignorable_Code_Point}\u2800]/u;
 const INVISIBLE_LISTED = 32;
-// The binding refuses a profile name it does not know with this message and no QRS code. The
-// worker passes no other named option, and refuses a budget outside its domain with QRS-006.
+// The binding refuses a profile name it does not know with this message and no QRS code. This
+// page gives the worker no other named option, and the engine refuses a budget outside its
+// domain with QRS-006.
 const UNKNOWN_PROFILE = /^unknown profile\b/;
 
 const byId = (id) => document.getElementById(id);
