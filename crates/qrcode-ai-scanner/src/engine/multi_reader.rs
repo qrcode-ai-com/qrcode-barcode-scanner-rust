@@ -1879,8 +1879,10 @@ mod tests {
     /// Planes of one value of every shape the recursion can reach: black,
     /// grey and white, whole images and crops of a larger plane, from one pixel,
     /// two pixels wide or high, under the hybrid binarizer's 40-pixel
-    /// minimum and past it, to a pyramid's side.
-    fn uniform_planes() -> Vec<(String, Plane)> {
+    /// minimum and past it, to a pyramid's side and the largest side the
+    /// engines are given (`max_engine_side`, 2048), square and narrow. Built
+    /// one at a time.
+    fn uniform_planes() -> impl Iterator<Item = (String, Plane)> {
         let sizes = [
             (1, 1),
             (2, 1),
@@ -1894,22 +1896,28 @@ mod tests {
             (41, 300),
             (300, 41),
             (512, 512),
+            (2048, 101),
+            (101, 2048),
+            (2048, 2048),
         ];
-        let mut planes = Vec::new();
-        for value in [0, 128, 255] {
-            for (width, height) in sizes {
-                planes.push((
-                    format!("{value} {width}x{height}"),
-                    uniform(value, width, height),
-                ));
-                let mut parent = uniform(value, width + 37, height + 23);
-                planes.push((
-                    format!("{value} {width}x{height} cropped"),
-                    parent.crop(19, 11, width, height),
-                ));
-            }
-        }
-        planes
+        [0, 128, 255].into_iter().flat_map(move |value| {
+            sizes.into_iter().flat_map(move |(width, height)| {
+                [false, true].into_iter().map(move |cropped| {
+                    if cropped {
+                        let mut parent = uniform(value, width + 37, height + 23);
+                        (
+                            format!("{value} {width}x{height} cropped"),
+                            parent.crop(19, 11, width, height),
+                        )
+                    } else {
+                        (
+                            format!("{value} {width}x{height}"),
+                            uniform(value, width, height),
+                        )
+                    }
+                })
+            })
+        })
     }
 
     /// The hints of a pass the engine makes over `formats` (`None`: every
@@ -2028,11 +2036,15 @@ mod tests {
 
     #[test]
     fn the_rmqr_dispatcher_reads_nothing_of_one_value() {
-        // `rxing_engine::decode_rmqr`'s reader
-        let hints = pass_hints(Some(&[F::RECTANGULAR_MICRO_QR_CODE]));
-        reads_nothing_of_one_value(|image| {
-            rxing::MultiFormatReader::default().decode_with_hints(image, &hints)
-        });
+        // `rxing_engine::decode_rmqr`'s reader, under its pass's hints, and
+        // under none, where it dispatches to every reader it holds: its
+        // `blind_to_one_value` answers for any hints
+        let rmqr = pass_hints(Some(&[F::RECTANGULAR_MICRO_QR_CODE]));
+        for hints in [rmqr, pass_hints(None), DecodeHints::default()] {
+            reads_nothing_of_one_value(|image| {
+                rxing::MultiFormatReader::default().decode_with_hints(image, &hints)
+            });
+        }
     }
 
     #[test]

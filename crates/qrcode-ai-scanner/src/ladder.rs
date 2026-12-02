@@ -1417,7 +1417,7 @@ impl Run<'_> {
     /// it has one value. The symbols are those the walk admitted
     /// ([`ReadStore::qr_regions`]) and the grids rqrr measured in this pass
     /// (`rqrr`): read, refused, or located with format information that
-    /// reads. Each is grown by one of its modules ([`one_module`]). Pixels
+    /// reads. Each is grown by one of its modules ([`grown`]). Pixels
     /// of one value hold no transition, so no reader reads a symbol out of
     /// them: whatever another family would read in `img` lies over a
     /// QR-family symbol or within one module of its edge.
@@ -1436,13 +1436,7 @@ impl Run<'_> {
                 grid: refusal.grid,
             })
         });
-        let located = rqrr.rescue.iter().map(|candidate| {
-            let modules = 17 + 4 * usize::from(candidate.version);
-            engine::MatrixRegion {
-                corners: candidate.corners,
-                grid: engine::Grid::of_rqrr(candidate.corners, modules, candidate.pixel),
-            }
-        });
+        let located = rqrr.rescue.iter().map(located_region);
         let regions: Vec<([Point; 4], f32)> = admitted
             .chain(read)
             .chain(refused)
@@ -1957,13 +1951,25 @@ const MOST_MODULES: u16 = 177;
 /// its modules reaches: its grid's outer corners and their mean side over
 /// its modules, or, where no reader measured a grid, the region's corners
 /// and their mean side over [`MOST_MODULES`] — never more than one of its
-/// modules, whatever the symbol.
+/// mean modules, whatever the symbol (under perspective, a module along the
+/// far edge is smaller than the mean).
 #[cfg(feature = "engine-rxing")]
 fn grown(region: engine::MatrixRegion) -> ([Point; 4], f32) {
     let (corners, modules) = region.grid.map_or((region.corners, MOST_MODULES), |grid| {
         (grid.outer, grid.modules)
     });
     (corners, mean_side(corners) / f32::from(modules))
+}
+
+/// The grid rqrr located at `candidate` by format information that reads:
+/// its corners, and its 17 + 4 × version modules along a side.
+#[cfg(feature = "engine-rxing")]
+fn located_region(candidate: &crate::rescue::RescueCandidate) -> engine::MatrixRegion {
+    let modules = 17 + 4 * usize::from(candidate.version);
+    engine::MatrixRegion {
+        corners: candidate.corners,
+        grid: engine::Grid::of_rqrr(candidate.corners, modules, candidate.pixel),
+    }
 }
 
 /// The mean length of the four sides of `quad`.
@@ -6387,6 +6393,56 @@ mod qr_codes_alone {
     }
 
     #[test]
+    fn a_region_rxing_alone_outlined_is_grown_by_its_side_over_177() {
+        // a Micro QR M3, 15 modules of 6 px from x = 24 to 114: rqrr reads
+        // no Micro QR, so the walk admits rxing's outline of it, with no
+        // grid, and grows it by 90 / 177 px. The plane read (nothing known
+        // yet: every pass), then the plane inverted: a pixel just past the
+        // symbol (centre 114.5) lies inside the region, one a pixel farther
+        // (115.5) outside; over the symbol's own 15 modules the growth would
+        // be 6 px and hold the pixel 3 px out too
+        let micro = crate::rescue::test_symbols::from_segments(
+            qrcode::Version::Micro(3),
+            qrcode::EcLevel::M,
+            |b| b.push_byte_data(b"micro"),
+        );
+        for (out, pass) in [
+            (0, WithoutExpanded(F::All)),
+            (1, Whole(F::All)),
+            (3, Whole(F::All)),
+        ] {
+            let (width, height) = (micro.width(), micro.height());
+            let mut data = micro.data().to_vec();
+            data[(height / 2 * width + 114 + out) as usize] = 0;
+            let luma = LumaImage::new(data, width, height);
+            let inverted = transform::invert(&luma);
+            let cancel = CancelToken::new();
+            let mut run = Run::new(&cancel, None, (width, height), Seed::default());
+            let mut stages = Vec::new();
+            let (passes, stop) = rxing_passes(|| {
+                run.stage(
+                    "pin",
+                    vec![
+                        Attempt::plain(|| luma.clone()),
+                        Attempt::inverting(|| inverted.clone()),
+                    ],
+                    F::All,
+                    &mut stages,
+                )
+            });
+            assert!(!stop.unwrap());
+            assert_eq!(passes, [Whole(F::All), pass], "{out} px out");
+            let regions: Vec<_> = run
+                .store
+                .qr_regions()
+                .iter()
+                .map(|region| (region.corners[0], region.grid))
+                .collect();
+            assert_eq!(regions, [(Point { x: 24.5, y: 24.5 }, None)]);
+        }
+    }
+
+    #[test]
     fn a_dark_pixel_past_one_module_of_a_large_qr_code_lets_every_family_read() {
         // version 20 at 4 px a module: 97 modules, 420 px. The pixel centre
         // 6.5 px out is past one module (4 px); over 21 modules the growth
@@ -6402,9 +6458,10 @@ mod qr_codes_alone {
         }
     }
 
-    /// The one attempt of `luma` under every format: its rxing passes and
-    /// the grids rqrr located there.
-    fn one_attempt(luma: &LumaImage) -> (Vec<engine::RxingPass>, usize) {
+    /// The one attempt of `luma` under every format: its rxing passes, and
+    /// the modules along a side of each grid rqrr located there, as the
+    /// narrowing question measures them.
+    fn one_attempt(luma: &LumaImage) -> (Vec<engine::RxingPass>, Vec<Option<u16>>) {
         let cancel = CancelToken::new();
         let run = Run::new(
             &cancel,
@@ -6413,7 +6470,12 @@ mod qr_codes_alone {
             Seed::default(),
         );
         let (passes, outcome) = rxing_passes(|| run.decode(luma, F::All));
-        (passes, outcome.rescue.len())
+        let modules = outcome
+            .rescue
+            .iter()
+            .map(|candidate| located_region(candidate).grid.map(|grid| grid.modules))
+            .collect();
+        (passes, modules)
     }
 
     /// The data codewords of a version 2-M symbol and the 12 of them to
@@ -6427,7 +6489,7 @@ mod qr_codes_alone {
     #[test]
     fn a_grid_rqrr_locates_on_white_is_a_qr_code_known_in_the_attempt() {
         // a version 2 grid past its error correction: rqrr reads nothing and
-        // locates the grid by its format information
+        // locates the grid by its format information, 25 modules a side
         let (data, corrupt) = unreadable();
         let luma = crate::rescue::test_symbols::from_corrupted_codewords(
             qrcode::Version::Normal(2),
@@ -6435,7 +6497,10 @@ mod qr_codes_alone {
             &data,
             &corrupt,
         );
-        assert_eq!(one_attempt(&luma), (vec![WithoutExpanded(F::All)], 1));
+        assert_eq!(
+            one_attempt(&luma),
+            (vec![WithoutExpanded(F::All)], vec![Some(25)])
+        );
     }
 
     #[test]
@@ -6460,7 +6525,7 @@ mod qr_codes_alone {
             colors[y * width + x] = qrcode::Color::Light;
         }
         let luma = crate::rescue::test_symbols::render(&colors, width);
-        assert_eq!(one_attempt(&luma), (vec![Whole(F::All)], 0));
+        assert_eq!(one_attempt(&luma), (vec![Whole(F::All)], vec![]));
     }
 
     #[test]

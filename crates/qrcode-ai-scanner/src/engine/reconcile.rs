@@ -1352,6 +1352,43 @@ mod tests {
         assert_eq!(collected(close, Some(25)), [region_at(10.0, Some(25))]);
     }
 
+    #[test]
+    fn one_symbol_shares_both_centres_and_has_sides_a_quarter_apart_at_most() {
+        let square = |at: f32, side: f32| {
+            [
+                Point { x: at, y: at },
+                Point {
+                    x: at + side,
+                    y: at,
+                },
+                Point {
+                    x: at + side,
+                    y: at + side,
+                },
+                Point {
+                    x: at,
+                    y: at + side,
+                },
+            ]
+        };
+        let own = square(0.0, 100.0);
+        // around the same centre (50, 50): a side exactly a quarter longer
+        // is the same symbol, either way round; a little more is another
+        let quarter = square(-12.5, 125.0);
+        assert!(same_symbol(own, quarter));
+        assert!(same_symbol(quarter, own));
+        let past = square(-13.0, 126.0);
+        assert!(!same_symbol(own, past));
+        assert!(!same_symbol(past, own));
+        // the first centre inside the second box, the second centre
+        // (105, 105) outside the first: another symbol, either way round
+        let beside = square(45.0, 120.0);
+        assert!(inside(Some(own), Some(beside)));
+        assert!(!inside(Some(beside), Some(own)));
+        assert!(!same_symbol(own, beside));
+        assert!(!same_symbol(beside, own));
+    }
+
     /// A read of `raw` at the `n`-th of a row of disjoint squares, its
     /// measured region recorded.
     #[cfg(feature = "engine-rxing")]
