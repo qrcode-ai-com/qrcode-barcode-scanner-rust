@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.12.2.json"
+manifest = "v0.12.3.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -326,6 +326,13 @@ held = "the agent integrations: they name the engine they were released on"
 paths = [".github/workflows/destination-acceptance.yml"]
 match = 'ADAPTER_ENGINE: '
 
+# The same, for the statements written at the adapter, skill and bundle publications of
+# 1 December 2026: each names the engine that publication runs or holds.
+[[line]]
+held = "the agent integrations: they name the engine they were released on"
+paths = ["README.md", "distribution/README.md", "LICENSING.md"]
+match = '^The \[Official MCP Registry entry\]|; it runs engine \S+, whose reports|sets up MCP \S+ on engine|The earlier files stay where they|To remove either install|bundle \S+ holds the MIT server'
+
 [[line]]
 held = "the container image, under its own tag"
 paths = [".github/workflows/destination-acceptance.yml"]
@@ -439,6 +446,11 @@ match = 'release-0\.11\.0\.json|preserves the immutable v0\.11\.0'
 keep = "The runbook names 0.11.0 where it records what was done for that release."
 paths = ["RELEASING.md"]
 match = '0\.11\.0|Engine source remains'
+
+[[line]]
+keep = "The runbook records which Artifact Hub tag was still missing on the day an image was published."
+paths = ["RELEASING.md"]
+match = '^this image again\. On that date the tag `'
 
 [[line]]
 keep = "The runbook names the image release whose retarget of oci-publish.yml ended the turn of the image before it."
