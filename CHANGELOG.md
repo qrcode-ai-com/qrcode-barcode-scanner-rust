@@ -37,6 +37,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   one at a time takes the same time (37 to 39 s on one machine for either).
   No read is gained or lost on those images, so this is an upkeep of the
   dependencies, not an improvement of the reads.
+- **The lockfiles hold pin-project-lite 0.2.19.** pin-project-lite 0.2.19,
+  published on 2 December 2026, fixes its macro's parsing, which accepted
+  code that breaks the drop guarantee. Every earlier 0.2 version except 0.2.5
+  and 0.2.6 was then yanked, among them the 0.2.17 that four lockfiles held
+  and the 0.2.13 of the Flutter one. It is reached through futures-util; no
+  crate of this repository calls its macro. Each lockfile changes by this one
+  package.
 - **rxing reads no part of an image that is one value, and an attempt leaves
   out the passes that read no QR-family symbol where nothing else can be
   read.** The recursion of the `rxing` pass, which reads again left of, above,
