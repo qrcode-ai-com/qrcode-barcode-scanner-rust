@@ -6219,7 +6219,7 @@ mod qr_codes_alone {
     }
 
     #[test]
-    fn a_qr_code_on_a_plain_background_is_read_with_the_qr_readers_alone() {
+    fn a_qr_code_on_a_plain_background_leaves_out_what_reads_no_qr_code() {
         let url = "https://qrcode-ai.com/qr-codes-alone";
         let luma = qr_code(url, 20);
         assert!(luma.width() > 512, "the pyramid runs");
@@ -6276,7 +6276,7 @@ mod qr_codes_alone {
     }
 
     #[test]
-    fn a_qr_code_the_walk_admitted_leaves_the_other_families_out_of_a_later_attempt() {
+    fn a_qr_code_the_walk_admitted_leaves_out_what_reads_no_qr_code_in_a_later_attempt() {
         let url = "https://qrcode-ai.com/qr-codes-alone";
         let luma = qr_code(url, 4);
         let dims = (luma.width(), luma.height());
@@ -6333,7 +6333,7 @@ mod qr_codes_alone {
     }
 
     #[test]
-    fn a_dark_pixel_half_a_module_out_of_a_qr_code_leaves_the_other_families_out() {
+    fn a_dark_pixel_half_a_module_out_of_a_qr_code_leaves_out_what_reads_no_qr_code() {
         // version 6 at 10 px a module: 490 px, no pyramid. The pixel
         // centre 5.5 px out is inside the grid grown by one module (10 px);
         // 15.5 px out, outside it. Over 21 modules instead of the grid's 41
@@ -6390,7 +6390,7 @@ mod qr_codes_alone {
     fn a_dark_pixel_past_one_module_of_a_large_qr_code_lets_every_family_read() {
         // version 20 at 4 px a module: 97 modules, 420 px. The pixel centre
         // 6.5 px out is past one module (4 px); over 21 modules the growth
-        // would be 18.5 px and leave the other families out. 2.5 px out, it
+        // would be 18.5 px and leave out what reads no QR code. 2.5 px out, it
         // is within one module
         let url = "https://qrcode-ai.com/version-twenty";
         for (out, pass) in [(6, Whole(F::All)), (2, WithoutExpanded(F::All))] {
