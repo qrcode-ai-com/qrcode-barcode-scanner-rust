@@ -1584,18 +1584,45 @@ fn rescaled_pixel(p: Point, from: (u32, u32), to: (u32, u32)) -> Point {
 }
 
 /// Whether a read of `symbology` is collected only once its bytes read
-/// again beside its scan line (07-pipeline § Acceptance, rule 3): UPC-E.
-/// rxing reads its eight digits out of one line across a matrix symbol
-/// drawn with round or heart-shaped modules, and reads them there at every
-/// scale of the image: a read at an independent scale confirms them.
+/// again beside its scan line (07-pipeline § Acceptance, rule 3): the
+/// UPC/EAN symbologies, UPC-E, EAN-8, EAN-13 and UPC-A. rxing reads their
+/// digits out of one line across a matrix symbol drawn with round or
+/// heart-shaped modules, and reads them there at every scale of the image:
+/// a read at an independent scale confirms them, and a check digit is one
+/// chance in ten.
 fn needs_second_line(symbology: Symbology) -> bool {
-    symbology == Symbology::UpcE
+    bars(symbology).is_some()
 }
 
-/// Modules between the two points rxing 0.9.3 reports for a UPC-E read
-/// (`upc_ean_reader.rs`): the middle of the start guard, three modules wide,
-/// and the middle of the end pattern, six modules wide, of a symbol of 51.
-const UPCE_POINT_SPAN: f32 = 46.5;
+/// What the second line of a read knows of its symbol's bars.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Bars {
+    /// Modules between the two points rxing 0.9.4 reports for a read
+    /// (`upc_ean_reader.rs`): the middle of the start guard, three modules
+    /// wide, and the middle of the end pattern.
+    span: f32,
+}
+
+/// UPC-E: 51 modules, the last six its end pattern.
+const UPCE: Bars = Bars { span: 46.5 };
+
+/// EAN-8: 67 modules, the last three its end guard.
+const EAN8: Bars = Bars { span: 64.0 };
+
+/// EAN-13, and UPC-A, which is an EAN-13 led by a zero: 95 modules, the
+/// last three its end guard.
+const EAN13: Bars = Bars { span: 92.0 };
+
+/// The bars of a read of `symbology`; `None` for every symbology but the
+/// UPC/EAN ones.
+fn bars(symbology: Symbology) -> Option<Bars> {
+    match symbology {
+        Symbology::UpcE => Some(UPCE),
+        Symbology::Ean8 => Some(EAN8),
+        Symbology::Ean13 | Symbology::UpcA => Some(EAN13),
+        _ => None,
+    }
+}
 
 /// Where a second line is looked for, in modules of the read.
 ///
@@ -1604,20 +1631,21 @@ const UPCE_POINT_SPAN: f32 = 46.5;
 /// it, and five modules for a symbol turned from the line, which slides
 /// along it from one line to the next.
 ///
-/// Beside the line, from [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`] modules
-/// away, on either side. A line across round or heart-shaped modules reads
-/// alike on the two sides of each module. The seventeen bars of the read
-/// are at least as many modules of the matrix along its 51 modules, so the
-/// two sides lie less than three of its modules apart: the bands start
-/// there, and are five modules deep.
+/// Beside the line, from [`SECOND_LINE_NEAR`] to [`SECOND_LINE_FAR`]
+/// modules away, on either side. A line across round or heart-shaped
+/// modules can read alike on the two sides of a module, so the bands start
+/// some way from it. Three modules, for every symbology, is a measured
+/// choice and not a bound (07-pipeline § Acceptance, rule 3): no width of a
+/// matrix module follows from the bars of the read, since a line can cross
+/// two lobes of one heart.
 ///
 /// Through the line, turned about the middle of its points by
 /// [`SECOND_LINE_TURN`] pixels across per pixel along (six degrees), either
 /// way. Bars that are short, or turned from the rows, hold no straight line
 /// three modules from the one that read them; they hold that line turned
 /// toward them. Across a matrix the turned line ends more than two and a
-/// half modules of the read from the first, in another row of the matrix's
-/// modules.
+/// half modules of the read from the first; that it then reads none of the
+/// matrix's digits is measured (07-pipeline § Acceptance, rule 3).
 const SECOND_LINE_REACH: f32 = 14.0;
 const SECOND_LINE_NEAR: f32 = 3.0;
 const SECOND_LINE_FAR: f32 = 8.0;
@@ -1649,10 +1677,10 @@ fn reads_on_a_second_line(
     cancelled: &dyn Fn() -> bool,
     panics: &mut u8,
 ) -> bool {
-    let [a, b, ..] = hit.footprint.points.as_slice() else {
+    let ([a, b, ..], Some(bars)) = (hit.footprint.points.as_slice(), bars(hit.symbology)) else {
         return false;
     };
-    let Some(line) = ScanLine::through(*a, *b) else {
+    let Some(line) = ScanLine::through(*a, *b, bars) else {
         return false;
     };
     SECOND_LINES.iter().any(|second| {
@@ -1681,16 +1709,17 @@ struct ScanLine {
     last: f32,
     /// The row, or the column, the line is.
     line: f32,
-    /// The points' distance over [`UPCE_POINT_SPAN`], and no less than a
-    /// pixel.
+    /// The points' distance over the modules between them
+    /// ([`Bars::span`]), and no less than a pixel.
     module: f32,
 }
 
 impl ScanLine {
-    /// The line through `a` and `b`, when it is a row or a column of the
-    /// image: rxing's linear readers read the rows of an image and of its
-    /// quarter turn, and nothing else.
-    fn through(a: Point, b: Point) -> Option<Self> {
+    /// The line through `a` and `b`, the points of a read of a symbol with
+    /// these `bars`, when it is a row or a column of the image: rxing's
+    /// linear readers read the rows of an image and of its quarter turn, and
+    /// nothing else.
+    fn through(a: Point, b: Point, bars: Bars) -> Option<Self> {
         if ![a.x, a.y, b.x, b.y].iter().all(|v| v.is_finite()) {
             return None;
         }
@@ -1709,7 +1738,7 @@ impl ScanLine {
             first,
             last,
             line: line.floor(),
-            module: ((last - first) / UPCE_POINT_SPAN).max(1.0),
+            module: ((last - first) / bars.span).max(1.0),
         })
     }
 
@@ -5030,8 +5059,9 @@ mod plane_pass_reuse {
 
 #[cfg(test)]
 mod second_line {
-    //! A UPC-E read is held to a second scan line (07-pipeline § Acceptance,
-    //! rule 3): where the two bands lie, and what they keep and refuse.
+    //! A UPC-E, EAN-8, EAN-13 or UPC-A read is held to a second scan line
+    //! (07-pipeline § Acceptance, rule 3): where the two bands lie, and what
+    //! they keep and refuse.
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
@@ -5066,7 +5096,7 @@ mod second_line {
     /// The two bands beside the scan line through `a` and `b`: after it,
     /// then before it.
     fn second_line_bands(plane: &LumaImage, a: Point, b: Point) -> [Option<LumaImage>; 2] {
-        let line = ScanLine::through(a, b).unwrap();
+        let line = ScanLine::through(a, b, UPCE).unwrap();
         [line.beside(plane, true), line.beside(plane, false)]
     }
 
@@ -5143,7 +5173,7 @@ mod second_line {
             (at(f32::NAN, 10.5), at(60.0, 10.5)),
             (at(10.0, 10.5), at(f32::INFINITY, 10.5)),
         ] {
-            assert_eq!(ScanLine::through(a, b), None, "{a:?} {b:?}");
+            assert_eq!(ScanLine::through(a, b, UPCE), None, "{a:?} {b:?}");
         }
     }
 
@@ -5252,6 +5282,57 @@ mod second_line {
         assert_eq!(panics, 0);
     }
 
+    /// The 95 modules of the EAN-13 symbol `4006381333931`.
+    #[cfg(feature = "engine-rxing")]
+    const EAN13_4006381333931: &str = "10100011010100111010111101111010001001011001101010100001010000101000010111010010000101100110101";
+
+    /// The 67 modules of the EAN-8 symbol `96385074`.
+    #[cfg(feature = "engine-rxing")]
+    const EAN8_96385074: &str =
+        "1010001011010111101111010110111010101001110111001010001001011100101";
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn an_ean_with_bars_reads_beside_its_line_and_one_drawn_on_a_single_row_does_not() {
+        // the module of an EAN-13 and of an EAN-8 read is their points'
+        // distance over their own span: 4 px, as drawn
+        for (symbology, modules, text) in [
+            (Symbology::Ean13, EAN13_4006381333931, "4006381333931"),
+            (Symbology::Ean8, EAN8_96385074, "96385074"),
+        ] {
+            let reads_of = |plane: &LumaImage| {
+                engine::decode_filtered(plane, engine::FormatFilter::Only(symbology)).detections
+            };
+            let tall = barred(modules, 140, 20..120);
+            let reads = reads_of(&tall);
+            assert_eq!(reads.len(), 1, "{symbology:?}");
+            assert_eq!(reads[0].raw, text.as_bytes(), "{symbology:?}");
+            let [a, b] = reads[0].footprint.points[..] else {
+                panic!("{symbology:?}: a scan line has two points");
+            };
+            let line = ScanLine::through(a, b, bars(symbology).unwrap()).unwrap();
+            assert!((line.module - 4.0).abs() < 0.1, "{symbology:?}: {line:?}");
+            let mut panics = 0;
+            assert!(reads_on_a_second_line(
+                &tall,
+                &reads[0],
+                &|| false,
+                &mut panics
+            ));
+            // on the one row the reader starts with: no band holds it
+            let flat = barred(modules, 140, 70..71);
+            let reads = reads_of(&flat);
+            assert_eq!(reads.len(), 1, "{symbology:?}");
+            assert!(!reads_on_a_second_line(
+                &flat,
+                &reads[0],
+                &|| false,
+                &mut panics
+            ));
+            assert_eq!(panics, 0);
+        }
+    }
+
     #[test]
     #[cfg(feature = "engine-rxing")]
     fn a_upce_turned_a_quarter_reads_beside_its_column() {
@@ -5281,22 +5362,27 @@ mod second_line {
 
     #[test]
     #[cfg(feature = "engine-rxing")]
-    fn only_upce_is_held_to_a_second_line_and_a_refused_read_is_still_counted() {
-        assert!(needs_second_line(Symbology::UpcE));
+    fn only_upc_ean_reads_are_held_to_a_second_line_and_a_refused_read_is_still_counted() {
+        let held = [
+            (Symbology::UpcE, UPCE),
+            (Symbology::Ean8, EAN8),
+            (Symbology::Ean13, EAN13),
+            (Symbology::UpcA, EAN13),
+        ];
         for symbology in crate::report::Symbology::ALL {
-            assert_eq!(
-                needs_second_line(symbology),
-                symbology == Symbology::UpcE,
-                "{symbology:?}"
-            );
+            let own = held.iter().find(|(s, _)| *s == symbology).map(|(_, b)| *b);
+            assert_eq!(bars(symbology), own, "{symbology:?}");
+            assert_eq!(needs_second_line(symbology), own.is_some(), "{symbology:?}");
         }
+        // the modules between the points of each symbology's reads
+        assert_eq!((UPCE.span, EAN8.span, EAN13.span), (46.5, 64.0, 92.0));
         // a pass that delivered the single-row UPC-E and another read: the
         // first leaves the outcome and is counted, the second stays
         let flat = upce(140, 70..71);
         let mut outcome = engine::decode_filtered(&flat, engine::FormatFilter::All);
         assert_eq!(outcome.detections.len(), 1);
         let mut kept = outcome.detections[0].clone();
-        kept.symbology = Symbology::Ean8;
+        kept.symbology = Symbology::Code128;
         outcome.detections.push(kept);
         let cancel = CancelToken::new();
         let run = Run::new(
@@ -5307,7 +5393,7 @@ mod second_line {
         );
         assert_eq!(run.hold_to_second_line(&flat, &mut outcome), 1);
         assert_eq!(outcome.detections.len(), 1);
-        assert_eq!(outcome.detections[0].symbology, Symbology::Ean8);
+        assert_eq!(outcome.detections[0].symbology, Symbology::Code128);
         // a read that has its second line is not counted out
         let tall = upce(140, 20..120);
         let mut outcome = engine::decode_filtered(&tall, engine::FormatFilter::All);
@@ -5386,7 +5472,7 @@ mod second_line {
         // both points past the last column: the plane holds nothing along
         // the line
         let plane = addressed(100, 30);
-        let line = ScanLine::through(at(300.0, 10.5), at(393.0, 10.5)).unwrap();
+        let line = ScanLine::through(at(300.0, 10.5), at(393.0, 10.5), UPCE).unwrap();
         assert_eq!(line.beside(&plane, true), None);
         assert_eq!(line.beside(&plane, false), None);
         assert_eq!(line.turned(&plane, 0.125), None);
@@ -5399,7 +5485,7 @@ mod second_line {
         // two rows above the turned one to two below it, an eighth of a
         // pixel across per pixel along
         let plane = addressed(200, 100);
-        let line = ScanLine::through(at(40.0, 50.5), at(133.0, 50.5)).unwrap();
+        let line = ScanLine::through(at(40.0, 50.5), at(133.0, 50.5), UPCE).unwrap();
         for (turn, way) in [(0.125f32, 1i64), (-0.125, -1)] {
             let band = line.turned(&plane, turn).unwrap();
             assert_eq!((band.width(), band.height()), (149, 5));
@@ -5431,7 +5517,7 @@ mod second_line {
     #[test]
     fn a_turned_column_leans_about_the_middle_of_its_points() {
         let plane = addressed(100, 200);
-        let line = ScanLine::through(at(50.5, 40.0), at(50.5, 133.0)).unwrap();
+        let line = ScanLine::through(at(50.5, 40.0), at(50.5, 133.0), UPCE).unwrap();
         for (turn, way) in [(0.125f32, 1i64), (-0.125, -1)] {
             let band = line.turned(&plane, turn).unwrap();
             assert_eq!((band.width(), band.height()), (5, 149));
@@ -5453,18 +5539,18 @@ mod second_line {
         // points 186 px apart: a module of 4 px, nine lines. Points 20 px
         // apart: a module counted as one pixel, three lines
         let plane = addressed(300, 60);
-        let line = ScanLine::through(at(57.0, 30.5), at(243.0, 30.5)).unwrap();
+        let line = ScanLine::through(at(57.0, 30.5), at(243.0, 30.5), UPCE).unwrap();
         let band = line.turned(&plane, 0.125).unwrap();
         assert_eq!((band.width(), band.height()), (298, 9));
-        let line = ScanLine::through(at(140.0, 30.5), at(160.0, 30.5)).unwrap();
+        let line = ScanLine::through(at(140.0, 30.5), at(160.0, 30.5), UPCE).unwrap();
         let band = line.turned(&plane, 0.125).unwrap();
         assert_eq!((band.width(), band.height()), (48, 3));
         // the same down a column
         let plane = addressed(60, 300);
-        let line = ScanLine::through(at(30.5, 57.0), at(30.5, 243.0)).unwrap();
+        let line = ScanLine::through(at(30.5, 57.0), at(30.5, 243.0), UPCE).unwrap();
         let band = line.turned(&plane, 0.125).unwrap();
         assert_eq!((band.width(), band.height()), (9, 298));
-        let line = ScanLine::through(at(30.5, 140.0), at(30.5, 160.0)).unwrap();
+        let line = ScanLine::through(at(30.5, 140.0), at(30.5, 160.0), UPCE).unwrap();
         let band = line.turned(&plane, 0.125).unwrap();
         assert_eq!((band.width(), band.height()), (3, 48));
     }
@@ -5474,7 +5560,7 @@ mod second_line {
         // row 5 of twelve: nine rows up at the first column of the line and
         // nine down at its last, both past the plane
         let plane = addressed(200, 12);
-        let line = ScanLine::through(at(40.0, 5.5), at(133.0, 5.5)).unwrap();
+        let line = ScanLine::through(at(40.0, 5.5), at(133.0, 5.5), UPCE).unwrap();
         let band = line.turned(&plane, 0.125).unwrap();
         assert_eq!((band.width(), band.height()), (149, 5));
         for y in 0..5 {
@@ -5516,7 +5602,7 @@ mod second_line {
                 let [a, b] = read.footprint.points[..] else {
                     panic!("a scan line has two points");
                 };
-                let line = ScanLine::through(a, b).unwrap();
+                let line = ScanLine::through(a, b, UPCE).unwrap();
                 let holds = |band: Option<LumaImage>| {
                     upce_reads(&band.unwrap())
                         .iter()

@@ -318,18 +318,20 @@ protects reads it agrees with and keeps re-derivation running.
    once per content and at most four times per walk, whatever the budget
    left and never after cancellation; the decode is an attempt of its own,
    its time counted in the stage, its reads in no `detections_found`.
-   The pinned rxing 0.9.3 permits this bounded confirmation for DataBar
+   The pinned rxing 0.9.4 permits this bounded confirmation for DataBar
    (RSS-14), including images below 640 px that the old pipeline could
    not confirm. A read still waiting when the walk ends is refused.
-3. **A second scan line.** A UPC-E read is collected only when its bytes
-   read again on a second line. rxing reads a linear symbol along one row
-   of the attempt's image or of its quarter turn; the first two points of
-   a UPC-E read lie on that row, in the middle of the start guard and of
-   the end pattern, 46.5 modules apart, which gives the module (counted as
-   one pixel at least); the two points of a five-digit add-on, when rxing
-   reads one, follow them. The scanner decodes UPC-E alone on up to four
-   second lines, in this order, each pass ended at the first read of the
-   same bytes, and stops at the first line that gives one:
+3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13 or UPC-A is
+   collected only when its bytes read again on a second line. rxing reads
+   a linear symbol along one row of the attempt's image or of its quarter
+   turn; the first two points of such a read lie on that row, in the
+   middle of the start guard and of the end pattern: 46.5 modules apart
+   for a UPC-E, 64 for an EAN-8, 92 for an EAN-13 or a UPC-A, which gives
+   the module (counted as one pixel at least); the two points of an
+   add-on, when rxing reads one, follow them. The scanner decodes the
+   read's symbology alone on up to four second lines, in this order, each
+   pass ended at the first read of the same bytes, and stops at the first
+   line that gives one:
    - the two bands beside the row, one on each side: along it, from
      fourteen modules before the first point to fourteen modules past the
      second; across it, the rows from three to eight modules away;
@@ -341,17 +343,26 @@ protects reads it agrees with and keeps re-derivation running.
 
    With no such line, or when the read's first two points lie on no row of
    the image or of its quarter turn, the read is refused before rule 2
-   weighs it: it confirms nothing, and it still counts in its stage's
-   `detections_found`. This is asked of every UPC-E read, those of the
-   confirmation decodes of rule 2 included, whatever the budget left
+   weighs it: it confirms nothing, settles nothing, and it still counts in
+   its stage's `detections_found`. This is asked of every such read, those
+   of the confirmation decodes of rule 2 included, whatever the budget left
    (02-profiles.md § Budget semantics); once the scan is cancelled no line
    is looked for and the read is not kept. The bars of a linear symbol are
-   many modules tall, so every row across them reads the same digits. The
-   bands start three modules away because a row across round or
-   heart-shaped modules reads alike on the two sides of each module: the
-   seventeen bars of the read are at least as many modules of the matrix
-   along its 51 modules, so the two sides lie less than three of its
-   modules apart. Fourteen
+   many modules tall, so every row across them reads the same digits. A
+   row across round or heart-shaped modules can read alike on the two
+   sides of a module, so the bands start some way from the row: three
+   modules of the read, for every symbology. That start is a measured
+   choice, not a bound. No width of a matrix module follows from the bars
+   of the read (a row can cross the two lobes of one heart and read two
+   bars there), so nothing proves that a band never holds the other side
+   of the module the row crossed. Measured on 1,400 synthetic QR Codes
+   drawn with heart-shaped modules (full profile, no budget): a start at
+   three modules refuses every UPC-E, EAN-8, EAN-13 and UPC-A read out of
+   the modules, as a start at the symbol's modules over its bars (67/22
+   for an EAN-8, 95/30 for an EAN-13 or a UPC-A) does, and on the real
+   symbols measured below it loses 29 renders of each EAN-8, EAN-13 and
+   UPC-A where the later start loses 36: it keeps bars six modules tall.
+   Fourteen
    modules along are half the end pattern, the quiet zone the reader
    requires after it, and five modules for a symbol turned from the rows,
    which slides along them from one row to the next. A straight row
@@ -359,23 +370,33 @@ protects reads it agrees with and keeps re-derivation running.
    the turn, and over none three modules from the row that read it once
    that height is under six modules (bars 12 modules tall turned 10
    degrees, 20 modules tall turned 20): such a symbol holds the row turned
-   toward its bars, and across a QR Code the turned row ends more than two
-   and a half of the read's modules from the first, in another row of the
-   matrix's modules. The eight digits rxing reads out of one row across a
-   QR Code drawn with heart-shaped or round modules read on that row, at
-   most on the other side of the same modules too, but at every scale of
-   the image, so rule 2 confirmed them: the report held a UPC-E inside the
-   QR Code or, where no reader had found the QR Code yet, the UPC-E in its
-   place, the walk having ended on it. Known loss: an upright UPC-E with
-   very short bars. Measured on clean renders at 4, 8 and 12 px per
-   module: read at mid-height (the symbol in the middle of its image),
-   bars five modules tall or less are refused and six are read; read at
-   the edge of its bars (the symbol off the middle row), bars three
-   modules tall or less are refused and four are read. From six modules
-   up, every render read without this rule is read with it: bars of 6, 12,
-   20, 40 and 69 modules, turned 0 to 25 degrees, in the middle of the
-   image and off its middle row, upside down and on their side, at 4 and
-   8 px per module.
+   toward its bars. Across a QR Code the turned row ends more than two and
+   a half of the read's modules from the first; that it then reads none of
+   the digits found in the modules is measured, as for the bands, not
+   derived. The digits rxing reads out of one row across a QR
+   Code drawn with heart-shaped or round modules (the eight of a UPC-E or
+   an EAN-8, the thirteen of an EAN-13) read on that row, at most on the
+   other side of the same modules too, but at every scale of the image:
+   rule 2 confirmed the UPC-E ones, and an EAN-8 or EAN-13 read needs no
+   confirmation. The report held the digits inside the QR Code or, where no
+   reader had found the QR Code yet, the digits in its place, the walk
+   having ended on them. Known loss: an upright symbol with very short
+   bars, read on one row only. Measured on clean renders of an EAN-8, an
+   EAN-13 and a UPC-A against a build without the rule, 658 renders of
+   each: bars 1 to 12, 20, 40 and 69 modules tall, turned 0 to 25 degrees,
+   in the middle of the image and off its middle row, upside down and on
+   their side, at 1.5 to 12 px per module. Read at mid-height (the symbol
+   in the middle of its image), bars five modules tall or less are refused
+   and six or more are read, except at 1.5 px per module, where six are
+   refused too; read at the edge of its bars (the symbol off the middle
+   row), bars three modules tall or less are refused and four or more are
+   read. Those 29 renders of each symbology are the only ones lost: every
+   other render read without the rule is read with it. Measured the same
+   way at 4 to 12 px per module, a UPC-E loses bars five modules tall or
+   less at mid-height and three or less at its edge. The rule also refuses
+   a wrong read: 18 renders of the UPC-A, turned about ten degrees, that
+   the build without it read as an EAN-8 of other digits read as nothing.
+   Blurred, compressed and noisy captures were not measured.
    Score cells and envelope probes (property 7) ask whether a published
    content still reads, and do not apply this rule.
 
