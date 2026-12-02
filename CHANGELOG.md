@@ -64,26 +64,25 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   family, which saves more on a QR code alone. On 2,806 such attempts it read
   the same QR-family symbols, but the recursion opens crops around the reads
   of the other families, and a QR code read only in such a crop would be lost,
-  so it is not exact. Measured with
-  and without `formats: ["qr_code"]`, full profile, no budget, against the
-  previous build: the reports of 1,400 synthetic QR codes, of the 221 images
-  of this repository (also with `formats` listing `qr_code`, `ean13` and
-  `data_bar_expanded`) and of 1,832 private renders are the same, durations
-  aside. Times are ratios of interleaved runs, one image at a time, on a
+  so it is not exact. Measured with and without `formats: ["qr_code"]`, full
+  profile, no budget, against the previous build: the reports of 1,400
+  synthetic QR codes, of the 221 images of this repository (also with
+  `formats` listing `qr_code`, `ean13` and `data_bar_expanded`) and of 1,832
+  private renders are the same, durations aside, and the score of the PDF417
+  fixture that rxing's tie-break varies from scan to scan on either build
+  (spec/04). Times are ratios of interleaved runs, one image at a time, on a
   machine that was not quiet, with the setting of an editor (full profile,
   budget 1500 ms, three score axes and three checks skipped). Of the images
   timed, QR codes drawn with rounded or engraved modules around a square
-  centre scan without `formats` in 4.5 to 7.2 ms native, against 40 to 43 ms
-  before and 3.6 to 4.3 ms for `qr_code` alone, and in 43 to 87 ms in wasm,
-  against 96 to 143 ms and 39 to 87 ms; rounded modules around a donut centre
-  in 21 ms native (62 before, 4.0 for `qr_code`) and 111 ms in wasm (165, 87).
-  Engraved and heart-shaped modules around a donut centre gain 4 to 7 %
-  native and 3 to 6 % in wasm, and stay 2.4 and 18 times slower than a scan
-  for `qr_code`. A scan with `formats: ["qr_code"]` takes the time it took.
-  The set runs, six images at a time, total 15 % less on the synthetic codes,
-  25 % less on the private renders and 3 % less on this repository's images,
-  and the same with `formats`; the six images they found slowest, timed again
-  one at a time, are as fast or faster.
+  centre scan without `formats` in 4.7 to 7.5 ms native, against 45 ms before
+  and 3.8 to 4.5 ms for `qr_code` alone, and in 45 to 92 ms in wasm, against
+  88 to 138 ms and 41 to 91 ms; rounded modules around a donut centre in 23 ms
+  native (62 before, 4.3 for `qr_code`) and 115 ms in wasm (159, 91).
+  Engraved and heart-shaped modules around a donut centre take the time they
+  took, within 4 % either way, and stay 2.3 and 17 times slower than a scan
+  for `qr_code`. A scan with `formats: ["qr_code"]` takes the time it took,
+  and the images the set runs found slowest, timed again one at a time, take
+  the time they took.
 
 ### Fixed
 
