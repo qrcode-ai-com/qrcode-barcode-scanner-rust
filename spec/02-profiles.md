@@ -148,7 +148,7 @@ An unrestricted scan leaves out only the passes that read no QR-family
 symbol where nothing else can be read (07-pipeline.md property 8): the
 completion for the other families, and the DataBar Expanded reader's own
 pass, where the image is one value outside the QR-family symbols known in
-it. Every reader of an unrestricted scan still reads the whole image, so
+it. Every reader of the general pass still reads the whole image, so
 `formats: ["qr_code"]` stays the cheaper scan of a QR code.
 
 The restriction also moves where the walk stops: the exit rule reads what

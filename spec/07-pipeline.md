@@ -280,8 +280,13 @@ Normative properties:
    earlier passes. That order decides what a step costs, never whether it
    passes.
 8. **What reads no QR-family symbol is left out where nothing else can be
-   read.** Two rules, both exact for the QR family: every QR-family read an
-   attempt makes is the one the whole pass makes.
+   read.** Two rules, both exact for the QR family: every QR-family read the
+   whole pass makes, the attempt makes too, and no other, but in one case
+   that only gains reads. The general pass and the DataBar Expanded reader's
+   own pass run under one panic guard, so where that reader panics on an
+   attempt the whole pass discards every `rxing` read of it, QR-family reads
+   included; with its pass left out, those reads stand. No set showed such
+   a panic.
    - *A node of one value is not read.* The recursion of the `rxing` pass
      (the root image, and each crop a read opens around it) reads nothing
      and opens nothing at a node whose pixels all have one value. Each crop
@@ -289,7 +294,8 @@ Normative properties:
      one colour there, plain or inverted, and reads nothing: pinned for
      each of them (each 1D reader, DataBar and DataBar Expanded, PDF417,
      Data Matrix, Aztec, MaxiCode, the QR readers) on black, grey and white
-     planes and crops from 1×1 to 512×512, none reading and none panicking.
+     planes and crops from 1×1 to 2048×2048, the largest side the engines
+     are given, none reading and none panicking.
    - *A pass that reads no QR-family symbol runs only where something else
      can be read.* An attempt runs `rqrr` first. When every pixel of the
      attempt image outside the QR-family symbols known in it has one value,
@@ -313,9 +319,9 @@ Normative properties:
    corners by their mean side over its 17 + 4 × version modules; a region
    no reader measured a grid of (`rxing` states no version), from its
    corners by their mean side over 177, the most modules along a side of
-   any QR-family symbol, so by at most one of its modules. Pixels of one
-   value outside those regions hold no bar, module or finder edge, so no
-   reader reads a symbol out of them. What is given up is a symbol of
+   any QR-family symbol, so by at most one of its mean modules. Pixels of
+   one value outside those regions hold no bar, module or finder edge, so
+   no reader reads a symbol out of them. What is given up is a symbol of
    another family drawn entirely inside a QR Code or within one module of
    its edge (inside its quiet zone), or under a located grid that is no QR
    Code, that only the left-out part would have read: a DataBar Expanded
@@ -336,14 +342,17 @@ Normative properties:
    left-out part would have made are not counted in
    `trace.stages[].detections_found`, nor its panics in
    `trace.engine_panics`, nor its reads towards `trace.saturation.reads`,
-   and `trace.stages[].ms` and `trace.total_ms` are shorter. Under a time
-   budget the time saved can let later attempts and stages run, so
+   and `trace.stages[].ms` and `trace.total_ms` are shorter. Where the
+   DataBar Expanded reader would have panicked, the `rxing` reads its panic
+   discarded stand: a detection's `engines` can list `rxing`, and a grid
+   `rqrr` only located or refused there can be read in that attempt. Under
+   a time budget the time saved can let later attempts and stages run, so
    `trace.stages`, `trace.stages[].transforms_tried`,
    `trace.budget_exhausted` and the detections can differ, as with any
-   faster build. An attempt that rebuilds the
-   walk's working plane reuses the pass made over it, and with it the
-   answer that pass had. Score cells, envelope probes and confirmation
-   decodes read one symbology and leave nothing out.
+   faster build. An attempt that rebuilds the walk's working plane reuses
+   the pass made over it, and with it the answer that pass had. Score
+   cells, envelope probes and confirmation decodes read one symbology and
+   leave nothing out.
 
 ## Acceptance
 

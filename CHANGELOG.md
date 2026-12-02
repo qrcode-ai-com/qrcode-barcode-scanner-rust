@@ -43,22 +43,28 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   right of and below each read, no longer reads a crop whose pixels all have
   one value: a plain area holds no edge, and every reader the pass can reach is
   pinned to read nothing there, and not to panic, on planes from 1×1 to
-  512×512. This holds with and without `formats`. An attempt that reads a
+  2048×2048. This holds with and without `formats`. An attempt that reads a
   QR-family symbology and other ones now runs `rqrr` first; when every pixel
   outside the QR-family symbols known in the attempt image, each grown by one
   of its modules, has one value, the attempt leaves out the DataBar Expanded
   reader's own pass and, after a pyramid read, the complementary pass for the
   other symbologies (spec/07, property 8). The general pass, where every
   reader of the stage runs, always reads the whole image, so every QR-family
-  read is the one before. What is given up: a symbol of another family drawn
-  entirely inside a QR code or within one module of its edge that only a
-  left-out pass would read. A scan with `formats` leaves a pass out only when
-  its list holds a QR-family symbology and another one: the complementary
-  pass, and with `data_bar_expanded` listed, its own pass. Not done:
-  restricting the general pass to the QR family, which saves more on a QR code
-  alone. On 2,806 such attempts it read the same QR-family symbols, but the
-  recursion opens crops around the reads of the other families, and a QR code
-  read only in such a crop would be lost, so it is not exact. Measured with
+  read is the one before. One case only gains reads: the general pass and the
+  DataBar Expanded pass run under one panic guard, so where that reader would
+  have panicked, the attempt now keeps the `rxing` reads the panic discarded
+  (not seen on any set). What is given up: a symbol of another family drawn
+  entirely inside a QR code or within one module of its edge, or under a
+  located grid that is no QR code, that only a left-out pass would read. A
+  scan with `formats` leaves a pass out only when its list holds a QR-family
+  symbology and another one: the complementary pass, and with
+  `data_bar_expanded` listed, its own pass. A list without a QR-family
+  symbology leaves its pass out only on an attempt image of one value, where
+  it reads nothing anyway. Not done: restricting the general pass to the QR
+  family, which saves more on a QR code alone. On 2,806 such attempts it read
+  the same QR-family symbols, but the recursion opens crops around the reads
+  of the other families, and a QR code read only in such a crop would be lost,
+  so it is not exact. Measured with
   and without `formats: ["qr_code"]`, full profile, no budget, against the
   previous build: the reports of 1,400 synthetic QR codes, of the 221 images
   of this repository (also with `formats` listing `qr_code`, `ean13` and
