@@ -1389,6 +1389,29 @@ mod tests {
         assert!(!same_symbol(beside, own));
     }
 
+    /// The measure is the mean of the four sides, each corner to the next:
+    /// a 10 × 10 square and a 16 × 4 rectangle around the same centre have
+    /// the same perimeter and measure alike, where a side and two diagonals
+    /// of each would put them 28 % apart.
+    #[test]
+    fn outlines_of_one_perimeter_measure_alike_whatever_their_shape() {
+        let around = |width: f32, height: f32| {
+            let (x, y) = (50.0 - width / 2.0, 50.0 - height / 2.0);
+            [
+                Point { x, y },
+                Point { x: x + width, y },
+                Point {
+                    x: x + width,
+                    y: y + height,
+                },
+                Point { x, y: y + height },
+            ]
+        };
+        let (square, flat) = (around(10.0, 10.0), around(16.0, 4.0));
+        assert!(same_symbol(square, flat));
+        assert!(same_symbol(flat, square));
+    }
+
     /// A read of `raw` at the `n`-th of a row of disjoint squares, its
     /// measured region recorded.
     #[cfg(feature = "engine-rxing")]

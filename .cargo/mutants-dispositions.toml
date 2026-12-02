@@ -205,6 +205,26 @@
 # unviable, the 3 argued here), the others by name against the whole suite.
 # Now 50 equivalent · 13 timeout-structural · 1 debt.
 
+# Extended (2026-12-02) after deep-checks run 46879862457 (tree e328139e):
+# six mutants of the narrowing of the other families' passes (07-pipeline
+# property 8) came back missed with no disposition. Tests now catch four
+# of them. The outline match of
+# reconcile.rs is checked on two outlines of one perimeter and two shapes,
+# which a measure of one side and two diagonals tells apart (same_symbol's
+# `%` -> `/`). The two tests built on the unreadable version 2-M grid of
+# ladder.rs now check their premise, the clean stream reading and the
+# corrupted codewords past what its error correction corrects, so an
+# emptied helper fails them (unreadable's three return values). The other
+# two are equivalent and argued below: same_symbol's `/ 4.0` -> `* 4.0`, a
+# common scale of two measures compared only with each other, and the grid
+# collect_attempt rescales in a refusal nothing reads. Measured with
+# cargo-mutants on the tree of the commit that carries this paragraph:
+# every mutant of same_symbol, collect_attempt and unreadable, all
+# features, against the tests of reconcile.rs, ladder.rs and lib.rs (a
+# part of the suite, so what it catches the whole suite catches); these
+# two alone missed. No entry moved. Now 52 equivalent · 13
+# timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -398,6 +418,20 @@ reason = """\
   Only a hand-built tie, which the fold leaves unspecified, could tell them apart"""
 
 [[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
+line = 350
+column = 13
+mutation = "replace / with * in same_symbol"
+category = "equivalent"
+reason = """\
+  the mean side's `/ 4.0` -> `* 4.0` scales both outlines' measures by the same 16, and the test \
+  compares them only with each other (a_side <= 1.25 * b_side and the reverse). Scaling an f32 by \
+  4.0 either way is an exponent shift, exact for every finite side an outline of image points \
+  gives (sums of hypot far below overflow, and either 0 or far above the subnormal range), and \
+  the rounding of 1.25 * x commutes with it, so both comparisons answer alike for every pair of \
+  outlines; a degenerate outline compares 0 <= 0 either way, a non-finite one stays non-finite"""
+
+[[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
 line = 538
 column = 14
@@ -463,6 +497,21 @@ reason = """\
   outside the determinism contract; only a machine-speed lower bound could see it, which the \
   crate forbids — untestable rather than strictly equivalent, argued in .cargo/mutants.toml \
   (anchored there at 1003:49 before code above it grew)"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/ladder.rs"
+line = 1303
+column = 17
+mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
+category = "equivalent"
+reason = """\
+  the rescaled grid is never read: collect_attempt hands its refusals only to ReadStore::refuse, \
+  whose record (Refused::new, Refused::again) keeps the port key, rqrr's bytes and the place, \
+  never `grid`. The mask of the search for the other families reads the attempt's own rqrr \
+  refusals, in attempt space, before they are collected (Run::nothing_but_qr_codes), and \
+  qr_regions keeps accepted reads only. Without the field the grid stays in attempt space in a \
+  value nothing reads: no report, pass or allocation changes. The rescale is dead code that a \
+  later change to the ladder can remove, and this mutant with it"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
