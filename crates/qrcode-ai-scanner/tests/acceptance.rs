@@ -595,6 +595,24 @@ fn a_upce_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
         [(Symbology::QrCode, HEART_URL.to_owned())]
     );
     assert_eq!(stages(&report), ["pyramid", "direct"]);
+    // the plane holds nothing outside the QR Code rqrr read: rxing reads the
+    // QR family alone there, and no digits at all (07-pipeline property 8)
+    assert_eq!(found(&report), [1, 0]);
+}
+
+#[test]
+fn a_upce_read_on_one_line_of_a_qr_code_beside_something_else_is_held_to_a_second_line() {
+    // the same QR Code with one pixel of its margin a step darker: something
+    // else than the QR Code may be read there, so rxing reads every family
+    // and delivers the digits, and their second line refuses them
+    let mut img = heart_qr(HEART_URL, Outline::Square);
+    img.put_pixel(0, 0, image::Luma([254]));
+    let report = scan(&png(&img), ScanProfile::Full.config());
+    assert_eq!(
+        published(&report),
+        [(Symbology::QrCode, HEART_URL.to_owned())]
+    );
+    assert_eq!(stages(&report), ["pyramid", "direct"]);
     // the read rxing delivered is still counted
     assert_eq!(found(&report), [2, 0]);
 }

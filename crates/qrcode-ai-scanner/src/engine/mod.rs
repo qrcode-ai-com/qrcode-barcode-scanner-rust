@@ -242,6 +242,14 @@ thread_local! {
         const { std::cell::Cell::new(None) };
 }
 
+#[cfg(all(test, feature = "engine-rxing"))]
+thread_local! {
+    /// Test-only: while `Some`, the filter of every rxing pass
+    /// [`decode_narrowed`] runs on this thread, in order.
+    pub(crate) static RXING_PASSES: std::cell::RefCell<Option<Vec<FormatFilter>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
 /// Test-only: the injected panic of [`PROBE_PANICS`].
 #[cfg(all(test, feature = "engine-rxing"))]
 fn inject_probe_panic(filter: FormatFilter) {
@@ -328,16 +336,22 @@ pub(crate) fn decode_all(luma: &LumaImage) -> EngineOutcome {
 
 /// Decode under a format filter.
 pub(crate) fn decode_filtered(luma: &LumaImage, filter: FormatFilter) -> EngineOutcome {
-    let mut outcome = EngineOutcome::default();
+    decode_narrowed(luma, filter, |_| Some(filter))
+}
 
-    #[cfg(feature = "engine-rxing")]
-    if let Some(found) = run_engine(&mut outcome.panics, || {
-        #[cfg(test)]
-        inject_probe_panic(filter);
-        rxing_engine::decode(luma, filter)
-    }) {
-        outcome.detections.extend(found);
-    }
+/// [`decode_filtered`] whose rxing pass reads what `rxing` answers once it
+/// has seen the rqrr pass over the same image: `filter`, a narrower filter,
+/// or nothing (`None`). rqrr runs first and as [`decode_filtered`] runs it;
+/// rxing's reads still come first in the outcome, so the pass answered
+/// `Some(filter)` is the pass of [`decode_filtered`]. The two readers are
+/// functions of the image alone, so the order they run in changes nothing
+/// else.
+pub(crate) fn decode_narrowed(
+    luma: &LumaImage,
+    filter: FormatFilter,
+    rxing: impl FnOnce(&EngineOutcome) -> Option<FormatFilter>,
+) -> EngineOutcome {
+    let mut outcome = EngineOutcome::default();
 
     // a single-symbology pass (score cells, envelope probes) discards the
     // rescue candidates: their orientation is never worth an RS there
@@ -354,6 +368,27 @@ pub(crate) fn decode_filtered(luma: &LumaImage, filter: FormatFilter) -> EngineO
         outcome.rescue.extend(pass.rescue);
         outcome.refused.extend(pass.refused);
     }
+    #[cfg(not(feature = "engine-rqrr"))]
+    let _ = filter;
+
+    #[cfg(feature = "engine-rxing")]
+    if let Some(narrowed) = rxing(&outcome)
+        && let Some(found) = run_engine(&mut outcome.panics, || {
+            #[cfg(test)]
+            RXING_PASSES.with(|passes| {
+                if let Some(passes) = passes.borrow_mut().as_mut() {
+                    passes.push(narrowed);
+                }
+            });
+            #[cfg(test)]
+            inject_probe_panic(narrowed);
+            rxing_engine::decode(luma, narrowed)
+        })
+    {
+        outcome.detections.splice(0..0, found);
+    }
+    #[cfg(not(feature = "engine-rxing"))]
+    let _ = rxing;
 
     outcome
 }
@@ -469,6 +504,52 @@ mod tests {
         assert_eq!(d.raw, payload.as_bytes());
         assert_eq!(d.ec, Some(EcLevel::Q));
         assert_eq!(outcome.panics, 0);
+    }
+
+    /// The engines of each read of `outcome`, in order.
+    fn engines(outcome: &EngineOutcome) -> Vec<EngineKind> {
+        outcome.detections.iter().map(|d| d.engine).collect()
+    }
+
+    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[test]
+    fn a_narrowed_pass_runs_rqrr_first_and_keeps_rxings_reads_first() {
+        let (luma, version) = qr_luma(b"https://qrcode-ai.com/narrowed", qrcode::EcLevel::M, 4);
+        let passes = || RXING_PASSES.with(|passes| passes.borrow_mut().replace(Vec::new()));
+        RXING_PASSES.with(|passes| passes.replace(Some(Vec::new())));
+        let mut seen = None;
+        let narrowed = decode_narrowed(&luma, FormatFilter::All, |rqrr| {
+            seen = Some((engines(rqrr), rqrr.rescue.len(), rqrr.panics));
+            Some(FormatFilter::QrFamily)
+        });
+        // the question sees rqrr's pass alone, before rxing runs
+        assert_eq!(seen, Some((vec![EngineKind::Rqrr], 0, 0)));
+        assert_eq!(passes(), Some(vec![FormatFilter::QrFamily]));
+        assert_eq!(engines(&narrowed), [EngineKind::Rxing, EngineKind::Rqrr]);
+        let rqrr = &narrowed.detections[1];
+        assert_eq!(rqrr.version, Some(version));
+        assert!(rqrr.matrix_region.is_some());
+        // answered with the filter itself, it is decode_filtered's pass
+        let whole = decode_narrowed(&luma, FormatFilter::All, |_| Some(FormatFilter::All));
+        assert_eq!(passes(), Some(vec![FormatFilter::All]));
+        assert_eq!(
+            format!("{:?}", whole.detections),
+            format!("{:?}", decode_filtered(&luma, FormatFilter::All).detections)
+        );
+        assert_eq!(passes(), Some(vec![FormatFilter::All]));
+        // answered nothing, rxing does not run
+        let alone = decode_narrowed(&luma, FormatFilter::All, |_| None);
+        assert_eq!(passes(), Some(Vec::new()));
+        assert_eq!(engines(&alone), [EngineKind::Rqrr]);
+        // a filter rqrr does not read asks with nothing seen
+        let mut seen = None;
+        let other = decode_narrowed(&luma, FormatFilter::NonQr, |rqrr| {
+            seen = Some(rqrr.detections.len());
+            None
+        });
+        assert_eq!(seen, Some(0));
+        assert_eq!(engines(&other), Vec::<EngineKind>::new());
+        RXING_PASSES.with(|passes| passes.replace(None));
     }
 
     #[cfg(feature = "engine-rqrr")]

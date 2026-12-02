@@ -142,6 +142,15 @@
 # (2144 -> 2173). No category changed.
 
 # Re-anchored (2026-12-01) on the tree of the commit that carries this
+# paragraph. Reading the other families only where something else can be
+# read (07-pipeline property 8) added lines to ladder.rs above two of its
+# four entries: Run::stage 1474 -> 1534 and exclude_matrix_regions
+# 1876 -> 2070, the columns and the statements unchanged. The Run::stage
+# exclusion of .cargo/mutants.toml moved with its entry, and so did the
+# self-test anchors of scripts/check-mutants-outcome.py (1474 -> 1534, and
+# the Run::finish sibling 2173 -> 2367). No category changed.
+
+# Re-anchored (2026-12-01) on the tree of the commit that carries this
 # paragraph. The second scan line of a UPC-E read (07-pipeline § Acceptance,
 # rule 3) added lines to ladder.rs above its four entries: +5, +37, +284.
 # Each was matched to the one generated mutant with the same file, column,
@@ -430,7 +439,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1474
+line = 1534
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -442,7 +451,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1876
+line = 2070
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"

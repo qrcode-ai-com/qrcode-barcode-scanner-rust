@@ -635,6 +635,9 @@ impl ReadStore {
     /// Measured regions of admitted QR-family engine reads, in original
     /// image space. Candidate-only grids and refused/held reads never mask
     /// another family's search; duplicate payloads retain distinct places.
+    /// (Whether anything outside the QR Codes is left to read at all,
+    /// 07-pipeline property 8, also counts the grids rqrr measured in the
+    /// attempt it asks for: a region of one value is read by no family.)
     #[cfg(feature = "engine-rxing")]
     pub(crate) fn qr_regions(&self) -> Vec<[Point; 4]> {
         let mut regions = Vec::new();

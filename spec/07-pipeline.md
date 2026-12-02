@@ -48,7 +48,8 @@ Normative properties:
    eight the time of a 1280×720 frame holding a single EAN-13.
    The pyramid's reads and those of the complementary pass enter the same
    content reconciliation; the completion uses the
-   existing `direct` trace stage. Only during this complementary pass, the
+   existing `direct` trace stage, and runs no reader where property 8
+   finds nothing outside the QR Codes. Only during this complementary pass, the
    measured convex regions of already admitted QR reads are masked on its
    cloned work plane, so their module texture cannot become a neighboring
    non-QR detection (at most 16 regions per content, 256 in all). The
@@ -277,6 +278,31 @@ Normative properties:
    tried cheapest expected first, from the wall time of the judgment's
    earlier passes. That order decides what a step costs, never whether it
    passes.
+8. **Other families are read only where something else can be read.** An
+   attempt whose stage reads the QR family and other symbologies (an
+   unrestricted stage, or a `formats` list holding both) runs `rqrr`
+   first. When every pixel of the attempt image outside the QR-family
+   symbols known in it has one value, `rxing` reads the QR family alone
+   there; an attempt that reads only other families (the complementary
+   pass of property 2) then runs no reader. The symbols known are those
+   the walk admitted before the attempt (the measured regions property 2
+   masks) and the grids `rqrr` measured in it: decoded, refused, or
+   located with format information that reads. Each region is grown
+   outward by one of its modules: its mean side over the 17 + 4 × version
+   modules of its version, over 21 when the version is not measured. A
+   region of one value holds no bar, module or finder edge, so no reader
+   reads a symbol out of it: whatever another family would read in that
+   attempt lies over a QR-family symbol, the module texture property 2
+   already keeps out of the completion. The rule gives up a real symbol of
+   another family drawn entirely inside a QR Code or within one module of
+   its edge (inside its quiet zone), and one covered by a located grid
+   that is no QR Code; a symbol with a single pixel outside those regions
+   is read as before. An attempt that rebuilds the walk's working plane
+   reuses the pass made over it, and with it the answer that pass had. Reads
+   such a pass leaves out are not counted in
+   `trace.stages[].detections_found`. Score cells, envelope probes and
+   confirmation decodes read one symbology and never narrow. With
+   `formats` listing only QR-family symbologies nothing changes.
 
 ## Acceptance
 

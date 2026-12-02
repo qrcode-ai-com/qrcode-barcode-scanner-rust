@@ -37,6 +37,32 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   one at a time takes the same time (37 to 39 s on one machine for either).
   No read is gained or lost on those images, so this is an upkeep of the
   dependencies, not an improvement of the reads.
+- **A scan without `formats` leaves the other readers out where only a QR code
+  can be read.** Without `formats`, every attempt also ran the 1D, PDF417,
+  Data Matrix, Aztec and MaxiCode readers over the whole image, where on a QR
+  code drawn on a plain background they could only walk the QR code's own
+  modules. An attempt now runs the QR readers first; when every pixel outside
+  the QR codes known in that image, each grown by one of its modules, has one
+  value, the other readers are left out of that attempt (spec/07, property 8).
+  Pixels of one value hold no edge, so no reader could read a symbol there.
+  What is given up: a symbol of another family drawn entirely inside a QR code
+  or within one module of its edge, or under a located grid that is no QR
+  code. A symbol with one pixel outside those regions is read as before, and a
+  scan with `formats` is unchanged. Measured on the 1,400 synthetic QR codes,
+  the 221 images of this repository and the real-symbol renders of the entry
+  below, full profile, no budget: the reports are those of the previous build
+  except `detections_found`, which no longer counts the reads the other
+  families made out of a QR code's modules: reads the second scan line refuses
+  and no build publishes. Measured one image at a time with the setting of an
+  editor (full profile, budget 1500 ms, three score axes and three checks
+  skipped), native: QR codes drawn with rounded or engraved modules whose code
+  a QR reader locates in the first attempt scan without `formats` in 4.5 to
+  7.1 ms, against 42 to 63 ms before and 3.6 to 4.3 ms for `qr_code` alone.
+  Where no QR reader locates the code in the first two stages, the other
+  readers still run there: two such images gain 27 and 70 % and stay 1.9 and
+  5.4 times slower than a scan for `qr_code`. An image of one value scans 2 to
+  7 times faster. A scan with `formats` takes the time it took, and no image
+  measured scans slower.
 
 ### Fixed
 
