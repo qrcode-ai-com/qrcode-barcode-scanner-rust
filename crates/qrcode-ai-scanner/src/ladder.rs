@@ -976,7 +976,8 @@ impl Run<'_> {
         let side = dims.0.max(dims.1);
         read.scales = Some((side, side));
         read.geometry = geometry;
-        read.matrix_regions.extend(hit.matrix_region.map(place));
+        read.matrix_regions
+            .extend(hit.matrix_region.map(|region| region.mapped(place)));
         read.observations.extend(observation(
             hit.footprint.rescaled(dims, self.orig),
             rank,
@@ -1101,6 +1102,7 @@ impl Run<'_> {
                         port: Some(engine::port_key(port)),
                         rqrr: None,
                         place: read.location,
+                        grid: None,
                     });
                 }
                 Located::Refused { .. } | Located::Unverified => i += 1,
@@ -1298,6 +1300,9 @@ impl Run<'_> {
             .into_iter()
             .map(|refusal| Refusal {
                 place: refusal.place.map(|place| rescaled(place, dims, self.orig)),
+                grid: refusal
+                    .grid
+                    .map(|grid| grid.mapped(|outer| rescaled(outer, dims, self.orig))),
                 ..refusal
             })
             .collect();
@@ -1387,6 +1392,60 @@ impl Run<'_> {
         u32::try_from(delivered - outcome.detections.len()).unwrap_or(u32::MAX)
     }
 
+    /// The engines' pass over `img` under `filter`, the passes that read
+    /// no QR-family symbol left out where nothing but QR-family symbols can
+    /// be read ([`Run::nothing_but_qr_codes`], 07-pipeline property 8), as
+    /// `narrowed` answers. rqrr's pass over `img` is part of that question,
+    /// so it runs first ([`engine::decode_narrowed`]).
+    fn decode(&self, img: &LumaImage, filter: engine::FormatFilter) -> engine::EngineOutcome {
+        #[cfg(feature = "engine-rxing")]
+        if let Some(narrowed) = narrowed(filter) {
+            return engine::decode_narrowed(img, filter, |rqrr| {
+                if self.nothing_but_qr_codes(img, rqrr) {
+                    narrowed
+                } else {
+                    Some(engine::RxingPass::Whole(filter))
+                }
+            });
+        }
+        #[cfg(not(feature = "engine-rxing"))]
+        let _ = self;
+        engine::decode_filtered(img, filter)
+    }
+
+    /// Whether every pixel of `img` outside the QR-family symbols known in
+    /// it has one value. The symbols are those the walk admitted
+    /// ([`ReadStore::qr_regions`]) and the grids rqrr measured in this pass
+    /// (`rqrr`): read, refused, or located with format information that
+    /// reads. Each is grown by one of its modules ([`grown`]). Pixels
+    /// of one value hold no transition, so no reader reads a symbol out of
+    /// them: whatever another family would read in `img` lies over a
+    /// QR-family symbol or within one module of its edge.
+    #[cfg(feature = "engine-rxing")]
+    fn nothing_but_qr_codes(&self, img: &LumaImage, rqrr: &engine::EngineOutcome) -> bool {
+        let dims = (img.width(), img.height());
+        let admitted = self
+            .store
+            .qr_regions()
+            .into_iter()
+            .map(|region| region.mapped(|corners| rescaled(corners, self.orig, dims)));
+        let read = rqrr.detections.iter().filter_map(|hit| hit.matrix_region);
+        let refused = rqrr.refused.iter().filter_map(|refusal| {
+            refusal.place.map(|corners| engine::MatrixRegion {
+                corners,
+                grid: refusal.grid,
+            })
+        });
+        let located = rqrr.rescue.iter().map(located_region);
+        let regions: Vec<([Point; 4], f32)> = admitted
+            .chain(read)
+            .chain(refused)
+            .chain(located)
+            .map(grown)
+            .collect();
+        flat_outside(img, &regions)
+    }
+
     /// The engines' pass over one attempt image under `filter`.
     ///
     /// Several attempts of a walk can build the same image: a contrast
@@ -1400,7 +1459,9 @@ impl Run<'_> {
     /// like any other — only the engines' time is not spent twice. (Where a
     /// reader is not a function of its image — rxing's PDF417 tie-break,
     /// spec/04 § Determinism — the first pass's answer stands for the
-    /// plane.)
+    /// plane, and so it does where the QR-family symbols the walk had
+    /// admitted by then left out the passes that read no QR-family symbol
+    /// ([`Run::decode`]).)
     ///
     /// The second lines of the pass's reads are part of it
     /// ([`Run::hold_to_second_line`]): they are looked for once, before the
@@ -1422,7 +1483,7 @@ impl Run<'_> {
         }
         #[cfg(test)]
         ENGINE_PASSES.with(|passes| passes.set(passes.get() + 1));
-        let mut outcome = engine::decode_filtered(img, filter);
+        let mut outcome = self.decode(img, filter);
         let single_line = self.hold_to_second_line(img, &mut outcome);
         if plain {
             self.plane_passes
@@ -1859,6 +1920,170 @@ fn cropped(img: &LumaImage, (left, top): (u32, u32), (right, bottom): (u32, u32)
     LumaImage::new(data, right - left, bottom - top)
 }
 
+/// What is left out of an rxing pass under `filter` where nothing but
+/// QR-family symbols can be read ([`Run::decode`]), if anything: the whole
+/// pass (`Some(None)`) when `filter` reads no QR-family symbology; the
+/// `DataBar` Expanded reader's own pass over the image when `filter` reads
+/// that symbology and the QR family (that pass reads `DataBar` Expanded
+/// alone); `None` otherwise. What stays is the pass under `filter`, so
+/// every QR-family read stays. Single-symbology passes never come here.
+#[cfg(feature = "engine-rxing")]
+#[expect(clippy::option_option, reason = "as is (None), no rxing (Some(None))")]
+fn narrowed(filter: engine::FormatFilter) -> Option<Option<engine::RxingPass>> {
+    use engine::FormatFilter as F;
+    match filter {
+        F::All => Some(Some(engine::RxingPass::WithoutExpanded(filter))),
+        F::NonQr => Some(None),
+        F::Set(set) if set.qr_family().is_empty() && !set.non_qr().is_empty() => Some(None),
+        F::Set(set) if !set.qr_family().is_empty() && set.contains(Symbology::DataBarExpanded) => {
+            Some(Some(engine::RxingPass::WithoutExpanded(filter)))
+        }
+        F::QrFamily | F::Only(_) | F::Set(_) => None,
+    }
+}
+
+/// The most modules along a side of a QR-family symbol: a version 40 QR
+/// Code's 177 (an rMQR has at most 139 along its long side, a Micro QR 17).
+#[cfg(feature = "engine-rxing")]
+const MOST_MODULES: u16 = 177;
+
+/// The QR-family symbol measured at `region` and how far past it one of
+/// its modules reaches: its grid's outer corners and their mean side over
+/// its modules, or, where no reader measured a grid, the region's corners
+/// and their mean side over [`MOST_MODULES`] — never more than one of its
+/// mean modules, whatever the symbol (under perspective, a module along the
+/// far edge is smaller than the mean).
+#[cfg(feature = "engine-rxing")]
+fn grown(region: engine::MatrixRegion) -> ([Point; 4], f32) {
+    let (corners, modules) = region.grid.map_or((region.corners, MOST_MODULES), |grid| {
+        (grid.outer, grid.modules)
+    });
+    (corners, mean_side(corners) / f32::from(modules))
+}
+
+/// The grid rqrr located at `candidate` by format information that reads:
+/// its corners, and its 17 + 4 × version modules along a side.
+#[cfg(feature = "engine-rxing")]
+fn located_region(candidate: &crate::rescue::RescueCandidate) -> engine::MatrixRegion {
+    let modules = 17 + 4 * usize::from(candidate.version);
+    engine::MatrixRegion {
+        corners: candidate.corners,
+        grid: engine::Grid::of_rqrr(candidate.corners, modules, candidate.pixel),
+    }
+}
+
+/// The mean length of the four sides of `quad`.
+#[cfg(feature = "engine-rxing")]
+fn mean_side(quad: [Point; 4]) -> f32 {
+    (0..4)
+        .map(|i| {
+            let (a, b) = (quad[i], quad[(i + 1) % 4]);
+            (b.x - a.x).hypot(b.y - a.y)
+        })
+        .sum::<f32>()
+        / 4.0
+}
+
+/// Whether every pixel of `img` whose centre lies outside each of `regions`
+/// has one value — true when none does. A region is a convex quad grown
+/// outward by its distance: a centre is inside when it is no farther than
+/// that outside each of the quad's four sides. A region that is no convex
+/// quad of finite points, or whose distance is not finite, holds no pixel.
+#[cfg(feature = "engine-rxing")]
+fn flat_outside(img: &LumaImage, regions: &[([Point; 4], f32)]) -> bool {
+    let width = img.width() as usize;
+    let sides: Vec<[[f32; 3]; 4]> = regions
+        .iter()
+        .filter_map(|&(quad, grown)| half_planes(quad, grown))
+        .collect();
+    let mut value = None;
+    let mut spans = Vec::new();
+    for (y, row) in img.data().chunks_exact(width.max(1)).enumerate() {
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "a row of the validated, engine-capped image: exact in f32"
+        )]
+        let centre = y as f32 + 0.5;
+        spans.clear();
+        spans.extend(sides.iter().map(|planes| row_span(planes, centre, width)));
+        spans.push((width, width));
+        spans.sort_unstable();
+        let mut x = 0;
+        for &(start, end) in &spans {
+            if start > x {
+                let outside = &row[x..start];
+                let one = *value.get_or_insert(outside[0]);
+                if outside.iter().any(|&pixel| pixel != one) {
+                    return false;
+                }
+            }
+            x = x.max(end);
+        }
+    }
+    true
+}
+
+/// The four sides of a convex quad grown by `grown`, each as `[a, b, c]`: a
+/// point (x, y) is inside when `a·x + b·y + c ≥ 0` for each. `None` for a
+/// quad that is not convex, a point or a distance that is not finite.
+#[cfg(feature = "engine-rxing")]
+fn half_planes(quad: [Point; 4], grown: f32) -> Option<[[f32; 3]; 4]> {
+    if !grown.is_finite() {
+        return None;
+    }
+    let turns: [f32; 4] = std::array::from_fn(|i| {
+        let (a, b, c) = (quad[i], quad[(i + 1) % 4], quad[(i + 2) % 4]);
+        (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)
+    });
+    let sign = if turns.iter().all(|v| v.is_finite() && *v > 0.0) {
+        1.0
+    } else if turns.iter().all(|v| v.is_finite() && *v < 0.0) {
+        -1.0
+    } else {
+        return None;
+    };
+    // no corner is infinite or NaN (its turns would be too), no side a point (two would be 0)
+    let mut planes = [[0.0; 3]; 4];
+    for (i, plane) in planes.iter_mut().enumerate() {
+        let (a, b) = (quad[i], quad[(i + 1) % 4]);
+        let (dx, dy) = (b.x - a.x, b.y - a.y);
+        let length = dx.hypot(dy);
+        // the signed distance of (x, y) to the side, positive inward:
+        // sign · (dx · (y - a.y) - dy · (x - a.x)) / length
+        let (along_x, along_y) = (-sign * dy / length, sign * dx / length);
+        *plane = [along_x, along_y, grown - along_x * a.x - along_y * a.y];
+    }
+    Some(planes)
+}
+
+/// The pixels of the row at `centre` whose centres are inside `planes`
+/// ([`half_planes`]), as `start..end` within `0..width`, empty when none is.
+#[cfg(feature = "engine-rxing")]
+#[expect(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "a column of the validated, engine-capped image, clamped to it"
+)]
+fn row_span(planes: &[[f32; 3]; 4], centre: f32, width: usize) -> (usize, usize) {
+    let (mut low, mut high) = (f32::NEG_INFINITY, f32::INFINITY);
+    for &[a, b, c] in planes {
+        // a · x + rest ≥ 0. A side along the row has a = ±0: the bound is
+        // then -∞ or +∞ (the whole row or none of it), or NaN on the
+        // boundary itself, which max and min pass over (the row is inside)
+        let rest = b * centre + c;
+        if a.is_sign_positive() {
+            low = low.max(-rest / a);
+        } else {
+            high = high.min(-rest / a);
+        }
+    }
+    // a pixel x is inside when low ≤ x + 0.5 ≤ high
+    let start = (low - 0.5).ceil().clamp(0.0, width as f32) as usize;
+    let end = ((high - 0.5).floor() + 1.0).clamp(0.0, width as f32) as usize;
+    (start, end.max(start))
+}
+
 /// The non-QR completion searches outside already decoded QR symbols.
 /// Preserve every pixel outside the actual convex footprint: its bounding
 /// rectangle could also contain a genuine adjacent barcode. This plane is
@@ -2037,7 +2262,7 @@ pub(crate) fn run_seeded(
                             let work = (luma.width(), luma.height());
                             let regions: Vec<_> = regions
                                 .iter()
-                                .map(|&region| rescaled(region, original, work))
+                                .map(|region| rescaled(region.corners, original, work))
                                 .collect();
                             exclude_matrix_regions(luma, &regions)
                         })],
@@ -3728,6 +3953,7 @@ mod ladder_mutant_kills {
             port: Some(zzz.clone()),
             rqrr: None,
             place: Some(elsewhere),
+            grid: None,
         });
         let doubled = |corners: [Point; 4]| {
             corners.map(|p| Point {
@@ -4020,6 +4246,7 @@ mod ladder_mutant_kills {
                 }),
                 rqrr: None,
                 place: Some(place),
+                grid: None,
             },
             0,
         );
@@ -4074,6 +4301,7 @@ mod ladder_mutant_kills {
                 port: Some(signalled.clone()),
                 rqrr: None,
                 place: None,
+                grid: None,
             },
             0,
         );
@@ -4124,6 +4352,7 @@ mod ladder_mutant_kills {
                 port: Some(signalled.clone()),
                 rqrr: None,
                 place: Some(square_at(0.0)),
+                grid: None,
             },
             0,
         );
@@ -5683,5 +5912,647 @@ mod second_line {
         let (other, refused) = run.engine_pass(&tall, engine::FormatFilter::All);
         assert_eq!((other.detections.len(), refused), (1, 0));
         assert_eq!(run.plane_passes.len(), 1);
+    }
+}
+
+#[cfg(all(test, feature = "engine-rxing"))]
+mod qr_codes_alone {
+    //! An attempt runs the rxing passes that read no QR-family symbol only
+    //! where something else than QR-family symbols can be read
+    //! ([`Run::decode`]): outside the QR Codes known in it, a plane of one
+    //! value holds nothing.
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use super::*;
+    use crate::input::{ImageInput, Limits};
+    use crate::transform::normalize;
+    use engine::FormatFilter as F;
+    use engine::RxingPass::{Whole, WithoutExpanded};
+    use pretty_assertions::assert_eq;
+
+    fn point(x: f32, y: f32) -> Point {
+        Point { x, y }
+    }
+
+    /// A `width` x `height` plane of `value`, the listed pixels at 0.
+    fn plane(width: u32, height: u32, value: u8, dark: &[(u32, u32)]) -> LumaImage {
+        let mut data = vec![value; (width * height) as usize];
+        for &(x, y) in dark {
+            data[(y * width + x) as usize] = 0;
+        }
+        LumaImage::new(data, width, height)
+    }
+
+    /// The square from (10, 10) to (30, 30).
+    fn square() -> [Point; 4] {
+        [
+            point(10.0, 10.0),
+            point(30.0, 10.0),
+            point(30.0, 30.0),
+            point(10.0, 30.0),
+        ]
+    }
+
+    #[test]
+    fn a_region_reaches_its_distance_past_each_side_and_no_farther() {
+        let square = square();
+        let reversed = [square[3], square[2], square[1], square[0]];
+        for quad in [square, reversed] {
+            // grown by 1.5: a pixel centre exactly that far out is inside,
+            // the corners grow square
+            let holds = |x, y| flat_outside(&plane(40, 40, 255, &[(x, y)]), &[(quad, 1.5)]);
+            for (x, y) in [
+                (20, 20),
+                (10, 10),
+                (31, 20),
+                (8, 20),
+                (20, 8),
+                (20, 31),
+                (31, 31),
+                (8, 8),
+            ] {
+                assert!(holds(x, y), "({x}, {y}) is inside {quad:?}");
+            }
+            for (x, y) in [
+                (32, 20),
+                (7, 20),
+                (20, 7),
+                (20, 32),
+                (0, 0),
+                (39, 39),
+                (39, 20),
+                (20, 0),
+            ] {
+                assert!(!holds(x, y), "({x}, {y}) is outside {quad:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_turned_region_holds_the_pixels_of_its_own_shape() {
+        let diamond = [
+            point(20.0, 4.0),
+            point(36.0, 20.0),
+            point(20.0, 36.0),
+            point(4.0, 20.0),
+        ];
+        let holds = |x, y, grown| flat_outside(&plane(40, 40, 255, &[(x, y)]), &[(diamond, grown)]);
+        // the centre and a pixel by each corner
+        for (x, y) in [(20, 20), (20, 5), (34, 19), (19, 34), (5, 20)] {
+            assert!(holds(x, y, 0.0), "({x}, {y}) is inside");
+        }
+        // the corners of its bounding box
+        for (x, y) in [(5, 5), (34, 5), (34, 34), (5, 34)] {
+            assert!(!holds(x, y, 0.0), "({x}, {y}) is outside");
+        }
+        // the centre of (5, 5) is 13 / √2 ≈ 9.19 px out of its nearest side
+        assert!(holds(5, 5, 9.5));
+        assert!(!holds(5, 5, 9.0));
+    }
+
+    #[test]
+    fn a_plane_is_flat_outside_its_regions_when_the_pixels_left_have_one_value() {
+        // no region: the whole plane, whatever its one value
+        assert!(flat_outside(&plane(16, 9, 255, &[]), &[]));
+        assert!(flat_outside(&plane(16, 9, 7, &[]), &[]));
+        for pixel in [(0, 0), (15, 0), (0, 8), (15, 8), (7, 4)] {
+            assert!(!flat_outside(&plane(16, 9, 7, &[pixel]), &[]), "{pixel:?}");
+        }
+        // a region over the whole plane leaves no pixel to compare
+        let noise: Vec<u8> = (0..16u32 * 9)
+            .map(|i| u8::try_from(i * 37 % 256).unwrap())
+            .collect();
+        let everything = [
+            point(-1.0, -1.0),
+            point(17.0, -1.0),
+            point(17.0, 10.0),
+            point(-1.0, 10.0),
+        ];
+        assert!(flat_outside(
+            &LumaImage::new(noise, 16, 9),
+            &[(everything, 0.0)]
+        ));
+        // two regions apart, in either order, and a third over both
+        let left = [
+            point(2.0, 2.0),
+            point(6.0, 2.0),
+            point(6.0, 7.0),
+            point(2.0, 7.0),
+        ];
+        let right = [
+            point(9.0, 2.0),
+            point(13.0, 2.0),
+            point(13.0, 7.0),
+            point(9.0, 7.0),
+        ];
+        let over = [
+            point(4.0, 2.0),
+            point(11.0, 2.0),
+            point(11.0, 7.0),
+            point(4.0, 7.0),
+        ];
+        let inside = plane(16, 9, 255, &[(3, 3), (10, 5), (12, 6)]);
+        assert!(flat_outside(&inside, &[(left, 0.0), (right, 0.0)]));
+        assert!(flat_outside(&inside, &[(right, 0.0), (left, 0.0)]));
+        for pixel in [(7, 4), (1, 4), (0, 4), (14, 4), (15, 4), (3, 8), (3, 1)] {
+            let one = plane(16, 9, 255, &[pixel]);
+            assert!(
+                !flat_outside(&one, &[(left, 0.0), (right, 0.0)]),
+                "{pixel:?}"
+            );
+        }
+        let regions = [(left, 0.0), (over, 0.0), (right, 0.0)];
+        assert!(flat_outside(
+            &plane(16, 9, 255, &[(5, 3), (8, 4)]),
+            &regions
+        ));
+        assert!(!flat_outside(&plane(16, 9, 255, &[(14, 4)]), &regions));
+    }
+
+    #[test]
+    fn a_region_that_is_no_convex_quad_of_finite_points_holds_no_pixel() {
+        let dark = plane(40, 40, 255, &[(14, 25)]);
+        let square = square();
+        assert!(flat_outside(&dark, &[(square, 0.0)]));
+        let bowtie = [square[0], square[2], square[1], square[3]];
+        // three points on one line, or one point twice
+        let triangle = [square[0], point(10.0, 20.0), square[3], square[2]];
+        let repeated = [square[0], square[0], square[2], square[3]];
+        let infinite = [square[0], square[1], point(f32::INFINITY, 30.0), square[3]];
+        let unknown = [square[0], square[1], point(f32::NAN, 30.0), square[3]];
+        for quad in [bowtie, triangle, repeated, infinite, unknown] {
+            assert!(!flat_outside(&dark, &[(quad, 0.0)]), "{quad:?}");
+        }
+        for grown in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert!(!flat_outside(&dark, &[(square, grown)]), "{grown}");
+        }
+    }
+
+    #[test]
+    fn a_symbol_is_grown_by_the_mean_side_of_its_grid_over_its_modules() {
+        let close = |a: f32, b: f32| (a - b).abs() < 1e-4;
+        let square = [
+            point(0.0, 0.0),
+            point(290.0, 0.0),
+            point(290.0, 290.0),
+            point(0.0, 290.0),
+        ];
+        // rqrr's frame, one module of 10 px past the last row and column
+        let frame = [
+            point(0.0, 0.0),
+            point(300.0, 0.0),
+            point(300.0, 300.0),
+            point(0.0, 300.0),
+        ];
+        let measured = |outer, modules| engine::MatrixRegion {
+            corners: frame,
+            grid: Some(engine::Grid { outer, modules }),
+        };
+        let (corners, grown_by) = grown(measured(square, 29));
+        assert_eq!(corners, square);
+        assert!(close(grown_by, 10.0));
+        // no grid measured: the region's corners, over the most modules a
+        // QR-family symbol has
+        let outline = engine::MatrixRegion {
+            corners: square,
+            grid: None,
+        };
+        let (corners, grown_by) = grown(outline);
+        assert_eq!(corners, square);
+        assert!(close(grown_by, 290.0 / 177.0));
+        let oblong = [
+            point(0.0, 0.0),
+            point(290.0, 0.0),
+            point(290.0, 145.0),
+            point(0.0, 145.0),
+        ];
+        assert!(close(grown(measured(oblong, 29)).1, 7.5));
+        // four sides of 500 px, turned
+        let turned = [
+            point(0.0, 0.0),
+            point(300.0, 400.0),
+            point(-100.0, 700.0),
+            point(-400.0, 300.0),
+        ];
+        assert!(close(grown(measured(turned, 177)).1, 500.0 / 177.0));
+        assert!(close(grown(measured(turned, 25)).1, 20.0));
+        assert!(close(mean_side(turned), 500.0));
+    }
+
+    #[test]
+    fn only_the_passes_that_read_no_qr_family_symbol_are_left_out() {
+        let qr = engine::Formats::of(&[Symbology::QrCode]);
+        let both = engine::Formats::of(&[Symbology::QrCode, Symbology::Ean13]);
+        let expanded = engine::Formats::of(&[Symbology::QrCode, Symbology::DataBarExpanded]);
+        let micro = engine::Formats::of(&[Symbology::MicroQrCode, Symbology::DataBarExpanded]);
+        let linear = engine::Formats::of(&[Symbology::Ean13]);
+        let linears = engine::Formats::of(&[Symbology::Ean13, Symbology::DataBarExpanded]);
+        // the DataBar Expanded reader's own pass, where a QR-family reader
+        // runs; every pass, where none does
+        assert_eq!(narrowed(F::All), Some(Some(WithoutExpanded(F::All))));
+        for set in [expanded, micro] {
+            assert_eq!(
+                narrowed(F::Set(set)),
+                Some(Some(WithoutExpanded(F::Set(set))))
+            );
+        }
+        assert_eq!(narrowed(F::NonQr), Some(None));
+        assert_eq!(narrowed(F::Set(linear)), Some(None));
+        assert_eq!(narrowed(F::Set(linears)), Some(None));
+        // nothing to leave out: the pass reads QR-family symbols and no
+        // DataBar Expanded, or one symbology, or nothing at all
+        for filter in [
+            F::Set(both),
+            F::QrFamily,
+            F::Set(qr),
+            F::Set(engine::Formats::of(&[])),
+            F::Only(Symbology::QrCode),
+            F::Only(Symbology::Ean13),
+            F::Only(Symbology::DataBarExpanded),
+        ] {
+            assert_eq!(narrowed(filter), None, "{filter:?}");
+        }
+    }
+
+    /// A QR Code of `url`, `scale` px a module, four modules of margin.
+    fn qr_code(url: &str, scale: u32) -> LumaImage {
+        let code = qrcode::QrCode::with_error_correction_level(url, qrcode::EcLevel::M).unwrap();
+        let img = code
+            .render::<image::Luma<u8>>()
+            .module_dimensions(scale, scale)
+            .build();
+        let dims = (img.width(), img.height());
+        LumaImage::new(img.into_raw(), dims.0, dims.1)
+    }
+
+    /// The rxing passes `work` runs on this thread, and what it returns.
+    fn rxing_passes<T>(work: impl FnOnce() -> T) -> (Vec<engine::RxingPass>, T) {
+        engine::RXING_PASSES.with(|passes| passes.replace(Some(Vec::new())));
+        let value = work();
+        let passes = engine::RXING_PASSES.with(|passes| passes.replace(None));
+        (passes.unwrap(), value)
+    }
+
+    /// An unbounded walk of `luma` for `formats`: its rxing passes, what it
+    /// publishes and the stages it ran.
+    fn walked(
+        luma: &LumaImage,
+        formats: &[Symbology],
+    ) -> (
+        Vec<engine::RxingPass>,
+        Vec<(Symbology, String)>,
+        Vec<String>,
+    ) {
+        let input = ImageInput::luma8(luma.data(), luma.width(), luma.height());
+        let planes = normalize(&input, &Limits::default()).unwrap();
+        let mut config = ScanConfig::full();
+        config.budget_ms = None;
+        config.formats = formats.to_vec();
+        let (passes, outcome) =
+            rxing_passes(|| run(&planes, &config, &CancelToken::new(), None).unwrap());
+        let published = outcome
+            .merged
+            .iter()
+            .map(|d| (d.symbology, d.text.clone()))
+            .collect();
+        let stages = outcome
+            .trace
+            .stages
+            .iter()
+            .map(|s| s.stage.clone())
+            .collect();
+        (passes, published, stages)
+    }
+
+    #[test]
+    fn a_qr_code_on_a_plain_background_leaves_out_what_reads_no_qr_code() {
+        let url = "https://qrcode-ai.com/qr-codes-alone";
+        let luma = qr_code(url, 20);
+        assert!(luma.width() > 512, "the pyramid runs");
+        let (passes, published, stages) = walked(&luma, &[]);
+        // the pyramid's pass leaves out the DataBar Expanded reader's own
+        // pass, and the completion of the other families outside the QR
+        // Code finds one value there: no pass
+        assert_eq!(passes, [WithoutExpanded(F::All)]);
+        assert_eq!(published, [(Symbology::QrCode, url.to_owned())]);
+        assert_eq!(stages, ["pyramid", "direct"]);
+        // what a scan for QR Code alone reads, and stops at
+        let qr = engine::Formats::of(&[Symbology::QrCode]);
+        let (passes, alone, stages) = walked(&luma, &[Symbology::QrCode]);
+        assert_eq!(passes, [Whole(F::Set(qr))]);
+        assert_eq!(alone, published);
+        assert_eq!(stages, ["pyramid"]);
+        // a list of QR Code and EAN-13 reads both at the pyramid, nothing
+        // to leave out there; its completion for EAN-13 finds one value
+        let both = engine::Formats::of(&[Symbology::QrCode, Symbology::Ean13]);
+        let (passes, listed, stages) = walked(&luma, &[Symbology::QrCode, Symbology::Ean13]);
+        assert_eq!(passes, [Whole(F::Set(both))]);
+        assert_eq!(listed, published);
+        assert_eq!(stages, ["pyramid", "direct"]);
+    }
+
+    #[test]
+    fn a_qr_code_with_one_other_pixel_beside_it_is_read_with_every_family() {
+        let url = "https://qrcode-ai.com/qr-codes-alone";
+        let mut data = qr_code(url, 20).data().to_vec();
+        let side = qr_code(url, 20).width();
+        // one pixel of the margin, a step darker
+        data[(side * side - 1) as usize] = 254;
+        let luma = LumaImage::new(data, side, side);
+        let (passes, published, stages) = walked(&luma, &[]);
+        assert_eq!(passes, [Whole(F::All), Whole(F::NonQr)]);
+        assert_eq!(published, [(Symbology::QrCode, url.to_owned())]);
+        assert_eq!(stages, ["pyramid", "direct"]);
+    }
+
+    #[test]
+    fn a_qr_code_beside_a_barcode_is_read_with_every_family() {
+        let bytes = include_bytes!("../../../fixtures/symbology/mixed-code128-qr.png");
+        let planes = normalize(&ImageInput::encoded(bytes), &Limits::default()).unwrap();
+        let (passes, mut published, _) = walked(&planes.luma, &[]);
+        assert_eq!(passes.first(), Some(&Whole(F::All)), "{passes:?}");
+        published.sort_by(|a, b| a.1.cmp(&b.1));
+        assert_eq!(
+            published,
+            [
+                (Symbology::Code128, "STOCK-4827".to_owned()),
+                (Symbology::QrCode, "https://qrc-ai.com/76xMa".to_owned())
+            ]
+        );
+    }
+
+    #[test]
+    fn a_qr_code_the_walk_admitted_leaves_out_what_reads_no_qr_code_in_a_later_attempt() {
+        let url = "https://qrcode-ai.com/qr-codes-alone";
+        let luma = qr_code(url, 4);
+        let dims = (luma.width(), luma.height());
+        let inverted = transform::invert(&luma);
+        let cancel = CancelToken::new();
+        let mut stages = Vec::new();
+        // the inverted plane alone: rqrr measures no grid there, and rxing
+        // reads every family
+        let mut alone = Run::new(&cancel, None, dims, Seed::default());
+        let (passes, stop) = rxing_passes(|| {
+            alone.stage(
+                "pin",
+                vec![Attempt::inverting(|| inverted.clone())],
+                F::All,
+                &mut stages,
+            )
+        });
+        assert!(!stop.unwrap());
+        assert_eq!(passes, [Whole(F::All)]);
+        // after the plain plane, whose QR Code the walk admitted
+        let mut run = Run::new(&cancel, None, dims, Seed::default());
+        let (passes, stop) = rxing_passes(|| {
+            run.stage(
+                "pin",
+                vec![
+                    Attempt::plain(|| luma.clone()),
+                    Attempt::inverting(|| inverted.clone()),
+                ],
+                F::All,
+                &mut stages,
+            )
+        });
+        assert!(!stop.unwrap());
+        assert_eq!(passes, [WithoutExpanded(F::All), WithoutExpanded(F::All)]);
+    }
+
+    /// A QR Code of `version` for `url` at EC level M, `scale` px a module,
+    /// four modules of margin, with one dark pixel at mid-height `out` px
+    /// right of its right edge; and its modules along a side.
+    fn qr_code_dotted(url: &str, version: i16, scale: u32, out: u32) -> (LumaImage, u32) {
+        let code =
+            qrcode::QrCode::with_version(url, qrcode::Version::Normal(version), qrcode::EcLevel::M)
+                .unwrap();
+        let img = code
+            .render::<image::Luma<u8>>()
+            .module_dimensions(scale, scale)
+            .build();
+        let (width, height) = (img.width(), img.height());
+        let mut data = img.into_raw();
+        let modules = u32::try_from(code.width()).unwrap();
+        let edge = (4 + modules) * scale;
+        data[((height / 2) * width + edge + out) as usize] = 0;
+        (LumaImage::new(data, width, height), modules)
+    }
+
+    #[test]
+    fn a_dark_pixel_half_a_module_out_of_a_qr_code_leaves_out_what_reads_no_qr_code() {
+        // version 6 at 10 px a module: 490 px, no pyramid. The pixel
+        // centre 5.5 px out is inside the grid grown by one module (10 px);
+        // 15.5 px out, outside it. Over 21 modules instead of the grid's 41
+        // the growth would be 19.5 px and hold both
+        let url = "https://qrcode-ai.com/one-module";
+        for (out, pass) in [(5, WithoutExpanded(F::All)), (15, Whole(F::All))] {
+            let (luma, modules) = qr_code_dotted(url, 6, 10, out);
+            assert_eq!((luma.width(), modules), (490, 41));
+            let (passes, published, stages) = walked(&luma, &[]);
+            assert_eq!(passes, [pass], "{out} px out");
+            assert_eq!(published, [(Symbology::QrCode, url.to_owned())]);
+            assert_eq!(stages, ["direct"]);
+        }
+    }
+
+    #[test]
+    fn a_region_the_walk_admitted_is_grown_by_one_module_of_its_own_grid() {
+        // the plane read, then the plane inverted, where rqrr measures no
+        // grid: only the region the walk admitted out of the first attempt
+        // decides, grown by one module of the 41 rqrr measured — the pixel
+        // 5.5 px out inside it, 15.5 px out outside
+        let url = "https://qrcode-ai.com/one-module";
+        for (out, pass) in [(5, WithoutExpanded(F::All)), (15, Whole(F::All))] {
+            let (luma, _) = qr_code_dotted(url, 6, 10, out);
+            let dims = (luma.width(), luma.height());
+            let inverted = transform::invert(&luma);
+            let cancel = CancelToken::new();
+            let mut run = Run::new(&cancel, None, dims, Seed::default());
+            let mut stages = Vec::new();
+            let (passes, stop) = rxing_passes(|| {
+                run.stage(
+                    "pin",
+                    vec![
+                        Attempt::plain(|| luma.clone()),
+                        Attempt::inverting(|| inverted.clone()),
+                    ],
+                    F::All,
+                    &mut stages,
+                )
+            });
+            assert!(!stop.unwrap());
+            assert_eq!(passes, [pass, pass], "{out} px out");
+            let modules: Vec<_> = run
+                .store
+                .qr_regions()
+                .iter()
+                .map(|region| region.grid.map(|grid| grid.modules))
+                .collect();
+            assert_eq!(modules, [Some(41)]);
+        }
+    }
+
+    #[test]
+    fn a_region_rxing_alone_outlined_is_grown_by_its_side_over_177() {
+        // a Micro QR M3, 15 modules of 6 px from x = 24 to 114: rqrr reads
+        // no Micro QR, so the walk admits rxing's outline of it, with no
+        // grid, and grows it by 90 / 177 px. The plane read (nothing known
+        // yet: every pass), then the plane inverted: a pixel just past the
+        // symbol (centre 114.5) lies inside the region, one a pixel farther
+        // (115.5) outside; over the symbol's own 15 modules the growth would
+        // be 6 px and hold the pixel 3 px out too
+        let micro = crate::rescue::test_symbols::from_segments(
+            qrcode::Version::Micro(3),
+            qrcode::EcLevel::M,
+            |b| b.push_byte_data(b"micro"),
+        );
+        for (out, pass) in [
+            (0, WithoutExpanded(F::All)),
+            (1, Whole(F::All)),
+            (3, Whole(F::All)),
+        ] {
+            let (width, height) = (micro.width(), micro.height());
+            let mut data = micro.data().to_vec();
+            data[(height / 2 * width + 114 + out) as usize] = 0;
+            let luma = LumaImage::new(data, width, height);
+            let inverted = transform::invert(&luma);
+            let cancel = CancelToken::new();
+            let mut run = Run::new(&cancel, None, (width, height), Seed::default());
+            let mut stages = Vec::new();
+            let (passes, stop) = rxing_passes(|| {
+                run.stage(
+                    "pin",
+                    vec![
+                        Attempt::plain(|| luma.clone()),
+                        Attempt::inverting(|| inverted.clone()),
+                    ],
+                    F::All,
+                    &mut stages,
+                )
+            });
+            assert!(!stop.unwrap());
+            assert_eq!(passes, [Whole(F::All), pass], "{out} px out");
+            let regions: Vec<_> = run
+                .store
+                .qr_regions()
+                .iter()
+                .map(|region| (region.corners[0], region.grid))
+                .collect();
+            assert_eq!(regions, [(Point { x: 24.5, y: 24.5 }, None)]);
+        }
+    }
+
+    #[test]
+    fn a_dark_pixel_past_one_module_of_a_large_qr_code_lets_every_family_read() {
+        // version 20 at 4 px a module: 97 modules, 420 px. The pixel centre
+        // 6.5 px out is past one module (4 px); over 21 modules the growth
+        // would be 18.5 px and leave out what reads no QR code. 2.5 px out, it
+        // is within one module
+        let url = "https://qrcode-ai.com/version-twenty";
+        for (out, pass) in [(6, Whole(F::All)), (2, WithoutExpanded(F::All))] {
+            let (luma, modules) = qr_code_dotted(url, 20, 4, out);
+            assert_eq!((luma.width(), modules), (420, 97));
+            let (passes, published, _) = walked(&luma, &[]);
+            assert_eq!(passes.first(), Some(&pass), "{out} px out: {passes:?}");
+            assert_eq!(published, [(Symbology::QrCode, url.to_owned())]);
+        }
+    }
+
+    /// The one attempt of `luma` under every format: its rxing passes, and
+    /// the modules along a side of each grid rqrr located there, as the
+    /// narrowing question measures them.
+    fn one_attempt(luma: &LumaImage) -> (Vec<engine::RxingPass>, Vec<Option<u16>>) {
+        let cancel = CancelToken::new();
+        let run = Run::new(
+            &cancel,
+            None,
+            (luma.width(), luma.height()),
+            Seed::default(),
+        );
+        let (passes, outcome) = rxing_passes(|| run.decode(luma, F::All));
+        let modules = outcome
+            .rescue
+            .iter()
+            .map(|candidate| located_region(candidate).grid.map(|grid| grid.modules))
+            .collect();
+        (passes, modules)
+    }
+
+    /// The data codewords of a version 2-M symbol and the 12 of them to
+    /// invert: more than its 8 correctable errors.
+    fn unreadable() -> (Vec<u8>, Vec<usize>) {
+        let data =
+            crate::rescue::test_symbols::stream("0100 00000011 01100001 01100010 01100011 0000");
+        (data, (0..12).collect())
+    }
+
+    #[test]
+    fn a_grid_rqrr_locates_on_white_is_a_qr_code_known_in_the_attempt() {
+        // a version 2 grid past its error correction: rqrr reads nothing and
+        // locates the grid by its format information, 25 modules a side
+        let (data, corrupt) = unreadable();
+        let luma = crate::rescue::test_symbols::from_corrupted_codewords(
+            qrcode::Version::Normal(2),
+            qrcode::EcLevel::M,
+            &data,
+            &corrupt,
+        );
+        assert_eq!(
+            one_attempt(&luma),
+            (vec![WithoutExpanded(F::All)], vec![Some(25)])
+        );
+    }
+
+    #[test]
+    fn a_grid_whose_format_information_does_not_read_is_no_qr_code_known() {
+        // the same grid, both copies of its format information light (five
+        // bits from any format word, past the three a reader corrects): no
+        // grid located, nothing known, every pass runs
+        let (data, corrupt) = unreadable();
+        let (mut colors, width) = crate::rescue::test_symbols::codeword_colors(
+            qrcode::Version::Normal(2),
+            qrcode::EcLevel::M,
+            &data,
+            &corrupt,
+        );
+        let far = width - 1;
+        let format = (0..=8)
+            .filter(|&i| i != 6)
+            .flat_map(|i| [(i, 8), (8, i)])
+            .chain((0..7).map(|i| (8, far - i)))
+            .chain((0..8).map(|i| (far - i, 8)));
+        for (x, y) in format {
+            colors[y * width + x] = qrcode::Color::Light;
+        }
+        let luma = crate::rescue::test_symbols::render(&colors, width);
+        assert_eq!(one_attempt(&luma), (vec![Whole(F::All)], vec![]));
+    }
+
+    #[test]
+    fn a_grid_rqrr_refuses_on_white_is_a_qr_code_known_in_the_attempt() {
+        // a 111xxxxx designator rqrr decodes and the scanner refuses
+        let data = crate::rescue::test_symbols::stream(
+            "0111 11100000 0100 00000011 01100001 01100010 01100011 0000",
+        );
+        let luma = crate::rescue::test_symbols::from_codewords(
+            qrcode::Version::Normal(1),
+            qrcode::EcLevel::M,
+            &data,
+        );
+        let cancel = CancelToken::new();
+        let run = Run::new(
+            &cancel,
+            None,
+            (luma.width(), luma.height()),
+            Seed::default(),
+        );
+        let (passes, outcome) = rxing_passes(|| run.decode(&luma, F::All));
+        assert_eq!(passes, [WithoutExpanded(F::All)]);
+        let modules: Vec<_> = outcome
+            .refused
+            .iter()
+            .map(|refusal| refusal.grid.map(|grid| grid.modules))
+            .collect();
+        assert_eq!(modules, [Some(21)]);
     }
 }

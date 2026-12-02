@@ -280,16 +280,28 @@ pub(crate) const UNIT_PIXEL: Point = Point { x: 1.0, y: 1.0 };
 /// ([`rqrr_anchor`]). `pixel`: one pixel of the plane rqrr measured on, in
 /// the bounds' space. Before validation.
 pub(crate) fn rqrr_footprint(bounds: [Point; 4], modules: usize, pixel: Point) -> Footprint {
-    let bounds = match rqrr_anchor(bounds, pixel) {
+    let bounds = anchored(bounds, pixel);
+    match rqrr_outer_corners(bounds, modules) {
+        Some(outer) => Footprint::candidate(Kind::Quad, outer.to_vec(), EngineKind::Rqrr),
+        None => Footprint::candidate(Kind::Partial, bounds.to_vec(), EngineKind::Rqrr),
+    }
+}
+
+/// The outer corners of a grid rqrr detected, as its footprint measures
+/// them ([`rqrr_footprint`]); `None` when no projective map runs through
+/// its bounds.
+pub(crate) fn rqrr_symbol(bounds: [Point; 4], modules: usize, pixel: Point) -> Option<[Point; 4]> {
+    rqrr_outer_corners(anchored(bounds, pixel), modules)
+}
+
+/// `bounds` moved off rqrr's anchor ([`rqrr_anchor`]).
+fn anchored(bounds: [Point; 4], pixel: Point) -> [Point; 4] {
+    match rqrr_anchor(bounds, pixel) {
         Some((dx, dy)) => bounds.map(|p| Point {
             x: p.x + dx,
             y: p.y + dy,
         }),
         None => bounds,
-    };
-    match rqrr_outer_corners(bounds, modules) {
-        Some(outer) => Footprint::candidate(Kind::Quad, outer.to_vec(), EngineKind::Rqrr),
-        None => Footprint::candidate(Kind::Partial, bounds.to_vec(), EngineKind::Rqrr),
     }
 }
 

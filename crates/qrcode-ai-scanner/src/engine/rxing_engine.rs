@@ -139,7 +139,19 @@ fn formats_for(only: Symbology) -> std::collections::HashSet<rxing::BarcodeForma
 }
 
 pub(super) fn decode(luma: &LumaImage, filter: super::FormatFilter) -> Vec<RawDetection> {
-    decode_until(luma, filter, &|_| false)
+    decode_until(luma, filter, true, &|_| false)
+}
+
+/// [`decode`] without the `DataBar` Expanded reader's own pass over the
+/// image (07-pipeline property 8): the readers of the filter's general pass,
+/// rMQR's where the filter reads it alone, and nothing else. That pass reads
+/// `DataBar` Expanded alone, so what this leaves out is never a QR-family
+/// read.
+pub(super) fn decode_without_expanded(
+    luma: &LumaImage,
+    filter: super::FormatFilter,
+) -> Vec<RawDetection> {
+    decode_until(luma, filter, false, &|_| false)
 }
 
 /// Whether a pass restricted to `symbology` makes a read `admits` accepts.
@@ -152,16 +164,19 @@ pub(super) fn probe(
     symbology: Symbology,
     admits: &dyn Fn(&RawDetection) -> bool,
 ) -> bool {
-    decode_until(luma, super::FormatFilter::Only(symbology), admits)
+    decode_until(luma, super::FormatFilter::Only(symbology), true, admits)
         .iter()
         .any(admits)
 }
 
 /// One rxing pass under `filter`, ended at the first read whose observation
-/// `stop` accepts: that read is then the only one returned.
+/// `stop` accepts: that read is then the only one returned. `expanded_pass`:
+/// the `DataBar` Expanded reader's own pass runs where the filter reads that
+/// symbology ([`decode_without_expanded`]).
 fn decode_until(
     luma: &LumaImage,
     filter: super::FormatFilter,
+    expanded_pass: bool,
     stop: &dyn Fn(&RawDetection) -> bool,
 ) -> Vec<RawDetection> {
     use rxing::BarcodeFormat as F;
@@ -214,13 +229,14 @@ fn decode_until(
         }
         _ => (true, false),
     };
-    let expanded = match filter {
-        super::FormatFilter::All
-        | super::FormatFilter::NonQr
-        | super::FormatFilter::Only(Symbology::DataBarExpanded) => true,
-        super::FormatFilter::Set(set) => set.contains(Symbology::DataBarExpanded),
-        _ => false,
-    };
+    let expanded = expanded_pass
+        && match filter {
+            super::FormatFilter::All
+            | super::FormatFilter::NonQr
+            | super::FormatFilter::Only(Symbology::DataBarExpanded) => true,
+            super::FormatFilter::Set(set) => set.contains(Symbology::DataBarExpanded),
+            _ => false,
+        };
     // TryHarder defaults on in the helper; inverted symbols are real in the
     // artistic corpus — always on (a config knob nobody turns is debt).
     let mut hints = rxing::DecodeHints {
@@ -403,7 +419,10 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         && result.getPoints().len() == 4
         && !result.getPoints().iter().any(|p| unprojected(*p))
     {
-        detection.matrix_region = detection.location;
+        detection.matrix_region = detection.location.map(|corners| super::MatrixRegion {
+            corners,
+            grid: None,
+        });
     }
     match reader {
         Reader::Port => {
@@ -675,7 +694,9 @@ fn locate_hint(
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
-    use super::{MetaKey, MetaValue, Reader, decode, location, observe, reader};
+    use super::{
+        MetaKey, MetaValue, Reader, decode, decode_without_expanded, location, observe, reader,
+    };
     use crate::engine::FormatFilter;
     use crate::engine::content::{EciEvidence, EciMark, Fnc1, Segments};
     use crate::input::LumaImage;
@@ -1839,7 +1860,15 @@ mod tests {
         let port = |pairs: &[(f32, f32)]| {
             let result = port_result("abc", b"abc".to_vec(), "]Q1").with_point(rxing_points(pairs));
             let read = observe(&result).expect("a plain port read of its own text");
-            (read.location, read.matrix_region)
+            // rxing states no version: no grid beside the corners
+            assert!(
+                read.matrix_region
+                    .is_none_or(|region| region.grid.is_none())
+            );
+            (
+                read.location,
+                read.matrix_region.map(|region| region.corners),
+            )
         };
         // TL, TR, BL, BR as the port reports them; located TL, TR, BR, BL
         let [top_left, top_right, bottom_left, bottom_right] =
@@ -1865,7 +1894,10 @@ mod tests {
             let result = general_reader_result(mixed_codewords(), "0", &[b"abc"])
                 .with_point(rxing_points(pairs));
             let read = observe(&result).expect("the reader's own codewords");
-            (read.location, read.matrix_region)
+            (
+                read.location,
+                read.matrix_region.map(|region| region.corners),
+            )
         };
         // the finder centres BL, TL, TR, then an alignment pattern
         let centres = [(20.5, 40.5), (20.5, 20.5), (40.5, 20.5)];
@@ -2017,6 +2049,50 @@ mod tests {
                 (Symbology::QrCode, b"a second read".as_slice()),
                 (Symbology::DataBarExpanded, EXPANDED_TEXT.as_bytes()),
             ]
+        );
+    }
+
+    #[test]
+    fn a_pass_without_the_databar_expanded_pass_keeps_every_other_read() {
+        // the same plane: the general pass reads the QR code and misses the
+        // expanded symbol, so a pass without the patched reader's own pass
+        // reads the QR code alone, under every format as under a set of
+        // both; a filter that does not read DataBar Expanded runs no such
+        // pass either way
+        let qr = render(b"a second read", qrcode::EcLevel::M);
+        let plane = beside(&databar_expanded(446), &qr);
+        let published = |found: Vec<super::RawDetection>| -> Vec<(Symbology, Vec<u8>)> {
+            found
+                .into_iter()
+                .map(|read| (read.symbology, read.raw))
+                .collect()
+        };
+        let qr_read = (Symbology::QrCode, b"a second read".to_vec());
+        let expanded_read = (
+            Symbology::DataBarExpanded,
+            EXPANDED_TEXT.as_bytes().to_vec(),
+        );
+        let both = crate::engine::Formats::of(&[Symbology::QrCode, Symbology::DataBarExpanded]);
+        for filter in [FormatFilter::All, FormatFilter::Set(both)] {
+            assert_eq!(
+                published(decode_without_expanded(&plane, filter)),
+                std::slice::from_ref(&qr_read),
+                "{filter:?}"
+            );
+            assert_eq!(
+                published(decode(&plane, filter)),
+                [qr_read.clone(), expanded_read.clone()],
+                "{filter:?}"
+            );
+        }
+        let qr_only = FormatFilter::Only(Symbology::QrCode);
+        assert_eq!(
+            published(decode(&plane, qr_only)),
+            std::slice::from_ref(&qr_read)
+        );
+        assert_eq!(
+            published(decode_without_expanded(&plane, qr_only)),
+            [qr_read]
         );
     }
 }

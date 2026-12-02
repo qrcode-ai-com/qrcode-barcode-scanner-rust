@@ -19,7 +19,7 @@ use rqrr::BitGrid as _;
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::locate::{Frame, LocateHint};
 use super::occurrence::{UNIT_PIXEL, rqrr_footprint};
-use super::{MaskedStream, RawDetection, Refusal};
+use super::{Grid, MaskedStream, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::bitstream::PortRead;
@@ -170,6 +170,7 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
             continue;
         };
         let bounds = corners(&grid);
+        let measured = Grid::of_rqrr(bounds, grid.grid.size(), UNIT_PIXEL);
         let (derived, orientation) = rederive_decoded(&grid, &decoded);
         let (raw, eci, fnc1, segments, parsed, margin) = match account(decoded, derived) {
             Account::Read {
@@ -182,7 +183,12 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
             } => (raw, eci, fnc1, segments, parsed, margin),
             Account::Refused { rqrr, port } => {
                 pass.refused
-                    .extend(Refusal::new(port, Some(rqrr), Some(bounds)));
+                    .extend(
+                        Refusal::new(port, Some(rqrr), Some(bounds)).map(|refusal| Refusal {
+                            grid: measured,
+                            ..refusal
+                        }),
+                    );
                 continue;
             }
         };
@@ -226,7 +232,10 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
             segments,
             engine_reading: EngineReading::None,
             location: Some(bounds),
-            matrix_region: Some(bounds),
+            matrix_region: Some(MatrixRegion {
+                corners: bounds,
+                grid: measured,
+            }),
             footprint: rqrr_footprint(bounds, grid.grid.size(), UNIT_PIXEL),
             locate,
             needs_confirmation: false,
@@ -1352,6 +1361,16 @@ mod tests {
             assert_eq!(refusal.rqrr.as_deref(), Some(&b"abc"[..]));
             assert_eq!(refusal.port, None, "the port refuses it too");
             assert!(refusal.place.is_some(), "the grid's bounds");
+            let grid = refusal.grid.expect("and the grid's");
+            assert_eq!(grid.modules, 21);
+            // the outer corners of 21 modules of 6 px past the 4-module
+            // quiet zone, mirrored or not
+            let (lo, hi) = (24.0, 24.0 + 21.0 * 6.0);
+            for corner in grid.outer {
+                for v in [corner.x, corner.y] {
+                    assert!((v - lo).abs() < 1.0 || (v - hi).abs() < 1.0, "{corner:?}");
+                }
+            }
         }
         // above the register: rxing's port signals a designator and reads
         // "abc" — one record names that content too

@@ -48,6 +48,20 @@ option: every stage then reads those alone, a stage that exists for the
 others is not planned, and the report lists the restriction in
 `trace.formats`.
 
+Some reading is skipped where it cannot find anything. The `rxing` readers
+never read a part of an image whose pixels all have one value: none of them
+finds a symbol in a plain area. And `rqrr` reads each attempt first; when
+every pixel outside the QR codes known so far (those the walk read, and the
+grids `rqrr` just measured, each grown by one of its modules) has one value,
+the passes that read no QR code are skipped: the completion for the other
+symbologies after a pyramid read, and the DataBar Expanded reader's own
+pass. The pass that reads the QR codes always runs every reader, so every QR
+code is read as it would be without the skip, and where the skipped DataBar
+Expanded pass would have failed and discarded the reads of that attempt,
+they are now kept. A symbol of another family drawn inside a QR code, or
+less than one module from its edge, can be missed when only a skipped pass
+would have read it.
+
 ## From reads to detections
 
 Engines report **reads**, never text. The scanner error-corrects and

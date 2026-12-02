@@ -86,7 +86,10 @@ ImageInput (Encoded | Rgba8 | Luma8)
                      RS (Forney 1965) with confidence-marked erasures —
                      e + 2t ≤ d − p, twice the budget where the art lives,
                      two parity codewords left unspent per erased block
-                     per attempt: engines → re-derived grids (candidate
+                     per attempt: rqrr, then rxing (no node of one value
+                     read; its passes that read no QR-family symbol left
+                     out where the image is one value outside the QR codes
+                     known in it, spec/07 property 8) → re-derived grids (candidate
                      parses) → the re-read at rxing's corner points →
                      refusals → the read set → confirmation decodes for
                      held reads
