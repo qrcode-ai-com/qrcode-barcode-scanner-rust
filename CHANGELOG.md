@@ -4,6 +4,33 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Changed
+
+- **A score judgment no longer decodes the same image twice.** A stress cell
+  often hands a reader an image the judgment already read: on a crisp design
+  the binarization of a contrast cell is, byte for byte, the binarization of
+  the base the calibration read, and two neighbouring contrast cells binarize
+  alike. Such a pass now gives back what the same reader answered on that
+  image for the same symbology and content, with the decoder panics it caught
+  and the time it took, instead of decoding again: the verdicts,
+  `trace.engine_panics` and the order of the next passes are those the pass
+  would have given (spec/04 § Composite value). A judgment keeps for this the
+  first two images it reads and the last one besides, at most 768 KiB, three
+  images of the 512 px stress base. In wasm, the memory of a scan of five
+  artistic QR codes peaked at most 0.31 MiB higher in the setting of an
+  editor and 0.75 MiB higher in the full profile; two of them did not peak
+  higher. In the setting of an editor, with and without `formats`, the
+  median wasm scan of four of them took 4 to 11 % less time than on the
+  previous build (31 interleaved rounds); the fifth did not change beyond
+  the noise. Measured with and without `formats: ["qr_code"]` (full
+  profile, no budget, and the setting of an editor), against the previous
+  build: the reports of 1,400 synthetic QR codes, of the 221 images of this
+  repository and of 1,832 private renders are the same, durations aside,
+  except the score of the PDF417 fixture, which rxing's tie-break can vary
+  from scan to scan on either build (spec/04).
+
 ## 0.12.3 — 2026-12-02
 
 ### Changed
