@@ -507,6 +507,7 @@ mod tests {
     }
 
     /// The engines of each read of `outcome`, in order.
+    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
     fn engines(outcome: &EngineOutcome) -> Vec<EngineKind> {
         outcome.detections.iter().map(|d| d.engine).collect()
     }

@@ -1389,11 +1389,9 @@ impl Run<'_> {
 
     /// The engines' pass over `img` under `filter`, the readers of other
     /// families left out where nothing but QR-family symbols can be read
-    /// ([`Run::nothing_but_qr_codes`], 07-pipeline property 8): a filter
-    /// that reads the QR family and others reads the QR family alone, one
-    /// that reads no QR-family symbology reads nothing. rqrr's pass over
-    /// `img` is part of that question, so it runs first
-    /// ([`engine::decode_narrowed`]).
+    /// ([`Run::nothing_but_qr_codes`], 07-pipeline property 8), as `narrowed`
+    /// answers. rqrr's pass over `img` is part of that question, so it runs
+    /// first ([`engine::decode_narrowed`]).
     fn decode(&self, img: &LumaImage, filter: engine::FormatFilter) -> engine::EngineOutcome {
         #[cfg(feature = "engine-rxing")]
         if let Some(narrowed) = narrowed(filter) {
@@ -1405,6 +1403,8 @@ impl Run<'_> {
                 }
             });
         }
+        #[cfg(not(feature = "engine-rxing"))]
+        let _ = self;
         engine::decode_filtered(img, filter)
     }
 
@@ -1920,11 +1920,11 @@ fn cropped(img: &LumaImage, (left, top): (u32, u32), (right, bottom): (u32, u32)
 }
 
 /// What an rxing pass under `filter` reads where nothing but QR-family
-/// symbols can be read ([`Run::decode`]): the QR-family part of `filter`,
-/// or nothing (`Some(None)`) when it has none. `None`: `filter` reads no
-/// other family, there is nothing to leave out (the single-symbology passes
-/// of score cells, envelope probes and confirmations never come here).
+/// symbols can be read ([`Run::decode`]): the QR-family part of `filter`, or
+/// nothing (`Some(None)`) when it has none; `None`, nothing to leave out,
+/// when it reads no other family. Single-symbology passes never come here.
 #[cfg(feature = "engine-rxing")]
+#[expect(clippy::option_option, reason = "as is (None), no rxing (Some(None))")]
 fn narrowed(filter: engine::FormatFilter) -> Option<Option<engine::FormatFilter>> {
     match filter {
         engine::FormatFilter::All => Some(Some(engine::FormatFilter::QrFamily)),
