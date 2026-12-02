@@ -6491,12 +6491,27 @@ mod qr_codes_alone {
         // a version 2 grid past its error correction: rqrr reads nothing and
         // locates the grid by its format information, 25 modules a side
         let (data, corrupt) = unreadable();
+        // the premise: clean, the stream reads "abc", and its corrupted
+        // codewords, distinct ones of the symbol's 44, are more than the 8
+        // errors its 16 error correction codewords correct
+        let clean = crate::rescue::test_symbols::from_codewords(
+            qrcode::Version::Normal(2),
+            qrcode::EcLevel::M,
+            &data,
+        );
+        let (_, published, _) = walked(&clean, &[]);
+        assert_eq!(published, [(Symbology::QrCode, "abc".to_owned())]);
+        let distinct: std::collections::BTreeSet<usize> = corrupt.iter().copied().collect();
+        assert!(distinct.len() > 8, "{corrupt:?}");
+        assert!(distinct.iter().all(|&index| index < 44), "{corrupt:?}");
         let luma = crate::rescue::test_symbols::from_corrupted_codewords(
             qrcode::Version::Normal(2),
             qrcode::EcLevel::M,
             &data,
             &corrupt,
         );
+        let read = engine::decode_filtered(&luma, F::All);
+        assert_eq!(read.detections.len(), 0, "{:?}", read.detections);
         assert_eq!(
             one_attempt(&luma),
             (vec![WithoutExpanded(F::All)], vec![Some(25)])
@@ -6509,6 +6524,19 @@ mod qr_codes_alone {
         // bits from any format word, past the three a reader corrects): no
         // grid located, nothing known, every pass runs
         let (data, corrupt) = unreadable();
+        // the premise: clean, the stream reads "abc", and its corrupted
+        // codewords, distinct ones of the symbol's 44, are more than the 8
+        // errors its 16 error correction codewords correct
+        let clean = crate::rescue::test_symbols::from_codewords(
+            qrcode::Version::Normal(2),
+            qrcode::EcLevel::M,
+            &data,
+        );
+        let (_, published, _) = walked(&clean, &[]);
+        assert_eq!(published, [(Symbology::QrCode, "abc".to_owned())]);
+        let distinct: std::collections::BTreeSet<usize> = corrupt.iter().copied().collect();
+        assert!(distinct.len() > 8, "{corrupt:?}");
+        assert!(distinct.iter().all(|&index| index < 44), "{corrupt:?}");
         let (mut colors, width) = crate::rescue::test_symbols::codeword_colors(
             qrcode::Version::Normal(2),
             qrcode::EcLevel::M,
