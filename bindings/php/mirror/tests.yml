@@ -21,9 +21,9 @@ defaults:
     shell: bash
 
 env:
-  RELEASE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.12.2
-  RELEASE_VERSION: 0.12.2
-  SUMS_SHA256: ec20e99d1b1d26208afe4dec78625a0cc5cfafd4aef7bd1e4129ab3bbd98e573
+  RELEASE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.12.3
+  RELEASE_VERSION: 0.12.3
+  SUMS_SHA256: 2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2
 
 jobs:
   tests:
