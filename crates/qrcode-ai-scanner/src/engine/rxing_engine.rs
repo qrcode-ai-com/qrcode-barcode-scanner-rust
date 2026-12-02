@@ -2076,7 +2076,7 @@ mod tests {
         for filter in [FormatFilter::All, FormatFilter::Set(both)] {
             assert_eq!(
                 published(decode_without_expanded(&plane, filter)),
-                [qr_read.clone()],
+                std::slice::from_ref(&qr_read),
                 "{filter:?}"
             );
             assert_eq!(
@@ -2086,7 +2086,10 @@ mod tests {
             );
         }
         let qr_only = FormatFilter::Only(Symbology::QrCode);
-        assert_eq!(published(decode(&plane, qr_only)), [qr_read.clone()]);
+        assert_eq!(
+            published(decode(&plane, qr_only)),
+            std::slice::from_ref(&qr_read)
+        );
         assert_eq!(
             published(decode_without_expanded(&plane, qr_only)),
             [qr_read]
