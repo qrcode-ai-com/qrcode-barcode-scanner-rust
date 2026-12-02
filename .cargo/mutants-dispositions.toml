@@ -150,6 +150,18 @@
 # self-test anchors of scripts/check-mutants-outcome.py (1474 -> 1534, and
 # the Run::finish sibling 2173 -> 2367). No category changed.
 
+# Re-anchored (2026-12-02) on the tree of the commit that carries this
+# paragraph. Leaving out only what reads no QR-family symbol (07-pipeline
+# property 8) moved the entries of five files: multi_reader.rs 230 -> 257,
+# 278 -> 311, 358 -> 391 and 384 -> 417; occurrence.rs 643 -> 655;
+# reconcile.rs 244 -> 247; rxing_engine.rs 519 -> 538 and 628 -> 647;
+# ladder.rs Run::reread 1072 -> 1073, Run::rescue_stage 1223 -> 1225,
+# Run::stage 1534 -> 1541 and exclude_matrix_regions 2070 -> 2095. The
+# columns and the statements are unchanged. The two ladder.rs exclusions of
+# .cargo/mutants.toml moved with their entries, and so did the self-test
+# anchors of scripts/check-mutants-outcome.py (and the Run::finish sibling
+# 2367 -> 2392). No category changed and no entry was added.
+
 # Re-anchored (2026-12-01) on the tree of the commit that carries this
 # paragraph. The second scan line of a UPC-E read (07-pipeline § Acceptance,
 # rule 3) added lines to ladder.rs above its four entries: +5, +37, +284.
@@ -306,7 +318,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 230
+line = 257
 column = 9
 mutation = "replace <impl Reader for FormatReader>::reset with ()"
 category = "equivalent"
@@ -317,7 +329,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 278
+line = 311
 column = 66
 mutation = "replace > with >= in decode_multiple"
 category = "equivalent"
@@ -327,7 +339,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 358
+line = 391
 column = 16
 mutation = "replace > with >= in inside"
 category = "equivalent"
@@ -349,7 +361,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/occurrence.rs"
-line = 643
+line = 655
 column = 20
 mutation = "replace > with >= in centre_inside"
 category = "equivalent"
@@ -360,7 +372,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 244
+line = 247
 column = 43
 mutation = "replace < with <= in Read::fold"
 category = "equivalent"
@@ -372,7 +384,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 519
+line = 538
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -383,7 +395,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 628
+line = 647
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -427,7 +439,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1223
+line = 1225
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -439,7 +451,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1534
+line = 1541
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -451,7 +463,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2070
+line = 2095
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -818,7 +830,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1072
+line = 1073
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -851,7 +863,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 384
+line = 417
 column = 28
 mutation = "replace + with * in scan_line"
 category = "debt"
