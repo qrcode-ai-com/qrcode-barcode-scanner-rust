@@ -171,6 +171,12 @@
 # (the Run::finish sibling 2392 -> 2398). No category changed and no entry
 # was added.
 
+# Re-anchored (2026-12-02) on the tree of the commit that carries this
+# paragraph. The test-only count of the probe passes a judgment replays
+# (spec/04 § Composite value) moved the score/mod.rs entry Pair::slot
+# 176 -> 179, the column and the statement unchanged. No category changed
+# and no entry was added.
+
 # Re-anchored (2026-12-01) on the tree of the commit that carries this
 # paragraph. The second scan line of a UPC-E read (07-pipeline § Acceptance,
 # rule 3) added lines to ladder.rs above its four entries: +5, +37, +284.
@@ -609,7 +615,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/score/mod.rs"
-line = 176
+line = 179
 column = 47
 mutation = "replace == with != in Pair::slot"
 category = "equivalent"
