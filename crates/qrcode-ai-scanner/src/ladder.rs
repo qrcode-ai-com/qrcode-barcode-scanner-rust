@@ -1997,7 +1997,7 @@ fn flat_outside(img: &LumaImage, regions: &[([Point; 4], f32)]) -> bool {
 /// quad that is not convex, a point or a distance that is not finite.
 #[cfg(feature = "engine-rxing")]
 fn half_planes(quad: [Point; 4], grown: f32) -> Option<[[f32; 3]; 4]> {
-    if !grown.is_finite() || !quad.iter().all(|p| p.x.is_finite() && p.y.is_finite()) {
+    if !grown.is_finite() {
         return None;
     }
     let turns: [f32; 4] = std::array::from_fn(|i| {
@@ -2011,7 +2011,7 @@ fn half_planes(quad: [Point; 4], grown: f32) -> Option<[[f32; 3]; 4]> {
     } else {
         return None;
     };
-    // no side is a point: its two turns would be zero
+    // no corner is infinite or NaN (its turns would be too), no side a point (two would be 0)
     let mut planes = [[0.0; 3]; 4];
     for (i, plane) in planes.iter_mut().enumerate() {
         let (a, b) = (quad[i], quad[(i + 1) % 4]);
