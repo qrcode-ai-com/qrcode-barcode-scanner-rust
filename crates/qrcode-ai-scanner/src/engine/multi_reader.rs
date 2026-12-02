@@ -1716,10 +1716,11 @@ mod tests {
     }
 
     /// The engine's binarizer, counting the rows the linear readers ask of
-    /// it (the matrix readers binarize the whole plane at once).
+    /// it, and the whole planes the matrix readers binarize at once.
     struct RowCounting {
         inner: HybridBinarizer<Luma8LuminanceSource>,
         rows: Rc<Cell<usize>>,
+        planes: Rc<Cell<usize>>,
     }
 
     impl Binarizer for RowCounting {
@@ -1739,6 +1740,7 @@ mod tests {
         }
 
         fn get_black_matrix(&self) -> Result<&BitMatrix> {
+            self.planes.set(self.planes.get() + 1);
             self.inner.get_black_matrix()
         }
 
@@ -1751,6 +1753,7 @@ mod tests {
             Self {
                 inner,
                 rows: Rc::clone(&self.rows),
+                planes: Rc::clone(&self.planes),
             }
         }
 
@@ -1768,19 +1771,76 @@ mod tests {
     fn rows_read(
         read: impl FnOnce(&mut BinaryBitmap<RowCounting>) -> Result<RXingResult>,
     ) -> usize {
-        let rows = Rc::new(Cell::new(0));
+        binarized(read).0
+    }
+
+    /// The rows and the whole planes the readers asked of a white 200 × 100
+    /// plane, and of its turns and crops, while `read` read nothing in it.
+    fn binarized(
+        read: impl FnOnce(&mut BinaryBitmap<RowCounting>) -> Result<RXingResult>,
+    ) -> (usize, usize) {
+        let (rows, planes) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)));
         let source = Luma8LuminanceSource::new(vec![255; 200 * 100], 200, 100).unwrap();
         let inner = HybridBinarizer::new(source);
         let mut image = BinaryBitmap::new(RowCounting {
             inner,
             rows: Rc::clone(&rows),
+            planes: Rc::clone(&planes),
         });
         let found = read(&mut image);
         assert!(
             matches!(found, Err(Exceptions::NotFoundException(_))),
             "{found:?}"
         );
-        rows.get()
+        (rows.get(), planes.get())
+    }
+
+    /// The first read of the recursion over `image` by `reader`.
+    fn first_read<R: NodeReader>(
+        reader: &mut R,
+        image: &mut BinaryBitmap<RowCounting>,
+        hints: &DecodeHints,
+    ) -> Result<RXingResult> {
+        let luma = LumaImage::new(vec![255; 200 * 100], 200, 100);
+        let found = decode_multiple(reader, image, hints, &luma, &|_| false)?;
+        found.into_iter().next().ok_or(Exceptions::NOT_FOUND)
+    }
+
+    #[test]
+    fn the_recursion_reads_no_row_of_a_plane_of_one_value() {
+        // the dispatch over the white plane reads every row of it and of its
+        // quarter turn (`a_set_without_a_linear_format_never_runs_the_linear_readers`);
+        // the recursion over the same plane reads none (change 7)
+        let hints = DecodeHints {
+            PossibleFormats: Some([F::QR_CODE, F::EAN_13].into_iter().collect()),
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let recursed = binarized(|image| first_read(&mut FormatReader::default(), image, &hints));
+        assert_eq!(recursed, (0, 0));
+        let dispatched =
+            binarized(|image| FormatReader::default().decode_with_hints(image, &hints));
+        assert_eq!(dispatched.0, 100 + 200);
+        // the rMQR pass's reader and the patched DataBar Expanded reader,
+        // read alone and through the recursion
+        let rmqr = DecodeHints {
+            PossibleFormats: Some([F::RECTANGULAR_MICRO_QR_CODE].into_iter().collect()),
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let alone =
+            binarized(|image| rxing::MultiFormatReader::default().decode_with_hints(image, &rmqr));
+        let recursed =
+            binarized(|image| first_read(&mut rxing::MultiFormatReader::default(), image, &rmqr));
+        assert_eq!((alone, recursed), ((0, 1), (0, 0)));
+        let every = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let expanded = crate::engine::databar_expanded::RSSExpandedReader::default;
+        let alone = binarized(|image| expanded().decode_with_hints(image, &every));
+        let recursed = binarized(|image| first_read(&mut expanded(), image, &every));
+        assert_eq!((alone, recursed), ((100 + 200, 0), (0, 0)));
     }
 
     #[test]

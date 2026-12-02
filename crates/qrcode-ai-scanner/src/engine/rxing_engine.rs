@@ -694,7 +694,9 @@ fn locate_hint(
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
-    use super::{MetaKey, MetaValue, Reader, decode, location, observe, reader};
+    use super::{
+        MetaKey, MetaValue, Reader, decode, decode_without_expanded, location, observe, reader,
+    };
     use crate::engine::FormatFilter;
     use crate::engine::content::{EciEvidence, EciMark, Fnc1, Segments};
     use crate::input::LumaImage;
@@ -2047,6 +2049,47 @@ mod tests {
                 (Symbology::QrCode, b"a second read".as_slice()),
                 (Symbology::DataBarExpanded, EXPANDED_TEXT.as_bytes()),
             ]
+        );
+    }
+
+    #[test]
+    fn a_pass_without_the_databar_expanded_pass_keeps_every_other_read() {
+        // the same plane: the general pass reads the QR code and misses the
+        // expanded symbol, so a pass without the patched reader's own pass
+        // reads the QR code alone, under every format as under a set of
+        // both; a filter that does not read DataBar Expanded runs no such
+        // pass either way
+        let qr = render(b"a second read", qrcode::EcLevel::M);
+        let plane = beside(&databar_expanded(446), &qr);
+        let published = |found: Vec<super::RawDetection>| -> Vec<(Symbology, Vec<u8>)> {
+            found
+                .into_iter()
+                .map(|read| (read.symbology, read.raw))
+                .collect()
+        };
+        let qr_read = (Symbology::QrCode, b"a second read".to_vec());
+        let expanded_read = (
+            Symbology::DataBarExpanded,
+            EXPANDED_TEXT.as_bytes().to_vec(),
+        );
+        let both = crate::engine::Formats::of(&[Symbology::QrCode, Symbology::DataBarExpanded]);
+        for filter in [FormatFilter::All, FormatFilter::Set(both)] {
+            assert_eq!(
+                published(decode_without_expanded(&plane, filter)),
+                [qr_read.clone()],
+                "{filter:?}"
+            );
+            assert_eq!(
+                published(decode(&plane, filter)),
+                [qr_read.clone(), expanded_read.clone()],
+                "{filter:?}"
+            );
+        }
+        let qr_only = FormatFilter::Only(Symbology::QrCode);
+        assert_eq!(published(decode(&plane, qr_only)), [qr_read.clone()]);
+        assert_eq!(
+            published(decode_without_expanded(&plane, qr_only)),
+            [qr_read]
         );
     }
 }
