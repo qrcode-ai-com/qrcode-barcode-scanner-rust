@@ -37,32 +37,47 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   one at a time takes the same time (37 to 39 s on one machine for either).
   No read is gained or lost on those images, so this is an upkeep of the
   dependencies, not an improvement of the reads.
-- **A scan without `formats` leaves the other readers out where only a QR code
-  can be read.** Without `formats`, every attempt also ran the 1D, PDF417,
-  Data Matrix, Aztec and MaxiCode readers over the whole image, where on a QR
-  code drawn on a plain background they could only walk the QR code's own
-  modules. An attempt now runs the QR readers first; when every pixel outside
-  the QR codes known in that image, each grown by one of its modules, has one
-  value, the other readers are left out of that attempt (spec/07, property 8).
-  Pixels of one value hold no edge, so no reader could read a symbol there.
-  What is given up: a symbol of another family drawn entirely inside a QR code
-  or within one module of its edge, or under a located grid that is no QR
-  code. A symbol with one pixel outside those regions is read as before, and a
-  scan with `formats` is unchanged. Measured on the 1,400 synthetic QR codes,
-  the 221 images of this repository and the real-symbol renders of the entry
-  below, full profile, no budget: the reports are those of the previous build
-  except `detections_found`, which no longer counts the reads the other
-  families made out of a QR code's modules: reads the second scan line refuses
-  and no build publishes. Measured one image at a time with the setting of an
-  editor (full profile, budget 1500 ms, three score axes and three checks
-  skipped), native: QR codes drawn with rounded or engraved modules whose code
-  a QR reader locates in the first attempt scan without `formats` in 4.5 to
-  7.1 ms, against 42 to 63 ms before and 3.6 to 4.3 ms for `qr_code` alone.
-  Where no QR reader locates the code in the first two stages, the other
-  readers still run there: two such images gain 27 and 70 % and stay 1.9 and
-  5.4 times slower than a scan for `qr_code`. An image of one value scans 2 to
-  7 times faster. A scan with `formats` takes the time it took, and no image
-  measured scans slower.
+- **rxing reads no part of an image that is one value, and an attempt leaves
+  out the passes that read no QR-family symbol where nothing else can be
+  read.** The recursion of the `rxing` pass, which reads again left of, above,
+  right of and below each read, no longer reads a crop whose pixels all have
+  one value: a plain area holds no edge, and every reader the pass can reach is
+  pinned to read nothing there, and not to panic, on planes from 1×1 to
+  512×512. This holds with and without `formats`. An attempt that reads a
+  QR-family symbology and other ones now runs `rqrr` first; when every pixel
+  outside the QR-family symbols known in the attempt image, each grown by one
+  of its modules, has one value, the attempt leaves out the DataBar Expanded
+  reader's own pass and, after a pyramid read, the complementary pass for the
+  other symbologies (spec/07, property 8). The general pass, where every
+  reader of the stage runs, always reads the whole image, so every QR-family
+  read is the one before. What is given up: a symbol of another family drawn
+  entirely inside a QR code or within one module of its edge that only a
+  left-out pass would read. A scan with `formats` leaves a pass out only when
+  its list holds a QR-family symbology and another one: the complementary
+  pass, and with `data_bar_expanded` listed, its own pass. Not done:
+  restricting the general pass to the QR family, which saves more on a QR code
+  alone. On 2,806 such attempts it read the same QR-family symbols, but the
+  recursion opens crops around the reads of the other families, and a QR code
+  read only in such a crop would be lost, so it is not exact. Measured with
+  and without `formats: ["qr_code"]`, full profile, no budget, against the
+  previous build: the reports of 1,400 synthetic QR codes, of the 221 images
+  of this repository (also with `formats` listing `qr_code`, `ean13` and
+  `data_bar_expanded`) and of 1,832 private renders are the same, durations
+  aside. Times are ratios of interleaved runs, one image at a time, on a
+  machine that was not quiet, with the setting of an editor (full profile,
+  budget 1500 ms, three score axes and three checks skipped). Of the images
+  timed, QR codes drawn with rounded or engraved modules around a square
+  centre scan without `formats` in 4.5 to 7.2 ms native, against 40 to 43 ms
+  before and 3.6 to 4.3 ms for `qr_code` alone, and in 43 to 87 ms in wasm,
+  against 96 to 143 ms and 39 to 87 ms; rounded modules around a donut centre
+  in 21 ms native (62 before, 4.0 for `qr_code`) and 111 ms in wasm (165, 87).
+  Engraved and heart-shaped modules around a donut centre gain 4 to 7 %
+  native and 3 to 6 % in wasm, and stay 2.4 and 18 times slower than a scan
+  for `qr_code`. A scan with `formats: ["qr_code"]` takes the time it took.
+  The set runs, six images at a time, total 15 % less on the synthetic codes,
+  25 % less on the private renders and 3 % less on this repository's images,
+  and the same with `formats`; the six images they found slowest, timed again
+  one at a time, are as fast or faster.
 
 ### Fixed
 
