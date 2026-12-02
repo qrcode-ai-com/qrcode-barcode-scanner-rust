@@ -322,10 +322,18 @@ struct Replays {
     kept: Vec<Kept>,
 }
 
+#[cfg(test)]
+thread_local! {
+    /// Test-only: while set, a pass never looks for a kept plane and every
+    /// pass decodes — the judgment a replaying one must equal.
+    static REPLAYS_OFF: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
 impl Replays {
-    /// The bytes a judgment keeps at most: three planes of the 512 px base.
-    /// A rotated cell is larger than its base (its canvas grows with the
-    /// angle): such a plane is kept only while it fits.
+    /// The image bytes a judgment keeps at most: three planes of the 512 px
+    /// base (the answers kept with them are not counted). A rotated cell is
+    /// larger than its base (its canvas grows with the angle): such a plane
+    /// is kept only while it fits.
     const BYTES: usize = 3 * 512 * 512;
     /// The planes kept for the whole judgment: the first ones it reads.
     const FIRST: usize = 2;
@@ -339,7 +347,8 @@ impl Replays {
         self.kept.iter().map(|kept| kept.plane.data().len()).sum()
     }
 
-    /// The kept plane equal byte for byte to `plane`, if any.
+    /// The kept plane of `plane`'s width and height and equal to it byte for
+    /// byte, if any.
     fn find(&self, plane: &LumaImage) -> Option<usize> {
         self.kept.iter().position(|kept| kept.plane == *plane)
     }
@@ -483,6 +492,13 @@ impl<'a> Bound<'a> {
         pair: Pair,
         expected: &ContentKey,
     ) -> bool {
+        #[cfg(test)]
+        let at = if REPLAYS_OFF.with(std::cell::Cell::get) {
+            None
+        } else {
+            self.replays.find(img)
+        };
+        #[cfg(not(test))]
         let at = self.replays.find(img);
         let replayed = at.and_then(|at| self.replays.answer(at, pair.reader, symbology, expected));
         #[cfg(test)]
@@ -3831,5 +3847,153 @@ mod tests {
         });
         assert_eq!(ramp.unwrap(), Some((5, None)));
         assert_eq!(replayed(), (5, 0));
+    }
+
+    /// The shape is part of the key, not only the bytes: two blank planes
+    /// with the same bytes, 64 × 32 and 32 × 64, each decode for real and
+    /// then replay only their own pass.
+    #[test]
+    fn planes_with_the_same_bytes_in_another_shape_never_replay_each_other() {
+        let cancel = CancelToken::new();
+        let (_, key, _) = clean_base_and_probe();
+        let qr = Symbology::QrCode;
+        let otsu_x = pair(Variant::Otsu, Reader::Rxing);
+        let wide = LumaImage::new(vec![255; 64 * 32], 64, 32);
+        let tall = LumaImage::new(vec![255; 64 * 32], 32, 64);
+        assert_eq!(wide.data(), tall.data(), "precondition: the same bytes");
+        // an answer no reader gives on a blank plane, kept for the wide one
+        let kept = Answer {
+            accepted: true,
+            panics: 3,
+            elapsed: micros(9_000),
+        };
+        let mut bound = Bound::new(&cancel, None);
+        bound
+            .replays
+            .keep(None, &wide, (Reader::Rxing, qr, key.clone(), kept));
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        assert!(!bound.reads(&tall, qr, otsu_x, &key), "read for real");
+        assert_eq!(replayed(), (0, 0));
+        assert_eq!(bound.panics(), 0);
+        assert_eq!(bound.replays.kept.len(), 2, "kept beside the wide one");
+        // each replays its own pass
+        assert!(bound.reads(&wide.clone(), qr, otsu_x, &key));
+        assert_eq!(replayed(), (1, 3));
+        assert!(!bound.reads(&tall.clone(), qr, otsu_x, &key));
+        assert_eq!(replayed(), (2, 3));
+        assert_eq!(bound.panics(), 3);
+    }
+
+    /// What a judgment gave, durations aside.
+    #[derive(Debug, PartialEq)]
+    struct Judged {
+        verdict: Option<(Score, Vec<Hint>)>,
+        spent: u32,
+        cut: bool,
+        panics: u8,
+    }
+
+    /// A whole judgment at depth `Full` under `quota` probe steps, every pass
+    /// decoded (`replays` false) or replayed where it can be, and the passes
+    /// it replayed with their panics.
+    fn judged_under(
+        (luma, detection, key): &(LumaImage, MergedDetection, ContentKey),
+        quota: u32,
+        replays: bool,
+    ) -> (Judged, (u32, u32)) {
+        let cancel = CancelToken::new();
+        let mut bound = Bound::new(&cancel, None).with_quota(quota);
+        REPLAYS_OFF.with(|off| off.set(!replays));
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        let outcome = judge(luma, detection, key, ScoreDepth::Full, &[], &[], &mut bound);
+        REPLAYS_OFF.with(|off| off.set(false));
+        let verdict = match outcome.unwrap() {
+            Judgment::Complete(score, hints) => Some((score, hints)),
+            Judgment::Interrupted => None,
+            Judgment::NoAxes => panic!("every axis is planned"),
+        };
+        let judged = Judged {
+            verdict,
+            spent: bound.spent(),
+            cut: bound.cut(),
+            panics: bound.panics(),
+        };
+        (judged, replayed())
+    }
+
+    /// The quotas a comparison runs under, from the judgment that replays:
+    /// one step short of its planned cells, exactly those (its knee
+    /// bisections refused) and every step it takes.
+    fn quotas(example: &(LumaImage, MergedDetection, ContentKey)) -> [u32; 3] {
+        let (unbounded, _) = judged_under(example, u32::MAX, true);
+        let Some((reference, _)) = &unbounded.verdict else {
+            panic!("an unbounded judgment completes");
+        };
+        let (luma, detection, key) = example;
+        let complete = complete_units(luma, detection, key, reference);
+        [complete - 1, complete, unbounded.spent]
+    }
+
+    /// Replays change nothing but durations: a whole judgment that decodes
+    /// every pass and one that replays give the same verdict, score and
+    /// hints, spend the same steps, report the same cut and count the same
+    /// decoder panics, under the same work quotas (steps, never a clock), on
+    /// a pristine symbol, a kneed one and a rescue-only one.
+    #[test]
+    fn a_judgment_that_replays_judges_as_one_that_decodes_every_pass() {
+        let mut replays = 0;
+        for (name, example) in [
+            ("pristine", pristine_q_example()),
+            ("kneed", kneed_example()),
+            ("undecodable", rescue_example()),
+        ] {
+            for quota in quotas(&example) {
+                let (decoded, none) = judged_under(&example, quota, false);
+                let (replaying, (passes, _)) = judged_under(&example, quota, true);
+                assert_eq!(none, (0, 0), "{name} {quota}: every pass decoded");
+                assert_eq!(replaying, decoded, "{name}: quota {quota}");
+                replays += passes;
+            }
+        }
+        assert!(replays > 0, "the judgments replayed passes");
+    }
+
+    /// With every rxing probe pass panicking, the two judgments still give
+    /// the same verdict, score, hints, steps and cut, and each counts the
+    /// panics of its passes: the passes that ran, and a replayed pass those
+    /// of the pass it repeats. Which passes run follows their wall times
+    /// ([`Schedule`]), so the two counts are each checked against their own
+    /// passes rather than against each other.
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_judgment_that_replays_panicking_passes_counts_the_panics_they_repeat() {
+        use crate::engine::PROBE_PANICS;
+        let mut repeated = 0;
+        for (name, example) in [
+            ("pristine", pristine_q_example()),
+            ("kneed", kneed_example()),
+        ] {
+            for quota in quotas(&example) {
+                let mut outcomes = Vec::new();
+                for replays in [false, true] {
+                    PROBE_PANICS.with(|injected| injected.set(Some(0)));
+                    let (judgment, (_, panics)) = judged_under(&example, quota, replays);
+                    let ran = PROBE_PANICS.with(|injected| injected.replace(None));
+                    let counted = (ran.unwrap() + panics).min(u32::from(u8::MAX));
+                    assert_eq!(
+                        u32::from(judgment.panics),
+                        counted,
+                        "{name} {quota} {replays}"
+                    );
+                    repeated += panics;
+                    outcomes.push(Judged {
+                        panics: 0,
+                        ..judgment
+                    });
+                }
+                assert_eq!(outcomes[1], outcomes[0], "{name}: quota {quota}");
+            }
+        }
+        assert!(repeated > 0, "replayed passes repeated panics");
     }
 }

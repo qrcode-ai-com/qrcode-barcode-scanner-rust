@@ -17,8 +17,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   and the time it took, instead of decoding again: the verdicts,
   `trace.engine_panics` and the order of the next passes are those the pass
   would have given (spec/04 § Composite value). A judgment keeps for this the
-  first two images it reads and the last one besides, at most 768 KiB, three
-  images of the 512 px stress base. In wasm, the memory of a scan of five
+  first two images it reads and the last one besides, at most 768 KiB of
+  images, three of the 512 px stress base. In wasm, the memory of a scan of five
   artistic QR codes peaked at most 0.31 MiB higher in the setting of an
   editor and 0.75 MiB higher in the full profile; two of them did not peak
   higher. In the setting of an editor, with and without `formats`, the
