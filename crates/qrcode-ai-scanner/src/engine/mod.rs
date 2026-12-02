@@ -37,6 +37,55 @@ pub(crate) struct MaskedStream {
     pub bit_len: usize,
 }
 
+/// The measured corners of a decoded matrix symbol and, where its reader
+/// measured its grid, that grid.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct MatrixRegion {
+    /// The corners, in the space of the image they were measured in: the
+    /// mask of the non-QR search. rqrr's frame one module past the
+    /// symbol's last row and column, rxing's outline.
+    pub corners: [Point; 4],
+    /// The grid rqrr measured; rxing's results state no version: `None`.
+    pub grid: Option<Grid>,
+}
+
+/// A square grid rqrr measured: the symbol's outer corners, in the space of
+/// its region, and its modules along a side.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Grid {
+    pub outer: [Point; 4],
+    pub modules: u16,
+}
+
+impl Grid {
+    /// The grid of `modules` rqrr detected at `bounds`, on a plane whose
+    /// pixel is `pixel` ([`occurrence::rqrr_symbol`]).
+    pub(crate) fn of_rqrr(bounds: [Point; 4], modules: usize, pixel: Point) -> Option<Self> {
+        Some(Self {
+            outer: occurrence::rqrr_symbol(bounds, modules, pixel)?,
+            modules: u16::try_from(modules).ok()?,
+        })
+    }
+
+    /// The grid with its corners mapped by `map`.
+    pub(crate) fn mapped(self, map: impl Fn([Point; 4]) -> [Point; 4]) -> Self {
+        Self {
+            outer: map(self.outer),
+            ..self
+        }
+    }
+}
+
+impl MatrixRegion {
+    /// The region with its corners, and its grid's, mapped by `map`.
+    pub(crate) fn mapped(self, map: impl Fn([Point; 4]) -> [Point; 4]) -> Self {
+        Self {
+            corners: map(self.corners),
+            grid: self.grid.map(|grid| grid.mapped(&map)),
+        }
+    }
+}
+
 /// What an engine actually measured — no stubs, `None` means "not provided".
 #[derive(Debug, Clone)]
 pub(crate) struct RawDetection {
@@ -82,10 +131,11 @@ pub(crate) struct RawDetection {
     /// published, they keep the reads of different symbols apart: rxing's
     /// QR-family result points, rqrr's grid bounds. Attempt space here.
     pub location: Option<[Point; 4]>,
-    /// Measured outer corners of a decoded matrix symbol, in attempt space.
-    /// Internal exclusion evidence only: never inferred from three finder
-    /// centres and never substituted for published/scored geometry.
-    pub matrix_region: Option<[Point; 4]>,
+    /// Measured outer corners of a decoded matrix symbol, in attempt space,
+    /// and its modules where the reader measured them. Internal exclusion
+    /// evidence only: never inferred from three finder centres and never
+    /// substituted for published/scored geometry.
+    pub matrix_region: Option<MatrixRegion>,
     /// What the reader measured of the symbol's footprint, in attempt
     /// space, before validation (`occurrence` module doc) — the published
     /// occurrence geometry, independent of `corners` and `location`.
@@ -141,6 +191,9 @@ pub(crate) struct Refusal {
     /// Where the refused symbol is: its grid's corners, or the refused
     /// read's points (attempt space until the ladder rescales it).
     pub place: Option<[Point; 4]>,
+    /// The refused grid, where rqrr measured it (`None`: a refused read's
+    /// points), in the space of `place`.
+    pub grid: Option<Grid>,
 }
 
 impl Refusal {
@@ -154,6 +207,7 @@ impl Refusal {
             port: port.map(port_key),
             rqrr,
             place,
+            grid: None,
         })
     }
 }
@@ -244,9 +298,9 @@ thread_local! {
 
 #[cfg(all(test, feature = "engine-rxing"))]
 thread_local! {
-    /// Test-only: while `Some`, the filter of every rxing pass
-    /// [`decode_narrowed`] runs on this thread, in order.
-    pub(crate) static RXING_PASSES: std::cell::RefCell<Option<Vec<FormatFilter>>> =
+    /// Test-only: while `Some`, every rxing pass [`decode_narrowed`] runs
+    /// on this thread, in order.
+    pub(crate) static RXING_PASSES: std::cell::RefCell<Option<Vec<RxingPass>>> =
         const { std::cell::RefCell::new(None) };
 }
 
@@ -336,20 +390,35 @@ pub(crate) fn decode_all(luma: &LumaImage) -> EngineOutcome {
 
 /// Decode under a format filter.
 pub(crate) fn decode_filtered(luma: &LumaImage, filter: FormatFilter) -> EngineOutcome {
-    decode_narrowed(luma, filter, |_| Some(filter))
+    decode_narrowed(luma, filter, |_| Some(RxingPass::Whole(filter)))
 }
 
-/// [`decode_filtered`] whose rxing pass reads what `rxing` answers once it
-/// has seen the rqrr pass over the same image: `filter`, a narrower filter,
-/// or nothing (`None`). rqrr runs first and as [`decode_filtered`] runs it;
-/// rxing's reads still come first in the outcome, so the pass answered
-/// `Some(filter)` is the pass of [`decode_filtered`]. The two readers are
-/// functions of the image alone, so the order they run in changes nothing
-/// else.
+/// What the rxing pass of [`decode_narrowed`] reads (07-pipeline
+/// property 8).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum RxingPass {
+    /// Every reader of the filter: [`decode_filtered`]'s pass.
+    Whole(FormatFilter),
+    /// The filter's readers but the `DataBar` Expanded reader's own pass
+    /// over the image, which reads that symbology alone.
+    #[cfg_attr(
+        not(feature = "engine-rxing"),
+        allow(dead_code, reason = "only the ladder's rxing question leaves it out")
+    )]
+    WithoutExpanded(FormatFilter),
+}
+
+/// [`decode_filtered`] whose rxing pass is the one `rxing` answers once it
+/// has seen the rqrr pass over the same image, or none (`None`). rqrr runs
+/// first and as [`decode_filtered`] runs it; rxing's reads still come first
+/// in the outcome, so the pass answered `Some(RxingPass::Whole(filter))` is
+/// the pass of [`decode_filtered`]. Neither engine reads what the other one
+/// found, so the order they run in changes none of their reads (rxing's
+/// PDF417 tie-break, spec/04 § Determinism, varies in either order).
 pub(crate) fn decode_narrowed(
     luma: &LumaImage,
     filter: FormatFilter,
-    rxing: impl FnOnce(&EngineOutcome) -> Option<FormatFilter>,
+    rxing: impl FnOnce(&EngineOutcome) -> Option<RxingPass>,
 ) -> EngineOutcome {
     let mut outcome = EngineOutcome::default();
 
@@ -372,17 +441,24 @@ pub(crate) fn decode_narrowed(
     let _ = filter;
 
     #[cfg(feature = "engine-rxing")]
-    if let Some(narrowed) = rxing(&outcome)
+    if let Some(pass) = rxing(&outcome)
         && let Some(found) = run_engine(&mut outcome.panics, || {
             #[cfg(test)]
             RXING_PASSES.with(|passes| {
                 if let Some(passes) = passes.borrow_mut().as_mut() {
-                    passes.push(narrowed);
+                    passes.push(pass);
                 }
             });
-            #[cfg(test)]
-            inject_probe_panic(narrowed);
-            rxing_engine::decode(luma, narrowed)
+            match pass {
+                RxingPass::Whole(filter) => {
+                    #[cfg(test)]
+                    inject_probe_panic(filter);
+                    rxing_engine::decode(luma, filter)
+                }
+                RxingPass::WithoutExpanded(filter) => {
+                    rxing_engine::decode_without_expanded(luma, filter)
+                }
+            }
         })
     {
         outcome.detections.splice(0..0, found);
@@ -519,25 +595,35 @@ mod tests {
         let passes = || RXING_PASSES.with(|passes| passes.borrow_mut().replace(Vec::new()));
         RXING_PASSES.with(|passes| passes.replace(Some(Vec::new())));
         let mut seen = None;
+        let without = RxingPass::WithoutExpanded(FormatFilter::All);
         let narrowed = decode_narrowed(&luma, FormatFilter::All, |rqrr| {
             seen = Some((engines(rqrr), rqrr.rescue.len(), rqrr.panics));
-            Some(FormatFilter::QrFamily)
+            Some(without)
         });
         // the question sees rqrr's pass alone, before rxing runs
         assert_eq!(seen, Some((vec![EngineKind::Rqrr], 0, 0)));
-        assert_eq!(passes(), Some(vec![FormatFilter::QrFamily]));
+        assert_eq!(passes(), Some(vec![without]));
         assert_eq!(engines(&narrowed), [EngineKind::Rxing, EngineKind::Rqrr]);
         let rqrr = &narrowed.detections[1];
         assert_eq!(rqrr.version, Some(version));
-        assert!(rqrr.matrix_region.is_some());
+        // the grid's modules beside its corners: 17 + 4 × version
+        let modules = rqrr.matrix_region.and_then(|region| region.grid);
+        let modules = modules.map(|grid| grid.modules);
+        assert_eq!(modules, Some(17 + 4 * u16::from(version)));
         // answered with the filter itself, it is decode_filtered's pass
-        let whole = decode_narrowed(&luma, FormatFilter::All, |_| Some(FormatFilter::All));
-        assert_eq!(passes(), Some(vec![FormatFilter::All]));
+        let all = RxingPass::Whole(FormatFilter::All);
+        let whole = decode_narrowed(&luma, FormatFilter::All, |_| Some(all));
+        assert_eq!(passes(), Some(vec![all]));
         assert_eq!(
             format!("{:?}", whole.detections),
             format!("{:?}", decode_filtered(&luma, FormatFilter::All).detections)
         );
-        assert_eq!(passes(), Some(vec![FormatFilter::All]));
+        assert_eq!(passes(), Some(vec![all]));
+        // without its DataBar Expanded pass, the QR Code reads as before
+        assert_eq!(
+            format!("{:?}", narrowed.detections),
+            format!("{:?}", whole.detections)
+        );
         // answered nothing, rxing does not run
         let alone = decode_narrowed(&luma, FormatFilter::All, |_| None);
         assert_eq!(passes(), Some(Vec::new()));

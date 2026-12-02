@@ -49,7 +49,8 @@ Normative properties:
    The pyramid's reads and those of the complementary pass enter the same
    content reconciliation; the completion uses the
    existing `direct` trace stage, and runs no reader where property 8
-   finds nothing outside the QR Codes. Only during this complementary pass, the
+   finds pixels of one value outside the QR Codes. Only during this
+   complementary pass, the
    measured convex regions of already admitted QR reads are masked on its
    cloned work plane, so their module texture cannot become a neighboring
    non-QR detection (at most 16 regions per content, 256 in all). The
@@ -278,31 +279,71 @@ Normative properties:
    tried cheapest expected first, from the wall time of the judgment's
    earlier passes. That order decides what a step costs, never whether it
    passes.
-8. **Other families are read only where something else can be read.** An
-   attempt whose stage reads the QR family and other symbologies (an
-   unrestricted stage, or a `formats` list holding both) runs `rqrr`
-   first. When every pixel of the attempt image outside the QR-family
-   symbols known in it has one value, `rxing` reads the QR family alone
-   there; an attempt that reads only other families (the complementary
-   pass of property 2) then runs no reader. The symbols known are those
-   the walk admitted before the attempt (the measured regions property 2
-   masks) and the grids `rqrr` measured in it: decoded, refused, or
-   located with format information that reads. Each region is grown
-   outward by one of its modules: its mean side over the 17 + 4 × version
-   modules of its version, over 21 when the version is not measured. A
-   region of one value holds no bar, module or finder edge, so no reader
-   reads a symbol out of it: whatever another family would read in that
-   attempt lies over a QR-family symbol, the module texture property 2
-   already keeps out of the completion. The rule gives up a real symbol of
+8. **What reads no QR-family symbol is left out where nothing else can be
+   read.** Two rules, both exact for the QR family: every QR-family read an
+   attempt makes is the one the whole pass makes.
+   - *A node of one value is not read.* The recursion of the `rxing` pass
+     (the root image, and each crop a read opens around it) reads nothing
+     and opens nothing at a node whose pixels all have one value. Each crop
+     is binarized on its own, so every reader the pass dispatches to sees
+     one colour there, plain or inverted, and reads nothing: pinned for
+     each of them (each 1D reader, DataBar and DataBar Expanded, PDF417,
+     Data Matrix, Aztec, MaxiCode, the QR readers) on black, grey and white
+     planes and crops from 1×1 to 512×512, none reading and none panicking.
+   - *A pass that reads no QR-family symbol runs only where something else
+     can be read.* An attempt runs `rqrr` first. When every pixel of the
+     attempt image outside the QR-family symbols known in it has one value,
+     the attempt leaves out the parts of its `rxing` pass that read no
+     QR-family symbology: the whole pass when its stage reads none (the
+     complementary pass of property 2, or a `formats` list without a
+     QR-family symbology), and the DataBar Expanded reader's own pass over
+     the image when its stage reads that symbology and a QR-family one (an
+     unrestricted stage, or a `formats` list holding `data_bar_expanded`
+     and one of `qr_code`, `micro_qr_code`, `rectangular_micro_qr_code`).
+     The general pass, where every reader of the stage runs, DataBar
+     Expanded included, always runs whole. A `formats` list holding a
+     QR-family symbology and other ones without `data_bar_expanded` leaves
+     nothing out; one listing only QR-family symbologies has nothing to
+     leave out.
+
+   The symbols known are those the walk admitted before the attempt (the
+   regions property 2 masks) and the grids `rqrr` measured in it: decoded,
+   refused, or located with format information that reads. Each is grown
+   outward by one of its modules: a grid `rqrr` measured, from its outer
+   corners by their mean side over its 17 + 4 × version modules; a region
+   no reader measured a grid of (`rxing` states no version), from its
+   corners by their mean side over 177, the most modules along a side of
+   any QR-family symbol, so by at most one of its modules. Pixels of one
+   value outside those regions hold no bar, module or finder edge, so no
+   reader reads a symbol out of them. What is given up is a symbol of
    another family drawn entirely inside a QR Code or within one module of
-   its edge (inside its quiet zone), and one covered by a located grid
-   that is no QR Code; a symbol with a single pixel outside those regions
-   is read as before. An attempt that rebuilds the walk's working plane
-   reuses the pass made over it, and with it the answer that pass had. Reads
-   such a pass leaves out are not counted in
-   `trace.stages[].detections_found`. Score cells, envelope probes and
-   confirmation decodes read one symbology and never narrow. With
-   `formats` listing only QR-family symbologies nothing changes.
+   its edge (inside its quiet zone), or under a located grid that is no QR
+   Code, that only the left-out part would have read: a DataBar Expanded
+   that only the reader's own pass reads, or a symbol the complementary
+   pass alone would find. A symbol with a single pixel outside those
+   regions is read as before.
+
+   The limit: the general pass is never restricted to the QR family, though
+   on a QR Code alone the other readers only walk its modules there. Its
+   recursion opens crops around the reads of other families, and a
+   QR-family symbol can be read in such a crop and in no other part of the
+   pass, so a pass without those readers can read fewer QR-family symbols.
+   On 2,806 such attempts over the synthetic, repository and private sets
+   the QR-family reads were the same, but nothing makes that exact, so it
+   is not done.
+
+   What a report can show: the reads, refused ones included, that a
+   left-out part would have made are not counted in
+   `trace.stages[].detections_found`, nor its panics in
+   `trace.engine_panics`, nor its reads towards `trace.saturation.reads`,
+   and `trace.stages[].ms` and `trace.total_ms` are shorter. Under a time
+   budget the time saved can let later attempts and stages run, so
+   `trace.stages`, `trace.stages[].transforms_tried`,
+   `trace.budget_exhausted` and the detections can differ, as with any
+   faster build. An attempt that rebuilds the
+   walk's working plane reuses the pass made over it, and with it the
+   answer that pass had. Score cells, envelope probes and confirmation
+   decodes read one symbology and leave nothing out.
 
 ## Acceptance
 

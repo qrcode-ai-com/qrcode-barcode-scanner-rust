@@ -144,12 +144,12 @@ an unrestricted scan. Two differences follow from the restriction:
 - A UPC-A symbol read with `ean13` listed and `upc_a` not is reported as
   the EAN-13 it also is, with its leading zero.
 
-An unrestricted scan already leaves the other readers out where only QR
-codes can be read: an attempt whose image is one value outside the QR-family
-symbols known in it reads the QR family alone (07-pipeline.md property 8).
-On a QR code alone on a plain background, `formats` then changes little of
-the cost; it still does on an image where a QR code stays unread until a
-later stage, or that holds something else.
+An unrestricted scan leaves out only the passes that read no QR-family
+symbol where nothing else can be read (07-pipeline.md property 8): the
+completion for the other families, and the DataBar Expanded reader's own
+pass, where the image is one value outside the QR-family symbols known in
+it. Every reader of an unrestricted scan still reads the whole image, so
+`formats: ["qr_code"]` stays the cheaper scan of a QR code.
 
 The restriction also moves where the walk stops: the exit rule reads what
 the listed readers found, so a scan restricted to `qr_code` goes on to the

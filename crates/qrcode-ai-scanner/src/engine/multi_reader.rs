@@ -40,6 +40,13 @@
 //!    returned. A probe that only asks whether one content still reads
 //!    (score cells, envelope probes) then pays for no region around it. A
 //!    `stop` that accepts nothing is the walk as before.
+//! 7. **A node of one value is not read.** Where every pixel of a node has
+//!    one value, the recursion reads nothing there and opens no region
+//!    ([`NodeReader::blind_to_one_value`]): the crop is binarized again on
+//!    its own, so every reader sees one colour, plain or inverted, and none
+//!    reads or panics there — pinned for each reader the dispatch can reach,
+//!    black and white, from one pixel to a pyramid's side
+//!    (`*_reads_nothing_of_one_value`). Upstream read it and found nothing.
 
 /*
  * Copyright 2009 ZXing authors
@@ -69,7 +76,8 @@ use rxing::pdf417::PDF417Reader;
 use rxing::qrcode::QRCodeReader;
 use rxing::qrcode::cpp_port::QrReader;
 use rxing::{
-    BarcodeFormat, Binarizer, BinaryBitmap, DecodeHints, Exceptions, RXingResult, Reader, point,
+    BarcodeFormat, Binarizer, BinaryBitmap, DecodeHints, Exceptions, LuminanceSource, RXingResult,
+    Reader, point,
 };
 
 use super::occurrence;
@@ -119,11 +127,30 @@ pub(super) trait NodeReader: Reader {
 
     /// Read `format` again.
     fn readmit(&mut self, _format: BarcodeFormat) {}
+
+    /// Whether this reader reads nothing, and does not panic, on a plane
+    /// whose pixels all have one value, plain or inverted, whatever its size
+    /// (change 7): the recursion then leaves such a node unread. `false`:
+    /// the node is read as upstream reads it.
+    fn blind_to_one_value(&self) -> bool {
+        false
+    }
 }
 
-impl NodeReader for rxing::MultiFormatReader {}
+/// The reader of `rxing_engine::decode_rmqr`, restricted to rMQR there
+/// (`the_rmqr_dispatcher_reads_nothing_of_one_value`).
+impl NodeReader for rxing::MultiFormatReader {
+    fn blind_to_one_value(&self) -> bool {
+        true
+    }
+}
 
-impl NodeReader for super::databar_expanded::RSSExpandedReader {}
+/// `the_patched_databar_expanded_reader_reads_nothing_of_one_value`.
+impl NodeReader for super::databar_expanded::RSSExpandedReader {
+    fn blind_to_one_value(&self) -> bool {
+        true
+    }
+}
 
 /// rxing 0.9.3's `MultiUseMultiFormatReader` dispatch (`decode_formats`,
 /// `decode_internal`) in one fixed order (change 1): linear readers first
@@ -249,6 +276,12 @@ impl NodeReader for FormatReader {
 
     fn readmit(&mut self, format: BarcodeFormat) {
         self.passed_over.retain(|own| *own != format);
+    }
+
+    /// Every reader it dispatches to, each pinned by its
+    /// `*_reads_nothing_of_one_value` test, and the dispatch as a whole.
+    fn blind_to_one_value(&self) -> bool {
+        true
     }
 }
 
@@ -393,7 +426,7 @@ fn scan_line(points: &[rxing::Point]) -> Option<[Point; 2]> {
 }
 
 /// Upstream's recursion (`GenericMultipleBarcodeReader::doDecodeMultiple`),
-/// with changes 2 to 4 and 6 of the module doc. Returns whether `stop`
+/// with changes 2 to 4, 6 and 7 of the module doc. Returns whether `stop`
 /// accepted a read: the walk is over, and that read is the last of
 /// `results`.
 #[expect(
@@ -411,7 +444,7 @@ fn recurse<R: NodeReader, B: Binarizer>(
     depth: u32,
     stop: &dyn Fn(&RXingResult) -> bool,
 ) -> bool {
-    if depth > MAX_DEPTH {
+    if depth > MAX_DEPTH || reader.blind_to_one_value() && one_value(image.get_source()) {
         return false;
     }
     let width = image.get_width();
@@ -507,6 +540,18 @@ fn recurse<R: NodeReader, B: Binarizer>(
             depth + 1,
             stop,
         )
+}
+
+/// Whether every pixel of `source` has one value; `false` when a row of it
+/// cannot be read.
+fn one_value(source: &impl LuminanceSource) -> bool {
+    let mut value = None;
+    (0..source.get_height()).all(|y| {
+        source.get_row(y).is_some_and(|row| {
+            row.iter()
+                .all(|&pixel| *value.get_or_insert(pixel) == pixel)
+        })
+    })
 }
 
 /// A read's points in its `width` × `height` crop, in the edge convention
@@ -778,6 +823,33 @@ mod tests {
         }
     }
 
+    /// [`Scripted`], blind to a node of one value (change 7).
+    struct Blind<F>(Scripted<F>);
+
+    impl<F: FnMut(usize, usize, usize) -> Option<RXingResult>> Reader for Blind<F> {
+        fn decode<B: Binarizer>(&mut self, image: &mut BinaryBitmap<B>) -> Result<RXingResult> {
+            self.0.decode(image)
+        }
+
+        fn decode_with_hints<B: Binarizer>(
+            &mut self,
+            image: &mut BinaryBitmap<B>,
+            hints: &DecodeHints,
+        ) -> Result<RXingResult> {
+            self.0.decode_with_hints(image, hints)
+        }
+
+        fn reset(&mut self) {
+            self.0.reset();
+        }
+    }
+
+    impl<F: FnMut(usize, usize, usize) -> Option<RXingResult>> NodeReader for Blind<F> {
+        fn blind_to_one_value(&self) -> bool {
+            true
+        }
+    }
+
     /// The calls of plain reads of crops of these sizes, each after its
     /// reset (change 4).
     fn reads(sizes: &[(usize, usize)]) -> Vec<Call> {
@@ -787,22 +859,56 @@ mod tests {
             .collect()
     }
 
-    /// Every read of the recursion from the root of a `width` × `height`
-    /// plane, before the duplicate filter.
+    /// Every read of the recursion from the root of a white `width` ×
+    /// `height` plane, before the duplicate filter.
     fn walk<R: NodeReader>(reader: &mut R, width: usize, height: usize) -> Vec<RXingResult> {
+        walk_over(reader, blank(width, height))
+    }
+
+    /// Every read of the recursion from the root of `image`, before the
+    /// duplicate filter.
+    fn walk_over<R: NodeReader>(reader: &mut R, mut image: Plane) -> Vec<RXingResult> {
         let mut results = Vec::new();
         let hints = DecodeHints::default();
-        let stopped = recurse(
-            reader,
-            &mut blank(width, height),
-            &hints,
-            &mut results,
-            (0, 0),
-            0,
-            &|_| false,
-        );
+        let stopped = recurse(reader, &mut image, &hints, &mut results, (0, 0), 0, &|_| {
+            false
+        });
         assert!(!stopped, "a stop that accepts nothing never ends the walk");
         results
+    }
+
+    #[test]
+    fn a_reader_blind_to_one_value_reads_no_node_of_one_value() {
+        // the root reads a symbol in the middle; a crop reads one filling it
+        let answer = |n: usize, width: usize, height: usize| {
+            let whole = corners(0.0, 0.0, width as f32, height as f32);
+            Some(match n {
+                0 => read(F::QR_CODE, "root", &corners(150.0, 120.0, 230.0, 170.0)),
+                _ => read(F::QR_CODE, &format!("crop {n}"), &whole),
+            })
+        };
+        // a white plane: no node is read, not even the root
+        let mut reader = Blind(scripted(answer));
+        assert_eq!(walk(&mut reader, 400, 300).len(), 0);
+        assert_eq!(reader.0.calls, []);
+        // one dark pixel above the root's read and right of it: the regions
+        // above and right of the read hold it and are read, the regions left
+        // of and below it have one value and are not
+        let dotted = || {
+            let mut data = vec![255; 400 * 300];
+            data[50 * 400 + 300] = 0;
+            let source = Luma8LuminanceSource::new(data, 400, 300).unwrap();
+            BinaryBitmap::new(HybridBinarizer::new(source))
+        };
+        let mut reader = Blind(scripted(answer));
+        let found = walk_over(&mut reader, dotted());
+        assert_eq!(reader.0.calls, reads(&[(400, 300), (400, 120), (170, 300)]));
+        assert_eq!(found.len(), 3);
+        // a reader that is not blind to one value reads all four
+        let mut reader = scripted(answer);
+        assert_eq!(walk_over(&mut reader, dotted()).len(), 5);
+        let all = [(400, 300), (150, 300), (400, 120), (170, 300), (400, 130)];
+        assert_eq!(reader.calls, reads(&all));
     }
 
     #[test]
@@ -1697,5 +1803,195 @@ mod tests {
         };
         assert_eq!(format_reader(&matrix), 0);
         assert_eq!(format_reader(&mixed), lone);
+    }
+
+    /// A plane the recursion can hand a reader.
+    type Plane = BinaryBitmap<HybridBinarizer<Luma8LuminanceSource>>;
+
+    /// A `width` x `height` plane of `value`.
+    fn uniform(value: u8, width: usize, height: usize) -> Plane {
+        let source =
+            Luma8LuminanceSource::new(vec![value; width * height], width as u32, height as u32)
+                .unwrap();
+        BinaryBitmap::new(HybridBinarizer::new(source))
+    }
+
+    /// Planes of one value of every shape the recursion can reach: black,
+    /// grey and white, whole images and crops of a larger plane, from one pixel,
+    /// two pixels wide or high, under the hybrid binarizer's 40-pixel
+    /// minimum and past it, to a pyramid's side.
+    fn uniform_planes() -> Vec<(String, Plane)> {
+        let sizes = [
+            (1, 1),
+            (2, 1),
+            (1, 2),
+            (2, 60),
+            (60, 2),
+            (7, 101),
+            (101, 7),
+            (39, 39),
+            (40, 40),
+            (41, 300),
+            (300, 41),
+            (512, 512),
+        ];
+        let mut planes = Vec::new();
+        for value in [0, 128, 255] {
+            for (width, height) in sizes {
+                planes.push((
+                    format!("{value} {width}x{height}"),
+                    uniform(value, width, height),
+                ));
+                let mut parent = uniform(value, width + 37, height + 23);
+                planes.push((
+                    format!("{value} {width}x{height} cropped"),
+                    parent.crop(19, 11, width, height),
+                ));
+            }
+        }
+        planes
+    }
+
+    /// The hints of a pass the engine makes over `formats` (`None`: every
+    /// format): `TryHarder` on, as `rxing_engine` sets it.
+    fn pass_hints(formats: Option<&[BarcodeFormat]>) -> DecodeHints {
+        DecodeHints {
+            PossibleFormats: formats.map(|formats| formats.iter().copied().collect()),
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        }
+    }
+
+    /// `read` on every plane of [`uniform_planes`], as it is and inverted:
+    /// no read, no panic — what lets the recursion leave a node of one
+    /// value unread (change 7).
+    fn reads_nothing_of_one_value(read: impl Fn(&mut Plane) -> Result<RXingResult>) {
+        for (plane, mut image) in uniform_planes() {
+            for inverted in [false, true] {
+                if inverted {
+                    image.invert();
+                }
+                let unwound =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| read(&mut image)));
+                let Ok(found) = unwound else {
+                    panic!("a panic on {plane} (inverted: {inverted})");
+                };
+                if let Ok(result) = found {
+                    panic!(
+                        "a read of {:?} on {plane} (inverted: {inverted})",
+                        result.getBarcodeFormat()
+                    );
+                }
+            }
+        }
+    }
+
+    /// The 1D reader the dispatch builds for `format`, alone.
+    fn linear_reader_reads_nothing_of_one_value(format: BarcodeFormat) {
+        let hints = pass_hints(Some(&[format]));
+        reads_nothing_of_one_value(|image| {
+            MultiFormatOneDReader::new(&hints).decode_with_hints(image, &hints)
+        });
+    }
+
+    macro_rules! linear_readers_read_nothing_of_one_value {
+        ($($test:ident: $format:ident,)*) => {
+            $(
+                #[test]
+                fn $test() {
+                    linear_reader_reads_nothing_of_one_value(F::$format);
+                }
+            )*
+        };
+    }
+
+    linear_readers_read_nothing_of_one_value! {
+        the_upc_a_reader_reads_nothing_of_one_value: UPC_A,
+        the_upc_e_reader_reads_nothing_of_one_value: UPC_E,
+        the_ean_13_reader_reads_nothing_of_one_value: EAN_13,
+        the_ean_8_reader_reads_nothing_of_one_value: EAN_8,
+        the_codabar_reader_reads_nothing_of_one_value: CODABAR,
+        the_code_39_reader_reads_nothing_of_one_value: CODE_39,
+        the_code_93_reader_reads_nothing_of_one_value: CODE_93,
+        the_code_128_reader_reads_nothing_of_one_value: CODE_128,
+        the_itf_reader_reads_nothing_of_one_value: ITF,
+        the_databar_reader_reads_nothing_of_one_value: RSS_14,
+        the_databar_expanded_1d_reader_reads_nothing_of_one_value: RSS_EXPANDED,
+        the_telepen_reader_reads_nothing_of_one_value: TELEPEN,
+        the_upc_ean_extension_reader_reads_nothing_of_one_value: UPC_EAN_EXTENSION,
+    }
+
+    #[test]
+    fn the_qr_port_reads_nothing_of_one_value() {
+        for formats in [
+            None,
+            Some(&[F::QR_CODE][..]),
+            Some(&[F::MICRO_QR_CODE][..]),
+            Some(&[F::RECTANGULAR_MICRO_QR_CODE][..]),
+        ] {
+            let hints = pass_hints(formats);
+            reads_nothing_of_one_value(|image| QrReader.decode_with_hints(image, &hints));
+        }
+    }
+
+    #[test]
+    fn the_qr_lineage_reader_reads_nothing_of_one_value() {
+        let hints = pass_hints(Some(&[F::QR_CODE]));
+        reads_nothing_of_one_value(|image| QRCodeReader.decode_with_hints(image, &hints));
+    }
+
+    #[test]
+    fn the_data_matrix_reader_reads_nothing_of_one_value() {
+        let hints = pass_hints(Some(&[F::DATA_MATRIX]));
+        reads_nothing_of_one_value(|image| DataMatrixReader.decode_with_hints(image, &hints));
+    }
+
+    #[test]
+    fn the_aztec_reader_reads_nothing_of_one_value() {
+        let hints = pass_hints(Some(&[F::AZTEC]));
+        reads_nothing_of_one_value(|image| AztecReader.decode_with_hints(image, &hints));
+    }
+
+    #[test]
+    fn the_pdf417_reader_reads_nothing_of_one_value() {
+        let hints = pass_hints(Some(&[F::PDF_417]));
+        reads_nothing_of_one_value(|image| PDF417Reader.decode_with_hints(image, &hints));
+    }
+
+    #[test]
+    fn the_maxicode_reader_reads_nothing_of_one_value() {
+        let hints = pass_hints(Some(&[F::MAXICODE]));
+        reads_nothing_of_one_value(|image| {
+            MaxiCodeReader::default().decode_with_hints(image, &hints)
+        });
+    }
+
+    #[test]
+    fn the_rmqr_dispatcher_reads_nothing_of_one_value() {
+        // `rxing_engine::decode_rmqr`'s reader
+        let hints = pass_hints(Some(&[F::RECTANGULAR_MICRO_QR_CODE]));
+        reads_nothing_of_one_value(|image| {
+            rxing::MultiFormatReader::default().decode_with_hints(image, &hints)
+        });
+    }
+
+    #[test]
+    fn the_patched_databar_expanded_reader_reads_nothing_of_one_value() {
+        // `rxing_engine::decode_expanded`'s reader
+        let hints = pass_hints(None);
+        reads_nothing_of_one_value(|image| {
+            crate::engine::databar_expanded::RSSExpandedReader::default()
+                .decode_with_hints(image, &hints)
+        });
+    }
+
+    #[test]
+    fn the_format_dispatch_reads_nothing_of_one_value() {
+        // every reader of an unrestricted pass, in its order, inverted too
+        let mut hints = pass_hints(None);
+        hints.AlsoInverted = Some(true);
+        reads_nothing_of_one_value(|image| {
+            FormatReader::default().decode_with_hints(image, &hints)
+        });
     }
 }

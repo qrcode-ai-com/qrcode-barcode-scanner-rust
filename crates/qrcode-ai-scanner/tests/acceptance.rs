@@ -516,6 +516,128 @@ fn a_qr_beside_an_ean13_publishes_both() {
     );
 }
 
+/// A QR Code of `url` at `version` and EC level M, `scale` px a module and
+/// four modules of margin, and the EAN-13 of `twelve` drawn beside it at
+/// `module` px a module, bars `tall` px high: below its last row by `gap`
+/// px and centred under it, or right of its last column by `gap` px with
+/// its bars across the QR Code's middle rows (`right`). With the EAN-13's
+/// text.
+struct Beside {
+    version: i16,
+    scale: u32,
+    module: u32,
+    tall: u32,
+    gap: u32,
+    right: bool,
+}
+
+fn qr_beside_ean13(url: &str, twelve: &str, at: &Beside) -> (image::GrayImage, String) {
+    let qr = qrcode::QrCode::with_version(
+        url.as_bytes(),
+        qrcode::Version::Normal(at.version),
+        qrcode::EcLevel::M,
+    )
+    .unwrap()
+    .render::<image::Luma<u8>>()
+    .module_dimensions(at.scale, at.scale)
+    .build();
+    let (text, bars) = ean13_modules(twelve);
+    let ean_width = u32::try_from(bars.len()).unwrap() * at.module;
+    // the symbol's last row and column, past its four modules of margin
+    let edge = qr.width() - 4 * at.scale;
+    let (width, height, left, top) = if at.right {
+        let top = (qr.height() - at.tall) / 2;
+        (
+            edge + at.gap + ean_width + 40,
+            qr.height(),
+            edge + at.gap,
+            top,
+        )
+    } else {
+        let left = (qr.width() - ean_width) / 2;
+        (
+            qr.width(),
+            edge + at.gap + at.tall + 40,
+            left,
+            edge + at.gap,
+        )
+    };
+    let mut canvas = image::GrayImage::from_pixel(width, height, image::Luma([255]));
+    image::imageops::replace(&mut canvas, &qr, 0, 0);
+    for (i, &bar) in bars.iter().enumerate() {
+        if !bar {
+            continue;
+        }
+        let x0 = left + u32::try_from(i).unwrap() * at.module;
+        for y in top..top + at.tall {
+            for x in x0..x0 + at.module {
+                canvas.put_pixel(x, y, image::Luma([0]));
+            }
+        }
+    }
+    (canvas, text)
+}
+
+#[test]
+fn an_ean13_in_the_quiet_zone_of_a_large_qr_code_is_published_beside_it() {
+    // a version 20 QR Code, 6 px a module, and an EAN-13 of 1 px a module,
+    // bars 20 px high, 4 px below its last row: the bars reach 24 px below
+    // it, past one of its modules (6 px). Grown by its mean side over 21
+    // modules (27.7 px) instead of its 97, the QR Code held the EAN-13, the
+    // completion of the pyramid for the other families found one value
+    // outside it and read nothing (07-pipeline property 8)
+    let url = "https://qrcode-ai.com/quiet-zone";
+    let at = Beside {
+        version: 20,
+        scale: 6,
+        module: 1,
+        tall: 20,
+        gap: 4,
+        right: false,
+    };
+    let (img, text) = qr_beside_ean13(url, "590123412345", &at);
+    assert!(img.width() > 512, "the pyramid runs");
+    let report = scan(&png(&img), ScanProfile::Full.config());
+    assert_eq!(
+        published(&report),
+        [
+            (Symbology::QrCode, url.to_owned()),
+            (Symbology::Ean13, text)
+        ]
+    );
+    assert_eq!(stages(&report), ["pyramid", "direct"]);
+}
+
+#[test]
+fn an_ean13_one_bar_of_which_lies_within_one_module_of_a_qr_code_is_published() {
+    // a version 3 QR Code, 20 px a module, and an EAN-13 of 3 px a module
+    // right of it: its first bar 16 to 19 px out, inside the QR Code grown
+    // by one module (20 px), its second bar 22 to 25 px out and every
+    // other one past it. Pixels of two values outside the grown QR Code:
+    // every family reads
+    let url = "https://qrcode-ai.com/one-bar";
+    let at = Beside {
+        version: 3,
+        scale: 20,
+        module: 3,
+        tall: 160,
+        gap: 16,
+        right: true,
+    };
+    let (img, text) = qr_beside_ean13(url, "590123412345", &at);
+    assert!(img.width() > 512, "the pyramid runs");
+    let report = scan(&png(&img), ScanProfile::Full.config());
+    let mut found = published(&report);
+    found.sort_by(|a, b| a.1.cmp(&b.1));
+    assert_eq!(
+        found,
+        [
+            (Symbology::Ean13, text),
+            (Symbology::QrCode, url.to_owned())
+        ]
+    );
+}
+
 #[test]
 fn a_upce_read_is_published_once_another_scale_reads_it() {
     // UPC-E is a symbology the readers invent from noise: a read waits for one
@@ -590,24 +712,6 @@ fn a_upce_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
     // to hold the QR Code and the UPC-E
     let bytes = png(&heart_qr(HEART_URL, Outline::Square));
     let report = scan(&bytes, ScanProfile::Full.config());
-    assert_eq!(
-        published(&report),
-        [(Symbology::QrCode, HEART_URL.to_owned())]
-    );
-    assert_eq!(stages(&report), ["pyramid", "direct"]);
-    // the plane holds nothing outside the QR Code rqrr read: rxing reads the
-    // QR family alone there, and no digits at all (07-pipeline property 8)
-    assert_eq!(found(&report), [1, 0]);
-}
-
-#[test]
-fn a_upce_read_on_one_line_of_a_qr_code_beside_something_else_is_held_to_a_second_line() {
-    // the same QR Code with one pixel of its margin a step darker: something
-    // else than the QR Code may be read there, so rxing reads every family
-    // and delivers the digits, and their second line refuses them
-    let mut img = heart_qr(HEART_URL, Outline::Square);
-    img.put_pixel(0, 0, image::Luma([254]));
-    let report = scan(&png(&img), ScanProfile::Full.config());
     assert_eq!(
         published(&report),
         [(Symbology::QrCode, HEART_URL.to_owned())]

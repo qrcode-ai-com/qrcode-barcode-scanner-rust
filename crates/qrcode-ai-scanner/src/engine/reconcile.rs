@@ -32,9 +32,11 @@
 //! running — but it neither settles a stage nor stops S5, and it is never
 //! published.
 
+#[cfg(all(test, feature = "engine-rxing"))]
+use super::Grid;
 use super::content::{ContentKey, DoubleByteSpan, EciEvidence, EngineReading, Fnc1, Segments};
 use super::occurrence::{self, Observation};
-use super::{MaskedStream, Refusal};
+use super::{MaskedStream, MatrixRegion, Refusal};
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::Margin;
 
@@ -122,9 +124,10 @@ pub(crate) struct Read {
     pub(crate) location: Option<[Point; 4]>,
     /// Every distinct symbol it was read at (at most [`MAX_PLACES`]).
     pub(crate) places: Vec<[Point; 4]>,
-    /// Actual outer-corner observations, independent of published geometry.
+    /// Actual outer-corner observations, independent of published geometry,
+    /// each with its symbol's grid where a reader measured it.
     /// Three-finder reconstructions never enter this bounded collection.
-    pub(crate) matrix_regions: Vec<[Point; 4]>,
+    pub(crate) matrix_regions: Vec<MatrixRegion>,
     /// The validated footprints its reads measured (original space): the
     /// earliest [`occurrence::MAX_OBSERVATIONS`] distinct ones by rank,
     /// grouped into the published occurrences. Separate from `places`,
@@ -232,11 +235,11 @@ impl Read {
         }
         // the masks of the non-QR search: one per copy it may publish
         for region in other.matrix_regions {
-            if self.matrix_regions.len() < occurrence::MAX_OCCURRENCES
-                && !recorded(&self.matrix_regions, region)
-            {
-                self.matrix_regions.push(region);
-            }
+            record_region(
+                &mut self.matrix_regions,
+                region,
+                occurrence::MAX_OCCURRENCES,
+            );
         }
         self.observations_dropped |= other.observations_dropped
             | occurrence::merge(&mut self.observations, other.observations);
@@ -312,6 +315,45 @@ enum Cover {
 /// one of `places`.
 fn recorded(places: &[[Point; 4]], place: [Point; 4]) -> bool {
     places.iter().any(|&own| inside(Some(place), Some(own)))
+}
+
+/// Record `region` in `regions` (at most `cap`) unless it is a recorded
+/// symbol. The corners first recorded stay, the mask of the non-QR search;
+/// where they have no grid and `region` measured the same symbol (each
+/// centre inside the other's box, sides within a quarter of each other),
+/// its grid joins them: rqrr measures the grid of a symbol rxing read first
+/// (07-pipeline property 8).
+fn record_region(regions: &mut Vec<MatrixRegion>, region: MatrixRegion, cap: usize) {
+    let mut corners = regions.iter().map(|own| own.corners);
+    let Some(at) = corners.position(|own| inside(Some(region.corners), Some(own))) else {
+        if regions.len() < cap {
+            regions.push(region);
+        }
+        return;
+    };
+    let own = &mut regions[at];
+    if own.grid.is_none() && same_symbol(own.corners, region.corners) {
+        own.grid = region.grid;
+    }
+}
+
+/// Whether two measured outlines are one symbol's: each centre inside the
+/// other's box, and the mean sides within a quarter of each other.
+fn same_symbol(a: [Point; 4], b: [Point; 4]) -> bool {
+    let side = |quad: [Point; 4]| {
+        (0..4)
+            .map(|i| {
+                let (p, q) = (quad[i], quad[(i + 1) % 4]);
+                (q.x - p.x).hypot(q.y - p.y)
+            })
+            .sum::<f32>()
+            / 4.0
+    };
+    let (a_side, b_side) = (side(a), side(b));
+    inside(Some(a), Some(b))
+        && inside(Some(b), Some(a))
+        && a_side <= 1.25 * b_side
+        && b_side <= 1.25 * a_side
 }
 
 /// A refused stream as the walk remembers it: its names, the symbols it was
@@ -390,6 +432,7 @@ impl Refused {
             port: self.port.clone(),
             rqrr: self.rqrr.clone(),
             place,
+            grid: None,
         };
         match &self.places {
             Some(places) => places.iter().map(|&place| refusal(Some(place))).collect(),
@@ -633,24 +676,25 @@ impl ReadStore {
     }
 
     /// Measured regions of admitted QR-family engine reads, in original
-    /// image space. Candidate-only grids and refused/held reads never mask
-    /// another family's search; duplicate payloads retain distinct places.
+    /// image space, with their grids where a reader measured them.
+    /// Candidate-only grids and refused/held reads never mask another
+    /// family's search; duplicate payloads retain distinct places.
     /// (Whether anything outside the QR Codes is left to read at all,
     /// 07-pipeline property 8, also counts the grids rqrr measured in the
-    /// attempt it asks for: a region of one value is read by no family.)
+    /// attempt it asks for.)
     #[cfg(feature = "engine-rxing")]
-    pub(crate) fn qr_regions(&self) -> Vec<[Point; 4]> {
+    pub(crate) fn qr_regions(&self) -> Vec<MatrixRegion> {
         let mut regions = Vec::new();
         for read in self.accepted() {
             if !read.by_engine() || !read.symbology.is_qr_family() {
                 continue;
             }
             for region in read.matrix_regions {
-                if regions.len() < MAX_DETECTIONS * occurrence::MAX_OCCURRENCES
-                    && !recorded(&regions, region)
-                {
-                    regions.push(region);
-                }
+                record_region(
+                    &mut regions,
+                    region,
+                    MAX_DETECTIONS * occurrence::MAX_OCCURRENCES,
+                );
             }
         }
         regions
@@ -1226,7 +1270,7 @@ mod tests {
             (3, b"refused".as_slice(), X, 610.0),
         ] {
             let mut hit = read(n, raw, NoEci, engine, Some(x));
-            hit.matrix_regions.push(square_at(x));
+            hit.matrix_regions.push(region_at(x, None));
             if raw == b"refused" {
                 hit.margin = Margin::Known(-1);
             }
@@ -1235,7 +1279,77 @@ mod tests {
         // A place reconstructed from finder centres has no measured outer
         // region and must not become an exclusion polygon.
         store.collect(read(4, b"inferred", NoEci, X, Some(810.0)));
-        assert_eq!(store.qr_regions(), [square_at(10.0), square_at(210.0)]);
+        assert_eq!(
+            store.qr_regions(),
+            [region_at(10.0, None), region_at(210.0, None)]
+        );
+    }
+
+    /// The square at `x` as a measured region, its grid of `modules` there.
+    #[cfg(feature = "engine-rxing")]
+    fn region_at(x: f32, modules: Option<u16>) -> MatrixRegion {
+        MatrixRegion {
+            corners: square_at(x),
+            grid: modules.map(|modules| Grid {
+                outer: square_at(x),
+                modules,
+            }),
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_region_without_a_grid_takes_the_grid_of_its_own_symbol_measured_later() {
+        // rxing's outline first, then rqrr's grid of the same symbol a pixel
+        // off: rxing's corners stay, the grid joins them
+        let shifted = |x: f32, dx: f32, grow: f32| {
+            let [a, b, c, d] = square_at(x);
+            let at = |p: Point, sx: f32, sy: f32| Point {
+                x: p.x + dx + sx * grow,
+                y: p.y + sy * grow,
+            };
+            [
+                at(a, -1.0, -1.0),
+                at(b, 1.0, -1.0),
+                at(c, 1.0, 1.0),
+                at(d, -1.0, 1.0),
+            ]
+        };
+        let collected = |second: [Point; 4], modules: Option<u16>| {
+            let mut store = ReadStore::default();
+            let mut hit = read(0, b"same", NoEci, X, Some(10.0));
+            hit.matrix_regions.push(region_at(10.0, None));
+            store.collect(hit);
+            let mut hit = read(1, b"same", NoEci, X, Some(10.0));
+            hit.matrix_regions.push(MatrixRegion {
+                corners: second,
+                grid: modules.map(|modules| Grid {
+                    outer: square_at(10.0),
+                    modules,
+                }),
+            });
+            store.collect(hit);
+            store.qr_regions()
+        };
+        assert_eq!(
+            collected(shifted(10.0, 1.0, 0.0), Some(25)),
+            [region_at(10.0, Some(25))]
+        );
+        // a region already measured keeps its grid
+        let mut store = ReadStore::default();
+        for (n, modules) in [(0, Some(21)), (1, Some(25))] {
+            let mut hit = read(n, b"same", NoEci, X, Some(10.0));
+            hit.matrix_regions.push(region_at(10.0, modules));
+            store.collect(hit);
+        }
+        assert_eq!(store.qr_regions(), [region_at(10.0, Some(21))]);
+        // a symbol a quarter larger or more around the same centre is
+        // another symbol: its modules say nothing of the first one's
+        let side = square_at(10.0)[1].x - square_at(10.0)[0].x;
+        let larger = shifted(10.0, 0.0, side * 0.13);
+        assert_eq!(collected(larger, Some(25)), [region_at(10.0, None)]);
+        let close = shifted(10.0, 0.0, side * 0.12);
+        assert_eq!(collected(close, Some(25)), [region_at(10.0, Some(25))]);
     }
 
     /// A read of `raw` at the `n`-th of a row of disjoint squares, its
@@ -1244,7 +1358,7 @@ mod tests {
     fn region_read(n: u16, raw: &[u8]) -> Read {
         let x = 200.0 * f32::from(n);
         let mut hit = read(u32::from(n), raw, NoEci, X, Some(x));
-        hit.matrix_regions.push(square_at(x));
+        hit.matrix_regions.push(region_at(x, None));
         hit
     }
 
@@ -1255,8 +1369,8 @@ mod tests {
         for n in 0..17 {
             store.collect(region_read(n, b"copies"));
         }
-        let first: Vec<[Point; 4]> = (0..16_u16)
-            .map(|n| square_at(200.0 * f32::from(n)))
+        let first: Vec<MatrixRegion> = (0..16_u16)
+            .map(|n| region_at(200.0 * f32::from(n), None))
             .collect();
         assert_eq!(store.qr_regions(), first);
     }
@@ -1276,10 +1390,10 @@ mod tests {
         assert_eq!(regions.len(), MAX_DETECTIONS * occurrence::MAX_OCCURRENCES);
         assert_eq!(regions.len(), 256);
         assert!(
-            regions
-                .iter()
-                .enumerate()
-                .all(|(i, own)| !recorded(&regions[..i], *own)),
+            regions.iter().enumerate().all(|(i, own)| {
+                let before: Vec<_> = regions[..i].iter().map(|r| r.corners).collect();
+                !recorded(&before, own.corners)
+            }),
             "every masked region is distinct"
         );
     }
@@ -1572,6 +1686,7 @@ mod tests {
             port: Some(key(b"abc", Signalled, Fnc1::None)),
             rqrr: None,
             place: None,
+            grid: None,
         };
         let found = every_order(
             &[
@@ -1792,6 +1907,7 @@ mod tests {
             port: Some(key(raw, Signalled, Fnc1::None)),
             rqrr: None,
             place: place.map(square_at),
+            grid: None,
         }
     }
 
@@ -1837,6 +1953,7 @@ mod tests {
             port: None,
             rqrr: Some(b"xyz".to_vec()),
             place: None,
+            grid: None,
         };
         let store = store_with(read(0, b"xyz", Unobserved, Q, NOWHERE), refusal.clone());
         assert_eq!(published(&store).len(), 0);
@@ -2398,6 +2515,7 @@ mod tests {
                 port: None,
                 rqrr: Some(b"xyz".to_vec()),
                 place: L.map(square_at),
+                grid: None,
             },
         ] {
             let store = store_with(read(0, A1, Unobserved, Q, L), refusal.clone());
@@ -2518,6 +2636,7 @@ mod tests {
             port: None,
             rqrr: Some(raw.to_vec()),
             place: R.map(square_at),
+            grid: None,
         };
         let mut twice = at(0, R);
         twice.fold(at(1, L));
@@ -2547,6 +2666,7 @@ mod tests {
             port: Some(key(b"abc", NoEci, Fnc1::None)),
             rqrr: None,
             place: R.map(square_at),
+            grid: None,
         };
         let mut at_r = read(0, b"abc", NoEci, X, R);
         at_r.observations.push(seen_at(R.unwrap(), 0, Rxing));

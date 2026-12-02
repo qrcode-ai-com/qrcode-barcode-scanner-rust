@@ -189,13 +189,17 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   wrong — never
   document the rule as infallible. Prefer absent to wrong; a recall
   trade-off is named in the CHANGELOG, not hidden.
-- **Other families only where something else can be read**: an attempt
-  that reads the QR family and others runs rqrr first; when its image is
-  one value outside the QR-family symbols known in it (the walk's admitted
-  regions, this attempt's rqrr grids, each grown by one module), rxing
-  reads the QR family alone and the complementary non-QR pass reads
-  nothing (07-pipeline property 8). Keep that question exact (one value,
-  no tolerance): it is what makes the skipped readers provably blind.
+- **Leave out only what reads no QR-family symbol** (07-pipeline
+  property 8): rxing's recursion reads no node of one value, and an
+  attempt runs rqrr first, then, when its image is one value outside the
+  QR-family symbols known in it (the walk's admitted regions, this
+  attempt's rqrr grids, each grown by one of its modules: a measured grid
+  over its own modules, an outline over 177), leaves out the complementary
+  non-QR pass and the DataBar Expanded reader's own pass. The general pass
+  always runs whole: restricting it to the QR family was measured equal
+  and is not exact (its crops). Keep the questions exact (one value, no
+  tolerance) and keep each reader's `*_reads_nothing_of_one_value` test:
+  they are what make the skipped work provably empty.
 - **Additive wire evolution only**: never rename/remove a JSON field or
   enum value. New variants are fine — consumers parse leniently.
 - **Every contract change cascades** through ALL of: the Rust types →

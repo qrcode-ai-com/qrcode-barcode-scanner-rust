@@ -48,15 +48,17 @@ option: every stage then reads those alone, a stage that exists for the
 others is not planned, and the report lists the restriction in
 `trace.formats`.
 
-Without `formats`, an attempt still runs the readers of the other
-symbologies only where something else than a QR code can be read. `rqrr`
-reads the attempt first; when every pixel outside the QR codes known so far
-(those the walk read, and the grids `rqrr` just measured, each grown by one
-module) has one value, only the QR readers run. Pixels of one value hold no
-bar or module, so nothing else could be read there: what the other readers
-found on such an image came out of the QR code's own modules. A symbol of
-another family drawn inside a QR code, or less than one module from its
-edge, is not looked for.
+Some reading is skipped where it cannot find anything. A part of an image
+whose pixels all have one value is never read: no reader finds a symbol in
+a plain area. And `rqrr` reads each attempt first; when every pixel outside
+the QR codes known so far (those the walk read, and the grids `rqrr` just
+measured, each grown by one of its modules) has one value, the passes that
+read no QR code are skipped: the completion for the other symbologies after
+a pyramid read, and the DataBar Expanded reader's own pass. The pass that
+reads the QR codes always runs every reader, so every QR code is read as it
+would be without the skip. A symbol of another family drawn inside a QR
+code, or less than one module from its edge, can be missed when only a
+skipped pass would have read it.
 
 ## From reads to detections
 
