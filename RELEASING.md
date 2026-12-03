@@ -1698,9 +1698,19 @@ substitute a rebuild.
 The publisher compares the tagged tree with the BOM: the workspace version must
 equal the BOM version, and the ten pinned files must hash to their recorded
 values. The `oci-v` tag therefore goes on a commit of `main` that holds this BOM
-and leaves those files unchanged, before the next version bump. Until its tag run
-and its **public-pull** dispatch have passed, this image is prepared, not
-published.
+and leaves those files unchanged, before the next version bump.
+
+Published on 3 December 2026: the `oci-v0.12.3` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47004404418)
+pushed index `sha256:1fe763719807406b94eb3abd0fd419e99a1ef4e0c50fec7b4f625fb86e99bcab`
+(AMD64 manifest `sha256:6a16caa8e6bc9025752f0d9f3408486ed7a092b00441e7f06e81d63fc5d3f081`, ARM64 manifest
+`sha256:bfe6215c441b1b2213d3ef1e4e6250ef795706f6905e3425e4bfe7a38f09664f`) under the tag `0.12.3`, after
+`0.12.3-amd64` and `0.12.3-arm64`. Its receipt is the `qrscan-oci-published`
+artifact of that run. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47004815404) passed
+on both native architectures; its receipts are `qrscan-oci-public-<architecture>`.
+`published.json` records the index, and the weekly `image-advisories` job of
+`deep-checks` scans this image again through this recipe folder. On that date
+the tag `0.12.3` was not yet added to the repository in the Artifact Hub control
+panel, so Artifact Hub still listed the previous image as its latest version.
 
 ### OCI 0.12.2 — the first image with no shell, retained
 
@@ -1765,7 +1775,9 @@ on both native architectures; its receipts are `qrscan-oci-public-<architecture>
 `published.json` records the index, so the weekly `image-advisories` job scans
 this image again. On that date the tag `0.12.2` was not yet added to the
 repository in the Artifact Hub control panel, so Artifact Hub still listed the
-previous image as its latest version.
+previous image as its latest version. From 3 December 2026 that job scans the
+0.12.3 image instead: on 2 December the same scanner listed `CVE-2026-124024` on
+the three `glibc` 2.44-r29 packages of this image, on both platforms.
 
 ### OCI 0.12.1 — the last image on a Debian base, retained
 

@@ -452,8 +452,8 @@ jobs:
       - name: scan the published image with the pinned scanner
         run: |
           set -euo pipefail
-          python3 distribution/docker/v0.12.2/scan.py --self-test
-          python3 distribution/docker/v0.12.2/scan.py --published --receipt published-scan/scan.json
+          python3 distribution/docker/v0.12.3/scan.py --self-test
+          python3 distribution/docker/v0.12.3/scan.py --published --receipt published-scan/scan.json
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('published-scan/scan.json') != '' }}
         with:

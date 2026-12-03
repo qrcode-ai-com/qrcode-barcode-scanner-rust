@@ -167,6 +167,14 @@ reads both platforms of the published image from the registry by that digest.
 A finding makes the run fail and its receipt lists it. Until `published.json`
 exists the job prints a notice and scans nothing.
 
+From 3 December 2026 the weekly job scans the 0.12.3 image instead, through the
+[0.12.3 recipe](../v0.12.3/README.md#scan-again-later). On 2 December 2026 the
+same scanner, with the database of that day, listed `CVE-2026-124024` (medium,
+fixed in `glibc` 2.44-r30) on the three `glibc` 2.44-r29 packages of this image,
+on both platforms. The answer is the 0.12.3 image, whose base holds 2.44-r31;
+this image is not edited. `scan.py --published` in this folder still scans it on
+demand.
+
 ## Release boundary
 
 Run the native two-architecture producer on `main` first, record its official
