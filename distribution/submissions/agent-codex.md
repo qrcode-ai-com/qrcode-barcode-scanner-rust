@@ -27,6 +27,12 @@ engine 0.12.2, whose reports keep score contract 6. The values to send below now
 and MCP 0.3.5: send them once `v0.3.4` is on the plugin repository, with the commit that tag then
 carries.
 
+Updated on 2026-12-03: `v0.3.4` has been on the plugin repository since 1 December 2026. The
+next release, `v0.3.5`, starts the MCP server 0.3.6 and carries skill 0.2.4, both on the MIT
+engine 0.12.3, whose reports keep score contract 6. The values to send below now name `v0.3.5`
+and MCP 0.3.6: send them once `v0.3.5` is on the plugin repository, with the commit that tag then
+carries.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
