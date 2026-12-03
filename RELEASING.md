@@ -1646,7 +1646,62 @@ The image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner` repackages the public
 Linux CLI archives of an engine release without recompilation, under its own
 `oci-v` tag. No Docker Hub upload and no `latest` tag are part of it.
 
-### OCI 0.12.2 — the current MIT image
+### OCI 0.12.3 — the current MIT image
+
+The [0.12.3 recipe](distribution/docker/v0.12.3/README.md) repackages the public
+`v0.12.3` Linux CLI archives, MIT, on the base of the 0.12.2 image at a later
+index: the C library and neither a shell nor a package manager, its three
+C library packages at `glibc` 2.44-r31. Its input manifest pins both binaries,
+the public SHA256SUMS, the source archive, both crates, the index of the base
+image with its seven packages, and the scanner image.
+The native `distribution-checks` AMD64/ARM64 matrix, dispatched on `main` at
+`733e31d5e20d275a275d1d7da10252c1496e8f0a`, prepared the context, executed the shared truth and the mixed
+QR/Code 128 profiles (35 truth inputs, 39 profile runs and 51 CLI commands per
+architecture, two of them on the `--formats` option), read the file system of
+each image from the host, refused any known vulnerability in it (the pinned
+Trivy listed none on either platform that day), and exported each tested
+image once as `qrscan-oci0123-<architecture>`: run `47000081494`, AMD64 artifact
+`15670050678`, ARM64 artifact `15669266544`.
+
+The frozen [0.12.3 BOM](distribution/docker/v0.12.3/release-0.12.3.json) names
+that run, its packaging revision, both artifacts with their ZIP digests, config
+IDs, raw layers and binary hashes, and the hashes of the recipe, verifier, scan
+gate, workflow and consumer truth (the recipe README is left out: it records the
+publication). Each artifact holds the scan receipt of its image beside the
+consumer receipt; the publisher refuses an artifact whose scan receipt is not a
+pass with zero findings for that image.
+Engine source is the commit of the `v0.12.3` tag; the image label
+`org.opencontainers.image.licenses` is `MIT`.
+
+The index of this image carries the Artifact Hub listing keys
+(`index_annotations`), as the index of the previous image does: creation time
+`2026-12-03T00:04:04.465510066Z`, the build time of the later of the two images,
+MIT, vendor, keywords, logo, maintainer and
+`distribution/artifacthub/LISTING.md` at `733e31d5e20d275a275d1d7da10252c1496e8f0a`. The
+version tag `0.12.3` is therefore its own listing tag; the images keep only the
+eight OCI labels. `oci-publish.yml` consumes this BOM through
+`distribution/docker/v0.12.3/publish.py`: default dispatch **inspect** runs only
+the read-only native inspectors; the publisher
+needs the exact `oci-v0.12.3` tag, the `container` environment and a fresh
+in-job reinspection before ephemeral `github.token` authentication. It pushes
+`0.12.3-amd64`, `0.12.3-arm64`, then the index `0.12.3` last, so the newest
+package version is the version tag. After upload, dispatch **public-pull** on the
+same tag; both native anonymous consumers must pass before public delivery is
+claimed. Then add the tag `0.12.3` to the repository in the Artifact Hub control
+panel, record the digest of the published index in `published.json` of the
+recipe folder, and point the weekly `image-advisories` job of `deep-checks` at
+this recipe folder: from then on it scans this image again, because a scan is of
+its day. Producer artifacts have 14-day retention; expiry is not authority to
+substitute a rebuild.
+
+The publisher compares the tagged tree with the BOM: the workspace version must
+equal the BOM version, and the ten pinned files must hash to their recorded
+values. The `oci-v` tag therefore goes on a commit of `main` that holds this BOM
+and leaves those files unchanged, before the next version bump. Until its tag run
+and its **public-pull** dispatch have passed, this image is prepared, not
+published.
+
+### OCI 0.12.2 — the first image with no shell, retained
 
 The [0.12.2 recipe](distribution/docker/v0.12.2/README.md) repackages the public
 `v0.12.2` Linux CLI archives, MIT, on a base that holds the C library and neither
@@ -1678,7 +1733,8 @@ The index of this image carries the Artifact Hub listing keys
 MIT, vendor, keywords, logo, maintainer and
 `distribution/artifacthub/LISTING.md` at `b2a9dc2259faaaeee8439e895ffb4fece372e621`. The
 version tag `0.12.2` is therefore its own listing tag; the images keep only the
-eight OCI labels. `oci-publish.yml` consumes this BOM through
+eight OCI labels.
+Until the 0.12.3 retarget, `oci-publish.yml` consumed this BOM through
 `distribution/docker/v0.12.2/publish.py`: default dispatch **inspect** runs only
 the read-only native inspectors; the publisher
 needs the exact `oci-v0.12.2` tag, the `container` environment and a fresh
