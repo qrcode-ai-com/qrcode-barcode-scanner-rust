@@ -279,10 +279,12 @@ ClawHub listing of the same skill.
 
 ### Install the adapter or the skill from the release files
 
-The [agents-v0.3.5 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.5)
-carries the MCP adapter 0.3.5 archive and the skill 0.2.3, both MIT on engine
-0.12.2, whose reports carry score contract 6. The earlier files stay where they
-were published: adapter 0.3.4 and skill 0.2.2 on the
+The [agents-v0.3.6 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.6)
+carries the MCP adapter 0.3.6 archive and the skill 0.2.4, both MIT on engine
+0.12.3, whose reports carry score contract 6. The earlier files stay where they
+were published: adapter 0.3.5 and skill 0.2.3 on the
+[agents-v0.3.5 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.5),
+adapter 0.3.4 and skill 0.2.2 on the
 [agents-v0.3.4 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.4),
 adapter 0.3.3 and skill 0.2.1, cut again from the commit of its tag, on the
 [agents-v0.3.3 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.3),
@@ -295,9 +297,9 @@ These files are copies for installation from a release page instead of a registr
 
 | File | What it is | SHA-256 |
 | --- | --- | --- |
-| [`qrcode-barcode-scanner-mcp-0.3.5.tgz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.5/qrcode-barcode-scanner-mcp-0.3.5.tgz) | The npm archive of adapter 0.3.5, byte for byte | `513001d44a1d01625c227f81b4af604ae006d75dc21797aa3efddf9205d13b08` |
-| [`qrcode-barcode-scanner-skill-0.2.3.zip`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.5/qrcode-barcode-scanner-skill-0.2.3.zip) | The five files of the skill at `30f3629`, the commit of the tag | `6ce42130c538d87d656578937b8c96d744a5538632fcf4538d7e5e8dcd1cce99` |
-| [`qrcode-barcode-scanner-skill-0.2.3.tar.gz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.5/qrcode-barcode-scanner-skill-0.2.3.tar.gz) | The same five files | `633ea27a48289af4919b6a4512106b11f3cc21ba198af85d11d4e4c888c70bb7` |
+| [`qrcode-barcode-scanner-mcp-0.3.6.tgz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.6/qrcode-barcode-scanner-mcp-0.3.6.tgz) | The npm archive of adapter 0.3.6, byte for byte | `0eab5c33fb43fcac0a2de78b643d840d4773287eb8f839c3083495c4ac51c7d6` |
+| [`qrcode-barcode-scanner-skill-0.2.4.zip`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.6/qrcode-barcode-scanner-skill-0.2.4.zip) | The five files of the skill at `077157a`, the commit of the tag | `053b1fc9a50865f52b4c9ed689c8335b5b05250c8242141e6aa9296ca926e1e6` |
+| [`qrcode-barcode-scanner-skill-0.2.4.tar.gz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.6/qrcode-barcode-scanner-skill-0.2.4.tar.gz) | The same five files | `d7bdc98ad1fa4feffa7f288826437282f95687ef4137339466b9f2adfaa90b0b` |
 
 Each release lists its own checksums, one file per family. They share that
 release's trust and detect damaged downloads; they do not independently
@@ -307,45 +309,45 @@ Install the adapter from its file:
 
 ```sh
 npm install --prefix ./.qrscan-mcp --save-exact --ignore-scripts \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.5/qrcode-barcode-scanner-mcp-0.3.5.tgz
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.6/qrcode-barcode-scanner-mcp-0.3.6.tgz
 ```
 
 The file holds the adapter only. npm still fetches its dependencies from the
-npm registry, among them engine 0.12.2. The integrity npm writes in your lock
-file is the one the registry publishes for 0.3.5.
+npm registry, among them engine 0.12.3. The integrity npm writes in your lock
+file is the one the registry publishes for 0.3.6.
 
 The skill archives have no top-level folder. Extract one into a folder named
 `qrcode-barcode-scanner` inside the skill directory of your host:
 
 ```sh
-curl -fsSLO https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.5/qrcode-barcode-scanner-skill-0.2.3.tar.gz
+curl -fsSLO https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.3.6/qrcode-barcode-scanner-skill-0.2.4.tar.gz
 mkdir -p skills/qrcode-barcode-scanner
-tar -xzf qrcode-barcode-scanner-skill-0.2.3.tar.gz -C skills/qrcode-barcode-scanner
+tar -xzf qrcode-barcode-scanner-skill-0.2.4.tar.gz -C skills/qrcode-barcode-scanner
 ```
 
 The skill does not install the engine: follow its `SKILL.md`, which pins
-engine 0.12.2. To remove either install, delete its folder: `./.qrscan-mcp`
+engine 0.12.3. To remove either install, delete its folder: `./.qrscan-mcp`
 for the adapter, `skills/qrcode-barcode-scanner` for the skill.
 
-On 1 December 2026, on macOS ARM64, the five files were fetched signed out
+On 3 December 2026, on macOS ARM64, the five files were fetched signed out
 and matched both checksum files; the adapter file equals the npm archive byte
 for byte. The adapter installed in empty projects with Node.js 22.22.2 and
 24.22.1, from npm and from its file, and the tag's `protocol-consumer.mjs`
 passed beside each install with the modern and legacy MCP SDK clients: both
 tools advertise `fast` as their default, and the QR code
 `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827` came back together in
-`fast`, `frame` and `full`, each report naming engine 0.12.2 and score contract
-6. Each skill archive matched the five source files at `30f3629`, and the
+`fast`, `frame` and `full`, each report naming engine 0.12.3 and score contract
+6. Each skill archive matched the five source files at `077157a`, and the
 extracted helper passed its 26 checks with Node.js 22.22.2 and 24.22.1 against
-a fresh engine 0.12.2.
+a fresh engine 0.12.3.
 
 ## CLI and containers
 
 | Destination | Version | Platforms |
 | --- | --- | --- |
 | [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.12.3) | 0.12.3 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-x86_64-pc-windows-msvc.zip), and source |
-| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.12.2 | macOS and GNU/Linux on ARM64/x64 |
-| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.12.2 | Windows x64 |
+| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.12.3 | macOS and GNU/Linux on ARM64/x64 |
+| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.12.3 | Windows x64 |
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.12.3) | 0.12.3-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.12.3-1 | Arch Linux x86_64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.12.3) | 0.12.3-1.fc44 | Fedora 44, x86_64 and aarch64 |
@@ -365,11 +367,11 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-The [Homebrew consumer run](https://github.com/qrcode-ai-com/homebrew-tap/actions/runs/46048408295)
-installed `qrscan` 0.12.2 from the public tap on macOS and GNU/Linux, ARM64 and x64, ran
+The [Homebrew consumer run](https://github.com/qrcode-ai-com/homebrew-tap/actions/runs/47014081380)
+installed `qrscan` 0.12.3 from the public tap on macOS and GNU/Linux, ARM64 and x64, ran
 `brew test`, read the QR code and the Code 128 `STOCK-4827` together in `fast`, `frame`
 and `full`, and uninstalled it. The
-[Scoop Windows run](https://github.com/qrcode-ai-com/scoop-bucket/actions/runs/46048072093)
+[Scoop Windows run](https://github.com/qrcode-ai-com/scoop-bucket/actions/runs/47014093193)
 did the same from the public bucket on Windows x64.
 For direct downloads, follow the [CLI archive and checksum guide](cli/README.md#download-and-verify).
 
@@ -422,16 +424,16 @@ images stay available; see the [0.12.2](docker/v0.12.2/README.md#run-the-public-
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
 
-To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.12.2 behind
-`POST /scan` and answers with its report, unchanged. Its image 0.1.4 is public on GHCR for Linux
-AMD64 and ARM64, MIT: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.4`, index
-`sha256:3312c3e16a044cac2bfedbb3b57d0b7548ae48aad1294a2325c8bf90c5c6a58e`; a request that names
+To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.12.3 behind
+`POST /scan` and answers with its report, unchanged. Its image 0.1.5 is public on GHCR for Linux
+AMD64 and ARM64, MIT: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.5`, index
+`sha256:ccc32a0fe768a3cf8a6c466acec4b9073db72788e87426e6049c89905450cade`; a request that names
 no mode scans with `fast`. Its
-[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/46627045342)
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47010071737)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on
 the mixed sample in the three profiles and with no mode, then pushed the judged images. The images
-0.1.3, 0.1.2 and 0.1.1 stay published on the engines they were released with; 0.1.1 scans a
-request that names no mode with `frame`. The Railway template, the Render Blueprint and
+0.1.4, 0.1.3, 0.1.2 and 0.1.1 stay published on the engines they were released with; 0.1.1
+scans a request that names no mode with `frame`. The Railway template, the Render Blueprint and
 the DigitalOcean routes are prepared, not submitted.
 
 ## Recipes prepared for other package managers

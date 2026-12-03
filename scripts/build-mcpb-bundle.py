@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the MCP Bundle (.mcpb) of the published MCP server 0.3.5, the same bytes on every host.
+"""Build the MCP Bundle (.mcpb) of the published MCP server 0.3.6, the same bytes on every host.
 
   build-mcpb-bundle.py build --out DIR [--revision REV] [--cache DIR]
   build-mcpb-bundle.py verify FILE [--revision REV] [--cache DIR]
@@ -8,8 +8,8 @@
 
 An MCP Bundle is a ZIP archive with a manifest.json at its root, which MCPB hosts such as Claude
 Desktop install in one step (https://github.com/modelcontextprotocol/mcpb). This one runs the
-published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.5 with its dependencies, the
-scanner engine 0.12.2 and its six native platform packages included: it installs nothing and
+published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.6 with its dependencies, the
+scanner engine 0.12.3 and its six native platform packages included: it installs nothing and
 needs no network. Nothing is compiled.
 
 `build` reads distribution/mcpb at REV (HEAD by default) from git, never from the working tree:
@@ -17,7 +17,7 @@ manifest.json, package.json, package-lock.json and server/launch.mjs. Every npm 
 lock is downloaded from its `resolved` address and must match its `integrity` (SHA-512): npm ci
 would install only the host's native package, the bundle carries all six. Each archive is
 extracted unchanged under node_modules/; a link, a device or a path leaving the package is
-refused. Two notice files of the engine's rxing-derived source come from tag v0.12.2, pinned by
+refused. Two notice files of the engine's rxing-derived source come from tag v0.12.3, pinned by
 SHA-256. The bundle adds icon.png (the QR Code AI logo of the VS Code extension), LICENSE.md,
 SOURCE.md and licenses/LICENSE-MIT (this repository's license at REV, for the bundle's own files).
 
@@ -57,17 +57,17 @@ PACKAGE = "distribution/mcpb"
 SCHEMA = "qrscan-mcpb-build/1"
 NAME = "qrcode-barcode-scanner"
 DISPLAY_NAME = "QR Code & Barcode Scanner"
-VERSION = "0.3.5"
+VERSION = "0.3.6"
 TAG_PREFIX = "refs/tags/mcpb-v"
 BUNDLE = f"{NAME}-{VERSION}.mcpb"
 SUMS = f"{NAME}-mcpb-{VERSION}-SHA256SUMS"
 REGISTRY = "https://registry.npmjs.org/"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-ADAPTER_INTEGRITY = "sha512-8USQDWaqnFLz98sAXDA03Kscf5h4E2jqOOpW+IrEtaIfoqEQfqHO3PO91y4C6SOJK5lJae5lb5u56lCoe5cmuw=="
-ADAPTER_COMMIT = "30f3629a8eecc9c7df229e0233df330aa2db392c"  # tag agents-v0.3.5
+ADAPTER_INTEGRITY = "sha512-J3BrMM4qFt4JNw4rQFb9XJiKDn4uvUOVJQD+GtCoFFCusUuMOKfl+jfA1u3DP+ygrH3p5QjNqahjbe3oCHm3gQ=="
+ADAPTER_COMMIT = "077157a44332fd708e0ce53df17e8ceed911932b"  # tag agents-v0.3.6
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.12.2"
-ENGINE_COMMIT = "d0fcf8a27410f5ee182aab6477624e3fc52c4aa5"  # tag v0.12.2
+ENGINE_VERSION = "0.12.3"
+ENGINE_COMMIT = "0fe9f1c52ace92fc9eee086ee62adbae98a4abd3"  # tag v0.12.3
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
 APACHE, MIT = "Apache-2.0", "MIT"
 # Every package the bundle holds: (version, license). The lock may hold no other.
@@ -89,7 +89,7 @@ SERVER_CONFIG = {
 }
 TOOLS = ("scan_image", "scan_file")
 PLATFORMS = ["darwin", "win32", "linux"]
-# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.12.2.
+# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.12.3.
 RAW = f"https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/{ENGINE_COMMIT}/"
 NOTICES = (
     (f"licenses/engine-{ENGINE_VERSION}/THIRD-PARTY.md", RAW + "crates/qrcode-ai-scanner/THIRD-PARTY.md",
@@ -601,9 +601,9 @@ def self_test():
         lock, lambda d: d["packages"]["node_modules/zod"].update(resolved="https://example.com/zod-4.6.7.tgz"))}),
         "not the registry's archive")
     refused("an adapter range in package.json", lambda: attempt(**{"package.json": edited(
-        json.loads(inputs.files["package.json"][0]), lambda d: d["dependencies"].update({ADAPTER: "^0.3.5"}))}), "exactly")
+        json.loads(inputs.files["package.json"][0]), lambda d: d["dependencies"].update({ADAPTER: "^0.3.6"}))}), "exactly")
     refused("a manifest at another version", lambda: attempt(**{"manifest.json": edited(
-        manifest, lambda d: d.update(version="0.3.6"))}), "manifest.json version")
+        manifest, lambda d: d.update(version="0.3.7"))}), "manifest.json version")
     refused("the adapter locked under its earlier AGPL license", lambda: attempt(**{"package-lock.json": edited(
         lock, lambda d: d["packages"][f"node_modules/{ADAPTER}"].update(license="AGPL-3.0-or-later"))}),
         f"not {VERSION} (MIT)")
@@ -629,10 +629,10 @@ def self_test():
         refused(label, lambda files=files, links=links: members("x", tarball(files, links)), needle)
     refused("a file twice up to letter case", lambda: members("x", tarball(
         {"package.json": b"{}", "LICENSE": b"a", "license": b"b"})), "twice")
-    refused("the tag of the previous bundle", lambda: gate("refs/tags/mcpb-v0.3.4"), "is not refs/tags/mcpb-v0.3.5")
-    refused("the adapter's tag", lambda: gate("refs/tags/agents-v0.3.5"), "is not refs/tags/mcpb-v0.3.5")
-    refused("the engine's tag", lambda: gate("refs/tags/v0.12.2"), "is not refs/tags/mcpb-v0.3.5")
-    refused("a branch", lambda: gate("refs/heads/main"), "is not refs/tags/mcpb-v0.3.5")
+    refused("the tag of the previous bundle", lambda: gate("refs/tags/mcpb-v0.3.5"), "is not refs/tags/mcpb-v0.3.6")
+    refused("the adapter's tag", lambda: gate("refs/tags/agents-v0.3.6"), "is not refs/tags/mcpb-v0.3.6")
+    refused("the engine's tag", lambda: gate("refs/tags/v0.12.3"), "is not refs/tags/mcpb-v0.3.6")
+    refused("a branch", lambda: gate("refs/heads/main"), "is not refs/tags/mcpb-v0.3.6")
     try:
         gate(TAG_PREFIX + VERSION)
     except Refused as error:

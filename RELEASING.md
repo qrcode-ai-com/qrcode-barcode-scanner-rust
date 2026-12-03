@@ -1381,16 +1381,16 @@ fixed `TZ`: `TZ=Etc/GMT-4` rebuilds it byte for byte
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.3.5 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.3.6 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.3.5` (commit `30f3629a`), whose commit and
+`server.json` from `agents-v0.3.6` (commit `077157a4`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
 workflow for review. Run 46632755920 listed 0.3.5 on 1 December 2026 as the
 latest version; the Registry keeps 0.3.1, 0.3.2, 0.3.3 and 0.3.4 as published
-beside it.
+beside it. Listing 0.3.6 adds a version beside them.
 
 Before dispatch, confirm that the reviewed `mcp-registry` environment admits
 only the `main` branch, requires `ThibautMelen` as its sole reviewer and
@@ -1409,14 +1409,15 @@ run summary. Future adapter versions need their own reviewed pins.
 
 ### MCP Bundle
 
-`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.5: one
-`.mcpb` file with the adapter, the MIT engine 0.12.2 and its six native
+`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.6: one
+`.mcpb` file with the adapter, the MIT engine 0.12.3 and its six native
 packages, taken from their npm archives by `scripts/build-mcpb-bundle.py` and
 pinned by the lockfile's sha512. It is a packaging release: it rebuilds nothing,
-and the `agents-v0.3.5` release and the npm packages stay as published. The
-bundle 0.3.4 on `mcpb-v0.3.4` keeps the adapter 0.3.4 it was released with, the
-bundle 0.3.3 on `mcpb-v0.3.3` the adapter 0.3.3 and the bundle 0.3.2 on
-`mcpb-v0.3.2` the adapter 0.3.2. The bundle 0.3.1 on
+and the `agents-v0.3.6` release and the npm packages stay as published. The
+bundle 0.3.5 on `mcpb-v0.3.5` keeps the adapter 0.3.5 it was released with, the
+bundle 0.3.4 on `mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
+`mcpb-v0.3.3` the adapter 0.3.3 and the bundle 0.3.2 on `mcpb-v0.3.2` the
+adapter 0.3.2. The bundle 0.3.1 on
 `mcpb-v0.3.1` keeps the adapter 0.3.1 and engine 0.11.0 it was released with,
 and their AGPL-3.0-or-later terms. A bundle's tag is
 `mcpb-v<adapter>`; a new bundle follows a new adapter version, with its pins,
@@ -1452,17 +1453,17 @@ bypass. Add `mcpb-v*` to the tag ruleset of distribution tags.
 
 1. Merge the change to `main`, with `mcpb.yml` green on its pull request.
 2. Tag the merged commit and push the tag:
-   `git tag -a mcpb-v0.3.5 <commit> -m 'MCP Bundle 0.3.5'`, then
-   `git push origin mcpb-v0.3.5`.
+   `git tag -a mcpb-v0.3.6 <commit> -m 'MCP Bundle 0.3.6'`, then
+   `git push origin mcpb-v0.3.6`.
 3. Approve `attest` in the environment once the consumers are green, and wait
    for the attestation.
 4. Download the artifact `mcpb-bundle` of that run into an empty directory.
    Check it there: `shasum -a 256 -c ./*-SHA256SUMS`, then
-   `gh attestation verify qrcode-barcode-scanner-0.3.5.mcpb --repo
+   `gh attestation verify qrcode-barcode-scanner-0.3.6.mcpb --repo
    qrcode-ai-com/qrcode-barcode-scanner-rust`, then
-   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.5`
+   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.6`
    from a checkout.
-5. Create the release `mcpb-v0.3.5` on that tag, not marked as the latest,
+5. Create the release `mcpb-v0.3.6` on that tag, not marked as the latest,
    with the `.mcpb` file and its `SHA256SUMS` file only, and its digest in the
    notes. A published release is immutable: a mistake is a new adapter
    version and a new tag, never a replaced file.
@@ -1943,7 +1944,7 @@ new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
 `scripts/http-service-release.py` together. Service 0.1.5 is built on the index
 `sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05`,
-`latest` on 3 December 2026, with Node.js 26.14.0; the published image 0.1.4
+`latest` on 3 December 2026, with Node.js 26.14.0; the image 0.1.4
 was built on `sha256:74b28494d25c04046835cf2ebb354c992129f9c73a633f051090889d14e0b6f6`,
 with Node.js 26.13.1. The published images 0.1.1, 0.1.2 and 0.1.3 run Node.js 22
 on `node:22.22.2-bookworm-slim`, pinned by digest.
@@ -2089,6 +2090,31 @@ apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` was staged
 from that commit the same day and holds service 0.1.4; its `SOURCE.json`
 names the commit of its latest stage. The deploy kits' owner steps are
 unchanged and not submitted.
+
+**Published: 0.1.5, 3 December 2026.** The annotated tag `http-v0.1.5` is on
+`2d16a6f8d6cd430ac0699e95666e3bbd7077d835`, the merge of pull request #331. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47010071737)
+passed the service tests, both images, both clean consumers, the three deploy
+host profiles, the 1-Click Droplet on a fresh Ubuntu 24.04 and the local
+registry rehearsal on its first attempt, then `publish`, approved in
+`container-http`, pushed `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`.
+Its receipt `http-published` records the index `0.1.5`,
+`sha256:ccc32a0fe768a3cf8a6c466acec4b9073db72788e87426e6049c89905450cade`,
+with the AMD64 manifest
+`sha256:9005ff1f2b9d9e71c8250574ecaa859c7edc536ac91ddc69f2e6d8e513ce2d74`
+(config `sha256:1c03360db9abedd675d9de522a55c421911d03792772f57105041a1cce37df1c`)
+and the ARM64 manifest
+`sha256:cf6f44e49591a031b57f9866d93c021aaf19275daa6bd5df43266ed3d338797a`
+(config `sha256:47e39078dfd900afd16da58026354407a35f6748ea6d534fbd8a626963c909b8`),
+version label 0.1.5, revision `2d16a6f8`, user `1000:1000`, engine 0.12.3. A
+signed-out read of `0.1.5` returned that index digest with those two
+manifests, and their signed-out configs are the two above. An ARM64 image
+pulled without credentials, run read-only and without capabilities, passed the
+18 checks of the consumer. The package was already public, so step 4 did not
+apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged
+again from the merge of the change that records this publication, the same
+day, and then holds service 0.1.5; its `SOURCE.json` names the commit of its
+latest stage. The deploy kits' owner steps are unchanged and not submitted.
 
 ## Swift package — its own repository
 
