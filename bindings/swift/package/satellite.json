@@ -1,10 +1,10 @@
 {
   "schema": "qrscan-swift-pin/1",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "engine": {
-    "tag": "v0.12.2",
-    "commit": "d0fcf8a27410f5ee182aab6477624e3fc52c4aa5"
+    "tag": "v0.12.3",
+    "commit": "0fe9f1c52ace92fc9eee086ee62adbae98a4abd3"
   },
-  "release_tag": "swift-v0.12.2",
-  "checksum": "2ad3b4aca44335201d06c8488620a0dd96e2ed606be3959898d36143e853e514"
+  "release_tag": "swift-v0.12.3",
+  "checksum": "78055e935e9166cb6ff7c6be6e4f0709c0f044f67e1d15624a8b6ffa283de744"
 }
