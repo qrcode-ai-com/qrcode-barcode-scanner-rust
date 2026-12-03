@@ -1943,7 +1943,7 @@ new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
 `scripts/http-service-release.py` together. Service 0.1.5 is built on the index
 `sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05`,
-`latest` on 3 December 2026, with Node.js 26.14.0; the published image 0.1.4
+`latest` on 3 December 2026, with Node.js 26.14.0; the image 0.1.4
 was built on `sha256:74b28494d25c04046835cf2ebb354c992129f9c73a633f051090889d14e0b6f6`,
 with Node.js 26.13.1. The published images 0.1.1, 0.1.2 and 0.1.3 run Node.js 22
 on `node:22.22.2-bookworm-slim`, pinned by digest.
@@ -2089,6 +2089,31 @@ apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` was staged
 from that commit the same day and holds service 0.1.4; its `SOURCE.json`
 names the commit of its latest stage. The deploy kits' owner steps are
 unchanged and not submitted.
+
+**Published: 0.1.5, 3 December 2026.** The annotated tag `http-v0.1.5` is on
+`2d16a6f8d6cd430ac0699e95666e3bbd7077d835`, the merge of pull request #331. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47010071737)
+passed the service tests, both images, both clean consumers, the three deploy
+host profiles, the 1-Click Droplet on a fresh Ubuntu 24.04 and the local
+registry rehearsal on its first attempt, then `publish`, approved in
+`container-http`, pushed `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`.
+Its receipt `http-published` records the index `0.1.5`,
+`sha256:ccc32a0fe768a3cf8a6c466acec4b9073db72788e87426e6049c89905450cade`,
+with the AMD64 manifest
+`sha256:9005ff1f2b9d9e71c8250574ecaa859c7edc536ac91ddc69f2e6d8e513ce2d74`
+(config `sha256:1c03360db9abedd675d9de522a55c421911d03792772f57105041a1cce37df1c`)
+and the ARM64 manifest
+`sha256:cf6f44e49591a031b57f9866d93c021aaf19275daa6bd5df43266ed3d338797a`
+(config `sha256:47e39078dfd900afd16da58026354407a35f6748ea6d534fbd8a626963c909b8`),
+version label 0.1.5, revision `2d16a6f8`, user `1000:1000`, engine 0.12.3. A
+signed-out read of `0.1.5` returned that index digest with those two
+manifests, and their signed-out configs are the two above. An ARM64 image
+pulled without credentials, run read-only and without capabilities, passed the
+18 checks of the consumer. The package was already public, so step 4 did not
+apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged
+again from the merge of the change that records this publication, the same
+day, and then holds service 0.1.5; its `SOURCE.json` names the commit of its
+latest stage. The deploy kits' owner steps are unchanged and not submitted.
 
 ## Swift package — its own repository
 
