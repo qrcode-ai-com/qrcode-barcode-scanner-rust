@@ -331,7 +331,7 @@ paths = [".github/workflows/destination-acceptance.yml"]
 match = 'ADAPTER_ENGINE: '
 
 # The same, for the statements written at the adapter, skill and bundle publications of
-# 1 December 2026: each names the engine that publication runs or holds.
+# 3 December 2026: each names the engine that publication runs or holds.
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "LICENSING.md"]
