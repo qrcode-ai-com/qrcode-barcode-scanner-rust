@@ -1,16 +1,16 @@
-# The QR Code & Barcode Scanner HTTP service. It installs the published engine 0.12.2 from npm,
+# The QR Code & Barcode Scanner HTTP service. It installs the published engine 0.12.3 from npm,
 # pinned with its six native packages by package-lock.json, compiles nothing and serves
 # server.mjs as a non-root user. The native engine comes from its linux-x64-gnu or
 # linux-arm64-gnu package, so the base is glibc: Chainguard's Node.js image, built on Wolfi, with
 # Node.js 26, npm and a busybox shell, and no package manager. Its multi-platform index is pinned by
 # digest. npm reaches the registry while the image is built; the running service needs no network
 # and writes no file.
-FROM cgr.dev/chainguard/node:latest@sha256:74b28494d25c04046835cf2ebb354c992129f9c73a633f051090889d14e0b6f6
+FROM cgr.dev/chainguard/node:latest@sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05
 
 ARG SOURCE_REVISION=""
 LABEL org.opencontainers.image.title="QR Code & Barcode Scanner HTTP service" \
-      org.opencontainers.image.description="Scan QR codes and barcodes over HTTP with the open-source scanner engine 0.12.2. Images are scanned in memory and never stored." \
-      org.opencontainers.image.version="0.1.4" \
+      org.opencontainers.image.description="Scan QR codes and barcodes over HTTP with the open-source scanner engine 0.12.3. Images are scanned in memory and never stored." \
+      org.opencontainers.image.version="0.1.5" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.source="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust" \
       org.opencontainers.image.url="https://qrcode-ai.com/" \
@@ -30,7 +30,7 @@ WORKDIR /opt/qrscan-http
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts \
     && npm cache clean --force \
-    && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner/package.json").version')" = 0.12.2
+    && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner/package.json").version')" = 0.12.3
 # SOURCE.json names the engine commit this tree was generated from; the service names it as its source.
 COPY server.mjs LICENSE LICENSE-NOTES.md SOURCE.json* ./
 COPY licenses/ ./licenses/
