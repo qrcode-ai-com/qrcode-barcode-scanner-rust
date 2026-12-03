@@ -1,0 +1,68 @@
+{
+  "schema": "qrscan-oci-inputs/2",
+  "version": "0.12.3",
+  "engineSource": "0fe9f1c52ace92fc9eee086ee62adbae98a4abd3",
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+  "license": "MIT",
+  "rustc": "1.99.1",
+  "baseImage": "cgr.dev/chainguard/glibc-dynamic@sha256:92f18a7d6956f570a5ebe603c65a7d44ed936f25bed1e392456fbeb74a5ab53a",
+  "base": {
+    "os": "wolfi",
+    "packages": [
+      "ca-certificates-bundle 20261020-r1",
+      "glibc-2.44 2.44-r31",
+      "glibc-2.44-locale-posix 2.44-r31",
+      "ld-linux-2.44 2.44-r31",
+      "libgcc 16.2.0-r5",
+      "libstdc++ 16.2.0-r5",
+      "wolfi-baselayout 20230201-r31"
+    ],
+    "programs": [
+      "etc/apk/commit_hooks.d/ldconfig-commit.sh",
+      "usr/bin/ld.so",
+      "usr/bin/ldconfig"
+    ],
+    "writable": [
+      "home/nonroot",
+      "tmp",
+      "var/tmp"
+    ]
+  },
+  "scanner": {
+    "image": "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+    "version": "0.76.2",
+    "maxDatabaseAgeHours": 72
+  },
+  "releaseManifest": {
+    "name": "qrcode-barcode-scanner-cli-0.12.3-SHA256SUMS",
+    "sha256": "2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2"
+  },
+  "platforms": {
+    "amd64": {
+      "target": "x86_64-unknown-linux-gnu",
+      "archive": "qrcode-barcode-scanner-cli-0.12.3-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "c4d8126e84bb295b895f14b9050de6a1a670a6623cc1bd8fd62199647a7c9a03",
+      "binarySha256": "96ab5c6460962fcab9572a54eaf3a9e5f15dd51f26b06de434fe710c32437518"
+    },
+    "arm64": {
+      "target": "aarch64-unknown-linux-gnu",
+      "archive": "qrcode-barcode-scanner-cli-0.12.3-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "34b395dcd8a845acec2808a5b5734d8f7fa9004cea1e3b1a213c5e0a52c33998",
+      "binarySha256": "4cb70c429adbc3208091876b5968c1200c89ff7a3242983a8b4c5d3efa03ccb7"
+    }
+  },
+  "sources": {
+    "qrcode-barcode-scanner-cli-0.12.3-source.tar.gz": {
+      "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-source.tar.gz",
+      "sha256": "1c13d89729104f91c45a392f3dea407939bca64b4dcad3382ff661cd3b398639"
+    },
+    "qrcode-barcode-scanner-0.12.3.crate": {
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner/qrcode-barcode-scanner-0.12.3.crate",
+      "sha256": "537219c70449b732614441f054abb345552cae933c9461ee24b2a8c84b6e0130"
+    },
+    "qrcode-barcode-scanner-cli-0.12.3.crate": {
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner-cli/qrcode-barcode-scanner-cli-0.12.3.crate",
+      "sha256": "a382316a62922c855940458bfcffe72077a71b14a7c79b3a4cf16e38f888af58"
+    }
+  }
+}
