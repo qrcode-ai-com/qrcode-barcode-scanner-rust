@@ -88,11 +88,11 @@ one process.
 
 | Language | Package | Version | Works with |
 | --- | --- | --- | --- |
-| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.2) | 0.12.2 | `qrscan` 0.12.x |
-| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.12.2) | 0.12.2 | `qrscan` 0.12.x |
+| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.3) | 0.12.3 | `qrscan` 0.12.x |
+| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.12.3) | 0.12.3 | `qrscan` 0.12.x |
 
 ```sh
-go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.2
+go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.12.3
 ```
 
 The Go package needs Go 1.24 or later, uses the standard library only and has no C code. Its
