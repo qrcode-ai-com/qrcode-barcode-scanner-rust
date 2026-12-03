@@ -1709,9 +1709,11 @@ pushed index `sha256:1fe763719807406b94eb3abd0fd419e99a1ef4e0c50fec7b4f625fb86e9
 artifact of that run. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47004815404) passed
 on both native architectures; its receipts are `qrscan-oci-public-<architecture>`.
 `published.json` records the index, and the weekly `image-advisories` job of
-`deep-checks` scans this image again through this recipe folder. On that date
-the tag `0.12.3` was not yet added to the repository in the Artifact Hub control
-panel, so Artifact Hub still listed the previous image as its latest version.
+`deep-checks` scans this image again through this recipe folder. The tag `0.12.3`
+was added to the repository in the Artifact Hub control panel the same day, at
+about 11:44 UTC, as an immutable tag like the earlier version tags; the next tracker
+pass listed 0.12.3 as the latest version of the package, read from the public API
+at 12:03 UTC.
 
 ### OCI 0.12.2 — the first image with no shell, retained
 
