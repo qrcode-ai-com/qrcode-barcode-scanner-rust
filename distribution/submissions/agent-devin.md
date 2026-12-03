@@ -26,6 +26,12 @@ engine 0.12.2, whose reports keep score contract 6. The values to send below now
 and MCP 0.3.5: send them once `v0.3.4` is on the plugin repository, with the commit that tag then
 carries.
 
+Updated on 2026-12-03: `v0.3.4` has been on the plugin repository since 1 December 2026. The
+next release, `v0.3.5`, starts the MCP server 0.3.6 and carries skill 0.2.4, both on the MIT
+engine 0.12.3, whose reports keep score contract 6. The values to send below now name `v0.3.5`
+and MCP 0.3.6: send them once `v0.3.5` is on the plugin repository, with the commit that tag then
+carries.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
@@ -86,7 +92,7 @@ PR body (their template):
 Adds QR Code & Barcode Scanner as an optional third-party plugin, pinned to commit
 f37ab720795a7a15f27d5a00c302afdb321b9b3d of qrcode-ai-com/qrcode-barcode-scanner-plugin. It reads
 QR codes and barcodes in local images through a skill and a local MCP server pinned to
-@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.5. Scanning runs on the user's computer and needs no
+@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.6. Scanning runs on the user's computer and needs no
 credential.
 
 `python3 scripts/validate.py --fix` and `python3 scripts/validate.py --fetch` pass. Installed with
