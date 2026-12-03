@@ -1,23 +1,26 @@
 # Publishing the Swift package and listing it on the Swift Package Index
 
-Version 0.12.2 is published. On 1 December 2026 the release
-[`swift-v0.12.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.2)
+Version 0.12.3 is published. On 3 December 2026 the release
+[`swift-v0.12.3`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.3)
 of this repository was published, not marked as the latest, with `QrcodeAiScannerFFI.xcframework.zip` (sha256
-`2ad3b4aca44335201d06c8488620a0dd96e2ed606be3959898d36143e853e514`), and the annotated tag
-`0.12.2` of
+`78055e935e9166cb6ff7c6be6e4f0709c0f044f67e1d15624a8b6ffa283de744`), and the annotated tag
+`0.12.3` of
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift)
-on the commit `3329d963`, whose `Package.swift` pins that zip and checksum. A clean SwiftPM
+on the commit `e326ba1f`, whose `Package.swift` pins that zip and checksum. A clean SwiftPM
 consumer on macOS that depends on
-`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", exact: "0.12.2")`
+`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", exact: "0.12.3")`
 resolved it, built it and read both codes of the mixed fixture in the fast, full and frame
-profiles (report `versions.scanner` 0.12.2). The package is listed at
+profiles (report `versions.scanner` 0.12.3). The package is listed at
 <https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift> since 23 November 2026
 ([PackageList pull request 16348](https://github.com/SwiftPackageIndex/PackageList/pull/16348)),
-and the index reads a new tag by itself. Version 0.12.0 stays published: the release
-[`swift-v0.12.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.0)
-holds its zip (sha256 `09cc53e7d538645e544ca2b617d6db519b72358e70d1a5111a70e0544bb14029`), and the tag
-`0.12.0` of the package repository is on the commit `f37477c0`. Applications add the package with
-`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.2")`.
+and the index reads a new tag by itself. Versions 0.12.2 and 0.12.0 stay published: the releases
+[`swift-v0.12.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.2)
+and [`swift-v0.12.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.0)
+hold their zips (sha256 `2ad3b4aca44335201d06c8488620a0dd96e2ed606be3959898d36143e853e514` and
+`09cc53e7d538645e544ca2b617d6db519b72358e70d1a5111a70e0544bb14029`), and the tags `0.12.2` and
+`0.12.0` of the package repository are on the commits `3329d963` and `f37477c0`. Applications add
+the package with
+`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")`.
 
 Each step below that creates an environment or a tag, approves a deployment, publishes a
 release or sends a submission is the owner's; no workflow performs it.
