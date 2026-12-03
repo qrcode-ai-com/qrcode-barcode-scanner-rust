@@ -85,6 +85,9 @@ thread_local! {
     /// its first step is admitted — a contained fault with no real panic
     /// source.
     pub(crate) static JUDGMENT_FAULT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Probe passes replayed on this thread ([`Replays`]), and the decoder
+    /// panics their answers gave back.
+    pub(crate) static REPLAYED: std::cell::Cell<(u32, u32)> = const { std::cell::Cell::new((0, 0)) };
 }
 
 /// Composite weights per axis (sum = 100). The contract constants of v3.
@@ -202,7 +205,8 @@ struct Trial {
 ///
 /// The clock orders work and nothing else: the verdict of a step, the score
 /// and the report do not depend on it (`trace.engine_panics` counts the
-/// panics of the passes that ran, as it always did). Costs are compared by
+/// panics of the passes that ran, a replayed pass those of the pass it
+/// repeats: [`Replays`]). Costs are compared by
 /// power-of-two class, so timer noise rarely reorders two pairs.
 #[derive(Debug, Clone, Copy)]
 struct Schedule {
@@ -272,13 +276,125 @@ impl Schedule {
     }
 }
 
+/// What one probe pass answered ([`Replays`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Answer {
+    /// The reader read the expected content.
+    accepted: bool,
+    /// The decoder panics the pass caught.
+    panics: u8,
+    /// Its wall time.
+    elapsed: std::time::Duration,
+}
+
+/// The passes one plane answered: under which reader, restricted to which
+/// symbology, for which expected content.
+type Asked = (crate::report::EngineKind, Symbology, ContentKey, Answer);
+
+/// A plane a judgment keeps, with the passes it answered.
+struct Kept {
+    plane: LumaImage,
+    answers: Vec<Asked>,
+}
+
+/// The passes of one judgment, kept to be replayed instead of run again.
+///
+/// A pass reads one plane under one reader, restricted to one symbology,
+/// for one expected content, and what it answers is a function of those (as
+/// far as the readers are deterministic, spec/04 § Determinism). A judgment
+/// repeats planes: on a crisp design, the binarization of a contrast cell is
+/// byte for byte the binarization of the base its calibration read. A pass
+/// on a plane equal byte for byte to a kept one, under a reader, symbology
+/// and content that plane already answered, is not run: it gives back that
+/// pass's answer, its decoder panics and its wall time, so the step's
+/// verdict, the panics the report counts and what the schedule remembers
+/// ([`Schedule::record`]) are those of the pass it repeats.
+///
+/// The memory is bounded: a judgment keeps, as copies, the first
+/// [`Replays::FIRST`] planes it reads and the last one besides, which each
+/// new plane replaces, and only while the kept planes stay within
+/// [`Replays::BYTES`]. The calibration reads first (the binarized base, then
+/// the base as built or a rung of it), and most repeats are of its planes;
+/// a ramp's next cell often repeats the last plane (the binarizations of two
+/// contrast cells).
+struct Replays {
+    /// The first planes, then the last one.
+    kept: Vec<Kept>,
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Test-only: while set, a pass never looks for a kept plane and every
+    /// pass decodes — the judgment a replaying one must equal.
+    static REPLAYS_OFF: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+impl Replays {
+    /// The image bytes a judgment keeps at most: three planes of the 512 px
+    /// base (the answers kept with them are not counted). A rotated cell is
+    /// larger than its base (its canvas grows with the angle): such a plane
+    /// is kept only while it fits.
+    const BYTES: usize = 3 * 512 * 512;
+    /// The planes kept for the whole judgment: the first ones it reads.
+    const FIRST: usize = 2;
+
+    const fn new() -> Self {
+        Self { kept: Vec::new() }
+    }
+
+    /// The bytes of the kept planes.
+    fn bytes(&self) -> usize {
+        self.kept.iter().map(|kept| kept.plane.data().len()).sum()
+    }
+
+    /// The kept plane of `plane`'s width and height and equal to it byte for
+    /// byte, if any.
+    fn find(&self, plane: &LumaImage) -> Option<usize> {
+        self.kept.iter().position(|kept| kept.plane == *plane)
+    }
+
+    /// What the kept plane `at` answered under `reader`, restricted to
+    /// `symbology`, for `expected`, if it did.
+    fn answer(
+        &self,
+        at: usize,
+        reader: crate::report::EngineKind,
+        symbology: Symbology,
+        expected: &ContentKey,
+    ) -> Option<Answer> {
+        let kept = self.kept.get(at)?;
+        kept.answers
+            .iter()
+            .find(|(r, s, e, _)| *r == reader && *s == symbology && e == expected)
+            .map(|&(.., answer)| answer)
+    }
+
+    /// Keep what a pass on `plane` answered: beside the kept plane `at` when
+    /// it is one, or with a copy of `plane` in the place of the last plane
+    /// kept past the first ones, while it fits.
+    fn keep(&mut self, at: Option<usize>, plane: &LumaImage, asked: Asked) {
+        if let Some(kept) = at.and_then(|at| self.kept.get_mut(at)) {
+            kept.answers.push(asked);
+            return;
+        }
+        self.kept.truncate(Self::FIRST);
+        if self.bytes() + plane.data().len() <= Self::BYTES {
+            self.kept.push(Kept {
+                plane: plane.clone(),
+                answers: vec![asked],
+            });
+        }
+    }
+}
+
 /// The limits one judgment runs under — the shared scan deadline, the
 /// cancel token and, in tests, a deterministic work quota — plus the work
 /// units it spent and the decoder panics its decodes caught. One unit = one
 /// probe step: a calibration decode class, one stress cell, one knee
 /// bisection or one envelope probe. Each step is admitted BEFORE it runs (an
 /// in-flight decode is not interruptible), so a quota cuts exactly where a
-/// deadline can, but on the same step every run.
+/// deadline can, but on the same step every run. A bound is one judgment's:
+/// the passes it keeps to replay ([`Replays`]) live as long as it does.
 pub(crate) struct Bound<'a> {
     cancel: &'a CancelToken,
     deadline: Option<Instant>,
@@ -291,6 +407,8 @@ pub(crate) struct Bound<'a> {
     panics: u8,
     /// The order its probe steps try their pairs in ([`Schedule`]).
     schedule: Schedule,
+    /// The passes its probe steps replay instead of running them again.
+    replays: Replays,
 }
 
 impl<'a> Bound<'a> {
@@ -304,6 +422,7 @@ impl<'a> Bound<'a> {
             cut: false,
             panics: 0,
             schedule: Schedule::new(),
+            replays: Replays::new(),
         }
     }
 
@@ -362,7 +481,8 @@ impl<'a> Bound<'a> {
 
     /// One pass of a probe step: whether `pair`'s reader reads `expected` in
     /// `img`, the image of `pair`'s variant ([`engine::probe`], restricted
-    /// to `symbology`). The pass is remembered ([`Schedule::record`]) and
+    /// to `symbology`), or what the same pass answered on an equal plane
+    /// ([`Replays`]). The pass is remembered ([`Schedule::record`]) and
     /// the decoder panics it caught are added to the tally. How the step is
     /// judged does not change — a panicking decoder read nothing.
     fn reads(
@@ -372,12 +492,37 @@ impl<'a> Bound<'a> {
         pair: Pair,
         expected: &ContentKey,
     ) -> bool {
-        let started = Instant::now();
-        let probe = engine::probe(img, symbology, pair.reader, &|read| expected.admits(read));
-        self.schedule
-            .record(pair, probe.accepted, started.elapsed());
-        self.panics = self.panics.saturating_add(probe.panics);
-        probe.accepted
+        #[cfg(test)]
+        let at = if REPLAYS_OFF.with(std::cell::Cell::get) {
+            None
+        } else {
+            self.replays.find(img)
+        };
+        #[cfg(not(test))]
+        let at = self.replays.find(img);
+        let replayed = at.and_then(|at| self.replays.answer(at, pair.reader, symbology, expected));
+        #[cfg(test)]
+        if let Some(answer) = replayed {
+            REPLAYED.with(|replayed| {
+                let (passes, panics) = replayed.get();
+                replayed.set((passes + 1, panics + u32::from(answer.panics)));
+            });
+        }
+        let answer = replayed.unwrap_or_else(|| {
+            let started = Instant::now();
+            let probe = engine::probe(img, symbology, pair.reader, &|read| expected.admits(read));
+            let answer = Answer {
+                accepted: probe.accepted,
+                panics: probe.panics,
+                elapsed: started.elapsed(),
+            };
+            let asked = (pair.reader, symbology, expected.clone(), answer);
+            self.replays.keep(at, img, asked);
+            answer
+        });
+        self.schedule.record(pair, answer.accepted, answer.elapsed);
+        self.panics = self.panics.saturating_add(answer.panics);
+        answer.accepted
     }
 }
 
@@ -3476,5 +3621,379 @@ mod tests {
             passed >= 12 && failed >= 8,
             "the witness needs both outcomes: {passed} passed, {failed} failed"
         );
+    }
+
+    // ---- replayed passes ----
+
+    fn replayed() -> (u32, u32) {
+        REPLAYED.with(std::cell::Cell::get)
+    }
+
+    fn blank(side: u32, value: u8) -> LumaImage {
+        let pixels = usize::try_from(side * side).unwrap();
+        LumaImage::new(vec![value; pixels], side, side)
+    }
+
+    #[test]
+    fn a_pass_on_an_equal_plane_gives_back_the_kept_answer_without_reading() {
+        let cancel = CancelToken::new();
+        let (_, key, _) = clean_base_and_probe();
+        let qr = Symbology::QrCode;
+        let plane = blank(64, 255);
+        // an answer no reader gives on a blank plane: a replay is the only
+        // way to get it back
+        let kept = Answer {
+            accepted: true,
+            panics: 3,
+            elapsed: micros(9_000),
+        };
+        let mut bound = Bound::new(&cancel, None);
+        bound
+            .replays
+            .keep(None, &plane, (Reader::Rxing, qr, key.clone(), kept));
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        let otsu_x = pair(Variant::Otsu, Reader::Rxing);
+        assert!(bound.reads(&plane.clone(), qr, otsu_x, &key));
+        assert_eq!(replayed(), (1, 3));
+        assert_eq!(bound.panics(), 3, "the kept pass's panics are counted");
+        let trial = Trial {
+            read: true,
+            cost: Schedule::class_of(micros(9_000)),
+        };
+        assert_eq!(bound.schedule.trials[otsu_x.slot()], Some(trial));
+        assert_eq!(bound.schedule.floor, Some(trial.cost));
+        // the plane, not the variant, is the key: the same plane under the
+        // label of another image replays too
+        let plain_x = pair(Variant::Plain, Reader::Rxing);
+        assert!(bound.reads(&plane, qr, plain_x, &key));
+        assert_eq!(replayed(), (2, 6));
+        // one byte apart: read for real (a blank plane reads nothing), and
+        // kept beside the first
+        let mut data = plane.data().to_vec();
+        data[64 * 64 - 1] = 254;
+        let apart = LumaImage::new(data, 64, 64);
+        assert!(!bound.reads(&apart, qr, otsu_x, &key));
+        assert_eq!(replayed(), (2, 6));
+        assert_eq!(bound.panics(), 6);
+        assert_eq!(bound.replays.kept.len(), 2);
+        // the equal plane under another reader, symbology or content: read
+        // for real, and kept beside the plane's first answer
+        let mut other = key.clone();
+        other.raw.push(b'!');
+        for (reader, symbology, content) in [
+            (Reader::Rqrr, qr, &key),
+            (Reader::Rxing, Symbology::MicroQrCode, &key),
+            (Reader::Rxing, qr, &other),
+        ] {
+            let probed = pair(Variant::Otsu, reader);
+            assert!(
+                !bound.reads(&plane, symbology, probed, content),
+                "{reader:?} {symbology:?}"
+            );
+        }
+        assert_eq!(replayed(), (2, 6));
+        assert_eq!(bound.replays.kept[0].answers.len(), 4);
+        assert_eq!(bound.replays.kept.len(), 2);
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_pass_read_for_real_is_replayed_with_its_panics_and_its_time() {
+        use crate::engine::PROBE_PANICS;
+        let cancel = CancelToken::new();
+        let (base, key, _) = clean_base_and_probe();
+        let qr = Symbology::QrCode;
+        let plain_x = pair(Variant::Plain, Reader::Rxing);
+        let mut bound = Bound::new(&cancel, None);
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        // every rxing pass of a probe panics: one caught panic per pass run
+        PROBE_PANICS.with(|injected| injected.set(Some(0)));
+        let first = bound.reads(&base, qr, plain_x, &key);
+        let injected_once = PROBE_PANICS.with(std::cell::Cell::get);
+        let (.., kept) = bound.replays.kept[0].answers[0].clone();
+        // another history for the pair before the replay: the replay writes
+        // the kept pass back over it
+        bound.schedule.record(plain_x, true, micros(1));
+        let again = bound.reads(&base.clone(), qr, plain_x, &key);
+        let injected_twice = PROBE_PANICS.with(|injected| injected.replace(None));
+        assert!(!first && !again, "a panicking decoder read nothing");
+        assert_eq!(injected_once, Some(1));
+        assert_eq!(injected_twice, Some(1), "the repeat did not decode");
+        assert_eq!(
+            kept,
+            Answer {
+                accepted: false,
+                panics: 1,
+                elapsed: kept.elapsed,
+            }
+        );
+        assert_eq!(replayed(), (1, 1));
+        assert_eq!(bound.panics(), 2, "the repeat counts the panic it repeats");
+        assert_eq!(
+            bound.schedule.trials[plain_x.slot()],
+            Some(Trial {
+                read: false,
+                cost: Schedule::class_of(kept.elapsed),
+            })
+        );
+    }
+
+    #[test]
+    fn a_replay_leaves_the_schedule_as_the_pass_it_repeats_would() {
+        let cancel = CancelToken::new();
+        let (_, key, _) = clean_base_and_probe();
+        let qr = Symbology::QrCode;
+        let planes = [blank(32, 0), blank(32, 255)];
+        let answers = [(false, 7_000), (true, 300)].map(|(accepted, elapsed)| Answer {
+            accepted,
+            panics: 0,
+            elapsed: micros(elapsed),
+        });
+        let mut bound = Bound::new(&cancel, None);
+        bound.lead_with(&[Reader::Rqrr]);
+        let mut reference = bound.schedule;
+        for (plane, answer) in planes.iter().zip(answers) {
+            for reader in [Reader::Rxing, Reader::Rqrr] {
+                bound.replays.keep(
+                    bound.replays.find(plane),
+                    plane,
+                    (reader, qr, key.clone(), answer),
+                );
+            }
+        }
+        // steps that replay every pass, in an order the answers move
+        let passes = [
+            (0, Variant::Otsu, Reader::Rqrr),
+            (1, Variant::Plain, Reader::Rqrr),
+            (0, Variant::Rung, Reader::Rxing),
+            (1, Variant::Otsu, Reader::Rxing),
+            (0, Variant::Plain, Reader::Rxing),
+        ];
+        for (plane, variant, reader) in passes {
+            let probed = pair(variant, reader);
+            bound.reads(&planes[plane], qr, probed, &key);
+            reference.record(probed, answers[plane].accepted, answers[plane].elapsed);
+            assert_eq!(bound.schedule.trials, reference.trials);
+            assert_eq!(bound.schedule.floor, reference.floor);
+            for rung in [false, true] {
+                assert_eq!(
+                    bound.schedule.order(qr_class(rung)),
+                    reference.order(qr_class(rung))
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_judgment_keeps_its_first_two_planes_and_its_last_within_the_byte_cap() {
+        let cancel = CancelToken::new();
+        let (_, key, _) = clean_base_and_probe();
+        let qr = Symbology::QrCode;
+        let otsu_x = pair(Variant::Otsu, Reader::Rxing);
+        let mut bound = Bound::new(&cancel, None);
+        let values = |bound: &Bound<'_>| -> Vec<u8> {
+            let kept = &bound.replays.kept;
+            kept.iter().map(|kept| kept.plane.data()[0]).collect()
+        };
+        for value in 0..5 {
+            assert!(!bound.reads(&blank(512, value), qr, otsu_x, &key));
+        }
+        // three planes of the 512 px base: the first two, and the last
+        assert_eq!(values(&bound), [0, 1, 4]);
+        assert_eq!(bound.replays.bytes(), Replays::BYTES);
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        // a plane given way is read again, and is now the last
+        assert!(!bound.reads(&blank(512, 2), qr, otsu_x, &key));
+        assert_eq!(replayed(), (0, 0));
+        assert_eq!(values(&bound), [0, 1, 2]);
+        // the first two stay, the last replays until a new plane comes
+        for value in [0, 1, 2] {
+            assert!(!bound.reads(&blank(512, value), qr, otsu_x, &key));
+        }
+        assert_eq!(replayed(), (3, 0));
+        // a plane larger than the room the first two leave is not kept: it
+        // is read every time, and the last one gave way all the same
+        let rotated = blank(724, 9);
+        assert!(rotated.data().len() > Replays::BYTES - 2 * 512 * 512);
+        for _ in 0..2 {
+            assert!(!bound.reads(&rotated, qr, otsu_x, &key));
+        }
+        assert_eq!(replayed(), (3, 0));
+        assert_eq!(values(&bound), [0, 1]);
+        assert_eq!(bound.replays.bytes(), 2 * 512 * 512);
+    }
+
+    #[test]
+    fn a_crisp_base_replays_the_binarization_of_its_contrast_cells() {
+        let cancel = CancelToken::new();
+        let (base, key, probe) = clean_base_and_probe();
+        let mut bound = Bound::new(&cancel, None);
+        let calibrated = CellProbe::calibrate_within(&base, &key, probe.symbology, &mut bound);
+        assert!(matches!(calibrated, Ok(Calibrated::Class(_))));
+        // the binarization of each contrast cell is the binarization the
+        // calibration read, byte for byte: every cell replays its first pass
+        let factors = [0.7f32, 0.55, 0.4, 0.3, 0.2];
+        for factor in factors {
+            let cell = transform::contrast_boost(&base, factor, 1.0);
+            assert_eq!(
+                transform::otsu_threshold(&cell),
+                transform::otsu_threshold(&base),
+                "contrast {factor}"
+            );
+        }
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        let ramp = run_ramp(&base, &key, &mut bound, probe, &[0, 1, 2, 3, 4], |b, i| {
+            transform::contrast_boost(b, factors[i], 1.0)
+        });
+        assert_eq!(ramp.unwrap(), Some((5, None)));
+        assert_eq!(replayed(), (5, 0));
+    }
+
+    /// The shape is part of the key, not only the bytes: two blank planes
+    /// with the same bytes, 64 × 32 and 32 × 64, each decode for real and
+    /// then replay only their own pass.
+    #[test]
+    fn planes_with_the_same_bytes_in_another_shape_never_replay_each_other() {
+        let cancel = CancelToken::new();
+        let (_, key, _) = clean_base_and_probe();
+        let qr = Symbology::QrCode;
+        let otsu_x = pair(Variant::Otsu, Reader::Rxing);
+        let wide = LumaImage::new(vec![255; 64 * 32], 64, 32);
+        let tall = LumaImage::new(vec![255; 64 * 32], 32, 64);
+        assert_eq!(wide.data(), tall.data(), "precondition: the same bytes");
+        // an answer no reader gives on a blank plane, kept for the wide one
+        let kept = Answer {
+            accepted: true,
+            panics: 3,
+            elapsed: micros(9_000),
+        };
+        let mut bound = Bound::new(&cancel, None);
+        bound
+            .replays
+            .keep(None, &wide, (Reader::Rxing, qr, key.clone(), kept));
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        assert!(!bound.reads(&tall, qr, otsu_x, &key), "read for real");
+        assert_eq!(replayed(), (0, 0));
+        assert_eq!(bound.panics(), 0);
+        assert_eq!(bound.replays.kept.len(), 2, "kept beside the wide one");
+        // each replays its own pass
+        assert!(bound.reads(&wide.clone(), qr, otsu_x, &key));
+        assert_eq!(replayed(), (1, 3));
+        assert!(!bound.reads(&tall.clone(), qr, otsu_x, &key));
+        assert_eq!(replayed(), (2, 3));
+        assert_eq!(bound.panics(), 3);
+    }
+
+    /// What a judgment gave, durations aside.
+    #[derive(Debug, PartialEq)]
+    struct Judged {
+        verdict: Option<(Score, Vec<Hint>)>,
+        spent: u32,
+        cut: bool,
+        panics: u8,
+    }
+
+    /// A whole judgment at depth `Full` under `quota` probe steps, every pass
+    /// decoded (`replays` false) or replayed where it can be, and the passes
+    /// it replayed with their panics.
+    fn judged_under(
+        (luma, detection, key): &(LumaImage, MergedDetection, ContentKey),
+        quota: u32,
+        replays: bool,
+    ) -> (Judged, (u32, u32)) {
+        let cancel = CancelToken::new();
+        let mut bound = Bound::new(&cancel, None).with_quota(quota);
+        REPLAYS_OFF.with(|off| off.set(!replays));
+        REPLAYED.with(|replayed| replayed.set((0, 0)));
+        let outcome = judge(luma, detection, key, ScoreDepth::Full, &[], &[], &mut bound);
+        REPLAYS_OFF.with(|off| off.set(false));
+        let verdict = match outcome.unwrap() {
+            Judgment::Complete(score, hints) => Some((score, hints)),
+            Judgment::Interrupted => None,
+            Judgment::NoAxes => panic!("every axis is planned"),
+        };
+        let judged = Judged {
+            verdict,
+            spent: bound.spent(),
+            cut: bound.cut(),
+            panics: bound.panics(),
+        };
+        (judged, replayed())
+    }
+
+    /// The quotas a comparison runs under, from the judgment that replays:
+    /// one step short of its planned cells, exactly those (its knee
+    /// bisections refused) and every step it takes.
+    fn quotas(example: &(LumaImage, MergedDetection, ContentKey)) -> [u32; 3] {
+        let (unbounded, _) = judged_under(example, u32::MAX, true);
+        let Some((reference, _)) = &unbounded.verdict else {
+            panic!("an unbounded judgment completes");
+        };
+        let (luma, detection, key) = example;
+        let complete = complete_units(luma, detection, key, reference);
+        [complete - 1, complete, unbounded.spent]
+    }
+
+    /// Replays change nothing but durations: a whole judgment that decodes
+    /// every pass and one that replays give the same verdict, score and
+    /// hints, spend the same steps, report the same cut and count the same
+    /// decoder panics, under the same work quotas (steps, never a clock), on
+    /// a pristine symbol, a kneed one and a rescue-only one.
+    #[test]
+    fn a_judgment_that_replays_judges_as_one_that_decodes_every_pass() {
+        let mut replays = 0;
+        for (name, example) in [
+            ("pristine", pristine_q_example()),
+            ("kneed", kneed_example()),
+            ("undecodable", rescue_example()),
+        ] {
+            for quota in quotas(&example) {
+                let (decoded, none) = judged_under(&example, quota, false);
+                let (replaying, (passes, _)) = judged_under(&example, quota, true);
+                assert_eq!(none, (0, 0), "{name} {quota}: every pass decoded");
+                assert_eq!(replaying, decoded, "{name}: quota {quota}");
+                replays += passes;
+            }
+        }
+        assert!(replays > 0, "the judgments replayed passes");
+    }
+
+    /// With every rxing probe pass panicking, the two judgments still give
+    /// the same verdict, score, hints, steps and cut, and each counts the
+    /// panics of its passes: the passes that ran, and a replayed pass those
+    /// of the pass it repeats. Which passes run follows their wall times
+    /// ([`Schedule`]), so the two counts are each checked against their own
+    /// passes rather than against each other.
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_judgment_that_replays_panicking_passes_counts_the_panics_they_repeat() {
+        use crate::engine::PROBE_PANICS;
+        let mut repeated = 0;
+        for (name, example) in [
+            ("pristine", pristine_q_example()),
+            ("kneed", kneed_example()),
+        ] {
+            for quota in quotas(&example) {
+                let mut outcomes = Vec::new();
+                for replays in [false, true] {
+                    PROBE_PANICS.with(|injected| injected.set(Some(0)));
+                    let (judgment, (_, panics)) = judged_under(&example, quota, replays);
+                    let ran = PROBE_PANICS.with(|injected| injected.replace(None));
+                    let counted = (ran.unwrap() + panics).min(u32::from(u8::MAX));
+                    assert_eq!(
+                        u32::from(judgment.panics),
+                        counted,
+                        "{name} {quota} {replays}"
+                    );
+                    repeated += panics;
+                    outcomes.push(Judged {
+                        panics: 0,
+                        ..judgment
+                    });
+                }
+                assert_eq!(outcomes[1], outcomes[0], "{name}: quota {quota}");
+            }
+        }
+        assert!(repeated > 0, "replayed passes repeated panics");
     }
 }

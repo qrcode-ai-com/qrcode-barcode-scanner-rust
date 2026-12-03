@@ -56,7 +56,13 @@ probed with that rung — "fragile" is never conflated with "undecodable".
 A cell passes when any image of its class reads under any reader of the
 symbology, and the first read ends it. The passes are tried cheapest
 expected first, from the wall time of the judgment's earlier passes: that
-order decides what a judgment costs, never a verdict.
+order decides what a judgment costs, never a verdict. A pass on a plane
+of the same width and height, byte for byte equal to one the judgment
+already read, under the same reader for the same symbology and content,
+is not decoded again: it gives back that pass's answer, decoder panics and
+wall time. A judgment keeps for this the first two planes it reads and the
+last one besides, at most 768 KiB of images (three planes of the 512 px
+base; the answers kept with them are not counted).
 
 ### Skipping axes (integration config)
 
@@ -337,7 +343,8 @@ as the decode engines are deterministic. The documented bounds:
 Cancellation is not a bound: a cancelled scan is `QRS-005`. Nor is the
 order in which a stress cell tries its passes (§ Composite value): it
 follows measured wall time and changes what a judgment costs, never a
-verdict (`trace.engine_panics` counts the panics of the passes that ran).
+verdict (`trace.engine_panics` counts the panics of the passes that ran,
+a replayed pass those of the pass it repeats).
 
 ## Frame sensitivity (characterized, not hidden)
 

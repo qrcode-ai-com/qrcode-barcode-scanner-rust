@@ -760,15 +760,20 @@ mod tests {
         let clean = scanner.scan(ImageInput::rgba8(&rgba, side, side)).unwrap();
         assert_eq!(clean.trace.engine_panics, 0, "no real decoder panic");
         PROBE_PANICS.with(|injected| injected.set(Some(0)));
+        crate::score::REPLAYED.with(|replayed| replayed.set((0, 0)));
         let report = scanner.scan(ImageInput::rgba8(&rgba, side, side));
         let injected = PROBE_PANICS
             .with(|injected| injected.replace(None))
             .unwrap();
+        let (_, replayed) = crate::score::REPLAYED.with(std::cell::Cell::get);
         let report = report.unwrap();
         assert!(injected > 0, "the probes decoded");
+        assert!(replayed > 0, "a crisp symbol repeats planes");
+        // a pass replayed on an equal plane counts the panics of the pass
+        // it repeats, as if it had run again
         assert_eq!(
             u32::from(report.trace.engine_panics),
-            injected.min(u32::from(u8::MAX)),
+            (injected + replayed).min(u32::from(u8::MAX)),
             "every caught probe panic is counted once"
         );
         assert_eq!(
