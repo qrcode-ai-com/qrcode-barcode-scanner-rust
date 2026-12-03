@@ -472,23 +472,23 @@ GUARD = "startsWith(github.ref, 'refs/tags/v')"
 CONCURRENCY = "publish-${{ github.workflow }}-${{ github.ref }}"
 OCI_JOB = ("oci-publish.yml", "publish")
 OCI_GUARD = "startsWith(github.ref, 'refs/tags/oci-v')"
-# The frozen release BOM in distribution/docker/v0.12.2/: its native producer run, the
+# The frozen release BOM in distribution/docker/v0.12.3/: its native producer run, the
 # repository that ran it, its packaging revision and one official artifact per platform.
-OCI_RUN = "46053605099"
+OCI_RUN = "47000081494"
 OCI_REPOSITORY = "qrcode-ai-com/qrcode-barcode-scanner-rust"
-OCI_PACKAGING = "b2a9dc2259faaaeee8439e895ffb4fece372e621"
-OCI_ARTIFACTS = {"amd64": "15226060024", "arm64": "15225691453"}
-OCI_GATE_RUN = 'python3 distribution/docker/v0.12.2/publish.py gate --ref "$GITHUB_REF"'
+OCI_PACKAGING = "733e31d5e20d275a275d1d7da10252c1496e8f0a"
+OCI_ARTIFACTS = {"amd64": "15670050678", "arm64": "15669266544"}
+OCI_GATE_RUN = 'python3 distribution/docker/v0.12.3/publish.py gate --ref "$GITHUB_REF"'
 OCI_REINSPECT_RUN = '\n'.join((
     "set -euo pipefail",
-    'python3 distribution/docker/v0.12.2/publish.py inspect --artifacts "$PWD/qualified" --architecture amd64',
-    'python3 distribution/docker/v0.12.2/publish.py inspect --artifacts "$PWD/qualified" --architecture arm64',
+    'python3 distribution/docker/v0.12.3/publish.py inspect --artifacts "$PWD/qualified" --architecture amd64',
+    'python3 distribution/docker/v0.12.3/publish.py inspect --artifacts "$PWD/qualified" --architecture arm64',
 ))
 OCI_INSPECT_RUN = '\n'.join((
     "set -euo pipefail",
-    'python3 distribution/docker/v0.12.2/publish.py inspect --artifacts "$PWD/qualified" --architecture "$ARCHITECTURE" --load --native',
-    'python3 distribution/docker/v0.12.2/verify.py qrscan:qualified fixtures/clean/gen_v5_q.png --expected-platform "linux/$ARCHITECTURE" --packaging-revision ' + OCI_PACKAGING + ' --native --receipt "inspected/$ARCHITECTURE.json"',
-    'python3 distribution/docker/v0.12.2/publish.py record-consumer --architecture "$ARCHITECTURE" --receipt "inspected/$ARCHITECTURE.json"',
+    'python3 distribution/docker/v0.12.3/publish.py inspect --artifacts "$PWD/qualified" --architecture "$ARCHITECTURE" --load --native',
+    'python3 distribution/docker/v0.12.3/verify.py qrscan:qualified fixtures/clean/gen_v5_q.png --expected-platform "linux/$ARCHITECTURE" --packaging-revision ' + OCI_PACKAGING + ' --native --receipt "inspected/$ARCHITECTURE.json"',
+    'python3 distribution/docker/v0.12.3/publish.py record-consumer --architecture "$ARCHITECTURE" --receipt "inspected/$ARCHITECTURE.json"',
 ))
 GATE_RUN = 'python3 scripts/package-inspect.py versions --tag "$GITHUB_REF" --strict --quiet'
 SHA = re.compile(r"[0-9a-f]{40}")
