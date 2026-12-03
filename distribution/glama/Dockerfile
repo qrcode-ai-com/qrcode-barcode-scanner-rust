@@ -5,7 +5,7 @@
 # and a busybox shell, no package manager), pinned by the digest of its amd64 and arm64 index.
 # Chainguard's free tier publishes this image as latest only: moving the pin moves the digest,
 # and the Node.js version behind the new digest must be read again. Scans need no network access.
-FROM cgr.dev/chainguard/node:latest@sha256:74b28494d25c04046835cf2ebb354c992129f9c73a633f051090889d14e0b6f6
+FROM cgr.dev/chainguard/node:latest@sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05
 
 ENV NODE_ENV=production \
     NPM_CONFIG_UPDATE_NOTIFIER=false \
