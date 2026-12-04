@@ -156,6 +156,35 @@ test('the controller listens to image selections and reads the fixture in fast, 
   assert.equal(host.listening(), false, 'dispose stops listening to the selection');
 });
 
+test('selecting a design image discards an unfinished sample scan', async () => {
+  const host = fakeCanva({});
+  const sample = readFileSync(join(HERE, 'examples', 'packing-label', 'preview.webp'));
+  const sampleUrl = `data:image/webp;base64,${sample.toString('base64')}`;
+  let release;
+  const response = new Promise((resolveResponse) => { release = resolveResponse; });
+  let started;
+  const reading = new Promise((resolveStarted) => { started = resolveStarted; });
+  const scanner = createScanner({
+    canva: host.canva,
+    engine,
+    fetchImpl: (url) => {
+      assert.equal(url, sampleUrl);
+      started();
+      return response;
+    },
+  });
+  const pending = scanner.scan('fast', sampleUrl);
+  await reading;
+  host.select(['a-design-image']);
+  release(new Response(sample));
+  await pending;
+  assert.equal(scanner.getState().phase, 'ready');
+  assert.equal(scanner.getState().selected, 1);
+  assert.deepEqual(scanner.getState().items, []);
+  assert.deepEqual(host.calls.urls, []);
+  scanner.dispose();
+});
+
 test('the controller reads at most five images and keeps going past one that fails', async () => {
   const files = { good: fixture, svg: new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"/>    ') };
   const host = fakeCanva(files);
@@ -204,7 +233,8 @@ test('dist/app.js is one file under 5 MB with the engine inside and nothing load
   assert.ok(existsSync(path), 'run npm run build first');
   const code = readFileSync(path, 'utf8');
   assert.ok(code.length <= 5_000_000, `${code.length} bytes`);
-  assert.match(code, /^\/\*! QR Code & Barcode Scanner for Canva 0\.1\.2/);
+  const { version } = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
+  assert.ok(code.startsWith(`/*! QR Code & Barcode Scanner for Canva ${version}, by QR Code AI.`));
   assert.match(code, /the scanner engine 0\.12\.3 \(MIT, with\n/, 'the banner names the MIT engine');
   assert.match(code, /QR Code & Barcode Scanner engine 0\.12\.3/, 'the engine license banner is kept');
   assert.match(code, /License of this part: MIT,/, 'the engine banner names its MIT license');
