@@ -58,6 +58,12 @@ A scan downloads only the signed PNG URL supplied by Canva's export job. Signed 
 
 Canva's editor uninstall webhook concerns the editor app's user/team identity. The editor app stores no account data. This standalone service uses its own short-lived OAuth sessions and provides its own disconnect action. Leave the editor uninstall URL empty for this implementation.
 
+## Make and verify test artwork
+
+Create a code for a URL with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or encode a product identifier with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). To check the artwork before placing it on the Canva page, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the decoded text with your original.
+
+To embed the same scanning capabilities in another product, see the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
+
 ## Verify
 
 From this directory run `node --test connect.test.mjs`. The tests use fixture OAuth responses and Canva export jobs, plus the real CLI decoding the repository PNG. They exercise the Node HTTP server over an in-memory socket pair, session rotation and expiry, state and origin checks, design ownership, pagination, export limits, stale jobs, disconnect and escaped results. Provider consent with a live account and production hosting require the operator's registered credentials and domain.
