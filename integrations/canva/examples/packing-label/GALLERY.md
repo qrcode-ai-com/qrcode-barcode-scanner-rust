@@ -4,7 +4,7 @@ Before printing a packing label, check that its barcode matches the item being p
 
 Avant d’imprimer une étiquette, vérifiez que son code-barres correspond à l’article à expédier. Cet exemple utilise un colis fictif de carnets **Studio Dispatch**. Les trois vues montrent le scanner en train de lire cette étiquette dans l’éditeur Canva.
 
-[Download the sample label · Télécharger l’étiquette (PNG)](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/canva/examples/packing-label/studio-dispatch-packing-label.png)
+[Download the sample label · Télécharger l’étiquette (PNG)](studio-dispatch-packing-label.png?raw=1)
 
 ## Select the label · Sélectionner l’étiquette
 
