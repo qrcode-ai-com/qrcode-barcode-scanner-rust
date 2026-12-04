@@ -190,9 +190,12 @@ test('an engine that cannot load leaves the panel in a stated error', async () =
   assert.equal(BUDGET_MS, 20000);
 });
 
-test('the manifest asks for design read access only, through the design editor intent', () => {
+test('the design editor requests read access to the selection and its private image', () => {
   const manifest = JSON.parse(readFileSync(join(HERE, 'canva-app.json'), 'utf8'));
-  assert.deepEqual(manifest.runtime.permissions, [{ name: 'canva:design:content:read', type: 'mandatory' }]);
+  assert.deepEqual(manifest.runtime.permissions, [
+    { name: 'canva:design:content:read', type: 'mandatory' },
+    { name: 'canva:asset:private:read', type: 'mandatory' },
+  ]);
   assert.deepEqual(manifest.intent, { design_editor: { enrolled: true } });
 });
 
