@@ -8,14 +8,37 @@ name: Destination acceptance
 # recipe in a new Arch Linux container. One starts the public MCP adapter the way a client does,
 # with npx and an exact version, and scans through the protocol. One requires the public Go module
 # at an exact version through the public proxy, from an empty module, and scans through the
-# public CLI. Nothing is built from this repository's source and nothing is published.
+# public CLI. One adds the public Flutter package at an exact version from pub.dev to a new app,
+# builds its APK and scans through the package on an Android emulator. Nothing is built from this
+# repository's source and nothing is published.
+#
+# A dispatch runs every consumer, or only the one `job` names.
 on:
   workflow_dispatch:
+    inputs:
+      job:
+        description: The consumer to run (all runs every one)
+        type: choice
+        options:
+          - all
+          - released-cli
+          - npm-package
+          - mcp-npx
+          - pypi-package
+          - go-module
+          - container-image
+          - aur-package
+          - pubdev-package
+        default: all
+      pubdev_version:
+        description: The exact qr_barcode_scanner version pubdev-package adds from pub.dev
+        default: "0.12.3"
   pull_request:
     paths:
       - .github/workflows/destination-acceptance.yml
       - scripts/destination-acceptance.py
       - scripts/consumer_truth.py
+      - scripts/flutter-precompiled.py
       - distribution/acceptance/**
       - scripts/packed-cli-consumer.py
       - fixtures/consumer-truth.json
@@ -49,6 +72,7 @@ jobs:
   released-cli:
     name: Released CLI · ${{ matrix.target }}
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'released-cli' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
@@ -129,6 +153,7 @@ jobs:
   npm-package:
     name: npm package · Node.js ${{ matrix.node }}
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'npm-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -190,6 +215,7 @@ jobs:
   mcp-npx:
     name: MCP adapter started with npx · Node.js ${{ matrix.node }} · ${{ matrix.runner }}
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'mcp-npx' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
@@ -266,6 +292,7 @@ jobs:
   pypi-package:
     name: PyPI package · Python ${{ matrix.python }}
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'pypi-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -324,6 +351,7 @@ jobs:
   go-module:
     name: Go module · ${{ matrix.target }}
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'go-module' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
@@ -434,6 +462,7 @@ jobs:
   container-image:
     name: Container image · ${{ matrix.platform }}
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'container-image' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
@@ -496,6 +525,7 @@ jobs:
   aur-package:
     name: AUR package · Arch Linux x86_64
     needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'aur-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -522,3 +552,285 @@ jobs:
           path: receipt/
           if-no-files-found: error
           retention-days: 90
+
+  # The Flutter package as pub.dev serves it, added to a new app the way its page says: the
+  # template of Flutter 3.50.1, the version flutter.yml's flutter-3.50 leg pins for apps on AGP 9
+  # and Gradle 9, and one exact hosted version of the package, with no path, git or override.
+  # rustup, cargo and rustc are out of reach, as on a machine without Rust: cargokit must then link
+  # the signed precompiled library of the package's crate hash, or the build fails. The package
+  # declares Android and iOS only, so the scan runs on an Android emulator through the package's
+  # public API, and the host judges the three reports the device sends back.
+  pubdev-package:
+    name: pub.dev package · Flutter 3.50.1 · Android emulator
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'pubdev-package' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PACKAGE: qr_barcode_scanner
+      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.12.3' }}
+      # What the 3.50.1 template builds with, as flutter.yml's flutter-3.50 leg checks it.
+      EXPECTED_FLUTTER: 3.50.1
+      EXPECTED_GRADLE: 9.5.0
+      EXPECTED_AGP: 9.3.1
+      # The NDK the template names (flutter.ndkVersion), installed as flutter.yml installs it.
+      NDK_VERSION: 28.2.13676358
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@e938fdf56512cc96ef2f93601a5a40bde3801046 # v2.19.0
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+      - name: Install the NDK the template names
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" > /dev/null'
+      # Every later step that runs flutter sources no-rust.sh first.
+      - name: Put rustup, cargo and rustc out of reach
+        run: |
+          set -euo pipefail
+          if [ -d "$HOME/.cargo/bin" ]; then mv "$HOME/.cargo/bin" "$HOME/.cargo/bin.hidden"; fi
+          cat > "$RUNNER_TEMP/no-rust.sh" <<'SH'
+          PATH=$(python3 "$GITHUB_WORKSPACE/scripts/flutter-precompiled.py" path-without-rust --shadow "$(mktemp -d)/path")
+          export PATH
+          if command -v rustup || command -v cargo || command -v rustc; then echo "a Rust tool is still reachable" >&2; exit 1; fi
+          SH
+          . "$RUNNER_TEMP/no-rust.sh"
+          echo "rustup, cargo and rustc: not reachable"
+      - name: Create a new app and add the package from pub.dev
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/no-rust.sh"
+          if ! [[ "$PUBDEV_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "pubdev_version must be X.Y.Z"; exit 1; fi
+          if [ -n "${PUB_HOSTED_URL:-}" ]; then echo "PUB_HOSTED_URL is set: pub would not ask pub.dev"; exit 1; fi
+          mkdir receipt "$RUNNER_TEMP/pubdev"
+          cd "$RUNNER_TEMP"
+          flutter create --platforms=android --org com.example --project-name pubdev_consumer pubdev_consumer
+          cd pubdev_consumer
+          echo "APP=$PWD" >> "$GITHUB_ENV"
+          flutter pub add "$PACKAGE:$PUBDEV_VERSION"
+          # The template's widget test drives the counter app that this main.dart replaces.
+          rm -r test
+          cat > lib/main.dart <<'DART'
+          import 'package:flutter/widgets.dart';
+          import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
+
+          Future<void> main() async {
+            WidgetsFlutterBinding.ensureInitialized();
+            await QrcodeAiScanner.init();
+            runApp(const SizedBox.shrink());
+          }
+          DART
+      - name: The lockfile resolves that exact version from https://pub.dev
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, sys, urllib.request
+          package, version = os.environ['PACKAGE'], os.environ['PUBDEV_VERSION']
+          app = pathlib.Path(os.environ['APP'])
+          problems = []
+          # One hosted dependency at one exact version: no path, no git, no override.
+          spec = (app / 'pubspec.yaml').read_text(encoding='utf-8')
+          declared = [line for line in spec.splitlines() if re.match(rf'\s*{package}\s*:', line)]
+          if declared != [f'  {package}: {version}']:
+              problems.append(f'pubspec.yaml declares {declared}, not ["  {package}: {version}"]')
+          if re.search(r'^dependency_overrides\s*:', spec, re.M) or (app / 'pubspec_overrides.yaml').exists():
+              problems.append('the app overrides a dependency')
+          # The lockfile entry, read line by line: pub writes it in one fixed layout.
+          entry, inside, section = {}, False, None
+          for line in (app / 'pubspec.lock').read_text(encoding='utf-8').splitlines():
+              if line == f'  {package}:':
+                  inside = True
+              elif inside and line.startswith('    '):
+                  key, _, value = line.strip().partition(':')
+                  value = value.strip().strip('"')
+                  if line.startswith('      '):
+                      entry[section][key] = value
+                  elif value:
+                      entry[key] = value
+                  else:
+                      section, entry[key] = key, {}
+              elif inside:
+                  break
+          # The archive pub.dev serves for that version.
+          with urllib.request.urlopen(f'https://pub.dev/api/packages/{package}/versions/{version}', timeout=60) as answer:
+              published = json.load(answer)
+          want = {'dependency': 'direct main', 'source': 'hosted', 'version': version,
+                  'description': {'name': package, 'sha256': published['archive_sha256'], 'url': 'https://pub.dev'}}
+          if entry != want:
+              problems.append(f'pubspec.lock holds {entry}, not {want}')
+          # The package the build reads is that archive, unpacked in the pub cache.
+          config = json.loads((app / '.dart_tool/package_config.json').read_text(encoding='utf-8'))
+          roots = [row['rootUri'] for row in config['packages'] if row['name'] == package]
+          root = roots[0].removeprefix('file://').rstrip('/') if len(roots) == 1 else ''
+          if not root.endswith(f'/hosted/pub.dev/{package}-{version}'):
+              problems.append(f'.dart_tool/package_config.json roots {package} at {roots}')
+          record = {'pubspec': declared, 'pubspec_lock': entry, 'package_root': root,
+                    'pub_dev': {key: published[key] for key in ('version', 'archive_sha256', 'archive_url', 'published')}}
+          pathlib.Path('receipt/pubdev-resolution.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(record, indent=2))
+          for problem in problems:
+              print(f'FAIL  {problem}')
+          if problems:
+              sys.exit(1)
+          line = (f"pubspec.lock: {package} {entry['version']}, source {entry['source']}, url {entry['description']['url']}, "
+                  f"sha256 {entry['description']['sha256']}, equal to pub.dev's archive_sha256")
+          print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(f'{line}\n\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write(f'PACKAGE_ROOT={root}\n')
+          PY
+      # Maven Central can answer a burst of hosted runners with 429 Too Many Requests. Only that
+      # answer is retried, at most three attempts a minute apart; any other failure fails at once.
+      - name: Build the APK of the new app
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/no-rust.sh"
+          cd "$APP"
+          for attempt in 1 2 3; do
+            if flutter build apk --debug -v > "$RUNNER_TEMP/pubdev/build.log" 2>&1; then break; fi
+            tail -n 200 "$RUNNER_TEMP/pubdev/build.log"
+            if [ "$attempt" = 3 ] || ! grep -q 'Received status code 429' "$RUNNER_TEMP/pubdev/build.log"; then exit 1; fi
+            echo "::warning::Maven answered 429 Too Many Requests: build attempt $attempt is retried in 60 s"
+            sleep 60
+          done
+      # The crate hash names the release cargokit downloads from; it keeps each file it verified.
+      - name: The versions it built with, the precompiled libraries and the native libraries
+        run: |
+          set -euo pipefail
+          apk="$APP/build/app/outputs/flutter-apk/app-debug.apk"
+          task=':qr_barcode_scanner:cargokitCargoBuildQrcode_ai_scannerDebug'
+          # Collect everything first, assert after the summary is written.
+          crate_hash=$(python3 scripts/flutter-precompiled.py hash --manifest-dir "$PACKAGE_ROOT/rust")
+          flutter_line=$(flutter --version | sed -n '/^Flutter /p')
+          gradle_line=$(cd "$APP/android" && ./gradlew --version | sed -n '/^Gradle /p')
+          agp=$(unzip -p "$apk" META-INF/com/android/build/gradle/app-metadata.properties \
+            | sed -n 's/^androidGradlePluginVersion=//p' || true)
+          task_line=$(grep -F -m 1 "> Task $task" "$RUNNER_TEMP/pubdev/build.log" || true)
+          downloaded=$( (cd "$APP/build" && find . -path "*/precompiled/$crate_hash/*" -type f \
+            -name '*_libqrcode_ai_scanner.so' -exec sha256sum {} + | sort -k 2) || true)
+          libs=$(unzip -Z1 "$apk" | sed -n '/^lib\/[^/]*\/libqrcode_ai_scanner\.so$/p' || true)
+          {
+            echo "### pub.dev package $PACKAGE $PUBDEV_VERSION in a new Flutter app"
+            echo
+            echo '```'
+            echo "$flutter_line"
+            echo "$gradle_line"
+            echo "androidGradlePluginVersion=$agp (APK META-INF/com/android/build/gradle/app-metadata.properties)"
+            echo "$task_line"
+            echo "crate hash $crate_hash: precompiled libraries kept by cargokit after their signature check"
+            echo "$downloaded"
+            echo "native libraries in the APK:"
+            echo "$libs"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY" receipt/android-build.txt
+          case "$flutter_line" in "Flutter $EXPECTED_FLUTTER "*) ;; *) echo "expected Flutter $EXPECTED_FLUTTER"; exit 1 ;; esac
+          test "$gradle_line" = "Gradle $EXPECTED_GRADLE" || { echo "expected Gradle $EXPECTED_GRADLE"; exit 1; }
+          test "$agp" = "$EXPECTED_AGP" || { echo "expected AGP $EXPECTED_AGP"; exit 1; }
+          test -n "$task_line" || { echo "no '> Task $task' line in the build log"; exit 1; }
+          for target in armv7-linux-androideabi aarch64-linux-android x86_64-linux-android; do
+            grep -q "/${target}_libqrcode_ai_scanner\.so$" <<< "$downloaded" \
+              || { echo "no precompiled library for $target under precompiled/$crate_hash"; exit 1; }
+          done
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            grep -q -x "lib/$abi/libqrcode_ai_scanner.so" <<< "$libs" || { echo "no libqrcode_ai_scanner.so for $abi"; exit 1; }
+          done
+      # The analysis that must fail once the package is removed passes here first: the removal
+      # step then proves a removal, not an analysis that never passed.
+      - name: Add the scan program and the staged fixture to the app
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/no-rust.sh"
+          image=$(python3 scripts/destination-acceptance.py stage "$RUNNER_TEMP/input")
+          cd "$APP"
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
+          mkdir -p assets integration_test test_driver
+          cp "$image" assets/mixed-code128-qr.png
+          cp "$GITHUB_WORKSPACE/distribution/acceptance/drivers/flutter-package.dart" integration_test/acceptance.dart
+          cp "$GITHUB_WORKSPACE/distribution/acceptance/drivers/flutter-package-driver.dart" test_driver/acceptance.dart
+          python3 - <<'PY'
+          import pathlib
+          spec = pathlib.Path('pubspec.yaml')
+          lines = spec.read_text(encoding='utf-8').splitlines()
+          at = lines.index('flutter:')
+          lines[at + 1:at + 1] = ['  assets:', '    - assets/mixed-code128-qr.png']
+          spec.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          PY
+          flutter pub get
+          flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+          cat > "$RUNNER_TEMP/drive.sh" <<'SH'
+          set -euo pipefail
+          . "$RUNNER_TEMP/no-rust.sh"
+          cd "$APP"
+          echo "device: Android API $(adb shell getprop ro.build.version.sdk | tr -d '\r'), ABI $(adb shell getprop ro.product.cpu.abi | tr -d '\r')" \
+            | tee "$GITHUB_WORKSPACE/receipt/device.txt"
+          # The drive build resolves integration_test's Android libraries: a 429 is retried as above.
+          for attempt in 1 2 3; do
+            if QRSCAN_REPORTS="$RUNNER_TEMP/reports" flutter drive -d emulator-5554 \
+              --driver test_driver/acceptance.dart --target integration_test/acceptance.dart \
+              > "$RUNNER_TEMP/pubdev/drive.log" 2>&1; then cat "$RUNNER_TEMP/pubdev/drive.log"; break; fi
+            cat "$RUNNER_TEMP/pubdev/drive.log"
+            if [ "$attempt" = 3 ] || ! grep -q 'Received status code 429' "$RUNNER_TEMP/pubdev/drive.log"; then exit 1; fi
+            echo "::warning::Maven answered 429 Too Many Requests: drive attempt $attempt is retried in 60 s"
+            sleep 60
+          done
+          SH
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Scan the mixed fixture on an Android emulator through the package
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          disable-animations: true
+          script: bash "$RUNNER_TEMP/drive.sh"
+      - name: Judge the three reports
+        run: |
+          set -euo pipefail
+          python3 scripts/destination-acceptance.py reports --kind package \
+            --produced-by "flutter drive (flutter-package.dart) on an Android emulator" \
+            --fast "$RUNNER_TEMP/reports/fast.json" \
+            --frame "$RUNNER_TEMP/reports/frame.json" \
+            --full "$RUNNER_TEMP/reports/full.json" \
+            --destination "pub.dev" \
+            --identifier "$PACKAGE" \
+            --version "$PUBDEV_VERSION" \
+            --url "https://pub.dev/packages/$PACKAGE/versions/$PUBDEV_VERSION" \
+            --install "flutter pub add $PACKAGE:$PUBDEV_VERSION" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt receipt/acceptance-pubdev-android.json
+          # The exact payloads of each profile: the Code 128 and the QR code, each once.
+          jq -r '.scans[] | "\(.profile): \(.contents | map(join(" ")) | join(" · "))"' receipt/acceptance-pubdev-android.json
+          jq -e '[.scans[].contents] == [range(3) | [["code128", "STOCK-4827"], ["qr_code", "https://qrc-ai.com/76xMa"]]]' \
+            receipt/acceptance-pubdev-android.json
+      # Without the package, the imports of the app no longer resolve and the analysis fails.
+      - name: Remove the package and close the receipt
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/no-rust.sh"
+          cd "$APP"
+          flutter pub remove "$PACKAGE"
+          python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" removed \
+            --gone "flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings" \
+            --uninstall "flutter pub remove $PACKAGE" \
+            --receipt "$GITHUB_WORKSPACE/receipt/acceptance-pubdev-android.json"
+          python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
+            "$GITHUB_WORKSPACE/receipt/acceptance-pubdev-android.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        if: always()
+        with:
+          name: destination-acceptance-pubdev
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        if: failure()
+        with:
+          name: destination-acceptance-pubdev-logs
+          path: ${{ runner.temp }}/pubdev/
+          if-no-files-found: ignore
+          retention-days: 14
