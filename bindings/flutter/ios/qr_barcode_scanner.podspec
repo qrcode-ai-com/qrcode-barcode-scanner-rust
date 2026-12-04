@@ -5,9 +5,19 @@
 # app. The Classes/ forwarder + ../src C stub only exist to make CocoaPods emit
 # a framework (the FFI plugin shim); the real symbols come from the Rust .a.
 #
+require 'yaml'
+
+# The pod's version is the package's own, read from ../pubspec.yaml when
+# CocoaPods evaluates this file: an app's Podfile.lock records it, and the
+# version once spelled here stayed at 0.4.0 while the package moved on.
+# `xtask sync-version` holds the pubspec to the workspace version. CocoaPods
+# evaluates a podspec from its own directory, so the path also resolves when
+# __dir__ is unset.
+pubspec = YAML.safe_load(File.read(File.expand_path('../pubspec.yaml', __dir__)))
+
 Pod::Spec.new do |s|
   s.name             = 'qr_barcode_scanner'
-  s.version          = '0.4.0'
+  s.version          = pubspec.fetch('version')
   s.summary          = 'QR decoding + scannability scoring for artistic / AI-generated QR codes.'
   s.description      = <<-DESC
 Native Rust core (via flutter_rust_bridge) for QR decoding + scannability scoring.

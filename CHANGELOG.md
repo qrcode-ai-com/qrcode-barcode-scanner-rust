@@ -31,6 +31,17 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   except the score of the PDF417 fixture, which rxing's tie-break can vary
   from scan to scan on either build (spec/04).
 
+### Fixed
+
+- **Flutter: the iOS pod has the package's version.** The podspec spelled
+  `0.4.0`, so an app's `Podfile.lock` listed the pod at that version whatever
+  the package's. `bindings/flutter/ios/qr_barcode_scanner.podspec` now reads
+  the version from the package's `pubspec.yaml` when CocoaPods evaluates it.
+  `flutter.yml` › build-ios and the iOS job of `flutter-qualification.yml`
+  check the version that the example's `Podfile.lock` records, and the staging
+  self-test refuses a version spelled in the podspec. The podspec is not part
+  of the crate hash that names the precompiled libraries.
+
 ## 0.12.3 — 2026-12-02
 
 ### Changed
