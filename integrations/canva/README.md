@@ -42,6 +42,8 @@ A Canva app that reads the QR codes and barcodes in an image of your design. Sel
 
 Version 0.1.2 is built and tested in this folder, but it is not on the Canva Apps Marketplace yet. Until Canva lists it, you can run it from a build of this folder in your own Canva developer app, as shown below.
 
+Follow the [English tutorial](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) or the [tutoriel en français](https://qrcode-ai-com.github.io/fr/scanner-qr-code-canva/) to scan the sample label and compare the product code.
+
 The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner Canva guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/canva) and the [barcode scanner Canva guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/canva) explain this app for each use. If a page is unavailable, this README and the listing kit in [LISTING.md](LISTING.md) remain the reference.
 
 To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place it in a design, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
@@ -68,7 +70,7 @@ The app reads the original file of the image you placed, at full size. Cropping,
 
 ## Permissions, and why
 
-The app asks for one permission, `canva:design:content:read`. It lets the app read the selection and ask Canva for a temporary URL of the selected image's original file. The app does not ask to change the design, to upload assets or for any account: there is no login and no server. The intent is the design editor, so the app opens as a panel beside the design. Both are declared in [canva-app.json](canva-app.json).
+The app opens beside the design. It uses `canva:design:content:read` to read the image selection and `canva:asset:private:read` to get a temporary URL for the selected image’s original file. The [manifest](canva-app.json) declares both permissions as mandatory for the design editor. Scanning runs locally and requires no app login.
 
 ## Privacy
 
@@ -86,7 +88,7 @@ npm run build
 
 The build checks that the installed scanner package is version 0.12.3 under the MIT License and that its WebAssembly module has the pinned SHA-256, then writes `dist/app.js`, `dist/messages_en.json` and `build/build-receipt.json`.
 
-In the Developer Portal, create an app for yourself, enrol it in the design editor intent, give it the `canva:design:content:read` permission, upload `dist/app.js` as its bundle, then preview it in the editor. A preview app is visible to your account only. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you pass the built file to anyone else.
+In the Developer Portal, create an app for yourself, enrol it in the design editor intent, enable both required read permissions listed above, upload `dist/app.js` as its bundle, then preview it in the editor. A preview app is visible to your account only. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you pass the built file to anyone else.
 
 ## Build and test
 
@@ -191,7 +193,7 @@ The app follows Canva's documentation as read on 21 November 2026:
 - [Bundling apps](https://www.canva.dev/docs/apps/bundling-apps/): one file, 5 MB, no code splitting.
 - [Selection](https://www.canva.dev/docs/apps/selection/) and [registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change): the image selection and its draft.
 - [Design editor intent](https://www.canva.dev/docs/apps/intents/design-editor/implementation-guide): `prepareDesignEditor` and `render`.
-- [Permissions](https://www.canva.dev/docs/apps/configuring-permissions): `canva:design:content:read`.
+- [Permissions](https://www.canva.dev/docs/apps/configuring-permissions) for design content and [temporary asset URLs](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/).
 - [App UI Kit](https://www.canva.dev/docs/apps/app-ui-kit/quickstart) and [accessibility](https://www.canva.dev/docs/apps/design-guidelines/accessibility): the panel's components and both themes.
 - [Localization](https://www.canva.dev/docs/apps/localization/recommended-workflow): the strings with descriptions, extracted with FormatJS.
 - [Testing](https://www.canva.dev/docs/apps/testing/) and the [unit test example](https://www.canva.dev/docs/apps/examples/unit-test).
