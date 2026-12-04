@@ -13,12 +13,15 @@ import {
 import { requestOpenExternalUrl } from '@canva/platform';
 import { useState, useSyncExternalStore } from 'react';
 import { useIntl } from 'react-intl';
+import sampleLabel from '../examples/packing-label/preview.webp';
 import { MAX_IMAGES } from './controller.js';
 import { ENGINE } from './engine.js';
 import { KIND_MESSAGES, messages } from './messages.js';
 import { DEFAULT_PROFILE, describeDetections } from './results.js';
 
 export const SOURCE_URL = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust';
+
+const LABEL_URL = `${SOURCE_URL}/blob/main/integrations/canva/examples/packing-label/studio-dispatch-packing-label.png`;
 
 const FORMAT_NAMES = { png: 'PNG', jpeg: 'JPEG', webp: 'WebP', gif: 'GIF' };
 
@@ -42,7 +45,7 @@ function summaryText(intl, state) {
     case 'loading': return intl.formatMessage(messages.loading);
     case 'scanning': {
       const profile = intl.formatMessage(messages[`profile${state.profile[0].toUpperCase()}${state.profile.slice(1)}`]);
-      return intl.formatMessage(messages.scanning, { count: Math.min(state.selected, MAX_IMAGES), profile });
+      return intl.formatMessage(messages.scanning, { count: state.sample ? 1 : Math.min(state.selected, MAX_IMAGES), profile });
     }
     case 'result': return intl.formatMessage(messages.found, { count });
     case 'empty': return intl.formatMessage(messages.empty);
@@ -79,7 +82,7 @@ function Detection({ row }) {
   );
 }
 
-function ImageResult({ item, number, expected }) {
+function ImageResult({ item, number, expected, sample }) {
   const intl = useIntl();
   if (!item.report) {
     return <Alert tone="critical">{errorText(intl, item.error)}</Alert>;
@@ -88,7 +91,7 @@ function ImageResult({ item, number, expected }) {
   return (
     <Rows spacing="1u">
       <Text size="small" tone="secondary">
-        {intl.formatMessage(messages.imageHeading, {
+        {intl.formatMessage(sample ? messages.sampleHeading : messages.imageHeading, {
           number, format: FORMAT_NAMES[item.format] ?? item.format, size: Math.ceil(item.bytes / 1024),
         })}
       </Text>
@@ -118,8 +121,20 @@ export function App({ scanner }) {
     <div style={{ padding: 'var(--ui-kit-space-200) var(--ui-kit-space-200) var(--ui-kit-space-200) 0' }}>
       <Rows spacing="2u">
         <Title size="small">{intl.formatMessage(messages.title)}</Title>
-        <Text>{intl.formatMessage(messages.intro)}</Text>
-        <Text size="small" tone="secondary">{intl.formatMessage(messages.original)}</Text>
+        {state.selected === 0 && (
+          <Rows spacing="1u">
+            <img src={sampleLabel} width={960} height={640} alt={intl.formatMessage(messages.sampleAlt)}
+              style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px' }} />
+            <Button variant="primary" stretch disabled={busy} loading={state.sample && busy}
+              onClick={() => scanner.scan(profile, sampleLabel)}>
+              {intl.formatMessage(messages.scanSample)}
+            </Button>
+            <Button variant="tertiary" onClick={() => requestOpenExternalUrl({ url: LABEL_URL })}>
+              {intl.formatMessage(messages.openSample)}
+            </Button>
+          </Rows>
+        )}
+        {state.selected > 0 && <Text>{intl.formatMessage(messages.intro)}</Text>}
         <div id="selection" data-count={state.selected}>
           <Text variant="bold" size="small">
             {state.selected === 0
@@ -130,6 +145,7 @@ export function App({ scanner }) {
             <Text size="small" tone="secondary">{intl.formatMessage(messages.selectedMany, { max: MAX_IMAGES })}</Text>
           )}
         </div>
+        <Text size="small" tone="secondary">{intl.formatMessage(messages.original)}</Text>
         <FormField
           label={intl.formatMessage(messages.profile)}
           description={intl.formatMessage(messages.profileHelp)}
@@ -147,15 +163,12 @@ export function App({ scanner }) {
           value={expected}
           control={(props) => <TextInput {...props} value={expected} onChange={setExpected} />}
         />
-        <Button
-          variant="primary"
-          stretch
-          loading={state.phase === 'scanning'}
-          disabled={busy || state.selected === 0}
-          onClick={() => scanner.scan(profile)}
-        >
-          {intl.formatMessage(messages.scan)}
-        </Button>
+        {state.selected > 0 && (
+          <Button variant="primary" stretch loading={state.phase === 'scanning'} disabled={busy}
+            onClick={() => scanner.scan(profile)}>
+            {intl.formatMessage(messages.scan)}
+          </Button>
+        )}
         <div id="result" data-state={state.phase} data-scan={state.scan} aria-live="polite">
           <Rows spacing="2u">
             {state.phase !== 'ready' && (
@@ -167,7 +180,7 @@ export function App({ scanner }) {
             )}
             {state.items.length > 0 && state.phase !== 'error' && state.items.map((item, index) => (
               // eslint-disable-next-line react/no-array-index-key
-              <ImageResult key={index} item={item} number={index + 1} expected={expected} />
+              <ImageResult key={index} item={item} number={index + 1} expected={expected} sample={state.sample} />
             ))}
             {state.phase === 'result' && (
               <Text size="small" tone="secondary">{intl.formatMessage(messages.untrusted)}</Text>

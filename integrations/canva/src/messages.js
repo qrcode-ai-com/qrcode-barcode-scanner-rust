@@ -27,8 +27,28 @@ export const messages = defineMessages({
   },
   selectedNone: {
     id: 'scanner.selected.none',
-    defaultMessage: 'No image selected. Select an image in your design.',
+    defaultMessage: 'To scan your own image, select it in your design.',
     description: 'Status when the user has not selected any image in the design.',
+  },
+  sampleAlt: {
+    id: 'scanner.sample.alt',
+    defaultMessage: 'Studio Dispatch packing label for field notebooks, with a QR code and a stock barcode.',
+    description: 'Accessible description of the sample shown when no image is selected.',
+  },
+  scanSample: {
+    id: 'scanner.sample.scan',
+    defaultMessage: 'Scan sample label',
+    description: 'Button to scan the displayed packing label inside the panel using the current profile.',
+  },
+  openSample: {
+    id: 'scanner.sample.open',
+    defaultMessage: 'Open full-size label',
+    description: 'Opens the original PNG on GitHub so the user can download it for Canva Uploads.',
+  },
+  sampleHeading: {
+    id: 'scanner.sample.heading',
+    defaultMessage: 'Studio Dispatch sample · {format}, {size} KB',
+    description: 'Result heading identifying the bundled sample rather than a user-selected image.',
   },
   selectedSome: {
     id: 'scanner.selected.some',
