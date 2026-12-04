@@ -20,14 +20,14 @@ package, and `build/build-receipt.json` lists them with their versions.
 
 | Part | Version | License |
 | --- | --- | --- |
-| The app's own code, from `src/` | 0.1.1 | MIT |
-| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.12.0 | MIT, with Apache-2.0 notices for the code derived from rxing |
+| The app's own code, from `src/` | 0.1.2 | MIT |
+| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.12.3 | MIT, with Apache-2.0 notices for the code derived from rxing |
 | Canva's packages: `@canva/app-ui-kit`, `@canva/app-i18n-kit`, `@canva/design`, `@canva/asset`, `@canva/platform`, `@canva/intents` | as pinned | Canva's license, quoted below |
 | React, React DOM, react-intl, FormatJS, MobX, Floating UI and their helpers | as pinned | MIT, BSD-3-Clause or 0BSD, each named in the file |
 
 The engine module inside the file is the one of the published npm package, byte for byte: SHA-256
-`298fd9df8bc23639d00cb8effd5f1d1a742db2f53866868aec21723468f08868`, built from revision
-`897dd50cdf27cbde54d408bf65e1ca4622035d42` (tag `v0.12.0`) of this repository. Only its loader
+`82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35`, built from revision
+`0fe9f1c52ace92fc9eee086ee62adbae98a4abd3` (tag `v0.12.3`) of this repository. Only its loader
 changes, so that it takes the module from the file instead of fetching it. The engine's source is
 that revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>.
 
@@ -57,7 +57,9 @@ holder.
 Version 0.1.1 pins engine 0.12.0, built from the source that is under the MIT License since
 14 November 2026, which is the second route this note described. The file combines the MIT code of
 the app and the engine, the Apache-2.0 notices of rxing, Canva's license and the permissive licenses
-above with no conflict, so no additional permission is needed.
+above with no conflict, so no additional permission is needed. Version 0.1.1 was never submitted
+either. Version 0.1.2 pins engine 0.12.3, under the same MIT License, with the same Apache-2.0
+notices.
 
 `scripts/build.mjs` refuses an engine that is not MIT or does not ship the MIT text, so a future
 engine under other terms needs the banner, the panel's license line in `src/messages.js` and this

@@ -25,7 +25,7 @@ export const EXPECTED_FILES = [
   ...ICON_SIZES.map((size) => `icons/icon-${size}.png`),
   'manifest.json', 'results.js', 'scanner-worker.js', 'scanner.css', 'scanner.html', 'scanner.js',
   ...['LICENSE', 'LICENSE-APACHE-2.0', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
-    'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm']
+    'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `vendor/qrcode-barcode-scanner-wasm/${name}`),
 ].sort();
 

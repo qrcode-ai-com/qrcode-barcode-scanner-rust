@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.3
+
+- Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3 module instead of
+  0.12.1. Its SHA-256 is the one the engine's v0.12.3 release records. It reads the same 19
+  formats, and the output channel now names scanner 0.12.3.
+- A UPC-E, EAN-8, EAN-13 or UPC-A that engine 0.12.1 could read out of the modules of a styled QR
+  code, and that could then hide the QR code, is no longer reported. A retail barcode whose bars
+  are only a few modules tall is no longer read either. Scans of QR codes drawn with styled
+  modules take less time. Scores still follow contract 6.
+- The engine is MIT, like 0.12.1, and ships the same license files.
+- The commands, menus and settings are unchanged.
+
 ## 0.1.2
 
 - Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.1 module instead of

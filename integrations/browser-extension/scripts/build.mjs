@@ -38,6 +38,7 @@ const VENDOR_FILES = [
   'qrcode-barcode-scanner.js',
   'qrcode-barcode-scanner_bg.wasm',
   'auto.js',
+  'scan.js',
   'build-info.json',
   'package.json',
   'LICENSE',

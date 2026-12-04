@@ -35,7 +35,7 @@ export const MODULE_FILES = [
   'media/css/scanner.css', 'media/joomla.asset.json',
   'media/js/engine.js', 'media/js/results.js', 'media/js/view.js', 'media/js/worker.js',
   ...['LICENSE', 'LICENSE-APACHE-2.0', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
-    'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm']
+    'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `${VENDOR}/${name}`),
   `${MODULE}.xml`, 'services/provider.php', 'src/Dispatcher/Dispatcher.php', 'tmpl/default.php',
 ].sort();

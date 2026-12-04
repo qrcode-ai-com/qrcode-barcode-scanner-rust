@@ -32,6 +32,7 @@ const PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
 // destination modules of the package are left out: the plugin does not use them.
 const VENDOR_FILES = [
   'auto.js',
+  'scan.js',
   'qrcode-barcode-scanner.js',
   'qrcode-barcode-scanner_bg.wasm',
   'build-info.json',
