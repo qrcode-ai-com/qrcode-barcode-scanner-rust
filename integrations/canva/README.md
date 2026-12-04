@@ -55,6 +55,8 @@ To make a test image with a known value, use the [QR code generator](https://qrc
 
 The picture is the built app in its test page, which stands in for Canva's side panel, after it read the mixed test image in the full profile with `STOCK-4827` as the expected text.
 
+Follow the [packing label walkthrough · galerie en français et en anglais](examples/packing-label/GALLERY.md) for three views of a real scan in the Canva editor using engine 0.12.0. Download the sample label to check its stock reference before printing.
+
 ## Use
 
 1. In the Canva editor, open the app from the Apps panel.
