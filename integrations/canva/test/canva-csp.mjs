@@ -45,8 +45,8 @@ const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const ENGINE = { package: '@qrcode-ai-com/qrcode-barcode-scanner-wasm', version: '0.12.0',
-  wasm_sha256: '298fd9df8bc23639d00cb8effd5f1d1a742db2f53866868aec21723468f08868' };
+const ENGINE = { package: '@qrcode-ai-com/qrcode-barcode-scanner-wasm', version: '0.12.3',
+  wasm_sha256: '82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35' };
 const SOURCE_URL = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust';
 const APP_ORIGIN = 'https://app.example.com';
 const PAGE_URL = `${APP_ORIGIN}/canva/index.html`;

@@ -19,18 +19,19 @@ from these parts. Its `NOTICE.md` lists them again inside the package.
 
 | Files in the package | What they are | Version | License |
 | --- | --- | --- | --- |
-| `manifest.json`, `index.html`, `index.js`, `image.js`, `results.js`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.1 | MIT, in `LICENSE-MIT.txt` |
-| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.1, engine 0.12.0 | MIT for the worker code and for the engine, with Apache-2.0 notices for the code derived from rxing |
-| `LICENSE`, `LICENSE-APACHE-2.0`, `THIRD-PARTY.md` | the engine package's own license files, copied byte for byte | 0.12.0 | |
-| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.1 | |
+| `manifest.json`, `index.html`, `index.js`, `image.js`, `results.js`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.2 | MIT, in `LICENSE-MIT.txt` |
+| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.2, engine 0.12.3 | MIT for the worker code and for the engine, with Apache-2.0 notices for the code derived from rxing |
+| `LICENSE`, `LICENSE-APACHE-2.0`, `THIRD-PARTY.md` | the engine package's own license files, copied byte for byte | 0.12.3 | |
+| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.2 | |
 
 The package as a whole is distributed under the MIT License: the add-on's code and the engine
-0.12.0 are both MIT, and two parts of the engine keep the Apache-2.0 notices of rxing. Version 0.1.0,
-prepared with the engine 0.11.0 under AGPL-3.0-or-later, was never submitted.
+0.12.3 are both MIT, and two parts of the engine keep the Apache-2.0 notices of rxing. Version 0.1.1,
+prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under
+AGPL-3.0-or-later, were never submitted.
 
 The engine module inside `scanner-worker.js` is the one of the published npm package, byte for byte:
-SHA-256 `298fd9df8bc23639d00cb8effd5f1d1a742db2f53866868aec21723468f08868`, built from revision
-`897dd50cdf27cbde54d408bf65e1ca4622035d42` (tag `v0.12.0`) of this repository. Only its loader changes, so that it
+SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35`, built from revision
+`0fe9f1c52ace92fc9eee086ee62adbae98a4abd3` (tag `v0.12.3`) of this repository. Only its loader changes, so that it
 takes the module from the file instead of fetching it. The engine's source is that
 revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>, named in `NOTICE.md`.
 
