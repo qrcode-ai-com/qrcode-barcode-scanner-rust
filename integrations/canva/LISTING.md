@@ -38,11 +38,12 @@ records both hashes. Compare them with the file before uploading it.
 | --- | --- | --- |
 | Audience | Public, for anyone on Canva | The app is for the Apps Marketplace |
 | Intent | Design editor (`design_editor`), enrolled | The app opens as a panel beside the design |
-| Permission | `canva:design:content:read`, mandatory | To read the original file of the image the user selects, through a temporary URL, so the engine can read the codes in it |
+| Design content | `canva:design:content:read`, mandatory | Read the user’s image selection in the design editor |
+| Private assets | `canva:asset:private:read`, mandatory | Get a temporary URL for the original file of the selected image |
 | Other permissions | None | The app does not change the design, upload assets or read anything else |
 | Authentication | None | The app has no account, no login and no server |
 
-The same intent and permission are in [canva-app.json](canva-app.json) for the Canva CLI.
+The same intent and permissions are in [canva-app.json](canva-app.json) for the Canva CLI.
 
 ## Listing text
 
@@ -112,11 +113,12 @@ Paste into **Release > Testing instructions**:
    [Terms of Use](https://www.canva.com/policies/terms-of-use/) and the
    [Canva Developer Terms](https://www.canva.com/policies/canva-developer-terms/).
 4. In **Your apps**, create an app for the public audience.
-5. Set the intent and the permission of the table above.
+5. Enable the design editor intent and both mandatory read permissions listed above.
 6. Upload `dist/app.js` as the app's bundle, after checking its SHA-256.
 7. Upload `dist/messages_en.json` where the portal takes the app's UI strings for translation.
-8. Open the app in the editor from the portal's preview, select an image with a QR code and a
-   barcode, and scan it in the light and the dark theme.
+8. Open the app in the editor from the portal’s preview. Add the [mixed test image](../../fixtures/symbology/mixed-code128-qr.png)
+   to the design, select it, and click **Scan selected image** in the light and dark themes.
+   The panel should show the QR code `https://qrc-ai.com/76xMa` and Code 128 `STOCK-4827`.
 9. Fill **Release > App listing details** (details, media, links) with the values above.
 10. Fill **Release > Testing instructions** with the text above.
 11. In **Release > App status**, complete the developer verification if the portal asks for it,
