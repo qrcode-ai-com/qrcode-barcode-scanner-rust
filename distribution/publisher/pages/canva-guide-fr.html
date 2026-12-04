@@ -1,0 +1,38 @@
+<div class="guide-language"><a href="/canva-qr-barcode-scanner/" hreflang="en" lang="en">Read in English</a></div>
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div>
+    <h1 id="guide-title">Scanner un QR code et un code-barres dans Canva</h1>
+    <p class="lead">Le code-barres de votre étiquette correspond-il à la référence produit&nbsp;? Sélectionnez l’image dans Canva pour lire ses deux codes en un seul scan.</p>
+    <a class="guide-action" href="https://canva.link/s6gtng61w8njz27">Voir le tutoriel de 21 secondes</a>
+  </div>
+  <a class="guide-poster" href="https://canva.link/s6gtng61w8njz27" aria-label="Lire le tutoriel en français sur Canva">
+    <img src="/assets/canva-guide-fr.jpg" width="1200" height="675" alt="Scanner deux codes dans Canva, avec un QR code et un code-barres sous un portique de lecture.">
+  </a>
+</section>
+<div class="guide-content">
+  <section aria-labelledby="steps">
+    <h2 id="steps">Scanner l’image d’exemple</h2>
+    <p>Ce tutoriel a été filmé dans l’aperçu développeur de <strong>QR Barcode Scanner</strong> sur Canva. La vidéo et l’image d’exemple sont publiques. Pour reproduire le scan dans l’éditeur, il faut avoir accès à l’aperçu de l’application.</p>
+    <ol class="guide-steps">
+      <li><strong>Sélectionnez l’image.</strong> Téléchargez le <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png">PNG d’exemple sur GitHub</a>. Ajoutez-le à un design Canva et cliquez sur l’image dans la page.</li>
+      <li><strong>Indiquez la référence attendue.</strong> Ouvrez <strong>QR Barcode Scanner</strong> dans l’éditeur, choisissez le profil <strong lang="en">Full</strong> et saisissez <code>STOCK-4827</code> dans le champ <strong lang="en">Expected text</strong>.</li>
+      <li><strong>Lisez les deux codes.</strong> Cliquez sur <strong lang="en">Scan selected image</strong>. Pour chaque code, le panneau affiche le format et le texte décodé, puis le compare caractère par caractère à votre saisie.</li>
+    </ol>
+  </section>
+  <section class="guide-results" aria-labelledby="results">
+    <h2 id="results">Résultats du scan</h2>
+    <p>Texte attendu&nbsp;: <code>STOCK-4827</code></p>
+    <dl>
+      <dt>Code 128</dt>
+      <dd><code>STOCK-4827</code><span class="guide-match" lang="en">Matches</span></dd>
+      <dt>QR code</dt>
+      <dd><code>https://qrc-ai.com/76xMa</code><span class="guide-differs" lang="en">Differs</span></dd>
+    </dl>
+    <p>Le code-barres correspond à la référence produit. Le QR code contient une URL, d’où le résultat «&nbsp;<span lang="en">Differs</span>&nbsp;». Le panneau affiche l’adresse sans l’ouvrir.</p>
+  </section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+  <h2 id="original">Quelle image est analysée&nbsp;?</h2>
+  <p>Le scanner lit le fichier d’origine en pleine résolution. Un code masqué par un recadrage peut donc apparaître dans les résultats. Les filtres et les éléments superposés dans Canva restent séparés de ce fichier.</p>
+  <p><a href="https://canva.link/h1cagfqpk2z8n8g">Découvrir la présentation publique sur Canva</a></p>
+</section>
