@@ -46,7 +46,7 @@ To make a test image with a known value, use the [QR code generator](https://qrc
 
 [`run.py`](run.py) is the model: one `Runner` whose `run` takes an image and returns the report.
 [`cog.yaml`](cog.yaml) tells Cog to build it on Python 3.13 without a GPU, with the published
-package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.12.0/) 0.12.0
+package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.12.3/) 0.12.3
 pinned in [`requirements.txt`](requirements.txt). Nothing is compiled from the engine's Rust
 source.
 
@@ -73,7 +73,7 @@ inputs, outputs and logs of a prediction made through the API are removed after 
 of a prediction made on the website are kept until you delete them.
 
 Send only images you may share with Replicate. To keep an image on your machine, use the
-[Python package](https://pypi.org/project/qrcode-barcode-scanner/0.12.0/), the
+[Python package](https://pypi.org/project/qrcode-barcode-scanner/0.12.3/), the
 [command line](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) or the
 same Cog folder on your own computer, as shown below. The model never opens what a code points to.
 
@@ -89,7 +89,7 @@ Once the model is published, a prediction's input is a JSON object like this one
 
 ```json
 {
-  "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.12.0/fixtures/symbology/mixed-code128-qr.png",
+  "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.12.3/fixtures/symbology/mixed-code128-qr.png",
   "profile": "full",
   "budget_ms": 0
 }
@@ -136,14 +136,14 @@ the engine. They check the empty report of a blank image, the failure of a file 
 image, of an empty file, of an oversized file and of an oversized image, the refused options, and
 the inputs Cog publishes. The workflow `integration-replicate` of the engine repository runs them
 in a new environment through the scanner's Python host kit. Its second job builds the image,
-checks that the engine inside it is the published 0.12.0 wheel, runs the three predictions with
+checks that the engine inside it is the published 0.12.3 wheel, runs the three predictions with
 `cog run`, checks that a text file fails its prediction, and removes the image.
 
 ## A recorded CI run
 
 This is an excerpt of the log of the image job, from
-[run 45404838513](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/45404838513)
-on 24 November 2026. The commands are the ones the workflow ran, with the runner's folders cut
+[run 47309327937](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47309327937)
+on 4 December 2026. The commands are the ones the workflow ran, with the runner's folders cut
 from the paths, and the lines that start with `#` and a number are Docker's build output. The
 image was built on the CI machine, scanned the sample image and was then removed. It was never
 pushed.
@@ -152,17 +152,17 @@ pushed.
 $ cog --version
 cog version 0.23.1 (built 2026-10-20T14:50:45Z)
 $ cog build --progress plain -t qrcode-barcode-scanner-cog
-#14 1.360 Downloading qrcode_barcode_scanner-0.12.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
-#14 1.431 Successfully installed qrcode-barcode-scanner-0.12.0
-#15 0.116 Using Python 3.13.5 environment at: /usr/local
-#15 0.423  + cog==0.23.1
-#15 0.423  + coglet==0.23.1
-#8 writing image sha256:2b18efe132154410775a76ee1550df480be106e9874e4624f6b4d6f24caa35ff done
+#14 1.381 Downloading qrcode_barcode_scanner-0.12.3-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#14 1.452 Successfully installed qrcode-barcode-scanner-0.12.3
+#15 0.127 Using Python 3.13.5 environment at: /usr/local
+#15 0.303  + cog==0.23.1
+#15 0.303  + coglet==0.23.1
+#8 writing image sha256:0f99b5844ee91e8331a35b1f506d99bb3df763139b96c7c682c02ccd7dccdbbf done
 Image built as qrcode-barcode-scanner-cog
 $ # the workflow's checks of the image label and of the engine inside the image
 Schema: inputs image, profile (fast, frame, full) and budget_ms (0 to 60000); output ['object']
-Python 3.13.5, qrcode-barcode-scanner 0.12.0, native module SHA-256 7c9f3eb312df472c539a91f4ec1ecf671acdfe676b36615408ca129709a29ceb
-Engine licence MIT, in qrcode_barcode_scanner-0.12.0.dist-info/licenses/LICENSE; model folder /src: .cog,.dockerignore,LICENSE,LICENSE-NOTES.md,cog.yaml,licenses,requirements.txt,run.py
+Python 3.13.5, qrcode-barcode-scanner 0.12.3, native module SHA-256 f7eec16ae1e6aa7c008c3824b099afce27f120e35734918d9622e57d2fae1703
+Engine licence MIT, in qrcode_barcode_scanner-0.12.3.dist-info/licenses/LICENSE; model folder /src: .cog,.dockerignore,LICENSE,LICENSE-NOTES.md,cog.yaml,licenses,requirements.txt,run.py
 $ cog run qrcode-barcode-scanner-cog -i image=@mixed-code128-qr.png -i profile=full -i budget_ms=0 -o full.json
 Starting Docker image and running setup()...
 Running prediction...
@@ -170,7 +170,7 @@ Written output to: full.json
 $ cog run qrcode-barcode-scanner-cog -i image=@notes.png -o invalid.json
 Prediction failed with status "failed": Prediction failed: Prediction failed: ValueError: unsupported or corrupt image: The image format could not be determined [QRS-001]
 $ python3 scripts/destination-acceptance.py check receipt/acceptance-replicate-image.json
-ok    Replicate model image, built by cog build (not pushed) · 0.12.0 · PASS
+ok    Replicate model image, built by cog build (not pushed) · 0.12.3 · PASS
 ```
 
 The native module's SHA-256 is the one of the manylinux x86_64 wheel published on PyPI. In the
@@ -216,9 +216,9 @@ Both come back in one report, each with its format, its exact text and the place
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
 The report is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.0/docs/api/report.mdx),
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/report.mdx),
 and its errors in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -270,7 +270,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored model source in this folder is MIT; see [LICENSE](LICENSE). The image that `cog build` makes installs the engine wheel `qrcode-barcode-scanner` 0.12.0 from PyPI. Engine 0.12.0 is MIT too: its wheel ships the MIT `LICENSE`, and the image carries the Apache-2.0 notices of two of its reader parts in `licenses/engine-0.12.0/`. Earlier preparations of this model pinned engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later; none was pushed. The model page links the source of what runs: the [engine at v0.12.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.0) and this folder at the commit each version was pushed from. [LICENSE-NOTES.md](LICENSE-NOTES.md) gives the details, and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains the boundaries.
+Project-authored model source in this folder is MIT; see [LICENSE](LICENSE). The image that `cog build` makes installs the engine wheel `qrcode-barcode-scanner` 0.12.3 from PyPI. Engine 0.12.3 is MIT too: its wheel ships the MIT `LICENSE`, and the image carries the Apache-2.0 notices of two of its reader parts in `licenses/engine-0.12.3/`. Earlier preparations of this model pinned the MIT engine 0.12.0, and before it engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later; none was pushed. The model page links the source of what runs: the [engine at v0.12.3](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.3) and this folder at the commit each version was pushed from. [LICENSE-NOTES.md](LICENSE-NOTES.md) gives the details, and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains the boundaries.
 
 Replicate and Cog are names of Replicate, Inc. They identify the destination and imply no endorsement.
 

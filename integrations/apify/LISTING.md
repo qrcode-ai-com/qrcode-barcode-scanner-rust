@@ -15,7 +15,7 @@ monetization, Actor README, automated testing, `actor.json`).
   it, its cost, input and output examples, and a FAQ. Its only links are the scanner repository,
   QR Code AI and the online demo; its example addresses use example.com.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
-  0.12.0, MIT too, with the Apache-2.0 notices of two of its reader parts, which it carries. The
+  0.12.3, MIT too, with the Apache-2.0 notices of two of its reader parts, which it carries. The
   `Dockerfile` labels the image `MIT`.
 
 The workflow `integration-apify.yml` proves it on every pull request that touches the Actor:

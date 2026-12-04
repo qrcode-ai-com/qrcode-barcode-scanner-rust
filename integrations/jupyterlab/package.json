@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Read QR codes and barcodes in JupyterLab: a panel that scans an image in the browser with the open-source QR Code & Barcode Scanner engine.",
   "keywords": [
@@ -50,7 +50,7 @@
     "@jupyterlab/launcher": "^4.0.0",
     "@jupyterlab/ui-components": "^4.0.0",
     "@lumino/widgets": "^2.0.0",
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.12.0"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.12.3"
   },
   "devDependencies": {
     "@jupyter/builder": "1.3.0",
