@@ -236,53 +236,59 @@ the connection, delete `qrscan` from your OpenCode configuration.
 
 ### Install the portable skill from Git in a Codex project
 
-From the project directory, install all five files of the 0.2.1 skill from
-the GitHub tree of the release `agents-v0.3.2`, pinned by its commit:
+From the project directory, install skill 0.2.4 from the commit tagged
+`agents-v0.3.6`. The [skill README at that commit](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/077157a44332fd708e0ce53df17e8ceed911932b/skills/qrcode-barcode-scanner/README.md)
+shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@0.12.3`,
+and run the helper.
 
 ```sh
-DISABLE_TELEMETRY=1 npx --yes skills@1.7.6 add \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/3c5e211a6fb31151b13d0801c98ab118f48dcceb/skills/qrcode-barcode-scanner \
+DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 add \
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/077157a44332fd708e0ce53df17e8ceed911932b/skills/qrcode-barcode-scanner \
   --skill qrcode-barcode-scanner --agent codex --copy --yes
 ```
 
-The [pinned skill README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/3c5e211a6fb31151b13d0801c98ab118f48dcceb/skills/qrcode-barcode-scanner/README.md)
-shows how to install the native engine and run the helper. On 24 November 2026,
-on macOS ARM64 with Node.js 22.22.2, this install matched all five source files.
-Its helper used engine 0.12.0 and returned the QR payload and Code 128
-`STOCK-4827` together in `fast`, `frame`, and `full`, and its 26 checks passed.
-This route installs directly from GitHub. The earlier 0.2.0 skill stays at
-[`610879c`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/610879c31302337a2b409b21bd18324e2fece178/skills/qrcode-barcode-scanner).
-
-To remove the skill from the project:
+To remove the skill from the project, run:
 
 ```sh
-DISABLE_TELEMETRY=1 npx --yes skills@1.7.6 remove qrcode-barcode-scanner --agent codex --yes
+DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 remove qrcode-barcode-scanner --agent codex --yes
 ```
 
-On 24 November 2026 the same install put the five files in
-`.agents/skills/qrcode-barcode-scanner`, and this command deleted that folder.
-It leaves an empty `.agents/skills` folder and `skills-lock.json` in the project,
-with no skill listed.
+On 4 December 2026, Skills CLI 1.10.1 ran in an empty project on macOS ARM64
+with Node.js 22.22.2. The CLI came from the local npm cache. Git read the
+pinned tree from a local repository at the release commit. All five files
+installed in `.agents/skills/qrcode-barcode-scanner` matched the tag byte for
+byte. Removal deleted that directory and left an empty `.agents/skills` and a
+`skills-lock.json` listing no skills. Fetching the 0.2.4 tree over HTTPS
+remains unverified by this check.
+
+On 24 November 2026, Skills CLI 1.7.6 installed
+[skill 0.2.1 from GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/3c5e211a6fb31151b13d0801c98ab118f48dcceb/skills/qrcode-barcode-scanner)
+on macOS ARM64 with Node.js 22.22.2. All five files matched the tag and
+removal cleared the project installation. Its helper passed 26 checks with
+engine 0.12.0 and returned both the QR payload and Code 128 `STOCK-4827`
+in `fast`, `frame`, and `full`. The earlier
+[0.2.0 skill](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/610879c31302337a2b409b21bd18324e2fece178/skills/qrcode-barcode-scanner)
+remains available at its original commit.
 
 ### Install the portable skill in Hermes
 
 Hermes Agent installs the skill from its GitHub path. No account is needed:
 
 ```sh
-hermes skills install qrcode-ai-com/qrcode-barcode-scanner/skills/qrcode-barcode-scanner
+hermes skills install qrcode-ai-com/qrcode-barcode-scanner-rust/skills/qrcode-barcode-scanner
 ```
 
 Hermes follows the default branch: this form has no way to pin a commit. It
 copies `SKILL.md`, `README.md`, `LICENSE`, `scripts/scan.mjs` and
 `scripts/test.mjs` into `<HERMES_HOME>/skills/qrcode-barcode-scanner`. The
 skill does not install the engine: follow its `SKILL.md` to install the
-engine it pins into a project-local runtime directory. Skill 0.2.1, on the
-default branch since 24 November 2026, pins
-`@qrcode-ai-com/qrcode-barcode-scanner@0.12.0`.
+engine it pins into a project-local runtime directory. Skill 0.2.4 pins
+`@qrcode-ai-com/qrcode-barcode-scanner@0.12.3`.
 
-With Hermes 0.18.2 in a new, empty `HERMES_HOME` on macOS ARM64 and Node.js
-22.22.2, the install passed Hermes' security scan without `--force`, the five
-files matched this repository at `a91ad8f`, and the installed helper returned
+On 10 November 2026, Hermes 0.18.2 installed skill 0.2.0, pinned to engine
+0.11.0. In a new, empty `HERMES_HOME` on macOS ARM64 and Node.js 22.22.2,
+the install passed Hermes' security scan without `--force`, the five
+files matched this repository at [`a91ad8f`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/a91ad8f2cc325d76c62d0ecc22f6bcee0dbda834/skills/qrcode-barcode-scanner), and the installed helper returned
 the QR payload and Code 128 `STOCK-4827` together in `fast`, `frame`, and
 `full`. `hermes skills uninstall qrcode-barcode-scanner` removed the
 directory. `hermes skills search qrcode-barcode-scanner` also finds the
