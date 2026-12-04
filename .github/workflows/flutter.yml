@@ -313,6 +313,16 @@ jobs:
       - name: build the example iOS app (exercises cargokit ios path)
         working-directory: /tmp/flutter-validation/bindings/flutter/example
         run: flutter build ios --debug --no-codesign
+      # An app's Podfile.lock records the version the podspec gives the pod:
+      # the package's own, which the podspec reads from the pubspec.
+      - name: the pod has the package's version
+        working-directory: /tmp/flutter-validation/bindings/flutter/example
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version:[[:space:]]*//p' ../pubspec.yaml)
+          grep -E '^  - qr_barcode_scanner \(' ios/Podfile.lock || true
+          grep -qxE "  - qr_barcode_scanner \(${version//./\\.}\):?" ios/Podfile.lock \
+            || { echo "::error::ios/Podfile.lock does not list the qr_barcode_scanner pod at $version"; exit 1; }
 
   publish:
     name: publish to pub.dev

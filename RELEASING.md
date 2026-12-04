@@ -119,7 +119,10 @@ the version-pinned doc coordinate (the JitPack coordinate line in
 (workspace, py, uniffi, flutter/rust, fuzz). `--check` verifies without
 writing (exit 1 on drift) — the local twin of the mobile.yml version gate,
 which stays the CI enforcement. A required surface whose file spells no line
-to sync fails both modes, and nothing is written.
+to sync fails both modes, and nothing is written. The Flutter iOS podspec
+spells no version: it reads the pubspec's when CocoaPods evaluates it, and
+`flutter.yml` › build-ios checks the version the example's `Podfile.lock`
+records.
 
 **Version-pinned docs ride the same commit**: the JitPack coordinate line in
 `bindings/kotlin/README.md` is the one left. Such a coordinate once lagged

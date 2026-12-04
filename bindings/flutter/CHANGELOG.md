@@ -11,6 +11,11 @@
   With AGP 9, the app keeps `android.newDsl=false` in
   `android/gradle.properties`, which Flutter 3.50's template sets. No Rust
   source and no Dart API changes.
+* An app's `Podfile.lock` lists the iOS pod at the package's version: the
+  podspec reads it from `pubspec.yaml`. Up to 0.12.3 the podspec spelled
+  `0.4.0`, and CocoaPods recorded that version whatever the package's. The
+  podspec is not part of the crate hash that names the precompiled
+  libraries. No Rust source and no Dart API changes.
 
 ## 0.12.2
 
