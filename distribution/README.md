@@ -285,8 +285,8 @@ skill does not install the engine: follow its `SKILL.md` to install the
 engine it pins into a project-local runtime directory. Skill 0.2.4 pins
 `@qrcode-ai-com/qrcode-barcode-scanner@0.12.3`.
 
-On 10 November 2026, Hermes 0.18.2 installed skill 0.2.0, pinned to engine
-0.11.0. In a new, empty `HERMES_HOME` on macOS ARM64 and Node.js 22.22.2,
+On 10 November 2026, Hermes 0.18.2 installed skill 0.2.0 with engine 0.11.0.
+In a new, empty `HERMES_HOME` on macOS ARM64 and Node.js 22.22.2,
 the install passed Hermes' security scan without `--force`, the five
 files matched this repository at [`a91ad8f`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/a91ad8f2cc325d76c62d0ecc22f6bcee0dbda834/skills/qrcode-barcode-scanner), and the installed helper returned
 the QR payload and Code 128 `STOCK-4827` together in `fast`, `frame`, and
