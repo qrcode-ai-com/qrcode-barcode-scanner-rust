@@ -129,6 +129,7 @@ export async function bundle({ minify = true } = {}) {
     target: ['chrome110', 'firefox115', 'safari16'],
     minify,
     jsx: 'automatic',
+    loader: { '.webp': 'dataurl' },
     charset: 'utf8',
     legalComments: 'eof',
     define: { 'process.env.NODE_ENV': '"production"', 'process.env["NODE_ENV"]': '"production"' },

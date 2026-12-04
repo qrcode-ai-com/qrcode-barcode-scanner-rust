@@ -35,6 +35,7 @@ import { encodePng } from '../scripts/png.mjs';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
+const { dependencies } = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const option = (name, fallback) => {
   const index = process.argv.indexOf(name);
   return index > 0 ? process.argv[index + 1] : fallback;
@@ -301,19 +302,44 @@ const about = await page.evaluate(() => ({ ...document.querySelector('#about').d
 check('load: the engine starts under the policy', about.engineVersion === ENGINE.version
   && about.package === ENGINE.package && about.wasmSha256 === ENGINE.wasm_sha256, JSON.stringify(about));
 check('load: render is called once through prepareDesignEditor', seen.rendered === 1);
-check('load: the App UI Kit registers its version', seen.uiKitVersion === '5.16.1', seen.uiKitVersion);
+check('load: the App UI Kit registers its version', seen.uiKitVersion === dependencies['@canva/app-ui-kit'], seen.uiKitVersion);
 const registered = Object.fromEntries(seen.registered.map(([name, version]) => [name, version]));
 check('load: the SDK packages register their versions', same(registered, {
-  'app-i18n-kit': '1.3.0', asset: '2.4.0', design: '2.14.0', 'intents/design': '2.8.0', platform: '2.2.3',
+  'app-i18n-kit': dependencies['@canva/app-i18n-kit'],
+  asset: dependencies['@canva/asset'],
+  design: dependencies['@canva/design'],
+  'intents/design': dependencies['@canva/intents'],
+  platform: dependencies['@canva/platform'],
 }), JSON.stringify(registered));
 check('load: one selection listener, scope image', seen.listeners === 1);
-check('select: nothing selected, the scan button is disabled',
-  await page.getByRole('button', { name: 'Scan selected image' }).isDisabled());
+const sampleImage = page.getByRole('img', { name: /Studio Dispatch packing label/ });
+await sampleImage.waitFor();
+await sampleImage.evaluate((image) => image.decode());
+check('sample: the bundled packing label is visible in an empty design',
+  await sampleImage.evaluate((image) => image.naturalWidth === 960 && image.naturalHeight === 640));
+const sampleButton = page.getByRole('button', { name: 'Scan sample label' });
+for (const width of [320, PANEL.width]) {
+  await page.setViewportSize({ width, height: PANEL.height });
+  const image = await sampleImage.boundingBox();
+  const button = await sampleButton.boundingBox();
+  check(`sample: the image and scan button fit the initial ${width}px panel`,
+    image && button && image.x >= 0 && image.x + image.width <= width
+      && image.y < button.y && button.y + button.height <= PANEL.height);
+}
+await page.screenshot({ path: join(shots, 'empty-design.png'), fullPage: true });
+await sampleButton.focus();
+await page.keyboard.press('Enter');
+await page.waitForSelector('#result[data-state="result"]', { timeout: 60000 });
+check('sample: the real engine reads both codes without asking Canva for a user asset',
+  same((await resultState(page)).rows, EXPECTED) && (await host(page)).temporary.length === 0);
+check('sample: the result identifies the example label',
+  await page.getByText('Studio Dispatch sample', { exact: false }).isVisible());
 
 // ------------------------------------------------------------------ select and profiles
 await page.evaluate(() => window.__host.select(['mixed.png']));
 await page.waitForSelector('#selection[data-count="1"]');
-check('select: the selection reaches the panel', true);
+check('select: choosing an image replaces the sample and clears its result',
+  await sampleImage.count() === 0 && (await resultState(page)).state === 'ready');
 const reports = {};
 for (const profile of ['fast', 'frame', 'full']) {
   const state = await scanOnce(page, profile);
@@ -378,8 +404,9 @@ state = await scanOnce(page, 'fast');
 check('states: a file Canva does not return', state.state === 'error' && state.summary.includes('status 404'), state.summary);
 await page.evaluate(() => window.__host.select([]));
 await page.waitForSelector('#selection[data-count="0"]');
-check('states: an empty selection disables the scan button again',
-  await page.getByRole('button', { name: 'Scan selected image' }).isDisabled());
+check('states: the example is available again after deselecting the image',
+  await page.getByRole('button', { name: 'Scan sample label' }).isEnabled()
+    && await page.getByRole('button', { name: 'Scan selected image' }).count() === 0);
 
 // ------------------------------------------------------------------ policy
 seen = await host(page);

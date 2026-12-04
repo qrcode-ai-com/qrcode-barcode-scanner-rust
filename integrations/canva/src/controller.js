@@ -22,6 +22,7 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
   let state = {
     phase: 'loading', // loading | ready | scanning | result | empty | inconclusive | error
     selected: 0,
+    sample: false,
     scan: 0,
     profile: null,
     items: [],
@@ -39,7 +40,11 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     scope: 'image',
     onChange: (event) => {
       latest = event;
-      set({ selected: event.count });
+      if (state.sample && event.count > 0) {
+        set({ selected: event.count, sample: false, phase: 'ready', items: [], error: null });
+      } else {
+        set({ selected: event.count });
+      }
     },
   });
 
@@ -54,9 +59,9 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     }
   })();
 
-  async function readOne(ref, profile) {
+  async function readOne(image, profile) {
     try {
-      const { url } = await canva.getTemporaryUrl({ type: 'image', ref });
+      const url = image.url ?? (await canva.getTemporaryUrl({ type: 'image', ref: image.ref })).url;
       const { bytes, format } = await readImage(url, fetchImpl);
       await pause(); // let the panel paint "scanning" before the engine holds the thread
       const started = Date.now();
@@ -69,29 +74,35 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     }
   }
 
-  async function scan(profile) {
+  async function scan(profile, sampleUrl) {
     if (!PROFILES.includes(profile)) throw new TypeError(`unknown profile ${profile}`);
     if (!(await loaded)) return;
     const number = state.scan + 1;
-    if (!latest || state.selected === 0) {
+    if (!sampleUrl && (!latest || state.selected === 0)) {
       set({ scan: number, profile, phase: 'error', items: [], error: { kind: 'no-selection' } });
       return;
     }
-    set({ scan: number, profile, phase: 'scanning', items: [], error: null });
-    let refs;
-    try {
-      const draft = await latest.read();
-      refs = draft.contents.map((content) => content.ref).slice(0, MAX_IMAGES);
-    } catch (error) {
-      set({ phase: 'error', error: { kind: 'selection', detail: String(error?.message ?? error) } });
-      return;
-    }
-    if (refs.length === 0) {
-      set({ phase: 'error', error: { kind: 'no-selection' } });
-      return;
-    }
+    set({ scan: number, profile, sample: Boolean(sampleUrl), phase: 'scanning', items: [], error: null });
     const items = [];
-    for (const ref of refs) items.push(await readOne(ref, profile));
+    if (sampleUrl) {
+      items.push(await readOne({ url: sampleUrl }, profile));
+      // A new design selection takes precedence over a sample still being decoded.
+      if (!state.sample || state.scan !== number) return;
+    } else {
+      let images;
+      try {
+        const draft = await latest.read();
+        images = draft.contents.slice(0, MAX_IMAGES);
+      } catch (error) {
+        set({ phase: 'error', error: { kind: 'selection', detail: String(error?.message ?? error) } });
+        return;
+      }
+      if (images.length === 0) {
+        set({ phase: 'error', error: { kind: 'no-selection' } });
+        return;
+      }
+      for (const { ref } of images) items.push(await readOne({ ref }, profile));
+    }
     const phase = combinedState(items);
     set({ phase, items, error: phase === 'error' ? items[0].error : null });
   }
