@@ -207,9 +207,12 @@ python3 /path/to/scripts/destination-acceptance.py removed \
 
 The programs are in [`drivers/`](drivers/): `node-package.mjs` for the Node.js package,
 `python-package.py` for the Python package, and `php-package.php` and `go-package.go` for the
-PHP and Go packages, which drive an installed `qrscan`. Each one only scans and writes
-`fast.json`, `frame.json` and `full.json`; it judges nothing. A report read from a file has no
-exit code, so the receipt records `null` for it.
+PHP and Go packages, which drive an installed `qrscan`. The Flutter package scans on a device:
+`flutter-package.dart` runs there as an integration test of the app that added the package, and
+`flutter-package-driver.dart`, its `flutter drive` driver, writes the three reports the device
+sends back on the host. Each one only scans and writes `fast.json`, `frame.json` and
+`full.json`; it judges nothing. A report read from a file has no exit code, so the receipt
+records `null` for it.
 
 The workflow [`destination-acceptance.yml`](../../.github/workflows/destination-acceptance.yml)
 runs the driver's self-test and real consumers of the public 0.11.0 artifacts:
@@ -223,7 +226,16 @@ runs the driver's self-test and real consumers of the public 0.11.0 artifacts:
   and 24 on Linux and Node.js 24 on macOS;
 - the Go module, on Linux x64, macOS arm64 and Windows x64: an empty module runs `go get` of the
   exact version through the public proxy, with the public CLI archive as the installed
-  `qrscan`.
+  `qrscan`;
+- the Flutter package `qr_barcode_scanner`, added at an exact version from pub.dev to a new app
+  from the template of Flutter 3.50.1 (AGP 9, Gradle 9), with rustup, cargo and rustc out of
+  reach, so that the app links the signed precompiled library: the job checks that
+  `pubspec.lock` resolves that version from `https://pub.dev` with the archive's SHA-256, builds
+  the APK, then scans on an Android emulator. The package declares Android and iOS only, so no
+  desktop host can run it.
+
+A dispatch of the workflow runs every consumer, or only the one its `job` input names;
+`pubdev_version` chooses the pub.dev version.
 
 ## Run it for an MCP server
 
