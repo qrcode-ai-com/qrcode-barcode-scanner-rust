@@ -404,11 +404,17 @@ match = 'published on Packagist as'
 [[line]]
 held = "The public Flutter archive and its dated consumer proof; refresh only after a separate publication."
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/guides/choosing-a-surface.mdx", "docs/quickstart.mdx"]
-match = 'qr_barcode_scanner.*0\.12\.0|published Flutter 0\.12\.0 facade'
+match = 'qr_barcode_scanner.*0\.12\.[03]|published Flutter 0\.12\.0 facade'
 
-# The Flutter guide names no engine release: each 0.12.0 there is the current pub.dev archive.
+# The Flutter guide names no engine release: each 0.12.3 there is the current pub.dev archive, its
+# tag or its dated consumer proof.
 [[line]]
 held = "The public Flutter archive and its dated consumer proof; refresh only after a separate publication."
+paths = ["docs/api/flutter.mdx"]
+match = '0\.12\.3'
+
+[[line]]
+keep = "The published Flutter 0.12.0 archive: its hash, its precompiled release, its licence and its dated tag runs."
 paths = ["docs/api/flutter.mdx"]
 match = '0\.12\.0'
 

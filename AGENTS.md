@@ -32,12 +32,21 @@ browser/device qualification keep distinct evidence. PyPI's exercised OIDC
 publication does not establish npm provenance; the initial npm uploads were
 manual. A repository rename or documentation edit does not publish a future version.
 
-Public Flutter package `qr_barcode_scanner` 0.12.0 is on pub.dev under verified
+Public Flutter package `qr_barcode_scanner` 0.12.3 is on pub.dev under verified
 publisher `qrcode-ai.com`. An app build links its signed precompiled native
 library by default on a machine without rustup, or when the app opts in, and
-otherwise compiles the bundled Rust core. Its tag runs built the example for
-Android and iOS with and without Rust; no scan of the published archive on an
-emulator, simulator or device is qualified. Follow the dated
+otherwise compiles the bundled Rust core. On 4 December 2026, a new Flutter
+3.50.1 app added that pub.dev archive with rustup, cargo and rustc out of reach,
+linked its signed precompiled libraries in debug builds and read the Code 128
+and the QR code of the mixed fixture in the `fast`, `frame` and `full` profiles,
+on an Android 14 emulator
+([run 47315279028](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47315279028))
+and on an iPhone 17 Pro simulator with iOS 26.2
+([run 47333645425](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47333645425)).
+Physical devices, release builds, the iOS device library and the Android 16 KB
+page-size check are not qualified. The tag runs of `qr_barcode_scanner` 0.12.0
+built its example for Android and iOS with and without Rust; no scan of that
+archive on an emulator, simulator or device is qualified. Follow the dated
 [Flutter installation and consumer evidence](docs/api/flutter.mdx), not a claim
 of general device qualification. Kotlin/JitPack remains unqualified. The Swift
 package `QRCodeBarcodeScanner` 0.12.3 is public: SwiftPM adds
@@ -95,7 +104,7 @@ transport the caller supplies.
 | `crates/qrcode-ai-scanner-node` | `@qrcode-ai-com/qrcode-barcode-scanner` (napi) and six automatic platform dependencies, 0.12.3 published | npm |
 | `crates/qrcode-ai-scanner-wasm` | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, 0.12.3 published | npm |
 | `crates/qrcode-ai-scanner-py` | `qrcode-barcode-scanner` (PyO3, workspace-excluded), 0.12.3 published | PyPI |
-| `bindings/flutter` | `qr_barcode_scanner`, Flutter plugin (FRB + cargokit), 0.12.0 public with signed precompiled libraries; separate native qualification limits | pub.dev |
+| `bindings/flutter` | `qr_barcode_scanner`, Flutter plugin (FRB + cargokit), 0.12.3 public with signed precompiled libraries; scans qualified on an Android emulator and an iOS simulator, not on devices | pub.dev |
 | `bindings/kotlin` | com.github.qrcode-ai-com:qrcode-barcode-scanner, not yet qualified | JitPack |
 | `bindings/swift` | `QRCodeBarcodeScanner` 0.12.3 published from `qrcode-ai-com/qrcode-barcode-scanner-swift`, staged from `bindings/swift/package`, its xcframework on the release `swift-v0.12.3`; the local source package `QrcodeAiScanner` stays for development | SwiftPM by repository URL; listed on the Swift Package Index |
 

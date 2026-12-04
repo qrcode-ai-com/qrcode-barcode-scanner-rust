@@ -20,12 +20,12 @@ If a product guide is unavailable, use the API and build instructions here.
 
 ## Install the published package
 
-Public Flutter package [`qr_barcode_scanner` 0.12.0](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.0)
+Public Flutter package [`qr_barcode_scanner` 0.12.3](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.3)
 is published under verified publisher [`qrcode-ai.com`](https://pub.dev/publishers/qrcode-ai.com/packages).
 In an existing Flutter project:
 
 ```bash
-flutter pub add qr_barcode_scanner:0.12.0
+flutter pub add qr_barcode_scanner:0.12.3
 ```
 
 The public archive declares Dart `>=3.9.2 <4.0.0`, Flutter `>=3.35.3` and
@@ -42,21 +42,22 @@ Versions 0.12.2 and earlier do not build for Android with Gradle 9, which
 Flutter 3.50 requires (at least AGP 9.1.1 and Gradle 9.3.1). Their vendored
 cargokit calls `Project.exec()`, which Gradle 9 removed, and the build stops
 on the task `cargokitCargoBuildQrcode_ai_scanner<Variant>` with
-`Could not find method exec()`. Apps built with Gradle 8 are not affected. The
-source in this repository runs those commands through Gradle's
-`ExecOperations` service instead; the
-[package changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/flutter/CHANGELOG.md)
-names the first release that carries the fix. With AGP 9, the app keeps
-`android.newDsl=false` in `android/gradle.properties`: Flutter 3.50's
-template sets it, and `flutter build` adds it when it is missing.
+`Could not find method exec()`. Apps built with Gradle 8 are not affected.
+Version 0.12.3 is the first to run those commands through Gradle's
+`ExecOperations` service instead: a new Flutter 3.50.1 app built it with
+Gradle 9.5.0 and AGP 9.3.1 ([native consumer evidence](#native-consumer-evidence)).
+With AGP 9, the app keeps `android.newDsl=false` in
+`android/gradle.properties`: Flutter 3.50's template sets it, and
+`flutter build` adds it when it is missing.
 </Warning>
 
 ## Precompiled or built native library
 
 The package ships `rust/cargokit.yaml`. When your app builds, cargokit, which
 drives the Rust part of the build, first looks for a native library
-precompiled from the exact package sources, in the engine's GitHub release
-[`precompiled_bb4bac3bc00d4d8d9fd8b35826e8e649`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/precompiled_bb4bac3bc00d4d8d9fd8b35826e8e649).
+precompiled from the exact package sources, in a GitHub release of the engine
+named after the crate hash. For 0.12.3 it is
+[`precompiled_f4f5032be1c1c725ce405a3be1f4b175`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/precompiled_f4f5032be1c1c725ce405a3be1f4b175).
 It downloads the library and its Ed25519 signature, and links the library
 only if the signature verifies against the public key in `rust/cargokit.yaml`.
 The release covers Android (`armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`) and
@@ -85,6 +86,58 @@ compiles the core.
 
 ## Native consumer evidence
 
+### 0.12.3 · 4 December 2026
+
+On 4 December 2026, two runs installed the published 0.12.3 archive from
+pub.dev in a new app and scanned with it. Each run created the app from the
+template of Flutter 3.50.1, added the package with
+`flutter pub add qr_barcode_scanner:0.12.3`, and checked that the app's lockfile
+resolves that exact version from `https://pub.dev`. rustup, cargo and rustc
+were out of reach, so each debug build linked the signed precompiled libraries
+of the archive's crate hash, `f4f5032be1c1c725ce405a3be1f4b175`. The app
+scanned the mixed QR/Code 128 fixture through the package's public API in the
+`fast`, `frame` and `full` profiles with `budgetMs: 0`. Every report read the
+Code 128 `STOCK-4827` and the QR code `https://qrc-ai.com/76xMa`, once each.
+After the package was removed, the app's analysis failed.
+
+- The [Android run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47315279028)
+  built a debug APK with Gradle 9.5.0 and AGP 9.3.1, holding the library for
+  `arm64-v8a`, `armeabi-v7a` and `x86_64`, and scanned on an Android 14
+  emulator (API 34, x86_64).
+- The [iOS run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47333645425)
+  built the app for the simulator with Xcode 16.4 and CocoaPods 1.17.0,
+  linking the `aarch64-apple-ios-sim` and `x86_64-apple-ios` libraries, and
+  scanned on an iPhone 17 Pro simulator with iOS 26.2.
+
+These runs do not qualify physical devices, release builds (every build was a
+debug build), the iOS device library `aarch64-apple-ios` (no device ran it),
+the 16 KB page-size alignment of the Android libraries (no step checked it),
+or scans under the profiles' default budgets.
+
+The `Podfile.lock` of the iOS run lists the pod as
+`qr_barcode_scanner (0.4.0)`: the podspec of the 0.12.3 archive spells a
+version that was never updated. Only the recorded pod version is wrong; the
+pod is the 0.12.3 package. The podspec in this repository now reads its
+version from the pubspec.
+
+The tag `v0.12.3` (commit `0fe9f1c5`) was built on 2 December 2026. The
+[`flutter` run of the tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/46974331333)
+packed the package once, analyzed it and ran its host tests, then built
+Android debug APKs of the example app on Gradle 8 and of a new Flutter 3.50.1
+app on Gradle 9, and an unsigned iOS debug app of the example, on runners with
+rustup, where cargokit compiles the Rust core. It uploaded the same package to
+pub.dev. The
+[verification run of the precompiled libraries](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/46978378923)
+checked each of the seven published libraries against its signature, then
+built the example as an Android debug APK and an unsigned iOS device debug app
+with `rustup`, `cargo` and `rustc` out of reach.
+
+The 0.12.3 archive SHA-256 is
+`317027063de652893f15e7e7d1e2b698554c1d9542ef86adffe0ffb93fadf285`. pub.dev
+lists its publication on 2 December 2026 at 21:55 UTC.
+
+### 0.12.0 · 22 November 2026
+
 Two runs on tag `v0.12.0` (commit `897dd50c`), on 22 November 2026, back the
 published 0.12.0 package. Both prove builds, not scans.
 
@@ -100,7 +153,8 @@ published 0.12.0 package. Both prove builds, not scans.
   `libqrcode_ai_scanner.so` and the iOS build `libqrcode_ai_scanner.a`.
 
 The crate hash of the pub.dev archive is `bb4bac3bc00d4d8d9fd8b35826e8e649`, the
-hash that names that release
+hash that names the release
+[`precompiled_bb4bac3bc00d4d8d9fd8b35826e8e649`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/precompiled_bb4bac3bc00d4d8d9fd8b35826e8e649)
 (`python3 scripts/flutter-precompiled.py hash --manifest-dir <extracted archive>/rust`).
 No run has installed the 0.12.0 archive from pub.dev in a new app and scanned
 with it: scanning on an emulator, a simulator or a device is not qualified for
@@ -154,7 +208,7 @@ final frame = await QrcodeAiScanner.scanFrame(rgba, w, h); // profile: 'frame'
 final slow = await QrcodeAiScanner.scan(pngBytes, budgetMs: 10000);
 ```
 
-Published 0.12.0 does not expose `capabilities()` (spec/01 § Capabilities);
+Published 0.12.3 does not expose `capabilities()` (spec/01 § Capabilities);
 its native library carries the core's default engines.
 
 Scans run on flutter_rust_bridge's Rust worker pool, so `await` never blocks the
@@ -228,6 +282,7 @@ a negative `budgetMs` throws a `RangeError`.
 The report shape is the [one contract](/api/report).
 
 Current project-authored scanner source uses the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE), including use in proprietary and commercial applications with the required copyright and permission notice.
-The published `qr_barcode_scanner` 0.12.0 archive includes that MIT License.
+The published `qr_barcode_scanner` 0.12.3 archive includes that MIT License, as
+does the 0.12.0 archive.
 Published `qr_barcode_scanner` 0.11.0 retains the license included in its archive; changing this source does not replace that release.
 Read the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) for third-party notices and the source/archive distinction.
