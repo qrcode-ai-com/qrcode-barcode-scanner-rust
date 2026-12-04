@@ -1,8 +1,9 @@
 # JupyterLab Extension Manager listing: jupyterlab-qrcode-barcode-scanner
 
 What JupyterLab's Extension Manager reads for this extension, where each value comes from, and
-the owner's steps to publish it. Version 0.1.0 has been on PyPI since 24 November 2026, from the
-tag `jupyterlab-v0.1.0`.
+the owner's steps to publish it. Version 0.1.0, bundling the MIT engine 0.12.0, has been on PyPI
+since 24 November 2026, from the tag `jupyterlab-v0.1.0`. Version 0.1.1, bundling the MIT engine
+0.12.3, goes to PyPI from the tag `jupyterlab-v0.1.1`; PyPI shows no version before its upload.
 
 Since JupyterLab 4, the Extension Manager reads its catalogue from PyPI and installs with pip; the
 `install.json` of the installed extension tells it which Python package to update or uninstall.
@@ -22,7 +23,7 @@ held that change on 24 November 2026. Until a release does, pip is the install r
 The Extension Manager installs Python packages that carry a built frontend. A kernel-side widget
 would be a library to import in a notebook, not something the manager lists. The extension is
 therefore a prebuilt labextension: one `py3-none-any` wheel whose frontend bundles the published
-browser engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.0`. It needs no rebuild of
+browser engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.3`. It needs no rebuild of
 JupyterLab, no Node.js on the user's machine, no server extension and no kernel. The scan runs in
 the browser tab.
 
@@ -31,12 +32,12 @@ the browser tab.
 | Field | Value |
 |---|---|
 | PyPI project | `jupyterlab-qrcode-barcode-scanner` |
-| Version | 0.1.0, tag `jupyterlab-v0.1.0` |
+| Version | 0.1.1, tag `jupyterlab-v0.1.1` |
 | Labextension | `@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner`, installed to `share/jupyter/labextensions/` by the wheel; not published to npm |
-| Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.0`, bundled; module SHA-256 `298fd9df8bc23639d00cb8effd5f1d1a742db2f53866868aec21723468f08868`, the one `distribution/releases/v0.12.0.json` records |
-| Licence | `MIT`: the extension's code and the bundled engine 0.12.0, whose two rxing-derived reader parts keep their Apache-2.0 notices ([LICENSE-NOTES.md](LICENSE-NOTES.md)) |
-| Wheel | `jupyterlab_qrcode_barcode_scanner-0.1.0-py3-none-any.whl`, about 1 MB |
-| sdist | `jupyterlab_qrcode_barcode_scanner-0.1.0.tar.gz`, with the built labextension |
+| Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.3`, bundled; module SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35`, the one `distribution/releases/v0.12.3.json` records |
+| Licence | `MIT`: the extension's code and the bundled engine 0.12.3, whose two rxing-derived reader parts keep their Apache-2.0 notices ([LICENSE-NOTES.md](LICENSE-NOTES.md)) |
+| Wheel | `jupyterlab_qrcode_barcode_scanner-0.1.1-py3-none-any.whl`, about 1 MB |
+| sdist | `jupyterlab_qrcode_barcode_scanner-0.1.1.tar.gz`, with the built labextension |
 
 With engine 0.11.0, before the move to engine 0.12.0, the workflow `integration-jupyterlab` built
 pull request #143 at head `637393f9` (merge commit `c7500ff0`) in
@@ -55,7 +56,16 @@ receipt with the verdict PASS after the uninstall.
 
 These are the digests of that commit's build. The wheel takes the dates of its entries from its
 commit, so the tag's run builds other bytes; the run prints the digests it uploads, and those are
-the ones PyPI must serve.
+the ones PyPI must serve. For 0.1.0, which bundles engine 0.12.0 (module SHA-256
+`298fd9df8bc23639d00cb8effd5f1d1a742db2f53866868aec21723468f08868`), PyPI serves the files of the
+run of the tag `jupyterlab-v0.1.0`:
+
+```text
+2438e703fd003fb6e9c2c8295e49b1196edc8742995a2b170f78b00d1b51b514  jupyterlab_qrcode_barcode_scanner-0.1.0-py3-none-any.whl
+422b2c047ce7613f2a3d68acc0feba0306a4ac54dd30f152f6833fc1d6b4a8b5  jupyterlab_qrcode_barcode_scanner-0.1.0.tar.gz
+```
+
+The run of the tag `jupyterlab-v0.1.1` prints the two digests of 0.1.1 the same way.
 
 ## What the listing reads
 
@@ -64,7 +74,7 @@ the ones PyPI must serve.
 | Name | `jupyterlab-qrcode-barcode-scanner` | `pyproject.toml` `name` |
 | Summary | Read QR codes and barcodes in JupyterLab: a panel that scans an image in the browser with the open-source QR Code & Barcode Scanner engine. | `package.json` `description` |
 | Description (PyPI) | this folder's README, with every image and link by absolute URL | `pyproject.toml` `readme` |
-| Version | 0.1.0 | `package.json` `version` |
+| Version | 0.1.1 | `package.json` `version` |
 | Authors | Thibaut Mélen, Nicolas Cella | `pyproject.toml` `authors` |
 | Licence | MIT | `pyproject.toml` `license` |
 | Classifiers | Framework :: Jupyter :: JupyterLab :: 4, Extensions :: Prebuilt and their parents | `pyproject.toml` `classifiers` |
@@ -92,8 +102,8 @@ was reduced to 256 colours.
 
 ## The owner's steps
 
-Steps 2 and 3 were in place when the GitHub API was read on 24 November 2026: the environment
-`pypi-jupyterlab` has the owner as its required reviewer, no administrator bypass, no secret, no
+Steps 2 and 3 were in place when the GitHub API was read on 24 November and 4 December 2026: the
+environment `pypi-jupyterlab` has the owner as its required reviewer, no administrator bypass, no secret, no
 variable and the one deployment rule `jupyterlab-v*` (tag), and `refs/tags/jupyterlab-v*` is in
 the ruleset `distribution-tags-maintainer-only`. Step 1 is on PyPI and cannot be read from the
 repository; the upload of 0.1.0 through it shows that it was in place. The tag `jupyterlab-v0.1.0`
@@ -139,18 +149,18 @@ and the PyPI project have existed since 24 November 2026.
    the PyPI description of the version: it cannot change once uploaded. Check that the Homepage
    page answers. It answered 404 on 21 November 2026; the owner chose to release 0.1.0, with the
    MIT engine 0.12.0, under that Homepage, the definitive address, which goes live with the
-   website's JupyterLab pages. Wait for `integration-jupyterlab` to pass on that pull request.
+   website's JupyterLab pages. On 4 December 2026 it answered with the website's JupyterLab page. Wait for `integration-jupyterlab` to pass on that pull request.
 
 5. **The tag.** Tag the merged commit and push the tag:
-   `git tag -a jupyterlab-v0.1.0 <commit> -m 'JupyterLab extension 0.1.0'`, then
-   `git push origin jupyterlab-v0.1.0`.
+   `git tag -a jupyterlab-v0.1.1 <commit> -m 'JupyterLab extension 0.1.1'`, then
+   `git push origin jupyterlab-v0.1.1`.
 
 6. **The run.** Open **Actions**, **Publish · Python plugins**, the run of that tag. When
    `jupyterlab-build` has passed, it prints the two digests. `jupyterlab-publish` waits: press
    **Review deployments**, tick `pypi-jupyterlab` and **Approve and deploy**. It checks the tag,
    re-inspects the two files, compares them with what PyPI serves and uploads them through OIDC.
 
-7. **Read back PyPI.** Open <https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/0.1.0/>.
+7. **Read back PyPI.** Open <https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/0.1.1/>.
    **Download files** lists the wheel and the sdist with the digests the run printed, and each
    file's **Provenance** names the workflow `python-plugins-publish.yml`.
 

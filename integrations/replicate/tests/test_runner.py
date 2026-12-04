@@ -18,7 +18,7 @@ from conftest import MODEL_ROOT, kit
 
 PROFILES = ("fast", "frame", "full")
 # The engine wheel requirements.txt pins; every report must name it.
-ENGINE_VERSION = "0.12.0"
+ENGINE_VERSION = "0.12.3"
 
 
 def png(width, height, value=255):
