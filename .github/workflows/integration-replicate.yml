@@ -205,6 +205,13 @@ jobs:
       - name: Remove the image and record it
         run: |
           set -euo pipefail
+          # cog run's container can still be on its way out when its prediction has failed: wait up
+          # to 30 s for every container of the image to go by itself, never force it out.
+          for _ in $(seq 30); do
+            [ -z "$(docker ps -aq --filter "ancestor=$IMAGE")" ] && break
+            sleep 1
+          done
+          docker ps -a --filter "ancestor=$IMAGE"
           docker image rm "$IMAGE"
           python3 scripts/destination-acceptance.py removed --gone "docker image inspect $IMAGE" \
             --uninstall "docker image rm $IMAGE" --receipt receipt/acceptance-replicate-image.json
