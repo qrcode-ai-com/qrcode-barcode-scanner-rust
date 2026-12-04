@@ -547,6 +547,16 @@ def self_test():
             self.assertIn('    source: path\n', entry)
             self.assertIn(f'    version: "{version}"\n', entry)
 
+        def test_candidate_pod_takes_the_pubspec_version(self):
+            # An app's Podfile.lock records the version the iOS podspec gives the pod. The podspec
+            # reads it from the pubspec and spells none: a spelled one stayed behind the package.
+            # flutter.yml's build-ios checks the version CocoaPods records.
+            podspec = (ROOT / BINDING / "ios/qr_barcode_scanner.podspec").read_text()
+            self.assertEqual(re.findall(r"(?m)^\s*s\.version\s*=\s*(.*?)\s*$", podspec),
+                             ["pubspec.fetch('version')"])
+            self.assertEqual(re.findall(r"(?m)^pubspec\s*=\s*(.*?)\s*$", podspec),
+                             ["YAML.safe_load(File.read(File.expand_path('../pubspec.yaml', __dir__)))"])
+
         def test_candidate_screenshots_follow_pub_rules(self):
             root = ROOT / BINDING
             pubspec = (root / "pubspec.yaml").read_text()
