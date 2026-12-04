@@ -22,12 +22,13 @@ Node parent, not six additional SDKs. The browser package ships one portable
 WASM module. No 0.12.3 package uses a former name or an alias/wrapper package;
 `qrscan` remains the CLI command.
 
-Public Flutter package [`qr_barcode_scanner` 0.12.0](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.0)
+Public Flutter package [`qr_barcode_scanner` 0.12.3](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.3)
 is published under verified publisher `qrcode-ai.com`; an app build links its
 signed precompiled native library when cargokit may use one and otherwise
 compiles its Rust core. The [Flutter guide](docs/api/flutter.mdx) records the
-Android and iOS builds of its tag, with and without Rust, and the earlier
-emulator and simulator consumer run of the previous archive.
+scans of that pub.dev archive in a new app on an Android emulator and an
+iPhone simulator, the Android and iOS builds of its tag, with and without
+Rust, and the dated runs of the earlier archives.
 Publication does not establish general device qualification. Kotlin/JitPack is
 unqualified. The Swift package `QRCodeBarcodeScanner` 0.12.3 is public from its
 own repository, [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
