@@ -20,7 +20,7 @@ package, and `build/build-receipt.json` lists them with their versions.
 
 | Part | Version | License |
 | --- | --- | --- |
-| The app's own code, from `src/` | 0.1.2 | MIT |
+| The app's own code, from `src/` | 0.1.3 | MIT |
 | The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.12.3 | MIT, with Apache-2.0 notices for the code derived from rxing |
 | Canva's packages: `@canva/app-ui-kit`, `@canva/app-i18n-kit`, `@canva/design`, `@canva/asset`, `@canva/platform`, `@canva/intents` | as pinned | Canva's license, quoted below |
 | React, React DOM, react-intl, FormatJS, MobX, Floating UI and their helpers | as pinned | MIT, BSD-3-Clause or 0BSD, each named in the file |
@@ -57,9 +57,8 @@ holder.
 Version 0.1.1 pins engine 0.12.0, built from the source that is under the MIT License since
 14 November 2026, which is the second route this note described. The file combines the MIT code of
 the app and the engine, the Apache-2.0 notices of rxing, Canva's license and the permissive licenses
-above with no conflict, so no additional permission is needed. Version 0.1.1 was never submitted
-either. Version 0.1.2 pins engine 0.12.3, under the same MIT License, with the same Apache-2.0
-notices.
+above. App versions 0.1.2 and 0.1.3 pin engine 0.12.3, under the same MIT License and with the
+same Apache-2.0 notices.
 
 `scripts/build.mjs` refuses an engine that is not MIT or does not ship the MIT text, so a future
 engine under other terms needs the banner, the panel's license line in `src/messages.js` and this
