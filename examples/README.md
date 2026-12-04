@@ -75,6 +75,46 @@ Other examples live with the package they belong to:
   image or the camera from the installed package folder.
 - [Command line](../README.md#command-line): scan a file with `qrscan`.
 
+## Send a scan result to a webhook
+
+Use the [webhook example](scan_webhook.py) with Python 3 and the
+[scanner CLI](../crates/qrcode-ai-scanner-cli/README.md#install-qrscan). Run these commands
+from the repository root. Start by previewing the event on your own machine:
+
+```sh
+qrscan --profile frame --budget-ms 0 fixtures/symbology/mixed-code128-qr.png > report.json
+python3 examples/scan_webhook.py < report.json
+```
+
+The sample produces one QR and one Code 128 detection. The event includes each symbology,
+the scanner version and whether the scan exhausted its time budget (`null` for older
+reports without this field). A report can contain
+zero detections. Add `--include-values` to preview the decoded text, character set and
+base64 payload bytes. The event omits the image and its file path.
+
+To deliver the event, configure `QRSCAN_WEBHOOK_URL` in your environment with your
+receiver's HTTPS URL, then run:
+
+```sh
+python3 examples/scan_webhook.py --send < report.json
+```
+
+This sends one JSON `POST`. A 2xx response confirms acceptance. Redirects and
+unsuccessful responses stop delivery. To share the decoded values too, pass both
+`--send` and `--include-values`. A decoded URL stays in the JSON body.
+For n8n, use the production URL of an enabled Webhook node configured for POST.
+Self-hosted scanners can use any compatible receiver.
+
+Set `QRSCAN_WEBHOOK_SECRET` on the sender and receiver to enable signing. Compare
+the `X-QRScan-Signature` header with `sha256=` followed by the lowercase hex
+HMAC-SHA256 of the exact request body, using the UTF-8 bytes of the shared secret.
+Use a constant-time comparison. The signed body includes a UUID in `id` and a Unix
+timestamp in `created_at`, so a receiver can reject duplicate and stale deliveries.
+Each invocation creates a new event.
+
+To test the scanner and receiver together on loopback, run
+`python3 examples/test_scan_webhook.py -v` with `qrscan` on your PATH.
+
 ## Update the examples for a release
 
 1. Change the pinned version in each example, with its lockfile or hashes. Each example's README
