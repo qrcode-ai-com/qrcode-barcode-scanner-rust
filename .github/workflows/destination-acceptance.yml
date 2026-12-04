@@ -680,13 +680,20 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
               env.write(f'PACKAGE_ROOT={root}\n')
           PY
+      # Maven Central can answer a burst of hosted runners with 429 Too Many Requests. Only that
+      # answer is retried, at most three attempts a minute apart; any other failure fails at once.
       - name: Build the APK of the new app
         run: |
           set -euo pipefail
           . "$RUNNER_TEMP/no-rust.sh"
           cd "$APP"
-          flutter build apk --debug -v > "$RUNNER_TEMP/pubdev/build.log" 2>&1 \
-            || { tail -n 200 "$RUNNER_TEMP/pubdev/build.log"; exit 1; }
+          for attempt in 1 2 3; do
+            if flutter build apk --debug -v > "$RUNNER_TEMP/pubdev/build.log" 2>&1; then break; fi
+            tail -n 200 "$RUNNER_TEMP/pubdev/build.log"
+            if [ "$attempt" = 3 ] || ! grep -q 'Received status code 429' "$RUNNER_TEMP/pubdev/build.log"; then exit 1; fi
+            echo "::warning::Maven answered 429 Too Many Requests: build attempt $attempt is retried in 60 s"
+            sleep 60
+          done
       # The crate hash names the release cargokit downloads from; it keeps each file it verified.
       - name: The versions it built with, the precompiled libraries and the native libraries
         run: |
@@ -757,9 +764,16 @@ jobs:
           cd "$APP"
           echo "device: Android API $(adb shell getprop ro.build.version.sdk | tr -d '\r'), ABI $(adb shell getprop ro.product.cpu.abi | tr -d '\r')" \
             | tee "$GITHUB_WORKSPACE/receipt/device.txt"
-          QRSCAN_REPORTS="$RUNNER_TEMP/reports" flutter drive -d emulator-5554 \
-            --driver test_driver/acceptance.dart --target integration_test/acceptance.dart 2>&1 \
-            | tee "$RUNNER_TEMP/pubdev/drive.log"
+          # The drive build resolves integration_test's Android libraries: a 429 is retried as above.
+          for attempt in 1 2 3; do
+            if QRSCAN_REPORTS="$RUNNER_TEMP/reports" flutter drive -d emulator-5554 \
+              --driver test_driver/acceptance.dart --target integration_test/acceptance.dart \
+              > "$RUNNER_TEMP/pubdev/drive.log" 2>&1; then cat "$RUNNER_TEMP/pubdev/drive.log"; break; fi
+            cat "$RUNNER_TEMP/pubdev/drive.log"
+            if [ "$attempt" = 3 ] || ! grep -q 'Received status code 429' "$RUNNER_TEMP/pubdev/drive.log"; then exit 1; fi
+            echo "::warning::Maven answered 429 Too Many Requests: drive attempt $attempt is retried in 60 s"
+            sleep 60
+          done
           SH
       - name: Enable KVM for the emulator
         run: |
