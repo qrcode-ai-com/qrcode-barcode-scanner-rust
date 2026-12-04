@@ -10,7 +10,7 @@ The site's repository is never edited by hand: `stage` writes all of it from dis
 at REV, read from git and never from the working tree:
 
   - each page of site.json, its body fragment from pages/ in the one layout below, as
-    `<path>/index.html`, with site.css as `assets/site.css`;
+    `<path>/index.html`, with site.css as `assets/site.css` and each guide's local JPEG;
   - REPOSITORY.md as README.md, mirror/ as .github/workflows/, the engine's LICENSE, `.nojekyll`;
   - the agent skill at `.well-known/agent-skills/` (Agent Skills discovery 0.2.0: index.json and
     the archive) and at `.well-known/skills/` (the older index, file by file). The archive is the
@@ -19,8 +19,9 @@ at REV, read from git and never from the working tree:
   - SOURCE.json: the schema, this repository and REV, the skill archive, and the sha256 of every
     staged file.
 
-Before writing, the stage checks every page: no script, frame, form, image or inline style, the
-one stylesheet, the language, viewport and color-scheme declarations, each internal link and
+Before writing, the stage checks every page: no script, frame, form, remote image or inline style,
+the one stylesheet, the declared guide poster, canonical URL, translations, language, viewport
+and color-scheme declarations. Each internal link and
 anchor resolves in the staged tree, and each external link is a file of this repository at REV or
 appears in a file of this repository outside distribution/publisher and this program (or in
 site.json's short list of links read outside it). The stylesheet loads nothing.
@@ -54,13 +55,14 @@ PROGRAM = "scripts/stage-publisher-site.py"
 SCHEMA = "qrscan-publisher-site/1"
 SOURCE_SCHEMA = "qrscan-publisher-site-source/1"
 DISCOVERY_SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
+ORIGIN = "https://qrcode-ai-com.github.io"
 URL = re.compile(r"https?://[^\s<>\"'`()\[\]{}|\\^]+")
 FORBIDDEN_TAGS = {"script", "noscript", "iframe", "frame", "frameset", "object", "embed", "applet", "form",
-                  "input", "button", "img", "picture", "source", "video", "audio", "canvas", "svg", "math",
+                  "input", "button", "picture", "source", "video", "audio", "canvas", "svg", "math",
                   "style", "base", "template"}
 SERVED_TYPES = {".html": ("text/html",), ".css": ("text/css",), ".json": ("application/json",),
                 ".md": ("text/markdown", "text/plain"), ".mjs": ("text/javascript", "application/javascript"),
-                ".gz": ("application/gzip", "application/x-gzip")}
+                ".gz": ("application/gzip", "application/x-gzip"), ".jpg": ("image/jpeg",)}
 NOT_SERVED = ("README.md", "LICENSE", "SOURCE.json", ".nojekyll")
 
 
@@ -84,13 +86,45 @@ def source_of(commit, root):
         raise Refused(f"{SOURCE}/site.json is missing or is not JSON at {commit}") from error
     if config.get("schema") != SOURCE_SCHEMA:
         raise Refused(f"{SOURCE}/site.json is not a {SOURCE_SCHEMA} record")
+    check_routes(config)
     named = {"site.json", "site.css", "REPOSITORY.md"} | {page["source"] for page in config["pages"]}
+    named.update(page["poster"][1:] for page in config["pages"] if "poster" in page)
     for path in files:
         if path not in named and not path.startswith("mirror/"):
             raise Refused(f"{SOURCE}/{path} is neither a page of site.json nor a file the stage uses")
     for path in sorted(named - set(files)):
         raise Refused(f"{SOURCE}/{path} is missing at {commit}")
+    for path in named:
+        if path.endswith(".jpg") and not (files[path].startswith(b"\xff\xd8\xff") and files[path].endswith(b"\xff\xd9")):
+            raise Refused(f"{path} is not a JPEG")
     return files, config
+
+
+def check_routes(config):
+    """Canonical pages, reciprocal translations and the only posters served by this site."""
+    if config["origin"] != ORIGIN:
+        raise Refused(f"site.json must use the publisher origin {ORIGIN}")
+    routes = {page["url"]: page for page in config["pages"]}
+    if len(routes) != len(config["pages"]):
+        raise Refused("site.json repeats a page URL")
+    for url, page in routes.items():
+        if not re.fullmatch(r"(?:[a-z0-9-]+/)*index\.html", page["path"]) or served(page["path"]) != url:
+            raise Refused(f"the URL {url} does not match the output path {page['path']}")
+        lang = page.get("lang", "en")
+        if lang not in ("en", "fr"):
+            raise Refused(f"{url} has an unsupported language {lang}")
+        if "poster" in page and page["poster"] != f"/assets/canva-guide-{lang}.jpg":
+            raise Refused(f"{url} must use its own local guide poster")
+        if "alternates" in page:
+            group = page["alternates"]
+            if not isinstance(group, dict) or set(group) != {"en", "fr", "x-default"}:
+                raise Refused(f"{url} needs en, fr and x-default alternates")
+            if group[lang] != url or group["x-default"] != group["en"]:
+                raise Refused(f"{url} has the wrong self or default alternate")
+            for other_lang in ("en", "fr"):
+                other = routes.get(group[other_lang])
+                if not other or other.get("lang", "en") != other_lang or other.get("alternates") != group:
+                    raise Refused(f"{url} has a missing or nonreciprocal {other_lang} alternate")
 
 
 def archive_name(skill):
@@ -143,30 +177,80 @@ def skill_files(archive, skill, root):
     return files, description
 
 
+def page_metadata(config, page):
+    """Metadata for the page's public URL, translations and local social preview."""
+    address = ORIGIN + page["url"]
+    tags = []
+    if config.get("canonical_urls"):
+        tags.append(("link", {"rel": "canonical", "href": address}))
+    for language, url in page.get("alternates", {}).items():
+        tags.append(("link", {"rel": "alternate", "hreflang": language, "href": ORIGIN + url}))
+    if "poster" in page:
+        image = ORIGIN + page["poster"]
+        for key, value in {
+            "og:type": "article", "og:site_name": config["brand"], "og:title": page["title"],
+            "og:description": page["description"], "og:url": address, "og:image": image,
+            "twitter:card": "summary_large_image", "twitter:title": page["title"],
+            "twitter:description": page["description"], "twitter:image": image,
+        }.items():
+            attribute = "property" if key.startswith("og:") else "name"
+            tags.append(("meta", {attribute: key, "content": value}))
+    return tags
+
+
 def layout(config, page, body):
     """One page of the site: the shared head, header and footer around the body fragment."""
     def nav(other):
-        current = ' aria-current="page"' if other is page else ""
-        return f'<li><a href="{html.escape(other["url"])}"{current}>{html.escape(other["nav"])}</a></li>'
-    title = page["title"] if page["url"] == "/" else f"{page['title']} · {config['product']}"
+        url = other.get("alternates", {}).get(lang, other["url"])
+        current = ' aria-current="page"' if url == page["url"] else ""
+        translations = {"Home": "Accueil", "Privacy": "Confidentialité", "Licences": "Licences",
+                        "Support": "Assistance", "Canva guide": "Guide Canva"}
+        label = translations.get(other["nav"], other["nav"]) if french else other["nav"]
+        return f'<li><a href="{html.escape(url)}"{current}>{html.escape(label)}</a></li>'
+    lang = page.get("lang", "en")
+    french = lang == "fr"
+    skip = "Aller au contenu" if french else "Skip to the content"
+    guide = "poster" in page
+    metadata = []
+    for tag, attributes in page_metadata(config, page):
+        rendered = " ".join(f'{key}="{html.escape(value)}"' for key, value in attributes.items())
+        metadata.append(f"<{tag} {rendered}>")
+    if french:
+        footer = [
+            f'<p>Le code source de {html.escape(config["product"])} est disponible dans le '
+            f'<a href="{REPOSITORY}">dépôt du scanner</a>. Ce site est généré depuis son dossier '
+            f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
+            f'<p>{html.escape(config["brand"])} · <a href="https://qrcode-ai.com/">qrcode-ai.com</a>. '
+            "Ce site ne contient ni cookies, ni outils de mesure d’audience, ni scripts.</p>",
+        ]
+    else:
+        footer = [
+            f'<p>{html.escape(config["product"])} is open source. Its source code is in the '
+            f'<a href="{REPOSITORY}">scanner\'s repository</a>, and this site is generated from its folder '
+            f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
+            f'<p>{html.escape(config["brand"])}: <a href="https://qrcode-ai.com/">qrcode-ai.com</a>. '
+            "This site has no cookies, no analytics and no scripts.</p>",
+        ]
+    title = page["title"] if guide or page["url"] == "/" else f"{page['title']} · {config['product']}"
     return "\n".join([
         "<!doctype html>",
-        '<html lang="en">',
+        f'<html lang="{lang}">',
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="color-scheme" content="light dark">',
         f"<title>{html.escape(title)} · {html.escape(config['brand'])}</title>",
         f'<meta name="description" content="{html.escape(page["description"])}">',
+        *metadata,
         '<link rel="stylesheet" href="/assets/site.css">',
         "</head>",
-        "<body>",
-        '<a class="skip" href="#main">Skip to the content</a>',
+        '<body class="guide">' if guide else "<body>",
+        f'<a class="skip" href="#main">{skip}</a>',
         "<header>",
         f'<p class="brand"><a href="/">{html.escape(config["brand"])}</a> <span>· {html.escape(config["product"])}</span></p>',
         '<nav aria-label="Site">',
         "<ul>",
-        *[nav(other) for other in config["pages"]],
+        *[nav(other) for other in config["pages"] if other.get("nav")],
         "</ul>",
         "</nav>",
         "</header>",
@@ -174,11 +258,7 @@ def layout(config, page, body):
         body.strip(),
         "</main>",
         "<footer>",
-        f'<p>{html.escape(config["product"])} is open source. Its source code is in the '
-        f'<a href="{REPOSITORY}">scanner\'s repository</a>, and this site is generated from its folder '
-        f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-        f'<p>{html.escape(config["brand"])}: <a href="https://qrcode-ai.com/">qrcode-ai.com</a>. '
-        "This site has no cookies, no analytics and no scripts.</p>",
+        *footer,
         "</footer>",
         "</body>",
         "</html>",
@@ -194,20 +274,25 @@ class Page(html.parser.HTMLParser):
         self.problems, self.ids, self.links, self.counts = [], set(), [], {}
         self.lang = self.charset = self.viewport = self.scheme = None
         self.title, self.in_title, self.stylesheets = "", False, []
+        self.metadata, self.images = [], []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         self.counts[tag] = self.counts.get(tag, 0) + 1
+        if len(attributes) != len(attrs):
+            self.problems.append(f"duplicate attributes on <{tag}>")
         if tag in FORBIDDEN_TAGS:
             self.problems.append(f"a <{tag}> element")
         for name, _ in attrs:
-            if name.startswith("on") or name in ("style", "srcset", "src", "formaction", "background"):
+            if name.startswith("on") or name in ("style", "srcset", "formaction", "background") or (name == "src" and tag != "img"):
                 self.problems.append(f"a {name} attribute on <{tag}>")
         if "id" in attributes:
             self.ids.add(attributes["id"])
         if tag == "html":
             self.lang = attributes.get("lang")
         elif tag == "meta":
+            if (attributes.get("property") or "").startswith("og:") or (attributes.get("name") or "").startswith("twitter:"):
+                self.metadata.append((tag, attributes))
             if "charset" in attributes:
                 self.charset = (attributes["charset"] or "").lower()
             if "http-equiv" in attributes:
@@ -217,9 +302,14 @@ class Page(html.parser.HTMLParser):
             if attributes.get("name") == "color-scheme":
                 self.scheme = attributes.get("content")
         elif tag == "link":
-            if attributes.get("rel") != "stylesheet":
+            if attributes.get("rel") == "stylesheet":
+                self.stylesheets.append(attributes.get("href"))
+            elif attributes.get("rel") in ("canonical", "alternate"):
+                self.metadata.append((tag, attributes))
+            else:
                 self.problems.append(f"a <link rel={attributes.get('rel')!r}>")
-            self.stylesheets.append(attributes.get("href"))
+        elif tag == "img":
+            self.images.append(attributes)
         elif tag == "a":
             if "href" not in attributes or not attributes["href"]:
                 self.problems.append("a link without an address")
@@ -316,8 +406,21 @@ def check_pages(files, config, commit, root):
     for path, page in parsed.items():
         where = f"{path}"
         problems = list(page.problems)
-        if page.lang != "en":
-            problems.append("no lang=\"en\" on <html>")
+        definition = pages[path]
+        if page.lang != definition.get("lang", "en"):
+            problems.append("wrong language on <html>")
+        if page.metadata != page_metadata(config, definition):
+            problems.append("canonical, alternate or social metadata differs from site.json")
+        poster = definition.get("poster")
+        if len(page.images) != (1 if poster else 0):
+            problems.append("a <img> element without its declared guide poster or a missing guide poster")
+        for image in page.images:
+            if image.get("src") != poster or not poster or poster[1:] not in files:
+                problems.append("an image does not name this guide's local poster")
+            if not (image.get("alt") or "").strip() or not all(
+                re.fullmatch(r"[1-9][0-9]*", image.get(key) or "") for key in ("width", "height")
+            ):
+                problems.append("a poster without alt text or positive width and height")
         if page.charset != "utf-8":
             problems.append("no <meta charset=\"utf-8\">")
         if not page.viewport or "width=device-width" not in page.viewport:
@@ -379,6 +482,9 @@ def staged(revision, archive, root=ROOT):
     files = {}
     for page in config["pages"]:
         files[page["path"]] = layout(config, page, source[page["source"]].decode()).encode()
+        if "poster" in page:
+            poster = page["poster"][1:]
+            files[poster] = source[poster]
     files["assets/site.css"] = source["site.css"]
     files["README.md"] = source["REPOSITORY.md"]
     for path, data in source.items():
@@ -582,7 +688,8 @@ def self_test(archive):
                 return lambda: check_pages(dict(files, **{"index.html": text.encode()}), config, commit, ROOT)
 
             refused("a script", with_index(index.replace("</main>", "<script>1</script></main>")), "a <script> element")
-            refused("an image", with_index(index.replace("</main>", '<img alt="" src="/x.png"></main>')), "a <img> element")
+            refused("an undeclared image", with_index(index.replace("</main>", '<img alt="" src="/x.png"></main>')),
+                    "declared guide poster")
             refused("an event handler", with_index(index.replace("<main ", '<main onclick="x()" ')), "a onclick attribute")
             refused("a second stylesheet",
                     with_index(index.replace("</head>", '<link rel="stylesheet" href="https://example.com/a.css"></head>')),
@@ -601,6 +708,26 @@ def self_test(archive):
                     "neither a path of this site nor an https address")
             refused("no color-scheme", with_index(index.replace('<meta name="color-scheme" content="light dark">', "")),
                     "no color-scheme declaration")
+            for guide in (page for page in config["pages"] if "poster" in page):
+                path, poster = guide["path"], guide["poster"]
+                document = files[path].decode()
+
+                def changed_guide(before, after):
+                    if before not in document:
+                        raise Refused(f"{path} lacks the expected {before}")
+                    changed = dict(files, **{path: document.replace(before, after, 1).encode()})
+                    check_pages(changed, config, commit, ROOT)
+
+                refused("another image origin", lambda: changed_guide(f'src="{poster}"', 'src="https://example.test/photo.jpg"'),
+                        "does not name this guide's local poster")
+                refused("missing image description", lambda: changed_guide(" alt=", " data-removed-alt="), "without alt text")
+                refused("another canonical URL", lambda: changed_guide(f'rel="canonical" href="{ORIGIN}',
+                                                                       'rel="canonical" href="https://example.test'),
+                        "metadata differs")
+                refused("another social preview", lambda: changed_guide(f'property="og:image" content="{ORIGIN}{poster}"',
+                                                                       'property="og:image" content="/wrong.jpg"'),
+                        "metadata differs")
+                refused("untranslated alternate", lambda: changed_guide('hreflang="fr"', 'hreflang="en"'), "metadata differs")
             folder = "zapier"
             link = f'href="{REPOSITORY}/tree/main/integrations/{folder}"'
 
@@ -648,8 +775,8 @@ def self_test(archive):
                 lambda: stage("0000000000000000000000000000000000000000", archive, box / "none"), "is not a commit")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (the stage of HEAD, 7 refused trees, 16 refused pages, "
-          "configurations or stylesheets, 2 refused archives, 1 refused revision)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (stage, verification, page and configuration checks, "
+          "skill archive and revision checks)")
     return 1 if failures else 0
 
 

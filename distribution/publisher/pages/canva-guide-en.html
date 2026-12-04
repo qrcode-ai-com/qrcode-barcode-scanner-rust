@@ -1,0 +1,38 @@
+<div class="guide-language"><a href="/fr/scanner-qr-code-canva/" hreflang="fr" lang="fr">Lire en français</a></div>
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div>
+    <h1 id="guide-title">Scan a QR code and a barcode in Canva</h1>
+    <p class="lead">Does the barcode on your product label match the stock number? Select the image in Canva and read both codes in one scan.</p>
+    <a class="guide-action" href="https://canva.link/zswciazpfk0k7ly">Watch the 21-second tutorial</a>
+  </div>
+  <a class="guide-poster" href="https://canva.link/zswciazpfk0k7ly" aria-label="Play the English tutorial on Canva">
+    <img src="/assets/canva-guide-en.jpg" width="1200" height="675" alt="Scan two codes in Canva, with a QR code and barcode under a scanner.">
+  </a>
+</section>
+<div class="guide-content">
+  <section aria-labelledby="steps">
+    <h2 id="steps">Scan the sample image</h2>
+    <p>The tutorial was recorded in the Canva developer preview of <strong>QR Barcode Scanner</strong>. The video and sample image are public. To follow along in the editor, you need preview access to the app.</p>
+    <ol class="guide-steps">
+      <li><strong>Select the image.</strong> Download the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png">sample PNG from GitHub</a>. Add it to a Canva design and click the image on the page.</li>
+      <li><strong>Set the comparison.</strong> Open <strong>QR Barcode Scanner</strong> in the editor, choose the <strong>Full</strong> profile and type <code>STOCK-4827</code> in <strong>Expected text</strong>.</li>
+      <li><strong>Read both codes.</strong> Click <strong>Scan selected image</strong>. The panel shows each code’s format and decoded text, then compares it character for character with your entry.</li>
+    </ol>
+  </section>
+  <section class="guide-results" aria-labelledby="results">
+    <h2 id="results">What the panel finds</h2>
+    <p>Expected text <code>STOCK-4827</code></p>
+    <dl>
+      <dt>Code 128</dt>
+      <dd><code>STOCK-4827</code><span class="guide-match">Matches</span></dd>
+      <dt>QR code</dt>
+      <dd><code>https://qrc-ai.com/76xMa</code><span class="guide-differs">Differs</span></dd>
+    </dl>
+    <p>The QR code contains a URL, so its text differs from the stock number. The panel displays the address without opening it.</p>
+  </section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+  <h2 id="original">Which image does Canva scan?</h2>
+  <p>The scanner reads the original file at full resolution. A code cropped out on the page can still appear in the results. Filters and objects layered over the image are separate from that file.</p>
+  <p><a href="https://canva.link/h1cagfqpk2z8n8g">Explore the public Canva showcase</a></p>
+</section>

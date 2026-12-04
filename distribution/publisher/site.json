@@ -4,6 +4,7 @@
   "origin": "https://qrcode-ai-com.github.io",
   "brand": "QR Code AI",
   "product": "QR Code & Barcode Scanner",
+  "canonical_urls": true,
   "pages": [
     {
       "source": "pages/index.html",
@@ -36,6 +37,35 @@
       "nav": "Support",
       "title": "Support",
       "description": "Where to ask a question, report a problem or report a vulnerability in the QR Code & Barcode Scanner."
+    },
+    {
+      "source": "pages/canva-guide-en.html",
+      "path": "canva-qr-barcode-scanner/index.html",
+      "url": "/canva-qr-barcode-scanner/",
+      "nav": "Canva guide",
+      "lang": "en",
+      "title": "Scan QR codes and barcodes in Canva",
+      "description": "Watch a 21-second Canva tutorial, then scan a sample image to compare a Code 128 barcode and a QR code with the expected product number STOCK-4827.",
+      "alternates": {
+        "en": "/canva-qr-barcode-scanner/",
+        "fr": "/fr/scanner-qr-code-canva/",
+        "x-default": "/canva-qr-barcode-scanner/"
+      },
+      "poster": "/assets/canva-guide-en.jpg"
+    },
+    {
+      "source": "pages/canva-guide-fr.html",
+      "path": "fr/scanner-qr-code-canva/index.html",
+      "url": "/fr/scanner-qr-code-canva/",
+      "lang": "fr",
+      "title": "Scanner un QR code et un code-barres dans Canva",
+      "description": "Découvrez en 21 secondes comment lire deux codes dans une image sur Canva et comparer le texte du QR code et du code-barres à la référence produit STOCK-4827.",
+      "alternates": {
+        "en": "/canva-qr-barcode-scanner/",
+        "fr": "/fr/scanner-qr-code-canva/",
+        "x-default": "/canva-qr-barcode-scanner/"
+      },
+      "poster": "/assets/canva-guide-fr.jpg"
     }
   ],
   "skill": {
@@ -78,6 +108,10 @@
     "wasm-inline": "the build step that inlines the WebAssembly engine into one JavaScript file"
   },
   "links_read_outside_the_engine": {
-    "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages": "GitHub's statement that a visit to a GitHub Pages site logs the visitor's IP address, read on 21 November 2026"
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages": "GitHub's statement that a visit to a GitHub Pages site logs the visitor's IP address, read on 21 November 2026",
+    "https://canva.link/zswciazpfk0k7ly": "English tutorial, 21 seconds, played without signing in on 4 December 2026",
+    "https://canva.link/s6gtng61w8njz27": "French tutorial, 21 seconds, played without signing in on 4 December 2026",
+    "https://canva.link/h1cagfqpk2z8n8g": "Public Canva showcase viewed without signing in on 4 December 2026",
+    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png": "The exact revision of the sample PNG used in the public tutorials"
   }
 }

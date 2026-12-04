@@ -199,3 +199,169 @@ footer {
   color: var(--muted);
   font-size: 0.95rem;
 }
+
+/* The Canva guide pairs the tutorial cover with the results from its sample. */
+.guide {
+  --action: #4b31b8;
+  --match: #175331;
+  --match-bg: #dcf4e3;
+  --differs: #614019;
+  --differs-bg: #ffedc8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .guide {
+    --action: #b7aaff;
+    --match: #a5ecc0;
+    --match-bg: #173c2a;
+    --differs: #ffdea0;
+    --differs-bg: #44351f;
+  }
+}
+
+.guide header,
+.guide main,
+.guide footer {
+  max-width: 70rem;
+  padding-inline: clamp(1.25rem, 3.8vw, 3rem);
+}
+
+.guide-language {
+  margin-bottom: 1.25rem;
+  font-size: 0.94rem;
+  text-align: right;
+}
+
+.guide-hero,
+.guide-content {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.guide h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.052em;
+}
+
+.guide .lead {
+  margin: 1rem 0 1.4rem;
+  color: var(--muted);
+}
+
+.guide-action {
+  display: inline-block;
+  padding: 0.66rem 1.05rem;
+  border-radius: 0.55rem;
+  background: var(--action);
+  color: var(--background);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.guide-action:hover {
+  text-decoration: underline;
+}
+
+.guide-poster {
+  display: block;
+  line-height: 0;
+  border-radius: 0.9rem;
+}
+
+.guide-poster img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.guide-content {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: start;
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.guide h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding-left: 1.55rem;
+}
+
+.guide-steps li {
+  padding-left: 0.25rem;
+}
+
+.guide-steps li::marker {
+  color: var(--action);
+  font-weight: 700;
+}
+
+.guide-results {
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+}
+
+.guide-results dl {
+  margin: 1.5rem 0;
+}
+
+.guide-results dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.guide-results dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 0.55rem;
+}
+
+.guide-match,
+.guide-differs {
+  padding: 0.1rem 0.48rem;
+  border-radius: 0.35rem;
+  background: var(--match-bg);
+  color: var(--match);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.guide-differs {
+  background: var(--differs-bg);
+  color: var(--differs);
+}
+
+.guide-results p:last-child,
+.guide-note p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-note {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 48rem) {
+  .guide-hero,
+  .guide-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+}

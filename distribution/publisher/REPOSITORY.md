@@ -44,6 +44,8 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | Path | What it is |
 | --- | --- |
 | `/` | The integrations of the scanner, where each is published and where its source lives |
+| [`/canva-qr-barcode-scanner/`](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) | English tutorial for scanning two codes from one selected image in Canva |
+| [`/fr/scanner-qr-code-canva/`](https://qrcode-ai-com.github.io/fr/scanner-qr-code-canva/) | The same Canva tutorial and sample image in French |
 | `/privacy/` | What the scanner and each integration read, store and send |
 | `/terms/` | The licences of the source and of each published release |
 | `/support/` | Where to ask a question or report a problem or a vulnerability |
