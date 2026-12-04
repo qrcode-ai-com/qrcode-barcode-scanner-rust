@@ -1,5 +1,16 @@
 ## Unreleased
 
+* An app's `Podfile.lock` lists the iOS pod at the package's version: the
+  podspec reads it from `pubspec.yaml`. Up to 0.12.3 the podspec spelled
+  `0.4.0`, and CocoaPods recorded that version whatever the package's. The
+  podspec is not part of the crate hash that names the precompiled
+  libraries. No Rust source and no Dart API changes.
+
+## 0.12.3
+
+* The bundled engine is 0.12.3; the
+  [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/CHANGELOG.md)
+  lists its changes. Calls written for 0.12.2 compile as before.
 * The package builds for Android with Gradle 9, which Flutter 3.50 requires
   (at least AGP 9.1.1 and Gradle 9.3.1). Gradle 9 removed `Project.exec()`,
   which the vendored cargokit called twice, so up to 0.12.2 the build of an
