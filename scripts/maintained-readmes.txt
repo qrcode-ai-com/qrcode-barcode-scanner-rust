@@ -62,6 +62,7 @@ integrations/adobe-express/README.md
 integrations/agent-plugin/README.md
 integrations/apify/README.md
 integrations/browser-extension/README.md
+integrations/canva-connect/README.md
 integrations/canva/README.md
 integrations/comfyui/README.md
 integrations/dify/README.md
