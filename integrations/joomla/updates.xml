@@ -13,7 +13,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.2/pkg_qrcodebarcodescanner-0.1.2.zip</downloadurl>
 		</downloads>
-		<sha256>8983f7202c3776af0ec0a57f06c660e583bad17ce37b3500c505b8e1380d29aa</sha256>
+		<sha256>ebe5bf39296432f61f0dc184f963650f055e90feb95281ea60a6f42ddaed7387</sha256>
 		<maintainer>QR Code AI</maintainer>
 		<maintainerurl>https://qrcode-ai.com/</maintainerurl>
 		<targetplatform name="joomla" version="(5\.[4-9]|6\.[0-9])" />

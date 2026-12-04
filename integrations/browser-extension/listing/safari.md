@@ -12,7 +12,7 @@ The Apple pages below were read on 21 November 2026 (see [Sources](#sources)).
 | What | Value |
 |---|---|
 | Extension | `build/qrcode-barcode-scanner-safari-0.1.2.zip`, and the same files unpacked in `build/safari/` |
-| SHA-256 | `0b0a020f219a02adf85124c41ac4d7b8a6358f46b825390b4eae927d159bfbbc` |
+| SHA-256 | `b8c54ab33eac2e98f27297e9af5f000485c392cc16c2d6823fd5c93770d0dc0a` |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Manifest | Manifest V3, version 0.1.2, background service worker, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, `browser_specific_settings.safari.strict_min_version` 26.0 |
 | App, unsigned | `qrcode-barcode-scanner-safari-macos-unsigned.zip` in the `browser-extension-safari` artifact of each CI run (not pinned: Xcode writes it) |
@@ -35,7 +35,7 @@ The `safari` job of `.github/workflows/integration-browser-extension.yml` runs o
    `build/safari` (`--macos-only`), and `xcodebuild` builds the app, Release, with
    `CODE_SIGNING_ALLOWED=NO`. In the built app and its extension it checks the Info.plist
    (Safari's web extension point, the bundle identifiers, macOS 14.0 as the minimum system),
-   that the resources are the 23 files of `build/safari` byte for byte, the pinned WebAssembly
+   that the resources are the 24 files of `build/safari` byte for byte, the pinned WebAssembly
    module and the manifest's Safari 26.0 floor.
 3. `npm run test:webkit-page`: the Safari build's page in Playwright's WebKit, served with the
    manifest's policy. It reads the mixed fixture (QR `https://qrc-ai.com/76xMa`, Code 128

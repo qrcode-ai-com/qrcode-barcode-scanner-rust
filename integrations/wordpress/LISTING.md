@@ -10,8 +10,8 @@ The directory reads the page of a plugin from its `readme.txt` and its SVN `asse
 | --- | --- |
 | File | `qrcode-barcode-scanner-0.1.2.zip` |
 | Where | the `wordpress-plugin` artifact of the [integration-wordpress](../../.github/workflows/integration-wordpress.yml) run on the merged commit, or `build/` after `npm ci --ignore-scripts && npm run build` in this folder |
-| SHA-256 | `8ddf2ea7e5b6a62920215e9d99e4402b9120d0a3e53a4d09bb1bd752e075194c`, committed in [SHA256SUMS](SHA256SUMS) |
-| Size | 1,056,512 bytes, 27 files, all under `qrcode-barcode-scanner/` (the directory's limit is 10 MB) |
+| SHA-256 | `933aef817f58a9429ec48a2102537637585013319d64d2565865dd8b9b8b42ef`, committed in [SHA256SUMS](SHA256SUMS) |
+| Size | 1,059,062 bytes, 28 files, all under `qrcode-barcode-scanner/` (the directory's limit is 10 MB) |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, module SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35` |
 
 To check a downloaded zip, in the folder that holds it: `shasum -a 256 qrcode-barcode-scanner-0.1.2.zip` on macOS or `sha256sum qrcode-barcode-scanner-0.1.2.zip` on Linux, and compare with the value above. A different value means a different file: do not upload it.
@@ -103,7 +103,7 @@ The residual risk is a reviewer who prefers GPLv2-or-later for the whole plugin.
    svn commit -m "Release 0.1.2" --username <the owner's WordPress.org username>
    ```
 
-   `svn status` must list only the plugin's 27 files, the four images and the tag. The SVN commit is a commit in WordPress.org's repository: it carries no studio trailer.
+   `svn status` must list only the plugin's 28 files, the four images and the tag. The SVN commit is a commit in WordPress.org's repository: it carries no studio trailer.
 7. Once the directory has processed the commit, open `https://wordpress.org/plugins/qrcode-barcode-scanner/`. Check the name, the icon, the two screenshots and the version 0.1.2. On a test site, search **QR Code & Barcode Scanner** in **Plugins › Add New Plugin**, install it, add the block to a page and read an image.
 8. Open a pull request here that changes the status paragraph of [README.md](README.md) to the directory address, with the date of the listing.
 

@@ -12,7 +12,7 @@ without notice.
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-edge-0.1.2.zip` |
-| SHA-256 | `c56b60024abee9ac6196717b161ecc3b91c1c5cd3bb32f2720dad85604a99b32` |
+| SHA-256 | `e88e90813db8b8405db5db90d927d72f44c09b4c09734178ac3f32fe3f3f4da0` |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
 | Manifest | Manifest V3, version 0.1.2, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and neither the name nor the description names another browser (`npm run inspect` checks both) |

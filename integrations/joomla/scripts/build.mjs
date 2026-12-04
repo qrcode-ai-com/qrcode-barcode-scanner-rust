@@ -32,6 +32,7 @@ const ENGINE_PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
 // destination modules of the npm package are left out: the module does not use them.
 const VENDOR_FILES = [
   'auto.js',
+  'scan.js',
   'qrcode-barcode-scanner.js',
   'qrcode-barcode-scanner_bg.wasm',
   'build-info.json',
@@ -150,6 +151,7 @@ npm package ${scanner.name} ${scanner.version} into
 media/mod_qrcodebarcodescanner/vendor/qrcode-barcode-scanner-wasm/:
 
   auto.js, qrcode-barcode-scanner.js   JavaScript loader and bindings
+  scan.js                              the loader's report helpers, plain JavaScript
   qrcode-barcode-scanner_bg.wasm       the compiled engine (WebAssembly)
   build-info.json, package.json        how the module was built, and its SHA-256
 

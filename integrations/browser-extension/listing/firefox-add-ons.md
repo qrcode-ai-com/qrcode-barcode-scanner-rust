@@ -13,9 +13,9 @@ effect on 1 December 2026: open each page again before submitting.
 | What | Value |
 |---|---|
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.2.zip` |
-| SHA-256 | `89788f6a060c02857f3cb5e34d671327fc18343ce420eea34488601bde472b20` |
+| SHA-256 | `e5b15fe63654ea0a8c8be8c0d65d04a0090bffb9788bb57985b7a8ee978e8645` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.2.zip` |
-| SHA-256 | `53ba6b2ad20befa187445daafba67a7ad7a1b4b23774bd6c1616d1b69f9dd135` |
+| SHA-256 | `bc8efd06770b84bfa349740885a7428ae34286d94afe156b8c39ded4626e3cdd` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |

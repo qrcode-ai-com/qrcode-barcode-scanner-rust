@@ -12,7 +12,7 @@ without notice.
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-chrome-0.1.2.zip` |
-| SHA-256 | `cd4d1d605654f71af5679f320f97e0c4fb25450dba9a67652148a37c9237dc8f` |
+| SHA-256 | `503fab3fce7b102607d7128766869075c2cfa52d0495136bfcd48e579563ecc4` |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
 | Manifest | Manifest V3, version 0.1.2, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |

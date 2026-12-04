@@ -8,8 +8,8 @@ Everything the owner needs to publish the package in this folder as a GitHub rel
 | --- | --- |
 | File | `pkg_qrcodebarcodescanner-0.1.2.zip` |
 | Where | the `joomla-package-joomla-6.2` artifact of the [integration-joomla](../../.github/workflows/integration-joomla.yml) run on the merged commit, or `build/` after `npm ci --ignore-scripts && npm run build` in this folder |
-| SHA-256 | `8983f7202c3776af0ec0a57f06c660e583bad17ce37b3500c505b8e1380d29aa`, the `<sha256>` of the committed [updates.xml](updates.xml) |
-| Size | 1,061,981 bytes; it holds the package manifest, three licence files and `packages/mod_qrcodebarcodescanner.zip` (1,049,751 bytes, 21 files) |
+| SHA-256 | `ebe5bf39296432f61f0dc184f963650f055e90feb95281ea60a6f42ddaed7387`, the `<sha256>` of the committed [updates.xml](updates.xml) |
+| Size | 1,064,411 bytes; it holds the package manifest, three licence files and `packages/mod_qrcodebarcodescanner.zip` (1,052,281 bytes, 22 files) |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, module SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35` |
 | Joomla | 5.4 (PHP 8.1 or later) and 6.x (PHP 8.3 or later); tested on 6.2.0 with PHP 8.4 and 5.4.10 with PHP 8.3 |
 
@@ -83,7 +83,7 @@ The QR Code AI privacy, terms and support pages are planned at `https://qrcode-a
 
 Not blocked. The JED's pages do not agree with each other on licences that are not the GPL itself, but the engine is now under the MIT License, the case they allow most plainly. Every JED source below was read live on 21 November 2026; the FSF licence list was read on 24 November 2026.
 
-What the package declares: the module's PHP, XML, language files, script and stylesheet are under the GNU GPL version 3 or later, each PHP file says so in its header, and they stay available under the MIT License. The engine files (`auto.js`, `qrcode-barcode-scanner.js`, `qrcode-barcode-scanner_bg.wasm` and their metadata) are copied unchanged from the npm package 0.12.3, under the MIT License, with Apache-2.0 notices for two parts derived from rxing. `LICENSE-ENGINE.txt` lists each part and both manifests' `<license>` tags name it.
+What the package declares: the module's PHP, XML, language files, script and stylesheet are under the GNU GPL version 3 or later, each PHP file says so in its header, and they stay available under the MIT License. The engine files (`auto.js`, `scan.js`, `qrcode-barcode-scanner.js`, `qrcode-barcode-scanner_bg.wasm` and their metadata) are copied unchanged from the npm package 0.12.3, under the MIT License, with Apache-2.0 notices for two parts derived from rxing. `LICENSE-ENGINE.txt` lists each part and both manifests' `<license>` tags name it.
 
 For the listing:
 
