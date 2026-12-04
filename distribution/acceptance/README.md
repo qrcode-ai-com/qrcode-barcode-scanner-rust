@@ -228,11 +228,13 @@ runs the driver's self-test and real consumers of the public 0.11.0 artifacts:
   exact version through the public proxy, with the public CLI archive as the installed
   `qrscan`;
 - the Flutter package `qr_barcode_scanner`, added at an exact version from pub.dev to a new app
-  from the template of Flutter 3.50.1 (AGP 9, Gradle 9), with rustup, cargo and rustc out of
-  reach, so that the app links the signed precompiled library: the job checks that
-  `pubspec.lock` resolves that version from `https://pub.dev` with the archive's SHA-256, builds
-  the APK, then scans on an Android emulator. The package declares Android and iOS only, so no
-  desktop host can run it.
+  from the template of Flutter 3.50.1, with rustup, cargo and rustc out of reach, so that the app
+  links the signed precompiled library. Both jobs check that `pubspec.lock` resolves that version
+  from `https://pub.dev` with the archive's SHA-256 (`scripts/pubdev-resolution.py`).
+  `pubdev-package` builds the APK (AGP 9, Gradle 9) and scans on an Android emulator;
+  `pubdev-package-ios` builds the app for the iOS simulator with the pod the package ships,
+  checks that each architecture it linked came from a precompiled simulator library, and scans on
+  an iPhone simulator. The package declares Android and iOS only, so no desktop host can run it.
 
 A dispatch of the workflow runs every consumer, or only the one its `job` input names;
 `pubdev_version` chooses the pub.dev version.
