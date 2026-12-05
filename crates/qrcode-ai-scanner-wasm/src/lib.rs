@@ -13,6 +13,7 @@ use serde::Serialize as _;
 use wasm_bindgen::prelude::*;
 
 mod mem;
+mod round;
 
 /// `QRS-xxx` lands in the message — consumers match `[QRS-...]`.
 fn scan_error(e: &ScanError) -> JsError {
