@@ -2774,16 +2774,19 @@ fn n8_a_databar_gtin_has_no_fnc1_key() {
     let d = one(&report);
     assert_eq!(d.symbology, Symbology::DataBar);
     assert_content(d, DATABAR_GTIN, "DataBar");
-    // the payload 0.9 gave it: DataBar is no retail GTIN carrier, and its
-    // AI-less digits are no GS1 element string
-    assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
+    // GS1 General Specifications 5.5.4.1: a GS1 DataBar Omnidirectional,
+    // Truncated, Stacked or Stacked Omnidirectional symbol always carries AI
+    // (01), transmitted as `]e0` `01` + its 14 digits, and the family is
+    // approved for retail POS: its digits are a GTIN-14 (the 0.9 `text`
+    // payload contradicted the standard)
+    assert_eq!(payload(d), wire(GS1_GTIN_ONLY));
     // Its native 384 px plane now receives the same independent confirmation,
     // with rxing 0.9.3's RSS-14 padding fix. Its content/FNC1 contract is equal.
     let report = scan_content(&fixture("symbology/databar-gtin.png"));
     let d = one(&report);
     assert_eq!(d.symbology, Symbology::DataBar);
     assert_content(d, DATABAR_GTIN, "native DataBar");
-    assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
+    assert_eq!(payload(d), wire(GS1_GTIN_ONLY));
 }
 
 #[test]
@@ -2803,6 +2806,179 @@ fn n8b_a_small_databar_is_confirmed_in_every_profile() {
         let d = one(&report);
         assert_eq!(d.symbology, Symbology::DataBar, "{profile:?}");
         assert_content(d, DATABAR_GTIN, &format!("{profile:?}"));
+    }
+}
+
+// ------------------------------------------------ P · GS1 linear carriers
+//
+// bwip-js 4.11.4 renders (fixtures/symbology/CONTENT-FIXTURES.md), each read
+// back by zxing-cpp with the symbology identifier its comment names.
+
+/// The GS1 payload of AI (01) `09506000134352` alone, conformant.
+const GS1_GTIN_ONLY: &str = r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#;
+
+/// The GS1 payload of `(01)09506000134352(10)ABC123(21)SER42`, conformant.
+const GS1_GTIN_LOT_SERIAL: &str = r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#;
+
+#[test]
+fn p1_gs1_128_transmits_every_later_fnc1_as_gs() {
+    // ISO/IEC 15417 and GS1 General Specifications 5.4.6.4 / 5.4.7.4: the
+    // FNC1 in first position is not transmitted (`]C1` states it); every
+    // later FNC1 is, as GS (0x1D). `(01)09506000134352(10)ABC123(21)SER42`:
+    // the variable-length lot ends at an FNC1 (zxing-cpp: `]C1`). Without
+    // the GS the lot swallowed the serial and the report called it conformant.
+    let report = scan_content(&fixture("symbology/gs1-128-lot-then-serial.png"));
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::Code128);
+    assert_content(
+        d,
+        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first"}"#,
+        "GS1-128 lot then serial",
+    );
+    assert_eq!(payload(d), wire(GS1_GTIN_LOT_SERIAL));
+}
+
+#[test]
+fn p2_gs1_128_with_its_variable_element_first_keeps_the_gtin() {
+    // `(10)ABC123(01)09506000134352(21)SER42` (zxing-cpp: `]C1`): without the
+    // GS after the lot, the GTIN disappeared into it
+    let report = scan_content(&fixture("symbology/gs1-128-lot-first.png"));
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::Code128);
+    assert_content(
+        d,
+        r#"{"text":"10ABC123\u001d010950600013435221SER42","raw":"MTBBQkMxMjMdMDEwOTUwNjAwMDEzNDM1MjIxU0VSNDI=","charset":"utf8","fnc1":"first"}"#,
+        "GS1-128 lot first",
+    );
+    assert_eq!(
+        payload(d),
+        wire(
+            r#"{"kind":"gs1","elements":[{"ai":"10","value":"ABC123"},{"ai":"01","value":"09506000134352"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#
+        )
+    );
+}
+
+#[test]
+fn p3_code_128_without_fnc1_is_unchanged() {
+    // the GS1 transmission rules touch FNC1 only: plain Code 128 (zxing-cpp:
+    // `]C0`) keeps its text, bytes and payload
+    for (name, expected) in [
+        (
+            "code128-stock-4827.png",
+            r#"{"text":"STOCK-4827","raw":"U1RPQ0stNDgyNw==","charset":"utf8"}"#,
+        ),
+        (
+            "code128.png",
+            r#"{"text":"QRCAI-0042","raw":"UVJDQUktMDA0Mg==","charset":"utf8"}"#,
+        ),
+    ] {
+        let report = scan_content(&fixture(&format!("symbology/{name}")));
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::Code128, "{name}");
+        assert_content(d, expected, name);
+        assert_eq!(payload(d), wire(r#"{"kind":"text"}"#), "{name}");
+    }
+}
+
+#[test]
+fn p4_a_stacked_omnidirectional_databar_is_a_gtin() {
+    // GS1 General Specifications 5.5.4.1, as n8 (zxing-cpp: `]e0`
+    // `(01)09506000134352`): the stacked forms carry the same AI (01)
+    let report = scan_walk(&fixture("symbology/databar-stacked-omni-gtin.png"));
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::DataBar);
+    assert_content(d, DATABAR_GTIN, "DataBar Stacked Omnidirectional");
+    assert_eq!(payload(d), wire(GS1_GTIN_ONLY));
+}
+
+#[test]
+fn p5_databar_expanded_brackets_are_an_element_string() {
+    // DataBar Expanded carries GS1 element strings only (zxing-cpp: `]e0`);
+    // the engine writes them with bracketed AIs, which the payload reads as
+    // the element string they denote. The content stays the engine's text.
+    for (name, text, raw, expected) in [
+        (
+            "databar-expanded-stacked-lot-serial.png",
+            "(01)09506000134352(10)ABC123(21)SER42",
+            "KDAxKTA5NTA2MDAwMTM0MzUyKDEwKUFCQzEyMygyMSlTRVI0Mg==",
+            GS1_GTIN_LOT_SERIAL,
+        ),
+        (
+            "databar-expanded-bwipp-regression.png",
+            "(01)09506000134352(10)DEMO",
+            "KDAxKTA5NTA2MDAwMTM0MzUyKDEwKURFTU8=",
+            r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"DEMO"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#,
+        ),
+    ] {
+        let report = scan_walk(&fixture(&format!("symbology/{name}")));
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::DataBarExpanded, "{name}");
+        assert_eq!(
+            content(d),
+            serde_json::json!({"text": text, "raw": raw, "charset": "utf8"}),
+            "{name}"
+        );
+        assert_eq!(payload(d), wire(expected), "{name}");
+    }
+}
+
+#[test]
+fn p6_an_itf_of_fourteen_digits_is_a_gtin_only_with_a_valid_check_digit() {
+    // ITF-14 (GS1 General Specifications 5.3): 14 digits whose mod-10 check
+    // digit validates are a GTIN-14, as zxing-cpp states with `]I1`
+    let report = scan_content(&fixture("symbology/itf14.png"));
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::Itf);
+    assert_content(
+        d,
+        r#"{"text":"15400141288763","raw":"MTU0MDAxNDEyODg3NjM=","charset":"utf8"}"#,
+        "ITF-14",
+    );
+    assert_eq!(
+        payload(d),
+        wire(
+            r#"{"kind":"gs1","elements":[{"ai":"01","value":"15400141288763"}],"gtin":"15400141288763","conformant":true,"issues":[]}"#
+        )
+    );
+    // 14 digits with a wrong check digit are no GTIN (zxing-cpp: `]I0`):
+    // text, as before
+    let report = scan_content(&fixture("symbology/itf-14-digits-bad-check.png"));
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::Itf);
+    assert_content(
+        d,
+        r#"{"text":"09506000134351","raw":"MDk1MDYwMDAxMzQzNTE=","charset":"utf8"}"#,
+        "ITF with a bad check digit",
+    );
+    assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
+}
+
+#[test]
+fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
+    // `databaromnicomposite` `(01)09506000134352|(10)ABC123`: the linear
+    // component's linkage flag is set (ISO/IEC 24724), and rxing writes the
+    // flag as a leading `1` followed by a check digit over those fourteen
+    // digits, 15 characters in all. The scanner drops the flag and computes
+    // the GTIN-14 check digit from the 13 data digits: the `2` the GTIN ends
+    // with is that computed digit, never rxing's. The 2D component is not
+    // read, so the element string is incomplete: the payload says so.
+    // zxing-cpp reads the linear part as `]e0` `(01)09506000134352`.
+    for profile in [ScanProfile::Frame, ScanProfile::Full] {
+        let report = scan_with(
+            &fixture("symbology/databar-omni-composite-linked.png"),
+            profile.clone(),
+            None,
+        );
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::DataBar, "{profile:?}");
+        assert_content(d, DATABAR_GTIN, &format!("composite {profile:?}"));
+        assert_eq!(
+            payload(d),
+            wire(
+                r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["linked composite component not read: the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)"]}"#
+            ),
+            "{profile:?}"
+        );
     }
 }
 

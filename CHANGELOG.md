@@ -8,6 +8,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
+- **GS1 DataBar and ITF-14 payloads are `gs1`.** These symbologies carry
+  GS1 data by definition, and their payload was `{"kind":"text"}`:
+  - a GS1 DataBar (Omnidirectional, Truncated, Stacked, Stacked
+    Omnidirectional) is now its GTIN-14, AI 01, like EAN/UPC (GS1 General
+    Specifications 5.5.4.1);
+  - a DataBar Expanded whose text is in bracketed form
+    (`(01)09506000134352(10)ABC123`) is now the element string the brackets
+    denote, with every element validated; any other DataBar Expanded text
+    is classified as before;
+  - an ITF of exactly 14 digits with a valid check digit is now an ITF-14
+    GTIN; any other ITF text, a 14-digit one with a wrong check digit
+    included, stays `text`.
+
+  `content` is unchanged for all of them (spec/05 § Symbology-aware
+  routing). A consumer that read the GTIN of these symbols from `text` reads
+  it from `payload.gtin` or `payload.elements`.
+
 - **A score judgment no longer decodes the same image twice.** A stress cell
   often hands a reader an image the judgment already read: on a crisp design
   the binarization of a contrast cell is, byte for byte, the binarization of
@@ -56,6 +73,34 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     their platform's instruction or library and are unchanged.
 
 ### Fixed
+
+- **GS1-128 keeps the separator after a variable-length element.** A
+  Code 128 symbol's FNC1 characters now reach `content.text` and
+  `content.raw` as ISO/IEC 15417 transmits them: an FNC1 in first position
+  or right after the first data character is not transmitted (the
+  identifier says it), and every later one is the byte 0x1D (GS). The GS1-128
+  symbol `(01)09506000134352(10)ABC123(21)SER42` was read as
+  `010950600013435210ABC12321SER42`, which ran the serial number into the
+  lot number: a conformant payload of two elements, lot `ABC12321SER42`. It
+  is now `010950600013435210ABC123` GS `21SER42`, three elements. With the
+  lot first, `(10)ABC123(01)09506000134352(21)SER42`, the lot swallowed the
+  GTIN and the serial number (one non-conformant element, no `gtin`); the
+  payload now has its three elements and its GTIN (spec/01 § `fnc1`). The
+  walk, the score cells and a restricted `formats` pass all read the same
+  bytes. Code 128 symbols without FNC1 are unchanged; one that is not GS1
+  but holds an FNC1 elsewhere than in first or second position gains that
+  GS byte too, as zxing-cpp reads it.
+
+- **A GS1 DataBar printed with a composite component is detected.** A
+  DataBar whose linkage flag announces a 2D component (ISO/IEC 24724) came
+  back with 15 digits, the flag first and a check digit over all of them,
+  and the read was refused: the symbol was not detected at all. It is now
+  published as its GTIN-14, the check digit computed from its 13 data
+  digits, with a `gs1` payload that is not conformant and carries the
+  stable issue `linked composite component not read: the element string
+  continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC
+  24724)` (spec/05 § Symbology-aware routing, spec/07 property 6). The 2D
+  component itself is still not read.
 
 - **Flutter: the iOS pod has the package's version.** The podspec spelled
   `0.4.0`, so an app's `Podfile.lock` listed the pod at that version whatever

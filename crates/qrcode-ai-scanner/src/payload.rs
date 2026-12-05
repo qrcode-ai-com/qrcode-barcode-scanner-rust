@@ -57,9 +57,11 @@ pub enum Payload {
         /// Longitude in degrees, validated to [-180, 180].
         lon: f64,
     },
-    /// GS1 element string (FNC1-in-first-position QR — symbology `]Q3`/`]Q4`).
-    /// `conformant` = every element parsed AND validated against the `GenSpecs`
-    /// subset; each issue names its violated criterion.
+    /// GS1 element string: an FNC1-in-first-position symbol (QR `]Q3`/`]Q4`,
+    /// Data Matrix, GS1-128) or a GS1 linear carrier (EAN/UPC, `DataBar`,
+    /// `DataBar` Expanded, ITF-14). `conformant` = every element parsed AND
+    /// validated against the `GenSpecs` subset; each issue names its
+    /// violated criterion.
     Gs1 {
         /// Parsed `(AI, value)` element strings, in symbol order.
         elements: Vec<crate::gs1::Gs1Element>,
@@ -383,6 +385,103 @@ pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload 
                 "GTIN check digit invalid for '{gtin_digits}' (GenSpecs 7.2.7)"
             )]
         },
+    }
+}
+
+/// The issue of a GS1 `DataBar` whose linkage flag (ISO/IEC 24724) says a 2D
+/// composite component carries the rest of its message, when the scanner
+/// read the linear component alone: its element string is incomplete.
+/// Stable wording: consumers may match it.
+pub(crate) const LINKED_COMPOSITE_NOT_READ: &str = "linked composite component not read: \
+     the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)";
+
+/// Classify the data of a GS1 linear carrier other than EAN/UPC (spec/05):
+///
+/// - `DataBar` (Omnidirectional, Truncated, Stacked, Stacked
+///   Omnidirectional): the symbol always carries AI (01), transmitted as
+///   `]e0` `01` + its 14 digits (GS1 General Specifications 5.5.4.1), so
+///   its digits are routed like a retail GTIN. `linked_composite`: the
+///   linkage flag announced a 2D component the scanner did not read, so the
+///   payload carries [`LINKED_COMPOSITE_NOT_READ`] and is not conformant.
+/// - `DataBar` Expanded whose text is in bracketed form (`(01)…(10)…`, the
+///   engine's rendering): the element string it denotes, classified as
+///   FNC1 data.
+/// - ITF whose text is exactly 14 ASCII digits with a valid mod-10 check
+///   digit: ITF-14, AI (01) (GS1 General Specifications 5.3; zxing-cpp
+///   states `]I1` exactly then).
+///
+/// `None`: none of these; the caller's text classifier decides, as before.
+pub(crate) fn classify_gs1_carrier(
+    text: &str,
+    symbology: Symbology,
+    linked_composite: bool,
+) -> Option<Payload> {
+    match symbology {
+        Symbology::DataBar => {
+            let mut payload = classify_retail_gtin(text, symbology);
+            if linked_composite
+                && let Payload::Gs1 {
+                    conformant, issues, ..
+                } = &mut payload
+            {
+                *conformant = false;
+                issues.push(LINKED_COMPOSITE_NOT_READ.to_owned());
+            }
+            Some(payload)
+        }
+        Symbology::DataBarExpanded => {
+            bracketed_element_string(text).map(|data| classify_fnc1(&data))
+        }
+        Symbology::Itf
+            if text.len() == 14
+                && text.bytes().all(|b| b.is_ascii_digit())
+                && crate::gs1::check_digit_ok(text) =>
+        {
+            Some(classify_retail_gtin(text, symbology))
+        }
+        _ => None,
+    }
+}
+
+/// The AI of a bracket marker at the head of `s` — `(` + 2 to 4 ASCII
+/// digits + `)` — and what follows the marker.
+fn bracket_marker(s: &str) -> Option<(&str, &str)> {
+    let rest = s.strip_prefix('(')?;
+    // the closing bracket is ASCII: its index is a char boundary, whatever
+    // precedes it
+    let close = rest.bytes().take(5).position(|b| b == b')')?;
+    let ai = rest.get(..close)?;
+    ((2..=4).contains(&close) && ai.bytes().all(|b| b.is_ascii_digit()))
+        .then(|| rest.get(close + 1..).map(|after| (ai, after)))
+        .flatten()
+}
+
+/// The element string a bracketed GS1 text denotes: `(01)09506000134352(10)
+/// ABC123` → `0109506000134352` GS `10ABC123`, each AI followed by its
+/// value and a GS (0x1D) after every element but the last, which
+/// [`crate::gs1::parse_element_string`] accepts after any element. `None`
+/// when the text does not start with a bracket marker.
+///
+/// A value that itself contains a marker-shaped sequence (`(` + 2 to 4
+/// digits + `)`) is ambiguous in bracketed form: it is split there. The
+/// coming GS1 syntax layer will resolve such values with the AI lengths.
+fn bracketed_element_string(text: &str) -> Option<String> {
+    let (mut ai, mut rest) = bracket_marker(text)?;
+    let mut out = String::with_capacity(text.len());
+    loop {
+        let next = rest.match_indices('(').find_map(|(at, _)| {
+            let tail = rest.get(at..)?;
+            bracket_marker(tail).map(|marker| (at, marker))
+        });
+        out.push_str(ai);
+        let Some((at, (next_ai, after))) = next else {
+            out.push_str(rest);
+            return Some(out);
+        };
+        out.push_str(rest.get(..at)?);
+        out.push('\u{1d}');
+        ai = next_ai;
+        rest = after;
     }
 }
 
@@ -875,6 +974,169 @@ mod tests {
         ));
     }
 
+    /// A `gs1` payload of `(ai, value)` elements, as the parser verdicts.
+    fn gs1(elements: &[(&str, &str)], gtin: Option<&str>, issues: &[&str]) -> Payload {
+        Payload::Gs1 {
+            elements: elements
+                .iter()
+                .map(|(ai, value)| crate::gs1::Gs1Element {
+                    ai: (*ai).to_owned(),
+                    value: (*value).to_owned(),
+                })
+                .collect(),
+            gtin: gtin.map(str::to_owned),
+            conformant: issues.is_empty(),
+            issues: issues.iter().map(|issue| (*issue).to_owned()).collect(),
+        }
+    }
+
+    #[test]
+    fn a_databar_is_its_gtin_14() {
+        // GS1 General Specifications 5.5.4.1: AI (01) + the 14 digits
+        let gtin = Some("09506000134352");
+        assert_eq!(
+            classify_gs1_carrier("09506000134352", Symbology::DataBar, false),
+            Some(gs1(&[("01", "09506000134352")], gtin, &[]))
+        );
+        // linked to a composite component the scanner did not read: the
+        // same GTIN, an incomplete message
+        assert_eq!(
+            classify_gs1_carrier("09506000134352", Symbology::DataBar, true),
+            Some(gs1(
+                &[("01", "09506000134352")],
+                gtin,
+                &[LINKED_COMPOSITE_NOT_READ]
+            ))
+        );
+        assert_eq!(
+            LINKED_COMPOSITE_NOT_READ,
+            "linked composite component not read: the element string continues in the 2D \
+             component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)"
+        );
+        // the flag is a DataBar fact: no other carrier takes it
+        assert_eq!(
+            classify_gs1_carrier("15400141288763", Symbology::Itf, true),
+            Some(gs1(
+                &[("01", "15400141288763")],
+                Some("15400141288763"),
+                &[]
+            ))
+        );
+    }
+
+    #[test]
+    fn databar_expanded_brackets_denote_an_element_string() {
+        let read = |text: &str| classify_gs1_carrier(text, Symbology::DataBarExpanded, false);
+        assert_eq!(
+            read("(01)09506000134352(10)ABC123(21)SER42"),
+            Some(gs1(
+                &[("01", "09506000134352"), ("10", "ABC123"), ("21", "SER42")],
+                Some("09506000134352"),
+                &[]
+            ))
+        );
+        // a four-digit AI and a fixed-length element after it
+        assert_eq!(
+            read("(01)09506000134352(3103)000750(17)271231"),
+            Some(gs1(
+                &[
+                    ("01", "09506000134352"),
+                    ("3103", "000750"),
+                    ("17", "271231")
+                ],
+                Some("09506000134352"),
+                &[]
+            ))
+        );
+        // the element string it stands for is the FNC1 data's
+        assert_eq!(
+            bracketed_element_string("(10)ABC123(01)09506000134352(21)SER42").as_deref(),
+            Some("10ABC123\u{1d}0109506000134352\u{1d}21SER42")
+        );
+        // bracketed but invalid: a gs1 verdict with its issues, never text
+        assert!(matches!(
+            read("(01)09506000134353"),
+            Some(Payload::Gs1 {
+                conformant: false,
+                ..
+            })
+        ));
+        // a value holding a marker-shaped sequence is split there (the
+        // ambiguity of the bracketed form)
+        assert_eq!(
+            bracketed_element_string("(10)AB(99)CD").as_deref(),
+            Some("10AB\u{1d}99CD")
+        );
+        // brackets that are no marker stay inside the value
+        assert_eq!(
+            bracketed_element_string("(10)A(1)B(12345)C(9A)").as_deref(),
+            Some("10A(1)B(12345)C(9A)")
+        );
+        // not bracketed: the caller's text classifier decides
+        for text in [
+            "0109506000134352",
+            "",
+            "(1)x",
+            "(12345)x",
+            "(0a)x",
+            "x(01)09506000134352",
+            "(01",
+        ] {
+            assert_eq!(read(text), None, "{text:?}");
+        }
+    }
+
+    #[test]
+    fn an_itf_of_14_digits_is_a_gtin_only_with_its_check_digit() {
+        let read = |text: &str| classify_gs1_carrier(text, Symbology::Itf, false);
+        assert_eq!(
+            read("15400141288763"),
+            Some(gs1(
+                &[("01", "15400141288763")],
+                Some("15400141288763"),
+                &[]
+            ))
+        );
+        assert_eq!(
+            read("09506000134352"),
+            Some(gs1(
+                &[("01", "09506000134352")],
+                Some("09506000134352"),
+                &[]
+            ))
+        );
+        for text in [
+            "09506000134351",
+            "0950600013435",
+            "109506000134352",
+            "0109506000134352",
+            "0950600013435a",
+            "",
+        ] {
+            assert_eq!(read(text), None, "{text:?}");
+        }
+    }
+
+    #[test]
+    fn other_symbologies_are_no_gs1_carrier_here() {
+        for symbology in [
+            Symbology::Code128,
+            Symbology::Code39,
+            Symbology::QrCode,
+            Symbology::DataMatrix,
+            Symbology::Ean13,
+        ] {
+            assert_eq!(
+                classify_gs1_carrier("(01)09506000134352", symbology, false),
+                None
+            );
+            assert_eq!(
+                classify_gs1_carrier("09506000134352", symbology, true),
+                None
+            );
+        }
+    }
+
     proptest::proptest! {
         #[test]
         fn classify_never_panics(s in ".*") {
@@ -884,6 +1146,18 @@ mod tests {
         #[test]
         fn classify_fnc1_never_panics(s in ".*") {
             let _ = classify_fnc1(&s);
+        }
+
+        #[test]
+        fn classify_gs1_carrier_never_panics(
+            s in ".*",
+            bracketed in "[()0-9A-Z\u{1d}é]{0,40}",
+            linked in proptest::bool::ANY,
+        ) {
+            for symbology in [Symbology::DataBar, Symbology::DataBarExpanded, Symbology::Itf] {
+                let _ = classify_gs1_carrier(&s, symbology, linked);
+                let _ = classify_gs1_carrier(&bracketed, symbology, linked);
+            }
         }
     }
 }

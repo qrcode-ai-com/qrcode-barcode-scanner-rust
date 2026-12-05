@@ -1323,6 +1323,7 @@ mod tests {
             photometric_inverted: false,
             engines: vec![crate::report::EngineKind::Rqrr],
             occurrences: vec![crate::engine::occurrence::Footprint::unavailable()],
+            linked_composite: false,
         }
     }
 

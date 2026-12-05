@@ -72,6 +72,32 @@ row was regenerated with those options and matched the committed bytes.
 The composite's PNG bytes depend on the browser's encoder: a fresh render
 gives the same pixels and other bytes, so only this sha256 names the file.
 
+### GS1 linear carriers
+
+Inputs of the `p1` to `p7` rows of `tests/exact_content.rs` and of the
+engine's GS1-128 unit test (spec/05 § Symbology-aware routing, spec/01
+§ `fnc1`). Same writer, bwip-js 4.11.4, `bwipjs.toBuffer(options)` with
+`scale: 4, paddingwidth: 12, paddingheight: 12, backgroundcolor: 'FFFFFF'`
+plus the options listed; each was regenerated with those options and
+matched the committed bytes. zxing-cpp 3.1.1 (`zxingcpp.read_barcodes`)
+reads each back with the symbology identifier and text listed, the
+independent reading the tests pin against.
+
+| File | `bcid` | Input | Extra options (size) | zxing-cpp reads | sha256 |
+|---|---|---|---|---|---|
+| `gs1-128-lot-then-serial.png` | `gs1-128` | `(01)09506000134352(10)ABC123(21)SER42` | none (1336 × 241) | `]C1` `(01)09506000134352(10)ABC123(21)SER42` | `ee3a5ca28fb9fd98b58edce75fb749ddc6c46c968eb3fe7610f7fd8e29bfd52c` |
+| `gs1-128-lot-first.png` | `gs1-128` | `(10)ABC123(01)09506000134352(21)SER42` | none (1336 × 241) | `]C1` `(10)ABC123(01)09506000134352(21)SER42` | `28dbac5362d26237dca8afe099e1f7f116751272aeba0efb549ea44892d0a734` |
+| `databar-stacked-omni-gtin.png` | `databarstackedomni` | `(01)09506000134352` | none (296 × 372) | `]e0` `(01)09506000134352` | `2a9ea577cecd150e87c2c2cc463ff4045e17df68adf9b5be9ec24bbeb5b40396` |
+| `databar-expanded-stacked-lot-serial.png` | `databarexpandedstacked` | `(01)09506000134352(10)ABC123(21)SER42` | `segments: 4` (504 × 676) | `]e0` `(01)09506000134352(10)ABC123(21)SER42` | `c35378b1e568353f4e858d05b37478b349bda06a227b880efc71f4a9f3665e6d` |
+| `itf-14-digits-bad-check.png` | `interleaved2of5` | `09506000134351` (14 digits, wrong check digit) | none (636 × 385) | `]I0` `09506000134351` | `01f5e55810a6f879321c5f25515bb8dc6bbc46e0a1ad86e408eedddad7d1130a` |
+| `databar-omni-composite-linked.png` | `databaromnicomposite` | `(01)09506000134352\|(10)ABC123` (linkage flag set, CC-A component above) | none (496 × 256) | `]e0` `(01)09506000134352` (the linear component; the 2D component is not read) | `8ebb366f042de914286d18926bdcfabd62b57fb4f0e143d2dd031f76277c197b` |
+
+The same zxing-cpp reads `itf14.png` as `]I1` `15400141288763`, `code128.png`
+as `]C0` `QRCAI-0042`, `code128-stock-4827.png` as `]C0` `STOCK-4827`,
+`databar-gtin.png` as `]e0` `(01)09506000134352` and
+`databar-expanded-bwipp-regression.png` as `]e0`
+`(01)09506000134352(10)DEMO`.
+
 ## Installed-package composites
 
 Inputs of the shared truth set every installed-package consumer runs,

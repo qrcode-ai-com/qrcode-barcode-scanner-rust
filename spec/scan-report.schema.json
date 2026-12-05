@@ -1425,7 +1425,7 @@
       }
     },
     "Fnc1Position": {
-      "description": "FNC1 position (ISO/IEC 18004 7.4.8; AIM identifiers ]Q3-]Q6, ]d2/]d3/]d5/]d6, ]C1/]C2). first: GS1 mode, raw holds GS1 element-string data (QR and Data Matrix transmit 0x1D between fields; GS1-128 read by the current engine does not). second: AIM application mode, raw starts with the application indicator.",
+      "description": "FNC1 position (ISO/IEC 18004 7.4.8; AIM identifiers ]Q3-]Q6, ]d2/]d3/]d5/]d6, ]C1/]C2). first: GS1 mode, raw holds GS1 element-string data (QR, Data Matrix and GS1-128 transmit 0x1D between fields). second: AIM application mode, raw starts with the application indicator.",
       "enum": [
         "first",
         "second"

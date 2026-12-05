@@ -48,9 +48,10 @@ export type Payload =
   | { kind: "tel"; number: string }
   | { kind: "geo"; lat: number; lon: number }
   /**
-   * GS1 element string (FNC1-in-first-position QR, symbology ]Q3/]Q4).
-   * `conformant` = validator-clean against the GenSpecs subset; every
-   * issue string names its violated criterion.
+   * GS1 element string: an FNC1-in-first-position symbol (QR ]Q3/]Q4,
+   * Data Matrix, GS1-128) or a GS1 linear carrier (EAN/UPC, DataBar,
+   * DataBar Expanded, ITF-14). `conformant` = validator-clean against the
+   * GenSpecs subset; every issue string names its violated criterion.
    */
   | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[] }
   /**
