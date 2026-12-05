@@ -1,0 +1,126 @@
+//! Robustness: random strings biased towards GS1 syntax, and valid element strings of every AI
+//! before and after random mutations.
+//!
+//! The parser must return without panicking; every element it reports must be a dictionary
+//! AI whose AI and value stand together in the input; and whenever the syntax is clean the
+//! elements must survive their own transmitted rendering unchanged.
+
+use proptest::prelude::*;
+
+use super::generate::{Rng, Samples, ai_value, mutate, random_elements, render};
+use super::{pairs, syntax_codes};
+use crate::gs1::dict::{entries, lookup};
+use crate::gs1::element::Parsed;
+use crate::gs1::parse::{check_value, parse_element_strings};
+
+const MUTATED_CASES: usize = 20_000;
+
+fn owned_pairs(parsed: &Parsed<'_>) -> Vec<(String, String)> {
+    pairs(parsed)
+        .into_iter()
+        .map(|(ai, value)| (ai.to_owned(), value.to_owned()))
+        .collect()
+}
+
+/// Checks the invariants of one result; returns whether its syntax was clean.
+fn check(input: &str, parsed: &Parsed<'_>) -> bool {
+    for element in &parsed.elements {
+        assert!(lookup(element.ai()).is_some(), "{input:?}: {element:?}");
+        assert!(
+            input.contains(&format!("{}{}", element.ai(), element.value())),
+            "{input:?}: {element:?}"
+        );
+    }
+    if !syntax_codes(parsed).is_empty() {
+        return false;
+    }
+    let expected = owned_pairs(parsed);
+    let rendered = render(&expected);
+    let again = parse_element_strings(&rendered);
+    assert_eq!(syntax_codes(&again), [], "{input:?} -> {rendered:?}");
+    assert_eq!(owned_pairs(&again), expected, "{input:?} -> {rendered:?}");
+    true
+}
+
+#[test]
+fn every_ai_round_trips_with_valid_values() {
+    let samples = Samples::load();
+    let mut rng = Rng::new(0x4753_3141_4C4C_4149);
+    for entry in entries() {
+        for _ in 0..8 {
+            let value = ai_value(&mut rng, &samples, entry);
+            let elements = vec![(entry.ai().to_owned(), value.clone())];
+            let data = render(&elements);
+            let parsed = parse_element_strings(&data);
+            assert_eq!(syntax_codes(&parsed), [], "{data:?}: {:?}", parsed.issues);
+            assert_eq!(owned_pairs(&parsed), elements, "{data:?}");
+            assert_eq!(
+                check_value(entry.ai(), &value),
+                [],
+                "({}){value}",
+                entry.ai()
+            );
+        }
+    }
+}
+
+#[test]
+fn mutated_element_strings_never_panic_and_round_trip() {
+    let samples = Samples::load();
+    let mut rng = Rng::new(0x4753_3120_4D55_5441);
+    let (mut valid_before, mut valid_after) = (0usize, 0usize);
+    for index in 0..MUTATED_CASES {
+        let elements = random_elements(&mut rng, &samples, 5);
+        let mut data = render(&elements);
+        // The unmutated rendering always parses back to the elements it came from.
+        if index % 4 == 0 {
+            let parsed = parse_element_strings(&data);
+            assert_eq!(syntax_codes(&parsed), [], "{data:?}: {:?}", parsed.issues);
+            assert_eq!(owned_pairs(&parsed), elements, "{data:?}");
+            valid_before += 1;
+        }
+        for _ in 0..rng.range(1, 3) {
+            data = mutate(&mut rng, &data);
+        }
+        if check(&data, &parse_element_strings(&data)) {
+            valid_after += 1;
+        }
+    }
+    assert_eq!(valid_before, MUTATED_CASES / 4);
+    // Mutations break most strings but not all (a changed value can still be valid).
+    assert!(valid_after > MUTATED_CASES / 50, "{valid_after}");
+    assert!(valid_after < MUTATED_CASES / 2, "{valid_after}");
+}
+
+/// Strings biased towards GS1 syntax: digits, separators, AIs that take any CSET 82 text, a
+/// valid GTIN, and characters outside every character set.
+fn biased() -> impl Strategy<Value = String> {
+    let piece = prop_oneof![
+        8 => proptest::sample::select(vec![
+            "0", "1", "2", "3", "4", "7", "9", "A", "z", "-", "/", "%", "=", " ", "\u{1d}",
+        ]),
+        2 => proptest::sample::select(vec![
+            "91", "99", "10", "17", "21", "3103", "8030", "0109521234543213", "\u{1d}\u{1d}", "é",
+            "🦋", "\u{0}",
+        ]),
+    ];
+    proptest::collection::vec(piece, 0..48).prop_map(|pieces| pieces.concat())
+}
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(2048))]
+
+    #[test]
+    fn biased_strings_never_panic(data in biased()) {
+        let parsed = parse_element_strings(&data);
+        check(&data, &parsed);
+    }
+
+    #[test]
+    fn arbitrary_strings_never_panic(data in ".*") {
+        let parsed = parse_element_strings(&data);
+        check(&data, &parsed);
+        let _ = check_value("10", &data);
+        let _ = check_value(&data, "1");
+    }
+}

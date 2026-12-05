@@ -518,11 +518,21 @@ fn non_qr(
             gtin
         }
         Symbology::Code128 => code128_transmitted(result.getText(), result.getRawBytes()),
+        Symbology::Aztec => {
+            let (text, fnc1_first) =
+                aztec_transmitted(result.getText(), result.getRawBytes(), result.getNumBits());
+            if fnc1_first {
+                detection.fnc1 = Fnc1::First;
+            }
+            text
+        }
         _ => Cow::Borrowed(result.getText()),
     };
     detection.footprint = footprint(symbology, None, result.getPoints());
     detection.raw = non_qr_raw(&text);
-    detection.fnc1 = identifier_fnc1(identifier);
+    if detection.fnc1 == Fnc1::Unobserved {
+        detection.fnc1 = identifier_fnc1(identifier);
+    }
     detection.needs_confirmation = needs_confirmation(symbology, ec_level);
     Some(detection)
 }
@@ -671,6 +681,118 @@ fn code128_transmitted<'a>(text: &'a str, codes: &[u8]) -> Cow<'a, str> {
         None => None,
     };
     transmitted.unwrap_or(Cow::Borrowed(text))
+}
+
+/// Aztec Code character tables (ISO/IEC 24778 Table 2): the codes that
+/// change tables, per table; every other code is a data character.
+mod aztec {
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    pub(super) enum Table {
+        Upper,
+        Lower,
+        Mixed,
+        Punct,
+        Digit,
+    }
+
+    /// What one code of a table does.
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    pub(super) enum Code {
+        /// A latch (`true`) or a shift (`false`) to a table.
+        Change(Table, bool),
+        /// Binary shift: the next bytes are data.
+        Binary,
+        /// Punct code 0: FLG(n), followed by the 3-bit `n`.
+        Flag,
+        /// A data character.
+        Data,
+    }
+
+    /// The code's width in bits: 4 in Digit, 5 elsewhere.
+    pub(super) const fn width(table: Table) -> usize {
+        match table {
+            Table::Digit => 4,
+            _ => 5,
+        }
+    }
+
+    pub(super) const fn code(table: Table, value: u32) -> Code {
+        use Table::{Digit, Lower, Mixed, Punct, Upper};
+        match (table, value) {
+            (Upper | Lower | Mixed | Digit, 0) => Code::Change(Punct, false),
+            (Punct, 0) => Code::Flag,
+            (Upper | Mixed, 28) => Code::Change(Lower, true),
+            (Lower, 28) | (Digit, 15) => Code::Change(Upper, false),
+            (Upper | Lower, 29) => Code::Change(Mixed, true),
+            (Upper | Lower, 30) => Code::Change(Digit, true),
+            (Mixed, 29) | (Punct, 31) | (Digit, 14) => Code::Change(Upper, true),
+            (Mixed, 30) => Code::Change(Punct, true),
+            (Upper | Lower | Mixed, 31) => Code::Binary,
+            _ => Code::Data,
+        }
+    }
+}
+
+/// Whether an Aztec symbol's message starts with FNC1: FLG(0) before any
+/// data character (ISO/IEC 24778 7.3.1.2, FNC1 in first position: GS1 data,
+/// symbology identifier `]z1`). `bits` holds the corrected data bits, most
+/// significant first (rxing's raw bytes and bit count); table changes and
+/// ECI flags (FLG(1) to FLG(6) and their digits) are no data. Tables change
+/// as rxing's decoder changes them (a shift returns to the table it was
+/// invoked from, a shift included). rxing 0.9.4 does not report the FNC1:
+/// it states `]z0` and writes it as a GS (0x1D).
+fn aztec_fnc1_first(bits: &[u8], num_bits: usize) -> bool {
+    use aztec::{Code, Table};
+    let mut at = 0usize;
+    let mut read = |width: usize| -> Option<u32> {
+        let end = at.checked_add(width).filter(|end| *end <= num_bits)?;
+        let mut value = 0u32;
+        for index in at..end {
+            let byte = bits.get(index / 8)?;
+            value = (value << 1) | u32::from((byte >> (7 - index % 8)) & 1);
+        }
+        at = end;
+        Some(value)
+    };
+    let (mut latch, mut current) = (Table::Upper, Table::Upper);
+    loop {
+        let Some(value) = read(aztec::width(current)) else {
+            return false;
+        };
+        match aztec::code(current, value) {
+            Code::Change(table, is_latch) => {
+                latch = if is_latch { table } else { current };
+                current = table;
+            }
+            Code::Flag => match read(3) {
+                Some(0) => return true,
+                Some(n @ 1..=6) => {
+                    // an ECI designator: n digits of 4 bits, then back
+                    let digits = usize::try_from(4 * n).ok().and_then(&mut read);
+                    if digits.is_none() {
+                        return false;
+                    }
+                    current = latch;
+                }
+                _ => return false,
+            },
+            Code::Binary | Code::Data => return false,
+        }
+    }
+}
+
+/// What ISO/IEC 24778 transmits for an Aztec read: an FNC1 in first
+/// position is not transmitted (the `]z1` identifier says it), any later
+/// FNC1 is a GS (0x1D). rxing 0.9.4 writes a GS for every FLG(0): the
+/// first character is taken off when the symbol's bits
+/// ([`aztec_fnc1_first`]) put an FNC1 there and rxing wrote it, so a symbol
+/// whose data starts with a GS character reads exactly as before. Returns
+/// the text and whether FNC1 stands in first position.
+fn aztec_transmitted<'a>(text: &'a str, bits: &[u8], num_bits: usize) -> (Cow<'a, str>, bool) {
+    match text.strip_prefix('\u{1d}') {
+        Some(rest) if aztec_fnc1_first(bits, num_bits) => (Cow::Borrowed(rest), true),
+        _ => (Cow::Borrowed(text), false),
+    }
 }
 
 /// rxing 0.9.3's grid sampler default for a corner no sampling region
@@ -1636,6 +1758,109 @@ mod tests {
                 .find(|d| d.symbology == Symbology::Pdf417)
                 .unwrap_or_else(|| panic!("{name}: a PDF417 read"));
             assert!(!d.needs_confirmation, "{name}");
+        }
+    }
+
+    /// A bit string (spaces ignored) packed most significant bit first, as
+    /// rxing's raw bytes, and its bit count.
+    fn aztec_bits(bits: &str) -> (Vec<u8>, usize) {
+        let bits: Vec<bool> = bits
+            .chars()
+            .filter(|c| *c != ' ')
+            .map(|c| c == '1')
+            .collect();
+        let mut bytes = vec![0u8; bits.len().div_ceil(8)];
+        for (index, bit) in bits.iter().enumerate() {
+            if *bit {
+                bytes[index / 8] |= 0x80 >> (index % 8);
+            }
+        }
+        (bytes, bits.len())
+    }
+
+    #[test]
+    fn an_aztec_fnc1_counts_as_first_before_any_data_character() {
+        // ISO/IEC 24778 Table 2: Upper P/S 00000, Punct FLG 00000 then n in 3
+        // bits; FLG(0) is FNC1
+        let first = |bits: &str| {
+            let (bytes, n) = aztec_bits(bits);
+            super::aztec_fnc1_first(&bytes, n)
+        };
+        assert!(first("00000 00000 000"));
+        assert!(first("00000 00000 000 00010"), "data after it");
+        // a table change is no data: D/L, then Digit P/S (4 bits), FLG(0)
+        assert!(first("11110 0000 00000 000"));
+        // L/L, then Lower U/S (a shift to Upper), then Upper P/S, FLG(0)
+        assert!(first("11100 11100 00000 00000 000"));
+        // an ECI before it (FLG(1), one 4-bit digit) is no data either
+        assert!(first("00000 00000 001 0011 00000 00000 000"));
+        // a data character first: Upper `A`, Mixed GS (M/L 11101, code 17),
+        // Punct `!` (P/S, code 6)
+        assert!(!first("00010 00000 00000 000"));
+        assert!(!first("11101 10001"));
+        assert!(!first("00000 00110"));
+        // binary shift, FLG(7) and data that ends early
+        assert!(!first("11111 00001 01000001"));
+        assert!(!first("00000 00000 111"));
+        assert!(!first("00000 00000"));
+        assert!(!first("00000 00000 010 0011"));
+        assert!(!first(""));
+        // the bit count bounds the walk, not the bytes
+        let (bytes, _) = aztec_bits("00000 00000 000");
+        assert!(!super::aztec_fnc1_first(&bytes, 12));
+    }
+
+    #[test]
+    fn an_aztec_fnc1_in_first_position_is_not_transmitted() {
+        let (fnc1, n) = aztec_bits("00000 00000 000");
+        let (literal, m) = aztec_bits("11101 10001");
+        // rxing wrote the FNC1 as a GS: taken off, FNC1 first
+        assert_eq!(
+            super::aztec_transmitted("\u{1d}0109506000134352", &fnc1, n),
+            (std::borrow::Cow::Borrowed("0109506000134352"), true)
+        );
+        // a GS character that is data stays, and so does text with no GS
+        assert_eq!(
+            super::aztec_transmitted("\u{1d}0109506000134352", &literal, m),
+            (std::borrow::Cow::Borrowed("\u{1d}0109506000134352"), false)
+        );
+        assert_eq!(
+            super::aztec_transmitted("0109506000134352", &fnc1, n),
+            (std::borrow::Cow::Borrowed("0109506000134352"), false)
+        );
+    }
+
+    #[test]
+    fn the_aztec_fixtures_state_their_fnc1() {
+        // bwip-js 4.11.4 (fixtures/symbology/CONTENT-FIXTURES.md): FNC1 in
+        // first position (zxing-cpp `]z1`), and a GS character as data
+        // (zxing-cpp `]z0`)
+        for (name, raw, fnc1) in [
+            (
+                "d7-aztec-fnc1.png",
+                "010950600013435210ABC123\u{1d}21SER42",
+                Fnc1::First,
+            ),
+            (
+                "d7-aztec-literal-gs.png",
+                "\u{1d}010950600013435210ABC123",
+                Fnc1::Unobserved,
+            ),
+        ] {
+            let path = format!(
+                "{}/../../fixtures/symbology/{name}",
+                env!("CARGO_MANIFEST_DIR")
+            );
+            let bytes = std::fs::read(&path).unwrap();
+            let img = image::load_from_memory(&bytes).unwrap().to_luma8();
+            let (w, h) = (img.width(), img.height());
+            let found = decode(&LumaImage::new(img.into_raw(), w, h), FormatFilter::All);
+            let d = found
+                .iter()
+                .find(|d| d.symbology == Symbology::Aztec)
+                .unwrap_or_else(|| panic!("{name}: an Aztec read"));
+            assert_eq!(d.raw, raw.as_bytes(), "{name}");
+            assert_eq!(d.fnc1, fnc1, "{name}");
         }
     }
 

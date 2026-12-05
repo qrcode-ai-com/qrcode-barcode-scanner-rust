@@ -1,0 +1,192 @@
+//! Association rules between the element strings of one symbol.
+//!
+//! - `ex=`: AIs that must not appear together (an AI never excludes itself), GS1 General
+//!   Specifications 4.13.1;
+//! - `req=`: AIs that must accompany another (an AI never satisfies its own requirement),
+//!   4.13.2;
+//! - repeated AIs must carry the same value, 4.13;
+//! - AIs (253), (255) and (8003) must carry their serial component next to a digital
+//!   signature (8030), 2.6.16;
+//! - a GTIN with indicator digit 9 needs a variable measure, or for AI (01) a made-to-order
+//!   variation, 4.13.2 Table 4-5.
+//!
+//! The first three rules and the digital signature rule follow the reference GS1 Syntax
+//! Engine (validateAImutex, validateAIrequisites, validateAIrepeats,
+//! validateDigSigRequiresSerialisedKey). Unlike the reference, every violation is reported,
+//! not only the first.
+//!
+//! A scanner reads one symbol, and another symbol on the same item may carry what a
+//! requirement asks for: an unmet requirement says so. It is still an issue, so the symbol is
+//! not conformant on its own.
+
+use std::collections::BTreeSet;
+
+use super::dict::token_matches;
+use super::element::Element;
+use super::issue::{Issue, IssueCode};
+
+/// The end of the sentence of a requirement that the symbol does not meet.
+const ELSEWHERE: &str = "none is in this symbol; another symbol on the same item may carry it";
+
+/// AIs whose value must include its serial component when AI (8030) is present.
+const SERIALISED_KEYS: [&str; 3] = ["253", "255", "8003"];
+
+/// AIs that complete a variable measure GTIN: variable count and trade measures (GS1 General
+/// Specifications 4.13.2 Table 4-5, "30 OR 3nnn OR 8001", trade measures being 31nn, 32nn,
+/// 35nn and 36nn).
+const VARIABLE_MEASURE_TOKENS: [&str; 6] = ["30", "31nn", "32nn", "35nn", "36nn", "8001"];
+
+/// Checks the association rules over the elements of one symbol.
+pub(crate) fn check_associations(elements: &[Element<'_>]) -> Vec<Issue> {
+    let mut issues = Vec::new();
+    exclusions(elements, &mut issues);
+    requirements(elements, &mut issues);
+    repeats(elements, &mut issues);
+    digital_signature(elements, &mut issues);
+    variable_measure(elements, &mut issues);
+    issues
+}
+
+/// First element other than AI `own` that matches `token`.
+fn find_other<'e, 'a>(
+    elements: &'e [Element<'a>],
+    token: &str,
+    own: &str,
+) -> Option<&'e Element<'a>> {
+    elements
+        .iter()
+        .find(|element| element.ai() != own && token_matches(token, element.ai()))
+}
+
+fn exclusions(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+    let mut reported = BTreeSet::new();
+    for element in elements {
+        for token in element.entry().exclusions() {
+            for other in elements
+                .iter()
+                .filter(|other| other.ai() != element.ai() && token_matches(token, other.ai()))
+            {
+                let pair = if element.ai() < other.ai() {
+                    (element.ai(), other.ai())
+                } else {
+                    (other.ai(), element.ai())
+                };
+                if reported.insert(pair) {
+                    let (first, second) = pair;
+                    issues.push(Issue::new(
+                        IssueCode::InvalidAiPair,
+                        format!("AI ({first}) must not appear with AI ({second})"),
+                    ));
+                }
+            }
+        }
+    }
+}
+
+fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+    let mut checked = BTreeSet::new();
+    for element in elements {
+        if !checked.insert(element.ai()) {
+            continue;
+        }
+        for requirement in element.entry().requirements() {
+            let satisfied = requirement.alternatives().iter().any(|group| {
+                group
+                    .iter()
+                    .all(|token| find_other(elements, token, element.ai()).is_some())
+            });
+            if satisfied {
+                continue;
+            }
+            let wanted: Vec<String> = requirement
+                .alternatives()
+                .iter()
+                .map(|group| {
+                    group
+                        .iter()
+                        .map(|token| format!("({token})"))
+                        .collect::<Vec<_>>()
+                        .join(" + ")
+                })
+                .collect();
+            issues.push(Issue::new(
+                IssueCode::RequiredAiMissing,
+                format!(
+                    "AI ({}) requires {}{}: {ELSEWHERE}",
+                    element.ai(),
+                    if wanted.len() > 1 { "one of " } else { "" },
+                    wanted.join(", ")
+                ),
+            ));
+        }
+    }
+}
+
+fn repeats(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+    let mut reported = BTreeSet::new();
+    for (index, element) in elements.iter().enumerate() {
+        let conflict = elements
+            .iter()
+            .skip(index + 1)
+            .any(|other| other.ai() == element.ai() && other.value() != element.value());
+        if conflict && reported.insert(element.ai()) {
+            issues.push(Issue::new(
+                IssueCode::RepeatedAiDifferentValues,
+                format!(
+                    "AI ({}) appears more than once with different values",
+                    element.ai()
+                ),
+            ));
+        }
+    }
+}
+
+fn digital_signature(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+    if !elements.iter().any(|element| element.ai() == "8030") {
+        return;
+    }
+    for element in elements {
+        if SERIALISED_KEYS.contains(&element.ai())
+            && element.value().len() == element.entry().min_length()
+        {
+            issues.push(Issue::new(
+                IssueCode::SerialNotPresent,
+                format!(
+                    "AI ({}) must include its serial component when a digital signature (8030) is present",
+                    element.ai()
+                ),
+            ));
+        }
+    }
+}
+
+fn variable_measure(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+    let mut reported = BTreeSet::new();
+    for element in elements {
+        let ai = element.ai();
+        if !matches!(ai, "01" | "02")
+            || element.value().len() != 14
+            || !element.value().starts_with('9')
+            || !reported.insert(ai)
+        {
+            continue;
+        }
+        let measured = VARIABLE_MEASURE_TOKENS
+            .iter()
+            .any(|token| find_other(elements, token, ai).is_some());
+        let made_to_order = ai == "01" && find_other(elements, "242", ai).is_some();
+        if !measured && !made_to_order {
+            issues.push(Issue::new(
+                IssueCode::VariableMeasureWithoutMeasure,
+                format!(
+                    "AI ({ai}) with indicator digit 9 identifies a variable measure trade item and requires (30), a trade measure (31nn, 32nn, 35nn, 36nn) or (8001){}: {ELSEWHERE}",
+                    if ai == "01" {
+                        ", or (242) for a made-to-order variation"
+                    } else {
+                        ""
+                    }
+                ),
+            ));
+        }
+    }
+}

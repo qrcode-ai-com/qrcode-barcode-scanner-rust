@@ -467,7 +467,7 @@
           }
         },
         "fnc1": {
-          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it.",
+          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it. `first`: QR ]Q3/]Q4, Data Matrix ]d2/]d5, Code 128 ]C1, Aztec Code ]z1 (spec/01).",
           "$ref": "#/$defs/Fnc1Position"
         }
       },

@@ -2046,7 +2046,8 @@ fn d1_fnc1_first_percent_is_the_gs_separator() {
 #[test]
 fn d2_fnc1_first_double_percent_is_one_literal_percent() {
     // ISO 18004 §7.4.8.2: '%%' transmits as one '%'. Only the S5 stage
-    // reads this render; the payload is exactly that — never two GS.
+    // reads this render; the payload is exactly that — never two GS. A lot
+    // alone lacks the key it qualifies (GenSpecs 4.13.2): not conformant.
     let code = v3(|b| {
         b.push_fnc1_first_position()?;
         b.push_alphanumeric_data(b"10AB%%C")
@@ -2061,7 +2062,7 @@ fn d2_fnc1_first_double_percent_is_one_literal_percent() {
     assert_eq!(
         payload(d),
         wire(
-            r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":true,"issues":[]}"#
+            r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":false,"issues":["AI (10) requires one of (01), (02), (03), (8006), (8026): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}"#
         )
     );
     assert_eq!(d.engines, vec![EngineKind::Rescue], "{:?}", report.trace);
@@ -2980,6 +2981,111 @@ fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
             "{profile:?}"
         );
     }
+}
+
+// ------------------------------------------------------------ S · GS1 syntax
+//
+// bwip-js 4.11.4 renders (fixtures/symbology/CONTENT-FIXTURES.md § GS1 syntax
+// witnesses), each read back by zxing-cpp with the identifier its comment
+// names. The element strings are judged against the GS1 Barcode Syntax
+// Dictionary (spec/05 § GS1 syntax).
+
+/// One GS1 syntax witness: its symbology, content and payload.
+fn assert_gs1_witness(name: &str, symbology: Symbology, content_json: &str, payload_json: &str) {
+    let report = scan_content(&fixture(&format!("symbology/{name}")));
+    let d = one(&report);
+    assert_eq!(d.symbology, symbology, "{name}");
+    assert_content(d, content_json, name);
+    assert_eq!(payload(d), wire(payload_json), "{name}");
+}
+
+#[test]
+fn s1_an_ai_the_dictionary_does_not_define_is_an_error() {
+    // `^FNC1` + `418` + 13 digits (zxing-cpp: `]Q3` `4189506000134352`): AI
+    // 418 does not exist. The prefix 41 fixes its length (GenSpecs 7.8.4,
+    // Table 7-6), so the element is skipped whole and left out.
+    assert_gs1_witness(
+        "d5-ai-418.png",
+        Symbology::QrCode,
+        r#"{"text":"4189506000134352","raw":"NDE4OTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first"}"#,
+        r#"{"kind":"gs1","elements":[],"gtin":null,"conformant":false,"issues":["AI (418) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 (GenSpecs 3.2, Table 3-1)"]}"#,
+    );
+}
+
+#[test]
+fn s2_an_undefined_ai_after_a_gtin_leaves_the_gtin() {
+    // `^FNC1` `01` GTIN `3170000750` (zxing-cpp: `]Q3`, unbracketed: it
+    // cannot resolve 3170): AI 3170 does not exist; its prefix 31 fixes the
+    // length, the GTIN before it stays
+    assert_gs1_witness(
+        "d5-ai-3170.png",
+        Symbology::QrCode,
+        r#"{"text":"01095060001343523170000750","raw":"MDEwOTUwNjAwMDEzNDM1MjMxNzAwMDA3NTA=","charset":"utf8","fnc1":"first"}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["AI (3170) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 (GenSpecs 3.2, Table 3-1)"]}"#,
+    );
+}
+
+#[test]
+fn s3_a_day_the_month_does_not_have_is_an_error() {
+    // `(01)09506000134352(17)270231` (zxing-cpp: `]Q3`): 31 February 2027,
+    // which the dictionary's yymmd0 linter refuses
+    assert_gs1_witness(
+        "d6-date-feb-31.png",
+        Symbology::QrCode,
+        r#"{"text":"010950600013435217270231","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcwMjMx","charset":"utf8","fnc1":"first"}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"270231"}],"gtin":"09506000134352","conformant":false,"issues":["AI (17) value '270231': the date contains an illegal day of the month (GS1 Barcode Syntax Tests: yymmd0)"]}"#,
+    );
+}
+
+#[test]
+fn s4_day_00_is_allowed_where_the_dictionary_allows_it() {
+    // `(01)09506000134352(17)271200` (zxing-cpp: `]Q3`): day 00 means the
+    // last day of the month for AI 17 (yymmd0, GenSpecs 3.4.5)
+    assert_gs1_witness(
+        "d6-date-day-00.png",
+        Symbology::QrCode,
+        r#"{"text":"010950600013435217271200","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMjAw","charset":"utf8","fnc1":"first"}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"271200"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#,
+    );
+}
+
+#[test]
+fn s5_month_13_is_an_error() {
+    // `(01)09506000134352(17)271331` (zxing-cpp: `]Q3`)
+    assert_gs1_witness(
+        "d6-date-month-13.png",
+        Symbology::QrCode,
+        r#"{"text":"010950600013435217271331","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMzMx","charset":"utf8","fnc1":"first"}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"271331"}],"gtin":"09506000134352","conformant":false,"issues":["AI (17) value '271331': the date contains an illegal month of the year (GS1 Barcode Syntax Tests: yymmd0)"]}"#,
+    );
+}
+
+#[test]
+fn s6_fnc1_data_in_aztec_is_parsed_with_one_carrier_issue() {
+    // `^FNC1` `01` GTIN `10ABC123` `^FNC1` `21SER42` in Aztec Code (zxing-cpp:
+    // `]z1` `(01)09506000134352(10)ABC123(21)SER42`): the FNC1 in first
+    // position (FLG(0)) is not transmitted, the second one is a GS (ISO/IEC
+    // 24778). Aztec Code is no GS1 data carrier (GenSpecs 5.1.1): the
+    // elements are read, not conformant, with one carrier issue.
+    assert_gs1_witness(
+        "d7-aztec-fnc1.png",
+        Symbology::Aztec,
+        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first"}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":false,"issues":["Aztec Code is not a GS1 data carrier: its FNC1 data is read as GS1 element strings, but GS1 applications expect a GS1 carrier such as GS1 DataMatrix or GS1 QR Code (GenSpecs 5.1.1)"]}"#,
+    );
+}
+
+#[test]
+fn s7_a_gs_character_as_aztec_data_stays_in_the_text() {
+    // `^029` + the same GTIN and lot, no FNC1 (zxing-cpp: `]z0`, the GS
+    // first): the GS is data, so the text keeps it and no FNC1 position is
+    // stated; the element syntax without an FNC1 is the FNC1-missing finding
+    assert_gs1_witness(
+        "d7-aztec-literal-gs.png",
+        Symbology::Aztec,
+        r#"{"text":"\u001d010950600013435210ABC123","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCQzEyMw==","charset":"utf8"}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"]}"#,
+    );
 }
 
 // ------------------------------------------------------------ R · re-read

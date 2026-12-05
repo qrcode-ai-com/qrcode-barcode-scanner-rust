@@ -58,17 +58,19 @@ pub enum Payload {
         lon: f64,
     },
     /// GS1 element string: an FNC1-in-first-position symbol (QR `]Q3`/`]Q4`,
-    /// Data Matrix, GS1-128) or a GS1 linear carrier (EAN/UPC, `DataBar`,
-    /// `DataBar` Expanded, ITF-14). `conformant` = every element parsed AND
-    /// validated against the `GenSpecs` subset; each issue names its
-    /// violated criterion.
+    /// Data Matrix, GS1-128, or a symbology that is no GS1 carrier) or a GS1
+    /// linear carrier (EAN/UPC, `DataBar`, `DataBar` Expanded, ITF-14).
+    /// `conformant` = no issue: every element parsed and validated against
+    /// the GS1 Barcode Syntax Dictionary and the association rules of one
+    /// symbol; each issue names its violated criterion.
     Gs1 {
-        /// Parsed `(AI, value)` element strings, in symbol order.
+        /// Parsed `(AI, value)` element strings, in symbol order (AIs the
+        /// dictionary does not define are left out, with an issue).
         elements: Vec<crate::gs1::Gs1Element>,
         /// AI 01 value when present (GTIN-14, as written — check it via
         /// `conformant`/`issues` before trusting).
         gtin: Option<String>,
-        /// Validator-clean per the `GenSpecs` subset.
+        /// No issue: validator-clean per the GS1 Barcode Syntax Dictionary.
         conformant: bool,
         /// Human-readable violations, each citing its criterion.
         issues: Vec<String>,
@@ -82,7 +84,8 @@ pub enum Payload {
         elements: Vec<crate::gs1::Gs1Element>,
         /// AI 01 path value when the primary key is a GTIN.
         gtin: Option<String>,
-        /// Validator-clean per DL URI Syntax 1.6 + the `GenSpecs` subset.
+        /// Validator-clean per DL URI Syntax 1.6 + the GS1 Barcode Syntax
+        /// Dictionary.
         conformant: bool,
         /// Human-readable violations, each citing its criterion.
         issues: Vec<String>,
@@ -309,11 +312,12 @@ fn parse_crypto(scheme: &str, rest: &str) -> Option<Payload> {
 /// (no FNC1 mode header). Commercial verifiers flag exactly this ("FNC1
 /// missing"); silently classing it `Text` would hide the one finding the
 /// producer needs. Conservative guards against false positives on ordinary
-/// numeric text: the WHOLE payload must parse issue-free against the
-/// validated AI subset, AND carry either a check-digit-valid GTIN (AI 01)
-/// or a literal GS separator (0x1D — plain text virtually never contains
-/// one; review-proven that "two parseable elements" alone admits
-/// promo-code/date lookalikes like `202690SUMMER`).
+/// numeric text: the WHOLE payload must parse issue-free against the GS1
+/// Barcode Syntax Dictionary, association rules included (a production
+/// date and a batch with no GTIN do not qualify), AND carry either a
+/// check-digit-valid GTIN (AI 01) or a literal GS separator (0x1D — plain
+/// text virtually never contains one; review-proven that "two parseable
+/// elements" alone admits promo-code/date lookalikes like `202690SUMMER`).
 fn sniff_gs1_without_fnc1(text: &str) -> Option<Payload> {
     // a leading GS is a legal transmission artifact of GS1 data dumped
     // into a plain carrier — skip it before the digit gate
@@ -346,9 +350,10 @@ fn sniff_gs1_without_fnc1(text: &str) -> Option<Payload> {
 
 /// Classify a retail 1D symbol's digits (EAN-13/EAN-8/UPC-A/UPC-E): the
 /// symbol IS a GTIN — AI 01 semantics with the value zero-padded to 14
-/// per `GenSpecs`. `conformant` = the mod-10 check digit validates (same
-/// algorithm at every GTIN length). Non-digit content (decoder add-ons
-/// aside, it should never happen) falls back to text.
+/// per `GenSpecs`, checked as the element string `01` + those 14 digits
+/// (the mod-10 check digit, same algorithm at every GTIN length).
+/// Non-digit content (decoder add-ons aside, it should never happen) falls
+/// back to text.
 ///
 /// UPC-E is special: the decoder yields the COMPRESSED 8-digit form, but its
 /// check digit and GTIN are defined by the 12-digit UPC-A expansion — so a
@@ -370,21 +375,12 @@ pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload 
         digits.to_owned()
     };
     let gtin14 = format!("{gtin_digits:0>14}");
-    let ok = crate::gs1::check_digit_ok(&gtin_digits);
+    let parsed = crate::gs1::parse_gtin(&gtin14);
     Payload::Gs1 {
-        elements: vec![crate::gs1::Gs1Element {
-            ai: "01".to_owned(),
-            value: gtin14.clone(),
-        }],
-        gtin: Some(gtin14),
-        conformant: ok,
-        issues: if ok {
-            Vec::new()
-        } else {
-            vec![format!(
-                "GTIN check digit invalid for '{gtin_digits}' (GenSpecs 7.2.7)"
-            )]
-        },
+        conformant: parsed.issues.is_empty(),
+        elements: parsed.elements,
+        gtin: parsed.gtin,
+        issues: parsed.issues,
     }
 }
 
@@ -463,8 +459,8 @@ fn bracket_marker(s: &str) -> Option<(&str, &str)> {
 /// when the text does not start with a bracket marker.
 ///
 /// A value that itself contains a marker-shaped sequence (`(` + 2 to 4
-/// digits + `)`) is ambiguous in bracketed form: it is split there. The
-/// coming GS1 syntax layer will resolve such values with the AI lengths.
+/// digits + `)`) is ambiguous in bracketed form: it is split there, and the
+/// element string parser judges each part.
 fn bracketed_element_string(text: &str) -> Option<String> {
     let (mut ai, mut rest) = bracket_marker(text)?;
     let mut out = String::with_capacity(text.len());
@@ -497,6 +493,57 @@ pub(crate) fn classify_fnc1(text: &str) -> Payload {
         gtin: parsed.gtin,
         issues: parsed.issues,
     }
+}
+
+/// The issue of FNC1-in-first-position data in a symbology that the GS1
+/// General Specifications (5.1.1) do not list as a GS1 data carrier, or
+/// `None` for a carrier: QR Code, Data Matrix, Code 128 (GS1-128) and the
+/// GS1 linear symbologies. Micro QR Code is excluded by name (5.7.1).
+/// Stable wording: consumers may match it.
+pub(crate) fn not_a_gs1_carrier(symbology: Symbology) -> Option<String> {
+    let (name, rule) = match symbology {
+        Symbology::QrCode
+        | Symbology::DataMatrix
+        | Symbology::Code128
+        | Symbology::Ean13
+        | Symbology::Ean8
+        | Symbology::UpcA
+        | Symbology::UpcE
+        | Symbology::Itf
+        | Symbology::DataBar
+        | Symbology::DataBarExpanded => return None,
+        Symbology::MicroQrCode => ("Micro QR Code", "GenSpecs 5.1.1, 5.7.1"),
+        Symbology::RectangularMicroQrCode => ("rMQR", "GenSpecs 5.1.1"),
+        Symbology::Aztec => ("Aztec Code", "GenSpecs 5.1.1"),
+        Symbology::Pdf417 => ("PDF417", "GenSpecs 5.1.1"),
+        Symbology::MaxiCode => ("MaxiCode", "GenSpecs 5.1.1"),
+        Symbology::Code39 => ("Code 39", "GenSpecs 5.1.1"),
+        Symbology::Code93 => ("Code 93", "GenSpecs 5.1.1"),
+        Symbology::Codabar => ("Codabar", "GenSpecs 5.1.1"),
+        Symbology::Telepen => ("Telepen", "GenSpecs 5.1.1"),
+    };
+    Some(format!(
+        "{name} is not a GS1 data carrier: its FNC1 data is read as GS1 element strings, \
+         but GS1 applications expect a GS1 carrier such as GS1 DataMatrix or GS1 QR Code \
+         ({rule})"
+    ))
+}
+
+/// Classify the data of a symbol whose FNC1 stands in first position: the
+/// element string ([`classify_fnc1`]), not conformant and with one carrier
+/// issue first when the symbology is no GS1 data carrier
+/// ([`not_a_gs1_carrier`]).
+pub(crate) fn classify_fnc1_symbol(text: &str, symbology: Symbology) -> Payload {
+    let mut payload = classify_fnc1(text);
+    if let Some(issue) = not_a_gs1_carrier(symbology)
+        && let Payload::Gs1 {
+            conformant, issues, ..
+        } = &mut payload
+    {
+        *conformant = false;
+        issues.insert(0, issue);
+    }
+    payload
 }
 
 /// Classify decoded QR text into a typed payload. Total: never fails.
@@ -875,11 +922,16 @@ mod tests {
             }
             other => panic!("expected sniffed Gs1, got {other:?}"),
         }
-        // multi-element without GTIN also qualifies (≥2 clean elements)
+        // multi-element without GTIN also qualifies when it is conformant and
+        // carries a GS: an order number, then an SSCC
         assert!(matches!(
-            classify("11261201\u{1d}10LOT9"),
+            classify("400PO123\u{1d}00106141411234567897"),
             Payload::Gs1 { .. }
         ));
+        // a production date and a batch are well formed but require a GTIN
+        // the data does not carry (GenSpecs 4.13.2): not conformant, so not
+        // sniffed
+        assert_eq!(classify("11261201\u{1d}10LOT9"), Payload::Text);
     }
 
     #[test]
@@ -890,9 +942,12 @@ mod tests {
         assert_eq!(classify("1126010111260102"), Payload::Text);
         // date + AI 99 digits (phone-adjacent 16-digit strings)
         assert_eq!(classify("1126120199887766"), Payload::Text);
-        // the same multi-element data WITH the GS separator stays Gs1
+        // the same dates WITH the GS separator: still two production dates
+        // for one item and no GTIN — not conformant, so not sniffed
+        assert_eq!(classify("11260101\u{1d}11260102"), Payload::Text);
+        // conformant data with the GS separator is sniffed
         assert!(matches!(
-            classify("11260101\u{1d}11260102"),
+            classify("400PO123\u{1d}00106141411234567897"),
             Payload::Gs1 { .. }
         ));
     }
@@ -933,10 +988,20 @@ mod tests {
         // GTIN is still surfaced (as written) but flagged non-conformant
         match classify_retail_gtin("04252615", Symbology::UpcE) {
             Payload::Gs1 {
-                gtin, conformant, ..
+                gtin,
+                conformant,
+                issues,
+                ..
             } => {
                 assert_eq!(gtin.as_deref(), Some("00042100005265"));
                 assert!(!conformant);
+                assert_eq!(
+                    issues,
+                    [
+                        "AI (01) value '00042100005265': the numeric check digit is incorrect \
+                      (GenSpecs 7.9.1; GS1 Barcode Syntax Tests: csum)"
+                    ]
+                );
             }
             other => panic!("got {other:?}"),
         }
@@ -966,10 +1031,10 @@ mod tests {
         // non-GTIN element whose ONLY GS is that leading one lacks evidence →
         // stays Text (the gate must look at the post-strip BODY, not the raw
         // pre-strip text).
-        assert_eq!(classify("\u{1d}11260101"), Payload::Text);
+        assert_eq!(classify("\u{1d}400PO123"), Payload::Text);
         // an INTERIOR GS separator IS real evidence — still classifies as Gs1.
         assert!(matches!(
-            classify("\u{1d}11260101\u{1d}10LOT9"),
+            classify("\u{1d}400PO123\u{1d}00106141411234567897"),
             Payload::Gs1 { .. }
         ));
     }
@@ -1114,6 +1179,56 @@ mod tests {
             "",
         ] {
             assert_eq!(read(text), None, "{text:?}");
+        }
+    }
+
+    #[test]
+    fn fnc1_data_in_a_symbology_that_is_no_gs1_carrier_is_not_conformant() {
+        // the elements are read; one carrier issue comes first
+        let data = "010950600013435210ABC123\u{1d}21SER42";
+        assert_eq!(
+            classify_fnc1_symbol(data, Symbology::Aztec),
+            gs1(
+                &[("01", "09506000134352"), ("10", "ABC123"), ("21", "SER42")],
+                Some("09506000134352"),
+                &[
+                    "Aztec Code is not a GS1 data carrier: its FNC1 data is read as GS1 element \
+                   strings, but GS1 applications expect a GS1 carrier such as GS1 DataMatrix \
+                   or GS1 QR Code (GenSpecs 5.1.1)"
+                ]
+            )
+        );
+        // the parser's own issues follow it
+        match classify_fnc1_symbol("0109506000134353", Symbology::MicroQrCode) {
+            Payload::Gs1 {
+                conformant, issues, ..
+            } => {
+                assert!(!conformant);
+                assert_eq!(issues.len(), 2, "{issues:?}");
+                assert!(
+                    issues[0].starts_with("Micro QR Code is not a GS1 data carrier")
+                        && issues[0].ends_with("(GenSpecs 5.1.1, 5.7.1)"),
+                    "{issues:?}"
+                );
+                assert!(issues[1].contains("check digit"), "{issues:?}");
+            }
+            other => panic!("got {other:?}"),
+        }
+        // GS1 carriers read exactly as classify_fnc1
+        for symbology in [Symbology::QrCode, Symbology::DataMatrix, Symbology::Code128] {
+            assert_eq!(not_a_gs1_carrier(symbology), None);
+            assert_eq!(
+                classify_fnc1_symbol(data, symbology),
+                classify_fnc1(data),
+                "{symbology:?}"
+            );
+        }
+        for symbology in [
+            Symbology::RectangularMicroQrCode,
+            Symbology::Pdf417,
+            Symbology::MaxiCode,
+        ] {
+            assert!(not_a_gs1_carrier(symbology).is_some(), "{symbology:?}");
         }
     }
 

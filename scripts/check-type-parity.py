@@ -2,7 +2,7 @@
 """Cross-surface type-parity gate — Rust ↔ TS ↔ JSON Schema ↔ Dart.
 
 Exit 1 on ANY divergence. The Rust contract (crates/qrcode-ai-scanner/src/
-report.rs + payload.rs + gs1.rs) is the SINGLE source of truth; the TS union
+report.rs + payload.rs + gs1/mod.rs) is the SINGLE source of truth; the TS union
 file, the JSON Schema and the hand-maintained Dart mirror must all agree — on
 enum WIRE VALUES *and* on struct FIELD NAMES.
 
@@ -45,7 +45,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 REPORT_RS = "crates/qrcode-ai-scanner/src/report.rs"
 PAYLOAD_RS = "crates/qrcode-ai-scanner/src/payload.rs"
-GS1_RS = "crates/qrcode-ai-scanner/src/gs1.rs"
+GS1_RS = "crates/qrcode-ai-scanner/src/gs1/mod.rs"
 CAPABILITIES_RS = "crates/qrcode-ai-scanner/src/capabilities.rs"
 TS_PATH = "bindings/report-types.d.ts"
 DART_PATH = "bindings/flutter/lib/report.dart"

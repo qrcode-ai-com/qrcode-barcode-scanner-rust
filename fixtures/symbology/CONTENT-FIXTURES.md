@@ -98,6 +98,30 @@ as `]C0` `QRCAI-0042`, `code128-stock-4827.png` as `]C0` `STOCK-4827`,
 `databar-expanded-bwipp-regression.png` as `]e0`
 `(01)09506000134352(10)DEMO`.
 
+### GS1 syntax witnesses
+
+Inputs of the `s1` to `s7` rows of `tests/exact_content.rs` (spec/05
+§ GS1 syntax, spec/01 § `fnc1`): AIs outside the GS1 Barcode Syntax
+Dictionary, dates checked by its linters, and FNC1 data in Aztec Code,
+which is not a GS1 data carrier. Same writer and base options as the GS1
+linear carriers above (bwip-js 4.11.4, `bwipjs.toBuffer(options)` with
+`scale: 4, paddingwidth: 12, paddingheight: 12, backgroundcolor: 'FFFFFF'`)
+plus the options listed; each was regenerated with those options and
+matched the committed bytes. In `parsefnc` input `^FNC1` is an FNC1; in
+`parse` input `^029` is the character GS (0x1D) as data. zxing-cpp 3.1.1
+reads each back with the identifier and text listed: its text is the
+bracketed form when it can resolve every AI, else the transmitted data.
+
+| File | `bcid` | Input | Extra options (size) | zxing-cpp reads | sha256 |
+|---|---|---|---|---|---|
+| `d5-ai-418.png` | `qrcode` | `^FNC14189506000134352` (AI 418 is not defined) | `parsefnc: true` (264 × 264) | `]Q3` `4189506000134352` | `ae7d707b569a445fb2299872cb6c910e2163b537394588eafe4eefa26131b4b5` |
+| `d5-ai-3170.png` | `qrcode` | `^FNC101095060001343523170000750` (AI 3170 is not defined) | `parsefnc: true` (264 × 264) | `]Q3` `01095060001343523170000750` | `12090144928f5e785d9771f0702b00621eabd8f350fb0262f19a052261ffd8b6` |
+| `d6-date-feb-31.png` | `qrcode` | `^FNC1010950600013435217270231` (31 February) | `parsefnc: true` (264 × 264) | `]Q3` `(01)09506000134352(17)270231` | `38701afec750a0012a70926ef60a5804923033b8ac8b4adbeb739a16305c27e0` |
+| `d6-date-day-00.png` | `qrcode` | `^FNC1010950600013435217271200` (day 00, allowed for AI 17) | `parsefnc: true` (264 × 264) | `]Q3` `(01)09506000134352(17)271200` | `877bba762d349738138bdac8ff5ccf844e4e74d6f54f326b59d5aaee674e94ee` |
+| `d6-date-month-13.png` | `qrcode` | `^FNC1010950600013435217271331` (month 13) | `parsefnc: true` (264 × 264) | `]Q3` `(01)09506000134352(17)271331` | `10a765a7d8910eb52f7ea1ca7228780c20c0fb7725d0117bf3e09db672cfc2e1` |
+| `d7-aztec-fnc1.png` | `azteccode` | `^FNC1010950600013435210ABC123^FNC121SER42` (FNC1 in first position, FLG(0)) | `parsefnc: true` (280 × 280) | `]z1` `(01)09506000134352(10)ABC123(21)SER42` | `fb94aedf33583e19512df1e3aabd1d481e856d980e126ed817609c43290524ae` |
+| `d7-aztec-literal-gs.png` | `azteccode` | `^029010950600013435210ABC123` (a GS character as data, no FNC1) | `parse: true` (280 × 280) | `]z0` GS + `010950600013435210ABC123` | `219afc75002df741728c6fab7682243d7d2661243c0f513812d8445670744a3c` |
+
 ## Installed-package composites
 
 Inputs of the shared truth set every installed-package consumer runs,

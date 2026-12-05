@@ -95,12 +95,6 @@ test_tool = "nextest"
 #   weekly report and gets re-anchored; no killable sibling is ever hidden
 #   (the operator/count is pinned to the `*`→`/` variant only, never the
 #   `*`→`+` twin).
-# gs1.rs
-#   227:15  `cut > 0`→`>=` in split_head's char-boundary down-walk: cut is
-#     usize so `cut >= 0` is vacuously true and the guard collapses to
-#     `!s.is_char_boundary(cut)` — but is_char_boundary(0) is always true
-#     (string start), so both guards stop at the same index for every &str.
-#     Survived per-mutation isolation while its `-=`→`+=` sibling died.
 # rescue/bitstream.rs — bit-disjoint `|`, so |, ^ and + are numerically
 #   identical for every input. Unkillable by construction.
 #   342:42  `|`→`^` in double_byte's pair assembly `(v / split) << 8 |
@@ -127,14 +121,12 @@ test_tool = "nextest"
 #   when npar = 2: no longer equivalent, killed by the two-parity row of
 #   only_a_correctable_block_counts_its_errors.
 #
-# Known caught-by-timeout mutant (deliberately NOT excluded — a timeout here
-# IS the catch, unlike the equivalents above):
-#   gs1.rs 228:13  `-=` → `/=` in split_head: `cut /= 1` freezes the
-#     char-boundary down-walk into a spin; multi-byte inputs hang the test.
-# (Its former twin, lib.rs `build -> Scanner` with Default::default(), now
-# fails outright: the mutual recursion through Scanner's Default overflows
-# the stack — in run 38027683008 the test
-# builder_threads_custom_limits_into_the_scan aborts.) Excluding it would
+# A caught-by-timeout mutant is deliberately NOT excluded: a timeout IS the
+# catch, unlike the equivalents above. (The last one, in the hand-written GS1
+# parser's char-boundary walk, left with that parser; lib.rs `build ->
+# Scanner` with Default::default() fails outright: the mutual recursion
+# through Scanner's Default overflows the stack — in run 38027683008 the test
+# builder_threads_custom_limits_into_the_scan aborts.) Excluding one would
 # hide a real behavioral catch. Line drift stays safe, same direction as the
 # equivalents: it resurfaces in the weekly report.
 exclude_re = [
@@ -156,7 +148,6 @@ exclude_re = [
     "lib\\.rs:112:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
     "ladder\\.rs:1225:49: replace \\* with / in Run",
     "ladder\\.rs:1535:49: replace \\* with / in Run",
-    "gs1\\.rs:227:15: replace > with >= in split_head",
     "bitstream\\.rs:342:42: replace \\| with \\^ in double_byte",
     "bitstream\\.rs:65:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",

@@ -80,6 +80,7 @@ pub mod fuzzing {
     pub fn classify_text(text: &str) {
         let _ = crate::payload::classify(text);
         let _ = crate::payload::classify_fnc1(text);
+        let _ = crate::payload::classify_fnc1_symbol(text, crate::Symbology::Aztec);
         let _ = crate::classify_aim_application(text);
         for symbology in [
             crate::Symbology::DataBar,
@@ -454,9 +455,10 @@ fn build_report(
         .zip(outcome.contents)
         .map(|(m, (key, _))| {
             let (eci, fnc1) = wire_account(&key);
-            // payload routing (spec/05): FNC1-first carriers are element
-            // strings; retail 1D symbols ARE a GTIN (AI 01 semantics), and
-            // so are GS1 DataBar and a check-digit-valid ITF-14, while
+            // payload routing (spec/05): FNC1-first data is an element
+            // string (not conformant, with a carrier issue, in a symbology
+            // that is no GS1 carrier); retail 1D symbols ARE a GTIN (AI 01
+            // semantics), and so are GS1 DataBar and a check-digit-valid ITF-14, while
             // DataBar Expanded's bracketed text is an element string; text
             // the scanner could not read is text; FNC1-second data belongs
             // to an AIM application; everything else goes through the text
@@ -464,7 +466,7 @@ fn build_report(
             let payload = if m.fnc1 && m.charset.is_lossy() {
                 gs1_not_parsed()
             } else if m.fnc1 {
-                payload::classify_fnc1(&m.text)
+                payload::classify_fnc1_symbol(&m.text, m.symbology)
             } else if m.symbology.is_retail_gtin() {
                 payload::classify_retail_gtin(&m.text, m.symbology)
             } else if !m.charset.is_lossy()

@@ -359,6 +359,10 @@ jobs:
       # nested archive or untracked file, each of which must FAIL.
       - run: python3 scripts/package-inspect.py selftest
       - run: python3 scripts/package-inspect.py licenses --strict --quiet
+      # The GS1 AI table is generated from the vendored GS1 Barcode Syntax
+      # Dictionary: the table, the vendored file and its recorded SHA-256 must
+      # agree (crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE).
+      - run: python3 scripts/gen-gs1-dictionary.py --check
       - run: python3 scripts/package-inspect.py versions --strict --quiet
       - run: python3 scripts/package-inspect.py crates --strict --quiet
       # The shared truth set's judge, its planted-defect scenarios first, then

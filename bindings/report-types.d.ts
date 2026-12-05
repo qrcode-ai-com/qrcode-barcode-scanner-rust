@@ -49,9 +49,11 @@ export type Payload =
   | { kind: "geo"; lat: number; lon: number }
   /**
    * GS1 element string: an FNC1-in-first-position symbol (QR ]Q3/]Q4,
-   * Data Matrix, GS1-128) or a GS1 linear carrier (EAN/UPC, DataBar,
-   * DataBar Expanded, ITF-14). `conformant` = validator-clean against the
-   * GenSpecs subset; every issue string names its violated criterion.
+   * Data Matrix, GS1-128, or a symbology that is no GS1 carrier, such as
+   * Aztec ]z1) or a GS1 linear carrier (EAN/UPC, DataBar, DataBar Expanded,
+   * ITF-14). `conformant` = no issue: validator-clean against the GS1
+   * Barcode Syntax Dictionary; every issue string names its violated
+   * criterion.
    */
   | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[] }
   /**

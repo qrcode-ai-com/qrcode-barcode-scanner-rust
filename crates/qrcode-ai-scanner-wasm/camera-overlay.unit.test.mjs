@@ -958,7 +958,8 @@ function makeDetection(symbology, text, payload, content = {}) {
 }
 const GTIN = '09506000134352';
 const DL_URL = `https://id.gs1.org/01/${GTIN}/10/ABC123`;
-const GS1_ISSUE = 'AI 01: check digit invalid for \'09506000134353\' (GenSpecs 7.2.7)';
+const GS1_ISSUE = 'AI (01) value \'09506000134353\': the numeric check digit is incorrect '
+  + '(GenSpecs 7.9.1; GS1 Barcode Syntax Tests: csum)';
 const CONFORMANT = 'Meets the checked GS1 rules';
 const WIFI = makeDetection('qr_code', 'WIFI:T:WPA;S:Home Net;P:s3cret;H:true;;',
   { kind: 'wifi', ssid: 'Home Net', security: 'WPA', password: 's3cret', hidden: true });
