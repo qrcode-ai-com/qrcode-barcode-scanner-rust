@@ -37,6 +37,24 @@ const wasm = initSync({ module: readFileSync(new URL("./pkg/qrcode-barcode-scann
   assert.notEqual(wasm.bcmp(a, b, size), 0);
 }
 
+// The module links its own round (src/round.rs): rqrr rounds twice per sampled
+// module with it. Like memcmp, it is an export and not part of the package's
+// API. Half values round away from zero, signed zeros keep their sign, and the
+// largest double below one half stays zero (a floor(x + 0.5) would give 1).
+{
+  const cases = [
+    [0, 0], [-0, -0], [0.3, 0], [-0.3, -0], [0.5, 1], [-0.5, -1], [1.5, 2], [-1.5, -2],
+    [2.5, 3], [-2.5, -3], [0.49999999999999994, 0], [-0.49999999999999994, -0],
+    [4503599627370495.5, 4503599627370496], [-4503599627370495.5, -4503599627370496],
+    [2 ** 52 + 1, 2 ** 52 + 1], [Number.MAX_VALUE, Number.MAX_VALUE], [5e-324, 0], [-5e-324, -0],
+    [Infinity, Infinity], [-Infinity, -Infinity],
+  ];
+  for (const [x, rounded] of cases) {
+    assert.ok(Object.is(wasm.round(x), rounded), `round(${x}) = ${wasm.round(x)}, not ${rounded}`);
+  }
+  assert.ok(Number.isNaN(wasm.round(NaN)));
+}
+
 const here = (rel) => new URL(rel, import.meta.url);
 const pkg = JSON.parse(readFileSync(here("./pkg/package.json"), "utf8"));
 const schemaDefs = JSON.parse(readFileSync(here("../../spec/scan-report.schema.json"), "utf8")).$defs;

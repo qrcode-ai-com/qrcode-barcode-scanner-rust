@@ -31,6 +31,30 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   except the score of the PDF417 fixture, which rxing's tie-break can vary
   from scan to scan on either build (spec/04).
 
+- **Browser package: rounding no longer calls the math library.**
+  WebAssembly has no instruction that rounds half away from zero, so
+  `f64::round` is a call to a general library routine there, and rqrr makes
+  two for every module it samples on a candidate grid (`Perspective::map`).
+  The module now links its own `round`
+  (`crates/qrcode-ai-scanner-wasm/src/round.rs`), built from `trunc`, `abs`
+  and `copysign`, which are single instructions: it returns the same bits as
+  `f64::round` for every input (two unit tests compare them on edge values
+  and on 200,000 seeded values, and `test.mjs` reads the linked symbol). The
+  same change is proposed to rqrr itself (WanzenBug/rqrr#60). No report
+  changes.
+  - Reports with timings removed, against the previous build, in the full
+    profile without budget and in the setting of an editor with
+    `formats: ["qr_code"]`: the same for 1,400 synthetic QR codes, the 228
+    images of this repository and 1,832 private renders.
+  - Median wasm scan time in Node, in the setting of an editor, against the
+    previous build (21 interleaved rounds on a loaded machine, so read these
+    as ratios): two QR codes with rounded modules took 21 to 28 % less time,
+    with and without `formats`; two engraved ones 5 % less, and 9 % less
+    with `formats`; a heart logo did not change beyond the noise.
+  - `round` appears among the module's raw WebAssembly exports, like
+    `memcmp`. It is not part of the package's API. Native builds round with
+    their platform's instruction or library and are unchanged.
+
 ### Fixed
 
 - **Flutter: the iOS pod has the package's version.** The podspec spelled

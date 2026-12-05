@@ -242,6 +242,14 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   stages about three times slower. `test.mjs` reads both linked symbols;
   drop the file only with an rxing that no longer compares the tables, and
   measure the stages when the rxing pin moves.
+- The browser module also links its own `round`
+  (`crates/qrcode-ai-scanner-wasm/src/round.rs`): wasm has no instruction
+  that rounds half away from zero, so `f64::round` is a library call there,
+  and rqrr's `Perspective::map` makes two per sampled module. The module's
+  version is built from `trunc`, `abs` and `copysign` and gives the same
+  bits for every input; `test.mjs` reads it. The same change is proposed to
+  rqrr (WanzenBug/rqrr#60): drop the file once the pinned rqrr carries it
+  and no other hot `f64::round` remains.
 - `corpus.toml` is TOML: control bytes (e.g. GS 0x1D) must be written
   as `\u001D` escapes, never as literal bytes.
 - The score probes decode ONLY the scored symbology
