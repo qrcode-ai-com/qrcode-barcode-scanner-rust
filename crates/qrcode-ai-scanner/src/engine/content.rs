@@ -41,17 +41,20 @@ pub(crate) struct EciMark {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Fnc1 {
     /// No FNC1 mode indicator — observed: rxing's AIM modifier `]Q0`-`]Q2`,
-    /// a parsed stream, an rqrr decode (rqrr decodes neither FNC1 mode), or
-    /// a symbology identifier that states none (`]d1`, `]C0`…).
+    /// a parsed stream, an rqrr decode (rqrr decodes neither FNC1 mode), the
+    /// symbol's own characters (Data Matrix codewords, Code 128 and Aztec
+    /// Code data), or a symbology identifier that states none (`]C0`…).
     None,
-    /// FNC1 in first position — GS1 data (`]Q3`/`]Q4`, `]d2`/`]d5`, `]C1`).
+    /// FNC1 in first position — GS1 data (`]Q3`/`]Q4`, `]d2`/`]d5`, `]C1`,
+    /// `]z1`).
     First,
     /// FNC1 in second position — an AIM application, never GS1
-    /// (`]Q5`/`]Q6`, `]d3`/`]d6`, `]C2`); its application indicator leads
-    /// the payload bytes.
+    /// (`]Q5`/`]Q6`, `]d3`/`]d6`, `]C2`, `]z2`); its application indicator
+    /// leads the payload bytes.
     Second,
     /// The position is unknown: an identifier that states nothing of it
-    /// (`]e0`, `]z0`…), or none that parses.
+    /// (`]e0`, `]E0`…), none that parses, or an Aztec Code read whose text
+    /// does not hold the FNC1 its data puts there.
     Unobserved,
 }
 

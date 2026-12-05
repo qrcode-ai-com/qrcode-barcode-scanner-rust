@@ -5,7 +5,8 @@
       "content": {
         "text": "https://qrcode-ai.com/dm",
         "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL2Rt",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]d1"
       },
       "payload": {
         "kind": "url",

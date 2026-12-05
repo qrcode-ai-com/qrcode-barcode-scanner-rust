@@ -611,7 +611,7 @@ fn png_blurred(code: &QrCode, sigma: f32) -> Vec<u8> {
 /// The ASCII URL the artistic-like ECI 26 rows carry.
 const URL: &str = "https://qrc-ai.com/K1Ng2";
 /// [`URL`] as an ECI 26 content object.
-const URL_ECI26: &str = r#"{"text":"https://qrc-ai.com/K1Ng2","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL0sxTmcy","charset":"utf8","eci":[{"designator":26,"start":0}]}"#;
+const URL_ECI26: &str = r#"{"text":"https://qrc-ai.com/K1Ng2","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL0sxTmcy","charset":"utf8","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#;
 
 /// An ECI 26 (UTF-8) symbol carrying [`URL`] in byte mode.
 fn eci26_url() -> QrCode {
@@ -630,7 +630,7 @@ fn eci4_a1() -> QrCode {
 }
 
 /// [`eci4_a1`]'s content object.
-const A1: &str = r#"{"text":"Ą","raw":"oQ==","charset":"eci","eci":[{"designator":4,"start":0}]}"#;
+const A1: &str = r#"{"text":"Ą","raw":"oQ==","charset":"eci","eci":[{"designator":4,"start":0}],"symbology_identifier":"]Q1"}"#;
 
 /// ISO/IEC 8859-5 bytes of "Привет".
 const PRIVET_8859_5: [u8; 6] = [0xBF, 0xE0, 0xD8, 0xD2, 0xD5, 0xE2];
@@ -762,37 +762,37 @@ fn stress_cells_read_the_content_whatever_decided_its_text() {
         (
             "Kanji 9F FD",
             png(&v3(|b| b.push_kanji_data(&[0x9F, 0xFD])), false),
-            r#"{"text":"�","raw":"n/0=","charset":"unknown"}"#,
+            r#"{"text":"�","raw":"n/0=","charset":"unknown","symbology_identifier":"]Q1"}"#,
             100,
         ),
         (
             "Kanji 9F FE",
             png(&v3(|b| b.push_kanji_data(&[0x9F, 0xFE])), false),
-            r#"{"text":"�","raw":"n/4=","charset":"unknown"}"#,
+            r#"{"text":"�","raw":"n/4=","charset":"unknown","symbology_identifier":"]Q1"}"#,
             100,
         ),
         (
             "Kanji 9F FF",
             png(&v3(|b| b.push_kanji_data(&[0x9F, 0xFF])), false),
-            r#"{"text":"�","raw":"n/8=","charset":"unknown"}"#,
+            r#"{"text":"�","raw":"n/8=","charset":"unknown","symbology_identifier":"]Q1"}"#,
             100,
         ),
         (
             "Kanji 山田",
             png(&v3(|b| b.push_kanji_data(&YAMADA_SJIS)), false),
-            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis"}"#,
+            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
             100,
         ),
         (
             "Hanzi 中文",
             stream_png(Stream::default().hanzi(&ZHONGWEN_GB)),
-            r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030"}"#,
+            r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030","symbology_identifier":"]Q1"}"#,
             92,
         ),
         (
             "Micro QR 山田",
             micro,
-            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis"}"#,
+            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
             97,
         ),
     ];
@@ -835,7 +835,7 @@ fn a3_eci7_cyrillic() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"Привет","raw":"v+DY0tXi","charset":"eci","eci":[{"designator":7,"start":0}]}"#,
+        r#"{"text":"Привет","raw":"v+DY0tXi","charset":"eci","eci":[{"designator":7,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 7",
     );
     assert_both_engines(d);
@@ -853,7 +853,7 @@ fn a4_two_declarations_each_govern_their_span() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"Ą€","raw":"oeKCrA==","charset":"eci","eci":[{"designator":4,"start":0},{"designator":26,"start":1}]}"#,
+        r#"{"text":"Ą€","raw":"oeKCrA==","charset":"eci","eci":[{"designator":4,"start":0},{"designator":26,"start":1}],"symbology_identifier":"]Q1"}"#,
         "ECI 4 + ECI 26",
     );
     assert_both_engines(d);
@@ -870,7 +870,7 @@ fn a5_numeric_before_the_designator_then_declared_byte() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"12345Ą","raw":"MTIzNDWh","charset":"eci","eci":[{"designator":4,"start":5}]}"#,
+        r#"{"text":"12345Ą","raw":"MTIzNDWh","charset":"eci","eci":[{"designator":4,"start":5}],"symbology_identifier":"]Q1"}"#,
         "numeric + ECI 4",
     );
     assert_both_engines(d);
@@ -888,7 +888,7 @@ fn a6_eci3_is_strict_iso_8859_1_not_windows_1252() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"5\u0080","raw":"NYA=","charset":"eci","eci":[{"designator":3,"start":0}]}"#,
+        r#"{"text":"5\u0080","raw":"NYA=","charset":"eci","eci":[{"designator":3,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 3",
     );
     assert_both_engines(d);
@@ -905,7 +905,7 @@ fn a7_unsupported_eci_keeps_raw_in_one_detection() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"�","raw":"oQ==","charset":"unknown","eci":[{"designator":999,"start":0}]}"#,
+        r#"{"text":"�","raw":"oQ==","charset":"unknown","eci":[{"designator":999,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 999",
     );
     assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
@@ -922,7 +922,7 @@ fn a8_undecodable_declared_span_never_publishes_empty_text() {
     let report = scan_content(&png(&code, false));
     assert_content(
         one(&report),
-        r#"{"text":"�","raw":"oQ==","charset":"unknown","eci":[{"designator":26,"start":0}]}"#,
+        r#"{"text":"�","raw":"oQ==","charset":"unknown","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 26 over A1",
     );
 }
@@ -940,7 +940,7 @@ fn a9_kanji_under_eci26_is_byte_compaction() {
     let report = scan_content(&png(&code, false));
     assert_content(
         one(&report),
-        r#"{"text":"é����ɂ���","raw":"w6mCsYLxgsmCv4LN","charset":"unknown","eci":[{"designator":26,"start":0}]}"#,
+        r#"{"text":"é����ɂ���","raw":"w6mCsYLxgsmCv4LN","charset":"unknown","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 26 + é + Kanji",
     );
     // companion: a Kanji pair E3 81 then byte 82 is the UTF-8 of 'あ'
@@ -952,7 +952,7 @@ fn a9_kanji_under_eci26_is_byte_compaction() {
     let report = scan_content(&png(&code, false));
     assert_content(
         one(&report),
-        r#"{"text":"あ","raw":"44GC","charset":"utf8","eci":[{"designator":26,"start":0}]}"#,
+        r#"{"text":"あ","raw":"44GC","charset":"utf8","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 26 + Kanji E3 81 + byte 82",
     );
 }
@@ -967,7 +967,7 @@ fn a10_eci899_binary_keeps_exact_bytes() {
     let report = scan_content(&png(&code, false));
     assert_content(
         one(&report),
-        r#"{"text":"����","raw":"AP+Afw==","charset":"unknown","eci":[{"designator":899,"start":0}]}"#,
+        r#"{"text":"����","raw":"AP+Afw==","charset":"unknown","eci":[{"designator":899,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 899",
     );
 }
@@ -1014,7 +1014,7 @@ fn a11b_a_designator_above_999999_vetoes_the_port_read() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"���","raw":"YWJj","charset":"unknown","eci":[{"designator":999999,"start":0}]}"#,
+        r#"{"text":"���","raw":"YWJj","charset":"unknown","eci":[{"designator":999999,"start":0}],"symbology_identifier":"]Q1"}"#,
         "ECI 999999",
     );
     assert_both_engines(d);
@@ -1055,7 +1055,7 @@ fn a11d_a_refusal_spares_a_well_formed_neighbour_with_equal_bytes() {
             let d = one(&report);
             assert_content(
                 d,
-                r#"{"text":"abc","raw":"YWJj","charset":"utf8"}"#,
+                r#"{"text":"abc","raw":"YWJj","charset":"utf8","symbology_identifier":"]Q1"}"#,
                 &format!("{name} ({profile})"),
             );
             assert_both_engines(d);
@@ -1202,7 +1202,7 @@ fn a12_faithful_declarations_keep_their_legacy_label() {
                 b.push_eci_designator(26)?;
                 b.push_byte_data("\u{104}".as_bytes())
             }),
-            r#"{"text":"Ą","raw":"xIQ=","charset":"utf8","eci":[{"designator":26,"start":0}]}"#,
+            r#"{"text":"Ą","raw":"xIQ=","charset":"utf8","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             "ECI 20 Shift_JIS",
@@ -1210,7 +1210,7 @@ fn a12_faithful_declarations_keep_their_legacy_label() {
                 b.push_eci_designator(20)?;
                 b.push_byte_data(&NIHON_SJIS)
             }),
-            r#"{"text":"日本","raw":"k/qWew==","charset":"shift_jis","eci":[{"designator":20,"start":0}]}"#,
+            r#"{"text":"日本","raw":"k/qWew==","charset":"shift_jis","eci":[{"designator":20,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             "ECI 3 A1",
@@ -1218,12 +1218,12 @@ fn a12_faithful_declarations_keep_their_legacy_label() {
                 b.push_eci_designator(3)?;
                 b.push_byte_data(&[0xA1])
             }),
-            r#"{"text":"¡","raw":"oQ==","charset":"latin1","eci":[{"designator":3,"start":0}]}"#,
+            r#"{"text":"¡","raw":"oQ==","charset":"latin1","eci":[{"designator":3,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             "unmarked A1",
             v3(|b| b.push_byte_data(&[0xA1])),
-            r#"{"text":"¡","raw":"oQ==","charset":"latin1"}"#,
+            r#"{"text":"¡","raw":"oQ==","charset":"latin1","symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (name, code, expected) in cases {
@@ -1263,8 +1263,10 @@ fn a14_same_text_from_different_bytes_stays_two_detections() {
         .collect();
     contents.sort();
     let mut expected = vec![
-        wire(r#"{"text":"é","raw":"w6k=","charset":"utf8"}"#).to_string(),
-        wire(r#"{"text":"é","raw":"6Q==","charset":"latin1"}"#).to_string(),
+        wire(r#"{"text":"é","raw":"w6k=","charset":"utf8","symbology_identifier":"]Q1"}"#)
+            .to_string(),
+        wire(r#"{"text":"é","raw":"6Q==","charset":"latin1","symbology_identifier":"]Q1"}"#)
+            .to_string(),
     ];
     expected.sort();
     assert_eq!(contents, expected, "{:?}", summary(&report));
@@ -1285,7 +1287,7 @@ fn a15_mirrored_declarations_are_located_on_the_transposed_grid() {
                 b.push_eci_designator(26)?;
                 b.push_byte_data(cafe.as_bytes())
             }),
-            r#"{"text":"https://qrc-ai.com/café","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL2NhZsOp","charset":"utf8","eci":[{"designator":26,"start":0}]}"#,
+            r#"{"text":"https://qrc-ai.com/café","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL2NhZsOp","charset":"utf8","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#,
             Some(cafe),
         ),
     ];
@@ -1409,7 +1411,7 @@ fn symbols_rqrr_cannot_decode_publish_nothing_past_the_annex_b_reserve() {
     let gtin = fnc1_numeric(GS1_GTIN);
     let abc = format!("0101 {BYTE_ABC}");
     let hanzi = Stream::default().hanzi(&ZHONGWEN_GB).end();
-    let abc_first = r#"{"text":"abc","raw":"YWJj","charset":"utf8","fnc1":"first"}"#;
+    let abc_first = r#"{"text":"abc","raw":"YWJj","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#;
     let v1m = [6, 8, 10, 12, 14];
     let rows: [Row<'_>; 4] = [
         (
@@ -1417,7 +1419,7 @@ fn symbols_rqrr_cannot_decode_publish_nothing_past_the_annex_b_reserve() {
             EcLevel::M,
             gtin.as_str(),
             &v1m,
-            r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first"}"#,
+            r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
             Some("09506000134352"),
         ),
         (
@@ -1433,7 +1435,7 @@ fn symbols_rqrr_cannot_decode_publish_nothing_past_the_annex_b_reserve() {
             EcLevel::M,
             hanzi.as_str(),
             &v1m,
-            r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030"}"#,
+            r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030","symbology_identifier":"]Q1"}"#,
             None,
         ),
         (
@@ -1500,7 +1502,7 @@ fn a_word_corrected_onto_another_gs1_content_publishes_nothing() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"0109506000134369","raw":"MDEwOTUwNjAwMDEzNDM2OQ==","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"0109506000134369","raw":"MDEwOTUwNjAwMDEzNDM2OQ==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         "the other GTIN",
     );
     assert_gs1(d, true, Some("09506000134369"));
@@ -1527,7 +1529,9 @@ fn c3_kanji_9ffd_to_9fff_keep_their_original_bytes() {
             (
                 "unmarked",
                 v3(|b| b.push_kanji_data(&pair)),
-                format!(r#"{{"text":"�","raw":"{raw}","charset":"unknown"}}"#),
+                format!(
+                    r#"{{"text":"�","raw":"{raw}","charset":"unknown","symbology_identifier":"]Q1"}}"#
+                ),
             ),
             (
                 "ECI 4",
@@ -1539,7 +1543,8 @@ fn c3_kanji_9ffd_to_9fff_keep_their_original_bytes() {
                     "text": j2_text,
                     "raw": raw,
                     "charset": "eci",
-                    "eci": [{"designator": 4, "start": 0}]
+                    "eci": [{"designator": 4, "start": 0}],
+                    "symbology_identifier": "]Q1"
                 })
                 .to_string(),
             ),
@@ -1550,7 +1555,7 @@ fn c3_kanji_9ffd_to_9fff_keep_their_original_bytes() {
                     b.push_kanji_data(&pair)
                 }),
                 format!(
-                    r#"{{"text":"��","raw":"{raw}","charset":"unknown","eci":[{{"designator":26,"start":0}}]}}"#
+                    r#"{{"text":"��","raw":"{raw}","charset":"unknown","eci":[{{"designator":26,"start":0}}],"symbology_identifier":"]Q1"}}"#
                 ),
             ),
         ];
@@ -1569,15 +1574,15 @@ fn j4_a_declared_byte_before_rqrrs_kanji_values() {
     for (low, expected) in [
         (
             0xFD_u8,
-            r#"{"text":"Ą\u009fý","raw":"oZ/9","charset":"eci","eci":[{"designator":4,"start":0}]}"#,
+            r#"{"text":"Ą\u009fý","raw":"oZ/9","charset":"eci","eci":[{"designator":4,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             0xFE,
-            r#"{"text":"Ą\u009fţ","raw":"oZ/+","charset":"eci","eci":[{"designator":4,"start":0}]}"#,
+            r#"{"text":"Ą\u009fţ","raw":"oZ/+","charset":"eci","eci":[{"designator":4,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             0xFF,
-            r#"{"text":"Ą\u009f˙","raw":"oZ//","charset":"eci","eci":[{"designator":4,"start":0}]}"#,
+            r#"{"text":"Ą\u009f˙","raw":"oZ//","charset":"eci","eci":[{"designator":4,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
     ] {
         let code = v3(|b| {
@@ -1600,7 +1605,7 @@ fn b1_unmarked_c1_byte_keeps_the_heuristic_reading() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"5€","raw":"NYA=","charset":"latin1"}"#,
+        r#"{"text":"5€","raw":"NYA=","charset":"latin1","symbology_identifier":"]Q1"}"#,
         "[35 80]",
     );
     assert_both_engines(d);
@@ -1615,7 +1620,7 @@ fn b2_unmarked_binary_is_one_detection_with_exact_bytes() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"\u0000ÿ€\u007f","raw":"AP+Afw==","charset":"latin1"}"#,
+        r#"{"text":"\u0000ÿ€\u007f","raw":"AP+Afw==","charset":"latin1","symbology_identifier":"]Q1"}"#,
         "[00 FF 80 7F]",
     );
     assert_both_engines(d);
@@ -1626,15 +1631,15 @@ fn b3_unmarked_utf8_and_windows_1252_keep_their_labels() {
     let cases: [(&[u8], &str); 3] = [
         (
             "héllo → 🦋".as_bytes(),
-            r#"{"text":"héllo → 🦋","raw":"aMOpbGxvIOKGkiDwn6aL","charset":"utf8"}"#,
+            r#"{"text":"héllo → 🦋","raw":"aMOpbGxvIOKGkiDwn6aL","charset":"utf8","symbology_identifier":"]Q1"}"#,
         ),
         (
             &[0x51, 0x75, 0xE9, 0x62, 0x65, 0x63],
-            r#"{"text":"Québec","raw":"UXXpYmVj","charset":"latin1"}"#,
+            r#"{"text":"Québec","raw":"UXXpYmVj","charset":"latin1","symbology_identifier":"]Q1"}"#,
         ),
         (
             &KONNICHIWA_SJIS,
-            r#"{"text":"こんにちは","raw":"grGC8YLJgr+CzQ==","charset":"shift_jis"}"#,
+            r#"{"text":"こんにちは","raw":"grGC8YLJgr+CzQ==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (bytes, expected) in cases {
@@ -1652,15 +1657,15 @@ fn b4_short_unmarked_latin1_is_one_detection() {
     let cases: [(&[u8], &str); 3] = [
         (
             &[0xA9, 0x20, 0x32, 0x30, 0x32, 0x36],
-            r#"{"text":"© 2026","raw":"qSAyMDI2","charset":"latin1"}"#,
+            r#"{"text":"© 2026","raw":"qSAyMDI2","charset":"latin1","symbology_identifier":"]Q1"}"#,
         ),
         (
             &[0xA1, 0x48, 0x6F, 0x6C, 0x61, 0x21],
-            r#"{"text":"¡Hola!","raw":"oUhvbGEh","charset":"latin1"}"#,
+            r#"{"text":"¡Hola!","raw":"oUhvbGEh","charset":"latin1","symbology_identifier":"]Q1"}"#,
         ),
         (
             &[0xB1, 0xB2, 0xB3],
-            r#"{"text":"ｱｲｳ","raw":"sbKz","charset":"shift_jis"}"#,
+            r#"{"text":"ｱｲｳ","raw":"sbKz","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (bytes, expected) in cases {
@@ -1680,7 +1685,7 @@ fn b5_a_byte_order_mark_is_bytes_not_an_encoding_switch() {
     ));
     assert_content(
         one(&report),
-        r#"{"text":"ÿþA\u0000","raw":"//5BAA==","charset":"latin1"}"#,
+        r#"{"text":"ÿþA\u0000","raw":"//5BAA==","charset":"latin1","symbology_identifier":"]Q1"}"#,
         "unmarked FF FE 41 00",
     );
 }
@@ -1692,17 +1697,17 @@ fn b6_a_byte_order_mark_under_a_declaration_is_a_character() {
         (
             25,
             &[0xFE, 0xFF, 0x00, 0x41],
-            r#"{"text":"﻿A","raw":"/v8AQQ==","charset":"eci","eci":[{"designator":25,"start":0}]}"#,
+            r#"{"text":"﻿A","raw":"/v8AQQ==","charset":"eci","eci":[{"designator":25,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             26,
             &[0xEF, 0xBB, 0xBF, 0x41],
-            r#"{"text":"﻿A","raw":"77u/QQ==","charset":"utf8","eci":[{"designator":26,"start":0}]}"#,
+            r#"{"text":"﻿A","raw":"77u/QQ==","charset":"utf8","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
         (
             33,
             &[0xFF, 0xFE, 0x41, 0x00],
-            r#"{"text":"﻿A","raw":"//5BAA==","charset":"eci","eci":[{"designator":33,"start":0}]}"#,
+            r#"{"text":"﻿A","raw":"//5BAA==","charset":"eci","eci":[{"designator":33,"start":0}],"symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (designator, bytes, expected) in cases {
@@ -1730,7 +1735,7 @@ fn c1_numeric_then_byte_is_whole_on_pure_and_non_pure_renders() {
         let d = one(&report);
         assert_content(
             d,
-            r#"{"text":"12345abc","raw":"MTIzNDVhYmM=","charset":"utf8"}"#,
+            r#"{"text":"12345abc","raw":"MTIzNDVhYmM=","charset":"utf8","symbology_identifier":"]Q1"}"#,
             &format!("stray={stray}"),
         );
         assert_both_engines(d);
@@ -1747,7 +1752,7 @@ fn c2_byte_then_kanji_merges_as_shift_jis() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"abcこんにちは","raw":"YWJjgrGC8YLJgr+CzQ==","charset":"shift_jis"}"#,
+        r#"{"text":"abcこんにちは","raw":"YWJjgrGC8YLJgr+CzQ==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         "byte + Kanji",
     );
     assert_both_engines(d);
@@ -1763,12 +1768,12 @@ fn kanji_segments_read_as_shift_jis() {
         (
             "G1 山田",
             v3(|b| b.push_kanji_data(&YAMADA_SJIS)),
-            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis"}"#,
+            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G2 テスト",
             v3(|b| b.push_kanji_data(&TESUTO_SJIS)),
-            r#"{"text":"テスト","raw":"g2WDWINn","charset":"shift_jis"}"#,
+            r#"{"text":"テスト","raw":"g2WDWINn","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G3 MECARD",
@@ -1777,7 +1782,7 @@ fn kanji_segments_read_as_shift_jis() {
                 b.push_kanji_data(&YAMADA_SJIS)?;
                 b.push_byte_data(b";;")
             }),
-            r#"{"text":"MECARD:N:山田;;","raw":"TUVDQVJEOk46jlKTYzs7","charset":"shift_jis"}"#,
+            r#"{"text":"MECARD:N:山田;;","raw":"TUVDQVJEOk46jlKTYzs7","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G4 山田テスト本",
@@ -1786,12 +1791,12 @@ fn kanji_segments_read_as_shift_jis() {
                     0x8E, 0x52, 0x93, 0x63, 0x83, 0x65, 0x83, 0x58, 0x83, 0x67, 0x96, 0x7B,
                 ])
             }),
-            r#"{"text":"山田テスト本","raw":"jlKTY4Nlg1iDZ5Z7","charset":"shift_jis"}"#,
+            r#"{"text":"山田テスト本","raw":"jlKTY4Nlg1iDZ5Z7","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G5 こんにちは",
             v3(|b| b.push_kanji_data(&KONNICHIWA_SJIS)),
-            r#"{"text":"こんにちは","raw":"grGC8YLJgr+CzQ==","charset":"shift_jis"}"#,
+            r#"{"text":"こんにちは","raw":"grGC8YLJgr+CzQ==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G5 ｱｲｳ + 日本",
@@ -1799,7 +1804,7 @@ fn kanji_segments_read_as_shift_jis() {
                 b.push_byte_data(&[0xB1, 0xB2, 0xB3])?;
                 b.push_kanji_data(&NIHON_SJIS)
             }),
-            r#"{"text":"ｱｲｳ日本","raw":"sbKzk/qWew==","charset":"shift_jis"}"#,
+            r#"{"text":"ｱｲｳ日本","raw":"sbKzk/qWew==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G5 Aｱ + 日本",
@@ -1807,7 +1812,7 @@ fn kanji_segments_read_as_shift_jis() {
                 b.push_byte_data(&[0x41, 0xB1])?;
                 b.push_kanji_data(&NIHON_SJIS)
             }),
-            r#"{"text":"Aｱ日本","raw":"QbGT+pZ7","charset":"shift_jis"}"#,
+            r#"{"text":"Aｱ日本","raw":"QbGT+pZ7","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (name, code, expected) in cases {
@@ -1836,7 +1841,7 @@ fn runs_beside_kanji_segments() {
                 b.push_byte_data(b"Qu\xE9bec ")?;
                 b.push_kanji_data(&NIHON_SJIS)
             }),
-            r#"{"text":"Qu饕ec 日本","raw":"UXXpYmVjIJP6lns=","charset":"shift_jis"}"#,
+            r#"{"text":"Qu饕ec 日本","raw":"UXXpYmVjIJP6lns=","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G7 UTF-8 Québec + 日本",
@@ -1844,7 +1849,7 @@ fn runs_beside_kanji_segments() {
                 b.push_byte_data("Québec ".as_bytes())?;
                 b.push_kanji_data(&NIHON_SJIS)
             }),
-            r#"{"text":"Qu��bec 日本","raw":"UXXDqWJlYyCT+pZ7","charset":"unknown"}"#,
+            r#"{"text":"Qu��bec 日本","raw":"UXXDqWJlYyCT+pZ7","charset":"unknown","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G8 山田 + FF",
@@ -1852,7 +1857,7 @@ fn runs_beside_kanji_segments() {
                 b.push_kanji_data(&YAMADA_SJIS)?;
                 b.push_byte_data(&[0xFF])
             }),
-            r#"{"text":"山田�","raw":"jlKTY/8=","charset":"unknown"}"#,
+            r#"{"text":"山田�","raw":"jlKTY/8=","charset":"unknown","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G8 81 + 日本",
@@ -1860,7 +1865,7 @@ fn runs_beside_kanji_segments() {
                 b.push_byte_data(&[0x81])?;
                 b.push_kanji_data(&NIHON_SJIS)
             }),
-            r#"{"text":"�日本","raw":"gZP6lns=","charset":"unknown"}"#,
+            r#"{"text":"�日本","raw":"gZP6lns=","charset":"unknown","symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (name, code, expected) in cases {
@@ -1885,7 +1890,10 @@ fn utf8_bytes_an_encoder_put_in_kanji_mode_stay_utf8() {
     ] {
         let code = QrCode::with_error_correction_level(text.as_bytes(), EcLevel::M).unwrap();
         let report = scan_content(&png(&code, false));
-        let expected = serde_json::json!({"text": text, "raw": raw, "charset": "utf8"}).to_string();
+        let expected = serde_json::json!({
+            "text": text, "raw": raw, "charset": "utf8", "symbology_identifier": "]Q1"
+        })
+        .to_string();
         assert_content(one(&report), &expected, text);
     }
 }
@@ -1900,37 +1908,37 @@ fn hanzi_segments_read_as_gb18030() {
         (
             "G10 中文",
             Stream::default().hanzi(&ZHONGWEN_GB),
-            r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030"}"#,
+            r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G10 你好",
             Stream::default().hanzi(&[0xC4, 0xE3, 0xBA, 0xC3]),
-            r#"{"text":"你好","raw":"xOO6ww==","charset":"gb18030"}"#,
+            r#"{"text":"你好","raw":"xOO6ww==","charset":"gb18030","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G10 二维码",
             Stream::default().hanzi(&[0xB6, 0xFE, 0xCE, 0xAC, 0xC2, 0xEB]),
-            r#"{"text":"二维码","raw":"tv7OrMLr","charset":"gb18030"}"#,
+            r#"{"text":"二维码","raw":"tv7OrMLr","charset":"gb18030","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G11 ABC + 中文",
             Stream::default().byte(b"ABC ").hanzi(&ZHONGWEN_GB),
-            r#"{"text":"ABC 中文","raw":"QUJDINbQzsQ=","charset":"gb18030"}"#,
+            r#"{"text":"ABC 中文","raw":"QUJDINbQzsQ=","charset":"gb18030","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G11 堃 + 中文",
             Stream::default().byte(&[0x88, 0xD2]).hanzi(&ZHONGWEN_GB),
-            r#"{"text":"堃中文","raw":"iNLW0M7E","charset":"gb18030"}"#,
+            r#"{"text":"堃中文","raw":"iNLW0M7E","charset":"gb18030","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G12 UTF-8 é + 中文",
             Stream::default().byte(&[0xC3, 0xA9]).hanzi(&ZHONGWEN_GB),
-            r#"{"text":"��中文","raw":"w6nW0M7E","charset":"unknown"}"#,
+            r#"{"text":"��中文","raw":"w6nW0M7E","charset":"unknown","symbology_identifier":"]Q1"}"#,
         ),
         (
             "G12 Qu E9 bec + 中文",
             Stream::default().byte(b"Qu\xE9bec ").hanzi(&ZHONGWEN_GB),
-            r#"{"text":"Qu閎ec 中文","raw":"UXXpYmVjINbQzsQ=","charset":"gb18030"}"#,
+            r#"{"text":"Qu閎ec 中文","raw":"UXXpYmVjINbQzsQ=","charset":"gb18030","symbology_identifier":"]Q1"}"#,
         ),
     ];
     for (name, stream, expected) in cases {
@@ -1948,7 +1956,7 @@ fn hanzi_segments_read_as_gb18030() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"日本中文","raw":"k/qWe9bQzsQ=","charset":"unknown"}"#,
+        r#"{"text":"日本中文","raw":"k/qWe9bQzsQ=","charset":"unknown","symbology_identifier":"]Q1"}"#,
         "G13",
     );
     assert_eq!(d.engines, vec![EngineKind::Rxing], "G13");
@@ -1964,14 +1972,14 @@ fn twins_reconcile_their_observed_segments() {
     let report = scan_content(&png(&byte_only, false));
     assert_content(
         one(&report),
-        r#"{"text":"ŽR“c","raw":"jlKTYw==","charset":"latin1"}"#,
+        r#"{"text":"ŽR“c","raw":"jlKTYw==","charset":"latin1","symbology_identifier":"]Q1"}"#,
         "G14 alone",
     );
     let kanji = v3(|b| b.push_kanji_data(&YAMADA_SJIS));
     let report = scan_content(&png_pair(&kanji, &byte_only));
     assert_content(
         one(&report),
-        r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis"}"#,
+        r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         "G14 with G1",
     );
     let report = scan_content(&png_pair(
@@ -1980,7 +1988,7 @@ fn twins_reconcile_their_observed_segments() {
     ));
     assert_content(
         one(&report),
-        r#"{"text":"日本","raw":"k/qWew==","charset":"shift_jis"}"#,
+        r#"{"text":"日本","raw":"k/qWew==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         "G15",
     );
     let pairs = [0xE0, 0xA1, 0xE0, 0xA1];
@@ -1999,7 +2007,7 @@ fn twins_reconcile_their_observed_segments() {
     let report = scan_content(&png_row(&[(kanji, kanji_width), (hanzi, hanzi_width)]));
     assert_content(
         one(&report),
-        r#"{"text":"����","raw":"4KHgoQ==","charset":"unknown"}"#,
+        r#"{"text":"����","raw":"4KHgoQ==","charset":"unknown","symbology_identifier":"]Q1"}"#,
         "G19",
     );
 }
@@ -2035,7 +2043,7 @@ fn d1_fnc1_first_percent_is_the_gs_separator() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"10ABC\u001d2112","raw":"MTBBQkMdMjExMg==","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"10ABC\u001d2112","raw":"MTBBQkMdMjExMg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         "FNC1 first %",
     );
     assert!(matches!(d.payload, Payload::Gs1 { .. }), "{:?}", d.payload);
@@ -2057,7 +2065,7 @@ fn d2_fnc1_first_double_percent_is_one_literal_percent() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"10AB%C","raw":"MTBBQiVD","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"10AB%C","raw":"MTBBQiVD","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         "FNC1 first %%",
     );
     assert_eq!(
@@ -2082,7 +2090,7 @@ fn d3_fnc1_second_keeps_the_application_indicator_and_is_not_gs1() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}"#,
+        r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second","symbology_identifier":"]Q5"}"#,
         "FNC1 second 37",
     );
     assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
@@ -2096,7 +2104,7 @@ fn d3_fnc1_second_keeps_the_application_indicator_and_is_not_gs1() {
     let report = scan_content(&png(&code, false));
     assert_content(
         one(&report),
-        r#"{"text":"Aabc","raw":"QWFiYw==","charset":"utf8","fnc1":"second"}"#,
+        r#"{"text":"Aabc","raw":"QWFiYw==","charset":"utf8","fnc1":"second","symbology_identifier":"]Q5"}"#,
         "FNC1 second A",
     );
     // occluded past both engines: the S5 stage reads it, same content
@@ -2108,7 +2116,7 @@ fn d3_fnc1_second_keeps_the_application_indicator_and_is_not_gs1() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}"#,
+        r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second","symbology_identifier":"]Q5"}"#,
         "occluded FNC1 second",
     );
     assert_eq!(d.engines, vec![EngineKind::Rescue], "{:?}", report.trace);
@@ -2134,7 +2142,7 @@ fn eci26_gs1() -> QrCode {
 fn assert_located_gs1(d: &Detection) {
     assert_content(
         d,
-        r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","eci":[{"designator":26,"start":0}],"fnc1":"first"}"#,
+        r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","eci":[{"designator":26,"start":0}],"fnc1":"first","symbology_identifier":"]Q3"}"#,
         "ECI 26 GS1",
     );
     assert_gs1(d, true, Some("09506000134352"));
@@ -2172,7 +2180,8 @@ fn gs1_mode_without_a_reading_is_not_parsed() {
         "raw": "MDEwNDAxMjM0NTY3ODkwMQ==",
         "charset": "unknown",
         "eci": [{"designator": 999, "start": 0}],
-        "fnc1": "first"
+        "fnc1": "first",
+        "symbology_identifier": "]Q3"
     })
     .to_string();
     assert_content(d, &expected, "ECI 999 GS1");
@@ -2200,7 +2209,7 @@ fn d5_fnc1_second_then_first_vetoes_the_port_read() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}"#,
+        r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second","symbology_identifier":"]Q5"}"#,
         "FNC1 second alone",
     );
     assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
@@ -2232,6 +2241,101 @@ fn fnc1_first_beside_second_over_equal_bytes() {
 }
 
 #[test]
+fn each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it() {
+    // bwip-js 4.11.4 symbols, each read back by zxing-cpp 3.1.1 with the
+    // identifier and bytes asserted here (fixtures/symbology/
+    // CONTENT-FIXTURES.md § Symbology identifier witnesses)
+    for (name, symbology, expected) in [
+        // FNC1 after one letter or one Code C digit pair: second position,
+        // not transmitted; an FNC2 is not buffered
+        (
+            "sid-code128-aim-letter.png",
+            Symbology::Code128,
+            r#"{"text":"ABC123","raw":"QUJDMTIz","charset":"utf8","fnc1":"second","symbology_identifier":"]C2"}"#,
+        ),
+        (
+            "sid-code128-aim-digits.png",
+            Symbology::Code128,
+            r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]C2"}"#,
+        ),
+        (
+            "sid-code128-fnc2.png",
+            Symbology::Code128,
+            r#"{"text":"ABC123","raw":"QUJDMTIz","charset":"utf8","symbology_identifier":"]C0"}"#,
+        ),
+        (
+            "sid-aztec-aim-letter.png",
+            Symbology::Aztec,
+            r#"{"text":"ABC123","raw":"QUJDMTIz","charset":"utf8","fnc1":"second","symbology_identifier":"]z2"}"#,
+        ),
+        (
+            "sid-aztec-aim-digits.png",
+            Symbology::Aztec,
+            r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]z2"}"#,
+        ),
+        // Data Matrix: second position after a letter or a digit pair; a GS
+        // after a lone digit, a punctuation mark or two characters
+        (
+            "sid-datamatrix-aim-letter.png",
+            Symbology::DataMatrix,
+            r#"{"text":"ABC123","raw":"QUJDMTIz","charset":"utf8","fnc1":"second","symbology_identifier":"]d3"}"#,
+        ),
+        (
+            "sid-datamatrix-aim-digits.png",
+            Symbology::DataMatrix,
+            r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]d3"}"#,
+        ),
+        (
+            "sid-datamatrix-fnc1-after-digit.png",
+            Symbology::DataMatrix,
+            r#"{"text":"5\u001dABC123","raw":"NR1BQkMxMjM=","charset":"utf8","symbology_identifier":"]d1"}"#,
+        ),
+        (
+            "sid-datamatrix-fnc1-after-punct.png",
+            Symbology::DataMatrix,
+            r#"{"text":"!\u001dABC123","raw":"IR1BQkMxMjM=","charset":"utf8","symbology_identifier":"]d1"}"#,
+        ),
+        (
+            "sid-datamatrix-fnc1-later.png",
+            Symbology::DataMatrix,
+            r#"{"text":"AB\u001dC123","raw":"QUIdQzEyMw==","charset":"utf8","symbology_identifier":"]d1"}"#,
+        ),
+        // ITF: `]I1` only for 14 digits whose GS1 check digit holds
+        (
+            "sid-itf-10.png",
+            Symbology::Itf,
+            r#"{"text":"1234567890","raw":"MTIzNDU2Nzg5MA==","charset":"utf8","symbology_identifier":"]I0"}"#,
+        ),
+        (
+            "sid-itf-14-bad-check.png",
+            Symbology::Itf,
+            r#"{"text":"09506000134351","raw":"MDk1MDYwMDAxMzQzNTE=","charset":"utf8","symbology_identifier":"]I0"}"#,
+        ),
+        (
+            "sid-rmqr-gs1.png",
+            Symbology::RectangularMicroQrCode,
+            r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
+        ),
+    ] {
+        let report = scan_content(&fixture(&format!("symbology/{name}")));
+        let d = one(&report);
+        assert_eq!(d.symbology, symbology, "{name}");
+        assert_content(d, expected, name);
+    }
+    // a MaxiCode in mode 2 (a structured carrier message) is `]U1`; mode 4
+    // is `]U0` (the consumer truth's maxicode-over-code128)
+    let report = scan_content(&fixture("symbology/sid-maxicode-mode2.png"));
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::MaxiCode);
+    assert_eq!(
+        content(d)["symbology_identifier"],
+        "]U1",
+        "{:?}",
+        summary(&report)
+    );
+}
+
+#[test]
 fn a_gs1_data_matrix_reports_fnc1_first() {
     // ]d2: FNC1 in first position — a GS1 Data Matrix (zxing-cpp, GS1
     // mode). rxing transmits no FNC1 for the first position.
@@ -2240,7 +2344,7 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
     assert_eq!(d.symbology, Symbology::DataMatrix);
     assert_content(
         d,
-        r#"{"text":"010950600013435210AB12","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUIxMg==","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"010950600013435210AB12","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUIxMg==","charset":"utf8","fnc1":"first","symbology_identifier":"]d2"}"#,
         "GS1 Data Matrix",
     );
     let Payload::Gs1 {
@@ -2258,7 +2362,7 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
     let d = one(&report);
     assert_content(
         d,
-        r#"{"text":"\u001d010950600013435210AB12","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCMTI=","charset":"utf8"}"#,
+        r#"{"text":"\u001d010950600013435210AB12","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCMTI=","charset":"utf8","symbology_identifier":"]d1"}"#,
         "literal GS lead",
     );
     let Payload::Gs1 {
@@ -2302,7 +2406,7 @@ fn d8_a_refusal_spares_well_formed_fnc1_content_with_equal_bytes() {
             assert_eq!(abc.len(), 1, "{ctx}");
             assert_content(
                 abc[0],
-                r#"{"text":"abc","raw":"YWJj","charset":"utf8","fnc1":"first"}"#,
+                r#"{"text":"abc","raw":"YWJj","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
                 &ctx,
             );
             assert!(matches!(abc[0].payload, Payload::Gs1 { .. }), "{ctx}");
@@ -2311,7 +2415,7 @@ fn d8_a_refusal_spares_well_formed_fnc1_content_with_equal_bytes() {
             if let Some(hello) = report.detections.iter().find(|d| d.content.raw == b"hello") {
                 assert_content(
                     hello,
-                    r#"{"text":"hello","raw":"aGVsbG8=","charset":"utf8"}"#,
+                    r#"{"text":"hello","raw":"aGVsbG8=","charset":"utf8","symbology_identifier":"]Q1"}"#,
                     &ctx,
                 );
                 assert_both_engines(hello);
@@ -2372,7 +2476,7 @@ fn d6_plain_and_fnc1_first_twins_stay_two_detections() {
         .expect("the FNC1 twin");
     assert_content(
         first,
-        r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         "FNC1 twin",
     );
     assert_gs1(first, true, Some("09506000134352"));
@@ -2385,7 +2489,7 @@ fn d6_plain_and_fnc1_first_twins_stay_two_detections() {
         .expect("the plain twin");
     assert_content(
         plain,
-        r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8"}"#,
+        r#"{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","symbology_identifier":"]Q1"}"#,
         "plain twin",
     );
     // the GS1 syntax without its mode header: the FNC1 issue, never GS1 data
@@ -2415,8 +2519,8 @@ fn d7_plain_and_fnc1_second_twins_stay_two_detections() {
         .collect();
     contents.sort();
     let mut expected = vec![
-        wire(r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8"}"#).to_string(),
-        wire(r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}"#).to_string(),
+        wire(r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","symbology_identifier":"]Q1"}"#).to_string(),
+        wire(r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second","symbology_identifier":"]Q5"}"#).to_string(),
     ];
     expected.sort();
     assert_eq!(contents, expected, "{:?}", summary(&report));
@@ -2450,7 +2554,7 @@ fn d11_a_refused_neighbour_never_hides_a_well_formed_symbol_of_equal_content() {
         let d = one(&report);
         assert_content(
             d,
-            r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"first"}"#,
+            r#"{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
             &format!("FNC1 ({profile})"),
         );
         assert!(matches!(d.payload, Payload::Gs1 { .. }), "{profile}");
@@ -2467,7 +2571,7 @@ fn d11_a_refused_neighbour_never_hides_a_well_formed_symbol_of_equal_content() {
         let d = one(&report);
         assert_content(
             d,
-            r#"{"text":"abc","raw":"YWJj","charset":"eci","eci":[{"designator":4,"start":0}]}"#,
+            r#"{"text":"abc","raw":"YWJj","charset":"eci","eci":[{"designator":4,"start":0}],"symbology_identifier":"]Q1"}"#,
             &format!("ECI ({profile})"),
         );
         assert_eq!(d.engines, vec![EngineKind::Rxing], "{profile}");
@@ -2505,7 +2609,7 @@ fn d12_a_parse_of_one_symbol_never_carries_a_twin_of_equal_bytes() {
         let nine = declared(9);
         assert_content(
             nine,
-            r#"{"text":"‘","raw":"oQ==","charset":"eci","eci":[{"designator":9,"start":0}]}"#,
+            r#"{"text":"‘","raw":"oQ==","charset":"eci","eci":[{"designator":9,"start":0}],"symbology_identifier":"]Q1"}"#,
             &ctx,
         );
         assert_eq!(nine.engines, vec![EngineKind::Rxing], "{ctx}");
@@ -2525,7 +2629,7 @@ fn e1_micro_qr_byte_keeps_the_original_byte() {
     assert_eq!(d.symbology, Symbology::MicroQrCode);
     assert_content(
         d,
-        r#"{"text":"é","raw":"6Q==","charset":"latin1"}"#,
+        r#"{"text":"é","raw":"6Q==","charset":"latin1","symbology_identifier":"]Q1"}"#,
         "M3-M E9",
     );
     assert_eq!(d.engines, vec![EngineKind::Rxing]);
@@ -2540,23 +2644,23 @@ fn e2_micro_qr_kanji_reads_through_the_engines_mode_aware_reading() {
     for (fixture_name, expected) in [
         (
             "microqr-kanji-yamada.png",
-            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis"}"#,
+            r#"{"text":"山田","raw":"jlKTYw==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "microqr-kanji-yamamoto.png",
-            r#"{"text":"山本","raw":"jlKWew==","charset":"shift_jis"}"#,
+            r#"{"text":"山本","raw":"jlKWew==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "microqr-kanji-nihon.png",
-            r#"{"text":"日本","raw":"k/qWew==","charset":"shift_jis"}"#,
+            r#"{"text":"日本","raw":"k/qWew==","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "microqr-kanji-tesuto.png",
-            r#"{"text":"テスト","raw":"g2WDWINn","charset":"shift_jis"}"#,
+            r#"{"text":"テスト","raw":"g2WDWINn","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
         (
             "microqr-kanji-nihongo.png",
-            r#"{"text":"日本語","raw":"k/qWe4zq","charset":"shift_jis"}"#,
+            r#"{"text":"日本語","raw":"k/qWe4zq","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         ),
     ] {
         let report = scan_content(&fixture(&format!("symbology/{fixture_name}")));
@@ -2576,7 +2680,7 @@ fn e3_micro_qr_bytes_without_pairs_keep_the_legacy_reading() {
     let report = scan_content(&png(&code, false));
     assert_content(
         one(&report),
-        r#"{"text":"5€","raw":"NYA=","charset":"latin1"}"#,
+        r#"{"text":"5€","raw":"NYA=","charset":"latin1","symbology_identifier":"]Q1"}"#,
         "Micro QR [35 80]",
     );
 }
@@ -2589,7 +2693,7 @@ fn an_rmqr_url_with_kanji() {
     assert_eq!(d.symbology, Symbology::RectangularMicroQrCode);
     assert_content(
         d,
-        r#"{"text":"https://qrc-ai.com/日本","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL5P6lns=","charset":"shift_jis"}"#,
+        r#"{"text":"https://qrc-ai.com/日本","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL5P6lns=","charset":"shift_jis","symbology_identifier":"]Q1"}"#,
         "rMQR",
     );
     assert!(matches!(d.payload, Payload::Url { .. }), "{:?}", d.payload);
@@ -2691,25 +2795,25 @@ fn n1_to_n4_non_qr_raw_is_the_engines_reading() {
         (
             "datamatrix-utf8-url-japanese.png",
             Symbology::DataMatrix,
-            r#"{"text":"https://qrc-ai.com/日本語テスト","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL+aXpeacrOiqnuODhuOCueODiA==","charset":"utf8"}"#,
+            r#"{"text":"https://qrc-ai.com/日本語テスト","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL+aXpeacrOiqnuODhuOCueODiA==","charset":"utf8","symbology_identifier":"]d1"}"#,
             true,
         ),
         (
             "datamatrix-utf8-cafe.png",
             Symbology::DataMatrix,
-            r#"{"text":"Café crème brûlée","raw":"Q2Fmw6kgY3LDqG1lIGJyw7tsw6ll","charset":"utf8"}"#,
+            r#"{"text":"Café crème brûlée","raw":"Q2Fmw6kgY3LDqG1lIGJyw7tsw6ll","charset":"utf8","symbology_identifier":"]d1"}"#,
             false,
         ),
         (
             "pdf417-utf8-cafe.png",
             Symbology::Pdf417,
-            r#"{"text":"Café crème brûlée","raw":"Q2Fmw6kgY3LDqG1lIGJyw7tsw6ll","charset":"utf8"}"#,
+            r#"{"text":"Café crème brûlée","raw":"Q2Fmw6kgY3LDqG1lIGJyw7tsw6ll","charset":"utf8","symbology_identifier":"]L2"}"#,
             false,
         ),
         (
             "datamatrix-utf8-url-cafe.png",
             Symbology::DataMatrix,
-            r#"{"text":"https://qrc-ai.com/café","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL2NhZsOp","charset":"utf8"}"#,
+            r#"{"text":"https://qrc-ai.com/café","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL2NhZsOp","charset":"utf8","symbology_identifier":"]d1"}"#,
             true,
         ),
     ] {
@@ -2750,8 +2854,7 @@ fn n5_two_data_matrix_symbols_sharing_their_non_ascii_run() {
 }
 
 /// The `DataBar` fixture's content (`09506000134352`, no FNC1 key).
-const DATABAR_GTIN: &str =
-    r#"{"text":"09506000134352","raw":"MDk1MDYwMDAxMzQzNTI=","charset":"utf8"}"#;
+const DATABAR_GTIN: &str = r#"{"text":"09506000134352","raw":"MDk1MDYwMDAxMzQzNTI=","charset":"utf8","symbology_identifier":"]e0"}"#;
 
 /// The 384 px `DataBar` fixture at twice its size, nearest neighbour.
 fn databar_gtin_twice() -> Vec<u8> {
@@ -2834,7 +2937,7 @@ fn p1_gs1_128_transmits_every_later_fnc1_as_gs() {
     assert_eq!(d.symbology, Symbology::Code128);
     assert_content(
         d,
-        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first","symbology_identifier":"]C1"}"#,
         "GS1-128 lot then serial",
     );
     assert_eq!(payload(d), wire(GS1_GTIN_LOT_SERIAL));
@@ -2849,7 +2952,7 @@ fn p2_gs1_128_with_its_variable_element_first_keeps_the_gtin() {
     assert_eq!(d.symbology, Symbology::Code128);
     assert_content(
         d,
-        r#"{"text":"10ABC123\u001d010950600013435221SER42","raw":"MTBBQkMxMjMdMDEwOTUwNjAwMDEzNDM1MjIxU0VSNDI=","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"10ABC123\u001d010950600013435221SER42","raw":"MTBBQkMxMjMdMDEwOTUwNjAwMDEzNDM1MjIxU0VSNDI=","charset":"utf8","fnc1":"first","symbology_identifier":"]C1"}"#,
         "GS1-128 lot first",
     );
     assert_eq!(
@@ -2867,11 +2970,11 @@ fn p3_code_128_without_fnc1_is_unchanged() {
     for (name, expected) in [
         (
             "code128-stock-4827.png",
-            r#"{"text":"STOCK-4827","raw":"U1RPQ0stNDgyNw==","charset":"utf8"}"#,
+            r#"{"text":"STOCK-4827","raw":"U1RPQ0stNDgyNw==","charset":"utf8","symbology_identifier":"]C0"}"#,
         ),
         (
             "code128.png",
-            r#"{"text":"QRCAI-0042","raw":"UVJDQUktMDA0Mg==","charset":"utf8"}"#,
+            r#"{"text":"QRCAI-0042","raw":"UVJDQUktMDA0Mg==","charset":"utf8","symbology_identifier":"]C0"}"#,
         ),
     ] {
         let report = scan_content(&fixture(&format!("symbology/{name}")));
@@ -2917,7 +3020,9 @@ fn p5_databar_expanded_brackets_are_an_element_string() {
         assert_eq!(d.symbology, Symbology::DataBarExpanded, "{name}");
         assert_eq!(
             content(d),
-            serde_json::json!({"text": text, "raw": raw, "charset": "utf8"}),
+            serde_json::json!({
+                "text": text, "raw": raw, "charset": "utf8", "symbology_identifier": "]e0"
+            }),
             "{name}"
         );
         assert_eq!(payload(d), wire(expected), "{name}");
@@ -2933,7 +3038,7 @@ fn p6_an_itf_of_fourteen_digits_is_a_gtin_only_with_a_valid_check_digit() {
     assert_eq!(d.symbology, Symbology::Itf);
     assert_content(
         d,
-        r#"{"text":"15400141288763","raw":"MTU0MDAxNDEyODg3NjM=","charset":"utf8"}"#,
+        r#"{"text":"15400141288763","raw":"MTU0MDAxNDEyODg3NjM=","charset":"utf8","symbology_identifier":"]I1"}"#,
         "ITF-14",
     );
     assert_eq!(
@@ -2949,7 +3054,7 @@ fn p6_an_itf_of_fourteen_digits_is_a_gtin_only_with_a_valid_check_digit() {
     assert_eq!(d.symbology, Symbology::Itf);
     assert_content(
         d,
-        r#"{"text":"09506000134351","raw":"MDk1MDYwMDAxMzQzNTE=","charset":"utf8"}"#,
+        r#"{"text":"09506000134351","raw":"MDk1MDYwMDAxMzQzNTE=","charset":"utf8","symbology_identifier":"]I0"}"#,
         "ITF with a bad check digit",
     );
     assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
@@ -3008,7 +3113,7 @@ fn s1_an_ai_the_dictionary_does_not_define_is_an_error() {
     assert_gs1_witness(
         "d5-ai-418.png",
         Symbology::QrCode,
-        r#"{"text":"4189506000134352","raw":"NDE4OTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"4189506000134352","raw":"NDE4OTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         r#"{"kind":"gs1","elements":[],"gtin":null,"conformant":false,"issues":["AI (418) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 (GenSpecs 3.2, Table 3-1)"]}"#,
     );
 }
@@ -3021,7 +3126,7 @@ fn s2_an_undefined_ai_after_a_gtin_leaves_the_gtin() {
     assert_gs1_witness(
         "d5-ai-3170.png",
         Symbology::QrCode,
-        r#"{"text":"01095060001343523170000750","raw":"MDEwOTUwNjAwMDEzNDM1MjMxNzAwMDA3NTA=","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"01095060001343523170000750","raw":"MDEwOTUwNjAwMDEzNDM1MjMxNzAwMDA3NTA=","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["AI (3170) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 (GenSpecs 3.2, Table 3-1)"]}"#,
     );
 }
@@ -3033,7 +3138,7 @@ fn s3_a_day_the_month_does_not_have_is_an_error() {
     assert_gs1_witness(
         "d6-date-feb-31.png",
         Symbology::QrCode,
-        r#"{"text":"010950600013435217270231","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcwMjMx","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"010950600013435217270231","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcwMjMx","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"270231"}],"gtin":"09506000134352","conformant":false,"issues":["AI (17) value '270231': the date contains an illegal day of the month (GS1 Barcode Syntax Tests: yymmd0)"]}"#,
     );
 }
@@ -3045,7 +3150,7 @@ fn s4_day_00_is_allowed_where_the_dictionary_allows_it() {
     assert_gs1_witness(
         "d6-date-day-00.png",
         Symbology::QrCode,
-        r#"{"text":"010950600013435217271200","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMjAw","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"010950600013435217271200","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMjAw","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"271200"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#,
     );
 }
@@ -3056,7 +3161,7 @@ fn s5_month_13_is_an_error() {
     assert_gs1_witness(
         "d6-date-month-13.png",
         Symbology::QrCode,
-        r#"{"text":"010950600013435217271331","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMzMx","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"010950600013435217271331","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMzMx","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
         r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"271331"}],"gtin":"09506000134352","conformant":false,"issues":["AI (17) value '271331': the date contains an illegal month of the year (GS1 Barcode Syntax Tests: yymmd0)"]}"#,
     );
 }
@@ -3071,7 +3176,7 @@ fn s6_fnc1_data_in_aztec_is_parsed_with_one_carrier_issue() {
     assert_gs1_witness(
         "d7-aztec-fnc1.png",
         Symbology::Aztec,
-        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first"}"#,
+        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first","symbology_identifier":"]z1"}"#,
         r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":false,"issues":["Aztec Code is not a GS1 data carrier: its FNC1 data is read as GS1 element strings, but GS1 applications expect a GS1 carrier such as GS1 DataMatrix or GS1 QR Code (GenSpecs 5.1.1)"]}"#,
     );
 }
@@ -3084,7 +3189,7 @@ fn s7_a_gs_character_as_aztec_data_stays_in_the_text() {
     assert_gs1_witness(
         "d7-aztec-literal-gs.png",
         Symbology::Aztec,
-        r#"{"text":"\u001d010950600013435210ABC123","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCQzEyMw==","charset":"utf8"}"#,
+        r#"{"text":"\u001d010950600013435210ABC123","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCQzEyMw==","charset":"utf8","symbology_identifier":"]z0"}"#,
         r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"]}"#,
     );
 }
@@ -3103,7 +3208,7 @@ fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
                     0xA1, 0x5A, 0x61, 0xBF, 0xF3, 0xB3, 0xE6, 0x20, 0x67, 0xEA, 0xB6, 0x6C, 0xB1,
                 ])
             }),
-            r#"{"text":"ĄZażółć gęślą","raw":"oVphv/Oz5iBn6rZssQ==","charset":"eci","eci":[{"designator":4,"start":0}]}"#.to_owned(),
+            r#"{"text":"ĄZażółć gęślą","raw":"oVphv/Oz5iBn6rZssQ==","charset":"eci","eci":[{"designator":4,"start":0}],"symbology_identifier":"]Q1"}"#.to_owned(),
         ),
         (
             "R2 ECI 20",
@@ -3114,7 +3219,7 @@ fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
                     0x5B, 0x83, 0x68,
                 ])
             }),
-            r#"{"text":"日本の文字コード","raw":"k/qWe4LMlbaOmoNSgVuDaA==","charset":"shift_jis","eci":[{"designator":20,"start":0}]}"#.to_owned(),
+            r#"{"text":"日本の文字コード","raw":"k/qWe4LMlbaOmoNSgVuDaA==","charset":"shift_jis","eci":[{"designator":20,"start":0}],"symbology_identifier":"]Q1"}"#.to_owned(),
         ),
         (
             "R3 ECI 26",
@@ -3122,7 +3227,7 @@ fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
                 b.push_eci_designator(26)?;
                 b.push_byte_data("café ☕ crème".as_bytes())
             }),
-            r#"{"text":"café ☕ crème","raw":"Y2Fmw6kg4piVIGNyw6htZQ==","charset":"utf8","eci":[{"designator":26,"start":0}]}"#.to_owned(),
+            r#"{"text":"café ☕ crème","raw":"Y2Fmw6kg4piVIGNyw6htZQ==","charset":"utf8","eci":[{"designator":26,"start":0}],"symbology_identifier":"]Q1"}"#.to_owned(),
         ),
         (
             "R4 ECI 999",
@@ -3134,7 +3239,8 @@ fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
                 "text": replacement(14),
                 "raw": "QUIgdW5zdXBwb3J0ZWQ=",
                 "charset": "unknown",
-                "eci": [{"designator": 999, "start": 0}]
+                "eci": [{"designator": 999, "start": 0}],
+                "symbology_identifier": "]Q1"
             })
             .to_string(),
         ),
@@ -3145,7 +3251,7 @@ fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
                 b.push_eci_designator(7)?;
                 b.push_byte_data(&[0xBF, 0xE0, 0xD8, 0xD2, 0xD5, 0xE2, 0x20, 0xDC, 0xD8, 0xE0])
             }),
-            r#"{"text":"12345Привет мир","raw":"MTIzNDW/4NjS1eIg3Njg","charset":"eci","eci":[{"designator":7,"start":5}]}"#.to_owned(),
+            r#"{"text":"12345Привет мир","raw":"MTIzNDW/4NjS1eIg3Njg","charset":"eci","eci":[{"designator":7,"start":5}],"symbology_identifier":"]Q1"}"#.to_owned(),
         ),
         (
             "R6 ECI 4 + ECI 26",
@@ -3155,7 +3261,7 @@ fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
                 b.push_eci_designator(26)?;
                 b.push_byte_data("€ ok".as_bytes())
             }),
-            r#"{"text":"Ąą€ ok","raw":"obHigqwgb2s=","charset":"eci","eci":[{"designator":4,"start":0},{"designator":26,"start":2}]}"#.to_owned(),
+            r#"{"text":"Ąą€ ok","raw":"obHigqwgb2s=","charset":"eci","eci":[{"designator":4,"start":0},{"designator":26,"start":2}],"symbology_identifier":"]Q1"}"#.to_owned(),
         ),
     ]
 }

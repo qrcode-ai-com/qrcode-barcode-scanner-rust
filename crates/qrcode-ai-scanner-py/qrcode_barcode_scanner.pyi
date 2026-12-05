@@ -24,11 +24,13 @@ class ScanReport(TypedDict):
     any other value, one you do not know included, as a complete reading of
     ``raw``. The optional ``eci`` key lists the ECI designators
     (``[{"designator": int, "start": int}]``; ``[]`` when signalled but not
-    located) and ``fnc1`` is ``"first"`` or ``"second"`` when present. Outside
-    the QR family ``raw`` is the decoding engine's reading, which under an ECI
-    can omit a segment the engine could not read. Two detections denote the
-    same content by ``symbology``, ``raw``, ``fnc1`` and ``eci``, never by
-    ``text`` (spec/01 § Content). ``occurrences`` (pipeline 5) lists where
+    located) and ``fnc1`` is ``"first"`` or ``"second"`` when present.
+    ``symbology_identifier``, when known, is the ISO/IEC 15424 identifier of
+    the symbol as read (``"]Q3"`` for a GS1 QR Code). Outside the QR family
+    ``raw`` is the decoding engine's reading, which under an ECI can omit a
+    segment the engine could not read. Two detections denote the same
+    content by ``symbology``, ``raw``, ``fnc1`` and ``eci``, never by
+    ``text`` or the identifier (spec/01 § Content). ``occurrences`` (pipeline 5) lists where
     each physical copy of that content was measured, earliest first, as
     ``{"geometry": {"kind", "points", "reader"}}``: ``kind`` is ``"quad"``,
     ``"segment"``, ``"partial"`` or ``"unavailable"`` (no point, ``reader``

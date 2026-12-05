@@ -84,14 +84,27 @@ def stage(truth, dest, fixtures=ROOT / "fixtures"):
     return staged
 
 
+IDENTIFIER = "symbology_identifier"
+
+
 def wire_content(expected):
     """An expected content in the report's wire shape (spec/01 § Content)."""
     content = {"text": expected["text"], "raw": base64.b64encode(bytes.fromhex(expected["raw_hex"])).decode(),
                "charset": expected["charset"]}
-    for key in ("eci", "fnc1"):
+    for key in ("eci", "fnc1", IDENTIFIER):
         if key in expected:
             content[key] = expected[key]
     return content
+
+
+def content_matches(content, expected):
+    """CONTENT is the expected byte truth. A content without a symbology
+    identifier (a scanner before it) matches on the rest; one with another
+    identifier does not."""
+    want = wire_content(expected)
+    if IDENTIFIER not in content:
+        want.pop(IDENTIFIER, None)
+    return content == want
 
 
 def _near(points, want, tolerance):
@@ -168,9 +181,8 @@ def judge(case, report, versions):
     found = []
     for want in expected:
         if "raw_hex" in want:
-            content = wire_content(want)
             matches = [i for i, d in enumerate(detections)
-                       if d["symbology"] == want["symbology"] and d["content"] == content]
+                       if d["symbology"] == want["symbology"] and content_matches(d["content"], want)]
         else:
             # a text truth states the text and its charset, not the bytes: no
             # reader independent of the scanner states them
@@ -215,8 +227,10 @@ def canonical(value):
 
 
 def identity(report):
-    """The order-free identity summary a receipt keeps: (symbology, content, occurrence kinds)."""
-    return sorted(canonical([d["symbology"], d["content"], sorted(o["geometry"]["kind"] for o in d.get("occurrences", []))])
+    """The order-free identity summary a receipt keeps: (symbology, content, occurrence kinds).
+    The symbology identifier is not part of a content's identity (spec/01 § Comparing contents)."""
+    return sorted(canonical([d["symbology"], {k: v for k, v in d["content"].items() if k != IDENTIFIER},
+                             sorted(o["geometry"]["kind"] for o in d.get("occurrences", []))])
                   for d in report["detections"])
 
 
@@ -277,6 +291,8 @@ def self_test(truth):
         "a declaration dropped": ("eci4-eci26-equal-text",
                                   lambda r: r["detections"][1]["content"].pop("eci"), "found 0 times"),
         "FNC1 dropped": ("qr-gs1-fnc1", lambda r: r["detections"][0]["content"].pop("fnc1"), "found 0 times"),
+        "another symbology identifier": ("qr-gs1-fnc1", lambda r: setitem(
+            r["detections"][0]["content"], IDENTIFIER, "]Q1"), "found 0 times"),
         "another symbology": ("ean13", lambda r: setitem(r["detections"][0], "symbology", "upc_a"),
                               "found 0 times"),
         "the barcode leads": ("qr-and-code128", lambda r: r["detections"].reverse(), "detections[0] is not"),
@@ -324,7 +340,13 @@ def self_test(truth):
         return judge(case, moved, versions)
     assert any("occurrences" in p for p in shifted(1, 1.5)), "a corner 1.5 px off at 1 px"
     assert shifted(3, 2.5) == [], ("a corner 2.5 px off at 3 px", shifted(3, 2.5))
-    return len(refusals) + 2
+
+    # a scanner before the symbology identifier conforms, and keeps the identity
+    earlier = copy.deepcopy(conforming_report(cases["qr-gs1-fnc1"], versions))
+    earlier["detections"][0]["content"].pop(IDENTIFIER)
+    assert judge(cases["qr-gs1-fnc1"], earlier, versions) == [], "a report without identifiers"
+    assert identity(earlier) == identity(conforming_report(cases["qr-gs1-fnc1"], versions)), "identity"
+    return len(refusals) + 3
 
 
 if __name__ == "__main__":

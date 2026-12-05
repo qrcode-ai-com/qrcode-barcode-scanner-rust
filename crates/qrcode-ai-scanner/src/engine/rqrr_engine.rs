@@ -241,6 +241,7 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
             needs_confirmation: false,
             linked_composite: false,
             margin,
+            identifier: super::identifier::Stated::Nothing,
         };
         publish_orientation(&mut read, orientation);
         pass.found.push(read);

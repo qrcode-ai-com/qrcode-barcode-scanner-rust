@@ -98,6 +98,7 @@ TRUTH_FILE = "fixtures/consumer-truth.json"
 CONTROL = "clean/gen_v5_q.png"
 CONTROL_TEXT = "https://qrcode-ai.com/c/v5q"
 CONTROL_CONTENT = {"text": CONTROL_TEXT, "raw": base64.b64encode(CONTROL_TEXT.encode()).decode(), "charset": "utf8"}
+CONTROL_IDENTIFIER = "]Q1"
 UNICODE_DIR, UNICODE_FILE, UNICODE_MISSING = "données 测试", "gen v5 q ✓.png", "absent-é ✓.png"
 NON_UTF8 = b"qr-\xff.png"
 CAP = 64 * 1024
@@ -513,6 +514,14 @@ def contents_of(report):
     return [get(detection, "content") for detection in detections] if isinstance(detections, list) else MISSING
 
 
+def is_control(contents):
+    """[the control content], its symbology identifier `]Q1` or absent (a release before it)."""
+    if not (isinstance(contents, list) and len(contents) == 1 and isinstance(contents[0], dict)):
+        return False
+    rest = {key: value for key, value in contents[0].items() if key != "symbology_identifier"}
+    return rest == CONTROL_CONTENT and contents[0].get("symbology_identifier", CONTROL_IDENTIFIER) == CONTROL_IDENTIFIER
+
+
 def stdout_is(want):
     def check(out, err, code):
         return [] if out == want else [f"stdout {out[:200]!r}, expected {want!r}"]
@@ -579,7 +588,7 @@ def control_check(versions, full=True):
             return problems + [problem]
         if report.get("versions", MISSING) != versions:
             problems.append(f"versions {report.get('versions', MISSING)!r} != {versions!r}")
-        if contents_of(report) != [CONTROL_CONTENT]:
+        if not is_control(contents_of(report)):
             problems.append(f"contents {contents_of(report)!r} != {[CONTROL_CONTENT]!r}")
         if full:
             if not is_int(get(report, "score", "value"), 100):

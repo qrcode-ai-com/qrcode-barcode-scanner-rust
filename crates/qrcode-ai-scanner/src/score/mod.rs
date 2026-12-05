@@ -1324,6 +1324,7 @@ mod tests {
             engines: vec![crate::report::EngineKind::Rqrr],
             occurrences: vec![crate::engine::occurrence::Footprint::unavailable()],
             linked_composite: false,
+            identifier: None,
         }
     }
 

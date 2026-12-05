@@ -61,7 +61,8 @@ def probe(args):
     assert len(full["detections"]) == 1
     det = full["detections"][0]
     assert det["symbology"] == "qr_code"
-    assert det["content"] == {"text": text, "raw": base64.b64encode(text.encode()).decode(), "charset": "utf8"}
+    assert det["content"] == {"text": text, "raw": base64.b64encode(text.encode()).decode(), "charset": "utf8",
+                              "symbology_identifier": "]Q1"}
     assert (det["payload"]["kind"], det["payload"]["url"]) == ("url", text)
     assert full["score"]["value"] == 100
     assert full["score"]["weights_run"] == 100

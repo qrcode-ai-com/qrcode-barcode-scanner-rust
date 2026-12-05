@@ -354,6 +354,9 @@ const CONTENT_OBJECTS: &str = r#"{"valid":[
 {"text":"https://qrc-ai.com/K1Ng2","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL0sxTmcy","charset":"utf8","eci":[{"designator":26,"start":0}]},
 {"text":"https://qrc-ai.com/caf\u00e9","raw":"aHR0cHM6Ly9xcmMtYWkuY29tL2NhZsOp","charset":"utf8","eci":[{"designator":26,"start":0}]},
 {"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"},
+{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second","symbology_identifier":"]Q5"},
+{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]C1"},
+{"text":"HELLO","raw":"SEVMTE8=","charset":"utf8","symbology_identifier":"]e0"},
 {"text":"\ufeffA","raw":"/v8AQQ==","charset":"eci","eci":[{"designator":25,"start":0}]},
 {"text":"\ufeffA","raw":"77u/QQ==","charset":"utf8","eci":[{"designator":26,"start":0}]},
 {"text":"\ufeffA","raw":"//5BAA==","charset":"eci","eci":[{"designator":33,"start":0}]},
@@ -480,7 +483,10 @@ const CONTENT_OBJECTS: &str = r#"{"valid":[
 {"why":"charset eci with eci []","content":{"text":"\u0104","raw":"oQ==","charset":"eci","eci":[]}},
 {"why":"gb18030 with eci []","content":{"text":"\u8305","raw":"w6k=","charset":"gb18030","eci":[]}},
 {"why":"charset gb2312","content":{"text":"\u4e2d\u6587","raw":"1tDOxA==","charset":"gb2312"}},
-{"why":"designator 1000000","content":{"text":"\ufffd","raw":"oQ==","charset":"unknown","eci":[{"designator":1000000,"start":0}]}}
+{"why":"designator 1000000","content":{"text":"\ufffd","raw":"oQ==","charset":"unknown","eci":[{"designator":1000000,"start":0}]}},
+{"why":"identifier without its bracket","content":{"text":"abc","raw":"YWJj","charset":"utf8","symbology_identifier":"Q1"}},
+{"why":"identifier without its modifier","content":{"text":"abc","raw":"YWJj","charset":"utf8","symbology_identifier":"]Q"}},
+{"why":"identifier null","content":{"text":"abc","raw":"YWJj","charset":"utf8","symbology_identifier":null}}
 ]}"#;
 
 #[test]

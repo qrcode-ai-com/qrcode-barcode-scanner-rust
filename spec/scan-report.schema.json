@@ -474,8 +474,13 @@
           }
         },
         "fnc1": {
-          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it. `first`: QR ]Q3/]Q4, Data Matrix ]d2/]d5, Code 128 ]C1, Aztec Code ]z1 (spec/01).",
+          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it. `first`: QR ]Q3/]Q4, Data Matrix ]d2/]d5, Code 128 ]C1, Aztec Code ]z1; `second`: ]Q5/]Q6, ]d3/]d6, ]C2, ]z2 (spec/01).",
           "$ref": "#/$defs/Fnc1Position"
+        },
+        "symbology_identifier": {
+          "description": "ISO/IEC 15424 symbology identifier of the symbol as read: ], the symbology's code character and a modifier character (]Q3 for a GS1 QR Code). The modifier describes the transmission of raw, which carries no ECI escape sequence: it never has an ECI value. Not part of the content identity. ABSENT when unknown (spec/01).",
+          "type": "string",
+          "pattern": "^\\][A-Za-z][0-9A-Za-z]$"
         }
       },
       "allOf": [
@@ -1432,7 +1437,7 @@
       }
     },
     "Fnc1Position": {
-      "description": "FNC1 position (ISO/IEC 18004 7.4.8; AIM identifiers ]Q3-]Q6, ]d2/]d3/]d5/]d6, ]C1/]C2). first: GS1 mode, raw holds GS1 element-string data (QR, Data Matrix and GS1-128 transmit 0x1D between fields). second: AIM application mode, raw starts with the application indicator.",
+      "description": "FNC1 position (ISO/IEC 18004 7.4.8; AIM identifiers ]Q3-]Q6, ]d2/]d3/]d5/]d6, ]C1/]C2, ]z1/]z2). first: GS1 mode, raw holds GS1 element-string data (QR, Data Matrix and GS1-128 transmit 0x1D between fields). second: AIM application mode, raw starts with the application indicator.",
       "enum": [
         "first",
         "second"

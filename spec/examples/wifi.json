@@ -5,7 +5,8 @@
       "content": {
         "text": "WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;",
         "raw": "V0lGSTpUOldQQTtTOlFSQ29kZUFJIEd1ZXN0O1A6c3VucmlzZTIwMjc7Ow==",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "wifi",

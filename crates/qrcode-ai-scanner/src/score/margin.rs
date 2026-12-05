@@ -1380,6 +1380,7 @@ mod tests {
                 EngineKind::Rxing,
             )],
             linked_composite: false,
+            identifier: None,
         }
     }
 

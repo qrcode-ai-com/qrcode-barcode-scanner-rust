@@ -35,6 +35,7 @@
 #[cfg(all(test, feature = "engine-rxing"))]
 use super::Grid;
 use super::content::{ContentKey, DoubleByteSpan, EciEvidence, EngineReading, Fnc1, Segments};
+use super::identifier::Stated;
 use super::occurrence::{self, Observation};
 use super::{MaskedStream, MatrixRegion, Refusal};
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
@@ -155,6 +156,9 @@ pub(crate) struct Read {
     /// A read folded into it is a `DataBar` whose linkage flag announces a
     /// composite component (`RawDetection::linked_composite`).
     pub(crate) linked_composite: bool,
+    /// The identifiers the reads folded into it stated
+    /// (`RawDetection::identifier`).
+    pub(crate) identifier: Stated,
     /// The least and the greatest longest side of the planes it was read
     /// on (`None`: none recorded).
     pub(crate) scales: Option<(u32, u32)>,
@@ -202,6 +206,7 @@ impl Read {
             margin: Margin::Unknown,
             needs_confirmation: false,
             linked_composite: false,
+            identifier: Stated::Nothing,
             scales: None,
         }
     }
@@ -295,6 +300,7 @@ impl Read {
         self.margin = self.margin.best(other.margin);
         self.needs_confirmation &= other.needs_confirmation;
         self.linked_composite |= other.linked_composite;
+        self.identifier = self.identifier.join(other.identifier);
         self.scales = match (self.scales, other.scales) {
             (Some((lo, hi)), Some((their_lo, their_hi))) => {
                 Some((lo.min(their_lo), hi.max(their_hi)))
@@ -867,6 +873,8 @@ pub(crate) struct Reconciled {
     /// One of its reads is a `DataBar` linked to a composite component it
     /// does not carry (`RawDetection::linked_composite`).
     pub(crate) linked_composite: bool,
+    /// The identifiers its reads stated, joined (`identifier::Stated`).
+    pub(crate) identifier: Stated,
 }
 
 /// Whether the centre of a read's corner points lies inside the box of a
@@ -1139,6 +1147,9 @@ fn published(forming: Forming) -> Reconciled {
         observations,
         observations_dropped,
         linked_composite: members.iter().any(|m| m.linked_composite),
+        identifier: members
+            .iter()
+            .fold(Stated::Nothing, |stated, m| stated.join(m.identifier)),
     }
 }
 

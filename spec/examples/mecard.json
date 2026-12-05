@@ -5,7 +5,8 @@
       "content": {
         "text": "MECARD:N:Doe,Jane;TEL:+33600000000;URL:https://qrcode-ai.com;;",
         "raw": "TUVDQVJEOk46RG9lLEphbmU7VEVMOiszMzYwMDAwMDAwMDtVUkw6aHR0cHM6Ly9xcmNvZGUtYWkuY29tOzs=",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "me_card",

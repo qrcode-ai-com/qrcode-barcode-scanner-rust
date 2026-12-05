@@ -5,7 +5,8 @@
       "content": {
         "text": "9506000134352",
         "raw": "OTUwNjAwMDEzNDM1Mg==",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]E0"
       },
       "payload": {
         "kind": "gs1",

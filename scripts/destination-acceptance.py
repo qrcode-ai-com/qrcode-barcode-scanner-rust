@@ -119,8 +119,8 @@ def judge_scan(truth, case, profile, code, report):
         problems.append(f"{profile}: trace.engine_panics is {trace.get('engine_panics')!r}")
     detections = report.get("detections", [])
     for want in case["contents"]:
-        content = truth.wire_content(want)
-        count = sum(d.get("symbology") == want["symbology"] and d.get("content") == content for d in detections)
+        count = sum(d.get("symbology") == want["symbology"] and truth.content_matches(d.get("content", {}), want)
+                    for d in detections)
         if count != 1:
             problems.append(f"{profile}: {want['symbology']} {want['text']!r} found {count} times")
     if len(detections) != len(case["contents"]):

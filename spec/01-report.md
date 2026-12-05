@@ -17,13 +17,15 @@ serializer is configured `serialize_missing_as_null` to match serde_json).
 }
 ```
 
-Four keys are deliberately OMITTED instead of serialized as `null`, so that
+Five keys are deliberately OMITTED instead of serialized as `null`, so that
 reports that do not need them keep their exact bytes. Parse them as optional
 keys:
 - `alpha`: opaque inputs and `alpha_background: "none"` (§ Alpha);
 - `score.axes[].refined_failed_at`: no knee refinement ran (04-score.md);
 - `content.eci`: no ECI designator observed (§ Content);
 - `content.fnc1`: no FNC1 observed, or not reported by the symbology
+  (§ Content);
+- `content.symbology_identifier`: the symbology identifier is unknown
   (§ Content).
 
 ## Detection
@@ -40,7 +42,8 @@ keys:
     "raw":     string,           // payload bytes, base64 — QR family: ORIGINAL bytes
     "charset": "utf8" | "shift_jis" | "latin1" | "gb18030" | "eci" | "unknown",
     "eci":     [{ "designator": number, "start": number }],   // OPTIONAL KEY
-    "fnc1":    "first" | "second"                             // OPTIONAL KEY
+    "fnc1":    "first" | "second",                            // OPTIONAL KEY
+    "symbology_identifier": string                            // OPTIONAL KEY, "]Q3"
   },
   "payload":  Payload,           // typed classification — 05-payloads.md
   "corners":  [Point,Point,Point,Point] | null, // clockwise from top-left,
@@ -133,8 +136,9 @@ Semantics that bite:
 `content` is one exact reading of a symbol's data: `raw` is the bytes;
 `eci`, when present, lists the ECI designators the symbol declares and
 where each takes effect; `fnc1`, when present, says the data is in GS1 mode
-(`first`) or AIM application mode (`second`); `text` is `raw` decoded once,
-and `charset` says how:
+(`first`) or AIM application mode (`second`); `symbology_identifier`, when
+present, is the symbol's ISO/IEC 15424 identifier; `text` is `raw` decoded
+once, and `charset` says how:
 
 - `utf8` · `shift_jis` · `latin1` · `gb18030`: exactly that decoder over all
   of `raw`. `latin1` is the WHATWG windows-1252 decoder, NOT strict ISO/IEC
@@ -240,28 +244,67 @@ that match no refusal, are not checked.
 |---|---|
 | key absent | No FNC1 observed, or the symbology does not report it. |
 | `first` | FNC1 in first position (QR `]Q3`/`]Q4`, Data Matrix `]d2`/`]d5`, Code 128 `]C1` = GS1-128, Aztec Code `]z1`): `raw` holds GS1 element-string data. QR, Data Matrix, GS1-128 and Aztec Code transmit 0x1D between fields. |
-| `second` | FNC1 in second position (QR `]Q5`/`]Q6`, Data Matrix `]d3`/`]d6`, Code 128 `]C2`): `raw` starts with the AIM application indicator (two ASCII digits, or one ASCII letter). |
+| `second` | FNC1 in second position (QR `]Q5`/`]Q6`, Data Matrix `]d3`/`]d6`, Code 128 `]C2`, Aztec Code `]z2`): `raw` starts with the AIM application indicator (two ASCII digits, or one ASCII letter). |
 
 For the QR family the position is observed on every decode path. Other
 symbologies report the positions their identifiers above carry; GS1 DataBar
 (whose decoded text is the GTIN without its application identifier), PDF417
-and the rest leave the key absent. Aztec Code reports `first` only: an FNC1
-(FLG(0), ISO/IEC 24778) before any data character, ECI and table changes
-aside, is FNC1 in first position, read from the symbol's corrected data
-bits. It is not transmitted, as in Code 128; every later FNC1 is the byte
-0x1D (GS). A GS character that the symbol carries as data stays in `text`
-and `raw`, and the key stays absent.
+and the rest leave the key absent.
+
+Data Matrix, Code 128 and Aztec Code place an FNC1 the same way, read from
+the symbol's codewords or corrected data bits: an FNC1 before any data
+character is FNC1 in first position; an FNC1 right after one letter or one
+pair of digits (the application indicator) is FNC1 in second position;
+neither is transmitted. Every other FNC1 is the byte 0x1D (GS), and the key
+stays absent: an FNC1 after a single digit or a punctuation mark, or after
+two or more characters. In Data Matrix the letter or digit pair is one
+ASCII codeword, and a structured-append header does not count as data. In
+Aztec Code the FNC1 is FLG(0) (ISO/IEC 24778); ECI and table changes are not
+data characters, and a symbol that opens with a structured-append header
+leaves the key absent. A GS character that the symbol carries as data stays
+in `text` and `raw`.
 
 A Code 128 symbol's FNC1 characters appear in `text` and `raw` as ISO/IEC
 15417 transmits them (GS1 General Specifications 5.4.6.4 and 5.4.7.4 for
 GS1-128): an FNC1 in first position is not transmitted, the `]C1`
 identifier states it; an FNC1 right after the first data character (one
 Code A or B character, or one Code C digit pair: the application
-indicator) is not transmitted either; every other FNC1 is the byte 0x1D
-(GS). `(01)09506000134352(10)ABC123(21)SER42` printed as GS1-128 is
-`010950600013435210ABC123` GS `21SER42`. A Code C digit pair followed by
-FNC1 keeps the identifier the decoding engine states, `]C0` today, so its
-`fnc1` key is absent although ISO/IEC 15417 identifies it as `]C2`.
+indicator) is not transmitted either, the `]C2` identifier states it; every
+other FNC1 is the byte 0x1D (GS). `(01)09506000134352(10)ABC123(21)SER42`
+printed as GS1-128 is `010950600013435210ABC123` GS `21SER42`.
+
+### `symbology_identifier` (optional key)
+
+The symbol's ISO/IEC 15424 symbology identifier: `]`, a code character for
+the symbology and a modifier character, as a reader would prefix it to its
+transmission (`]Q3` for a GS1 QR Code). The modifier describes the
+transmission of `raw`, which carries no ECI escape sequence; a reader that
+transmits ECI escape sequences would report the ECI modifier. The ECI
+designators are `eci`. These are the identifiers zxing-cpp reports by
+default, except where this table differs.
+
+| Symbology | Identifier |
+|---|---|
+| QR Code, Micro QR Code, rMQR | `]Q1`; `]Q3` with `fnc1` `first`; `]Q5` with `fnc1` `second`; `]Q0` for a QR Code Model 1 symbol. The key is absent when the FNC1 position could not be observed. |
+| Data Matrix | `]d1`; `]d2` with `fnc1` `first`; `]d3` with `fnc1` `second`. The scanner does not tell a DMRE (rectangular extension) symbol apart and gives it the same modifiers, where zxing-cpp adds 6. |
+| Aztec Code | `]z0`; `]z1` with `fnc1` `first`; `]z2` with `fnc1` `second`. |
+| Code 128 | `]C0`; `]C1` with `fnc1` `first` (GS1-128); `]C2` with `fnc1` `second`. An FNC2 symbol is `]C0`: the scanner does not buffer messages. |
+| GS1 DataBar, DataBar Expanded | `]e0` |
+| EAN-13, UPC-A, UPC-E | `]E0`, without the add-on |
+| EAN-8 | `]E4` |
+| ITF | `]I1` when `raw` is 14 digits with a valid GS1 check digit (ITF-14), else `]I0` |
+| Code 39 | `]A0`: the scanner neither checks a check character nor reads full ASCII |
+| Code 93 | `]G0` |
+| Codabar | `]F0` |
+| PDF417 | `]L2` |
+| MaxiCode | `]U1` in modes 2 and 3; `]U0` in modes 4, 5 and 6 |
+| Telepen | `]B0` |
+
+The key is absent when the scanner cannot state the identifier: a QR-family
+read whose FNC1 position was not observed, or reads of one content whose
+engines state different identifiers. It is not part of the content identity
+(§ Comparing contents): reports from scanners without it, or that lack it
+for a read, still denote the same contents.
 
 ### `text` and `charset`
 
@@ -413,7 +456,7 @@ compare identity only. Outside the QR family `raw` is the engine's reading,
 so identity there is only as exact as the engine.
 
 - **To deduplicate or cache:** key on (`symbology`, `raw`, `fnc1`, whether
-  `eci` is present); within a key, merge `[]` into the located list only
+  `eci` is present), never on `symbology_identifier`; within a key, merge `[]` into the located list only
   when exactly one located list exists; the located content wins.
 - **To check a symbol you generated:** compare `content.raw` (and `eci`,
   `fnc1`) with what you encoded, never `text`.

@@ -5,7 +5,8 @@
       "content": {
         "text": "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231",
         "raw": "aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "gs1_digital_link",

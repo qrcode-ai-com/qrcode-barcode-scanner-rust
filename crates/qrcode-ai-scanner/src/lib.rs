@@ -491,6 +491,9 @@ fn build_report(
                     charset: m.charset,
                     eci,
                     fnc1,
+                    symbology_identifier: m
+                        .identifier
+                        .map(engine::identifier::SymbologyIdentifier::wire),
                 },
                 payload,
                 corners: m.corners,

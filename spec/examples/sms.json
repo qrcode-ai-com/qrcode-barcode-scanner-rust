@@ -5,7 +5,8 @@
       "content": {
         "text": "SMSTO:+33600000000:Hello from a QR",
         "raw": "U01TVE86KzMzNjAwMDAwMDAwOkhlbGxvIGZyb20gYSBRUg==",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "sms",

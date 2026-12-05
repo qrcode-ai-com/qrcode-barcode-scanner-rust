@@ -1057,6 +1057,8 @@ function assertReadout(readout, detection, expected, label) {
   assert.equal(readout.charset, content.charset, `${label}: charset`);
   assert.deepEqual(readout.eci, content.eci === undefined ? null : content.eci, `${label}: eci`);
   assert.equal(readout.fnc1, content.fnc1 === undefined ? null : content.fnc1, `${label}: fnc1`);
+  assert.equal(readout.symbologyIdentifier, content.symbology_identifier === undefined ? null
+    : content.symbology_identifier, `${label}: symbologyIdentifier`);
   assert.equal(readout.bytes, hexBytes(Buffer.from(content.raw, 'base64')), `${label}: bytes`);
   assert.deepEqual(urlOf(readout.url), expected.url === undefined ? null : expected.url,
     `${label}: url`);
@@ -1148,6 +1150,21 @@ test('U12 describeDetection passes eci and fnc1 through', () => {
   assert.equal(describe(withContent({})).fnc1, null, 'no fnc1 key: null');
   assert.equal(describe(withContent({ fnc1: 'first' })).fnc1, 'first', 'fnc1 first');
   assert.equal(describe(withContent({ fnc1: 'second' })).fnc1, 'second', 'fnc1 second');
+});
+
+test('U12 describeDetection passes the symbology identifier through', () => {
+  const describe = api('describeDetection');
+  const withContent = content => makeDetection('qr_code', 'x', { kind: 'text' }, content);
+  assert.equal(describe(withContent({})).symbologyIdentifier, null, 'no key: null');
+  assert.equal(describe(withContent({ symbology_identifier: ']Q3', fnc1: 'first' }))
+    .symbologyIdentifier, ']Q3', 'verbatim');
+  assert.equal(describe(withContent({ symbology_identifier: 3 })).symbologyIdentifier, null,
+    'a value that is no string: null');
+  // the identifier is outside the content identity: two reads that differ only by it stay
+  // one content for the tracker
+  const contentKey = exportOf('camera', 'contentKey');
+  assert.equal(contentKey(withContent({ symbology_identifier: ']Q1' })),
+    contentKey(withContent({})), 'content key');
 });
 
 test('U12 describeDetection passes GS1 requisites through; they leave conformance alone', () => {

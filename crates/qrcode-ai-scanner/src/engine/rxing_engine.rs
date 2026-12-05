@@ -37,6 +37,7 @@ use rxing::RXingResultMetadataValue as MetaValue;
 
 use super::RawDetection;
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
+use super::identifier::{self as symbology_identifier, Stated};
 use super::locate::{Frame, LocateHint};
 use super::occurrence::{Footprint, Kind};
 use crate::input::LumaImage;
@@ -377,6 +378,31 @@ fn reader(symbology: Symbology, ec_level: Option<&str>) -> Option<Reader> {
     }
 }
 
+/// What the port's AIM modifier (ISO 18004 Annex F) observes: 2 · 4 · 6 =
+/// ECI in use, 3/4 = FNC1 first (GS1), 5/6 = FNC1 second (an AIM
+/// application), 0-2 = no FNC1; an identifier that does not parse observes
+/// neither. A QR Code Model 1 symbol (`]Q0`) states the one fact of its
+/// identifier the content does not carry (`identifier::published`).
+fn port_modifier(symbology: Symbology, modifier: Option<u8>) -> (EciEvidence, Fnc1, Stated) {
+    let eci = match modifier {
+        Some(2 | 4 | 6) => EciEvidence::Signalled,
+        Some(_) => EciEvidence::NoEci,
+        None => EciEvidence::Unobserved,
+    };
+    let fnc1 = match modifier {
+        Some(3 | 4) => Fnc1::First,
+        Some(5 | 6) => Fnc1::Second,
+        Some(_) => Fnc1::None,
+        None => Fnc1::Unobserved,
+    };
+    let identifier = if symbology == Symbology::QrCode && modifier == Some(0) {
+        Stated::One(symbology_identifier::QR_MODEL_1)
+    } else {
+        Stated::Nothing
+    };
+    (eci, fnc1, identifier)
+}
+
 /// Map one rxing result to an observation. `None`: a format we refuse to
 /// publish, or a QR-family result whose original bytes cannot be
 /// established — never published with a stand-in.
@@ -412,6 +438,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         needs_confirmation: false,
         linked_composite: false,
         margin: Margin::Unknown,
+        identifier: Stated::Nothing,
     };
     if !symbology.is_qr_family() {
         return non_qr(detection, result, identifier, ec_level);
@@ -447,24 +474,11 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
                 return None;
             }
             detection.raw = raw.to_vec();
-            // AIM modifier (ISO 18004 Annex F): 2 · 4 · 6 = ECI in use,
-            // 3/4 = FNC1 first (GS1), 5/6 = FNC1 second (an AIM application),
-            // 0-2 = no FNC1 — observed; an identifier that does not parse
-            // observes neither
             let modifier = identifier
                 .strip_prefix("]Q")
                 .and_then(|m| m.parse::<u8>().ok());
-            detection.eci = match modifier {
-                Some(2 | 4 | 6) => EciEvidence::Signalled,
-                Some(_) => EciEvidence::NoEci,
-                None => EciEvidence::Unobserved,
-            };
-            detection.fnc1 = match modifier {
-                Some(3 | 4) => Fnc1::First,
-                Some(5 | 6) => Fnc1::Second,
-                Some(_) => Fnc1::None,
-                None => Fnc1::Unobserved,
-            };
+            (detection.eci, detection.fnc1, detection.identifier) =
+                port_modifier(symbology, modifier);
             detection.engine_reading = EngineReading::of(&detection.raw, result.getText());
             detection.locate = locate_hint(&detection, result, modifier);
         }
@@ -517,22 +531,36 @@ fn non_qr(
             detection.linked_composite = linked;
             gtin
         }
-        Symbology::Code128 => code128_transmitted(result.getText(), result.getRawBytes()),
-        Symbology::Aztec => {
-            let (text, fnc1_first) =
-                aztec_transmitted(result.getText(), result.getRawBytes(), result.getNumBits());
-            if fnc1_first {
-                detection.fnc1 = Fnc1::First;
-            }
+        Symbology::Code128 => {
+            let (text, fnc1) = code128_transmitted(result.getText(), result.getRawBytes());
+            detection.fnc1 = fnc1.unwrap_or_else(|| identifier_fnc1(identifier));
             text
         }
-        _ => Cow::Borrowed(result.getText()),
+        Symbology::Aztec => {
+            let (text, fnc1) =
+                aztec_transmitted(result.getText(), result.getRawBytes(), result.getNumBits());
+            detection.fnc1 = fnc1;
+            text
+        }
+        // the data codewords decide; the identifier when there are none
+        Symbology::DataMatrix => {
+            let (text, fnc1) = data_matrix_transmitted(result.getText(), result.getRawBytes());
+            detection.fnc1 = fnc1.unwrap_or_else(|| identifier_fnc1(identifier));
+            text
+        }
+        _ => {
+            detection.fnc1 = identifier_fnc1(identifier);
+            Cow::Borrowed(result.getText())
+        }
     };
     detection.footprint = footprint(symbology, None, result.getPoints());
     detection.raw = non_qr_raw(&text);
-    if detection.fnc1 == Fnc1::Unobserved {
-        detection.fnc1 = identifier_fnc1(identifier);
-    }
+    detection.identifier = Stated::of(symbology_identifier::of_read(
+        symbology,
+        detection.fnc1,
+        &detection.raw,
+        ec_level,
+    ));
     detection.needs_confirmation = needs_confirmation(symbology, ec_level);
     Some(detection)
 }
@@ -663,24 +691,20 @@ fn code128_fnc1(codes: &[u8]) -> Option<Code128Fnc1> {
 /// which rxing counts as two characters and identifies as `]C0`). Those
 /// two characters and those two GS are taken off here; each only where the
 /// symbol's characters ([`code128_fnc1`]) put an FNC1 there and rxing wrote
-/// it, so a symbol without FNC1 reads exactly as without the hint.
-fn code128_transmitted<'a>(text: &'a str, codes: &[u8]) -> Cow<'a, str> {
-    let without_char_at = |index: usize| -> Option<Cow<'a, str>> {
-        let (at, ch) = text.char_indices().nth(index)?;
-        (ch == '\u{1d}').then(|| {
-            let mut out = String::with_capacity(text.len() - 1);
-            out.push_str(&text[..at]);
-            out.push_str(&text[at + 1..]);
-            Cow::Owned(out)
-        })
+/// it, so a symbol without FNC1 reads exactly as without the hint. Returns
+/// the text and the FNC1 position the symbol's characters put first
+/// (`]C1`) or second (`]C2`, after a digit pair too); `None` when they put
+/// it at neither, or are no Code 128 symbol.
+fn code128_transmitted<'a>(text: &'a str, codes: &[u8]) -> (Cow<'a, str>, Option<Fnc1>) {
+    let (transmitted, fnc1) = match code128_fnc1(codes) {
+        Some(Code128Fnc1::First) => (text.strip_prefix("]C1").map(Cow::Borrowed), Fnc1::First),
+        Some(Code128Fnc1::AfterOne { code_c }) => (
+            without_gs_at(text, if code_c { 2 } else { 1 }),
+            Fnc1::Second,
+        ),
+        None => return (Cow::Borrowed(text), None),
     };
-    let transmitted = match code128_fnc1(codes) {
-        Some(Code128Fnc1::First) => text.strip_prefix("]C1").map(Cow::Borrowed),
-        Some(Code128Fnc1::AfterOne { code_c: false }) => without_char_at(1),
-        Some(Code128Fnc1::AfterOne { code_c: true }) => without_char_at(2),
-        None => None,
-    };
-    transmitted.unwrap_or(Cow::Borrowed(text))
+    (transmitted.unwrap_or(Cow::Borrowed(text)), Some(fnc1))
 }
 
 /// Aztec Code character tables (ISO/IEC 24778 Table 2): the codes that
@@ -729,18 +753,76 @@ mod aztec {
             _ => Code::Data,
         }
     }
+
+    /// What a data code of a table is.
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    pub(super) enum Class {
+        /// `A`-`Z` (Upper) or `a`-`z` (Lower).
+        Letter,
+        /// `0`-`9` (Digit).
+        Digit,
+        /// The binary shift (31 in Upper, Lower and Mixed): a length, then
+        /// that many bytes.
+        BinaryShift,
+        /// Any other character: space, punctuation, a control.
+        Other,
+    }
+
+    pub(super) const fn class(table: Table, value: u32) -> Class {
+        use Table::{Digit, Lower, Mixed, Upper};
+        match (table, value) {
+            (Upper | Lower, 2..=27) => Class::Letter,
+            (Digit, 2..=11) => Class::Digit,
+            (Upper | Lower | Mixed, 31) => Class::BinaryShift,
+            _ => Class::Other,
+        }
+    }
 }
 
-/// Whether an Aztec symbol's message starts with FNC1: FLG(0) before any
-/// data character (ISO/IEC 24778 7.3.1.2, FNC1 in first position: GS1 data,
-/// symbology identifier `]z1`). `bits` holds the corrected data bits, most
-/// significant first (rxing's raw bytes and bit count); table changes and
-/// ECI flags (FLG(1) to FLG(6) and their digits) are no data. Tables change
-/// as rxing's decoder changes them (a shift returns to the table it was
-/// invoked from, a shift included). rxing 0.9.4 does not report the FNC1:
-/// it states `]z0` and writes it as a GS (0x1D).
-fn aztec_fnc1_first(bits: &[u8], num_bits: usize) -> bool {
-    use aztec::{Code, Table};
+/// Where an Aztec symbol's first FNC1 (FLG(0), ISO/IEC 24778 7.3.1.2)
+/// stands among its data characters.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AztecFnc1 {
+    /// Before any data character: GS1 data, `]z1`.
+    First,
+    /// After an initial letter (`digits: false`) or pair of digits: an
+    /// application indicator first, `]z2`.
+    AfterOne {
+        /// The indicator is a pair of digits.
+        digits: bool,
+    },
+    /// At neither position: every FLG(0) is a GS (0x1D) in the data.
+    None,
+}
+
+/// Where an Aztec symbol's first FNC1 stands ([`AztecFnc1`]). `bits` holds
+/// the corrected data bits, most significant first (rxing's raw bytes and
+/// bit count); table changes and ECI flags (FLG(1) to FLG(6) and their
+/// digits) are no data; a binary shift's bytes are data characters, letters
+/// and digits as ASCII reads them (zxing-cpp's rule). Tables change as
+/// rxing's decoder changes them (a shift returns to the table it was invoked
+/// from, a shift included; a binary shift returns to the table it was coded
+/// in). rxing 0.9.4 reports neither position: it states `]z0` and writes
+/// every FNC1 as a GS.
+fn aztec_fnc1(bits: &[u8], num_bits: usize) -> AztecFnc1 {
+    use aztec::{Class, Code, Table};
+    /// The data characters read so far, while FNC1 can still follow them
+    /// at a position.
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Prefix {
+        Empty,
+        Letter,
+        Digit,
+        Digits,
+    }
+    // one more data character: the prefix it makes, or `None` when no FNC1
+    // position remains after it
+    let grow = |prefix: Prefix, class: Class| match (prefix, class) {
+        (Prefix::Empty, Class::Letter) => Some(Prefix::Letter),
+        (Prefix::Empty, Class::Digit) => Some(Prefix::Digit),
+        (Prefix::Digit, Class::Digit) => Some(Prefix::Digits),
+        _ => None,
+    };
     let mut at = 0usize;
     let mut read = |width: usize| -> Option<u32> {
         let end = at.checked_add(width).filter(|end| *end <= num_bits)?;
@@ -753,9 +835,10 @@ fn aztec_fnc1_first(bits: &[u8], num_bits: usize) -> bool {
         Some(value)
     };
     let (mut latch, mut current) = (Table::Upper, Table::Upper);
+    let mut prefix = Prefix::Empty;
     loop {
         let Some(value) = read(aztec::width(current)) else {
-            return false;
+            return AztecFnc1::None;
         };
         match aztec::code(current, value) {
             Code::Change(table, is_latch) => {
@@ -763,34 +846,212 @@ fn aztec_fnc1_first(bits: &[u8], num_bits: usize) -> bool {
                 current = table;
             }
             Code::Flag => match read(3) {
-                Some(0) => return true,
+                Some(0) => {
+                    return match prefix {
+                        Prefix::Empty => AztecFnc1::First,
+                        Prefix::Letter => AztecFnc1::AfterOne { digits: false },
+                        Prefix::Digits => AztecFnc1::AfterOne { digits: true },
+                        Prefix::Digit => AztecFnc1::None,
+                    };
+                }
                 Some(n @ 1..=6) => {
                     // an ECI designator: n digits of 4 bits, then back
                     let digits = usize::try_from(4 * n).ok().and_then(&mut read);
                     if digits.is_none() {
-                        return false;
+                        return AztecFnc1::None;
                     }
                     current = latch;
                 }
-                _ => return false,
+                _ => return AztecFnc1::None,
             },
-            Code::Data => return false,
+            Code::Data => match aztec::class(current, value) {
+                Class::BinaryShift => {
+                    // a 5-bit length; 0 announces an 11-bit length past 31,
+                    // bytes after which no FNC1 position remains
+                    let Some(length @ 1..) = read(5) else {
+                        return AztecFnc1::None;
+                    };
+                    // the prefix holds two characters at most: the walk
+                    // decides within the first three bytes
+                    for _ in 0..length {
+                        let Some(byte) = read(8).and_then(|b| u8::try_from(b).ok()) else {
+                            return AztecFnc1::None;
+                        };
+                        let class = if byte.is_ascii_alphabetic() {
+                            Class::Letter
+                        } else if byte.is_ascii_digit() {
+                            Class::Digit
+                        } else {
+                            Class::Other
+                        };
+                        let Some(grown) = grow(prefix, class) else {
+                            return AztecFnc1::None;
+                        };
+                        prefix = grown;
+                    }
+                    latch = current;
+                }
+                class => {
+                    let Some(grown) = grow(prefix, class) else {
+                        return AztecFnc1::None;
+                    };
+                    prefix = grown;
+                    current = latch;
+                }
+            },
         }
     }
 }
 
+/// Whether an Aztec message opens with a structured-append header: M/L then
+/// U/L as its first two codes, in a message longer than 20 bits (zxing-cpp's
+/// test; ISO/IEC 24778 8.4). rxing 0.9.4 does not decode the header: it
+/// reads it as data, so such a read states no identifier.
+fn aztec_structured_append(bits: &[u8], num_bits: usize) -> bool {
+    const ML_UL: u16 = 0b11101_11101;
+    num_bits > 20
+        && matches!(bits, [high, low, ..] if (u16::from(*high) << 2) | u16::from(*low >> 6) == ML_UL)
+}
+
 /// What ISO/IEC 24778 transmits for an Aztec read: an FNC1 in first
-/// position is not transmitted (the `]z1` identifier says it), any later
-/// FNC1 is a GS (0x1D). rxing 0.9.4 writes a GS for every FLG(0): the
-/// first character is taken off when the symbol's bits
-/// ([`aztec_fnc1_first`]) put an FNC1 there and rxing wrote it, so a symbol
-/// whose data starts with a GS character reads exactly as before. Returns
-/// the text and whether FNC1 stands in first position.
-fn aztec_transmitted<'a>(text: &'a str, bits: &[u8], num_bits: usize) -> (Cow<'a, str>, bool) {
-    match text.strip_prefix('\u{1d}') {
-        Some(rest) if aztec_fnc1_first(bits, num_bits) => (Cow::Borrowed(rest), true),
-        _ => (Cow::Borrowed(text), false),
+/// position is not transmitted (the `]z1` identifier says it), nor one after
+/// an initial letter or pair of digits (`]z2`: the application indicator
+/// comes first); any later FNC1 is a GS (0x1D). rxing 0.9.4 writes a GS for
+/// every FLG(0): that character is taken off where the symbol's bits
+/// ([`aztec_fnc1`]) put an FNC1 at one of those positions and rxing wrote
+/// it, so a symbol whose data holds a GS character reads exactly as before.
+/// Returns the text and the FNC1 position: `Unobserved` when rxing's text
+/// does not hold the FNC1 the bits put there, or the message opens with a
+/// structured-append header (its positions follow the header).
+fn aztec_transmitted<'a>(text: &'a str, bits: &[u8], num_bits: usize) -> (Cow<'a, str>, Fnc1) {
+    if aztec_structured_append(bits, num_bits) {
+        return (Cow::Borrowed(text), Fnc1::Unobserved);
     }
+    let (taken, fnc1) = match aztec_fnc1(bits, num_bits) {
+        AztecFnc1::None => return (Cow::Borrowed(text), Fnc1::None),
+        AztecFnc1::First => (text.strip_prefix('\u{1d}').map(Cow::Borrowed), Fnc1::First),
+        AztecFnc1::AfterOne { digits } => (
+            without_gs_at(text, if digits { 2 } else { 1 }),
+            Fnc1::Second,
+        ),
+    };
+    match taken {
+        Some(rest) => (rest, fnc1),
+        None => (Cow::Borrowed(text), Fnc1::Unobserved),
+    }
+}
+
+/// Where a Data Matrix symbol's data puts an FNC1 (codeword 232) at its
+/// head, and what rxing 0.9.4 wrote of it (ISO/IEC 16022, ASCII
+/// encodation). zxing-cpp's rule: FNC1 as the first codeword (the fifth
+/// behind a structured-append header) is GS1 data; as the next one, after a
+/// letter or a digit pair, it is an application indicator's; anywhere else
+/// it is a GS (0x1D). rxing drops an FNC1 in that second position whatever
+/// precedes it, and forgets the header's positions after a character.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum DataMatrixFnc1 {
+    /// First: not transmitted, `]d2`.
+    First,
+    /// After a letter or a digit pair: not transmitted, `]d3`.
+    Second {
+        /// rxing wrote a GS after the letter (behind a structured-append
+        /// header).
+        written: bool,
+    },
+    /// Second after anything else: a GS that rxing did not write, after
+    /// `at` characters of its text.
+    Unwritten {
+        /// Characters rxing wrote for the codeword before it: one
+        /// character, none (reader programming, upper shift) or a macro's
+        /// seven-character header.
+        at: usize,
+    },
+    /// No FNC1 at the head: rxing wrote every one as a GS.
+    None,
+}
+
+/// What a Data Matrix symbol's data codewords (rxing's raw bytes) put at the
+/// head of its data ([`DataMatrixFnc1`]); `None` when there are none.
+fn data_matrix_fnc1(codewords: &[u8]) -> Option<DataMatrixFnc1> {
+    const FNC1: u8 = 232;
+    const STRUCTURED_APPEND: u8 = 233;
+    let header = codewords.first() == Some(&STRUCTURED_APPEND);
+    let start = if header { 4 } else { 0 };
+    let first = *codewords.get(start)?;
+    if first == FNC1 {
+        return Some(DataMatrixFnc1::First);
+    }
+    if codewords.get(start + 1) != Some(&FNC1) {
+        return Some(DataMatrixFnc1::None);
+    }
+    Some(match first {
+        // `A`-`Z`, `a`-`z` (ASCII value + 1): rxing's decoder returns to its
+        // loop after a character, where the header's positions are reset
+        66..=91 | 98..=123 => DataMatrixFnc1::Second { written: header },
+        // a digit pair
+        130..=229 => DataMatrixFnc1::Second { written: false },
+        // another character: rxing drops the FNC1, unless behind a header
+        // (where it wrote the GS)
+        1..=128 if !header => DataMatrixFnc1::Unwritten { at: 1 },
+        // reader programming, upper shift
+        234 | 235 => DataMatrixFnc1::Unwritten { at: 0 },
+        // the 05 and 06 macros: `[)>` RS `05` GS
+        236 | 237 => DataMatrixFnc1::Unwritten { at: 7 },
+        // pad ends the data; a latch or an ECI reads the next codeword;
+        // behind a header rxing wrote the GS after a character
+        _ => DataMatrixFnc1::None,
+    })
+}
+
+/// What zxing-cpp transmits for a Data Matrix read ([`DataMatrixFnc1`]):
+/// rxing's text with the GS it wrote for an application indicator's FNC1
+/// taken off, or the GS it dropped put back. Returns the text and the FNC1
+/// position: `Unobserved` when rxing's text does not hold what its codewords
+/// say it wrote; `None` when there are no codewords.
+fn data_matrix_transmitted<'a>(text: &'a str, codewords: &[u8]) -> (Cow<'a, str>, Option<Fnc1>) {
+    let (fixed, fnc1) = match data_matrix_fnc1(codewords) {
+        None => return (Cow::Borrowed(text), None),
+        Some(DataMatrixFnc1::First) => (Some(Cow::Borrowed(text)), Fnc1::First),
+        Some(DataMatrixFnc1::Second { written: false }) => {
+            (Some(Cow::Borrowed(text)), Fnc1::Second)
+        }
+        Some(DataMatrixFnc1::Second { written: true }) => (without_gs_at(text, 1), Fnc1::Second),
+        Some(DataMatrixFnc1::Unwritten { at }) => (with_gs_at(text, at), Fnc1::None),
+        Some(DataMatrixFnc1::None) => (Some(Cow::Borrowed(text)), Fnc1::None),
+    };
+    match fixed {
+        Some(fixed) => (fixed, Some(fnc1)),
+        None => (Cow::Borrowed(text), Some(Fnc1::Unobserved)),
+    }
+}
+
+/// `text` without its character at `index`, when that character is a GS
+/// (0x1D): an FNC1 the reader wrote where ISO/IEC 15417 and 24778 transmit
+/// none.
+fn without_gs_at(text: &str, index: usize) -> Option<Cow<'_, str>> {
+    let (at, ch) = text.char_indices().nth(index)?;
+    (ch == '\u{1d}').then(|| {
+        let mut out = String::with_capacity(text.len() - 1);
+        out.push_str(&text[..at]);
+        out.push_str(&text[at + 1..]);
+        Cow::Owned(out)
+    })
+}
+
+/// `text` with a GS (0x1D) inserted before its character at `index` (at its
+/// end when `index` is its length): an FNC1 the reader dropped where ISO/IEC
+/// 16022 transmits a GS. `None` when `text` is shorter.
+fn with_gs_at(text: &str, index: usize) -> Option<Cow<'static, str>> {
+    let at = match text.char_indices().nth(index) {
+        Some((at, _)) => at,
+        None if text.chars().count() == index => text.len(),
+        None => return None,
+    };
+    let mut out = String::with_capacity(text.len() + 1);
+    out.push_str(&text[..at]);
+    out.push('\u{1d}');
+    out.push_str(&text[at..]);
+    Some(Cow::Owned(out))
 }
 
 /// rxing 0.9.3's grid sampler default for a corner no sampling region
@@ -979,6 +1240,7 @@ mod tests {
     };
     use crate::engine::FormatFilter;
     use crate::engine::content::{EciEvidence, EciMark, Fnc1, Segments};
+    use crate::engine::identifier::Stated;
     use crate::input::LumaImage;
     use crate::report::{EcLevel, EngineKind, Symbology};
     use crate::rescue::test_symbols;
@@ -1432,9 +1694,10 @@ mod tests {
         assert_eq!(super::non_qr_raw("日本"), "日本".as_bytes());
         assert_eq!(super::non_qr_raw("Ã©"), vec![0xC3, 0xA9]);
         assert_eq!(super::non_qr_raw("Café"), vec![b'C', b'a', b'f', 0xE9]);
+        // an FNC1 codeword first, then a byte
         let mut result = rxing::RXingResult::new(
             "Ã©",
-            vec![0xFF],
+            vec![232, 0xFF],
             Vec::new(),
             rxing::BarcodeFormat::DATA_MATRIX,
         );
@@ -1473,6 +1736,261 @@ mod tests {
             );
         }
         result
+    }
+
+    #[test]
+    fn a_data_matrix_fnc1_is_placed_by_its_codewords() {
+        use super::{DataMatrixFnc1, data_matrix_fnc1};
+        let second = |written| Some(DataMatrixFnc1::Second { written });
+        let unwritten = |at| Some(DataMatrixFnc1::Unwritten { at });
+        let neither = Some(DataMatrixFnc1::None);
+        for (codewords, expected) in [
+            // FNC1 first (GS1), then data
+            (&[232, 49, 50][..], Some(DataMatrixFnc1::First)),
+            (&[232][..], Some(DataMatrixFnc1::First)),
+            // second after a letter (`A` 66, `Z` 91, `a` 98, `z` 123) or a
+            // digit pair (130 + 37 = `37`; `00` 130, `99` 229)
+            (&[66, 232, 67], second(false)),
+            (&[91, 232], second(false)),
+            (&[98, 232], second(false)),
+            (&[123, 232], second(false)),
+            (&[167, 232, 66], second(false)),
+            (&[130, 232], second(false)),
+            (&[229, 232], second(false)),
+            // second after another character (`5` 54, `!` 34, `@` 65, `[`
+            // 92, `{` 124, 128), reader programming, upper shift, a macro:
+            // a GS rxing does not write
+            (&[54, 232, 66], unwritten(1)),
+            (&[34, 232], unwritten(1)),
+            (&[65, 232], unwritten(1)),
+            (&[92, 232], unwritten(1)),
+            (&[124, 232], unwritten(1)),
+            (&[1, 232], unwritten(1)),
+            (&[128, 232], unwritten(1)),
+            (&[234, 232], unwritten(0)),
+            (&[235, 232, 66], unwritten(0)),
+            (&[236, 232], unwritten(7)),
+            (&[237, 232], unwritten(7)),
+            // after a codeword that ends the data (pad, an invalid 0), or
+            // whose next codeword is no ASCII one (a latch, an ECI)
+            (&[129, 232], neither),
+            (&[0, 232], neither),
+            (&[230, 232], neither),
+            (&[231, 232], neither),
+            (&[238, 232], neither),
+            (&[239, 232], neither),
+            (&[240, 232], neither),
+            (&[241, 232], neither),
+            // later, or none
+            (&[66, 67, 232], neither),
+            (&[66, 67], neither),
+            (&[66], neither),
+            // behind a structured-append header (233 and three codewords):
+            // fifth and sixth, rxing writing the GS after a character
+            (&[233, 1, 2, 3, 232, 49], Some(DataMatrixFnc1::First)),
+            (&[233, 1, 2, 3, 66, 232], second(true)),
+            (&[233, 1, 2, 3, 167, 232], second(false)),
+            (&[233, 1, 2, 3, 54, 232], neither),
+            (&[233, 1, 2, 3, 235, 232], unwritten(0)),
+            (&[233, 1, 2, 3, 236, 232], unwritten(7)),
+            (&[233, 1, 2, 3, 66, 67, 232], neither),
+            (&[233, 232, 2, 3, 66], neither),
+            (&[233, 1, 2, 3], None),
+            (&[], None),
+        ] {
+            assert_eq!(data_matrix_fnc1(codewords), expected, "{codewords:?}");
+        }
+    }
+
+    #[test]
+    #[allow(clippy::too_many_lines)] // one row per codeword case
+    fn a_data_matrix_read_carries_what_zxing_cpp_transmits_of_its_fnc1() {
+        // (text rxing writes, data codewords, rxing's identifier) → (bytes,
+        // FNC1 position, the identifier the scanner states)
+        for (text, codewords, identifier, raw, fnc1, stated) in [
+            // FNC1 first: GS1 `(01)…`
+            (
+                "0109506000134352",
+                &[232, 131, 139, 180, 190, 130, 143, 173, 182][..],
+                "]d2",
+                &b"0109506000134352"[..],
+                Fnc1::First,
+                Some("]d2"),
+            ),
+            // after an initial letter: `A`, FNC1, `BC`, `12`, `3`
+            (
+                "ABC123",
+                &[66, 232, 67, 68, 142, 52],
+                "]d3",
+                b"ABC123",
+                Fnc1::Second,
+                Some("]d3"),
+            ),
+            // after a digit pair (`37` = 167), which rxing 0.9.4 states as
+            // `]d1`
+            (
+                "37ABC123",
+                &[167, 232, 66, 67, 68, 142, 52],
+                "]d1",
+                b"37ABC123",
+                Fnc1::Second,
+                Some("]d3"),
+            ),
+            // after a lone digit or a punctuation mark: a GS, which rxing
+            // 0.9.4 drops and states as `]d3`
+            (
+                "5ABC123",
+                &[54, 232, 66, 67, 68, 142, 52],
+                "]d3",
+                b"5\x1dABC123",
+                Fnc1::None,
+                Some("]d1"),
+            ),
+            (
+                "!ABC",
+                &[34, 232, 66, 67, 68],
+                "]d3",
+                b"!\x1dABC",
+                Fnc1::None,
+                Some("]d1"),
+            ),
+            // after an upper shift (the GS first, then `A` + 128) or a 05
+            // macro's header
+            (
+                "\u{c1}",
+                &[235, 232, 66],
+                "]d2",
+                b"\x1d\xc1",
+                Fnc1::None,
+                Some("]d1"),
+            ),
+            (
+                "[)>\u{1e}05\u{1d}B\u{1e}\u{4}",
+                &[236, 232, 67],
+                "]d1",
+                b"[)>\x1e05\x1d\x1dB\x1e\x04",
+                Fnc1::None,
+                Some("]d1"),
+            ),
+            // a later FNC1 is the GS rxing writes, though rxing 0.9.4 states
+            // `]d2` when the text up to it is four characters, the GS
+            // included (`]d3` at five)
+            (
+                "ABC\u{1d}123",
+                &[66, 67, 68, 232, 142, 52],
+                "]d2",
+                b"ABC\x1d123",
+                Fnc1::None,
+                Some("]d1"),
+            ),
+            // behind a structured-append header: the GS rxing writes after a
+            // letter is taken off, the one after another character stays
+            (
+                "B\u{1d}C",
+                &[233, 1, 2, 3, 67, 232, 68],
+                "]d1",
+                b"BC",
+                Fnc1::Second,
+                Some("]d3"),
+            ),
+            (
+                "5\u{1d}C",
+                &[233, 1, 2, 3, 54, 232, 68],
+                "]d1",
+                b"5\x1dC",
+                Fnc1::None,
+                Some("]d1"),
+            ),
+            // a text that does not hold what the codewords say rxing wrote:
+            // as read, the position unknown
+            (
+                "BC",
+                &[233, 1, 2, 3, 67, 232, 68],
+                "]d1",
+                b"BC",
+                Fnc1::Unobserved,
+                None,
+            ),
+            ("AB", &[236, 232, 66], "]d1", b"AB", Fnc1::Unobserved, None),
+            // no codewords: rxing's identifier, when it parses
+            ("AB", &[], "]d1", b"AB", Fnc1::None, Some("]d1")),
+            ("AB", &[], "]d2", b"AB", Fnc1::First, Some("]d2")),
+            ("AB", &[], "", b"AB", Fnc1::Unobserved, None),
+        ] {
+            let mut result = rxing::RXingResult::new(
+                text,
+                codewords.to_vec(),
+                Vec::new(),
+                rxing::BarcodeFormat::DATA_MATRIX,
+            );
+            result.putMetadata(
+                MetaKey::SYMBOLOGY_IDENTIFIER,
+                MetaValue::SymbologyIdentifier(identifier.to_owned()),
+            );
+            let d = observe(&result).expect("a Data Matrix read");
+            assert_eq!(d.raw, raw, "{text:?}");
+            assert_eq!(d.fnc1, fnc1, "{text:?} {identifier:?}");
+            assert_eq!(stated_wire(d.identifier).as_deref(), stated, "{text:?}");
+        }
+        // a GS goes in at a character boundary, or at the end
+        assert_eq!(super::with_gs_at("é", 1).as_deref(), Some("é\u{1d}"));
+        assert_eq!(super::with_gs_at("éa", 1).as_deref(), Some("é\u{1d}a"));
+        assert_eq!(super::with_gs_at("", 0).as_deref(), Some("\u{1d}"));
+        assert_eq!(super::with_gs_at("é", 2), None);
+    }
+
+    #[test]
+    fn each_read_states_the_identifier_of_what_it_transmits() {
+        use rxing::BarcodeFormat as F;
+        // rxing's identifier, or its absence, changes none of these
+        let stated = |format, text: &str, identifier: &str, level: Option<&str>| {
+            let d = observe(&other_result(format, text, identifier, level)).expect("a read");
+            stated_wire(d.identifier)
+        };
+        for (format, text, level, expected) in [
+            (F::EAN_13, "9506000134352", None, Some("]E0")),
+            (F::UPC_A, "012345678905", None, Some("]E0")),
+            (F::UPC_E, "01234565", None, Some("]E0")),
+            (F::EAN_8, "95060002", None, Some("]E4")),
+            (F::ITF, "09506000134352", None, Some("]I1")),
+            (F::ITF, "09506000134351", None, Some("]I0")),
+            (F::ITF, "1234567890", None, Some("]I0")),
+            (F::CODE_39, "HELLO-4827", None, Some("]A0")),
+            (F::CODE_93, "HELLO-4827", None, Some("]G0")),
+            (F::CODABAR, "40156", None, Some("]F0")),
+            (F::TELEPEN, "TELEPEN-4827", None, Some("]B0")),
+            (F::PDF_417, "pdf", Some("2"), Some("]L2")),
+            (F::MAXICODE, "maxi", Some("2"), Some("]U1")),
+            (F::MAXICODE, "maxi", Some("3"), Some("]U1")),
+            (F::MAXICODE, "maxi", Some("4"), Some("]U0")),
+            (F::MAXICODE, "maxi", None, None),
+            (F::RSS_14, "09506000134352", None, Some("]e0")),
+            (F::RSS_EXPANDED, "(01)09506000134352", None, Some("]e0")),
+        ] {
+            for identifier in ["", "]X9"] {
+                assert_eq!(
+                    stated(format, text, identifier, level).as_deref(),
+                    expected,
+                    "{format:?} {text:?} {identifier:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_qr_read_states_only_a_model_1_symbol() {
+        // the QR family's identifier follows the published FNC1 position
+        // (`identifier::published`); a read states Model 1, nothing else
+        for (identifier, expected) in [
+            ("]Q0", Stated::One(crate::engine::identifier::QR_MODEL_1)),
+            ("]Q1", Stated::Nothing),
+            ("]Q3", Stated::Nothing),
+            ("]Q5", Stated::Nothing),
+            ("", Stated::Nothing),
+        ] {
+            let d = observe(&port_result("0109", b"0109".to_vec(), identifier)).expect("a QR read");
+            assert_eq!(d.identifier, expected, "{identifier:?}");
+        }
     }
 
     #[test]
@@ -1586,9 +2104,11 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::too_many_lines)] // one row per codeword case
     fn a_code_128_read_carries_what_iso_15417_transmits_of_its_fnc1() {
-        // (text rxing writes, codes, identifier) → (bytes, FNC1 position)
-        for (text, codes, identifier, raw, fnc1) in [
+        // (text rxing writes, codes, rxing's identifier) → (bytes, FNC1
+        // position, the identifier the scanner states)
+        for (text, codes, identifier, raw, fnc1, stated) in [
             // GS1-128 `(01)09506000134352(10)ABC123(21)SER42`: no FNC1 in
             // first position, a GS for the later one (ISO/IEC 15417, GS1
             // General Specifications 5.4.6.4 / 5.4.7.4)
@@ -1601,6 +2121,7 @@ mod tests {
                 "]C1",
                 &b"010950600013435210ABC123\x1d21SER42"[..],
                 Fnc1::First,
+                "]C1",
             ),
             // FNC1 first behind a code-set change
             (
@@ -1609,6 +2130,7 @@ mod tests {
                 "]C1",
                 b"0109",
                 Fnc1::First,
+                "]C1",
             ),
             // FNC1 after one Code B character: the application indicator
             // `A` comes first, no GS
@@ -1618,15 +2140,18 @@ mod tests {
                 "]C2",
                 b"A12",
                 Fnc1::Second,
+                "]C2",
             ),
-            // after a Code C pair (rxing: `]C0`): no GS either, the bytes
-            // zxing-cpp transmits; the identifier stays rxing's
+            // after a Code C pair: no GS either, and FNC1 in second position
+            // (ISO/IEC 15417 Annex B), where rxing states `]C0` — zxing-cpp
+            // transmits the same bytes as `]C2`
             (
                 "12\u{1d}34",
                 &[105, 12, 102, 34, 0, 106],
                 "]C0",
                 b"1234",
-                Fnc1::None,
+                Fnc1::Second,
+                "]C2",
             ),
             // a later FNC1 is a GS, transmitted
             (
@@ -1635,17 +2160,43 @@ mod tests {
                 "]C0",
                 b"AB\x1dC",
                 Fnc1::None,
+                "]C0",
             ),
             // no FNC1: the text as read, a literal `]C1` and a literal GS
             // (Code A) included
-            ("AB", &[104, 33, 34, 0, 106], "]C0", b"AB", Fnc1::None),
-            ("]C1", &[104, 61, 35, 17, 0, 106], "]C0", b"]C1", Fnc1::None),
+            (
+                "AB",
+                &[104, 33, 34, 0, 106],
+                "]C0",
+                b"AB",
+                Fnc1::None,
+                "]C0",
+            ),
+            (
+                "]C1",
+                &[104, 61, 35, 17, 0, 106],
+                "]C0",
+                b"]C1",
+                Fnc1::None,
+                "]C0",
+            ),
             (
                 "A\u{1d}B",
                 &[103, 33, 93, 34, 0, 106],
                 "]C0",
                 b"A\x1dB",
                 Fnc1::None,
+                "]C0",
+            ),
+            // FNC2 (message append, Code B 97) states `]C4` in rxing: the
+            // scanner transmits each message as read, `]C0`
+            (
+                "ABC",
+                &[104, 97, 33, 34, 35, 0, 106],
+                "]C4",
+                b"ABC",
+                Fnc1::None,
+                "]C0",
             ),
             // nothing is taken off that rxing did not write
             (
@@ -1654,6 +2205,7 @@ mod tests {
                 "]C1",
                 b"0109",
                 Fnc1::First,
+                "]C1",
             ),
             (
                 "A12",
@@ -1661,12 +2213,26 @@ mod tests {
                 "]C2",
                 b"A12",
                 Fnc1::Second,
+                "]C2",
             ),
         ] {
             let d = observe(&code128_result(text, codes, identifier)).expect("a Code 128 read");
             assert_eq!(d.raw, raw, "{text:?}");
             assert_eq!(d.fnc1, fnc1, "{text:?}");
+            assert_eq!(
+                stated_wire(d.identifier).as_deref(),
+                Some(stated),
+                "{text:?}"
+            );
             assert!(!d.linked_composite);
+        }
+    }
+
+    /// The identifier a read states, as the wire writes it.
+    fn stated_wire(stated: Stated) -> Option<String> {
+        match stated {
+            Stated::One(identifier) => Some(identifier.wire()),
+            Stated::Nothing | Stated::Conflicting => None,
         }
     }
 
@@ -1777,83 +2343,177 @@ mod tests {
     }
 
     #[test]
-    fn an_aztec_fnc1_counts_as_first_before_any_data_character() {
+    fn an_aztec_fnc1_stands_first_or_after_one_letter_or_two_digits() {
+        use super::AztecFnc1::{AfterOne, First, None as Neither};
         // ISO/IEC 24778 Table 2: Upper P/S 00000, Punct FLG 00000 then n in 3
         // bits; FLG(0) is FNC1
-        let first = |bits: &str| {
+        let position = |bits: &str| {
             let (bytes, n) = aztec_bits(bits);
-            super::aztec_fnc1_first(&bytes, n)
+            super::aztec_fnc1(&bytes, n)
         };
-        assert!(first("00000 00000 000"));
-        assert!(first("00000 00000 000 00010"), "data after it");
-        // a table change is no data: D/L, then Digit P/S (4 bits), FLG(0)
-        assert!(first("11110 0000 00000 000"));
-        // L/L, then Lower U/S (a shift to Upper), then Upper P/S, FLG(0)
-        assert!(first("11100 11100 00000 00000 000"));
-        // an ECI before it (FLG(1), one 4-bit digit) is no data either
-        assert!(first("00000 00000 001 0011 00000 00000 000"));
-        // every latch and shift is no data either: M/L then Mixed P/S; M/L, Mixed
-        // U/L, P/S; D/L, Digit U/L (4 bits), P/S; M/L, Mixed P/L, then FLG(0) in
-        // Punct; M/L, P/L, Punct U/L, P/S
-        assert!(first("11101 00000 00000 000"));
-        assert!(first("11101 11101 00000 00000 000"));
-        assert!(first("11110 1110 00000 00000 000"));
-        assert!(first("11101 11110 00000 000"));
-        assert!(first("11101 11110 11111 00000 00000 000"));
-        // an ECI of two digits (FLG(2), two 4-bit digits) before it
-        assert!(first("00000 00000 010 0011 0100 00000 00000 000"));
-        // a data character first: Upper `A`, Mixed GS (M/L 11101, code 17),
-        // Punct `!` (P/S, code 6)
-        assert!(!first("00010 00000 00000 000"));
-        assert!(!first("11101 10001"));
-        assert!(!first("00000 00110"));
-        // binary shift, FLG(7) and data that ends early
-        assert!(!first("11111 00001 01000001"));
-        assert!(!first("00000 00000 111"));
-        assert!(!first("00000 00000"));
-        assert!(!first("00000 00000 010 0011"));
-        assert!(!first(""));
+        let letter = AfterOne { digits: false };
+        let digits = AfterOne { digits: true };
+        for (bits, expected) in [
+            ("00000 00000 000", First),
+            ("00000 00000 000 00010", First),
+            // a table change is no data: D/L, then Digit P/S (4 bits), FLG(0)
+            ("11110 0000 00000 000", First),
+            // L/L, then Lower U/S (a shift to Upper), then Upper P/S, FLG(0)
+            ("11100 11100 00000 00000 000", First),
+            // an ECI before it (FLG(1), one 4-bit digit) is no data either
+            ("00000 00000 001 0011 00000 00000 000", First),
+            // every latch and shift is no data either: M/L then Mixed P/S;
+            // M/L, Mixed U/L, P/S; D/L, Digit U/L (4 bits), P/S; M/L, Mixed
+            // P/L, then FLG(0) in Punct; M/L, P/L, Punct U/L, P/S
+            ("11101 00000 00000 000", First),
+            ("11101 11101 00000 00000 000", First),
+            ("11110 1110 00000 00000 000", First),
+            ("11101 11110 00000 000", First),
+            ("11101 11110 11111 00000 00000 000", First),
+            // an ECI of two digits (FLG(2), two 4-bit digits) before it
+            ("00000 00000 010 0011 0100 00000 00000 000", First),
+            // one letter first: Upper `A`, Lower `a` (L/L), a binary-shifted
+            // `A` (B/S, length 1); ECI flags and table changes around it are
+            // no data
+            ("00010 00000 00000 000", letter),
+            ("11100 00010 00000 00000 000", letter),
+            ("11111 00001 01000001 00000 00000 000", letter),
+            ("00000 00000 001 0011 00010 00000 00000 000", letter),
+            ("00010 11100 11100 00000 00000 000", letter),
+            // two digits first: D/L, `3`, `7` (Digit 0101, 1001), Digit P/S;
+            // two binary-shifted digits
+            ("11110 0101 1001 0000 00000 000", digits),
+            ("11111 00010 00110011 00110111 00000 00000 000", digits),
+            // then the data goes on
+            ("11110 0101 1001 0000 00000 000 1110 00010", digits),
+            // anything else first: one digit, two letters, a letter and a
+            // digit, three digits, a space, Mixed GS (M/L, code 17), Punct
+            // `!` (P/S, code 6), a binary-shifted GS
+            ("11110 0101 0000 00000 000", Neither),
+            ("00010 00011 00000 00000 000", Neither),
+            ("00010 11110 0101 0000 00000 000", Neither),
+            ("11110 0101 1001 0101 0000 00000 000", Neither),
+            ("00001 00000 00000 000", Neither),
+            ("11101 10001", Neither),
+            ("00000 00110", Neither),
+            ("11111 00001 00011101 00000 00000 000", Neither),
+            // FLG(7), data that ends early, a binary shift cut short
+            ("00000 00000 111", Neither),
+            ("00000 00000", Neither),
+            ("00000 00000 010 0011", Neither),
+            ("11111 00001 01000001", Neither),
+            ("11111 00010 0100000", Neither),
+            ("11111 00000 0000000", Neither),
+            ("", Neither),
+        ] {
+            assert_eq!(position(bits), expected, "{bits:?}");
+        }
+        // a binary shift past 31 bytes (0, then 11 bits: length - 31)
+        // leaves no FNC1 position
+        let long = format!("11111 00000 00000000001 {}", "01000001 ".repeat(32));
+        assert_eq!(position(&(long + "00000 00000 000")), Neither);
         // the bit count bounds the walk, not the bytes
         let (bytes, _) = aztec_bits("00000 00000 000");
-        assert!(!super::aztec_fnc1_first(&bytes, 12));
+        assert_eq!(super::aztec_fnc1(&bytes, 12), Neither);
     }
 
     #[test]
-    fn an_aztec_fnc1_in_first_position_is_not_transmitted() {
-        let (fnc1, n) = aztec_bits("00000 00000 000");
-        let (literal, m) = aztec_bits("11101 10001");
-        // rxing wrote the FNC1 as a GS: taken off, FNC1 first
-        assert_eq!(
-            super::aztec_transmitted("\u{1d}0109506000134352", &fnc1, n),
-            (std::borrow::Cow::Borrowed("0109506000134352"), true)
-        );
-        // a GS character that is data stays, and so does text with no GS
-        assert_eq!(
-            super::aztec_transmitted("\u{1d}0109506000134352", &literal, m),
-            (std::borrow::Cow::Borrowed("\u{1d}0109506000134352"), false)
-        );
-        assert_eq!(
-            super::aztec_transmitted("0109506000134352", &fnc1, n),
-            (std::borrow::Cow::Borrowed("0109506000134352"), false)
-        );
+    fn an_aztec_structured_append_header_opens_with_mixed_then_upper() {
+        let header = |bits: &str| {
+            let (bytes, n) = aztec_bits(bits);
+            super::aztec_structured_append(&bytes, n)
+        };
+        // M/L U/L, then the header's data: longer than 20 bits
+        assert!(header("11101 11101 00010 00011 0"));
+        assert!(!header("11101 11101 00010 00011"));
+        assert!(!header("11101 11100 00010 00011 0"));
+        assert!(!header("00010 11101 11101 00011 0"));
+        assert!(!header(""));
+    }
+
+    #[test]
+    fn an_aztec_fnc1_at_its_positions_is_not_transmitted() {
+        use std::borrow::Cow;
+        let (first, first_len) = aztec_bits("00000 00000 000");
+        let (literal, literal_len) = aztec_bits("11101 10001");
+        let (letter, letter_len) = aztec_bits("00010 00000 00000 000");
+        let (digits, digits_len) = aztec_bits("11110 0101 1001 0000 00000 000");
+        let (header, header_len) = aztec_bits("11101 11101 00000 00000 000 00010");
+        for (text, bits, num_bits, transmitted, fnc1) in [
+            // rxing wrote the FNC1 as a GS: taken off, FNC1 first
+            (
+                "\u{1d}0109506000134352",
+                &first,
+                first_len,
+                "0109506000134352",
+                Fnc1::First,
+            ),
+            // a GS character that is data stays: no FNC1
+            (
+                "\u{1d}0109506000134352",
+                &literal,
+                literal_len,
+                "\u{1d}0109506000134352",
+                Fnc1::None,
+            ),
+            // after an initial letter or pair of digits: taken off, second
+            ("A\u{1d}BC123", &letter, letter_len, "ABC123", Fnc1::Second),
+            (
+                "37\u{1d}ABC123",
+                &digits,
+                digits_len,
+                "37ABC123",
+                Fnc1::Second,
+            ),
+            // text that does not hold the FNC1 the bits put there: as read,
+            // the position unknown
+            (
+                "0109506000134352",
+                &first,
+                first_len,
+                "0109506000134352",
+                Fnc1::Unobserved,
+            ),
+            ("ABC123", &letter, letter_len, "ABC123", Fnc1::Unobserved),
+            (
+                "3\u{1d}7ABC123",
+                &digits,
+                digits_len,
+                "3\u{1d}7ABC123",
+                Fnc1::Unobserved,
+            ),
+            // behind a structured-append header: as read, unknown
+            ("\u{1d}A", &header, header_len, "\u{1d}A", Fnc1::Unobserved),
+        ] {
+            assert_eq!(
+                super::aztec_transmitted(text, bits, num_bits),
+                (Cow::Borrowed(transmitted), fnc1),
+                "{text:?}"
+            );
+        }
     }
 
     #[test]
     fn the_aztec_fixtures_state_their_fnc1() {
         // bwip-js 4.11.4 (fixtures/symbology/CONTENT-FIXTURES.md): FNC1 in
-        // first position (zxing-cpp `]z1`), and a GS character as data
-        // (zxing-cpp `]z0`)
-        for (name, raw, fnc1) in [
+        // first position (zxing-cpp `]z1`), a GS character as data
+        // (zxing-cpp `]z0`), FNC1 after an initial letter or pair of digits
+        // (zxing-cpp `]z2`)
+        for (name, raw, fnc1, identifier) in [
             (
                 "d7-aztec-fnc1.png",
                 "010950600013435210ABC123\u{1d}21SER42",
                 Fnc1::First,
+                "]z1",
             ),
             (
                 "d7-aztec-literal-gs.png",
                 "\u{1d}010950600013435210ABC123",
-                Fnc1::Unobserved,
+                Fnc1::None,
+                "]z0",
             ),
+            ("sid-aztec-aim-letter.png", "ABC123", Fnc1::Second, "]z2"),
+            ("sid-aztec-aim-digits.png", "37ABC123", Fnc1::Second, "]z2"),
         ] {
             let path = format!(
                 "{}/../../fixtures/symbology/{name}",
@@ -1869,6 +2529,11 @@ mod tests {
                 .unwrap_or_else(|| panic!("{name}: an Aztec read"));
             assert_eq!(d.raw, raw.as_bytes(), "{name}");
             assert_eq!(d.fnc1, fnc1, "{name}");
+            assert_eq!(
+                stated_wire(d.identifier).as_deref(),
+                Some(identifier),
+                "{name}"
+            );
         }
     }
 

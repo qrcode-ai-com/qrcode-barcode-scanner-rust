@@ -342,7 +342,7 @@ pub struct EciSegment {
 }
 
 /// FNC1 position (ISO/IEC 18004 §7.4.8; AIM `]Q3`–`]Q6`,
-/// `]d2`/`]d3`/`]d5`/`]d6`, `]C1`/`]C2`).
+/// `]d2`/`]d3`/`]d5`/`]d6`, `]C1`/`]C2`, `]z1`/`]z2`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
@@ -393,6 +393,17 @@ pub struct DecodedContent {
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub fnc1: Option<Fnc1Position>,
+    /// The ISO/IEC 15424 symbology identifier of the symbol as read: `]`,
+    /// the symbology's code character and a modifier, `]Q3` for a GS1 QR
+    /// Code. The modifier describes the transmission of `raw`, which carries
+    /// no ECI escape sequence, so it never has an ECI value (spec/01
+    /// § `symbology_identifier`). Not part of the content's identity. `None`
+    /// (key absent): unknown.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub symbology_identifier: Option<String>,
 }
 
 /// QR symbol metadata.
@@ -1265,6 +1276,7 @@ mod tests {
                     charset: Charset::Utf8,
                     eci: None,
                     fnc1: None,
+                    symbology_identifier: Some("]Q1".into()),
                 },
                 payload: Payload::Text,
                 corners: Some([
@@ -1410,27 +1422,34 @@ mod tests {
     #[cfg(feature = "serde")]
     #[test]
     fn content_optional_keys_are_absent_or_present() {
-        let content = |eci, fnc1| DecodedContent {
+        let content = |eci, fnc1, symbology_identifier: Option<&str>| DecodedContent {
             text: "hi".into(),
             raw: b"hi".to_vec(),
             charset: Charset::Utf8,
             eci,
             fnc1,
+            symbology_identifier: symbology_identifier.map(str::to_owned),
         };
         assert_eq!(
-            serde_json::to_value(content(None, None)).unwrap(),
+            serde_json::to_value(content(None, None, None)).unwrap(),
             serde_json::json!({"text": "hi", "raw": "aGk=", "charset": "utf8"})
         );
         assert_eq!(
-            serde_json::to_value(content(Some(Vec::new()), Some(Fnc1Position::First))).unwrap(),
+            serde_json::to_value(content(
+                Some(Vec::new()),
+                Some(Fnc1Position::First),
+                Some("]Q3")
+            ))
+            .unwrap(),
             serde_json::json!({
-                "text": "hi", "raw": "aGk=", "charset": "utf8", "eci": [], "fnc1": "first"
+                "text": "hi", "raw": "aGk=", "charset": "utf8", "eci": [], "fnc1": "first",
+                "symbology_identifier": "]Q3"
             })
         );
-        // reports without the keys read with both absent
+        // reports without the keys read with all three absent
         let old: DecodedContent =
             serde_json::from_str(r#"{"text":"hi","raw":"aGk=","charset":"utf8"}"#).unwrap();
-        assert_eq!(old, content(None, None));
+        assert_eq!(old, content(None, None, None));
         let unknown: DecodedContent =
             serde_json::from_str(r#"{"text":"日本中文","raw":"k/qWe9bQzsQ=","charset":"unknown"}"#)
                 .unwrap();

@@ -187,7 +187,8 @@ fn main() {
     text = "https://qrcode-ai.com/c/v5q"
     assert report["versions"] == {"scanner": args.version, "pipeline": 5, "score_contract": 6}
     assert [d["content"] for d in report["detections"]] == [
-        {"text": text, "raw": base64.b64encode(text.encode()).decode(), "charset": "utf8"}]
+        {"text": text, "raw": base64.b64encode(text.encode()).decode(), "charset": "utf8",
+         "symbology_identifier": "]Q1"}]
     assert report["score"]["value"] == 100 and report["trace"]["budget_exhausted"] is False
     assert run(command + ["--score-only"], consumer, env).strip() == "100"
     frame = json.loads(run([str(binary), str(fixture), "--profile", "frame", "--budget-ms", "0"], consumer, env))

@@ -91,6 +91,12 @@ export interface DecodedContent {
   eci?: EciSegment[];
   /** FNC1 position; absent when none was observed or the symbology does not report it. */
   fnc1?: Fnc1Position;
+  /**
+   * ISO/IEC 15424 symbology identifier of the symbol as read, `]Q3` for a GS1 QR Code. Its modifier describes the
+   * transmission of raw, which carries no ECI escape: never an ECI value. Not part of the content identity; absent
+   * when unknown.
+   */
+  symbology_identifier?: string;
 }
 
 /**

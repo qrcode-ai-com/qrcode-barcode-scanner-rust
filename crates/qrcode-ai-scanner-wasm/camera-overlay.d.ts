@@ -146,6 +146,8 @@ export interface DetectionReadout {
   readonly eci: readonly ReadoutEci[] | null;
   /** content.fnc1, or null when absent. */
   readonly fnc1: Fnc1Position | null;
+  /** content.symbology_identifier (ISO/IEC 15424, `]Q3`), or null when absent. Not drawn. */
+  readonly symbologyIdentifier: string | null;
   /** content.raw decoded from base64: uppercase hex pairs joined by single spaces. */
   readonly bytes: string;
   /** Only for url and gs1_digital_link payloads whose URL parses as http: or https:. */
