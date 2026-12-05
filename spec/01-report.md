@@ -239,13 +239,18 @@ that match no refusal, are not checked.
 | Wire | Meaning |
 |---|---|
 | key absent | No FNC1 observed, or the symbology does not report it. |
-| `first` | FNC1 in first position (QR `]Q3`/`]Q4`, Data Matrix `]d2`/`]d5`, Code 128 `]C1` = GS1-128): `raw` holds GS1 element-string data. QR, Data Matrix and GS1-128 transmit 0x1D between fields. |
+| `first` | FNC1 in first position (QR `]Q3`/`]Q4`, Data Matrix `]d2`/`]d5`, Code 128 `]C1` = GS1-128, Aztec Code `]z1`): `raw` holds GS1 element-string data. QR, Data Matrix, GS1-128 and Aztec Code transmit 0x1D between fields. |
 | `second` | FNC1 in second position (QR `]Q5`/`]Q6`, Data Matrix `]d3`/`]d6`, Code 128 `]C2`): `raw` starts with the AIM application indicator (two ASCII digits, or one ASCII letter). |
 
 For the QR family the position is observed on every decode path. Other
 symbologies report the positions their identifiers above carry; GS1 DataBar
-(whose decoded text is the GTIN without its application identifier), Aztec,
-PDF417 and the rest leave the key absent.
+(whose decoded text is the GTIN without its application identifier), PDF417
+and the rest leave the key absent. Aztec Code reports `first` only: an FNC1
+(FLG(0), ISO/IEC 24778) before any data character, ECI and table changes
+aside, is FNC1 in first position, read from the symbol's corrected data
+bits. It is not transmitted, as in Code 128; every later FNC1 is the byte
+0x1D (GS). A GS character that the symbol carries as data stays in `text`
+and `raw`, and the key stays absent.
 
 A Code 128 symbol's FNC1 characters appear in `text` and `raw` as ISO/IEC
 15417 transmits them (GS1 General Specifications 5.4.6.4 and 5.4.7.4 for

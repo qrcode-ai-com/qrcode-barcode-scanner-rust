@@ -969,6 +969,8 @@ function describeWith(detection, labels) {
     fields: Object.freeze(payloadFields(payload, labels)),
     issues: Object.freeze(gs1 && Array.isArray(payload.issues)
       ? payload.issues.filter(issue => typeof issue === 'string') : []),
+    requisites: Object.freeze(gs1 && Array.isArray(payload.requisites)
+      ? payload.requisites.filter(requisite => typeof requisite === 'string') : []),
   });
 }
 

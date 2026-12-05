@@ -158,6 +158,9 @@ export interface DetectionReadout {
   readonly fields: readonly ReadoutField[];
   /** GS1 issues verbatim, in engine order. */
   readonly issues: readonly string[];
+  /** GS1 requisites verbatim, in engine order: requirements of the trade item that another
+   *  symbol on the same item may meet. They do not affect conformance and are not drawn. */
+  readonly requisites: readonly string[];
 }
 export function describeDetection(
   detection: Detection, labels?: OverlayLabelOverrides,

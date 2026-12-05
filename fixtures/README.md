@@ -59,6 +59,11 @@ written by `gen-fixtures` from explicit segment streams, and
 [`../spec/README.md`](../spec/README.md) § Examples names the golden each
 one produces. The exact-content and occurrence inputs under `symbology/` are
 listed in [`symbology/CONTENT-FIXTURES.md`](symbology/CONTENT-FIXTURES.md).
+[`gs1/lint-vectors.tsv`](gs1/lint-vectors.tsv) holds the reference unit-test
+vectors of the GS1 Barcode Syntax Tests, extracted by
+`scripts/extract-gs1-lint-vectors.py` from the GS1 Barcode Syntax Dictionary
+(Apache-2.0, GS1 AISBL; see
+[its notice](../crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE)).
 
 [`consumer-truth.json`](consumer-truth.json) is the shared truth set the
 installed-package consumers run (`scripts/consumer_truth.py` and its twin

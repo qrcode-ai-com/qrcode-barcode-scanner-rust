@@ -453,40 +453,6 @@ reason = """\
   at the first point missing — what `_ => None` returns; three points keep their own arm"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1.rs"
-line = 227
-column = 15
-mutation = "replace > with >= in split_head"
-category = "equivalent"
-reason = """\
-  cut is usize, so the guard collapses to !is_char_boundary(cut), and is_char_boundary(0) is \
-  always true: both stop at the same index for every &str — .cargo/mutants.toml gs1.rs 227:15"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1.rs"
-line = 266
-column = 43
-mutation = "replace + with * in parse_element_string"
-category = "equivalent"
-reason = """\
-  the unknown-AI resync `rest = &rest[i * 1..]` keeps the GS that `i + 1` skips; the loop's next \
-  pass strips it (`strip_prefix(GS)`: a stray separator is legal noise) with no issue and no \
-  element, so the pass after starts from the original's state, for every input (recorded as debt \
-  at 1c38d7c)"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1.rs"
-line = 298
-column = 36
-mutation = "replace + with * in parse_element_string"
-category = "equivalent"
-reason = """\
-  after a GS-terminated value, `rest = &rest[i * 1..]` keeps the GS that `i + 1` skips; nothing \
-  reads rest before the loop's next pass, which strips it (`strip_prefix(GS)`) with no issue and \
-  no element, so the pass after starts from the original's state, for every input (recorded as \
-  debt at 1c38d7c)"""
-
-[[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
 line = 1225
 column = 49
@@ -881,16 +847,6 @@ reason = """\
   `generator << (top / degree)` shifts by 1 for every top below twice the degree, so the leading \
   bit XORed sits at degree + 1 and never clears a higher one: format words of data 4 or more \
   (bit 12 and up) and every version word (bit 14 and up) spin (TIMEOUT in run 38105646991)"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1.rs"
-line = 228
-column = 13
-mutation = "replace -= with /= in split_head"
-category = "timeout-structural"
-reason = """\
-  `cut /= 1` freezes the char-boundary down-walk into a spin on multi-byte input — documented \
-  caught-by-timeout in .cargo/mutants.toml; TIMEOUT in run 37262272113"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"

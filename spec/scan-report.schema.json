@@ -237,6 +237,13 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "requisites": {
+                "description": "Requirements of the trade item that this symbol does not meet (GS1 General Specifications 4.13.2): another symbol on the same item may carry them, so they do not affect conformant. Key absent when empty.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -467,7 +474,7 @@
           }
         },
         "fnc1": {
-          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it.",
+          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it. `first`: QR ]Q3/]Q4, Data Matrix ]d2/]d5, Code 128 ]C1, Aztec Code ]z1 (spec/01).",
           "$ref": "#/$defs/Fnc1Position"
         }
       },

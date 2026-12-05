@@ -221,7 +221,8 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 - Only the QR family carries `meta`/UEC/iso15415/rescue — other
   symbologies must never fabricate those fields.
 - Decoded QR text is **attacker-controlled**: any new parser over it must
-  be boundary-safe (see `gs1.rs` `split_head`) and fuzz-covered
+  be boundary-safe (see `gs1/parse.rs`: cuts on char boundaries, no
+  slice indexing) and fuzz-covered
   (`fuzz/fuzz_targets/fuzz_classify_text.rs`); any human-facing echo
   strips terminal controls (`sanitize_terminal` in the CLI).
 - Colour only through `crates/qrcode-ai-scanner-cli/src/term.rs` (one

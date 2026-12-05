@@ -175,7 +175,8 @@ need a hardware verifier; this scanner tells them *what to fix first*.
 GS1 conformance is different: it is a **syntax** property (element-string
 grammar, AI formats, check digits, Digital Link path order) and IS fully
 checkable in software — that's the `payload.conformant` + `issues` verdict
-(see `gs1.rs`; criteria cited per issue: GenSpecs §7.2.7, §3.4, §7.8.4,
+(see `gs1/`, driven by the GS1 Barcode Syntax Dictionary; each issue cites
+its criterion: a GenSpecs section, a GS1 Barcode Syntax Tests linter, or
 DL URI Syntax §4.4/§4.5).
 
 ## Calibration status

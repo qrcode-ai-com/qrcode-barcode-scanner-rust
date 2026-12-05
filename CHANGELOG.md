@@ -8,6 +8,63 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
+- **GS1 element strings are checked against the GS1 Barcode Syntax
+  Dictionary.** The hand-written validator of a retail AI subset is
+  replaced by a parser driven by the dictionary of GS1 AISBL, release
+  2026-01-27 (541 AIs, Apache-2.0, vendored with its licence and a notice
+  in `crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/`), with
+  the linters of the GS1 Barcode Syntax Tests and its association rules, as
+  the GS1 Syntax Engine checks them (spec/05 § GS1 syntax). `conformant` is
+  still `true` exactly when `issues` is empty. What a consumer sees change:
+  - an AI the dictionary does not define is an error and is left out of
+    `elements` (AIs 418 and 3170 were accepted);
+  - dates follow the dictionary's linters: 31 February is an error, day 00
+    stays allowed where the AI allows it (`yymmd0`), no century rule;
+  - every AI is checked, not only the former subset, with its length,
+    character set, components, linters and implied decimal positions;
+  - associations within one symbol are issues: AIs that must not appear
+    together, repeated AIs with different values, a serial beside a
+    digital signature (8030);
+  - the requirements of the trade item (GS1 General Specifications
+    4.13.2) are listed in a new field, `requisites`, on the `gs1` and
+    `gs1_digital_link` payloads, and leave `conformant` alone: another
+    symbol on the same item may meet them. A lot or a date with no key, a
+    count (37) without its SSCC (the second GS1-128 of a split logistic
+    label), a GTIN with indicator digit 9 without its measure (an ITF-14
+    or DataBar included) stay conformant, each with its requisite. The key
+    is absent when the list is empty, so reports without one keep their
+    bytes; the TypeScript declarations (`requisites?: string[]`), the JSON
+    Schema, the Flutter `PayloadGs1`/`PayloadGs1DigitalLink` classes
+    (`requisites`, empty by default) and the camera overlay's
+    `DetectionReadout.requisites` carry it. In Rust, `Payload::Gs1` and
+    `Payload::Gs1DigitalLink` gain the field: a pattern that names every
+    field needs `requisites` or `..`;
+  - two separators in a row are an error, and data that starts with a
+    separator gets an issue;
+  - issue wording: every issue names the AI as `AI (nn)`, the value, the
+    problem and the rule, with GS1 General Specifications Release 26.0
+    section numbers and the GS1 Barcode Syntax Tests linter. For example
+    `AI 01: check digit invalid for '…' (GenSpecs 7.2.7)` is now
+    `AI (01) value '…': the numeric check digit is incorrect (GenSpecs
+    7.9.1; GS1 Barcode Syntax Tests: csum)`, and `AI 17: invalid YYMMDD
+    date '…' (GenSpecs 3.4)` names the month or the day (`yymmd0`);
+  - the no-FNC1 sniff requires data with no issue and no requisite:
+    GS1-shaped text with no key it qualifies stays `text`.
+
+  Digital Link parsing is unchanged; its key, qualifier and attribute
+  values go through the same checks, and its requisites are listed (the
+  other association rules are not applied to it).
+
+- **Aztec Code reports an FNC1 in first position.** An Aztec symbol whose
+  data starts with FNC1 (FLG(0), ISO/IEC 24778) now carries `fnc1: first`,
+  and the FNC1 is no longer in `text` and `raw` as a leading GS (rxing
+  0.9.4 writes it so and states `]z0`; zxing-cpp states `]z1`). Its data is
+  read as GS1 element strings and is not conformant, with one issue first:
+  Aztec Code is not a GS1 data carrier (GS1 General Specifications 5.1.1).
+  The same applies to FNC1 data in any symbology that is no GS1 carrier.
+  A GS character that an Aztec symbol carries as data is unchanged
+  (spec/01 § `fnc1`, spec/05 § Symbology-aware routing).
+
 - **GS1 DataBar and ITF-14 payloads are `gs1`.** These symbologies carry
   GS1 data by definition, and their payload was `{"kind":"text"}`:
   - a GS1 DataBar (Omnidirectional, Truncated, Stacked, Stacked

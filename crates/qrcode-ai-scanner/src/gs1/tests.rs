@@ -1,0 +1,670 @@
+//! The scanner's GS1 surface: element strings as the report carries them (elements, GTIN,
+//! issue strings), the check digit helpers, UPC-E expansion and Digital Link.
+
+use super::*;
+
+const GS_S: &str = "\u{1d}";
+
+/// The issue string of an unmet requirement, as `assoc` writes it.
+fn requires(ai: &str, wanted: &str) -> String {
+    format!(
+        "AI ({ai}) requires {wanted}: none is in this symbol; another symbol on the same item \
+         may carry it (GenSpecs 4.13.2, Table 4-5)"
+    )
+}
+
+#[test]
+fn element_string_fixed_then_variable_then_fixed_no_separator_needed() {
+    // 01 (predefined 16) + 10 batch (GS) + 17 expiry (predefined 8)
+    let data = format!("010950600013435210ABC123{GS_S}17261231");
+    let parsed = parse_element_string(&data);
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.gtin.as_deref(), Some("09506000134352"));
+    assert_eq!(
+        parsed.elements,
+        vec![
+            Gs1Element {
+                ai: "01".into(),
+                value: "09506000134352".into()
+            },
+            Gs1Element {
+                ai: "10".into(),
+                value: "ABC123".into()
+            },
+            Gs1Element {
+                ai: "17".into(),
+                value: "261231".into()
+            },
+        ]
+    );
+}
+
+#[test]
+fn element_string_last_variable_needs_no_terminator() {
+    let parsed = parse_element_string("010950600013435221SER42");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.elements[1].ai, "21");
+    assert_eq!(parsed.elements[1].value, "SER42");
+}
+
+#[test]
+fn element_string_metric_ai_and_sscc() {
+    // 3103 = net weight kg, 3 decimals (predefined total 10) · 00 SSCC 18+check. Both are
+    // well formed; a net weight identifies nothing on its own and requires a GTIN, which
+    // this symbol does not carry (another symbol on the item may).
+    let parsed = parse_element_string("310300019500106141411234567897");
+    assert_eq!(
+        parsed.elements[0],
+        Gs1Element {
+            ai: "3103".into(),
+            value: "000195".into()
+        }
+    );
+    assert_eq!(parsed.elements[1].ai, "00");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites, [requires("3103", "one of (01), (02)")]);
+}
+
+#[test]
+fn element_string_bad_check_digit_names_the_criterion() {
+    let parsed = parse_element_string("0109506000134353");
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (01) value '09506000134353': the numeric check digit is incorrect \
+          (GenSpecs 7.9.1; GS1 Barcode Syntax Tests: csum)"
+        ]
+    );
+    // gtin still extracted — consumers decide what to do with a bad one
+    assert_eq!(parsed.gtin.as_deref(), Some("09506000134353"));
+}
+
+#[test]
+fn element_string_bad_date_and_cset_violation() {
+    // 17 269931: month 99 · 10 "sp ace": a space is outside CSET 82 · neither identifies an
+    // item on its own
+    let parsed = parse_element_string(&format!("17269931{GS_S}10sp ace"));
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (17) value '269931': the date contains an illegal month of the year \
+             (GS1 Barcode Syntax Tests: yymmd0)"
+                .to_owned(),
+            "AI (10) value 'sp ace': a non-CSET 82 character was found where a CSET 82 \
+             character is expected (GenSpecs 7.11, Table 7-20; GS1 Barcode Syntax Tests: \
+             cset82)"
+                .to_owned(),
+        ]
+    );
+    assert_eq!(
+        parsed.requisites,
+        [
+            requires("17", "one of (01), (02), (03), (255), (8006), (8026)"),
+            requires("10", "one of (01), (02), (03), (8006), (8026)"),
+        ]
+    );
+    // invalid values stay in the elements, as read
+    assert_eq!(parsed.elements.len(), 2);
+}
+
+#[test]
+fn element_string_unknown_ai_flagged_and_resyncs_at_gs() {
+    let parsed = parse_element_string(&format!("4399XYZ{GS_S}10OK"));
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (4399) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
+             (GenSpecs 3.2, Table 3-1)"
+        ]
+    );
+    assert_eq!(
+        parsed.requisites,
+        [requires("10", "one of (01), (02), (03), (8006), (8026)")]
+    );
+    // the unknown element is left out; the parser reads on after the GS
+    assert_eq!(
+        parsed.elements,
+        [Gs1Element {
+            ai: "10".into(),
+            value: "OK".into()
+        }]
+    );
+}
+
+#[test]
+fn d5_ais_outside_the_dictionary_are_not_conformant() {
+    // (418) and (3170) are not GS1 AIs: no element, one issue naming the dictionary release.
+    let parsed = parse_element_string("4189506000134352");
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (418) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
+          (GenSpecs 3.2, Table 3-1)"
+        ]
+    );
+    assert_eq!(parsed.elements, []);
+    // An unknown 4-digit AI after a valid GTIN: the GTIN is kept.
+    let parsed = parse_element_string("01095060001343523170000750");
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (3170) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
+          (GenSpecs 3.2, Table 3-1)"
+        ]
+    );
+    assert_eq!(parsed.gtin.as_deref(), Some("09506000134352"));
+    assert_eq!(parsed.elements.len(), 1);
+}
+
+#[test]
+fn d6_dates_are_checked_against_their_month() {
+    let date = |yymmdd: &str| parse_element_string(&format!("010950600013435217{yymmdd}"));
+    // 31 February does not exist
+    assert_eq!(
+        date("270231").issues,
+        [
+            "AI (17) value '270231': the date contains an illegal day of the month \
+          (GS1 Barcode Syntax Tests: yymmd0)"
+        ]
+    );
+    // day 00 is allowed for AI (17) (GenSpecs Table 3-1, footnote 2)
+    assert_eq!(date("271200").issues, Vec::<String>::new());
+    // month 13 does not exist
+    assert_eq!(
+        date("271331").issues,
+        [
+            "AI (17) value '271331': the date contains an illegal month of the year \
+          (GS1 Barcode Syntax Tests: yymmd0)"
+        ]
+    );
+    // 29 February in a leap year and not; 31 April
+    assert_eq!(date("280229").issues, Vec::<String>::new());
+    assert_eq!(date("270229").issues.len(), 1);
+    assert_eq!(date("270431").issues.len(), 1);
+}
+
+#[test]
+fn separators_follow_genspecs_7_8_6_3() {
+    // a leading separator makes the data non-conformant, the elements are still read
+    let parsed = parse_element_string(&format!("{GS_S}0109506000134352"));
+    assert_eq!(
+        parsed.issues,
+        ["the data starts with a separator: no element string precedes it (GenSpecs 7.8.6.3)"]
+    );
+    assert_eq!(parsed.gtin.as_deref(), Some("09506000134352"));
+    // two separators in a row are an error
+    let parsed = parse_element_string(&format!("10ABC{GS_S}{GS_S}0109506000134352"));
+    assert_eq!(
+        parsed.issues,
+        [
+            "two separators in a row: a separator may only follow an element string \
+          (GenSpecs 7.8.6.3)"
+        ]
+    );
+    assert_eq!(parsed.elements.len(), 2);
+    // one after a predefined-length element, or at the end, is tolerated
+    let parsed = parse_element_string(&format!("0109506000134352{GS_S}10ABC{GS_S}"));
+    assert_eq!(parsed.issues, Vec::<String>::new());
+}
+
+#[test]
+fn element_string_multibyte_utf8_never_panics() {
+    // attacker-controlled FNC1 payloads can carry arbitrary UTF-8 —
+    // byte-index slicing must never cross a char boundary (live DoS
+    // class: "01é" panicked at known_ai_at's s[..3] pre-fix)
+    for hostile in [
+        "01é",
+        "é0109506000134352",
+        "0109506000134352é10ABC\u{1d}é",
+        "010950600013435é",
+        "10\u{e9}\u{1d}21x",
+        "🦋",
+        "9é",
+    ] {
+        let parsed = parse_element_string(hostile);
+        // non-conformant every time; panicking would be the bug
+        assert!(!parsed.issues.is_empty(), "{hostile}");
+    }
+}
+
+proptest::proptest! {
+    #[test]
+    fn element_string_parser_never_panics(s in ".*") {
+        let _ = parse_element_string(&s);
+    }
+
+    #[test]
+    fn digital_link_parser_never_panics(s in ".*") {
+        let _ = parse_digital_link(&s);
+    }
+}
+
+#[test]
+fn check_digit_known_goods() {
+    for good in ["09506000134352", "00614141123452", "106141411234567897"] {
+        assert!(check_digit_ok(good), "{good}");
+    }
+    assert!(!check_digit_ok("09506000134353"));
+    assert!(!check_digit_ok(""));
+    assert!(!check_digit_ok("12a4"));
+    assert!(check_digit_ok("0"));
+    assert!(!check_digit_ok("1"));
+}
+
+#[test]
+fn check_digit_of_completes_what_check_digit_ok_accepts() {
+    // the same known goods, their check digit computed from the data
+    // digits alone (GTIN-14, GTIN-13, SSCC-18), and every 13-digit data
+    // run of one GTIN body completed to a GTIN-14 check_digit_ok accepts
+    for (data, check) in [
+        ("0950600013435", '2'),
+        ("0061414112345", '2'),
+        ("10614141123456789", '7'),
+        ("950600013435", '2'),
+        ("0", '0'),
+        ("1", '7'),
+    ] {
+        assert_eq!(check_digit_of(data), Some(check), "{data}");
+        assert!(check_digit_ok(&format!("{data}{check}")), "{data}{check}");
+    }
+    for last in '0'..='9' {
+        let data = format!("095060001343{last}");
+        let check = check_digit_of(&data).unwrap();
+        assert!(check_digit_ok(&format!("{data}{check}")), "{data}{check}");
+        for other in ('0'..='9').filter(|other| *other != check) {
+            assert!(!check_digit_ok(&format!("{data}{other}")), "{data}{other}");
+        }
+    }
+    assert_eq!(check_digit_of(""), None);
+    assert_eq!(check_digit_of("12a4"), None);
+    assert_eq!(check_digit_of("１２"), None);
+}
+
+#[test]
+fn upce_expands_to_upca_per_the_gs1_zero_suppression_table() {
+    // 8-digit UPC-E (numsys · 6 data · check) → 12-digit UPC-A. Each
+    // expansion is computed BY HAND from the split table; the last data
+    // digit picks the case. The first pair is the Wikipedia UPC worked
+    // example (external anchor); the rest cover the 3, 4 and 5-9 splits.
+    for (upce, upca) in [
+        ("04252614", "042100005264"), // last data digit 1 → {0,1,2} split
+        ("03456733", "034500000673"), // last data digit 3 → 3-split
+        ("03456741", "034560000071"), // last data digit 4 → 4-split
+        ("02345680", "023456000080"), // last data digit 8 → {5-9} split
+    ] {
+        assert_eq!(expand_upce_to_upca(upce).as_deref(), Some(upca), "{upce}");
+        // the expansion is internally consistent — its own mod-10 holds…
+        assert!(check_digit_ok(upca), "{upca} check digit");
+        // …and the UPC-E's 8th digit IS that expansion's check digit
+        assert_eq!(upce.as_bytes()[7], upca.as_bytes()[11], "{upce}");
+    }
+    // ill-formed input yields None rather than a fabricated GTIN
+    assert_eq!(expand_upce_to_upca("0123"), None);
+    assert_eq!(expand_upce_to_upca("0123456a"), None);
+    assert_eq!(expand_upce_to_upca("012345678"), None); // 9 digits
+}
+
+#[test]
+fn digital_link_canonical_example_is_conformant() {
+    // the GS1 DL URI Syntax worked example
+    let dl =
+        parse_digital_link("https://id.gs1.org/01/09506000134352/10/ABC123/21/456789?17=261231")
+            .expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(dl.gtin.as_deref(), Some("09506000134352"));
+    let ais: Vec<&str> = dl.elements.iter().map(|e| e.ai.as_str()).collect();
+    assert_eq!(ais, vec!["01", "10", "21", "17"]);
+}
+
+#[test]
+fn digital_link_works_on_any_domain() {
+    let dl = parse_digital_link("https://qrc-ai.com/01/09506000134352").expect("DL");
+    assert_eq!(dl.issues.len(), 0);
+    assert_eq!(dl.gtin.as_deref(), Some("09506000134352"));
+}
+
+#[test]
+fn digital_link_qualifier_order_violation_flagged() {
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352/21/456789/10/ABC123")
+        .expect("DL-shaped");
+    assert!(
+        dl.issues.iter().any(|i| i.contains("01→22→10→21")),
+        "{:?}",
+        dl.issues
+    );
+}
+
+#[test]
+fn digital_link_rejects_non_14_digit_gtin_and_short_names() {
+    // 13-digit GTIN path → not even DL-shaped under v1.4 (14-digit law);
+    // the shape guard refuses, the URL stays a plain URL
+    assert!(parse_digital_link("https://id.gs1.org/01/9506000134352").is_none());
+    // short names were REMOVED in DL 1.3 — never DL-shaped
+    assert!(parse_digital_link("https://id.gs1.org/gtin/09506000134352").is_none());
+}
+
+#[test]
+fn digital_link_blog_path_false_positive_guard() {
+    assert!(parse_digital_link("https://example.com/2024/01/15/post").is_none());
+    assert!(parse_digital_link("https://example.com/").is_none());
+    assert!(parse_digital_link("not a url").is_none());
+}
+
+#[test]
+fn digital_link_bad_values_cite_their_rule() {
+    // a bad date in a query attribute, a bad check digit in the key, an unknown query AI
+    let dl =
+        parse_digital_link("https://id.gs1.org/01/09506000134352?17=269931").expect("DL-shaped");
+    assert_eq!(
+        dl.issues,
+        [
+            "AI (17) value '269931': the date contains an illegal month of the year \
+          (GS1 Barcode Syntax Tests: yymmd0)"
+        ]
+    );
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134353").expect("DL-shaped");
+    assert_eq!(
+        dl.issues,
+        [
+            "AI (01) value '09506000134353': the numeric check digit is incorrect \
+          (GenSpecs 7.9.1; GS1 Barcode Syntax Tests: csum)"
+        ]
+    );
+    let dl =
+        parse_digital_link("https://id.gs1.org/01/09506000134352?4399=X&17=270231").expect("DL");
+    assert_eq!(
+        dl.issues,
+        [
+            "AI (4399) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
+             (GenSpecs 3.2, Table 3-1)",
+            "AI (17) value '270231': the date contains an illegal day of the month \
+             (GS1 Barcode Syntax Tests: yymmd0)"
+        ]
+    );
+    // a qualifier value outside CSET 82
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352/10/A~B").expect("DL");
+    assert_eq!(
+        dl.issues,
+        [
+            "AI (10) value 'A~B': a non-CSET 82 character was found where a CSET 82 character \
+          is expected (GenSpecs 7.11, Table 7-20; GS1 Barcode Syntax Tests: cset82)"
+        ]
+    );
+}
+
+#[test]
+fn values_with_an_explicit_end_are_checked_like_the_old_shapes() {
+    // the former hand-written date check (GenSpecs §3.4 at the time), through the dictionary
+    // linter of AI (17), yymmd0
+    use super::issue::IssueCode;
+    use super::lint::LintCode;
+    let code = |ai: &str, value: &str| {
+        parse::check_value(ai, value)
+            .first()
+            .map(|issue| issue.code)
+    };
+    assert_eq!(code("17", "261231"), None);
+    assert_eq!(code("17", "000101"), None);
+    assert_eq!(code("17", "261200"), None);
+    let month = Some(IssueCode::Lint(LintCode::IllegalMonth));
+    assert_eq!(code("17", "261301"), month);
+    assert_eq!(code("17", "260001"), month);
+    assert_eq!(
+        code("17", "261232"),
+        Some(IssueCode::Lint(LintCode::IllegalDay))
+    );
+    assert_eq!(code("17", "2612"), Some(IssueCode::ValueTooShort));
+    assert_eq!(code("17", "26123100"), Some(IssueCode::ValueTooLong));
+    assert_eq!(
+        code("17", "ab1231"),
+        Some(IssueCode::Lint(LintCode::NonDigitCharacter))
+    );
+    // each former shape: right length with a wrong character, all digits with a wrong length
+    let non_digit = Some(IssueCode::Lint(LintCode::NonDigitCharacter));
+    assert_eq!(code("20", "1a"), non_digit);
+    assert_eq!(code("01", "123"), Some(IssueCode::ValueTooShort));
+    assert_eq!(code("30", "12a"), non_digit);
+    assert_eq!(code("20", "42"), None);
+    assert_eq!(code("01", "09506000134352"), None);
+    assert_eq!(code("30", "12345"), None);
+}
+
+#[test]
+fn the_former_hand_written_subset_is_in_the_dictionary_except_418() {
+    // the AIs the scanner validated by hand before the dictionary; (418) was among them by
+    // mistake: it is not a GS1 AI
+    for ai in [
+        "00", "01", "02", "10", "11", "12", "13", "15", "16", "17", "20", "21", "22", "30", "37",
+        "235", "240", "241", "250", "251", "410", "411", "414", "417", "3103", "3600", "8005",
+        "8011", "8019", "8020", "8200", "90", "91", "95", "99",
+    ] {
+        assert!(dict::lookup(ai).is_some(), "AI {ai}");
+    }
+    for unknown in ["418", "409", "419", "4100", "42", "8000", "8201", "3170"] {
+        assert!(
+            dict::lookup(unknown).is_none(),
+            "AI {unknown} must be unknown"
+        );
+    }
+}
+
+#[test]
+fn element_string_one_short_of_its_predefined_length_is_too_short() {
+    // the AI's length and the value's add up to the predefined total: one character short
+    // of it is too short, for a two-digit AI and a four-digit one alike
+    let parsed = parse_element_string("010950600013435");
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (01) value '0950600013435': 13 characters, at least 14 required \
+          (GenSpecs 3.2, Table 3-1)"
+        ]
+    );
+    let parsed = parse_element_string("310300019");
+    assert_eq!(
+        parsed.issues,
+        ["AI (3103) value '00019': 5 characters, at least 6 required (GenSpecs 3.2, Table 3-1)"]
+    );
+    assert_eq!(parsed.requisites, [requires("3103", "one of (01), (02)")]);
+}
+
+#[test]
+fn the_symbol_errors_and_the_item_requisites_are_split() {
+    // exclusions, repeats and the digital signature rule are wrong within one symbol: issues
+    let parsed = parse_element_string("01095060001343520209506000134352");
+    assert_eq!(
+        parsed.issues,
+        ["AI (01) must not appear with AI (02) (GenSpecs 4.13.1, Table 4-4)"]
+    );
+    assert_eq!(parsed.requisites, [requires("02", "(37)")]);
+    let parsed = parse_element_string(&format!("10A{GS_S}10B{GS_S}0109506000134352"));
+    assert_eq!(
+        parsed.issues,
+        ["AI (10) appears more than once with different values (GenSpecs 4.13)"]
+    );
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+    // a GTIN with indicator digit 9: its measure is a requisite, met by a measure in the symbol
+    let parsed = parse_element_string("0199506000134355");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(
+        parsed.requisites,
+        [
+            "AI (01) with indicator digit 9 identifies a variable measure trade item and requires \
+             (30), a trade measure (31nn, 32nn, 35nn, 36nn) or (8001), or (242) for a \
+             made-to-order variation: none is in this symbol; another symbol on the same item \
+             may carry it (GenSpecs 4.13.2, Table 4-5)"
+        ]
+    );
+    for companion in [
+        "3012",
+        "3103000750",
+        "3202000750",
+        "3512000050",
+        "3642000050",
+        "800112345678901203",
+        "242123",
+    ] {
+        let parsed = parse_element_string(&format!("0199506000134355{companion}"));
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{companion}");
+        assert_eq!(parsed.requisites, Vec::<String>::new(), "{companion}");
+    }
+    // (242) is a made-to-order variation of a GTIN (01) only, not of a content (02)
+    let parsed = parse_element_string(&format!("0299506000134355242123{GS_S}3712"));
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(
+        parsed.requisites,
+        [
+            requires("37", "(00)"),
+            "AI (02) with indicator digit 9 identifies a variable measure trade item and requires \
+             (30), a trade measure (31nn, 32nn, 35nn, 36nn) or (8001): none is in this symbol; \
+             another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"
+                .to_owned(),
+        ]
+    );
+}
+
+#[test]
+fn digital_link_lists_the_requisites_its_ais_leave_open() {
+    // a lot qualifier under an SSCC: (10) qualifies a trade item key the URI does not carry
+    let dl =
+        parse_digital_link("https://id.gs1.org/00/106141411234567897/10/LOT1").expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(
+        dl.requisites,
+        [requires("10", "one of (01), (02), (03), (8006), (8026)")]
+    );
+    // a GTIN with indicator digit 9 needs its measure; a measure attribute meets it
+    let dl = parse_digital_link("https://id.gs1.org/01/99506000134355").expect("DL-shaped");
+    assert_eq!(dl.requisites.len(), 1, "{:?}", dl.requisites);
+    let dl =
+        parse_digital_link("https://id.gs1.org/01/99506000134355?3103=000750").expect("DL-shaped");
+    assert_eq!(dl.requisites, Vec::<String>::new());
+    // an AI outside the dictionary takes no part: it carries its own issue
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?4399=1").expect("DL-shaped");
+    assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
+    assert_eq!(dl.requisites, Vec::<String>::new());
+    // the other association rules are not applied to a Digital Link
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?02=09506000134352")
+        .expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(dl.requisites, [requires("02", "(37)")]);
+}
+
+#[test]
+fn digital_link_reads_every_qualifier_in_its_place() {
+    // all three key qualifiers, CPV first: each takes the segment after
+    // its own, 22 at rank 0 is in order, the third one is still read,
+    // and a query key that is not all digits is no AI attribute
+    let dl = parse_digital_link(
+        "https://id.gs1.org/01/09506000134352/22/CPV1/10/LOT1/21/SER1?src=mail&17=261231",
+    )
+    .expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    let pairs: Vec<(&str, &str)> = dl
+        .elements
+        .iter()
+        .map(|e| (e.ai.as_str(), e.value.as_str()))
+        .collect();
+    assert_eq!(
+        pairs,
+        vec![
+            ("01", "09506000134352"),
+            ("22", "CPV1"),
+            ("10", "LOT1"),
+            ("21", "SER1"),
+            ("17", "261231"),
+        ]
+    );
+}
+
+#[test]
+fn a_character_outside_ascii_is_reported_by_its_component() {
+    // AI (253): N13 then an optional X..17. The 13th byte falls inside "é" (bytes 12 and 13):
+    // lengths count bytes, so a value that is not ASCII is checked component by component
+    let parsed = parse_element_string("253950600013435\u{e9}X");
+    assert_eq!(
+        parsed.elements,
+        [Gs1Element {
+            ai: "253".into(),
+            value: "950600013435\u{e9}X".into()
+        }]
+    );
+    // the character is in the numeric component, not in the X..17 one where CSET 82 would
+    // name it instead
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (253) value '950600013435\u{e9}X': a non-digit character was found where a digit \
+             is expected (GS1 Barcode Syntax Tests: csetnumeric)"
+        ]
+    );
+}
+
+#[test]
+fn only_a_well_formed_gtin_of_ai_01_or_02_needs_a_variable_measure() {
+    // AI (03) starting with 9 is no variable measure GTIN
+    let parsed = parse_element_string("0399506000134355");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+    // a GTIN one digit short is an error of its own, not a variable measure trade item
+    let parsed = parse_element_string("019950600013435");
+    assert_eq!(parsed.issues.len(), 1, "{:?}", parsed.issues);
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+    // the same GTIN twice needs its measure once
+    let parsed = parse_element_string("01995060001343550199506000134355");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites.len(), 1, "{:?}", parsed.requisites);
+}
+
+#[test]
+fn a_serialised_key_beside_a_digital_signature_needs_its_serial() {
+    let serial = |ai: &str| {
+        format!(
+            "AI ({ai}) must include its serial component when a digital signature (8030) is \
+             present (GenSpecs 2.6.16, 3.9.19)"
+        )
+    };
+    // GDTI (253) without and with its serial, before a signature
+    let parsed = parse_element_string("2539506000134352\u{1d}8030DIGSIG");
+    assert_eq!(parsed.issues, [serial("253")]);
+    let parsed = parse_element_string("2539506000134352X\u{1d}8030DIGSIG");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    // a key of the same length that is no serialised key is left alone
+    let parsed = parse_element_string("0109506000134352218\u{1d}8030DIGSIG");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    // without a signature a GDTI needs no serial
+    let parsed = parse_element_string("2539506000134352");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+}
+
+#[test]
+fn linters_the_general_specifications_state_cite_their_section() {
+    // csumalpha (GenSpecs 7.9.5), CSET 39 (Table 7-21) and CSET 64 (Table 7-22), with the
+    // key each AI needs so that only the linter speaks
+    let cases = [
+        (
+            "801312345678901234567890",
+            "AI (8013) value '12345678901234567890': the alphanumeric check-character pair are \
+             incorrect (GenSpecs 7.9.5; GS1 Barcode Syntax Tests: csumalpha)",
+        ),
+        (
+            "8010ab",
+            "AI (8010) value 'ab': a non-CSET 39 character was found where a CSET 39 character is \
+             expected (GenSpecs 7.11, Table 7-21; GS1 Barcode Syntax Tests: cset39)",
+        ),
+        (
+            "0109506000134352\u{1d}8030DIG!SIG",
+            "AI (8030) value 'DIG!SIG': a non-CSET 64 character was found where a CSET 64 \
+             character is expected (GenSpecs 7.11, Table 7-22; GS1 Barcode Syntax Tests: cset64)",
+        ),
+    ];
+    let actual: Vec<(&str, Vec<String>)> = cases
+        .iter()
+        .map(|(data, _)| (*data, parse_element_string(data).issues))
+        .collect();
+    let expected: Vec<(&str, Vec<String>)> = cases
+        .iter()
+        .map(|(data, issue)| (*data, vec![(*issue).to_owned()]))
+        .collect();
+    assert_eq!(actual, expected);
+}

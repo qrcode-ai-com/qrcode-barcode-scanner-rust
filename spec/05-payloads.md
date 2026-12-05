@@ -14,11 +14,11 @@ matching row wins:
 
 | Condition | Route |
 |---|---|
-| FNC1 in first position (`content.fnc1` `first`: QR `]Q3`/`]Q4` · Data Matrix `]d2`/`]d5` · Code 128 `]C1` = GS1-128) | `gs1` element string over `content.text`. When `content.charset` is `unknown`, no element string is parsed: `{"kind":"gs1","elements":[],"gtin":null,"conformant":false,"issues":["content has no verified text reading (charset unknown): element string not parsed"]}` |
-| retail 1D (`ean13` · `ean8` · `upc_a` · `upc_e`) | `gs1` — the symbol IS a GTIN: AI 01, value zero-padded to 14, `conformant` = the mod-10 check digit. **UPC-E is first expanded to its 12-digit UPC-A**: its check digit and GTIN are defined by the expansion. |
+| FNC1 in first position (`content.fnc1` `first`: QR `]Q3`/`]Q4` · Data Matrix `]d2`/`]d5` · Code 128 `]C1` = GS1-128 · Aztec Code `]z1`) | `gs1` element string over `content.text`. When `content.charset` is `unknown`, no element string is parsed: `{"kind":"gs1","elements":[],"gtin":null,"conformant":false,"issues":["content has no verified text reading (charset unknown): element string not parsed"]}`. In a symbology that is no GS1 data carrier (GS1 General Specifications 5.1.1: anything but QR Code, Data Matrix, GS1-128 and the GS1 linear symbologies; Micro QR Code is excluded by name, 5.7.1), the elements are read, `conformant` is `false` and the first issue is the carrier issue, e.g. `"Aztec Code is not a GS1 data carrier: its FNC1 data is read as GS1 element strings, but GS1 applications expect a GS1 carrier such as GS1 DataMatrix or GS1 QR Code (GenSpecs 5.1.1)"` (stable wording; the name is the symbology's, and Micro QR Code cites `GenSpecs 5.1.1, 5.7.1`). |
+| retail 1D (`ean13` · `ean8` · `upc_a` · `upc_e`) | `gs1` — the symbol IS a GTIN: AI 01, value zero-padded to 14, checked as the element string `01` + those 14 digits (the mod-10 check digit). **UPC-E is first expanded to its 12-digit UPC-A**: its check digit and GTIN are defined by the expansion. |
 | `data_bar` (GS1 DataBar Omnidirectional, Truncated, Stacked, Stacked Omnidirectional; `content.text` is always 14 digits) | `gs1`, as the retail row: AI 01 = the 14 digits. GS1 General Specifications 5.5.4.1: these symbols always carry AI (01), transmitted as `]e0` `01` + the 14 digits. When the symbol's linkage flag (ISO/IEC 24724) announces a 2D composite component, which the scanner does not read: `conformant` `false` and the issue `"linked composite component not read: the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)"` (stable wording); `content` is the GTIN-14 alone. |
 | `data_bar_expanded` whose `content.text` starts with a bracket marker (`(` + 2 to 4 ASCII digits + `)`, the decoding engine's rendering, e.g. `(01)09506000134352(10)ABC123`) | `gs1` — the element string the markers denote (each AI followed by its value, a GS between elements), classified as FNC1 data (first row). A value containing a marker-shaped sequence is ambiguous in that form and is split there. Any other `data_bar_expanded` text: the rows below. GS1 General Specifications 5.5: DataBar Expanded carries GS1 element strings only. |
-| `itf` whose `content.text` is exactly 14 ASCII digits with a valid mod-10 check digit (ITF-14) | `gs1`: AI 01 = the 14 digits, `conformant` `true`. Any other ITF text, a 14-digit one with a wrong check digit included: the rows below. GS1 General Specifications 5.3 (ITF-14); the AIM identifier `]I1` states the validated check digit. |
+| `itf` whose `content.text` is exactly 14 ASCII digits with a valid mod-10 check digit (ITF-14) | `gs1`: AI 01 = the 14 digits, checked as the retail row. Any other ITF text, a 14-digit one with a wrong check digit included: the rows below. GS1 General Specifications 5.3 (ITF-14); the AIM identifier `]I1` states the validated check digit. |
 | `content.charset` is `unknown` | `{"kind":"text"}`. No structured reading (URL, Wi-Fi credentials, crypto address, vCard…) is ever built from bytes the scanner could not read. |
 | FNC1 in second position (`content.fnc1` `second`: QR `]Q5`/`]Q6` · Data Matrix `]d3`/`]d6` · Code 128 `]C2`) | the text classifier below WITHOUT the no-FNC1 GS1 sniff: the data (application indicator first, e.g. `37abc`) belongs to an AIM-assigned application, never to GS1. |
 | everything else | the text classifier below |
@@ -31,8 +31,8 @@ or any label with `content.eci` present), classifies like any other text.
 | `kind` | Trigger | Fields |
 |---|---|---|
 | `url` | `http://` / `https://` (case-insensitive) | `url` |
-| `gs1_digital_link` | URL whose path matches GS1 DL grammar (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]` |
-| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]` |
+| `gs1_digital_link` | URL whose path matches GS1 DL grammar (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?` |
+| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?` |
 | `wifi` | `WIFI:` | `ssid`, `security`, `password?`, `hidden` |
 | `email` | `mailto:` / `MATMSG:` | `to`, `subject?`, `body?` |
 | `sms` | `sms:` / `SMSTO:` | `number`, `body?` |
@@ -51,40 +51,103 @@ notation) is deliberately NOT mapped to it.
 
 Both GS1 kinds carry the same verdict shape:
 
-- `elements`: parsed `{ai, value}` pairs in symbol order.
+- `elements`: parsed `{ai, value}` pairs in symbol order. An AI that the
+  dictionary does not define is left out (its issue says so).
 - `gtin`: the AI 01 value when present — **as written**; check
   `conformant`/`issues` before trusting it.
-- `conformant`: `true` iff EVERY element parsed and validated against the
-  GenSpecs subset (check digits §7.2.7, YYMMDD dates §3.4, CSET 82
-  charset, predefined lengths §7.8.4; for Digital Link additionally: path
-  order 01→22→10→21, 14-digit GTIN law, qualifier formats per DL URI
-  Syntax 1.6) AND the element string is the symbol's whole message: a GS1
-  DataBar linked to a composite component the scanner did not read is not
-  conformant (routing above). `conformant` is `true` exactly when `issues`
-  is empty.
+- `conformant`: `true` exactly when `issues` is empty: every element was
+  read and validated against the GS1 Barcode Syntax Dictionary (below),
+  the elements of the symbol satisfy the association rules that hold
+  within one symbol, the data is
+  in a GS1 data carrier, and the element string is the symbol's whole
+  message (a GS1 DataBar linked to a composite component the scanner did
+  not read is not conformant: routing above). For Digital Link
+  additionally: path order 01→22→10→21, 14-digit GTIN law, qualifier
+  formats per DL URI Syntax 1.6.
 - `issues`: human-readable strings, **each citing its violated criterion**
-  (e.g. `"AI 01: check digit invalid for '…' (GenSpecs 7.2.7)"`). Show
-  them verbatim — they are the regenerate-guidance.
+  in parentheses at the end (e.g. `"AI (01) value '09506000134353': the
+  numeric check digit is incorrect (GenSpecs 7.9.1; GS1 Barcode Syntax
+  Tests: csum)"`). Show them verbatim — they are the regenerate-guidance.
+  Section numbers are those of the GS1 General Specifications, Release
+  26.0; a linter is named as the GS1 Barcode Syntax Tests name it.
+- `requisites`: the requirements of the **trade item** that this symbol
+  does not meet, in the same form as `issues` (e.g. `"AI (37) requires
+  (00): none is in this symbol; another symbol on the same item may carry
+  it (GenSpecs 4.13.2, Table 4-5)"`). GS1 states the mandatory
+  associations per trade item (GenSpecs 4.13.2) and a scanner reads one
+  symbol, so another symbol on the same item may meet them: they never
+  change `conformant`. The key is absent when the list is empty, so a
+  report with no requisite keeps its bytes. A consumer that sees every
+  symbol of the item (a label, a pallet) can check them across symbols.
+
+### GS1 syntax
+
+Element strings (FNC1 data, the bracketed text of DataBar Expanded, the
+GTIN of a linear carrier) are checked against the GS1 Barcode Syntax
+Dictionary, release 2026-01-27 (541 AIs; Apache-2.0, vendored in
+`crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/`), as the GS1
+Syntax Engine checks them:
+
+- **AIs.** An AI the dictionary does not define is an error, `"AI (418)
+  is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 (GenSpecs
+  3.2, Table 3-1)"`; the element is left out. Where the AI prefix fixes
+  the element's length (GenSpecs 7.8.4, Table 7-6), parsing reads on after
+  it; otherwise after the next separator.
+- **Values.** Length, character set (CSET N, 82, 39, 64), component
+  structure and every linter the dictionary names: check digits, dates
+  (`yymmdd`, and `yymmd0` where day 00 means the end of the month: 31
+  February is an error, there is no century or reference-year rule),
+  times, country and currency codes, and the rest. Implied decimal
+  positions may not exceed the digits of the field (GenSpecs 7.8.7).
+- **Associations within one symbol** (GenSpecs 4.13), issues: AIs that
+  must not appear together (`ex=`, 4.13.1), repeated AIs with different
+  values, and a serial component required beside a digital signature
+  (8030, which signs the symbol's own data).
+- **Requirements of the trade item** (GenSpecs 4.13.2), requisites: the
+  required companions of an AI (`req=`: a lot or a date without the key
+  it qualifies, a count (37) without its SSCC (00)), and the measure that
+  a GTIN with indicator digit 9 (variable measure) requires. A required
+  companion may be printed in another symbol on the same item, so these
+  go to `requisites` and the symbol stays conformant. A Digital Link lists
+  its requisites the same way; the other association rules are not
+  applied to it.
+- **Separators** (GenSpecs 7.8.6.3): two separators in a row are an
+  error; data that starts with a separator gets an issue (the elements are
+  still read).
+- **No cap** on the number of elements.
+
+A split logistic label (GenSpecs 4.13.2: the SSCC in one GS1-128, the
+content, its count and the lot in another) reads as two conformant
+symbols, the second with the requisite its partner meets:
+
+```json
+{"kind":"gs1","elements":[{"ai":"00","value":"106141411234567897"}],"gtin":null,"conformant":true,"issues":[]}
+{"kind":"gs1","elements":[{"ai":"02","value":"09506000134352"},{"ai":"37","value":"024"},{"ai":"10","value":"LOT9"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (37) requires (00): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}
+```
 
 ### The GS1 situations a consumer must distinguish
 
 | Situation | `kind` | `conformant` | Machine discriminator | Meaning |
 |---|---|---|---|---|
 | FNC1 in first position (QR, Data Matrix, GS1-128), every element valid | `gs1` | `true` | `content.fnc1` = `first` | an element string whose every element passed the syntax checks above; `fnc1: first` says the symbol signals GS1 mode, not where its indicator stands |
+| FNC1 in first position in a symbology that is no GS1 data carrier (Aztec Code `]z1`) | `gs1` | `false` + the carrier issue first | `content.fnc1` = `first` and `symbology` | the data is GS1 element strings, read and checked, in a symbol GS1 applications do not expect: print it as GS1 DataMatrix or GS1 QR Code |
 | GS1 linear carrier (EAN/UPC, DataBar, DataBar Expanded, ITF-14), every element valid | `gs1` | `true` | `symbology` (`content.fnc1` absent) | the symbology carries GS1 data by definition: no FNC1 to signal. A DataBar linked to a composite component the scanner did not read is `false`, with that issue: read the 2D component with another reader. Never advise regenerating these. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
 | GS1 SYNTAX in a plain QR (no FNC1) | `gs1` | `false` + FNC1 issue | QR family and `content.fnc1` absent | the classic generator mistake: flag "regenerate with GS1 mode". Other symbologies may leave `fnc1` absent because they do not report it: never advise regenerating them from this row alone. |
 | GS1 mode, no verified text reading | `gs1` | `false`, `elements` `[]`, the not-parsed issue | `content.fnc1` = `first` and `content.charset` = `unknown` | the symbol IS in GS1 mode but its data could not be read as text (unsupported or unlocated ECI, undecodable bytes). Never advise "regenerate with GS1 mode"; use `content.raw`. |
 
 The no-FNC1 sniff is conservative: the whole payload must parse
-issue-free AND carry a check-digit-valid GTIN or an **interior** GS byte
-(0x1D). A leading GS is a stripped transmission artifact and does NOT
+issue-free with no requisite open either (a production date and a lot
+with no key they qualify stay `text`), AND carry a check-digit-valid GTIN or an
+**interior** GS byte (0x1D). A leading GS is a stripped transmission artifact and does NOT
 count as evidence, so plain numeric text (phone numbers, dates, order
 IDs) — with or without a leading GS — stays `text`.
 
 ### Scope honesty
 
-The validator covers the retail/product AI subset (00·01·02·10-22·30·37·
-240/241/250/251·310n-369n·41x·8005·8011·8019·8020·8200·90-99). Unknown
-AIs are flagged as issues and force `conformant: false` — never silently
-accepted. This is a SYNTAX validator, not a full GenSpecs engine.
+The validator covers every AI of the GS1 Barcode Syntax Dictionary.
+Unknown AIs are flagged as issues and force `conformant: false` — never
+silently accepted. This is a SYNTAX validator: it does not look a GS1
+Company Prefix or a key up in any registry, does not compare dates with
+today, and judges one symbol at a time: what the trade item requires
+beyond the symbol is listed in `requisites`, not judged.

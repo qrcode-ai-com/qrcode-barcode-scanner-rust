@@ -408,8 +408,10 @@ fn gs1_fnc1_qr_end_to_end_yields_conformant_gs1_payload() {
             gtin,
             conformant,
             issues,
+            requisites,
         } => {
             assert!(conformant, "issues: {issues:?}");
+            assert_eq!(requisites, &Vec::<String>::new());
             assert_eq!(gtin.as_deref(), Some("09506000134352"));
             let ais: Vec<&str> = elements.iter().map(|e| e.ai.as_str()).collect();
             assert_eq!(ais, vec!["01", "10", "17"]);
@@ -631,7 +633,9 @@ fn retail_1d_symbols_classify_as_gtin_with_check_digit_verdict() {
             conformant,
             elements,
             issues,
+            requisites,
         } => {
+            assert_eq!(requisites, &Vec::<String>::new());
             assert_eq!(
                 gtin.as_deref(),
                 Some("09506000134352"),

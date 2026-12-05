@@ -49,16 +49,20 @@ export type Payload =
   | { kind: "geo"; lat: number; lon: number }
   /**
    * GS1 element string: an FNC1-in-first-position symbol (QR ]Q3/]Q4,
-   * Data Matrix, GS1-128) or a GS1 linear carrier (EAN/UPC, DataBar,
-   * DataBar Expanded, ITF-14). `conformant` = validator-clean against the
-   * GenSpecs subset; every issue string names its violated criterion.
+   * Data Matrix, GS1-128, or a symbology that is no GS1 carrier, such as
+   * Aztec ]z1) or a GS1 linear carrier (EAN/UPC, DataBar, DataBar Expanded,
+   * ITF-14). `conformant` = no issue: validator-clean against the GS1
+   * Barcode Syntax Dictionary; every issue string names its violated
+   * criterion. `requisites`: the requirements of the trade item that this
+   * symbol does not meet (GenSpecs 4.13.2), which another symbol on the
+   * same item may carry; they do not affect `conformant`. Absent when empty.
    */
-  | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[] }
+  | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[] }
   /**
    * GS1 Digital Link URI (DL URI Syntax 1.6 — the Sunrise-2027 retail
    * form). Still an openable URL.
    */
-  | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[] }
+  | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[] }
   | { kind: "me_card"; name: string | null; tel: string | null; email: string | null; url: string | null }
   | { kind: "crypto"; scheme: string; address: string; amount: string | null }
   | { kind: "v_card"; raw: string }

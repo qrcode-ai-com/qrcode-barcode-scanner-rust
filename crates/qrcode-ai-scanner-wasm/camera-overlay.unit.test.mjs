@@ -958,7 +958,8 @@ function makeDetection(symbology, text, payload, content = {}) {
 }
 const GTIN = '09506000134352';
 const DL_URL = `https://id.gs1.org/01/${GTIN}/10/ABC123`;
-const GS1_ISSUE = 'AI 01: check digit invalid for \'09506000134353\' (GenSpecs 7.2.7)';
+const GS1_ISSUE = 'AI (01) value \'09506000134353\': the numeric check digit is incorrect '
+  + '(GenSpecs 7.9.1; GS1 Barcode Syntax Tests: csum)';
 const CONFORMANT = 'Meets the checked GS1 rules';
 const WIFI = makeDetection('qr_code', 'WIFI:T:WPA;S:Home Net;P:s3cret;H:true;;',
   { kind: 'wifi', ssid: 'Home Net', security: 'WPA', password: 's3cret', hidden: true });
@@ -1064,6 +1065,7 @@ function assertReadout(readout, detection, expected, label) {
   assert.equal(readout.gtin, expected.gtin === undefined ? null : expected.gtin, `${label}: gtin`);
   assert.deepEqual(fieldsOf(readout), expected.fields, `${label}: fields`);
   assert.deepEqual(readout.issues, expected.issues || [], `${label}: issues`);
+  assert.deepEqual(readout.requisites, expected.requisites || [], `${label}: requisites`);
 }
 
 test('U12 describeDetection labels and fields all 13 payload kinds', () => {
@@ -1146,6 +1148,28 @@ test('U12 describeDetection passes eci and fnc1 through', () => {
   assert.equal(describe(withContent({})).fnc1, null, 'no fnc1 key: null');
   assert.equal(describe(withContent({ fnc1: 'first' })).fnc1, 'first', 'fnc1 first');
   assert.equal(describe(withContent({ fnc1: 'second' })).fnc1, 'second', 'fnc1 second');
+});
+
+test('U12 describeDetection passes GS1 requisites through; they leave conformance alone', () => {
+  const describe = api('describeDetection');
+  const requisite = 'AI (37) requires (00): none is in this symbol; another symbol on the same ' +
+    'item may carry it (GenSpecs 4.13.2, Table 4-5)';
+  const content = makeDetection('code128', '020950600013435237024\u001d10LOT9',
+    { kind: 'gs1',
+      elements: [{ ai: '02', value: '09506000134352' }, { ai: '37', value: '024' },
+        { ai: '10', value: 'LOT9' }],
+      gtin: null, conformant: true, issues: [], requisites: [requisite, 7] }, { fnc1: 'first' });
+  const readout = describe(content);
+  assert.deepEqual(readout.requisites, [requisite], 'verbatim, strings only');
+  assert.deepEqual(readout.issues, [], 'no issue');
+  assert.deepEqual(fieldsOf(readout).find(([key]) => key === 'conformant'),
+    ['conformant', CONFORMANT, 'Yes'], 'conformant');
+  assert.ok(Object.isFrozen(readout.requisites), 'frozen');
+  // an absent key, and a requisites key on a kind that is not GS1, read empty
+  assert.deepEqual(describe(KIND_CASES.find(c => c.detection.payload.kind === 'gs1').detection)
+    .requisites, [], 'absent key');
+  assert.deepEqual(describe(makeDetection('qr_code', 'x', { kind: 'text', requisites: ['x'] }))
+    .requisites, [], 'not a GS1 kind');
 });
 
 test('U12 an unknown kind reads Text; an unknown symbology reads its wire id', () => {
