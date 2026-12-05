@@ -576,3 +576,95 @@ fn digital_link_reads_every_qualifier_in_its_place() {
         ]
     );
 }
+
+#[test]
+fn a_character_outside_ascii_is_reported_by_its_component() {
+    // AI (253): N13 then an optional X..17. The 13th byte falls inside "é" (bytes 12 and 13):
+    // lengths count bytes, so a value that is not ASCII is checked component by component
+    let parsed = parse_element_string("253950600013435\u{e9}X");
+    assert_eq!(
+        parsed.elements,
+        [Gs1Element {
+            ai: "253".into(),
+            value: "950600013435\u{e9}X".into()
+        }]
+    );
+    // the character is in the numeric component, not in the X..17 one where CSET 82 would
+    // name it instead
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (253) value '950600013435\u{e9}X': a non-digit character was found where a digit \
+             is expected (GS1 Barcode Syntax Tests: csetnumeric)"
+        ]
+    );
+}
+
+#[test]
+fn only_a_well_formed_gtin_of_ai_01_or_02_needs_a_variable_measure() {
+    // AI (03) starting with 9 is no variable measure GTIN
+    let parsed = parse_element_string("0399506000134355");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+    // a GTIN one digit short is an error of its own, not a variable measure trade item
+    let parsed = parse_element_string("019950600013435");
+    assert_eq!(parsed.issues.len(), 1, "{:?}", parsed.issues);
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+    // the same GTIN twice needs its measure once
+    let parsed = parse_element_string("01995060001343550199506000134355");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites.len(), 1, "{:?}", parsed.requisites);
+}
+
+#[test]
+fn a_serialised_key_beside_a_digital_signature_needs_its_serial() {
+    let serial = |ai: &str| {
+        format!(
+            "AI ({ai}) must include its serial component when a digital signature (8030) is \
+             present (GenSpecs 2.6.16, 3.9.19)"
+        )
+    };
+    // GDTI (253) without and with its serial, before a signature
+    let parsed = parse_element_string("2539506000134352\u{1d}8030DIGSIG");
+    assert_eq!(parsed.issues, [serial("253")]);
+    let parsed = parse_element_string("2539506000134352X\u{1d}8030DIGSIG");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    // a key of the same length that is no serialised key is left alone
+    let parsed = parse_element_string("0109506000134352218\u{1d}8030DIGSIG");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    // without a signature a GDTI needs no serial
+    let parsed = parse_element_string("2539506000134352");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+}
+
+#[test]
+fn linters_the_general_specifications_state_cite_their_section() {
+    // csumalpha (GenSpecs 7.9.5), CSET 39 (Table 7-21) and CSET 64 (Table 7-22), with the
+    // key each AI needs so that only the linter speaks
+    let cases = [
+        (
+            "801312345678901234567890",
+            "AI (8013) value '12345678901234567890': the alphanumeric check-character pair are \
+             incorrect (GenSpecs 7.9.5; GS1 Barcode Syntax Tests: csumalpha)",
+        ),
+        (
+            "8010ab",
+            "AI (8010) value 'ab': a non-CSET 39 character was found where a CSET 39 character is \
+             expected (GenSpecs 7.11, Table 7-21; GS1 Barcode Syntax Tests: cset39)",
+        ),
+        (
+            "0109506000134352\u{1d}8030DIG!SIG",
+            "AI (8030) value 'DIG!SIG': a non-CSET 64 character was found where a CSET 64 \
+             character is expected (GenSpecs 7.11, Table 7-22; GS1 Barcode Syntax Tests: cset64)",
+        ),
+    ];
+    let actual: Vec<(&str, Vec<String>)> = cases
+        .iter()
+        .map(|(data, _)| (*data, parse_element_string(data).issues))
+        .collect();
+    let expected: Vec<(&str, Vec<String>)> = cases
+        .iter()
+        .map(|(data, issue)| (*data, vec![(*issue).to_owned()]))
+        .collect();
+    assert_eq!(actual, expected);
+}

@@ -68,11 +68,7 @@ fn exclusions(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
                 .iter()
                 .filter(|other| other.ai() != element.ai() && token_matches(token, other.ai()))
             {
-                let pair = if element.ai() < other.ai() {
-                    (element.ai(), other.ai())
-                } else {
-                    (other.ai(), element.ai())
-                };
+                let pair = (element.ai().min(other.ai()), element.ai().max(other.ai()));
                 if reported.insert(pair) {
                     let (first, second) = pair;
                     issues.push(Issue::new(
@@ -126,10 +122,11 @@ fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
 
 fn repeats(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
     let mut reported = BTreeSet::new();
-    for (index, element) in elements.iter().enumerate() {
-        let conflict = elements
+    let mut rest = elements;
+    while let Some((element, later)) = rest.split_first() {
+        rest = later;
+        let conflict = later
             .iter()
-            .skip(index + 1)
             .any(|other| other.ai() == element.ai() && other.value() != element.value());
         if conflict && reported.insert(element.ai()) {
             issues.push(Issue::new(

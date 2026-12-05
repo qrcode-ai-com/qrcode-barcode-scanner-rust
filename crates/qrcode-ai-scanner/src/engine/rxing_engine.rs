@@ -700,11 +700,10 @@ mod aztec {
     pub(super) enum Code {
         /// A latch (`true`) or a shift (`false`) to a table.
         Change(Table, bool),
-        /// Binary shift: the next bytes are data.
-        Binary,
         /// Punct code 0: FLG(n), followed by the 3-bit `n`.
         Flag,
-        /// A data character.
+        /// Data: a character, or the binary shift (31 in Upper, Lower and Mixed) whose bytes
+        /// follow.
         Data,
     }
 
@@ -727,7 +726,6 @@ mod aztec {
             (Upper | Lower, 30) => Code::Change(Digit, true),
             (Mixed, 29) | (Punct, 31) | (Digit, 14) => Code::Change(Upper, true),
             (Mixed, 30) => Code::Change(Punct, true),
-            (Upper | Lower | Mixed, 31) => Code::Binary,
             _ => Code::Data,
         }
     }
@@ -749,7 +747,7 @@ fn aztec_fnc1_first(bits: &[u8], num_bits: usize) -> bool {
         let mut value = 0u32;
         for index in at..end {
             let byte = bits.get(index / 8)?;
-            value = (value << 1) | u32::from((byte >> (7 - index % 8)) & 1);
+            value = (value << 1) + u32::from((byte >> (7 - index % 8)) & 1);
         }
         at = end;
         Some(value)
@@ -776,7 +774,7 @@ fn aztec_fnc1_first(bits: &[u8], num_bits: usize) -> bool {
                 }
                 _ => return false,
             },
-            Code::Binary | Code::Data => return false,
+            Code::Data => return false,
         }
     }
 }
@@ -1794,6 +1792,16 @@ mod tests {
         assert!(first("11100 11100 00000 00000 000"));
         // an ECI before it (FLG(1), one 4-bit digit) is no data either
         assert!(first("00000 00000 001 0011 00000 00000 000"));
+        // every latch and shift is no data either: M/L then Mixed P/S; M/L, Mixed
+        // U/L, P/S; D/L, Digit U/L (4 bits), P/S; M/L, Mixed P/L, then FLG(0) in
+        // Punct; M/L, P/L, Punct U/L, P/S
+        assert!(first("11101 00000 00000 000"));
+        assert!(first("11101 11101 00000 00000 000"));
+        assert!(first("11110 1110 00000 00000 000"));
+        assert!(first("11101 11110 00000 000"));
+        assert!(first("11101 11110 11111 00000 00000 000"));
+        // an ECI of two digits (FLG(2), two 4-bit digits) before it
+        assert!(first("00000 00000 010 0011 0100 00000 00000 000"));
         // a data character first: Upper `A`, Mixed GS (M/L 11101, code 17),
         // Punct `!` (P/S, code 6)
         assert!(!first("00010 00000 00000 000"));

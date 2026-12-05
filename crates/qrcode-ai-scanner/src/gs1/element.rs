@@ -52,30 +52,16 @@ impl<'a> Element<'a> {
     }
 }
 
-/// Splits `value` into its components: each takes up to its maximum length; an optional
-/// component that receives no data is skipped.
-pub(crate) fn split_components<'v>(
+/// The last component of `components` and its data in `value`, for a value that passed
+/// validation: the components before it took their maximum length (validation checked that
+/// they are complete), so the last one starts after them. `None` when `value` is shorter.
+pub(crate) fn last_component<'v>(
     components: &'static [Component],
     value: &'v str,
-) -> impl Iterator<Item = (usize, &'static Component, &'v str)> + 'v {
-    let mut offset = 0;
-    components
-        .iter()
-        .enumerate()
-        .filter_map(move |(index, component)| {
-            let remaining = value.len().saturating_sub(offset);
-            let mut end = offset + remaining.min(component.max_length());
-            while end < value.len() && !value.is_char_boundary(end) {
-                end += 1;
-            }
-            let data = value.get(offset..end).unwrap_or_default();
-            offset = end;
-            if data.is_empty() && component.is_optional() {
-                None
-            } else {
-                Some((index, component, data))
-            }
-        })
+) -> Option<(&'static Component, &'v str)> {
+    let (last, before) = components.split_last()?;
+    let start: usize = before.iter().map(Component::max_length).sum();
+    Some((last, value.get(start..)?))
 }
 
 /// The result of parsing: the element strings found and every issue.

@@ -15,7 +15,7 @@ use super::dict::{
     predefined_total_length,
 };
 use super::element::{
-    Element, Parsed, UNKNOWN_FIXED_6, UNKNOWN_FIXED_13, UNKNOWN_VARIABLE, split_components,
+    Element, Parsed, UNKNOWN_FIXED_6, UNKNOWN_FIXED_13, UNKNOWN_VARIABLE, last_component,
 };
 use super::issue::{Issue, IssueCode};
 
@@ -306,7 +306,9 @@ fn check_decimal_position(
     let Some(decimals) = implied_decimals(ai) else {
         return;
     };
-    let Some((_, component, field)) = split_components(components, value).last() else {
+    // only a valid value reaches here, and no AI with implied decimals has an optional
+    // component: the numeric field is the last component
+    let Some((component, field)) = last_component(components, value) else {
         return;
     };
     if component.cset() != dict::Cset::Numeric {
