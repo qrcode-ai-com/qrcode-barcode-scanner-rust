@@ -151,6 +151,11 @@ pub(crate) struct RawDetection {
     /// error-correction level 0 or 1 (two or four EC codewords) or at no
     /// stated level. Set by the rxing adapter only.
     pub needs_confirmation: bool,
+    /// A GS1 `DataBar` read whose linkage flag is set (ISO/IEC 24724): the
+    /// symbol belongs to a composite whose 2D component no reader here
+    /// decodes, so its element string is incomplete (spec/05). Set by the
+    /// rxing adapter only.
+    pub linked_composite: bool,
     /// The correction margin of the read's own received word, when the
     /// scanner error-corrected that word itself (the rqrr adapter's
     /// re-derivation); `Unknown` otherwise — an rxing read gets one only from
@@ -262,6 +267,7 @@ impl RawDetection {
             footprint: occurrence::Footprint::unavailable(),
             locate: None,
             needs_confirmation: false,
+            linked_composite: false,
             margin: crate::rescue::Margin::Unknown,
         }
     }

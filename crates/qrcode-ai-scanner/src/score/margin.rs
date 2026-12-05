@@ -1379,6 +1379,7 @@ mod tests {
                 corners.to_vec(),
                 EngineKind::Rxing,
             )],
+            linked_composite: false,
         }
     }
 

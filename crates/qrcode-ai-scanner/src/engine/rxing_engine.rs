@@ -24,10 +24,13 @@
 //! geometry; the result points stay internal (they tell symbols apart and
 //! frame the re-read). Other symbologies carry the ISO/IEC 8859-1 bytes of
 //! the engine's text when it fits, else its UTF-8 (spec/01 § raw), and the
-//! FNC1 position their symbology identifier states. A `DataBar` read is a
-//! GTIN-14 or nothing; the reads of the symbologies rxing invents from
+//! FNC1 position their symbology identifier states; a Code 128 read carries
+//! what ISO/IEC 15417 transmits of its FNC1 characters. A `DataBar` read is
+//! a GTIN-14 or nothing; the reads of the symbologies rxing invents from
 //! noise (and of thinly protected PDF417 symbols) wait for confirmation at
 //! an independent scale (07-pipeline § Acceptance).
+
+use std::borrow::Cow;
 
 use rxing::RXingResultMetadataType as MetaKey;
 use rxing::RXingResultMetadataValue as MetaValue;
@@ -239,8 +242,15 @@ fn decode_until(
         };
     // TryHarder defaults on in the helper; inverted symbols are real in the
     // artistic corpus — always on (a config knob nobody turns is debt).
+    // `AssumeGs1`: rxing 0.9.4's Code 128 reader (the only reader that reads
+    // it) then transmits an FNC1 after the data as GS (0x1D) instead of
+    // dropping it, which GS1-128 needs; `non_qr` takes off what it adds
+    // that ISO/IEC 15417 does not transmit (`code128_transmitted`). Every
+    // pass that can read Code 128 is built here: probes and score cells read
+    // the same bytes as the walk.
     let mut hints = rxing::DecodeHints {
         AlsoInverted: Some(true),
+        AssumeGs1: Some(true),
         PossibleFormats: possible,
         ..Default::default()
     };
@@ -400,6 +410,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         footprint: Footprint::unavailable(),
         locate: None,
         needs_confirmation: false,
+        linked_composite: false,
         margin: Margin::Unknown,
     };
     if !symbology.is_qr_family() {
@@ -498,19 +509,168 @@ fn non_qr(
     ec_level: Option<&str>,
 ) -> Option<RawDetection> {
     let symbology = detection.symbology;
-    let text = result.getText();
-    // DataBar (RSS-14) carries a GTIN-14: any other text is no DataBar the
-    // reader decoded
-    if symbology == Symbology::DataBar
-        && !(text.len() == 14 && text.bytes().all(|b| b.is_ascii_digit()))
-    {
-        return None;
-    }
+    let text = match symbology {
+        // DataBar (RSS-14) carries a GTIN-14: any other text is no DataBar
+        // the reader decoded
+        Symbology::DataBar => {
+            let (gtin, linked) = databar_gtin(result.getText())?;
+            detection.linked_composite = linked;
+            gtin
+        }
+        Symbology::Code128 => code128_transmitted(result.getText(), result.getRawBytes()),
+        _ => Cow::Borrowed(result.getText()),
+    };
     detection.footprint = footprint(symbology, None, result.getPoints());
-    detection.raw = non_qr_raw(text);
+    detection.raw = non_qr_raw(&text);
     detection.fnc1 = identifier_fnc1(identifier);
     detection.needs_confirmation = needs_confirmation(symbology, ec_level);
     Some(detection)
+}
+
+/// A `DataBar` (RSS-14) text as its GTIN-14, and whether the symbol's
+/// linkage flag is set. ISO/IEC 24724 adds the flag to the symbol value as
+/// 10^13: on a symbol linked to a composite component, rxing 0.9.4 writes
+/// the 14 digits `1` + the 13 GTIN data digits, then a check digit computed
+/// over all fourteen. The flag digit is dropped and the GTIN-14 check digit
+/// computed from the 13 data digits (the symbol carries no check digit:
+/// rxing's last digit is the flag's, not the GTIN's). Any other text is no
+/// `DataBar` the reader decoded.
+fn databar_gtin(text: &str) -> Option<(Cow<'_, str>, bool)> {
+    if !text.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    match text.len() {
+        14 => Some((Cow::Borrowed(text), false)),
+        15 if text.starts_with('1') => {
+            let data = text.get(1..14)?;
+            let check = crate::gs1::check_digit_of(data)?;
+            Some((Cow::Owned(format!("{data}{check}")), true))
+        }
+        _ => None,
+    }
+}
+
+/// Code 128 symbol character values (ISO/IEC 15417 Table 1): the start
+/// characters and the function characters whose meaning depends on the
+/// code set.
+mod code128 {
+    pub(super) const START_A: u8 = 103;
+    pub(super) const START_B: u8 = 104;
+    pub(super) const START_C: u8 = 105;
+    pub(super) const FNC1: u8 = 102;
+    /// Code A/B: SHIFT, the next character only from the other set.
+    pub(super) const SHIFT: u8 = 98;
+    /// Code A/B: CODE C.
+    pub(super) const CODE_C: u8 = 99;
+    /// Code A/C: CODE B; Code B: FNC4.
+    pub(super) const CODE_B: u8 = 100;
+    /// Code B/C: CODE A; Code A: FNC4.
+    pub(super) const CODE_A: u8 = 101;
+}
+
+/// Where a Code 128 symbol's first FNC1 stands, from its symbol character
+/// values (rxing's raw bytes: the start character, the data and function
+/// characters, then the check and stop characters).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Code128Fnc1 {
+    /// Before any data character: GS1-128 (ISO/IEC 15417 `]C1`).
+    First,
+    /// After exactly one data character: one character of Code A or B, or
+    /// two digits of Code C (ISO/IEC 15417 Annex B, the AIM application
+    /// indicator).
+    AfterOne {
+        /// That data character was a Code C digit pair.
+        code_c: bool,
+    },
+}
+
+/// The position of a Code 128 symbol's first FNC1 among its data
+/// characters, when it is [`Code128Fnc1::First`] or
+/// [`Code128Fnc1::AfterOne`]; `None` otherwise, or for values that are no
+/// Code 128 symbol. Code-set changes, shifts and FNC2-FNC4 are no data.
+fn code128_fnc1(codes: &[u8]) -> Option<Code128Fnc1> {
+    use code128::{CODE_A, CODE_B, CODE_C, FNC1, SHIFT, START_A, START_B, START_C};
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Set {
+        A,
+        B,
+        C,
+    }
+    let (start, rest) = codes.split_first()?;
+    // the check and stop characters close the symbol: never data
+    let body = rest.get(..rest.len().checked_sub(2)?)?;
+    let mut set = match *start {
+        START_A => Set::A,
+        START_B => Set::B,
+        START_C => Set::C,
+        _ => return None,
+    };
+    let mut shifted = false;
+    let mut data = 0usize;
+    let mut last_c = false;
+    for &code in body {
+        if code == FNC1 {
+            return match data {
+                0 => Some(Code128Fnc1::First),
+                1 => Some(Code128Fnc1::AfterOne { code_c: last_c }),
+                _ => None,
+            };
+        }
+        if data >= 2 {
+            return None;
+        }
+        let current = match (shifted, set) {
+            (true, Set::A) => Set::B,
+            (true, Set::B) => Set::A,
+            (_, own) => own,
+        };
+        shifted = false;
+        match (current, code) {
+            (Set::C, 0..=99) | (Set::A | Set::B, 0..=95) => {
+                data += 1;
+                last_c = current == Set::C;
+            }
+            (Set::A | Set::C, CODE_B) => set = Set::B,
+            (Set::B | Set::C, CODE_A) => set = Set::A,
+            (Set::A | Set::B, CODE_C) => set = Set::C,
+            (Set::A | Set::B, SHIFT) => shifted = true,
+            // FNC2, FNC3 and FNC4 (Code B's 100, Code A's 101) are no data
+            (Set::A | Set::B, 96 | 97 | CODE_B | CODE_A) => {}
+            _ => return None,
+        }
+    }
+    None
+}
+
+/// What ISO/IEC 15417 (and GS1 General Specifications 5.4.6.4 / 5.4.7.4)
+/// transmits for a Code 128 read that rxing 0.9.4 made under `AssumeGs1`:
+/// an FNC1 in first position is not transmitted (the `]C1` identifier says
+/// it), nor one in second position (the application indicator comes first);
+/// any later FNC1 is transmitted as GS (0x1D). Under that hint rxing writes
+/// `]C1` before the data for the first, a GS after the first character for
+/// an FNC1 after one Code A/B character, and a GS for every other FNC1,
+/// including one after a first Code C digit pair (an application indicator,
+/// which rxing counts as two characters and identifies as `]C0`). Those
+/// two characters and those two GS are taken off here; each only where the
+/// symbol's characters ([`code128_fnc1`]) put an FNC1 there and rxing wrote
+/// it, so a symbol without FNC1 reads exactly as without the hint.
+fn code128_transmitted<'a>(text: &'a str, codes: &[u8]) -> Cow<'a, str> {
+    let without_char_at = |index: usize| -> Option<Cow<'a, str>> {
+        let (at, ch) = text.char_indices().nth(index)?;
+        (ch == '\u{1d}').then(|| {
+            let mut out = String::with_capacity(text.len() - 1);
+            out.push_str(&text[..at]);
+            out.push_str(&text[at + 1..]);
+            Cow::Owned(out)
+        })
+    };
+    let transmitted = match code128_fnc1(codes) {
+        Some(Code128Fnc1::First) => text.strip_prefix("]C1").map(Cow::Borrowed),
+        Some(Code128Fnc1::AfterOne { code_c: false }) => without_char_at(1),
+        Some(Code128Fnc1::AfterOne { code_c: true }) => without_char_at(2),
+        None => None,
+    };
+    transmitted.unwrap_or(Cow::Borrowed(text))
 }
 
 /// rxing 0.9.3's grid sampler default for a corner no sampling region
@@ -1209,15 +1369,226 @@ mod tests {
         };
         let d = read("09506000134352").expect("a GTIN-14");
         assert_eq!(d.raw, b"09506000134352");
+        assert!(!d.linked_composite);
         for text in [
             "095060001343520",
             "0950600013435",
             "0950600013435a",
             "09506000134352 ",
             "",
+            "209506000134351",
+            "1095060001343512",
+            "10950600013435a",
         ] {
             assert!(read(text).is_none(), "{text:?}");
         }
+    }
+
+    #[test]
+    fn a_databar_linked_to_a_composite_is_its_gtin_with_the_flag() {
+        // ISO/IEC 24724 linkage flag: the symbol value is 10^13 + the 13 GTIN
+        // data digits, and rxing 0.9.4 writes those 14 digits followed by a
+        // check digit over all of them — `109506000134351` for the GTIN
+        // 09506000134352. The flag digit goes; the GTIN's check digit, `2`,
+        // is computed from the 13 data digits: rxing's `1` decides nothing.
+        let read = |text: &str| {
+            observe(&other_result(
+                rxing::BarcodeFormat::RSS_14,
+                text,
+                "]e0",
+                None,
+            ))
+        };
+        for last in '0'..='9' {
+            let d = read(&format!("10950600013435{last}")).expect("a linked DataBar");
+            assert_eq!(d.raw, b"09506000134352", "rxing's last digit {last}");
+            assert!(d.linked_composite);
+            assert_eq!(d.fnc1, Fnc1::Unobserved);
+            assert!(d.needs_confirmation, "a DataBar read waits as before");
+        }
+        let d = read("100000000000000").expect("a linked DataBar");
+        assert_eq!(d.raw, b"00000000000000");
+    }
+
+    /// A Code 128 result as rxing 0.9.4 reports it under `AssumeGs1`: its
+    /// text, its symbol character values (start, data, check, stop) and its
+    /// identifier.
+    fn code128_result(text: &str, codes: &[u8], identifier: &str) -> rxing::RXingResult {
+        let mut result = rxing::RXingResult::new(
+            text,
+            codes.to_vec(),
+            Vec::new(),
+            rxing::BarcodeFormat::CODE_128,
+        );
+        result.putMetadata(
+            MetaKey::SYMBOLOGY_IDENTIFIER,
+            MetaValue::SymbologyIdentifier(identifier.to_owned()),
+        );
+        result
+    }
+
+    #[test]
+    fn the_first_fnc1_of_a_code_128_symbol_is_placed_among_its_data() {
+        use super::{Code128Fnc1, code128_fnc1};
+        let after_one = |code_c| Some(Code128Fnc1::AfterOne { code_c });
+        // every vector: start, data and function characters, then the check
+        // character (0 here, never read) and STOP (106)
+        for (codes, expected) in [
+            (&[105, 102, 1, 9, 0, 106][..], Some(Code128Fnc1::First)),
+            // a code-set change before it is no data
+            (&[104, 99, 102, 1, 0, 106], Some(Code128Fnc1::First)),
+            (&[103, 100, 102, 33, 0, 106], Some(Code128Fnc1::First)),
+            // one Code A/B character, shifted or behind FNC4, or one pair
+            (&[104, 33, 102, 17, 0, 106], after_one(false)),
+            (&[104, 98, 65, 102, 0, 106], after_one(false)),
+            (&[104, 100, 65, 102, 0, 106], after_one(false)),
+            (&[103, 101, 33, 102, 0, 106], after_one(false)),
+            (&[105, 100, 33, 102, 0, 106], after_one(false)),
+            (&[105, 12, 102, 34, 0, 106], after_one(true)),
+            (&[104, 99, 12, 102, 34, 0, 106], after_one(true)),
+            // later, or none
+            (&[104, 33, 34, 102, 35, 0, 106], None),
+            (&[105, 12, 34, 102, 0, 106], None),
+            (&[104, 33, 34, 0, 106], None),
+            // a check character of value 102 is no FNC1
+            (&[104, 33, 102, 106], None),
+            // no start character, or too short to be a symbol
+            (&[102, 102, 0, 106], None),
+            (&[104, 106], None),
+            (&[104], None),
+            (&[], None),
+            // values that are no character of their code set
+            (&[105, 103, 102, 0, 106], None),
+            (&[104, 106, 102, 0, 106], None),
+        ] {
+            assert_eq!(code128_fnc1(codes), expected, "{codes:?}");
+        }
+    }
+
+    #[test]
+    fn a_code_128_read_carries_what_iso_15417_transmits_of_its_fnc1() {
+        // (text rxing writes, codes, identifier) → (bytes, FNC1 position)
+        for (text, codes, identifier, raw, fnc1) in [
+            // GS1-128 `(01)09506000134352(10)ABC123(21)SER42`: no FNC1 in
+            // first position, a GS for the later one (ISO/IEC 15417, GS1
+            // General Specifications 5.4.6.4 / 5.4.7.4)
+            (
+                "]C1010950600013435210ABC123\u{1d}21SER42",
+                &[
+                    105, 102, 1, 9, 50, 60, 0, 13, 43, 52, 10, 100, 33, 34, 35, 17, 18, 19, 102,
+                    99, 21, 100, 51, 37, 50, 20, 18, 0, 106,
+                ][..],
+                "]C1",
+                &b"010950600013435210ABC123\x1d21SER42"[..],
+                Fnc1::First,
+            ),
+            // FNC1 first behind a code-set change
+            (
+                "]C10109",
+                &[104, 99, 102, 1, 9, 0, 106],
+                "]C1",
+                b"0109",
+                Fnc1::First,
+            ),
+            // FNC1 after one Code B character: the application indicator
+            // `A` comes first, no GS
+            (
+                "A\u{1d}12",
+                &[104, 33, 102, 17, 18, 0, 106],
+                "]C2",
+                b"A12",
+                Fnc1::Second,
+            ),
+            // after a Code C pair (rxing: `]C0`): no GS either, the bytes
+            // zxing-cpp transmits; the identifier stays rxing's
+            (
+                "12\u{1d}34",
+                &[105, 12, 102, 34, 0, 106],
+                "]C0",
+                b"1234",
+                Fnc1::None,
+            ),
+            // a later FNC1 is a GS, transmitted
+            (
+                "AB\u{1d}C",
+                &[104, 33, 34, 102, 35, 0, 106],
+                "]C0",
+                b"AB\x1dC",
+                Fnc1::None,
+            ),
+            // no FNC1: the text as read, a literal `]C1` and a literal GS
+            // (Code A) included
+            ("AB", &[104, 33, 34, 0, 106], "]C0", b"AB", Fnc1::None),
+            ("]C1", &[104, 61, 35, 17, 0, 106], "]C0", b"]C1", Fnc1::None),
+            (
+                "A\u{1d}B",
+                &[103, 33, 93, 34, 0, 106],
+                "]C0",
+                b"A\x1dB",
+                Fnc1::None,
+            ),
+            // nothing is taken off that rxing did not write
+            (
+                "0109",
+                &[105, 102, 1, 9, 0, 106],
+                "]C1",
+                b"0109",
+                Fnc1::First,
+            ),
+            (
+                "A12",
+                &[104, 33, 102, 17, 18, 0, 106],
+                "]C2",
+                b"A12",
+                Fnc1::Second,
+            ),
+        ] {
+            let d = observe(&code128_result(text, codes, identifier)).expect("a Code 128 read");
+            assert_eq!(d.raw, raw, "{text:?}");
+            assert_eq!(d.fnc1, fnc1, "{text:?}");
+            assert!(!d.linked_composite);
+        }
+    }
+
+    #[test]
+    fn every_pass_reads_one_gs1_128_symbol_as_the_same_bytes() {
+        // the walk, a pass without the DataBar Expanded reader, a restricted
+        // pass and the probes of the score cells all transmit the FNC1 the
+        // same way: the content consensus never splits on it
+        let luma = fixture("symbology/gs1-128-lot-then-serial.png");
+        let expected: &[u8] = b"010950600013435210ABC123\x1d21SER42";
+        // the distinct (bytes, FNC1) of the Code 128 reads: one, whatever
+        // number of reads a pass makes of the symbol
+        let code128 = |found: Vec<super::RawDetection>| -> Vec<(Vec<u8>, Fnc1)> {
+            let mut reads: Vec<(Vec<u8>, Fnc1)> = found
+                .into_iter()
+                .filter(|d| d.symbology == Symbology::Code128)
+                .map(|d| (d.raw, d.fnc1))
+                .collect();
+            reads.dedup();
+            reads
+        };
+        for (name, found) in [
+            ("all", decode(&luma, FormatFilter::All)),
+            ("non-QR", decode(&luma, FormatFilter::NonQr)),
+            (
+                "without expanded",
+                decode_without_expanded(&luma, FormatFilter::All),
+            ),
+            (
+                "only Code 128",
+                decode(&luma, FormatFilter::Only(Symbology::Code128)),
+            ),
+        ] {
+            assert_eq!(
+                code128(found),
+                vec![(expected.to_vec(), Fnc1::First)],
+                "{name}"
+            );
+        }
+        assert!(super::probe(&luma, Symbology::Code128, &|d| {
+            d.raw == expected && d.fnc1 == Fnc1::First
+        }));
     }
 
     #[test]

@@ -74,12 +74,20 @@ pub use report::{
 #[cfg(fuzzing)]
 #[doc(hidden)]
 pub mod fuzzing {
-    /// Drive every text classifier (plain, FNC1 first, FNC1 second) —
-    /// they parse attacker-controlled decoded content and must never panic.
+    /// Drive every text classifier (plain, FNC1 first, FNC1 second, the GS1
+    /// linear carriers) — they parse attacker-controlled decoded content and
+    /// must never panic.
     pub fn classify_text(text: &str) {
         let _ = crate::payload::classify(text);
         let _ = crate::payload::classify_fnc1(text);
         let _ = crate::classify_aim_application(text);
+        for symbology in [
+            crate::Symbology::DataBar,
+            crate::Symbology::DataBarExpanded,
+            crate::Symbology::Itf,
+        ] {
+            let _ = crate::payload::classify_gs1_carrier(text, symbology, true);
+        }
     }
 
     /// Drive the shared segment parser over attacker-controlled data
@@ -447,7 +455,9 @@ fn build_report(
         .map(|(m, (key, _))| {
             let (eci, fnc1) = wire_account(&key);
             // payload routing (spec/05): FNC1-first carriers are element
-            // strings; retail 1D symbols ARE a GTIN (AI 01 semantics); text
+            // strings; retail 1D symbols ARE a GTIN (AI 01 semantics), and
+            // so are GS1 DataBar and a check-digit-valid ITF-14, while
+            // DataBar Expanded's bracketed text is an element string; text
             // the scanner could not read is text; FNC1-second data belongs
             // to an AIM application; everything else goes through the text
             // classifier
@@ -457,6 +467,12 @@ fn build_report(
                 payload::classify_fnc1(&m.text)
             } else if m.symbology.is_retail_gtin() {
                 payload::classify_retail_gtin(&m.text, m.symbology)
+            } else if !m.charset.is_lossy()
+                && let Some(payload) =
+                    payload::classify_gs1_carrier(&m.text, m.symbology, m.linked_composite)
+            {
+                // GS1 DataBar, DataBar Expanded in bracketed form, ITF-14
+                payload
             } else if m.charset.is_lossy() {
                 Payload::Text
             } else if fnc1 == Some(Fnc1Position::Second) {

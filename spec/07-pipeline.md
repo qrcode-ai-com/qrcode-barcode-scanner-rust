@@ -131,8 +131,12 @@ Normative properties:
    its decoder rejects, such as a Kanji pair 5949–5951 — says nothing of
    the bytes. A `]Q1` read whose bytes mix ASCII with such a pair keeps a
    partial ASCII text and is refused; `rqrr`'s read still publishes that
-   content. A DataBar (RSS-14) read whose text is not exactly fourteen
-   ASCII digits is refused.
+   content. A DataBar (RSS-14) read is its GTIN-14: fourteen ASCII digits,
+   or fifteen whose first is the `1` `rxing` writes for a set linkage flag
+   (ISO/IEC 24724), read as the thirteen data digits that follow and the
+   GTIN check digit computed from them (`rxing`'s last digit is its check
+   over the flag and those digits, not the GTIN's). Any other DataBar text
+   is refused.
 
    Error correction accepts any correctable block (2t ≤ the parity
    codewords) on every source except S5 rescue, which keeps the Annex B

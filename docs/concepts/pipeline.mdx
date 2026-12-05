@@ -126,8 +126,10 @@ settle a stage, stop S5 or be published:
   modules or less are refused and four or more are read. Every other
   render, bars of 6 to 12, 20, 40 and 69 modules turned up to 25 degrees,
   reads as before; blurred or noisy captures were not measured.
-- **Read checks.** A DataBar text is exactly fourteen digits; a plain port
-  read whose bytes are not its text is refused.
+- **Read checks.** A DataBar text is its GTIN-14 (fourteen digits; on a
+  symbol linked to a composite component, the GTIN behind the linkage flag
+  with its check digit computed again); a plain port read whose bytes are
+  not its text is refused.
 
 | Engine | Reads | Contributes |
 |---|---|---|

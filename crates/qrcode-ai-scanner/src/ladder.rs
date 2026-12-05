@@ -725,6 +725,9 @@ pub(crate) struct MergedDetection {
     /// original space): at least one, at most
     /// [`occurrence::MAX_OCCURRENCES`], earliest observed first.
     pub occurrences: Vec<Footprint>,
+    /// A GS1 `DataBar` linked to a composite component the scanner did not
+    /// read: its payload says the element string is incomplete (spec/05).
+    pub linked_composite: bool,
 }
 
 /// Ladder result: the published detections, what they are, the walk's
@@ -973,6 +976,7 @@ impl Run<'_> {
         read.parsed = hit.parsed;
         read.margin = hit.margin;
         read.needs_confirmation = hit.needs_confirmation;
+        read.linked_composite = hit.linked_composite;
         let side = dims.0.max(dims.1);
         read.scales = Some((side, side));
         read.geometry = geometry;
@@ -2451,6 +2455,7 @@ fn merged_detection(
             .is_some_and(|(_, inverted)| inverted),
         engines: detection.engines.clone(),
         occurrences,
+        linked_composite: detection.linked_composite,
     }
 }
 

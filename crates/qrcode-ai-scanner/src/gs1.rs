@@ -113,6 +113,23 @@ pub(crate) fn check_digit_ok(digits: &str) -> bool {
     u32::from(bytes[bytes.len() - 1] - b'0') == expect
 }
 
+/// The GS1 mod-10 check digit (`GenSpecs` §7.2.7) that completes `data`,
+/// the digits left of the check position: weights 3,1,3,… from the
+/// rightmost. `None` when `data` is empty or holds anything but ASCII
+/// digits. Summed modulo 10 as it goes: no length overflows it.
+#[cfg(any(feature = "engine-rxing", test))]
+pub(crate) fn check_digit_of(data: &str) -> Option<char> {
+    let bytes = data.as_bytes();
+    if bytes.is_empty() || !bytes.iter().all(u8::is_ascii_digit) {
+        return None;
+    }
+    let sum = bytes.iter().rev().enumerate().fold(0u32, |sum, (i, b)| {
+        let d = u32::from(b - b'0');
+        (sum + if i % 2 == 0 { d * 3 } else { d }) % 10
+    });
+    char::from_digit((10 - sum) % 10, 10)
+}
+
 /// Expand an 8-digit UPC-E symbol (number-system digit · 6 compressed data
 /// digits · check digit) to its equivalent 12-digit UPC-A, per the UPC-E
 /// zero-suppression table (GS1 General Specifications §5.2.2.4 / the
@@ -579,6 +596,35 @@ mod tests {
         assert!(!check_digit_ok("09506000134353"));
         assert!(!check_digit_ok(""));
         assert!(!check_digit_ok("12a4"));
+    }
+
+    #[test]
+    fn check_digit_of_completes_what_check_digit_ok_accepts() {
+        // the same known goods, their check digit computed from the data
+        // digits alone (GTIN-14, GTIN-13, SSCC-18), and every 13-digit data
+        // run of one GTIN body completed to a GTIN-14 check_digit_ok accepts
+        for (data, check) in [
+            ("0950600013435", '2'),
+            ("0061414112345", '2'),
+            ("10614141123456789", '7'),
+            ("950600013435", '2'),
+            ("0", '0'),
+            ("1", '7'),
+        ] {
+            assert_eq!(check_digit_of(data), Some(check), "{data}");
+            assert!(check_digit_ok(&format!("{data}{check}")), "{data}{check}");
+        }
+        for last in '0'..='9' {
+            let data = format!("095060001343{last}");
+            let check = check_digit_of(&data).unwrap();
+            assert!(check_digit_ok(&format!("{data}{check}")), "{data}{check}");
+            for other in ('0'..='9').filter(|other| *other != check) {
+                assert!(!check_digit_ok(&format!("{data}{other}")), "{data}{other}");
+            }
+        }
+        assert_eq!(check_digit_of(""), None);
+        assert_eq!(check_digit_of("12a4"), None);
+        assert_eq!(check_digit_of("１２"), None);
     }
 
     #[test]

@@ -104,6 +104,10 @@ pub(crate) struct Geometry {
 
 /// One read of the walk.
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "independent facts of one read, each folded its own way (`fold`)"
+)]
 pub(crate) struct Read {
     /// The symbology it was read as.
     pub(crate) symbology: Symbology,
@@ -148,6 +152,9 @@ pub(crate) struct Read {
     /// read of its bytes on a plane of independent scale (cleared when a
     /// read of it that needs none folds in).
     pub(crate) needs_confirmation: bool,
+    /// A read folded into it is a `DataBar` whose linkage flag announces a
+    /// composite component (`RawDetection::linked_composite`).
+    pub(crate) linked_composite: bool,
     /// The least and the greatest longest side of the planes it was read
     /// on (`None`: none recorded).
     pub(crate) scales: Option<(u32, u32)>,
@@ -194,6 +201,7 @@ impl Read {
             parsed: false,
             margin: Margin::Unknown,
             needs_confirmation: false,
+            linked_composite: false,
             scales: None,
         }
     }
@@ -286,6 +294,7 @@ impl Read {
         self.parsed |= other.parsed;
         self.margin = self.margin.best(other.margin);
         self.needs_confirmation &= other.needs_confirmation;
+        self.linked_composite |= other.linked_composite;
         self.scales = match (self.scales, other.scales) {
             (Some((lo, hi)), Some((their_lo, their_hi))) => {
                 Some((lo.min(their_lo), hi.max(their_hi)))
@@ -855,6 +864,9 @@ pub(crate) struct Reconciled {
     pub(crate) observations: Vec<Observation>,
     /// A footprint of its reads was left out past a capacity.
     pub(crate) observations_dropped: bool,
+    /// One of its reads is a `DataBar` linked to a composite component it
+    /// does not carry (`RawDetection::linked_composite`).
+    pub(crate) linked_composite: bool,
 }
 
 /// Whether the centre of a read's corner points lies inside the box of a
@@ -1126,6 +1138,7 @@ fn published(forming: Forming) -> Reconciled {
         rank,
         observations,
         observations_dropped,
+        linked_composite: members.iter().any(|m| m.linked_composite),
     }
 }
 

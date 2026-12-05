@@ -239,13 +239,24 @@ that match no refusal, are not checked.
 | Wire | Meaning |
 |---|---|
 | key absent | No FNC1 observed, or the symbology does not report it. |
-| `first` | FNC1 in first position (QR `]Q3`/`]Q4`, Data Matrix `]d2`/`]d5`, Code 128 `]C1` = GS1-128): `raw` holds GS1 element-string data. QR and Data Matrix transmit 0x1D between fields; GS1-128 as read by the current decoding engine does not. |
+| `first` | FNC1 in first position (QR `]Q3`/`]Q4`, Data Matrix `]d2`/`]d5`, Code 128 `]C1` = GS1-128): `raw` holds GS1 element-string data. QR, Data Matrix and GS1-128 transmit 0x1D between fields. |
 | `second` | FNC1 in second position (QR `]Q5`/`]Q6`, Data Matrix `]d3`/`]d6`, Code 128 `]C2`): `raw` starts with the AIM application indicator (two ASCII digits, or one ASCII letter). |
 
 For the QR family the position is observed on every decode path. Other
 symbologies report the positions their identifiers above carry; GS1 DataBar
 (whose decoded text is the GTIN without its application identifier), Aztec,
 PDF417 and the rest leave the key absent.
+
+A Code 128 symbol's FNC1 characters appear in `text` and `raw` as ISO/IEC
+15417 transmits them (GS1 General Specifications 5.4.6.4 and 5.4.7.4 for
+GS1-128): an FNC1 in first position is not transmitted, the `]C1`
+identifier states it; an FNC1 right after the first data character (one
+Code A or B character, or one Code C digit pair: the application
+indicator) is not transmitted either; every other FNC1 is the byte 0x1D
+(GS). `(01)09506000134352(10)ABC123(21)SER42` printed as GS1-128 is
+`010950600013435210ABC123` GS `21SER42`. A Code C digit pair followed by
+FNC1 keeps the identifier the decoding engine states, `]C0` today, so its
+`fnc1` key is absent although ISO/IEC 15417 identifies it as `]C2`.
 
 ### `text` and `charset`
 
@@ -583,7 +594,7 @@ confirmation, so a stage can count hits with no published detection —
 read `detections`, not this counter, to know what was found. It leaves out
 what the decoder step itself refuses: an `rqrr` decode whose grid parses
 malformed, and an `rxing` read a read check refuses (a DataBar text that
-is not fourteen digits, a `]Q1` read whose bytes are not its text —
+is no GTIN-14, a `]Q1` read whose bytes are not its text —
 07-pipeline.md property 6) or whose original bytes the adapter cannot
 establish; a confirmation decode's reads are counted nowhere
 (07-pipeline.md § Acceptance).

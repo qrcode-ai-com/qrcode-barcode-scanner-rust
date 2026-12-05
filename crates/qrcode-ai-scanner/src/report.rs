@@ -348,9 +348,8 @@ pub struct EciSegment {
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
 #[non_exhaustive]
 pub enum Fnc1Position {
-    /// GS1 mode: `raw` holds GS1 element-string data (QR and Data Matrix
-    /// transmit 0x1D between fields; GS1-128 read by the current engine
-    /// does not).
+    /// GS1 mode: `raw` holds GS1 element-string data (QR, Data Matrix and
+    /// GS1-128 transmit 0x1D between fields).
     First,
     /// AIM application mode: `raw` starts with the application indicator.
     Second,
