@@ -260,9 +260,11 @@ class DecodedContent {
   final Fnc1Position? fnc1;
 
   /// ISO/IEC 15424 symbology identifier of the symbol as read (`]Q3` for a
-  /// GS1 QR Code); its modifier describes the transmission of [raw], never
-  /// an ECI one. Not part of the content identity. null = unknown (key
-  /// absent).
+  /// GS1 QR Code): the symbology and the options of its transmission, which
+  /// carries no ECI escape, so never an ECI modifier. [raw] keeps the
+  /// decoding engine's form for DataBar, DataBar Expanded, UPC-A, UPC-E and
+  /// Codabar (spec/01). Not part of the content identity. null = unknown
+  /// (key absent).
   final String? symbologyIdentifier;
   const DecodedContent(this.text, this.raw, this.charset,
       [this.eci, this.fnc1, this.symbologyIdentifier]);

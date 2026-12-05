@@ -12,12 +12,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `content.symbology_identifier`, holds the ISO/IEC 15424 identifier of the
   symbol as read: `]Q3` for a GS1 QR Code, `]C1` for GS1-128, `]d2` for a
   GS1 Data Matrix, `]E0` for an EAN-13 (spec/01 § `symbology_identifier`,
-  with the table for every symbology). Its modifier describes the
-  transmission of `raw`, which carries no ECI escape sequence, as zxing-cpp
-  reports it by default; the ECI designators stay in `content.eci`. The
-  QR family takes it from the FNC1 position the scanner observed (`]Q0`
-  for a Model 1 symbol); Data Matrix, Code 128 and Aztec Code from the
-  FNC1 position read from the symbol; ITF is `]I1` for a valid ITF-14.
+  with the table for every symbology). It names the symbology and the
+  options of its transmission, which carries no ECI escape sequence, as
+  zxing-cpp reports it by default; the ECI designators stay in
+  `content.eci`. The QR family takes it from the FNC1 position the scanner
+  observed (`]Q0` for a Model 1 symbol); Data Matrix, Code 128 and Aztec
+  Code from the FNC1 position read from the symbol; ITF is `]I1` for a
+  valid ITF-14; MaxiCode is `]U1` in modes 2 and 3, `]U0` in modes 4 and 5,
+  and has none in mode 6.
   The key is absent when the identifier is unknown, and it is not part of
   the content identity: deduplication, reconciliation and the score's
   cell matching ignore it. The JSON Schema, both TypeScript declarations
@@ -28,7 +30,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   differences from zxing-cpp 3.1.1: a Code 39 symbol is always `]A0` (the
   scanner validates no check character and reads no full ASCII), a DMRE
   Data Matrix keeps the square symbol's modifiers, and an EAN/UPC add-on is
-  not read, so `]E3` never appears.
+  not read, so `]E3` never appears. `raw` keeps the decoding engine's form
+  where it differs from the transmission the identifier names: a DataBar
+  is the GTIN without the AI (01) the transmission starts with, a DataBar
+  Expanded is in bracketed form, UPC-A and UPC-E are not expanded to the 13
+  digits of the EAN-13 form, and Codabar has no start and stop characters.
 
 ### Changed
 
@@ -164,6 +170,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   changes:
   - a Code 128 Code C digit pair followed by FNC1 (`37`, FNC1, `ABC123`)
     is now `second`; the key was absent;
+  - a Code 128 FNC1 after one character that is no letter (a digit, a
+    punctuation mark, a control character, a character extended by FNC4)
+    was dropped and the content marked `second`; it is now a GS with the
+    key absent: `5` GS `ABC123`;
   - an Aztec Code FNC1 after one letter or two digits is now `second`,
     without the GS the decoding engine wrote; an Aztec read whose FNC1
     position the scanner could check carries `fnc1` absent as an
@@ -179,7 +189,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     `first` and parsed as a GS1 element string, with five `second`; the
     key is now absent;
   - a Data Matrix FNC1 after reader programming, an upper shift or a 05/06
-    macro header was dropped; it is now the GS zxing-cpp transmits.
+    macro header was dropped; it is now the GS zxing-cpp transmits;
+  - a Data Matrix FNC1 right after the one in first position was dropped;
+    it is now a GS before the data.
 
   Contents that change bytes or FNC1 position are new contents: a cache
   keyed on the content identity sees them once more.
@@ -187,8 +199,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **GS1-128 keeps the separator after a variable-length element.** A
   Code 128 symbol's FNC1 characters now reach `content.text` and
   `content.raw` as ISO/IEC 15417 transmits them: an FNC1 in first position
-  or right after the first data character is not transmitted (the
-  identifier says it), and every later one is the byte 0x1D (GS). The GS1-128
+  or right after an application indicator (one letter, or one Code C digit
+  pair) is not transmitted (the identifier says it), and every other one is
+  the byte 0x1D (GS). The GS1-128
   symbol `(01)09506000134352(10)ABC123(21)SER42` was read as
   `010950600013435210ABC12321SER42`, which ran the serial number into the
   lot number: a conformant payload of two elements, lot `ABC12321SER42`. It

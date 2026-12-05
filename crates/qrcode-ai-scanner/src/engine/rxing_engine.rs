@@ -608,100 +608,171 @@ mod code128 {
 
 /// Where a Code 128 symbol's first FNC1 stands, from its symbol character
 /// values (rxing's raw bytes: the start character, the data and function
-/// characters, then the check and stop characters).
+/// characters, then the check and stop characters), read as zxing-cpp reads
+/// them (ISO/IEC 15417 Annex B).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Code128Fnc1 {
-    /// Before any data character: GS1-128 (ISO/IEC 15417 `]C1`).
+    /// Before any data character: GS1-128 (`]C1`, Annex B.1).
     First,
-    /// After exactly one data character: one character of Code A or B, or
-    /// two digits of Code C (ISO/IEC 15417 Annex B, the AIM application
-    /// indicator).
-    AfterOne {
-        /// That data character was a Code C digit pair.
-        code_c: bool,
+    /// Right after an application indicator (`]C2`, Annex B.2): one letter
+    /// `A`-`Z` or `a`-`z` of Code A or B, the FNC1 read in Code A or B, or
+    /// two digits, the FNC1 read in Code C.
+    Second {
+        /// The indicator is two digits.
+        digits: bool,
     },
+    /// After anything else (a digit or a punctuation mark of Code A or B, a
+    /// control or FNC4-extended character, more data), or no FNC1 at all:
+    /// every FNC1 is a GS (Annex B.3).
+    Neither,
 }
 
-/// The position of a Code 128 symbol's first FNC1 among its data
-/// characters, when it is [`Code128Fnc1::First`] or
-/// [`Code128Fnc1::AfterOne`]; `None` otherwise, or for values that are no
-/// Code 128 symbol. Code-set changes, shifts and FNC2-FNC4 are no data.
+/// Code A and B: the code set a SHIFT or a code-set change does not name.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Code128Set {
+    A,
+    B,
+    C,
+}
+
+/// The position of a Code 128 symbol's first FNC1 ([`Code128Fnc1`]); `None`
+/// for values that are no Code 128 symbol. Code-set changes, shifts and
+/// FNC2-FNC4 are no data; FNC4 extends the next character (or latches
+/// extension, twice), which then is no letter.
 fn code128_fnc1(codes: &[u8]) -> Option<Code128Fnc1> {
     use code128::{CODE_A, CODE_B, CODE_C, FNC1, SHIFT, START_A, START_B, START_C};
-    #[derive(Clone, Copy, PartialEq, Eq)]
-    enum Set {
-        A,
-        B,
-        C,
-    }
     let (start, rest) = codes.split_first()?;
     // the check and stop characters close the symbol: never data
     let body = rest.get(..rest.len().checked_sub(2)?)?;
     let mut set = match *start {
-        START_A => Set::A,
-        START_B => Set::B,
-        START_C => Set::C,
+        START_A => Code128Set::A,
+        START_B => Code128Set::B,
+        START_C => Code128Set::C,
         _ => return None,
     };
-    let mut shifted = false;
-    let mut data = 0usize;
-    let mut last_c = false;
+    let other = |set| {
+        if set == Code128Set::A {
+            Code128Set::B
+        } else {
+            Code128Set::A
+        }
+    };
+    // the first characters of the text, as far as the rule reads it
+    let mut text = [0u8; 2];
+    let mut len = 0usize;
+    let mut shift = false;
+    let mut fnc4_latched = false;
+    let mut fnc4_next = false;
     for &code in body {
+        if len > 2 {
+            return Some(Code128Fnc1::Neither);
+        }
         if code == FNC1 {
-            return match data {
-                0 => Some(Code128Fnc1::First),
-                1 => Some(Code128Fnc1::AfterOne { code_c: last_c }),
-                _ => None,
-            };
+            let indicator = text.get(..len.min(2)).unwrap_or_default();
+            return Some(match (set, len, indicator) {
+                (_, 0, _) => Code128Fnc1::First,
+                (Code128Set::C, 2, [a, b]) if a.is_ascii_digit() && b.is_ascii_digit() => {
+                    Code128Fnc1::Second { digits: true }
+                }
+                (Code128Set::A | Code128Set::B, 1, [c]) if c.is_ascii_alphabetic() => {
+                    Code128Fnc1::Second { digits: false }
+                }
+                _ => Code128Fnc1::Neither,
+            });
         }
-        if data >= 2 {
-            return None;
-        }
-        let current = match (shifted, set) {
-            (true, Set::A) => Set::B,
-            (true, Set::B) => Set::A,
-            (_, own) => own,
-        };
-        shifted = false;
-        match (current, code) {
-            (Set::C, 0..=99) | (Set::A | Set::B, 0..=95) => {
-                data += 1;
-                last_c = current == Set::C;
+        if set == Code128Set::C {
+            match code {
+                0..=99 => {
+                    code128_push(&mut text, &mut len, b'0' + code / 10);
+                    code128_push(&mut text, &mut len, b'0' + code % 10);
+                }
+                CODE_A => set = Code128Set::A,
+                CODE_B => set = Code128Set::B,
+                _ => return None,
             }
-            (Set::A | Set::C, CODE_B) => set = Set::B,
-            (Set::B | Set::C, CODE_A) => set = Set::A,
-            (Set::A | Set::B, CODE_C) => set = Set::C,
-            (Set::A | Set::B, SHIFT) => shifted = true,
-            // FNC2, FNC3 and FNC4 (Code B's 100, Code A's 101) are no data
-            (Set::A | Set::B, 96 | 97 | CODE_B | CODE_A) => {}
+            continue;
+        }
+        let unshift = shift;
+        match code {
+            // a character: Code A's 64-95 are the control characters
+            0..=95 => {
+                let base = if set == Code128Set::A && code >= 64 {
+                    code - 64
+                } else {
+                    code + 32
+                };
+                let extended = fnc4_latched != fnc4_next;
+                code128_push(
+                    &mut text,
+                    &mut len,
+                    if extended { base | 0x80 } else { base },
+                );
+                fnc4_next = false;
+            }
+            // FNC3, FNC2
+            96 | 97 => {}
+            SHIFT if !shift => {
+                shift = true;
+                set = other(set);
+            }
+            // the code of the current set is its FNC4
+            CODE_A | CODE_B => {
+                let named = if code == CODE_A {
+                    Code128Set::A
+                } else {
+                    Code128Set::B
+                };
+                if set == named {
+                    if fnc4_next {
+                        fnc4_latched = !fnc4_latched;
+                    }
+                    fnc4_next = !fnc4_next;
+                } else {
+                    set = named;
+                }
+            }
+            CODE_C => set = Code128Set::C,
             _ => return None,
         }
+        if unshift {
+            set = other(set);
+            shift = false;
+        }
     }
-    None
+    Some(Code128Fnc1::Neither)
+}
+
+/// One more character of the text [`code128_fnc1`] reads: kept while it is
+/// one of the first two, counted always.
+fn code128_push(text: &mut [u8; 2], len: &mut usize, c: u8) {
+    if let Some(slot) = text.get_mut(*len) {
+        *slot = c;
+    }
+    *len += 1;
 }
 
 /// What ISO/IEC 15417 (and GS1 General Specifications 5.4.6.4 / 5.4.7.4)
 /// transmits for a Code 128 read that rxing 0.9.4 made under `AssumeGs1`:
 /// an FNC1 in first position is not transmitted (the `]C1` identifier says
-/// it), nor one in second position (the application indicator comes first);
-/// any later FNC1 is transmitted as GS (0x1D). Under that hint rxing writes
-/// `]C1` before the data for the first, a GS after the first character for
-/// an FNC1 after one Code A/B character, and a GS for every other FNC1,
-/// including one after a first Code C digit pair (an application indicator,
-/// which rxing counts as two characters and identifies as `]C0`). Those
-/// two characters and those two GS are taken off here; each only where the
-/// symbol's characters ([`code128_fnc1`]) put an FNC1 there and rxing wrote
-/// it, so a symbol without FNC1 reads exactly as without the hint. Returns
-/// the text and the FNC1 position the symbol's characters put first
-/// (`]C1`) or second (`]C2`, after a digit pair too); `None` when they put
-/// it at neither, or are no Code 128 symbol.
+/// it), nor one right after an application indicator, a letter or a digit
+/// pair; any other FNC1 is transmitted as GS (0x1D). Under that hint rxing
+/// writes `]C1` before the data for the first and a GS for every other
+/// FNC1, and states `]C2` for one after any first character, a digit or a
+/// punctuation mark too, but `]C0` for one after a Code C digit pair, which
+/// it counts as two characters. The `]C1` and the indicator's GS are taken
+/// off here, each only where the symbol's characters ([`code128_fnc1`]) put
+/// that FNC1 there and rxing wrote it, so a symbol without FNC1 reads
+/// exactly as without the hint. Returns the text and the FNC1 position the
+/// symbol's characters put: first (`]C1`), second (`]C2`), or neither, a GS
+/// (`]C0`); `None` when they are no Code 128 symbol.
 fn code128_transmitted<'a>(text: &'a str, codes: &[u8]) -> (Cow<'a, str>, Option<Fnc1>) {
     let (transmitted, fnc1) = match code128_fnc1(codes) {
         Some(Code128Fnc1::First) => (text.strip_prefix("]C1").map(Cow::Borrowed), Fnc1::First),
-        Some(Code128Fnc1::AfterOne { code_c }) => (
-            without_gs_at(text, if code_c { 2 } else { 1 }),
+        Some(Code128Fnc1::Second { digits }) => (
+            without_gs_at(text, if digits { 2 } else { 1 }),
             Fnc1::Second,
         ),
+        Some(Code128Fnc1::Neither) => (Some(Cow::Borrowed(text)), Fnc1::None),
         None => return (Cow::Borrowed(text), None),
     };
     (transmitted.unwrap_or(Cow::Borrowed(text)), Some(fnc1))
@@ -947,11 +1018,15 @@ fn aztec_transmitted<'a>(text: &'a str, bits: &[u8], num_bits: usize) -> (Cow<'a
 /// behind a structured-append header) is GS1 data; as the next one, after a
 /// letter or a digit pair, it is an application indicator's; anywhere else
 /// it is a GS (0x1D). rxing drops an FNC1 in that second position whatever
-/// precedes it, and forgets the header's positions after a character.
+/// precedes it, an FNC1 too, and forgets the header's positions after a
+/// character.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum DataMatrixFnc1 {
     /// First: not transmitted, `]d2`.
     First,
+    /// First, and the next codeword is an FNC1 too: a GS before the data,
+    /// which rxing did not write.
+    FirstTwice,
     /// After a letter or a digit pair: not transmitted, `]d3`.
     Second {
         /// rxing wrote a GS after the letter (behind a structured-append
@@ -979,7 +1054,11 @@ fn data_matrix_fnc1(codewords: &[u8]) -> Option<DataMatrixFnc1> {
     let start = if header { 4 } else { 0 };
     let first = *codewords.get(start)?;
     if first == FNC1 {
-        return Some(DataMatrixFnc1::First);
+        return Some(if codewords.get(start + 1) == Some(&FNC1) {
+            DataMatrixFnc1::FirstTwice
+        } else {
+            DataMatrixFnc1::First
+        });
     }
     if codewords.get(start + 1) != Some(&FNC1) {
         return Some(DataMatrixFnc1::None);
@@ -1012,6 +1091,7 @@ fn data_matrix_transmitted<'a>(text: &'a str, codewords: &[u8]) -> (Cow<'a, str>
     let (fixed, fnc1) = match data_matrix_fnc1(codewords) {
         None => return (Cow::Borrowed(text), None),
         Some(DataMatrixFnc1::First) => (Some(Cow::Borrowed(text)), Fnc1::First),
+        Some(DataMatrixFnc1::FirstTwice) => (with_gs_at(text, 0), Fnc1::First),
         Some(DataMatrixFnc1::Second { written: false }) => {
             (Some(Cow::Borrowed(text)), Fnc1::Second)
         }
@@ -1748,6 +1828,11 @@ mod tests {
             // FNC1 first (GS1), then data
             (&[232, 49, 50][..], Some(DataMatrixFnc1::First)),
             (&[232][..], Some(DataMatrixFnc1::First)),
+            // a later FNC1 is a GS rxing wrote
+            (&[232, 49, 232], Some(DataMatrixFnc1::First)),
+            // FNC1 first, then another: rxing drops the second, a GS
+            (&[232, 232, 131], Some(DataMatrixFnc1::FirstTwice)),
+            (&[232, 232], Some(DataMatrixFnc1::FirstTwice)),
             // second after a letter (`A` 66, `Z` 91, `a` 98, `z` 123) or a
             // digit pair (130 + 37 = `37`; `00` 130, `99` 229)
             (&[66, 232, 67], second(false)),
@@ -1788,6 +1873,7 @@ mod tests {
             // behind a structured-append header (233 and three codewords):
             // fifth and sixth, rxing writing the GS after a character
             (&[233, 1, 2, 3, 232, 49], Some(DataMatrixFnc1::First)),
+            (&[233, 1, 2, 3, 232, 232], Some(DataMatrixFnc1::FirstTwice)),
             (&[233, 1, 2, 3, 66, 232], second(true)),
             (&[233, 1, 2, 3, 167, 232], second(false)),
             (&[233, 1, 2, 3, 54, 232], neither),
@@ -1814,6 +1900,23 @@ mod tests {
                 &[232, 131, 139, 180, 190, 130, 143, 173, 182][..],
                 "]d2",
                 &b"0109506000134352"[..],
+                Fnc1::First,
+                Some("]d2"),
+            ),
+            // FNC1 first and again: the second is a GS, which rxing dropped
+            (
+                "0109506000134352",
+                &[232, 232, 131, 139, 180, 190, 130, 143, 173, 182],
+                "]d2",
+                b"\x1d0109506000134352",
+                Fnc1::First,
+                Some("]d2"),
+            ),
+            (
+                "AB",
+                &[233, 1, 2, 3, 232, 232, 66, 67],
+                "]d2",
+                b"\x1dAB",
                 Fnc1::First,
                 Some("]d2"),
             ),
@@ -1963,6 +2066,7 @@ mod tests {
             (F::MAXICODE, "maxi", Some("2"), Some("]U1")),
             (F::MAXICODE, "maxi", Some("3"), Some("]U1")),
             (F::MAXICODE, "maxi", Some("4"), Some("]U0")),
+            (F::MAXICODE, "maxi", Some("6"), None),
             (F::MAXICODE, "maxi", None, None),
             (F::RSS_14, "09506000134352", None, Some("]e0")),
             (F::RSS_EXPANDED, "(01)09506000134352", None, Some("]e0")),
@@ -2068,28 +2172,60 @@ mod tests {
     #[test]
     fn the_first_fnc1_of_a_code_128_symbol_is_placed_among_its_data() {
         use super::{Code128Fnc1, code128_fnc1};
-        let after_one = |code_c| Some(Code128Fnc1::AfterOne { code_c });
+        let letter = Some(Code128Fnc1::Second { digits: false });
+        let digits = Some(Code128Fnc1::Second { digits: true });
+        let neither = Some(Code128Fnc1::Neither);
         // every vector: start, data and function characters, then the check
         // character (0 here, never read) and STOP (106)
         for (codes, expected) in [
             (&[105, 102, 1, 9, 0, 106][..], Some(Code128Fnc1::First)),
-            // a code-set change before it is no data
+            // a code-set change, FNC2 or FNC4 before it is no data
             (&[104, 99, 102, 1, 0, 106], Some(Code128Fnc1::First)),
             (&[103, 100, 102, 33, 0, 106], Some(Code128Fnc1::First)),
-            // one Code A/B character, shifted or behind FNC4, or one pair
-            (&[104, 33, 102, 17, 0, 106], after_one(false)),
-            (&[104, 98, 65, 102, 0, 106], after_one(false)),
-            (&[104, 100, 65, 102, 0, 106], after_one(false)),
-            (&[103, 101, 33, 102, 0, 106], after_one(false)),
-            (&[105, 100, 33, 102, 0, 106], after_one(false)),
-            (&[105, 12, 102, 34, 0, 106], after_one(true)),
-            (&[104, 99, 12, 102, 34, 0, 106], after_one(true)),
+            (&[104, 97, 102, 17, 0, 106], Some(Code128Fnc1::First)),
+            (&[104, 100, 102, 17, 0, 106], Some(Code128Fnc1::First)),
+            // one letter of Code A or B (`A` 33, `Z` 58, Code B `a` 65,
+            // `z` 90), also shifted or behind a code-set change
+            (&[104, 33, 102, 17, 0, 106], letter),
+            (&[103, 33, 102, 17, 0, 106], letter),
+            (&[104, 58, 102, 0, 106], letter),
+            (&[104, 65, 102, 0, 106], letter),
+            (&[104, 90, 102, 0, 106], letter),
+            (&[103, 98, 65, 102, 0, 106], letter),
+            (&[105, 100, 33, 102, 0, 106], letter),
+            // one Code C pair (`12`, `05`), also behind a code-set change,
+            // the FNC1 read in Code C; zxing-cpp reads two Code B digits
+            // before a change to Code C the same way
+            (&[105, 12, 102, 34, 0, 106], digits),
+            (&[105, 5, 102, 100, 33, 0, 106], digits),
+            (&[104, 99, 12, 102, 34, 0, 106], digits),
+            (&[104, 19, 23, 99, 102, 0, 106], digits),
+            // one character that is no letter (Code B `5` 21, `!` 1, `@`
+            // 32, `[` 59, `{` 91; Code A SOH 65), one extended by FNC4
+            // (Code B `a` + 128, Code A `A` + 128) or latched FNC4, or a
+            // shifted control character: a GS (ISO/IEC 15417 Annex B.3)
+            (&[104, 21, 102, 33, 0, 106], neither),
+            (&[104, 1, 102, 33, 0, 106], neither),
+            (&[104, 32, 102, 0, 106], neither),
+            (&[104, 59, 102, 0, 106], neither),
+            (&[104, 91, 102, 0, 106], neither),
+            (&[103, 65, 102, 34, 0, 106], neither),
+            (&[104, 100, 65, 102, 0, 106], neither),
+            (&[103, 101, 33, 102, 0, 106], neither),
+            (&[104, 100, 100, 33, 102, 0, 106], neither),
+            (&[104, 98, 65, 102, 0, 106], neither),
+            // a latched FNC4 cancelled for one character: a letter again
+            (&[104, 100, 100, 100, 33, 102, 0, 106], letter),
+            // a pair whose FNC1 is read in Code A or B, a letter whose FNC1
+            // is read in Code C
+            (&[105, 37, 100, 102, 0, 106], neither),
+            (&[104, 33, 99, 102, 0, 106], neither),
             // later, or none
-            (&[104, 33, 34, 102, 35, 0, 106], None),
-            (&[105, 12, 34, 102, 0, 106], None),
-            (&[104, 33, 34, 0, 106], None),
+            (&[104, 33, 34, 102, 35, 0, 106], neither),
+            (&[105, 12, 34, 102, 0, 106], neither),
+            (&[104, 33, 34, 0, 106], neither),
             // a check character of value 102 is no FNC1
-            (&[104, 33, 102, 106], None),
+            (&[104, 33, 102, 106], neither),
             // no start character, or too short to be a symbol
             (&[102, 102, 0, 106], None),
             (&[104, 106], None),
@@ -2185,6 +2321,25 @@ mod tests {
                 &[103, 33, 93, 34, 0, 106],
                 "]C0",
                 b"A\x1dB",
+                Fnc1::None,
+                "]C0",
+            ),
+            // after a digit or a punctuation mark, which rxing states as
+            // `]C2`: no application indicator, the FNC1 is a GS (`]C0`, as
+            // zxing-cpp reads it)
+            (
+                "5\u{1d}ABC123",
+                &[104, 21, 102, 33, 34, 35, 17, 18, 19, 0, 106],
+                "]C2",
+                b"5\x1dABC123",
+                Fnc1::None,
+                "]C0",
+            ),
+            (
+                "!\u{1d}ABC",
+                &[104, 1, 102, 33, 34, 35, 0, 106],
+                "]C2",
+                b"!\x1dABC",
                 Fnc1::None,
                 "]C0",
             ),

@@ -2258,6 +2258,18 @@ fn each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it() {
             Symbology::Code128,
             r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]C2"}"#,
         ),
+        // after a lone digit or a punctuation mark: no application
+        // indicator, a GS
+        (
+            "sid-code128-fnc1-after-digit.png",
+            Symbology::Code128,
+            r#"{"text":"5\u001dABC123","raw":"NR1BQkMxMjM=","charset":"utf8","symbology_identifier":"]C0"}"#,
+        ),
+        (
+            "sid-code128-fnc1-after-punct.png",
+            Symbology::Code128,
+            r#"{"text":"!\u001dABC","raw":"IR1BQkM=","charset":"utf8","symbology_identifier":"]C0"}"#,
+        ),
         (
             "sid-code128-fnc2.png",
             Symbology::Code128,
@@ -2274,7 +2286,13 @@ fn each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it() {
             r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]z2"}"#,
         ),
         // Data Matrix: second position after a letter or a digit pair; a GS
-        // after a lone digit, a punctuation mark or two characters
+        // after a lone digit, a punctuation mark, two characters or an FNC1
+        // in first position
+        (
+            "sid-datamatrix-double-fnc1.png",
+            Symbology::DataMatrix,
+            r#"{"text":"\u001d0109506000134352","raw":"HTAxMDk1MDYwMDAxMzQzNTI=","charset":"utf8","fnc1":"first","symbology_identifier":"]d2"}"#,
+        ),
         (
             "sid-datamatrix-aim-letter.png",
             Symbology::DataMatrix,

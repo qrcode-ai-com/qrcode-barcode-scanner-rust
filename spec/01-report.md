@@ -258,30 +258,47 @@ pair of digits (the application indicator) is FNC1 in second position;
 neither is transmitted. Every other FNC1 is the byte 0x1D (GS), and the key
 stays absent: an FNC1 after a single digit or a punctuation mark, or after
 two or more characters. In Data Matrix the letter or digit pair is one
-ASCII codeword, and a structured-append header does not count as data. In
-Aztec Code the FNC1 is FLG(0) (ISO/IEC 24778); ECI and table changes are not
-data characters, and a symbol that opens with a structured-append header
-leaves the key absent. A GS character that the symbol carries as data stays
-in `text` and `raw`.
+ASCII codeword, a structured-append header does not count as data, and an
+FNC1 right after the one in first position is a GS. In Code 128 the letter
+is a Code A or B character `A`-`Z` or `a`-`z`, not extended by FNC4, and
+the digit pair is a Code C character; code-set changes, SHIFT, FNC2, FNC3
+and FNC4 are not data characters. In Aztec Code the FNC1 is FLG(0)
+(ISO/IEC 24778); ECI and table changes are not data characters, and a
+symbol that opens with a structured-append header leaves the key absent. A
+GS character that the symbol carries as data stays in `text` and `raw`.
 
 A Code 128 symbol's FNC1 characters appear in `text` and `raw` as ISO/IEC
 15417 transmits them (GS1 General Specifications 5.4.6.4 and 5.4.7.4 for
 GS1-128): an FNC1 in first position is not transmitted, the `]C1`
-identifier states it; an FNC1 right after the first data character (one
-Code A or B character, or one Code C digit pair: the application
-indicator) is not transmitted either, the `]C2` identifier states it; every
-other FNC1 is the byte 0x1D (GS). `(01)09506000134352(10)ABC123(21)SER42`
+identifier states it; an FNC1 right after an application indicator (one
+letter of Code A or B, or one Code C digit pair) is not transmitted either,
+the `]C2` identifier states it; every other FNC1 is the byte 0x1D (GS),
+one after a lone digit or a punctuation mark included. `(01)09506000134352(10)ABC123(21)SER42`
 printed as GS1-128 is `010950600013435210ABC123` GS `21SER42`.
 
 ### `symbology_identifier` (optional key)
 
 The symbol's ISO/IEC 15424 symbology identifier: `]`, a code character for
 the symbology and a modifier character, as a reader would prefix it to its
-transmission (`]Q3` for a GS1 QR Code). The modifier describes the
-transmission of `raw`, which carries no ECI escape sequence; a reader that
-transmits ECI escape sequences would report the ECI modifier. The ECI
-designators are `eci`. These are the identifiers zxing-cpp reports by
-default, except where this table differs.
+transmission (`]Q3` for a GS1 QR Code). It names the symbology and the
+options of that transmission, which carries no ECI escape sequence: a
+reader that transmits ECI escape sequences would report the ECI modifier,
+and the ECI designators are `eci`. These are the identifiers zxing-cpp
+reports by default, except where this table differs.
+
+`raw` is that transmission, except where it keeps the decoding engine's
+form:
+
+- GS1 DataBar: the 14 digits of the GTIN, without the AI (01) that the
+  transmission starts with;
+- GS1 DataBar Expanded: the element string in bracketed form,
+  `(01)…(10)…`, where the transmission has no brackets and a GS after a
+  variable-length field that another follows;
+- UPC-A and UPC-E: the 12 digits of the UPC-A symbol and the 8 of the
+  UPC-E symbol, where the `]E0` transmission is the 13 digits of the
+  EAN-13 form;
+- Codabar: without the start and stop characters, which zxing-cpp 3.1.1
+  transmits.
 
 | Symbology | Identifier |
 |---|---|
@@ -297,7 +314,7 @@ default, except where this table differs.
 | Code 93 | `]G0` |
 | Codabar | `]F0` |
 | PDF417 | `]L2` |
-| MaxiCode | `]U1` in modes 2 and 3; `]U0` in modes 4, 5 and 6 |
+| MaxiCode | `]U1` in modes 2 and 3; `]U0` in modes 4 and 5. ISO/IEC 16023 gives mode 6 (reader programming) no identifier: the key is absent. |
 | Telepen | `]B0` |
 
 The key is absent when the scanner cannot state the identifier: a QR-family

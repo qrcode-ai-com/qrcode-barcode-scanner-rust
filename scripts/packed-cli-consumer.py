@@ -514,12 +514,14 @@ def contents_of(report):
     return [get(detection, "content") for detection in detections] if isinstance(detections, list) else MISSING
 
 
-def is_control(contents):
-    """[the control content], its symbology identifier `]Q1` or absent (a release before it)."""
+def is_control(contents, identifier_required=False):
+    """[the control content], its symbology identifier `]Q1`, or absent unless IDENTIFIER_REQUIRED
+    (a release before it)."""
     if not (isinstance(contents, list) and len(contents) == 1 and isinstance(contents[0], dict)):
         return False
     rest = {key: value for key, value in contents[0].items() if key != "symbology_identifier"}
-    return rest == CONTROL_CONTENT and contents[0].get("symbology_identifier", CONTROL_IDENTIFIER) == CONTROL_IDENTIFIER
+    identifier = contents[0].get("symbology_identifier", None if identifier_required else CONTROL_IDENTIFIER)
+    return rest == CONTROL_CONTENT and identifier == CONTROL_IDENTIFIER
 
 
 def stdout_is(want):
@@ -578,9 +580,10 @@ def capabilities_check(versions, engines, symbologies):
     return check
 
 
-def control_check(versions, full=True):
-    """The control's report: exactly its one content; from the full profile also score 100, a final
-    scan and no engine panic. JSON never carries an ESC, whatever the colour variables say."""
+def control_check(versions, full=True, identifier_required=False):
+    """The control's report: exactly its one content, with its symbology identifier when
+    IDENTIFIER_REQUIRED; from the full profile also score 100, a final scan and no engine panic. JSON
+    never carries an ESC, whatever the colour variables say."""
     def check(out, err, code):
         problems = ["an ESC in the JSON report"] if "\x1b" in out else []
         report, problem = report_of(out)
@@ -588,7 +591,7 @@ def control_check(versions, full=True):
             return problems + [problem]
         if report.get("versions", MISSING) != versions:
             problems.append(f"versions {report.get('versions', MISSING)!r} != {versions!r}")
-        if not is_control(contents_of(report)):
+        if not is_control(contents_of(report), identifier_required):
             problems.append(f"contents {contents_of(report)!r} != {[CONTROL_CONTENT]!r}")
         if full:
             if not is_int(get(report, "score", "value"), 100):
@@ -716,7 +719,10 @@ def build_cases(ctx, versions, enums, truth_lib, truth, staged, tally):
     full = [control, "--profile", "full", "--budget-ms", "0"]
     pretty = [control, "--pretty", "--profile", "full", "--budget-ms", "0"]
     colour = {"CLICOLOR_FORCE": "1"}
-    content = control_check(versions, full=False)
+    # a scanner released after the identifier states the control's (a plan, run by no one, has no
+    # truth library)
+    required = truth_lib is not None and truth_lib.identifier_required({"versions": versions})
+    content = control_check(versions, full=False, identifier_required=required)
     absolute = "/work/" + control if ctx["box"] else str(stage / control)
     cases = [
         case("version", ["--version"], 0, stdout_is(banner)),
@@ -733,7 +739,7 @@ def build_cases(ctx, versions, enums, truth_lib, truth, staged, tally):
         case("missing", ["absent.png"], 2, stderr_matches(read_error("absent.png", 2))),
         case("directory", ["dir"], 2, stderr_matches(read_error("dir", 5 if system == "win32" else 21))),
         case("malformed", ["invalid.png"], 2, stderr_matches(r"✖ [^\n]+ \[QRS-001\]\n")),
-        case("control-json", full, 0, control_check(versions)),
+        case("control-json", full, 0, control_check(versions, identifier_required=required)),
         case("frame-json", [control, "--profile", "frame", "--budget-ms", "0"], 0, frame_check(versions)),
         case("score-only", [*full, "--score-only"], 0, stdout_is("100\n")),
         case("score-only-frame", [control, "--score-only", "--profile", "frame", "--budget-ms", "0"], 2,
@@ -747,7 +753,7 @@ def build_cases(ctx, versions, enums, truth_lib, truth, staged, tally):
              env=colour),
         case("colour-no-color", ["absent.png"], 2, stderr_matches(read_error("absent.png", 2)),
              env={**colour, "NO_COLOR": "1"}),
-        case("colour-json", full, 0, control_check(versions), env=colour),
+        case("colour-json", full, 0, control_check(versions, identifier_required=required), env=colour),
         case("colour-pretty", pretty, 0, colour_pretty_check, env=colour),
         case("absolute", [absolute, "--budget-ms", "0"], 0, content),
         case("unicode", [f"{UNICODE_DIR}/{UNICODE_FILE}", "--budget-ms", "0"], 0, content),

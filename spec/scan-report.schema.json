@@ -478,7 +478,7 @@
           "$ref": "#/$defs/Fnc1Position"
         },
         "symbology_identifier": {
-          "description": "ISO/IEC 15424 symbology identifier of the symbol as read: ], the symbology's code character and a modifier character (]Q3 for a GS1 QR Code). The modifier describes the transmission of raw, which carries no ECI escape sequence: it never has an ECI value. Not part of the content identity. ABSENT when unknown (spec/01).",
+          "description": "ISO/IEC 15424 symbology identifier of the symbol as read: ], the symbology's code character and a modifier character (]Q3 for a GS1 QR Code). It names the symbology and the options of its transmission, which carries no ECI escape sequence: it never has an ECI value. raw keeps the decoding engine's form for DataBar, DataBar Expanded, UPC-A, UPC-E and Codabar. Not part of the content identity. ABSENT when unknown (spec/01).",
           "type": "string",
           "pattern": "^\\][A-Za-z][0-9A-Za-z]$"
         }

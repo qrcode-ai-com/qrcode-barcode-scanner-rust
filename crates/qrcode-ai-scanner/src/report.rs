@@ -395,10 +395,11 @@ pub struct DecodedContent {
     pub fnc1: Option<Fnc1Position>,
     /// The ISO/IEC 15424 symbology identifier of the symbol as read: `]`,
     /// the symbology's code character and a modifier, `]Q3` for a GS1 QR
-    /// Code. The modifier describes the transmission of `raw`, which carries
-    /// no ECI escape sequence, so it never has an ECI value (spec/01
-    /// § `symbology_identifier`). Not part of the content's identity. `None`
-    /// (key absent): unknown.
+    /// Code. It names the symbology and the options of its transmission,
+    /// which carries no ECI escape sequence, so it never has an ECI value;
+    /// `raw` keeps the decoding engine's form for `DataBar`, `DataBar`
+    /// Expanded, UPC-A, UPC-E and Codabar (spec/01 § `symbology_identifier`).
+    /// Not part of the content's identity. `None` (key absent): unknown.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")

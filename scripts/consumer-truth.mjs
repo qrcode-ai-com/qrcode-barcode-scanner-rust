@@ -98,6 +98,21 @@ export function stage(truth, dest, fixtures = FIXTURES) {
 }
 
 const IDENTIFIER = "symbology_identifier";
+/** The last release whose reports state no symbology identifier. */
+const LAST_WITHOUT_IDENTIFIER = [0, 12, 3];
+
+/** Whether REPORT must state every symbology identifier its truth states: its scanner was
+ * released after the field, or the report states one on some content (a build from this tree,
+ * whose version moves at release). */
+export function identifierRequired(report) {
+  const numbers = /^(\d+)\.(\d+)\.(\d+)/.exec(String(report.versions?.scanner ?? ""));
+  if (numbers) {
+    const version = numbers.slice(1).map(Number);
+    const later = version.findIndex((n, i) => n !== LAST_WITHOUT_IDENTIFIER[i]);
+    if (later !== -1 && version[later] > LAST_WITHOUT_IDENTIFIER[later]) return true;
+  }
+  return (report.detections ?? []).some((d) => IDENTIFIER in (d.content ?? {}));
+}
 
 /** An expected content in the report's wire shape (spec/01 § Content). */
 export function wireContent(expected) {
@@ -107,11 +122,12 @@ export function wireContent(expected) {
   return content;
 }
 
-/** CONTENT is the expected byte truth. A content without a symbology identifier (a scanner
- * before it) matches on the rest; one with another identifier does not. */
-export function contentMatches(content, expected) {
+/** CONTENT is the expected byte truth. Unless IDENTIFIER_REQUIRED, a content without a
+ * symbology identifier (a scanner before it) matches on the rest; one with another identifier
+ * never does. */
+export function contentMatches(content, expected, identifierRequired = false) {
   const want = wireContent(expected);
-  if (!(IDENTIFIER in content)) delete want[IDENTIFIER];
+  if (!identifierRequired && !(IDENTIFIER in content)) delete want[IDENTIFIER];
   return canon(content) === canon(want);
 }
 
@@ -168,9 +184,10 @@ export function judge(testCase, report, versions) {
   const { detections } = report;
   const expected = testCase.contents;
   const tolerance = testCase.tolerance_px;
+  const required = identifierRequired(report);
   const found = expected.map((want) => {
     const matches = detections.flatMap((d, i) => (d.symbology === want.symbology && ("raw_hex" in want
-      ? contentMatches(d.content, want)
+      ? contentMatches(d.content, want, required)
       // a text truth states the text and its charset, not the bytes: no
       // reader independent of the scanner states them
       : d.content.text === want.text && d.content.charset === want.charset) ? [i] : []));
@@ -249,6 +266,8 @@ export function selfTest(truth) {
     "FNC1 dropped": ["qr-gs1-fnc1", (r) => { delete r.detections[0].content.fnc1; }, "found 0 times"],
     "another symbology identifier": ["qr-gs1-fnc1", (r) => { r.detections[0].content[IDENTIFIER] = "]Q1"; },
       "found 0 times"],
+    "an identifier lost beside one stated": ["qr-and-code128", (r) => { delete r.detections[1].content[IDENTIFIER]; },
+      "found 0 times"],
     "another symbology": ["ean13", (r) => { r.detections[0].symbology = "upc_a"; }, "found 0 times"],
     "the barcode leads": ["qr-and-code128", (r) => r.detections.reverse(), "detections[0] is not"],
     "two copies merged": ["qr-twins-and-code128", (r) => r.detections[0].occurrences.pop(), "occurrences"],
@@ -303,7 +322,14 @@ export function selfTest(truth) {
   if (canon(identity(earlier)) !== canon(identity(conformingReport(cases["qr-gs1-fnc1"], versions)))) {
     throw new Error("the identifier changed the identity");
   }
-  return Object.keys(refusals).length + 3;
+  // a scanner released with the identifier must state it
+  const released = { ...versions, scanner: "0.13.0" };
+  const lost = structuredClone(conformingReport(cases["qr-gs1-fnc1"], released));
+  delete lost.detections[0].content[IDENTIFIER];
+  if (!judge(cases["qr-gs1-fnc1"], lost, released).some((p) => p.includes("found 0 times"))) {
+    throw new Error("a released scanner lost its identifier");
+  }
+  return Object.keys(refusals).length + 4;
 }
 
 /** Whether node runs this file. argv[1] keeps the command line's symlinks

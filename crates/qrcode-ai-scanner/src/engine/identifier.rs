@@ -1,12 +1,14 @@
 //! ISO/IEC 15424 symbology identifiers (spec/01 § `symbology_identifier`):
 //! `]`, the symbology's code character and a modifier character.
 //!
-//! The modifier describes the transmission of `content.raw`, which carries
-//! no ECI escape sequence: it never has the ECI value (QR `]Q2`/`]Q4`/`]Q6`,
-//! Data Matrix `]d4`-`]d6`, Aztec `]z3`-`]z5`, PDF417 `]L1`, `MaxiCode`
-//! `]U2`/`]U3`), which only a reader that transmits ECI escapes reports. The
-//! designators themselves are `content.eci`. zxing-cpp reports the same
-//! identifiers outside its ECI text mode.
+//! An identifier names the symbology and the options of its transmission,
+//! which carries no ECI escape sequence: it never has the ECI value (QR
+//! `]Q2`/`]Q4`/`]Q6`, Data Matrix `]d4`-`]d6`, Aztec `]z3`-`]z5`, PDF417
+//! `]L1`, `MaxiCode` `]U2`/`]U3`), which only a reader that transmits ECI
+//! escapes reports. `content.raw` keeps the decoding engine's form where it
+//! differs from that transmission (spec/01: `DataBar`, `DataBar` Expanded,
+//! UPC-A, UPC-E, Codabar). The designators themselves are `content.eci`.
+//! zxing-cpp reports the same identifiers outside its ECI text mode.
 //!
 //! The QR family's identifier is a function of the published FNC1 position
 //! (ISO/IEC 18004 Annex F): it is computed once the reads are reconciled.
@@ -134,10 +136,12 @@ pub(crate) fn of_read(
         // ISO/IEC 15438 basic channel: no escape sequence, no doubled
         // backslash in `raw`
         Symbology::Pdf417 => fixed(b'L', b'2'),
-        // ISO/IEC 16023: modes 2 and 3 carry a structured carrier message
+        // ISO/IEC 16023 defines `]U1` for modes 2 and 3 (a structured
+        // carrier message) and `]U0` for modes 4 and 5; mode 6 (reader
+        // programming) has no identifier there
         Symbology::MaxiCode => match maxicode_mode? {
             "2" | "3" => fixed(b'U', b'1'),
-            "4" | "5" | "6" => fixed(b'U', b'0'),
+            "4" | "5" => fixed(b'U', b'0'),
             _ => None,
         },
         Symbology::DataBar | Symbology::DataBarExpanded => fixed(b'e', b'0'),
@@ -412,13 +416,7 @@ mod tests {
                 Some("5"),
                 Some("]U0"),
             ),
-            (
-                Symbology::MaxiCode,
-                Fnc1::Unobserved,
-                b"m",
-                Some("6"),
-                Some("]U0"),
-            ),
+            (Symbology::MaxiCode, Fnc1::Unobserved, b"m", Some("6"), None),
             (Symbology::MaxiCode, Fnc1::Unobserved, b"m", Some("7"), None),
             (Symbology::MaxiCode, Fnc1::Unobserved, b"m", None, None),
             (
