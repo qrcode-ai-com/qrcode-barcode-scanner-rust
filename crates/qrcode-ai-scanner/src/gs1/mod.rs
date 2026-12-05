@@ -63,7 +63,12 @@ pub struct Gs1Element {
 pub(crate) struct Gs1Data {
     pub elements: Vec<Gs1Element>,
     pub gtin: Option<String>,
+    /// Errors of the symbol: the data is conformant exactly when this is empty.
     pub issues: Vec<String>,
+    /// Requirements of the trade item that this symbol does not meet
+    /// ([`IssueCode::is_requisite`](issue::IssueCode::is_requisite)): another symbol on the
+    /// same item may meet them, so they leave conformance alone.
+    pub requisites: Vec<String>,
 }
 
 impl Gs1Data {
@@ -80,9 +85,20 @@ fn wire(issues: &[Issue]) -> Vec<String> {
     issues.iter().map(Issue::to_wire).collect()
 }
 
+/// The wire strings of `issues`, split into the symbol's errors and the item's requisites.
+fn wire_split(issues: &[Issue]) -> (Vec<String>, Vec<String>) {
+    let (requisites, errors): (Vec<&Issue>, Vec<&Issue>) =
+        issues.iter().partition(|issue| issue.code.is_requisite());
+    (
+        errors.into_iter().map(Issue::to_wire).collect(),
+        requisites.into_iter().map(Issue::to_wire).collect(),
+    )
+}
+
 /// Parse a GS1 element string as a reader transmits it (AIs concatenated, a GS after each
 /// variable-length value) and check it against the dictionary and the association rules.
-/// Never fails: problems land in `issues`, each citing its rule.
+/// Never fails: problems land in `issues`, each citing its rule, and the requirements of the
+/// trade item that the symbol does not meet in `requisites`.
 pub(crate) fn parse_element_string(data: &str) -> Gs1Data {
     let parsed = parse::parse_element_strings(data);
     let elements: Vec<Gs1Element> = parsed
@@ -93,10 +109,12 @@ pub(crate) fn parse_element_string(data: &str) -> Gs1Data {
             value: element.value().to_owned(),
         })
         .collect();
+    let (issues, requisites) = wire_split(&parsed.issues);
     Gs1Data {
         gtin: Gs1Data::first_gtin(&elements),
         elements,
-        issues: wire(&parsed.issues),
+        issues,
+        requisites,
     }
 }
 
@@ -189,7 +207,9 @@ fn after_http_scheme(url: &str) -> Option<&str> {
 /// just the canonical resolver). `None` = not Digital-Link-shaped at all;
 /// `Some` with issues = DL-shaped but non-conformant. The values of the key,
 /// its qualifiers and the numeric query attributes are checked against the
-/// dictionary like element string values.
+/// dictionary like element string values; the requirements of the trade item
+/// that these AIs do not meet are listed in `requisites` (the other
+/// association rules are not applied to a Digital Link).
 pub(crate) fn parse_digital_link(url: &str) -> Option<Gs1Data> {
     let after_scheme = after_http_scheme(url)?;
     let (_host, path_query) = after_scheme.split_once('/')?;
@@ -220,6 +240,7 @@ pub(crate) fn parse_digital_link(url: &str) -> Option<Gs1Data> {
         ai: key_ai.to_owned(),
         value: key_value.to_owned(),
     });
+    let mut pairs = vec![(key_ai, key_value)];
 
     // qualifiers after the key: /22/../10/../21/.. — order is normative
     let mut cursor = key_idx + 2;
@@ -249,6 +270,7 @@ pub(crate) fn parse_digital_link(url: &str) -> Option<Gs1Data> {
             ai: ai_seg.to_owned(),
             value: value_seg.to_owned(),
         });
+        pairs.push((ai_seg, value_seg));
         cursor += 2;
     }
 
@@ -266,9 +288,27 @@ pub(crate) fn parse_digital_link(url: &str) -> Option<Gs1Data> {
                 ai: k.to_owned(),
                 value: v.to_owned(),
             });
+            pairs.push((k, v));
         }
     }
+    out.requisites = requisites_of(&pairs);
     Some(out)
+}
+
+/// The requirements of the trade item that the `(AI, value)` pairs do not meet; pairs whose
+/// AI the dictionary does not define take no part (they carry their own issue).
+fn requisites_of(pairs: &[(&str, &str)]) -> Vec<String> {
+    let known: Vec<element::Element<'_>> = pairs
+        .iter()
+        .filter_map(|&(ai, value)| {
+            dict::lookup(ai).map(|entry| element::Element { ai, value, entry })
+        })
+        .collect();
+    let requisites: Vec<Issue> = assoc::check_associations(&known)
+        .into_iter()
+        .filter(|issue| issue.code.is_requisite())
+        .collect();
+    wire(&requisites)
 }
 
 #[cfg(test)]

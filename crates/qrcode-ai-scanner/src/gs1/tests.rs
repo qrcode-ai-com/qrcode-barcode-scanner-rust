@@ -61,7 +61,8 @@ fn element_string_metric_ai_and_sscc() {
         }
     );
     assert_eq!(parsed.elements[1].ai, "00");
-    assert_eq!(parsed.issues, [requires("3103", "one of (01), (02)")]);
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites, [requires("3103", "one of (01), (02)")]);
 }
 
 #[test]
@@ -93,6 +94,11 @@ fn element_string_bad_date_and_cset_violation() {
              character is expected (GenSpecs 7.11, Table 7-20; GS1 Barcode Syntax Tests: \
              cset82)"
                 .to_owned(),
+        ]
+    );
+    assert_eq!(
+        parsed.requisites,
+        [
             requires("17", "one of (01), (02), (03), (255), (8006), (8026)"),
             requires("10", "one of (01), (02), (03), (8006), (8026)"),
         ]
@@ -109,9 +115,11 @@ fn element_string_unknown_ai_flagged_and_resyncs_at_gs() {
         [
             "AI (4399) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
              (GenSpecs 3.2, Table 3-1)"
-                .to_owned(),
-            requires("10", "one of (01), (02), (03), (8006), (8026)"),
         ]
+    );
+    assert_eq!(
+        parsed.requisites,
+        [requires("10", "one of (01), (02), (03), (8006), (8026)")]
     );
     // the unknown element is left out; the parser reads on after the GS
     assert_eq!(
@@ -455,12 +463,91 @@ fn element_string_one_short_of_its_predefined_length_is_too_short() {
     let parsed = parse_element_string("310300019");
     assert_eq!(
         parsed.issues,
+        ["AI (3103) value '00019': 5 characters, at least 6 required (GenSpecs 3.2, Table 3-1)"]
+    );
+    assert_eq!(parsed.requisites, [requires("3103", "one of (01), (02)")]);
+}
+
+#[test]
+fn the_symbol_errors_and_the_item_requisites_are_split() {
+    // exclusions, repeats and the digital signature rule are wrong within one symbol: issues
+    let parsed = parse_element_string("01095060001343520209506000134352");
+    assert_eq!(
+        parsed.issues,
+        ["AI (01) must not appear with AI (02) (GenSpecs 4.13.1, Table 4-4)"]
+    );
+    assert_eq!(parsed.requisites, [requires("02", "(37)")]);
+    let parsed = parse_element_string(&format!("10A{GS_S}10B{GS_S}0109506000134352"));
+    assert_eq!(
+        parsed.issues,
+        ["AI (10) appears more than once with different values (GenSpecs 4.13)"]
+    );
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+    // a GTIN with indicator digit 9: its measure is a requisite, met by a measure in the symbol
+    let parsed = parse_element_string("0199506000134355");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(
+        parsed.requisites,
         [
-            "AI (3103) value '00019': 5 characters, at least 6 required (GenSpecs 3.2, Table 3-1)"
-                .to_owned(),
-            requires("3103", "one of (01), (02)"),
+            "AI (01) with indicator digit 9 identifies a variable measure trade item and requires \
+             (30), a trade measure (31nn, 32nn, 35nn, 36nn) or (8001), or (242) for a \
+             made-to-order variation: none is in this symbol; another symbol on the same item \
+             may carry it (GenSpecs 4.13.2, Table 4-5)"
         ]
     );
+    for companion in [
+        "3012",
+        "3103000750",
+        "3202000750",
+        "3512000050",
+        "3642000050",
+        "800112345678901203",
+        "242123",
+    ] {
+        let parsed = parse_element_string(&format!("0199506000134355{companion}"));
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{companion}");
+        assert_eq!(parsed.requisites, Vec::<String>::new(), "{companion}");
+    }
+    // (242) is a made-to-order variation of a GTIN (01) only, not of a content (02)
+    let parsed = parse_element_string(&format!("0299506000134355242123{GS_S}3712"));
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(
+        parsed.requisites,
+        [
+            requires("37", "(00)"),
+            "AI (02) with indicator digit 9 identifies a variable measure trade item and requires \
+             (30), a trade measure (31nn, 32nn, 35nn, 36nn) or (8001): none is in this symbol; \
+             another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"
+                .to_owned(),
+        ]
+    );
+}
+
+#[test]
+fn digital_link_lists_the_requisites_its_ais_leave_open() {
+    // a lot qualifier under an SSCC: (10) qualifies a trade item key the URI does not carry
+    let dl =
+        parse_digital_link("https://id.gs1.org/00/106141411234567897/10/LOT1").expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(
+        dl.requisites,
+        [requires("10", "one of (01), (02), (03), (8006), (8026)")]
+    );
+    // a GTIN with indicator digit 9 needs its measure; a measure attribute meets it
+    let dl = parse_digital_link("https://id.gs1.org/01/99506000134355").expect("DL-shaped");
+    assert_eq!(dl.requisites.len(), 1, "{:?}", dl.requisites);
+    let dl =
+        parse_digital_link("https://id.gs1.org/01/99506000134355?3103=000750").expect("DL-shaped");
+    assert_eq!(dl.requisites, Vec::<String>::new());
+    // an AI outside the dictionary takes no part: it carries its own issue
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?4399=1").expect("DL-shaped");
+    assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
+    assert_eq!(dl.requisites, Vec::<String>::new());
+    // the other association rules are not applied to a Digital Link
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?02=09506000134352")
+        .expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(dl.requisites, [requires("02", "(37)")]);
 }
 
 #[test]

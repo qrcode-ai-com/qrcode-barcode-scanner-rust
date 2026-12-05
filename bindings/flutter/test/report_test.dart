@@ -134,6 +134,28 @@ void main() {
       expect(d.content.eci, isNull);
       expect(d.content.fnc1, isNull);
     });
+
+    test('gs1 requisites: absent key → empty, listed ones kept', () {
+      String report(String payload) =>
+          '{"detections":[{"symbology":"code128","content":{"text":"x","raw":"eA==","charset":"utf8","fnc1":"first"},"payload":$payload,"corners":null,"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
+      final none = ScanReport.parse(report(
+              '{"kind":"gs1","elements":[{"ai":"00","value":"106141411234567897"}],"gtin":null,"conformant":true,"issues":[]}'))
+          .detections
+          .single
+          .payload as PayloadGs1;
+      expect(none.conformant, isTrue);
+      expect(none.requisites, isEmpty);
+      const open =
+          'AI (37) requires (00): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)';
+      final label = ScanReport.parse(report(
+              '{"kind":"gs1","elements":[{"ai":"02","value":"09506000134352"},{"ai":"37","value":"024"}],"gtin":null,"conformant":true,"issues":[],"requisites":["$open"]}'))
+          .detections
+          .single
+          .payload as PayloadGs1;
+      expect(label.conformant, isTrue);
+      expect(label.issues, isEmpty);
+      expect(label.requisites, [open]);
+    });
   });
 
   group('budget flag (spec/02 § Budget semantics)', () {

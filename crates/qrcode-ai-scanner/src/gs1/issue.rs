@@ -1,7 +1,9 @@
 //! Issues reported by the parser and the association rules, and their wire form.
 //!
 //! Every issue reaches the report as one string (`payload.issues`, spec/05): a sentence that
-//! names the AI when there is one, then, in parentheses, the rule it breaks. Section numbers
+//! names the AI when there is one, then, in parentheses, the rule it breaks. A requirement
+//! that the symbol does not meet ([`IssueCode::is_requisite`]) reaches `payload.requisites`
+//! instead, in the same form: another symbol on the same item may meet it. Section numbers
 //! are those of the GS1 General Specifications, Release 26.0 (January 2026); a linter is named
 //! as the GS1 Barcode Syntax Tests name it.
 
@@ -46,6 +48,19 @@ pub(crate) enum IssueCode {
     /// A GTIN with indicator digit 9 without the variable measure (or, for AI 01, the
     /// made-to-order variation) that it requires.
     VariableMeasureWithoutMeasure,
+}
+
+impl IssueCode {
+    /// Whether the issue is a requirement of the trade item rather than an error of the
+    /// symbol: GS1 General Specifications 4.13.2 states the mandatory associations per trade
+    /// item, and a scanner reads one symbol, so another symbol on the same item may carry
+    /// what is missing (the SSCC of a logistic label next to its content, count and lot).
+    pub(crate) const fn is_requisite(self) -> bool {
+        matches!(
+            self,
+            Self::RequiredAiMissing | Self::VariableMeasureWithoutMeasure
+        )
+    }
 }
 
 /// One problem found in GS1 data.

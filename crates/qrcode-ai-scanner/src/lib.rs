@@ -383,6 +383,7 @@ fn gs1_not_parsed() -> Payload {
             "content has no verified text reading (charset unknown): element string not parsed"
                 .to_owned(),
         ],
+        requisites: Vec::new(),
     }
 }
 

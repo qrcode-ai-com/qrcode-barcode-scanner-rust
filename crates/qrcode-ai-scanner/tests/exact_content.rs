@@ -2047,7 +2047,8 @@ fn d1_fnc1_first_percent_is_the_gs_separator() {
 fn d2_fnc1_first_double_percent_is_one_literal_percent() {
     // ISO 18004 §7.4.8.2: '%%' transmits as one '%'. Only the S5 stage
     // reads this render; the payload is exactly that — never two GS. A lot
-    // alone lacks the key it qualifies (GenSpecs 4.13.2): not conformant.
+    // alone lacks the key it qualifies (GenSpecs 4.13.2), which another
+    // symbol on the item may carry: conformant, with that requisite.
     let code = v3(|b| {
         b.push_fnc1_first_position()?;
         b.push_alphanumeric_data(b"10AB%%C")
@@ -2062,7 +2063,7 @@ fn d2_fnc1_first_double_percent_is_one_literal_percent() {
     assert_eq!(
         payload(d),
         wire(
-            r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":false,"issues":["AI (10) requires one of (01), (02), (03), (8006), (8026): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}"#
+            r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (10) requires one of (01), (02), (03), (8006), (8026): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}"#
         )
     );
     assert_eq!(d.engines, vec![EngineKind::Rescue], "{:?}", report.trace);

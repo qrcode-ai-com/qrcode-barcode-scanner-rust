@@ -46,13 +46,28 @@ Dictionary** (release 2026-01-27, all 541 AIs), as the GS1 Syntax Engine
 checks it: the AI exists, the value's length, character set and components
 fit it, and every linter the dictionary names passes (check digits, dates
 such as `yymmd0`, where day 00 is allowed and 31 February is not, times,
-country and currency codes). Then the association rules of one symbol: AIs
-that must not appear together, a lot or date without the key it qualifies,
-a variable-measure GTIN without its measure. Digital Link adds its path
+country and currency codes). Then the association rules that hold within one
+symbol: AIs that must not appear together, a repeated AI with different
+values, a serial beside a digital signature. Digital Link adds its path
 order `01 → 22 → 10 → 21` and the 14-digit GTIN law (DL URI Syntax 1.6).
 Every violation lands in `issues[]` **citing its criterion** — show them
 verbatim, they ARE the fix instructions. `conformant` is `true` exactly when
 `issues` is empty.
+
+What the **trade item** requires (GS1 General Specifications 4.13.2) is not a
+fault of one symbol: a lot or date without the key it qualifies, a count
+(37) without its SSCC (00), a variable-measure GTIN (indicator digit 9)
+without its measure. Another symbol on the same item may carry it, as on a
+logistic label whose SSCC is in one GS1-128 and the content, count and lot in
+another. These land in `requisites[]`, in the same form, and leave
+`conformant` alone; the key is absent when there is none.
+
+```json
+{ "kind": "gs1",
+  "elements": [{ "ai": "02", "value": "09506000134352" }, { "ai": "37", "value": "024" }, { "ai": "10", "value": "LOT9" }],
+  "gtin": null, "conformant": true, "issues": [],
+  "requisites": ["AI (37) requires (00): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"] }
+```
 
 ```json
 { "kind": "gs1",
@@ -113,6 +128,7 @@ report names it so the UI can too.
 | DataBar with a composite component | `gs1` + `conformant: false` + linked-composite issue | "2D part not read" — the symbol is fine, nothing to regenerate |
 | GS1 data in Aztec Code (FNC1, `]z1`) | `gs1` + `conformant: false` + carrier issue first | "Print as GS1 DataMatrix or GS1 QR Code" — Aztec Code is no GS1 carrier |
 | violations | either + `conformant: false` | list `issues[]` |
+| a requirement another symbol may meet (SSCC on a partner label, a variable measure elsewhere) | either + `conformant: true` + `requisites[]` | "Check the other symbols of the item" — nothing to regenerate |
 
 <Note>
 Engine subtlety the scanner absorbs for you: rqrr cannot decode FNC1

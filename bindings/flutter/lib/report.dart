@@ -330,6 +330,7 @@ sealed class Payload {
           gtin: j['gtin'] as String?,
           conformant: j['conformant'] == true,
           issues: _strList(j['issues']),
+          requisites: _strList(j['requisites']),
         ),
       'gs1_digital_link' => PayloadGs1DigitalLink(
           url: _str(j['url']),
@@ -337,6 +338,7 @@ sealed class Payload {
           gtin: j['gtin'] as String?,
           conformant: j['conformant'] == true,
           issues: _strList(j['issues']),
+          requisites: _strList(j['requisites']),
         ),
       'me_card' => PayloadMeCard(
           name: j['name'] as String?,
@@ -414,11 +416,18 @@ class PayloadGs1 implements Payload {
   final String? gtin;
   final bool conformant;
   final List<String> issues;
+
+  /// Requirements of the trade item that this symbol does not meet (GS1
+  /// General Specifications 4.13.2): another symbol on the same item may
+  /// carry them, so they do not affect [conformant]. Empty when the key is
+  /// absent.
+  final List<String> requisites;
   const PayloadGs1(
       {required this.elements,
       required this.gtin,
       required this.conformant,
-      required this.issues});
+      required this.issues,
+      this.requisites = const []});
 }
 
 class PayloadGs1DigitalLink implements Payload {
@@ -429,12 +438,17 @@ class PayloadGs1DigitalLink implements Payload {
   final String? gtin;
   final bool conformant;
   final List<String> issues;
+
+  /// Requirements of the trade item that the URI's AIs do not meet, as for
+  /// [PayloadGs1.requisites]; they do not affect [conformant].
+  final List<String> requisites;
   const PayloadGs1DigitalLink(
       {required this.url,
       required this.elements,
       required this.gtin,
       required this.conformant,
-      required this.issues});
+      required this.issues,
+      this.requisites = const []});
 }
 
 class PayloadMeCard implements Payload {

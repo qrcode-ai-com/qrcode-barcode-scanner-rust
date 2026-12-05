@@ -31,8 +31,8 @@ or any label with `content.eci` present), classifies like any other text.
 | `kind` | Trigger | Fields |
 |---|---|---|
 | `url` | `http://` / `https://` (case-insensitive) | `url` |
-| `gs1_digital_link` | URL whose path matches GS1 DL grammar (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]` |
-| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]` |
+| `gs1_digital_link` | URL whose path matches GS1 DL grammar (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?` |
+| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?` |
 | `wifi` | `WIFI:` | `ssid`, `security`, `password?`, `hidden` |
 | `email` | `mailto:` / `MATMSG:` | `to`, `subject?`, `body?` |
 | `sms` | `sms:` / `SMSTO:` | `number`, `body?` |
@@ -57,7 +57,8 @@ Both GS1 kinds carry the same verdict shape:
   `conformant`/`issues` before trusting it.
 - `conformant`: `true` exactly when `issues` is empty: every element was
   read and validated against the GS1 Barcode Syntax Dictionary (below),
-  the elements of the symbol satisfy its association rules, the data is
+  the elements of the symbol satisfy the association rules that hold
+  within one symbol, the data is
   in a GS1 data carrier, and the element string is the symbol's whole
   message (a GS1 DataBar linked to a composite component the scanner did
   not read is not conformant: routing above). For Digital Link
@@ -69,6 +70,15 @@ Both GS1 kinds carry the same verdict shape:
   Tests: csum)"`). Show them verbatim — they are the regenerate-guidance.
   Section numbers are those of the GS1 General Specifications, Release
   26.0; a linter is named as the GS1 Barcode Syntax Tests name it.
+- `requisites`: the requirements of the **trade item** that this symbol
+  does not meet, in the same form as `issues` (e.g. `"AI (37) requires
+  (00): none is in this symbol; another symbol on the same item may carry
+  it (GenSpecs 4.13.2, Table 4-5)"`). GS1 states the mandatory
+  associations per trade item (GenSpecs 4.13.2) and a scanner reads one
+  symbol, so another symbol on the same item may meet them: they never
+  change `conformant`. The key is absent when the list is empty, so a
+  report with no requisite keeps its bytes. A consumer that sees every
+  symbol of the item (a label, a pallet) can check them across symbols.
 
 ### GS1 syntax
 
@@ -89,17 +99,31 @@ Syntax Engine checks them:
   February is an error, there is no century or reference-year rule),
   times, country and currency codes, and the rest. Implied decimal
   positions may not exceed the digits of the field (GenSpecs 7.8.7).
-- **Associations within one symbol** (GenSpecs 4.13): AIs that must not
-  appear together, repeated AIs with different values, a serial component
-  required beside a digital signature (8030), and required companions: a
-  lot or a date without the key it qualifies, or a GTIN with indicator
-  digit 9 (variable measure) without its measure. A required companion
-  may be printed in another symbol on the same item; the issue says so,
-  and the symbol alone is not conformant.
+- **Associations within one symbol** (GenSpecs 4.13), issues: AIs that
+  must not appear together (`ex=`, 4.13.1), repeated AIs with different
+  values, and a serial component required beside a digital signature
+  (8030, which signs the symbol's own data).
+- **Requirements of the trade item** (GenSpecs 4.13.2), requisites: the
+  required companions of an AI (`req=`: a lot or a date without the key
+  it qualifies, a count (37) without its SSCC (00)), and the measure that
+  a GTIN with indicator digit 9 (variable measure) requires. A required
+  companion may be printed in another symbol on the same item, so these
+  go to `requisites` and the symbol stays conformant. A Digital Link lists
+  its requisites the same way; the other association rules are not
+  applied to it.
 - **Separators** (GenSpecs 7.8.6.3): two separators in a row are an
   error; data that starts with a separator gets an issue (the elements are
   still read).
 - **No cap** on the number of elements.
+
+A split logistic label (GenSpecs 4.13.2: the SSCC in one GS1-128, the
+content, its count and the lot in another) reads as two conformant
+symbols, the second with the requisite its partner meets:
+
+```json
+{"kind":"gs1","elements":[{"ai":"00","value":"106141411234567897"}],"gtin":null,"conformant":true,"issues":[]}
+{"kind":"gs1","elements":[{"ai":"02","value":"09506000134352"},{"ai":"37","value":"024"},{"ai":"10","value":"LOT9"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (37) requires (00): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}
+```
 
 ### The GS1 situations a consumer must distinguish
 
@@ -113,8 +137,8 @@ Syntax Engine checks them:
 | GS1 mode, no verified text reading | `gs1` | `false`, `elements` `[]`, the not-parsed issue | `content.fnc1` = `first` and `content.charset` = `unknown` | the symbol IS in GS1 mode but its data could not be read as text (unsupported or unlocated ECI, undecodable bytes). Never advise "regenerate with GS1 mode"; use `content.raw`. |
 
 The no-FNC1 sniff is conservative: the whole payload must parse
-issue-free, association rules included (a production date and a lot with
-no key they qualify stay `text`), AND carry a check-digit-valid GTIN or an
+issue-free with no requisite open either (a production date and a lot
+with no key they qualify stay `text`), AND carry a check-digit-valid GTIN or an
 **interior** GS byte (0x1D). A leading GS is a stripped transmission artifact and does NOT
 count as evidence, so plain numeric text (phone numbers, dates, order
 IDs) — with or without a leading GS — stays `text`.
@@ -125,4 +149,5 @@ The validator covers every AI of the GS1 Barcode Syntax Dictionary.
 Unknown AIs are flagged as issues and force `conformant: false` — never
 silently accepted. This is a SYNTAX validator: it does not look a GS1
 Company Prefix or a key up in any registry, does not compare dates with
-today, and judges one symbol at a time.
+today, and judges one symbol at a time: what the trade item requires
+beyond the symbol is listed in `requisites`, not judged.

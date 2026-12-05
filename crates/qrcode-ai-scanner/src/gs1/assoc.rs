@@ -16,8 +16,10 @@
 //! not only the first.
 //!
 //! A scanner reads one symbol, and another symbol on the same item may carry what a
-//! requirement asks for: an unmet requirement says so. It is still an issue, so the symbol is
-//! not conformant on its own.
+//! requirement asks for: an unmet requirement (`req=`, indicator digit 9) says so, and the
+//! report lists it among the item's requisites, not among the symbol's issues
+//! ([`IssueCode::is_requisite`]). Exclusions, repeats and the digital signature rule are
+//! wrong within one symbol whatever the item: they stay issues.
 
 use std::collections::BTreeSet;
 
