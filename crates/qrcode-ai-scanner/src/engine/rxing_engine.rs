@@ -2193,6 +2193,8 @@ mod tests {
             (&[104, 90, 102, 0, 106], letter),
             (&[103, 98, 65, 102, 0, 106], letter),
             (&[105, 100, 33, 102, 0, 106], letter),
+            (&[105, 101, 33, 102, 0, 106], letter),
+            (&[104, 101, 33, 102, 0, 106], letter),
             // one Code C pair (`12`, `05`), also behind a code-set change,
             // the FNC1 read in Code C; zxing-cpp reads two Code B digits
             // before a change to Code C the same way
@@ -2214,6 +2216,8 @@ mod tests {
             (&[103, 101, 33, 102, 0, 106], neither),
             (&[104, 100, 100, 33, 102, 0, 106], neither),
             (&[104, 98, 65, 102, 0, 106], neither),
+            // a change from Code C to Code A reads 65 as Code A's SOH, not Code B's `a`
+            (&[105, 101, 65, 102, 0, 106], neither),
             // a latched FNC4 cancelled for one character: a letter again
             (&[104, 100, 100, 100, 33, 102, 0, 106], letter),
             // a pair whose FNC1 is read in Code A or B, a letter whose FNC1

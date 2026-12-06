@@ -325,3 +325,63 @@ fn check_decimal_position(
         ));
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A variable-length component before a fixed one, a shape no entry of the vendored
+    /// dictionary has: the first takes every character it can, and can leave the second none.
+    static VARIABLE_THEN_FIXED: [Component; 2] = [
+        Component {
+            cset: dict::Cset::Cset82,
+            min: 1,
+            max: 3,
+            optional: false,
+            linters: &[],
+        },
+        Component {
+            cset: dict::Cset::Numeric,
+            min: 2,
+            max: 2,
+            optional: false,
+            linters: &[],
+        },
+    ];
+
+    /// Whether `value` passes as a value of [`VARIABLE_THEN_FIXED`] in concatenated data, and
+    /// the codes of the issues it raises.
+    fn verdict(value: &str) -> (bool, Vec<IssueCode>) {
+        let mut issues = Vec::new();
+        let valid = validate_value("99", &VARIABLE_THEN_FIXED, value, false, &mut issues);
+        (valid, issues.into_iter().map(|issue| issue.code).collect())
+    }
+
+    #[test]
+    fn a_value_as_long_as_its_components_need_names_the_component_left_short() {
+        // three characters, the least the components need: the first takes all three
+        assert_eq!(verdict("AB1"), (false, vec![IssueCode::ComponentTooShort]));
+        // two: shorter than any value may be
+        assert_eq!(verdict("AB"), (false, vec![IssueCode::ValueTooShort]));
+        // five: each component complete
+        assert_eq!(verdict("ABC12"), (true, Vec::new()));
+    }
+
+    #[test]
+    fn implied_decimals_are_the_last_digit_of_the_ais_that_have_them() {
+        for (ai, decimals) in [
+            ("3103", Some(3)),
+            ("3695", Some(5)),
+            ("3920", Some(0)),
+            ("3955", Some(5)),
+            ("3965", None),
+            ("3703", None),
+            ("01", None),
+            // a fourth character that is no digit states no decimal places
+            ("310A", None),
+            ("392A", None),
+        ] {
+            assert_eq!(implied_decimals(ai), decimals, "{ai}");
+        }
+    }
+}

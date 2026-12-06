@@ -258,6 +258,47 @@ mod tests {
         assert!(lookup("3106").is_none());
     }
 
+    // GS1 General Specifications 7.8.3, Table 7-6, row by row: every prefix it lists, the
+    // four reserved for future AIs (04, 14, 18, 19) included, and no other.
+    #[test]
+    fn predefined_total_lengths_follow_table_7_6() {
+        const TABLE_7_6: [(&str, usize); 22] = [
+            ("00", 20),
+            ("01", 16),
+            ("02", 16),
+            ("03", 16),
+            ("04", 18),
+            ("11", 8),
+            ("12", 8),
+            ("13", 8),
+            ("14", 8),
+            ("15", 8),
+            ("16", 8),
+            ("17", 8),
+            ("18", 8),
+            ("19", 8),
+            ("20", 4),
+            ("31", 10),
+            ("32", 10),
+            ("33", 10),
+            ("34", 10),
+            ("35", 10),
+            ("36", 10),
+            ("41", 16),
+        ];
+        for a in b'0'..=b'9' {
+            for b in b'0'..=b'9' {
+                let expected = TABLE_7_6
+                    .iter()
+                    .find(|(prefix, _)| *prefix.as_bytes() == [a, b])
+                    .map(|&(_, total)| total);
+                let prefix = [char::from(a), char::from(b)];
+                assert_eq!(predefined_total_length(a, b), expected, "{prefix:?}");
+            }
+        }
+        assert_eq!(predefined_total_length(b'0', b'A'), None);
+    }
+
     #[test]
     fn tokens_match_patterns() {
         assert!(token_matches("31nn", "3103"));

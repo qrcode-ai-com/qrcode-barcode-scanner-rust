@@ -22,6 +22,30 @@ const DEVIATIONS: &[(&str, &str, Expected)] = &[
     ("cset64", "12==", None),
 ];
 
+/// Cases the reference vectors leave out, in their notation (`None` expects acceptance):
+/// coupon data with more than one excess character (each reference case has exactly one), a
+/// bad percent sequence right after a good one (no reference case has two), and years below
+/// 100, whose century digits are zero.
+const BEYOND_THE_REFERENCE: &[(&str, &str, Expected)] = &[
+    (
+        "couponcode",
+        "012345612345611110123012",
+        Some(("COUPON_EXCESS_DATA", "012345612345611110123*012*")),
+    ),
+    (
+        "couponposoffer",
+        "00123456123456012345678",
+        Some(("COUPON_EXCESS_DATA", "001234561234560123456*78*")),
+    ),
+    (
+        "pcenc",
+        "ABC%20%fgXYZ",
+        Some(("INVALID_PERCENT_SEQUENCE", "ABC%20*%fg*XYZ")),
+    ),
+    ("yyyymmd0", "00040229", None),
+    ("yyyymmd0", "00010229", Some(("ILLEGAL_DAY", "000102*29*"))),
+];
+
 struct Vector {
     linter: String,
     data: Vec<u8>,
@@ -168,6 +192,17 @@ fn reference_vectors_pass() {
         assert!(pass > 0 && fail > 0, "{linter}: {pass} pass, {fail} fail");
     }
     assert_eq!(per_linter.len(), Linter::ALL.len() - 2);
+}
+
+/// Runs first and alone (`.config/nextest.toml`): a step over a percent sequence that stays at
+/// the start of the data spins every test that lints a value starting with one, while this
+/// check, whose sequences start further in, fails at once.
+#[test]
+fn cases_beyond_the_reference_pass() {
+    for (linter, data, expected) in BEYOND_THE_REFERENCE {
+        let expected = expected.map(|(code, markup)| (code, markup.as_bytes()));
+        check(linter, data.as_bytes(), expected, "beyond the reference");
+    }
 }
 
 // Ported from lint_gcppos1.c and lint_gcppos2.c (GS1 Barcode Syntax Dictionary, tag
