@@ -78,7 +78,7 @@ jobs:
             echo "::notice title=Flutter precompiled binaries::$message"
             echo "$message" >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-stage
           path: flutter-artifact/
@@ -224,7 +224,7 @@ jobs:
             find build/ios -name libqrcode_ai_scanner.a -type f | grep .
             test -d build/ios/iphoneos/Runner.app
           fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: flutter-precompiled-e2e-${{ matrix.platform }}
@@ -301,7 +301,7 @@ jobs:
             scripts/flutter-precompiled-build.dart "${args[@]}"
           test "$(python3 scripts/flutter-precompiled.py hash --manifest-dir "$pkg/rust")" = \
             "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["crate_hash"])' "$RUNNER_TEMP/binaries/manifest.json")"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-precompiled-${{ matrix.platform }}
           path: ${{ runner.temp }}/binaries/
@@ -337,7 +337,7 @@ jobs:
           test "$(python3 scripts/flutter-precompiled.py hash --manifest-dir "$RUNNER_TEMP/package/rust")" = \
             "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["crate_hash"])' unsigned/binaries/manifest.json)"
           cat unsigned/binaries/manifest.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-precompiled-unsigned
           path: unsigned/

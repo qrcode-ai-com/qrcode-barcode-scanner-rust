@@ -1977,11 +1977,17 @@ def _mcp_registry_contract_problems(wf: dict) -> list:
     jobs = wf["jobs"]
     if set(jobs) != {"verify", publish_name}:
         fail("(workflow)", "require exactly the read-only verifier and protected publisher")
+    # Both jobs check out by one full commit SHA, the verifier's: the commit moves with every other
+    # pinned checkout of the repository, its form and its sameness are what this exception binds.
+    verifier = jobs.get("verify", {})
+    steps = verifier.get("steps") if isinstance(verifier, dict) else None
+    first = steps[0] if isinstance(steps, list) and steps and isinstance(steps[0], dict) else {}
+    uses = first.get("uses")
     checkout = {
-        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "uses": uses if isinstance(uses, str) and re.fullmatch(r"actions/checkout@[0-9a-f]{40}", uses)
+        else "actions/checkout@<a full commit SHA>",
         "with": {"persist-credentials": "false"},
     }
-    verifier = jobs.get("verify", {})
     expected_verify = {
         "if": MCP_REGISTRY_CONTEXT,
         "runs-on": "ubuntu-24.04",
@@ -2726,7 +2732,34 @@ def report_toolchains(root: pathlib.Path, workflows: pathlib.Path) -> int:
 # ---------------------------------------------------------------- self-test
 
 PIN = "e2a55d2ffb04f378e9626c28d38b36d230d1e12f"
-CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"
+
+
+def tree_pin(workflow: str, job: str, action: str) -> str:
+    """ACTION as the first `uses:` of JOB in WORKFLOW spells it (`owner/repo@<sha> # <release>`), read
+    from this revision's workflows. The scenarios quote the tree instead of carrying a commit, so an
+    update that moves a pin (a Dependabot one included) moves every quote of it; a pin that is gone
+    becomes an anchor no workflow holds, which the self-test reports as such."""
+    step = re.compile(r"\s*(?:-\s+)?uses:\s*(" + re.escape(action) + r"@[0-9a-f]{40}(?:\s+#[^\n]*)?)\s*")
+    current = None
+    for line in (ROOT / ".github" / "workflows" / workflow).read_text().splitlines():
+        head = re.fullmatch(r"  ([A-Za-z0-9_-]+):\s*", line)
+        if head:
+            current = head.group(1)
+        elif current == job and (found := step.fullmatch(line)):
+            return found.group(1)
+    return f"{action}@<no pinned step in {workflow} › {job}>"
+
+
+CHECKOUT = tree_pin("crates-publish.yml", "publish", "actions/checkout")
+MOBILE_CHECKOUT = tree_pin("mobile.yml", "ios-release", "actions/checkout")
+MCP_CHECKOUT = tree_pin(MCP_REGISTRY_JOB[0], "verify", "actions/checkout")
+# The toolchain legs quoted below; each names its toolchain as an input. An anchor carries the step's
+# own lines, so it stays in its job when every leg of the file names the same commit.
+LINT_TOOLCHAIN = ("      - uses: " + tree_pin("ci.yml", "lint", "dtolnay/rust-toolchain") + "\n        with:\n"
+                  "          toolchain: ${{ env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n")
+MSRV_LEG = ("      - uses: " + tree_pin("ci.yml", "msrv", "dtolnay/rust-toolchain") + "\n        with:\n"
+            "          toolchain: \"1.88\"\n")
+FLUTTER_TOOLCHAIN = "      - uses: " + tree_pin("flutter.yml", "test", "dtolnay/rust-toolchain") + "\n"
 GATE_STEP = f"      - run: {GATE_RUN}\n"
 PRINT_STEP = """\
       - name: node + npm versions (npm >= 11.5.1 for trusted publishing)
@@ -2773,14 +2806,17 @@ WASM_TARBALLS = '          tarballs=("$PWD"/npm-wasm/*.tgz)\n'
 PROOF_HEAD = ("  operand-proof:\n    needs: [pack-native, build-wasm]\n    runs-on: ubuntu-24.04\n    permissions:\n"
               "      contents: read\n")
 PROOF_NODE = "          node-version: 24\n          package-manager-cache: false\n"
-PROOF_WASM_DOWNLOAD = ("      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n"
-                       "        with:\n          name: npm-wasm-tarball\n          path: npm-wasm\n"
+NATIVE_DOWNLOAD = ("      - uses: " + tree_pin("npm-publish.yml", "publish-native", "actions/download-artifact")
+                   + "\n        with:\n          name: npm-native-tarballs")
+PROOF_WASM_DOWNLOAD = ("      - uses: " + tree_pin("npm-publish.yml", "operand-proof", "actions/download-artifact")
+                       + "\n        with:\n          name: npm-wasm-tarball\n          path: npm-wasm\n"
                        "      - name: npm reads every operand")
 ZIG_STEP = "      - name: Zig 0.14.1, sha256-verified\n"
 SETUP_ZIG = ("      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1\n"
              "        if: ${{ contains(matrix.settings.target, 'musl') }}\n        with:\n          version: 0.14.1\n")
-RUST_CACHE = ("      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2\n"
-              "        if: ${{ !startsWith(github.ref, 'refs/tags/') }}\n")
+RUST_CACHE, RUST_CACHE_IOS = (("      - uses: " + tree_pin(workflow, job, "Swatinem/rust-cache") + "\n"
+                                "        if: ${{ !startsWith(github.ref, 'refs/tags/') }}\n")
+                               for workflow, job in (("npm-publish.yml", "build-native"), ("mobile.yml", "ios")))
 PACK_NODE = ("          node-version: 22\n          package-manager-cache: false\n      - run: pnpm install "
              "--frozen-lockfile=false\n      # The native binaries only")
 PYPI = "      - uses: pypa/gh-action-pypi-publish"
@@ -3007,6 +3043,15 @@ MUTATIONS = (
     ("Official MCP Registry replaces the rechecking helper", P,
      [(MCP_REGISTRY_JOB[0], MCP_REGISTRY_PUBLISH_RUN, "mcp-publisher publish server.json")], {}, 1,
      "mcp-registry-publish.yml › publish [gate]"),
+    ("Official MCP Registry checks out by tag", P,
+     [(MCP_REGISTRY_JOB[0], MCP_CHECKOUT, "actions/checkout@v7")], {}, 1,
+     "mcp-registry-publish.yml › verify [mcp-registry-contract]"),
+    ("Official MCP Registry checks out two commits", P,
+     [(MCP_REGISTRY_JOB[0], MCP_CHECKOUT, "actions/checkout@" + "c" * 40 + " # v7.9.9")], {}, 1,
+     "mcp-registry-publish.yml › publish [mcp-registry-contract]"),
+    ("Official MCP Registry checkout moved in both jobs", P,
+     [(MCP_REGISTRY_JOB[0], MCP_CHECKOUT, "actions/checkout@" + "c" * 40 + " # v7.9.9")] * 2, {}, 0,
+     "0 violation(s)"),
     # GitHub Pages serves the browser example from main: one pinned step holds its token.
     ("Pages deploys from any branch", P,
      [(PAGES_WORKFLOW, f"    if: {PAGES_CONTEXT}\n", "    if: github.repository != ''\n")], {}, 1,
@@ -3031,8 +3076,9 @@ MUTATIONS = (
        f"    steps:\n      - uses: {CHECKOUT}\n        with:\n          persist-credentials: false\n"
        "      - id: deployment\n")], {}, 1, "pages.yml › deploy [pages-contract]"),
     ("Pages deploy picks another artifact", P,
-     [(PAGES_WORKFLOW, "# v5.0.1\n\n  verify:\n",
-       "# v5.0.1\n        with:\n          artifact_name: other\n\n  verify:\n")], {}, 1,
+     [(PAGES_WORKFLOW, tree_pin(PAGES_WORKFLOW, "deploy", "actions/deploy-pages") + "\n\n  verify:\n",
+       tree_pin(PAGES_WORKFLOW, "deploy", "actions/deploy-pages")
+       + "\n        with:\n          artifact_name: other\n\n  verify:\n")], {}, 1,
      "pages.yml › deploy [pages-contract]"),
     ("Pages deploy on a floating tag", P,
      [(PAGES_WORKFLOW, "        uses: actions/deploy-pages@", "        uses: actions/deploy-pages@v5 #")], {}, 1,
@@ -3126,7 +3172,7 @@ MUTATIONS = (
     ("plugin gate omitted", P, [(PL_WF, "      - run: " + PL_GATE + "\n", "")], {}, 1, PL + " [gate]"),
     ("plugin gate as a dry run", P, [(PL_WF, "      - run: " + PL_GATE + "\n", "      - run: " + PL_GATE + " --dry-run\n")],
      {}, 1, PL + " [gate]"),
-    ("plugin upload action unpinned", P, [(PL_WF, "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086",
+    ("plugin upload action unpinned", P, [(PL_WF, tree_pin(PL_WF, PL_JOB[1], "pypa/gh-action-pypi-publish"),
                                            "pypa/gh-action-pypi-publish@release/v1")], {}, 1, PL + " [unpinned-action]"),
     ("plugin re-inspection omitted", P, [(PL_WF, "        run: " + pypi_plugin(PL_ROW)["inspect"] + "\n",
                                           "        run: ls dist\n")], {}, 1, PL + " [pypi-plugin-contract]"),
@@ -3422,7 +3468,7 @@ MUTATIONS = (
     ("another file in the workflows directory", P, [], {".github/workflows/notes.txt": "x\n"}, 1, "[workflow-file]"),
     # -- pinned code
     ("third-party action by tag", P, [("crates-publish.yml",
-                                       "rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18",
+                                       tree_pin("crates-publish.yml", "publish", "rust-lang/crates-io-auth-action"),
                                        "rust-lang/crates-io-auth-action@v1")], {}, 1,
      "rust-lang/crates-io-auth-action@v1 is not pinned"),
     ("dtolnay@master back in a publish job", P, [("crates-publish.yml", "        run: |\n          rustup toolchain "
@@ -3436,17 +3482,20 @@ MUTATIONS = (
         "actions/checkout@v7\n        with:\n          persist-credentials: false\n      # The tag must name")], {}, 1,
      "crates-publish.yml › publish [unpinned-action]"),
     ("download-artifact by tag in a publish job", P, [(
-        "python.yml", "      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n"
-                      "        with:\n          pattern: wheels-*\n          path: dist\n          merge-multiple: true\n",
+        "python.yml", "      - uses: " + tree_pin("python.yml", "release", "actions/download-artifact") + "\n"
+                      "        with:\n          pattern: wheels-*\n          path: dist\n"
+                      "          merge-multiple: true\n      # What PyPI receives",
         "      - uses: actions/download-artifact@v8\n"
-        "        with:\n          pattern: wheels-*\n          path: dist\n          merge-multiple: true\n")], {}, 1,
+        "        with:\n          pattern: wheels-*\n          path: dist\n          merge-multiple: true\n"
+        "      # What PyPI receives")], {}, 1,
      "python.yml › release [unpinned-action]"),
     ("a floating first-party action asking for the OIDC token", P, [(
         "npm-publish.yml", REINSPECT, "      - uses: actions/github-script@v8\n        with:\n          script: "
                                       "core.info(await core.getIDToken())\n" + REINSPECT)], {}, 1,
      "npm-publish.yml › publish-native [unpinned-action]"),
-    ("checkout persisting the job token", P, [("mobile.yml", f"      - uses: {CHECKOUT}\n        with:\n          "
-                                               "persist-credentials: false\n", f"      - uses: {CHECKOUT}\n")], {}, 1,
+    ("checkout persisting the job token", P, [("mobile.yml", f"      - uses: {MOBILE_CHECKOUT}\n        with:\n"
+                                               "          persist-credentials: false\n",
+                                               f"      - uses: {MOBILE_CHECKOUT}\n")], {}, 1,
      "mobile.yml › ios-release [persist-credentials]"),
     ("a local composite action", P, [("npm-publish.yml", WASM_TAIL, "      - uses: ./.github/actions/prepare\n"
                                       + WASM_TAIL)], {}, 1, "npm-publish.yml › publish-wasm [local-action]"),
@@ -3476,18 +3525,18 @@ MUTATIONS = (
                                         "      - run: \"true # package-inspect.py versions --tag\"\n      # Node 24 "
                                         "for npm")], {}, 1, "npm-publish.yml › publish-native [gate]"),
     # -- runtimes, printed
-    ("setup-node by tag", P, [("npm-publish.yml", "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0",
-                               "actions/setup-node@v7")], {}, 1, "needs the action pinned by SHA"),
+    # The publishing job's own setup (node 24, the registry): the build jobs' setup-node may name the
+    # same commit, so the anchor carries the lines that keep it in publish-native.
+    ("setup-node by tag", P, [("npm-publish.yml", tree_pin("npm-publish.yml", "publish-native", "actions/setup-node")
+                               + "\n        with:\n          node-version: 24\n          registry-url",
+                               "actions/setup-node@v7\n        with:\n          node-version: 24\n          registry-url")],
+     {}, 1, "needs the action pinned by SHA"),
     *((f"setup-node {spec}", P, [("npm-publish.yml", "node-version: 24\n          registry-url",
                                   f"node-version: {spec}\n          registry-url")], {}, 1,
        "a release line or an exact version")
       for spec in ("lts/*", "latest", "current", "node", "'>=24'", "24.x", "''")),
-    ("node versions not printed", P, [("npm-publish.yml", PRINT_STEP + "      - uses: actions/download-artifact@"
-                                       "9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n        with:\n          "
-                                       "name: npm-native-tarballs", "      - uses: actions/download-artifact@"
-                                       "9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n        with:\n          "
-                                       "name: npm-native-tarballs")], {}, 1, "npm-publish.yml › publish-native "
-                                                                             "[versions-printed]"),
+    ("node versions not printed", P, [("npm-publish.yml", PRINT_STEP + NATIVE_DOWNLOAD, NATIVE_DOWNLOAD)], {}, 1,
+     "npm-publish.yml › publish-native [versions-printed]"),
     ("node versions printed by a comment", P, [("npm-publish.yml", PRINT_STEP + WASM_TAIL,
                                                 "      - run: \"true # node --version npm --version\"\n" + WASM_TAIL)],
      {}, 1, "npm-publish.yml › publish-wasm [versions-printed]"),
@@ -3712,7 +3761,8 @@ MUTATIONS = (
     ("sccache on a tag in the wheels", P, [("python.yml", "sccache: ${{ !startsWith(github.ref, 'refs/tags/') }}",
                                             'sccache: "true"')], {}, 1, "python.yml › wheels [tag-cache]"),
     ("rust-cache in the iOS build without its tag guard", P, [
-        ("mobile.yml", RUST_CACHE, RUST_CACHE.split("\n", 1)[0] + "\n")], {}, 1, "mobile.yml › ios [tag-cache]"),
+        ("mobile.yml", RUST_CACHE_IOS, RUST_CACHE_IOS.split("\n", 1)[0] + "\n")], {}, 1,
+     "mobile.yml › ios [tag-cache]"),
     # -- the Flutter publish job: exact SDKs, the tracked lockfile, no exception
     ("an unlocked pub get in another publishing job", P, [("python.yml", PYPI, "      - run: flutter pub get\n" + PYPI)],
      {}, 1, "FAIL    python.yml › release [unlocked-pub-get]"),
@@ -3739,7 +3789,8 @@ MUTATIONS = (
         "flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace("          flutter-version: 3.47.9\n", ""))], {}, 1,
      "FAIL    flutter.yml › publish [floating-flutter-sdk]"),
     ("the Dart SDK of the publish job without an exact version", P, [(
-        "flutter.yml", "v1.8.1\n        with:\n          sdk: 3.13.7\n", "v1.8.1\n")], {}, 1,
+        "flutter.yml", tree_pin("flutter.yml", "publish", "dart-lang/setup-dart") + "\n        with:\n"
+                       "          sdk: 3.13.7\n", tree_pin("flutter.yml", "publish", "dart-lang/setup-dart") + "\n")], {}, 1,
      "FAIL    flutter.yml › publish [floating-dart-sdk]"),
     ("the publish job resolving without the lockfile", P, [(
         "flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace(" --enforce-lockfile", ""))], {}, 1,
@@ -3770,15 +3821,16 @@ MUTATIONS = (
     ("a step-level RUST_TOOLCHAIN", T, [("crates-publish.yml", RUSTUP_STEP, RUSTUP_STEP.replace(
         "        run: |\n", "        env:\n          RUST_TOOLCHAIN: \"1.96.0\"\n        run: |\n"))], {}, 1,
      "must hold one value"),
-    ("RUST_TOOLCHAIN written to GITHUB_ENV", T, [("ci.yml", "      - uses: taiki-e/install-action@nextest\n",
-                                                  "      - run: echo \"RUST_TOOLCHAIN=1.96.0\" >> \"$GITHUB_ENV\"\n"
-                                                  "      - uses: taiki-e/install-action@nextest\n")], {}, 1,
-     "ci.yml › test (step 4) [script]"),
-    ("a literal toolchain in a flow mapping", T, [("flutter.yml", "      - uses: dtolnay/rust-toolchain@master\n"
-                                                   "        with:\n          toolchain: ${{ env.RUST_TOOLCHAIN }}\n",
-                                                   "      - uses: dtolnay/rust-toolchain@master\n        with: { "
-                                                   "toolchain: \"1.96.0\" }\n")], {}, 1, "flutter.yml › test (step 2) "
-                                                                                         "[leg]"),
+    ("RUST_TOOLCHAIN written to GITHUB_ENV", T, [("ci.yml", "          tool: nextest\n",
+                                                  "          tool: nextest\n"
+                                                  "      - run: echo \"RUST_TOOLCHAIN=1.96.0\" >> \"$GITHUB_ENV\"\n")],
+     {}, 1, "ci.yml › test (step 5) [script]"),
+    ("a literal toolchain in a flow mapping", T, [("flutter.yml", FLUTTER_TOOLCHAIN + "        with:\n          "
+                                                   "toolchain: ${{ env.RUST_TOOLCHAIN }}\n      - name: isolate the "
+                                                   "portable Cargo target\n",
+                                                   FLUTTER_TOOLCHAIN + "        with: { toolchain: \"1.96.0\" }\n"
+                                                   "      - name: isolate the portable Cargo target\n")], {}, 1,
+     "flutter.yml › test (step 2) [leg]"),
     ("a literal beside the variable's name", T, [("crates-publish.yml", 'rustup default "$RUST_TOOLCHAIN"',
                                                   "rustup default 1.96.0 # not $RUST_TOOLCHAIN")], {}, 1,
      "names 1.96.0"),
@@ -3788,8 +3840,7 @@ MUTATIONS = (
     ("a literal through --toolchain", T, [("ci.yml", "      - run: cargo fmt --all --check\n",
                                            "      - run: rustup component add clippy --toolchain 1.96.0\n      - run: "
                                            "cargo fmt --all --check\n")], {}, 1, "names 1.96.0"),
-    ("a moving channel by ref", T, [("ci.yml", "      - uses: dtolnay/rust-toolchain@master\n        with:\n          "
-                                     "toolchain: ${{ env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n",
+    ("a moving channel by ref", T, [("ci.yml", LINT_TOOLCHAIN,
                                      "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          "
                                      "components: rustfmt, clippy\n")], {}, 1, "a moving channel"),
     ("a moving channel by input", T, [("deep-checks.yml", "toolchain: ${{ env.RUST_TOOLCHAIN }}",
@@ -3798,18 +3849,17 @@ MUTATIONS = (
                                             "rust-toolchain: 1.96.0")], {}, 1, "rust-toolchain '1.96.0'"),
     ("RUSTUP_TOOLCHAIN in a workflow env", T, [("ci.yml", "  RUSTFLAGS: -D warnings\n", "  RUSTFLAGS: -D warnings\n"
                                                 "  RUSTUP_TOOLCHAIN: 1.99.1\n")], {}, 1, "RUSTUP_TOOLCHAIN overrides"),
-    ("the MSRV leg below rust-version", T, [("ci.yml", "dtolnay/rust-toolchain@1.88", "dtolnay/rust-toolchain@1.87")],
+    ("the MSRV leg below rust-version", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.87\n")],
      {}, 1, "the one literal is the MSRV leg"),
-    ("the MSRV leg by SHA, no toolchain input", T, [("ci.yml", "dtolnay/rust-toolchain@1.88",
-                                                     "dtolnay/rust-toolchain@e0000000000000000000000000000000000000a1 "
-                                                     "# 1.87.0")], {}, 1, "names no toolchain input"),
-    ("the MSRV leg by SHA with its rust-version", T, [("ci.yml", "      - uses: dtolnay/rust-toolchain@1.88\n",
-                                                       "      - uses: dtolnay/rust-toolchain@e0000000000000000000000000"
-                                                       "000000000000a1 # 1.88\n        with:\n          toolchain: "
-                                                       "\"1.88\"\n")], {}, 0, "0 violation(s)"),
+    ("the MSRV leg by SHA, no toolchain input", T, [("ci.yml", MSRV_LEG,
+                                                     "      - uses: dtolnay/rust-toolchain@e0000000000000000000000000"
+                                                     "000000000000a1 # 1.87.0\n")], {}, 1, "names no toolchain input"),
+    ("the MSRV leg by SHA below its rust-version", T, [("ci.yml", "toolchain: \"1.88\"", "toolchain: \"1.87\"")], {},
+     1, "SHA-pinned, the MSRV leg's rust-version"),
+    ("the MSRV leg by its rust-version ref", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.88\n")],
+     {}, 0, "0 violation(s)"),
     ("rust-toolchain@master pinned by a digit-first SHA", T, [(
-        "ci.yml", "      - uses: dtolnay/rust-toolchain@master\n        with:\n          toolchain: ${{ "
-                  "env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n",
+        "ci.yml", LINT_TOOLCHAIN,
         "      - uses: dtolnay/rust-toolchain@0f00000000000000000000000000000000000000 # master\n        with:\n"
         "          toolchain: ${{ env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n")], {}, 0,
      "0 violation(s)"),
@@ -3897,7 +3947,8 @@ CLI = CLI_WORKFLOW
 CLI_IF = "    if: startsWith(github.ref, 'refs/tags/v') && inputs.mode != 'public-download'"
 CLI_NEEDS = "    needs: [inspect, consume, consume-container, qualified]\n"
 CLI_PERMS = "      contents: write # upload the CLI assets into the owner's draft release\n"
-CLI_CHECKOUT = f"      - uses: {CHECKOUT}\n        with:\n          persist-credentials: false\n{GATE_STEP}"
+CLI_CHECKOUT_PIN = tree_pin(CLI_WORKFLOW, "attach", "actions/checkout")
+CLI_CHECKOUT = f"      - uses: {CLI_CHECKOUT_PIN}\n        with:\n          persist-credentials: false\n{GATE_STEP}"
 CLI_REINSPECT_NAME = "      - name: re-inspect the set the consumers judged, before any release call\n"
 CLI_DOWNLOADED = ("          name: cli-release-set\n          path: cli-release\n          digest-mismatch: error\n"
                   + CLI_REINSPECT_NAME)
@@ -3959,7 +4010,8 @@ MUTATIONS += (
      "cli-archives.yml › attach [reinspect]"),
     ("cli attach gate || true", P, [(CLI, GATE_STEP, GATE_STEP.replace("--quiet", "--quiet || true"))], {}, 1,
      "cli-archives.yml › attach [gate]"),
-    ("cli attach checkout persisting the token", P, [(CLI, CLI_CHECKOUT, f"      - uses: {CHECKOUT}\n{GATE_STEP}")],
+    ("cli attach checkout persisting the token", P, [(CLI, CLI_CHECKOUT,
+                                                      f"      - uses: {CLI_CHECKOUT_PIN}\n{GATE_STEP}")],
      {}, 1, "cli-archives.yml › attach [persist-credentials] (step 1)"),
     ("cli attach judge interpolating the ref", P, [(CLI, 'readback --tag "$GITHUB_REF_NAME"',
                                                     'readback --tag "${{ github.ref_name }}"')], {}, 1,
@@ -4062,7 +4114,7 @@ MUTATIONS += (
      "mobile.yml › ios-release [release-create] (step 3)"),
     # -- attach's own contract
     ("cli attach with a setup-python step", P, [(CLI, GATE_STEP, GATE_STEP + "      - uses: actions/setup-python@"
-                                                 "5fda3b95a4ea91299a34e894583c3862153e4b97 # v7\n        with: { "
+                                                 "5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0\n        with: { "
                                                  "python-version: \"3.14\" }\n")], {}, 1,
      "cli-archives.yml › attach [cli-uses] (step 3) actions/setup-python@"),
     ("cli attach checkout in another case", P, [(CLI, CLI_CHECKOUT, CLI_CHECKOUT.replace("actions/checkout",

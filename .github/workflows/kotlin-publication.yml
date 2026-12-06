@@ -183,7 +183,7 @@ jobs:
           }, open(receipt / 'receipt.json', 'w'), indent=2)
           print(open(receipt / 'receipt.json').read())
           PY
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: kotlin-publication-${{ matrix.api }}

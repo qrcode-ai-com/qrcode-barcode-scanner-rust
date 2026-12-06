@@ -42,7 +42,7 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -116,7 +116,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -150,7 +150,7 @@ jobs:
             || { echo "::error::generated package != '$pkg' (update consumer-rules.pro)"; exit 1; }
           grep -q "keep class $pkg" bindings/kotlin/qrcodeaiscanner/consumer-rules.pro \
             || { echo "::error::consumer-rules.pro has no -keep for '$pkg'"; exit 1; }
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -170,7 +170,7 @@ jobs:
       - name: assemble AAR
         working-directory: bindings/kotlin
         run: gradle :qrcodeaiscanner:assembleRelease
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-aar
           path: bindings/kotlin/qrcodeaiscanner/build/outputs/aar/*.aar
@@ -183,7 +183,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     runs-on: macos-15 # Xcode 16, Apple silicon
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # A committed Package.swift in dev (local-path) mode does NOT resolve for a
       # remote SwiftPM consumer — the path is git-ignored. A tagged release MUST
       # carry the url+checksum binaryTarget. bindings/swift/release.sh produces it.
@@ -244,7 +244,7 @@ jobs:
           (cd build && zip -ry QrcodeAiScannerFFI.xcframework.zip QrcodeAiScannerFFI.xcframework)
           swift package compute-checksum build/QrcodeAiScannerFFI.xcframework.zip > build/checksum.txt
           echo "xcframework checksum: $(cat build/checksum.txt)"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ios-xcframework
           path: |

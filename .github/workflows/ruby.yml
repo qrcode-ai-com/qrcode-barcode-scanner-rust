@@ -134,7 +134,7 @@ jobs:
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt receipt/acceptance-ruby-binding.json
           python3 scripts/destination-acceptance.py check receipt/acceptance-ruby-binding.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: ruby-binding
@@ -168,7 +168,7 @@ jobs:
         with:
           persist-credentials: false
       # One Python on every host: the Windows image has no python3 command.
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
@@ -210,7 +210,7 @@ jobs:
         run: |
           python scripts/ruby-gem.py native --target "$TARGET" \
             --library "$UNIFFI_CRATE/target/$TARGET/release/$LIBRARY" --out "$RUNNER_TEMP/native"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ruby-native-${{ matrix.target }}
           path: ${{ runner.temp }}/native/
@@ -281,7 +281,7 @@ jobs:
         env:
           RECEIPT_SHA256: ${{ steps.receipt.outputs.sha256 }}
         run: python3 scripts/ruby-gem.py candidate --folder "$RUNNER_TEMP/ruby-gems" --natives "$RUNNER_TEMP/natives" --receipt-sha256 "$RECEIPT_SHA256"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ruby-gems
           path: ${{ runner.temp }}/ruby-gems/
@@ -312,7 +312,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
@@ -376,7 +376,7 @@ jobs:
             --uninstall "gem uninstall --executables qrcode-barcode-scanner" \
             --receipt "receipt/acceptance-ruby-gem-$PLATFORM-ruby$RUBY_LINE.json"
           python scripts/destination-acceptance.py check "receipt/acceptance-ruby-gem-$PLATFORM-ruby$RUBY_LINE.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: ruby-gem-consumer-${{ matrix.platform }}-ruby${{ matrix.ruby }}

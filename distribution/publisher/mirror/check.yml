@@ -74,7 +74,7 @@ jobs:
           mkdir receipt
           python3 "$RUNNER_TEMP/engine/scripts/stage-publisher-site.py" readback "$GITHUB_WORKSPACE" \
             https://qrcode-ai-com.github.io --receipt receipt/readback.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: readback

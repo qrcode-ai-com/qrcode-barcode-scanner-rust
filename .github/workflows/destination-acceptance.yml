@@ -100,7 +100,7 @@ jobs:
         with:
           persist-credentials: false
       # One Python on every host: the Windows image has no python3 command.
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: Download the public archive without a token and check it
@@ -145,7 +145,7 @@ jobs:
             --uninstall "rm -r $ASSET" \
             --receipt "receipt/acceptance-$TARGET.json"
           python scripts/destination-acceptance.py check "receipt/acceptance-$TARGET.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-${{ matrix.target }}
@@ -207,7 +207,7 @@ jobs:
             --receipt "$GITHUB_WORKSPACE/receipt/acceptance-npm-node$NODE_LINE.json"
           python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
             "$GITHUB_WORKSPACE/receipt/acceptance-npm-node$NODE_LINE.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-npm-node${{ matrix.node }}
@@ -284,7 +284,7 @@ jobs:
             --receipt "$GITHUB_WORKSPACE/receipt/acceptance-$NAME.json"
           python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
             "$GITHUB_WORKSPACE/receipt/acceptance-$NAME.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-${{ env.NAME }}
@@ -309,7 +309,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: ${{ matrix.python }}
       - name: Install the public package in a new environment
@@ -341,7 +341,7 @@ jobs:
             --uninstall "python -m pip uninstall -y $PACKAGE" \
             --receipt "receipt/acceptance-pypi-python$PYTHON_LINE.json"
           python3 scripts/destination-acceptance.py check "receipt/acceptance-pypi-python$PYTHON_LINE.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-pypi-python${{ matrix.python }}
@@ -389,7 +389,7 @@ jobs:
         with:
           persist-credentials: false
       # One Python on every host: the Windows image has no python3 command.
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: Download the public CLI without a token and check it
@@ -454,7 +454,7 @@ jobs:
             --receipt "$GITHUB_WORKSPACE/receipt/acceptance-go-module-$TARGET.json"
           python "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
             "$GITHUB_WORKSPACE/receipt/acceptance-go-module-$TARGET.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-go-module-${{ matrix.target }}
@@ -514,7 +514,7 @@ jobs:
             --uninstall "docker rmi $QRSCAN_IMAGE" \
             --receipt "receipt/acceptance-container-$MACHINE.json"
           python3 scripts/destination-acceptance.py check "receipt/acceptance-container-$MACHINE.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-container-${{ matrix.machine }}
@@ -548,7 +548,7 @@ jobs:
             "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       - name: Validate the receipt on the runner
         run: python3 scripts/destination-acceptance.py check receipt/acceptance-aur.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-aur
@@ -769,14 +769,14 @@ jobs:
             --receipt "$GITHUB_WORKSPACE/receipt/acceptance-pubdev-android.json"
           python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
             "$GITHUB_WORKSPACE/receipt/acceptance-pubdev-android.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-pubdev
           path: receipt/
           if-no-files-found: error
           retention-days: 90
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: destination-acceptance-pubdev-logs
@@ -1023,14 +1023,14 @@ jobs:
           find "$HOME/Library/Logs/DiagnosticReports" -type f -newer "$RUNNER_TEMP/job-start" \
             -exec cp {} "$RUNNER_TEMP/pubdev/crash-reports/" \; 2>/dev/null || true
           ls -la "$RUNNER_TEMP/pubdev/crash-reports"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: destination-acceptance-pubdev-ios
           path: receipt/
           if-no-files-found: error
           retention-days: 90
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: destination-acceptance-pubdev-ios-logs

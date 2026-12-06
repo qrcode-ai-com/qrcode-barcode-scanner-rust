@@ -98,7 +98,7 @@ jobs:
         with:
           persist-credentials: false
       # One Python on every host: the Windows image has no python3 command.
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
@@ -166,7 +166,7 @@ jobs:
           python scripts/destination-acceptance.py removed --not-applicable \
             --receipt "receipt/acceptance-dotnet-$TARGET.json"
           python scripts/destination-acceptance.py check "receipt/acceptance-dotnet-$TARGET.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dotnet-binding-${{ matrix.target }}
@@ -198,7 +198,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
@@ -241,7 +241,7 @@ jobs:
           python scripts/dotnet-package.py native --target "$TARGET" \
             --library "crates/qrcode-ai-scanner-uniffi/target/$TARGET/release/$LIBRARY" \
             --out "$RUNNER_TEMP/native"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dotnet-native-${{ matrix.target }}
           path: ${{ runner.temp }}/native/
@@ -310,7 +310,7 @@ jobs:
         env:
           RECEIPT_SHA256: ${{ steps.receipt.outputs.sha256 }}
         run: python3 scripts/dotnet-release.py candidate --folder "$RUNNER_TEMP/dotnet-package" --natives "$RUNNER_TEMP/natives" --receipt-sha256 "$RECEIPT_SHA256"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dotnet-package
           path: ${{ runner.temp }}/dotnet-package/
@@ -340,7 +340,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -418,7 +418,7 @@ jobs:
             --receipt "$GITHUB_WORKSPACE/receipt/acceptance-dotnet-package-$RID.json"
           python "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
             "$GITHUB_WORKSPACE/receipt/acceptance-dotnet-package-$RID.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dotnet-package-consumer-${{ matrix.rid }}
@@ -493,7 +493,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -517,7 +517,7 @@ jobs:
           RID: ${{ matrix.rid }}
           RECEIPT_SHA256: ${{ needs.pack.outputs.receipt_sha256 }}
         run: python scripts/dotnet-release.py consume-public --folder "$PWD/dotnet-package" --natives "$PWD/dotnet-natives" --receipt-sha256 "$RECEIPT_SHA256" --rid "$RID" --out "$RUNNER_TEMP/dotnet-public"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dotnet-public-consumer-${{ matrix.rid }}

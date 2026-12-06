@@ -55,7 +55,7 @@ jobs:
           export REGISTRY_PROOF_DIR="$RUNNER_TEMP/npm-registry-qualified"
           node harness/scripts/registry-node-consumer.mjs native \
             qualified-source/fixtures/clean/gen_v5_q.png 0.10.1 "$NAPI_SUFFIX"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: registry-node-${{ matrix.node }}-${{ matrix.platform.suffix }}
@@ -99,7 +99,7 @@ jobs:
             -v "$PWD:/source:ro" -v "$RUNNER_TEMP/npm-registry-qualified:/proof" \
             "$CONSUMER_IMAGE" node /source/harness/scripts/registry-node-consumer.mjs native \
             /source/qualified-source/fixtures/clean/gen_v5_q.png 0.10.1 linux-x64-musl
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: registry-node-${{ matrix.node }}-linux-x64-musl
@@ -141,7 +141,7 @@ jobs:
           export REGISTRY_PROOF_DIR="$RUNNER_TEMP/npm-registry-qualified"
           node harness/scripts/registry-node-consumer.mjs wasm \
             qualified-source/fixtures/clean/gen_v5_q.png 0.10.1
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: registry-wasm-node-${{ matrix.node }}
@@ -180,7 +180,7 @@ jobs:
           ref: af440882cd50728a3340eddf089ea2ce89d72a3f
           path: qualified-source
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.13"
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, resolved 2026-10-12
@@ -194,7 +194,7 @@ jobs:
           test "$(git -C qualified-source rev-parse HEAD)" = af440882cd50728a3340eddf089ea2ce89d72a3f
           python3 harness/scripts/registry-rust-consumer.py \
             --source qualified-source --output "$RUNNER_TEMP/registry-qualified"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: registry-consumers-${{ matrix.target }}-0.10.1
