@@ -59,6 +59,7 @@
   },
   "overrides": {
     "@jupyter/builder": {
+      "glob": "^14.0.6",
       "minimatch": "^11.0.1"
     },
     "@jupyterlab/apputils": {

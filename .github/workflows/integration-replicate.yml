@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
       # cog.yaml's python_version.
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - name: The runner's tests in a new environment, judged and removed
@@ -63,7 +63,7 @@ jobs:
             --gone-import qrcode_barcode_scanner --gone-import cog \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --receipt receipt/acceptance-replicate-runner.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: integration-replicate-runner
@@ -216,7 +216,7 @@ jobs:
           python3 scripts/destination-acceptance.py removed --gone "docker image inspect $IMAGE" \
             --uninstall "docker image rm $IMAGE" --receipt receipt/acceptance-replicate-image.json
           python3 scripts/destination-acceptance.py check receipt/acceptance-replicate-image.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: integration-replicate-image

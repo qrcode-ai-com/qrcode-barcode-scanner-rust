@@ -1,0 +1,59 @@
+# Dependency updates arrive as reviewed pull requests, never as a moving tag or a silent lock change.
+#
+# GitHub Actions: every remote action is pinned by commit SHA with its release in a trailing
+# comment; Dependabot moves both, once a week, in one grouped pull request. The comment is exactly
+# `# vX.Y.Z`, the only form Dependabot rewrites; any other note about a step sits on its own line
+# above it. dtolnay/rust-toolchain has no releases: it is pinned to a master commit with the
+# comment `# master`, and each leg names its toolchain as an input. scripts/check-publish-guards.py
+# reads the pins it quotes from the workflows, so an update passes lint on its own. What this does
+# not move:
+#   - qrcode-ai-com/qrcode-barcode-scanner-action in action-consumer.yml runs at its release tag on
+#     purpose (the Marketplace consumer) and moves by hand with ACTION_TAG and ACTION_COMMIT;
+#   - NuGet/login and rubygems/configure-rubygems-credentials mint registry tokens: the publish
+#     guard names their reviewed commit, and a new one moves by hand with that review;
+#   - the workflow sources staged into satellite repositories (*/mirror/*.yml and
+#     integrations/vscode/distribution/vscode-publish.yml) live outside .github/workflows.
+#
+# Cargo: one grouped minor and patch pull request per lock root, inside the ranges the manifests
+# declare. A semver-major bump changes goldens, bindings or the 1.88 floor, so it is a deliberate
+# change and not proposed here. The four lock roots outside the workspace keep their own checks
+# (RELEASING.md, local development checks).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: qrcode-ai-com/qrcode-barcode-scanner-action
+      - dependency-name: NuGet/login
+      - dependency-name: rubygems/configure-rubygems-credentials
+
+  - package-ecosystem: cargo
+    directories:
+      - /
+      - /crates/qrcode-ai-scanner-py
+      - /crates/qrcode-ai-scanner-uniffi
+      - /bindings/flutter/rust
+      - /fuzz
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      cargo:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

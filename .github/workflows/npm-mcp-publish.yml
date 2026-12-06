@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
           package-manager-cache: false
@@ -66,7 +66,7 @@ jobs:
       - name: pack once and compare all seven files with source
         id: pack
         run: python3 scripts/mcp-release.py pack --out "$RUNNER_TEMP/npm-mcp" --github-output "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-mcp-qualified
           path: ${{ runner.temp }}/npm-mcp/
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
@@ -98,7 +98,7 @@ jobs:
         env:
           MCP_RECEIPT_SHA256: ${{ needs.pack.outputs.receipt_sha256 }}
         run: python3 scripts/mcp-release.py consume "$PWD"/npm-mcp/*.tgz --receipt "$PWD/npm-mcp/receipt.json" --expected-receipt "$MCP_RECEIPT_SHA256" --out "$RUNNER_TEMP/mcp-consumer"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-mcp-consumer-${{ matrix.node }}
           path: ${{ runner.temp }}/mcp-consumer/
@@ -114,7 +114,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
           package-manager-cache: false
@@ -168,7 +168,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/mcp-release.py gate --ref "$GITHUB_REF" --environment npm-agents
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.22.2
           package-manager-cache: false
@@ -221,7 +221,7 @@ jobs:
             *) echo "::error::unknown registry state"; exit 1 ;;
           esac
           cat "$RUNNER_TEMP/mcp-publication.json" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-mcp-publication-receipt
           path: ${{ runner.temp }}/mcp-publication.json
@@ -239,7 +239,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
@@ -252,7 +252,7 @@ jobs:
         env:
           MCP_RECEIPT_SHA256: ${{ needs.pack.outputs.receipt_sha256 }}
         run: python3 scripts/mcp-release.py consume "$PWD"/npm-mcp/*.tgz --receipt "$PWD/npm-mcp/receipt.json" --expected-receipt "$MCP_RECEIPT_SHA256" --out "$RUNNER_TEMP/mcp-registry-consumer" --registry
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-mcp-registry-consumer-${{ matrix.node }}
           path: ${{ runner.temp }}/mcp-registry-consumer/
