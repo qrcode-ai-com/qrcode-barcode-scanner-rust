@@ -35,6 +35,7 @@
     "zapier-platform-cli": "19.3.0"
   },
   "overrides": {
+    "glob": "^14.0.6",
     "simple-git": "^4.1.0",
     "tmp": "^0.2.7",
     "yeoman-environment": "^6.0.1"
