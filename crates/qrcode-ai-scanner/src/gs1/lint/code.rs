@@ -2,7 +2,9 @@
 //!
 //! The codes, their order and their English messages mirror `gs1_lint_err_t` and
 //! `gs1_lint_err_str` of the GS1 Barcode Syntax Dictionary reference linters
-//! (gs1syntaxdictionary.h and gs1syntaxdictionary.c, release 2026-01-27, Apache-2.0).
+//! (gs1syntaxdictionary.h and gs1syntaxdictionary.c, release 2026-01-27, Apache-2.0). The last
+//! two, `InvalidCset64Length` and `InvalidCset64Encoding`, were added after that release, at
+//! commit 022da73889ef5347928b376d383d8d77171a8f69 of the reference (see `Linter::Cset64`).
 //! Unused, deprecated and data-source codes are left out; one reference misspelling
 //! (`EXIPIRATION`) is corrected in the Rust name and `as_str`, kept in `reference_name`.
 
@@ -241,12 +243,16 @@ pub(crate) enum LintCode {
     TooShortForGcp,
     /// The IBAN is too long.
     IbanTooLong,
+    /// The CSET 64 data has a length that no encoding produces.
+    InvalidCset64Length,
+    /// The final CSET 64 character has unused bits that are not zero.
+    InvalidCset64Encoding,
 }
 
 impl LintCode {
     /// Every code, in the order of the reference `gs1_lint_err_t` enumeration.
     #[cfg(test)]
-    pub(crate) const ALL: [LintCode; 115] = [
+    pub(crate) const ALL: [LintCode; 117] = [
         LintCode::NonDigitCharacter,
         LintCode::InvalidCset82Character,
         LintCode::InvalidCset39Character,
@@ -362,6 +368,8 @@ impl LintCode {
         LintCode::InvalidPackageType,
         LintCode::TooShortForGcp,
         LintCode::IbanTooLong,
+        LintCode::InvalidCset64Length,
+        LintCode::InvalidCset64Encoding,
     ];
 
     /// Stable `snake_case` identifier: the reference constant name without its prefix, in lower case.
@@ -530,6 +538,8 @@ impl LintCode {
             LintCode::InvalidPackageType => "invalid_package_type",
             LintCode::TooShortForGcp => "too_short_for_gcp",
             LintCode::IbanTooLong => "iban_too_long",
+            LintCode::InvalidCset64Length => "invalid_cset64_length",
+            LintCode::InvalidCset64Encoding => "invalid_cset64_encoding",
         }
     }
 
@@ -727,6 +737,8 @@ impl LintCode {
             LintCode::InvalidPackageType => "GS1_LINTER_INVALID_PACKAGE_TYPE",
             LintCode::TooShortForGcp => "GS1_LINTER_TOO_SHORT_FOR_GCP",
             LintCode::IbanTooLong => "GS1_LINTER_IBAN_TOO_LONG",
+            LintCode::InvalidCset64Length => "GS1_LINTER_INVALID_CSET64_LENGTH",
+            LintCode::InvalidCset64Encoding => "GS1_LINTER_INVALID_CSET64_ENCODING",
         }
     }
 
@@ -987,6 +999,12 @@ impl LintCode {
                 "The component is shorter than the minimum length GS1 Company Prefix."
             }
             LintCode::IbanTooLong => "The IBAN is too long.",
+            LintCode::InvalidCset64Length => {
+                "The CSET 64 data has a length that no encoding produces."
+            }
+            LintCode::InvalidCset64Encoding => {
+                "The final CSET 64 character has unused bits that are not zero."
+            }
         }
     }
 }

@@ -1,7 +1,8 @@
 //! The reference linter unit-test vectors, run against the scanner's linters.
 //!
-//! Vectors: GS1 Barcode Syntax Dictionary, `src/lint_*.c` unit tests, tag 2026-01-27,
-//! Copyright (c) 2022-2025 GS1 AISBL, Apache License 2.0, extracted into
+//! Vectors: GS1 Barcode Syntax Dictionary, `src/lint_*.c` unit tests, tag 2026-01-27, with
+//! `src/lint_cset64.c` at commit 022da73889ef5347928b376d383d8d77171a8f69 (see
+//! `Linter::Cset64`), Copyright (c) 2022-2026 GS1 AISBL, Apache License 2.0, extracted into
 //! `fixtures/gs1/lint-vectors.tsv` by `scripts/extract-gs1-lint-vectors.py`. The
 //! loop-generated `gcppos1`/`gcppos2` cases are ported by hand below.
 
@@ -11,21 +12,15 @@ use crate::gs1::lint::{LintCode, Linter};
 
 pub(super) const VECTORS: &str = include_str!("../../../../../fixtures/gs1/lint-vectors.tsv");
 
-/// Cases where the scanner deliberately differs from the reference: the CSET 64 padding rule of
-/// RFC 4648 (see `Linter::Cset64`). `None` expects acceptance.
+/// A failure code and markup in the reference notation; `None` expects acceptance.
 type Expected = Option<(&'static str, &'static str)>;
-
-const DEVIATIONS: &[(&str, &str, Expected)] = &[
-    ("cset64", "12=", Some(("INVALID_CSET64_PADDING", "12*=*"))),
-    ("cset64", "1==", Some(("INVALID_CSET64_PADDING", "1*==*"))),
-    ("cset64", "123=", None),
-    ("cset64", "12==", None),
-];
 
 /// Cases the reference vectors leave out, in their notation (`None` expects acceptance):
 /// coupon data with more than one excess character (each reference case has exactly one), a
-/// bad percent sequence right after a good one (no reference case has two), and years below
-/// 100, whose century digits are zero.
+/// bad percent sequence right after a good one (no reference case has two), years below 100,
+/// whose century digits are zero, and CSET 64 data whose last character, in a final group of
+/// two, sets only the upper two of its four unused bits (every failing reference case of a
+/// group of two sets one of the lower two, so they pass a check of those two alone).
 const BEYOND_THE_REFERENCE: &[(&str, &str, Expected)] = &[
     (
         "couponcode",
@@ -44,6 +39,12 @@ const BEYOND_THE_REFERENCE: &[(&str, &str, Expected)] = &[
     ),
     ("yyyymmd0", "00040229", None),
     ("yyyymmd0", "00010229", Some(("ILLEGAL_DAY", "000102*29*"))),
+    ("cset64", "AE", Some(("INVALID_CSET64_ENCODING", "A*E*"))),
+    (
+        "cset64",
+        "AE==",
+        Some(("INVALID_CSET64_ENCODING", "A*E*==")),
+    ),
 ];
 
 struct Vector {
@@ -157,8 +158,7 @@ fn check(linter_name: &str, data: &[u8], expected: Option<(&str, &[u8])>, source
 #[test]
 fn reference_vectors_pass() {
     let vectors = vectors();
-    assert_eq!(vectors.len(), 5657);
-    let mut deviations_seen = 0;
+    assert_eq!(vectors.len(), 5745);
     let mut per_linter: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
     for vector in &vectors {
         let counts = per_linter.entry(vector.linter.as_str()).or_default();
@@ -167,22 +167,12 @@ fn reference_vectors_pass() {
         } else {
             counts.0 += 1;
         }
-        if let Some((_, _, ours)) = DEVIATIONS
-            .iter()
-            .find(|(linter, data, _)| *linter == vector.linter && data.as_bytes() == vector.data)
-        {
-            deviations_seen += 1;
-            let ours = ours.map(|(code, markup)| (code, markup.as_bytes()));
-            check(&vector.linter, &vector.data, ours, &vector.source);
-            continue;
-        }
         let expected = vector
             .expected
             .as_ref()
             .map(|(code, markup)| (code.as_str(), markup.as_slice()));
         check(&vector.linter, &vector.data, expected, &vector.source);
     }
-    assert_eq!(deviations_seen, DEVIATIONS.len());
     // Every linter except the loop-tested gcppos1/gcppos2 has vectors, passing and failing.
     for linter in Linter::ALL {
         if matches!(linter, Linter::Gcppos1 | Linter::Gcppos2) {

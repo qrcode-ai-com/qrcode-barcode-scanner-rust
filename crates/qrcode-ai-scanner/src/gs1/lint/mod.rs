@@ -3,9 +3,9 @@
 //! Each linter is a pure function over the bytes of one AI component. It allocates nothing and
 //! reports the first problem it finds as a [`LintError`]: a [`LintCode`] plus the byte range of
 //! the offending data. The behaviour (codes, positions and the order of the checks) follows the
-//! reference linters of the GS1 Barcode Syntax Dictionary, release 2026-01-27, with one
-//! deliberate difference listed on [`Linter::Cset64`]; the reference unit-test vectors check
-//! it (`fixtures/gs1/lint-vectors.tsv`).
+//! reference linters of the GS1 Barcode Syntax Dictionary, release 2026-01-27, except
+//! [`Linter::Cset64`], which follows a later commit of the reference (see there); the reference
+//! unit-test vectors check it (`fixtures/gs1/lint-vectors.tsv`).
 
 mod checksum;
 mod code;
@@ -121,11 +121,19 @@ linters! {
     Couponposoffer => "couponposoffer", coupon::couponposoffer;
     /// Every character is in CSET 39.
     Cset39 => "cset39", cset::cset39;
-    /// Every character is in CSET 64, with correct `=` padding.
+    /// Every character is in CSET 64, and the data is a canonical base64url encoding.
     ///
-    /// Padding follows RFC 4648, which the General Specifications cite for CSET 64: at most
-    /// two `=` and, when padded, a total length that is a multiple of four. The reference
-    /// linter tests for a multiple of three instead, which accepts `12=` and rejects `12==`.
+    /// RFC 4648, which the General Specifications cite for CSET 64, with optional padding: at
+    /// most two `=`, completing the final group of four characters; no final group of one
+    /// character, which no encoding produces; and, in a final group of two or three
+    /// characters, zero bits beyond the final octet in the last character (§3.5).
+    ///
+    /// These rules are those of the reference linter after release 2026-01-27, as at commit
+    /// 022da73889ef5347928b376d383d8d77171a8f69 of gs1/gs1-syntax-dictionary: the padding
+    /// rule of 8106e0d97d0a825946708422db72192536f84c5d (the release tests for a multiple of
+    /// three, accepting `12=` and rejecting `12==`), and the `LintCode::InvalidCset64Length`
+    /// and `LintCode::InvalidCset64Encoding` checks of b612510bf1e18afd70dfabcc7540a399645d8b27
+    /// and e9b7c7cbd2686357f47c7caa935ac21ca1d098c6.
     Cset64 => "cset64", cset::cset64;
     /// Every character is in CSET 82.
     Cset82 => "cset82", cset::cset82;
