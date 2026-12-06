@@ -113,7 +113,8 @@ pub enum Payload {
         /// Path + query `(AI, value)` pairs, primary key first, values
         /// percent-decoded.
         elements: Vec<crate::gs1::Gs1Element>,
-        /// AI 01 path value when the primary key is a GTIN.
+        /// AI 01 path value when the primary key is a GTIN; `None` for a
+        /// compressed URI, whose keys carry no check.
         gtin: Option<String>,
         /// No issue: valid per DL URI Syntax 1.7.0 and the GS1 Barcode
         /// Syntax Dictionary.
@@ -122,7 +123,7 @@ pub enum Payload {
         issues: Vec<String>,
         /// Requirements of the trade item that the URI's AIs do not meet,
         /// as for [`Payload::Gs1`]; they do not affect `conformant`. Key
-        /// absent when empty.
+        /// absent when empty, as for a compressed URI.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Vec::is_empty")
@@ -159,8 +160,9 @@ pub enum Payload {
         /// (SGTIN-96) that the scanner decompressed offline to `elements`,
         /// an issue of the URI's form, so the URI is not conformant. The
         /// compressed form carries no check digit, so the decoded keys are
-        /// unverified: no `element_string` or `canonical`. Key absent when
-        /// false.
+        /// unverified and nothing is derived from them: `gtin` is `None`,
+        /// and `requisites`, `element_string` and `canonical` are absent.
+        /// Key absent when false.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "std::ops::Not::not")
@@ -1021,14 +1023,14 @@ mod tests {
         let json = serde_json::to_string(&compressed).unwrap();
         for present in [
             r#""elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}]"#,
-            r#""gtin":"09528765123457""#,
+            r#""gtin":null"#,
             r#""conformant":false"#,
             r#""compressed":true"#,
         ] {
             assert!(json.contains(present), "{present}: {json}");
         }
-        // decoded keys carry no check: nothing to suggest encoding instead
-        for absent in ["element_string", "canonical"] {
+        // decoded keys carry no check: nothing is derived from them
+        for absent in ["requisites", "element_string", "canonical"] {
             assert!(!json.contains(absent), "{absent}: {json}");
         }
     }

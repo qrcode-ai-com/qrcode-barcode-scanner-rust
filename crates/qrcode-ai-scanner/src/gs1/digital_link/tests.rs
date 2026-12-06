@@ -1050,12 +1050,13 @@ fn compressed_issue(segment: &str) -> String {
     )
 }
 
-/// A compressed URI as this module reads it: the decompressed keys, the issues, no element
-/// string or canonical URI (the keys carry no check).
+/// A compressed URI as this module reads it: the decompressed keys and the issues, nothing
+/// derived from the keys (they carry no check): no GTIN, no requisite, no element string or
+/// canonical URI.
 fn compressed_link(gtin: &str, serial: &str, issues: Vec<String>, ignored: &[&str]) -> DigitalLink {
     DigitalLink {
         elements: elements(&[("01", gtin), ("21", serial)]),
-        gtin: Some(gtin.to_owned()),
+        gtin: None,
         issues,
         requisites: Vec::new(),
         element_string: None,
@@ -1151,6 +1152,32 @@ fn an_ordinary_segment_can_decompress_so_its_keys_stay_unverified() {
         assert_eq!(
             link(uri),
             compressed_link(gtin, serial, vec![compressed_issue(segment)], &[]),
+            "{uri}"
+        );
+    }
+}
+
+#[test]
+fn nothing_is_derived_from_the_keys_of_a_compressed_uri() {
+    // a GTIN with indicator digit 9 (a variable measure trade item): the uncompressed URI
+    // states its GTIN and the measure it requires; the compressed one, whose keys carry no
+    // check, states neither
+    let plain = link("https://example.com/01/99506000134355/21/42");
+    assert_eq!(plain.gtin.as_deref(), Some("99506000134355"));
+    assert_eq!(
+        plain.requisites,
+        [
+            "AI (01) with indicator digit 9 identifies a variable measure trade item and requires \
+             (30), a trade measure (31nn, 32nn, 35nn, 36nn) or (8001), or (242) for a \
+             made-to-order variation: none is in this symbol; another symbol on the same item \
+             may carry it (GenSpecs 4.13.2, Table 4-5)"
+        ]
+    );
+    for segment in ["eh30364433437c06c00000002a", "exMDZEM0N8BsAAAAAq"] {
+        let uri = format!("https://example.com/{segment}");
+        assert_eq!(
+            link(&uri),
+            compressed_link("99506000134355", "42", vec![compressed_issue(segment)], &[]),
             "{uri}"
         );
     }

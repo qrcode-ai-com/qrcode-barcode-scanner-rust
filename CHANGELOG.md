@@ -56,9 +56,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   strings) is decompressed offline to `/01/…/21/…` and marked
   `compressed`, an issue of its form, with or without a trailing slash.
   The compressed form carries no check digit, so an ordinary word such as
-  `/exMAGAZINEARCHIVES` can decode to a GTIN: its keys are unverified, it
-  gets no `element_string` or `canonical`, and its issue says to verify
-  them. The filter value every Tag Data Standard version reserves (5)
+  `/exMAGAZINEARCHIVES` can decode to a GTIN: its keys are unverified,
+  nothing is derived from them (`gtin` is `null`, no `requisites`,
+  `element_string` or `canonical`), and its issue says to verify them. The filter value every Tag Data Standard version reserves (5)
   leaves a plain `url`; filter 3, reserved today, is still read, since
   earlier versions assigned it and the standard's SGTIN-96 example uses it.
   Any other compressed segment is a plain `url`, and the scanner never

@@ -77,8 +77,9 @@ export type Payload =
    * final path segment is an EPC binary string (SGTIN-96) the scanner
    * decompressed offline to `elements`, an issue of the URI's form, so the
    * URI is not conformant; the compressed form carries no check digit, so
-   * the keys are unverified and `element_string` and `canonical` are
-   * absent; absent when false.
+   * the keys are unverified and nothing is derived from them: `gtin` is
+   * null, `requisites`, `element_string` and `canonical` are absent;
+   * absent when false.
    */
   | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; element_string?: string; canonical?: string; ignored?: string[]; compressed?: true }
   | { kind: "me_card"; name: string | null; tel: string | null; email: string | null; url: string | null }

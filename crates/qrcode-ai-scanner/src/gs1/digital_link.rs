@@ -91,11 +91,13 @@ pub(crate) struct DigitalLink {
     /// The path elements, primary key first, then the query string's AIs in their order.
     /// Values are percent-decoded.
     pub elements: Vec<Gs1Element>,
-    /// The value of the primary key when it is a GTIN (01).
+    /// The value of the primary key when it is a GTIN (01). `None` for a compressed URI,
+    /// whose keys carry no check.
     pub gtin: Option<String>,
     /// Errors of the URI: conformant exactly when this is empty.
     pub issues: Vec<String>,
-    /// Requirements of the trade item that the URI's AIs do not meet.
+    /// Requirements of the trade item that the URI's AIs do not meet. Empty for a compressed
+    /// URI, whose keys carry no check.
     pub requisites: Vec<String>,
     /// The element string the URI states, as a reader transmits it: the AIs in the URI's
     /// order, a GS after each variable-length value that another follows. `None` when the
@@ -108,7 +110,8 @@ pub(crate) struct DigitalLink {
     /// compressed URI.
     pub ignored: Vec<String>,
     /// A compressed URI, whose path was decompressed offline from its final segment: its
-    /// keys carry no check digit of their own, so they are unverified.
+    /// keys carry no check digit of their own, so they are unverified and only `elements`
+    /// and `issues` are filled.
     pub compressed: bool,
 }
 
@@ -263,13 +266,16 @@ fn read(
         read_query(query, legacy, &mut found, &mut issues)
     };
     structure_issues(&path_ais, &found, &mut issues);
-    let requisites = associations(&path_ais, &found, &mut issues);
-
     // a compressed path's keys carry no check of their own (any 96 bits with the SGTIN-96
-    // header and a valid partition give a GTIN): no element string or canonical URI to
-    // suggest from them
-    let convertible =
-        shape.compressed.is_none() && issues.iter().all(|issue| issue.code.is_uri_form());
+    // header and a valid partition give a GTIN): nothing is derived from them, neither a
+    // GTIN, nor the item's requirements, nor an element string or canonical URI to suggest
+    let verified = shape.compressed.is_none();
+    let requisites = if verified {
+        associations(&path_ais, &found, &mut issues)
+    } else {
+        Vec::new()
+    };
+    let convertible = verified && issues.iter().all(|issue| issue.code.is_uri_form());
     let (element_string, canonical) = if convertible {
         (Some(element_string(&found)), Some(canonical(&found)))
     } else {
@@ -277,7 +283,7 @@ fn read(
     };
     let gtin = found
         .first()
-        .filter(|f| f.place == Place::Path && f.entry.ai() == "01")
+        .filter(|f| verified && f.place == Place::Path && f.entry.ai() == "01")
         .map(|f| f.value.clone());
     DigitalLink {
         elements: found
