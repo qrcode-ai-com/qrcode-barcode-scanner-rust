@@ -11,8 +11,8 @@ use std::collections::BTreeMap;
 
 use super::GS;
 use super::lint_vectors::VECTORS;
-use crate::gs1::dict::{AiEntry, Component, Cset, entries, lookup};
-use crate::gs1::lint::Linter;
+use crate::dict::{AiEntry, Component, Cset, entries, lookup};
+use crate::lint::Linter;
 
 const CSET82: &[u8] =
     b"!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";

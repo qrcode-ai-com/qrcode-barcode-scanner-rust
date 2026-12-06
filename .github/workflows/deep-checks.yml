@@ -236,11 +236,15 @@ jobs:
       # let every shard finish and report, so no continue-on-error is needed.
       # --cargo-arg=--locked reaches every cargo call cargo-mutants makes: a
       # stale lockfile is a baseline failure, never a silent re-resolution.
+      # The engine is two crates, the core and its GS1 crate: both are
+      # mutated, and each mutant runs the tests of both (--test-package),
+      # because the core's payload and wire tests kill GS1 mutants too, as
+      # they did while the GS1 layer was a module of the core.
       - name: cargo mutants (shard ${{ matrix.shard }}/128)
         run: |
           ulimit -v 6291456
           status=0
-          cargo mutants -p qrcode-barcode-scanner --in-place --cargo-arg=--locked --sharding round-robin --shard ${{ matrix.shard }}/128 --minimum-test-timeout 120 -- --all-features || status=$?
+          cargo mutants -p qrcode-ai-gs1 -p qrcode-barcode-scanner --test-package qrcode-ai-gs1,qrcode-barcode-scanner --in-place --cargo-arg=--locked --sharding round-robin --shard ${{ matrix.shard }}/128 --minimum-test-timeout 120 -- --all-features || status=$?
           echo "$status" > mutants-exit-code.txt
           case "$status" in
             0|2|3)

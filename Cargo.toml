@@ -20,9 +20,9 @@ version = "0.12.3"
 edition = "2024"
 rust-version = "1.88"
 # The engine holds Apache-2.0 material beside its MIT source: the vendored GS1
-# Barcode Syntax Dictionary with what is generated from it, and two reader parts
-# derived from rxing (crates/qrcode-ai-scanner/THIRD-PARTY.md). Every package
-# that ships the engine declares both (LICENSING.md).
+# Barcode Syntax Dictionary with what is generated from it (crates/qrcode-ai-gs1),
+# and two reader parts derived from rxing (crates/qrcode-ai-scanner/THIRD-PARTY.md).
+# Every package that ships the engine declares both (LICENSING.md).
 license = "MIT AND Apache-2.0"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk"

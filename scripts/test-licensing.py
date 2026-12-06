@@ -29,7 +29,7 @@ class LicensingTests(unittest.TestCase):
                      'Permission is hereby granted, free of charge',
                      'The above copyright notice and this permission notice shall be included'):
             self.assertIn(text, license_text)
-        paths = ['crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
+        paths = ['crates/qrcode-ai-gs1', 'crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
                  'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-wasm',
                  'crates/qrcode-ai-scanner-py', 'bindings/flutter', 'integrations/mcp',
                  'integrations/openclaw', 'skills/qrcode-barcode-scanner', 'bindings/kotlin']
@@ -59,8 +59,8 @@ class LicensingTests(unittest.TestCase):
         for path in ('bindings/flutter/rust', 'crates/qrcode-ai-scanner-py', 'crates/qrcode-ai-scanner-uniffi'):
             with self.subTest(path=path):
                 self.assertEqual(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license'], both)
-        for path in ('crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli', 'crates/qrcode-ai-scanner-node',
-                     'crates/qrcode-ai-scanner-wasm'):
+        for path in ('crates/qrcode-ai-gs1', 'crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
+                     'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-wasm'):
             with self.subTest(path=path):
                 self.assertIs(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license']['workspace'],
                               True)
@@ -88,14 +88,17 @@ class LicensingTests(unittest.TestCase):
         self.assertEqual(json.loads((ROOT / 'bindings/php/composer.json').read_text())['license'], 'MIT')
         self.assertIn('badge/MIT-', (ROOT / 'README.md').read_text())
     def test_engine_packages_carry_the_apache_text_and_the_gs1_notice(self):
-        core = ROOT / 'crates/qrcode-ai-scanner'
+        # The Apache-2.0 text lives in the core (its rxing-derived code), the GS1 notice beside the
+        # dictionary the GS1 crate vendors; the core holds no GS1 material and no notice.
+        core, gs1 = ROOT / 'crates/qrcode-ai-scanner', ROOT / 'crates/qrcode-ai-gs1'
         sources = {'LICENSE-APACHE-2.0': core / 'LICENSE-APACHE-2.0',
-                   'NOTICE': core / 'third_party/gs1-syntax-dictionary/NOTICE'}
+                   'NOTICE': gs1 / 'third_party/gs1-syntax-dictionary/NOTICE'}
         self.assertIn('Apache License', sources['LICENSE-APACHE-2.0'].read_text())
         self.assertIn('GS1 Barcode Syntax Dictionary', sources['NOTICE'].read_text())
-        self.assertIn('Apache License', (core / 'third_party/gs1-syntax-dictionary/LICENSE').read_text())
-        for path in ('crates/qrcode-ai-scanner-cli', 'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-py',
-                     'bindings/flutter'):
+        self.assertIn('Apache License', (gs1 / 'third_party/gs1-syntax-dictionary/LICENSE').read_text())
+        self.assertFalse((core / 'third_party').exists())
+        for path in ('crates/qrcode-ai-gs1', 'crates/qrcode-ai-scanner-cli', 'crates/qrcode-ai-scanner-node',
+                     'crates/qrcode-ai-scanner-py', 'bindings/flutter'):
             for name, source in sources.items():
                 with self.subTest(path=path, name=name):
                     self.assertEqual((ROOT / path / name).read_bytes(), source.read_bytes())

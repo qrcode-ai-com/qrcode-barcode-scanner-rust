@@ -1,7 +1,8 @@
 name: crates-publish
 
-# Publishes the Rust lib (qrcode-barcode-scanner) and CLI
-# (qrcode-barcode-scanner-cli) to crates.io on a release tag.
+# Publishes the Rust crates to crates.io on a release tag, in dependency
+# order: the GS1 crate (qrcode-ai-gs1), the lib (qrcode-barcode-scanner),
+# which pins the GS1 crate exactly, and the CLI (qrcode-barcode-scanner-cli).
 #
 # This pipeline was MISSING through v0.4.0 and v0.5.0: the README's first
 # install surface (`cargo add qrcode-ai-scanner`) silently served 0.3.0 while
@@ -24,9 +25,9 @@ name: crates-publish
 # crates.io binds a trusted publisher only to a crate that already exists, so
 # this job cannot upload the first version of a new crate name: it fails with
 # nothing uploaded. The owner uploads that first version from the archives
-# this workflow inspected, core then CLI, and binds the crate; the job,
-# approved or re-run, then finds the version live and compares it with its
-# inspected archive.
+# this workflow inspected, in the same order (GS1 crate, core, CLI), and
+# binds the crate; the job, approved or re-run, then finds the version live
+# and compares it with its inspected archive.
 
 on:
   push:
@@ -59,10 +60,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      # cargo package --locked for both crates, each verified by a build from
-      # its own archive, then the archives read back: LICENSE · README ·
-      # version · the cli's core pin · no stray files.
-      - name: package + inspect the two .crate files
+      # cargo package --locked for the three crates in one run (so the core's
+      # archive resolves the GS1 crate packed beside it), each verified by a
+      # build from its own archive, then the archives read back: LICENSE ·
+      # NOTICE · README · version · the core's GS1 pin · the cli's core pin ·
+      # no stray files.
+      - name: package + inspect the three .crate files
         shell: bash
         run: python3 scripts/package-inspect.py crates --verify --strict --quiet --out "$RUNNER_TEMP/rust-package-inspection"
       - name: retain package inspection diagnostics, including failures
@@ -91,7 +94,7 @@ jobs:
           output = Path(os.environ["RUNNER_TEMP"]) / "rust-qualified"
           output.mkdir()
           crates = list(Path("target/package").glob("*.crate"))
-          assert len(crates) == 2, "exactly two qualified crate archives"
+          assert len(crates) == 3, "exactly three qualified crate archives"
           for source in [Path(os.environ["RUST_RECEIPT"]), *crates]:
               destination = output / source.name
               shutil.copyfile(source, destination)
@@ -139,7 +142,7 @@ jobs:
       # crates.io token is minted, then kept aside: `cargo publish` packs
       # them again from this same checkout with this same cargo, and each
       # upload is compared with its inspected archive, byte for byte.
-      - name: package + inspect the two .crate files about to be uploaded
+      - name: package + inspect the three .crate files about to be uploaded
         run: |
           python3 scripts/package-inspect.py crates --strict --quiet
           mkdir -p "$RUNNER_TEMP/inspected"
@@ -148,11 +151,12 @@ jobs:
         id: auth
       # --no-verify: `package` built each crate from its own archive at this
       # very commit; a verify build here would run every dependency's build
-      # script next to the registry token. cargo packs reproducibly, and the
-      # cli's packaged lockfile pins the core by the checksum of the core
-      # archive inspected above, so each upload must be that archive: one
-      # that is not stops the job before the next crate.
-      - name: publish lib then cli (skip versions already live)
+      # script next to the registry token. cargo packs reproducibly, and each
+      # packaged lockfile pins the crate before it (the core's the GS1 crate,
+      # the cli's the core) by the checksum of the archive inspected above, so
+      # each upload must be that archive: one that is not stops the job before
+      # the next crate.
+      - name: publish gs1, then lib, then cli (skip versions already live)
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
@@ -162,7 +166,7 @@ jobs:
             curl -fsSL -H "User-Agent: qrcode-barcode-scanner-ci (release gate)" \
               "https://crates.io/api/v1/crates/$1/$2" >/dev/null 2>&1
           }
-          for crate in qrcode-barcode-scanner qrcode-barcode-scanner-cli; do
+          for crate in qrcode-ai-gs1 qrcode-barcode-scanner qrcode-barcode-scanner-cli; do
             if live "$crate" "$ws"; then
               echo "$crate $ws already on crates.io — skip"
               # It must be the archive inspected here: the sparse index records

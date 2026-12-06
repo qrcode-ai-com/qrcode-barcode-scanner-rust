@@ -90,7 +90,7 @@ PLATFORMS = {
 SHIPPED = ("qrcode-barcode-scanner.gemspec", "README.md", "LICENSE", "LICENSE-NOTES.md")
 LIBRARY_SOURCES = re.compile(r"lib/[a-z_/]+\.rb")
 NOTICES = {"LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
-           "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+           "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
            "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 # What rubygems.org shows, and what the gemspec declares.
 FIELDS = {

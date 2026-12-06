@@ -74,7 +74,7 @@ copyFileSync("LICENSE", join("pkg", "LICENSE"));
 for (const file of ["LICENSE-APACHE-2.0", "THIRD-PARTY.md"]) copyFileSync(join("..", "qrcode-ai-scanner", file), join("pkg", file));
 // The notice of the vendored GS1 Barcode Syntax Dictionary, which Apache-2.0 asks every
 // redistribution to carry.
-copyFileSync(join("..", "qrcode-ai-scanner", "third_party", "gs1-syntax-dictionary", "NOTICE"), join("pkg", "NOTICE"));
+copyFileSync(join("..", "qrcode-ai-gs1", "third_party", "gs1-syntax-dictionary", "NOTICE"), join("pkg", "NOTICE"));
 
 writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
 console.log(`patched ${path} → ${pkg.name}@${pkg.version}`);

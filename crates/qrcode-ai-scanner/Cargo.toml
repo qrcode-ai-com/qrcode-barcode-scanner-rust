@@ -20,9 +20,12 @@ engine-rqrr = ["dep:rqrr"]
 # rayon parallelism — native targets only, keep OFF for wasm
 parallel = ["dep:rayon"]
 # ScanReport (de)serialization — the cross-boundary contract
-serde = ["dep:serde", "dep:base64"]
+serde = ["dep:serde", "dep:base64", "qrcode-ai-gs1/serde"]
 
 [dependencies]
+# The GS1 layer (element strings, the AI dictionary and its linters, Digital
+# Link), released in lockstep: exactly this workspace version.
+qrcode-ai-gs1 = { version = "=0.12.3", path = "../qrcode-ai-gs1" }
 rxing = { workspace = true, optional = true }
 rqrr = { workspace = true, optional = true }
 image.workspace = true

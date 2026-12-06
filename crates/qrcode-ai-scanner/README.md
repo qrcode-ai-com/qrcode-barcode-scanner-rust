@@ -200,6 +200,8 @@ Codes of different formats in the same image come back in one report.
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
+GS1 element strings and GS1 Digital Link URIs are read by [`qrcode-ai-gs1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/README.md), the GS1 crate the core depends on, which also works on its own, without an image.
+
 ## The same engine in other runtimes
 
 <p align="center">
@@ -235,7 +237,7 @@ each one starts `qrscan` and hands you its report.
 
 Releases up to 0.10.1 were published as `qrcode-ai-scanner`.
 
-Source license: [MIT](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). A package built from this source holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the reader code derived from rxing), so it is `MIT AND Apache-2.0` and carries `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Published archives retain their own packaged license.
+Source license: [MIT](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). A package built from this source holds the engine with its Apache-2.0 parts (the reader code derived from rxing, and the GS1 Barcode Syntax Dictionary through the `qrcode-ai-gs1` crate it depends on), so it is `MIT AND Apache-2.0` and carries `LICENSE-APACHE-2.0`; the GS1 `NOTICE` travels with `qrcode-ai-gs1`. Published archives retain their own packaged license.
 Read the current
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
 and the license packaged with the exact version you install.

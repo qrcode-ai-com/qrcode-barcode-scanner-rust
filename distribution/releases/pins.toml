@@ -85,6 +85,7 @@ paths = ["distribution/submissions/**"]
 train = "tree"
 paths = [
   "Cargo.toml",
+  "crates/qrcode-ai-scanner/Cargo.toml",
   "crates/qrcode-ai-scanner-cli/Cargo.toml",
   "crates/qrcode-ai-scanner-py/Cargo.toml",
   "crates/qrcode-ai-scanner-py/pyproject.toml",

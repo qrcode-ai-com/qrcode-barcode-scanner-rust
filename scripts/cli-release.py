@@ -202,7 +202,7 @@ COPIED = {
     "LICENSE": "LICENSE",
     "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
     "LICENSING.md": "LICENSING.md",
-    "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+    "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
     "README.md": "distribution/cli/README.md",
     "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md",
 }
@@ -1008,9 +1008,9 @@ def parse_third_party(data, version, target):
 
 # ---------------------------------------------------------------- assemble
 
-# The path crates linked into qrscan, covered by LICENSE, LICENSE-APACHE-2.0, NOTICE, LICENSING.md and
-# THIRD-PARTY.md.
-WORKSPACE_CRATES = frozenset({"qrcode-barcode-scanner", PACKAGE})
+# The path crates linked into qrscan (the GS1 crate, the core and the CLI itself), covered by LICENSE,
+# LICENSE-APACHE-2.0, NOTICE, LICENSING.md and THIRD-PARTY.md.
+WORKSPACE_CRATES = frozenset({"qrcode-ai-gs1", "qrcode-barcode-scanner", PACKAGE})
 
 
 def rustc_name(lines):
@@ -2343,7 +2343,7 @@ FIXTURE_COPIES = {
     "LICENSE": b"GNU AFFERO GENERAL PUBLIC LICENSE, Version 3 (fixture)\n",
     "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0": b"Apache License 2.0, rxing-derived parts (fixture)\n",
     "LICENSING.md": b"# Licensing (fixture)\n",
-    "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE": b"GS1 Barcode Syntax Dictionary notice (fixture)\n",
+    "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE": b"GS1 Barcode Syntax Dictionary notice (fixture)\n",
     "distribution/cli/README.md": b"# qrscan release archives (fixture)\n",
     "crates/qrcode-ai-scanner/THIRD-PARTY.md": b"# Third-party notices (fixture)\n",
 }
@@ -2746,7 +2746,7 @@ def _build_planted(t, fx):
 
 COPY_MEMBERS = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
                 "LICENSING.md": "LICENSING.md",
-                "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+                "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
                 "README.md": "distribution/cli/README.md", "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 UNIX_NAMES = ["anes", "clap", "image", "libc", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli", "rqrr", "rxing",
               "serde_json", "unicode-ident"]

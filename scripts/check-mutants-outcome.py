@@ -587,7 +587,8 @@ def main(argv: list[str] | None = None) -> int:
 
 # ─────────────────────────── self-test ───────────────────────────
 
-GS1 = "crates/qrcode-ai-scanner/src/gs1.rs"
+# A GS1 parser file, in the crate the GS1 layer lives in since it left the core.
+GS1 = "crates/qrcode-ai-gs1/src/parse.rs"
 EQUIVALENT = f"{GS1}:227:15: replace > with >= in split_head"
 HANG = f"{GS1}:228:13: replace -= with /= in split_head"
 DEBT = "crates/qrcode-ai-scanner/src/input.rs:120:14: replace > with >= in validate_dims"
@@ -797,7 +798,7 @@ def self_test() -> int:
             "crates/qrcode-ai-scanner/src/input.rs": {120: "    if width > MAX {"},
         }
         policy = [
-            r"gs1\.rs:227:15: replace > with >= in split_head",
+            r"gs1/src/parse\.rs:227:15: replace > with >= in split_head",
             r"bitstream\.rs:144:53: replace \| with \^ in parse",
             r"input\.rs:120:14: replace > with >= in validate_dims",
         ]

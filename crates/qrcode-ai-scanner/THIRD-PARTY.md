@@ -48,28 +48,30 @@ and stable reads through the scanner's adapter and its occurrence tests.
 
 ## GS1 Barcode Syntax Dictionary
 
-The GS1 element-string validator (`src/gs1/`) is driven by the GS1 Barcode
-Syntax Dictionary, release 2026-01-27, by GS1 AISBL
-(<https://github.com/gs1/gs1-syntax-dictionary>), under the Apache License 2.0:
+The GS1 element-string validator is the crate `qrcode-ai-gs1`, which the scanner
+depends on (`crates/qrcode-ai-gs1/` in the source repository). It is driven by
+the GS1 Barcode Syntax Dictionary, release 2026-01-27, by GS1 AISBL
+(<https://github.com/gs1/gs1-syntax-dictionary>), under the Apache License 2.0.
+In that crate:
 
 - `third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt` and its
   `LICENSE` are copied unchanged; `NOTICE` next to them records the commit,
   the file's SHA-256 and what derives from it;
-- `src/gs1/dict_generated.rs` is generated from the dictionary;
-- `src/gs1/lint/` rewrites the dictionary's reference linters (the GS1 Barcode
+- `src/dict_generated.rs` is generated from the dictionary;
+- `src/lint/` rewrites the dictionary's reference linters (the GS1 Barcode
   Syntax Tests) in Rust: their checks, error codes and messages, with one
-  documented difference; `src/gs1/lint/tables.rs` is generated from their
-  code tables.
+  documented difference; `src/lint/tables.rs` is generated from their code
+  tables.
 
 The validator's tests (not compiled into the library) carry the reference
 linter vectors and test cases rewritten from the GS1 Syntax Engine
 (<https://github.com/gs1/gs1-syntax-engine>), also Apache-2.0 by GS1 AISBL:
-its element-string cases (`src/c-lib/ai.c`) in `src/gs1/syntax_tests/` and its
-Digital Link cases (`src/c-lib/dl.c`) in `src/gs1/digital_link/tests.rs`. The
-Digital Link reader (`src/gs1/digital_link.rs`) takes its primary keys,
+its element-string cases (`src/c-lib/ai.c`) in `src/syntax_tests/` and its
+Digital Link cases (`src/c-lib/dl.c`) in `src/digital_link/tests.rs`. The
+Digital Link reader (`src/digital_link.rs`) takes its primary keys,
 qualifiers and data attributes from the dictionary.
-The compiled library, and so every binary and package built from it, contains
-the dictionary table, the linters and their messages.
+The compiled library, and so every binary and package built from the scanner,
+contains the dictionary table, the linters and their messages.
 
 This notice applies to the copied reader source and to the GS1 material above.
 It does not change the license of the scanner or infer licensing terms for a

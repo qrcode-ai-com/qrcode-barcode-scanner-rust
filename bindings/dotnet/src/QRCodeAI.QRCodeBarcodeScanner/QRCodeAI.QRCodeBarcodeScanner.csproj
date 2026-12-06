@@ -53,7 +53,7 @@
          text, the GS1 notice and the rxing notices. scripts/dotnet-package.py inspect requires them. -->
     <None Include="../../../../LICENSE" Pack="true" PackagePath="/" Visible="false" />
     <None Include="../../../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0" Pack="true" PackagePath="/" Visible="false" />
-    <None Include="../../../../crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../../../../crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE" Pack="true" PackagePath="/" Visible="false" />
     <None Include="../../../../crates/qrcode-ai-scanner/THIRD-PARTY.md" Pack="true" PackagePath="/" Visible="false" />
   </ItemGroup>
 

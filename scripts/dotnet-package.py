@@ -50,7 +50,7 @@ FRAMEWORK = "net8.0"
 LICENSE = "MIT AND Apache-2.0"
 # The license texts at the package's root, each the bytes of its source in this checkout.
 NOTICES = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
-           "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+           "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
            "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 PROJECT_URL = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet"

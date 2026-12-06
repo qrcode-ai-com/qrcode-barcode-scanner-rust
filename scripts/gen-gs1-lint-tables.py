@@ -5,8 +5,8 @@ Usage:
     python3 scripts/gen-gs1-lint-tables.py SRC_DIR [--output PATH]
 
 SRC_DIR is the `src/` directory of a gs1-syntax-dictionary checkout at the release vendored in
-crates/qrcode-ai-scanner/third_party/ (tag 2026-01-27). The default output is
-crates/qrcode-ai-scanner/src/gs1/lint/tables.rs. Standard library only; deterministic output.
+crates/qrcode-ai-gs1/third_party/ (tag 2026-01-27). The default output is
+crates/qrcode-ai-gs1/src/lint/tables.rs. Standard library only; deterministic output.
 
 Extracted tables (each cross-checked between the binary-literal and the hexadecimal forms that
 the reference sources carry, where both exist):
@@ -25,7 +25,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_OUTPUT = ROOT / "crates" / "qrcode-ai-scanner" / "src" / "gs1" / "lint" / "tables.rs"
+DEFAULT_OUTPUT = ROOT / "crates" / "qrcode-ai-gs1" / "src" / "lint" / "tables.rs"
 
 
 class TableError(Exception):

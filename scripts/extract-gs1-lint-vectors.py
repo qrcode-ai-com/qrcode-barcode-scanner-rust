@@ -9,8 +9,8 @@ src/lint_cset64.c taken from commit 022da73889ef5347928b376d383d8d77171a8f69, wh
 CSET 64 fixes made after the tag (the scanner's Linter::Cset64 follows them). Every
 `UNIT_TEST_PASS(gs1_lint_X, "...")` and `UNIT_TEST_FAIL(gs1_lint_X, "...", GS1_LINTER_E,
 "...")` call of the `lint_*.c` files is written as one row. The loop-generated cases of
-lint_gcppos1.c and lint_gcppos2.c are not macro calls; the scanner's
-crates/qrcode-ai-scanner/src/gs1/syntax_tests/lint_vectors.rs ports them by
+lint_gcppos1.c and lint_gcppos2.c are not macro calls; the GS1 crate's
+crates/qrcode-ai-gs1/src/syntax_tests/lint_vectors.rs ports them by
 hand. Standard library only; deterministic output.
 
 Row format, tab-separated, with `\\`, `\\t` and `\\xHH` escapes in the data and markup fields:

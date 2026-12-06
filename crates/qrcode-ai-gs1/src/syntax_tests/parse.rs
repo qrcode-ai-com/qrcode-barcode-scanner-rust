@@ -8,9 +8,9 @@
 //! reference cases that permit them are reduced to the strict verdict.
 
 use super::{GS, codes, from_bracketed, pairs, syntax_codes, transmitted};
-use crate::gs1::issue::IssueCode;
-use crate::gs1::lint::LintCode;
-use crate::gs1::parse::{check_value, parse_element_strings};
+use crate::issue::IssueCode;
+use crate::lint::LintCode;
+use crate::parse::{check_value, parse_element_strings};
 
 const fn lint(code: LintCode) -> IssueCode {
     IssueCode::Lint(code)
@@ -636,7 +636,7 @@ fn dates_follow_the_dictionary_linters() {
         parse_element_strings(data)
             .issues
             .iter()
-            .map(crate::gs1::issue::Issue::to_wire)
+            .map(crate::issue::Issue::to_wire)
             .collect()
     };
     assert_eq!(

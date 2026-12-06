@@ -15,17 +15,19 @@ commercial license is not required for project-authored MIT source.
 ## Packages that ship the engine
 
 The engine holds third-party material under the Apache License 2.0: the
-[GS1 Barcode Syntax Dictionary](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt),
+[GS1 Barcode Syntax Dictionary](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt),
 copied unchanged, the tables and checks generated or rewritten from it, and the reader code
-derived from rxing. A package built from this source that holds the engine (the Rust crate, the
+derived from rxing. A package built from this source that holds the engine (the Rust crates, the
 `qrscan` archives, the Node.js addon and its platform packages, the WebAssembly package, the
 Python wheel, the Flutter package, the Android AAR, the iOS xcframework, the Ruby gems and the
 .NET package) therefore declares `MIT AND Apache-2.0`: MIT for the project-authored source,
 Apache-2.0 for that material, both at once. Each carries the MIT `LICENSE`, the Apache-2.0 text
 `LICENSE-APACHE-2.0` and the GS1
-[NOTICE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE); keep them with
-any copy. RubyGems takes one license identifier per entry, so the gems list `MIT` and
-`Apache-2.0`, which apply together. A wrapper that holds no engine (the Go and PHP packages,
+[NOTICE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE); keep them with
+any copy. On crates.io the GS1 material is a crate of its own, `qrcode-ai-gs1`, which carries
+all three; the core crate `qrcode-barcode-scanner` depends on it, holds no GS1 material of its
+own and carries `LICENSE` and `LICENSE-APACHE-2.0`. RubyGems takes one license identifier per
+entry, so the gems list `MIT` and `Apache-2.0`, which apply together. A wrapper that holds no engine (the Go and PHP packages,
 which run `qrscan`) stays MIT, and the engine it runs keeps its own terms.
 
 ## Published versions and pinned dependencies
@@ -45,7 +47,7 @@ qualification and owner approval.
 
 Retain upstream licenses and notices. The GS1 Barcode Syntax Dictionary and the code generated
 or rewritten from it keep the Apache-2.0 license and the
-[notice](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE) that names them.
+[notice](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE) that names them.
 The copied rxing/ZXing reader source keeps its Apache-2.0
 notices and [license text](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), as described in
 [THIRD-PARTY.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/THIRD-PARTY.md). UniFFI dependencies include MPL-2.0
