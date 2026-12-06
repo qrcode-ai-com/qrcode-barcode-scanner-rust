@@ -24,7 +24,9 @@
     <Authors>QR Code AI</Authors>
     <Description>Read QR codes and barcodes from an image in .NET, in process: QR Code, Data Matrix, Aztec, PDF417, Code 128, EAN and more. The engine is inside the package, and its JSON report is returned unchanged.</Description>
     <PackageTags>qr-code;qrcode;barcode;scanner;reader;data-matrix;code128;ean</PackageTags>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- The native libraries hold the MIT engine and its Apache-2.0 parts: the GS1 Barcode Syntax
+         Dictionary and the reader code derived from rxing. -->
+    <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryType>git</RepositoryType>
@@ -47,6 +49,12 @@
     <None Remove="runtimes/**/*" />
     <None Include="runtimes/**/*" Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="../../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <!-- The license texts of what the package holds, at its root: the MIT LICENSE, the Apache-2.0
+         text, the GS1 notice and the rxing notices. scripts/dotnet-package.py inspect requires them. -->
+    <None Include="../../../../LICENSE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../../../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../../../../crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../../../../crates/qrcode-ai-scanner/THIRD-PARTY.md" Pack="true" PackagePath="/" Visible="false" />
   </ItemGroup>
 
   <ItemGroup>

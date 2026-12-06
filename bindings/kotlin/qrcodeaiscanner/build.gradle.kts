@@ -87,8 +87,9 @@ dependencies {
 // .github/workflows/kotlin-publication.yml proves it on an emulator.
 tasks.withType<GenerateModuleMetadata>().configureEach { enabled = false }
 
-// Every copy of the AAR carries its license files at its root: the MIT license of the binding
-// and the notices of the native library inside it (bindings/kotlin/LICENSE-NOTES.md).
+// Every copy of the AAR carries its license files at its root: the MIT license of the binding,
+// the Apache-2.0 text and the notices of the native library inside it
+// (bindings/kotlin/LICENSE-NOTES.md).
 // scripts/maven-central-bundle.py refuses an AAR without them.
 tasks.withType<Zip>().matching { it.name == "bundleReleaseAar" }.configureEach {
     from(
@@ -96,6 +97,7 @@ tasks.withType<Zip>().matching { it.name == "bundleReleaseAar" }.configureEach {
         rootDir.resolve("LICENSE-NOTES.md"),
         rootDir.resolve("../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0"),
         rootDir.resolve("../../crates/qrcode-ai-scanner/THIRD-PARTY.md"),
+        rootDir.resolve("../../crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE"),
     )
 }
 
@@ -118,10 +120,12 @@ publishing {
                 )
                 url.set("https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android")
                 licenses {
-                    // Project-authored source is MIT; dependencies retain their own notices.
+                    // One entry, the SPDX expression: the native library holds the MIT engine and
+                    // its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary and the reader code
+                    // derived from rxing). Several entries would read as a choice between them.
                     license {
-                        name.set("MIT")
-                        url.set("https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE")
+                        name.set("MIT AND Apache-2.0")
+                        url.set("https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md")
                     }
                 }
                 developers {

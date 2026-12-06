@@ -138,8 +138,9 @@ jobs:
           if-no-files-found: error
 
   # The npm packages assembled exactly as they publish, on every run: the
-  # per-target dirs napi generates — each given the MIT LICENSE, since
-  # `napi create-npm-dirs` writes only package.json + README — the main
+  # per-target dirs napi generates — each given the MIT LICENSE, the Apache-2.0
+  # text and the GS1 notice, since `napi create-npm-dirs` writes only
+  # package.json + README — the main
   # package pinning every one of them, then every tarball packed once and read
   # back. The tarballs are the artifact `publish-native` uploads, unchanged.
   pack-native:
@@ -185,6 +186,10 @@ jobs:
           for dir in npm/*/; do
             cp ../../distribution/npm/README.md "$dir/README.md"
           done
+      # Each platform package holds the engine's addon: the Apache-2.0 text and
+      # the GS1 notice ride beside the MIT text, listed in its `files`.
+      - name: the Apache-2.0 text and the notice in every platform package
+        run: node ../../scripts/add-npm-platform-notices.mjs npm/*/
       # The release set, packed once and read back: the main package with its
       # pins (all six, this version) and exactly one platform package per pin.
       - name: pack + inspect the release set

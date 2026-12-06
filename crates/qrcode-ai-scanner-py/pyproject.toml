@@ -10,11 +10,15 @@ name = "qrcode-barcode-scanner"
 description = "QR decoding + scannability scoring for artistic, AI-generated, and photo-captured QR codes — Rust core via PyO3."
 requires-python = ">=3.9"
 readme = "README.md"
-license = "MIT"
-# PEP 639: the MIT text ships in the wheel (.dist-info/licenses/) and the
-# sdist. It is this directory's copy of the root LICENSE (maturin packs from
-# here, so the root file never reached a 0.9.0 archive).
-license-files = ["LICENSE"]
+# The extension module holds the engine: its MIT source and its Apache-2.0
+# parts, the vendored GS1 Barcode Syntax Dictionary and the reader code derived
+# from rxing (LICENSING.md).
+license = "MIT AND Apache-2.0"
+# PEP 639: the license texts ship in the wheel (.dist-info/licenses/) and the
+# sdist: this directory's copies of the root LICENSE, of the Apache-2.0 text and
+# of the GS1 notice (maturin packs from here, so the root file never reached a
+# 0.9.0 archive).
+license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE"]
 keywords = ["qrcode", "qr", "scanner", "decoder", "barcode", "validation"]
 classifiers = [
   "Programming Language :: Rust",

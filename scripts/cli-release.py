@@ -202,6 +202,7 @@ COPIED = {
     "LICENSE": "LICENSE",
     "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
     "LICENSING.md": "LICENSING.md",
+    "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
     "README.md": "distribution/cli/README.md",
     "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md",
 }
@@ -1007,7 +1008,8 @@ def parse_third_party(data, version, target):
 
 # ---------------------------------------------------------------- assemble
 
-# The path crates linked into qrscan, covered by LICENSE, LICENSING.md and THIRD-PARTY.md.
+# The path crates linked into qrscan, covered by LICENSE, LICENSE-APACHE-2.0, NOTICE, LICENSING.md and
+# THIRD-PARTY.md.
 WORKSPACE_CRATES = frozenset({"qrcode-barcode-scanner", PACKAGE})
 
 
@@ -1165,9 +1167,10 @@ def source_md(info):
         "whose sha256 equals that checksum. build-info.json also lists the crates used only to",
         "build qrscan (`build_dependencies`).", "",
         "## License and notice files", "",
-        "- LICENSE: the MIT text that covers qrscan and its engine.",
-        "- LICENSING.md: how the engine is licensed.",
-        "- LICENSE-APACHE-2.0 and THIRD-PARTY.md: the notices of the engine's parts derived from rxing.",
+        "- LICENSE: the MIT text of qrscan and its engine source.",
+        "- LICENSING.md: how the engine is licensed (MIT AND Apache-2.0).",
+        "- LICENSE-APACHE-2.0, NOTICE and THIRD-PARTY.md: the Apache-2.0 text, the notice of the GS1",
+        "  Barcode Syntax Dictionary the engine holds, and the notices of its parts derived from rxing.",
         "- THIRD-PARTY-LICENSES.txt: the license and notice texts of the linked crates.",
         f"- {STD_MEMBER}: the notices of the Rust standard library linked into qrscan.", "",
         "## Signing", "",
@@ -2340,6 +2343,7 @@ FIXTURE_COPIES = {
     "LICENSE": b"GNU AFFERO GENERAL PUBLIC LICENSE, Version 3 (fixture)\n",
     "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0": b"Apache License 2.0, rxing-derived parts (fixture)\n",
     "LICENSING.md": b"# Licensing (fixture)\n",
+    "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE": b"GS1 Barcode Syntax Dictionary notice (fixture)\n",
     "distribution/cli/README.md": b"# qrscan release archives (fixture)\n",
     "crates/qrcode-ai-scanner/THIRD-PARTY.md": b"# Third-party notices (fixture)\n",
 }
@@ -2741,8 +2745,9 @@ def _build_planted(t, fx):
 
 
 COPY_MEMBERS = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
-                "LICENSING.md": "LICENSING.md", "README.md": "distribution/cli/README.md",
-                "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
+                "LICENSING.md": "LICENSING.md",
+                "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+                "README.md": "distribution/cli/README.md", "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 UNIX_NAMES = ["anes", "clap", "image", "libc", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli", "rqrr", "rxing",
               "serde_json", "unicode-ident"]
 
@@ -2777,8 +2782,8 @@ def archive_rows(raw, zipped):
 def check_archive(t, fx, label, raw, builds, target, actions):
     zipped, name = family(target) == "windows", "qrscan.exe" if family(target) == "windows" else "qrscan"
     stem, build = f"qrcode-barcode-scanner-cli-0.11.0-{target}", builds / f"cli-build-{target}"
-    members = ["COPYRIGHT-rust-std.html", "LICENSE", "LICENSE-APACHE-2.0", "LICENSING.md", "README.md", "SOURCE.md",
-               "THIRD-PARTY-LICENSES.txt", "THIRD-PARTY.md", "build-info.json", name]
+    members = ["COPYRIGHT-rust-std.html", "LICENSE", "LICENSE-APACHE-2.0", "LICENSING.md", "NOTICE", "README.md",
+               "SOURCE.md", "THIRD-PARTY-LICENSES.txt", "THIRD-PARTY.md", "build-info.json", name]
     head, rows, data = archive_rows(raw, zipped)
     if zipped:
         stamp = time.gmtime(EPOCH)

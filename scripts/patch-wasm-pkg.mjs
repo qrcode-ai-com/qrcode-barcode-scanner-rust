@@ -20,7 +20,9 @@ const EXAMPLE_FILES = ["headless.html", "headless.js", "camera.html", "camera.js
 pkg.name = "@qrcode-ai-com/qrcode-barcode-scanner-wasm";
 pkg.description =
   "QR and barcode decoding + scannability scoring — one portable browser WASM with camera, tracking and overlay modules, plus optional URL destination checks";
-pkg.license = "MIT";
+// The module holds the engine: its MIT source and its Apache-2.0 parts, the GS1 Barcode Syntax
+// Dictionary and the reader code derived from rxing (LICENSING.md).
+pkg.license = "MIT AND Apache-2.0";
 pkg.homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript";
 pkg.repository = {
   type: "git",
@@ -32,7 +34,7 @@ pkg.keywords = ["qrcode", "qr", "scanner", "wasm", "browser", "artistic-qr", "ai
 // One physical WASM: build-info.json links its bytes to the compiled inputs,
 // recipe and tools (scripts/wasm_provenance.py writes it after this patch).
 pkg.files = ["qrcode-barcode-scanner.js", "qrcode-barcode-scanner.d.ts", "qrcode-barcode-scanner_bg.wasm", "build-info.json",
-  ...COPIED_FILES, ...EXAMPLE_FILES, "report-types.d.ts", "LICENSE", "LICENSE-APACHE-2.0", "THIRD-PARTY.md"];
+  ...COPIED_FILES, ...EXAMPLE_FILES, "report-types.d.ts", "LICENSE", "LICENSE-APACHE-2.0", "NOTICE", "THIRD-PARTY.md"];
 pkg.exports = {
   ".": { types: "./qrcode-barcode-scanner.d.ts", import: "./qrcode-barcode-scanner.js", default: "./qrcode-barcode-scanner.js" },
   "./auto": { types: "./auto.d.ts", import: "./auto.js", default: "./auto.js" },
@@ -70,6 +72,9 @@ for (const file of EXAMPLE_FILES) copyFileSync(join(...file.split("/")), join("p
 // pkg/ from scratch every time, so the crate's copy is pinned in here.
 copyFileSync("LICENSE", join("pkg", "LICENSE"));
 for (const file of ["LICENSE-APACHE-2.0", "THIRD-PARTY.md"]) copyFileSync(join("..", "qrcode-ai-scanner", file), join("pkg", file));
+// The notice of the vendored GS1 Barcode Syntax Dictionary, which Apache-2.0 asks every
+// redistribution to carry.
+copyFileSync(join("..", "qrcode-ai-scanner", "third_party", "gs1-syntax-dictionary", "NOTICE"), join("pkg", "NOTICE"));
 
 writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
 console.log(`patched ${path} → ${pkg.name}@${pkg.version}`);

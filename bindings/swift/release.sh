@@ -74,7 +74,10 @@ xcodebuild -create-xcframework \
   -output build/QrcodeAiScannerFFI.xcframework
 
 echo "==> zipping + computing the SwiftPM checksum"
-cp LICENSE LICENSING.md build/QrcodeAiScannerFFI.xcframework/
+cp LICENSE LICENSING.md crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 \
+  crates/qrcode-ai-scanner/THIRD-PARTY.md \
+  crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE \
+  build/QrcodeAiScannerFFI.xcframework/
 (cd build && rm -f QrcodeAiScannerFFI.xcframework.zip \
   && zip -qry QrcodeAiScannerFFI.xcframework.zip QrcodeAiScannerFFI.xcframework)
 CHECKSUM="$(swift package compute-checksum build/QrcodeAiScannerFFI.xcframework.zip)"
