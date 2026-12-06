@@ -53,8 +53,9 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   # The toolchain CI tests (ci.yml RUST_TOOLCHAIN).
   RUST_TOOLCHAIN: "1.99.1"
-  # The generator release that targets the UniFFI line of the crate (0.31).
-  BINDGEN_TAG: v0.11.1+v0.31.0
+  # The generator release that targets the UniFFI line of the crate (0.32). Its --config still
+  # takes a flat uniffi.toml (bindings/dotnet/uniffi.toml), unlike uniffi-bindgen since 0.32.
+  BINDGEN_TAG: v0.12.1+v0.32.2
   PROJECT: bindings/dotnet/src/QRCodeAI.QRCodeBarcodeScanner
 
 jobs:
@@ -116,7 +117,7 @@ jobs:
           version=$(python -c "import re, pathlib; print(re.search(r'(?m)^\[workspace\.package\]\r?\nversion = \"([^\"]+)\"', pathlib.Path('Cargo.toml').read_text())[1])")
           echo "ENGINE_VERSION=$version" >> "$GITHUB_ENV"
           echo "engine $version"
-      # The crate is its own cargo root, with its own lock: UniFFI 0.31.2.
+      # The crate is its own cargo root, with its own lock: UniFFI 0.32.2.
       - name: Build the native library with the locked UniFFI
         run: |
           cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml

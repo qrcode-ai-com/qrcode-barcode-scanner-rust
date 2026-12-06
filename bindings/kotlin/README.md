@@ -133,7 +133,7 @@ wire grows by additive keys and enum values (pipeline 5 added
 values such as `geometry.kind` as `String` or with an unknown fallback. Run it
 off the main thread — the scan is synchronous.
 
-UniFFI 0.31 emits the API into the package `uniffi.qrcode_ai_scanner_uniffi`
+UniFFI 0.32 emits the API into the package `uniffi.qrcode_ai_scanner_uniffi`
 (derived from the crate's `[lib] name`), while the `.so`/AAR ships under the
 module `namespace` `studio.supernovae.qrcodeaiscanner`:
 

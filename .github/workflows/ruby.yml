@@ -86,7 +86,7 @@ jobs:
           version=$(python3 -c "import tomllib; print(tomllib.load(open('Cargo.toml', 'rb'))['workspace']['package']['version'])")
           echo "ENGINE_VERSION=$version" >> "$GITHUB_ENV"
           echo "engine $version"
-      # The crate is its own cargo root, with its own lock: UniFFI 0.31.2.
+      # The crate is its own cargo root, with its own lock: UniFFI 0.32.2.
       - name: Build the native library with the locked UniFFI
         run: |
           cargo build --release --locked --manifest-path "$UNIFFI_CRATE/Cargo.toml"
@@ -94,6 +94,7 @@ jobs:
       # Generated from the library that was just built, by the uniffi-bindgen of the same crate,
       # never from a checked-in file. The five gems carry this one file: the libraries built at
       # their floor through cargo-zigbuild have no symbol table, the only place it is read from.
+      # --config takes a global config file ([defaults], [crates.<name>]): bindings/ruby/uniffi.toml.
       - name: Generate the Ruby from the built library
         run: |
           cargo run --release --locked --manifest-path "$UNIFFI_CRATE/Cargo.toml" --bin uniffi-bindgen -- \

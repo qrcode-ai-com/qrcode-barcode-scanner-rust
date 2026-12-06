@@ -5,7 +5,7 @@
 // between the generated `.swift` and the compiled `.a`).
 fn main() {
     // NB: the entry point is `uniffi_bindgen_swift` (no `_main` suffix) in
-    // uniffi 0.31.x — the mobile plan §3.2 sketch wrote `_main`, which does not
-    // exist in this version. Corrected here (compile-verified against 0.31.2).
+    // uniffi 0.31 and 0.32 — the mobile plan §3.2 sketch wrote `_main`, which
+    // does not exist. Corrected here (compile-verified against 0.31.2).
     uniffi::uniffi_bindgen_swift()
 }
