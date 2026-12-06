@@ -250,7 +250,7 @@
                 "type": "string"
               },
               "element_string": {
-                "description": "gs1_digital_link only: the element string the URI states, as a reader transmits it (a GS, 0x1D, after a variable-length value that another follows). Key absent when the URI's GS1 data has an issue; an issue of the URI's form alone leaves it.",
+                "description": "gs1_digital_link only: the element string the URI states, as a reader transmits it (a GS, 0x1D, after a variable-length value that another follows). Key absent when the URI's GS1 data has an issue (an issue of the URI's form alone leaves it), and for a compressed URI.",
                 "type": "string"
               },
               "canonical": {
@@ -265,7 +265,7 @@
                 }
               },
               "compressed": {
-                "description": "gs1_digital_link only: a compressed URI, whose final path segment is an EPC binary string (SGTIN-96) the scanner decompressed offline to elements; an issue of the URI's form, so the URI is not conformant and canonical is its uncompressed form. Key absent when false.",
+                "description": "gs1_digital_link only: a compressed URI, whose final path segment is an EPC binary string (SGTIN-96) the scanner decompressed offline to elements; an issue of the URI's form, so the URI is not conformant. The compressed form carries no check digit: the keys are unverified and nothing is derived from them (gtin is null; requisites, element_string and canonical are absent). Key absent when false.",
                 "type": "boolean"
               }
             }

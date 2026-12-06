@@ -186,16 +186,17 @@ void main() {
       expect(dl.canonical, 'https://id.gs1.org/01/09506000134352');
       expect(dl.ignored, ['src=mail']);
       final compressed = ScanReport.parse(report(
-              '{"kind":"gs1_digital_link","url":"https://example.com/exMBZFlvQMDly-mRqD?src=mail","elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}],"gtin":"09528765123457","conformant":false,"issues":["x"],"element_string":"010952876512345721123456789123","canonical":"https://id.gs1.org/01/09528765123457/21/123456789123","ignored":["src=mail"],"compressed":true}'))
+              '{"kind":"gs1_digital_link","url":"https://example.com/exMBZFlvQMDly-mRqD?src=mail","elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}],"gtin":null,"conformant":false,"issues":["x"],"ignored":["src=mail"],"compressed":true}'))
           .detections
           .single
           .payload as PayloadGs1DigitalLink;
       expect(compressed.compressed, isTrue);
-      expect(compressed.gtin, '09528765123457');
+      expect(compressed.gtin, isNull);
+      expect(compressed.requisites, isEmpty);
       expect(compressed.elements.map((e) => '${e.ai}=${e.value}'),
           ['01=09528765123457', '21=123456789123']);
-      expect(compressed.canonical,
-          'https://id.gs1.org/01/09528765123457/21/123456789123');
+      expect(compressed.elementString, isNull);
+      expect(compressed.canonical, isNull);
       expect(compressed.ignored, ['src=mail']);
     });
   });

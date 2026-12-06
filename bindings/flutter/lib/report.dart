@@ -458,17 +458,21 @@ class PayloadGs1DigitalLink implements Payload {
   String get kind => 'gs1_digital_link';
   final String url;
   final List<Gs1Element> elements;
+
+  /// The AI (01) path value when the primary key is a GTIN; null for a
+  /// [compressed] URI, whose keys carry no check.
   final String? gtin;
   final bool conformant;
   final List<String> issues;
 
   /// Requirements of the trade item that the URI's AIs do not meet, as for
-  /// [PayloadGs1.requisites]; they do not affect [conformant].
+  /// [PayloadGs1.requisites]; they do not affect [conformant]. Empty for a
+  /// [compressed] URI.
   final List<String> requisites;
 
   /// The element string the URI states, as a reader transmits it (a GS,
   /// 0x1D, after a variable-length value that another follows). Null when
-  /// the URI's GS1 data has an issue.
+  /// the URI's GS1 data has an issue, and for a compressed URI.
   final String? elementString;
 
   /// The canonical form of the URI (DL URI Syntax 1.7.0 §4.12):
@@ -482,8 +486,10 @@ class PayloadGs1DigitalLink implements Payload {
 
   /// A compressed URI: its final path segment is an EPC binary string
   /// (SGTIN-96) decompressed offline to [elements], an issue of the URI's
-  /// form, so the URI is not conformant and [canonical] is its uncompressed
-  /// form.
+  /// form, so the URI is not conformant. The compressed form carries no
+  /// check digit: the keys are unverified and nothing is derived from them
+  /// ([gtin], [elementString] and [canonical] are null, [requisites] is
+  /// empty).
   final bool compressed;
   const PayloadGs1DigitalLink(
       {required this.url,
