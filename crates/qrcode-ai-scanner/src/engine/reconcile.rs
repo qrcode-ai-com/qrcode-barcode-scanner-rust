@@ -2570,6 +2570,24 @@ mod tests {
         assert_eq!(many.places.last().map(|place| place[0].x), Some(1400.0));
     }
 
+    /// A GS1 `DataBar` read of `raw` whose linkage flag is `linked`.
+    fn databar(n: u32, raw: &[u8], linked: bool) -> Read {
+        let mut read = fnc1(read(n, raw, Unobserved, X, NOWHERE), Fnc1::First);
+        read.symbology = Symbology::DataBar;
+        read.linked_composite = linked;
+        read
+    }
+
+    #[test]
+    fn a_fold_keeps_a_composite_link_that_either_read_announces() {
+        let raw = b"0109506000134352";
+        for (own, theirs) in [(false, true), (true, false), (true, true), (false, false)] {
+            let mut folded = databar(0, raw, own);
+            folded.fold(databar(1, raw, theirs));
+            assert_eq!(folded.linked_composite, own || theirs, "{own} {theirs}");
+        }
+    }
+
     #[test]
     fn a_refused_stream_remembers_eight_symbols_then_withholds_anywhere() {
         let mut refused = Refused::new(port(b"abc", Some(0.0)), 0);

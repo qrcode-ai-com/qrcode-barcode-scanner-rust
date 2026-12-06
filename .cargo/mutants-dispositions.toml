@@ -225,6 +225,49 @@
 # two alone missed. No entry moved. Now 52 equivalent · 13
 # timeout-structural · 1 debt.
 
+# Re-anchored and extended (2026-12-06) after deep-checks run 47574757988
+# (tree 785bc88b), the first to judge the dictionary-driven GS1 syntax layer.
+# The four entries of the hand-written GS1 parser had left with it on that
+# tree (three equivalent, one timeout-structural): 49 equivalent · 12
+# timeout-structural · 1 debt. The run reported 32 missed or timed-out
+# mutants without a disposition.
+# Ten were entries moved by the GS1-128 and syntax-layer changes, moved again
+# by the symbology identifier and Digital Link changes; has_pair of
+# content.rs, which still matched on 785bc88b, moved with the latter. Each of
+# the eleven is anchored on the tree of the commit that carries this
+# paragraph, at the one line holding its statement unchanged, the column
+# too: reconcile.rs 247 -> 260 and 350 -> 365, rxing_engine.rs 538 -> 1159
+# and 647 -> 1268, ladder.rs Run::reread 1073 -> 1088, Run::rescue_stage
+# 1225 -> 1240, Run::collect_attempt 1303 -> 1318, Run::stage 1535 -> 1550
+# and exclude_matrix_regions 2101 -> 2116, lib.rs 112 -> 122, content.rs
+# 246 -> 249. Every function body equals the one of 680737a9, where the
+# entries last matched, except Read::fold, which also unites the composite
+# link and the symbology identifier below the comparison its entry names;
+# the occurrence code the footprint argument reads is unchanged, and no new
+# code reads a collected refusal's grid. The lib.rs and ladder.rs exclusions
+# of .cargo/mutants.toml, the line numbers of their comments and the
+# self-test anchors of scripts/check-mutants-outcome.py (the Run::finish
+# sibling 2398 -> 2413) moved with them.
+# The other 22 are new. Tests now kill fifteen: the composite link a fold
+# keeps from either read (`|=` -> `&=`); every row of Table 7-6
+# (predefined_total_length's arm 4); coupon data with two or three excess
+# characters, where `len - at` and `len / at` part; the two-digit year
+# window, pinned on lint_year itself, since a linter reads only whether the
+# year is a leap year; years 0001 and 0004, where the year is the century
+# digits alone (`* 100 +` -> `* 100 -`: a leap rule that only `YY` decides
+# otherwise); a bad percent sequence right after a good one, in a check that
+# .config/nextest.toml runs first and alone, so the step that stays at the
+# start of the data fails it before any test that would spin starts; a
+# letter among the data of a check digit whose code point completes the sum;
+# an unknown AI of prefix 31 followed by another element; data no AI can be
+# read at, followed by a separator and an element (three mutants); a starved
+# component of a value as long as its components need (validate_value, on a
+# component shape no dictionary entry has); and a fourth AI character that is
+# no digit (implied_decimals). The Code 128 match arm of 785bc88b is gone:
+# code128_fnc1 was rewritten, and rows for a change from Code C or B to Code
+# A pin the same behavior there. Four are equivalent and two can only hang,
+# argued below. Now 53 equivalent · 14 timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -407,7 +450,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 247
+line = 260
 column = 43
 mutation = "replace < with <= in Read::fold"
 category = "equivalent"
@@ -419,7 +462,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 350
+line = 365
 column = 13
 mutation = "replace / with * in same_symbol"
 category = "equivalent"
@@ -433,7 +476,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 538
+line = 1159
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -444,7 +487,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 647
+line = 1268
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -453,8 +496,51 @@ reason = """\
   at the first point missing — what `_ => None` returns; three points keep their own arm"""
 
 [[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/lint/datetime.rs"
+line = 40
+column = 34
+mutation = "replace < with <= in digits_of_length"
+category = "equivalent"
+reason = """\
+  the comparison runs only inside `if data.len() != expected`, where the two lengths never are \
+  equal, so `<=` and `<` answer alike for every input and pick the same code"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/lint/datetime.rs"
+line = 144
+column = 34
+mutation = "replace < with <= in hhmi"
+category = "equivalent"
+reason = """\
+  the comparison runs only in the else of `split_at_checked(2).filter(|_| data.len() == 4)`, \
+  which data of four bytes never reaches (its split at 2 succeeds and passes the filter), so \
+  `<=` and `<` answer alike for every length that gets there"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/parse.rs"
+line = 148
+column = 27
+mutation = "replace < with <= in concatenated"
+category = "equivalent"
+reason = """\
+  next_separator returns at most `end`, so `<=` differs only at stop == end, where it sets pos \
+  to end + 1 instead of end: the loop's `while pos < end` stops on both, and nothing reads pos \
+  after the loop"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/parse.rs"
+line = 165
+column = 25
+mutation = "replace < with <= in concatenated"
+category = "equivalent"
+reason = """\
+  value_end starts at most at next_separator's result, which is at most `end`, and the loop \
+  stops at the first character boundary; with `<=` its one extra test, at value_end == end, \
+  finds `is_char_boundary(end)` true (the string's length always is one) and stops as `<` does"""
+
+[[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1225
+line = 1240
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -466,7 +552,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1303
+line = 1318
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -481,7 +567,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1535
+line = 1550
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -493,7 +579,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2101
+line = 2116
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -504,13 +590,13 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/lib.rs"
-line = 112
+line = 122
 column = 9
 mutation = "replace Scanner::builder -> ScannerBuilder with Default::default()"
 category = "equivalent"
 reason = """\
   the body already is ScannerBuilder::default() and the return type pins Default::default() to \
-  that same call — .cargo/mutants.toml lib.rs 112:9"""
+  that same call — .cargo/mutants.toml lib.rs 122:9"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/matrix/zigzag.rs"
@@ -756,7 +842,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/content.rs"
-line = 246
+line = 249
 column = 15
 mutation = "replace += with *= in has_pair"
 category = "timeout-structural"
@@ -849,8 +935,30 @@ reason = """\
   (bit 12 and up) and every version word (bit 14 and up) spin (TIMEOUT in run 38105646991)"""
 
 [[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/lint/simple.rs"
+line = 136
+column = 18
+mutation = "replace += with *= in pcenc"
+category = "timeout-structural"
+reason = """\
+  `position *= 1` leaves the index on the byte it just read, so the walk spins on the first byte \
+  outside a percent sequence; data with none (empty, or percent sequences only) returns as \
+  before — only a hang tells them apart (TIMEOUT in run 47574757988)"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/parse.rs"
+line = 166
+column = 23
+mutation = "replace += with *= in concatenated"
+category = "timeout-structural"
+reason = """\
+  `value_end *= 1` never leaves a byte inside a multi-byte character, so the first value whose \
+  end falls inside one spins; any other value never enters the loop — only a hang tells them \
+  apart (TIMEOUT in run 47574757988)"""
+
+[[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1073
+line = 1088
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"

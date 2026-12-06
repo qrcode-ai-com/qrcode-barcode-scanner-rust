@@ -157,6 +157,66 @@ fn d5_ais_outside_the_dictionary_are_not_conformant() {
 }
 
 #[test]
+fn an_unknown_ai_takes_the_predefined_length_of_its_prefix() {
+    // (3170) and (418) are not in the dictionary, but every element string of prefix 31 has
+    // 10 characters and every one of prefix 41 has 16 (GenSpecs 7.8.3, Table 7-6): the value
+    // ends there, and the element string after it is read with no separator between them
+    let gtin_then_lot = [
+        Gs1Element {
+            ai: "01".into(),
+            value: "09506000134352".into(),
+        },
+        Gs1Element {
+            ai: "10".into(),
+            value: "ABC".into(),
+        },
+    ];
+    let parsed = parse_element_string("0109506000134352317000075010ABC");
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (3170) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
+          (GenSpecs 3.2, Table 3-1)"
+        ]
+    );
+    assert_eq!(parsed.elements, gtin_then_lot);
+    let parsed = parse_element_string("0109506000134352418950600013435210ABC");
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (418) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
+          (GenSpecs 3.2, Table 3-1)"
+        ]
+    );
+    assert_eq!(parsed.elements, gtin_then_lot);
+}
+
+#[test]
+fn data_no_ai_can_be_read_at_is_skipped_to_the_next_separator() {
+    // no AI starts with `XY`, and Table 7-5 assigns it no AI length (GenSpecs 7.8.2): one
+    // issue, and the parser reads on after the separator, which raises none of its own
+    let parsed = parse_element_string(&format!("XY12{GS_S}0109506000134352"));
+    assert_eq!(
+        parsed.issues,
+        ["no AI can be read at 'XY12' (GenSpecs 7.8.2, Table 7-5)"]
+    );
+    assert_eq!(
+        parsed.elements,
+        [Gs1Element {
+            ai: "01".into(),
+            value: "09506000134352".into()
+        }]
+    );
+    // at the end of the data, nothing follows it
+    let parsed = parse_element_string(&format!("0109506000134352{GS_S}5012"));
+    assert_eq!(
+        parsed.issues,
+        ["no AI can be read at '5012' (GenSpecs 7.8.2, Table 7-5)"]
+    );
+    assert_eq!(parsed.gtin.as_deref(), Some("09506000134352"));
+}
+
+#[test]
 fn d6_dates_are_checked_against_their_month() {
     let date = |yymmdd: &str| parse_element_string(&format!("010950600013435217{yymmdd}"));
     // 31 February does not exist
@@ -248,6 +308,9 @@ fn check_digit_known_goods() {
     assert!(!check_digit_ok("09506000134353"));
     assert!(!check_digit_ok(""));
     assert!(!check_digit_ok("12a4"));
+    // a letter among the data digits is refused even where the sum of its code point would
+    // complete to the check digit (`a` counts 97 - 48 = 49: 1, 2, 49 complete to 8)
+    assert!(!check_digit_ok("12a8"));
     assert!(check_digit_ok("0"));
     assert!(!check_digit_ok("1"));
 }

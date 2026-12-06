@@ -151,3 +151,17 @@ pub(crate) fn hhmi(data: &[u8]) -> LintResult {
     hh(hours)?;
     mi(minutes).map_err(|error| error.shifted(2))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::lint_year;
+
+    #[test]
+    fn two_digit_years_map_through_the_reference_horizon() {
+        // Both ends of both centuries of the window. A linter reads only whether the year is
+        // a leap year, never the year itself, so the mapping is pinned here.
+        for (yy, year) in [(72, 1972), (99, 1999), (0, 2000), (4, 2004), (71, 2071)] {
+            assert_eq!(lint_year(yy), year, "{yy:02}");
+        }
+    }
+}
