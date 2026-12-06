@@ -112,8 +112,8 @@ the report example of the spec and one self-test value
 fails while a mention differs from what it follows.
 
 `sync-version` rewrites the hand-spelled version surfaces (`bindings/flutter/rust/Cargo.toml`
-· py · uniffi · the cli core pin · `pubspec.yaml` · `build.gradle.kts` ·
-`package.json`), the Flutter example lockfile's entry for the plugin, **and**
+· py · uniffi · the cli core pin · the core's exact GS1 pin (`=X.Y.Z`) · `pubspec.yaml` ·
+`build.gradle.kts` · `package.json`), the Flutter example lockfile's entry for the plugin, **and**
 the version-pinned doc coordinate (the JitPack coordinate line in
 `bindings/kotlin/README.md`), then prints the five-lockfile regeneration loop
 (workspace, py, uniffi, flutter/rust, fuzz). `--check` verifies without
@@ -513,7 +513,7 @@ repository tokens — hence step 0, at merge.
 
 | Workflow › job | Environment | Credential | What it uploads |
 |---|---|---|---|
-| crates-publish › publish | `crates-io` | crates.io trusted publishing: `rust-lang/crates-io-auth-action` trades the OIDC token for a 30-minute crates.io token | both crates, packed (`cargo package --locked --no-verify`) and inspected in the job before the token is minted; each upload compared with its inspected archive, byte for byte |
+| crates-publish › publish | `crates-io` | crates.io trusted publishing: `rust-lang/crates-io-auth-action` trades the OIDC token for a 30-minute crates.io token | the three crates in dependency order (`qrcode-ai-gs1`, `qrcode-barcode-scanner`, `qrcode-barcode-scanner-cli`), packed (`cargo package --locked --no-verify`) and inspected in the job before the token is minted; each upload compared with its inspected archive, byte for byte |
 | npm-publish › publish-native · publish-wasm | `npm` | npm trusted publishing (npm CLI ≥ 11.5.1 on Node 24), provenance attested automatically; a version the owner uploads by hand (the first under a new name) carries no npm provenance | the very tarballs pack-native and build-wasm packed and inspected, read back again in the job and uploaded unchanged with `npm publish <tarball> --ignore-scripts`; each `npm publish` first checks that its operand is an absolute path to a regular `.tgz` file whose path and sha256 the in-job re-inspection recorded, and stops the job otherwise; after every upload, and for a version already live, the registry's `dist.integrity` must be that tarball's sha512 |
 | python › release | `release` | PyPI trusted publishing: a pending publisher on the new project `qrcode-barcode-scanner` (owner step 5); the 0.9.0 files of the former project `qrcode-ai-scanner` carry PEP 740 attestations | `dist/`, read back in the job: exactly one wheel per row of the wheels matrix and the sdist; before the upload, every file PyPI already serves at the version must be the one read back (sha256), and PyPI may serve no other file there, so `skip-existing` (which goes by file name) skips only proven copies |
 | flutter › publish | `pub` | pub.dev automated publishing; a pushed tag only (pub.dev accepts no other trigger) | the portable archive created once by the unprivileged stage job and consumed by host/native checks; extracted outside the checkout, re-inspected with `package-inspect.py flutter --package-root … --strict --release-set --record …`, with file hashes checked immediately before publishing (dormant pending owner step 6) |
@@ -526,7 +526,8 @@ required only where a registry has no OIDC path: the first version of a NEW
 crate on crates.io, the first version of a NEW npm package (a new napi
 target, say — or `npm stage publish`), and pub.dev's first upload, which
 must be a user's. 0.11.0 is the first version under every package's new
-name: [First publication of a new name](#first-publication-of-a-new-name),
+name, and the GS1 crate `qrcode-ai-gs1` has its own first version:
+[First publication of a new name](#first-publication-of-a-new-name),
 after the owner steps, says how those first versions go up.
 
 **Lanes that need a stored token do not live here.** The owner decided on
@@ -772,8 +773,9 @@ performs them):
    unprotected environment accepts a run from any branch. The old `pub.dev`
    environment is no longer referenced and has no protection: it is not to be
    used, so delete it.
-2. crates.io, for the new crates `qrcode-barcode-scanner` and
-   `qrcode-barcode-scanner-cli`, each once its first version is uploaded
+2. crates.io, for the new crates `qrcode-barcode-scanner`,
+   `qrcode-barcode-scanner-cli` and `qrcode-ai-gs1`, each once
+   its first version is uploaded
    ([First publication of a new name](#first-publication-of-a-new-name)):
    Settings › Trusted Publishing › add GitHub: owner `qrcode-ai-com`,
    repository `qrcode-barcode-scanner-rust`, workflow `crates-publish.yml`,
@@ -887,10 +889,11 @@ performs them):
 
 ### First publication of a new name
 
-0.11.0 is the first version under every package's new name, and crates.io and
-npm bind a trusted publisher only to a package that exists. The first version
-under a new crates.io or npm name is therefore uploaded by the owner, from the
-bytes the tag run built and inspected, never from a new build:
+0.11.0 is the first version under every package's new name, the GS1 crate
+`qrcode-ai-gs1` has a first version of its own, and crates.io and npm bind a
+trusted publisher only to a package that exists. The first version under a new
+crates.io or npm name is therefore uploaded by the owner, from the bytes the
+tag run built and inspected, never from a new build:
 
 - **Which run.** Only the artifacts of the `vX.Y.Z` tag run in which every job
   the publishing job needs passed. For npm, publish-native needs pack-native,
@@ -899,25 +902,32 @@ bytes the tag run built and inspected, never from a new build:
   from a run with a red or skipped consumer job is never uploaded. The upload
   happens within 30 days of that run and before its artifacts expire;
   otherwise a new tag run is made.
-- **Order.** crates.io: the core crate, then the CLI, whose packaged lockfile
-  pins the core by checksum. npm: the six platform packages, then the main
+- **Order.** crates.io: the GS1 crate, then the core crate, whose packaged
+  lockfile pins the GS1 crate by checksum, then the CLI, whose packaged
+  lockfile pins the core by checksum. In the first release that ships the GS1
+  crate, only that crate is new: crates-publish stops at it with nothing
+  uploaded, the owner uploads it as
+  below and binds its publisher (owner step 2), and the job, re-run, finds it
+  live, compares it with its inspected archive and publishes the core and the
+  CLI itself. npm: the six platform packages, then the main
   package, then the `-wasm` package. PyPI needs no manual upload: python ›
   release publishes through the pending publisher of owner step 5. pub.dev
   only if the Flutter package ships (owner step 6).
 - **crates.io.** Download the run's `rust-packed-consumer-<os>` artifacts:
-  each holds the two `.crate` files the consumers judged. In a clean clone of
+  each holds the `.crate` files the consumers judged. In a clean clone of
   the tag, with the CI compiler and an isolated `CARGO_HOME` and
-  `CARGO_TARGET_DIR`, package both crates again:
+  `CARGO_TARGET_DIR`, package the crates again, in one command so that each
+  archive's lockfile resolves the crate packed before it:
 
   ```bash
-  cargo package --locked -p qrcode-barcode-scanner -p qrcode-barcode-scanner-cli --no-verify
+  cargo package --locked -p qrcode-ai-gs1 -p qrcode-barcode-scanner -p qrcode-barcode-scanner-cli --no-verify
   ```
 
-  Each sha256 must equal the artifacts' own. Only then publish the core from
-  that clone with `cargo publish -p qrcode-barcode-scanner --locked --no-verify`
-  and an API token scoped to publishing new crates, set in that command's
-  environment only, and read the version's index entry back: its `cksum` must
-  be that sha256. Then do the same for the CLI.
+  Each sha256 must equal the artifacts' own. Only then publish the first new
+  crate in the order above from that clone (`cargo publish -p <crate> --locked
+  --no-verify`) with an API token scoped to publishing new crates, set in that
+  command's environment only, and read the version's index entry back: its
+  `cksum` must be that sha256. Then do the same for each next new crate.
 - **npm.** Download the run's `npm-native-tarballs` and `npm-wasm-tarball`
   artifacts, check them against the artifact digests the run lists and record
   each tarball's sha256. From a clean clone of the tag, re-inspect them with

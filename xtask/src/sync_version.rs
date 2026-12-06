@@ -1,8 +1,9 @@
 //! `sync-version` — one source, every publish surface.
 //!
 //! The workspace `Cargo.toml` version is the SOURCE; the excluded
-//! crates, the foreign-toolchain manifests, the cli's crates.io core
-//! pin and the version-pinned doc coordinates cannot inherit it, so
+//! crates, the foreign-toolchain manifests, the crates.io pins of the
+//! cli on the core and of the core on the GS1 crate, and the
+//! version-pinned doc coordinates cannot inherit it, so
 //! releases hand-bumped eight files (RELEASING.md §1) and the gradle
 //! comment promised this command for two releases. `--check` verifies
 //! only (exit 1 on drift) — the local twin of mobile.yml's tag gate.
@@ -46,6 +47,16 @@ const SURFACES: &[Surface] = &[
                 }
                 None => format!("qrcode-barcode-scanner = {{ version = \"{v}\" }}"),
             }
+        },
+        required: true,
+    },
+    // The core pins its GS1 crate exactly: the two are released together.
+    Surface {
+        path: "crates/qrcode-ai-scanner/Cargo.toml",
+        starts: "qrcode-ai-gs1 = { version =",
+        render: |v, line| match line.split_once("\", ") {
+            Some((_, tail)) => format!("qrcode-ai-gs1 = {{ version = \"={v}\", {tail}"),
+            None => format!("qrcode-ai-gs1 = {{ version = \"={v}\" }}"),
         },
         required: true,
     },
@@ -315,10 +326,31 @@ mod tests {
         );
     }
 
+    /// The core's pin on its GS1 crate stays exact and keeps its path.
+    #[test]
+    fn core_gs1_pin_render_is_exact_and_keeps_path() {
+        let line = r#"qrcode-ai-gs1 = { version = "=0.8.1", path = "../qrcode-ai-gs1" }"#;
+        let s = &SURFACES[1];
+        assert_eq!(s.path, "crates/qrcode-ai-scanner/Cargo.toml");
+        assert!(line.starts_with(s.starts));
+        assert_eq!(
+            (s.render)("0.9.0", line),
+            r#"qrcode-ai-gs1 = { version = "=0.9.0", path = "../qrcode-ai-gs1" }"#
+        );
+        let path = crate::repo_root().join("crates/qrcode-ai-scanner/Cargo.toml");
+        let core = std::fs::read_to_string(path).expect("core manifest");
+        let new = match sync_text(s, &core, "0.9.0").0 {
+            Outcome::Drift { new, .. } => new,
+            other => panic!("the core manifest spells no GS1 pin: {other:?}"),
+        };
+        assert!(new.starts_with(r#"qrcode-ai-gs1 = { version = "=0.9.0", path"#), "{new}");
+    }
+
     #[test]
     fn every_render_is_idempotent_at_same_version() {
         let samples = [
             r#"qrcode-barcode-scanner = { version = "1.2.3", path = "../qrcode-ai-scanner", features = ["serde"] }"#,
+            r#"qrcode-ai-gs1 = { version = "=1.2.3", path = "../qrcode-ai-gs1" }"#,
             r#"version = "1.2.3""#,
             r#"version = "1.2.3""#,
             r#"version = "1.2.3""#,

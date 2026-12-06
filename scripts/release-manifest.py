@@ -12,7 +12,8 @@ each place declares:
   - the tag and its commit, from the repository;
   - the checksum list of the GitHub release, each file it lists, and in each prebuilt archive
     the `build-info.json` and the executable it names;
-  - the two crates, against the cksum of the crates.io index;
+  - the crates (the GS1 crate from its first release, GS1_SINCE, the core and the CLI),
+    against the cksum of the crates.io index;
   - the Node package, the platform packages its `optionalDependencies` name and the browser
     package, against the integrity and the shasum of the npm registry;
   - every file of the Python package, against the digests of PyPI.
@@ -50,13 +51,18 @@ SCHEMA = "qrscan-release-manifest/1"
 BUILD_INFO = "qrscan-build-info/1"
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 CLI = "qrcode-barcode-scanner-cli"
-CRATES = ("qrcode-barcode-scanner", "qrcode-barcode-scanner-cli")
+GS1 = "qrcode-ai-gs1"
+CRATES = (GS1, "qrcode-barcode-scanner", CLI)
+# The GS1 crate is published from this release on; the manifest of an earlier one, which
+# `verify` builds again, names the core and the CLI only.
+GS1_SINCE = (0, 13, 0)
 NPM_NODE = "@qrcode-ai-com/qrcode-barcode-scanner"
 NPM_WASM = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
 WASM_FILE = "qrcode-barcode-scanner_bg.wasm"
 PYPI = "qrcode-barcode-scanner"
 # Where each name above is spelled in this repository. The self-test reads them.
-SPELLED = (("crates/qrcode-ai-scanner/Cargo.toml", 'name = "qrcode-barcode-scanner"'),
+SPELLED = (("crates/qrcode-ai-gs1/Cargo.toml", f'name = "{GS1}"'),
+           ("crates/qrcode-ai-scanner/Cargo.toml", 'name = "qrcode-barcode-scanner"'),
            ("crates/qrcode-ai-scanner-cli/Cargo.toml", 'name = "qrcode-barcode-scanner-cli"'),
            ("crates/qrcode-ai-scanner-node/package.json", f'"name": "{NPM_NODE}"'),
            ("scripts/patch-wasm-pkg.mjs", NPM_WASM),
@@ -274,6 +280,11 @@ def document(source, url):
     return value
 
 
+def crates_of(version):
+    """The crates a release of VERSION publishes, in publication order."""
+    return CRATES if tuple(int(part) for part in version.split(".")) >= GS1_SINCE else CRATES[1:]
+
+
 def crate_part(source, name, version):
     url = f"https://static.crates.io/crates/{name}/{name}-{version}.crate"
     data = source.get(url)
@@ -361,7 +372,7 @@ def build(source, tag, repository=REPOSITORY):
     release, epoch = release_part(source, facts)
     return {"schema": SCHEMA, **facts, "tag_object": tag_object, "source_date_epoch": epoch,
             "release": release,
-            "crates": {name: crate_part(source, name, version) for name in CRATES},
+            "crates": {name: crate_part(source, name, version) for name in crates_of(version)},
             "npm": npm_packages(source, version),
             "pypi": {PYPI: pypi_part(source, PYPI, version)}}
 
@@ -442,9 +453,9 @@ class World:
         for target, end, binary in self.TARGETS:
             self.infos[target] = self.info(target, binary, f"machine code for {target}".encode())
         self.assets[self.prefix + "source.tar.gz"] = packed_tar({"source/Cargo.toml": b"[workspace]\n"})
-        self.crates = {name: f"crate {name}".encode() for name in CRATES}
+        self.crates = {name: f"crate {name}".encode() for name in crates_of(self.VERSION)}
         self.crates_index = {}  # a crate whose index row describes other bytes
-        self.yanked = {name: False for name in CRATES}
+        self.yanked = {name: False for name in crates_of(self.VERSION)}
         self.npm = {name: packed_tar({"package/package.json": name.encode()})
                     for name in (NPM_NODE, *self.PLATFORMS)}
         self.npm[NPM_WASM] = packed_tar({"package/package.json": b"{}", f"package/{WASM_FILE}": b"\0asm wasm"})
@@ -626,6 +637,11 @@ def self_test():
     check("the browser package carries the hash of its module",
           manifest["npm"][NPM_WASM]["files"][WASM_FILE] == {"sha256": sha256(b"\0asm wasm"), "size": 9})
     check("every file of the Python package is listed", len(manifest["pypi"][PYPI]["files"]) == 2)
+    since = ".".join(map(str, GS1_SINCE))
+    check("a release from GS1_SINCE on lists the GS1 crate, the core and the CLI",
+          sorted(manifest["crates"]) == sorted(CRATES) and crates_of(since) == CRATES)
+    check("a release before GS1_SINCE names no GS1 crate",
+          crates_of("0.12.99") == CRATES[1:] and GS1 not in crates_of("0.9.10"))
 
     lightweight = World()
     lightweight.listing = f"{World.COMMIT}\trefs/tags/{World.TAG_NAME}\n"
