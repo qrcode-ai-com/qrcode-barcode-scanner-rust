@@ -159,6 +159,9 @@ fn a_url_without_a_valid_primary_key_is_a_plain_url() {
         "http://a/b/",
         "https://00/006141411234567890",
         "https://example.com/",
+        // an http(s) URI with an empty host is invalid (RFC 9110 §4.2.1), whatever its path
+        "https:///01/09520123456788",
+        "http:///2024/01/09520123456788",
         // the host ends at the first `/`, `?` or `#` (RFC 3986 §3.2): no path follows it
         "https://example.com?u=/01/09520123456788",
         "https://example.com?/01/09520123456788",
