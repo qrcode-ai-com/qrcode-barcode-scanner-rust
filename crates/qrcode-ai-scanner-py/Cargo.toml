@@ -17,9 +17,10 @@ name = "qrcode_barcode_scanner"
 crate-type = ["cdylib"]
 
 [dependencies]
-# abi3-py38: one stable-ABI wheel works on CPython 3.8 → 3.14+ (no per-version build).
-pyo3 = { version = "0.29", features = ["extension-module", "abi3-py38"] }
-pythonize = "0.29"
+# abi3-py39: one stable-ABI wheel works on CPython 3.9 → 3.14+ (no per-version build).
+# PyO3 0.30 dropped CPython 3.8, so 3.9 is the floor of the stable ABI here.
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"] }
+pythonize = "0.30"
 serde_json = "1"
 # aliased to avoid a name clash with this crate's lib name (the Python module
 # is `qrcode_barcode_scanner`, which must equal `[lib] name`).

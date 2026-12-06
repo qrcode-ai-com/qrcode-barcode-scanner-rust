@@ -19,14 +19,14 @@ crate-type = ["cdylib", "staticlib"]
 name = "qrcode_ai_scanner_uniffi"
 
 [dependencies]
-uniffi = { version = "0.31", features = ["cli"] }
+uniffi = { version = "0.32", features = ["cli"] }
 serde_json = "1"
 thiserror = "2"
 # alias to dodge the name clash with this crate's lib name, same as the py crate.
 scanner-core = { package = "qrcode-barcode-scanner", path = "../qrcode-ai-scanner", features = ["serde"] }
 
 [build-dependencies]
-uniffi = { version = "0.31", features = ["build"] }
+uniffi = { version = "0.32", features = ["build"] }
 
 # The standalone uniffi-bindgen binary (library-mode generation) lives in this
 # crate so CI can `cargo run --bin uniffi-bindgen` with no separate install and

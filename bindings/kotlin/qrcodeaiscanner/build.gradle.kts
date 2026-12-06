@@ -72,7 +72,7 @@ dependencies {
     // 5.17.0 is the first version whose x86_64 library is aligned for 16 KB pages.
     // The published POM carries this as `<type>aar</type>`. Gradle module metadata cannot:
     // see the publication block below.
-    implementation("net.java.dev.jna:jna:5.17.0@aar") // >=5.12.0 required by UniFFI 0.31
+    implementation("net.java.dev.jna:jna:5.17.0@aar") // >=5.12.0 required by UniFFI 0.32
 }
 
 // JitPack builds + serves this module from a GitHub tag (see repo-root

@@ -8,7 +8,7 @@
 -keepclassmembers class * extends com.sun.jna.** { public *; }
 
 # The generated UniFFI binding (the *FFI/*Lib JNA library interfaces + records).
-# UniFFI 0.31 emits into package `uniffi.<lib-name>` — here
+# UniFFI 0.32 emits into package `uniffi.<lib-name>` — here
 # `uniffi.qrcode_ai_scanner_uniffi` (verified from a host bindgen run).
 -keep class uniffi.qrcode_ai_scanner_uniffi.** { *; }
 

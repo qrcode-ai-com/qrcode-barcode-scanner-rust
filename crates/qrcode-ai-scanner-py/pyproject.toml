@@ -8,7 +8,7 @@ build-backend = "maturin"
 [project]
 name = "qrcode-barcode-scanner"
 description = "QR decoding + scannability scoring for artistic, AI-generated, and photo-captured QR codes — Rust core via PyO3."
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 readme = "README.md"
 # The extension module holds the engine: its MIT source and its Apache-2.0
 # parts, the vendored GS1 Barcode Syntax Dictionary and the reader code derived

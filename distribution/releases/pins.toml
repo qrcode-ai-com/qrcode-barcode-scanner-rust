@@ -97,6 +97,7 @@ paths = [
   "bindings/kotlin/qrcodeaiscanner/build.gradle.kts",
   "bindings/kotlin/README.md",
   "bindings/dotnet/README.md",
+  ".github/workflows/dotnet.yml",
   "bindings/ruby/README.md",
   "bindings/flutter/README.md",
   "crates/qrcode-ai-scanner/README.md",
@@ -447,6 +448,11 @@ paths = ["scripts/package-inspect.py"]
 match = '"a second tag line"'
 
 # ------------------------------------------------------------------ statements that never move
+
+[[line]]
+keep = "The uniffi-bindgen-cs generator release the .NET workflow installs: a version of that tool, not of the engine."
+paths = [".github/workflows/dotnet.yml"]
+match = '^  BINDGEN_TAG: v\d+\.\d+\.\d+\+v\d+\.\d+\.\d+$'
 
 [[line]]
 keep = "What a version brought or ended."

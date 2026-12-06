@@ -27,7 +27,7 @@ def sha256(path):
 
 
 def inside(path, root):
-    """Path.is_relative_to, which the probe's floor interpreter (3.8) lacks."""
+    """Path.is_relative_to, which Python 3.8, an earlier floor of the package, lacks."""
     return path == root or root in path.parents
 
 
