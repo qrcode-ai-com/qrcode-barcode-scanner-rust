@@ -31,6 +31,10 @@ license-files = [{ path = "LICENSE", hash = 0 }]
 
 [advisories]
 yanked = "deny"
+# cargo-deny 0.22.0 moved the default scope of unmaintained advisories from
+# every crate to direct dependencies of the workspace. Stated here, the gate
+# keeps the scope it has always had: a transitive crate's notice still fails it.
+unmaintained = "all"
 # RUSTSEC-2026-0543 (in the advisory database since 2026-11-17) says chrono is
 # unmaintained. It is an informational notice: it reports no vulnerability and
 # names no patched release. chrono 0.4.45 is in all five lockfile trees for one

@@ -1,10 +1,12 @@
 # Dependency updates arrive as reviewed pull requests, never as a moving tag or a silent lock change.
 #
 # GitHub Actions: every remote action is pinned by commit SHA with its release in a trailing
-# comment; Dependabot moves both, once a week, in one grouped pull request. dtolnay/rust-toolchain
-# has no releases: it is pinned to a master commit, each leg names its toolchain as an input, and
-# its comment carries the date the commit was read. scripts/check-publish-guards.py reads the pins
-# it quotes from the workflows, so an update passes lint on its own. What this does not move:
+# comment; Dependabot moves both, once a week, in one grouped pull request. The comment is exactly
+# `# vX.Y.Z`, the only form Dependabot rewrites; any other note about a step sits on its own line
+# above it. dtolnay/rust-toolchain has no releases: it is pinned to a master commit with the
+# comment `# master`, and each leg names its toolchain as an input. scripts/check-publish-guards.py
+# reads the pins it quotes from the workflows, so an update passes lint on its own. What this does
+# not move:
 #   - qrcode-ai-com/qrcode-barcode-scanner-action in action-consumer.yml runs at its release tag on
 #     purpose (the Marketplace consumer) and moves by hand with ACTION_TAG and ACTION_COMMIT;
 #   - NuGet/login and rubygems/configure-rubygems-credentials mint registry tokens: the publish

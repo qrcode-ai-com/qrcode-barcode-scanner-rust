@@ -161,7 +161,7 @@ jobs:
           cp "$APPIMAGE" artifact/
           (cd artifact && sha256sum "$(basename "$APPIMAGE")" | tee "$(basename "$APPIMAGE").sha256")
           cp -R receipts artifact/receipts
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: appimage-${{ matrix.architecture }}
           path: artifact/
@@ -225,7 +225,7 @@ jobs:
           mkdir -p artifact
           (cd "$(dirname "$PUBLISHED")" && sha256sum "$(basename "$PUBLISHED")") | tee "artifact/$(basename "$PUBLISHED").sha256"
           cp -R receipts artifact/receipts
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: appimage-published-${{ matrix.architecture }}
           path: artifact/
