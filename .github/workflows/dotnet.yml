@@ -101,7 +101,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, 2026-10-10
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       # The package targets .NET 8, its floor, and the tests also run on .NET 10, the long-term
@@ -201,7 +201,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, 2026-10-10
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.target }}
@@ -220,7 +220,7 @@ jobs:
           echo "ZIG_GLOBAL_CACHE_DIR=$RUNNER_TEMP/zig-global-cache" >> "$GITHUB_ENV"
       - name: cargo-zigbuild 0.23.4
         if: runner.os == 'Linux'
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         with:
           tool: cargo-zigbuild@0.23.4
       - name: Build the library at the floor of its target
@@ -463,7 +463,7 @@ jobs:
           digest-mismatch: error
       - name: Reinspect the archive and refuse an existing version before authentication
         run: python3 scripts/dotnet-release.py candidate --folder "$PWD/dotnet-package" --natives "$PWD/dotnet-natives" --receipt-sha256 "$RECEIPT_SHA256" --require-absent
-      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         id: login
         with:
           user: ${{ vars.NUGET_USER }}
