@@ -141,7 +141,7 @@ supported subset, not retail-system acceptance.
 |---|---|
 | QR on a display | decoded + score ≥ 60 |
 | printed QR proof | score ≥ 80 AND `score.uec.grade` ∈ `{a, b}` AND no hints |
-| GS1 QR payload check | the above AND the selected detection's `payload.conformant === true` |
+| GS1 payload check | the above AND the selected detection's `payload.conformant === true` |
 | ANY content you act on | reject if `low_correction_margin` present (its absence is no proof on v1, v2-L and v3-L — invariant 9) |
 
 ## CLI patterns for tool use
