@@ -170,7 +170,8 @@ per GS1 Digital Link URI Syntax 1.7.0:
   a compressed path are issues of the URI's form: they leave the GS1 data
   readable.
 - **Conversion, offline.** When the GS1 data has no issue (an issue of
-  the URI's form alone allows it), `element_string` is what a reader
+  the URI's form alone allows it) and the path is not compressed,
+  `element_string` is what a reader
   transmits for the URI (the AIs in the URI's order, a GS after a
   variable-length value that another follows) and `canonical` the URI on
   `https://id.gs1.org`: the path as the URI orders it, the data attributes
@@ -187,14 +188,20 @@ per GS1 Digital Link URI Syntax 1.7.0:
   hexadecimal digits, or `ex` and 16 base64url characters, can carry a
   96-bit EPC binary string (GS1 Digital Link compression of EPC binary
   strings 1.0.0). The scanner decompresses an SGTIN-96 offline (header
-  `0x30`, a partition value of the table, a prefix and an item reference
-  within their digits; GS1 EPC Tag Data Standard 2.3) to the path
-  `/01/{gtin}/21/{serial}`, read as written: `compressed` is `true` and
-  the compressed path is an issue of the URI's form, so `element_string`
-  and `canonical` are present. The query string is no part of the
-  compression: each of its parameters goes to `ignored`. Any other final
-  segment (another EPC scheme, the legacy compression of Digital Link 1.1,
-  a word such as `/exPloreOurProducts`) leaves a plain `url`.
+  `0x30`, a filter value other than the reserved 5, a partition value of
+  the table, a prefix and an item reference within their digits; GS1 EPC
+  Tag Data Standard 2.3) to the path `/01/{gtin}/21/{serial}`, read as
+  written: `compressed` is `true`, the compressed path is an issue of the
+  URI's form, and a trailing slash after the segment is read as for an
+  uncompressed path. Nothing in the 96 bits checks the keys, and the
+  decoder computes the GTIN's check digit itself, so the decoded keys are
+  unverified: an ordinary word such as `/exMAGAZINEARCHIVES` decodes to
+  (01) `44127384414729`, (21) `70986584338`. `element_string` and
+  `canonical` are therefore absent, and the issue says to verify the keys.
+  The query string is no part of the compression: each of its parameters
+  goes to `ignored`. Any other final segment (another EPC scheme, the
+  legacy compression of Digital Link 1.1, a word such as
+  `/exPloreOurProducts`) leaves a plain `url`.
 - **Legacy option.** `ScanConfig::gs1_digital_link_legacy` (CLI
   `--gs1-digital-link-legacy`, off by default) also reads a GTIN of 8, 12
   or 13 digits, zero-filled to 14, and the convenience alphas of Digital
@@ -214,7 +221,7 @@ per GS1 Digital Link URI Syntax 1.7.0:
 | GS1 linear carrier (EAN/UPC, DataBar, DataBar Expanded, ITF-14), every element valid | `gs1` | `true` | `symbology` (`content.fnc1` absent) | the symbology carries GS1 data by definition: no FNC1 to signal. A DataBar linked to a composite component the scanner did not read is `false`, with that issue: read the 2D component with another reader. Never advise regenerating these. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
 | GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
-| compressed GS1 Digital Link URI (an SGTIN-96) | `gs1_digital_link` | `false` | `compressed` = `true`, `element_string` and `canonical` present | decompressed offline and checked: `canonical` is the uncompressed URI to encode instead |
+| compressed GS1 Digital Link URI (an SGTIN-96) | `gs1_digital_link` | `false` | `compressed` = `true`, `element_string` and `canonical` absent | decompressed offline, keys unverified: the compressed form has no check digit, so an ordinary word can decode to a GTIN. Verify the keys before using them. |
 | GS1 SYNTAX in a plain QR (no FNC1) | `gs1` | `false` + FNC1 issue | QR family and `content.fnc1` absent | the classic generator mistake: flag "regenerate with GS1 mode". Other symbologies may leave `fnc1` absent because they do not report it: never advise regenerating them from this row alone. |
 | GS1 mode, no verified text reading | `gs1` | `false`, `elements` `[]`, the not-parsed issue | `content.fnc1` = `first` and `content.charset` = `unknown` | the symbol IS in GS1 mode but its data could not be read as text (unsupported or unlocated ECI, undecodable bytes). Never advise "regenerate with GS1 mode"; use `content.raw`. |
 

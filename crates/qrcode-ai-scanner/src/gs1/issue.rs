@@ -74,7 +74,8 @@ pub(crate) enum IssueCode {
     /// A Digital Link query string holds a key qualifier of the path's key.
     DlAttributeInPath,
     /// A compressed Digital Link URI, decompressed offline: the URI grammar states its path
-    /// uncompressed.
+    /// uncompressed, and the compressed form carries no check digit, so its keys are
+    /// unverified.
     DlCompressed,
 }
 

@@ -70,13 +70,15 @@ export type Payload =
    * `element_string`: what a reader transmits for the URI (a GS, 0x1D,
    * after a variable-length value that another follows); `canonical`: the
    * URI on https://id.gs1.org with the data attributes in the lexical order
-   * of their AIs. Both absent when the URI's GS1 data has an issue.
+   * of their AIs. Both absent when the URI's GS1 data has an issue, and
+   * for a compressed URI.
    * `ignored`: the query parameters that are no AI, as written (every
    * parameter of a compressed URI), absent when empty. `compressed`: the
    * final path segment is an EPC binary string (SGTIN-96) the scanner
    * decompressed offline to `elements`, an issue of the URI's form, so the
-   * URI is not conformant and `canonical` is its uncompressed form; absent
-   * when false.
+   * URI is not conformant; the compressed form carries no check digit, so
+   * the keys are unverified and `element_string` and `canonical` are
+   * absent; absent when false.
    */
   | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; element_string?: string; canonical?: string; ignored?: string[]; compressed?: true }
   | { kind: "me_card"; name: string | null; tel: string | null; email: string | null; url: string | null }

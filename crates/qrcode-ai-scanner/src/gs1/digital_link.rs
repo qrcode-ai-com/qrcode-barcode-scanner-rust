@@ -68,6 +68,10 @@ const CONVENIENCE_ALPHAS: [(&str, &str); 22] = [
 /// The EPC header of an SGTIN-96 (GS1 EPC Tag Data Standard 2.3).
 const SGTIN96_HEADER: u128 = 0x30;
 
+/// The SGTIN filter value every Tag Data Standard version reserves. Filter 3, reserved today,
+/// is still read: earlier versions assigned it, and the standard's SGTIN-96 example uses it.
+const SGTIN_RESERVED_FILTER: u128 = 5;
+
 /// The SGTIN partition table (GS1 EPC Tag Data Standard 2.3, Table 14-16), by partition
 /// value: the bits and digits of the GS1 Company Prefix, then those of the indicator digit
 /// and item reference.
@@ -95,14 +99,16 @@ pub(crate) struct DigitalLink {
     pub requisites: Vec<String>,
     /// The element string the URI states, as a reader transmits it: the AIs in the URI's
     /// order, a GS after each variable-length value that another follows. `None` when the
-    /// URI's GS1 data has an error.
+    /// URI's GS1 data has an error, and for a compressed URI, whose keys carry no check.
     pub element_string: Option<String>,
-    /// The canonical URI (4.12). `None` when the URI's GS1 data has an error.
+    /// The canonical URI (4.12). `None` when the URI's GS1 data has an error, and for a
+    /// compressed URI, whose keys carry no check.
     pub canonical: Option<String>,
     /// The query string parameters that are no AI, as written: every parameter of a
     /// compressed URI.
     pub ignored: Vec<String>,
-    /// A compressed URI, whose path was decompressed offline from its final segment.
+    /// A compressed URI, whose path was decompressed offline from its final segment: its
+    /// keys carry no check digit of their own, so they are unverified.
     pub compressed: bool,
 }
 
@@ -113,15 +119,13 @@ enum Place {
     Query,
 }
 
-/// How the path the walk reads stands in the URI.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Shape<'a> {
-    /// As written.
-    Written,
+/// How the path the walk reads stands in the URI: as written when neither is set.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct Shape<'a> {
     /// Written with a trailing slash, read without it.
-    TrailingSlash,
+    trailing_slash: bool,
     /// Decompressed from this final path segment.
-    Compressed(&'a str),
+    compressed: Option<&'a str>,
 }
 
 /// One element of the URI, its AI resolved against the dictionary.
@@ -156,20 +160,25 @@ pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
     };
     let all: Vec<&str> = path.strip_prefix('/').unwrap_or(path).split('/').collect();
     let (segments, root, shape) = if let Some(root) = find_root(&all, legacy) {
-        (all.as_slice(), root, Shape::Written)
+        (all.as_slice(), root, Shape::default())
     } else {
         // resolvers tolerate a trailing slash (an empty final segment): read the path
-        // without it, and say so
+        // without it, and say so; a compressed path too
         let Some((_, rest)) = all
             .split_last()
             .filter(|(last, rest)| last.is_empty() && !rest.is_empty())
         else {
-            return compressed(uri, host, path, query);
+            return compressed(uri, host, path, query, false);
         };
         let Some(root) = find_root(rest, legacy) else {
-            return compressed(uri, host, path, query);
+            let stem = path.strip_suffix('/')?;
+            return compressed(uri, host, stem, query, true);
         };
-        (rest, root, Shape::TrailingSlash)
+        let shape = Shape {
+            trailing_slash: true,
+            compressed: None,
+        };
+        (rest, root, shape)
     };
     Some(read(
         uri,
@@ -248,7 +257,7 @@ fn read(
     let mut issues = form_issues(uri, host, shape);
     let mut found: Vec<Found> = Vec::new();
     let path_ais = read_path(path, legacy, &mut found, &mut issues);
-    let ignored = if let Shape::Compressed(_) = shape {
+    let ignored = if shape.compressed.is_some() {
         parameters(query).map(str::to_owned).collect()
     } else {
         read_query(query, legacy, &mut found, &mut issues)
@@ -256,8 +265,12 @@ fn read(
     structure_issues(&path_ais, &found, &mut issues);
     let requisites = associations(&path_ais, &found, &mut issues);
 
-    let data_ok = issues.iter().all(|issue| issue.code.is_uri_form());
-    let (element_string, canonical) = if data_ok {
+    // a compressed path's keys carry no check of their own (any 96 bits with the SGTIN-96
+    // header and a valid partition give a GTIN): no element string or canonical URI to
+    // suggest from them
+    let convertible =
+        shape.compressed.is_none() && issues.iter().all(|issue| issue.code.is_uri_form());
+    let (element_string, canonical) = if convertible {
         (Some(element_string(&found)), Some(canonical(&found)))
     } else {
         (None, None)
@@ -280,7 +293,7 @@ fn read(
         element_string,
         canonical,
         ignored,
-        compressed: matches!(shape, Shape::Compressed(_)),
+        compressed: shape.compressed.is_some(),
     }
 }
 
@@ -309,19 +322,21 @@ fn form_issues(uri: &str, host: &str, shape: Shape<'_>) -> Vec<Issue> {
             format!("the host '{host}' contains {c:?}, which a domain name does not hold"),
         ));
     }
-    match shape {
-        Shape::Written => {}
-        Shape::TrailingSlash => issues.push(Issue::new(
+    if shape.trailing_slash {
+        issues.push(Issue::new(
             IssueCode::DlTrailingSlash,
             "the path ends with '/'".to_owned(),
-        )),
-        Shape::Compressed(segment) => issues.push(Issue::new(
+        ));
+    }
+    if let Some(segment) = shape.compressed {
+        issues.push(Issue::new(
             IssueCode::DlCompressed,
             format!(
                 "the final path segment '{segment}' is a compressed path, an EPC binary string \
-                 (SGTIN-96) decompressed offline: the URI grammar states the path uncompressed"
+                 (SGTIN-96) decompressed offline: the URI grammar states the path uncompressed, \
+                 and the compressed form carries no check digit, so verify the decoded keys"
             ),
-        )),
+        ));
     }
     issues
 }
@@ -784,8 +799,16 @@ fn sequences(key: &AiEntry) -> Vec<Vec<&'static str>> {
 /// characters, carrying an EPC binary string. The scanner decompresses an SGTIN-96 offline
 /// (GS1 EPC Tag Data Standard 2.3) to the path `/01/{gtin}/21/{serial}`, and reads
 /// that path as written there; any other segment, length, header or field value, which an
-/// ordinary word gives, leaves the URL plain.
-fn compressed(uri: &str, host: &str, path: &str, query: Option<&str>) -> Option<DigitalLink> {
+/// ordinary word gives, leaves the URL plain. Some words still decompress (nothing in 96
+/// bits checks the keys): the issue says to verify them. `path` is read without the trailing
+/// slash the URI may end with.
+fn compressed(
+    uri: &str,
+    host: &str,
+    path: &str,
+    query: Option<&str>,
+    trailing_slash: bool,
+) -> Option<DigitalLink> {
     let segment = path.rsplit('/').next()?;
     let bits = if let Some(hex) = segment.strip_prefix("eh") {
         bits_of_hex(hex)?
@@ -797,14 +820,11 @@ fn compressed(uri: &str, host: &str, path: &str, query: Option<&str>) -> Option<
         return None;
     }
     let path = ["01", gtin.as_str(), "21", serial.as_str()];
-    Some(read(
-        uri,
-        host,
-        &path,
-        query,
-        Shape::Compressed(segment),
-        false,
-    ))
+    let shape = Shape {
+        trailing_slash,
+        compressed: Some(segment),
+    };
+    Some(read(uri, host, &path, query, shape, false))
 }
 
 /// The 96 bits of 24 lower-case hexadecimal digits.
@@ -839,11 +859,12 @@ fn epc_field(bits: u128, offset: u32, width: u32) -> u128 {
 
 /// The GTIN and the serial number of an SGTIN-96: header, filter (3 bits, not GS1 data),
 /// partition (3 bits), GS1 Company Prefix and item reference (44 bits, split by the
-/// partition table), serial number (38 bits). `None` for another header, a partition value
-/// outside the table, or a prefix or item reference with more digits than the partition
-/// gives it. The indicator digit leads the item reference and the GTIN.
+/// partition table), serial number (38 bits). `None` for another header, the reserved
+/// filter value, a partition value outside the table, or a prefix or item reference with
+/// more digits than the partition gives it. The indicator digit leads the item reference
+/// and the GTIN.
 fn sgtin96(bits: u128) -> Option<(String, String)> {
-    if epc_field(bits, 0, 8) != SGTIN96_HEADER {
+    if epc_field(bits, 0, 8) != SGTIN96_HEADER || epc_field(bits, 8, 3) == SGTIN_RESERVED_FILTER {
         return None;
     }
     let partition = usize::try_from(epc_field(bits, 11, 3)).ok()?;

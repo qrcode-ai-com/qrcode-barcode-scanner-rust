@@ -5,7 +5,8 @@
 //! trailing slash is read with an issue (the reference refuses the URI), the scheme is
 //! compared in any case (the reference takes four spellings), an invalid escape is an issue
 //! of the URI's form (the reference keeps it literal without one), an SGTIN-96 compressed
-//! path is decompressed (the reference does not decompress), and generated query attributes
+//! path is decompressed with its keys unverified (the reference does not decompress), and
+//! generated query attributes
 //! are in the lexical order of their AIs (4.12; the reference keeps the predefined-length
 //! ones first). Query parameters are separated by `&` only, as the reference separates them.
 
@@ -1043,9 +1044,25 @@ fn compressed_issue(segment: &str) -> String {
         IssueCode::DlCompressed,
         &format!(
             "the final path segment '{segment}' is a compressed path, an EPC binary string \
-             (SGTIN-96) decompressed offline: the URI grammar states the path uncompressed"
+             (SGTIN-96) decompressed offline: the URI grammar states the path uncompressed, \
+             and the compressed form carries no check digit, so verify the decoded keys"
         ),
     )
+}
+
+/// A compressed URI as this module reads it: the decompressed keys, the issues, no element
+/// string or canonical URI (the keys carry no check).
+fn compressed_link(gtin: &str, serial: &str, issues: Vec<String>, ignored: &[&str]) -> DigitalLink {
+    DigitalLink {
+        elements: elements(&[("01", gtin), ("21", serial)]),
+        gtin: Some(gtin.to_owned()),
+        issues,
+        requisites: Vec::new(),
+        element_string: None,
+        canonical: None,
+        ignored: ignored.iter().map(|p| (*p).to_owned()).collect(),
+        compressed: true,
+    }
 }
 
 #[test]
@@ -1091,28 +1108,114 @@ fn an_sgtin_96_compressed_uri_is_decompressed_offline() {
             &["linkType=all", "17=271231", "10"],
         ),
     ] {
-        let dl = link(uri);
         assert_eq!(
-            dl,
-            DigitalLink {
-                elements: elements(&[("01", gtin), ("21", serial)]),
-                gtin: Some(gtin.to_owned()),
-                issues: vec![compressed_issue(segment)],
-                requisites: Vec::new(),
-                element_string: Some(format!("01{gtin}21{serial}")),
-                canonical: Some(format!("https://id.gs1.org/01/{gtin}/21/{serial}")),
-                ignored: ignored.iter().map(|p| (*p).to_owned()).collect(),
-                compressed: true,
-            },
+            link(uri),
+            compressed_link(gtin, serial, vec![compressed_issue(segment)], ignored),
             "{uri}"
         );
     }
-    // the decompressed path reads as the uncompressed URI does
+    // the decompressed path holds the elements of the uncompressed URI, which alone has an
+    // element string and a canonical URI
     let plain = link("https://example.com/01/09528765123457/21/123456789123");
     let compressed = link("https://example.com/exMBZFlvQMDly-mRqD");
     assert_eq!(compressed.elements, plain.elements);
-    assert_eq!(compressed.canonical, plain.canonical);
-    assert_eq!(compressed.element_string, plain.element_string);
+    assert_eq!(
+        plain.canonical.as_deref(),
+        Some("https://id.gs1.org/01/09528765123457/21/123456789123")
+    );
+    assert_eq!(
+        plain.element_string.as_deref(),
+        Some("010952876512345721123456789123")
+    );
+}
+
+#[test]
+fn an_ordinary_segment_can_decompress_so_its_keys_stay_unverified() {
+    // 96 bits hold no check: a word in base64url, or hexadecimal digits, that starts with
+    // the SGTIN-96 header and gives a valid partition decompresses to a GTIN whose check
+    // digit the decoder computes. The issue says to verify the keys.
+    for (uri, segment, gtin, serial) in [
+        (
+            "https://example.com/exMAGAZINEARCHIVES",
+            "exMAGAZINEARCHIVES",
+            "44127384414729",
+            "70986584338",
+        ),
+        (
+            "https://example.com/eh3012345678901234567890ab",
+            "eh3012345678901234567890ab",
+            "17396888164560",
+            "224789041323",
+        ),
+    ] {
+        assert_eq!(
+            link(uri),
+            compressed_link(gtin, serial, vec![compressed_issue(segment)], &[]),
+            "{uri}"
+        );
+    }
+}
+
+#[test]
+fn every_sgtin_filter_value_but_the_reserved_one_decompresses() {
+    // the first worked example with each filter value: 5, reserved in every Tag Data
+    // Standard version, leaves a plain URL; 3, reserved today, still reads (earlier versions
+    // assigned it, and the standard's SGTIN-96 example uses it)
+    for (filter, hex, base64url) in [
+        (0, "eh30164596f40c0e5cbe991a83", "exMBZFlvQMDly-mRqD"),
+        (1, "eh30364596f40c0e5cbe991a83", "exMDZFlvQMDly-mRqD"),
+        (2, "eh30564596f40c0e5cbe991a83", "exMFZFlvQMDly-mRqD"),
+        (3, "eh30764596f40c0e5cbe991a83", "exMHZFlvQMDly-mRqD"),
+        (4, "eh30964596f40c0e5cbe991a83", "exMJZFlvQMDly-mRqD"),
+        (5, "eh30b64596f40c0e5cbe991a83", "exMLZFlvQMDly-mRqD"),
+        (6, "eh30d64596f40c0e5cbe991a83", "exMNZFlvQMDly-mRqD"),
+        (7, "eh30f64596f40c0e5cbe991a83", "exMPZFlvQMDly-mRqD"),
+    ] {
+        for segment in [hex, base64url] {
+            let uri = format!("https://example.com/{segment}");
+            let expected = (filter != 5).then(|| {
+                compressed_link(
+                    "09528765123457",
+                    "123456789123",
+                    vec![compressed_issue(segment)],
+                    &[],
+                )
+            });
+            assert_eq!(parse(&uri, false), expected, "{uri}");
+        }
+    }
+    // filter 5 with another prefix, item reference and serial number
+    assert_plain("https://example.com/eh30a1b2c3d4e5f60718293a4b");
+    assert_plain("https://example.com/exMKGyw9Tl9gcYKTpL");
+}
+
+#[test]
+fn a_trailing_slash_after_a_compressed_segment_reads_as_without_it() {
+    let trailing = wire(IssueCode::DlTrailingSlash, "the path ends with '/'");
+    assert_eq!(
+        link("https://example.com/eh30164596f40c0e5cbe991a83/"),
+        compressed_link(
+            "09528765123457",
+            "123456789123",
+            vec![
+                trailing.clone(),
+                compressed_issue("eh30164596f40c0e5cbe991a83")
+            ],
+            &[],
+        )
+    );
+    assert_eq!(
+        link("https://example.com/stem/exMBZFlvQMDly-mRqD/?src=mail#top"),
+        compressed_link(
+            "09528765123457",
+            "123456789123",
+            vec![trailing, compressed_issue("exMBZFlvQMDly-mRqD")],
+            &["src=mail"],
+        )
+    );
+    // one trailing slash only, as for an uncompressed path
+    assert_plain("https://example.com/eh30164596f40c0e5cbe991a83//");
+    assert_plain("https://example.com/01/09528765123457//");
 }
 
 #[test]
@@ -1133,7 +1236,6 @@ fn a_segment_that_is_no_sgtin_96_leaves_a_plain_url() {
         "https://example.com/eh30164596F40C0E5CBE991A83",
         "https://example.com/exMBZFlvQMDly+mRqD",
         // not the final segment
-        "https://example.com/eh30164596f40c0e5cbe991a83/",
         "https://example.com/eh30164596f40c0e5cbe991a83/more",
         // header 0x00, another scheme's header (SSCC-96, 0x31), partition 7
         "https://example.com/eh000000000000000000000000",

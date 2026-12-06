@@ -468,7 +468,7 @@ class PayloadGs1DigitalLink implements Payload {
 
   /// The element string the URI states, as a reader transmits it (a GS,
   /// 0x1D, after a variable-length value that another follows). Null when
-  /// the URI's GS1 data has an issue.
+  /// the URI's GS1 data has an issue, and for a compressed URI.
   final String? elementString;
 
   /// The canonical form of the URI (DL URI Syntax 1.7.0 §4.12):
@@ -482,8 +482,9 @@ class PayloadGs1DigitalLink implements Payload {
 
   /// A compressed URI: its final path segment is an EPC binary string
   /// (SGTIN-96) decompressed offline to [elements], an issue of the URI's
-  /// form, so the URI is not conformant and [canonical] is its uncompressed
-  /// form.
+  /// form, so the URI is not conformant. The compressed form carries no
+  /// check digit: the keys are unverified, and [elementString] and
+  /// [canonical] are null.
   final bool compressed;
   const PayloadGs1DigitalLink(
       {required this.url,
