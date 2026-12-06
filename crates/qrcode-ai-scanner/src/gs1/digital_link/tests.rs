@@ -632,6 +632,47 @@ fn a_payment_slip_key_requires_its_payment_reference_in_the_path() {
 }
 
 #[test]
+fn a_payment_slip_gln_in_the_query_string_keeps_its_requisite() {
+    // the payment reference (8020) a payment slip GLN (415) lacks is a key-qualifier issue,
+    // not a requisite, only when (415) is the path's key; as a data attribute of another key,
+    // (415) keeps its requisite
+    let dl = link("https://example.com/01/09520123456788?415=9520123456788");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(
+        dl.requisites,
+        [wire(
+            IssueCode::RequiredAiMissing,
+            "AI (415) requires (8020): none is in this symbol; another symbol on the same item \
+             may carry it"
+        )]
+    );
+}
+
+#[test]
+fn the_payment_reference_qualifies_the_payment_slip_key_alone() {
+    // the premise of the equivalence argued for allowed_qualifiers in
+    // .cargo/mutants-dispositions.toml: (8020), the one required qualifier, is a key
+    // qualifier of (415) only, and the only one (415) takes
+    assert_eq!(REQUIRED_QUALIFIERS, [("415", "8020")]);
+    let takers: Vec<&str> = dict::entries()
+        .iter()
+        .filter(|entry| {
+            entry
+                .dl_key()
+                .unwrap_or_default()
+                .iter()
+                .any(|alternative| alternative.contains(&"8020"))
+        })
+        .map(AiEntry::ai)
+        .collect();
+    assert_eq!(takers, ["415"]);
+    let alternatives = dict::lookup("415")
+        .and_then(AiEntry::dl_key)
+        .unwrap_or_default();
+    assert_eq!(alternatives, [["8020"]]);
+}
+
+#[test]
 fn an_attribute_belongs_in_the_path_where_the_keys_sequence_takes_it() {
     for (path, ai, belongs) in [
         (&["01"][..], "10", true),
@@ -1131,6 +1172,20 @@ fn an_sgtin_96_compressed_uri_is_decompressed_offline() {
         plain.element_string.as_deref(),
         Some("010952876512345721123456789123")
     );
+}
+
+#[test]
+fn base64url_characters_decode_to_their_rfc_4648_values() {
+    let alphabet = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let decoded: Vec<Option<u8>> = alphabet.iter().map(|&b| base64url_value(b)).collect();
+    let expected: Vec<Option<u8>> = (0..64).map(Some).collect();
+    assert_eq!(decoded, expected);
+    // base64's `+` and `/`, the pad, and the neighbours of each range
+    for b in [
+        b'+', b'/', b'=', b'@', b'[', b'`', b'{', b':', b'.', b'~', 0x80,
+    ] {
+        assert_eq!(base64url_value(b), None, "{b:#04x}");
+    }
 }
 
 #[test]
