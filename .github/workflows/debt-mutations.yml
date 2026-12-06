@@ -82,10 +82,10 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
           path: candidate
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # resolved 2026-10-12
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # resolved 2026-10-12
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - uses: taiki-e/install-action@1168f6810a3cb30a3514bf5756a3b7f0422c6df8 # v2.87.28, resolved 2026-10-12
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.87.28, resolved 2026-10-12
         with:
           tool: cargo-mutants@27.1.0,cargo-nextest@0.9.116
       - name: exact current anchors, passing baseline and actual mutants
