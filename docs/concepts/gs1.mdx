@@ -65,8 +65,9 @@ percent-decoded before they are checked. A URL whose path holds no primary
 key with a valid value, such as `/2024/01/` and fourteen digits whose check
 digit fails, is a plain `url`. A compressed URI (`eh…`, `ex…`) holding an
 SGTIN-96 is decompressed offline, `compressed: true`, with an issue of its
-form and `canonical` as its uncompressed URI; any other compressed segment
-is a plain `url`. The scanner never fetches anything. The forms earlier
+form. The compressed form carries no check digit, so the decoded keys are
+unverified: `gtin` is `null` and `canonical` is absent; any other compressed
+segment is a plain `url`. The scanner never fetches anything. The forms earlier
 resolvers accepted (a 13-digit GTIN, `/gtin/`) are read only with the
 `gs1_digital_link_legacy` option, each with an issue.
 Every violation lands in `issues[]` **citing its criterion** — show them
