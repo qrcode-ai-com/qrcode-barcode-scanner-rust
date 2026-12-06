@@ -2202,6 +2202,10 @@ mod tests {
             (&[105, 5, 102, 100, 33, 0, 106], digits),
             (&[104, 99, 12, 102, 34, 0, 106], digits),
             (&[104, 19, 23, 99, 102, 0, 106], digits),
+            // but two Code B characters that are not both digits (`3A`, `A3`)
+            // are no digit pair, even with the FNC1 read in Code C
+            (&[104, 19, 33, 99, 102, 0, 106], neither),
+            (&[104, 33, 19, 99, 102, 0, 106], neither),
             // one character that is no letter (Code B `5` 21, `!` 1, `@`
             // 32, `[` 59, `{` 91; Code A SOH 65), one extended by FNC4
             // (Code B `a` + 128, Code A `A` + 128) or latched FNC4, or a
@@ -2235,9 +2239,11 @@ mod tests {
             (&[104, 106], None),
             (&[104], None),
             (&[], None),
-            // values that are no character of their code set
+            // values that are no character of their code set, and a SHIFT whose
+            // shifted character is another SHIFT (98 in Code A and B alike)
             (&[105, 103, 102, 0, 106], None),
             (&[104, 106, 102, 0, 106], None),
+            (&[104, 98, 98, 33, 102, 0, 106], None),
         ] {
             assert_eq!(code128_fnc1(codes), expected, "{codes:?}");
         }
