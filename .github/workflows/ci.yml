@@ -43,7 +43,7 @@ jobs:
     outputs:
       engine: ${{ steps.decide.outputs.engine }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
       - id: decide
@@ -62,7 +62,7 @@ jobs:
   lint:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # One Rust toolchain across every workflow (*.yml and *.yaml): every
       # RUST_TOOLCHAIN assignment, at any level, holds the same exact x.y.z;
       # no script assigns one; every leg names its toolchain through
@@ -80,11 +80,11 @@ jobs:
       # secret. Its mutated-copy scenarios, for both policies, run first.
       - run: python3 scripts/check-publish-guards.py --self-test
       - run: python3 scripts/check-publish-guards.py
-      - uses: dtolnay/rust-toolchain@master
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --all-features --locked
       # The core with one engine, as a dependency without default features
@@ -113,12 +113,14 @@ jobs:
         os: [ubuntu-24.04, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@nextest
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
+        with:
+          tool: nextest
       - run: python3 scripts/check-type-parity.py
       - run: cargo nextest run --workspace --locked
       - run: cargo test --doc --workspace --locked
@@ -146,9 +148,11 @@ jobs:
     if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.88
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
+        with:
+          toolchain: "1.88"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # --locked: the gate tests the COMMITTED dependency graph — without it
       # a fresh re-resolution can pull a dep whose MSRV floor moved (image
       # 0.25.10 → 1.88 did exactly that) and fail the job for the wrong
@@ -161,12 +165,12 @@ jobs:
     if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # rxing needs its wasm_support feature on wasm targets (chrono dep) —
       # the wasm binding crate (phase C) owns that wiring; the core shape
       # check runs rqrr-only to pin "core compiles single-thread, no rayon".
@@ -192,16 +196,16 @@ jobs:
       run:
         working-directory: crates/qrcode-ai-scanner-node
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # pnpm pinned exact (RELEASING.md § Toolchain), by a SHA-pinned action
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
         with:
           version: 10.34.6
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: pnpm install --frozen-lockfile=false
@@ -231,7 +235,7 @@ jobs:
           cd ../..
           python3 scripts/package-inspect.py node --platform-dirs "$RUNNER_TEMP/platform" \
             --strict --quiet --out "$RUNNER_TEMP/npm-native"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-native-linux-x64-gnu
           path: ${{ runner.temp }}/npm-native/archives/*/*.tgz
@@ -255,8 +259,8 @@ jobs:
       matrix:
         node: [18, 20, 22, 24]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
@@ -282,8 +286,8 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
@@ -305,16 +309,16 @@ jobs:
     if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
-      - uses: actions/setup-node@v7
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         with:
           tool: wasm-pack@0.13.1
       # the wasm-opt npm-publish.yml uses, checked against the digest of the
@@ -331,7 +335,7 @@ jobs:
       - run: ./scripts/build-wasm.sh
       - name: pack + inspect the wasm tarball (LICENSE · file set · types)
         run: python3 scripts/package-inspect.py wasm --no-build --strict --quiet --out "$RUNNER_TEMP/npm-wasm"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-wasm-tarball
           path: ${{ runner.temp }}/npm-wasm/archives/wasm/*.tgz
@@ -350,8 +354,8 @@ jobs:
   packaging:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       # The inspector's own scenarios first: a synthetic crate, wheel, sdist
@@ -422,11 +426,11 @@ jobs:
     if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # set -o pipefail: the default `bash -e {0}` run shell has NO pipefail —
       # `| tee` was swallowing a red corpus-report's exit 1 (gate held by luck).
       - run: set -o pipefail; cargo run --locked -p xtask -- corpus-report | tee corpus-report.txt
@@ -448,7 +452,7 @@ jobs:
             echo "::warning title=external corpus truth::$msg (corpus-external/ is not vendored: only the manifest parse ran)"
             printf '### external corpus truth: NOT VERIFIED\n\n%s — corpus-external/ is not vendored, so only the manifest parse and the skip path ran.\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: corpus-report
           path: corpus-report.txt
@@ -458,7 +462,7 @@ jobs:
     if: needs.scope.outputs.engine == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Workspace graph — the hard gate. advisories · bans · licenses · sources
       # (bans + sources are enforced by the [bans]/[sources] policy in deny.toml).
       # Pinned by commit, not the floating @v2: this Docker action bakes in the
@@ -480,7 +484,7 @@ jobs:
       # findings; fix or escalate. A TOOL or USAGE error is not a finding: it
       # fails the step (the unpinned loop printed "found issues" over a dead
       # CLI and stayed green, so these graphs went unchecked).
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         with:
           tool: cargo-deny@0.20.2
       # The verdict comes from the stdout one-liner ("advisories ok, bans

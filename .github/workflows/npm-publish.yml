@@ -82,7 +82,7 @@ jobs:
       run:
         working-directory: crates/qrcode-ai-scanner-node
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -91,7 +91,7 @@ jobs:
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
         with:
           version: 10.34.6
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           package-manager-cache: false
@@ -131,7 +131,7 @@ jobs:
       - run: pnpm exec napi build --platform --release --target ${{ matrix.settings.target }} --no-js --dts native.d.ts ${{ matrix.settings.cross }} -- --locked
       # The addon by its napi binaryName: an addon under any other name never
       # rides along into the platform packages.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: binding-${{ matrix.settings.target }}
           path: crates/qrcode-ai-scanner-node/qrcode-barcode-scanner.*.node
@@ -149,17 +149,17 @@ jobs:
       run:
         working-directory: crates/qrcode-ai-scanner-node
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
         with:
           version: 10.34.6
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile=false
       # The native binaries only: build-wasm uploads its package in this run too.
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: binding-*
           path: crates/qrcode-ai-scanner-node/artifacts
@@ -203,7 +203,7 @@ jobs:
           python3 scripts/native-floor.py --policy node --complete
           --out "$RUNNER_TEMP/native-floor.json"
           "$RUNNER_TEMP"/npm-release/archives/*/*.tgz
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-native-tarballs
           path: ${{ runner.temp }}/npm-release/archives/*/*.tgz
@@ -414,12 +414,12 @@ jobs:
   build-wasm:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: wasm32-unknown-unknown
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           package-manager-cache: false
@@ -446,7 +446,7 @@ jobs:
       # the artifact publish-wasm uploads, unchanged.
       - name: pack + inspect the wasm tarball
         run: python3 scripts/package-inspect.py wasm --no-build --strict --quiet --out "$RUNNER_TEMP/npm-wasm"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-wasm-tarball
           path: ${{ runner.temp }}/npm-wasm/archives/wasm/*.tgz
@@ -636,7 +636,7 @@ jobs:
           version=$(node -p "require('./crates/qrcode-ai-scanner-node/package.json').version")
           node scripts/packed-node-consumer.mjs native "$RUNNER_TEMP/native-tarballs" \
             fixtures/clean/gen_v5_q.png "$version" "$NAPI_SUFFIX"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: consumer-node-${{ matrix.node }}-${{ matrix.platform.suffix }}
           path: ${{ steps.consumer.outputs.receipt }}
@@ -679,7 +679,7 @@ jobs:
             -v "$RUNNER_TEMP/musl:/tmp" "$CONSUMER_IMAGE" \
             node /source/scripts/packed-node-consumer.mjs native /archives \
             /source/fixtures/clean/gen_v5_q.png "$version" linux-x64-musl
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: consumer-node-${{ matrix.node }}-linux-x64-musl
           path: ${{ runner.temp }}/musl/qrscan-packed-node-*/receipt.json
@@ -712,7 +712,7 @@ jobs:
           version=$(node -p "require('./crates/qrcode-ai-scanner-node/package.json').version")
           node scripts/packed-node-consumer.mjs wasm "$RUNNER_TEMP/wasm-tarball" \
             fixtures/clean/gen_v5_q.png "$version"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: consumer-wasm-node-${{ matrix.node }}
           path: ${{ steps.consumer.outputs.receipt }}

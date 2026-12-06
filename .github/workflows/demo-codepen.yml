@@ -86,7 +86,7 @@ jobs:
             "$RUNNER_TEMP/reports" --channel chrome)
           (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/codepen/test/prefill.mjs" \
             http://127.0.0.1:4174/prefill.html "$GITHUB_WORKSPACE/examples/codepen" --channel chrome)
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: demo-codepen

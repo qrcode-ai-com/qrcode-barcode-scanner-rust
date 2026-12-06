@@ -110,7 +110,7 @@ jobs:
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.target }}
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       # Zig for the GNU rows, from ziglang.org and checked against the sha256
@@ -136,7 +136,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: python scripts/cli-release.py build --target "$TARGET" --out "$RUNNER_TEMP/cli-build/$TARGET" --target-dir "$RUNNER_TEMP/cli-target"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-build-${{ matrix.target }}
           path: ${{ runner.temp }}/cli-build/${{ matrix.target }}
@@ -159,7 +159,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master, 2026-10-10
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -172,13 +172,13 @@ jobs:
       - run: cargo fetch --locked
       - name: assemble the archives, the source archive and SHA256SUMS
         run: python scripts/cli-release.py assemble --builds "$RUNNER_TEMP/cli-build" --out "$RUNNER_TEMP/cli-release" --receipt "$RUNNER_TEMP/cli-assemble.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-release-set
           path: ${{ runner.temp }}/cli-release
           if-no-files-found: error
           retention-days: 90
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-assemble-receipt
           path: ${{ runner.temp }}/cli-assemble.json
@@ -198,7 +198,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -218,13 +218,13 @@ jobs:
         run: python scripts/cli-release.py licenses --check-release cli-release --receipt "$RUNNER_TEMP/cli-licenses.json"
       - name: judge each executable against its platform floor
         run: python scripts/native-floor.py --policy cli --complete --out "$RUNNER_TEMP/native-floor.json" cli-release/*
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-receipt-floor
           path: ${{ runner.temp }}/native-floor.json
           if-no-files-found: error
           retention-days: 90
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-inspect-receipt
           path: |
@@ -256,7 +256,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -268,7 +268,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: python scripts/packed-cli-consumer.py --release-dir cli-release --target "$TARGET" --receipt "$RUNNER_TEMP/cli-receipt.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-receipt-${{ matrix.target }}
           path: ${{ runner.temp }}/cli-receipt.json
@@ -326,7 +326,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -347,7 +347,7 @@ jobs:
           GLIBC: ${{ matrix.glibc }}
           MUSL: ${{ matrix.musl }}
         run: python scripts/packed-cli-consumer.py --release-dir cli-release --target "$TARGET" --container "$IMAGE" --platform "$PLATFORM" --expect-glibc "$GLIBC" --expect-musl "$MUSL" --receipt "$RUNNER_TEMP/cli-receipt.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-receipt-container-${{ matrix.target }}-glibc-${{ matrix.glibc }}
           path: ${{ runner.temp }}/cli-receipt.json
@@ -370,7 +370,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -387,7 +387,7 @@ jobs:
       - id: qualify
         name: the receipts agree on the set inspect judged
         run: python scripts/cli-release.py qualify --release-dir "$PWD/cli-release" --receipts cli-receipts --out "$RUNNER_TEMP/cli-qualification.json" --summary "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-qualification
           path: ${{ runner.temp }}/cli-qualification.json
@@ -494,7 +494,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: the dispatch inputs (a vX.Y.Z tag, a run id, an optional sha256)
@@ -554,7 +554,7 @@ jobs:
           ref: ${{ needs.public-anchor.outputs.commit }}
           path: contract
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: download SHA256SUMS and this target's archive (no token)
@@ -568,7 +568,7 @@ jobs:
           TARGET: ${{ matrix.target }}
           ANCHOR_SUMS_SHA256: ${{ needs.public-anchor.outputs.sums_sha256 }}
         run: python scripts/packed-cli-consumer.py --release-dir "$RUNNER_TEMP/cli-public" --target "$TARGET" --sums-sha256 "$ANCHOR_SUMS_SHA256" --contract-root contract --receipt "$RUNNER_TEMP/cli-public-receipt/cli-receipt.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-public-receipt-${{ matrix.target }}
           path: ${{ runner.temp }}/cli-public-receipt
@@ -625,7 +625,7 @@ jobs:
           ref: ${{ needs.public-anchor.outputs.commit }}
           path: contract
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: download SHA256SUMS and this target's archive (no token)
@@ -648,7 +648,7 @@ jobs:
           MUSL: ${{ matrix.musl }}
           ANCHOR_SUMS_SHA256: ${{ needs.public-anchor.outputs.sums_sha256 }}
         run: python scripts/packed-cli-consumer.py --release-dir "$RUNNER_TEMP/cli-public" --target "$TARGET" --sums-sha256 "$ANCHOR_SUMS_SHA256" --contract-root contract --container "$IMAGE" --platform "$PLATFORM" --expect-glibc "$GLIBC" --expect-musl "$MUSL" --receipt "$RUNNER_TEMP/cli-public-receipt/cli-receipt.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-public-receipt-container-${{ matrix.target }}-glibc-${{ matrix.glibc }}
           path: ${{ runner.temp }}/cli-public-receipt
@@ -672,7 +672,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: download every published CLI asset (no token)
@@ -680,7 +680,7 @@ jobs:
           TAG: ${{ inputs.tag }}
           ANCHOR_SUMS_SHA256: ${{ needs.public-anchor.outputs.sums_sha256 }}
         run: python scripts/packed-cli-consumer.py fetch --repository "$GITHUB_REPOSITORY" --tag "$TAG" --sums-sha256 "$ANCHOR_SUMS_SHA256" --all --out "$RUNNER_TEMP/cli-public" --receipt "$RUNNER_TEMP/cli-public-receipt/cli-fetch.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-public-receipt-all
           path: ${{ runner.temp }}/cli-public-receipt
@@ -712,7 +712,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       # each receipt artifact lands in its own directory below cli-public-receipts
@@ -726,7 +726,7 @@ jobs:
           ANCHOR_SUMS_SHA256: ${{ needs.public-anchor.outputs.sums_sha256 }}
           ANCHOR_IDENTITIES: ${{ needs.public-anchor.outputs.identities_sha256 }}
         run: python scripts/cli-release.py qualify --public --anchor-sums-sha256 "$ANCHOR_SUMS_SHA256" --anchor-identities "$ANCHOR_IDENTITIES" --receipts cli-public-receipts --out "$RUNNER_TEMP/cli-public-qualification.json" --summary "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-public-qualification
           path: ${{ runner.temp }}/cli-public-qualification.json
@@ -756,12 +756,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
       - name: download a published asset and its SHA256SUMS line (no token)
         run: python scripts/packed-cli-consumer.py fetch --rehearsal --repository "$GITHUB_REPOSITORY" --tag agents-v0.1.0 --asset supernovae-st-qrcode-ai-scanner-mcp-0.1.0.tgz --sha256 c97cc6565d3b5248552c0895cde31d4b204b313fcd9d89c3464fe0fd745556e1 --out "$RUNNER_TEMP/cli-rehearsal" --receipt "$RUNNER_TEMP/cli-rehearsal-receipt/cli-fetch.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-rehearsal-receipt-${{ matrix.target }}
           path: ${{ runner.temp }}/cli-rehearsal-receipt

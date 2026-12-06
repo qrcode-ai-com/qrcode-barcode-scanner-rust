@@ -132,7 +132,7 @@ jobs:
           sha=$(shasum -a 256 swift-xcframework/QrcodeAiScannerFFI.xcframework.zip | cut -d' ' -f1)
           test "$(swift package compute-checksum swift-xcframework/QrcodeAiScannerFFI.xcframework.zip)" = "$sha"
           echo "sha256=$sha" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: swift-xcframework
           path: head/swift-xcframework/
@@ -159,7 +159,7 @@ jobs:
           find swift-satellite -type f | sort
       # Uploaded before the comparison: after a change of the pinned engine, the run on main fails
       # the comparison until the published tree is replaced with this artifact (LISTING.md, step 2).
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: swift-satellite
           path: swift-satellite/
@@ -283,7 +283,7 @@ jobs:
           }, open(receipt / 'receipt.json', 'w'), indent=2)
           print(open(receipt / 'receipt.json').read())
           PY
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: swift-consumer

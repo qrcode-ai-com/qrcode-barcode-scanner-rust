@@ -2727,6 +2727,9 @@ def report_toolchains(root: pathlib.Path, workflows: pathlib.Path) -> int:
 
 PIN = "e2a55d2ffb04f378e9626c28d38b36d230d1e12f"
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"
+# The master commit the ci, flutter and deep-checks legs pin; each names its toolchain as an input.
+TOOLCHAIN_ACTION = "dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, resolved 2026-12-06"
+MSRV_LEG = "      - uses: " + TOOLCHAIN_ACTION + "\n        with:\n          toolchain: \"1.88\"\n"
 GATE_STEP = f"      - run: {GATE_RUN}\n"
 PRINT_STEP = """\
       - name: node + npm versions (npm >= 11.5.1 for trusted publishing)
@@ -3437,9 +3440,11 @@ MUTATIONS = (
      "crates-publish.yml › publish [unpinned-action]"),
     ("download-artifact by tag in a publish job", P, [(
         "python.yml", "      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n"
-                      "        with:\n          pattern: wheels-*\n          path: dist\n          merge-multiple: true\n",
+                      "        with:\n          pattern: wheels-*\n          path: dist\n"
+                      "          merge-multiple: true\n      # What PyPI receives",
         "      - uses: actions/download-artifact@v8\n"
-        "        with:\n          pattern: wheels-*\n          path: dist\n          merge-multiple: true\n")], {}, 1,
+        "        with:\n          pattern: wheels-*\n          path: dist\n          merge-multiple: true\n"
+        "      # What PyPI receives")], {}, 1,
      "python.yml › release [unpinned-action]"),
     ("a floating first-party action asking for the OIDC token", P, [(
         "npm-publish.yml", REINSPECT, "      - uses: actions/github-script@v8\n        with:\n          script: "
@@ -3770,13 +3775,13 @@ MUTATIONS = (
     ("a step-level RUST_TOOLCHAIN", T, [("crates-publish.yml", RUSTUP_STEP, RUSTUP_STEP.replace(
         "        run: |\n", "        env:\n          RUST_TOOLCHAIN: \"1.96.0\"\n        run: |\n"))], {}, 1,
      "must hold one value"),
-    ("RUST_TOOLCHAIN written to GITHUB_ENV", T, [("ci.yml", "      - uses: taiki-e/install-action@nextest\n",
-                                                  "      - run: echo \"RUST_TOOLCHAIN=1.96.0\" >> \"$GITHUB_ENV\"\n"
-                                                  "      - uses: taiki-e/install-action@nextest\n")], {}, 1,
-     "ci.yml › test (step 4) [script]"),
-    ("a literal toolchain in a flow mapping", T, [("flutter.yml", "      - uses: dtolnay/rust-toolchain@master\n"
+    ("RUST_TOOLCHAIN written to GITHUB_ENV", T, [("ci.yml", "          tool: nextest\n",
+                                                  "          tool: nextest\n"
+                                                  "      - run: echo \"RUST_TOOLCHAIN=1.96.0\" >> \"$GITHUB_ENV\"\n")],
+     {}, 1, "ci.yml › test (step 5) [script]"),
+    ("a literal toolchain in a flow mapping", T, [("flutter.yml", "      - uses: " + TOOLCHAIN_ACTION + "\n"
                                                    "        with:\n          toolchain: ${{ env.RUST_TOOLCHAIN }}\n",
-                                                   "      - uses: dtolnay/rust-toolchain@master\n        with: { "
+                                                   "      - uses: " + TOOLCHAIN_ACTION + "\n        with: { "
                                                    "toolchain: \"1.96.0\" }\n")], {}, 1, "flutter.yml › test (step 2) "
                                                                                          "[leg]"),
     ("a literal beside the variable's name", T, [("crates-publish.yml", 'rustup default "$RUST_TOOLCHAIN"',
@@ -3788,7 +3793,7 @@ MUTATIONS = (
     ("a literal through --toolchain", T, [("ci.yml", "      - run: cargo fmt --all --check\n",
                                            "      - run: rustup component add clippy --toolchain 1.96.0\n      - run: "
                                            "cargo fmt --all --check\n")], {}, 1, "names 1.96.0"),
-    ("a moving channel by ref", T, [("ci.yml", "      - uses: dtolnay/rust-toolchain@master\n        with:\n          "
+    ("a moving channel by ref", T, [("ci.yml", "      - uses: " + TOOLCHAIN_ACTION + "\n        with:\n          "
                                      "toolchain: ${{ env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n",
                                      "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          "
                                      "components: rustfmt, clippy\n")], {}, 1, "a moving channel"),
@@ -3798,17 +3803,17 @@ MUTATIONS = (
                                             "rust-toolchain: 1.96.0")], {}, 1, "rust-toolchain '1.96.0'"),
     ("RUSTUP_TOOLCHAIN in a workflow env", T, [("ci.yml", "  RUSTFLAGS: -D warnings\n", "  RUSTFLAGS: -D warnings\n"
                                                 "  RUSTUP_TOOLCHAIN: 1.99.1\n")], {}, 1, "RUSTUP_TOOLCHAIN overrides"),
-    ("the MSRV leg below rust-version", T, [("ci.yml", "dtolnay/rust-toolchain@1.88", "dtolnay/rust-toolchain@1.87")],
+    ("the MSRV leg below rust-version", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.87\n")],
      {}, 1, "the one literal is the MSRV leg"),
-    ("the MSRV leg by SHA, no toolchain input", T, [("ci.yml", "dtolnay/rust-toolchain@1.88",
-                                                     "dtolnay/rust-toolchain@e0000000000000000000000000000000000000a1 "
-                                                     "# 1.87.0")], {}, 1, "names no toolchain input"),
-    ("the MSRV leg by SHA with its rust-version", T, [("ci.yml", "      - uses: dtolnay/rust-toolchain@1.88\n",
-                                                       "      - uses: dtolnay/rust-toolchain@e0000000000000000000000000"
-                                                       "000000000000a1 # 1.88\n        with:\n          toolchain: "
-                                                       "\"1.88\"\n")], {}, 0, "0 violation(s)"),
+    ("the MSRV leg by SHA, no toolchain input", T, [("ci.yml", MSRV_LEG,
+                                                     "      - uses: dtolnay/rust-toolchain@e0000000000000000000000000"
+                                                     "000000000000a1 # 1.87.0\n")], {}, 1, "names no toolchain input"),
+    ("the MSRV leg by SHA below its rust-version", T, [("ci.yml", "toolchain: \"1.88\"", "toolchain: \"1.87\"")], {},
+     1, "SHA-pinned, the MSRV leg's rust-version"),
+    ("the MSRV leg by its rust-version ref", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.88\n")],
+     {}, 0, "0 violation(s)"),
     ("rust-toolchain@master pinned by a digit-first SHA", T, [(
-        "ci.yml", "      - uses: dtolnay/rust-toolchain@master\n        with:\n          toolchain: ${{ "
+        "ci.yml", "      - uses: " + TOOLCHAIN_ACTION + "\n        with:\n          toolchain: ${{ "
                   "env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n",
         "      - uses: dtolnay/rust-toolchain@0f00000000000000000000000000000000000000 # master\n        with:\n"
         "          toolchain: ${{ env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n")], {}, 0,
@@ -4062,7 +4067,7 @@ MUTATIONS += (
      "mobile.yml › ios-release [release-create] (step 3)"),
     # -- attach's own contract
     ("cli attach with a setup-python step", P, [(CLI, GATE_STEP, GATE_STEP + "      - uses: actions/setup-python@"
-                                                 "5fda3b95a4ea91299a34e894583c3862153e4b97 # v7\n        with: { "
+                                                 "5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0\n        with: { "
                                                  "python-version: \"3.14\" }\n")], {}, 1,
      "cli-archives.yml › attach [cli-uses] (step 3) actions/setup-python@"),
     ("cli attach checkout in another case", P, [(CLI, CLI_CHECKOUT, CLI_CHECKOUT.replace("actions/checkout",
