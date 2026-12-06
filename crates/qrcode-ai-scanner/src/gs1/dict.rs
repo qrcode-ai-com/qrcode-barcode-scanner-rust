@@ -107,6 +107,8 @@ pub(crate) struct AiEntry {
     pub(crate) components: &'static [Component],
     pub(crate) requirements: &'static [Requirement],
     pub(crate) exclusions: &'static [&'static str],
+    pub(crate) dl_attribute: bool,
+    pub(crate) dl_key: Option<&'static [&'static [&'static str]]>,
 }
 
 impl AiEntry {
@@ -149,6 +151,19 @@ impl AiEntry {
     /// The `ex=` attribute: AIs or patterns that must not appear with this AI.
     pub(crate) const fn exclusions(&self) -> &'static [&'static str] {
         self.exclusions
+    }
+
+    /// Whether the AI is permitted as a GS1 Digital Link data attribute, in the query string
+    /// (the `?` flag).
+    pub(crate) const fn is_dl_attribute(&self) -> bool {
+        self.dl_attribute
+    }
+
+    /// The `dlpkey` attribute: `Some` when the AI is a GS1 Digital Link primary key, with its
+    /// alternative sequences of key qualifiers. Each qualifier of a sequence is optional and
+    /// they keep their order; a key with no sequence takes no qualifier.
+    pub(crate) const fn dl_key(&self) -> Option<&'static [&'static [&'static str]]> {
+        self.dl_key
     }
 }
 

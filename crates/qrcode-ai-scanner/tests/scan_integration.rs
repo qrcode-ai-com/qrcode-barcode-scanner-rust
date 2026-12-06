@@ -409,6 +409,7 @@ fn gs1_fnc1_qr_end_to_end_yields_conformant_gs1_payload() {
             conformant,
             issues,
             requisites,
+            ..
         } => {
             assert!(conformant, "issues: {issues:?}");
             assert_eq!(requisites, &Vec::<String>::new());
@@ -435,11 +436,22 @@ fn gs1_digital_link_qr_end_to_end() {
             gtin,
             conformant,
             issues,
+            element_string,
+            canonical,
+            ignored,
+            compressed,
             ..
         } => {
             assert!(conformant, "issues: {issues:?}");
             assert!(url.starts_with("https://id.gs1.org/01/"));
             assert_eq!(gtin.as_deref(), Some("09506000134352"));
+            assert_eq!(
+                element_string.as_deref(),
+                Some("010950600013435210LOT1\u{1d}17271231")
+            );
+            assert_eq!(canonical.as_deref(), Some(url.as_str()));
+            assert_eq!(ignored, &Vec::<String>::new());
+            assert!(!compressed);
         }
         other => panic!("expected Gs1DigitalLink payload, got {other:?}"),
     }
@@ -634,8 +646,13 @@ fn retail_1d_symbols_classify_as_gtin_with_check_digit_verdict() {
             elements,
             issues,
             requisites,
+            digital_link,
         } => {
             assert_eq!(requisites, &Vec::<String>::new());
+            assert_eq!(
+                digital_link.as_deref(),
+                Some("https://id.gs1.org/01/09506000134352")
+            );
             assert_eq!(
                 gtin.as_deref(),
                 Some("09506000134352"),

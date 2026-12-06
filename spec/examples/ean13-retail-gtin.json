@@ -18,7 +18,8 @@
         ],
         "gtin": "09506000134352",
         "conformant": true,
-        "issues": []
+        "issues": [],
+        "digital_link": "https://id.gs1.org/01/09506000134352"
       },
       "corners": null,
       "meta": {

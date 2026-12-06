@@ -500,6 +500,44 @@ fn cli_reports_are_deterministic_across_processes_modulo_wall_clock() {
     }
 }
 
+/// --gs1-digital-link-legacy reads a URI with a 13-digit GTIN as a Digital
+/// Link, zero-filled and reported non-conformant; without the flag the same
+/// symbol is a plain URL.
+#[test]
+fn gs1_digital_link_legacy_flag_reads_a_short_gtin() {
+    let path = symbol_png("dl-legacy-gtin13", |bits| {
+        bits.push_byte_data(b"https://example.com/01/9520123456788")
+    });
+    let scan = |legacy: bool| {
+        let mut command = qrscan();
+        command.args(["--profile", "frame", "--budget-ms", "0"]);
+        if legacy {
+            command.arg("--gs1-digital-link-legacy");
+        }
+        let out = command.arg(&path).output().unwrap();
+        assert_eq!(out.status.code(), Some(0), "legacy {legacy}");
+        let report: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+        report["detections"][0]["payload"].clone()
+    };
+    let plain = scan(false);
+    assert_eq!(plain["kind"], "url", "{plain}");
+    let legacy = scan(true);
+    assert_eq!(legacy["kind"], "gs1_digital_link", "{legacy}");
+    assert_eq!(legacy["conformant"], false);
+    assert_eq!(legacy["gtin"], "09520123456788");
+    assert_eq!(legacy["canonical"], "https://id.gs1.org/01/09520123456788");
+    assert_eq!(legacy["element_string"], "0109520123456788");
+    let issues = legacy["issues"].as_array().unwrap();
+    assert_eq!(issues.len(), 1, "{issues:?}");
+    assert!(
+        issues[0]
+            .as_str()
+            .unwrap()
+            .starts_with("AI (01) value '9520123456788': a GTIN of 13 digits"),
+        "{issues:?}"
+    );
+}
+
 // ---- the content lines of --pretty (spec/01 § Content) -----------------
 
 /// A v3-M symbol from an explicit segment stream, rendered to a temp PNG

@@ -56,13 +56,26 @@ export type Payload =
    * criterion. `requisites`: the requirements of the trade item that this
    * symbol does not meet (GenSpecs 4.13.2), which another symbol on the
    * same item may carry; they do not affect `conformant`. Absent when empty.
+   * `digital_link`: the GS1 Digital Link URI of the element string on
+   * https://id.gs1.org (DL URI Syntax 1.7.0 §4.12), absent when the element
+   * string has an issue, no primary key, or an AI a Digital Link does not
+   * carry as a data attribute.
    */
-  | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[] }
+  | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; digital_link?: string }
   /**
-   * GS1 Digital Link URI (DL URI Syntax 1.6 — the Sunrise-2027 retail
-   * form). Still an openable URL.
+   * GS1 Digital Link URI (DL URI Syntax 1.7.0) on any host and under any
+   * path prefix: the rightmost primary key with a valid value roots its
+   * path. Still an openable URL. Element values are percent-decoded.
+   * `element_string`: what a reader transmits for the URI (a GS, 0x1D,
+   * after a variable-length value that another follows); `canonical`: the
+   * URI on https://id.gs1.org with the data attributes in the lexical order
+   * of their AIs. Both absent when the URI's GS1 data has an issue.
+   * `ignored`: the query parameters that are no AI, as written, absent when
+   * empty. `compressed`: an EPC binary string the scanner does not
+   * decompress, so `elements` is empty and the URI is not conformant;
+   * absent when false.
    */
-  | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[] }
+  | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; element_string?: string; canonical?: string; ignored?: string[]; compressed?: true }
   | { kind: "me_card"; name: string | null; tel: string | null; email: string | null; url: string | null }
   | { kind: "crypto"; scheme: string; address: string; amount: string | null }
   | { kind: "v_card"; raw: string }

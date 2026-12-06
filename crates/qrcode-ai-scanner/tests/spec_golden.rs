@@ -655,6 +655,8 @@ mod fresh_scan {
         config.score_skip_checks = Vec::new();
         // no `--formats`: every symbology
         config.formats = Vec::new();
+        // no `--gs1-digital-link-legacy`
+        config.gs1_digital_link_legacy = false;
         // No `--alpha-background`: the preset's mode stays. For
         // `--alpha-palette`, clap splits the argument at commas, and the
         // CLI's private parser refuses more than `MAX_ALPHA_PALETTE` colors

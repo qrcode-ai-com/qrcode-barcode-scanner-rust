@@ -116,17 +116,34 @@ fn every_line_is_in_the_table() {
             let rendered: Vec<String> = entry.components().iter().map(render_component).collect();
             assert_eq!(rendered, line.spec, "{at}");
 
+            assert_eq!(entry.is_dl_attribute(), line.flags.contains('?'), "{at}");
+
             let mut requirements = Vec::new();
             let mut exclusions = Vec::new();
+            let mut dl_key: Option<Vec<Vec<String>>> = None;
             for keyval in &line.keyvals {
                 match keyval.split_once('=') {
                     Some(("req", value)) => requirements.push(value.to_owned()),
                     Some(("ex", value)) => exclusions.extend(value.split(',').map(str::to_owned)),
-                    Some(("dlpkey", _)) => {}
-                    None if keyval == "dlpkey" => {}
+                    Some(("dlpkey", value)) => {
+                        dl_key = Some(
+                            value
+                                .split('|')
+                                .map(|sequence| sequence.split(',').map(str::to_owned).collect())
+                                .collect(),
+                        );
+                    }
+                    None if keyval == "dlpkey" => dl_key = Some(Vec::new()),
                     _ => panic!("{at}: unknown attribute {keyval}"),
                 }
             }
+            let table_dl_key: Option<Vec<Vec<String>>> = entry.dl_key().map(|alternatives| {
+                alternatives
+                    .iter()
+                    .map(|sequence| sequence.iter().map(|ai| (*ai).to_owned()).collect())
+                    .collect()
+            });
+            assert_eq!(table_dl_key, dl_key, "{at}");
             let table_requirements: Vec<String> = entry
                 .requirements()
                 .iter()

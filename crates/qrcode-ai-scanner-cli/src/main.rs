@@ -38,6 +38,10 @@ impl From<ProfileArg> for ScanProfile {
 /// Scan a QR code image: decode + scannability score + hints.
 #[derive(Parser, Debug)]
 #[command(name = "qrscan", version, about, styles = term::clap_styles())]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "each switch is an independent command-line flag"
+)]
 struct Cli {
     /// Image file (PNG, JPEG, WebP, GIF).
     #[arg(required_unless_present = "capabilities")]
@@ -103,6 +107,13 @@ struct Cli {
     /// was looked for (`trace.formats`). Default: every symbology.
     #[arg(long, value_delimiter = ',', value_name = "SYMBOLOGY,...")]
     formats: Vec<String>,
+
+    /// Read GS1 Digital Link URIs in the forms that earlier resolvers still
+    /// accept: a GTIN of 8, 12 or 13 digits and the convenience alphas
+    /// (`/gtin/`, `/ser/`), each reported as an issue of the URI. Off by
+    /// default: such a URL is a plain URL (spec/05).
+    #[arg(long)]
+    gs1_digital_link_legacy: bool,
 
     /// Human-readable summary instead of JSON.
     #[arg(long, short = 'p')]
@@ -630,6 +641,7 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             && palette.is_empty()
             && cli.score_preset.is_none()
             && formats.is_empty()
+            && !cli.gs1_digital_link_legacy
         {
             cli.profile.into()
         } else {
@@ -646,6 +658,7 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             }
             config.alpha_palette = palette;
             config.formats = formats;
+            config.gs1_digital_link_legacy = cli.gs1_digital_link_legacy;
             ScanProfile::Custom(config)
         },
     )

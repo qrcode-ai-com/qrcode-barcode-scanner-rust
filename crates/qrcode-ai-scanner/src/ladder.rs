@@ -176,6 +176,12 @@ pub struct ScanConfig {
     /// (a leading zero). The report says what it looked for
     /// (`trace.formats`).
     pub formats: Vec<crate::report::Symbology>,
+    /// Read the forms of GS1 Digital Link URIs that URI Syntax 1.3.0 removed and earlier
+    /// resolvers still accept: a GTIN of 8, 12 or 13 digits, zero-filled to 14, and the
+    /// convenience alphas (`/gtin/`, `/ser/`), each stated as an issue of the URI
+    /// (`payload.issues`) so that the URI is never reported conformant. `false` (every
+    /// profile's default) = such a URL is a plain URL (spec/05).
+    pub gs1_digital_link_legacy: bool,
 }
 
 /// A skippable score SECTION — the same integration seam as
@@ -436,6 +442,7 @@ impl ScanConfig {
             alpha_background: AlphaBackground::Auto,
             alpha_palette: Vec::new(),
             formats: Vec::new(),
+            gs1_digital_link_legacy: false,
         }
     }
 

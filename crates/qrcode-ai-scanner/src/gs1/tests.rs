@@ -235,7 +235,8 @@ proptest::proptest! {
 
     #[test]
     fn digital_link_parser_never_panics(s in ".*") {
-        let _ = parse_digital_link(&s);
+        let _ = parse_digital_link(&s, false);
+        let _ = parse_digital_link(&s, true);
     }
 }
 
@@ -307,9 +308,11 @@ fn upce_expands_to_upca_per_the_gs1_zero_suppression_table() {
 #[test]
 fn digital_link_canonical_example_is_conformant() {
     // the GS1 DL URI Syntax worked example
-    let dl =
-        parse_digital_link("https://id.gs1.org/01/09506000134352/10/ABC123/21/456789?17=261231")
-            .expect("DL-shaped");
+    let dl = parse_digital_link(
+        "https://id.gs1.org/01/09506000134352/10/ABC123/21/456789?17=261231",
+        false,
+    )
+    .expect("DL-shaped");
     assert_eq!(dl.issues, Vec::<String>::new());
     assert_eq!(dl.gtin.as_deref(), Some("09506000134352"));
     let ais: Vec<&str> = dl.elements.iter().map(|e| e.ai.as_str()).collect();
@@ -318,43 +321,71 @@ fn digital_link_canonical_example_is_conformant() {
 
 #[test]
 fn digital_link_works_on_any_domain() {
-    let dl = parse_digital_link("https://qrc-ai.com/01/09506000134352").expect("DL");
+    let dl = parse_digital_link("https://qrc-ai.com/01/09506000134352", false).expect("DL");
     assert_eq!(dl.issues.len(), 0);
     assert_eq!(dl.gtin.as_deref(), Some("09506000134352"));
 }
 
 #[test]
 fn digital_link_qualifier_order_violation_flagged() {
-    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352/21/456789/10/ABC123")
-        .expect("DL-shaped");
-    assert!(
-        dl.issues.iter().any(|i| i.contains("01→22→10→21")),
-        "{:?}",
-        dl.issues
+    let dl = parse_digital_link(
+        "https://id.gs1.org/01/09506000134352/21/456789/10/ABC123",
+        false,
+    )
+    .expect("DL-shaped");
+    assert_eq!(
+        dl.issues,
+        [
+            "AI (01) does not take (21) (10) in the path in this order: it takes [22] [10] [21] \
+             in this order, or [235] (in brackets: optional) (DL URI Syntax 1.7.0 §4.3, §4.4, \
+             §4.9)"
+        ]
     );
 }
 
 #[test]
-fn digital_link_rejects_non_14_digit_gtin_and_short_names() {
-    // 13-digit GTIN path → not even DL-shaped under v1.4 (14-digit law);
-    // the shape guard refuses, the URL stays a plain URL
-    assert!(parse_digital_link("https://id.gs1.org/01/9506000134352").is_none());
-    // short names were REMOVED in DL 1.3 — never DL-shaped
-    assert!(parse_digital_link("https://id.gs1.org/gtin/09506000134352").is_none());
+fn digital_link_reads_short_gtins_and_alphas_only_in_legacy_mode() {
+    // URI Syntax 1.3.0 removed both forms: a plain URL by default
+    assert!(parse_digital_link("https://id.gs1.org/01/9506000134352", false).is_none());
+    assert!(parse_digital_link("https://id.gs1.org/gtin/09506000134352", false).is_none());
+    // the legacy option reads them, never as conformant
+    for url in [
+        "https://id.gs1.org/01/9506000134352",
+        "https://id.gs1.org/gtin/09506000134352",
+    ] {
+        let dl = parse_digital_link(url, true).expect("legacy DL");
+        assert_eq!(dl.gtin.as_deref(), Some("09506000134352"), "{url}");
+        assert_eq!(dl.issues.len(), 1, "{url}: {:?}", dl.issues);
+        assert_eq!(
+            dl.canonical.as_deref(),
+            Some("https://id.gs1.org/01/09506000134352"),
+            "{url}"
+        );
+    }
 }
 
 #[test]
 fn digital_link_blog_path_false_positive_guard() {
-    assert!(parse_digital_link("https://example.com/2024/01/15/post").is_none());
-    assert!(parse_digital_link("https://example.com/").is_none());
-    assert!(parse_digital_link("not a url").is_none());
+    for url in [
+        "https://example.com/2024/01/15/post",
+        "https://example.com/",
+        "not a url",
+        // a key value that fails its checks: fourteen digits in a blog path
+        "https://example.com/2024/01/09506000134353",
+    ] {
+        assert!(parse_digital_link(url, false).is_none(), "{url}");
+    }
+    // a valid GTIN after a date-like stem is a Digital Link
+    let dl = parse_digital_link("https://example.com/2024/01/09506000134352", false).expect("DL");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(dl.gtin.as_deref(), Some("09506000134352"));
 }
 
 #[test]
 fn digital_link_bad_values_cite_their_rule() {
-    // a bad date in a query attribute, a bad check digit in the key, an unknown query AI
-    let dl =
-        parse_digital_link("https://id.gs1.org/01/09506000134352?17=269931").expect("DL-shaped");
+    // a bad date in a query attribute, an unknown query AI
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?17=269931", false)
+        .expect("DL-shaped");
     assert_eq!(
         dl.issues,
         [
@@ -362,27 +393,25 @@ fn digital_link_bad_values_cite_their_rule() {
           (GS1 Barcode Syntax Tests: yymmd0)"
         ]
     );
-    let dl = parse_digital_link("https://id.gs1.org/01/09506000134353").expect("DL-shaped");
+    // a bad check digit in the key: a plain URL
+    assert!(parse_digital_link("https://id.gs1.org/01/09506000134353", false).is_none());
+    let dl = parse_digital_link(
+        "https://id.gs1.org/01/09506000134352?4399=X&17=270231",
+        false,
+    )
+    .expect("DL");
     assert_eq!(
         dl.issues,
         [
-            "AI (01) value '09506000134353': the numeric check digit is incorrect \
-          (GenSpecs 7.9.1; GS1 Barcode Syntax Tests: csum)"
-        ]
-    );
-    let dl =
-        parse_digital_link("https://id.gs1.org/01/09506000134352?4399=X&17=270231").expect("DL");
-    assert_eq!(
-        dl.issues,
-        [
-            "AI (4399) is not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 \
-             (GenSpecs 3.2, Table 3-1)",
+            "query parameter '4399' has an all-numeric key, so it names an AI, and AI (4399) is \
+             not defined in the GS1 Barcode Syntax Dictionary 2026-01-27 (DL URI Syntax 1.7.0 \
+             §4.10.1)",
             "AI (17) value '270231': the date contains an illegal day of the month \
              (GS1 Barcode Syntax Tests: yymmd0)"
         ]
     );
     // a qualifier value outside CSET 82
-    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352/10/A~B").expect("DL");
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352/10/A~B", false).expect("DL");
     assert_eq!(
         dl.issues,
         [
@@ -525,28 +554,35 @@ fn the_symbol_errors_and_the_item_requisites_are_split() {
 
 #[test]
 fn digital_link_lists_the_requisites_its_ais_leave_open() {
-    // a lot qualifier under an SSCC: (10) qualifies a trade item key the URI does not carry
-    let dl =
-        parse_digital_link("https://id.gs1.org/00/106141411234567897/10/LOT1").expect("DL-shaped");
+    // a lot attribute under an SSCC: (10) qualifies a trade item key the URI does not carry
+    let dl = parse_digital_link("https://id.gs1.org/00/106141411234567897?10=LOT1", false)
+        .expect("DL-shaped");
     assert_eq!(dl.issues, Vec::<String>::new());
     assert_eq!(
         dl.requisites,
         [requires("10", "one of (01), (02), (03), (8006), (8026)")]
     );
     // a GTIN with indicator digit 9 needs its measure; a measure attribute meets it
-    let dl = parse_digital_link("https://id.gs1.org/01/99506000134355").expect("DL-shaped");
+    let dl = parse_digital_link("https://id.gs1.org/01/99506000134355", false).expect("DL-shaped");
     assert_eq!(dl.requisites.len(), 1, "{:?}", dl.requisites);
-    let dl =
-        parse_digital_link("https://id.gs1.org/01/99506000134355?3103=000750").expect("DL-shaped");
+    let dl = parse_digital_link("https://id.gs1.org/01/99506000134355?3103=000750", false)
+        .expect("DL-shaped");
     assert_eq!(dl.requisites, Vec::<String>::new());
     // an AI outside the dictionary takes no part: it carries its own issue
-    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?4399=1").expect("DL-shaped");
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?4399=1", false)
+        .expect("DL-shaped");
     assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
     assert_eq!(dl.requisites, Vec::<String>::new());
-    // the other association rules are not applied to a Digital Link
-    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352?02=09506000134352")
-        .expect("DL-shaped");
-    assert_eq!(dl.issues, Vec::<String>::new());
+    // every association rule applies: a content GTIN excludes the trade item's own
+    let dl = parse_digital_link(
+        "https://id.gs1.org/01/09506000134352?02=09506000134352",
+        false,
+    )
+    .expect("DL-shaped");
+    assert_eq!(
+        dl.issues,
+        ["AI (01) must not appear with AI (02) (GenSpecs 4.13.1, Table 4-4)"]
+    );
     assert_eq!(dl.requisites, [requires("02", "(37)")]);
 }
 
@@ -557,9 +593,11 @@ fn digital_link_reads_every_qualifier_in_its_place() {
     // and a query key that is not all digits is no AI attribute
     let dl = parse_digital_link(
         "https://id.gs1.org/01/09506000134352/22/CPV1/10/LOT1/21/SER1?src=mail&17=261231",
+        false,
     )
     .expect("DL-shaped");
     assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(dl.ignored, ["src=mail"]);
     let pairs: Vec<(&str, &str)> = dl
         .elements
         .iter()

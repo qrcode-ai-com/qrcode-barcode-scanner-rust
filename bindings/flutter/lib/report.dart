@@ -341,6 +341,7 @@ sealed class Payload {
           conformant: j['conformant'] == true,
           issues: _strList(j['issues']),
           requisites: _strList(j['requisites']),
+          digitalLink: j['digital_link'] as String?,
         ),
       'gs1_digital_link' => PayloadGs1DigitalLink(
           url: _str(j['url']),
@@ -349,6 +350,10 @@ sealed class Payload {
           conformant: j['conformant'] == true,
           issues: _strList(j['issues']),
           requisites: _strList(j['requisites']),
+          elementString: j['element_string'] as String?,
+          canonical: j['canonical'] as String?,
+          ignored: _strList(j['ignored']),
+          compressed: j['compressed'] == true,
         ),
       'me_card' => PayloadMeCard(
           name: j['name'] as String?,
@@ -432,12 +437,19 @@ class PayloadGs1 implements Payload {
   /// carry them, so they do not affect [conformant]. Empty when the key is
   /// absent.
   final List<String> requisites;
+
+  /// The GS1 Digital Link URI of this element string on
+  /// `https://id.gs1.org` (DL URI Syntax 1.7.0 §4.12). Null when the element
+  /// string has an issue, no primary key, or an AI that a Digital Link does
+  /// not carry as a data attribute.
+  final String? digitalLink;
   const PayloadGs1(
       {required this.elements,
       required this.gtin,
       required this.conformant,
       required this.issues,
-      this.requisites = const []});
+      this.requisites = const [],
+      this.digitalLink});
 }
 
 class PayloadGs1DigitalLink implements Payload {
@@ -452,13 +464,34 @@ class PayloadGs1DigitalLink implements Payload {
   /// Requirements of the trade item that the URI's AIs do not meet, as for
   /// [PayloadGs1.requisites]; they do not affect [conformant].
   final List<String> requisites;
+
+  /// The element string the URI states, as a reader transmits it (a GS,
+  /// 0x1D, after a variable-length value that another follows). Null when
+  /// the URI's GS1 data has an issue.
+  final String? elementString;
+
+  /// The canonical form of the URI (DL URI Syntax 1.7.0 §4.12):
+  /// `https://id.gs1.org`, the data attributes in the lexical order of their
+  /// AIs. Null when [elementString] is.
+  final String? canonical;
+
+  /// The query string parameters that are no AI, as written.
+  final List<String> ignored;
+
+  /// A compressed URI (an EPC binary string): not decompressed, so
+  /// [elements] is empty and the URI is not conformant.
+  final bool compressed;
   const PayloadGs1DigitalLink(
       {required this.url,
       required this.elements,
       required this.gtin,
       required this.conformant,
       required this.issues,
-      this.requisites = const []});
+      this.requisites = const [],
+      this.elementString,
+      this.canonical,
+      this.ignored = const [],
+      this.compressed = false});
 }
 
 class PayloadMeCard implements Payload {

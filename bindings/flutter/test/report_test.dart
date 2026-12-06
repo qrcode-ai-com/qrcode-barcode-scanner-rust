@@ -157,6 +157,42 @@ void main() {
       expect(label.issues, isEmpty);
       expect(label.requisites, [open]);
     });
+
+    test('gs1 digital link keys: absent → null or empty, present ones kept',
+        () {
+      String report(String payload) =>
+          '{"detections":[{"symbology":"qr_code","content":{"text":"x","raw":"eA==","charset":"utf8"},"payload":$payload,"corners":null,"meta":{"version":1,"ec_level":"m","mask":0,"modules":21,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
+      final gs1 = ScanReport.parse(report(
+              '{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352"}'))
+          .detections
+          .single
+          .payload as PayloadGs1;
+      expect(gs1.digitalLink, 'https://id.gs1.org/01/09506000134352');
+      final older = ScanReport.parse(report(
+              '{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[]}'))
+          .detections
+          .single
+          .payload as PayloadGs1DigitalLink;
+      expect(older.elementString, isNull);
+      expect(older.canonical, isNull);
+      expect(older.ignored, isEmpty);
+      expect(older.compressed, isFalse);
+      final dl = ScanReport.parse(report(
+              '{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352?src=mail","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352","ignored":["src=mail"]}'))
+          .detections
+          .single
+          .payload as PayloadGs1DigitalLink;
+      expect(dl.elementString, '0109506000134352');
+      expect(dl.canonical, 'https://id.gs1.org/01/09506000134352');
+      expect(dl.ignored, ['src=mail']);
+      final compressed = ScanReport.parse(report(
+              '{"kind":"gs1_digital_link","url":"https://example.com/exMBZFlvQMDly-mRqD","elements":[],"gtin":null,"conformant":false,"issues":["x"],"compressed":true}'))
+          .detections
+          .single
+          .payload as PayloadGs1DigitalLink;
+      expect(compressed.compressed, isTrue);
+      expect(compressed.elements, isEmpty);
+    });
   });
 
   group('budget flag (spec/02 § Budget semantics)', () {

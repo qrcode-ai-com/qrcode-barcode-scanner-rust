@@ -36,7 +36,61 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   Expanded is in bracketed form, UPC-A and UPC-E are not expanded to the 13
   digits of the EAN-13 form, and Codabar has no start and stop characters.
 
+- **GS1 Digital Link URI Syntax 1.7.0, and the conversion both ways.** A
+  Digital Link is recognised as the reference GS1 Syntax Engine walks it:
+  the path is read from its end as `/AI/value` pairs and the rightmost of
+  the 16 primary keys whose value passes its checks roots it, on any host
+  and under any path stem (spec/05 § GS1 Digital Link). The keys, the order
+  of their qualifiers and the AIs permitted as data attributes come from
+  the dictionary's `dlpkey` and `?` attributes. Values are percent-decoded
+  before they are checked, query parameters are separated by `&` or `;`,
+  and parameters that are no AI are listed in a new key, `ignored`. Offline
+  conversion: a `gs1_digital_link` payload gains `element_string` (what a
+  reader transmits for the URI) and `canonical` (the URI on
+  `https://id.gs1.org`, its data attributes in the lexical order of their
+  AIs), and a `gs1` payload gains `digital_link`, the URI of its element
+  string on `https://id.gs1.org`; each key is absent when the GS1 data has
+  an issue. A compressed URI (an EPC binary string, `eh…` or `ex…`) is
+  recognised and marked `compressed`, its identifiers unverified: the
+  scanner never fetches anything. A new option,
+  `ScanConfig::gs1_digital_link_legacy` (CLI `--gs1-digital-link-legacy`),
+  off by default, also reads a GTIN of 8, 12 or 13 digits and the
+  convenience alphas (`/gtin/`), each with an issue. The JSON Schema, both
+  TypeScript declarations and the Flutter `PayloadGs1` (`digitalLink`) and
+  `PayloadGs1DigitalLink` (`elementString`, `canonical`, `ignored`,
+  `compressed`) carry the new keys. In Rust, `Payload::Gs1` gains
+  `digital_link` and `Payload::Gs1DigitalLink` gains `element_string`,
+  `canonical`, `ignored` and `compressed`: a pattern that names every field
+  needs them or `..`. The test vectors of the GS1 Syntax Engine's Digital
+  Link unit tests are rewritten in the scanner's tests (Apache-2.0, see
+  THIRD-PARTY.md).
+
 ### Changed
+
+- **Digital Link reading follows URI Syntax 1.7.0.** What a consumer sees
+  change on `gs1_digital_link` payloads:
+  - a URL whose primary key value fails its checks (a wrong check digit, a
+    wrong length) is a plain `url`: `/01/` and fourteen digits with a bad
+    check digit is not a Digital Link, and neither is a blog path such as
+    `/2024/01/…`;
+  - element values are percent-decoded (`/254/32a%2Fb` is `32a/b`), and
+    `+` is a space in the query string;
+  - every association rule applies to the URI's elements, so an attribute
+    the key excludes is an issue (`/01/…?02=…`), and an AI stated twice is
+    an issue whatever its values;
+  - a key qualifier the key does not take, or takes in another place, is
+    an issue in the path (`/00/…/10/LOT`, which was conformant) and in the
+    query string (`/01/…?10=LOT`); an AI the dictionary does not permit as
+    a data attribute is an issue in the query string;
+  - an all-numeric query key outside the dictionary has a new wording,
+    `query parameter '4399' has an all-numeric key, so it names an AI, and
+    AI (4399) is not defined in the GS1 Barcode Syntax Dictionary
+    2026-01-27 (DL URI Syntax 1.7.0 §4.10.1)`, and the qualifier order
+    issue names what the key takes, citing DL URI Syntax 1.7.0;
+  - a trailing slash, an illegal URI character and an illegal host
+    character are issues of the URI's form;
+  - a payment slip key (415) without its payment reference (8020) in the
+    path is an issue, not a requisite.
 
 - **GS1 element strings are checked against the GS1 Barcode Syntax
   Dictionary.** The hand-written validator of a retail AI subset is
@@ -81,9 +135,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - the no-FNC1 sniff requires data with no issue and no requisite:
     GS1-shaped text with no key it qualifies stays `text`.
 
-  Digital Link parsing is unchanged; its key, qualifier and attribute
-  values go through the same checks, and its requisites are listed (the
-  other association rules are not applied to it).
+  A Digital Link's values go through the same checks, as do its
+  association rules (see the entry above).
 
 - **Aztec Code reports an FNC1 in first position.** An Aztec symbol whose
   data starts with FNC1 (FLG(0), ISO/IEC 24778) now carries `fnc1: first`,

@@ -158,6 +158,20 @@ on a barcode. And it moves what `score` judges: the primary detection is
 the first of those the restricted scan publishes, so on an image holding a
 QR Code and a barcode a scan restricted to the barcode judges the barcode.
 
+## GS1 Digital Link legacy forms
+
+A URL whose path states a GTIN of 8, 12 or 13 digits, or names its AIs by
+the convenience alphas of Digital Link 1.1 (`/gtin/`, `/ser/`), is a plain
+`url` by default: GS1 Digital Link URI Syntax 1.3.0 removed both forms.
+With `gs1_digital_link_legacy`, the scan reads them too, as earlier
+resolvers do: the GTIN zero-filled to 14 digits, each alpha as its AI, and
+each with an issue of the URI's form, so the payload is never conformant
+and its `canonical` URI is the form to encode instead (05-payloads.md § GS1
+Digital Link). Every profile takes the option, off by default.
+
+- **Surfaces**: Rust `ScanConfig.gs1_digital_link_legacy` · CLI
+  `--gs1-digital-link-legacy`. The other bindings do not take it yet.
+
 ## Anti-DoS limits (validated BEFORE decode)
 
 | Limit | Default | Surface knobs |

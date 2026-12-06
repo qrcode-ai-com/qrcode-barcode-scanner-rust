@@ -2938,10 +2938,10 @@ fn n8b_a_small_databar_is_confirmed_in_every_profile() {
 // back by zxing-cpp with the symbology identifier its comment names.
 
 /// The GS1 payload of AI (01) `09506000134352` alone, conformant.
-const GS1_GTIN_ONLY: &str = r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#;
+const GS1_GTIN_ONLY: &str = r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352"}"#;
 
 /// The GS1 payload of `(01)09506000134352(10)ABC123(21)SER42`, conformant.
-const GS1_GTIN_LOT_SERIAL: &str = r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#;
+const GS1_GTIN_LOT_SERIAL: &str = r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352/10/ABC123/21/SER42"}"#;
 
 #[test]
 fn p1_gs1_128_transmits_every_later_fnc1_as_gs() {
@@ -2976,7 +2976,7 @@ fn p2_gs1_128_with_its_variable_element_first_keeps_the_gtin() {
     assert_eq!(
         payload(d),
         wire(
-            r#"{"kind":"gs1","elements":[{"ai":"10","value":"ABC123"},{"ai":"01","value":"09506000134352"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#
+            r#"{"kind":"gs1","elements":[{"ai":"10","value":"ABC123"},{"ai":"01","value":"09506000134352"},{"ai":"21","value":"SER42"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352/10/ABC123/21/SER42"}"#
         )
     );
 }
@@ -3030,7 +3030,7 @@ fn p5_databar_expanded_brackets_are_an_element_string() {
             "databar-expanded-bwipp-regression.png",
             "(01)09506000134352(10)DEMO",
             "KDAxKTA5NTA2MDAwMTM0MzUyKDEwKURFTU8=",
-            r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"DEMO"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#,
+            r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"DEMO"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352/10/DEMO"}"#,
         ),
     ] {
         let report = scan_walk(&fixture(&format!("symbology/{name}")));
@@ -3062,7 +3062,7 @@ fn p6_an_itf_of_fourteen_digits_is_a_gtin_only_with_a_valid_check_digit() {
     assert_eq!(
         payload(d),
         wire(
-            r#"{"kind":"gs1","elements":[{"ai":"01","value":"15400141288763"}],"gtin":"15400141288763","conformant":true,"issues":[]}"#
+            r#"{"kind":"gs1","elements":[{"ai":"01","value":"15400141288763"}],"gtin":"15400141288763","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/15400141288763"}"#
         )
     );
     // 14 digits with a wrong check digit are no GTIN (zxing-cpp: `]I0`):
@@ -3169,7 +3169,7 @@ fn s4_day_00_is_allowed_where_the_dictionary_allows_it() {
         "d6-date-day-00.png",
         Symbology::QrCode,
         r#"{"text":"010950600013435217271200","raw":"MDEwOTUwNjAwMDEzNDM1MjE3MjcxMjAw","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}"#,
-        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"271200"}],"gtin":"09506000134352","conformant":true,"issues":[]}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"17","value":"271200"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352?17=271200"}"#,
     );
 }
 
