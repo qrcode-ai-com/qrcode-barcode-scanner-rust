@@ -93,8 +93,10 @@ pub enum Payload {
         /// §4.12): the first primary key and the longest sequence of its
         /// qualifiers the element string holds in the path, every other AI
         /// in the query string, in the lexical order of the AIs. Key absent
-        /// when the element string has an issue, no primary key, or an AI
-        /// that a Digital Link does not carry as a data attribute.
+        /// when the element string has an issue, no primary key, an AI that
+        /// a Digital Link does not carry as a data attribute, or a key
+        /// without the qualifier its path requires (a payment slip, 415,
+        /// without its reference, 8020).
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -145,15 +147,17 @@ pub enum Payload {
         )]
         canonical: Option<String>,
         /// The query string parameters that are no AI (a key that is not
-        /// all digits, or no `=`), as written. Key absent when empty.
+        /// all digits), as written; every parameter of a compressed URI.
+        /// Key absent when empty.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Vec::is_empty")
         )]
         ignored: Vec<String>,
-        /// A compressed URI (an EPC binary string in its final path
-        /// segment): the scanner does not decompress it, so `elements` is
-        /// empty and the URI is not conformant. Key absent when false.
+        /// A compressed URI: its final path segment is an EPC binary string
+        /// (SGTIN-96) that the scanner decompressed offline to `elements`,
+        /// an issue of the URI's form, so the URI is not conformant and
+        /// `canonical` is its uncompressed form. Key absent when false.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "std::ops::Not::not")
@@ -1012,8 +1016,14 @@ mod tests {
         }
         let compressed = classify("https://example.com/exMBZFlvQMDly-mRqD");
         let json = serde_json::to_string(&compressed).unwrap();
-        assert!(json.contains(r#""compressed":true"#), "{json}");
-        assert!(!json.contains("canonical"), "{json}");
+        for present in [
+            r#""elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}]"#,
+            r#""conformant":false"#,
+            r#""canonical":"https://id.gs1.org/01/09528765123457/21/123456789123""#,
+            r#""compressed":true"#,
+        ] {
+            assert!(json.contains(present), "{present}: {json}");
+        }
     }
 
     #[test]

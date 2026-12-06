@@ -43,16 +43,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   and under any path stem (spec/05 § GS1 Digital Link). The keys, the order
   of their qualifiers and the AIs permitted as data attributes come from
   the dictionary's `dlpkey` and `?` attributes. Values are percent-decoded
-  before they are checked, query parameters are separated by `&` or `;`,
-  and parameters that are no AI are listed in a new key, `ignored`. Offline
-  conversion: a `gs1_digital_link` payload gains `element_string` (what a
-  reader transmits for the URI) and `canonical` (the URI on
+  before they are checked, query parameters are separated by `&` (a `;`
+  belongs to its value, as in the reference engine), and parameters that
+  are no AI are listed in a new key, `ignored`. Offline conversion: a
+  `gs1_digital_link` payload gains `element_string` (what a reader
+  transmits for the URI) and `canonical` (the URI on
   `https://id.gs1.org`, its data attributes in the lexical order of their
   AIs), and a `gs1` payload gains `digital_link`, the URI of its element
   string on `https://id.gs1.org`; each key is absent when the GS1 data has
-  an issue. A compressed URI (an EPC binary string, `eh…` or `ex…`) is
-  recognised and marked `compressed`, its identifiers unverified: the
-  scanner never fetches anything. A new option,
+  an issue. A compressed URI whose final segment is an SGTIN-96 EPC binary
+  string (`eh…` or `ex…`, GS1 Digital Link compression of EPC binary
+  strings) is decompressed offline to `/01/…/21/…` and marked
+  `compressed`, an issue of its form; any other compressed segment is a
+  plain `url`, and the scanner never fetches anything. A new option,
   `ScanConfig::gs1_digital_link_legacy` (CLI `--gs1-digital-link-legacy`),
   off by default, also reads a GTIN of 8, 12 or 13 digits and the
   convenience alphas (`/gtin/`), each with an issue. The JSON Schema, both
@@ -90,7 +93,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - a trailing slash, an illegal URI character and an illegal host
     character are issues of the URI's form;
   - a payment slip key (415) without its payment reference (8020) in the
-    path is an issue, not a requisite.
+    path is an issue, not a requisite;
+  - a path whose segments after the key are not `/AI/value` pairs, or
+    with an empty segment between the key and its value, is a plain `url`:
+    `/01/<gtin>/foo` and `/01/<gtin>/10` were non-conformant Digital
+    Links, `/01//<gtin>` was a conformant one;
+  - the host ends at the first `/`, `?` or `#`, so
+    `https://example.com?u=/01/<gtin>` and `https://example.com#/01/<gtin>`
+    are plain `url`s;
+  - a query parameter whose key is all digits and that has no `=` (`?17`)
+    is an AI with an empty value, an issue (it was skipped);
+  - a `%` that two hexadecimal digits do not follow (`/10/A%4gB`) is an
+    issue of the URI's form, the value kept as written.
 
 - **GS1 element strings are checked against the GS1 Barcode Syntax
   Dictionary.** The hand-written validator of a retail AI subset is

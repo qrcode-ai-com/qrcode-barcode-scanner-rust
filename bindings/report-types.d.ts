@@ -58,8 +58,9 @@ export type Payload =
    * same item may carry; they do not affect `conformant`. Absent when empty.
    * `digital_link`: the GS1 Digital Link URI of the element string on
    * https://id.gs1.org (DL URI Syntax 1.7.0 §4.12), absent when the element
-   * string has an issue, no primary key, or an AI a Digital Link does not
-   * carry as a data attribute.
+   * string has an issue, no primary key, an AI a Digital Link does not
+   * carry as a data attribute, or a key without the qualifier its path
+   * requires (a payment slip, 415, without its reference, 8020).
    */
   | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; digital_link?: string }
   /**
@@ -70,10 +71,12 @@ export type Payload =
    * after a variable-length value that another follows); `canonical`: the
    * URI on https://id.gs1.org with the data attributes in the lexical order
    * of their AIs. Both absent when the URI's GS1 data has an issue.
-   * `ignored`: the query parameters that are no AI, as written, absent when
-   * empty. `compressed`: an EPC binary string the scanner does not
-   * decompress, so `elements` is empty and the URI is not conformant;
-   * absent when false.
+   * `ignored`: the query parameters that are no AI, as written (every
+   * parameter of a compressed URI), absent when empty. `compressed`: the
+   * final path segment is an EPC binary string (SGTIN-96) the scanner
+   * decompressed offline to `elements`, an issue of the URI's form, so the
+   * URI is not conformant and `canonical` is its uncompressed form; absent
+   * when false.
    */
   | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; element_string?: string; canonical?: string; ignored?: string[]; compressed?: true }
   | { kind: "me_card"; name: string | null; tel: string | null; email: string | null; url: string | null }

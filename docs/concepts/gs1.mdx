@@ -63,10 +63,12 @@ qualifiers (`01 → 22 → 10 → 21`, or `01 → 235`), a 14-digit GTIN, only d
 attributes in the query string, an AI only once. Its values are
 percent-decoded before they are checked. A URL whose path holds no primary
 key with a valid value, such as `/2024/01/` and fourteen digits whose check
-digit fails, is a plain `url`. A compressed URI (`eh…`, `ex…`) is recognised
-and reported unverified: the scanner never fetches anything. The forms
-earlier resolvers accepted (a 13-digit GTIN, `/gtin/`) are read only with
-the `gs1_digital_link_legacy` option, each with an issue.
+digit fails, is a plain `url`. A compressed URI (`eh…`, `ex…`) holding an
+SGTIN-96 is decompressed offline, `compressed: true`, with an issue of its
+form and `canonical` as its uncompressed URI; any other compressed segment
+is a plain `url`. The scanner never fetches anything. The forms earlier
+resolvers accepted (a 13-digit GTIN, `/gtin/`) are read only with the
+`gs1_digital_link_legacy` option, each with an issue.
 Every violation lands in `issues[]` **citing its criterion** — show them
 verbatim, they ARE the fix instructions. `conformant` is `true` exactly when
 `issues` is empty.

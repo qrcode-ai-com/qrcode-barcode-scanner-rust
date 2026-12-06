@@ -527,14 +527,18 @@ fn gs1_digital_link_legacy_flag_reads_a_short_gtin() {
     assert_eq!(legacy["gtin"], "09520123456788");
     assert_eq!(legacy["canonical"], "https://id.gs1.org/01/09520123456788");
     assert_eq!(legacy["element_string"], "0109520123456788");
-    let issues = legacy["issues"].as_array().unwrap();
-    assert_eq!(issues.len(), 1, "{issues:?}");
-    assert!(
-        issues[0]
-            .as_str()
-            .unwrap()
-            .starts_with("AI (01) value '9520123456788': a GTIN of 13 digits"),
-        "{issues:?}"
+    assert_eq!(
+        legacy["issues"],
+        serde_json::json!([
+            "AI (01) value '9520123456788': a GTIN of 13 digits, read as '09520123456788' by \
+             the legacy option: the URI states a GTIN in 14 digits (DL URI Syntax 1.7.0 §4.1, \
+             §4.5)"
+        ]),
+        "{legacy}"
+    );
+    assert_eq!(
+        legacy["elements"],
+        serde_json::json!([{"ai": "01", "value": "09520123456788"}])
     );
 }
 

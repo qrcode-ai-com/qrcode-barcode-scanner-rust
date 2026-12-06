@@ -2241,13 +2241,15 @@ fn fnc1_first_beside_second_over_equal_bytes() {
 }
 
 #[test]
+#[allow(clippy::too_many_lines)] // one row per witness
 fn each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it() {
     // bwip-js 4.11.4 symbols, each read back by zxing-cpp 3.1.1 with the
     // identifier and bytes asserted here (fixtures/symbology/
     // CONTENT-FIXTURES.md § Symbology identifier witnesses)
     for (name, symbology, expected) in [
-        // FNC1 after one letter or one Code C digit pair: second position,
-        // not transmitted; an FNC2 is not buffered
+        // FNC1 after one letter, or after two digits with the FNC1 read in
+        // Code C (one Code C character, or two Code B digits before CODE
+        // C): second position, not transmitted; an FNC2 is not buffered
         (
             "sid-code128-aim-letter.png",
             Symbology::Code128,
@@ -2255,6 +2257,11 @@ fn each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it() {
         ),
         (
             "sid-code128-aim-digits.png",
+            Symbology::Code128,
+            r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]C2"}"#,
+        ),
+        (
+            "sid-code128-aim-digits-code-b.png",
             Symbology::Code128,
             r#"{"text":"37ABC123","raw":"MzdBQkMxMjM=","charset":"utf8","fnc1":"second","symbology_identifier":"]C2"}"#,
         ),

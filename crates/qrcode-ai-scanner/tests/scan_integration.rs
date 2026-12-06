@@ -443,7 +443,10 @@ fn gs1_digital_link_qr_end_to_end() {
             ..
         } => {
             assert!(conformant, "issues: {issues:?}");
-            assert!(url.starts_with("https://id.gs1.org/01/"));
+            assert_eq!(
+                url,
+                "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"
+            );
             assert_eq!(gtin.as_deref(), Some("09506000134352"));
             assert_eq!(
                 element_string.as_deref(),

@@ -246,7 +246,7 @@
                 }
               },
               "digital_link": {
-                "description": "gs1 only: the GS1 Digital Link URI of the element string on https://id.gs1.org (GS1 Digital Link URI Syntax 1.7.0 §4.12). Key absent when the element string has an issue, no primary key, or an AI that a Digital Link does not carry as a data attribute.",
+                "description": "gs1 only: the GS1 Digital Link URI of the element string on https://id.gs1.org (GS1 Digital Link URI Syntax 1.7.0 §4.12). Key absent when the element string has an issue, no primary key, an AI that a Digital Link does not carry as a data attribute, or a key without the qualifier its path requires (a payment slip, 415, without its reference, 8020).",
                 "type": "string"
               },
               "element_string": {
@@ -258,14 +258,14 @@
                 "type": "string"
               },
               "ignored": {
-                "description": "gs1_digital_link only: the query string parameters that are no AI, as written. Key absent when empty.",
+                "description": "gs1_digital_link only: the query string parameters that are no AI, as written; every parameter of a compressed URI. Key absent when empty.",
                 "type": "array",
                 "items": {
                   "type": "string"
                 }
               },
               "compressed": {
-                "description": "gs1_digital_link only: a compressed URI (an EPC binary string in its final path segment), not decompressed, so elements is empty and the URI is not conformant. Key absent when false.",
+                "description": "gs1_digital_link only: a compressed URI, whose final path segment is an EPC binary string (SGTIN-96) the scanner decompressed offline to elements; an issue of the URI's form, so the URI is not conformant and canonical is its uncompressed form. Key absent when false.",
                 "type": "boolean"
               }
             }

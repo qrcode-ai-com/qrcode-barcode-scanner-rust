@@ -440,8 +440,9 @@ class PayloadGs1 implements Payload {
 
   /// The GS1 Digital Link URI of this element string on
   /// `https://id.gs1.org` (DL URI Syntax 1.7.0 §4.12). Null when the element
-  /// string has an issue, no primary key, or an AI that a Digital Link does
-  /// not carry as a data attribute.
+  /// string has an issue, no primary key, an AI that a Digital Link does not
+  /// carry as a data attribute, or a key without the qualifier its path
+  /// requires (a payment slip, 415, without its reference, 8020).
   final String? digitalLink;
   const PayloadGs1(
       {required this.elements,
@@ -475,11 +476,14 @@ class PayloadGs1DigitalLink implements Payload {
   /// AIs. Null when [elementString] is.
   final String? canonical;
 
-  /// The query string parameters that are no AI, as written.
+  /// The query string parameters that are no AI, as written; every
+  /// parameter of a compressed URI.
   final List<String> ignored;
 
-  /// A compressed URI (an EPC binary string): not decompressed, so
-  /// [elements] is empty and the URI is not conformant.
+  /// A compressed URI: its final path segment is an EPC binary string
+  /// (SGTIN-96) decompressed offline to [elements], an issue of the URI's
+  /// form, so the URI is not conformant and [canonical] is its uncompressed
+  /// form.
   final bool compressed;
   const PayloadGs1DigitalLink(
       {required this.url,

@@ -260,9 +260,11 @@ stays absent: an FNC1 after a single digit or a punctuation mark, or after
 two or more characters. In Data Matrix the letter or digit pair is one
 ASCII codeword, a structured-append header does not count as data, and an
 FNC1 right after the one in first position is a GS. In Code 128 the letter
-is a Code A or B character `A`-`Z` or `a`-`z`, not extended by FNC4, and
-the digit pair is a Code C character; code-set changes, SHIFT, FNC2, FNC3
-and FNC4 are not data characters. In Aztec Code the FNC1 is FLG(0)
+is a Code A or B character `A`-`Z` or `a`-`z`, not extended by FNC4, with
+the FNC1 read in Code A or B; the digit pair is two digits with the FNC1
+read in Code C, one Code C character or two Code A or B digits before a
+change to Code C, as zxing-cpp reads them; code-set changes, SHIFT, FNC2,
+FNC3 and FNC4 are not data characters. In Aztec Code the FNC1 is FLG(0)
 (ISO/IEC 24778); ECI and table changes are not data characters, and a
 symbol that opens with a structured-append header leaves the key absent. A
 GS character that the symbol carries as data stays in `text` and `raw`.
@@ -271,10 +273,11 @@ A Code 128 symbol's FNC1 characters appear in `text` and `raw` as ISO/IEC
 15417 transmits them (GS1 General Specifications 5.4.6.4 and 5.4.7.4 for
 GS1-128): an FNC1 in first position is not transmitted, the `]C1`
 identifier states it; an FNC1 right after an application indicator (one
-letter of Code A or B, or one Code C digit pair) is not transmitted either,
-the `]C2` identifier states it; every other FNC1 is the byte 0x1D (GS),
-one after a lone digit or a punctuation mark included. `(01)09506000134352(10)ABC123(21)SER42`
-printed as GS1-128 is `010950600013435210ABC123` GS `21SER42`.
+letter read in Code A or B, or two digits with the FNC1 read in Code C) is
+not transmitted either, the `]C2` identifier states it; every other FNC1 is
+the byte 0x1D (GS), one after a lone digit or a punctuation mark included.
+`(01)09506000134352(10)ABC123(21)SER42` printed as GS1-128 is
+`010950600013435210ABC123` GS `21SER42`.
 
 ### `symbology_identifier` (optional key)
 

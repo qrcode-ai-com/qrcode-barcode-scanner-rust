@@ -143,7 +143,6 @@ pub(crate) fn check_digit_ok(digits: &str) -> bool {
 /// digits left of the check position: weights 3,1,3,… from the rightmost. `None` when `data`
 /// is empty or holds anything but ASCII digits. Summed modulo 10 as it goes: no length
 /// overflows it.
-#[cfg(any(feature = "engine-rxing", test))]
 pub(crate) fn check_digit_of(data: &str) -> Option<char> {
     let bytes = data.as_bytes();
     if bytes.is_empty() || !bytes.iter().all(u8::is_ascii_digit) {
@@ -190,15 +189,16 @@ pub(crate) fn expand_upce_to_upca(upce: &str) -> Option<String> {
 
 /// Read `url` as a GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.7.0, any host, any
 /// path prefix). `None`: a plain URL (no allowed scheme, no host, or no path whose walk from
-/// its end finds a primary key with a valid value, nor a compressed URI). `legacy` also reads
-/// the forms URI Syntax 1.3.0 removed, each with an issue.
+/// its end finds a primary key with a valid value, nor a compressed path that decompresses to
+/// one). `legacy` also reads the forms URI Syntax 1.3.0 removed, each with an issue.
 pub(crate) fn parse_digital_link(url: &str, legacy: bool) -> Option<digital_link::DigitalLink> {
     digital_link::parse(url, legacy)
 }
 
 /// The Digital Link URI of an element string's elements on the canonical resolver
-/// (`https://id.gs1.org`): `None` without a primary key, or when an AI outside the path is
-/// not permitted as a data attribute.
+/// (`https://id.gs1.org`): `None` without a primary key, when an AI outside the path is not
+/// permitted as a data attribute, or when the key lacks a qualifier its path requires (a
+/// payment slip, 415, without its reference, 8020: no Digital Link URI states it).
 pub(crate) fn digital_link_of(elements: &[Gs1Element]) -> Option<String> {
     digital_link::generate(elements, digital_link::CANONICAL_STEM)
 }

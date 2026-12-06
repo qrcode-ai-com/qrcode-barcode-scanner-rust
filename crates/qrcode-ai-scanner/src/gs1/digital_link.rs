@@ -14,9 +14,10 @@
 //! payment slip key (415) takes its payment reference (8020) in the path (4.9, `payTo-path`).
 //!
 //! Values are percent-decoded (`+` is a literal in the path and a space in the query string,
-//! an invalid escape stays literal), then checked like element string values. Parameters
-//! whose key is not all digits are ignored and reported. Nothing here touches the network: a
-//! compressed URI (an EPC binary string, `eh` or `ex`) is recognised and reported unverified.
+//! an invalid escape stays literal and is an issue of the URI's form), then checked like
+//! element string values. Parameters whose key is not all digits are ignored and reported.
+//! Nothing here touches the network: a compressed URI (an EPC binary string, `eh` or `ex`)
+//! is decompressed offline when it holds an SGTIN-96, and is a plain URL otherwise.
 
 use std::collections::BTreeMap;
 
@@ -24,13 +25,14 @@ use super::dict::{self, AiEntry};
 use super::element::Element;
 use super::issue::{Issue, IssueCode};
 use super::parse::check_value;
-use super::{Gs1Element, assoc};
+use super::{Gs1Element, assoc, check_digit_of};
 
 /// The stem of the canonical URI (4.12).
 pub(crate) const CANONICAL_STEM: &str = "https://id.gs1.org";
 
-/// The scheme spellings the grammar allows (4.11): no other case mix.
-const SCHEMES: [&str; 4] = ["https://", "HTTPS://", "http://", "HTTP://"];
+/// The schemes the grammar allows (4.11), compared in any case: the grammar's strings are
+/// case-insensitive (RFC 5234 §2.3), and so is a scheme (RFC 3986 §3.1).
+const SCHEMES: [&str; 2] = ["https://", "http://"];
 
 /// Key qualifiers the URI grammar requires although the dictionary marks every qualifier
 /// optional: `payTo-path = payTo-comp refNo-comp` (4.9).
@@ -63,11 +65,21 @@ const CONVENIENCE_ALPHAS: [(&str, &str); 22] = [
     ("sscc", "00"),
 ];
 
-/// The smallest EPC binary string, in bytes (the 96-bit schemes).
-const MIN_EPC_BYTES: usize = 12;
+/// The EPC header of an SGTIN-96 (GS1 EPC Tag Data Standard 2.3).
+const SGTIN96_HEADER: u128 = 0x30;
 
-/// The EPC binary string headers of the schemes from GDTI-96 (0x2C) to ITIP-212 (0x41).
-const EPC_HEADERS: std::ops::RangeInclusive<u8> = 0x2C..=0x41;
+/// The SGTIN partition table (GS1 EPC Tag Data Standard 2.3, Table 14-16), by partition
+/// value: the bits and digits of the GS1 Company Prefix, then those of the indicator digit
+/// and item reference.
+const SGTIN_PARTITIONS: [(u32, usize, u32, usize); 7] = [
+    (40, 12, 4, 1),
+    (37, 11, 7, 2),
+    (34, 10, 10, 3),
+    (30, 9, 14, 4),
+    (27, 8, 17, 5),
+    (24, 7, 20, 6),
+    (20, 6, 24, 7),
+];
 
 /// What a Digital Link URI holds, once read and checked.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -87,9 +99,10 @@ pub(crate) struct DigitalLink {
     pub element_string: Option<String>,
     /// The canonical URI (4.12). `None` when the URI's GS1 data has an error.
     pub canonical: Option<String>,
-    /// The query string parameters that are no AI, as written.
+    /// The query string parameters that are no AI, as written: every parameter of a
+    /// compressed URI.
     pub ignored: Vec<String>,
-    /// A compressed URI: its identifiers were not decompressed, so not verified.
+    /// A compressed URI, whose path was decompressed offline from its final segment.
     pub compressed: bool,
 }
 
@@ -100,6 +113,17 @@ enum Place {
     Query,
 }
 
+/// How the path the walk reads stands in the URI.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Shape<'a> {
+    /// As written.
+    Written,
+    /// Written with a trailing slash, read without it.
+    TrailingSlash,
+    /// Decompressed from this final path segment.
+    Compressed(&'a str),
+}
+
 /// One element of the URI, its AI resolved against the dictionary.
 struct Found {
     entry: &'static AiEntry,
@@ -107,14 +131,20 @@ struct Found {
     place: Place,
 }
 
-/// Read `uri` as a GS1 Digital Link URI. `None`: no allowed scheme, no host, or no path
-/// whose walk finds a primary key with a valid value (and no compressed segment) — a plain
-/// URL. `legacy` also reads GTINs of 8, 12 or 13 digits (zero-filled to 14) and the
-/// convenience alphas, each with an issue.
+/// Read `uri` as a GS1 Digital Link URI. `None`: no allowed scheme, no host, no path after
+/// the host, or no path whose walk finds a primary key with a valid value (and no compressed
+/// segment that decompresses to one) — a plain URL. `legacy` also reads GTINs of 8, 12 or 13
+/// digits (zero-filled to 14) and the convenience alphas, each with an issue.
 pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
-    let after_scheme = SCHEMES.iter().find_map(|scheme| uri.strip_prefix(scheme))?;
-    let (host, path_and_more) = after_scheme.split_at_checked(after_scheme.find('/')?)?;
-    if host.is_empty() {
+    let after_scheme = SCHEMES.iter().find_map(|scheme| {
+        let (head, rest) = uri.split_at_checked(scheme.len())?;
+        head.eq_ignore_ascii_case(scheme).then_some(rest)
+    })?;
+    // the authority ends at the first `/`, `?` or `#` (RFC 3986 §3.2): a Digital Link's path
+    // starts there, so a query or a fragment right after the host leaves no path
+    let host_end = after_scheme.find(['/', '?', '#'])?;
+    let (host, path_and_more) = after_scheme.split_at_checked(host_end)?;
+    if host.is_empty() || !path_and_more.starts_with('/') {
         return None;
     }
     let before_fragment = path_and_more
@@ -125,8 +155,8 @@ pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
         None => (before_fragment, None),
     };
     let all: Vec<&str> = path.strip_prefix('/').unwrap_or(path).split('/').collect();
-    let (segments, root, trailing_slash) = if let Some(root) = find_root(&all, legacy) {
-        (all.as_slice(), root, false)
+    let (segments, root, shape) = if let Some(root) = find_root(&all, legacy) {
+        (all.as_slice(), root, Shape::Written)
     } else {
         // resolvers tolerate a trailing slash (an empty final segment): read the path
         // without it, and say so
@@ -134,19 +164,19 @@ pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
             .split_last()
             .filter(|(last, rest)| last.is_empty() && !rest.is_empty())
         else {
-            return compressed(path);
+            return compressed(uri, host, path, query);
         };
         let Some(root) = find_root(rest, legacy) else {
-            return compressed(path);
+            return compressed(uri, host, path, query);
         };
-        (rest, root, true)
+        (rest, root, Shape::TrailingSlash)
     };
     Some(read(
         uri,
         host,
         segments.get(root..).unwrap_or_default(),
         query,
-        trailing_slash,
+        shape,
         legacy,
     ))
 }
@@ -205,19 +235,24 @@ fn legacy_gtin(entry: &AiEntry, value: String, legacy: bool) -> (String, bool) {
 }
 
 /// Read and check the Digital Link part of a URI whose root the walk found: `path` holds the
-/// `/AI/value` pairs from the primary key on.
+/// `/AI/value` pairs from the primary key on. The query string of a compressed URI is no
+/// part of its compression: every parameter is ignored.
 fn read(
     uri: &str,
     host: &str,
     path: &[&str],
     query: Option<&str>,
-    trailing_slash: bool,
+    shape: Shape<'_>,
     legacy: bool,
 ) -> DigitalLink {
-    let mut issues = form_issues(uri, host, trailing_slash);
+    let mut issues = form_issues(uri, host, shape);
     let mut found: Vec<Found> = Vec::new();
     let path_ais = read_path(path, legacy, &mut found, &mut issues);
-    let ignored = read_query(query, legacy, &mut found, &mut issues);
+    let ignored = if let Shape::Compressed(_) = shape {
+        parameters(query).map(str::to_owned).collect()
+    } else {
+        read_query(query, legacy, &mut found, &mut issues)
+    };
     structure_issues(&path_ais, &found, &mut issues);
     let requisites = associations(&path_ais, &found, &mut issues);
 
@@ -245,17 +280,27 @@ fn read(
         element_string,
         canonical,
         ignored,
-        compressed: false,
+        compressed: matches!(shape, Shape::Compressed(_)),
     }
 }
 
-/// The issues of the URI's form: its characters, its host, a trailing slash.
-fn form_issues(uri: &str, host: &str, trailing_slash: bool) -> Vec<Issue> {
+/// The issues of the URI's form: its characters and escapes, its host, a trailing slash, a
+/// compressed path.
+fn form_issues(uri: &str, host: &str, shape: Shape<'_>) -> Vec<Issue> {
     let mut issues = Vec::new();
     if let Some(c) = uri.chars().find(|&c| !is_uri_char(c)) {
         issues.push(Issue::new(
             IssueCode::DlIllegalCharacter,
             format!("the URI contains {c:?}, a character outside the URI character set"),
+        ));
+    }
+    if let Some(escape) = invalid_escape(uri) {
+        issues.push(Issue::new(
+            IssueCode::DlInvalidEscape,
+            format!(
+                "the URI contains '{escape}', a '%' that two hexadecimal digits do not follow: \
+                 the value keeps it as written"
+            ),
         ));
     }
     if let Some(c) = host.chars().find(|&c| is_bad_domain_char(c)) {
@@ -264,13 +309,31 @@ fn form_issues(uri: &str, host: &str, trailing_slash: bool) -> Vec<Issue> {
             format!("the host '{host}' contains {c:?}, which a domain name does not hold"),
         ));
     }
-    if trailing_slash {
-        issues.push(Issue::new(
+    match shape {
+        Shape::Written => {}
+        Shape::TrailingSlash => issues.push(Issue::new(
             IssueCode::DlTrailingSlash,
             "the path ends with '/'".to_owned(),
-        ));
+        )),
+        Shape::Compressed(segment) => issues.push(Issue::new(
+            IssueCode::DlCompressed,
+            format!(
+                "the final path segment '{segment}' is a compressed path, an EPC binary string \
+                 (SGTIN-96) decompressed offline: the URI grammar states the path uncompressed"
+            ),
+        )),
     }
     issues
+}
+
+/// The first `%` of `uri` that two hexadecimal digits do not follow, with the characters
+/// after it (two at most): no percent-encoding (RFC 3986 §2.1).
+fn invalid_escape(uri: &str) -> Option<String> {
+    uri.match_indices('%').find_map(|(at, _)| {
+        let after: String = uri.get(at + 1..)?.chars().take(2).collect();
+        let escape = after.len() == 2 && after.bytes().all(|b| b.is_ascii_hexdigit());
+        (!escape).then(|| format!("%{after}"))
+    })
 }
 
 /// The path's elements, pushed to `found`; returns the path's AIs in order.
@@ -307,8 +370,18 @@ fn read_path(
     path_ais
 }
 
+/// The non-empty parameters of a query string, separated by `&` as the reference engine
+/// separates them: a `;` belongs to its value.
+fn parameters(query: Option<&str>) -> impl Iterator<Item = &str> {
+    query
+        .into_iter()
+        .flat_map(|query| query.split('&'))
+        .filter(|param| !param.is_empty())
+}
+
 /// The query string's AIs, pushed to `found` in their order; returns the parameters that
-/// are no AI, as written. Parameters are separated by `&` or `;` (4.10.2).
+/// are no AI, as written. A parameter whose key is all digits is an AI, its value empty
+/// when it has no `=`.
 fn read_query(
     query: Option<&str>,
     legacy: bool,
@@ -316,17 +389,12 @@ fn read_query(
     issues: &mut Vec<Issue>,
 ) -> Vec<String> {
     let mut ignored = Vec::new();
-    for param in query.into_iter().flat_map(|query| query.split(['&', ';'])) {
-        if param.is_empty() {
-            continue;
-        }
-        let Some((key, raw)) = param
-            .split_once('=')
-            .filter(|(key, _)| !key.is_empty() && key.bytes().all(|b| b.is_ascii_digit()))
-        else {
+    for param in parameters(query) {
+        let (key, raw) = param.split_once('=').unwrap_or((param, ""));
+        if key.is_empty() || !key.bytes().all(|b| b.is_ascii_digit()) {
             ignored.push(param.to_owned());
             continue;
-        };
+        }
         let Some(entry) = dict::lookup(key) else {
             issues.push(Issue::new(
                 IssueCode::DlUnknownQueryAi,
@@ -556,14 +624,27 @@ fn is_ordered_selection(selection: &[&str], sequence: &[&str]) -> bool {
         .all(|item| rest.any(|candidate| candidate == item))
 }
 
-/// Whether the attribute `ai`, placed anywhere after the key, would make the path a valid
-/// key-qualifier sequence: then it qualifies the key and belongs in the path.
+/// Whether the attribute `ai`, placed somewhere after the key, would make the path a valid
+/// key-qualifier sequence: then it qualifies the key and belongs in the path. A key's
+/// sequences hold each AI once, so a place exists exactly when the path's qualifiers are an
+/// ordered selection of a sequence that holds `ai` and they do not, and `ai` with them
+/// meets the qualifiers the grammar requires.
 fn belongs_in_path(path_ais: &[&str], ai: &str) -> bool {
-    (1..=path_ais.len()).any(|at| {
-        let mut trial: Vec<&str> = path_ais.to_vec();
-        trial.insert(at, ai);
-        is_key_qualifier_sequence(&trial)
-    })
+    let Some((key, qualifiers)) = path_ais.split_first() else {
+        return false;
+    };
+    let Some(alternatives) = dict::lookup(key).and_then(AiEntry::dl_key) else {
+        return false;
+    };
+    let required_met = REQUIRED_QUALIFIERS
+        .iter()
+        .filter(|(k, _)| k == key)
+        .all(|(_, required)| *required == ai || qualifiers.contains(required));
+    required_met
+        && !qualifiers.contains(&ai)
+        && alternatives.iter().any(|alternative| {
+            alternative.contains(&ai) && is_ordered_selection(qualifiers, alternative)
+        })
 }
 
 /// The element string of the URI's elements, as a reader transmits it.
@@ -698,60 +779,90 @@ fn sequences(key: &AiEntry) -> Vec<Vec<&'static str>> {
     all
 }
 
-/// A compressed URI: the final path segment is `eh` and lower-case hexadecimal digits, or
-/// `ex` and base64url characters, carrying an EPC binary string (GS1 Digital Link
-/// compression of EPC binary strings 1.0.0). The string must hold at least 96 bits and start
-/// with an EPC header from GDTI-96 to ITIP-212, which ordinary words do not.
-fn compressed(path: &str) -> Option<DigitalLink> {
+/// A compressed URI (GS1 Digital Link compression of EPC binary strings 1.0.0, §4.2): the
+/// final path segment is `eh` and lower-case hexadecimal digits, or `ex` and base64url
+/// characters, carrying an EPC binary string. The scanner decompresses an SGTIN-96 offline
+/// (GS1 EPC Tag Data Standard 2.3) to the path `/01/{gtin}/21/{serial}`, and reads
+/// that path as written there; any other segment, length, header or field value, which an
+/// ordinary word gives, leaves the URL plain.
+fn compressed(uri: &str, host: &str, path: &str, query: Option<&str>) -> Option<DigitalLink> {
     let segment = path.rsplit('/').next()?;
-    let (first, len) = if let Some(hex) = segment.strip_prefix("eh") {
-        epc_of_hex(hex)?
+    let bits = if let Some(hex) = segment.strip_prefix("eh") {
+        bits_of_hex(hex)?
     } else {
-        epc_of_base64url(segment.strip_prefix("ex")?)?
+        bits_of_base64url(segment.strip_prefix("ex")?)?
     };
-    if len < MIN_EPC_BYTES || !EPC_HEADERS.contains(&first) {
+    let (gtin, serial) = sgtin96(bits)?;
+    if !key_value_is_valid(dict::lookup("01")?, &gtin, false) {
         return None;
     }
-    let issue = Issue::new(
-        IssueCode::DlCompressed,
-        format!(
-            "the final path segment '{segment}' is a compressed GS1 Digital Link URI (an EPC \
-             binary string, header 0x{first:02X}): the scanner does not decompress it, so its \
-             identifiers are not verified"
-        ),
-    );
-    Some(DigitalLink {
-        issues: vec![issue.to_wire()],
-        compressed: true,
-        ..DigitalLink::default()
+    let path = ["01", gtin.as_str(), "21", serial.as_str()];
+    Some(read(
+        uri,
+        host,
+        &path,
+        query,
+        Shape::Compressed(segment),
+        false,
+    ))
+}
+
+/// The 96 bits of 24 lower-case hexadecimal digits.
+fn bits_of_hex(hex: &str) -> Option<u128> {
+    if hex.len() != 24 {
+        return None;
+    }
+    hex.bytes().try_fold(0u128, |bits, b| {
+        let digit = match b {
+            b'0'..=b'9' => b - b'0',
+            b'a'..=b'f' => b - b'a' + 10,
+            _ => return None,
+        };
+        Some((bits << 4) | u128::from(digit))
     })
 }
 
-/// The first byte and the byte length of lower-case hexadecimal digits in pairs.
-fn epc_of_hex(hex: &str) -> Option<(u8, usize)> {
-    let bytes = hex.as_bytes();
-    if !bytes.len().is_multiple_of(2)
-        || !bytes
-            .iter()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(b))
-    {
+/// The 96 bits of 16 base64url characters.
+fn bits_of_base64url(text: &str) -> Option<u128> {
+    if text.len() != 16 {
         return None;
     }
-    let high = hex_value(*bytes.first()?)?;
-    let low = hex_value(*bytes.get(1)?)?;
-    Some(((high << 4) | low, bytes.len() / 2))
+    text.bytes().try_fold(0u128, |bits, b| {
+        Some((bits << 6) | u128::from(base64url_value(b)?))
+    })
 }
 
-/// The first byte and the byte length of unpadded base64url characters.
-fn epc_of_base64url(text: &str) -> Option<(u8, usize)> {
-    let bytes = text.as_bytes();
-    if bytes.len() % 4 == 1 {
+/// The field `width` bits wide that starts `offset` bits into a 96-bit EPC binary string.
+fn epc_field(bits: u128, offset: u32, width: u32) -> u128 {
+    (bits >> (96 - offset - width)) & ((1 << width) - 1)
+}
+
+/// The GTIN and the serial number of an SGTIN-96: header, filter (3 bits, not GS1 data),
+/// partition (3 bits), GS1 Company Prefix and item reference (44 bits, split by the
+/// partition table), serial number (38 bits). `None` for another header, a partition value
+/// outside the table, or a prefix or item reference with more digits than the partition
+/// gives it. The indicator digit leads the item reference and the GTIN.
+fn sgtin96(bits: u128) -> Option<(String, String)> {
+    if epc_field(bits, 0, 8) != SGTIN96_HEADER {
         return None;
     }
-    let values: Option<Vec<u8>> = bytes.iter().map(|&b| base64url_value(b)).collect();
-    let values = values?;
-    let first = (values.first()? << 2) | (values.get(1)? >> 4);
-    Some((first, values.len() * 6 / 8))
+    let partition = usize::try_from(epc_field(bits, 11, 3)).ok()?;
+    let &(prefix_bits, prefix_digits, item_bits, item_digits) = SGTIN_PARTITIONS.get(partition)?;
+    let prefix = padded(epc_field(bits, 14, prefix_bits), prefix_digits)?;
+    let item = padded(epc_field(bits, 14 + prefix_bits, item_bits), item_digits)?;
+    let (indicator, item_reference) = item.split_at_checked(1)?;
+    let body = format!("{indicator}{prefix}{item_reference}");
+    let check = check_digit_of(&body)?;
+    Some((
+        format!("{body}{check}"),
+        epc_field(bits, 58, 38).to_string(),
+    ))
+}
+
+/// `value` in exactly `digits` decimal digits, zero-filled; `None` when it has more.
+fn padded(value: u128, digits: usize) -> Option<String> {
+    let text = format!("{value:0digits$}");
+    (text.len() == digits).then_some(text)
 }
 
 fn base64url_value(b: u8) -> Option<u8> {

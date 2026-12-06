@@ -137,6 +137,7 @@ text listed (GS is the byte 0x1D it transmits).
 |---|---|---|---|---|---|
 | `sid-code128-aim-letter.png` | `code128` | `A^FNC1BC123` (FNC1 after one letter) | `parsefnc: true` (544 × 385) | `]C2` `ABC123` | `bdf3f77695e12455d7696148e199bbc0bd90e8dd4c9ca1c8f64dabb890b21658` |
 | `sid-code128-aim-digits.png` | `code128` | `^105^037^102^100^033^034^035^017^018^019` (Start C, `37`, FNC1, Code B, `ABC123`, written as codeword values) | `raw: true` (632 × 385) | `]C2` `37ABC123` | `7dc9e8424d821e9447a0020964a3cf1118f69f9e92ff2d4bc3e34d4c0f8d5818` |
+| `sid-code128-aim-digits-code-b.png` | `code128` | `^104^019^023^099^102^100^033^034^035^017^018^019` (Start B, `3`, `7`, CODE C, FNC1, Code B, `ABC123`: two Code B digits, the FNC1 read in Code C) | `raw: true` (720 × 385) | `]C2` `37ABC123` | `da55499415ae5892b2fcf99a3296ad834067cc415b81fe1a3b8b321ad8122428` |
 | `sid-code128-fnc1-after-digit.png` | `code128` | `5^FNC1ABC123` (FNC1 after a lone digit) | `parsefnc: true` (588 × 385) | `]C0` `5` GS `ABC123` | `0fbcf0f77ed3c197121676b0edf391c3c725b511ad0f832c989f03e1660652ac` |
 | `sid-code128-fnc1-after-punct.png` | `code128` | `!^FNC1ABC` (FNC1 after a punctuation mark) | `parsefnc: true` (456 × 385) | `]C0` `!` GS `ABC` | `338cdc2eec99ad6fd6259d207481e0f48c02f4461e8eb90ee150b6f1c90570c6` |
 | `sid-code128-fnc2.png` | `code128` | `^FNC2ABC123` (FNC2 first) | `parsefnc: true` (544 × 385) | `]C0` `ABC123` | `96e860701c07671d26bd1fb9dc5340df61c8e53e080c2f0fabdbeb731e910db4` |

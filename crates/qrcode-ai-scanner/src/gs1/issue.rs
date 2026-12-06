@@ -51,6 +51,8 @@ pub(crate) enum IssueCode {
     VariableMeasureWithoutMeasure,
     /// A Digital Link URI holds a character outside the URI character set.
     DlIllegalCharacter,
+    /// A Digital Link URI holds a `%` that two hexadecimal digits do not follow.
+    DlInvalidEscape,
     /// A Digital Link URI's host holds a character that a domain name does not.
     DlIllegalDomain,
     /// A Digital Link URI's path ends with `/`.
@@ -71,7 +73,8 @@ pub(crate) enum IssueCode {
     DlNotAnAttribute,
     /// A Digital Link query string holds a key qualifier of the path's key.
     DlAttributeInPath,
-    /// A compressed Digital Link URI, whose identifiers the scanner does not decompress.
+    /// A compressed Digital Link URI, decompressed offline: the URI grammar states its path
+    /// uncompressed.
     DlCompressed,
 }
 
@@ -93,10 +96,12 @@ impl IssueCode {
         matches!(
             self,
             Self::DlIllegalCharacter
+                | Self::DlInvalidEscape
                 | Self::DlIllegalDomain
                 | Self::DlTrailingSlash
                 | Self::DlLegacyAlpha
                 | Self::DlLegacyShortGtin
+                | Self::DlCompressed
         )
     }
 }
@@ -177,6 +182,7 @@ fn citation(code: IssueCode) -> &'static str {
         IssueCode::RepeatedAiDifferentValues => "GenSpecs 4.13",
         IssueCode::SerialNotPresent => "GenSpecs 2.6.16, 3.9.19",
         IssueCode::DlIllegalCharacter | IssueCode::DlDecodedNul => "DL URI Syntax 1.7.0 §4.2",
+        IssueCode::DlInvalidEscape => "DL URI Syntax 1.7.0 §4.2; RFC 3986 §2.1",
         IssueCode::DlIllegalDomain | IssueCode::DlTrailingSlash => "DL URI Syntax 1.7.0 §4.11",
         IssueCode::DlLegacyAlpha => "DL URI Syntax 1.7.0 §4.1",
         IssueCode::DlLegacyShortGtin => "DL URI Syntax 1.7.0 §4.1, §4.5",
@@ -185,7 +191,9 @@ fn citation(code: IssueCode) -> &'static str {
         IssueCode::DlDuplicateAi => "DL URI Syntax 1.7.0 §4.10; GenSpecs 4.13",
         IssueCode::DlNotAnAttribute => "DL URI Syntax 1.7.0 §4.10",
         IssueCode::DlAttributeInPath => "DL URI Syntax 1.7.0 §4.9, §4.10",
-        IssueCode::DlCompressed => "DL URI Syntax 1.7.0 §6.1.2",
+        IssueCode::DlCompressed => {
+            "DL URI Syntax 1.7.0 §4, §6.1.2; DL compression of EPC binary strings 1.0.0 §4.2"
+        }
     }
 }
 
