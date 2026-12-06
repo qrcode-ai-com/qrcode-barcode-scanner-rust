@@ -49,8 +49,9 @@ with a local Rust engine. Read decoded content and measured symbol geometry from
 Python, with QR scannability diagnostics for artistic or photo-captured codes.
 
 The distribution is `qrcode-barcode-scanner`; the import is
-`qrcode_barcode_scanner`. Python 3.8 or later is required. The PyO3 extension
-returns the same versioned `ScanReport` as the Rust, Node.js and browser bindings.
+`qrcode_barcode_scanner`. Python 3.9 or later is required; wheels of 0.12.3 and
+earlier also declare 3.8. The PyO3 extension returns the same versioned
+`ScanReport` as the Rust, Node.js and browser bindings.
 
 [Python API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/python.mdx) ·
 [Report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.3/spec) ·
@@ -76,7 +77,7 @@ process, then read the report it returns.
 
 ## Install
 
-Create a virtual environment with CPython 3.8 or later. If your system names
+Create a virtual environment with CPython 3.9 or later. If your system names
 the interpreter `python3`, use that command to create the environment:
 
 ```sh

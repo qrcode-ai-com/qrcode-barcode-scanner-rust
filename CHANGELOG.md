@@ -255,6 +255,17 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - The browser extension's rebuild of the v0.12.3 module keeps the tools
     of that release.
 
+- **Python package: CPython 3.9 or later, built with PyO3 0.30.** PyO3
+  0.30 no longer supports Python 3.8, so the package's floor moves with it:
+  `requires-python` is `>=3.9` and the extension is built for the stable ABI
+  of 3.9 (`abi3-py39`), so the wheels are tagged `cp39-abi3`. pip on Python
+  3.8 keeps installing 0.12.3, the last release whose wheels declare 3.8.
+  pythonize moves to 0.30, the release for PyO3 0.30. The module's functions,
+  arguments, return values and errors do not change; the binding's source
+  is unchanged, since it uses none of the APIs PyO3 0.30 removes or
+  deprecates. PyO3 0.30.1 and pythonize 0.30.0 declare Rust 1.85, under the
+  1.88 floor.
+
 ### Fixed
 
 - **An FNC1 in second position is recognised in Data Matrix, Code 128 and
