@@ -5,7 +5,8 @@
       "content": {
         "text": "https://qrc-ai.com/76xMa",
         "raw": "aHR0cHM6Ly9xcmMtYWkuY29tLzc2eE1h",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "url",

@@ -1,6 +1,6 @@
 {
  "schema": "qrscan-consumer-truth/1",
- "about": "The shared truth set every installed-package consumer runs (QR-28): exact contents, occurrences and score/null association per input. Scan each with the full profile and no budget: every report is final and unsaturated (`trace.budget_exhausted` and each `trace.saturation` flag false). Contents compare as a multiset; a content without `raw_hex` is a text truth, whose text and charset compare but not its bytes. `primary` is the index of the content detections[0] must be, \"qr_family\" when the contract only fixes its family, null when no contract fixes it. Occurrence `near`/`within` geometry comes from the composition layout, within `tolerance_px` unless a case states its own; occurrence kinds are the reader-capability contract of this candidate.",
+ "about": "The shared truth set every installed-package consumer runs (QR-28): exact contents, occurrences and score/null association per input. Scan each with the full profile and no budget: every report is final and unsaturated (`trace.budget_exhausted` and each `trace.saturation` flag false). Contents compare as a multiset; a content without `raw_hex` is a text truth, whose text and charset compare but not its bytes. `primary` is the index of the content detections[0] must be, \"qr_family\" when the contract only fixes its family, null when no contract fixes it. Occurrence `near`/`within` geometry comes from the composition layout, within `tolerance_px` unless a case states its own; occurrence kinds are the reader-capability contract of this candidate. `symbology_identifier`, when a content states it, is the ISO/IEC 15424 identifier an independent reader (zxing-cpp) reports for the symbol, or the generator's mode where none reads it (MaxiCode); a report that lacks the key still matches when its scanner predates it (released at 0.12.3 or earlier, and stating no identifier on any content), one that carries another value never does. It is not part of the identity a receipt keeps.",
  "scan": {
   "profile": "full",
   "budget_ms": 0
@@ -21,6 +21,7 @@
      "symbology": "qr_code",
      "text": "https://qrcode-ai.com/c/v5q",
      "charset": "utf8",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad",
@@ -64,6 +65,7 @@
      "symbology": "micro_qr_code",
      "text": "HELLO42",
      "charset": "utf8",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad"
@@ -89,6 +91,7 @@
      "symbology": "data_matrix",
      "text": "https://qrcode-ai.com/dm",
      "charset": "utf8",
+     "symbology_identifier": "]d1",
      "occurrences": [
       {
        "kind": "quad"
@@ -114,6 +117,7 @@
      "symbology": "aztec",
      "text": "https://qrcode-ai.com/aztec",
      "charset": "utf8",
+     "symbology_identifier": "]z0",
      "occurrences": [
       {
        "kind": "quad"
@@ -139,6 +143,7 @@
      "symbology": "pdf417",
      "text": "https://qrcode-ai.com/pdf417",
      "charset": "utf8",
+     "symbology_identifier": "]L2",
      "occurrences": [
       {
        "kind": "quad"
@@ -164,6 +169,7 @@
      "symbology": "ean13",
      "text": "9506000134352",
      "charset": "utf8",
+     "symbology_identifier": "]E0",
      "occurrences": [
       {
        "kind": "segment"
@@ -189,6 +195,7 @@
      "symbology": "ean8",
      "text": "96385074",
      "charset": "utf8",
+     "symbology_identifier": "]E4",
      "occurrences": [
       {
        "kind": "segment"
@@ -214,6 +221,7 @@
      "symbology": "upc_a",
      "text": "036000291452",
      "charset": "utf8",
+     "symbology_identifier": "]E0",
      "occurrences": [
       {
        "kind": "segment"
@@ -239,6 +247,7 @@
      "symbology": "code128",
      "text": "QRCAI-0042",
      "charset": "utf8",
+     "symbology_identifier": "]C0",
      "occurrences": [
       {
        "kind": "segment"
@@ -264,6 +273,7 @@
      "symbology": "code39",
      "text": "SCANNER-39",
      "charset": "utf8",
+     "symbology_identifier": "]A0",
      "occurrences": [
       {
        "kind": "segment"
@@ -289,6 +299,7 @@
      "symbology": "itf",
      "text": "15400141288763",
      "charset": "utf8",
+     "symbology_identifier": "]I1",
      "occurrences": [
       {
        "kind": "segment"
@@ -312,9 +323,10 @@
    "contents": [
     {
      "symbology": "rectangular_micro_qr_code",
-     "text": "https://qrc-ai.com/日本",
+     "text": "https://qrc-ai.com/\u65e5\u672c",
      "raw_hex": "68747470733a2f2f7172632d61692e636f6d2f93fa967b",
      "charset": "shift_jis",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad"
@@ -340,6 +352,7 @@
      "text": "01234565",
      "raw_hex": "3031323334353635",
      "charset": "utf8",
+     "symbology_identifier": "]E0",
      "occurrences": [
       {
        "kind": "segment"
@@ -365,6 +378,7 @@
      "text": "SCANNER-93",
      "raw_hex": "5343414e4e45522d3933",
      "charset": "utf8",
+     "symbology_identifier": "]G0",
      "occurrences": [
       {
        "kind": "segment"
@@ -390,6 +404,7 @@
      "text": "40156",
      "raw_hex": "3430313536",
      "charset": "utf8",
+     "symbology_identifier": "]F0",
      "occurrences": [
       {
        "kind": "unavailable"
@@ -415,6 +430,7 @@
      "text": "09506000134352",
      "raw_hex": "3039353036303030313334333532",
      "charset": "utf8",
+     "symbology_identifier": "]e0",
      "occurrences": [
       {
        "kind": "partial"
@@ -440,6 +456,7 @@
      "text": "(01)09506000134352(10)DEMO",
      "raw_hex": "2830312930393530363030303133343335322831302944454d4f",
      "charset": "utf8",
+     "symbology_identifier": "]e0",
      "occurrences": [
       {
        "kind": "partial"
@@ -465,6 +482,7 @@
      "text": "TELEPEN-4827",
      "raw_hex": "54454c4550454e2d34383237",
      "charset": "utf8",
+     "symbology_identifier": "]B0",
      "occurrences": [
       {
        "kind": "unavailable"
@@ -483,13 +501,14 @@
     359,
     478
    ],
-   "source": "CONTENT-FIXTURES.md § Occurrence fixtures (zxing-cpp 3.1.1, stacked; Code 128 rows 358-457)",
+   "source": "CONTENT-FIXTURES.md \u00a7 Occurrence fixtures (zxing-cpp 3.1.1, stacked; Code 128 rows 358-457)",
    "contents": [
     {
      "symbology": "maxi_code",
      "text": "MAXI-4827",
      "raw_hex": "4d4158492d34383237",
      "charset": "utf8",
+     "symbology_identifier": "]U0",
      "occurrences": [
       {
        "kind": "unavailable"
@@ -501,6 +520,7 @@
      "text": "STOCK-4827",
      "raw_hex": "53544f434b2d34383237",
      "charset": "utf8",
+     "symbology_identifier": "]C0",
      "occurrences": [
       {
        "kind": "segment",
@@ -525,13 +545,14 @@
     1666,
     1120
    ],
-   "source": "CONTENT-FIXTURES.md § Linear and mixed-family (bwip-js Code 128 at (48, 405), QR image at (594, 48))",
+   "source": "CONTENT-FIXTURES.md \u00a7 Linear and mixed-family (bwip-js Code 128 at (48, 405), QR image at (594, 48))",
    "contents": [
     {
      "symbology": "qr_code",
      "text": "https://qrc-ai.com/76xMa",
      "raw_hex": "68747470733a2f2f7172632d61692e636f6d2f3736784d61",
      "charset": "utf8",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad",
@@ -549,6 +570,7 @@
      "text": "STOCK-4827",
      "raw_hex": "53544f434b2d34383237",
      "charset": "utf8",
+     "symbology_identifier": "]C0",
      "occurrences": [
       {
        "kind": "segment",
@@ -580,6 +602,7 @@
      "text": "https://qrc-ai.com/mixed-symbols",
      "raw_hex": "68747470733a2f2f7172632d61692e636f6d2f6d697865642d73796d626f6c73",
      "charset": "utf8",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad",
@@ -609,6 +632,7 @@
      "text": "DM-4827",
      "raw_hex": "444d2d34383237",
      "charset": "utf8",
+     "symbology_identifier": "]d1",
      "occurrences": [
       {
        "kind": "quad",
@@ -652,6 +676,7 @@
      "text": "https://qrc-ai.com/occurrences",
      "raw_hex": "68747470733a2f2f7172632d61692e636f6d2f6f6363757272656e636573",
      "charset": "utf8",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad",
@@ -702,6 +727,7 @@
      "text": "STOCK-4827",
      "raw_hex": "53544f434b2d34383237",
      "charset": "utf8",
+     "symbology_identifier": "]C0",
      "occurrences": [
       {
        "kind": "segment",
@@ -730,7 +756,7 @@
    "contents": [
     {
      "symbology": "qr_code",
-     "text": "Ą",
+     "text": "\u0104",
      "raw_hex": "a1",
      "charset": "eci",
      "eci": [
@@ -739,6 +765,7 @@
        "start": 0
       }
      ],
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad",
@@ -765,7 +792,7 @@
     },
     {
      "symbology": "qr_code",
-     "text": "Ą",
+     "text": "\u0104",
      "raw_hex": "c484",
      "charset": "utf8",
      "eci": [
@@ -774,6 +801,7 @@
        "start": 0
       }
      ],
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad",
@@ -814,7 +842,7 @@
    "contents": [
     {
      "symbology": "qr_code",
-     "text": "����",
+     "text": "\ufffd\ufffd\ufffd\ufffd",
      "raw_hex": "00ff807f",
      "charset": "unknown",
      "eci": [
@@ -823,6 +851,7 @@
        "start": 0
       }
      ],
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad"
@@ -845,9 +874,10 @@
    "contents": [
     {
      "symbology": "qr_code",
-     "text": "中文",
+     "text": "\u4e2d\u6587",
      "raw_hex": "d6d0cec4",
      "charset": "gb18030",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad"
@@ -880,6 +910,7 @@
       }
      ],
      "fnc1": "first",
+     "symbology_identifier": "]Q3",
      "occurrences": [
       {
        "kind": "quad"
@@ -906,6 +937,7 @@
      "raw_hex": "30313039353036303030313334333532313041423132",
      "charset": "utf8",
      "fnc1": "first",
+     "symbology_identifier": "]d2",
      "occurrences": [
       {
        "kind": "quad"
@@ -926,6 +958,7 @@
      "symbology": "qr_code",
      "text": "https://qrcode-ai.com/exif-pin",
      "charset": "utf8",
+     "symbology_identifier": "]Q1",
      "occurrences": [
       {
        "kind": "quad"
@@ -947,6 +980,7 @@
      "symbology": "ean13",
      "text": "9506000134352",
      "charset": "utf8",
+     "symbology_identifier": "]E0",
      "occurrences": [
       {
        "kind": "segment"

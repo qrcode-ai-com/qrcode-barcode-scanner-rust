@@ -5,7 +5,8 @@
       "content": {
         "text": "中文",
         "raw": "1tDOxA==",
-        "charset": "gb18030"
+        "charset": "gb18030",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "text"

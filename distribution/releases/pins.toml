@@ -110,6 +110,9 @@ paths = [
   "crates/qrcode-ai-scanner/src/**",
   "spec/01-report.md",
   "xtask/src/**",
+  "fixtures/consumer-truth.json",
+  "scripts/consumer-truth.mjs",
+  "scripts/consumer_truth.py",
 ]
 
 [[file]]
@@ -503,6 +506,11 @@ paths = [
   "scripts/package-inspect.py",
 ]
 match = "scanner: '0\\.11\\.0'|\"scanner\":\"0\\.11\\.0\"|scanner@0\\.11\\.0\"\\)|String::from\\(\"0\\.11\\.0\"\\)|keeps `0\\.11\\.0`|qrscan-0\\.11\\.0"
+
+[[line]]
+keep = "The consumer-truth judges accept a report without a symbology identifier only from a scanner released at 0.12.3 or earlier, and their self-tests use a later version as sample data."
+paths = ["fixtures/consumer-truth.json", "scripts/consumer-truth.mjs", "scripts/consumer_truth.py"]
+match = 'released at 0\.12\.3 or earlier|scanner: "0\.13\.0"|"scanner": "0\.13\.0"'
 
 [[line]]
 keep = "What the Termux pull request received on its day."

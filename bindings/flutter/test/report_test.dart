@@ -130,9 +130,10 @@ void main() {
       expect(d.content.raw, [0x68, 0x69]); // "hi"
       expect(d.payload, isA<PayloadText>());
       expect(d.meta.ecLevel, EcLevel.m);
-      // no designator observed, no FNC1: both keys absent → null
+      // no designator observed, no FNC1, no identifier: keys absent → null
       expect(d.content.eci, isNull);
       expect(d.content.fnc1, isNull);
+      expect(d.content.symbologyIdentifier, isNull);
     });
 
     test('gs1 requisites: absent key → empty, listed ones kept', () {
@@ -288,6 +289,26 @@ void main() {
       final aim = content(
           '{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}');
       expect(aim.fnc1, Fnc1Position.second);
+    });
+
+    test('the symbology identifier reads verbatim; anything else is null', () {
+      DecodedContent content(String json) => ScanReport.parse(
+              '{"detections":[{"symbology":"qr_code","content":$json,'
+              '"payload":{"kind":"text"},"corners":null,'
+              '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
+              '"engines":["rxing"]}],"score":null,"hints":[],'
+              '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
+              '"versions":{"scanner":"0.12.3","pipeline":5,"score_contract":6}}')
+          .detections
+          .single
+          .content;
+      final gs1 = content(
+          '{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}');
+      expect(gs1.symbologyIdentifier, ']Q3');
+      expect(gs1.fnc1, Fnc1Position.first);
+      final notString = content(
+          '{"text":"x","raw":"eA==","charset":"utf8","symbology_identifier":3}');
+      expect(notString.symbologyIdentifier, isNull);
     });
   });
 }

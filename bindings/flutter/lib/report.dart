@@ -258,8 +258,16 @@ class DecodedContent {
 
   /// null = none observed or not reported by the symbology.
   final Fnc1Position? fnc1;
+
+  /// ISO/IEC 15424 symbology identifier of the symbol as read (`]Q3` for a
+  /// GS1 QR Code): the symbology and the options of its transmission, which
+  /// carries no ECI escape, so never an ECI modifier. [raw] keeps the
+  /// decoding engine's form for DataBar, DataBar Expanded, UPC-A, UPC-E and
+  /// Codabar (spec/01). Not part of the content identity. null = unknown
+  /// (key absent).
+  final String? symbologyIdentifier;
   const DecodedContent(this.text, this.raw, this.charset,
-      [this.eci, this.fnc1]);
+      [this.eci, this.fnc1, this.symbologyIdentifier]);
 
   factory DecodedContent.fromJson(Map<String, dynamic> j) {
     Uint8List raw;
@@ -270,12 +278,14 @@ class DecodedContent {
     }
     final eci = j['eci'];
     final fnc1 = j['fnc1'];
+    final identifier = j['symbology_identifier'];
     return DecodedContent(
         _str(j['text']),
         raw,
         Charset.from(j['charset']),
         eci is List ? _objList(eci).map(EciSegment.fromJson).toList() : null,
-        fnc1 == null ? null : Fnc1Position.from(fnc1));
+        fnc1 == null ? null : Fnc1Position.from(fnc1),
+        identifier is String ? identifier : null);
   }
 }
 

@@ -117,9 +117,12 @@ Machine-readable mirrors — load these directly in tools and agents:
   not a complete decoding, use `raw`. Optional keys: `eci` — the ECI
   designators observed, `[{ "designator", "start" }]` in symbol order
   (`[]`: an ECI is signalled but could not be located; only the QR family
-  reports one); `fnc1` — `first` (GS1) or `second` (AIM application). An
-  absent key means none was observed. Compare contents by identity
-  (symbology, `raw`, `fnc1`, compatible `eci`), never by `text`. Rules:
+  reports one); `fnc1` — `first` (GS1) or `second` (AIM application);
+  `symbology_identifier` — the ISO/IEC 15424 identifier of the symbol as
+  read (`]Q3` for a GS1 QR Code; absent when unknown). An absent `eci` or
+  `fnc1` key means none was observed. Compare contents by identity
+  (symbology, `raw`, `fnc1`, compatible `eci`), never by `text` or the
+  identifier. Rules:
   [`spec/01-report.md` § Content](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
 </ResponseField>
 

@@ -12,7 +12,8 @@
             "start": 0
           }
         ],
-        "fnc1": "first"
+        "fnc1": "first",
+        "symbology_identifier": "]Q3"
       },
       "payload": {
         "kind": "gs1",

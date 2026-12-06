@@ -9,6 +9,7 @@ pub(crate) mod charset;
 pub(crate) mod content;
 #[cfg(feature = "engine-rxing")]
 mod databar_expanded;
+pub(crate) mod identifier;
 pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
@@ -161,6 +162,11 @@ pub(crate) struct RawDetection {
     /// re-derivation); `Unknown` otherwise — an rxing read gets one only from
     /// a re-read that locates it.
     pub margin: crate::rescue::Margin,
+    /// The ISO/IEC 15424 identifier the read states: outside the QR family,
+    /// what the rxing adapter knows of the symbol; in it, only a Model 1
+    /// symbol (the family's identifier follows the published FNC1 position,
+    /// `identifier::published`). Set by the rxing adapter only.
+    pub identifier: identifier::Stated,
 }
 
 /// The content rxing's zxing-cpp port reports for a stream: its bytes, a
@@ -269,6 +275,7 @@ impl RawDetection {
             needs_confirmation: false,
             linked_composite: false,
             margin: crate::rescue::Margin::Unknown,
+            identifier: identifier::Stated::Nothing,
         }
     }
 }

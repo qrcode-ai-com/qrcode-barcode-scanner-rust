@@ -962,6 +962,8 @@ function describeWith(detection, labels) {
     eci: Array.isArray(content.eci) ? Object.freeze(content.eci.map(entry => Object.freeze({
       designator: entry.designator, start: entry.start }))) : null,
     fnc1: typeof content.fnc1 === 'string' ? content.fnc1 : null,
+    symbologyIdentifier: typeof content.symbology_identifier === 'string'
+      ? content.symbology_identifier : null,
     bytes: base64Hex(content.raw),
     url: encodedUrlOf(payload),
     candidate: destinationCandidate(detection),

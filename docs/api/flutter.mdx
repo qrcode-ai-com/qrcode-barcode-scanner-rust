@@ -229,7 +229,9 @@ except `Charset` and `Fnc1Position`, whose newer wire values decode to
 `d.content.charset.isLossy` (then use `d.content.raw`, the payload's bytes).
 `d.content.eci` and `d.content.fnc1` are null when none was observed or the
 symbology does not report it — not proof that the symbol declares none;
-compare contents by symbology, `raw`, `fnc1` and `eci`, never by text.
+`d.content.symbologyIdentifier` is the ISO/IEC 15424 identifier (`]Q3`),
+null when unknown. Compare contents by symbology, `raw`, `fnc1` and `eci`,
+never by text or the identifier.
 
 ```dart
 if (report.detections.isEmpty) {

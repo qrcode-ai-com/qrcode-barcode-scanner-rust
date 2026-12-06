@@ -88,7 +88,7 @@ OPTIONAL_FIELDS: dict[str, set[str]] = {
     "ScanReport": {"alpha"},
     "Score": {"weights_run"},
     "AxisScore": {"refined_failed_at"},
-    "DecodedContent": {"eci", "fnc1"},
+    "DecodedContent": {"eci", "fnc1", "symbology_identifier"},
     "Detection": {"occurrences"},
     "PipelineTrace": {"budget_exhausted", "saturation", "formats"},
 }

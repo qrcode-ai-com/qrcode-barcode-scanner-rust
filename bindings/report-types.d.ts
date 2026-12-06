@@ -91,6 +91,13 @@ export interface DecodedContent {
   eci?: EciSegment[];
   /** FNC1 position; absent when none was observed or the symbology does not report it. */
   fnc1?: Fnc1Position;
+  /**
+   * ISO/IEC 15424 symbology identifier of the symbol as read, `]Q3` for a GS1 QR Code: the symbology and the options
+   * of its transmission, which carries no ECI escape, so never an ECI modifier. raw keeps the decoding engine's form
+   * for DataBar, DataBar Expanded, UPC-A, UPC-E and Codabar (spec/01). Not part of the content identity; absent when
+   * unknown.
+   */
+  symbology_identifier?: string;
 }
 
 /**

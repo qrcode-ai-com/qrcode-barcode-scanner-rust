@@ -222,7 +222,8 @@ assert.deepEqual(qr.capabilities(), { versions: full.versions, engines: contract
 assert.equal(full.trace.budget_exhausted, false);
 assert.equal(full.detections.length, 1);
 assert.equal(full.detections[0].symbology, "qr_code");
-assert.deepEqual(full.detections[0].content, { text, raw: Buffer.from(text).toString("base64"), charset: "utf8" });
+assert.deepEqual(full.detections[0].content, { text, raw: Buffer.from(text).toString("base64"), charset: "utf8",
+  symbology_identifier: "]Q1" });
 assert.equal(full.detections[0].payload.kind, "url");
 assert.equal(full.detections[0].payload.url, text);
 assert.equal(full.score.value, 100);

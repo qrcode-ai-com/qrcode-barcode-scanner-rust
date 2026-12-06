@@ -5,7 +5,8 @@
       "content": {
         "text": "HELLO42",
         "raw": "SEVMTE80Mg==",
-        "charset": "utf8"
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
       },
       "payload": {
         "kind": "text"

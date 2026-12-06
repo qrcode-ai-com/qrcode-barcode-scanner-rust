@@ -122,6 +122,37 @@ bracketed form when it can resolve every AI, else the transmitted data.
 | `d7-aztec-fnc1.png` | `azteccode` | `^FNC1010950600013435210ABC123^FNC121SER42` (FNC1 in first position, FLG(0)) | `parsefnc: true` (280 × 280) | `]z1` `(01)09506000134352(10)ABC123(21)SER42` | `fb94aedf33583e19512df1e3aabd1d481e856d980e126ed817609c43290524ae` |
 | `d7-aztec-literal-gs.png` | `azteccode` | `^029010950600013435210ABC123` (a GS character as data, no FNC1) | `parse: true` (280 × 280) | `]z0` GS + `010950600013435210ABC123` | `219afc75002df741728c6fab7682243d7d2661243c0f513812d8445670744a3c` |
 
+### Symbology identifier witnesses
+
+Inputs of `each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it`
+in `tests/exact_content.rs` and of the engine's Aztec fixture test
+(spec/01 § `symbology_identifier`, § `fnc1`): one symbol per identifier
+case where the decoding engine's own identifier or text differs from what
+zxing-cpp transmits. Same writer and base options as the GS1 syntax
+witnesses above, plus the options listed; `raw: true` input is Code 128
+codeword values. zxing-cpp 3.1.1 reads each back with the identifier and
+text listed (GS is the byte 0x1D it transmits).
+
+| File | `bcid` | Input | Extra options (size) | zxing-cpp reads | sha256 |
+|---|---|---|---|---|---|
+| `sid-code128-aim-letter.png` | `code128` | `A^FNC1BC123` (FNC1 after one letter) | `parsefnc: true` (544 × 385) | `]C2` `ABC123` | `bdf3f77695e12455d7696148e199bbc0bd90e8dd4c9ca1c8f64dabb890b21658` |
+| `sid-code128-aim-digits.png` | `code128` | `^105^037^102^100^033^034^035^017^018^019` (Start C, `37`, FNC1, Code B, `ABC123`, written as codeword values) | `raw: true` (632 × 385) | `]C2` `37ABC123` | `7dc9e8424d821e9447a0020964a3cf1118f69f9e92ff2d4bc3e34d4c0f8d5818` |
+| `sid-code128-fnc1-after-digit.png` | `code128` | `5^FNC1ABC123` (FNC1 after a lone digit) | `parsefnc: true` (588 × 385) | `]C0` `5` GS `ABC123` | `0fbcf0f77ed3c197121676b0edf391c3c725b511ad0f832c989f03e1660652ac` |
+| `sid-code128-fnc1-after-punct.png` | `code128` | `!^FNC1ABC` (FNC1 after a punctuation mark) | `parsefnc: true` (456 × 385) | `]C0` `!` GS `ABC` | `338cdc2eec99ad6fd6259d207481e0f48c02f4461e8eb90ee150b6f1c90570c6` |
+| `sid-code128-fnc2.png` | `code128` | `^FNC2ABC123` (FNC2 first) | `parsefnc: true` (544 × 385) | `]C0` `ABC123` | `96e860701c07671d26bd1fb9dc5340df61c8e53e080c2f0fabdbeb731e910db4` |
+| `sid-aztec-aim-letter.png` | `azteccode` | `A^FNC1BC123` (FNC1 after one letter) | `parsefnc: true` (248 × 248) | `]z2` `ABC123` | `68e316d402f9a74ffcb27a9ceb746fec05d83b552fe7c29cd03c550fb5d43b39` |
+| `sid-aztec-aim-digits.png` | `azteccode` | `37^FNC1ABC123` (FNC1 after two digits) | `parsefnc: true` (248 × 248) | `]z2` `37ABC123` | `895d5b9a21b3bba837e131f8257d66bde20f1566eff1f45b8e747c27bf57b982` |
+| `sid-datamatrix-aim-letter.png` | `datamatrix` | `A^FNC1BC123` (FNC1 after one letter) | `parsefnc: true` (208 × 208) | `]d3` `ABC123` | `8117080bc006a48b833e78ebff9a44e4cdb92e8b3d024538ff9ca2c8fd18688e` |
+| `sid-datamatrix-aim-digits.png` | `datamatrix` | `37^FNC1ABC123` (FNC1 after a digit pair) | `parsefnc: true` (208 × 208) | `]d3` `37ABC123` | `17119889e698ccd2ef52358e76e7541a830e07575e207665d1b5afca77dd5c59` |
+| `sid-datamatrix-fnc1-after-digit.png` | `datamatrix` | `5^FNC1ABC123` (FNC1 after a lone digit) | `parsefnc: true` (208 × 208) | `]d1` `5` GS `ABC123` | `c8169cd352b8bd7a3e6a2be97488357feb4fef44d04887c2b1532c107b70c7b3` |
+| `sid-datamatrix-fnc1-after-punct.png` | `datamatrix` | `!^FNC1ABC123` (FNC1 after a punctuation mark) | `parsefnc: true` (208 × 208) | `]d1` `!` GS `ABC123` | `cbdd4301a42e87a6fb75016b34c9de29a8f13f4e97c4c87c05489d2f6f1e0f70` |
+| `sid-datamatrix-fnc1-later.png` | `datamatrix` | `AB^FNC1C123` (FNC1 after two letters) | `parsefnc: true` (208 × 208) | `]d1` `AB` GS `C123` | `73477899d4b86b51e490d56d818ee2d5f43f3fa5846b03df409994e593eed6f9` |
+| `sid-datamatrix-double-fnc1.png` | `datamatrix` | `^FNC1^FNC10109506000134352` (FNC1 in first position, then another) | `parsefnc: true` (224 × 224) | `]d2` GS `0109506000134352` | `942b27bab73d52750b2a1ca642fc2d87e65ac1ce77693c9ec4239c2b0eaa00a9` |
+| `sid-maxicode-mode2.png` | `maxicode` | `[)>^03001^02996152382802^029840^029001^0291Z00004951^029UPSN^02906X610^029159^0291234567^0291/1^029^029Y^029634 ALPHA DR^029PITTSBURGH^029PA^030^004` (a structured carrier message; `^030`, `^029`, `^004` are RS, GS, EOT) | `mode: 2, parse: true` (515 × 495) | `]U1` the ISO/IEC 15434 message | `56e441d92de2d296449392086ccdf6443867dc3df4e93e9b2ebbda454768fdbc` |
+| `sid-itf-10.png` | `interleaved2of5` | `1234567890` (10 digits) | none (492 × 385) | `]I0` `1234567890` | `37b61f372a8bb5164785f8ae9568be89c9cebf2fa3f6ba37c870748ffc1cb743` |
+| `sid-itf-14-bad-check.png` | `interleaved2of5` | `09506000134351` (14 digits, wrong check digit) | none (636 × 385) | `]I0` `09506000134351` | `01f5e55810a6f879321c5f25515bb8dc6bbc46e0a1ad86e408eedddad7d1130a` |
+| `sid-rmqr-gs1.png` | `rectangularmicroqrcode` | `^FNC10109506000134352` (FNC1 in first position) | `parsefnc: true, version: 'R13x59'` (568 × 200) | `]Q3` `(01)09506000134352` | `b0838f787cc3400496c041372705c19fdf98ce11cfadb13e3ae9c2e4becbc24a` |
+
 ## Installed-package composites
 
 Inputs of the shared truth set every installed-package consumer runs,
