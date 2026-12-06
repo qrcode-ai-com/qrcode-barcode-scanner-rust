@@ -45,7 +45,10 @@ LIBRARY = "libqrcode_ai_scanner_uniffi.so"
 # The license files at the AAR's root (bindings/kotlin/LICENSE-NOTES.md), each with words its
 # text must hold.
 NOTICES = {"LICENSE": b"MIT License", "LICENSE-NOTES.md": b"# License notes",
-           "LICENSE-APACHE-2.0": b"Apache License", "THIRD-PARTY.md": b"rxing"}
+           "LICENSE-APACHE-2.0": b"Apache License", "THIRD-PARTY.md": b"rxing",
+           "NOTICE": b"GS1 Barcode Syntax Dictionary"}
+# The POM's one license: the native library holds the MIT engine and its Apache-2.0 parts.
+LICENSE = "MIT AND Apache-2.0"
 ABIS = ("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
 DIGESTS = ("md5", "sha1", "sha256", "sha512")
 POM_NS = {"m": "http://maven.apache.org/POM/4.0.0"}
@@ -182,7 +185,7 @@ def pom_problems(pom, version):
     problems = []
     for path, value in (("m:groupId", GROUP), ("m:artifactId", ARTIFACT), ("m:version", version),
                         ("m:packaging", "aar"), ("m:url", HOMEPAGE), ("m:scm/m:url", REPOSITORY),
-                        ("m:licenses/m:license/m:name", "MIT")):
+                        ("m:licenses/m:license/m:name", LICENSE)):
         if text(path) != value:
             problems.append(f"POM {path.replace('m:', '')} is {text(path)!r}, not {value!r}")
     for path in ("m:name", "m:description", "m:developers/m:developer/m:name", "m:scm/m:connection",
@@ -272,7 +275,7 @@ def self_test():
   <groupId>{GROUP}</groupId><artifactId>{ARTIFACT}</artifactId><version>{version}</version>
   <packaging>aar</packaging><name>QR Code &amp; Barcode Scanner for Android</name>
   <description>Read QR codes.</description><url>{HOMEPAGE}</url>
-  <licenses><license><name>MIT</name><url>{REPOSITORY}/blob/main/LICENSE</url></license></licenses>
+  <licenses><license><name>{LICENSE}</name><url>{REPOSITORY}/blob/main/LICENSING.md</url></license></licenses>
   <developers><developer><id>qrcode-ai-com</id><name>QR Code AI</name></developer></developers>
   <scm><connection>scm:git:{REPOSITORY}.git</connection><url>{REPOSITORY}</url></scm>
   <dependencies><dependency><groupId>net.java.dev.jna</groupId><artifactId>jna</artifactId>
@@ -350,7 +353,8 @@ def self_test():
                  "AI</name></developer></developers>", "", "developer"),
                 ("the JitPack group is refused", f"<groupId>{GROUP}</groupId>",
                  "<groupId>com.github.qrcode-ai-com</groupId>", "groupId"),
-                ("another license is refused", "<name>MIT</name>", "<name>AGPL-3.0-or-later</name>", "license"),
+                ("another license is refused", f"<name>{LICENSE}</name>", "<name>AGPL-3.0-or-later</name>", "license"),
+                ("the MIT license alone is refused", f"<name>{LICENSE}</name>", "<name>MIT</name>", "license"),
                 ("a POM with an entity is refused", '<?xml version="1.0" encoding="UTF-8"?>',
                  '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE p [<!ENTITY x "y">]>', "entity")):
             repo_bad = publication(tmp / label.replace(" ", "-"), pom=pom.replace(old, new))
@@ -363,6 +367,10 @@ def self_test():
         bare |= {name: words for name, words in NOTICES.items() if name != "THIRD-PARTY.md"}
         refused("an AAR without its notices is refused", lambda: inspect(write_zip(bundle(
             publication(tmp / "bare", aar=bare), version, when), when), version, commit), "THIRD-PARTY.md")
+        unnoticed = {name: data for name, data in three.items() if name != "NOTICE"}
+        unnoticed |= {f"jni/{abi}/{LIBRARY}": b"x" for abi in ABIS}
+        refused("an AAR without the GS1 notice is refused", lambda: inspect(write_zip(bundle(
+            publication(tmp / "unnoticed", aar=unnoticed), version, when), when), version, commit), "NOTICE")
         armored = b"-----BEGIN PGP SIGNATURE-----\n\niQ\n-----END PGP SIGNATURE-----\n"
         upload = dict(entries)
         for primary in primaries(version):

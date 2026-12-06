@@ -4,7 +4,7 @@
   "description": "QR decoding + scannability scoring for artistic and AI-generated QR codes — async native bindings (Rust)",
   "main": "index.js",
   "types": "index.d.ts",
-  "license": "MIT",
+  "license": "MIT AND Apache-2.0",
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/nodejs",
   "repository": {
     "type": "git",
@@ -22,6 +22,8 @@
   ],
   "files": [
     "LICENSE",
+    "LICENSE-APACHE-2.0",
+    "NOTICE",
     "index.js",
     "index.d.ts",
     "native.js",

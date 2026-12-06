@@ -655,10 +655,12 @@ executables) and the WASM module's code features
 (`scripts/wasm_provenance.py`). None of them can tell a tampered binary from
 a sound one (accepted residuals, below).
 
-The iOS xcframework zip carries the root `LICENSE` and `LICENSING.md` inside
+The iOS xcframework zip carries the root `LICENSE` and `LICENSING.md`, and the
+engine's `LICENSE-APACHE-2.0`, `THIRD-PARTY.md` and GS1 `NOTICE`, inside
 `QrcodeAiScannerFFI.xcframework/`, preserving the single binary artifact at
-the archive root. Inspect both files in the actual archive before distribution;
-this packaging step does not establish remote SwiftPM consumer readiness.
+the archive root (the engine is `MIT AND Apache-2.0`). Inspect these files in the
+actual archive before distribution; this packaging step does not establish
+remote SwiftPM consumer readiness.
 
 **Named exception** to "only a tag publishes":
 - JitPack builds the Android AAR from any ref on demand, a branch snapshot

@@ -215,6 +215,9 @@ Generating both from one commit is what keeps their contract checksums equal. Th
 
 MIT for project-authored source: see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) and the
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+The package holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the
+reader code derived from rxing), so a package built from this source is `MIT AND Apache-2.0` and
+carries `LICENSE`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md` at its root.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

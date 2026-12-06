@@ -2,7 +2,9 @@ GS1 Barcode Syntax Dictionary and GS1 Barcode Syntax Tests
 Copyright (c) 2021-2025 GS1 AISBL, and the contributors named in
 gs1-syntax-dictionary.txt (BWIPP project, Zint Project); the linter sources
 state Copyright (c) 2022-2026 GS1 AISBL.
-Licensed under the Apache License, Version 2.0 (LICENSE in this directory).
+Licensed under the Apache License, Version 2.0. Its text is the LICENSE file
+next to gs1-syntax-dictionary.txt in this crate, and LICENSE-APACHE-2.0 beside
+this notice in a package that carries the notice at its root.
 
 Source: https://github.com/gs1/gs1-syntax-dictionary
 Tag 2026-01-27, commit 8ad003f83a4ba6c2179ce15d578fae27d6580909.

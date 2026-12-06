@@ -911,7 +911,7 @@ each one starts `qrscan` and hands you its report.
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
-Source license: MIT · © SuperNovae Studio. Published archives retain their own license.
+Source license: MIT · © SuperNovae Studio. A package built from this source holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the reader code derived from rxing), so it is `MIT AND Apache-2.0` and carries `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Published archives retain their own license.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

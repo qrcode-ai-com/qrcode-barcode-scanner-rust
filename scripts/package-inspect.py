@@ -129,7 +129,22 @@ NODE_DIR = ROOT / "crates" / "qrcode-ai-scanner-node"
 WASM_DIR = ROOT / "crates" / "qrcode-ai-scanner-wasm"
 PY_DIR = ROOT / "crates" / "qrcode-ai-scanner-py"
 FLUTTER_DIR = ROOT / "bindings" / "flutter"
-SPDX = "MIT"
+# Every package that ships the engine: its MIT source and its Apache-2.0 parts, the vendored GS1
+# Barcode Syntax Dictionary with what is generated from it and the reader code derived from rxing.
+SPDX = "MIT AND Apache-2.0"
+# The Apache-2.0 text and the notice of the GS1 dictionary, which such a package carries beside
+# LICENSE, each the bytes of its source in the core crate.
+NOTICE_SOURCES = {
+    "LICENSE-APACHE-2.0": ROOT / "crates" / "qrcode-ai-scanner" / "LICENSE-APACHE-2.0",
+    "NOTICE": ROOT / "crates" / "qrcode-ai-scanner" / "third_party" / "gs1-syntax-dictionary" / "NOTICE",
+}
+# The package roots that hold copies of both; the core crate packs the sources themselves.
+NOTICE_COPIES = (
+    "crates/qrcode-ai-scanner-cli",
+    "crates/qrcode-ai-scanner-node",
+    "crates/qrcode-ai-scanner-py",
+    "bindings/flutter",
+)
 
 # Every package root whose archive must carry the MIT text. Each registry
 # packs from its own directory, so the root LICENSE never reaches an archive
@@ -171,7 +186,7 @@ PYPI_JSON = "https://pypi.org/pypi/{project}/{version}/json"
 # Exact npm file sets: the `files` allowlist plus what npm always adds
 # (package.json · README · LICENSE). Anything else is a stray.
 NODE_FILES = frozenset({
-    "LICENSE", "README.md", "package.json",
+    "LICENSE", "README.md", "package.json", *NOTICE_SOURCES,
     "index.js", "index.d.ts", "native.js", "native.d.ts", "report-types.d.ts",
 })
 # The examples ship inside the wasm package, so the installed folder runs them: the image and
@@ -182,7 +197,7 @@ WASM_EXAMPLE_FILES = ("examples/README.md", "examples/camera.html", "examples/ca
                       "examples/headless.js", "examples/scanner.worker.js", "examples/ssr.mjs")
 WASM_FILES = frozenset({
     "LICENSE", "README.md", "package.json",
-    "LICENSE-APACHE-2.0", "THIRD-PARTY.md",
+    *NOTICE_SOURCES, "THIRD-PARTY.md",
     f"{WASM_STEM}.js", f"{WASM_STEM}.d.ts", WASM_MODULE,
     "report-types.d.ts",
     "camera.js", "camera.d.ts", "camera-overlay.js", "camera-overlay.d.ts",
@@ -521,6 +536,24 @@ def check_license(art: Artifact, data, where: str) -> None:
     )
 
 
+def check_notices(art: Artifact, files: dict, paths=None) -> None:
+    """The Apache-2.0 text and the GS1 notice, each its source's bytes; PATHS maps a name to its archive path."""
+    for name, source in NOTICE_SOURCES.items():
+        where = (paths or {}).get(name, name)
+        check_equal_file(art, where, files.get(where), source)
+
+
+def check_license_file(art: Artifact, name: str, data, where: str) -> None:
+    """A license file by its base name: LICENSE is the MIT text, LICENSE-APACHE-2.0 and NOTICE their sources."""
+    base = name.rsplit("/", 1)[-1]
+    if base == "LICENSE":
+        check_license(art, data, where)
+    elif base in NOTICE_SOURCES:
+        check_equal_file(art, where, data, NOTICE_SOURCES[base])
+    else:
+        art.check(f"{where} is LICENSE, {' or '.join(NOTICE_SOURCES)}", False, name)
+
+
 def check_stray(art: Artifact, names) -> None:
     hits = [f"{name} ({why})" for name in names for pattern, why in STRAY if pattern.search(name)]
     art.check("no private or stray files", not hits, "; ".join(hits) if hits else "")
@@ -670,6 +703,9 @@ def inspect_crate(host: Host, path: pathlib.Path, notes=()) -> Artifact:
             check_equal_file(art, "README.md", files.get("README.md"), readme)
     check_readme(art, files.get("README.md"), ("crate", name))
     check_license(art, files.get("LICENSE"), "LICENSE")
+    # The core crate packs the GS1 notice beside the dictionary it vendors; the CLI crate a copy.
+    check_notices(art, files, {"NOTICE": "third_party/gs1-syntax-dictionary/NOTICE"}
+                  if directory == "crates/qrcode-ai-scanner" else None)
     if directory is not None:
         check_tracked(art, files, {"": directory}, CARGO_GENERATED)
     check_stray(art, files)
@@ -742,6 +778,7 @@ def inspect_npm(host: Host, path: pathlib.Path, notes=()) -> Artifact:
               "github.com/qrcode-ai-com/qrcode-barcode-scanner" in json.dumps(pkg.get("repository", "")),
               json.dumps(pkg.get("repository")))
     check_license(art, files.get("LICENSE"), "package/LICENSE")
+    check_notices(art, files)
     check_stray(art, files)
     scripts = pkg.get("scripts") or {}
     # A platform package is the main name plus the suffix of a committed napi
@@ -796,8 +833,7 @@ def inspect_npm(host: Host, path: pathlib.Path, notes=()) -> Artifact:
         check_wasm_manifest(art, pkg)
         check_equal_file(art, "report-types.d.ts", files.get("report-types.d.ts"), CANON_TYPES)
         check_wasm_build(art, files, pkg.get("version"), name)
-        for notice in ("LICENSE-APACHE-2.0", "THIRD-PARTY.md"):
-            check_equal_file(art, notice, files.get(notice), ROOT / "crates/qrcode-ai-scanner" / notice)
+        check_equal_file(art, "THIRD-PARTY.md", files.get("THIRD-PARTY.md"), ROOT / "crates/qrcode-ai-scanner/THIRD-PARTY.md")
         for source in WASM_COPIED_FILES:
             check_equal_file(art, source, files.get(source), WASM_DIR / source)
         check_destination_modules(art, files)
@@ -822,8 +858,10 @@ def inspect_npm(host: Host, path: pathlib.Path, notes=()) -> Artifact:
         addon = f"{NODE_BINARY}.{platforms[name]}.node"
         art.check(f"the addon is {addon} (napi.binaryName and this package's suffix)", binaries == [addon],
                   ", ".join(binaries))
-        expected = frozenset({"package.json", "LICENSE", *binaries, *(["README.md"] if "README.md" in files else [])})
-        check_exact_set(art, files, expected, "platform-package set (package.json · README · LICENSE · binary)")
+        expected = frozenset({"package.json", "LICENSE", *NOTICE_SOURCES, *binaries,
+                              *(["README.md"] if "README.md" in files else [])})
+        check_exact_set(art, files, expected,
+                        "platform-package set (package.json · README · LICENSE · LICENSE-APACHE-2.0 · NOTICE · binary)")
         art.check("os + cpu declared", bool(pkg.get("os")) and bool(pkg.get("cpu")),
                   f"os={pkg.get('os')} cpu={pkg.get('cpu')}")
         check_platform_manifest(art, pkg)
@@ -884,7 +922,9 @@ def check_platform_manifest(art: Artifact, pkg: dict) -> None:
     extra = sorted(set(pkg) - allowed)
     art.check("package.json holds only napi create-npm-dirs' keys (no dependencies, bin or key beyond them)",
               not extra, f"unexpected: {', '.join(extra)}" if extra else "")
-    want = {"name": f"{NODE_NAME}-{suffix}", "version": main.get("version"), "main": binary, "files": [binary],
+    # scripts/add-npm-platform-notices.mjs lists the two notices npm does not pack by itself.
+    want = {"name": f"{NODE_NAME}-{suffix}", "version": main.get("version"), "main": binary,
+            "files": [binary, *NOTICE_SOURCES],
             "cpu": [cpu], "os": [os_name], **{key: main[key] for key in carried}}
     if abi == "gnu":
         want["libc"] = ["glibc"]
@@ -1116,7 +1156,7 @@ def emulated_platform_dir(host: Host) -> pathlib.Path:
         "version": node_pkg["version"],
         "cpu": [cpu],
         "main": binary,
-        "files": [binary],
+        "files": [binary, *NOTICE_SOURCES],
         "description": node_pkg.get("description"),
         "license": node_pkg.get("license"),
         "engines": node_pkg.get("engines"),
@@ -1124,7 +1164,8 @@ def emulated_platform_dir(host: Host) -> pathlib.Path:
         "os": [os_name],
     }, indent=2))
     shutil.copyfile(ROOT / "distribution/npm/README.md", pdir / "README.md")
-    shutil.copyfile(NODE_DIR / "LICENSE", pdir / "LICENSE")
+    for name in ("LICENSE", *NOTICE_SOURCES):
+        shutil.copyfile(NODE_DIR / name, pdir / name)
     built = NODE_DIR / binary
     if built.is_file():
         shutil.copyfile(built, pdir / binary)
@@ -1918,7 +1959,9 @@ def check_python_metadata(art: Artifact, host: Host, meta) -> None:
     expression = meta.get("License-Expression") or meta.get("License")
     art.check(f"License-Expression = {SPDX}", expression == SPDX, f"{expression}")
     files = meta.get_all("License-File") or []
-    art.check("License-File names LICENSE", "LICENSE" in files, f"License-File: {files}")
+    wanted = ["LICENSE", *NOTICE_SOURCES]
+    art.check(f"License-File names {', '.join(wanted)}", all(name in files for name in wanted),
+              f"License-File: {files}")
 
 
 def inspect_wheel(host: Host, path: pathlib.Path, notes=()) -> Artifact:
@@ -1949,7 +1992,8 @@ def inspect_wheel(host: Host, path: pathlib.Path, notes=()) -> Artifact:
               f"WHEEL {sorted(tags)} · file name {sorted(wheel_tags(path.name))}")
     # PEP 639: each License-File value names a file under .dist-info/licenses/.
     for value in meta.get_all("License-File") or ["LICENSE"]:
-        check_license(art, files.get(f"{info}/licenses/{value}"), f"{info}/licenses/{value} (License-File {value})")
+        check_license_file(art, value, files.get(f"{info}/licenses/{value}"),
+                           f"{info}/licenses/{value} (License-File {value})")
     for typed in (f"{PY_MODULE}/__init__.pyi", f"{PY_MODULE}/py.typed"):
         art.check(f"{typed} present (type stubs)", typed in files)
     # The type stubs a consumer's type checker reads, and the import shim that
@@ -2028,7 +2072,7 @@ def inspect_sdist(host: Host, path: pathlib.Path, notes=()) -> Artifact:
     # copy only inside the binding crate directory does not satisfy them, and a
     # build from this sdist would find no license file.
     for value in (meta.get_all("License-File") or []) if meta is not None else []:
-        check_license(art, files.get(value), f"License-File {value} at the sdist root")
+        check_license_file(art, value, files.get(value), f"License-File {value} at the sdist root")
     project = tomllib.loads(files.get("pyproject.toml", b"").decode() or "").get("project", {})
     globs = project.get("license-files")
     art.check("pyproject.toml declares license-files (PEP 639)", isinstance(globs, list) and bool(globs), f"{globs}")
@@ -2038,7 +2082,7 @@ def inspect_sdist(host: Host, path: pathlib.Path, notes=()) -> Artifact:
         if art.check(f"license-files {pattern!r} matches a file at the sdist root", bool(matched),
                      ", ".join(matched)):
             for name in matched:
-                check_license(art, files[name], f"{name} (license-files {pattern!r})")
+                check_license_file(art, name, files[name], f"{name} (license-files {pattern!r})")
         licensed |= set(matched)
     check_license(art, files.get("qrcode-ai-scanner/LICENSE"), "qrcode-ai-scanner/LICENSE (vendored core)")
     # Maturin's pure-Rust wheel builder resolves stubs beside pyproject.toml,
@@ -2373,6 +2417,10 @@ def cmd_flutter(host: Host) -> None:
     art.check("LICENSE at the package root", "LICENSE" in listing)
     check_license(art, (package_root / "LICENSE").read_bytes() if (package_root / "LICENSE").is_file() else None,
                   "Flutter package LICENSE")
+    for name in NOTICE_SOURCES:
+        art.check(f"{name} at the package root", name in listing)
+    check_notices(art, {name: (package_root / name).read_bytes() for name in NOTICE_SOURCES
+                        if (package_root / name).is_file()})
     for required in ("README.md", "CHANGELOG.md", "pubspec.yaml", "rust/Cargo.toml"):
         art.check(f"{required} in the package", required in listing)
     check_stray(art, listing)
@@ -2406,11 +2454,21 @@ def cmd_licenses(host: Host) -> None:
             same = True
             art.notes.append(f"synced {copy}")
         art.check(f"{copy} byte-identical to LICENSE", same, "" if same else "missing or different (--sync)")
-    art.listing = list(LICENSE_COPIES)
+    # The Apache-2.0 text and the GS1 notice beside each package root's LICENSE.
+    notice_copies = [f"{directory}/{name}" for directory in NOTICE_COPIES for name in NOTICE_SOURCES]
+    for copy in notice_copies:
+        path, source = ROOT / copy, NOTICE_SOURCES[copy.rsplit("/", 1)[1]]
+        same = path.is_file() and path.read_bytes() == source.read_bytes()
+        if not same and host.args.sync:
+            path.write_bytes(source.read_bytes())
+            same = True
+            art.notes.append(f"synced {copy}")
+        art.check(f"{copy} byte-identical to {rel(source)}", same, "" if same else "missing or different (--sync)")
+    art.listing = [*LICENSE_COPIES, *notice_copies]
     # A Windows checkout (core.autocrlf=true, Git for Windows' default) would
     # write every copy with CRLF, and the win_amd64 wheel would ship that text,
     # which no longer matches the LF root. .gitattributes pins them to LF.
-    paths = ["LICENSE", *LICENSE_COPIES]
+    paths = ["LICENSE", *LICENSE_COPIES, *(rel(source) for source in NOTICE_SOURCES.values()), *notice_copies]
     proc = subprocess.run(["git", "check-attr", "text", "eol", "--", *paths],
                           cwd=ROOT, capture_output=True, text=True)
     attrs: dict = {}
@@ -2418,7 +2476,8 @@ def cmd_licenses(host: Host) -> None:
         path, attr, value = line.rsplit(": ", 2)
         attrs.setdefault(path, {})[attr] = value
     loose = [p for p in paths if attrs.get(p) != {"text": "set", "eol": "lf"}]
-    art.check("every copy checks out with LF on every platform (.gitattributes: LICENSE text eol=lf)",
+    art.check("every copy checks out with LF on every platform (.gitattributes: LICENSE, LICENSE-APACHE-2.0, "
+              "NOTICE text eol=lf)",
               proc.returncode == 0 and not loose,
               f"git check-attr exit {proc.returncode}: {proc.stderr.strip()}" if proc.returncode
               else "; ".join(f"{p}: {attrs.get(p)}" for p in loose))
@@ -2589,6 +2648,7 @@ CLI_COPIES = {
     "LICENSE": "LICENSE",
     "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
     "LICENSING.md": "LICENSING.md",
+    "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
     "README.md": "distribution/cli/README.md",
     "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md",
 }
@@ -3586,14 +3646,22 @@ def _clean_crate(version: str) -> dict:
         ".cargo_vcs_info.json": b'{"git": {"sha1": "0"}, "path_in_vcs": "crates/qrcode-ai-scanner"}\n',
         "Cargo.lock": b"version = 4\n", "src/lib.rs": b"//! synthetic\n",
         "README.md": (core / "README.md").read_bytes(), "LICENSE": LICENSE.read_bytes(),
+        "LICENSE-APACHE-2.0": NOTICE_SOURCES["LICENSE-APACHE-2.0"].read_bytes(),
+        "third_party/gs1-syntax-dictionary/NOTICE": NOTICE_SOURCES["NOTICE"].read_bytes(),
     }
+
+
+def _notices() -> dict:
+    """The Apache-2.0 text and the GS1 notice as a package root carries them."""
+    return {name: source.read_bytes() for name, source in NOTICE_SOURCES.items()}
 
 
 def _python_metadata(version: str, readme=None) -> bytes:
     """Core metadata as maturin writes it: the fields, then the README as the description body."""
     readme = (PY_DIR / "README.md").read_bytes() if readme is None else readme
     return (f"Metadata-Version: 2.4\nName: {PYPI_NAME}\nVersion: {version}\n"
-            f"License-Expression: {SPDX}\nLicense-File: LICENSE\n"
+            f"License-Expression: {SPDX}\nLicense-File: LICENSE\nLicense-File: LICENSE-APACHE-2.0\n"
+            "License-File: NOTICE\n"
             "Description-Content-Type: text/markdown; charset=UTF-8; variant=GFM\n\n").encode() + readme
 
 
@@ -3611,6 +3679,7 @@ def _clean_wheel(version: str, platform: str = "manylinux_2_17_x86_64", python: 
         f"{info}/METADATA": _python_metadata(version),
         f"{info}/WHEEL": f"Wheel-Version: 1.0\nRoot-Is-Purelib: false\n{tags}".encode(),
         f"{info}/licenses/LICENSE": LICENSE.read_bytes(),
+        **{f"{info}/licenses/{name}": data for name, data in _notices().items()},
         f"{info}/{PY_SBOM}": _sbom(version),
         f"{PY_MODULE}/__init__.py": MATURIN_INIT_PY,
         f"{PY_MODULE}/__init__.pyi": (PY_DIR / f"{PY_MODULE}.pyi").read_bytes(),
@@ -3634,7 +3703,7 @@ def _clean_sdist(version: str) -> dict:
     py, core = PY_DIR, ROOT / "crates" / "qrcode-ai-scanner"
     return {
         "PKG-INFO": _python_metadata(version), "pyproject.toml": (py / "pyproject.toml").read_bytes(),
-        "README.md": (py / "README.md").read_bytes(), "LICENSE": LICENSE.read_bytes(),
+        "README.md": (py / "README.md").read_bytes(), "LICENSE": LICENSE.read_bytes(), **_notices(),
         f"{PY_MODULE}.pyi": (py / f"{PY_MODULE}.pyi").read_bytes(),
         "py.typed": (py / "py.typed").read_bytes(),
         "qrcode-ai-scanner-py/Cargo.toml": (py / "Cargo.toml").read_bytes(),
@@ -3654,16 +3723,16 @@ def _npm_main(version: str, optional=None) -> dict:
     files = {name: (NODE_DIR / name).read_bytes() for name in ("README.md", "index.js", "index.d.ts",
                                                                "native.js", "native.d.ts")}
     return files | {"package.json": json.dumps(pkg, indent=2).encode(), "LICENSE": LICENSE.read_bytes(),
-                    "report-types.d.ts": CANON_TYPES.read_bytes()}
+                    **_notices(), "report-types.d.ts": CANON_TYPES.read_bytes()}
 
 
 def _npm_platform(version: str, suffix: str) -> dict:
     binary = f"{NODE_BINARY}.{suffix}.node"
     os_name, cpu = suffix.split("-")[:2]
     pkg = {"name": f"{NODE_NAME}-{suffix}", "version": version, "os": [os_name], "cpu": [cpu],
-           "main": binary, "files": [binary], "license": SPDX, "repository": REPO_URL}
+           "main": binary, "files": [binary, *NOTICE_SOURCES], "license": SPDX, "repository": REPO_URL}
     return {"package.json": json.dumps(pkg).encode(), "README.md": (ROOT / "distribution/npm/README.md").read_bytes(),
-            "LICENSE": LICENSE.read_bytes(), binary: b"\x7fELF"}
+            "LICENSE": LICENSE.read_bytes(), **_notices(), binary: b"\x7fELF"}
 
 
 def _npm_wasm(version: str) -> dict:
@@ -3693,7 +3762,7 @@ def _npm_wasm(version: str) -> dict:
            "export function scan_image(bytes: Uint8Array): ScanReport;\n")
     return {"package.json": json.dumps(pkg, indent=2).encode(), "README.md": (WASM_DIR / "README.md").read_bytes(),
             "LICENSE": LICENSE.read_bytes(), f"{WASM_STEM}.js": b"export {};\n",
-            **{notice: (ROOT / "crates/qrcode-ai-scanner" / notice).read_bytes() for notice in ("LICENSE-APACHE-2.0", "THIRD-PARTY.md")},
+            **_notices(), "THIRD-PARTY.md": (ROOT / "crates/qrcode-ai-scanner/THIRD-PARTY.md").read_bytes(),
             f"{WASM_STEM}.d.ts": dts.encode(), WASM_MODULE: wasm,
             "build-info.json": json.dumps(info).encode(),
             "report-types.d.ts": CANON_TYPES.read_bytes(),
@@ -3801,7 +3870,7 @@ def self_test() -> int:
             "Cargo.toml.orig": (cli_dir / "Cargo.toml").read_bytes(),
             "src/main.rs": b"//! synthetic\n",
             "README.md": (cli_dir / "README.md").read_bytes(),
-            "LICENSE": LICENSE.read_bytes(),
+            "LICENSE": LICENSE.read_bytes(), **_notices(),
         }
         def cli_crate(label, files):
             return _tar(place(label, f"qrcode-barcode-scanner-cli-{version}.crate"),
@@ -4248,8 +4317,9 @@ def self_test() -> int:
         judge("sdist whose License-File is a CRLF copy",
               [sdist("sdist-crlf", _clean_sdist(version) | {"LICENSE": crlf})], FAIL, "License-File")
         globbed = _clean_sdist(version)
-        globbed["pyproject.toml"] = globbed["pyproject.toml"].replace(b'license-files = ["LICENSE"]',
-                                                                      b'license-files = ["LICENSES/*.txt"]')
+        globbed["pyproject.toml"] = globbed["pyproject.toml"].replace(
+            b'license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE"]', b'license-files = ["LICENSES/*.txt"]')
+        assert globbed["pyproject.toml"] != _clean_sdist(version)["pyproject.toml"], "pyproject license-files moved"
         judge("sdist whose pyproject license-files matches nothing", [sdist("sdist-glob", globbed)],
               FAIL, "license-files")
 
@@ -4930,7 +5000,8 @@ def flutter_self_test():
     core["LICENSE"] = LICENSE.read_bytes()
     snapshot.update({"LICENSE": LICENSE.read_bytes(), f"{staging.CORE}/LICENSE": LICENSE.read_bytes(),
                      f"{staging.BINDING}/LICENSE": LICENSE.read_bytes(),
-                     f"{staging.BINDING}/README.md": b"readme\n", f"{staging.BINDING}/CHANGELOG.md": b"changes\n"})
+                     f"{staging.BINDING}/README.md": b"readme\n", f"{staging.BINDING}/CHANGELOG.md": b"changes\n",
+                     **{f"{staging.BINDING}/{name}": source.read_bytes() for name, source in NOTICE_SOURCES.items()}})
     for name in ("analysis_options.yaml", "example/analysis_options.yaml"):
         snapshot[f"{staging.BINDING}/{name}"] = b'include: package:flutter_lints/flutter.yaml\n'
     snapshot[f"{staging.BINDING}/example/pubspec.lock"] = b"packages: {}\n"

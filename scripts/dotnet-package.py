@@ -46,7 +46,12 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGE = "QRCodeAI.QRCodeBarcodeScanner"
 FRAMEWORK = "net8.0"
-LICENSE = "MIT"
+# The native libraries hold the MIT engine and its Apache-2.0 parts.
+LICENSE = "MIT AND Apache-2.0"
+# The license texts at the package's root, each the bytes of its source in this checkout.
+NOTICES = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
+           "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+           "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 PROJECT_URL = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet"
 SCHEMA = "qrscan-dotnet-native/1"
@@ -240,11 +245,14 @@ def inspect(archive, folder, version, commit):
     content = {name for name in files if not ENVELOPE.fullmatch(name)}
     wanted = {f"{PACKAGE}.nuspec", "README.md", f"lib/{FRAMEWORK}/{PACKAGE}.dll", f"lib/{FRAMEWORK}/{PACKAGE}.xml"}
     wanted |= {f"runtimes/{rid}/native/{record['file']}" for rid, (record, _) in libraries.items()}
+    wanted |= set(NOTICES)
     require(content == wanted, f"the archive holds {sorted(content - wanted) or 'nothing more'} beyond the package "
                                f"and lacks {sorted(wanted - content) or 'nothing'}")
     for rid, (record, data) in libraries.items():
         require(files[f"runtimes/{rid}/native/{record['file']}"] == data,
                 f"the library of {rid} in the archive is not the one that was judged")
+    for name, path in NOTICES.items():
+        require(files[name] == (ROOT / path).read_bytes(), f"the archive's {name} is not the bytes of {path}")
     require(files[f"lib/{FRAMEWORK}/{PACKAGE}.dll"][:2] == b"MZ", "the assembly is not a .NET assembly")
     manifest = files[f"{PACKAGE}.nuspec"]
     # A nuspec declares no document type and no entity: one that does is not read at all.
@@ -316,6 +324,7 @@ def packed(folder, drop=(), add=None, **changes):
              "package/services/metadata/core-properties/0123456789abcdef.psmdcp": b"<coreProperties/>"}
     for rid, (record, data) in natives(folder).items():
         files[f"runtimes/{rid}/native/{record['file']}"] = data
+    files.update({name: (ROOT / path).read_bytes() for name, path in NOTICES.items()})
     files.update(add or {})
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
@@ -431,11 +440,15 @@ def self_test():
                 ("a file beside the properties file", "beyond the package",
                  packed(out, add={"package/services/metadata/core-properties/run.ps1": b"x"})),
                 ("an archive with no README", "lacks", packed(out, drop=("README.md",))),
+                ("an archive without the GS1 notice", "lacks", packed(out, drop=("NOTICE",))),
+                ("an archive without the Apache-2.0 text", "lacks", packed(out, drop=("LICENSE-APACHE-2.0",))),
+                ("a notice that is not the engine's", "not the bytes of", packed(out, add={"NOTICE": b"another notice\n"})),
                 ("a library that is not the one judged", "not the one that was judged",
                  packed(out, add={"runtimes/linux-x64/native/" + TARGETS[linux]["file"]: b"another library"})),
                 ("another package id", "says id", packed(out, id="Another.Package")),
                 ("another version", "says version", packed(out, version="9.8.6")),
                 ("another license", "says license", packed(out, license="AGPL-3.0-or-later")),
+                ("the MIT license alone", "says license", packed(out, license="MIT")),
                 ("a license file in place of an expression", "says license", packed(out, license_type="file")),
                 ("another project address", "says projectUrl", packed(out, projectUrl="https://example.org/")),
                 ("another repository", "says repository", packed(out, url="https://github.com/elsewhere/fork")),

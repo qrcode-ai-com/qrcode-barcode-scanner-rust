@@ -77,6 +77,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
+- **Packages that ship the engine are `MIT AND Apache-2.0`.** The engine
+  now holds the GS1 Barcode Syntax Dictionary (Apache-2.0) and the code
+  generated or rewritten from it, beside the reader code derived from rxing.
+  The packages built from this source that hold the engine declare
+  `MIT AND Apache-2.0` in their registry's form: the crates, the `qrscan`
+  archives, the Node.js addon and its platform packages, the WebAssembly
+  package, the Python wheel and sdist, the Flutter package, the Android AAR
+  and its POM, the iOS xcframework, the Ruby gems (which list `MIT` and
+  `Apache-2.0`, one identifier per entry) and the .NET package. Each carries
+  `LICENSE-APACHE-2.0` and the GS1 `NOTICE` beside `LICENSE`, and the package
+  inspections refuse one without them. Project-authored source stays MIT,
+  the Go and PHP wrappers, which hold no engine, stay MIT, and published
+  versions keep the terms they shipped with (LICENSING.md).
 - **Digital Link reading follows URI Syntax 1.7.0.** What a consumer sees
   change on `gs1_digital_link` payloads:
   - a URL whose primary key value fails its checks (a wrong check digit, a

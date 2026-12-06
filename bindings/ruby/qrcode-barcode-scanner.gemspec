@@ -25,7 +25,9 @@ Gem::Specification.new do |spec|
                      'PDF417, Code 128, EAN, UPC and more from an image, in process, with the open-source ' \
                      "engine's native library inside the gem. No command to install, no network call, " \
                      'and the JSON report is returned unchanged.'
-  spec.license = 'MIT'
+  # MIT AND Apache-2.0: the native library holds the MIT engine and its Apache-2.0 parts, both
+  # at once (LICENSE-NOTES.md). RubyGems takes one SPDX identifier per entry, not an expression.
+  spec.licenses = %w[MIT Apache-2.0]
   spec.homepage = 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby'
   spec.metadata = {
     'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby',
@@ -41,6 +43,6 @@ Gem::Specification.new do |spec|
   spec.required_rubygems_version = '>= 3.3.22'
   spec.add_dependency 'ffi', '~> 1.17'
   spec.files = Dir.glob('lib/**/*', File::FNM_DOTMATCH).select { |path| File.file?(path) }.sort +
-               %w[README.md LICENSE LICENSE-NOTES.md LICENSE-APACHE-2.0 THIRD-PARTY.md]
+               %w[README.md LICENSE LICENSE-NOTES.md LICENSE-APACHE-2.0 NOTICE THIRD-PARTY.md]
   spec.require_paths = ['lib']
 end
