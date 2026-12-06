@@ -2295,16 +2295,18 @@ for the wheel built from the sdist, through a build constraint
 PIP_CONSTRAINT; the wheel's `Generator:` line must name it). The sdist's own
 build requirement is `maturin>=1.9.3,<2.0` (the first maturin that puts PEP
 639 license files into source distributions); that floor itself is not
-exercised in CI. wasm-pack 0.13.1 and cargo-zigbuild 0.23.4
-(taiki-e/install-action, SHA-verified); binaryen version_130, checked against
-the sha256 binaryen publishes with the release (and scripts/build-wasm.sh
-refuses a wasm-opt older than 130); Zig 0.14.1 for the musl build and the
-CLI's GNU builds (cli-archives.yml, with cargo-zigbuild), downloaded
-from ziglang.org in a run step and checked against the sha256 its download
-index publishes, with ZIG_GLOBAL_CACHE_DIR a fresh directory under
-RUNNER_TEMP (no setup action: § Publishing); pnpm 10.34.6 through
-pnpm/action-setup pinned by commit (v6.0.10); `@napi-rs/cli` 3.7.3
-(package.json). The jobs whose outputs are published take every third-party
+exercised in CI. wasm-pack 0.15.1 and cargo-zigbuild 0.23.4
+(taiki-e/install-action, SHA-verified), wasm-pack installing the wasm-bindgen
+CLI of the version Cargo.lock holds; binaryen version_134.a, checked against
+the sha256 binaryen publishes with the release (scripts/build-wasm.sh refuses
+a wasm-opt older than 130, and the browser extension's rebuild of a past
+release's module keeps that release's wasm-pack and binaryen); Zig 0.14.1 for
+the musl build and the CLI's GNU builds (cli-archives.yml, with
+cargo-zigbuild), downloaded from ziglang.org in a run step and checked
+against the sha256 its download index publishes, with ZIG_GLOBAL_CACHE_DIR a
+fresh directory under RUNNER_TEMP (no setup action: § Publishing); pnpm
+10.34.6 through pnpm/action-setup pinned by commit (v6.0.10); `@napi-rs/cli`
+3.7.3 (package.json). The jobs whose outputs are published take every third-party
 action by commit (dtolnay/rust-toolchain, Swatinem/rust-cache,
 taiki-e/install-action, PyO3/maturin-action), with the release tag (for
 dtolnay/rust-toolchain, the branch and the date) in a comment.

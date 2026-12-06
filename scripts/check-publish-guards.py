@@ -2750,6 +2750,21 @@ def tree_pin(workflow: str, job: str, action: str) -> str:
     return f"{action}@<no pinned step in {workflow} › {job}>"
 
 
+def tree_step(workflow: str, job: str, name: str) -> str:
+    """The `- name:` line (with its newline) of the first step of JOB in WORKFLOW whose name starts
+    with NAME, read from this revision's workflows as tree_pin reads a pin: a tool update that renames
+    its step (binaryen's carries the release) moves every quote of it."""
+    step = re.compile(r"\s*-\s+name:\s*" + re.escape(name) + r".*")
+    current = None
+    for line in (ROOT / ".github" / "workflows" / workflow).read_text().splitlines():
+        head = re.fullmatch(r"  ([A-Za-z0-9_-]+):\s*", line)
+        if head:
+            current = head.group(1)
+        elif current == job and step.fullmatch(line):
+            return line + "\n"
+    return f"<no step named {name}… in {workflow} › {job}>\n"
+
+
 CHECKOUT = tree_pin("crates-publish.yml", "publish", "actions/checkout")
 MOBILE_CHECKOUT = tree_pin("mobile.yml", "ios-release", "actions/checkout")
 MCP_CHECKOUT = tree_pin(MCP_REGISTRY_JOB[0], "verify", "actions/checkout")
@@ -2812,6 +2827,7 @@ PROOF_WASM_DOWNLOAD = ("      - uses: " + tree_pin("npm-publish.yml", "operand-p
                        + "\n        with:\n          name: npm-wasm-tarball\n          path: npm-wasm\n"
                        "      - name: npm reads every operand")
 ZIG_STEP = "      - name: Zig 0.14.1, sha256-verified\n"
+BINARYEN_STEP = tree_step("npm-publish.yml", "build-wasm", "binaryen ")
 SETUP_ZIG = ("      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1\n"
              "        if: ${{ contains(matrix.settings.target, 'musl') }}\n        with:\n          version: 0.14.1\n")
 RUST_CACHE, RUST_CACHE_IOS = (("      - uses: " + tree_pin(workflow, job, "Swatinem/rust-cache") + "\n"
@@ -3754,9 +3770,9 @@ MUTATIONS = (
         ("npm-publish.yml", PACK_NODE, PACK_NODE.replace("          package-manager-cache: false\n", ""))], {}, 1,
      "npm-publish.yml › pack-native [tag-cache]"),
     ("actions/cache in build-wasm", P, [
-        ("npm-publish.yml", "      - name: binaryen version_130, sha256-verified\n",
+        ("npm-publish.yml", BINARYEN_STEP,
          "      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0\n        with:\n"
-         "          path: ~/.cargo\n          key: wasm\n      - name: binaryen version_130, sha256-verified\n")],
+         "          path: ~/.cargo\n          key: wasm\n" + BINARYEN_STEP)],
      {}, 1, "npm-publish.yml › build-wasm [tag-cache]"),
     ("sccache on a tag in the wheels", P, [("python.yml", "sccache: ${{ !startsWith(github.ref, 'refs/tags/') }}",
                                             'sccache: "true"')], {}, 1, "python.yml › wheels [tag-cache]"),

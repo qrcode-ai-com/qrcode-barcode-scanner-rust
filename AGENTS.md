@@ -234,8 +234,9 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 - `crates/qrcode-ai-scanner-wasm/pkg/` is **generated** by wasm-pack —
   never hand-edit; `scripts/patch-wasm-pkg.mjs` owns package.json fields
   (incl. the `files` allowlist — wasm-pack wipes manual edits).
-- wasm-pack's bundled wasm-opt is too old for Rust ≥1.87 output — use
-  binaryen ≥130 (`brew install binaryen`; CI pins version_130).
+- wasm-pack's own wasm-opt is off (the wasm crate's Cargo.toml): build-wasm.sh
+  needs binaryen ≥130 on PATH (`brew install binaryen`). CI pins wasm-pack
+  0.15.1 and binaryen version_134.a; the published bytes need those exact tools.
 - The browser module links its own `memcmp` and `bcmp`
   (`crates/qrcode-ai-scanner-wasm/src/mem.rs`): rxing 0.9.3 compares 16 KiB
   of Reed-Solomon tables on every polynomial operation, and the byte loop
