@@ -343,7 +343,10 @@ mod tests {
             Outcome::Drift { new, .. } => new,
             other => panic!("the core manifest spells no GS1 pin: {other:?}"),
         };
-        assert!(new.starts_with(r#"qrcode-ai-gs1 = { version = "=0.9.0", path"#), "{new}");
+        assert!(
+            new.starts_with(r#"qrcode-ai-gs1 = { version = "=0.9.0", path"#),
+            "{new}"
+        );
     }
 
     #[test]
