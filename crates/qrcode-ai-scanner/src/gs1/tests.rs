@@ -726,12 +726,12 @@ fn a_serialised_key_beside_a_digital_signature_needs_its_serial() {
         )
     };
     // GDTI (253) without and with its serial, before a signature
-    let parsed = parse_element_string("2539506000134352\u{1d}8030DIGSIG");
+    let parsed = parse_element_string("2539506000134352\u{1d}8030DIGSIGNATURE");
     assert_eq!(parsed.issues, [serial("253")]);
-    let parsed = parse_element_string("2539506000134352X\u{1d}8030DIGSIG");
+    let parsed = parse_element_string("2539506000134352X\u{1d}8030DIGSIGNATURE");
     assert_eq!(parsed.issues, Vec::<String>::new());
     // a key of the same length that is no serialised key is left alone
-    let parsed = parse_element_string("0109506000134352218\u{1d}8030DIGSIG");
+    let parsed = parse_element_string("0109506000134352218\u{1d}8030DIGSIGNATURE");
     assert_eq!(parsed.issues, Vec::<String>::new());
     // without a signature a GDTI needs no serial
     let parsed = parse_element_string("2539506000134352");
@@ -757,6 +757,16 @@ fn linters_the_general_specifications_state_cite_their_section() {
             "0109506000134352\u{1d}8030DIG!SIG",
             "AI (8030) value 'DIG!SIG': a non-CSET 64 character was found where a CSET 64 \
              character is expected (GenSpecs 7.11, Table 7-22; GS1 Barcode Syntax Tests: cset64)",
+        ),
+        (
+            "0109506000134352\u{1d}803012345",
+            "AI (8030) value '12345': the CSET 64 data has a length that no encoding produces \
+             (GenSpecs 7.11, Table 7-22; GS1 Barcode Syntax Tests: cset64)",
+        ),
+        (
+            "0109506000134352\u{1d}8030123=",
+            "AI (8030) value '123=': the final CSET 64 character has unused bits that are not \
+             zero (GenSpecs 7.11, Table 7-22; GS1 Barcode Syntax Tests: cset64)",
         ),
     ];
     let actual: Vec<(&str, Vec<String>)> = cases

@@ -249,8 +249,10 @@ fn reference_scan_data_cases() {
     assert_eq!(codes(&parsed.issues), [IssueCode::EmptyInput]);
 }
 
-// Ported from test_ai_validateAIs in ai.c of the GS1 Syntax Engine (Apache-2.0). The rows
-// that need unknown AIs ((89) repeated) are left out: unknown AIs are strict errors here.
+// Ported from test_ai_validateAIs in ai.c of the GS1 Syntax Engine (Apache-2.0), with the
+// canonical CSET 64 values of (8030), "DIGSIGNATURE" and "ABCD1234", that its commit
+// 06adc21c044d7ad24e9c2d5413bee32aeb655c05 gives. The rows that need unknown AIs ((89)
+// repeated) are left out: unknown AIs are strict errors here.
 // Each reference case checks one rule, so these check only that rule's code. The parse must
 // be clean except for the decimal-position check, a warning in the reference that one case
 // trips ((3929)123: 9 implied decimals in 3 digits) and that test_ai_validateAIs never runs.
@@ -339,20 +341,26 @@ fn reference_association_cases() {
         ("(01)12345678901231(3925)12599(3575)654321", false),
         ("(01)12345678901231(3925)12599(3600)654321", false),
         ("(01)12345678901231(3925)12599(3695)654321", false),
-        ("(8030)DIGSIG", true),
-        ("(8030)DIGSIG(00)123456789012345675", false),
-        ("(8030)DIGSIG(01)12345678901231", true),
-        ("(8030)DIGSIG(01)12345678901231(21)ABC123", false),
-        ("(8030)DIGSIG(253)1234567890128X", false),
-        ("(8030)DIGSIG(255)12345678901280", false),
-        ("(8030)DIGSIG(8003)01234567890128X", false),
-        ("(8030)DIGSIG(8004)01234567890", false),
-        ("(8030)DIGSIG(8006)123456789012310102", true),
-        ("(8030)DIGSIG(8006)123456789012310102(21)ABC123", false),
-        ("(8030)DIGSIG(8010)1234567890", true),
-        ("(8030)DIGSIG(8010)1234567890(8011)123456789012", false),
-        ("(8030)DIGSIG(8017)123456789012345675", false),
-        ("(8030)DIGSIG(8018)123456789012345675", false),
+        ("(8030)DIGSIGNATURE", true),
+        ("(8030)DIGSIGNATURE(00)123456789012345675", false),
+        ("(8030)DIGSIGNATURE(01)12345678901231", true),
+        ("(8030)DIGSIGNATURE(01)12345678901231(21)ABC123", false),
+        ("(8030)DIGSIGNATURE(253)1234567890128X", false),
+        ("(8030)DIGSIGNATURE(255)12345678901280", false),
+        ("(8030)DIGSIGNATURE(8003)01234567890128X", false),
+        ("(8030)DIGSIGNATURE(8004)01234567890", false),
+        ("(8030)DIGSIGNATURE(8006)123456789012310102", true),
+        (
+            "(8030)DIGSIGNATURE(8006)123456789012310102(21)ABC123",
+            false,
+        ),
+        ("(8030)DIGSIGNATURE(8010)1234567890", true),
+        (
+            "(8030)DIGSIGNATURE(8010)1234567890(8011)123456789012",
+            false,
+        ),
+        ("(8030)DIGSIGNATURE(8017)123456789012345675", false),
+        ("(8030)DIGSIGNATURE(8018)123456789012345675", false),
     ];
     for (input, fails) in requirements {
         // Only the requirement of the case's subject AI is under test; others (for example
@@ -379,14 +387,14 @@ fn reference_association_cases() {
     }
     let serials: &[(&str, bool)] = &[
         ("(253)1234567890128", false),
-        ("(253)1234567890128(8030)ABC123", true),
-        ("(253)1234567890128X(8030)ABC123", false),
+        ("(253)1234567890128(8030)ABCD1234", true),
+        ("(253)1234567890128X(8030)ABCD1234", false),
         ("(255)1234567890128", false),
-        ("(255)1234567890128(8030)ABC123", true),
-        ("(255)12345678901280(8030)ABC123", false),
+        ("(255)1234567890128(8030)ABCD1234", true),
+        ("(255)12345678901280(8030)ABCD1234", false),
         ("(8003)01234567890128", false),
-        ("(8003)01234567890128(8030)ABC123", true),
-        ("(8003)01234567890128X(8030)ABC123", false),
+        ("(8003)01234567890128(8030)ABCD1234", true),
+        ("(8003)01234567890128X(8030)ABCD1234", false),
     ];
     for (input, fails) in serials {
         assert_eq!(has(input, IssueCode::SerialNotPresent), *fails, "{input}");
@@ -404,7 +412,7 @@ fn unmet_requirements_say_another_symbol_may_carry_them() {
          on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"
     );
     // A group of AIs that must come together is joined with "+".
-    let parsed = parse_element_strings("8030DIGSIG");
+    let parsed = parse_element_strings("8030DIGSIGNATURE");
     assert!(
         parsed.issues[0]
             .message
@@ -564,6 +572,27 @@ fn hostile_utf8_never_panics() {
     }
     for (ai, value) in [("01", "é"), ("10", "é"), ("3103", "12345é"), ("é", "1")] {
         assert!(!check_value(ai, value).is_empty(), "({ai}){value}");
+    }
+}
+
+// Ported from the (8030) rows of test_ai_linters in ai.c of the GS1 Syntax Engine
+// (Apache-2.0), commit 06adc21c044d7ad24e9c2d5413bee32aeb655c05: one value per CSET 64 check
+// of the digital signature, and a canonical one.
+#[test]
+fn reference_cset64_cases_of_a_digital_signature() {
+    let cases = [
+        ("ABC:123", vec![lint(LintCode::InvalidCset64Character)]),
+        ("12=", vec![lint(LintCode::InvalidCset64Padding)]),
+        ("12345", vec![lint(LintCode::InvalidCset64Length)]),
+        ("123=", vec![lint(LintCode::InvalidCset64Encoding)]),
+        ("12w=", vec![]),
+    ];
+    for (value, expected) in cases {
+        assert_eq!(
+            codes(&check_value("8030", value)),
+            expected,
+            "(8030){value}"
+        );
     }
 }
 

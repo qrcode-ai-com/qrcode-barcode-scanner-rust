@@ -127,6 +127,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     stays allowed where the AI allows it (`yymmd0`), no century rule;
   - every AI is checked, not only the former subset, with its length,
     character set, components, linters and implied decimal positions;
+  - a digital signature (8030) must be a canonical base64url encoding
+    (RFC 4648 §5, `=` padding optional), as the reference linter checks it
+    since commit 022da73 of the dictionary repository, after the release:
+    one or two `=` complete the final group of four characters, a final
+    group of one character is an issue (`the CSET 64 data has a length
+    that no encoding produces`), and so are unused bits set in the last
+    character (`the final CSET 64 character has unused bits that are not
+    zero`, RFC 4648 §3.5). A signature that a lenient encoder wrote with
+    those bits set decodes to the same octets, but it is not conformant;
   - associations within one symbol are issues: AIs that must not appear
     together, repeated AIs with different values, a serial beside a
     digital signature (8030);

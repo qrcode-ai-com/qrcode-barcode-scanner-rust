@@ -17,7 +17,8 @@ use crate::gs1::lint::Linter;
 const CSET82: &[u8] =
     b"!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
 const CSET39: &[u8] = b"#-/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const CSET64: &[u8] = b"-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+/// In the order of the six-bit values the characters encode (RFC 4648 §5).
+const CSET64: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const CSET32: &[u8] = b"23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 /// splitmix64.
@@ -193,6 +194,32 @@ const fn charset(cset: Cset) -> &'static [u8] {
     }
 }
 
+/// Makes random CSET 64 data, padded or not, a canonical base64url encoding, as
+/// `Linter::Cset64` requires: unpadded data with a final group of one character, which no
+/// encoding produces, gains a character (or loses one at `max_length`), and the bits of the
+/// last character beyond the final octet are cleared.
+fn make_canonical_cset64(data: &mut Vec<u8>, max_length: usize) {
+    let pads = data.iter().rev().take_while(|&&byte| byte == b'=').count();
+    if pads == 0 && data.len() % 4 == 1 {
+        if data.len() < max_length {
+            data.push(b'A');
+        } else {
+            data.pop();
+        }
+    }
+    let len = data.len() - pads;
+    let unused_bits = match len % 4 {
+        2 => 0x0f,
+        3 => 0x03,
+        _ => return,
+    };
+    if let Some(last) = data.get_mut(len - 1)
+        && let Some(value) = CSET64.iter().position(|&byte| byte == *last)
+    {
+        *last = CSET64[value & !unused_bits];
+    }
+}
+
 fn passes(component: &Component, data: &str) -> bool {
     let len = data.len();
     len >= component.min_length()
@@ -241,17 +268,20 @@ fn component_value(
         }
         let set = charset(component.cset());
         let mut data: Vec<u8> = (0..length).map(|_| *rng.pick(set)).collect();
-        if component.cset() == Cset::Cset64 && rng.percent(30) {
-            // Padded base64: a multiple of four characters ending in one or two "=".
-            let pads = rng.range(1, 2);
-            let total = (length / 4 * 4).max(4);
-            if total <= component.max_length() && total > pads {
-                data.truncate(total - pads);
-                while data.len() < total - pads {
-                    data.push(b'A');
+        if component.cset() == Cset::Cset64 {
+            if rng.percent(30) {
+                // Padded base64: a multiple of four characters ending in one or two "=".
+                let pads = rng.range(1, 2);
+                let total = (length / 4 * 4).max(4);
+                if total <= component.max_length() && total > pads {
+                    data.truncate(total - pads);
+                    while data.len() < total - pads {
+                        data.push(b'A');
+                    }
+                    data.extend(std::iter::repeat_n(b'=', pads));
                 }
-                data.extend(std::iter::repeat_n(b'=', pads));
             }
+            make_canonical_cset64(&mut data, component.max_length());
         }
         let gcp_start = if linters.contains(&Linter::Gcppos2) {
             Some(1)

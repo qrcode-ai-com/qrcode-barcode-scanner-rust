@@ -4,7 +4,9 @@
 Usage:
     python3 scripts/extract-gs1-lint-vectors.py SRC_DIR [--output PATH]
 
-SRC_DIR is the `src/` directory of a gs1-syntax-dictionary checkout (tag 2026-01-27). Every
+SRC_DIR is the `src/` directory of a gs1-syntax-dictionary checkout at tag 2026-01-27, with
+src/lint_cset64.c taken from commit 022da73889ef5347928b376d383d8d77171a8f69, which holds the
+CSET 64 fixes made after the tag (the scanner's Linter::Cset64 follows them). Every
 `UNIT_TEST_PASS(gs1_lint_X, "...")` and `UNIT_TEST_FAIL(gs1_lint_X, "...", GS1_LINTER_E,
 "...")` call of the `lint_*.c` files is written as one row. The loop-generated cases of
 lint_gcppos1.c and lint_gcppos2.c are not macro calls; the scanner's
@@ -169,8 +171,9 @@ def main() -> int:
         return 1
     header = (
         "# Reference linter unit-test vectors, extracted by scripts/extract-gs1-lint-vectors.py from\n"
-        "# the lint_*.c files of the GS1 Barcode Syntax Dictionary, tag 2026-01-27\n"
-        "# (Copyright (c) 2022-2025 GS1 AISBL, Apache License 2.0).\n"
+        "# the lint_*.c files of the GS1 Barcode Syntax Dictionary, tag 2026-01-27, with\n"
+        "# lint_cset64.c from commit 022da73889ef5347928b376d383d8d77171a8f69\n"
+        "# (Copyright (c) 2022-2026 GS1 AISBL, Apache License 2.0).\n"
         "# linter\tPASS|FAIL\tdata\tCODE\tmarkup\tsource\n"
     )
     args.output.write_text(header + "\n".join(rows) + "\n", encoding="utf-8")

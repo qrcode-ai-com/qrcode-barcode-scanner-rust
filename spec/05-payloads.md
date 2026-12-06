@@ -94,8 +94,11 @@ Syntax Engine checks them:
   3.2, Table 3-1)"`; the element is left out. Where the AI prefix fixes
   the element's length (GenSpecs 7.8.4, Table 7-6), parsing reads on after
   it; otherwise after the next separator.
-- **Values.** Length, character set (CSET N, 82, 39, 64), component
-  structure and every linter the dictionary names: check digits, dates
+- **Values.** Length, character set (CSET N, 82, 39, 64; CSET 64 data is
+  a canonical base64url encoding, RFC 4648 §5 with optional padding, as
+  the reference linter checks it since commit 022da73 of the dictionary
+  repository, after the release), component structure and every linter
+  the dictionary names: check digits, dates
   (`yymmdd`, and `yymmd0` where day 00 means the end of the month: 31
   February is an error, there is no century or reference-year rule),
   times, country and currency codes, and the rest. Implied decimal
