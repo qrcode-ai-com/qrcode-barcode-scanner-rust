@@ -236,6 +236,8 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
+      # wasm-pack and binaryen are those of the v0.12.3 release too (npm-publish.yml at that tag),
+      # not the repository's current pins: other tools build other bytes. They move with the tag.
       - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         with:
           tool: wasm-pack@0.13.1

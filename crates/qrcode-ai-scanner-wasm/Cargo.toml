@@ -35,9 +35,10 @@ rxing = { version = "=0.9.4", default-features = false, features = [
   "wasm_support",
 ] }
 
-# wasm-pack's cached wasm-opt predates the Rust ≥1.87 default wasm features
-# (reference-types/bulk-memory/…) and exits 1 — optimization runs manually
-# with a current binaryen in scripts/build-wasm.sh / CI instead.
+# wasm-pack's own wasm-opt stays off: scripts/build-wasm.sh runs the binaryen
+# release CI pins, with the browser floor's features named one by one, and
+# validates the result against them (wasm-pack 0.13 bundled a wasm-opt too old
+# for the reference-types/bulk-memory/… that Rust ≥1.87 emits by default).
 [package.metadata.wasm-pack.profile.release]
 wasm-opt = false
 
