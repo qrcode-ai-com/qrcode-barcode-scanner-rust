@@ -267,6 +267,35 @@
 # code128_fnc1 was rewritten, and rows for a change from Code C or B to Code
 # A pin the same behavior there. Four are equivalent and two can only hang,
 # argued below. Now 53 equivalent · 14 timeout-structural · 1 debt.
+#
+# Extended (2026-12-06) after deep-checks run 47613280097 (tree 0c8dbed4),
+# judged with the entries of f6bbecca: 36 missed mutants had none. Fifteen
+# are killed on f6bbecca by the tests the paragraph above lists; the other
+# 21 come with the Code 128 FNC1 placement and Digital Link changes. Each is
+# anchored on the tree of the commit that carries this paragraph, at the one
+# line holding its statement unchanged, the column too: rxing_engine.rs did
+# not move; digital_link.rs parse 147 -> 154, associations 433 -> 454 and
+# 440 -> 461, allowed_qualifiers 564 -> 585, bits_of_hex 821 -> 847,
+# bits_of_base64url 831 -> 857, base64url_value 872 -> 899 and
+# percent_decode 902 -> 929.
+# Six are already dead there: deleting code128_fnc1's Code C arm for CODE_A,
+# by a row of the paragraph above; parse's `||` -> `&&`, by the URIs with an
+# empty host of a_url_without_a_valid_primary_key_is_a_plain_url; and the
+# four mutants of base64url_value's digit arm (deleted, `-` -> `+`, `-` ->
+# `/`, `+` -> `-`), by the compressed segment exMDZEM0N8BsAAAAAq, which
+# came after 0c8dbed4 and decodes to its exact GTIN and serial only through
+# that arm. Tests now kill five: two Code B characters that are not both
+# digits, then CODE C before the FNC1 (code128_fnc1's guard -> true, and its
+# `&&` -> `||`); a SHIFT whose shifted character is another SHIFT (the guard
+# !shift -> true); and a payment slip GLN (415) as a query attribute of a
+# GTIN, whose requisite of (8020) stays (both `&&` -> `||` of associations).
+# A test of every base64url character's value now pins the digit arm on its
+# own. Ten are equivalent, argued
+# below: six in code128_fnc1, which reads the text it assembles only through
+# is_ascii_digit and is_ascii_alphabetic; three `|` -> `^` on bit-disjoint
+# operands; and allowed_qualifiers' `&&` -> `||`, equivalent on the vendored
+# dictionary, whose premise a test pins. Now 63 equivalent · 14
+# timeout-structural · 1 debt.
 
 # ── equivalent ──────────────────────────────────────────────────────────────
 
@@ -476,6 +505,80 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 686
+column = 67
+mutation = "replace / with % in code128_fnc1"
+category = "equivalent"
+reason = """\
+  the arm holds the Code C values 0..=99, so code / 10 and code % 10 are both 0..=9 and either \
+  pushes an ASCII digit: the pair stays two digits whatever their order or value. code128_fnc1 \
+  returns only where the first FNC1 stands, and reads the text it assembles in one place: a \
+  Code C pair at len 2 through is_ascii_digit, a single Code A or B character at len 1 through \
+  is_ascii_alphabetic (a Code C value pushes two characters, so it is never that single one); \
+  every other path reads len alone, which each push raises by one. One digit for another \
+  changes no result"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 687
+column = 67
+mutation = "replace % with / in code128_fnc1"
+category = "equivalent"
+reason = """\
+  the second digit of a Code C pair: code % 10 and code / 10 are both 0..=9 for the arm's \
+  values 0..=99, so either pushes an ASCII digit, and code128_fnc1 reads a Code C character \
+  only through is_ascii_digit (the `/` -> `%` entry above gives the whole contract). One digit \
+  for another changes no result"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 700
+column = 26
+mutation = "replace - with + in code128_fnc1"
+category = "equivalent"
+reason = """\
+  Code A's values 64..=95 are the control characters 0..=31, never an ASCII letter or digit; \
+  code + 64 gives 128..=159 (no u8 overflow at 95), neither either, and with the FNC4 bit \
+  (`| 0x80`) both are 128..=159. code128_fnc1 reads a character only through \
+  is_ascii_alphabetic and is_ascii_digit (the `/` -> `%` entry above gives the whole \
+  contract), so a control character and its replacement give the same result"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 700
+column = 26
+mutation = "replace - with / in code128_fnc1"
+category = "equivalent"
+reason = """\
+  Code A's values 64..=95 are the control characters 0..=31; code / 64 gives 1, a control \
+  character too, and with the FNC4 bit both are 128..=159: none is an ASCII letter or digit, \
+  and code128_fnc1 reads a character only through is_ascii_alphabetic and is_ascii_digit (the \
+  `/` -> `%` entry above gives the whole contract), so the result is the same"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 708
+column = 40
+mutation = "replace | with & in code128_fnc1"
+category = "equivalent"
+reason = """\
+  an FNC4-extended character: base | 0x80 is 128..=255, never an ASCII letter or digit, and \
+  base & 0x80 is 0 (base <= 127, as the `^` entry below shows), NUL, neither either. \
+  code128_fnc1 reads a character only through is_ascii_alphabetic and is_ascii_digit (the \
+  `/` -> `%` entry above gives the whole contract), so the result is the same"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 708
+column = 40
+mutation = "replace | with ^ in code128_fnc1"
+category = "equivalent"
+reason = """\
+  base is at most 127 on both paths (code + 32 with code <= 95, or code - 64 with code in \
+  64..=95), so bit 7 is clear and base ^ 0x80 equals base | 0x80 for every input"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
 line = 1159
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
@@ -494,6 +597,53 @@ category = "equivalent"
 reason = """\
   with the guard always true, 0-2 points reach the four-corner arm, whose `at(i)?` returns None \
   at the first point missing — what `_ => None` returns; three points keep their own arm"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
+line = 585
+column = 37
+mutation = "replace && with || in allowed_qualifiers"
+category = "equivalent"
+reason = """\
+  REQUIRED_QUALIFIERS holds one pair, (415, 8020): the mutant marks a qualifier required when \
+  the key is 415 or the qualifier is 8020, instead of both. The closure is only asked about a \
+  qualifier of the key's own alternatives, and in the vendored dictionary 415 takes 8020 \
+  alone while no other key takes 8020 in any alternative, so both agree on every question \
+  asked. the_payment_reference_qualifies_the_payment_slip_key_alone pins that premise: a \
+  dictionary update that breaks it fails that test, and this entry needs arguing again"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
+line = 847
+column = 26
+mutation = "replace | with ^ in bits_of_hex"
+category = "equivalent"
+reason = """\
+  `(bits << 4) | u128::from(digit)`: the shift clears bits 0-3 and digit is 0..=15 (the match \
+  admits 0-9 and a-f only), so the operands are bit-disjoint and | and ^ give the same u128 \
+  for every input"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
+line = 857
+column = 26
+mutation = "replace | with ^ in bits_of_base64url"
+category = "equivalent"
+reason = """\
+  `(bits << 6) | u128::from(base64url_value(b)?)`: the shift clears bits 0-5 and \
+  base64url_value returns Some only of 0..=63, so the operands are bit-disjoint and | and ^ \
+  give the same u128 for every input"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
+line = 929
+column = 34
+mutation = "replace | with ^ in percent_decode"
+category = "equivalent"
+reason = """\
+  `(high << 4) | low`: hex_value returns 0..=15, so high << 4 is at most 240 (no u8 overflow) \
+  with bits 0-3 clear, and low fills bits 0-3 only: bit-disjoint, so | and ^ push the same \
+  byte for every input"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/gs1/lint/datetime.rs"
