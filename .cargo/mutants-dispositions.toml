@@ -278,16 +278,19 @@
 # 440 -> 461, allowed_qualifiers 564 -> 585, bits_of_hex 821 -> 847,
 # bits_of_base64url 831 -> 857, base64url_value 872 -> 899 and
 # percent_decode 902 -> 929.
-# Two are already dead there: deleting code128_fnc1's Code C arm for CODE_A,
-# by a row of the paragraph above, and parse's `||` -> `&&`, by the URIs
-# with an empty host of a_url_without_a_valid_primary_key_is_a_plain_url.
-# Tests now kill nine: two Code B characters that are not both digits, then
-# CODE C before the FNC1 (code128_fnc1's guard -> true, and its `&&` ->
-# `||`); a SHIFT whose shifted character is another SHIFT (the guard !shift
-# -> true); a payment slip GLN (415) as a query attribute of a GTIN, whose
-# requisite of (8020) stays (both `&&` -> `||` of associations); and the
-# value of every base64url character (base64url_value's digit arm deleted,
-# its `-` -> `+` and `-` -> `/`, its `+` -> `-`). Ten are equivalent, argued
+# Six are already dead there: deleting code128_fnc1's Code C arm for CODE_A,
+# by a row of the paragraph above; parse's `||` -> `&&`, by the URIs with an
+# empty host of a_url_without_a_valid_primary_key_is_a_plain_url; and the
+# four mutants of base64url_value's digit arm (deleted, `-` -> `+`, `-` ->
+# `/`, `+` -> `-`), by the compressed segment exMDZEM0N8BsAAAAAq, which
+# came after 0c8dbed4 and decodes to its exact GTIN and serial only through
+# that arm. Tests now kill five: two Code B characters that are not both
+# digits, then CODE C before the FNC1 (code128_fnc1's guard -> true, and its
+# `&&` -> `||`); a SHIFT whose shifted character is another SHIFT (the guard
+# !shift -> true); and a payment slip GLN (415) as a query attribute of a
+# GTIN, whose requisite of (8020) stays (both `&&` -> `||` of associations).
+# A test of every base64url character's value now pins the digit arm on its
+# own. Ten are equivalent, argued
 # below: six in code128_fnc1, which reads the text it assembles only through
 # is_ascii_digit and is_ascii_alphabetic; three `|` -> `^` on bit-disjoint
 # operands; and allowed_qualifiers' `&&` -> `||`, equivalent on the vendored
