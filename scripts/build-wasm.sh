@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build the browser wasm package: wasm-pack (no bundled wasm-opt — its cached
-# binaryen is too old for Rust ≥1.87 wasm features) + manual wasm-opt + size
-# report. Run from the repo root. Requires: wasm-pack, binaryen (wasm-opt),
+# Build the browser wasm package: wasm-pack (its own wasm-opt off, in the
+# crate's Cargo.toml) + manual wasm-opt + size report. Run from the repo root.
+# Requires: wasm-pack, binaryen (wasm-opt; CI pins version_134.a),
 # python3 (build-info), Node >= 22.21 or >= 24.5 (destination-node.test.mjs
 # starts a child with --use-env-proxy), and openssl for the TLS cases of
 # destination-node.test.mjs (skipped without it, except under CI=true).
@@ -9,7 +9,7 @@ set -euo pipefail
 
 if ! command -v wasm-opt >/dev/null; then
   echo "error: wasm-opt not on PATH — install binaryen (brew install binaryen)" >&2
-  echo "hint: a local extract works too: PATH=/private/tmp/binaryen-version_130/bin:\$PATH" >&2
+  echo "hint: a local extract works too: PATH=/private/tmp/binaryen-version_134.a/bin:\$PATH" >&2
   exit 1
 fi
 # The version gates, not just the presence: a binaryen older than 130 cannot
@@ -38,7 +38,7 @@ echo "toolchain: $(rustc --version) · $(wasm-pack --version) · wasm-opt versio
 # SIMD, and no JavaScript branch can make a SIMD instruction validate in such
 # an engine: SIMD stays off for this crate and every dependency, whatever an
 # ambient RUSTFLAGS or an optimizer's all-features setting would add.
-# wasm-pack skips its old bundled optimizer; validation happens after Binaryen.
+# wasm-pack skips its own optimizer; validation happens after Binaryen.
 # The literal RUSTFLAGS and wasm-opt lines below are the recipe: the bench
 # (xtask/src/bench/manifest.rs `script_recipe`) reads them from this text, and
 # build-info.json records the same strings (keep the `write` call identical).

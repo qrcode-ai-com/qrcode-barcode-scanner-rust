@@ -242,6 +242,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     `memcmp`. It is not part of the package's API. Native builds round with
     their platform's instruction or library and are unchanged.
 
+- **Browser package: built with wasm-bindgen 0.2.130, wasm-pack 0.15.1 and
+  Binaryen 134.** The release build moves from wasm-bindgen 0.2.126, wasm-pack
+  0.13.1 and Binaryen 130, so the module and its JavaScript glue are new
+  bytes. The exports, the loaders and the feature floor do not change, and
+  the module is still validated against the floor after `wasm-opt`.
+  - The generated declarations of `scan_image` and `scan_frame` type their
+    byte argument as `Uint8Array | number[]`, which the glue already
+    accepted.
+  - `wasm-opt -O3` now runs Binaryen's constraint analysis pass (part of
+    `-O3` since Binaryen 133); the flags the build passes are the same.
+  - The browser extension's rebuild of the v0.12.3 module keeps the tools
+    of that release.
+
 ### Fixed
 
 - **An FNC1 in second position is recognised in Data Matrix, Code 128 and

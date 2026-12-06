@@ -427,19 +427,19 @@ jobs:
       # rustwasm installer script it replaces silently served v0.13.1.
       - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         with:
-          tool: wasm-pack@0.13.1
-      # apt's binaryen is too old for Rust >=1.87 wasm output (the same
-      # reason build-wasm.sh refuses wasm-pack's bundled wasm-opt) - pin the
-      # release proven locally, and check the download against its digest
-      # (the .sha256 binaryen publishes with the release)
-      - name: binaryen version_130, sha256-verified
+          tool: wasm-pack@0.15.1
+      # apt's binaryen is too old for Rust >=1.87 wasm output, and wasm-pack's
+      # own wasm-opt is turned off (the crate's Cargo.toml): the optimizer is
+      # this pinned release, the one ci.yml wasm-smoke runs, checked against
+      # its digest (the .sha256 binaryen publishes with the release)
+      - name: binaryen version_134.a, sha256-verified
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/binaryen-version_130-x86_64-linux.tar.gz"
-          curl -sSfL -o "$archive" https://github.com/WebAssembly/binaryen/releases/download/version_130/binaryen-version_130-x86_64-linux.tar.gz
-          echo "0a18362361ad05465118cd8eeb72edaeec89de6894bc283576ef4e07aa3babcc  $archive" | sha256sum -c -
+          archive="$RUNNER_TEMP/binaryen-version_134.a-x86_64-linux.tar.gz"
+          curl -sSfL -o "$archive" https://github.com/WebAssembly/binaryen/releases/download/version_134.a/binaryen-version_134.a-x86_64-linux.tar.gz
+          echo "1d36402f83ccef82f7d53ed5cc4a1f55b73b4e9e141e469397cdcdc33d46f6dd  $archive" | sha256sum -c -
           tar xzf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/binaryen-version_130/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/binaryen-version_134.a/bin" >> "$GITHUB_PATH"
       # build · wasm-opt · patch · type sync · test.mjs
       - run: ./scripts/build-wasm.sh
       # The tarball packed once (no lifecycle script) and read back; it is
