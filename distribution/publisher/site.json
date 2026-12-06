@@ -105,6 +105,7 @@
   },
   "integration_parts": {
     "automation-js-core": "the shared code of the n8n, Node-RED and Activepieces packages",
+    "canva-connect": "the server behind the Canva connection, which renders a design its user owns through the Canva Connect API and scans its first page",
     "wasm-inline": "the build step that inlines the WebAssembly engine into one JavaScript file"
   },
   "links_read_outside_the_engine": {
