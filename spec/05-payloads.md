@@ -3,7 +3,9 @@
 `detection.payload` is an internally-tagged union (`"kind"` discriminator,
 snake_case). Classification is TOTAL — anything unparseable is
 `{"kind":"text"}`, never an error. Values are split structurally but NOT
-percent-decoded (presentation belongs to the consumer). Parse leniently:
+percent-decoded (presentation belongs to the consumer), except the GS1
+element values of a Digital Link, which its grammar percent-encodes and
+which are checked as GS1 data (below). Parse leniently:
 new kinds may appear (additive evolution) — treat an unknown `kind` as
 `text`.
 
@@ -31,8 +33,8 @@ or any label with `content.eci` present), classifies like any other text.
 | `kind` | Trigger | Fields |
 |---|---|---|
 | `url` | `http://` / `https://` (case-insensitive) | `url` |
-| `gs1_digital_link` | URL whose path matches GS1 DL grammar (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?` |
-| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?` |
+| `gs1_digital_link` | URL whose path holds a GS1 Digital Link (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?`, `element_string?`, `canonical?`, `ignored[]?`, `compressed?` |
+| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?`, `digital_link?` |
 | `wifi` | `WIFI:` | `ssid`, `security`, `password?`, `hidden` |
 | `email` | `mailto:` / `MATMSG:` | `to`, `subject?`, `body?` |
 | `sms` | `sms:` / `SMSTO:` | `number`, `body?` |
@@ -61,9 +63,8 @@ Both GS1 kinds carry the same verdict shape:
   within one symbol, the data is
   in a GS1 data carrier, and the element string is the symbol's whole
   message (a GS1 DataBar linked to a composite component the scanner did
-  not read is not conformant: routing above). For Digital Link
-  additionally: path order 01→22→10→21, 14-digit GTIN law, qualifier
-  formats per DL URI Syntax 1.6.
+  not read is not conformant: routing above). A Digital Link also obeys
+  its URI grammar (below).
 - `issues`: human-readable strings, **each citing its violated criterion**
   in parentheses at the end (e.g. `"AI (01) value '09506000134353': the
   numeric check digit is incorrect (GenSpecs 7.9.1; GS1 Barcode Syntax
@@ -108,9 +109,9 @@ Syntax Engine checks them:
   it qualifies, a count (37) without its SSCC (00)), and the measure that
   a GTIN with indicator digit 9 (variable measure) requires. A required
   companion may be printed in another symbol on the same item, so these
-  go to `requisites` and the symbol stays conformant. A Digital Link lists
-  its requisites the same way; the other association rules are not
-  applied to it.
+  go to `requisites` and the symbol stays conformant. A Digital Link is
+  checked by the same rules over all of its elements, path and query
+  string.
 - **Separators** (GenSpecs 7.8.6.3): two separators in a row are an
   error; data that starts with a separator gets an issue (the elements are
   still read).
@@ -125,6 +126,85 @@ symbols, the second with the requisite its partner meets:
 {"kind":"gs1","elements":[{"ai":"02","value":"09506000134352"},{"ai":"37","value":"024"},{"ai":"10","value":"LOT9"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (37) requires (00): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}
 ```
 
+### GS1 Digital Link
+
+A `http://` or `https://` URL is a Digital Link when its path holds one,
+per GS1 Digital Link URI Syntax 1.7.0:
+
+- **Recognition.** The scheme is `http` or `https` in any case (RFC 3986
+  §3.1), and any host is accepted. The host ends at the first `/`, `?` or
+  `#` (RFC 3986 §3.2): a query or a fragment right after it leaves no path,
+  so `https://example.com?u=/01/…` is a plain `url`. The path is walked
+  from its end as `/AI/value` pairs; the walk stops at the first segment
+  that names no AI. The rightmost primary key whose value passes its
+  checks (14-digit GTIN, check digit, length, character set) roots the
+  Digital Link, and the segments before it are the path stem. A URL whose
+  walk finds no such key is a plain `url`, whatever its look: `/2024/01/`
+  followed by fourteen digits whose check digit fails, a 13-digit GTIN,
+  `/gtin/`. A trailing slash after the last value is read, with an issue.
+  The fragment is ignored.
+- **Keys and qualifiers.** The 16 primary keys and the order of their
+  key qualifiers come from the `dlpkey` attributes of the dictionary
+  (`01` → `[22] [10] [21]`, or `[235]`; `414` → `[254]`, or `[7040]`;
+  `8006` → `[22] [10] [21]`; …); a payment slip (`415`) requires its
+  payment reference (`8020`) in the path. Another sequence is an issue.
+  The free-text keys (`401`, `8004`, `8010`) take any value of their
+  character set whose first four characters are digits, so a path that
+  only looks like one (`/reports/8004/2024-q3`) is a conformant Digital
+  Link: nothing in the URI tells the two apart.
+- **Query string.** Parameters are separated by `&`, as the reference
+  GS1 Syntax Engine separates them: a `;` belongs to its value. A
+  parameter whose key is all digits is an AI, its value empty when it has
+  no `=` (`?17`, an issue): one the dictionary does not define is an
+  issue, one the dictionary does not permit as a data attribute (its
+  `?` flag) is an issue, and a qualifier of the path's key belongs in the
+  path (an issue). Any other parameter (`linkType`, `src=mail`, a lone
+  word) is ignored and listed in `ignored`, as written.
+- **Values.** Each value is percent-decoded (`%` and two hexadecimal
+  digits; `+` is a literal in the path and a space in the query string; an
+  invalid escape such as `%4g` stays literal, with an issue of the URI's
+  form), then checked as an element string value (above). A decoded NUL
+  is an issue, and so is an AI stated twice.
+- **The URI's form.** A character outside the URI character set, an
+  invalid escape, a host character no domain holds, the trailing slash and
+  a compressed path are issues of the URI's form: they leave the GS1 data
+  readable.
+- **Conversion, offline.** When the GS1 data has no issue (an issue of
+  the URI's form alone allows it), `element_string` is what a reader
+  transmits for the URI (the AIs in the URI's order, a GS after a
+  variable-length value that another follows) and `canonical` the URI on
+  `https://id.gs1.org`: the path as the URI orders it, the data attributes
+  in the lexical order of their AIs (4.12). A `gs1` element string with no
+  issue gets `digital_link`, its URI on `https://id.gs1.org`: the first
+  primary key, the longest sequence of its qualifiers in the path (the
+  first in lexical order on a tie), every other AI in the query string in
+  the lexical order of the AIs, as in `canonical` (the reference engine
+  writes the predefined-length ones first); absent without a primary key,
+  when an AI is no data attribute, or when the key lacks a qualifier its
+  path requires: no Digital Link URI states a payment slip (`415`) without
+  its payment reference (`8020`).
+- **Compressed URIs.** A final path segment of `eh` and 24 lower-case
+  hexadecimal digits, or `ex` and 16 base64url characters, can carry a
+  96-bit EPC binary string (GS1 Digital Link compression of EPC binary
+  strings 1.0.0). The scanner decompresses an SGTIN-96 offline (header
+  `0x30`, a partition value of the table, a prefix and an item reference
+  within their digits; GS1 EPC Tag Data Standard 2.3) to the path
+  `/01/{gtin}/21/{serial}`, read as written: `compressed` is `true` and
+  the compressed path is an issue of the URI's form, so `element_string`
+  and `canonical` are present. The query string is no part of the
+  compression: each of its parameters goes to `ignored`. Any other final
+  segment (another EPC scheme, the legacy compression of Digital Link 1.1,
+  a word such as `/exPloreOurProducts`) leaves a plain `url`.
+- **Legacy option.** `ScanConfig::gs1_digital_link_legacy` (CLI
+  `--gs1-digital-link-legacy`, off by default) also reads a GTIN of 8, 12
+  or 13 digits, zero-filled to 14, and the convenience alphas of Digital
+  Link 1.1 (`/gtin/`, `/ser/`, …), each with an issue of the URI's form.
+- **No network.** Nothing is fetched to read a URI.
+
+```json
+{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352/10/LOT1?17=271231&src=mail","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":true,"issues":[],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","ignored":["src=mail"]}
+```
+
 ### The GS1 situations a consumer must distinguish
 
 | Situation | `kind` | `conformant` | Machine discriminator | Meaning |
@@ -133,6 +213,8 @@ symbols, the second with the requisite its partner meets:
 | FNC1 in first position in a symbology that is no GS1 data carrier (Aztec Code `]z1`) | `gs1` | `false` + the carrier issue first | `content.fnc1` = `first` and `symbology` | the data is GS1 element strings, read and checked, in a symbol GS1 applications do not expect: print it as GS1 DataMatrix or GS1 QR Code |
 | GS1 linear carrier (EAN/UPC, DataBar, DataBar Expanded, ITF-14), every element valid | `gs1` | `true` | `symbology` (`content.fnc1` absent) | the symbology carries GS1 data by definition: no FNC1 to signal. A DataBar linked to a composite component the scanner did not read is `false`, with that issue: read the 2D component with another reader. Never advise regenerating these. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
+| GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
+| compressed GS1 Digital Link URI (an SGTIN-96) | `gs1_digital_link` | `false` | `compressed` = `true`, `element_string` and `canonical` present | decompressed offline and checked: `canonical` is the uncompressed URI to encode instead |
 | GS1 SYNTAX in a plain QR (no FNC1) | `gs1` | `false` + FNC1 issue | QR family and `content.fnc1` absent | the classic generator mistake: flag "regenerate with GS1 mode". Other symbologies may leave `fnc1` absent because they do not report it: never advise regenerating them from this row alone. |
 | GS1 mode, no verified text reading | `gs1` | `false`, `elements` `[]`, the not-parsed issue | `content.fnc1` = `first` and `content.charset` = `unknown` | the symbol IS in GS1 mode but its data could not be read as text (unsupported or unlocated ECI, undecodable bytes). Never advise "regenerate with GS1 mode"; use `content.raw`. |
 

@@ -14,9 +14,10 @@ generator refuses anything it does not understand (unknown flags, attribute keys
 names) instead of passing it through.
 
 The table carries what the scanner validates with: the predefined-length flag, the components
-(character set, lengths, optional marker, linters), the req= and ex= association attributes.
-The data titles, the Digital Link attributes (dlpkey, the ? flag) and the source lines are
-parsed and checked, but not written.
+(character set, lengths, optional marker, linters), the req= and ex= association attributes,
+and the two GS1 Digital Link attributes: the ? flag (the AI is permitted as a data attribute)
+and dlpkey (the AI is a primary key, with its alternative sequences of ordered, optional key
+qualifiers). The data titles and the source lines are parsed and checked, but not written.
 
 --check also compares the vendored file with the SHA-256 recorded below, so a changed
 dictionary is a deliberate edit of this script, of the NOTICE and of the table together.
@@ -131,6 +132,7 @@ def parse_line(line: str, lineno: int) -> dict:
     requirements: list[list[list[str]]] = []
     exclusions: list[str] = []
     dlpkey_seen = False
+    dl_key: list[list[str]] | None = None
     for keyval in (match.group("keyvals") or "").split():
         key, has_value, value = keyval.partition("=")
         if key == "req" and has_value:
@@ -147,9 +149,10 @@ def parse_line(line: str, lineno: int) -> dict:
             if dlpkey_seen:
                 raise DictionaryError(f"line {lineno}: repeated dlpkey")
             dlpkey_seen = True
+            dl_key = []
             if has_value:
                 for path in value.split("|"):
-                    parse_tokens(path, lineno, allow_patterns=False)
+                    dl_key.append(parse_tokens(path, lineno, allow_patterns=False))
         else:
             raise DictionaryError(f"line {lineno}: unknown attribute {keyval!r}")
     return {
@@ -160,6 +163,8 @@ def parse_line(line: str, lineno: int) -> dict:
         "components": components,
         "requirements": requirements,
         "exclusions": exclusions,
+        "dl_attribute": "?" in flags,
+        "dl_key": dl_key,
     }
 
 
@@ -209,7 +214,7 @@ def rust_str_slice(values: list[str]) -> str:
 
 
 def render(release: str, entry_lines: int, entries: list[dict]) -> str:
-    statics: dict[str, dict[str, str]] = {"C": {}, "R": {}, "X": {}}
+    statics: dict[str, dict[str, str]] = {"C": {}, "R": {}, "X": {}, "Q": {}}
     order: list[tuple[str, str, str, str]] = []
 
     def intern(kind: str, body: str, rust_type: str) -> str:
@@ -251,10 +256,22 @@ def render(release: str, entry_lines: int, entries: list[dict]) -> str:
             )
         else:
             ex_ref = "&[]"
+        if entry["dl_key"] is None:
+            key_ref = "None"
+        elif entry["dl_key"]:
+            key_ref = "Some(&" + intern(
+                "Q",
+                "[" + ", ".join(rust_str_slice(path) for path in entry["dl_key"]) + "]",
+                f"[&[&str]; {len(entry['dl_key'])}]",
+            ) + ")"
+        else:
+            key_ref = "Some(&[])"
         rows.append(
             f"    AiEntry {{ ai: {rust_str(entry['ai'])}, "
             f"predefined_length: {'true' if entry['predefined'] else 'false'}, "
-            f"components: &{comp_name}, requirements: {req_ref}, exclusions: {ex_ref} }},\n"
+            f"components: &{comp_name}, requirements: {req_ref}, exclusions: {ex_ref}, "
+            f"dl_attribute: {'true' if entry['dl_attribute'] else 'false'}, "
+            f"dl_key: {key_ref} }},\n"
         )
 
     out = [
@@ -274,7 +291,7 @@ def render(release: str, entry_lines: int, entries: list[dict]) -> str:
         f"pub(crate) const ENTRY_LINES: usize = {entry_lines};\n",
         "\n",
     ]
-    for kind in ("C", "R", "X"):
+    for kind in ("C", "R", "X", "Q"):
         for name, rust_type, body, item_kind in order:
             if item_kind == kind:
                 out.append(f"static {name}: {rust_type} = {body};\n")

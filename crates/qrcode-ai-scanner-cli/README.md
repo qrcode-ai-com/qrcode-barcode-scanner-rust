@@ -112,6 +112,8 @@ engine versions and symbologies, not a guarantee that any particular image will
 decode. `--formats` takes a comma-separated list of symbologies, by the names a
 report uses: no reader of another symbology runs, and the report lists them in
 `trace.formats`. On the sample, `--formats qr_code` reports the QR code alone.
+`--gs1-digital-link-legacy` also reads a GS1 Digital Link URL in the forms that
+earlier resolvers accept (a 13-digit GTIN, `/gtin/`), each reported as an issue.
 
 | Output | Use |
 |---|---|

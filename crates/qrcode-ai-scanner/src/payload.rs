@@ -2,8 +2,10 @@
 //! and Nika workflows consume.
 //!
 //! Policy: values are split structurally but NOT percent-decoded — decoding
-//! presentation is the consumer's choice. Anything unparseable falls back to
-//! [`Payload::Text`]; classification never fails and never panics.
+//! presentation is the consumer's choice — except the GS1 element values of a
+//! Digital Link URI, which its grammar percent-encodes and which are checked
+//! as GS1 data. Anything unparseable falls back to [`Payload::Text`];
+//! classification never fails and never panics.
 
 use crate::report::Symbology;
 
@@ -86,18 +88,35 @@ pub enum Payload {
             serde(default, skip_serializing_if = "Vec::is_empty")
         )]
         requisites: Vec<String>,
+        /// The GS1 Digital Link URI of this element string on the canonical
+        /// resolver, `https://id.gs1.org` (GS1 Digital Link URI Syntax 1.7.0
+        /// §4.12): the first primary key and the longest sequence of its
+        /// qualifiers the element string holds in the path, every other AI
+        /// in the query string, in the lexical order of the AIs. Key absent
+        /// when the element string has an issue, no primary key, an AI that
+        /// a Digital Link does not carry as a data attribute, or a key
+        /// without the qualifier its path requires (a payment slip, 415,
+        /// without its reference, 8020).
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        digital_link: Option<String>,
     },
-    /// GS1 Digital Link URI (DL URI Syntax 1.6 — the Sunrise-2027 retail
-    /// form). Still an openable URL: `url` is the full original string.
+    /// GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.7.0) on any host
+    /// and under any path prefix: the rightmost primary key with a valid
+    /// value roots its path. Still an openable URL: `url` is the full
+    /// original string.
     Gs1DigitalLink {
         /// The full original URL.
         url: String,
-        /// Path + query `(AI, value)` pairs, primary key first.
+        /// Path + query `(AI, value)` pairs, primary key first, values
+        /// percent-decoded.
         elements: Vec<crate::gs1::Gs1Element>,
         /// AI 01 path value when the primary key is a GTIN.
         gtin: Option<String>,
-        /// Validator-clean per DL URI Syntax 1.6 + the GS1 Barcode Syntax
-        /// Dictionary.
+        /// No issue: valid per DL URI Syntax 1.7.0 and the GS1 Barcode
+        /// Syntax Dictionary.
         conformant: bool,
         /// Human-readable violations, each citing its criterion.
         issues: Vec<String>,
@@ -109,6 +128,41 @@ pub enum Payload {
             serde(default, skip_serializing_if = "Vec::is_empty")
         )]
         requisites: Vec<String>,
+        /// The element string the URI states, as a reader transmits it: the
+        /// URI's AIs in its order, a GS (0x1D) after a variable-length value
+        /// that another follows. Key absent when the URI's GS1 data has an
+        /// issue (an issue of the URI's form alone leaves it).
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        element_string: Option<String>,
+        /// The canonical form of the URI (DL URI Syntax 1.7.0 §4.12):
+        /// `https://id.gs1.org`, the path as the URI orders it, the data
+        /// attributes in the lexical order of their AIs, no other
+        /// parameter. Absent when `element_string` is.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        canonical: Option<String>,
+        /// The query string parameters that are no AI (a key that is not
+        /// all digits), as written; every parameter of a compressed URI.
+        /// Key absent when empty.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Vec::is_empty")
+        )]
+        ignored: Vec<String>,
+        /// A compressed URI: its final path segment is an EPC binary string
+        /// (SGTIN-96) that the scanner decompressed offline to `elements`,
+        /// an issue of the URI's form, so the URI is not conformant and
+        /// `canonical` is its uncompressed form. Key absent when false.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "std::ops::Not::not")
+        )]
+        compressed: bool,
     },
     /// Contact card (`MECARD:` — the flat `DoCoMo` format).
     MeCard {
@@ -366,18 +420,25 @@ fn sniff_gs1_without_fnc1(text: &str) -> Option<Payload> {
                 .to_owned(),
         ],
         requisites: Vec::new(),
+        digital_link: None,
     })
 }
 
 /// The `Gs1` payload of parsed element strings: conformant exactly when no
-/// issue.
+/// issue, and then with its Digital Link URI when it has one.
 fn gs1_payload(parsed: crate::gs1::Gs1Data) -> Payload {
+    let digital_link = if parsed.issues.is_empty() {
+        crate::gs1::digital_link_of(&parsed.elements)
+    } else {
+        None
+    };
     Payload::Gs1 {
         conformant: parsed.issues.is_empty(),
         elements: parsed.elements,
         gtin: parsed.gtin,
         issues: parsed.issues,
         requisites: parsed.requisites,
+        digital_link,
     }
 }
 
@@ -445,11 +506,15 @@ pub(crate) fn classify_gs1_carrier(
             let mut payload = classify_retail_gtin(text, symbology);
             if linked_composite
                 && let Payload::Gs1 {
-                    conformant, issues, ..
+                    conformant,
+                    issues,
+                    digital_link,
+                    ..
                 } = &mut payload
             {
                 *conformant = false;
                 issues.push(LINKED_COMPOSITE_NOT_READ.to_owned());
+                *digital_link = None;
             }
             Some(payload)
         }
@@ -560,19 +625,29 @@ pub(crate) fn classify_fnc1_symbol(text: &str, symbology: Symbology) -> Payload 
     let mut payload = classify_fnc1(text);
     if let Some(issue) = not_a_gs1_carrier(symbology)
         && let Payload::Gs1 {
-            conformant, issues, ..
+            conformant,
+            issues,
+            digital_link,
+            ..
         } = &mut payload
     {
         *conformant = false;
         issues.insert(0, issue);
+        *digital_link = None;
     }
     payload
 }
 
 /// Classify decoded QR text into a typed payload. Total: never fails.
 pub(crate) fn classify(text: &str) -> Payload {
+    classify_with(text, false)
+}
+
+/// [`classify`], reading GS1 Digital Link URIs in their legacy forms too when
+/// `dl_legacy` ([`crate::ScanConfig::gs1_digital_link_legacy`]).
+pub(crate) fn classify_with(text: &str, dl_legacy: bool) -> Payload {
     if strip_prefix_ci(text, "http://").is_some() || strip_prefix_ci(text, "https://").is_some() {
-        if let Some(parsed) = crate::gs1::parse_digital_link(text) {
+        if let Some(parsed) = crate::gs1::parse_digital_link(text, dl_legacy) {
             return Payload::Gs1DigitalLink {
                 url: text.to_owned(),
                 conformant: parsed.issues.is_empty(),
@@ -580,6 +655,10 @@ pub(crate) fn classify(text: &str) -> Payload {
                 gtin: parsed.gtin,
                 issues: parsed.issues,
                 requisites: parsed.requisites,
+                element_string: parsed.element_string,
+                canonical: parsed.canonical,
+                ignored: parsed.ignored,
+                compressed: parsed.compressed,
             };
         }
         return Payload::Url {
@@ -927,6 +1006,24 @@ mod tests {
         let dl = classify("https://id.gs1.org/01/09506000134352");
         let json = serde_json::to_string(&dl).unwrap();
         assert!(json.contains(r#""kind":"gs1_digital_link""#), "{json}");
+        assert!(
+            json.contains(r#""canonical":"https://id.gs1.org/01/09506000134352""#),
+            "{json}"
+        );
+        // the keys that are empty or false are absent
+        for absent in ["requisites", "ignored", "compressed"] {
+            assert!(!json.contains(absent), "{absent}: {json}");
+        }
+        let compressed = classify("https://example.com/exMBZFlvQMDly-mRqD");
+        let json = serde_json::to_string(&compressed).unwrap();
+        for present in [
+            r#""elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}]"#,
+            r#""conformant":false"#,
+            r#""canonical":"https://id.gs1.org/01/09528765123457/21/123456789123""#,
+            r#""compressed":true"#,
+        ] {
+            assert!(json.contains(present), "{present}: {json}");
+        }
     }
 
     #[test]
@@ -1002,6 +1099,7 @@ mod tests {
                 elements,
                 issues,
                 requisites,
+                ..
             } => {
                 assert_eq!(gtin.as_deref(), Some("00042100005264"));
                 assert_eq!(elements[0].value, "00042100005264");
@@ -1092,7 +1190,16 @@ mod tests {
                 .iter()
                 .map(|requisite| (*requisite).to_owned())
                 .collect(),
+            digital_link: None,
         }
+    }
+
+    /// `payload` with its Digital Link URI.
+    fn linked(mut payload: Payload, uri: &str) -> Payload {
+        if let Payload::Gs1 { digital_link, .. } = &mut payload {
+            *digital_link = Some(uri.to_owned());
+        }
+        payload
     }
 
     /// The requisite of an AI whose required companions are absent.
@@ -1106,7 +1213,10 @@ mod tests {
         // requirement of (37) per trade item, not per symbol)
         assert_eq!(
             classify_fnc1_symbol("00106141411234567897", Symbology::Code128),
-            gs1(&[("00", "106141411234567897")], None, &[])
+            linked(
+                gs1(&[("00", "106141411234567897")], None, &[]),
+                "https://id.gs1.org/00/106141411234567897"
+            )
         );
         let content = "020950600013435237024\u{1d}10LOT9";
         assert_eq!(
@@ -1121,15 +1231,18 @@ mod tests {
         // both in one symbol: nothing left open
         assert_eq!(
             classify_fnc1(&format!("00106141411234567897{content}")),
-            gs1(
-                &[
-                    ("00", "106141411234567897"),
-                    ("02", "09506000134352"),
-                    ("37", "024"),
-                    ("10", "LOT9")
-                ],
-                None,
-                &[]
+            linked(
+                gs1(
+                    &[
+                        ("00", "106141411234567897"),
+                        ("02", "09506000134352"),
+                        ("37", "024"),
+                        ("10", "LOT9")
+                    ],
+                    None,
+                    &[]
+                ),
+                "https://id.gs1.org/00/106141411234567897?02=09506000134352&10=LOT9&37=024"
             )
         );
         // a requisite is no issue, so a carrier issue still decides alone
@@ -1158,14 +1271,20 @@ mod tests {
         for symbology in [Symbology::Itf, Symbology::DataBar] {
             assert_eq!(
                 classify_gs1_carrier(gtin, symbology, false),
-                Some(gs1_requiring(&[("01", gtin)], Some(gtin), &[], &[measure])),
+                Some(linked(
+                    gs1_requiring(&[("01", gtin)], Some(gtin), &[], &[measure]),
+                    "https://id.gs1.org/01/99506000134355"
+                )),
                 "{symbology:?}"
             );
         }
         // its measure in the same symbol meets it
         assert_eq!(
             classify_fnc1(&format!("01{gtin}3103000750")),
-            gs1(&[("01", gtin), ("3103", "000750")], Some(gtin), &[])
+            linked(
+                gs1(&[("01", gtin), ("3103", "000750")], Some(gtin), &[]),
+                "https://id.gs1.org/01/99506000134355?3103=000750"
+            )
         );
     }
 
@@ -1228,7 +1347,10 @@ mod tests {
         let gtin = Some("09506000134352");
         assert_eq!(
             classify_gs1_carrier("09506000134352", Symbology::DataBar, false),
-            Some(gs1(&[("01", "09506000134352")], gtin, &[]))
+            Some(linked(
+                gs1(&[("01", "09506000134352")], gtin, &[]),
+                "https://id.gs1.org/01/09506000134352"
+            ))
         );
         // linked to a composite component the scanner did not read: the
         // same GTIN, an incomplete message
@@ -1248,10 +1370,9 @@ mod tests {
         // the flag is a DataBar fact: no other carrier takes it
         assert_eq!(
             classify_gs1_carrier("15400141288763", Symbology::Itf, true),
-            Some(gs1(
-                &[("01", "15400141288763")],
-                Some("15400141288763"),
-                &[]
+            Some(linked(
+                gs1(&[("01", "15400141288763")], Some("15400141288763"), &[]),
+                "https://id.gs1.org/01/15400141288763"
             ))
         );
     }
@@ -1261,23 +1382,29 @@ mod tests {
         let read = |text: &str| classify_gs1_carrier(text, Symbology::DataBarExpanded, false);
         assert_eq!(
             read("(01)09506000134352(10)ABC123(21)SER42"),
-            Some(gs1(
-                &[("01", "09506000134352"), ("10", "ABC123"), ("21", "SER42")],
-                Some("09506000134352"),
-                &[]
+            Some(linked(
+                gs1(
+                    &[("01", "09506000134352"), ("10", "ABC123"), ("21", "SER42")],
+                    Some("09506000134352"),
+                    &[]
+                ),
+                "https://id.gs1.org/01/09506000134352/10/ABC123/21/SER42"
             ))
         );
         // a four-digit AI and a fixed-length element after it
         assert_eq!(
             read("(01)09506000134352(3103)000750(17)271231"),
-            Some(gs1(
-                &[
-                    ("01", "09506000134352"),
-                    ("3103", "000750"),
-                    ("17", "271231")
-                ],
-                Some("09506000134352"),
-                &[]
+            Some(linked(
+                gs1(
+                    &[
+                        ("01", "09506000134352"),
+                        ("3103", "000750"),
+                        ("17", "271231")
+                    ],
+                    Some("09506000134352"),
+                    &[]
+                ),
+                "https://id.gs1.org/01/09506000134352?17=271231&3103=000750"
             ))
         );
         // the element string it stands for is the FNC1 data's
@@ -1323,18 +1450,16 @@ mod tests {
         let read = |text: &str| classify_gs1_carrier(text, Symbology::Itf, false);
         assert_eq!(
             read("15400141288763"),
-            Some(gs1(
-                &[("01", "15400141288763")],
-                Some("15400141288763"),
-                &[]
+            Some(linked(
+                gs1(&[("01", "15400141288763")], Some("15400141288763"), &[]),
+                "https://id.gs1.org/01/15400141288763"
             ))
         );
         assert_eq!(
             read("09506000134352"),
-            Some(gs1(
-                &[("01", "09506000134352")],
-                Some("09506000134352"),
-                &[]
+            Some(linked(
+                gs1(&[("01", "09506000134352")], Some("09506000134352"), &[]),
+                "https://id.gs1.org/01/09506000134352"
             ))
         );
         for text in [

@@ -16,9 +16,9 @@ machine-actionable verdict.
     `01095060001343521010ABC123…`
   </Card>
   <Card title="gs1_digital_link — URI" icon="link">
-    A plain QR carrying a GS1 Digital Link URL — the consumer-facing
-    retail form (also opens in any phone camera).
-    `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231`
+    A plain QR carrying a GS1 Digital Link URL on any domain — the
+    consumer-facing retail form (also opens in any phone camera).
+    `https://example.com/01/09506000134352/10/LOT1?17=271231`
   </Card>
 </CardGroup>
 
@@ -27,7 +27,7 @@ Both come back with the same verdict shape:
 ```json
 "payload": {
   "kind": "gs1_digital_link",
-  "url": "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231",
+  "url": "https://example.com/01/09506000134352/10/LOT1?17=271231&src=mail",
   "elements": [
     { "ai": "01", "value": "09506000134352" },
     { "ai": "10", "value": "LOT1" },
@@ -35,9 +35,18 @@ Both come back with the same verdict shape:
   ],
   "gtin": "09506000134352",
   "conformant": true,
-  "issues": []
+  "issues": [],
+  "element_string": "010950600013435210LOT1\u001d17271231",
+  "canonical": "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231",
+  "ignored": ["src=mail"]
 }
 ```
+
+The conversion runs both ways, offline: a Digital Link gives the element
+string a POS terminal expects (`element_string`) and its canonical URI on
+`https://id.gs1.org` (`canonical`), and a valid element string gives its
+Digital Link (`digital_link` on a `gs1` payload). Neither key is written when
+the GS1 data has an issue.
 
 ## What `conformant` checks
 
@@ -48,8 +57,18 @@ fit it, and every linter the dictionary names passes (check digits, dates
 such as `yymmd0`, where day 00 is allowed and 31 February is not, times,
 country and currency codes). Then the association rules that hold within one
 symbol: AIs that must not appear together, a repeated AI with different
-values, a serial beside a digital signature. Digital Link adds its path
-order `01 → 22 → 10 → 21` and the 14-digit GTIN law (DL URI Syntax 1.6).
+values, a serial beside a digital signature. Digital Link (DL URI Syntax
+1.7.0) adds its own grammar: the 16 primary keys and the order of their
+qualifiers (`01 → 22 → 10 → 21`, or `01 → 235`), a 14-digit GTIN, only data
+attributes in the query string, an AI only once. Its values are
+percent-decoded before they are checked. A URL whose path holds no primary
+key with a valid value, such as `/2024/01/` and fourteen digits whose check
+digit fails, is a plain `url`. A compressed URI (`eh…`, `ex…`) holding an
+SGTIN-96 is decompressed offline, `compressed: true`, with an issue of its
+form and `canonical` as its uncompressed URI; any other compressed segment
+is a plain `url`. The scanner never fetches anything. The forms earlier
+resolvers accepted (a 13-digit GTIN, `/gtin/`) are read only with the
+`gs1_digital_link_legacy` option, each with an issue.
 Every violation lands in `issues[]` **citing its criterion** — show them
 verbatim, they ARE the fix instructions. `conformant` is `true` exactly when
 `issues` is empty.

@@ -27,7 +27,9 @@
         ],
         "gtin": "09506000134352",
         "conformant": true,
-        "issues": []
+        "issues": [],
+        "element_string": "010950600013435210LOT1\u001d17271231",
+        "canonical": "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"
       },
       "corners": [
         {

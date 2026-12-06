@@ -63,7 +63,11 @@ Syntax Dictionary, release 2026-01-27, by GS1 AISBL
 
 The validator's tests (not compiled into the library) carry the reference
 linter vectors and test cases rewritten from the GS1 Syntax Engine
-(<https://github.com/gs1/gs1-syntax-engine>), also Apache-2.0 by GS1 AISBL.
+(<https://github.com/gs1/gs1-syntax-engine>), also Apache-2.0 by GS1 AISBL:
+its element-string cases (`src/c-lib/ai.c`) in `src/gs1/syntax_tests/` and its
+Digital Link cases (`src/c-lib/dl.c`) in `src/gs1/digital_link/tests.rs`. The
+Digital Link reader (`src/gs1/digital_link.rs`) takes its primary keys,
+qualifiers and data attributes from the dictionary.
 The compiled library, and so every binary and package built from it, contains
 the dictionary table, the linters and their messages.
 

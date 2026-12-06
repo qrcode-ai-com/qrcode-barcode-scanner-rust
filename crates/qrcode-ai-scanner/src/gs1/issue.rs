@@ -4,8 +4,9 @@
 //! names the AI when there is one, then, in parentheses, the rule it breaks. A requirement
 //! that the symbol does not meet ([`IssueCode::is_requisite`]) reaches `payload.requisites`
 //! instead, in the same form: another symbol on the same item may meet it. Section numbers
-//! are those of the GS1 General Specifications, Release 26.0 (January 2026); a linter is named
-//! as the GS1 Barcode Syntax Tests name it.
+//! are those of the GS1 General Specifications, Release 26.0 (January 2026), or, for a GS1
+//! Digital Link URI, of the GS1 Digital Link URI Syntax 1.7.0; a linter is named as the GS1
+//! Barcode Syntax Tests name it.
 
 use super::lint::{LintCode, Linter};
 
@@ -48,6 +49,33 @@ pub(crate) enum IssueCode {
     /// A GTIN with indicator digit 9 without the variable measure (or, for AI 01, the
     /// made-to-order variation) that it requires.
     VariableMeasureWithoutMeasure,
+    /// A Digital Link URI holds a character outside the URI character set.
+    DlIllegalCharacter,
+    /// A Digital Link URI holds a `%` that two hexadecimal digits do not follow.
+    DlInvalidEscape,
+    /// A Digital Link URI's host holds a character that a domain name does not.
+    DlIllegalDomain,
+    /// A Digital Link URI's path ends with `/`.
+    DlTrailingSlash,
+    /// A Digital Link path names an AI by a convenience alpha (legacy option).
+    DlLegacyAlpha,
+    /// A Digital Link GTIN of 8, 12 or 13 digits (legacy option).
+    DlLegacyShortGtin,
+    /// A Digital Link query parameter whose all-numeric key the dictionary does not define.
+    DlUnknownQueryAi,
+    /// Percent-decoding a Digital Link value gives a NUL character.
+    DlDecodedNul,
+    /// The key qualifiers of a Digital Link path are not a sequence its key allows.
+    DlKeyQualifiers,
+    /// The same AI appears more than once in a Digital Link URI.
+    DlDuplicateAi,
+    /// A Digital Link query string holds an AI that is not a data attribute.
+    DlNotAnAttribute,
+    /// A Digital Link query string holds a key qualifier of the path's key.
+    DlAttributeInPath,
+    /// A compressed Digital Link URI, decompressed offline: the URI grammar states its path
+    /// uncompressed.
+    DlCompressed,
 }
 
 impl IssueCode {
@@ -59,6 +87,21 @@ impl IssueCode {
         matches!(
             self,
             Self::RequiredAiMissing | Self::VariableMeasureWithoutMeasure
+        )
+    }
+
+    /// Whether the issue is about the form of a Digital Link URI rather than its GS1 data:
+    /// the element string and the canonical URI are still stated.
+    pub(crate) const fn is_uri_form(self) -> bool {
+        matches!(
+            self,
+            Self::DlIllegalCharacter
+                | Self::DlInvalidEscape
+                | Self::DlIllegalDomain
+                | Self::DlTrailingSlash
+                | Self::DlLegacyAlpha
+                | Self::DlLegacyShortGtin
+                | Self::DlCompressed
         )
     }
 }
@@ -138,6 +181,19 @@ fn citation(code: IssueCode) -> &'static str {
         }
         IssueCode::RepeatedAiDifferentValues => "GenSpecs 4.13",
         IssueCode::SerialNotPresent => "GenSpecs 2.6.16, 3.9.19",
+        IssueCode::DlIllegalCharacter | IssueCode::DlDecodedNul => "DL URI Syntax 1.7.0 §4.2",
+        IssueCode::DlInvalidEscape => "DL URI Syntax 1.7.0 §4.2; RFC 3986 §2.1",
+        IssueCode::DlIllegalDomain | IssueCode::DlTrailingSlash => "DL URI Syntax 1.7.0 §4.11",
+        IssueCode::DlLegacyAlpha => "DL URI Syntax 1.7.0 §4.1",
+        IssueCode::DlLegacyShortGtin => "DL URI Syntax 1.7.0 §4.1, §4.5",
+        IssueCode::DlUnknownQueryAi => "DL URI Syntax 1.7.0 §4.10.1",
+        IssueCode::DlKeyQualifiers => "DL URI Syntax 1.7.0 §4.3, §4.4, §4.9",
+        IssueCode::DlDuplicateAi => "DL URI Syntax 1.7.0 §4.10; GenSpecs 4.13",
+        IssueCode::DlNotAnAttribute => "DL URI Syntax 1.7.0 §4.10",
+        IssueCode::DlAttributeInPath => "DL URI Syntax 1.7.0 §4.9, §4.10",
+        IssueCode::DlCompressed => {
+            "DL URI Syntax 1.7.0 §4, §6.1.2; DL compression of EPC binary strings 1.0.0 §4.2"
+        }
     }
 }
 

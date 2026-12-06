@@ -1,5 +1,5 @@
 //! GS1 data: element strings (FNC1 in first position, GS1 linear carriers) and Digital Link
-//! URIs (GS1 Digital Link URI Syntax 1.6).
+//! URIs (GS1 Digital Link URI Syntax 1.7.0).
 //!
 //! Element strings are validated by a dictionary-driven syntax layer:
 //!
@@ -10,7 +10,9 @@
 //! - [`lint`]: the GS1 Barcode Syntax Tests the dictionary names (check digits, character
 //!   sets, dates, country and currency codes…), after the reference linters;
 //! - [`parse`]: a recovering parser over transmitted data (GS separators);
-//! - [`assoc`]: the association rules between the AIs of one symbol.
+//! - [`assoc`]: the association rules between the AIs of one symbol;
+//! - [`digital_link`]: Digital Link URIs, read and written offline, the primary keys and
+//!   their qualifiers taken from the dictionary.
 //!
 //! Every problem becomes one issue string that cites the rule it breaks ([`issue`]). Nothing
 //! here reads the clock: dates are checked by the dictionary's linters alone, without the
@@ -39,6 +41,7 @@ mod assoc;
 mod dict;
 #[rustfmt::skip]
 mod dict_generated;
+mod digital_link;
 mod element;
 mod issue;
 mod lint;
@@ -79,10 +82,6 @@ impl Gs1Data {
             .find(|element| element.ai == "01")
             .map(|element| element.value.clone())
     }
-}
-
-fn wire(issues: &[Issue]) -> Vec<String> {
-    issues.iter().map(Issue::to_wire).collect()
 }
 
 /// The wire strings of `issues`, split into the symbol's errors and the item's requisites.
@@ -144,7 +143,6 @@ pub(crate) fn check_digit_ok(digits: &str) -> bool {
 /// digits left of the check position: weights 3,1,3,… from the rightmost. `None` when `data`
 /// is empty or holds anything but ASCII digits. Summed modulo 10 as it goes: no length
 /// overflows it.
-#[cfg(any(feature = "engine-rxing", test))]
 pub(crate) fn check_digit_of(data: &str) -> Option<char> {
     let bytes = data.as_bytes();
     if bytes.is_empty() || !bytes.iter().all(u8::is_ascii_digit) {
@@ -189,126 +187,20 @@ pub(crate) fn expand_upce_to_upca(upce: &str) -> Option<String> {
     String::from_utf8(expanded).ok()
 }
 
-/// Primary keys we recognize in a Digital Link path: AI → value length.
-const DL_PRIMARY_KEYS: [(&str, usize); 3] = [("01", 14), ("00", 18), ("414", 13)];
-/// GTIN key qualifiers in their ONLY legal order (DL URI Syntax §4.4 ABNF).
-const DL_QUALIFIER_ORDER: [&str; 3] = ["22", "10", "21"];
-
-/// What follows `http://` or `https://` (either case) at the start of `url`.
-fn after_http_scheme(url: &str) -> Option<&str> {
-    ["https://", "http://"].iter().find_map(|scheme| {
-        url.get(..scheme.len())
-            .filter(|head| head.eq_ignore_ascii_case(scheme))
-            .and_then(|_| url.get(scheme.len()..))
-    })
+/// Read `url` as a GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.7.0, any host, any
+/// path prefix). `None`: a plain URL (no allowed scheme, no host, or no path whose walk from
+/// its end finds a primary key with a valid value, nor a compressed path that decompresses to
+/// one). `legacy` also reads the forms URI Syntax 1.3.0 removed, each with an issue.
+pub(crate) fn parse_digital_link(url: &str, legacy: bool) -> Option<digital_link::DigitalLink> {
+    digital_link::parse(url, legacy)
 }
 
-/// Recognize + validate a GS1 Digital Link URI (any domain — `id.gs1.org` is
-/// just the canonical resolver). `None` = not Digital-Link-shaped at all;
-/// `Some` with issues = DL-shaped but non-conformant. The values of the key,
-/// its qualifiers and the numeric query attributes are checked against the
-/// dictionary like element string values; the requirements of the trade item
-/// that these AIs do not meet are listed in `requisites` (the other
-/// association rules are not applied to a Digital Link).
-pub(crate) fn parse_digital_link(url: &str) -> Option<Gs1Data> {
-    let after_scheme = after_http_scheme(url)?;
-    let (_host, path_query) = after_scheme.split_once('/')?;
-    let (path, query) = match path_query.split_once('?') {
-        Some((p, q)) => (p, Some(q)),
-        None => (path_query, None),
-    };
-    let segments: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
-
-    // locate a primary key whose NEXT segment has the exact key length —
-    // the shape guard that keeps /2024/01/15/ blog paths out
-    let (key_idx, key_ai, key_value) = segments.iter().enumerate().find_map(|(i, seg)| {
-        DL_PRIMARY_KEYS.iter().find_map(|(ai, len)| {
-            let value = segments.get(i + 1)?;
-            (seg == ai && value.len() == *len && value.bytes().all(|b| b.is_ascii_digit()))
-                .then_some((i, *ai, *value))
-        })
-    })?;
-
-    let mut out = Gs1Data {
-        issues: wire(&parse::check_value(key_ai, key_value)),
-        ..Gs1Data::default()
-    };
-    if key_ai == "01" {
-        out.gtin = Some(key_value.to_owned());
-    }
-    out.elements.push(Gs1Element {
-        ai: key_ai.to_owned(),
-        value: key_value.to_owned(),
-    });
-    let mut pairs = vec![(key_ai, key_value)];
-
-    // qualifiers after the key: /22/../10/../21/.. — order is normative
-    let mut cursor = key_idx + 2;
-    let mut min_rank = 0usize;
-    while let Some(&ai_seg) = segments.get(cursor) {
-        let Some(&value_seg) = segments.get(cursor + 1) else {
-            out.issues.push(format!(
-                "qualifier AI {ai_seg} has no value segment (DL URI Syntax 4.4)"
-            ));
-            break;
-        };
-        let Some(rank) = DL_QUALIFIER_ORDER.iter().position(|q| *q == ai_seg) else {
-            out.issues.push(format!(
-                "unexpected path segment '{ai_seg}' after the primary key (DL URI Syntax 4.4)"
-            ));
-            break;
-        };
-        if rank < min_rank {
-            out.issues.push(format!(
-                "qualifier AI {ai_seg} out of order — path order is 01→22→10→21 (DL URI Syntax 4.4)"
-            ));
-        }
-        min_rank = min_rank.max(rank);
-        out.issues
-            .extend(wire(&parse::check_value(ai_seg, value_seg)));
-        out.elements.push(Gs1Element {
-            ai: ai_seg.to_owned(),
-            value: value_seg.to_owned(),
-        });
-        pairs.push((ai_seg, value_seg));
-        cursor += 2;
-    }
-
-    // all-numeric query keys are AI data attributes (DL URI Syntax 4.5)
-    if let Some(query) = query {
-        for pair in query.split('&') {
-            let Some((k, v)) = pair.split_once('=') else {
-                continue;
-            };
-            if k.is_empty() || !k.bytes().all(|b| b.is_ascii_digit()) {
-                continue;
-            }
-            out.issues.extend(wire(&parse::check_value(k, v)));
-            out.elements.push(Gs1Element {
-                ai: k.to_owned(),
-                value: v.to_owned(),
-            });
-            pairs.push((k, v));
-        }
-    }
-    out.requisites = requisites_of(&pairs);
-    Some(out)
-}
-
-/// The requirements of the trade item that the `(AI, value)` pairs do not meet; pairs whose
-/// AI the dictionary does not define take no part (they carry their own issue).
-fn requisites_of(pairs: &[(&str, &str)]) -> Vec<String> {
-    let known: Vec<element::Element<'_>> = pairs
-        .iter()
-        .filter_map(|&(ai, value)| {
-            dict::lookup(ai).map(|entry| element::Element { ai, value, entry })
-        })
-        .collect();
-    let requisites: Vec<Issue> = assoc::check_associations(&known)
-        .into_iter()
-        .filter(|issue| issue.code.is_requisite())
-        .collect();
-    wire(&requisites)
+/// The Digital Link URI of an element string's elements on the canonical resolver
+/// (`https://id.gs1.org`): `None` without a primary key, when an AI outside the path is not
+/// permitted as a data attribute, or when the key lacks a qualifier its path requires (a
+/// payment slip, 415, without its reference, 8020: no Digital Link URI states it).
+pub(crate) fn digital_link_of(elements: &[Gs1Element]) -> Option<String> {
+    digital_link::generate(elements, digital_link::CANONICAL_STEM)
 }
 
 #[cfg(test)]

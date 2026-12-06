@@ -74,14 +74,15 @@ pub use report::{
 #[cfg(fuzzing)]
 #[doc(hidden)]
 pub mod fuzzing {
-    /// Drive every text classifier (plain, FNC1 first, FNC1 second, the GS1
-    /// linear carriers) — they parse attacker-controlled decoded content and
-    /// must never panic.
+    /// Drive every text classifier (plain, with the legacy Digital Link
+    /// forms, FNC1 first, FNC1 second, the GS1 linear carriers) — they parse
+    /// attacker-controlled decoded content and must never panic.
     pub fn classify_text(text: &str) {
         let _ = crate::payload::classify(text);
+        let _ = crate::payload::classify_with(text, true);
         let _ = crate::payload::classify_fnc1(text);
         let _ = crate::payload::classify_fnc1_symbol(text, crate::Symbology::Aztec);
-        let _ = crate::classify_aim_application(text);
+        let _ = crate::classify_aim_application(text, false);
         for symbology in [
             crate::Symbology::DataBar,
             crate::Symbology::DataBarExpanded,
@@ -268,7 +269,12 @@ impl Scanner {
         }
         let alpha_report =
             alpha_context.map(|context| context.into_report(fallback_used, envelope));
-        Ok(build_report(outcome, scored, alpha_report))
+        Ok(build_report(
+            outcome,
+            scored,
+            alpha_report,
+            self.config.gs1_digital_link_legacy,
+        ))
     }
 
     /// Scan a batch — the generator best-of-N gate. Parallel under the
@@ -365,8 +371,8 @@ fn deadline_after(budget_ms: Option<u64>) -> Result<Option<web_time::Instant>> {
 /// The text classifier for FNC1-in-second-position data (spec/05): an
 /// AIM-assigned application's data, never GS1 — the plain classifier
 /// without its no-FNC1 GS1 sniff (the only route to `Gs1` it has).
-fn classify_aim_application(text: &str) -> Payload {
-    match payload::classify(text) {
+fn classify_aim_application(text: &str, dl_legacy: bool) -> Payload {
+    match payload::classify_with(text, dl_legacy) {
         Payload::Gs1 { .. } => Payload::Text,
         payload => payload,
     }
@@ -384,6 +390,7 @@ fn gs1_not_parsed() -> Payload {
                 .to_owned(),
         ],
         requisites: Vec::new(),
+        digital_link: None,
     }
 }
 
@@ -425,6 +432,7 @@ fn build_report(
     outcome: ladder::LadderOutcome,
     scored: Option<(Score, Vec<Hint>)>,
     alpha: Option<report::AlphaReport>,
+    dl_legacy: bool,
 ) -> ScanReport {
     let (score, mut hints) = match scored {
         Some((score, hints)) => (Some(score), hints),
@@ -479,9 +487,9 @@ fn build_report(
             } else if m.charset.is_lossy() {
                 Payload::Text
             } else if fnc1 == Some(Fnc1Position::Second) {
-                classify_aim_application(&m.text)
+                classify_aim_application(&m.text, dl_legacy)
             } else {
-                payload::classify(&m.text)
+                payload::classify_with(&m.text, dl_legacy)
             };
             Detection {
                 symbology: m.symbology,
