@@ -75,7 +75,7 @@ and licenses so you can choose around your application's needs.
 The comparison is dated and links to exact source revisions. It makes no
 unmeasured speed or accuracy ranking: runtime benchmarks and clean package/device
 qualification remain separate evidence. The engine's
-[licensing guide](LICENSING.md) explains the MIT source grant and the original terms retained by published archives.
+[licensing guide](LICENSING.md) explains the MIT source grant, the `MIT AND Apache-2.0` terms of the packages that hold the engine, and the original terms retained by published archives.
 
 ## Examples
 
@@ -562,7 +562,7 @@ The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/
 
 Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US/qr-code-scanner/sdk), a product of [SuperNovae Studio](https://github.com/supernovae-st).
 
-MIT for project-authored source; published archives retain their packaged license. [Licensing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
+MIT for project-authored source, `MIT AND Apache-2.0` for the packages built from it that hold the engine; published archives retain their packaged license. [Licensing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
 · [Code of Conduct](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CODE_OF_CONDUCT.md) · [Security policy](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md)
 · Commercial enquiries: `studio.supernovae@gmail.com`.
 

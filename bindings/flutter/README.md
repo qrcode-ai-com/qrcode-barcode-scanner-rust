@@ -387,6 +387,9 @@ each one starts `qrscan` and hands you its report.
 
 Project-authored source in this checkout is **MIT**. See the [source license](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) and
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+The package holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the
+reader code derived from rxing), so a package built from this source is `MIT AND Apache-2.0` and
+carries `LICENSE-APACHE-2.0` and the GS1 `NOTICE` beside `LICENSE`.
 Published archives and separately licensed dependencies retain their original terms.
 
 Developed by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.

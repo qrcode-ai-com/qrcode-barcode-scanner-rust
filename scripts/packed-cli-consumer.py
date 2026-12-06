@@ -92,8 +92,8 @@ SUMS = re.compile("^" + re.escape(PREFIX) + _VERSION + "-SHA256SUMS$")
 SUMS_LINE = re.compile(r"^(?P<sha256>[0-9a-f]{64})  (?P<name>[!-~]+)$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 # every member besides the binary, under one top directory named like the archive
-MEMBERS = ("COPYRIGHT-rust-std.html", "LICENSE", "LICENSE-APACHE-2.0", "LICENSING.md", "README.md", "SOURCE.md",
-           "THIRD-PARTY-LICENSES.txt", "THIRD-PARTY.md", "build-info.json")
+MEMBERS = ("COPYRIGHT-rust-std.html", "LICENSE", "LICENSE-APACHE-2.0", "LICENSING.md", "NOTICE", "README.md",
+           "SOURCE.md", "THIRD-PARTY-LICENSES.txt", "THIRD-PARTY.md", "build-info.json")
 TRUTH_FILE = "fixtures/consumer-truth.json"
 CONTROL = "clean/gen_v5_q.png"
 CONTROL_TEXT = "https://qrcode-ai.com/c/v5q"

@@ -23,6 +23,10 @@ on:
       - .github/workflows/dotnet.yml
       - bindings/dotnet/**
       - scripts/dotnet-package.py
+      - LICENSE
+      - crates/qrcode-ai-scanner/LICENSE-APACHE-2.0
+      - crates/qrcode-ai-scanner/THIRD-PARTY.md
+      - crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE
       - scripts/dotnet-release.py
       - scripts/test-dotnet-release.py
       - scripts/check-publish-guards.py

@@ -86,16 +86,19 @@ PLATFORMS = {
     "aarch64-apple-darwin": "arm64-darwin",
     "x86_64-pc-windows-msvc": "x64-mingw-ucrt",
 }
-# Files of bindings/ruby that ship in each gem, as tracked, and the core's Apache-2.0 notices.
+# Files of bindings/ruby that ship in each gem, as tracked, and the core's Apache-2.0 text and notices.
 SHIPPED = ("qrcode-barcode-scanner.gemspec", "README.md", "LICENSE", "LICENSE-NOTES.md")
 LIBRARY_SOURCES = re.compile(r"lib/[a-z_/]+\.rb")
 NOTICES = {"LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
+           "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
            "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 # What rubygems.org shows, and what the gemspec declares.
 FIELDS = {
     "name": GEM,
     "authors": ["QR Code AI"],
-    "licenses": ["MIT"],
+    # The native library holds the MIT engine and its Apache-2.0 parts, both at once. RubyGems
+    # accepts one SPDX identifier per entry, not an expression: LICENSE-NOTES.md says both apply.
+    "licenses": ["MIT", "Apache-2.0"],
     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby",
     "metadata": {"bug_tracker_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
                  "homepage_uri": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby",
@@ -523,6 +526,7 @@ def self_test():
         refused("a native extension is refused", lambda: judged(complete, extensions=["ext/extconf.rb"]),
                 "extensions")
         refused("another licence is refused", lambda: judged(complete, licenses=["AGPL-3.0-or-later"]), "licenses")
+        refused("the MIT licence alone is refused", lambda: judged(complete, licenses=["MIT"]), "licenses")
         refused("a floating ffi is refused", lambda: judged(complete, dependencies=[["ffi", "runtime", ">= 0"]]),
                 "dependencies")
 

@@ -217,7 +217,10 @@ Generating both from one commit is what keeps their contract checksums equal. Th
 
 MIT for project-authored source: see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) and the
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
-Each gem ships `LICENSE`, `LICENSE-NOTES.md` and the engine core's Apache-2.0 notices.
+Each gem holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the
+reader code derived from rxing), so a gem built from this source is `MIT AND Apache-2.0`: its
+metadata lists `MIT` and `Apache-2.0`, which apply together. It ships `LICENSE`,
+`LICENSE-NOTES.md`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

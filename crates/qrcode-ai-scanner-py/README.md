@@ -260,7 +260,7 @@ covers the runtime-specific steps.
 [Source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
-Source license: [MIT](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). Published archives retain their own packaged license.
+Source license: [MIT](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). A package built from this source holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the reader code derived from rxing), so it is `MIT AND Apache-2.0` and carries `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Published archives retain their own packaged license.
 Read the current
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
 and the license packaged with the exact version you install.

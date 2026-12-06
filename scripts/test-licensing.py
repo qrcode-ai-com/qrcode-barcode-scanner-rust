@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check the MIT source grant without relabelling published or third-party artifacts."""
+"""Check the MIT source grant, the MIT AND Apache-2.0 packages that hold the engine, and that
+published or third-party artifacts are not relabelled."""
 import importlib.util
 import json
 from pathlib import Path
@@ -50,24 +51,56 @@ class LicensingTests(unittest.TestCase):
         self.assertIn('The recipe is licensed under [0BSD](LICENSE).',
                       (ROOT / 'distribution/aur/README.md').read_text())
 
-    def test_authored_package_manifests_declare_mit(self):
-        self.assertEqual(tomllib.loads((ROOT / 'Cargo.toml').read_text())['workspace']['package']['license'], 'MIT')
-        for path in ('bindings/flutter/rust', 'crates/qrcode-ai-scanner-py', 'crates/qrcode-ai-scanner-uniffi', 'fuzz'):
+    def test_packages_that_hold_the_engine_declare_mit_and_apache(self):
+        # The engine holds the GS1 Barcode Syntax Dictionary and the rxing-derived reader code,
+        # both Apache-2.0: every package built from this source that holds it declares both.
+        both = 'MIT AND Apache-2.0'
+        self.assertEqual(tomllib.loads((ROOT / 'Cargo.toml').read_text())['workspace']['package']['license'], both)
+        for path in ('bindings/flutter/rust', 'crates/qrcode-ai-scanner-py', 'crates/qrcode-ai-scanner-uniffi'):
             with self.subTest(path=path):
-                self.assertEqual(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license'], 'MIT')
-        for path in ('crates/qrcode-ai-scanner-node', 'integrations/mcp', 'integrations/openclaw', 'examples/web-vite', 'playground'):
+                self.assertEqual(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license'], both)
+        for path in ('crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli', 'crates/qrcode-ai-scanner-node',
+                     'crates/qrcode-ai-scanner-wasm'):
+            with self.subTest(path=path):
+                self.assertIs(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license']['workspace'],
+                              True)
+        self.assertEqual(json.loads((ROOT / 'crates/qrcode-ai-scanner-node/package.json').read_text())['license'], both)
+        self.assertIn(f'pkg.license = "{both}";', (ROOT / 'scripts/patch-wasm-pkg.mjs').read_text())
+        python = tomllib.loads((ROOT / 'crates/qrcode-ai-scanner-py/pyproject.toml').read_text())['project']
+        self.assertEqual(python['license'], both)
+        self.assertEqual(python['license-files'], ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE'])
+        project = ET.parse(ROOT / 'bindings/dotnet/src/QRCodeAI.QRCodeBarcodeScanner/QRCodeAI.QRCodeBarcodeScanner.csproj')
+        self.assertEqual(project.find('.//PackageLicenseExpression').text, both)
+        # RubyGems takes one SPDX identifier per entry: both are listed, and both apply.
+        gemspec = (ROOT / 'bindings/ruby/qrcode-barcode-scanner.gemspec').read_text()
+        self.assertIn('spec.licenses = %w[MIT Apache-2.0]', gemspec)
+        self.assertNotIn("spec.license = 'MIT'", gemspec)
+        # One POM entry holding the expression: several entries would read as a choice.
+        gradle = (ROOT / 'bindings/kotlin/qrcodeaiscanner/build.gradle.kts').read_text()
+        self.assertEqual(re.findall(r'name\.set\("([^"]*(?:MIT|Apache|AGPL)[^"]*)"\)', gradle), [both])
+
+    def test_wrappers_that_hold_no_engine_declare_mit(self):
+        # These run qrscan or install a published engine; that engine keeps its own terms.
+        self.assertEqual(tomllib.loads((ROOT / 'fuzz/Cargo.toml').read_text())['package']['license'], 'MIT')
+        for path in ('integrations/mcp', 'integrations/openclaw', 'examples/web-vite', 'playground'):
             with self.subTest(path=path):
                 self.assertEqual(json.loads((ROOT / path / 'package.json').read_text())['license'], 'MIT')
-        self.assertEqual(tomllib.loads((ROOT / 'crates/qrcode-ai-scanner-py/pyproject.toml').read_text())['project']['license'], 'MIT')
         self.assertEqual(json.loads((ROOT / 'bindings/php/composer.json').read_text())['license'], 'MIT')
-        project = ET.parse(ROOT / 'bindings/dotnet/src/QRCodeAI.QRCodeBarcodeScanner/QRCodeAI.QRCodeBarcodeScanner.csproj')
-        self.assertEqual(project.find('.//PackageLicenseExpression').text, 'MIT')
-        gemspec = (ROOT / 'bindings/ruby/qrcode-barcode-scanner.gemspec').read_text()
-        self.assertIn("spec.license = 'MIT'", gemspec)
-        gradle = (ROOT / 'bindings/kotlin/qrcodeaiscanner/build.gradle.kts').read_text()
-        self.assertIn('name.set("MIT")', gradle)
-        self.assertNotIn('name.set("AGPL-3.0-or-later")', gradle)
         self.assertIn('badge/MIT-', (ROOT / 'README.md').read_text())
+    def test_engine_packages_carry_the_apache_text_and_the_gs1_notice(self):
+        core = ROOT / 'crates/qrcode-ai-scanner'
+        sources = {'LICENSE-APACHE-2.0': core / 'LICENSE-APACHE-2.0',
+                   'NOTICE': core / 'third_party/gs1-syntax-dictionary/NOTICE'}
+        self.assertIn('Apache License', sources['LICENSE-APACHE-2.0'].read_text())
+        self.assertIn('GS1 Barcode Syntax Dictionary', sources['NOTICE'].read_text())
+        self.assertIn('Apache License', (core / 'third_party/gs1-syntax-dictionary/LICENSE').read_text())
+        for path in ('crates/qrcode-ai-scanner-cli', 'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-py',
+                     'bindings/flutter'):
+            for name, source in sources.items():
+                with self.subTest(path=path, name=name):
+                    self.assertEqual((ROOT / path / name).read_bytes(), source.read_bytes())
+
+    def test_flutter_guide_keeps_the_published_terms(self):
         flutter_guide = (ROOT / 'docs/api/flutter.mdx').read_text()
         self.assertNotIn('almost always needs', flutter_guide)
         self.assertIn('Published `qr_barcode_scanner` 0.11.0 retains', flutter_guide)
@@ -101,15 +134,19 @@ class LicensingTests(unittest.TestCase):
 
     def test_pinned_public_binaries_declare_the_license_of_the_version_they_pin(self):
         # Each Linux recipe wraps published CLI bytes, so it states the license of the release it
-        # pins: AGPL-3.0-or-later up to 0.11.x, MIT from 0.12.0. The pin is read from the recipe.
+        # pins: AGPL-3.0-or-later up to 0.11.x, MIT from 0.12.0 to 0.12.3. The pin is read from the
+        # recipe. A later engine holds the GS1 Barcode Syntax Dictionary (Apache-2.0): re-pinning
+        # one stops here until the recipe states MIT AND Apache-2.0 in its own form.
         def pinned(relative, pattern):
             found = re.search(pattern, (ROOT / relative).read_text(), re.M)
             self.assertIsNotNone(found, f'{relative} does not pin a version')
             return found[1]
 
         def expected(version):
-            major, minor, _ = (int(part) for part in version.split('.'))
-            return 'MIT' if (major, minor) >= (0, 12) else 'AGPL-3.0-or-later'
+            parts = tuple(int(part) for part in version.split('.'))
+            self.assertLessEqual(parts, (0, 12, 3), f'{version} holds the Apache-2.0 GS1 dictionary: state '
+                                 'MIT AND Apache-2.0 in the recipe and teach this test its form')
+            return 'MIT' if parts[:2] >= (0, 12) else 'AGPL-3.0-or-later'
 
         other = {'MIT': 'AGPL-3.0-or-later', 'AGPL-3.0-or-later': 'MIT'}
         license = expected(pinned('distribution/aur/PKGBUILD', r'^pkgver=(\S+)$'))
