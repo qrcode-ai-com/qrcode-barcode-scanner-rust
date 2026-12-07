@@ -148,6 +148,15 @@ mistake, and the report names it so the UI can too. Other symbologies may not
 report where an FNC1 stands, so their issue cites the symbology's criterion
 and advises nothing.
 
+A **Data Matrix** carrying a GS1 Digital Link URI (`]d1`) gives the same
+`gs1_digital_link` payload as the QR Code carrying it (`]Q1`): Data Matrix is
+the other Digital Link carrier. Symbols printed in **reversed reflectance**
+(light modules on a dark ground) read the same data as their normal-polarity
+twins in every profile; QR Code, Data Matrix and GS1 DataMatrix are tested
+that way. Only a QR Code can report its polarity, in `meta.inverted`, and
+only when the scanner measured its grid: a reversed QR Code that the decoder
+reads on its own reports `null`.
+
 ## The verdict your UI should surface
 
 | Situation | Detection | Suggested badge |

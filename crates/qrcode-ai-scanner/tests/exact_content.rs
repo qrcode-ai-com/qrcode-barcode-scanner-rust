@@ -3306,6 +3306,132 @@ fn s11_a_digital_link_in_rmqr_is_not_conformant() {
     );
 }
 
+// ---------------------------------------------- V · reversed reflectance
+//
+// Light modules on a dark ground, from two independent makers: committed
+// fixtures inverted in the test, and bwip-js 4.11.4 renders made reversed
+// (fixtures/symbology/CONTENT-FIXTURES.md § Reversed reflectance and Digital
+// Link in Data Matrix). Each is read in the frame, fast and full profiles and
+// must equal its normal-polarity twin. Only a QR Code can report its
+// polarity (`meta.inverted`), and only from a grid the scanner measured: a
+// reversed QR Code is read by rxing alone, which measures no geometry, so it
+// reports `null` as a Data Matrix does (spec/01 § Detection), and its proof
+// is the content and the payload.
+
+/// One detection in each profile, equal in symbology, content and payload
+/// to the normal-polarity read of `normal`, with the polarity `inverted`
+/// reported for the reversed read.
+#[track_caller]
+fn assert_reversed_reads_as(normal: &[u8], reversed: &[u8], inverted: Option<bool>, name: &str) {
+    for profile in [ScanProfile::Frame, ScanProfile::Fast, ScanProfile::Full] {
+        let a = scan_with(normal, profile.clone(), None);
+        let b = scan_with(reversed, profile.clone(), None);
+        let (a, b) = (one(&a), one(&b));
+        assert_eq!(b.symbology, a.symbology, "{name} {profile:?}");
+        assert_eq!(content(b), content(a), "{name} {profile:?}");
+        assert_eq!(payload(b), payload(a), "{name} {profile:?}");
+        assert_eq!(b.meta.inverted, inverted, "{name} {profile:?}");
+    }
+}
+
+#[test]
+fn v1_a_reversed_gs1_datamatrix_reads_its_element_string() {
+    // the zxing-cpp GS1 Data Matrix (`]d2`) inverted in the test
+    let normal = fixture("symbology/datamatrix-gs1-fnc1.png");
+    let reversed = invert_png(&normal);
+    assert_reversed_reads_as(&normal, &reversed, None, "v1");
+    // and the values themselves, so that a mistake both reads share fails
+    let report = scan_content(&reversed);
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::DataMatrix);
+    assert_gs1(d, true, Some("09506000134352"));
+    assert_eq!(content(d)["symbology_identifier"], "]d2");
+    assert_eq!(content(d)["fnc1"], "first");
+}
+
+#[test]
+fn v2_a_gs1_datamatrix_rendered_reversed_reads_as_written() {
+    // bwip-js `gs1datamatrix`, white modules on black, the quiet zone dark
+    // too (zxing-cpp: `]d2` `(01)09506000134352(10)ABC123(21)SER42`)
+    assert_gs1_witness(
+        "datamatrix-gs1-reversed.png",
+        Symbology::DataMatrix,
+        r#"{"text":"010950600013435210ABC123\u001d21SER42","raw":"MDEwOTUwNjAwMDEzNDM1MjEwQUJDMTIzHTIxU0VSNDI=","charset":"utf8","fnc1":"first","symbology_identifier":"]d2"}"#,
+        GS1_GTIN_LOT_SERIAL,
+    );
+}
+
+#[test]
+fn v3_a_reversed_datamatrix_reads_its_url() {
+    // the zxing-cpp Data Matrix of `https://qrcode-ai.com/dm` (`]d1`)
+    let normal = fixture("symbology/datamatrix.png");
+    let reversed = invert_png(&normal);
+    assert_reversed_reads_as(&normal, &reversed, None, "v3");
+    let report = scan_content(&reversed);
+    let d = one(&report);
+    assert_eq!(d.symbology, Symbology::DataMatrix);
+    assert_eq!(content(d)["text"], "https://qrcode-ai.com/dm");
+    assert_eq!(content(d)["symbology_identifier"], "]d1");
+}
+
+#[test]
+fn v4_a_reversed_datamatrix_reads_its_digital_link() {
+    // the bwip-js Data Matrix Digital Link (`]d1`) inverted in the test
+    let normal = fixture("symbology/datamatrix-digital-link.png");
+    let reversed = invert_png(&normal);
+    assert_reversed_reads_as(&normal, &reversed, None, "v4");
+    let report = scan_content(&reversed);
+    let d = one(&report);
+    assert_eq!(payload(d), wire(DM_DIGITAL_LINK), "v4");
+}
+
+#[test]
+fn v5_a_reversed_qr_code_reads_its_digital_link_with_no_measured_polarity() {
+    // the bwip-js QR Code of the same URI, rendered reversed, inverted back
+    // in the test: the normal-polarity twin of v6. rxing reads the reversed
+    // symbol on its own and rqrr measures no grid there, so its polarity is
+    // not measured (`null`); the twin, which rqrr measures too, is not
+    // inverted
+    let reversed = fixture("symbology/qr-digital-link-reversed.png");
+    let normal = invert_png(&reversed);
+    assert_reversed_reads_as(&normal, &reversed, None, "v5");
+    let report = scan_content(&normal);
+    assert_eq!(
+        one(&report).meta.inverted,
+        Some(false),
+        "v5 normal polarity"
+    );
+}
+
+#[test]
+fn v6_a_qr_code_rendered_reversed_reads_as_the_digital_link_golden() {
+    // bwip-js `qrcode`, white modules on black (zxing-cpp: `]Q1`, the URI of
+    // spec/examples/gs1-digital-link.json): that golden's content and payload
+    assert_gs1_witness(
+        "qr-digital-link-reversed.png",
+        Symbology::QrCode,
+        r#"{"text":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx","charset":"utf8","symbology_identifier":"]Q1"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":true,"issues":[],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"}"#,
+    );
+}
+
+/// The payload of the URI of spec/examples/gs1-digital-link.json read from
+/// a Data Matrix: the QR golden's, conformant, Data Matrix being the other
+/// GS1 Digital Link carrier.
+const DM_DIGITAL_LINK: &str = r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":true,"issues":[],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"}"#;
+
+#[test]
+fn v7_a_datamatrix_digital_link_reads_as_the_qr_golden() {
+    // bwip-js `datamatrix` of the golden's URI (zxing-cpp: `]d1`): the same
+    // payload as the QR Code carrying it, no FNC1
+    assert_gs1_witness(
+        "datamatrix-digital-link.png",
+        Symbology::DataMatrix,
+        r#"{"text":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx","charset":"utf8","symbology_identifier":"]d1"}"#,
+        DM_DIGITAL_LINK,
+    );
+}
+
 // ------------------------------------------------------------ R · re-read
 
 /// The rxing-only artistic ECI renders of the re-read rows (R1–R6):

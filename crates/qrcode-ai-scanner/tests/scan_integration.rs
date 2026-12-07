@@ -461,6 +461,58 @@ fn gs1_digital_link_qr_end_to_end() {
 }
 
 #[test]
+fn gs1_digital_link_data_matrix_end_to_end() {
+    // the same URI in a Data Matrix (bwip-js, `]d1`), the other GS1 Digital
+    // Link carrier: the same payload as the QR Code above
+    let bytes = fixture("symbology/datamatrix-digital-link.png");
+    let report = unbudgeted(ScanProfile::Full)
+        .scan(ImageInput::encoded(&bytes))
+        .unwrap();
+    assert_eq!(report.detections.len(), 1);
+    let d = &report.detections[0];
+    assert_eq!(d.symbology, qrcode_barcode_scanner::Symbology::DataMatrix);
+    assert_eq!(d.content.symbology_identifier.as_deref(), Some("]d1"));
+    assert!(d.content.fnc1.is_none(), "{:?}", d.content.fnc1);
+    match &d.payload {
+        Payload::Gs1DigitalLink {
+            url,
+            elements,
+            gtin,
+            conformant,
+            issues,
+            element_string,
+            canonical,
+            ignored,
+            compressed,
+            ..
+        } => {
+            assert!(conformant, "issues: {issues:?}");
+            assert_eq!(
+                url,
+                "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"
+            );
+            let pairs: Vec<(&str, &str)> = elements
+                .iter()
+                .map(|e| (e.ai.as_str(), e.value.as_str()))
+                .collect();
+            assert_eq!(
+                pairs,
+                [("01", "09506000134352"), ("10", "LOT1"), ("17", "271231")]
+            );
+            assert_eq!(gtin.as_deref(), Some("09506000134352"));
+            assert_eq!(
+                element_string.as_deref(),
+                Some("010950600013435210LOT1\u{1d}17271231")
+            );
+            assert_eq!(canonical.as_deref(), Some(url.as_str()));
+            assert_eq!(ignored, &Vec::<String>::new());
+            assert!(!compressed);
+        }
+        other => panic!("expected Gs1DigitalLink payload, got {other:?}"),
+    }
+}
+
+#[test]
 fn iso15415_grade_card_on_a_clean_symbol() {
     let bytes = generated_qr_png("https://qrcode-ai.com/iso-pin");
     let report = unbudgeted(ScanProfile::Full)
