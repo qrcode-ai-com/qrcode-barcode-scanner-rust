@@ -1145,7 +1145,10 @@ mod tests {
                 };
                 along.sort_by(f32::total_cmp);
                 let edges = (along[0] - 48.0).abs() <= 0.01 && (along[1] - 340.0).abs() <= 0.01;
-                assert!(edges, "turn {quarters}: {footprint:?} is not on the outer bar edges");
+                assert!(
+                    edges,
+                    "turn {quarters}: {footprint:?} is not on the outer bar edges"
+                );
                 assert!(
                     (across[0] - across[1]).abs() < 1e-4 && on_centre(across[0]),
                     "turn {quarters}: one scan line on a pixel centre: {footprint:?}"

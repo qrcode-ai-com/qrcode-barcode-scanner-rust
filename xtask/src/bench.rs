@@ -1210,7 +1210,9 @@ mod tests {
             );
             let table: toml::Table = toml::from_str(&template).expect("the worker manifest");
             assert!(
-                table["profile"]["release"]["package"].get(decoder).is_some(),
+                table["profile"]["release"]["package"]
+                    .get(decoder)
+                    .is_some(),
                 "{variant}: the table names the package the worker builds"
             );
         }
