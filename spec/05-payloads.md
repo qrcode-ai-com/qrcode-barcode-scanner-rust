@@ -24,10 +24,13 @@ matching row wins:
 | `itf` whose `content.text` is exactly 14 ASCII digits with a valid mod-10 check digit (ITF-14) | `gs1`: AI 01 = the 14 digits, checked as the retail row. Any other ITF text, a 14-digit one with a wrong check digit included: the rows below. GS1 General Specifications 5.3 (ITF-14); the AIM identifier `]I1` states the validated check digit. |
 | `content.charset` is `unknown` | `{"kind":"text"}`. No structured reading (URL, Wi-Fi credentials, crypto address, vCard…) is ever built from bytes the scanner could not read. |
 | FNC1 in second position (`content.fnc1` `second`: QR `]Q5`/`]Q6` · Data Matrix `]d3`/`]d6` · Code 128 `]C2`) | the text classifier below WITHOUT the no-FNC1 GS1 sniff: the data (application indicator first, e.g. `37abc`) belongs to an AIM-assigned application, never to GS1. |
-| everything else | the text classifier below |
+| everything else | the text classifier below; its no-FNC1 GS1 sniff names the symbology's criterion (§ The GS1 situations a consumer must distinguish) |
 
 Text read under a declared ECI, or with a decoder label (`eci`, `gb18030`,
 or any label with `content.eci` present), classifies like any other text.
+Whatever the route, a GS1 Digital Link read from a symbology other than QR
+Code and Data Matrix is not conformant, with the carrier issue first
+(§ GS1 Digital Link).
 
 ## Kinds
 
@@ -65,7 +68,7 @@ Both GS1 kinds carry the same verdict shape:
   in a GS1 data carrier, and the element string is the symbol's whole
   message (a GS1 DataBar whose decoder reports a linkage flag is not
   conformant: routing above). A Digital Link also obeys
-  its URI grammar (below).
+  its URI grammar and is read from a QR Code or a Data Matrix (below).
 - `issues`: human-readable strings, **each citing its violated criterion**
   in parentheses at the end (e.g. `"AI (01) value '09506000134353': the
   numeric check digit is incorrect (GenSpecs 7.9.1; GS1 Barcode Syntax
@@ -212,6 +215,17 @@ per GS1 Digital Link URI Syntax 1.7.0:
   `--gs1-digital-link-legacy`, off by default) also reads a GTIN of 8, 12
   or 13 digits, zero-filled to 14, and the convenience alphas of Digital
   Link 1.1 (`/gtin/`, `/ser/`, …), each with an issue of the URI's form.
+- **Carriers.** The GS1 General Specifications name two carriers of GS1
+  Digital Link URI syntax, QR Code and Data Matrix (5.1.1, 5.9, 5.10). A
+  Digital Link read from any other symbology (Aztec Code, PDF417, Code 128,
+  Micro QR Code, rMQR, …), whatever its route, keeps its
+  `gs1_digital_link` payload but is not conformant, with one issue first:
+  `"Aztec Code is not a GS1 Digital Link carrier: a GS1 Digital Link URI is
+  read from it, but GS1 applications expect one in a QR Code or a Data
+  Matrix (GenSpecs 5.1.1, 5.9, 5.10)"` (stable wording; the name is the
+  symbology's, as in the FNC1 carrier issue). Every other field stays as
+  read: the URI's own issues follow, and `element_string` and `canonical`,
+  when present, are the data to print in a QR Code or a Data Matrix.
 - **No network.** Nothing is fetched to read a URI.
 
 ```json
@@ -226,9 +240,11 @@ per GS1 Digital Link URI Syntax 1.7.0:
 | FNC1 in first position in a symbology that is no GS1 data carrier (Aztec Code `]z1`) | `gs1` | `false` + the carrier issue first | `content.fnc1` = `first` and `symbology` | the data is GS1 element strings, read and checked, in a symbol GS1 applications do not expect: print it as GS1 DataMatrix or GS1 QR Code |
 | GS1 linear carrier (EAN/UPC, DataBar, DataBar Limited, DataBar Expanded, ITF-14), every element valid | `gs1` | `true` | `symbology` (`content.fnc1` absent) | the symbology carries GS1 data by definition: no FNC1 to signal. A DataBar whose decoder reports a linkage flag is `false`, with that issue: read the 2D component with another reader. The pinned decoder does not report the flag, so a DataBar printed with a composite component is its GTIN, `true`. Never advise regenerating these. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
+| GS1 Digital Link URI in a symbology that is no Digital Link carrier (Aztec Code, PDF417, Code 128, rMQR …) | `gs1_digital_link` | `false` + the carrier issue first | `symbology` | the URI works as a link, but GS1 applications expect a Digital Link in a QR Code or a Data Matrix only: print `canonical` in one of them |
 | GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
 | compressed GS1 Digital Link URI (an SGTIN-96) | `gs1_digital_link` | `false` | `compressed` = `true`, `gtin` `null`, `requisites`, `element_string` and `canonical` absent | decompressed offline, keys unverified: the compressed form has no check digit, so an ordinary word can decode to a GTIN. Verify the keys before using them. |
-| GS1 SYNTAX in a plain QR (no FNC1) | `gs1` | `false` + FNC1 issue | QR family and `content.fnc1` absent | the classic generator mistake: flag "regenerate with GS1 mode". Other symbologies may leave `fnc1` absent because they do not report it: never advise regenerating them from this row alone. |
+| GS1 SYNTAX in a plain QR Code (no FNC1) | `gs1` | `false` + the FNC1 issue | `symbology` `qr_code` and `content.fnc1` absent | the classic generator mistake: the issue advises "regenerate with GS1 mode enabled" (ISO 18004 §7.4.9) |
+| GS1 SYNTAX without FNC1 in another symbology | `gs1` | `false` + the FNC1 issue, citing the symbology's criterion | `symbology` and `content.fnc1` absent | the same sentence with no advice: other symbologies may leave `fnc1` absent because they do not report it, so never advise regenerating them from this row alone |
 | GS1 mode, no verified text reading | `gs1` | `false`, `elements` `[]`, the not-parsed issue | `content.fnc1` = `first` and `content.charset` = `unknown` | the symbol IS in GS1 mode but its data could not be read as text (unsupported or unlocated ECI, undecodable bytes). Never advise "regenerate with GS1 mode"; use `content.raw`. |
 
 The no-FNC1 sniff is conservative: the whole payload must parse
@@ -237,6 +253,15 @@ with no key they qualify stay `text`), AND carry a check-digit-valid GTIN or an
 **interior** GS byte (0x1D). A leading GS is a stripped transmission artifact and does NOT
 count as evidence, so plain numeric text (phone numbers, dates, order
 IDs) — with or without a leading GS — stays `text`.
+
+A sniffed element string carries one issue, `"FNC1-in-first-position mode
+header missing — valid GS1 element syntax in a non-GS1 carrier (…)"`
+(stable wording), whose parenthesis is the symbology's: `ISO 18004 §7.4.9;
+regenerate with GS1 mode enabled` for a QR Code, `GenSpecs 5.6` for a Data
+Matrix, `GenSpecs 5.4` for Code 128, `GenSpecs 5.1.1` for the GS1 linear
+symbologies, and for a symbology that is no GS1 data carrier its exclusion
+and name, e.g. `GenSpecs 5.1.1; Aztec Code is not a GS1 data carrier`
+(Micro QR Code cites `GenSpecs 5.1.1, 5.7.1`).
 
 ### Scope honesty
 

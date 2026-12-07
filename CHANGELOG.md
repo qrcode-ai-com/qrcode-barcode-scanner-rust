@@ -246,6 +246,26 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   A GS character that an Aztec symbol carries as data is unchanged
   (spec/01 § `fnc1`, spec/05 § Symbology-aware routing).
 
+- **A GS1 Digital Link outside QR Code and Data Matrix is not conformant.**
+  A Digital Link URI read from any other symbology (Aztec Code, PDF417,
+  Code 128, rMQR, …) keeps its `gs1_digital_link` payload, its elements and
+  its `element_string` and `canonical`, but `conformant` is now `false`,
+  with one issue first: `{name} is not a GS1 Digital Link carrier: a GS1
+  Digital Link URI is read from it, but GS1 applications expect one in a QR
+  Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)` (stable wording; GS1
+  General Specifications 5.1.1, 5.9, 5.10). QR Code and Data Matrix are
+  unchanged (spec/05 § GS1 Digital Link).
+
+- **The FNC1-missing issue cites the symbology's criterion.** The sentence
+  of the no-FNC1 sniff is unchanged; its parenthesis is now the
+  symbology's. A QR Code keeps `(ISO 18004 §7.4.9; regenerate with GS1 mode
+  enabled)`. Other symbologies may not report an FNC1, so their issue
+  advises nothing: a Data Matrix cites `GenSpecs 5.6`, Code 128
+  `GenSpecs 5.4`, a GS1 linear symbology `GenSpecs 5.1.1`, and a symbology
+  that is no GS1 data carrier its exclusion and name, e.g. `(GenSpecs 5.1.1;
+  Aztec Code is not a GS1 data carrier)` (spec/05 § The GS1 situations a
+  consumer must distinguish).
+
 - **GS1 DataBar and ITF-14 payloads are `gs1`.** These symbologies carry
   GS1 data by definition, and their payload was `{"kind":"text"}`:
   - a GS1 DataBar (Omnidirectional, Truncated, Stacked, Stacked

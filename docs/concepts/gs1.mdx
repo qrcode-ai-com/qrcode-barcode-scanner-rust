@@ -21,8 +21,8 @@ strings and converts them to and from Digital Link URIs without an image.
     `01095060001343521010ABC123…`
   </Card>
   <Card title="gs1_digital_link — URI" icon="link">
-    A plain QR carrying a GS1 Digital Link URL on any domain — the
-    consumer-facing retail form (also opens in any phone camera).
+    A plain QR Code or Data Matrix carrying a GS1 Digital Link URL on any
+    domain — the consumer-facing retail form (also opens in any phone camera).
     `https://example.com/01/09506000134352/10/LOT1?17=271231`
   </Card>
 </CardGroup>
@@ -128,7 +128,8 @@ cannot say that the rest of the message is there.
 
 This **DataMatrix** carries valid GS1 element syntax (AI `01` + AI `10`) but is
 missing the FNC1-in-first-position header — the validator refuses to call it
-conformant and cites the exact ISO clause:
+conformant and cites the GS1 DataMatrix section of the GS1 General
+Specifications:
 
 <Frame caption="qrscan fixtures/symbology/datamatrix-gs1.png → gs1 syntax without FNC1 → conformant: false">
   <img src="/images/gs1-datamatrix.png" alt="DataMatrix carrying GS1 syntax without an FNC1 header" width="170" />
@@ -138,11 +139,14 @@ conformant and cites the exact ISO clause:
 { "kind": "gs1",
   "elements": [{ "ai": "01", "value": "09506000134352" }, { "ai": "10", "value": "AB12" }],
   "gtin": "09506000134352", "conformant": false,
-  "issues": ["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"] }
+  "issues": ["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (GenSpecs 5.6)"] }
 ```
 
-That `conformant: false` is exactly the "regenerate with GS1 mode" mistake — the
-report names it so the UI can too.
+In a **QR Code** the same sentence ends with `(ISO 18004 §7.4.9; regenerate
+with GS1 mode enabled)`: that is exactly the "regenerate with GS1 mode"
+mistake, and the report names it so the UI can too. Other symbologies may not
+report where an FNC1 stands, so their issue cites the symbology's criterion
+and advises nothing.
 
 ## The verdict your UI should surface
 
@@ -150,9 +154,11 @@ report names it so the UI can too.
 |---|---|---|
 | valid Digital Link | `gs1_digital_link` + `conformant: true` | **Retail-ready ✓** (no competitor generator surfaces this) |
 | valid FNC1 element string | `gs1` + `conformant: true` | GS1 ✓ |
-| GS1 syntax, FNC1 header missing | `gs1` + `conformant: false` + FNC1 issue | "Regenerate with GS1 mode" — the classic generator mistake commercial verifiers flag |
+| GS1 syntax in a QR Code, FNC1 header missing | `gs1` + `conformant: false` + FNC1 issue | "Regenerate with GS1 mode" — the classic generator mistake commercial verifiers flag |
+| GS1 syntax without FNC1 in another symbology | `gs1` + `conformant: false` + FNC1 issue citing the symbology's criterion | "Not GS1 mode" — show the issue; the symbology may not report an FNC1, so advise no regeneration |
 | DataBar with a composite component | `gs1` + `conformant: true`, the GTIN alone | the 2D part is not read, and the report cannot tell it is there |
 | GS1 data in Aztec Code (FNC1, `]z1`) | `gs1` + `conformant: false` + carrier issue first | "Print as GS1 DataMatrix or GS1 QR Code" — Aztec Code is no GS1 carrier |
+| a Digital Link in Aztec Code, PDF417, Code 128 … | `gs1_digital_link` + `conformant: false` + carrier issue first | "Print as QR Code or Data Matrix" — the link works, but GS1 applications expect a Digital Link in those two only; `canonical` is the URI to print |
 | violations | either + `conformant: false` | list `issues[]` |
 | a requirement another symbol may meet (SSCC on a partner label, a variable measure elsewhere) | either + `conformant: true` + `requisites[]` | "Check the other symbols of the item" — nothing to regenerate |
 
