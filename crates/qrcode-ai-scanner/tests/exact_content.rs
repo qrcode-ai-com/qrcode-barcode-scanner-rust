@@ -3112,8 +3112,8 @@ fn p8_a_databar_limited_is_its_gtin_14() {
     // `databarlimited` `(01)09506000134352`: ISO/IEC 24724 DataBar Limited
     // carries AI (01) and a GTIN-14 whose indicator digit is 0 or 1, read
     // as `]e0` `(01)09506000134352` by zxing-cpp. The scanner publishes it
-    // as DataBar: the 14 digits, `]e0`, AI (01), once an independent read
-    // confirmed it.
+    // the way it publishes a DataBar: the 14 digits, `]e0` and AI (01),
+    // once an independent read confirmed it.
     for profile in [ScanProfile::Frame, ScanProfile::Full] {
         let report = scan_with(
             &fixture("symbology/databar-limited-gtin.png"),
