@@ -2773,7 +2773,7 @@ MCP_CHECKOUT = tree_pin(MCP_REGISTRY_JOB[0], "verify", "actions/checkout")
 LINT_TOOLCHAIN = ("      - uses: " + tree_pin("ci.yml", "lint", "dtolnay/rust-toolchain") + "\n        with:\n"
                   "          toolchain: ${{ env.RUST_TOOLCHAIN }}\n          components: rustfmt, clippy\n")
 MSRV_LEG = ("      - uses: " + tree_pin("ci.yml", "msrv", "dtolnay/rust-toolchain") + "\n        with:\n"
-            "          toolchain: \"1.88\"\n")
+            "          toolchain: \"1.95\"\n")
 FLUTTER_TOOLCHAIN = "      - uses: " + tree_pin("flutter.yml", "test", "dtolnay/rust-toolchain") + "\n"
 GATE_STEP = f"      - run: {GATE_RUN}\n"
 PRINT_STEP = """\
@@ -3865,14 +3865,14 @@ MUTATIONS = (
                                             "rust-toolchain: 1.96.0")], {}, 1, "rust-toolchain '1.96.0'"),
     ("RUSTUP_TOOLCHAIN in a workflow env", T, [("ci.yml", "  RUSTFLAGS: -D warnings\n", "  RUSTFLAGS: -D warnings\n"
                                                 "  RUSTUP_TOOLCHAIN: 1.99.1\n")], {}, 1, "RUSTUP_TOOLCHAIN overrides"),
-    ("the MSRV leg below rust-version", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.87\n")],
+    ("the MSRV leg below rust-version", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.94\n")],
      {}, 1, "the one literal is the MSRV leg"),
     ("the MSRV leg by SHA, no toolchain input", T, [("ci.yml", MSRV_LEG,
                                                      "      - uses: dtolnay/rust-toolchain@e0000000000000000000000000"
-                                                     "000000000000a1 # 1.87.0\n")], {}, 1, "names no toolchain input"),
-    ("the MSRV leg by SHA below its rust-version", T, [("ci.yml", "toolchain: \"1.88\"", "toolchain: \"1.87\"")], {},
+                                                     "000000000000a1 # 1.94.0\n")], {}, 1, "names no toolchain input"),
+    ("the MSRV leg by SHA below its rust-version", T, [("ci.yml", "toolchain: \"1.95\"", "toolchain: \"1.94\"")], {},
      1, "SHA-pinned, the MSRV leg's rust-version"),
-    ("the MSRV leg by its rust-version ref", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.88\n")],
+    ("the MSRV leg by its rust-version ref", T, [("ci.yml", MSRV_LEG, "      - uses: dtolnay/rust-toolchain@1.95\n")],
      {}, 0, "0 violation(s)"),
     ("rust-toolchain@master pinned by a digit-first SHA", T, [(
         "ci.yml", LINT_TOOLCHAIN,

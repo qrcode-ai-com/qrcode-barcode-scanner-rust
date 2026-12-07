@@ -71,7 +71,7 @@ explains how to download an executable for your system and verify its checksum.
 The [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/README.md)
 also lists package-manager options and their individual delivery status.
 
-To compile the CLI with Rust 1.88 or later, install the exact crate version:
+To compile the CLI with Rust 1.95 or later, install the exact crate version:
 
 ```sh
 cargo install qrcode-barcode-scanner-cli@0.12.3 --locked

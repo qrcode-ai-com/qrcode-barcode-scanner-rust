@@ -97,6 +97,22 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
+- **The decoder is qrcode-ai-rxing 0.10.0, and the minimum Rust is 1.95.**
+  The engine's rxing reader moves from rxing 0.9.4 to `qrcode-ai-rxing`
+  0.10.0, our fork of [rxing](https://github.com/rxing-core/rxing) by its
+  authors (Apache-2.0), published under that package name: rxing's main
+  branch (0.10.0) with a GS1 DataBar Limited reader, the DataBar linkage flag
+  taken off the GTIN, tied PDF417 values decided in a fixed order and a
+  `wasm_support` without chrono. It also brings rxing 0.10's own changes,
+  among them a new Aztec detector, an updated port of the zxing-cpp QR Code
+  reader and character-set fixes. Its library is still `rxing`. A manifest
+  that keeps the decoder's overflow checks names the package:
+  `[profile.release.package.qrcode-ai-rxing]` (the CLI crate and the
+  bindings do). chrono and its time-zone crates leave every build, and with
+  them the advisory exception for chrono in `deny.toml`. The fork declares
+  Rust 1.95, so the workspace, the CLI, the GS1 crate and every binding
+  declare `rust-version = "1.95"` (from 1.88), `ci › msrv` checks 1.95, and
+  the JitPack AAR builds with 1.95.0.
 - **Packages that ship the engine are `MIT AND Apache-2.0`.** The engine
   now holds the GS1 Barcode Syntax Dictionary (Apache-2.0) and the code
   generated or rewritten from it, beside the reader code derived from rxing.
@@ -298,7 +314,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   arguments, return values and errors do not change; the binding's source
   is unchanged, since it uses none of the APIs PyO3 0.30 removes or
   deprecates. PyO3 0.30.1 and pythonize 0.30.0 declare Rust 1.85, under the
-  1.88 floor.
+  1.95 floor.
 
 - **Mobile, Ruby and .NET bindings: built with UniFFI 0.32.2.** The UniFFI
   crate moves from 0.31.2, and the C# generator of the .NET package from

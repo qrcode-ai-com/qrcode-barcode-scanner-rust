@@ -75,7 +75,7 @@ the report it returns.
 
 ## Install
 
-Use Rust 1.88 or later. Create a binary project and add the exact scanner
+Use Rust 1.95 or later. Create a binary project and add the exact scanner
 version so that the dependency and the documentation can be reviewed together:
 
 ```sh

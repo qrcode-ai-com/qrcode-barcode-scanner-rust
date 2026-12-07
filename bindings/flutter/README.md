@@ -82,7 +82,7 @@ below instead. Working source and the published archive are separate candidates.
 
 > **Toolchain prerequisite.** This package compiles the Rust core at *your* app's
 > build time (via cargokit) — the building machine needs the **Rust toolchain
-> (≥1.88)** and, for Android, the **NDK (r28+)**. No Rust knowledge required;
+> (≥1.95)** and, for Android, the **NDK (r28+)**. No Rust knowledge required;
 > it's a one-time `rustup` install. A release that ships signed precompiled
 > libraries lets the app skip this build: see
 > [Signed precompiled libraries](#signed-precompiled-libraries).

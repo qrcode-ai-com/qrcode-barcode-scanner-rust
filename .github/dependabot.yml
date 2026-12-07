@@ -15,7 +15,7 @@
 #     integrations/vscode/distribution/vscode-publish.yml) live outside .github/workflows.
 #
 # Cargo: one grouped minor and patch pull request per lock root, inside the ranges the manifests
-# declare. A semver-major bump changes goldens, bindings or the 1.88 floor, so it is a deliberate
+# declare. A semver-major bump changes goldens, bindings or the 1.95 floor, so it is a deliberate
 # change and not proposed here. The four lock roots outside the workspace keep their own checks
 # (RELEASING.md, local development checks).
 version: 2
