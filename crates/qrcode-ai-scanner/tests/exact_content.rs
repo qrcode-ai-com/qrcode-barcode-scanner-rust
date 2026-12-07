@@ -2053,8 +2053,9 @@ fn d1_fnc1_first_percent_is_the_gs_separator() {
 
 #[test]
 fn d2_fnc1_first_double_percent_is_one_literal_percent() {
-    // ISO 18004 §7.4.8.2: '%%' transmits as one '%'. Only the S5 stage
-    // reads this render; the payload is exactly that — never two GS. A lot
+    // ISO 18004 §7.4.8.2: '%%' transmits as one '%'. The decoder reads this
+    // render in the direct stage (rxing 0.9.4 left it to the S5 stage, the
+    // rescue); the payload is exactly that — never two GS. A lot
     // alone lacks the key it qualifies (GenSpecs 4.13.2), which another
     // symbol on the item may carry: conformant, with that requisite.
     let code = v3(|b| {
@@ -2074,7 +2075,7 @@ fn d2_fnc1_first_double_percent_is_one_literal_percent() {
             r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (10) requires one of (01), (02), (03), (8006), (8026): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}"#
         )
     );
-    assert_eq!(d.engines, vec![EngineKind::Rescue], "{:?}", report.trace);
+    assert_eq!(d.engines, vec![EngineKind::Rxing], "{:?}", report.trace);
 }
 
 #[test]

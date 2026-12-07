@@ -1752,10 +1752,7 @@ mod tests {
             vec!["artifact", "qrcode-ai-scanner", "rxing"]
         );
         assert_eq!(units["artifact"].package, "qrcode-ai-scanner-cli");
-        assert_eq!(
-            units["rxing"].package, "qrcode-ai-rxing",
-            "the fork package fills the decoder role, under its kept key"
-        );
+        assert_eq!(units["rxing"].package, "qrcode-ai-rxing", "the fork fills the decoder role");
         assert!(units["rxing"].overflow_checks && !units["artifact"].overflow_checks);
         assert_eq!(
             (
