@@ -48,6 +48,12 @@
     },
     "micromark-extension-math": {
       "katex": "^0.18.2"
+    },
+    "@php-wasm/node": {
+      "ws": "^8.23.1"
+    },
+    "@php-wasm/xdebug-bridge": {
+      "ws": "^8.23.1"
     }
   }
 }
