@@ -13,7 +13,7 @@
 use proptest::prelude::*;
 
 use super::*;
-use crate::gs1::parse_element_string;
+use crate::parse_element_string;
 
 const GS: char = '\u{1d}';
 

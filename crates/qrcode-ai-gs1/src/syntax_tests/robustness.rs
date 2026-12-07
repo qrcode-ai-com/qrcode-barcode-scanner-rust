@@ -9,9 +9,9 @@ use proptest::prelude::*;
 
 use super::generate::{Rng, Samples, ai_value, mutate, random_elements, render};
 use super::{pairs, syntax_codes};
-use crate::gs1::dict::{entries, lookup};
-use crate::gs1::element::Parsed;
-use crate::gs1::parse::{check_value, parse_element_strings};
+use crate::dict::{entries, lookup};
+use crate::element::Parsed;
+use crate::parse::{check_value, parse_element_strings};
 
 const MUTATED_CASES: usize = 20_000;
 

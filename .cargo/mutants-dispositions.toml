@@ -599,8 +599,8 @@ reason = """\
   at the first point missing — what `_ => None` returns; three points keep their own arm"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
-line = 585
+file = "crates/qrcode-ai-gs1/src/digital_link.rs"
+line = 586
 column = 37
 mutation = "replace && with || in allowed_qualifiers"
 category = "equivalent"
@@ -613,8 +613,8 @@ reason = """\
   dictionary update that breaks it fails that test, and this entry needs arguing again"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
-line = 847
+file = "crates/qrcode-ai-gs1/src/digital_link.rs"
+line = 848
 column = 26
 mutation = "replace | with ^ in bits_of_hex"
 category = "equivalent"
@@ -624,8 +624,8 @@ reason = """\
   for every input"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
-line = 857
+file = "crates/qrcode-ai-gs1/src/digital_link.rs"
+line = 858
 column = 26
 mutation = "replace | with ^ in bits_of_base64url"
 category = "equivalent"
@@ -635,8 +635,8 @@ reason = """\
   give the same u128 for every input"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/digital_link.rs"
-line = 929
+file = "crates/qrcode-ai-gs1/src/digital_link.rs"
+line = 930
 column = 34
 mutation = "replace | with ^ in percent_decode"
 category = "equivalent"
@@ -646,7 +646,7 @@ reason = """\
   byte for every input"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/lint/datetime.rs"
+file = "crates/qrcode-ai-gs1/src/lint/datetime.rs"
 line = 40
 column = 34
 mutation = "replace < with <= in digits_of_length"
@@ -656,7 +656,7 @@ reason = """\
   equal, so `<=` and `<` answer alike for every input and pick the same code"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/lint/datetime.rs"
+file = "crates/qrcode-ai-gs1/src/lint/datetime.rs"
 line = 144
 column = 34
 mutation = "replace < with <= in hhmi"
@@ -667,7 +667,7 @@ reason = """\
   `<=` and `<` answer alike for every length that gets there"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/parse.rs"
+file = "crates/qrcode-ai-gs1/src/parse.rs"
 line = 148
 column = 27
 mutation = "replace < with <= in concatenated"
@@ -678,7 +678,7 @@ reason = """\
   after the loop"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/parse.rs"
+file = "crates/qrcode-ai-gs1/src/parse.rs"
 line = 165
 column = 25
 mutation = "replace < with <= in concatenated"
@@ -1085,7 +1085,7 @@ reason = """\
   (bit 12 and up) and every version word (bit 14 and up) spin (TIMEOUT in run 38105646991)"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/lint/simple.rs"
+file = "crates/qrcode-ai-gs1/src/lint/simple.rs"
 line = 136
 column = 18
 mutation = "replace += with *= in pcenc"
@@ -1096,7 +1096,7 @@ reason = """\
   before — only a hang tells them apart (TIMEOUT in run 47574757988)"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/gs1/parse.rs"
+file = "crates/qrcode-ai-gs1/src/parse.rs"
 line = 166
 column = 23
 mutation = "replace += with *= in concatenated"

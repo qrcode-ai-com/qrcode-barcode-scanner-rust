@@ -133,13 +133,16 @@ FLUTTER_DIR = ROOT / "bindings" / "flutter"
 # Barcode Syntax Dictionary with what is generated from it and the reader code derived from rxing.
 SPDX = "MIT AND Apache-2.0"
 # The Apache-2.0 text and the notice of the GS1 dictionary, which such a package carries beside
-# LICENSE, each the bytes of its source in the core crate.
+# LICENSE, each the bytes of its source: the Apache-2.0 text in the core crate, the notice beside
+# the dictionary the GS1 crate vendors.
 NOTICE_SOURCES = {
     "LICENSE-APACHE-2.0": ROOT / "crates" / "qrcode-ai-scanner" / "LICENSE-APACHE-2.0",
-    "NOTICE": ROOT / "crates" / "qrcode-ai-scanner" / "third_party" / "gs1-syntax-dictionary" / "NOTICE",
+    "NOTICE": ROOT / "crates" / "qrcode-ai-gs1" / "third_party" / "gs1-syntax-dictionary" / "NOTICE",
 }
-# The package roots that hold copies of both; the core crate packs the sources themselves.
+# The package roots that hold copies of both. The core crate packs the Apache-2.0 source and
+# holds no GS1 material of its own, so it carries no notice.
 NOTICE_COPIES = (
+    "crates/qrcode-ai-gs1",
     "crates/qrcode-ai-scanner-cli",
     "crates/qrcode-ai-scanner-node",
     "crates/qrcode-ai-scanner-py",
@@ -150,6 +153,7 @@ NOTICE_COPIES = (
 # packs from its own directory, so the root LICENSE never reaches an archive
 # by itself: none of the 0.9.0 archives held one.
 LICENSE_COPIES = (
+    "crates/qrcode-ai-gs1/LICENSE",
     "crates/qrcode-ai-scanner/LICENSE",
     "crates/qrcode-ai-scanner-cli/LICENSE",
     "crates/qrcode-ai-scanner-node/LICENSE",
@@ -158,11 +162,15 @@ LICENSE_COPIES = (
     "bindings/flutter/LICENSE",
 )
 
-PUBLISHED_CRATES = ("qrcode-barcode-scanner", "qrcode-barcode-scanner-cli")
+# In publication order: each crate after the crates it depends on.
+PUBLISHED_CRATES = ("qrcode-ai-gs1", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli")
 # The directory each published crate packs from: the directories kept their
 # 0.10 names, so a crate's directory is never derived from its name.
-CRATE_DIRS = {"qrcode-barcode-scanner": "crates/qrcode-ai-scanner",
+CRATE_DIRS = {"qrcode-ai-gs1": "crates/qrcode-ai-gs1",
+              "qrcode-barcode-scanner": "crates/qrcode-ai-scanner",
               "qrcode-barcode-scanner-cli": "crates/qrcode-ai-scanner-cli"}
+# The core's dependency on its GS1 crate, pinned exactly: the two are released together.
+GS1_CRATE = "qrcode-ai-gs1"
 NODE_NAME = "@qrcode-ai-com/qrcode-barcode-scanner"
 # napi.binaryName: each addon is <NODE_BINARY>.<platform suffix>.node.
 NODE_BINARY = "qrcode-barcode-scanner"
@@ -248,15 +256,17 @@ CARGO_GENERATED = frozenset({".cargo_vcs_info.json", "Cargo.toml.orig", "Cargo.l
 MATURIN_SDIST_ROOT = frozenset({"PKG-INFO", "pyproject.toml", "README.md"})
 # Explicit source copies at the relocated project root, never generated files.
 MATURIN_SDIST_TYPING = frozenset({"qrcode_barcode_scanner.pyi", "py.typed"})
-# The sdist packs the binding crate and its path dependency side by side, each
-# under its directory's name (kept from 0.10), not its package name.
+# The sdist packs the binding crate and its path dependencies (the core and the
+# core's GS1 crate) side by side, each under its directory's name (kept from
+# 0.10 for the first two), not its package name.
 SDIST_CRATES = {"qrcode-ai-scanner-py/": "crates/qrcode-ai-scanner-py",
-                "qrcode-ai-scanner/": "crates/qrcode-ai-scanner"}
+                "qrcode-ai-scanner/": "crates/qrcode-ai-scanner",
+                "qrcode-ai-gs1/": "crates/qrcode-ai-gs1"}
 # Besides the PEP 639 license files, what maturin generates or rewrites in the
-# sdist rather than copying from the checkout: the root metadata, and the two
+# sdist rather than copying from the checkout: the root metadata, and the three
 # Cargo.toml it rewrites (manifest-path/readme added, workspace keys inlined).
 # Every other packed file must be the checkout's, byte for byte.
-MATURIN_SDIST_GENERATED = MATURIN_SDIST_ROOT | {"qrcode-ai-scanner-py/Cargo.toml", "qrcode-ai-scanner/Cargo.toml"}
+MATURIN_SDIST_GENERATED = MATURIN_SDIST_ROOT | {f"{prefix}Cargo.toml" for prefix in SDIST_CRATES}
 # The Python import package, and the __init__.py maturin writes for a pure-pyo3
 # module with no python-source dir (binding_generator/pyo3_binding.rs, verbatim;
 # no trailing newline). The .pyi stub and py.typed it emits are the checkout's.
@@ -697,15 +707,27 @@ def inspect_crate(host: Host, path: pathlib.Path, notes=()) -> Artifact:
         dep = manifest.get("dependencies", {}).get("qrcode-barcode-scanner", {})
         art.check(f"core dependency pinned at {host.version}", dep.get("version") == host.version,
                   f"qrcode-barcode-scanner version {dep.get('version')!r}")
+    if directory == CRATE_DIRS["qrcode-barcode-scanner"]:
+        dep = manifest.get("dependencies", {}).get(GS1_CRATE, {})
+        art.check(f"GS1 dependency pinned exactly at ={host.version}", dep.get("version") == f"={host.version}",
+                  f"{GS1_CRATE} version {dep.get('version')!r}")
     if directory is not None:
         readme = ROOT / directory / "README.md"
         if readme.is_file():
             check_equal_file(art, "README.md", files.get("README.md"), readme)
     check_readme(art, files.get("README.md"), ("crate", name))
     check_license(art, files.get("LICENSE"), "LICENSE")
-    # The core crate packs the GS1 notice beside the dictionary it vendors; the CLI crate a copy.
-    check_notices(art, files, {"NOTICE": "third_party/gs1-syntax-dictionary/NOTICE"}
-                  if directory == "crates/qrcode-ai-scanner" else None)
+    # The GS1 notice travels with the material it covers: the GS1 crate packs it at its root and
+    # beside the dictionary it vendors, the CLI crate a copy (its binary holds that material).
+    # The core crate holds none of it and packs the Apache-2.0 text alone.
+    if directory == CRATE_DIRS["qrcode-barcode-scanner"]:
+        check_equal_file(art, "LICENSE-APACHE-2.0", files.get("LICENSE-APACHE-2.0"),
+                         NOTICE_SOURCES["LICENSE-APACHE-2.0"])
+    else:
+        check_notices(art, files)
+    if directory == CRATE_DIRS[GS1_CRATE]:
+        vendored = "third_party/gs1-syntax-dictionary/NOTICE"
+        check_equal_file(art, vendored, files.get(vendored), NOTICE_SOURCES["NOTICE"])
     if directory is not None:
         check_tracked(art, files, {"": directory}, CARGO_GENERATED)
     check_stray(art, files)
@@ -2327,6 +2349,11 @@ def check_flutter_sources(art: Artifact, root: pathlib.Path, listing: list, snap
     files = {name: read_flutter_file(root, name) for name in [*binding, ".pubignore"]}
     files.update({f"{staging.VENDOR}/{name}": data
                   for name, data in staging.read_tree(root / staging.VENDOR).items()})
+    # The GS1 crate the core depends on rides beside it, when the candidate holds one.
+    gs1 = staging.has_gs1(snapshot)
+    if gs1:
+        files.update({f"{staging.GS1_VENDOR}/{name}": data
+                      for name, data in staging.read_tree(root / staging.GS1_VENDOR).items()})
     unpublished_example_lock = "example/pubspec.lock" in binding and "example/pubspec.lock" not in listing
     metadata = staging.verify_staged(files, snapshot, revision, unpublished_example_lock=unpublished_example_lock)
     if unpublished_example_lock:
@@ -2335,8 +2362,10 @@ def check_flutter_sources(art: Artifact, root: pathlib.Path, listing: list, snap
     required = {name for name in files if not any(part.startswith(".") for part in pathlib.PurePosixPath(name).parts)
                 and pathlib.PurePosixPath(name).name != "pubspec.lock"}
     required.add(f"{staging.VENDOR}/.cargo_vcs_info.json")
+    if gs1:
+        required.add(f"{staging.GS1_VENDOR}/.cargo_vcs_info.json")
     missing, extra = sorted(required - set(published)), sorted(set(published) - set(files))
-    art.check("pub includes the complete bundled core and binding sources", not missing, ", ".join(missing))
+    art.check("pub includes the complete bundled core, GS1 crate and binding sources", not missing, ", ".join(missing))
     art.check("pub includes only candidate files and staging output", not extra, ", ".join(extra))
     art.check("pub does not publish the package's pubspec.lock: it serves the release jobs, a consumer resolves its own",
               "pubspec.lock" not in published)
@@ -2495,12 +2524,20 @@ def _regex_version(path: str, pattern: str):
     return found.group(1) if found else None
 
 
+def _exact_pin(path: str, dependency: str):
+    """The version of an exact (`=X.Y.Z`) requirement on DEPENDENCY, or what the manifest spells
+    when the requirement is not exact."""
+    found = _toml_version(path, "dependencies", dependency, "version")
+    return found[1:] if found and found.startswith("=") else found
+
+
 # The manifests each publish job ships from (xtask sync-version rewrites them;
 # mobile.yml checks them on every push).
 SURFACES = (
     ("workspace", "Cargo.toml", lambda p: _toml_version(p, "workspace", "package", "version")),
     ("cli core pin", "crates/qrcode-ai-scanner-cli/Cargo.toml",
      lambda p: _toml_version(p, "dependencies", "qrcode-barcode-scanner", "version")),
+    ("core GS1 pin (exact)", "crates/qrcode-ai-scanner/Cargo.toml", lambda p: _exact_pin(p, GS1_CRATE)),
     ("node package.json", "crates/qrcode-ai-scanner-node/package.json",
      lambda p: json.loads((ROOT / p).read_text()).get("version")),
     ("python crate", "crates/qrcode-ai-scanner-py/Cargo.toml", lambda p: _toml_version(p, "package", "version")),
@@ -2648,7 +2685,7 @@ CLI_COPIES = {
     "LICENSE": "LICENSE",
     "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
     "LICENSING.md": "LICENSING.md",
-    "NOTICE": "crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE",
+    "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
     "README.md": "distribution/cli/README.md",
     "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md",
 }
@@ -3640,13 +3677,25 @@ def _raw_tar(path: pathlib.Path, top: str, files: dict, segments) -> pathlib.Pat
 
 def _clean_crate(version: str) -> dict:
     core = ROOT / "crates" / "qrcode-ai-scanner"
-    manifest = f'[package]\nname = "qrcode-barcode-scanner"\nversion = "{version}"\nlicense = "{SPDX}"\n'
+    manifest = (f'[package]\nname = "qrcode-barcode-scanner"\nversion = "{version}"\nlicense = "{SPDX}"\n'
+                f'[dependencies.{GS1_CRATE}]\nversion = "={version}"\n')
     return {
         "Cargo.toml": manifest.encode(), "Cargo.toml.orig": (core / "Cargo.toml").read_bytes(),
         ".cargo_vcs_info.json": b'{"git": {"sha1": "0"}, "path_in_vcs": "crates/qrcode-ai-scanner"}\n',
         "Cargo.lock": b"version = 4\n", "src/lib.rs": b"//! synthetic\n",
         "README.md": (core / "README.md").read_bytes(), "LICENSE": LICENSE.read_bytes(),
         "LICENSE-APACHE-2.0": NOTICE_SOURCES["LICENSE-APACHE-2.0"].read_bytes(),
+    }
+
+
+def _clean_gs1_crate(version: str) -> dict:
+    gs1 = ROOT / CRATE_DIRS[GS1_CRATE]
+    manifest = f'[package]\nname = "{GS1_CRATE}"\nversion = "{version}"\nlicense = "{SPDX}"\n'
+    return {
+        "Cargo.toml": manifest.encode(), "Cargo.toml.orig": (gs1 / "Cargo.toml").read_bytes(),
+        ".cargo_vcs_info.json": b'{"git": {"sha1": "0"}, "path_in_vcs": "crates/qrcode-ai-gs1"}\n',
+        "src/lib.rs": b"//! synthetic\n",
+        "README.md": (gs1 / "README.md").read_bytes(), "LICENSE": LICENSE.read_bytes(), **_notices(),
         "third_party/gs1-syntax-dictionary/NOTICE": NOTICE_SOURCES["NOTICE"].read_bytes(),
     }
 
@@ -3700,7 +3749,7 @@ def _clean_sdist(version: str) -> dict:
     # Packed source files carry the checkout's bytes (the sdist content check
     # compares them); the two Cargo.toml and the root metadata are what maturin
     # rewrites or generates, so their exact bytes do not matter here.
-    py, core = PY_DIR, ROOT / "crates" / "qrcode-ai-scanner"
+    py, core, gs1 = PY_DIR, ROOT / "crates" / "qrcode-ai-scanner", ROOT / CRATE_DIRS[GS1_CRATE]
     return {
         "PKG-INFO": _python_metadata(version), "pyproject.toml": (py / "pyproject.toml").read_bytes(),
         "README.md": (py / "README.md").read_bytes(), "LICENSE": LICENSE.read_bytes(), **_notices(),
@@ -3713,6 +3762,9 @@ def _clean_sdist(version: str) -> dict:
         "qrcode-ai-scanner/src/lib.rs": (core / "src" / "lib.rs").read_bytes(),
         "qrcode-ai-scanner/README.md": (core / "README.md").read_bytes(),
         "qrcode-ai-scanner/LICENSE": LICENSE.read_bytes(),
+        "qrcode-ai-gs1/Cargo.toml": (gs1 / "Cargo.toml").read_bytes(),
+        "qrcode-ai-gs1/src/lib.rs": (gs1 / "src" / "lib.rs").read_bytes(),
+        "qrcode-ai-gs1/LICENSE": LICENSE.read_bytes(),
     }
 
 
@@ -3879,6 +3931,24 @@ def self_test() -> int:
         for label, replacement in [("absent", b""), ("false", b"overflow-checks = false\n")]:
             bad = cli_files | {"Cargo.toml": cli_files["Cargo.toml"].replace(b"overflow-checks = true\n", replacement)}
             judge(f"CLI overflow checks {label}", [cli_crate(f"cli-guard-{label}", bad)], FAIL, "overflow-checks")
+        # The GS1 crate carries the notice at its root and beside its dictionary; the core pins it
+        # exactly and carries no notice of its own.
+        def gs1_crate(label, files):
+            return _tar(place(label, f"{GS1_CRATE}-{version}.crate"), f"{GS1_CRATE}-{version}", files)
+        gs1_files = _clean_gs1_crate(version)
+        vendored = "third_party/gs1-syntax-dictionary/NOTICE"
+        judge("clean GS1 crate", [gs1_crate("gs1", gs1_files)], PASS)
+        for missing in ("NOTICE", vendored, "LICENSE-APACHE-2.0"):
+            without = {name: data for name, data in gs1_files.items() if name != missing}
+            judge(f"GS1 crate without {missing}", [gs1_crate(f"gs1-no-{missing.replace('/', '-')}", without)],
+                  FAIL, f"{missing} is ")
+        judge("GS1 crate with a changed notice beside its dictionary",
+              [gs1_crate("gs1-changed-notice", gs1_files | {vendored: b"changed\n"})], FAIL, f"{vendored} is ")
+        for label, pin in (("a caret", f'version = "{version}"'), ("no", "")):
+            loose = _clean_crate(version)
+            loose["Cargo.toml"] = loose["Cargo.toml"].replace(f'version = "={version}"'.encode(), pin.encode())
+            judge(f"core crate with {label} GS1 pin", [crate(f"core-gs1-pin-{label}", loose)], FAIL,
+                  "GS1 dependency pinned exactly")
         judge("clean wheel", [wheel("wheel", _clean_wheel(version))], PASS)
         judge("clean sdist", [sdist("sdist", _clean_sdist(version))], PASS)
         for stub in (f"{PY_MODULE}.pyi", "py.typed"):
@@ -4702,8 +4772,9 @@ def self_test() -> int:
                 art = Artifact(f"{name} README {ending!r}", "crate")
                 check_readme(art, text, ("crate", name))
                 ran += 1
-                if art.status != PASS or art.checks[0].detail != PREVIOUS_NAMES[("crate", name)]:
-                    failures.append(f"{art.name}: expected exactly the permitted historical-name sentence")
+                # A crate the table omits (the GS1 crate) states no previous name at all.
+                if art.status != PASS or art.checks[0].detail != PREVIOUS_NAMES.get(("crate", name), ""):
+                    failures.append(f"{art.name}: expected exactly the permitted historical-name sentence, or none")
                 extra = text + ending * 2 + b"This crate was formerly qrcode-ai-scanner-cli." + ending
                 art = Artifact(f"{name} duplicate claim {ending!r}", "crate")
                 check_readme(art, extra, ("crate", name))

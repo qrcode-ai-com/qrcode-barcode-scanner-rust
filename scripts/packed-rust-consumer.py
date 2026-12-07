@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Exercise inspected Cargo archives outside the checkout before publication.
 
-The CLI's unavailable registry core is substituted with its exact archive.
-This is archive qualification, not a post-publish cargo install --locked proof.
+Registry crates not yet live are substituted with their exact archives: the
+GS1 crate under the core (and under the CLI), the core under the CLI. This is
+archive qualification, not a post-publish cargo install --locked proof.
 Beyond the gen_v5_q.png control, the library (both graphs) and the installed
 CLI run the shared truth set, fixtures/consumer-truth.json (consumer_truth.py).
 
@@ -81,14 +82,15 @@ def main():
     if re.fullmatch(r"\d+\.\d+\.\d+", selected):
         assert release == selected, f"the consumer compiles with rustc {release}, not {selected}"
     archives = {}
-    for name in ("qrcode-barcode-scanner", "qrcode-barcode-scanner-cli"):
+    for name in ("qrcode-ai-gs1", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli"):
         file = (args.archives / f"{name}-{args.version}.crate").resolve()
         archives[name] = {"path": str(file), "sha256": sha(file)}
         with tarfile.open(file) as archive:
             archive.extractall(consumer, filter="data")
+    gs1 = consumer / f"qrcode-ai-gs1-{args.version}"
     core = consumer / f"qrcode-barcode-scanner-{args.version}"
     cli = consumer / f"qrcode-barcode-scanner-cli-{args.version}"
-    for root in (core, cli):
+    for root in (gs1, core, cli):
         package = tomllib.loads((root / "Cargo.toml").read_text(encoding="utf-8"))["package"]
         assert package["version"] == args.version
     fixture = consumer / "fixture.png"
@@ -108,6 +110,8 @@ def main():
         '[package]\nname = "packed-scanner-consumer"\nversion = "0.0.0"\nedition = "2024"\n'
         'rust-version = "1.88"\n[dependencies]\nqrcode-barcode-scanner = { path = '
         + json.dumps(str(core)) + ', features = ["serde"] }\nserde_json = "1"\n'
+        # The core pins its GS1 crate exactly; that version is not live yet.
+        '[patch.crates-io]\nqrcode-ai-gs1 = { path = ' + json.dumps(str(gs1)) + ' }\n'
         '[profile.release.package.rxing]\noverflow-checks = true\n', encoding="utf-8")
     (app / "src/main.rs").write_text('''use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
 fn main() {
@@ -142,7 +146,8 @@ fn main() {
     }
     graphs = {}
     # Cargo adds this consumer root to the packaged graph; no registry package
-    # is replaced by checkout source. The second graph intentionally re-resolves.
+    # is replaced by checkout source, and the GS1 crate by its inspected
+    # archive only. The second graph intentionally re-resolves.
     run(["cargo", "metadata", "--format-version", "1"], app, env)
     registry_after = {
         (p["name"], p["version"], p["source"]): p.get("checksum")
@@ -172,13 +177,15 @@ fn main() {
     run(["cargo", "generate-lockfile"], app, env)
     graphs["latest-compatible"] = sha(app / "Cargo.lock")
     library("library-latest-compatible")
-    # The normalized CLI pins a core not yet live. Modify only this extracted
-    # scratch copy; retain both original archive/lock hashes in the receipt.
+    # The normalized CLI pins a core, and the core a GS1 crate, not yet live.
+    # Modify only this extracted scratch copy; retain both original archive/lock
+    # hashes in the receipt.
     cli_lock = sha(cli / "Cargo.lock")
-    patch = 'patch.crates-io.qrcode-barcode-scanner.path=' + json.dumps(str(core))
-    run(["cargo", "metadata", "--format-version", "1", "--config", patch], cli, env)
+    patches = ["--config", 'patch.crates-io.qrcode-barcode-scanner.path=' + json.dumps(str(core)),
+               "--config", 'patch.crates-io.qrcode-ai-gs1.path=' + json.dumps(str(gs1))]
+    run(["cargo", "metadata", "--format-version", "1", *patches], cli, env)
     run(["cargo", "install", "--path", str(cli), "--locked", "--root", str(consumer / "installed"),
-         "--config", patch], consumer, env)
+         *patches], consumer, env)
     binary = consumer / "installed/bin" / ("qrscan.exe" if os.name == "nt" else "qrscan")
     version = run([str(binary), "--version"], consumer, env).strip()
     assert version == f"qrscan {args.version}", version
@@ -234,7 +241,7 @@ fn main() {
                "truth": {"file": str(truth_lib.TRUTH.relative_to(ROOT)), "sha256": sha(truth_lib.TRUTH),
                          "cases": len(staged), "judged": ["library-packaged", "library-latest-compatible", "cli"],
                          "identities_sha256": truth_lib.identities_digest(agreed)},
-               "qualification": "exact archives with local core substitution; registry replay required"}
+               "qualification": "exact archives with local GS1 and core substitution; registry replay required"}
     receipt_path = consumer / "receipt.json"
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     if "GITHUB_OUTPUT" in env:

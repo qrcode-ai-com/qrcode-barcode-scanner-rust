@@ -30,13 +30,16 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WASM_NAME = "qrcode-barcode-scanner_bg.wasm"
 SCHEMA = 1
-# What compiles into the browser module: the WASM crate, its one path
-# dependency (the core, library sources only), the workspace manifest and lock
-# (profiles, pins) and the build recipe itself. Tests, benches, fixtures and
-# docs of the core do not enter the release library build.
+# What compiles into the browser module: the WASM crate, its path dependencies
+# (the core and the core's GS1 crate, library sources only), the workspace
+# manifest and lock (profiles, pins) and the build recipe itself. Tests,
+# benches, fixtures and docs of the core do not enter the release library
+# build.
 INPUTS = (
     "Cargo.toml",
     "Cargo.lock",
+    "crates/qrcode-ai-gs1/Cargo.toml",
+    "crates/qrcode-ai-gs1/src",
     "crates/qrcode-ai-scanner/Cargo.toml",
     "crates/qrcode-ai-scanner/src",
     "crates/qrcode-ai-scanner-wasm/Cargo.toml",

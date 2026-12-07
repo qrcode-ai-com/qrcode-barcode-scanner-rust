@@ -7,6 +7,11 @@ Retail point-of-sale is moving to 2D barcodes (**GS1 Sunrise 2027**). The
 scanner recognizes and *validates* both GS1 carrier forms and returns a
 machine-actionable verdict.
 
+The GS1 layer is also a Rust crate of its own,
+[`qrcode-ai-gs1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/README.md),
+for a program that already holds GS1 data as text: it reads and checks element
+strings and converts them to and from Digital Link URIs without an image.
+
 ## The two forms
 
 <CardGroup cols={2}>

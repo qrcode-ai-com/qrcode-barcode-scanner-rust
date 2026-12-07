@@ -22,6 +22,7 @@ on:
       - .github/workflows/cli-archives.yml
       - Cargo.toml
       - Cargo.lock
+      - crates/qrcode-ai-gs1/**
       - crates/qrcode-ai-scanner/**
       - crates/qrcode-ai-scanner-cli/**
       - distribution/cli/**

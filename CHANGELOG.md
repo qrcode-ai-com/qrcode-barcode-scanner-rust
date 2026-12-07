@@ -75,6 +75,26 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   Link unit tests are rewritten in the scanner's tests (Apache-2.0, see
   THIRD-PARTY.md).
 
+- **The GS1 layer is a crate of its own, `qrcode-ai-gs1`.** The
+  element-string parser, the AI table generated from the GS1 Barcode Syntax
+  Dictionary with its linters and association rules, the check digits, the
+  UPC-E expansion and the GS1 Digital Link reader and writer moved, with
+  their tests and the vendored dictionary, from the core into
+  `crates/qrcode-ai-gs1/`. The crate needs neither the scanner nor an image
+  nor a decoder; its README shows an element string read into its elements
+  and a Digital Link converted both ways. Its public API is
+  `parse_element_string`, `parse_gtin`, `check_digit_ok`, `check_digit_of`,
+  `expand_upce_to_upca`, `parse_digital_link`, `digital_link_of`,
+  `Gs1Element`, and `Gs1Data` and `DigitalLink` (both `#[non_exhaustive]`);
+  its `serde` feature, which the core's `serde` feature turns on, derives
+  `Serialize` and `Deserialize` for `Gs1Element`. No API break: the core
+  depends on the crate pinned exactly to its own version,
+  `qrcode_barcode_scanner::Gs1Element` is the same type, re-exported, and
+  the JSON reports do not change. The crate is `MIT AND Apache-2.0` and
+  carries `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`; crates.io
+  receives it before the core (RELEASING.md). GS1 is a registered trademark
+  of GS1 AISBL; the crate is not an official GS1 product.
+
 ### Changed
 
 - **Packages that ship the engine are `MIT AND Apache-2.0`.** The engine
@@ -86,8 +106,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   package, the Python wheel and sdist, the Flutter package, the Android AAR
   and its POM, the iOS xcframework, the Ruby gems (which list `MIT` and
   `Apache-2.0`, one identifier per entry) and the .NET package. Each carries
-  `LICENSE-APACHE-2.0` and the GS1 `NOTICE` beside `LICENSE`, and the package
-  inspections refuse one without them. Project-authored source stays MIT,
+  `LICENSE-APACHE-2.0` and the GS1 `NOTICE` beside `LICENSE` (on crates.io the
+  GS1 crate carries the `NOTICE`, and the core, which depends on it, the
+  Apache-2.0 text), and the package inspections refuse one without them. Project-authored source stays MIT,
   the Go and PHP wrappers, which hold no engine, stay MIT, and published
   versions keep the terms they shipped with (LICENSING.md).
 - **Digital Link reading follows URI Syntax 1.7.0.** What a consumer sees

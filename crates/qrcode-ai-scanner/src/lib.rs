@@ -42,7 +42,7 @@ mod alpha;
 mod capabilities;
 mod engine;
 mod error;
-mod gs1;
+use qrcode_ai_gs1 as gs1; // the GS1 layer: its own crate, `qrcode-ai-gs1`
 mod input;
 mod ladder;
 mod matrix;

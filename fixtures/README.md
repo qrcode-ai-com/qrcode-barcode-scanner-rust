@@ -63,7 +63,7 @@ listed in [`symbology/CONTENT-FIXTURES.md`](symbology/CONTENT-FIXTURES.md).
 vectors of the GS1 Barcode Syntax Tests, extracted by
 `scripts/extract-gs1-lint-vectors.py` from the GS1 Barcode Syntax Dictionary
 (Apache-2.0, GS1 AISBL; see
-[its notice](../crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE)).
+[its notice](../crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE)).
 
 [`consumer-truth.json`](consumer-truth.json) is the shared truth set the
 installed-package consumers run (`scripts/consumer_truth.py` and its twin

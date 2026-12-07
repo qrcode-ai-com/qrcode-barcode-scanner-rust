@@ -1,0 +1,29 @@
+[package]
+name = "qrcode-ai-gs1"
+description = "GS1 element strings and GS1 Digital Link URIs: parse, validate against the GS1 Barcode Syntax Dictionary, convert both ways, offline"
+keywords = ["gs1", "barcode", "digital-link", "gtin", "parser"]
+categories = ["parser-implementations", "encoding"]
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# MIT for the crate's own code; Apache-2.0 for the vendored GS1 Barcode Syntax
+# Dictionary, the table generated from it and the rewritten reference linters
+# (third_party/gs1-syntax-dictionary/NOTICE).
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[features]
+# Serialize and Deserialize for Gs1Element; the scanner's `serde` feature turns it on.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

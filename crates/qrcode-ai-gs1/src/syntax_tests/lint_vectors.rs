@@ -8,9 +8,9 @@
 
 use std::collections::BTreeMap;
 
-use crate::gs1::lint::{LintCode, Linter};
+use crate::lint::{LintCode, Linter};
 
-pub(super) const VECTORS: &str = include_str!("../../../../../fixtures/gs1/lint-vectors.tsv");
+pub(super) const VECTORS: &str = include_str!("../../../../fixtures/gs1/lint-vectors.tsv");
 
 /// A failure code and markup in the reference notation; `None` expects acceptance.
 type Expected = Option<(&'static str, &'static str)>;

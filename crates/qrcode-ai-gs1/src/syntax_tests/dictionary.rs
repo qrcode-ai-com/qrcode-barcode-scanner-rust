@@ -1,15 +1,15 @@
 //! The generated table against the vendored dictionary text, read again here by an
 //! independent parser, and against the AI length tables of the GS1 General Specifications.
 
-use crate::gs1::dict::{
+use crate::dict::{
     AiEntry, Component, Cset, DICTIONARY_RELEASE, ai_length_for_prefix, entries, lookup,
     lookup_prefix, predefined_total_length,
 };
-use crate::gs1::dict_generated::ENTRY_LINES;
-use crate::gs1::lint::Linter;
+use crate::dict_generated::ENTRY_LINES;
+use crate::lint::Linter;
 
 const DICTIONARY: &str =
-    include_str!("../../../third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt");
+    include_str!("../../third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt");
 
 struct Line {
     number: usize,

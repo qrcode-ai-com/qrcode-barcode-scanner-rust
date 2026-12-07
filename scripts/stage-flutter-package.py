@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Stage a portable Flutter package from this candidate's normalized .crate.
+"""Stage a portable Flutter package from this candidate's normalized .crate files.
 
 Python >= 3.11, stdlib only. Packing uses cargo package --locked --no-verify;
-it does not compile. --core-archive accepts an already packed candidate.
---extract safely unpacks the immutable stage in downstream CI jobs.
+it does not compile. --core-archive and --gs1-archive accept already packed
+candidates. --extract safely unpacks the immutable stage in downstream CI jobs.
+
+The core is vendored under rust/vendor/ and the binding's scanner-core path
+points there. When the candidate has the GS1 crate, the core's packed manifest
+names it by version alone, so its .crate is vendored beside the core and the
+staged binding manifest patches crates.io to it: the dependency stays the path
+package the committed binding lockfile records.
 """
 
 import argparse
@@ -23,11 +29,18 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CORE = "crates/qrcode-ai-scanner"
+GS1 = "crates/qrcode-ai-gs1"
+GS1_PACKAGE = "qrcode-ai-gs1"
 BINDING = "bindings/flutter"
 VENDOR = "rust/vendor/qrcode-barcode-scanner"
+GS1_VENDOR = "rust/vendor/qrcode-ai-gs1"
 METADATA = "flutter-bundle"
 MAX_ARCHIVE_BYTES = 256 * 1024 * 1024
 PUBIGNORE_CORE = b"\n!rust/vendor/qrcode-barcode-scanner/.cargo_vcs_info.json\n"
+PUBIGNORE_GS1 = b"!rust/vendor/qrcode-ai-gs1/.cargo_vcs_info.json\n"
+# What the staged binding manifest gains when the GS1 crate is vendored: the core's dependency
+# on it, by version only once packed, resolves to the vendored copy.
+GS1_PATCH = {"crates-io": {GS1_PACKAGE: {"path": "vendor/qrcode-ai-gs1"}}}
 DEPENDENCY_KINDS = ("dependencies", "dev-dependencies", "build-dependencies")
 TARGET_KINDS = {"lib": ("autolib", "src"), "bin": ("autobins", "src/bin"),
                 "example": ("autoexamples", "examples"), "test": ("autotests", "tests"),
@@ -383,33 +396,58 @@ def validate_normalized_manifest(manifest, original, workspace, source):
     require(actual_other == expected_other, "normalized core remaining manifest fields mismatch")
 
 
-def validate_core(files, source, workspace, revision, license_bytes):
+def validate_crate(files, source, workspace, revision, license_bytes, *, package, directory, label):
+    """A packed crate is the candidate's DIRECTORY, normalized by Cargo and nothing else."""
     manifest = tomllib.loads(files["Cargo.toml"].decode())
     original = tomllib.loads(source["Cargo.toml"].decode())
     validate_normalized_manifest(manifest, original, workspace, source)
-    require(manifest["package"]["name"] == "qrcode-barcode-scanner", "wrong core package")
-    require(files["LICENSE"] == license_bytes, "core LICENSE mismatch")
-    require(files["Cargo.toml.orig"] == source["Cargo.toml"], "core source manifest mismatch")
+    require(manifest["package"]["name"] == package, f"wrong {label} package")
+    require(files["LICENSE"] == license_bytes, f"{label} LICENSE mismatch")
+    require(files["Cargo.toml.orig"] == source["Cargo.toml"], f"{label} source manifest mismatch")
     vcs = json.loads(files[".cargo_vcs_info.json"])
     require(vcs.get("git", {}).get("sha1") == revision and not vcs["git"].get("dirty")
-            and vcs.get("path_in_vcs") == CORE, "core candidate/source revision mismatch")
+            and vcs.get("path_in_vcs") == directory, f"{label} candidate/source revision mismatch")
     generated = {"Cargo.toml", "Cargo.toml.orig", "Cargo.lock", ".cargo_vcs_info.json"}
-    require(set(files) - generated == set(source) - {"Cargo.toml"}, "core source file set mismatch")
+    require(set(files) - generated == set(source) - {"Cargo.toml"}, f"{label} source file set mismatch")
     for name, data in source.items():
         if name != "Cargo.toml":
-            require(files[name] == data, f"core source bytes mismatch: {name}")
+            require(files[name] == data, f"{label} source bytes mismatch: {name}")
     validate_paths(files)
 
 
-def bundle(core_archive, snapshot, revision):
+def validate_core(files, source, workspace, revision, license_bytes):
+    validate_crate(files, source, workspace, revision, license_bytes,
+                   package="qrcode-barcode-scanner", directory=CORE, label="core")
+
+
+def validate_gs1(files, source, workspace, revision, license_bytes):
+    validate_crate(files, source, workspace, revision, license_bytes,
+                   package=GS1_PACKAGE, directory=GS1, label="GS1 crate")
+
+
+def has_gs1(snapshot):
+    """Whether the candidate holds the GS1 crate the core depends on."""
+    return any(name.startswith(GS1 + "/") for name in snapshot)
+
+
+def unpack(archive, prefix, label):
+    packed = read_archive(archive)
+    require(all(name.startswith(prefix + "/") for name in packed), f"{label} archive name/version mismatch")
+    return subfiles(packed, prefix)
+
+
+def bundle(core_archive, snapshot, revision, gs1_archive=None):
     workspace = tomllib.loads(snapshot["Cargo.toml"].decode())["workspace"]
     version = workspace["package"]["version"]
-    packed = read_archive(core_archive)
-    prefix = f"qrcode-barcode-scanner-{version}"
-    require(all(name.startswith(prefix + "/") for name in packed), "core archive name/version mismatch")
-    core = subfiles(packed, prefix)
+    core = unpack(core_archive, f"qrcode-barcode-scanner-{version}", "core")
     source = subfiles(snapshot, CORE)
     validate_core(core, source, workspace, revision, snapshot["LICENSE"])
+    require((gs1_archive is not None) == has_gs1(snapshot),
+            "a GS1 crate archive is required exactly when the candidate holds the GS1 crate")
+    if gs1_archive is not None:
+        gs1 = unpack(gs1_archive, f"{GS1_PACKAGE}-{version}", "GS1 crate")
+        gs1_source = subfiles(snapshot, GS1)
+        validate_gs1(gs1, gs1_source, workspace, revision, snapshot["LICENSE"])
     files = subfiles(snapshot, BINDING)
     require(files["LICENSE"] == snapshot["LICENSE"], "binding LICENSE mismatch")
     text = files["rust/Cargo.toml"].decode()
@@ -428,12 +466,20 @@ def bundle(core_archive, snapshot, revision):
     require(count == 1, "cannot rewrite exactly one scanner-core.path")
     metadata = {"candidate": revision, "core-version": version, "core-content-sha256": digest(core),
                 "core-source-sha256": digest(source), "core-archive-sha256": hashlib.sha256(core_archive).hexdigest()}
+    if gs1_archive is not None:
+        metadata |= {"gs1-content-sha256": digest(gs1), "gs1-source-sha256": digest(gs1_source),
+                     "gs1-archive-sha256": hashlib.sha256(gs1_archive).hexdigest()}
     rewritten += f"\n[package.metadata.{METADATA}]\n"
     rewritten += "".join(f"{key} = {json.dumps(value)}\n" for key, value in metadata.items())
+    if gs1_archive is not None:
+        require("patch" not in binding, "review the binding's own [patch] before staging")
+        rewritten += f'\n[patch.crates-io]\n{GS1_PACKAGE} = {{ path = "vendor/qrcode-ai-gs1" }}\n'
     files["rust/Cargo.toml"] = rewritten.encode()
     require(".pubignore" not in files, "review existing .pubignore before staging")
-    files[".pubignore"] = files.get(".gitignore", b"") + PUBIGNORE_CORE
+    files[".pubignore"] = files.get(".gitignore", b"") + PUBIGNORE_CORE + (PUBIGNORE_GS1 if gs1_archive else b"")
     files.update({f"{VENDOR}/{name}": data for name, data in core.items()})
+    if gs1_archive is not None:
+        files.update({f"{GS1_VENDOR}/{name}": data for name, data in gs1.items()})
     validate_paths(files)
     require(files["rust/Cargo.lock"] == snapshot[f"{BINDING}/rust/Cargo.lock"], "binding lockfile changed")
     return files, metadata | {"package-content-sha256": digest(files)}
@@ -441,7 +487,7 @@ def bundle(core_archive, snapshot, revision):
 
 def candidate_snapshot(root, revision):
     return read_archive(subprocess.check_output(
-        ["git", "archive", "--format=tar", revision, "Cargo.toml", "LICENSE", CORE, BINDING], cwd=root))
+        ["git", "archive", "--format=tar", revision, "Cargo.toml", "LICENSE", CORE, GS1, BINDING], cwd=root))
 
 
 def verify_staged(files, snapshot, revision, *, unpublished_example_lock=False):
@@ -456,8 +502,22 @@ def verify_staged(files, snapshot, revision, *, unpublished_example_lock=False):
     require(metadata["core-source-sha256"] == digest(subfiles(snapshot, CORE)), "bundled core source digest mismatch")
     require(metadata["core-version"] == workspace["package"]["version"], "bundled core version mismatch")
     require(re.fullmatch(r"[0-9a-f]{64}", metadata["core-archive-sha256"]), "invalid core archive digest")
+    gs1 = has_gs1(snapshot)
+    if gs1:
+        vendored = subfiles(files, GS1_VENDOR)
+        require(vendored, "bundled GS1 crate missing")
+        validate_gs1(vendored, subfiles(snapshot, GS1), workspace, revision, snapshot["LICENSE"])
+        require(metadata.get("gs1-content-sha256") == digest(vendored), "bundled GS1 crate content digest mismatch")
+        require(metadata.get("gs1-source-sha256") == digest(subfiles(snapshot, GS1)),
+                "bundled GS1 crate source digest mismatch")
+        require(re.fullmatch(r"[0-9a-f]{64}", metadata.get("gs1-archive-sha256", "")), "invalid GS1 archive digest")
+        require(manifest.pop("patch", None) == GS1_PATCH, "staged GS1 crates.io patch mismatch")
+    else:
+        require(not subfiles(files, GS1_VENDOR) and not any(key.startswith("gs1-") for key in metadata),
+                "a GS1 crate staged for a candidate without one")
     binding = subfiles(snapshot, BINDING)
-    require(files.get(".pubignore") == binding.get(".gitignore", b"") + PUBIGNORE_CORE, "staged pubignore mismatch")
+    require(files.get(".pubignore") == binding.get(".gitignore", b"") + PUBIGNORE_CORE + (PUBIGNORE_GS1 if gs1 else b""),
+            "staged pubignore mismatch")
     canonical = tomllib.loads(binding["rust/Cargo.toml"].decode())
     manifest["package"]["metadata"].pop(METADATA)
     if not manifest["package"]["metadata"]:
@@ -822,6 +882,55 @@ def self_test():
                 with self.assertRaisesRegex(ValueError, "hard link"):
                     read_tree(root)
 
+        def add_gs1(self):
+            """The candidate gains the GS1 crate, which the core names by path and, once packed, by
+            version alone; returns the GS1 crate's packed archive."""
+            original = b'[package]\nname = "qrcode-ai-gs1"\nversion.workspace = true\nlicense.workspace = true\n'
+            gs1 = {"Cargo.toml": b'[package]\nname = "qrcode-ai-gs1"\nversion = "0.9.0"\nlicense = "MIT"\n',
+                   "Cargo.toml.orig": original, "LICENSE": b"license\n", "src/lib.rs": b"pub fn gs1() {}\n",
+                   "Cargo.lock": b"version = 4\n",
+                   ".cargo_vcs_info.json": json.dumps({"git": {"sha1": self.revision}, "path_in_vcs": GS1}).encode()}
+            self.snapshot |= {f"{GS1}/Cargo.toml": original, f"{GS1}/LICENSE": b"license\n",
+                              f"{GS1}/src/lib.rs": gs1["src/lib.rs"]}
+            dependency = b'\n[dependencies]\nqrcode-ai-gs1 = { version = "=0.9.0", path = "../qrcode-ai-gs1" }\n'
+            self.snapshot[f"{CORE}/Cargo.toml"] += dependency
+            self.core["Cargo.toml.orig"] += dependency
+            self.core["Cargo.toml"] += b'\n[dependencies.qrcode-ai-gs1]\nversion = "=0.9.0"\n'
+            return archive_bytes({f"qrcode-ai-gs1-0.9.0/{name}": data for name, data in gs1.items()})
+
+        def test_gs1_crate_is_vendored_beside_the_core_and_patched_in(self):
+            gs1_archive = self.add_gs1()
+            with self.assertRaisesRegex(ValueError, "GS1 crate archive is required"):
+                bundle(self.pack(), self.snapshot, self.revision)
+            staged, receipt = bundle(self.pack(), self.snapshot, self.revision, gs1_archive)
+            self.assertEqual(subfiles(staged, GS1_VENDOR)["src/lib.rs"], b"pub fn gs1() {}\n")
+            manifest = tomllib.loads(staged["rust/Cargo.toml"].decode())
+            self.assertEqual(manifest["patch"], GS1_PATCH)
+            self.assertEqual(manifest["dependencies"]["scanner-core"]["path"], "vendor/qrcode-barcode-scanner")
+            self.assertEqual(staged[".pubignore"], PUBIGNORE_CORE + PUBIGNORE_GS1)
+            self.assertEqual(receipt["gs1-archive-sha256"], hashlib.sha256(gs1_archive).hexdigest())
+            self.assertEqual(staged["rust/Cargo.lock"], self.snapshot[f"{BINDING}/rust/Cargo.lock"])
+            self.assertEqual(verify_staged(staged, self.snapshot, self.revision)["gs1-content-sha256"],
+                             digest(subfiles(staged, GS1_VENDOR)))
+            patched = b'qrcode-ai-gs1 = { path = "vendor/qrcode-ai-gs1" }'
+            self.assertEqual(staged["rust/Cargo.toml"].count(patched), 1)
+            for name, data in ((f"{GS1_VENDOR}/src/lib.rs", b"changed"), (f"{GS1_VENDOR}/LICENSE", b"other"),
+                               ("rust/Cargo.toml", staged["rust/Cargo.toml"].replace(patched, b'qrcode-ai-gs1 = { path = "../gs1" }')),
+                               (".pubignore", PUBIGNORE_CORE)):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    verify_staged(staged | {name: data}, self.snapshot, self.revision)
+            unvendored = {name: data for name, data in staged.items() if not name.startswith(GS1_VENDOR + "/")}
+            with self.assertRaisesRegex(ValueError, "bundled GS1 crate missing"):
+                verify_staged(unvendored, self.snapshot, self.revision)
+            with self.assertRaisesRegex(ValueError, "GS1 crate archive name/version mismatch"):
+                bundle(self.pack(), self.snapshot, self.revision, self.pack())
+            core, snapshot, revision = fixture()
+            with self.assertRaisesRegex(ValueError, "GS1 crate archive is required"):
+                bundle(self.pack(core), snapshot, revision, gs1_archive)
+            plain, _ = bundle(self.pack(core), snapshot, revision)
+            with self.assertRaisesRegex(ValueError, "a GS1 crate staged for a candidate without one"):
+                verify_staged(plain | {f"{GS1_VENDOR}/src/lib.rs": b""}, snapshot, revision)
+
         def test_example_lock_identity_is_strict_by_default(self):
             self.snapshot[f"{BINDING}/example/pubspec.lock"] = b"original app lock\n"
             staged, _ = bundle(self.pack(), self.snapshot, self.revision)
@@ -840,6 +949,7 @@ def main():
     parser.add_argument("--archive", type=pathlib.Path, help="write deterministic staged .tar.gz")
     parser.add_argument("--receipt", type=pathlib.Path)
     parser.add_argument("--core-archive", type=pathlib.Path)
+    parser.add_argument("--gs1-archive", type=pathlib.Path, help="the packed GS1 crate, with --core-archive")
     parser.add_argument("--cargo-wrapper", help="invoke Cargo as WRAPPER cargo ...")
     parser.add_argument("--extract", type=pathlib.Path, help="safely extract a previously staged archive; no Cargo")
     parser.add_argument("--self-test", action="store_true")
@@ -852,17 +962,27 @@ def main():
         write_tree(args.output, read_archive(args.extract.read_bytes()))
         return 0
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", CORE, BINDING, "Cargo.toml", "Cargo.lock", "LICENSE"],
-                   cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", CORE, GS1, BINDING, "Cargo.toml", "Cargo.lock",
+                    "LICENSE"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     snapshot = candidate_snapshot(ROOT, revision)
     cargo = [args.cargo_wrapper, "cargo"] if args.cargo_wrapper else ["cargo"]
-    archive = args.core_archive
+    archive, gs1_archive = args.core_archive, args.gs1_archive
     if archive is None:
-        subprocess.run([*cargo, "package", "--locked", "--no-verify", "-p", "qrcode-barcode-scanner"], cwd=ROOT, check=True)
+        if gs1_archive is not None:
+            parser.error("--gs1-archive goes with --core-archive")
+        # One invocation packs the GS1 crate with the core: the core's packaged lockfile then
+        # resolves the GS1 crate from this candidate, published or not.
+        packages = ["-p", GS1_PACKAGE] if has_gs1(snapshot) else []
+        subprocess.run([*cargo, "package", "--locked", "--no-verify", *packages, "-p", "qrcode-barcode-scanner"],
+                       cwd=ROOT, check=True)
         metadata = json.loads(subprocess.check_output([*cargo, "metadata", "--no-deps", "--format-version", "1"], cwd=ROOT))
         version = tomllib.loads(snapshot["Cargo.toml"].decode())["workspace"]["package"]["version"]
-        archive = pathlib.Path(metadata["target_directory"]) / "package" / f"qrcode-barcode-scanner-{version}.crate"
-    files, receipt = bundle(archive.read_bytes(), snapshot, revision)
+        target = pathlib.Path(metadata["target_directory"]) / "package"
+        archive = target / f"qrcode-barcode-scanner-{version}.crate"
+        if packages:
+            gs1_archive = target / f"{GS1_PACKAGE}-{version}.crate"
+    files, receipt = bundle(archive.read_bytes(), snapshot, revision,
+                            gs1_archive.read_bytes() if gs1_archive is not None else None)
     write_tree(args.output, files)
     if args.archive:
         packed = archive_bytes(files)

@@ -106,6 +106,8 @@ def self_test():
                                             'distribution/mcpb/manifest.json',
                                             'scripts/build-mcpb-bundle.py'], False),
         ('core source', ['crates/qrcode-ai-scanner/src/lib.rs'], True),
+        ('gs1 crate source', ['crates/qrcode-ai-gs1/src/lib.rs'], True),
+        ('gs1 vendored dictionary', ['crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE'], True),
         ('integration plus core', ['integrations/canva/a.ts', 'crates/x/src/lib.rs'], True),
         ('ci.yml itself', ['.github/workflows/ci.yml'], True),
         ('another workflow', ['.github/workflows/python.yml'], False),

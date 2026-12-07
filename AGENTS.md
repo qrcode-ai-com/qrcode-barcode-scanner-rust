@@ -100,6 +100,7 @@ transport the caller supplies.
 | Path | Artifact | Registry |
 |---|---|---|
 | `crates/qrcode-ai-scanner` | `qrcode-barcode-scanner`, the core library, 0.12.3 published | crates.io |
+| `crates/qrcode-ai-gs1` | `qrcode-ai-gs1`, the GS1 layer the core depends on (element strings, Digital Link, offline), usable alone; its first crates.io upload comes with the next engine release, by the owner | crates.io |
 | `crates/qrcode-ai-scanner-cli` | `qrcode-barcode-scanner-cli`, the `qrscan` binary, 0.12.3 published | crates.io |
 | `crates/qrcode-ai-scanner-node` | `@qrcode-ai-com/qrcode-barcode-scanner` (napi) and six automatic platform dependencies, 0.12.3 published | npm |
 | `crates/qrcode-ai-scanner-wasm` | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, 0.12.3 published | npm |
@@ -221,7 +222,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 - Only the QR family carries `meta`/UEC/iso15415/rescue — other
   symbologies must never fabricate those fields.
 - Decoded QR text is **attacker-controlled**: any new parser over it must
-  be boundary-safe (see `gs1/parse.rs`: cuts on char boundaries, no
+  be boundary-safe (see `crates/qrcode-ai-gs1/src/parse.rs`: cuts on char boundaries, no
   slice indexing) and fuzz-covered
   (`fuzz/fuzz_targets/fuzz_classify_text.rs`); any human-facing echo
   strips terminal controls (`sanitize_terminal` in the CLI).

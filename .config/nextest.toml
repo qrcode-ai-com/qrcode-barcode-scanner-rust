@@ -76,6 +76,6 @@ threads-required = "num-cpus"
 # while this direct check, whose sequences start further in, fails within
 # milliseconds. It runs after the checks above, alone. No test is excluded.
 [[profile.default.overrides]]
-filter = 'test(/^gs1::syntax_tests::lint_vectors::cases_beyond_the_reference_pass$/)'
+filter = 'package(qrcode-ai-gs1) & test(/^syntax_tests::lint_vectors::cases_beyond_the_reference_pass$/)'
 priority = 97
 threads-required = "num-cpus"

@@ -97,7 +97,7 @@ tasks.withType<Zip>().matching { it.name == "bundleReleaseAar" }.configureEach {
         rootDir.resolve("LICENSE-NOTES.md"),
         rootDir.resolve("../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0"),
         rootDir.resolve("../../crates/qrcode-ai-scanner/THIRD-PARTY.md"),
-        rootDir.resolve("../../crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/NOTICE"),
+        rootDir.resolve("../../crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE"),
     )
 }
 

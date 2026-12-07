@@ -86,7 +86,7 @@ Both GS1 kinds carry the same verdict shape:
 Element strings (FNC1 data, the bracketed text of DataBar Expanded, the
 GTIN of a linear carrier) are checked against the GS1 Barcode Syntax
 Dictionary, release 2026-01-27 (541 AIs; Apache-2.0, vendored in
-`crates/qrcode-ai-scanner/third_party/gs1-syntax-dictionary/`), as the GS1
+`crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/`), as the GS1
 Syntax Engine checks them:
 
 - **AIs.** An AI the dictionary does not define is an error, `"AI (418)

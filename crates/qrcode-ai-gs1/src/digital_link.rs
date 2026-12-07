@@ -87,7 +87,8 @@ const SGTIN_PARTITIONS: [(u32, usize, u32, usize); 7] = [
 
 /// What a Digital Link URI holds, once read and checked.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub(crate) struct DigitalLink {
+#[non_exhaustive]
+pub struct DigitalLink {
     /// The path elements, primary key first, then the query string's AIs in their order.
     /// Values are percent-decoded.
     pub elements: Vec<Gs1Element>,
