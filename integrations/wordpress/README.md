@@ -102,6 +102,7 @@ npm test                   # Node unit tests, no browser
 node node_modules/playwright/cli.js install chromium
 npm run test:playground    # the zip on a new WordPress Playground site, in Playwright's Chromium
 npm run test:reproduce     # rebuild in two time zones and compare with SHA256SUMS
+npm run test:packlist      # wp-scripts plugin-zip on a plugin with a files list
 npm run assets             # redraw the directory icons into directory-assets/
 ```
 
@@ -110,8 +111,9 @@ npm run assets             # redraw the directory icons into directory-assets/
 - `npm test` covers the result helpers, the translated texts, the credit line being off by default, the version pins, the inspection against altered zips, the zip writer and the directory images.
 - `npm run test:playground` starts WordPress Playground with nothing installed and requests to other servers blocked. As an administrator it uploads the zip in **Plugins › Add New Plugin**, activates it, inserts the block in the editor and publishes the page. As a visitor it reads the mixed fixture in fast, frame and full and requires exactly `https://qrc-ai.com/76xMa` and `STOCK-4827`. It checks the refusals of a BMP image and a text file, the same three scans through the shortcode, and the credit line when it is turned on. It checks that no request leaves the site. It then deactivates and deletes the plugin, and checks that its files are no longer served and that it left no option behind. `--wp 6.6 --php 7.4` runs the oldest WordPress and PHP the plugin supports.
 - `npm run test:reproduce` rebuilds the zip in UTC and in UTC+14 and requires the same bytes as `build/` and as [SHA256SUMS](SHA256SUMS).
+- `npm run test:packlist` covers `wp-scripts plugin-zip` for a package.json with a `files` field, the one case where `@wordpress/scripts` uses npm-packlist 3. npm-packlist 3 depends on glob 7, which advisory GHSA-c6wh-w8c3-cv3g covers and no glob 7 release fixes, so `package.json` overrides that glob with glob 14 for npm-packlist only. The test writes a plugin with a `files` list into a new folder, runs `plugin-zip` there, and writes the files it added and each zip entry with its SHA-256. The build above does not use `plugin-zip`.
 
-The Playground test writes its reports under `build/acceptance/` in the shape of `distribution/acceptance/drivers/web-page.mjs`, and judges them with `scripts/check-demo-page.py` and `scripts/destination-acceptance.py`. The workflow [integration-wordpress.yml](../../.github/workflows/integration-wordpress.yml) runs all of this on every change, on the current WordPress with PHP 8.3 and on WordPress 6.6 with PHP 7.4. It also runs the WordPress.org [Plugin Check](https://github.com/WordPress/plugin-check-action) on the unpacked plugin, every category, warnings included, and rebuilds the zip on Linux and macOS with Node.js 22 and 24.
+The Playground test writes its reports under `build/acceptance/` in the shape of `distribution/acceptance/drivers/web-page.mjs`, and judges them with `scripts/check-demo-page.py` and `scripts/destination-acceptance.py`. The workflow [integration-wordpress.yml](../../.github/workflows/integration-wordpress.yml) runs all of this on every change, on the current WordPress with PHP 8.3 and on WordPress 6.6 with PHP 7.4. It also runs the WordPress.org [Plugin Check](https://github.com/WordPress/plugin-check-action) on the unpacked plugin, every category, warnings included, and rebuilds the zip on Linux and macOS with Node.js 22 and 24. On Linux, macOS and Windows it runs `npm run test:packlist` with the glob 14 of the override and again with the glob 7 that npm-packlist declares, and requires the same files and the same bytes.
 
 ## Directory package
 

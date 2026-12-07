@@ -23,6 +23,7 @@
     "test": "node --test test/unit.test.mjs",
     "test:playground": "node test/playground.mjs",
     "test:reproduce": "node test/reproduce.mjs",
+    "test:packlist": "node test/packlist.mjs",
     "assets": "node scripts/directory-assets.mjs"
   },
   "dependencies": {
@@ -48,6 +49,9 @@
     },
     "micromark-extension-math": {
       "katex": "^0.18.2"
+    },
+    "npm-packlist": {
+      "glob": "^14.0.6"
     }
   }
 }
