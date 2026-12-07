@@ -3088,13 +3088,12 @@ fn p6_an_itf_of_fourteen_digits_is_a_gtin_only_with_a_valid_check_digit() {
 #[test]
 fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
     // `databaromnicomposite` `(01)09506000134352|(10)ABC123`: the linear
-    // component's linkage flag is set (ISO/IEC 24724), and rxing writes the
-    // flag as a leading `1` followed by a check digit over those fourteen
-    // digits, 15 characters in all. The scanner drops the flag and computes
-    // the GTIN-14 check digit from the 13 data digits: the `2` the GTIN ends
-    // with is that computed digit, never rxing's. The 2D component is not
-    // read, so the element string is incomplete: the payload says so.
-    // zxing-cpp reads the linear part as `]e0` `(01)09506000134352`.
+    // component's linkage flag is set (ISO/IEC 24724). The pinned decoder
+    // takes the flag off the symbol value and writes the GTIN-14, as
+    // zxing-cpp reads the linear part (`]e0` `(01)09506000134352`); it does
+    // not report the flag, so the report cannot tell that a 2D component
+    // carries the rest of the message, and the scanner does not read that
+    // component: the payload is the GTIN alone.
     for profile in [ScanProfile::Frame, ScanProfile::Full] {
         let report = scan_with(
             &fixture("symbology/databar-omni-composite-linked.png"),
@@ -3104,13 +3103,7 @@ fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
         let d = one(&report);
         assert_eq!(d.symbology, Symbology::DataBar, "{profile:?}");
         assert_content(d, DATABAR_GTIN, &format!("composite {profile:?}"));
-        assert_eq!(
-            payload(d),
-            wire(
-                r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["linked composite component not read: the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)"]}"#
-            ),
-            "{profile:?}"
-        );
+        assert_eq!(payload(d), wire(GS1_GTIN_ONLY), "{profile:?}");
     }
 }
 

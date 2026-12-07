@@ -155,7 +155,9 @@ pub(crate) struct RawDetection {
     /// A GS1 `DataBar` read whose linkage flag is set (ISO/IEC 24724): the
     /// symbol belongs to a composite whose 2D component no reader here
     /// decodes, so its element string is incomplete (spec/05). Set by the
-    /// rxing adapter only.
+    /// rxing adapter only, from a text that states the flag; the pinned
+    /// decoder takes the flag off and states it in none, so it stays
+    /// `false`.
     pub linked_composite: bool,
     /// The correction margin of the read's own received word, when the
     /// scanner error-corrected that word itself (the rqrr adapter's

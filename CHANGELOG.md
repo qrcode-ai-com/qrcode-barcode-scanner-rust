@@ -405,14 +405,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 - **A GS1 DataBar printed with a composite component is detected.** A
   DataBar whose linkage flag announces a 2D component (ISO/IEC 24724) came
-  back with 15 digits, the flag first and a check digit over all of them,
-  and the read was refused: the symbol was not detected at all. It is now
-  published as its GTIN-14, the check digit computed from its 13 data
-  digits, with a `gs1` payload that is not conformant and carries the
-  stable issue `linked composite component not read: the element string
-  continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC
-  24724)` (spec/05 § Symbology-aware routing, spec/07 property 6). The 2D
-  component itself is still not read.
+  back from rxing 0.9.4 with 15 digits, the flag first and a check digit
+  over all of them, and the read was refused: the symbol was not detected
+  at all. The decoder, now `qrcode-ai-rxing` 0.10.0 (Changed, above), takes
+  the flag off and writes the GTIN-14, which the scanner publishes with a
+  `gs1` payload like any other DataBar. The decoder does not report the
+  flag, so the payload cannot say that a 2D component carries the rest of
+  the message, and that component is still not read. When a decoder states
+  the flag (rxing 0.9.4's 15 digits), the payload is not conformant and
+  carries the stable issue `linked composite component not read: the
+  element string continues in the 2D component (ISO/IEC 24723; linkage
+  flag, ISO/IEC 24724)` (spec/05 § Symbology-aware routing, spec/07
+  property 6).
 
 - **Flutter: the iOS pod has the package's version.** The podspec spelled
   `0.4.0`, so an app's `Podfile.lock` listed the pod at that version whatever

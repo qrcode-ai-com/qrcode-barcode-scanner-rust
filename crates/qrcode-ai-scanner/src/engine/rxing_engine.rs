@@ -569,14 +569,16 @@ fn non_qr(
     Some(detection)
 }
 
-/// A `DataBar` (RSS-14) text as its GTIN-14, and whether the symbol's
-/// linkage flag is set. ISO/IEC 24724 adds the flag to the symbol value as
-/// 10^13: on a symbol linked to a composite component, rxing 0.9.4 writes
-/// the 14 digits `1` + the 13 GTIN data digits, then a check digit computed
-/// over all fourteen. The flag digit is dropped and the GTIN-14 check digit
-/// computed from the 13 data digits (the symbol carries no check digit:
-/// rxing's last digit is the flag's, not the GTIN's). Any other text is no
-/// `DataBar` the reader decoded.
+/// A `DataBar` (RSS-14) or `DataBar` Limited text as its GTIN-14, and
+/// whether the symbol's linkage flag is set. ISO/IEC 24724 adds the flag to
+/// the symbol value. The pinned decoder (`qrcode-ai-rxing` 0.10.0) takes it
+/// off and writes the GTIN-14 of a linked symbol like any other: its text is
+/// 14 digits and the flag is not reported, so `false`. rxing 0.9.4 wrote,
+/// for a linked `DataBar`, the 14 digits `1` + the 13 GTIN data digits, then
+/// a check digit computed over all fourteen: such a text still reads as the
+/// GTIN-14 with the flag set, the flag digit dropped and the GTIN-14 check
+/// digit computed from the 13 data digits (rxing's last digit is the flag's,
+/// not the GTIN's). Any other text is no `DataBar` the reader decoded.
 fn databar_gtin(text: &str) -> Option<(Cow<'_, str>, bool)> {
     if !text.bytes().all(|b| b.is_ascii_digit()) {
         return None;
@@ -2138,10 +2140,12 @@ mod tests {
     #[test]
     fn a_databar_linked_to_a_composite_is_its_gtin_with_the_flag() {
         // ISO/IEC 24724 linkage flag: the symbol value is 10^13 + the 13 GTIN
-        // data digits, and rxing 0.9.4 writes those 14 digits followed by a
+        // data digits, and rxing 0.9.4 wrote those 14 digits followed by a
         // check digit over all of them — `109506000134351` for the GTIN
         // 09506000134352. The flag digit goes; the GTIN's check digit, `2`,
         // is computed from the 13 data digits: rxing's `1` decides nothing.
+        // The pinned decoder takes the flag off and writes 14 digits; a
+        // text like these is read the same way if one comes back.
         let read = |text: &str| {
             observe(&other_result(
                 rxing::BarcodeFormat::RSS_14,
