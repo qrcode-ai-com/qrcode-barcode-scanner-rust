@@ -2382,7 +2382,8 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
     assert_eq!(gtin.as_deref(), Some("09506000134352"));
     // the corpus fixture of that name carries a literal GS before the
     // element string and no FNC1 codeword (]d1): no position, and the GS1
-    // sniff reports the missing FNC1 mode
+    // sniff reports the missing FNC1 mode with the Data Matrix criterion,
+    // no advice to regenerate (spec/05: a QR Code's only)
     let report = scan_content(&fixture("symbology/datamatrix-gs1.png"));
     let d = one(&report);
     assert_content(
@@ -2396,10 +2397,10 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
     else {
         panic!("{:?}", d.payload);
     };
-    assert!(
-        !*conformant && issues.iter().any(|i| i.contains("FNC1")),
-        "{issues:?}"
-    );
+    assert!(!*conformant);
+    let issue = "FNC1-in-first-position mode header missing — valid GS1 element syntax in a \
+                 non-GS1 carrier (GenSpecs 5.6)";
+    assert_eq!(issues, &[issue]);
 }
 
 #[test]
@@ -3242,12 +3243,14 @@ fn s6_fnc1_data_in_aztec_is_parsed_with_one_carrier_issue() {
 fn s7_a_gs_character_as_aztec_data_stays_in_the_text() {
     // `^029` + the same GTIN and lot, no FNC1 (zxing-cpp: `]z0`, the GS
     // first): the GS is data, so the text keeps it and no FNC1 position is
-    // stated; the element syntax without an FNC1 is the FNC1-missing finding
+    // stated; the element syntax without an FNC1 is the FNC1-missing finding,
+    // with the Aztec Code criterion and no advice to regenerate (spec/05: a
+    // QR Code's only)
     assert_gs1_witness(
         "d7-aztec-literal-gs.png",
         Symbology::Aztec,
         r#"{"text":"\u001d010950600013435210ABC123","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCQzEyMw==","charset":"utf8","symbology_identifier":"]z0"}"#,
-        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"]}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (GenSpecs 5.1.1; Aztec Code is not a GS1 data carrier)"]}"#,
     );
 }
 

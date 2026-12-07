@@ -75,11 +75,16 @@ pub use report::{
 #[doc(hidden)]
 pub mod fuzzing {
     /// Drive every text classifier (plain, with the legacy Digital Link
-    /// forms, FNC1 first, FNC1 second, the GS1 linear carriers) — they parse
+    /// forms, in a symbology that is no GS1 or Digital Link carrier, FNC1
+    /// first, FNC1 second, the GS1 linear carriers) — they parse
     /// attacker-controlled decoded content and must never panic.
     pub fn classify_text(text: &str) {
-        let _ = crate::payload::classify(text);
-        let _ = crate::payload::classify_with(text, true);
+        let _ = crate::payload::classify_with(text, false);
+        let _ = crate::payload::check_digital_link_carrier(
+            crate::payload::classify_with(text, true),
+            crate::Symbology::Aztec,
+        );
+        let _ = crate::payload::classify_symbol_text(text, crate::Symbology::Aztec, false);
         let _ = crate::payload::classify_fnc1(text);
         let _ = crate::payload::classify_fnc1_symbol(text, crate::Symbology::Aztec);
         let _ = crate::classify_aim_application(text, false);
@@ -472,7 +477,8 @@ fn build_report(
             // check-digit-valid ITF-14, while DataBar Expanded's bracketed
             // text is an element string; text the scanner could not read is
             // text; FNC1-second data belongs to an AIM application;
-            // everything else goes through the text classifier
+            // everything else goes through the text classifier of its
+            // symbology
             let payload = if m.fnc1 && m.charset.is_lossy() {
                 gs1_not_parsed()
             } else if m.fnc1 {
@@ -491,8 +497,11 @@ fn build_report(
             } else if fnc1 == Some(Fnc1Position::Second) {
                 classify_aim_application(&m.text, dl_legacy)
             } else {
-                payload::classify_with(&m.text, dl_legacy)
+                payload::classify_symbol_text(&m.text, m.symbology, dl_legacy)
             };
+            // a Digital Link (either text route above reads one) outside QR
+            // Code and Data Matrix is not conformant, the carrier issue first
+            let payload = payload::check_digital_link_carrier(payload, m.symbology);
             Detection {
                 symbology: m.symbology,
                 content: DecodedContent {
