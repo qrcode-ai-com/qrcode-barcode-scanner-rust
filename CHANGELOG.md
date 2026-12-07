@@ -126,12 +126,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   reader and character-set fixes. Its library is still `rxing`. A manifest
   that keeps the decoder's overflow checks names the package:
   `[profile.release.package.qrcode-ai-rxing]` (the CLI crate and the
-  bindings do). chrono and its time-zone crates leave every build and four of
-  the five lockfiles. The workspace lockfile still lists chrono: the fork's
+  bindings do). chrono and its time-zone crates leave every build, and with
+  them the advisory exception for chrono in `deny.toml`. The workspace
+  lockfile still lists chrono, without compiling it: the fork's
   `wasm_support` names the weak feature `chrono?/wasmbind`, and Cargo records
-  an optional dependency that a weak feature names even when nothing enables
-  it. `deny.toml` keeps its one exception, for chrono's unmaintained notice,
-  with that reason. The fork declares
+  an optional dependency that a weak feature names. The fork declares
   Rust 1.95, so the workspace, the CLI, the GS1 crate and every binding
   declare `rust-version = "1.95"` (from 1.88), `ci › msrv` checks 1.95, and
   the JitPack AAR builds with 1.95.0.
