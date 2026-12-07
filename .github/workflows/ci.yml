@@ -174,9 +174,10 @@ jobs:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      # rxing needs its wasm_support feature on wasm targets (chrono dep) —
-      # the wasm binding crate (phase C) owns that wiring; the core shape
-      # check runs rqrr-only to pin "core compiles single-thread, no rayon".
+      # rxing needs its wasm_support feature on wasm targets (its result
+      # timestamps read the JavaScript clock there) — the wasm binding crate
+      # (phase C) owns that wiring; the core shape check runs rqrr-only to
+      # pin "core compiles single-thread, no rayon".
       - run: >
           cargo check -p qrcode-barcode-scanner --locked
           --target wasm32-unknown-unknown

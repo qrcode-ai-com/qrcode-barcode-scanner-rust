@@ -45,8 +45,9 @@ strip = true
 # and overflow-checks turn that into a panic the engine wrapper catches
 # instead of a runaway allocation (root Cargo.toml has the history). cargokit
 # builds this crate as its own root inside the consuming app's build, so this
-# manifest is the only place the setting can live.
-[profile.release.package.rxing]
+# manifest is the only place the setting can live. The table names the
+# decoder's package, qrcode-ai-rxing (its library is `rxing`).
+[profile.release.package.qrcode-ai-rxing]
 overflow-checks = true
 
 # Debug builds. Simulators and emulators run Flutter only in debug mode, and in
@@ -72,7 +73,7 @@ opt-level = 3
 debug-assertions = false
 overflow-checks = true
 
-[profile.dev.package.rxing]
+[profile.dev.package.qrcode-ai-rxing]
 overflow-checks = true
 
 [lints.rust]

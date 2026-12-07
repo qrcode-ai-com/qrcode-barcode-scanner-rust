@@ -22,8 +22,9 @@ clap = { workspace = true }
 serde_json.workspace = true
 
 # Cargo installs this packaged crate as the build root; workspace profiles do
-# not travel with dependencies. Keep the decoder's arithmetic guard there too.
-[profile.release.package.rxing]
+# not travel with dependencies. Keep the decoder's arithmetic guard there too
+# (the table names the decoder's package, qrcode-ai-rxing).
+[profile.release.package.qrcode-ai-rxing]
 overflow-checks = true
 
 [lints]

@@ -35,20 +35,16 @@ yanked = "deny"
 # every crate to direct dependencies of the workspace. Stated here, the gate
 # keeps the scope it has always had: a transitive crate's notice still fails it.
 unmaintained = "all"
-# RUSTSEC-2026-0543 (in the advisory database since 2026-11-17) says chrono is
-# unmaintained. It is an informational notice: it reports no vulnerability and
-# names no patched release. chrono 0.4.45 is in all five lockfile trees for one
-# reason, rxing, whose latest release (0.9.4, 2026-11-08) still requires it, so
-# no update clears the notice today. This entry names that one advisory; a
-# vulnerability in chrono would carry another id and still fail the gate.
-# Remove it when rxing no longer depends on chrono.
-ignore = [
-  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained: an informational notice with no patched release; rxing 0.9.4 still requires chrono (reviewed 2026-11-18)" },
-]
+# No advisory is ignored. The one entry this table held, RUSTSEC-2026-0543
+# (chrono unmaintained), left with chrono itself: rxing 0.9.4 required chrono
+# in all five lockfile trees, and the decoder is now qrcode-ai-rxing, whose
+# chrono is optional and enabled only by its `client_support` feature, which
+# no tree here turns on (wasm_support reads the JavaScript clock without it).
 
 [bans]
 # Duplicate transitive versions are a warn (a nudge to dedup), not a hard fail —
-# the engine crates (rxing/rqrr/image) pull a wide graph we don't fully control.
+# the engine crates (qrcode-ai-rxing/rqrr/image) pull a wide graph we don't
+# fully control.
 multiple-versions = "warn"
 # A wildcard version requirement is a supply-chain hole (any future release is
 # auto-accepted). We pin everything, so make a `*` dep a hard error — except the

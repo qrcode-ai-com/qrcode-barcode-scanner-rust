@@ -23,8 +23,9 @@ only refuses panic=abort in it and a build of more than the qrscan crate.
 
 With --archive (the downloaded qrcode-barcode-scanner-cli-0.11.0-source.tar.gz) it also checks the
 archive's SHA-256, size, SHA-512 (Alpine) and RIPEMD-160 (MacPorts), that the files the recipes
-install and test exist in it, that its workspace keeps the rxing overflow checks, and that the
-MacPorts and FreeBSD crate lists equal its Cargo.lock. YAML files are parsed when PyYAML is
+install and test exist in it, that its workspace keeps the decoder's overflow checks (the rxing
+package up to 0.12.x, its qrcode-ai-rxing fork after), and that the MacPorts and FreeBSD crate
+lists equal its Cargo.lock. YAML files are parsed when PyYAML is
 installed, and the conda recipes are validated when --conda-schema names the recipe JSON schema
 and jsonschema is installed; otherwise the check says what it skipped. Exit 0 when every check
 passes, 1 when one fails, 2 for usage.
@@ -363,7 +364,10 @@ def check_archive(archive, assets, portfile, distinfo, freebsd_crates, report):
         report.check(hashlib.sha256(member(FIXTURE)).hexdigest() == FIXTURE_SHA256, "archive: the mixed fixture",
                      "archive: the mixed fixture differs")
         workspace = member("Cargo.toml").decode()
-        report.check(re.search(r"\[profile\.release\.package\.rxing\]\s*\noverflow-checks = true", workspace)
+        # The decoder's table names its package: rxing up to 0.12.x, the qrcode-ai-rxing fork after,
+        # so a recipe judges the archive of the release it names, whichever that is.
+        report.check(re.search(r"\[profile\.release\.package\.(?:rxing|qrcode-ai-rxing)\]\s*\n"
+                               r"overflow-checks = true", workspace)
                      and not PANIC.search(workspace), "archive: rxing overflow checks, no panic=abort",
                      "archive: the workspace release profile changed")
         lock = crate_checksums(member("Cargo.lock").decode())
