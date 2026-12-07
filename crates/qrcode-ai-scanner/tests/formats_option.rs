@@ -212,6 +212,7 @@ fn listing_what_an_image_holds_reads_what_an_unrestricted_scan_reads() {
         Symbology::DataBar,
         Symbology::DataBarExpanded,
         Symbology::Telepen,
+        Symbology::DataBarLimited,
     ] {
         assert!(checked.contains(&symbology), "{symbology:?} is witnessed");
     }

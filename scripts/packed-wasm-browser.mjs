@@ -187,6 +187,7 @@ const linearCases = [
   ['symbology/code93-bwipp-checked.png', [['code93', 'SCANNER-93']]],
   ['symbology/databar-small-regression.png', [['data_bar', '09506000134352']]],
   ['symbology/databar-expanded-bwipp-regression.png', [['data_bar_expanded', '(01)09506000134352(10)DEMO']]],
+  ['symbology/databar-limited-gtin.png', [['data_bar_limited', '09506000134352']]],
   ['invalid/code93-missing-checks.png', []],
   ['invalid/databar-expanded-acfd.png', []],
 ].map(([file, expected]) => ({ file, expected, bytes: [...readFileSync(join(root, 'fixtures', file))] }));

@@ -1415,7 +1415,10 @@ mod tests {
                 conformant, issues, ..
             }) => {
                 assert!(!conformant);
-                assert!(issues.iter().any(|i| i.contains("check digit")), "{issues:?}");
+                assert!(
+                    issues.iter().any(|i| i.contains("check digit")),
+                    "{issues:?}"
+                );
             }
             other => panic!("got {other:?}"),
         }

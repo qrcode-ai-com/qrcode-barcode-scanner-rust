@@ -3107,6 +3107,45 @@ fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
     }
 }
 
+#[test]
+fn p8_a_databar_limited_is_its_gtin_14() {
+    // `databarlimited` `(01)09506000134352`: ISO/IEC 24724 DataBar Limited
+    // carries AI (01) and a GTIN-14 whose indicator digit is 0 or 1, read
+    // as `]e0` `(01)09506000134352` by zxing-cpp. The scanner publishes it
+    // as DataBar: the 14 digits, `]e0`, AI (01), once an independent read
+    // confirmed it.
+    for profile in [ScanProfile::Frame, ScanProfile::Full] {
+        let report = scan_with(
+            &fixture("symbology/databar-limited-gtin.png"),
+            profile.clone(),
+            None,
+        );
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::DataBarLimited, "{profile:?}");
+        assert_content(d, DATABAR_GTIN, &format!("Limited {profile:?}"));
+        assert_eq!(payload(d), wire(GS1_GTIN_ONLY), "{profile:?}");
+    }
+}
+
+#[test]
+fn p9_a_databar_limited_linked_to_a_composite_component_is_its_gtin() {
+    // `databarlimitedcomposite` `(01)09506000134352|(10)ABC123`: the linear
+    // component's linkage flag is set; the decoder takes it off the value,
+    // as zxing-cpp reads the linear part (`]e0` `(01)09506000134352`), and
+    // the 2D component is not read (p7).
+    for profile in [ScanProfile::Frame, ScanProfile::Full] {
+        let report = scan_with(
+            &fixture("symbology/databar-limited-composite-linked.png"),
+            profile.clone(),
+            None,
+        );
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::DataBarLimited, "{profile:?}");
+        assert_content(d, DATABAR_GTIN, &format!("Limited composite {profile:?}"));
+        assert_eq!(payload(d), wire(GS1_GTIN_ONLY), "{profile:?}");
+    }
+}
+
 // ------------------------------------------------------------ S · GS1 syntax
 //
 // bwip-js 4.11.4 renders (fixtures/symbology/CONTENT-FIXTURES.md § GS1 syntax

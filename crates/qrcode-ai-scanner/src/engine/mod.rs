@@ -1120,6 +1120,44 @@ mod tests {
 
     #[cfg(feature = "engine-rxing")]
     #[test]
+    fn databar_limited_is_measured_on_its_outer_bar_edges_in_every_turn() {
+        // bwip-js `databarlimited`, 388 × 137, 4 px modules: its first bar
+        // starts at x = 48 and its last bar ends at x = 340 (pixels 48 to
+        // 339), on rows 48 to 88; the 48 px margins are equal, so a half
+        // turn leaves both edges where they were, and a quarter turn puts
+        // them on the column at the same distances
+        const LIMITED: &[u8] =
+            include_bytes!("../../../../fixtures/symbology/databar-limited-gtin.png");
+        let want = [48.0_f32, 340.0];
+        for quarters in 0..4u8 {
+            let luma = turned(LIMITED, quarters);
+            let reads: Vec<_> = footprints(&luma)
+                .into_iter()
+                .filter(|(_, symbology, _)| *symbology == Symbology::DataBarLimited)
+                .collect();
+            assert!(!reads.is_empty(), "turn {quarters}");
+            for (_, _, footprint) in reads {
+                assert_eq!(footprint.kind, occurrence::Kind::Segment, "turn {quarters}");
+                let [a, b] = [footprint.points[0], footprint.points[1]];
+                let (measured, across) = if quarters % 2 == 0 {
+                    ([a.x, b.x], [a.y, b.y])
+                } else {
+                    ([a.y, b.y], [a.x, b.x])
+                };
+                assert!(
+                    (measured[0] - want[0]).abs() <= 0.01 && (measured[1] - want[1]).abs() <= 0.01,
+                    "turn {quarters}: {footprint:?}, along {want:?}"
+                );
+                assert!(
+                    (across[0] - across[1]).abs() < 1e-4 && on_centre(across[0]),
+                    "turn {quarters}: one scan line on a pixel centre: {footprint:?}"
+                );
+            }
+        }
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
     fn databar_finder_points_lie_on_bar_edges_upright_and_upside_down() {
         // a finder's points are the edges of its first and last elements:
         // where the colour of the row changes, read in either direction

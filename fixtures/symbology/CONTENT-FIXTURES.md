@@ -74,7 +74,7 @@ gives the same pixels and other bytes, so only this sha256 names the file.
 
 ### GS1 linear carriers
 
-Inputs of the `p1` to `p7` rows of `tests/exact_content.rs` and of the
+Inputs of the `p1` to `p9` rows of `tests/exact_content.rs` and of the
 engine's GS1-128 unit test (spec/05 § Symbology-aware routing, spec/01
 § `fnc1`). Same writer, bwip-js 4.11.4, `bwipjs.toBuffer(options)` with
 `scale: 4, paddingwidth: 12, paddingheight: 12, backgroundcolor: 'FFFFFF'`
@@ -91,6 +91,8 @@ independent reading the tests pin against.
 | `databar-expanded-stacked-lot-serial.png` | `databarexpandedstacked` | `(01)09506000134352(10)ABC123(21)SER42` | `segments: 4` (504 × 676) | `]e0` `(01)09506000134352(10)ABC123(21)SER42` | `c35378b1e568353f4e858d05b37478b349bda06a227b880efc71f4a9f3665e6d` |
 | `itf-14-digits-bad-check.png` | `interleaved2of5` | `09506000134351` (14 digits, wrong check digit) | none (636 × 385) | `]I0` `09506000134351` | `01f5e55810a6f879321c5f25515bb8dc6bbc46e0a1ad86e408eedddad7d1130a` |
 | `databar-omni-composite-linked.png` | `databaromnicomposite` | `(01)09506000134352\|(10)ABC123` (linkage flag set, CC-A component above) | none (496 × 256) | `]e0` `(01)09506000134352` (the linear component; the 2D component is not read) | `8ebb366f042de914286d18926bdcfabd62b57fb4f0e143d2dd031f76277c197b` |
+| `databar-limited-gtin.png` | `databarlimited` | `(01)09506000134352` | none (388 × 137) | `]e0` `(01)09506000134352` | `edfa5ebf7ca399fd7234d08c381a5c955b4915ca0bc812036bd77296811307b8` |
+| `databar-limited-composite-linked.png` | `databarlimitedcomposite` | `(01)09506000134352\|(10)ABC123` (linkage flag set, CC-A component above) | none (388 × 172) | `]e0` `(01)09506000134352` (the linear component; the 2D component is not read) | `ee6c7f5a209103d149dfa712993464525f47cda891874e7be1deb1430a1a8240` |
 
 The same zxing-cpp reads `itf14.png` as `]I1` `15400141288763`, `code128.png`
 as `]C0` `QRCAI-0042`, `code128-stock-4827.png` as `]C0` `STOCK-4827`,

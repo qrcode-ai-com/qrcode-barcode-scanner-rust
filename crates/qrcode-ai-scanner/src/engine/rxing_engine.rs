@@ -3115,6 +3115,11 @@ mod tests {
                 Symbology::DataBarExpanded,
                 "(01)09506000134352(10)DEMO",
             ),
+            (
+                "symbology/databar-limited-gtin.png",
+                Symbology::DataBarLimited,
+                "09506000134352",
+            ),
         ] {
             let original = fixture(path);
             let longest = original.width().max(original.height());
