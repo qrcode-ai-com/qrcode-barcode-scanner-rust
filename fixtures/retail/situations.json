@@ -1,0 +1,536 @@
+{
+  "schema": "qrscan-retail-situations/1",
+  "about": "A self-run replay of the 35 tests of the GS1 2D Barcodes in Retail test suite (release 1.1), not a GS1 certification: each situation mirrors one test, cited by its number, rendered with this project's own GTINs and values (RETAIL-FIXTURES.md). Scan each file with no budget in every profile listed: the detections, compared as a set keyed by symbology and text, are exactly those listed. mode1 and mode2 record the expected retail transmission of each item, its members and source keyed as symbology:text; suite says how that transmission relates to the forms the test accepts (exact, order, form or n/a, one per item, joined by +).",
+  "profiles": ["full", "frame"],
+  "situations": [
+    {
+      "id": "r01",
+      "mirrors": "test 01",
+      "file": "symbology/ean8.png",
+      "detections": [
+        {"symbology": "ean8", "text": "96385074", "identifier": "]E4", "kind": "gs1", "conformant": true, "gtin": "00000096385074"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00000096385074", "gtin_native": "96385074", "members": ["ean8:96385074"], "source": "ean8:96385074", "syntax": "plain", "data": "96385074"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00000096385074", "gtin_native": "96385074", "members": ["ean8:96385074"], "source": "ean8:96385074", "syntax": "plain", "data": "96385074"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r02",
+      "mirrors": "test 02",
+      "file": "symbology/upca.png",
+      "detections": [
+        {"symbology": "upc_a", "text": "036000291452", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "gtin_native": "036000291452", "members": ["upc_a:036000291452"], "source": "upc_a:036000291452", "syntax": "plain", "data": "036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "gtin_native": "036000291452", "members": ["upc_a:036000291452"], "source": "upc_a:036000291452", "syntax": "plain", "data": "036000291452"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r03",
+      "mirrors": "test 03",
+      "file": "symbology/ean13.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r04",
+      "mirrors": "test 04",
+      "file": "retail/r04-gs1dm-gtin12.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "0100036000291452", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:0100036000291452"], "source": "data_matrix:0100036000291452", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:0100036000291452"], "source": "data_matrix:0100036000291452", "syntax": "element_string", "data": "0100036000291452"}
+      ]},
+      "suite": {"mode1": "form", "mode2": "exact"}
+    },
+    {
+      "id": "r05",
+      "mirrors": "test 05",
+      "file": "retail/r05-qr-dl-gtin.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352"], "source": "qr_code:https://id.gs1.org/01/09506000134352", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352"], "source": "qr_code:https://id.gs1.org/01/09506000134352", "syntax": "element_string", "data": "0109506000134352"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "n/a"}
+    },
+    {
+      "id": "r06",
+      "mirrors": "test 06",
+      "file": "retail/r06-dm-dl-gtin.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352"], "source": "data_matrix:https://id.gs1.org/01/09506000134352", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352"], "source": "data_matrix:https://id.gs1.org/01/09506000134352", "syntax": "element_string", "data": "0109506000134352"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "n/a"}
+    },
+    {
+      "id": "r07",
+      "mirrors": "test 07",
+      "file": "retail/r07-qr-dl-gtin-reversed.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352"], "source": "qr_code:https://id.gs1.org/01/09506000134352", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352"], "source": "qr_code:https://id.gs1.org/01/09506000134352", "syntax": "element_string", "data": "0109506000134352"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "n/a"}
+    },
+    {
+      "id": "r08",
+      "mirrors": "test 08",
+      "file": "retail/r08-gs1dm-gtin12-reversed.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "0100036000291452", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:0100036000291452"], "source": "data_matrix:0100036000291452", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:0100036000291452"], "source": "data_matrix:0100036000291452", "syntax": "element_string", "data": "0100036000291452"}
+      ]},
+      "suite": {"mode1": "form", "mode2": "exact"}
+    },
+    {
+      "id": "r09",
+      "mirrors": "test 09",
+      "file": "symbology/upce.png",
+      "detections": [
+        {"symbology": "upc_e", "text": "01234565", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "00012345000065"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00012345000065", "gtin_native": "012345000065", "members": ["upc_e:01234565"], "source": "upc_e:01234565", "syntax": "plain", "data": "012345000065"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00012345000065", "gtin_native": "012345000065", "members": ["upc_e:01234565"], "source": "upc_e:01234565", "syntax": "plain", "data": "012345000065"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r10",
+      "mirrors": "test 10",
+      "file": "retail/r10-databar-expanded-stacked-gtin.png",
+      "detections": [
+        {"symbology": "data_bar_expanded", "text": "(01)09506000134352", "identifier": "]e0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_bar_expanded:(01)09506000134352"], "source": "data_bar_expanded:(01)09506000134352", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_bar_expanded:(01)09506000134352"], "source": "data_bar_expanded:(01)09506000134352", "syntax": "element_string", "data": "0109506000134352"}
+      ]},
+      "suite": {"mode1": "form", "mode2": "exact"}
+    },
+    {
+      "id": "r11",
+      "mirrors": "test 11",
+      "file": "retail/r11-dm-not-gs1.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "INT-4827-A", "identifier": "]d1", "kind": "text", "conformant": null, "gtin": null}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": []},
+      "mode2": {"gtin_conflict": false, "packs": []},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r12",
+      "mirrors": "test 12",
+      "file": "retail/r12-qr-url.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://qrcode-ai.com/p/4827", "identifier": "]Q1", "kind": "url", "conformant": null, "gtin": null}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": []},
+      "mode2": {"gtin_conflict": false, "packs": []},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r13",
+      "mirrors": "test 13",
+      "file": "retail/r13-gs1dm-gtin-expiry.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "010003600029145217271231", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:010003600029145217271231"], "source": "data_matrix:010003600029145217271231", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:010003600029145217271231"], "source": "data_matrix:010003600029145217271231", "syntax": "element_string", "data": "010003600029145217271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r14",
+      "mirrors": "test 14",
+      "file": "retail/r14-gs1dm-expiry-first.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "172712310100036000291452", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:172712310100036000291452"], "source": "data_matrix:172712310100036000291452", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:172712310100036000291452"], "source": "data_matrix:172712310100036000291452", "syntax": "element_string", "data": "172712310100036000291452"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r15",
+      "mirrors": "test 15",
+      "file": "retail/r15-gs1dm-gtin-expiry-lot.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "01000360002914521727123110L4827", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:01000360002914521727123110L4827"], "source": "data_matrix:01000360002914521727123110L4827", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:01000360002914521727123110L4827"], "source": "data_matrix:01000360002914521727123110L4827", "syntax": "element_string", "data": "01000360002914521727123110L4827"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r16",
+      "mirrors": "test 16",
+      "file": "retail/r16-gs1dm-lot-before-serial.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "010003600029145210L4827\u001d1727123121S1001", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:010003600029145210L4827\u001d1727123121S1001"], "source": "data_matrix:010003600029145210L4827\u001d1727123121S1001", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:010003600029145210L4827\u001d1727123121S1001"], "source": "data_matrix:010003600029145210L4827\u001d1727123121S1001", "syntax": "element_string", "data": "010003600029145210L4827\u001d1727123121S1001"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r17",
+      "mirrors": "test 17",
+      "file": "retail/r17-gs1dm-net-weight.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "0100036000291452320200075017271231", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:0100036000291452320200075017271231"], "source": "data_matrix:0100036000291452320200075017271231", "syntax": "plain", "data": "00036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "members": ["data_matrix:0100036000291452320200075017271231"], "source": "data_matrix:0100036000291452320200075017271231", "syntax": "element_string", "data": "0100036000291452320200075017271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r18",
+      "mirrors": "test 18",
+      "file": "retail/r18-qr-dl-expiry.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352?17=271231", "syntax": "element_string", "data": "010950600013435217271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r19",
+      "mirrors": "test 19",
+      "file": "retail/r19-qr-dl-variant.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352/22/V2?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352/22/V2?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/22/V2?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352/22/V2?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/22/V2?17=271231", "syntax": "element_string", "data": "010950600013435222V2\u001d17271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r20",
+      "mirrors": "test 20",
+      "file": "retail/r20-qr-dl-lot.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352/10/L4827?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352/10/L4827?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352/10/L4827?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d17271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r21",
+      "mirrors": "test 21",
+      "file": "retail/r21-qr-dl-lot-serial.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d21S1001\u001d17271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r22",
+      "mirrors": "test 22",
+      "file": "retail/r22-qr-dl-net-weight.png",
+      "detections": [
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352?17=271231&3202=000750", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352?17=271231&3202=000750"], "source": "qr_code:https://id.gs1.org/01/09506000134352?17=271231&3202=000750", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["qr_code:https://id.gs1.org/01/09506000134352?17=271231&3202=000750"], "source": "qr_code:https://id.gs1.org/01/09506000134352?17=271231&3202=000750", "syntax": "element_string", "data": "0109506000134352172712313202000750"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r23",
+      "mirrors": "test 23",
+      "file": "retail/r23-dm-dl-expiry.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352?17=271231", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352?17=271231", "syntax": "element_string", "data": "010950600013435217271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r24",
+      "mirrors": "test 24",
+      "file": "retail/r24-dm-dl-variant.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352/22/V2?17=271231", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352/22/V2?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352/22/V2?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352/22/V2?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352/22/V2?17=271231", "syntax": "element_string", "data": "010950600013435222V2\u001d17271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r25",
+      "mirrors": "test 25",
+      "file": "retail/r25-dm-dl-lot.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352/10/L4827?17=271231", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352/10/L4827?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352/10/L4827?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352/10/L4827?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352/10/L4827?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d17271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r26",
+      "mirrors": "test 26",
+      "file": "retail/r26-dm-dl-lot-serial.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "data_matrix:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d21S1001\u001d17271231"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r27",
+      "mirrors": "test 27",
+      "file": "retail/r27-dm-dl-net-weight.png",
+      "detections": [
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352?17=271231&3202=000750", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352?17=271231&3202=000750"], "source": "data_matrix:https://id.gs1.org/01/09506000134352?17=271231&3202=000750", "syntax": "plain", "data": "09506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "members": ["data_matrix:https://id.gs1.org/01/09506000134352?17=271231&3202=000750"], "source": "data_matrix:https://id.gs1.org/01/09506000134352?17=271231&3202=000750", "syntax": "element_string", "data": "0109506000134352172712313202000750"}
+      ]},
+      "suite": {"mode1": "n/a", "mode2": "exact"}
+    },
+    {
+      "id": "r28",
+      "mirrors": "test 28",
+      "file": "retail/r28-upca-gs1dm.png",
+      "detections": [
+        {"symbology": "upc_a", "text": "036000291452", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "00036000291452"},
+        {"symbology": "data_matrix", "text": "0100036000291452", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "gtin_native": "036000291452", "members": ["upc_a:036000291452", "data_matrix:0100036000291452"], "source": "upc_a:036000291452", "syntax": "plain", "data": "036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "gtin_native": "036000291452", "members": ["upc_a:036000291452", "data_matrix:0100036000291452"], "source": "data_matrix:0100036000291452", "syntax": "element_string", "data": "0100036000291452"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r29",
+      "mirrors": "test 29",
+      "file": "retail/r29-ean13-qr-dl.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352"], "source": "qr_code:https://id.gs1.org/01/09506000134352", "syntax": "element_string", "data": "0109506000134352"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r30",
+      "mirrors": "test 30",
+      "file": "retail/r30-ean13-dm-dl.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "data_matrix", "text": "https://id.gs1.org/01/09506000134352", "identifier": "]d1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "data_matrix:https://id.gs1.org/01/09506000134352"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "data_matrix:https://id.gs1.org/01/09506000134352"], "source": "data_matrix:https://id.gs1.org/01/09506000134352", "syntax": "element_string", "data": "0109506000134352"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r31",
+      "mirrors": "test 31",
+      "file": "retail/r31-upca-gs1dm-full.png",
+      "detections": [
+        {"symbology": "upc_a", "text": "036000291452", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "00036000291452"},
+        {"symbology": "data_matrix", "text": "01000360002914521727123110L4827\u001d21S1001", "identifier": "]d2", "kind": "gs1", "conformant": true, "gtin": "00036000291452"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "gtin_native": "036000291452", "members": ["upc_a:036000291452", "data_matrix:01000360002914521727123110L4827\u001d21S1001"], "source": "upc_a:036000291452", "syntax": "plain", "data": "036000291452"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "00036000291452", "gtin_native": "036000291452", "members": ["upc_a:036000291452", "data_matrix:01000360002914521727123110L4827\u001d21S1001"], "source": "data_matrix:01000360002914521727123110L4827\u001d21S1001", "syntax": "element_string", "data": "01000360002914521727123110L4827\u001d21S1001"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "exact"}
+    },
+    {
+      "id": "r32",
+      "mirrors": "test 32",
+      "file": "retail/r32-ean13-qr-dl-full.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d21S1001\u001d17271231"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "order"}
+    },
+    {
+      "id": "r33",
+      "mirrors": "test 33",
+      "file": "retail/r33-ean13-qr-dl-dm-not-gs1.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "data_matrix", "text": "INT-4827-A", "identifier": "]d1", "kind": "text", "conformant": null, "gtin": null}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d21S1001\u001d17271231"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "order"}
+    },
+    {
+      "id": "r34",
+      "mirrors": "test 34",
+      "file": "retail/r34-ean13-qr-dl-qr-url.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "qr_code", "text": "https://qrcode-ai.com/p/4827", "identifier": "]Q1", "kind": "url", "conformant": null, "gtin": null}
+      ],
+      "mode1": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": false, "packs": [
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352", "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231", "syntax": "element_string", "data": "010950600013435210L4827\u001d21S1001\u001d17271231"}
+      ]},
+      "suite": {"mode1": "exact", "mode2": "order"}
+    },
+    {
+      "id": "r35",
+      "mirrors": "test 35",
+      "file": "retail/r35-ean13-qr-dl-other-gtin.png",
+      "detections": [
+        {"symbology": "ean13", "text": "9506000134352", "identifier": "]E0", "kind": "gs1", "conformant": true, "gtin": "09506000134352"},
+        {"symbology": "qr_code", "text": "https://id.gs1.org/01/09506000134369/10/L4827/21/S1001?17=271231", "identifier": "]Q1", "kind": "gs1_digital_link", "conformant": true, "gtin": "09506000134369"}
+      ],
+      "mode1": {"gtin_conflict": true, "packs": [
+        {"gtin": "09506000134369", "members": ["qr_code:https://id.gs1.org/01/09506000134369/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134369/10/L4827/21/S1001?17=271231", "syntax": "plain", "data": "09506000134369"},
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "mode2": {"gtin_conflict": true, "packs": [
+        {"gtin": "09506000134369", "members": ["qr_code:https://id.gs1.org/01/09506000134369/10/L4827/21/S1001?17=271231"], "source": "qr_code:https://id.gs1.org/01/09506000134369/10/L4827/21/S1001?17=271231", "syntax": "element_string", "data": "010950600013436910L4827\u001d21S1001\u001d17271231"},
+        {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": ["ean13:9506000134352"], "source": "ean13:9506000134352", "syntax": "plain", "data": "9506000134352"}
+      ]},
+      "suite": {"mode1": "form+exact", "mode2": "order+exact"}
+    }
+  ]
+}
