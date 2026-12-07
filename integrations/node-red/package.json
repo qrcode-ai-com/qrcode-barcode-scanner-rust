@@ -47,5 +47,13 @@
   "devDependencies": {
     "node-red": "5.0.10",
     "node-red-node-test-helper": "0.3.6"
+  },
+  "overrides": {
+    "@node-red/editor-api": {
+      "ws": "^7.5.14"
+    },
+    "@node-red/nodes": {
+      "ws": "^7.5.14"
+    }
   }
 }

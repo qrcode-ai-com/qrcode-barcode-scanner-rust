@@ -26,6 +26,9 @@
     "zod": "4.3.6"
   },
   "overrides": {
-    "nanoid": "$nanoid"
+    "nanoid": "$nanoid",
+    "engine.io-client": {
+      "ws": "^8.23.1"
+    }
   }
 }
