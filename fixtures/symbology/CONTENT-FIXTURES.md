@@ -102,17 +102,22 @@ as `]C0` `QRCAI-0042`, `code128-stock-4827.png` as `]C0` `STOCK-4827`,
 
 ### GS1 syntax witnesses
 
-Inputs of the `s1` to `s7` rows of `tests/exact_content.rs` (spec/05
-§ GS1 syntax, spec/01 § `fnc1`): AIs outside the GS1 Barcode Syntax
-Dictionary, dates checked by its linters, and FNC1 data in Aztec Code,
-which is not a GS1 data carrier. Same writer and base options as the GS1
-linear carriers above (bwip-js 4.11.4, `bwipjs.toBuffer(options)` with
-`scale: 4, paddingwidth: 12, paddingheight: 12, backgroundcolor: 'FFFFFF'`)
-plus the options listed; each was regenerated with those options and
-matched the committed bytes. In `parsefnc` input `^FNC1` is an FNC1; in
-`parse` input `^029` is the character GS (0x1D) as data. zxing-cpp 3.1.1
-reads each back with the identifier and text listed: its text is the
-bracketed form when it can resolve every AI, else the transmitted data.
+Inputs of the `s1` to `s11` rows of `tests/exact_content.rs` (spec/05
+§ GS1 syntax, § GS1 Digital Link, spec/01 § `fnc1`): AIs outside the GS1
+Barcode Syntax Dictionary, dates checked by its linters, FNC1 data in Aztec
+Code, which is not a GS1 data carrier, and a GS1 Digital Link URI in four
+symbologies that are not GS1 Digital Link carriers (`s8` to `s11`). Same
+writer and base options as the GS1 linear carriers above (bwip-js 4.11.4,
+`bwipjs.toBuffer(options)` with `scale: 4, paddingwidth: 12,
+paddingheight: 12, backgroundcolor: 'FFFFFF'`) plus the options listed;
+each of `s1` to `s7` was regenerated with those options and matched the
+committed bytes. In `parsefnc` input `^FNC1` is an FNC1; in `parse` input
+`^029` is the character GS (0x1D) as data; the Digital Link inputs are
+plain text, with no parse option. zxing-cpp 3.1.1 reads each back with the
+identifier and text listed: its text is the bracketed form when it can
+resolve every AI, else the transmitted data. The PDF417 witness keeps the
+`pdf417` prefix that the fixture walkers skip (rxing breaks PDF417 codeword
+ties in hash order), so only its own row reads it.
 
 | File | `bcid` | Input | Extra options (size) | zxing-cpp reads | sha256 |
 |---|---|---|---|---|---|
@@ -123,6 +128,10 @@ bracketed form when it can resolve every AI, else the transmitted data.
 | `d6-date-month-13.png` | `qrcode` | `^FNC1010950600013435217271331` (month 13) | `parsefnc: true` (264 × 264) | `]Q3` `(01)09506000134352(17)271331` | `10a765a7d8910eb52f7ea1ca7228780c20c0fb7725d0117bf3e09db672cfc2e1` |
 | `d7-aztec-fnc1.png` | `azteccode` | `^FNC1010950600013435210ABC123^FNC121SER42` (FNC1 in first position, FLG(0)) | `parsefnc: true` (280 × 280) | `]z1` `(01)09506000134352(10)ABC123(21)SER42` | `fb94aedf33583e19512df1e3aabd1d481e856d980e126ed817609c43290524ae` |
 | `d7-aztec-literal-gs.png` | `azteccode` | `^029010950600013435210ABC123` (a GS character as data, no FNC1) | `parse: true` (280 × 280) | `]z0` GS + `010950600013435210ABC123` | `219afc75002df741728c6fab7682243d7d2661243c0f513812d8445670744a3c` |
+| `d8-aztec-digital-link.png` | `azteccode` | `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` (the URI of `spec/examples/gs1-digital-link.json`) | none (312 × 312) | `]z0` `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | `b8a4c8427a160639641a61b84582bac531e39331e2c7f4e651fcf800d3a0f8bc` |
+| `pdf417-digital-link.png` | `pdf417` | `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | none (644 × 228) | `]L2` `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | `5b09263367d438112c7d3504f0e9266643a9501f5964bb6d1523570a44239916` |
+| `d8-code128-digital-link.png` | `code128` | `https://id.gs1.org/01/09506000134352` | `scale: 2` (778 × 193) | `]C0` `https://id.gs1.org/01/09506000134352` | `fb071cbf55dddb0c27857297a92e8aee22bc47891658ac3f66c5e22dcd756cf0` |
+| `d8-rmqr-digital-link.png` | `rectangularmicroqrcode` | `https://id.gs1.org/01/09506000134352` | `version: 'R13x77'` (712 × 200) | `]Q1` `https://id.gs1.org/01/09506000134352` | `6b837b425a2de7b11b39b57bc842c41314c6700f0125648e0b5191d1e7a12ada` |
 
 ### Symbology identifier witnesses
 

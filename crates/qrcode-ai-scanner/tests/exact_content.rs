@@ -3254,6 +3254,57 @@ fn s7_a_gs_character_as_aztec_data_stays_in_the_text() {
     );
 }
 
+#[test]
+fn s8_a_digital_link_in_aztec_is_not_conformant_and_keeps_its_data() {
+    // the URI of the spec's Digital Link golden in Aztec Code (zxing-cpp:
+    // `]z0`, the URI). GS1 applications expect a Digital Link in a QR Code or
+    // a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10): the golden's payload, not
+    // conformant, the carrier issue first, the element string and the
+    // canonical URI kept
+    assert_gs1_witness(
+        "d8-aztec-digital-link.png",
+        Symbology::Aztec,
+        r#"{"text":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx","charset":"utf8","symbology_identifier":"]z0"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":false,"issues":["Aztec Code is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"}"#,
+    );
+}
+
+#[test]
+fn s9_a_digital_link_in_pdf417_is_not_conformant() {
+    // the same URI in PDF417 (zxing-cpp: `]L2`); the file name keeps the
+    // `pdf417` prefix the fixture walkers skip
+    assert_gs1_witness(
+        "pdf417-digital-link.png",
+        Symbology::Pdf417,
+        r#"{"text":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx","charset":"utf8","symbology_identifier":"]L2"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":false,"issues":["PDF417 is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"}"#,
+    );
+}
+
+#[test]
+fn s10_a_digital_link_in_code_128_is_not_conformant() {
+    // a GTIN-only URI as plain Code 128 data, no FNC1 (zxing-cpp: `]C0`):
+    // Code 128 carries GS1 element strings as GS1-128, never a Digital Link
+    assert_gs1_witness(
+        "d8-code128-digital-link.png",
+        Symbology::Code128,
+        r#"{"text":"https://id.gs1.org/01/09506000134352","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUy","charset":"utf8","symbology_identifier":"]C0"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["Code 128 is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352"}"#,
+    );
+}
+
+#[test]
+fn s11_a_digital_link_in_rmqr_is_not_conformant() {
+    // the GTIN-only URI in an rMQR R13x77 (zxing-cpp: `]Q1`): of the QR
+    // family, only QR Code is a Digital Link carrier
+    assert_gs1_witness(
+        "d8-rmqr-digital-link.png",
+        Symbology::RectangularMicroQrCode,
+        r#"{"text":"https://id.gs1.org/01/09506000134352","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUy","charset":"utf8","symbology_identifier":"]Q1"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["rMQR is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352"}"#,
+    );
+}
+
 // ------------------------------------------------------------ R · re-read
 
 /// The rxing-only artistic ECI renders of the re-read rows (R1–R6):
