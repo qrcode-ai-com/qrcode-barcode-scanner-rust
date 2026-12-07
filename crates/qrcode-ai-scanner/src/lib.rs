@@ -85,6 +85,7 @@ pub mod fuzzing {
         let _ = crate::classify_aim_application(text, false);
         for symbology in [
             crate::Symbology::DataBar,
+            crate::Symbology::DataBarLimited,
             crate::Symbology::DataBarExpanded,
             crate::Symbology::Itf,
         ] {
@@ -467,11 +468,11 @@ fn build_report(
             // payload routing (spec/05): FNC1-first data is an element
             // string (not conformant, with a carrier issue, in a symbology
             // that is no GS1 carrier); retail 1D symbols ARE a GTIN (AI 01
-            // semantics), and so are GS1 DataBar and a check-digit-valid ITF-14, while
-            // DataBar Expanded's bracketed text is an element string; text
-            // the scanner could not read is text; FNC1-second data belongs
-            // to an AIM application; everything else goes through the text
-            // classifier
+            // semantics), and so are GS1 DataBar, DataBar Limited and a
+            // check-digit-valid ITF-14, while DataBar Expanded's bracketed
+            // text is an element string; text the scanner could not read is
+            // text; FNC1-second data belongs to an AIM application;
+            // everything else goes through the text classifier
             let payload = if m.fnc1 && m.charset.is_lossy() {
                 gs1_not_parsed()
             } else if m.fnc1 {
@@ -482,7 +483,8 @@ fn build_report(
                 && let Some(payload) =
                     payload::classify_gs1_carrier(&m.text, m.symbology, m.linked_composite)
             {
-                // GS1 DataBar, DataBar Expanded in bracketed form, ITF-14
+                // GS1 DataBar and DataBar Limited, DataBar Expanded in
+                // bracketed form, ITF-14
                 payload
             } else if m.charset.is_lossy() {
                 Payload::Text

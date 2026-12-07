@@ -68,6 +68,7 @@ fn map_symbology(format: rxing::BarcodeFormat) -> Option<Symbology> {
         F::RSS_14 => Symbology::DataBar,
         F::RSS_EXPANDED => Symbology::DataBarExpanded,
         F::TELEPEN => Symbology::Telepen,
+        F::RSS_LIMITED => Symbology::DataBarLimited,
         // UPC_EAN_EXTENSION add-ons + UNSUPORTED_FORMAT: never published
         F::UPC_EAN_EXTENSION | F::DXFilmEdge | F::UNSUPORTED_FORMAT => return None,
     })
@@ -84,7 +85,7 @@ fn parse_ec(s: &str) -> Option<EcLevel> {
 }
 
 /// Every symbology an rxing pass can be restricted to.
-const SYMBOLOGIES: [Symbology; 19] = [
+const SYMBOLOGIES: [Symbology; 20] = [
     Symbology::QrCode,
     Symbology::MicroQrCode,
     Symbology::RectangularMicroQrCode,
@@ -104,6 +105,7 @@ const SYMBOLOGIES: [Symbology; 19] = [
     Symbology::DataBar,
     Symbology::DataBarExpanded,
     Symbology::Telepen,
+    Symbology::DataBarLimited,
 ];
 
 /// The rxing format set of a caller's symbology set.
@@ -138,6 +140,7 @@ fn formats_for(only: Symbology) -> std::collections::HashSet<rxing::BarcodeForma
         Symbology::DataBar => F::RSS_14,
         Symbology::DataBarExpanded => F::RSS_EXPANDED,
         Symbology::Telepen => F::TELEPEN,
+        Symbology::DataBarLimited => F::RSS_LIMITED,
     };
     std::collections::HashSet::from([format])
 }
@@ -203,6 +206,7 @@ fn decode_until(
             F::ITF,
             F::RSS_14,
             F::RSS_EXPANDED,
+            F::RSS_LIMITED,
             F::TELEPEN,
         ])),
         super::FormatFilter::QrFamily => Some(std::collections::HashSet::from([
@@ -524,9 +528,9 @@ fn non_qr(
 ) -> Option<RawDetection> {
     let symbology = detection.symbology;
     let text = match symbology {
-        // DataBar (RSS-14) carries a GTIN-14: any other text is no DataBar
-        // the reader decoded
-        Symbology::DataBar => {
+        // DataBar (RSS-14) and DataBar Limited carry a GTIN-14: any other
+        // text is no DataBar the reader decoded
+        Symbology::DataBar | Symbology::DataBarLimited => {
             let (gtin, linked) = databar_gtin(result.getText())?;
             detection.linked_composite = linked;
             gtin
@@ -1149,7 +1153,8 @@ fn unprojected(p: rxing::Point) -> bool {
 /// partial points. Data Matrix and Aztec: their four corners. PDF417: the
 /// symbol corners of its eight vertices (TL, BL, TR, BR, then the codeword
 /// area's four) when all are present — missing vertices lose their index,
-/// so fewer are partial. Linear symbologies: the scan line's two points.
+/// so fewer are partial. Linear symbologies: the scan line's two points
+/// (`DataBar` Limited's are its first and last bar pixels on that line).
 /// `DataBar` and its Expanded form: the finder spans, partial. `MaxiCode`:
 /// its points, partial, if any (rxing 0.9.3 reports none).
 fn footprint(symbology: Symbology, reader: Option<Reader>, points: &[rxing::Point]) -> Footprint {
@@ -1209,14 +1214,17 @@ fn reads_as(raw: &[u8], text: &str) -> bool {
 }
 
 /// Whether a non-QR read waits for a read at an independent scale before the
-/// walk publishes it: UPC-E, `DataBar` and `DataBar` Expanded — rxing reads them
-/// out of module noise, and a check digit or a checksum is all that guards
-/// their payload — and PDF417 at error-correction level 0 or 1, or at no
-/// stated level: `2^(level + 1)` EC codewords, two or four, barely refuse a
-/// misread.
+/// walk publishes it: UPC-E, `DataBar`, `DataBar` Limited and `DataBar`
+/// Expanded — rxing reads them out of module noise, and a check digit or a
+/// checksum is all that guards their payload — and PDF417 at
+/// error-correction level 0 or 1, or at no stated level: `2^(level + 1)` EC
+/// codewords, two or four, barely refuse a misread.
 fn needs_confirmation(symbology: Symbology, ec_level: Option<&str>) -> bool {
     match symbology {
-        Symbology::UpcE | Symbology::DataBar | Symbology::DataBarExpanded => true,
+        Symbology::UpcE
+        | Symbology::DataBar
+        | Symbology::DataBarLimited
+        | Symbology::DataBarExpanded => true,
         Symbology::Pdf417 => ec_level
             .and_then(|level| level.parse::<u8>().ok())
             .is_none_or(|level| level < 2),
@@ -2070,6 +2078,7 @@ mod tests {
             (F::MAXICODE, "maxi", None, None),
             (F::RSS_14, "09506000134352", None, Some("]e0")),
             (F::RSS_EXPANDED, "(01)09506000134352", None, Some("]e0")),
+            (F::RSS_LIMITED, "09506000134352", None, Some("]e0")),
         ] {
             for identifier in ["", "]X9"] {
                 assert_eq!(
@@ -2453,6 +2462,7 @@ mod tests {
         assert!(waits(F::UPC_E, "04917052", "]E0", None));
         assert!(waits(F::RSS_14, "09506000134352", "]e0", None));
         assert!(waits(F::RSS_EXPANDED, "(01)09955188000001", "]e0", None));
+        assert!(waits(F::RSS_LIMITED, "09506000134352", "]e0", None));
         // PDF417 at level 0 or 1 (2 or 4 EC codewords) or no stated level
         for level in [Some("0"), Some("1"), None] {
             assert!(waits(F::PDF_417, "pdf", "]L2", level), "{level:?}");
@@ -3260,7 +3270,12 @@ mod tests {
         // linear symbologies: the scan line's two points; any other count
         // (an add-on's points appended) is partial
         let line = [(3.0, 20.0), (45.0, 20.0), (90.0, 20.0), (120.0, 20.0)];
-        for symbology in [Symbology::Ean13, Symbology::Code128, Symbology::Itf] {
+        for symbology in [
+            Symbology::Ean13,
+            Symbology::Code128,
+            Symbology::Itf,
+            Symbology::DataBarLimited,
+        ] {
             let two = &line[..2];
             assert_eq!(footprint(symbology, None, two), measured(Segment, two));
             for n in [1, 3, 4] {

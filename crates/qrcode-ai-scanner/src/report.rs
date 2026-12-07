@@ -146,12 +146,17 @@ pub enum Symbology {
     DataBarExpanded,
     /// Telepen.
     Telepen,
+    /// GS1 `DataBar` Limited (ISO/IEC 24724): a GTIN-14 whose indicator
+    /// digit is 0 or 1. Last in declaration order, so no earlier
+    /// symbology's position in [`Symbology::ALL`] or bit in a format set
+    /// moves.
+    DataBarLimited,
 }
 
 impl Symbology {
     /// Every symbology, in declaration order — the order of
     /// `trace.formats`.
-    pub const ALL: [Self; 19] = [
+    pub const ALL: [Self; 20] = [
         Self::QrCode,
         Self::MicroQrCode,
         Self::RectangularMicroQrCode,
@@ -171,6 +176,7 @@ impl Symbology {
         Self::DataBar,
         Self::DataBarExpanded,
         Self::Telepen,
+        Self::DataBarLimited,
     ];
 
     /// The wire name of the symbology (`qr_code`, `ean13`, … — the
@@ -197,6 +203,7 @@ impl Symbology {
             Self::DataBar => "data_bar",
             Self::DataBarExpanded => "data_bar_expanded",
             Self::Telepen => "telepen",
+            Self::DataBarLimited => "data_bar_limited",
         }
     }
 
@@ -242,6 +249,7 @@ impl Symbology {
                 | Self::DataBar
                 | Self::DataBarExpanded
                 | Self::Telepen
+                | Self::DataBarLimited
         )
     }
 }
@@ -1371,6 +1379,7 @@ mod tests {
             (Symbology::DataBar, "data_bar"),
             (Symbology::DataBarExpanded, "data_bar_expanded"),
             (Symbology::Telepen, "telepen"),
+            (Symbology::DataBarLimited, "data_bar_limited"),
         ] {
             assert_eq!(
                 serde_json::to_value(sym).unwrap(),
@@ -1539,6 +1548,7 @@ mod tests {
             Symbology::Code39,
             Symbology::DataBar,
             Symbology::Telepen,
+            Symbology::DataBarLimited,
         ] {
             assert!(!sym.is_qr_family(), "{sym:?} is NOT QR-family"); // kills `-> true`
         }
@@ -1563,6 +1573,7 @@ mod tests {
             Symbology::Code128,
             Symbology::Itf,
             Symbology::DataBar,
+            Symbology::DataBarLimited,
         ] {
             assert!(!sym.is_retail_gtin(), "{sym:?} is NOT a retail GTIN"); // kills `-> true`
         }

@@ -234,7 +234,7 @@ const SYMBOLOGIES = [
   ['code39', 'Code 39', 'linear'], ['code93', 'Code 93', 'linear'],
   ['codabar', 'Codabar', 'linear'], ['itf', 'ITF', 'linear'],
   ['data_bar', 'GS1 DataBar', null], ['data_bar_expanded', 'GS1 DataBar Expanded', null],
-  ['telepen', 'Telepen', 'linear'],
+  ['telepen', 'Telepen', 'linear'], ['data_bar_limited', 'GS1 DataBar Limited', 'linear'],
 ];
 const FAMILY_LABELS = {
   matrix: '2D matrix code', stacked: '2D stacked code', linear: '1D barcode',
@@ -826,7 +826,7 @@ test('U9 quadRegion follows the winding: reversed input bounds the same region',
 
 test('U10 symbologyFamily follows the family table', () => {
   const symbologyFamily = api('symbologyFamily');
-  assert.equal(SYMBOLOGIES.length, 19, 'the 19 wire ids');
+  assert.equal(SYMBOLOGIES.length, 20, 'the 20 wire ids');
   for (const [id, , family] of SYMBOLOGIES) assert.equal(symbologyFamily(id), family, id);
   for (const id of ['data_bar', 'data_bar_expanded', 'future_code']) {
     assert.equal(symbologyFamily(id), null, id);

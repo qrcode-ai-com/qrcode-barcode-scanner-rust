@@ -97,7 +97,7 @@ const MAX_PASSED: usize = 8;
 const MAX_FILTER_BRIDGES: u32 = 256;
 
 /// The formats rxing reads along scan lines.
-const LINEAR: [BarcodeFormat; 13] = [
+const LINEAR: [BarcodeFormat; 14] = [
     F::UPC_A,
     F::UPC_E,
     F::EAN_13,
@@ -109,6 +109,7 @@ const LINEAR: [BarcodeFormat; 13] = [
     F::ITF,
     F::RSS_14,
     F::RSS_EXPANDED,
+    F::RSS_LIMITED,
     F::TELEPEN,
     F::UPC_EAN_EXTENSION,
 ];
@@ -626,7 +627,11 @@ fn pdf417_points(raw: &[rxing::Point], orientation: i32, (w, h): (f32, f32)) -> 
 /// a reversed row of its own (`rss_14_reader.rs`,
 /// `parseFoundFinderPattern`). Code 39 reports half its stop character's
 /// crop-local end (`code_39_reader.rs`: `(lastStart + lastPatternSize) / 2`):
-/// that end is recovered exactly, in any orientation.
+/// that end is recovered exactly, in any orientation. `DataBar` Limited
+/// reports its first bar's first pixel and its last bar's last pixel
+/// (`rss_limited_reader.rs`, `x_start` and `x_stop`): the second is a pixel
+/// index, so it moves one pixel the other way, and both points are the
+/// symbol's outer bar edges in any orientation.
 fn linear_points(
     format: BarcodeFormat,
     orientation: i32,
@@ -653,7 +658,8 @@ fn linear_points(
                 };
             }
             let mirrored = reversed || (format == F::RSS_14 && i >= 2);
-            let along = if mirrored { 1.0 } else { 0.0 };
+            let last_pixel = format == F::RSS_LIMITED && i == 1;
+            let along = if mirrored == last_pixel { 0.0 } else { 1.0 };
             if rotated {
                 point(p.x + 0.5, p.y + along)
             } else {
@@ -1531,6 +1537,32 @@ mod tests {
     }
 
     #[test]
+    fn databar_limited_is_measured_on_its_outer_bar_edges_in_any_orientation() {
+        // a DataBar Limited whose bars cover pixels 40..=139 of row 12 in a
+        // 200 × 150 crop: rxing reports its first and last bar pixels, 40
+        // and 139; the symbol spans the edges 40 and 140
+        let row = [(40.0, 12.5), (140.0, 12.5)];
+        assert_eq!(
+            linear_at(F::RSS_LIMITED, 0, &[(40.0, 12.0), (139.0, 12.0)]),
+            row
+        );
+        // read reversed: n - x - 1 of the reversed row's 60 and 159
+        assert_eq!(
+            linear_at(F::RSS_LIMITED, 180, &[(139.0, 12.0), (40.0, 12.0)]),
+            [(140.0, 12.5), (40.0, 12.5)]
+        );
+        // down column 12, pixels 30..=119
+        assert_eq!(
+            linear_at(F::RSS_LIMITED, 270, &[(12.0, 30.0), (12.0, 119.0)]),
+            [(12.5, 30.0), (12.5, 120.0)]
+        );
+        assert_eq!(
+            linear_at(F::RSS_LIMITED, 90, &[(12.0, 119.0), (12.0, 30.0)]),
+            [(12.5, 120.0), (12.5, 30.0)]
+        );
+    }
+
+    #[test]
     fn code_39_recovers_the_end_of_its_stop_character_in_any_orientation() {
         // a Code 39 across 40..160 of row 12, then of column 12; rxing
         // reports half its stop character's crop-local end
@@ -1985,6 +2017,7 @@ mod tests {
         the_itf_reader_reads_nothing_of_one_value: ITF,
         the_databar_reader_reads_nothing_of_one_value: RSS_14,
         the_databar_expanded_1d_reader_reads_nothing_of_one_value: RSS_EXPANDED,
+        the_databar_limited_reader_reads_nothing_of_one_value: RSS_LIMITED,
         the_telepen_reader_reads_nothing_of_one_value: TELEPEN,
         the_upc_ean_extension_reader_reads_nothing_of_one_value: UPC_EAN_EXTENSION,
     }

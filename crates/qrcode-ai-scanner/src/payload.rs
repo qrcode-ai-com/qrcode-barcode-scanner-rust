@@ -61,7 +61,8 @@ pub enum Payload {
     },
     /// GS1 element string: an FNC1-in-first-position symbol (QR `]Q3`/`]Q4`,
     /// Data Matrix, GS1-128, or a symbology that is no GS1 carrier) or a GS1
-    /// linear carrier (EAN/UPC, `DataBar`, `DataBar` Expanded, ITF-14).
+    /// linear carrier (EAN/UPC, `DataBar`, `DataBar` Limited, `DataBar`
+    /// Expanded, ITF-14).
     /// `conformant` = no issue: every element parsed and validated against
     /// the GS1 Barcode Syntax Dictionary and the association rules that hold
     /// within one symbol; each issue names its violated criterion. The
@@ -493,6 +494,8 @@ pub(crate) const LINKED_COMPOSITE_NOT_READ: &str = "linked composite component n
 ///   its digits are routed like a retail GTIN. `linked_composite`: the
 ///   linkage flag announced a 2D component the scanner did not read, so the
 ///   payload carries [`LINKED_COMPOSITE_NOT_READ`] and is not conformant.
+/// - `DataBar` Limited: the same, a GTIN-14 whose indicator digit is 0 or 1
+///   (ISO/IEC 24724), transmitted as `]e0` `01` + its 14 digits.
 /// - `DataBar` Expanded whose text is in bracketed form (`(01)…(10)…`, the
 ///   engine's rendering): the element string it denotes, classified as
 ///   FNC1 data.
@@ -507,7 +510,7 @@ pub(crate) fn classify_gs1_carrier(
     linked_composite: bool,
 ) -> Option<Payload> {
     match symbology {
-        Symbology::DataBar => {
+        Symbology::DataBar | Symbology::DataBarLimited => {
             let mut payload = classify_retail_gtin(text, symbology);
             if linked_composite
                 && let Payload::Gs1 {
@@ -604,6 +607,7 @@ pub(crate) fn not_a_gs1_carrier(symbology: Symbology) -> Option<String> {
         | Symbology::UpcE
         | Symbology::Itf
         | Symbology::DataBar
+        | Symbology::DataBarLimited
         | Symbology::DataBarExpanded => return None,
         Symbology::MicroQrCode => ("Micro QR Code", "GenSpecs 5.1.1, 5.7.1"),
         Symbology::RectangularMicroQrCode => ("rMQR", "GenSpecs 5.1.1"),
@@ -1386,6 +1390,37 @@ mod tests {
         );
     }
 
+    /// `DataBar` Limited (ISO/IEC 24724) carries AI (01) like `DataBar`: its
+    /// GTIN-14, whose indicator digit is 0 or 1, read as `01` + the 14
+    /// digits; a check digit that fails is an issue, as for `DataBar`.
+    #[test]
+    fn a_databar_limited_is_its_gtin_14() {
+        for gtin in ["09506000134352", "15400141288763"] {
+            assert_eq!(
+                classify_gs1_carrier(gtin, Symbology::DataBarLimited, false),
+                Some(linked(
+                    gs1(&[("01", gtin)], Some(gtin), &[]),
+                    &format!("https://id.gs1.org/01/{gtin}")
+                )),
+                "{gtin}"
+            );
+            assert_eq!(
+                classify_gs1_carrier(gtin, Symbology::DataBarLimited, false),
+                classify_gs1_carrier(gtin, Symbology::DataBar, false),
+                "{gtin}: routed as DataBar"
+            );
+        }
+        match classify_gs1_carrier("09506000134353", Symbology::DataBarLimited, false) {
+            Some(Payload::Gs1 {
+                conformant, issues, ..
+            }) => {
+                assert!(!conformant);
+                assert!(issues.iter().any(|i| i.contains("check digit")), "{issues:?}");
+            }
+            other => panic!("got {other:?}"),
+        }
+    }
+
     #[test]
     fn databar_expanded_brackets_denote_an_element_string() {
         let read = |text: &str| classify_gs1_carrier(text, Symbology::DataBarExpanded, false);
@@ -1516,7 +1551,12 @@ mod tests {
             other => panic!("got {other:?}"),
         }
         // GS1 carriers read exactly as classify_fnc1
-        for symbology in [Symbology::QrCode, Symbology::DataMatrix, Symbology::Code128] {
+        for symbology in [
+            Symbology::QrCode,
+            Symbology::DataMatrix,
+            Symbology::Code128,
+            Symbology::DataBarLimited,
+        ] {
             assert_eq!(not_a_gs1_carrier(symbology), None);
             assert_eq!(
                 classify_fnc1_symbol(data, symbology),
@@ -1570,7 +1610,12 @@ mod tests {
             bracketed in "[()0-9A-Z\u{1d}é]{0,40}",
             linked in proptest::bool::ANY,
         ) {
-            for symbology in [Symbology::DataBar, Symbology::DataBarExpanded, Symbology::Itf] {
+            for symbology in [
+                Symbology::DataBar,
+                Symbology::DataBarLimited,
+                Symbology::DataBarExpanded,
+                Symbology::Itf,
+            ] {
                 let _ = classify_gs1_carrier(&s, symbology, linked);
                 let _ = classify_gs1_carrier(&bracketed, symbology, linked);
             }

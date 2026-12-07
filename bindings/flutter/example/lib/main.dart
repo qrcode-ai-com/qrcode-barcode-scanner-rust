@@ -51,6 +51,7 @@ String formatName(Symbology symbology) => switch (symbology) {
   Symbology.dataBar => 'DataBar',
   Symbology.dataBarExpanded => 'DataBar Expanded',
   Symbology.telepen => 'Telepen',
+  Symbology.dataBarLimited => 'DataBar Limited',
   Symbology.unknown => 'Unknown format',
 };
 

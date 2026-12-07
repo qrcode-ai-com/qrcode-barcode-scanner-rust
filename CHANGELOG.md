@@ -95,6 +95,24 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   receives it before the core (RELEASING.md). GS1 is a registered trademark
   of GS1 AISBL; the crate is not an official GS1 product.
 
+- **GS1 DataBar Limited is read.** The decoder's new reader (below) gives
+  the scanner a twentieth symbology, `data_bar_limited`: a GTIN-14 whose
+  indicator digit is 0 or 1 (ISO/IEC 24724). It is routed like GS1 DataBar:
+  `content.text` and `raw` are the 14 digits, the identifier is `]e0`, the
+  payload is `gs1` with AI (01) and its check digit verified, and a read
+  waits for an independent confirmation like the other DataBar symbols. Its
+  place is a `segment` on the row it was read: the outer edges of its first
+  and last bars. `formats` accepts it, and `capabilities()` lists it last,
+  after `telepen`, so no other symbology moves in that list or in a format
+  set. The JSON Schema, both TypeScript declarations, the Flutter
+  `Symbology` (`dataBarLimited`) and the camera overlay (`GS1 DataBar
+  Limited`, a 1D barcode) carry it. In Rust, `Symbology`
+  (`#[non_exhaustive]`) gains `DataBarLimited`. A consumer that matches the
+  wire names exhaustively needs the new value; one that reads unknown
+  values leniently, as the contract asks (spec/01), keeps working. The
+  scanner does not read the 2D composite component of a DataBar Limited
+  symbol.
+
 ### Changed
 
 - **The decoder is qrcode-ai-rxing 0.10.0, and the minimum Rust is 1.95.**

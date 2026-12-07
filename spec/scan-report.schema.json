@@ -1299,7 +1299,8 @@
         "itf",
         "data_bar",
         "data_bar_expanded",
-        "telepen"
+        "telepen",
+        "data_bar_limited"
       ]
     },
     "AlphaMode": {

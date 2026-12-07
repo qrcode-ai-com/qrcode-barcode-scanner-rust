@@ -34,7 +34,7 @@ Every cell is built from one base image of the frame. For a matrix or a
 stacked symbology the base is the frame downscaled to a longest side of
 512 px; a smaller frame is kept as it is. A linear symbology (EAN-13, EAN-8,
 UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, DataBar, DataBar
-Expanded, Telepen) carries its data along one direction, in a frame that is
+Expanded, Telepen, DataBar Limited) carries its data along one direction, in a frame that is
 usually wide and short. From score_contract 6 its base keeps the pixel
 count of that 512 px square instead of its side: the longest side is
 `512 × √(long side ÷ short side)`, at most 2048 px and never more than the
