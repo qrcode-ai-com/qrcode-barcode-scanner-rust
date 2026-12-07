@@ -547,8 +547,8 @@ conventions):
 | EAN/UPC, Code 128, Code 39, Code 93, ITF · `rxing` | `segment` on the centre of the pixel row it decoded, inside the start and stop patterns (EAN/UPC: the centres of the outer guards; Code 128: of the start pattern and of the stop character's first eleven modules). Turned or reversed symbols move with the image. An EAN/UPC symbol read with its two- or five-digit add-on (whose digits are not published) is `partial`: the main symbol's two points, then the add-on's two (its start guard's centre and the end of its last bar), on the same row. |
 | DataBar, DataBar Expanded · `rxing` | `partial`: the edges of its finder patterns on the decoded row, upright and upside down. |
 | DataBar Limited · `rxing` | `segment` on the centre of the pixel row it decoded: the outer edges of its first and last bars. Turned or reversed symbols move with the image. |
-| Codabar, Telepen · `rxing` | `unavailable`: the pinned rxing 0.9.3 measures both from the row's first light pixel and past the stop character, so no point lies on the symbol. |
-| MaxiCode · `rxing` | `unavailable`: the pinned rxing 0.9.3 reports no points. |
+| Codabar, Telepen · `rxing` | `unavailable`: the pinned decoder (`qrcode-ai-rxing` 0.10.0, as rxing 0.9.3) measures both from the row's first light pixel and past the stop character, so no point lies on the symbol. |
+| MaxiCode · `rxing` | `unavailable`: the pinned decoder (`qrcode-ai-rxing` 0.10.0, as rxing 0.9.3) reports no points. |
 
 `reader` names the decoder that measured the geometry; it is never
 `rescue`. A rescued symbol or a grid the scanner re-derived is measured by
