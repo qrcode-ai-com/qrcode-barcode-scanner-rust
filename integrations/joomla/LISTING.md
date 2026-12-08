@@ -1,6 +1,6 @@
 # Joomla Extensions Directory listing kit · QR Code & Barcode Scanner 0.1.3
 
-Everything the owner needs to publish the package in this folder as a GitHub release and to list it in the [Joomla Extensions Directory](https://extensions.joomla.org/) (JED). Nothing has been released, submitted or uploaded: the release, the JED account, the form, the review answers and any support ticket are the owner's.
+Use this kit to prepare the GitHub release and the [Joomla Extensions Directory](https://extensions.joomla.org/) entry. On 8 December 2026 the public feed still named 0.1.2 and neither release download was available. Verify the public ZIP and feed before submitting. The tests below cover the candidate whose digest appears in this table.
 
 ## The artifact
 
@@ -17,11 +17,11 @@ To check a downloaded package, in the folder that holds it: `shasum -a 256 pkg_q
 
 ## The release and the update server
 
-The JED requires an update server for every extension submitted after 10 January 2017. The package manifest names `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml`, which is live once this folder is on `main`. That file announces 0.1.3 with this download address and the SHA-256 above:
+The JED requires an update server for every extension submitted after 10 January 2017. The package manifest names `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml`, which is live on `main`. The candidate feed in this branch announces 0.1.3 with this download address and the SHA-256 above:
 
 `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip`
 
-The address answers once the owner creates the release `joomla-v0.1.3` with that file, as below. The release page, `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/joomla-v0.1.3`, is the JED download link. No workflow creates the release: there is no privileged job, no environment and no token to set up.
+The address answers once the owner creates the release `joomla-v0.1.3` with that file, as below. Use the direct ZIP above for the JED download field once verified. Keep the release page for installation notes. No workflow creates the release: there is no privileged job, no environment and no token to set up.
 
 ## The values
 
@@ -37,9 +37,9 @@ The JED form is shown only after sign-in, so its exact fields were not read for 
 | Type | Free, non-commercial download |
 | Licence | GPLv3 or later for the extension; the separately licensed engine files are declared in `LICENSE-ENGINE.txt` and in the manifests' `<license>` tags (see the verdict below) |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/` (rule LK1, the developer's main site) |
-| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/joomla-v0.1.3`, live once the release exists (rule LK2) |
+| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip` after publication and checksum verification (rule LK2) |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla`, this folder's README (optional, rule LK4) |
-| Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` (optional, rule LK6). The planned `https://qrcode-ai-com.github.io/support/` can replace it once it is live after the owner's review. |
+| Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` (optional, rule LK6). |
 | Demo link | none: the JED accepts only a non-production demo site, and there is none |
 | Developer backlink | Declare one optional link to the developer, disabled by default and removable in the module settings. |
 | Upload | the verified `pkg_qrcodebarcodescanner-0.1.3.zip` (checklist A2.5 asks for a copy in the entry) |
@@ -80,7 +80,7 @@ The JED has no privacy form; reviewers install the package. If a reviewer asks:
 - Cookies, local storage, database tables, options: none. The package keeps nothing after it is uninstalled.
 - The credit line is off by default. When enabled it shows one visible link to the publisher homepage. Declare this optional link to the editor under checklist C2.3.6.
 
-The QR Code AI privacy, terms and support pages are planned at `https://qrcode-ai-com.github.io/privacy/`, `https://qrcode-ai-com.github.io/terms/` and `https://qrcode-ai-com.github.io/support/`. They are live after the owner's review; until then, do not put them in the form.
+The publisher’s [privacy](https://qrcode-ai-com.github.io/privacy/), [terms](https://qrcode-ai-com.github.io/terms/) and [support](https://qrcode-ai-com.github.io/support/) pages were reachable on 8 December 2026. For Joomla-specific documentation, use the module README. For technical support, use the repository issue tracker. Declare the optional developer credit and the bundled external library. The engine source, notices and build instructions are identified in `LICENSE-ENGINE.txt`.
 
 ## Licence and compiled code: the verdict
 
@@ -120,7 +120,7 @@ The name holds no "Joomla", so it needs no licence from Open Source Matters (che
 2. Create the release. In the repository, open **Releases › Draft a new release**. In **Choose a tag**, type `joomla-v0.1.3` and choose to create it on publish, with the merge commit as target. Title it `Joomla package 0.1.3`. Attach the verified zip under its own name. Untick **Set as the latest release**, so that the engine's release stays the latest, then **Publish release**.
 3. Check the download: `curl -sL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip | shasum -a 256` must print the SHA-256 above. Optionally, install the package from that address on a test site in **System › Install › Extensions › Install from URL**.
 4. Optional: send the support ticket above and wait for the answer.
-5. Optional: run the JED's own checker. It has no command line: install the latest [JEDChecker](https://github.com/joomla-extensions/jedchecker/releases) on a test site, open **Components › JED Checker**, upload the package and read the report.
+5. Repeat [JED Checker](https://github.com/joomla-extensions/jedchecker/releases/tag/3.4.0) if the ZIP changes. The 3.4.0 CheckerApi ran all 14 rules against this ZIP with Joomla 5.4.10 and 6.2.0. Both reports had zero errors, warnings and compatibility issues. Two notices flag optional author email fields. The third looks for a package language file. The outer package uses literal English labels, while the site module includes its own English language files. The update server rule checks the declaration. Verify the live download separately.
 6. Register at `https://extensions.joomla.org/register` and accept the terms of service.
 7. Open the JED profile, choose **Submit extension**, fill in the form with the values above, upload the package and the three images, and **Save**. The listing goes to the review queue.
 8. Answer the JED team's tickets from the same account. A requested change goes through a pull request in this repository, with a new version, a new release and the new `updates.xml`.
@@ -132,5 +132,4 @@ A new version follows the same path: bump the version in both manifests, `joomla
 
 - The JED may find the name `QR Code & Barcode Scanner` too descriptive (its name rules ask to "avoid overly descriptive names"). It is the product's public name; another name would be the owner's choice.
 - The QR Code AI pages `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla` and `https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla` that the README links are written by the website team; until they exist, the README is the reference.
-- Joomla 6.2.1 was a release candidate on 17 November 2026; the update file's target platform `(5\.[4-9]|6\.[0-9])` covers it. Joomla 5.4.10 is the last 5.x bugfix release and gets security fixes for one more year; the package can drop Joomla 5 in a later version.
-- The earlier 0.1.2 passed both Docker jobs. Repeat them for this build. A manual check on a hosted site and in Firefox and Safari is worth doing before the submission.
+- The [candidate CI run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48071879814) passed both Docker jobs with this ZIP. Check the jobs again on the final revision. A manual check on a hosted site and in Firefox and Safari is worth doing before the submission.

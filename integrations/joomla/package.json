@@ -5,7 +5,7 @@
   "description": "Joomla package that reads QR codes and barcodes in the visitor's browser with the published WASM",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla",
+  "homepage": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla",
   "repository": {
     "type": "git",
     "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git",

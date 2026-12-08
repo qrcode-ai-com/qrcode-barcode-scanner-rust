@@ -42,7 +42,7 @@ A Joomla package with a site module that reads the QR codes and barcodes in an i
 
 Version 0.1.3 targets Joomla 5.4 and Joomla 6, but the Joomla Extensions Directory does not list it yet and no release holds its package. Until then, install it from the package that a build of this folder writes, as shown below. The texts, images and steps for the directory are in [LISTING.md](LISTING.md).
 
-The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner Joomla guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla) and the [barcode scanner Joomla guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla) explain this module for each use. If a page is unavailable, this README and [LISTING.md](LISTING.md) remain the reference.
+The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. For setup, follow [Install](#install) below. The planned [QR code scanner Joomla guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla) and [barcode scanner Joomla guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla) were unavailable on 8 December 2026.
 
 To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the text you encoded, then compare it with what the module shows, character for character, leading zeroes included.
 
