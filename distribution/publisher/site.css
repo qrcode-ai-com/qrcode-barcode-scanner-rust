@@ -365,3 +365,39 @@ footer {
     gap: 1.6rem;
   }
 }
+
+/* The regional scanner links use native disclosure controls and work without scripts. */
+.regional-tools details {
+  border-top: 1px solid var(--border);
+}
+
+.regional-tools summary {
+  cursor: pointer;
+  padding: 0.7rem 0.25rem;
+  font-weight: 600;
+}
+
+.regional-tools summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.regional-tools h3 {
+  margin-bottom: 0.5rem;
+}
+
+.regional-tools ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.4rem 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.regional-tools a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface);
+  border-radius: 0.35rem;
+  overflow-wrap: anywhere;
+}
