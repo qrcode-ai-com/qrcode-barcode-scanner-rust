@@ -12,11 +12,11 @@
 //   { id, type: 'scan_frame', rgba, width, height, ...options }
 //     -> { id, type, ok: true, report, ms }   rgba: width * height * 4 bytes, row by row
 // options are the named options of scan() and scanFrame() in ../scan.js (ScanOptions), each a
-// field of the request and each left out at will: profile, formats, budgetMs, retryBudgetMs,
-// maxDimension, maxPixels, scoreSkipAxes, scoreSkipChecks, scorePreset, alphaBackground and
-// alphaPalette. profile is a profile name and budgetMs a number of milliseconds (0: no time
-// budget); an editor that reads QR codes only, and scans once more with no limit when its
-// budget cut the first scan, posts
+// field of the request and each left out at will: profile, formats, retail, budgetMs,
+// retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes, scoreSkipChecks, scorePreset,
+// alphaBackground and alphaPalette. profile is a profile name and budgetMs a number of
+// milliseconds (0: no time budget); an editor that reads QR codes only, and scans once more with
+// no limit when its budget cut the first scan, posts
 //   { id, type: 'scan_image', bytes, formats: ['qr_code'], budgetMs: 800, retryBudgetMs: 0 }
 // report is the report of the last scan the request ran, and ms the time of all of them.
 // When a request fails, the reply is { id, type, ok: false, phase, error }
@@ -75,9 +75,9 @@ function bytesOf(value, what) {
 // The named options of scan() and scanFrame() in ../scan.js (ScanOptions), and the type this
 // worker checks before the scanner receives each: a string, a number or a list of names. The
 // engine judges the values.
-const OPTION_KINDS = Object.freeze({ profile: 'string', formats: 'names', budgetMs: 'number',
-  retryBudgetMs: 'number', maxDimension: 'number', maxPixels: 'number', scoreSkipAxes: 'names',
-  scoreSkipChecks: 'names', scorePreset: 'string', alphaBackground: 'string',
+const OPTION_KINDS = Object.freeze({ profile: 'string', formats: 'names', retail: 'string',
+  budgetMs: 'number', retryBudgetMs: 'number', maxDimension: 'number', maxPixels: 'number',
+  scoreSkipAxes: 'names', scoreSkipChecks: 'names', scorePreset: 'string', alphaBackground: 'string',
   alphaPalette: 'names' });
 const OPTION_KEYS = Object.freeze(Object.keys(OPTION_KINDS));
 // The fields of each scan request that are not options.

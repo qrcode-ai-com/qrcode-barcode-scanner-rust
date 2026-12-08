@@ -24,8 +24,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `off`, leaves every report as it was, byte for byte, and an unknown mode
   is `QRS-006` (spec/02 § Retail transmit mode, spec/01 § Retail). The JSON
   Schema, both TypeScript declarations, the Flutter types
-  (`ScanReport.retail`) and the Python stub describe the block; the other
-  bindings do not take the option yet. In Rust, `ScanReport` and
+  (`ScanReport.retail`) and the Python stub describe the block. In Rust, `ScanReport` and
   `ScanConfig` (both `#[non_exhaustive]`) gain the field, with the new
   `RetailMode`, `RetailReport`, `RetailPack` and `TransmitSyntax` types.
 - **Retail packs complete a wide image, at a cost, only under the option.**
@@ -42,6 +41,17 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's
   `element_string` is now written by it, with the same output.
+- **Every binding but Flutter takes the retail mode.** Node `retail`, WASM
+  `retail` (a new last positional argument, #12 of `scan_image` and #14 of
+  `scan_frame`, and a named option of `scan`, `scanFrame` and the example
+  worker), the Python `retail` keyword, Kotlin and Swift `retail` (UniFFI,
+  with a default, so existing calls compile unchanged), Ruby `retail:` and
+  .NET `ScanOptions.Retail`. Each binding hands the name to the core's
+  parser: left out or `off` adds no `retail` key, and an unknown mode is
+  `QRS-006` in the binding's own shape (`ScanFailed` for Kotlin, Swift,
+  Ruby and .NET, `ValueError` for Python, a thrown error for Node and WASM).
+  The Go and PHP packages drive `qrscan` and expose no `retail` argument of
+  their own; the command takes `--retail`.
 
 ## 0.13.0 — 2026-12-08
 

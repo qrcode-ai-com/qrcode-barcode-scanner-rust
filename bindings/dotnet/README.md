@@ -105,6 +105,7 @@ var report = Scanner.Scan(image, new ScanOptions { Profile = ScanProfile.Fast, B
 | `ScoreSkipAxes`, `ScoreSkipChecks`, `ScorePreset` | Which parts of the score are left out. A preset and skipped axes cannot be given together. |
 | `AlphaBackground`, `AlphaPalette` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
 | `Formats` | The symbologies the scan looks for, by the engine's names, such as `qr_code` and `ean13`. No reader of another symbology runs. Left out, every symbology is read. |
+| `Retail` | The GS1 retail transmit mode: `mode1` or `mode2` adds a `retail` member to the report, with one pack per GTIN: the item's GTIN in mode 1, its richest GS1 data in mode 2. Left out or `off`, the report has none. Another name is refused with the code `QRS-006`. |
 
 The values each option takes are those of the engine: see the
 [option domains](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/02-profiles.md).

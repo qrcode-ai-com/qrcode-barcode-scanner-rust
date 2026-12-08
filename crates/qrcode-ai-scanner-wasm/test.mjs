@@ -334,4 +334,35 @@ assert.throws(
 // invalid bytes → typed throw, not a crash
 assert.throws(() => scan_image(new Uint8Array([1, 2, 3])), /QRS-001/);
 
+// retail (#12 of scan_image, #14 of scan_frame): an EAN-13 and a QR Code
+// Digital Link of one item are one pack; mode 1 sends the EAN-13's digits,
+// mode 2 the link's element string. Unset adds no key (absent, not null).
+const retailItem = fixture("retail/r32-ean13-qr-dl-full.png");
+const retailFrame = pngFrame(retailItem);
+const retailImage = (retail) => scan_image(retailItem, "frame", undefined, undefined, 0, undefined, undefined,
+  undefined, undefined, undefined, undefined, retail);
+const retailFrameScan = (retail) => scan_frame(retailFrame.data, retailFrame.width, retailFrame.height, "frame", 0,
+  undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, retail);
+const detectionAt = (report, symbology) => report.detections.findIndex((d) => d.symbology === symbology);
+const retailOf = (report, mode, source, syntax, data) => ({ mode, gtin_conflict: false, packs: [{
+  gtin: "09506000134352",
+  gtin_native: "9506000134352",
+  members: [detectionAt(report, "ean13"), detectionAt(report, "qr_code")].sort((a, b) => a - b),
+  source: detectionAt(report, source),
+  syntax,
+  data,
+}] });
+for (const scanRetail of [retailImage, retailFrameScan]) {
+  const off = scanRetail(undefined);
+  assert.deepEqual(off.detections.map((d) => d.symbology).sort(), ["ean13", "qr_code"]);
+  assert.ok(!("retail" in off), "no retail mode, no retail key");
+  const one = scanRetail("mode1");
+  assert.deepEqual(one.retail, retailOf(one, "mode1", "ean13", "plain", "9506000134352"));
+  const two = scanRetail("mode2");
+  assert.deepEqual(two.retail,
+    retailOf(two, "mode2", "qr_code", "element_string", "010950600013435210L4827\u001d21S1001\u001d17271231"));
+  assert.throws(() => scanRetail("mode9"),
+    /^Error: invalid option `retail`: unknown retail mode `mode9`; expected off \| mode1 \| mode2 \[QRS-006\]$/);
+}
+
 console.log(`wasm pkg OK — ${version()}`);

@@ -127,6 +127,40 @@ class ScannerTest < Minitest::Test
     assert_equal ['ScanFailed', 'QRS-006'], [error.kind, error.code]
   end
 
+  # An EAN-13 and a QR Code Digital Link of one item are one pack. Mode 1 sends the EAN-13's
+  # digits, mode 2 the link's element string. Members and source index the report's detections.
+  def test_retail_modes_send_one_pack_per_item
+    image = File.binread(File.join(FIXTURES, 'retail', 'r32-ean13-qr-dl-full.png'))
+    link = 'https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231'
+    retail = lambda do |report, mode, source, syntax, data|
+      at = ->(symbology) { report.detections.index { |row| row['symbology'] == symbology } }
+      { 'mode' => mode, 'gtin_conflict' => false,
+        'packs' => [{ 'gtin' => '09506000134352', 'gtin_native' => '9506000134352',
+                      'members' => [at.call('ean13'), at.call('qr_code')].sort,
+                      'source' => at.call(source), 'syntax' => syntax, 'data' => data }] }
+    end
+    [{}, { retail: :off }].each do |options|
+      report = QrcodeBarcodeScanner.scan(image, profile: :frame, budget_ms: 0, **options)
+      assert_equal [['ean13', '9506000134352'], ['qr_code', link]], contents(report)
+      refute report.to_h.key?('retail'), "#{options} adds no retail key"
+    end
+    one = QrcodeBarcodeScanner.scan(image, profile: :frame, budget_ms: 0, retail: :mode1)
+    assert_equal retail.call(one, 'mode1', 'ean13', 'plain', '9506000134352'), one.to_h['retail']
+    two = QrcodeBarcodeScanner.scan(image, profile: :frame, budget_ms: 0, retail: 'mode2')
+    data = "010950600013435210L4827\u001d21S1001\u001d17271231"
+    assert_equal retail.call(two, 'mode2', 'qr_code', 'element_string', data), two.to_h['retail']
+  end
+
+  def test_an_unknown_retail_mode_raises_the_option_code
+    [[:mode9, 'mode9'], ['Mode1', 'Mode1']].each do |mode, name|
+      error = assert_raises(QrcodeBarcodeScanner::ScanError) do
+        QrcodeBarcodeScanner.scan_frame("\xFF".b * (16 * 16 * 4), 16, 16, retail: mode)
+      end
+      assert_equal ['ScanFailed', 'QRS-006'], [error.kind, error.code]
+      assert_includes error.message, "invalid option `retail`: unknown retail mode `#{name}`"
+    end
+  end
+
   def test_skipped_axes_leave_the_score
     report = QrcodeBarcodeScanner.scan(fixture(CLEAN), budget_ms: 0, score_skip_axes: %i[perspective rotation])
     axes = report.to_h.dig('score', 'axes').map { |row| row['axis'] }

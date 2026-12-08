@@ -35,6 +35,7 @@ on:
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - fixtures/clean/gen_v5_q.png
+      - fixtures/retail/r32-ean13-qr-dl-full.png
 
 permissions:
   contents: read

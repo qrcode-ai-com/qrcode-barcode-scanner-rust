@@ -120,6 +120,7 @@ The positional functions stay on the same object and behave as before.
 |---|---|
 | `profile` | `"full"`, `"fast"` or `"frame"`. Left out, `scan` uses `full` and `scanFrame` uses `frame`. |
 | `formats` | The symbologies to read, by the names a report uses, such as `"qr_code"`, `"ean13"`, `"code128"` or `"data_matrix"`; `capabilities().symbologies` lists them. Left out or empty, every symbology is read. |
+| `retail` | The GS1 retail transmit mode: `"off"`, `"mode1"` or `"mode2"`. `mode1` adds `report.retail` with each item's GTIN, `mode2` with its richest GS1 data, one pack per GTIN. Left out or `"off"`, the report has no `retail` key. |
 | `budgetMs` | The time budget in milliseconds, in place of the profile's. `0` removes the limit. |
 | `retryBudgetMs` | The budget of one second scan, which runs only when the first report is not final. `0` removes the limit for that scan. |
 | `maxDimension`, `maxPixels` | The largest accepted width or height, and the largest pixel count: whole numbers from 1. |
@@ -130,8 +131,8 @@ An option left out keeps the engine's default. A key that is not in this table
 throws a `TypeError` that names it and lists the accepted keys, so a misspelling
 such as `budget_ms` is never ignored. The engine checks each value and throws
 as it does for a positional call: `[QRS-006]` for a number outside its domain
-or an unknown `formats` name, and an error without a code for an unknown
-profile, axis or check name.
+or an unknown `formats` name or `retail` mode, and an error without a code for
+an unknown profile, axis or check name.
 
 `scan` takes a `Uint8Array` (a Node `Buffer` is one) or an `ArrayBuffer`.
 `scanFrame` takes an `ImageData`, or any `{ data, width, height }` whose `data`
@@ -330,7 +331,10 @@ const live = scan_frame(new Uint8Array(frame.data.buffer), w, h);
 // max_dimension, max_pixels, score_skip_axes, score_skip_checks,
 // alpha_background, alpha_palette, score_preset (same domains and errors).
 // From 0.12.1 both functions end with formats, the symbologies to read
-// (absent or empty: all of them), and bindScanner takes every option by name
+// (absent or empty: all of them), and bindScanner takes every option by name.
+// After formats comes retail, the GS1 retail transmit mode (#12 of
+// scan_image, #14 of scan_frame): "mode1" or "mode2" adds report.retail,
+// absent or "off" adds no key, another name throws [QRS-006]
 
 // the readers compiled into the module: versions, engines, symbologies
 // (which readers are included, not that an image decodes)

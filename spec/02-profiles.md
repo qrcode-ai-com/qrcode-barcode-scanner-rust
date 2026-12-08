@@ -118,9 +118,8 @@ its default is no restriction.
   and repetition do not matter. Unset or empty = every symbology.
 - **Surfaces**: Rust `ScanConfig.formats` (`ScanConfig::formats_from_names`
   parses wire names) · CLI `--formats` (comma-separated) · Node `formats` ·
-  WASM `formats` (the last positional argument: #11 of `scan_image`, #13 of
-  `scan_frame`) · Python `formats` kwarg · Kotlin/Swift (UniFFI) `formats` ·
-  Ruby `formats:` · .NET `ScanOptions.Formats`. The Flutter package does
+  WASM `formats` (#11 of `scan_image`, #13 of `scan_frame`) · Python
+  `formats` kwarg · Kotlin/Swift (UniFFI) `formats` · Ruby `formats:` · .NET `ScanOptions.Formats`. The Flutter package does
   not take it yet: it looks for every symbology. The Go and PHP packages
   drive the `qrscan` command and expose no `formats` argument of their own.
 - **An unknown name** is `QRS-006` on each of these surfaces, before the
@@ -204,8 +203,12 @@ does. A mode name other than `off`, `mode1` or `mode2` is refused with
 for every surface (`RetailMode::from_name`).
 
 - **Surfaces**: Rust `ScanConfig.retail` (`RetailMode`) · CLI `--retail
-  <off|mode1|mode2>`. The other bindings do not take it yet: their reports
-  never carry the key.
+  <off|mode1|mode2>` · Node `retail` · WASM `retail` (the last positional
+  argument: #12 of `scan_image`, #14 of `scan_frame`) · Python `retail`
+  kwarg · Kotlin/Swift (UniFFI) `retail` · Ruby `retail:` · .NET
+  `ScanOptions.Retail`. The Flutter package does not take it yet: its
+  reports never carry the key. The Go and PHP packages drive the `qrscan`
+  command and expose no `retail` argument of their own.
 
 ## Anti-DoS limits (validated BEFORE decode)
 

@@ -50,8 +50,9 @@ class ScanReport(TypedDict):
     retail: NotRequired[dict[str, Any]]
     """What a point-of-sale scanner in a GS1 retail mode transmits for each
     item of the image — the key is ABSENT unless the scan's retail mode is
-    ``"mode1"`` or ``"mode2"`` (spec/01 § Retail). ``scan`` does not take that
-    option yet, so its reports never carry the key."""
+    ``"mode1"`` or ``"mode2"`` (spec/01 § Retail): ``mode``, ``gtin_conflict``
+    and ``packs``, one per GTIN-14, whose ``members`` and ``source`` index
+    ``detections``."""
     trace: dict[str, Any]
     """Why the scan succeeded or came back empty. ``trace["budget_exhausted"]``:
     ``True`` when the budget prevented planned work (the report is partial),
@@ -95,6 +96,7 @@ def scan(
     alpha_palette: list[str] | None = None,
     score_preset: str | None = None,
     formats: list[str] | None = None,
+    retail: str | None = None,
 ) -> ScanReport:
     """Decode + score an encoded image (PNG, JPEG, WebP, GIF).
 
@@ -135,6 +137,10 @@ def scan(
     caller that handles only some — and the report says what was looked for
     (``report["trace"]["formats"]``). Unset or empty = every symbology; an unknown
     name raises ``ValueError`` ending ``[QRS-006]``.
+    retail: the GS1 retail transmit mode — ``"mode1"`` adds ``report["retail"]``
+    with each item's GTIN, ``"mode2"`` with its richest GS1 data (spec/02
+    § Retail transmit mode). Unset or ``"off"`` = no ``retail`` key; an unknown
+    mode raises ``ValueError`` ending ``[QRS-006]``.
     "No QR found" returns a report with empty ``detections``; raises ``ValueError``
     on invalid input, an oversized image, or an unknown profile.
     """
@@ -154,13 +160,14 @@ def scan_frame(
     alpha_palette: list[str] | None = None,
     score_preset: str | None = None,
     formats: list[str] | None = None,
+    retail: str | None = None,
 ) -> ScanReport:
     """Decode + score a raw RGBA frame (e.g. a camera frame) — no image-format roundtrip.
 
     ``rgba`` must be ``width * height * 4`` bytes. max_dimension / max_pixels: optional
     input-size caps (see ``scan``). budget_ms: per-frame wall-clock bound
     (``0`` = unbounded, see ``scan``). score_skip_axes / score_skip_checks /
-    alpha_background / formats: see ``scan``.
+    alpha_background / formats / retail: see ``scan``.
     Raises ``ValueError`` on invalid input.
     """
     ...

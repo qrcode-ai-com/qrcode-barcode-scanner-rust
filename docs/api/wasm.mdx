@@ -98,6 +98,7 @@ const live = scanner.scanFrame(
 |---|---|---|
 | `profile` | `profile` | `"full"`, `"fast"` or `"frame"`; left out, `scan` uses `full` and `scanFrame` uses `frame` |
 | `formats` | `formats` | the symbologies to read, by the names a report uses (`capabilities().symbologies` lists them); left out or empty, every symbology |
+| `retail` | `retail` | the GS1 retail transmit mode, `"off"`, `"mode1"` or `"mode2"`; `mode1` and `mode2` add `report.retail`, left out or `off` adds no key |
 | `budgetMs` | `budget_ms` | the time budget in ms; `0` removes the limit (domain in the warning below) |
 | `retryBudgetMs` | none | the budget of one second scan, run only when the first report is not final; `0` removes the limit for that scan |
 | `maxDimension`, `maxPixels` | `max_dimension`, `max_pixels` | input caps, whole numbers from 1 |
@@ -109,9 +110,9 @@ const live = scanner.scanFrame(
   lists the accepted keys, so a misspelling such as `budget_ms` is never
   ignored.
 - **Values.** The engine checks each value and throws as it does for a
-  positional call: `[QRS-006]` for a number outside its domain or an unknown
-  `formats` name, and an error without a code for an unknown profile, axis
-  or check name.
+  positional call: `[QRS-006]` for a number outside its domain, an unknown
+  `formats` name or an unknown `retail` mode, and an error without a code for
+  an unknown profile, axis or check name.
 - **Inputs.** `scan` takes a `Uint8Array` (a Node `Buffer` is one) or an
   `ArrayBuffer`. `scanFrame` takes an `ImageData`, or any
   `{ data, width, height }` whose `data` is a `Uint8Array` or a
@@ -161,18 +162,20 @@ await init(); // once — fetches + instantiates the .wasm
 // encoded bytes (PNG/JPEG/WebP/GIF)
 // args: bytes, profile?, max_dimension?, max_pixels?, budget_ms?,
 //       score_skip_axes?, score_skip_checks?, alpha_background?,
-//       alpha_palette?, score_preset?, formats?
+//       alpha_palette?, score_preset?, formats?, retail?
 //       (alpha_background: "auto" | "white" | "black" | "none" | "#rrggbb"
 //        — the background under transparent pixels; result in report.alpha)
 //       (formats, from 0.12.1: the symbologies to read, such as ["qr_code"];
 //        absent or empty reads them all)
+//       (retail: the GS1 retail transmit mode, "mode1" or "mode2", which adds
+//        report.retail; absent or "off" adds no key)
 const report = scan_image(bytes, "full", undefined, undefined, 1500);
 
 // raw RGBA frames (live camera) — defaults to the `frame` profile
 // args: data, width, height, profile?, budget_ms?, then scan_image's other
 //       options in its order: max_dimension?, max_pixels?, score_skip_axes?,
 //       score_skip_checks?, alpha_background?, alpha_palette?, score_preset?,
-//       formats?
+//       formats?, retail?
 const ctx = canvas.getContext("2d")!;
 const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
 const frame = scan_frame(new Uint8Array(img.data.buffer),

@@ -36,9 +36,10 @@ integer type cannot hold. That is Node's and WASM's thrown error, Python's
 `String` (a `RangeError` for a negative `budgetMs`), and Kotlin/Swift's own
 case (`UnknownProfile`, `PaletteTooLarge`, …).
 Match it by its type or case, never by a code it does not have.
-An unknown `formats` name is not one of them: the core parses that option
-for every surface, so it is a scan fault, `QRS-006`, in each binding's
-shape above (02-profiles.md § Formats).
+An unknown `formats` name or `retail` mode is not one of them: the core
+parses those options for every surface, so each is a scan fault,
+`QRS-006`, in each binding's shape above (02-profiles.md § Formats and
+§ Retail transmit mode).
 
 `QRS-005` comes only from Rust's `scan_cancellable`. Node's `AbortSignal`
 rejects a scan that has not started (the signal was already aborted at the

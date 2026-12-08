@@ -126,6 +126,9 @@ for _, detection := range report.Detections {
 short. `qrscan.Unbounded` sets none: the result then does not depend on how busy the machine is.
 Cancelling the context stops the command.
 
+`Scan` does not take the GS1 retail transmit mode. The `qrscan` command does, as
+`--retail mode1` or `--retail mode2`: run it directly when you need the report's `retail` key.
+
 ## Read the report
 
 <p align="center">
