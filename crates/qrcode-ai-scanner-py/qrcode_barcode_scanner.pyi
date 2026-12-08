@@ -47,6 +47,11 @@ class ScanReport(TypedDict):
     alpha: NotRequired[dict[str, Any]]
     """Alpha-transparency handling — the key is ABSENT for opaque inputs and
     under ``alpha_background="none"`` (spec/01 § alpha)."""
+    retail: NotRequired[dict[str, Any]]
+    """What a point-of-sale scanner in a GS1 retail mode transmits for each
+    item of the image — the key is ABSENT unless the scan's retail mode is
+    ``"mode1"`` or ``"mode2"`` (spec/01 § Retail). ``scan`` does not take that
+    option yet, so its reports never carry the key."""
     trace: dict[str, Any]
     """Why the scan succeeded or came back empty. ``trace["budget_exhausted"]``:
     ``True`` when the budget prevented planned work (the report is partial),

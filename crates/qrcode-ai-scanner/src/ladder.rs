@@ -182,6 +182,12 @@ pub struct ScanConfig {
     /// (`payload.issues`) so that the URI is never reported conformant. `false` (every
     /// profile's default) = such a URL is a plain URL (spec/05).
     pub gs1_digital_link_legacy: bool,
+    /// The GS1 retail scanning mode: with `Mode1` or `Mode2`, the report gains `retail`, the
+    /// image's GS1 symbols grouped into one pack per GTIN and the data a point-of-sale
+    /// scanner in that mode transmits for each (spec/01 § Retail); it reads the published
+    /// detections and changes nothing else. `Off` (every profile's default) = no `retail`
+    /// key (spec/02 § Retail transmit mode).
+    pub retail: crate::report::RetailMode,
 }
 
 /// A skippable score SECTION — the same integration seam as
@@ -443,6 +449,7 @@ impl ScanConfig {
             alpha_palette: Vec::new(),
             formats: Vec::new(),
             gs1_digital_link_legacy: false,
+            retail: crate::report::RetailMode::Off,
         }
     }
 

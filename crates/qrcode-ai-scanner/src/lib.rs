@@ -50,6 +50,7 @@ pub mod options;
 mod payload;
 mod report;
 mod rescue;
+mod retail;
 mod score;
 mod transform;
 
@@ -65,8 +66,9 @@ pub use report::{
     AlphaEnvelope, AlphaMode, AlphaPaletteProbe, AlphaPlacement, AlphaProbe, AlphaReport,
     AxisScore, Charset, DecodedContent, Detection, EcLevel, EciSegment, EngineKind, Fnc1Position,
     GeometryKind, Grade, Hint, Iso15415Report, IsoGrade, IsoParameter, Occurrence,
-    OccurrenceGeometry, PipelineTrace, PlateColor, Point, QrMeta, Saturation, ScanReport, Score,
-    StageTrace, StressAxis, StructuralReport, Symbology, UecGrade, UecReport, Versions,
+    OccurrenceGeometry, PipelineTrace, PlateColor, Point, QrMeta, RetailMode, RetailPack,
+    RetailReport, Saturation, ScanReport, Score, StageTrace, StressAxis, StructuralReport,
+    Symbology, TransmitSyntax, UecGrade, UecReport, Versions,
 };
 
 /// Fuzz-only entry points — cargo-fuzz builds the whole graph with
@@ -275,12 +277,11 @@ impl Scanner {
         }
         let alpha_report =
             alpha_context.map(|context| context.into_report(fallback_used, envelope));
-        Ok(build_report(
-            outcome,
-            scored,
-            alpha_report,
-            self.config.gs1_digital_link_legacy,
-        ))
+        let dl_legacy = self.config.gs1_digital_link_legacy;
+        let mut report = build_report(outcome, scored, alpha_report, dl_legacy);
+        // the retail transmission reads the published detections only
+        report.retail = retail::report(&report.detections, self.config.retail);
+        Ok(report)
     }
 
     /// Scan a batch — the generator best-of-N gate. Parallel under the
@@ -533,6 +534,7 @@ fn build_report(
         score,
         hints,
         alpha,
+        retail: None,
         trace: outcome.trace,
         versions: Versions::current(),
     }

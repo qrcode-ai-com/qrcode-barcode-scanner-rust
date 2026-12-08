@@ -12,15 +12,17 @@ serializer is configured `serialize_missing_as_null` to match serde_json).
   "score":      Score | null,  // null when no judgment was published — § score: null
   "hints":      [Hint],        // machine-actionable, stable order (06-hints.md)
   "alpha":      AlphaReport,   // § Alpha — ABSENT (not null) for opaque inputs
+  "retail":     RetailReport,  // § Retail — ABSENT (not null) unless the option asks
   "trace":      PipelineTrace, // why the scan succeeded or came back empty
   "versions":   Versions       // contract markers (spec/README.md)
 }
 ```
 
-Five keys are deliberately OMITTED instead of serialized as `null`, so that
+Six keys are deliberately OMITTED instead of serialized as `null`, so that
 reports that do not need them keep their exact bytes. Parse them as optional
 keys:
 - `alpha`: opaque inputs and `alpha_background: "none"` (§ Alpha);
+- `retail`: the retail option is `off`, its default (§ Retail);
 - `score.axes[].refined_failed_at`: no knee refinement ran (04-score.md);
 - `content.eci`: no ECI designator observed (§ Content);
 - `content.fnc1`: no FNC1 observed, or not reported by the symbology
@@ -829,6 +831,85 @@ Semantics, normative:
   never influences the report.
 - **Opaque inputs** (or `"none"`): the historical path bit for bit, no
   `alpha` key.
+
+## Retail — what a point-of-sale scanner transmits
+
+Present ONLY when the scan's `retail` option (spec/02 § Retail transmit
+mode) is `mode1` or `mode2`. A scanner at a point of sale reads every
+barcode of an item and sends its host one message per item; the GS1
+General Specifications describe two modes of that message for an item that
+carries a linear symbol and a 2D symbol (4.15). This block states that
+message for each item of the image. It reads the published `detections`
+and nothing else: the walk, the budget, the trace and every other key are
+those of the same scan without the option.
+
+```jsonc
+{
+  "mode": "mode1" | "mode2",   // the option; never "off" in a report
+  "gtin_conflict": false,      // more than one pack: more than one GTIN
+  "packs": [                   // one per GTIN-14, by their first member
+    {
+      "gtin": "09506000134352",        // the GTIN-14 every member carries
+      "gtin_native": "9506000134352",  // ABSENT without an EAN/UPC member
+      "members": [0, 1],               // indexes in detections, ascending
+      "source": 0,                     // the member transmitted
+      "syntax": "plain" | "element_string",
+      "data": "010950600013435210L4827\u001d17271231",
+      "conflicts": ["AI (17) differs between …"]  // ABSENT when none
+    }
+  ]
+}
+```
+
+Semantics, normative:
+
+- **Members.** A detection joins a pack when its payload is conformant
+  GS1 data that carries a GTIN: a `gs1` payload with `conformant: true`
+  and a `gtin` (an EAN/UPC symbol, a GS1 `DataBar`, an ITF-14, FNC1 data in
+  a GS1 carrier), or a `gs1_digital_link` payload with `conformant: true`,
+  a `gtin` and an `element_string` (spec/05). Anything else stays out of
+  every pack and is never transmitted: a URL, text, GS1 syntax read
+  without FNC1 in first position, GS1 data or a Digital Link in a
+  symbology that does not carry it, a compressed Digital Link URI, a
+  `DataBar` known to continue in a 2D component that was not read (its
+  payload is then not conformant). Every detection stays in `detections`,
+  members included. A `DataBar` whose decoder does not report that link is
+  its GTIN alone (05-payloads.md) and joins the pack of that GTIN.
+- **Grouping.** Members with the same `gtin` form one pack; packs come in
+  the order of their first member, and each lists its members in
+  detection order. Two physical items with the same GTIN in one image are
+  one pack: a still image cannot tell them apart.
+- **`gtin_native`**: the GTIN at the length of the pack's first EAN/UPC
+  member: 13 digits for an EAN-13, 12 for a UPC-A or a UPC-E (its UPC-A
+  expansion), 8 for an EAN-8.
+- **Mode 1** sends the GTIN alone: `source` is the first EAN/UPC member,
+  else the first member; `syntax` is `plain` and `data` is `gtin_native`
+  when the pack has an EAN/UPC member, else the 14 digits of `gtin`.
+- **Mode 2** sends the item's richest data: `source` is a QR Code or Data
+  Matrix member first, then the member with the most elements, then the
+  lowest index. An EAN/UPC source sends its native GTIN and an ITF-14 its
+  14 digits (`plain`); any other source sends a GS1 element string
+  (`element_string`): the one a Digital Link URI states (spec/05), or the
+  member's elements in symbol order, with a GS (U+001D) after a value of
+  no predefined length that another element follows, and nowhere else.
+- **`data`** carries no symbology identifier: `content.symbology_identifier`
+  of the source detection is the one a reader would prefix.
+- **`conflicts`**: each AI other than (01) that two members of the pack
+  state with different values, once, in the order the members first state
+  it: `AI (17) differs between the symbols of this item: 271231 in
+  detection 0, 281231 in detection 1 (GenSpecs 4.15.1)`, each value with
+  the first detection that states it. Stable wording: consumers may match
+  it. An AI that one member states alone is no conflict (a 2D symbol adds
+  data to the linear one), and neither is a value two members agree on.
+- **`gtin_conflict`** is `packs.length > 1`: several items, or one item
+  whose symbols disagree on the GTIN. A still image cannot tell which; the
+  host decides.
+- **Partial reports.** The block is as complete as `detections`: a cut
+  report (`trace.budget_exhausted: true`) or one whose detections reached
+  their capacity (`trace.saturation.detections: true`) can miss a member. So can a wide
+  image whose pyramid reads only symbols outside the QR family: a narrow
+  linear symbol beside a Data Matrix can stay unread (07-pipeline.md
+  property 2), and its pack then holds the Data Matrix alone.
 
 ## Machine-readable mirrors
 

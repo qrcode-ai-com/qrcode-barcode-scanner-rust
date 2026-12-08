@@ -1157,6 +1157,16 @@ pub struct ScanReport {
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub alpha: Option<AlphaReport>,
+    /// What a point-of-sale scanner in the GS1 retail mode that
+    /// [`crate::ScanConfig::retail`] names transmits for each item of the
+    /// image (spec/01 § Retail). Absent (not `null`) under
+    /// [`RetailMode::Off`], every profile's default, so such a report keeps
+    /// its exact bytes.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub retail: Option<RetailReport>,
     /// Pipeline execution trace.
     pub trace: PipelineTrace,
     /// Contract version markers.
@@ -1172,10 +1182,138 @@ impl ScanReport {
             score: None,
             hints: Vec::new(),
             alpha: None,
+            retail: None,
             trace: PipelineTrace::default(),
             versions: Versions::current(),
         }
     }
+}
+
+/// The GS1 retail scanning mode of a scan ([`crate::ScanConfig::retail`],
+/// spec/02 § Retail transmit mode): what a point-of-sale host receives for
+/// each item of the image. Wire names `off`, `mode1` and `mode2`; a report's
+/// `retail.mode` is never `off`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[non_exhaustive]
+pub enum RetailMode {
+    /// No transmission (every profile's default): the report carries no
+    /// `retail` key and is the report of a scan without the option.
+    #[default]
+    Off,
+    /// Mode 1, the GTIN alone: the digits of the item's EAN/UPC symbol when
+    /// it has one, else its GTIN-14.
+    Mode1,
+    /// Mode 2, the item's richest data: the element string of its QR Code
+    /// or Data Matrix (a Digital Link URI converted), else the data of its
+    /// linear symbol.
+    Mode2,
+}
+
+impl RetailMode {
+    /// The wire name of the mode (`off`, `mode1`, `mode2`).
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::Mode1 => "mode1",
+            Self::Mode2 => "mode2",
+        }
+    }
+
+    /// Parse the wire name of a mode ([`RetailMode::name`]): one parser for
+    /// every surface that takes the option by name, so they accept and
+    /// refuse the same names.
+    ///
+    /// # Errors
+    /// `QRS-006` naming any other name: a misspelt mode never turns the
+    /// option off in silence.
+    pub fn from_name(name: &str) -> crate::Result<Self> {
+        [Self::Off, Self::Mode1, Self::Mode2]
+            .into_iter()
+            .find(|mode| mode.name() == name)
+            .ok_or_else(|| {
+                crate::ScanError::invalid_option(
+                    "retail",
+                    format!("unknown retail mode `{name}`; expected off | mode1 | mode2"),
+                )
+            })
+    }
+}
+
+/// How [`RetailPack::data`] is written.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[non_exhaustive]
+pub enum TransmitSyntax {
+    /// Digits alone: a GTIN at the length of the symbol that carries it, an
+    /// ITF-14's 14 digits.
+    Plain,
+    /// A GS1 element string: each AI then its value, and a GS (0x1D) after
+    /// a value of no predefined length that another element follows.
+    ElementString,
+}
+
+/// One item of the image: the GS1 symbols that carry one GTIN, and what a
+/// point-of-sale scanner in the report's mode transmits for them (spec/01
+/// § Retail).
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
+pub struct RetailPack {
+    /// The GTIN-14 every member carries.
+    pub gtin: String,
+    /// The GTIN at the length of the item's first EAN/UPC member: 13 digits
+    /// for an EAN-13, 12 for a UPC-A or a UPC-E (its UPC-A expansion), 8 for
+    /// an EAN-8. `None` (key absent): no member is an EAN/UPC symbol.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub gtin_native: Option<String>,
+    /// The detections that carry the GTIN, by index in
+    /// [`ScanReport::detections`], ascending: each a conformant GS1 element
+    /// string or GS1 Digital Link URI.
+    pub members: Vec<u32>,
+    /// The member whose data is transmitted: in mode 1 the first EAN/UPC
+    /// member, else the first member; in mode 2 a QR Code or Data Matrix
+    /// first, then the member with the most elements, then the first.
+    pub source: u32,
+    /// How `data` is written.
+    pub syntax: TransmitSyntax,
+    /// What the host receives for the item, without symbology identifier.
+    pub data: String,
+    /// Each AI other than (01) that two members state with different
+    /// values: its values in detection order, each with the first detection
+    /// that states it (GS1 General Specifications 4.15.1). Stable wording:
+    /// consumers may match it. Key absent when empty.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Vec::is_empty")
+    )]
+    pub conflicts: Vec<String>,
+}
+
+/// What a point-of-sale scanner in a GS1 retail mode transmits for the
+/// image (spec/01 § Retail): its GS1 symbols grouped into one pack per
+/// GTIN-14. Present only when [`crate::ScanConfig::retail`] is not
+/// [`RetailMode::Off`]; it reads the published detections and adds nothing
+/// to the scan.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
+pub struct RetailReport {
+    /// The mode of the scan: `mode1` or `mode2`, never `off`.
+    pub mode: RetailMode,
+    /// More than one GTIN in the image (`packs.len() > 1`): several items,
+    /// or one item whose symbols disagree (GS1 General Specifications
+    /// 4.15.1). A still image cannot tell which: the host decides.
+    pub gtin_conflict: bool,
+    /// One pack per GTIN-14, in the order of their first member. Empty: no
+    /// GS1 symbol to transmit.
+    pub packs: Vec<RetailPack>,
 }
 
 #[cfg(test)]
@@ -1333,6 +1471,7 @@ mod tests {
                 },
             ],
             alpha: Some(full_alpha()),
+            retail: None,
             trace: PipelineTrace {
                 stages: vec![StageTrace {
                     stage: "direct".into(),

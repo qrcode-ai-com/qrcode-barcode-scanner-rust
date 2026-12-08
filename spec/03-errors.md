@@ -14,7 +14,7 @@ code; the cross-surface match contract is the regex `QRS-\d{3}`
 | `QRS-003` | PixelLimit | total pixels exceed `max_pixels` | decompression bomb, huge photo |
 | `QRS-004` | BufferMismatch | raw buffer length ≠ expected for (w,h,format) | binding misuse (`rgba8`/`luma8` paths) |
 | `QRS-005` | Cancelled | the `CancelToken` fired | caller-initiated cancellation |
-| `QRS-006` | InvalidOption | an option value outside its domain ([02-profiles.md § Option domains](02-profiles.md#option-domains-validated-before-the-input)), checked before the input is read | a zero size cap, a budget above 4 294 967 295 ms, a JavaScript `NaN` or fractional cap, an unknown `formats` name |
+| `QRS-006` | InvalidOption | an option value outside its domain ([02-profiles.md § Option domains](02-profiles.md#option-domains-validated-before-the-input)), checked before the input is read | a zero size cap, a budget above 4 294 967 295 ms, a JavaScript `NaN` or fractional cap, an unknown `formats` name, an unknown `retail` mode |
 
 ## Per-surface mapping
 

@@ -45,6 +45,10 @@
     "alpha": {
       "description": "Alpha-transparency handling — ABSENT (not null) for opaque inputs and under alphaBackground:none.",
       "$ref": "#/$defs/AlphaReport"
+    },
+    "retail": {
+      "description": "What a point-of-sale scanner in the GS1 retail mode the scan names (its retail option) transmits for each item of the image. ABSENT (not null) when that option is off, its default.",
+      "$ref": "#/$defs/RetailReport"
     }
   },
   "$defs": {
@@ -1466,6 +1470,106 @@
         "first",
         "second"
       ]
+    },
+    "RetailMode": {
+      "description": "A GS1 retail scanning mode, the domain of the scan's retail option: off (no retail key, the default), mode1 (each item's GTIN), mode2 (each item's richest GS1 data).",
+      "enum": [
+        "off",
+        "mode1",
+        "mode2"
+      ]
+    },
+    "TransmitSyntax": {
+      "description": "How a pack's data is written: plain digits, or a GS1 element string (each AI then its value, and a GS, U+001D, after a value of no predefined length that another element follows).",
+      "enum": [
+        "plain",
+        "element_string"
+      ]
+    },
+    "RetailPack": {
+      "type": "object",
+      "description": "One item of the image: the conformant GS1 symbols that carry one GTIN, and what is transmitted for them.",
+      "required": [
+        "gtin",
+        "members",
+        "source",
+        "syntax",
+        "data"
+      ],
+      "properties": {
+        "gtin": {
+          "type": "string",
+          "pattern": "^[0-9]{14}$",
+          "description": "The GTIN-14 every member carries."
+        },
+        "gtin_native": {
+          "type": "string",
+          "pattern": "^([0-9]{8}|[0-9]{12}|[0-9]{13})$",
+          "description": "The GTIN at the length of the item's first EAN/UPC member: 13 digits (EAN-13), 12 (UPC-A, or a UPC-E's UPC-A expansion) or 8 (EAN-8). ABSENT when no member is an EAN/UPC symbol."
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "description": "The indexes in detections of the symbols that carry the GTIN, ascending."
+        },
+        "source": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "The member whose data is transmitted: in mode1 the first EAN/UPC member, else the first member; in mode2 a QR Code or Data Matrix first, then the member with the most elements, then the first."
+        },
+        "syntax": {
+          "$ref": "#/$defs/TransmitSyntax"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the host receives for the item, without symbology identifier."
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Each AI other than (01) that two members state with different values (GS1 General Specifications 4.15.1), its values in detection order. ABSENT when there is none."
+        }
+      }
+    },
+    "RetailReport": {
+      "type": "object",
+      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14. It reads the published detections and adds nothing to the scan.",
+      "required": [
+        "mode",
+        "gtin_conflict",
+        "packs"
+      ],
+      "properties": {
+        "mode": {
+          "description": "The scan's retail mode; never off in a report.",
+          "enum": [
+            "mode1",
+            "mode2"
+          ]
+        },
+        "gtin_conflict": {
+          "type": "boolean",
+          "description": "More than one GTIN in the image (packs.length > 1): several items, or one item whose symbols disagree. A still image cannot tell which."
+        },
+        "packs": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/RetailPack"
+          },
+          "description": "One pack per GTIN-14, in the order of their first member. Empty: no GS1 symbol to transmit."
+        }
+      }
     }
   }
 }

@@ -77,6 +77,8 @@ CONTRACT_STRUCTS = [
     (REPORT_RS, "Saturation"),
     (REPORT_RS, "PipelineTrace"),
     (REPORT_RS, "Versions"),
+    (REPORT_RS, "RetailPack"),
+    (REPORT_RS, "RetailReport"),
     (REPORT_RS, "ScanReport"),
 ]
 
@@ -85,12 +87,13 @@ CONTRACT_STRUCTS = [
 # (`?:`) + Dart reads, ABSENT from the schema's `required` (but its
 # `properties` must still describe them).
 OPTIONAL_FIELDS: dict[str, set[str]] = {
-    "ScanReport": {"alpha"},
+    "ScanReport": {"alpha", "retail"},
     "Score": {"weights_run"},
     "AxisScore": {"refined_failed_at"},
     "DecodedContent": {"eci", "fnc1", "symbology_identifier"},
     "Detection": {"occurrences"},
     "PipelineTrace": {"budget_exhausted", "saturation", "formats"},
+    "RetailPack": {"gtin_native", "conflicts"},
 }
 
 # Flat enums with a same-named schema $def (rust ↔ ts ↔ schema).
@@ -106,6 +109,8 @@ FLAT_ENUMS = [
     "AlphaMode",
     "AlphaPlacement",
     "GeometryKind",
+    "RetailMode",
+    "TransmitSyntax",
 ]
 
 # Dart enums whose wire values mirror a same-named Rust enum. UecGrade/IsoGrade
@@ -121,6 +126,8 @@ DART_ENUMS = [
     "AlphaMode",
     "AlphaPlacement",
     "GeometryKind",
+    "RetailMode",
+    "TransmitSyntax",
 ]
 
 

@@ -100,8 +100,10 @@ keyed as `symbology:text`, the syntax and the data; and, under `suite`, how
 that transmission relates to the forms the mirrored test accepts (`exact`,
 `order` for the same elements in another order, `form` for the same GTIN in
 another accepted form, `n/a` where the test gives none; one per item, joined
-by `+`). The scanner has no retail mode yet: the test holds those columns to
-the detections they name, not to a scan.
+by `+`). The replay holds those columns to the detections they name, not to
+a scan; `crates/qrcode-ai-scanner/tests/retail_modes.rs` scans a sample of
+the situations with the scanner's `retail` option (spec/02 § Retail transmit
+mode).
 
 The GS1 Barcode Syntax Engine (npm `gs1encoder` 1.4.1) gives the element
 string of every 2D input: it accepts each one, and each equals the `mode2`

@@ -103,6 +103,7 @@ qrscan label.png --pretty
 qrscan label.png --profile fast
 qrscan label.png --score-only --budget-ms 0
 qrscan label.png --formats qr_code
+qrscan label.png --retail mode1
 qrscan --capabilities
 ```
 
@@ -114,6 +115,10 @@ report uses: no reader of another symbology runs, and the report lists them in
 `trace.formats`. On the sample, `--formats qr_code` reports the QR code alone.
 `--gs1-digital-link-legacy` also reads a GS1 Digital Link URL in the forms that
 earlier resolvers accept (a 13-digit GTIN, `/gtin/`), each reported as an issue.
+`--retail mode1` or `--retail mode2` adds a `retail` block: the image's
+conformant GS1 symbols grouped into one pack per GTIN, with what a
+point-of-sale scanner in that GS1 retail mode sends for each item (its GTIN, or
+its richest element string). The default, `off`, adds nothing.
 
 | Output | Use |
 |---|---|

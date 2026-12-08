@@ -358,4 +358,52 @@ void main() {
       expect(notString.symbologyIdentifier, isNull);
     });
   });
+
+  group('retail transmission (spec/01 § Retail)', () {
+    ScanReport withRetail(String retail) => ScanReport.parse(
+        '{"detections":[],"score":null,"hints":[],'
+        '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
+        '"versions":{"scanner":"0.13.0","pipeline":5,"score_contract":6}$retail}');
+
+    test('a report without the option has no retail block', () {
+      expect(withRetail('').retail, isNull);
+    });
+
+    test('a pack of two symbols reads every key', () {
+      final r = withRetail(',"retail":{"mode":"mode2","gtin_conflict":false,'
+          '"packs":[{"gtin":"09506000134352","gtin_native":"9506000134352",'
+          '"members":[0,1],"source":0,"syntax":"element_string",'
+          '"data":"010950600013435210L4827\\u001d17271231"}]}');
+      final retail = r.retail!;
+      expect(retail.mode, RetailMode.mode2);
+      expect(retail.gtinConflict, isFalse);
+      final pack = retail.packs.single;
+      expect(pack.gtin, '09506000134352');
+      expect(pack.gtinNative, '9506000134352');
+      expect(pack.members, [0, 1]);
+      expect(pack.source, 0);
+      expect(pack.syntax, TransmitSyntax.elementString);
+      expect(pack.data, '010950600013435210L4827\u001d17271231');
+      expect(pack.conflicts, isEmpty);
+    });
+
+    test('a later mode or syntax reads as unknown; conflicts read as text', () {
+      final r = withRetail(',"retail":{"mode":"mode3","gtin_conflict":true,'
+          '"packs":[{"gtin":"09506000134352","members":[1],"source":1,'
+          '"syntax":"future_syntax","data":"09506000134352",'
+          '"conflicts":["AI (10) differs"]}]}');
+      final retail = r.retail!;
+      expect(retail.mode, RetailMode.unknown);
+      expect(retail.gtinConflict, isTrue);
+      final pack = retail.packs.single;
+      expect(pack.gtinNative, isNull);
+      expect(pack.members, [1]);
+      expect(pack.syntax, TransmitSyntax.unknown);
+      expect(pack.conflicts, ['AI (10) differs']);
+      expect(
+          ['off', 'mode1', 'mode2'].map(RetailMode.from).toList(),
+          [RetailMode.off, RetailMode.mode1, RetailMode.mode2]);
+      expect(TransmitSyntax.from('plain'), TransmitSyntax.plain);
+    });
+  });
 }

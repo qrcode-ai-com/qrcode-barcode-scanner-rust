@@ -8,6 +8,26 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Added
 
+- **Retail transmit modes (opt-in).** A new option, `retail` (`--retail` on
+  the CLI, `ScanConfig.retail` in Rust), takes `mode1` or `mode2`, the GS1
+  retail scanning modes, and adds a `retail` block to the report: the
+  image's conformant GS1 symbols grouped into one pack per GTIN-14, each
+  with the data a point-of-sale scanner in that mode transmits. Mode 1 sends
+  the GTIN, at the length of the item's EAN/UPC symbol when it has one, else
+  as 14 digits; mode 2 sends the element string of the item's QR Code or
+  Data Matrix, else of its symbol with the most elements (a Digital Link is
+  converted; an EAN/UPC or ITF-14 source sends its digits). Every detection
+  stays in `detections`, and packs name their members by index. Within a
+  pack, an attribute that two symbols state with different values is listed
+  in `conflicts` (stable wording); two GTINs in one image are two packs and
+  set `gtin_conflict` (GS1 General Specifications 4.15.1). The default,
+  `off`, leaves every report as it was, byte for byte, and an unknown mode
+  is `QRS-006` (spec/02 § Retail transmit mode, spec/01 § Retail). The JSON
+  Schema, both TypeScript declarations, the Flutter types
+  (`ScanReport.retail`) and the Python stub describe the block; the other
+  bindings do not take the option yet. In Rust, `ScanReport` and
+  `ScanConfig` (both `#[non_exhaustive]`) gain the field, with the new
+  `RetailMode`, `RetailReport`, `RetailPack` and `TransmitSyntax` types.
 - **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's

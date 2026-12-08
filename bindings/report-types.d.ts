@@ -355,6 +355,49 @@ export interface AlphaReport {
   envelope: AlphaEnvelope | null;
 }
 
+/**
+ * A GS1 retail scanning mode (spec/02 § Retail transmit mode): "mode1" sends
+ * each item's GTIN, "mode2" its richest GS1 data; "off" (the default) adds no
+ * `retail` key to the report.
+ */
+export type RetailMode = "off" | "mode1" | "mode2";
+/**
+ * How a pack's `data` is written: plain digits, or a GS1 element string (each
+ * AI then its value, and a GS, U+001D, after a value of no predefined length
+ * that another element follows).
+ */
+export type TransmitSyntax = "plain" | "element_string";
+
+/** One item of the image: the conformant GS1 symbols that carry one GTIN (spec/01 § Retail). */
+export interface RetailPack {
+  /** The GTIN-14 every member carries. */
+  gtin: string;
+  /** The GTIN at the length of the first EAN/UPC member (13, 12 or 8 digits). ABSENT: no EAN/UPC member. */
+  gtin_native?: string;
+  /** Indexes in `detections` of the symbols that carry the GTIN, ascending. */
+  members: number[];
+  /** The member whose data is transmitted. */
+  source: number;
+  syntax: TransmitSyntax;
+  /** What the host receives for the item, without symbology identifier. */
+  data: string;
+  /** Each AI other than (01) that two members state with different values. ABSENT when there is none. */
+  conflicts?: string[];
+}
+
+/**
+ * What a point-of-sale scanner in a GS1 retail mode transmits for the image:
+ * its conformant GS1 symbols, one pack per GTIN-14. Present ONLY when the
+ * scan's retail mode is not "off".
+ */
+export interface RetailReport {
+  mode: Exclude<RetailMode, "off">;
+  /** More than one GTIN in the image: several items, or one whose symbols disagree. */
+  gtin_conflict: boolean;
+  /** One pack per GTIN-14, in the order of their first member. */
+  packs: RetailPack[];
+}
+
 export interface StageTrace { stage: string; transforms_tried: number; ms: number; detections_found: number }
 export interface PipelineTrace {
   stages: StageTrace[];
@@ -409,6 +452,8 @@ export interface ScanReport {
   hints: Hint[];
   /** ABSENT (not null) for opaque inputs and under alphaBackground "none". */
   alpha?: AlphaReport;
+  /** ABSENT (not null) unless the scan's retail mode is "mode1" or "mode2". */
+  retail?: RetailReport;
   trace: PipelineTrace;
   versions: Versions;
 }

@@ -12,8 +12,9 @@
 //! manifest lists. Its detections, keyed by symbology and text, are the
 //! expected set exactly, each with its symbology identifier, payload kind,
 //! conformance and GTIN. The manifest also records what a scanner in retail
-//! mode 1 or 2 transmits for each item; the scanner has no retail mode yet,
-//! so those columns are held to the detections they name, not to a scan.
+//! mode 1 or 2 transmits for each item; this replay holds those columns to
+//! the detections they name, not to a scan (`retail_modes.rs` scans a sample
+//! of the situations with the `retail` option).
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -221,8 +222,8 @@ fn every_situation_of_the_manifest_has_its_test() {
 
 #[test]
 fn every_recorded_transmission_names_the_expected_detections() {
-    // The mode 1 and mode 2 columns are not held to a scan yet (the scanner
-    // has no retail mode): they are held to the detections they name, so
+    // The mode 1 and mode 2 columns are not held to a scan here (see
+    // `retail_modes.rs`): they are held to the detections they name, so
     // that a slip in them shows now. Each item's members and source are
     // expected detections with the item's GTIN, `gtin_conflict` says whether
     // the image holds more than one item, and the suite relation has one

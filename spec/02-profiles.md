@@ -172,6 +172,36 @@ Digital Link). Every profile takes the option, off by default.
 - **Surfaces**: Rust `ScanConfig.gs1_digital_link_legacy` · CLI
   `--gs1-digital-link-legacy`. The other bindings do not take it yet.
 
+## Retail transmit mode
+
+A point-of-sale scanner sends its host one message per item it reads, in
+one of two GS1 retail scanning modes: mode 1 sends the item's GTIN, mode 2
+its richest GS1 data. The `retail` option names the mode, and the report
+gains a `retail` block: the image's conformant GS1 symbols grouped into one
+pack per GTIN, with the data that mode sends for each pack (01-report.md
+§ Retail).
+
+- **`off`** (every profile's default): no `retail` key; the report is the
+  report of a scan without the option, byte for byte.
+- **`mode1`**: the GTIN alone, at the length of the item's EAN/UPC symbol
+  when it has one (13 digits for an EAN-13, 12 for a UPC-A or UPC-E, 8 for
+  an EAN-8), else as 14 digits.
+- **`mode2`**: the GS1 element string of the item's QR Code or Data Matrix
+  (a Digital Link URI converted to its element string), else of its
+  symbol with the most elements; an EAN/UPC symbol sends its GTIN and an
+  ITF-14 its 14 digits.
+
+The option reads the published detections only: the walk, the budget, the
+trace and every other key are those of the same scan without it, and
+every detection stays in `detections`. A mode name other than `off`,
+`mode1` or `mode2` is refused with `QRS-006` before the input is read
+(§ Option domains); the core parses it for every surface
+(`RetailMode::from_name`).
+
+- **Surfaces**: Rust `ScanConfig.retail` (`RetailMode`) · CLI `--retail
+  <off|mode1|mode2>`. The other bindings do not take it yet: their reports
+  never carry the key.
+
 ## Anti-DoS limits (validated BEFORE decode)
 
 | Limit | Default | Surface knobs |
@@ -208,6 +238,7 @@ input is read: an invalid option beside unreadable bytes is `QRS-006`, never
 | `max_pixels` | 1 to 2⁶⁴ − 1 px (JavaScript: to 2⁵³ − 1) | `0` |
 | `alpha_palette` (Rust `ScanConfig`) | at most 32 colors | more |
 | `formats` | unset or empty (every symbology) · wire names of `Symbology` (§ Formats) | an unknown name |
+| `retail` | unset or `off` · `mode1` · `mode2` (§ Retail transmit mode) | another name |
 | `pyramid_side` · `max_engine_side` (Rust `ScanConfig`) | 1 or more px | `0` |
 
 The budget's maximum, about 49.7 days, is the one range every binding
@@ -243,8 +274,9 @@ Unknown names (a profile, stress axis, score check, alpha background,
 palette color or preset) keep each binding's own loud error, without a
 `QRS` code. So does a binding's palette list above 32 colors: the bindings
 refuse it before the core sees it (Kotlin/Swift: `PaletteTooLarge`). An
-unknown `formats` name is the one name refused with a code: the core
-parses it for every surface (`QRS-006`, § Formats).
+unknown `formats` name and an unknown `retail` mode are the names refused
+with a code: the core parses them for every surface (`QRS-006`, § Formats,
+§ Retail transmit mode).
 
 ## Cancellation
 
