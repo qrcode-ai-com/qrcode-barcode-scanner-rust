@@ -1,13 +1,57 @@
 <h1>Support</h1>
-<p class="lead">Support for the QR Code &amp; Barcode Scanner happens in the open, in its
-repository on GitHub.</p>
+<p class="lead">Get help with the <a href="#adobe-express">Adobe Express add-on</a> or the
+<a href="#photoshop">Photoshop plugin</a>, <a href="#issues">report a problem</a> with any
+integration, or <a href="#security">report a security issue privately</a>.</p>
+
+<h2 id="adobe-express">Scan a design in Adobe Express</h2>
+<p>Open a design and choose <strong>Add-ons</strong> in the left panel. If you have access,
+open <strong>QR Code AI Scanner</strong> (0.1.3). The earlier 0.1.2 build appears as
+<strong>QR Code &amp; Barcode Scanner</strong> and uses the same controls.</p>
+<ol>
+<li>To check a label, enter its exact value in <strong>Expected text</strong>. Leave it empty
+if you only want to read the codes.</li>
+<li>Choose <strong>Scan this page</strong> or <strong>Scan all pages</strong>. The latter
+scans up to the first 20 pages. For a later page, open it and scan it individually.</li>
+<li>Read the format and text under each page. Expand <strong>Full report of the first image</strong>
+for details of the first scan.</li>
+</ol>
+<p>The scanner sees the rendered design. If another element covers the code, or the code looks
+tiny on the page, try the original file with <strong>Scan an image file</strong>.</p>
+<p><a href="#scan-tips">File formats and scan tips</a> ·
+<a href="/privacy/#adobe-express">Express privacy</a> · <a href="/terms/#adobe">Licences</a></p>
+
+<h2 id="photoshop">Scan a document in Photoshop</h2>
+<p>Version 0.1.2 requires Photoshop 25.0 or later. Once installed, open
+<strong>QR Code AI Barcode Scanner</strong> from the <strong>Plugins</strong> menu.</p>
+<ol>
+<li>Open a document and choose <strong>Scan the document</strong>. The plugin reads the visible
+layers together and leaves the document unchanged.</li>
+<li>To isolate a label, draw a rectangle around it and choose <strong>Scan the selection</strong>.
+For other selection shapes the scanner reads the enclosing rectangle. A smaller area also
+preserves detail when Photoshop scales down a large document for scanning.</li>
+<li>Check each result against <strong>Expected text</strong>, or choose
+<strong>Show the full report</strong> for more detail.</li>
+</ol>
+<p>If the scanner cannot start, note the error and your Photoshop version, then
+<a href="#issues">report the problem</a>. Include whether it also happens with a local image.</p>
+<p><a href="#scan-tips">File formats and scan tips</a> ·
+<a href="/privacy/#photoshop">Photoshop privacy</a> · <a href="/terms/#adobe">Licences</a></p>
+
+<h2 id="scan-tips">Files, profiles and exact matches</h2>
+<p>In either panel, <strong>Scan an image file</strong> accepts PNG, JPEG, WebP or GIF files
+up to 32 MiB. If a scan misses a code, try a sharper image with a clear margin and choose
+<strong>Full</strong>. Use <strong>Fast</strong> for clear images or <strong>Frame</strong>
+for a quick pass.</p>
+<p>Comparisons include case, spaces and invisible characters. For example, a code containing
+<code>STOCK-4827</code> differs from <code>stock-4827</code>. Inspect the decoded text
+before following a link. The panels do not open it automatically.</p>
 
 <h2 id="issues">Questions and problems</h2>
 <p>Ask a question, report a bug or suggest a change in the
 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues">scanner's issues</a>.
 Search the open issues first. A useful report names the integration or package and its version,
-the operating system or host, what you expected and what happened. Attach the image only if it
-holds nothing private.</p>
+the operating system or host, what you expected and what happened. Reports are public. Use a sample image with invented data and remove
+private values from screenshots, filenames and scan reports before sharing them.</p>
 <p>Each integration has a README in its
 <a href="/#integrations">source folder</a> with its installation, settings and removal.</p>
 

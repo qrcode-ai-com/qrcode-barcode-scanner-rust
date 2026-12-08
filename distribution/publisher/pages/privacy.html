@@ -34,17 +34,21 @@ gives the details and the permissions.</dd>
 address Canva gives it. The engine reads the image in the app's panel, in the browser. The app
 has no cookies and no storage, and keeps nothing after you close it.</dd>
 
-<dt id="adobe-express">Adobe Express add-on</dt>
-<dd>The add-on loads Adobe's add-on SDK from Adobe and its own files from its package, and makes
-no other request. Adobe Express renders the page inside the browser, and the engine reads that
-rendering in the add-on, in the browser. A file you choose is read the same way and is not
-uploaded. The add-on has no cookies and no storage, and keeps nothing after you close it.</dd>
+<dt id="adobe-express">QR Code AI Scanner for Adobe Express</dt>
+<dd>Versions 0.1.2 and 0.1.3 load the add-on SDK from Adobe. When you scan a design, the add-on asks
+Express for page previews. A worker in your browser reads those previews or a local image
+you select. The add-on does not upload the image to a scanning service, send decoded or expected
+text to QR Code AI, or open decoded links. It sets no cookies, records no analytics and saves
+no scan history. Adobe Express handles its own accounts and cloud documents separately.
+<a href="/support/#adobe-express">Express guide</a>.</dd>
 
-<dt id="photoshop">Photoshop plugin</dt>
-<dd>The plugin reads the pixels of the open document, of a selection, or of an image file you
-choose, inside its panel on your computer, and never changes the document. It asks for no network
-access and makes no network request. It has no storage and keeps nothing after you close the
-panel.</dd>
+<dt id="photoshop">QR Code AI Barcode Scanner for Photoshop</dt>
+<dd>Version 0.1.2 reads a composite of the visible layers, the rectangle around a selection,
+or a file you select. File access is requested through the file picker. Decoding and comparison
+with your expected text run in the panel on your computer. The plugin does not change the
+document, request network access, open links, record analytics or save scan history.
+Photoshop handles its own files and cloud services separately.
+<a href="/support/#photoshop">Photoshop guide</a>.</dd>
 
 <dt id="wordpress">WordPress plugin</dt>
 <dd>The scanner runs in the visitor's browser, with code served by your own site. The image never

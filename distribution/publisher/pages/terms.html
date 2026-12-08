@@ -1,7 +1,7 @@
 <h1>Software licences</h1>
 <p class="lead">QR Code AI publishes the QR Code &amp; Barcode Scanner as open-source software.
-This page lists the licence of each published part. The licence texts are the only terms; this
-page adds nothing to them and removes nothing from them.</p>
+Check the licence files included with your version. This page summarises those licences
+and adds no further terms.</p>
 
 <h2 id="source">The source code</h2>
 <p>The project-authored source in the
@@ -11,7 +11,21 @@ the engine, its bindings, the command-line program, the integrations, the agent 
 documentation. The licence file carries the copyright notice. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md">licensing guide</a>
 explains what the MIT grant covers.</p>
 
-<h2 id="releases">Published releases</h2>
+<h2 id="adobe">Adobe Express and Photoshop</h2>
+<p><strong>QR Code AI Scanner</strong> 0.1.3 for Adobe Express, its earlier 0.1.2 build,
+and <strong>QR Code AI Barcode Scanner</strong> 0.1.2 for Photoshop each bundle version 0.12.3
+of the WebAssembly scanner. The panel code and scanner engine are distributed under the MIT
+License. Each package includes <code>LICENSE-MIT.txt</code> for the panel and <code>LICENSE</code>
+for the engine.</p>
+<p>Code derived from rxing retains its Apache 2.0 notices. See <code>LICENSE-APACHE-2.0</code>,
+<code>THIRD-PARTY.md</code> and <code>NOTICE.md</code> in the package. The version-specific
+notes describe the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/adobe-express/LICENSE-NOTES.md">Express add-on</a>
+and the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/photoshop-uxp/LICENSE-NOTES.md">Photoshop plugin</a>.
+These licences cover the scanner software. Adobe provides its host applications and services
+under its own terms.</p>
+<p><a href="/support/#adobe-express">Express guide</a> · <a href="/support/#photoshop">Photoshop guide</a></p>
+
+<h2 id="releases">Published releases and earlier builds</h2>
 <p>A published file keeps the licence it was packaged with. The source moved to MIT after these
 releases, and that change does not relabel them:</p>
 <ul>
@@ -24,10 +38,9 @@ install separately keeps its own licence.</li>
 <li>The VS Code extension 0.1.0 and the Obsidian plugin up to 1.0.2 contain the published
 WebAssembly engine 0.11.0. Their own source is MIT and the engine inside them stays under
 AGPL-3.0-or-later; the licence notes of each one give the licence of the package as a whole. The
-VS Code extension 0.1.1, the Obsidian plugin 1.0.3, the browser extension, the Canva app, the
-Adobe Express add-on and the WordPress plugin contain the published WebAssembly engine 0.12.0, and
-the HTTP service's container image contains its Node.js engine 0.12.0; engine 0.12.0 is under the
-MIT License.</li>
+VS Code extension 0.1.1 and the Obsidian plugin 1.0.3 include the MIT-licensed WebAssembly
+engine 0.12.0. Earlier builds of the browser extension, Canva app, WordPress plugin and both Adobe
+panels also used 0.12.0. The HTTP service has used the Node.js build of that engine.</li>
 <li>The other integrations are MIT and install or run a published engine release, which keeps its
 own licence.</li>
 </ul>
