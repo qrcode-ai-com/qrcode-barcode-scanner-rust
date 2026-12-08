@@ -507,7 +507,7 @@ These are software diagnostics informed by ISO 15415, not hardware certification
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 GS1 element strings and Digital Link payloads include parsing and validation
 details. Recall and geometry vary by format. Known limits include off-centre

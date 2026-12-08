@@ -1,10 +1,28 @@
-## Unreleased
+## 0.13.0
 
+* The bundled engine is 0.13.0; the
+  [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/CHANGELOG.md)
+  lists its changes. GS1 DataBar Limited is read, as the new value
+  `Symbology.dataBarLimited`: a `switch` over `Symbology` that names every
+  value and has no default needs one more case. Other calls written for
+  0.12.3 compile as before.
+* `DecodedContent.symbologyIdentifier` holds the ISO/IEC 15424 identifier of
+  the symbol (`]Q3` for a GS1 QR Code).
+* GS1 payloads convert both ways: `PayloadGs1.digitalLink`, and
+  `elementString` and `canonical` on a Digital Link, which also lists its
+  `ignored` parameters and says when it is `compressed`. `requisites` lists
+  what another symbol on the same item may carry.
+* GS1 DataBar and ITF-14 symbols now give a GS1 payload, and more GS1 data
+  is checked: some payloads that were `conformant` in 0.12.3 are not any
+  more, each with its reason in `issues`.
+* Building from source needs Rust 1.95 (1.88 before).
+* The package is `MIT AND Apache-2.0` and carries `LICENSE-APACHE-2.0` and
+  `NOTICE` for the Apache-2.0 parts of the engine.
 * An app's `Podfile.lock` lists the iOS pod at the package's version: the
   podspec reads it from `pubspec.yaml`. Up to 0.12.3 the podspec spelled
   `0.4.0`, and CocoaPods recorded that version whatever the package's. The
   podspec is not part of the crate hash that names the precompiled
-  libraries. No Rust source and no Dart API changes.
+  libraries.
 
 ## 0.12.3
 

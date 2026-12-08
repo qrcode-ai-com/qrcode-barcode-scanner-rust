@@ -64,12 +64,12 @@ Swift bindings (one serde wire contract).
 
 ## Install
 
-Public Flutter package [`qr_barcode_scanner` 0.12.3](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.3)
+Public Flutter package [`qr_barcode_scanner` 0.13.0](https://pub.dev/packages/qr_barcode_scanner/versions/0.13.0)
 is available under verified publisher `qrcode-ai.com`. In a Flutter project, pin
 the version explicitly:
 
 ```bash
-flutter pub add qr_barcode_scanner:0.12.3
+flutter pub add qr_barcode_scanner:0.13.0
 ```
 
 The package includes the Rust core sources and `rust/cargokit.yaml`: your
@@ -353,7 +353,7 @@ Codes of different formats in the same image come back in one report.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 

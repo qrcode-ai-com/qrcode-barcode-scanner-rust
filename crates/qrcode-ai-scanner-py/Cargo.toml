@@ -3,7 +3,7 @@
 # inherit `workspace = true`.
 [package]
 name = "qrcode-barcode-scanner-py"
-version = "0.12.3"
+version = "0.13.0"
 edition = "2024"
 rust-version = "1.95"
 # The library it builds holds the engine: MIT AND Apache-2.0, as the workspace (LICENSING.md).

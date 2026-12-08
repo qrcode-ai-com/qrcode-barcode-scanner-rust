@@ -49,13 +49,13 @@ with a local Rust engine. Read decoded content and measured symbol geometry from
 Python, with QR scannability diagnostics for artistic or photo-captured codes.
 
 The distribution is `qrcode-barcode-scanner`; the import is
-`qrcode_barcode_scanner`. Python 3.9 or later is required; wheels of 0.12.3 and
+`qrcode_barcode_scanner`. Python 3.9 or later is required; wheels of 0.13.0 and
 earlier also declare 3.8. The PyO3 extension returns the same versioned
 `ScanReport` as the Rust, Node.js and browser bindings.
 
-[Python API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/python.mdx) ·
-[Report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.3/spec) ·
-[Scoring](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/SCORING.md)
+[Python API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/python.mdx) ·
+[Report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0/spec) ·
+[Scoring](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/SCORING.md)
 
 The scanner used by [QR Code AI](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) can also check batches of saved QR designs and
 barcode photos from a Python workflow.
@@ -89,12 +89,12 @@ Activate it with `source .venv/bin/activate` on macOS/Linux, or
 release as a prebuilt wheel:
 
 ```sh
-python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.12.3
+python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.13.0
 ```
 
 The binary-only option prevents an unexpected Rust source build. If pip cannot
 find a compatible wheel, stop and check your interpreter and platform against
-the release's [PyPI files](https://pypi.org/project/qrcode-barcode-scanner/0.12.3/#files).
+the release's [PyPI files](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/#files).
 The release wheels cover macOS ARM64/x64, GNU/Linux ARM64/x64, musl Linux x64
 and Windows x64; wheel tags describe compatibility, not a test of every host.
 Reading working source does not establish that its version is on PyPI.
@@ -106,7 +106,7 @@ Download a sample image containing QR `https://qrc-ai.com/76xMa` and Code 128
 
 ```sh
 curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.12.3/fixtures/symbology/mixed-code128-qr.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png
 ```
 
 In Windows PowerShell, use `curl.exe` in place of `curl` for the download.
@@ -216,7 +216,7 @@ Codes of different formats in the same image come back in one report.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
@@ -253,11 +253,11 @@ Releases up to 0.9.0 were published as `qrcode-ai-scanner`.
 To migrate, uninstall the previous distribution, install this one and import
 `qrcode_barcode_scanner`. The rename itself changes no function name or report
 field. The
-[migration guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/guides/migrate-to-qrcode-barcode-scanner.mdx)
+[migration guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/guides/migrate-to-qrcode-barcode-scanner.mdx)
 covers the runtime-specific steps.
 
-[Error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/errors.mdx) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/SECURITY.md) ·
+[Error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/SECURITY.md) ·
 [Source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 

@@ -51,9 +51,9 @@ geometry and QR scannability diagnostics in a structured report.
 `scan()` runs the Rust scan on libuv workers. `scanSync()` runs it on the calling
 thread. Node.js 18 or later is required.
 
-[Node.js API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/node.mdx) ·
-[Report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/spec/01-report.md) ·
-[TypeScript declarations](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/crates/qrcode-ai-scanner-node/index.d.ts)
+[Node.js API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/node.mdx) ·
+[Report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/01-report.md) ·
+[TypeScript declarations](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/crates/qrcode-ai-scanner-node/index.d.ts)
 
 The scanner grew out of QR verification workflows at [QR Code AI](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/nodejs).
 Use the Node package for images already in your server or worker.
@@ -79,9 +79,9 @@ Use Node.js 18 or later with npm. From an empty project directory:
 
 ```sh
 npm init --yes
-npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.12.3
+npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.13.0
 curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.12.3/fixtures/symbology/mixed-code128-qr.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png
 ```
 
 Keep optional dependencies enabled: npm selects one of these six native
@@ -227,7 +227,7 @@ Codes of different formats in the same image come back in one report.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
@@ -259,9 +259,9 @@ each one starts `qrscan` and hands you its report.
 
 ## Documentation and licensing
 
-[Scoring](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/SCORING.md) ·
-[Error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/errors.mdx) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/SECURITY.md) ·
+[Scoring](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/SCORING.md) ·
+[Error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/SECURITY.md) ·
 [Source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
