@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-joomla",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Joomla package that reads QR codes and barcodes in the visitor's browser with the published WASM",
   "type": "module",

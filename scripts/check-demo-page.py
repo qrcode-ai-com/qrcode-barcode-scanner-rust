@@ -11,7 +11,8 @@ judged by scripts/destination-acceptance.py. This script judges the rest:
 
   links     the page shows the six QR Code AI links, each with its exact address: the two scanner
             pages, the two guides of this example (its page KEY on the site, such as
-            sdk/javascript) and the two generator pages
+            sdk/javascript) and the two generator pages. The Joomla module instead shows one optional publisher link
+            to comply with Joomla Extensions Directory checklist C2.3.6.
   package   the page names the browser package, at the expected version
   engine    the loaded engine reports that same version
   module    the page names the SHA-256 of the WebAssembly module of that package
@@ -36,7 +37,9 @@ GUIDE = f"{SITE}/qr-code-scanner/"
 
 
 def links_of(page_key):
-    """The six links of an example whose guide is PAGE_KEY on the site, in three pairs."""
+    """Required publisher links when credits are visible."""
+    if page_key == "integrations/joomla":
+        return ("https://qrcode-ai.com/",)
     return (
         f"{SITE}/qr-code-scanner",
         f"{SITE}/barcode-scanner",
@@ -54,6 +57,10 @@ def judge(page, version, wasm_sha256, page_key, in_frame=False):
     for address in links_of(page_key):
         if address not in shown:
             problems.append(f"links: no link to {address}")
+    if page_key == "integrations/joomla":
+        publisher = [href for href in shown if isinstance(href, str) and href.startswith("https://qrcode-ai.com/")]
+        if len(publisher) > 1:
+            problems.append("links: Joomla permits only one publisher link")
     package = page.get("package") if isinstance(page.get("package"), dict) else {}
     if package.get("name") != PACKAGE:
         problems.append(f"package: the page names {package.get('name')!r}, not {PACKAGE!r}")
@@ -120,9 +127,15 @@ def self_test():
     expect("other-module", lambda page: page["package"].update(wasm_sha256="cd" * 32), "module: the page names")
     expect("no-package", lambda page: page.pop("package"), "package: the page names None")
     expect("not-in-frame", lambda page: page.update(in_frame=False), "frame: the page was not found", in_frame=True)
+    joomla = dict(good, links=[{"href": "https://qrcode-ai.com/"}, {"href": "https://qrc-ai.com/76xMa"}])
+    for label, links, valid in (("one", joomla["links"], True), ("missing", [], False),
+                                ("extra", joomla["links"] + good["links"], False)):
+        issues = judge(dict(joomla, links=links), "9.9.9", "ab" * 32, "integrations/joomla")
+        if valid == bool(issues):
+            failures.append(f"Joomla {label}: {issues}")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (14 pages)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (17 pages)")
     return 1 if failures else 0
 
 
