@@ -56,6 +56,15 @@ test('the credit line is off unless turned on', () => {
   assert.match(layout, /<\?php if \(\$scanner\['showCredit'\]\) : \?>/);
 });
 
+test('the optional Joomla credit contains one visible publisher link', () => {
+  const layout = source(`${MODULE}/tmpl/default.php`);
+  assert.deepEqual(layout.match(/<a href="[^"]+"/g), ['<a href="https://qrcode-ai.com/"']);
+  const ini = source(`${MODULE}/language/en-GB/${MODULE}.ini`);
+  const credit = ini.match(/^MOD_QRCODEBARCODESCANNER_CREDIT="(.*)"$/m)[1];
+  assert.deepEqual(credit.match(/%s/g), ['%s']);
+  assert.doesNotMatch(credit, /<a\b/);
+});
+
 test('the versions agree and the engine is the pinned npm package', () => {
   assert.equal(checkVersions(), own.version);
   const scanner = scannerPackage();

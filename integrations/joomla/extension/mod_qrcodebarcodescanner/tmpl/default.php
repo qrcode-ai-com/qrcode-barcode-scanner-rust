@@ -25,18 +25,6 @@ $profiles = [
     'fast'  => Text::_('MOD_QRCODEBARCODESCANNER_PROFILE_FAST'),
     'frame' => Text::_('MOD_QRCODEBARCODESCANNER_PROFILE_FRAME'),
 ];
-$links = [
-    ['https://qrcode-ai.com/en-US/qr-code-scanner', 'MOD_QRCODEBARCODESCANNER_LINK_QR_SCANNER'],
-    ['https://qrcode-ai.com/en-US/barcode-scanner', 'MOD_QRCODEBARCODESCANNER_LINK_BARCODE_SCANNER'],
-    ['https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla', 'MOD_QRCODEBARCODESCANNER_LINK_QR_GUIDE'],
-    ['https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla', 'MOD_QRCODEBARCODESCANNER_LINK_BARCODE_GUIDE'],
-    ['https://qrcode-ai.com/en-US/qr-code-generator', 'MOD_QRCODEBARCODESCANNER_LINK_QR_GENERATOR'],
-    ['https://qrcode-ai.com/en-US/barcode-generator', 'MOD_QRCODEBARCODESCANNER_LINK_BARCODE_GENERATOR'],
-];
-$anchors = array_map(
-    static fn (array $link): string => '<a href="' . $e($link[0]) . '" rel="noopener">' . $e(Text::_($link[1])) . '</a>',
-    $links
-);
 ?>
 <div class="qrbs" data-qrbs-root
     data-qrbs-texts="<?php echo $e(json_encode($scanner['texts'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?>"
@@ -75,6 +63,9 @@ $anchors = array_map(
         <pre data-qrbs="report" data-scan="0" data-profile=""></pre>
     </details>
     <?php if ($scanner['showCredit']) : ?>
-        <p class="qrbs__credit"><?php echo Text::sprintf('MOD_QRCODEBARCODESCANNER_CREDIT', ...$anchors); ?></p>
+        <p class="qrbs__credit"><?php echo Text::sprintf(
+            'MOD_QRCODEBARCODESCANNER_CREDIT',
+            '<a href="https://qrcode-ai.com/" rel="noopener">QR Code AI</a>'
+        ); ?></p>
     <?php endif; ?>
 </div>

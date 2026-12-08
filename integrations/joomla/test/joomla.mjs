@@ -1,6 +1,6 @@
 // The package on a new Joomla site, installed and removed the way a site administrator does it.
 //
-//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.2.zip]
+//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.3.zip]
 //       [--image joomla:6.2.0-php8.4-apache] [--db-image mariadb:11.8] [--port 8090]
 //       [--out build/acceptance] [--screenshots DIR] [--headed] [--keep]
 //
@@ -12,7 +12,7 @@
 //   visitor    on the home page, as a visitor: the three mixed scans (fast, frame, full), no
 //              request to another server, no link to another site, the worker running
 //   refusals   a BMP image is refused as an unsupported type, a text file as unreadable
-//   credit     the module's credit line turned on: the six QR Code AI links
+//   credit     the module's credit line turned on: one QR Code AI link
 //   remove     System > Manage > Extensions: Uninstall the package; the module's files are no
 //              longer served and no row of the package, the module or its update site is left
 // The reports are written as fast.json, frame.json and full.json, with page.json, under
@@ -413,7 +413,7 @@ try {
   check(String(creditParams.show_credit) === '1', 'credit: the credit line is turned on', creditParams);
   await visit.goto(`${base}/`);
   const creditLinks = await visit.$$eval('[data-qrbs-root] .qrbs__credit a', (links) => links.map((link) => link.href));
-  check(creditLinks.length === 6, 'credit: the credit line shows six links when turned on', creditLinks);
+  check(same(creditLinks, ['https://qrcode-ai.com/']), 'credit: one publisher link when turned on', creditLinks);
   // The page names its engine once loaded: one scan loads it.
   await visit.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
   await waitFinished(visit, 0);
