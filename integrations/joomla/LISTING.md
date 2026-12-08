@@ -66,7 +66,9 @@ The JED form is shown only after sign-in, so its exact fields were not read for 
 1. `module-visitor.png`: The module on a Joomla 6.2 page with the Cassiopeia template, after reading an image with a QR code and a Code 128 barcode.
 2. `module-settings.png`: The module's settings in the administrator: the first profile, the full report and the credit line.
 
-The icon is drawn by `npm run assets`, and `npm test` checks that the committed file is the drawn one. The screenshots come from `node test/joomla.mjs --screenshots build/screenshots/joomla-6.2` on the official Joomla 6.2.0 image, the run the workflow repeats; `npm run assets -- --screenshots build/screenshots/joomla-6.2` copies them here. The settings screenshot shows the Joomla administrator as it is; no listing image adds a Joomla logo of its own.
+Use the 256 px QR Code AI palm for the directory logo. This image is separate from the installable ZIP. Its 512 px source in `scripts/qr-code-ai-512.png` is the same artwork used for Firefox and Edge. Run `npm run assets -- --check` or `npm test` to verify both hashes with Node. To regenerate the approved PNG, run `npm run assets` with ImageMagick 7.1.2-29. Other PNG encoders may produce different bytes even for identical pixels.
+
+The screenshots come from `node test/joomla.mjs --screenshots build/screenshots/joomla-6.2` on the official Joomla 6.2.0 image, the run the workflow repeats; `npm run assets -- --screenshots build/screenshots/joomla-6.2` copies them here. The settings screenshot shows the Joomla administrator as it is; no listing image adds a Joomla logo of its own.
 
 ## Privacy answers
 

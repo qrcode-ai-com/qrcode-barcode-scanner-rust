@@ -100,7 +100,8 @@ npm test                   # Node unit tests, no browser
 node node_modules/playwright/cli.js install chromium
 npm run test:joomla        # the package on a new site of the official Joomla Docker image
 npm run test:reproduce     # rebuild in two time zones and compare with updates.xml
-npm run assets             # redraw the listing icon into listing-assets/
+npm run assets -- --check  # verify the QR Code AI master and the directory logo
+npm run assets             # regenerate the directory logo with ImageMagick 7.1.2-29
 ```
 
 - `node scripts/build.mjs --check` writes nothing in this folder and fails when the committed [updates.xml](updates.xml) is not the file this build gives, with the package's SHA-256.

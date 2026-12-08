@@ -16,7 +16,7 @@ import {
 import {
   MODULE_FILES, PACKAGE_FILES, inspectModule, inspectPackage, manifestFiles,
 } from '../scripts/inspect.mjs';
-import { ASSETS, SCREENSHOTS, icons } from '../scripts/listing-assets.mjs';
+import { ASSETS, SCREENSHOTS, checkIcon } from '../scripts/listing-assets.mjs';
 import { format, openableUrl, sniffType } from '../extension/mod_qrcodebarcodescanner/media/js/results.js';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -127,12 +127,11 @@ test('a zip of the same files has the same bytes', () => {
   assert.deepEqual([...readZip(first).keys()], ['a.txt', 'b.txt']);
 });
 
-test('the listing images are the drawn icon and the two screenshots', () => {
-  for (const [name, bytes] of icons()) {
-    assert.equal(bytes.readUInt32BE(16), 256, name);
-    assert.equal(bytes.readUInt32BE(20), 256, name);
-    assert.ok(readFileSync(join(ASSETS, name)).equals(bytes), `${name} is the drawn icon`);
-  }
+test('the listing uses the approved QR Code AI palm and two Joomla screenshots', () => {
+  const icon = checkIcon();
+  assert.equal(icon.readUInt32BE(16), 256);
+  assert.equal(icon.readUInt32BE(20), 256);
+  assert.equal(icon[25], 6, 'RGBA artwork preserves the transparent corners');
   for (const name of SCREENSHOTS) {
     const bytes = readFileSync(join(ASSETS, name));
     assert.ok(bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])), name);
