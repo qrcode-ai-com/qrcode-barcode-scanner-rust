@@ -126,7 +126,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   reader and character-set fixes. No pinned image of the external corpus
   reads worse, and one more artistic gallery image decodes (57 of 161, from
   56); the GS1 QR Code golden passes the last glare step, which takes its
-  score from 85 to 88. The decoder's library is still `rxing`. A manifest
+  score from 85 to 88; the rescue stress grid reads more cells exactly, with
+  no wrong output (640 from 632 uncapped, 644 from 638 capped, 351 from 348
+  with both engines). The decoder's library is still `rxing`. A manifest
   that keeps the decoder's overflow checks names the package:
   `[profile.release.package.qrcode-ai-rxing]` (the CLI crate and the
   bindings do). chrono and its time-zone crates leave every build, and with
