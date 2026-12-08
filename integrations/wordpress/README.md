@@ -7,7 +7,7 @@
   </a>
 </p>
 
-# QR Code & Barcode Scanner · WordPress plugin 0.1.2
+# QR Code AI – QR & Barcode Scanner · WordPress plugin 0.1.2
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -31,7 +31,7 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner · WordPress plugin 0.1.2 (integrations/wordpress/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): A WordPress plugin with a block and a shortcode that read the QR codes and barcodes in an image or a photo. A visitor chooses an image, or takes a photo with the phone's camera, and each code is listed with its format and its exact text, with a copy button. Decoding runs in the visitor's browser with the published WebAssembly engine 0.12.3, served by your own site: no image is uploaded, the plugin calls no other server, and a decoded link is never opened by itself. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/wordpress/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code AI – QR & Barcode Scanner · WordPress plugin 0.1.2 (integrations/wordpress/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): A WordPress plugin with a block and a shortcode that read the QR codes and barcodes in an image or a photo. A visitor chooses an image, or takes a photo with the phone's camera, and each code is listed with its format and its exact text, with a copy button. Decoding runs in the visitor's browser with the published WebAssembly engine 0.12.3, served by your own site: no image is uploaded, the plugin calls no other server, and a decoded link is never opened by itself. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/wordpress/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
@@ -60,15 +60,17 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-The build checks that the installed scanner package is version 0.12.3 under the MIT License and that its WebAssembly module has the pinned SHA-256, compiles the block's editor script with `@wordpress/scripts`, then writes `build/qrcode-barcode-scanner-0.1.2.zip`. Its SHA-256 is in [SHA256SUMS](SHA256SUMS); the same inputs give the same bytes on Linux and macOS.
+The build checks that the installed scanner package is version 0.12.3 under the MIT License and that its WebAssembly module has the pinned SHA-256, compiles the block's editor script with `@wordpress/scripts`, then writes `build/qr-code-ai-qr-barcode-scanner-0.1.2.zip`. Its SHA-256 is in [SHA256SUMS](SHA256SUMS); the same inputs give the same bytes on Linux and macOS.
 
 In WordPress, open **Plugins › Add New Plugin**, choose **Upload Plugin**, select the zip, then **Install Now** and **Activate**.
+
+If an earlier test build is active under the old folder name, deactivate it before enabling this build. Both register the same block and shortcode so existing pages continue to work.
 
 To remove it, open **Plugins**, choose **Deactivate**, then **Delete**. The plugin creates no option, no table and no file, so nothing stays behind.
 
 ## Use
 
-- **The block.** In the block editor, add the **QR Code & Barcode Scanner** block (Widgets). Its settings are **Profile chosen first**, **Show the full report** and **Show a credit line**. The editor shows a placeholder; preview or publish the page to try it.
+- **The block.** In the block editor, add the **QR Code AI – QR & Barcode Scanner** block (Widgets). Its settings are **Profile chosen first**, **Show the full report** and **Show a credit line**. The editor shows a placeholder; preview or publish the page to try it.
 - **The shortcode.** Anywhere a shortcode works, write `[qrcode_barcode_scanner]`. It takes `profile="full"`, `profile="fast"` or `profile="frame"`, `report="yes"` and `credit="yes"`, for example `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 - **On the page.** The visitor chooses **Choose an image** or **Take a photo**. PNG, JPEG, WebP and GIF are read; another file type is refused with a message that names them. **Profile** switches between full (the most thorough), fast (clear images) and frame (the quickest), and reads the same image again.
 
@@ -96,7 +98,7 @@ This plugin reads images in the browser, so it works on any host. To read images
 
 ```sh
 npm ci --ignore-scripts
-npm run build              # the plugin zip, build/qrcode-barcode-scanner/ and build/build-receipt.json
+npm run build              # the plugin zip, build/qr-code-ai-qr-barcode-scanner/ and build/build-receipt.json
 npm run inspect            # opens the zip as the directory's reviewers would
 npm test                   # Node unit tests, no browser
 node node_modules/playwright/cli.js install chromium
@@ -117,8 +119,8 @@ The Playground test writes its reports under `build/acceptance/` in the shape of
 
 `npm run build` writes these files under `build/`:
 
-- `qrcode-barcode-scanner-0.1.2.zip`, the zip to submit and to upload; its folder is `qrcode-barcode-scanner/`;
-- `qrcode-barcode-scanner/`, the same files unpacked, which become the `trunk/` of the directory's SVN repository;
+- `qr-code-ai-qr-barcode-scanner-0.1.2.zip`, the zip to submit and to upload; its folder is `qr-code-ai-qr-barcode-scanner/`;
+- `qr-code-ai-qr-barcode-scanner/`, the same files unpacked, which become the `trunk/` of the directory's SVN repository;
 - `build-receipt.json`, with the zip's size and SHA-256 and the engine it holds.
 
 The zip holds the plugin's PHP, its scripts and stylesheet, the block's editor script with its source in `src/`, `readme.txt`, and the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, copied unchanged into `assets/vendor/qrcode-barcode-scanner-wasm/`. `readme.txt` links the engine's source and build script for the compiled WebAssembly module, as the directory's guideline on human-readable code asks. The icons and screenshots of the directory page are in [directory-assets/](directory-assets/), for the SVN `assets/` folder. The directory texts, the form values and the owner's steps are in [LISTING.md](LISTING.md).

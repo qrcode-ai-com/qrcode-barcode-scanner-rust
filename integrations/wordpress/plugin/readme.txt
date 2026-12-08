@@ -1,4 +1,5 @@
-=== QR Code & Barcode Scanner ===
+=== QR Code AI – QR & Barcode Scanner ===
+Contributors: qrcodeai
 Tags: qr code, barcode, scanner, qr code reader, barcode reader
 Requires at least: 6.6
 Tested up to: 7.1
@@ -11,7 +12,7 @@ Read QR codes and barcodes from an image or a photo, in the visitor's browser. T
 
 == Description ==
 
-QR Code & Barcode Scanner adds a block and a shortcode that read the QR codes and barcodes in an image. A visitor chooses an image or takes a photo with the phone's camera, and each code it holds is listed with its format and its exact text, with a button to copy it.
+QR Code AI – QR & Barcode Scanner adds a block and a shortcode that read the QR codes and barcodes in an image. A visitor chooses an image or takes a photo with the phone's camera, and each code it holds is listed with its format and its exact text, with a button to copy it.
 
 The image never leaves the visitor's device. The scanner engine is a WebAssembly module packaged inside this plugin, served by your own site and run in the visitor's browser. The plugin makes no request to any other server, sets no cookie, stores nothing in your database and collects no data.
 
@@ -19,7 +20,7 @@ It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode
 
 = Use it =
 
-* In the block editor, add the **QR Code & Barcode Scanner** block. Its settings choose the first profile, show the full JSON report and show an optional credit line.
+* In the block editor, add the **QR Code AI – QR & Barcode Scanner** block. Its settings choose the first profile, show the full JSON report and show an optional credit line.
 * Anywhere a shortcode works, write `[qrcode_barcode_scanner]`. It takes `profile="full"`, `profile="fast"` or `profile="frame"`, `report="yes"` and `credit="yes"`.
 
 Three profiles trade speed for thoroughness: full reads the hardest images, fast suits clear images and frame is the quickest. Visitors can change the profile and read the same image again.

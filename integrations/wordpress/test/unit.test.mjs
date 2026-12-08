@@ -18,7 +18,7 @@ import {
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
-const ZIP = join(HERE, 'build', `qrcode-barcode-scanner-${own.version}.zip`);
+const ZIP = join(HERE, 'build', `qr-code-ai-qr-barcode-scanner-${own.version}.zip`);
 const source = (path) => readFileSync(join(HERE, 'plugin', path), 'utf8');
 
 test('sniffType reads the signature, never the name', () => {
@@ -93,7 +93,7 @@ test('every text the script uses is translated by the plugin', () => {
   }
   // Every translated string names the plugin's text domain.
   for (const call of markup.matchAll(/__\(\s*'(?:[^'\\]|\\.)*',\s*'([^']+)'\s*\)/g)) {
-    assert.equal(call[1], 'qrcode-barcode-scanner');
+    assert.equal(call[1], 'qr-code-ai-qr-barcode-scanner');
   }
 });
 
@@ -103,7 +103,7 @@ test('the credit line is off unless turned on, in the block and in the shortcode
   assert.equal(block.attributes.showReport.default, false);
   assert.deepEqual(block.attributes.profile.enum, ['full', 'fast', 'frame']);
   assert.equal(block.viewScriptModule, 'qrcode-barcode-scanner-view');
-  const main = source('qrcode-barcode-scanner.php');
+  const main = source('qr-code-ai-qr-barcode-scanner.php');
   assert.match(main, /'credit'\s*=>\s*'no'/);
   assert.match(main, /'showCredit'\s*=>\s*'yes' === \$atts\['credit'\]/);
 });
@@ -111,11 +111,18 @@ test('the credit line is off unless turned on, in the block and in the shortcode
 test('the header, readme.txt, block.json and package.json agree', () => {
   const { version } = checkVersions();
   assert.equal(version, own.version);
-  const header = headers(source('qrcode-barcode-scanner.php'));
-  assert.equal(header['Plugin Name'], 'QR Code & Barcode Scanner');
+  const header = headers(source('qr-code-ai-qr-barcode-scanner.php'));
+  assert.equal(header['Plugin Name'], 'QR Code AI – QR & Barcode Scanner');
   assert.equal(header.License, 'MIT');
-  assert.equal(header['Text Domain'], 'qrcode-barcode-scanner');
+  assert.equal(header['Text Domain'], 'qr-code-ai-qr-barcode-scanner');
   const readme = headers(source('readme.txt'));
+  assert.equal(readme.Contributors, 'qrcodeai');
+  const block = JSON.parse(source('src/scanner/block.json'));
+  assert.equal(block.title, header['Plugin Name']);
+  assert.equal(block.textdomain, header['Text Domain']);
+  // Existing post content stores this block name and shortcode.
+  assert.equal(block.name, 'qrcode-barcode-scanner/scanner');
+  assert.match(source('qr-code-ai-qr-barcode-scanner.php'), /add_shortcode\( 'qrcode_barcode_scanner',/);
   assert.equal(readme['Stable tag'], own.version);
   assert.ok(readme.Tags.split(',').length <= 5);
 });
@@ -137,17 +144,17 @@ test('the built zip passes the inspection, and the inspection catches changes', 
     edit(copy);
     return inspectPlugin(copy);
   };
-  const wasm = 'qrcode-barcode-scanner/assets/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm';
+  const wasm = 'qr-code-ai-qr-barcode-scanner/assets/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm';
   assert.ok(changed((copy) => copy.set(wasm, Buffer.from('not the module')))
     .some((text) => text.includes('not the pinned one')));
-  assert.ok(changed((copy) => copy.set('qrcode-barcode-scanner/.env', Buffer.from('x')))
+  assert.ok(changed((copy) => copy.set('qr-code-ai-qr-barcode-scanner/.env', Buffer.from('x')))
     .some((text) => text.includes('entries differ')));
-  const markup = 'qrcode-barcode-scanner/includes/markup.php';
+  const markup = 'qr-code-ai-qr-barcode-scanner/includes/markup.php';
   assert.ok(changed((copy) => copy.set(markup, Buffer.from(`${files.get(markup)}\nwp_remote_get( 'https://example.com' );\n`)))
     .some((text) => text.includes('a request to another server')));
   assert.ok(changed((copy) => copy.set(markup, Buffer.from(String(files.get(markup)).replace("defined( 'ABSPATH' ) || exit;", ''))))
     .some((text) => text.includes('does not stop when it is opened directly')));
-  const view = 'qrcode-barcode-scanner/assets/scanner/view.js';
+  const view = 'qr-code-ai-qr-barcode-scanner/assets/scanner/view.js';
   assert.ok(changed((copy) => copy.set(view, Buffer.from(`${files.get(view)}\nimport('https://example.com/x.js');\n`)))
     .some((text) => text.includes('a remote import')));
 });

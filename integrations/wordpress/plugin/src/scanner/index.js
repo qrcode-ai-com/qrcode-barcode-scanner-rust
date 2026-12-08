@@ -20,31 +20,31 @@ function Edit( { attributes, setAttributes } ) {
 	return (
 		<div { ...useBlockProps() }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Scanner', 'qrcode-barcode-scanner' ) }>
+				<PanelBody title={ __( 'Scanner', 'qr-code-ai-qr-barcode-scanner' ) }>
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Profile chosen first', 'qrcode-barcode-scanner' ) }
-						help={ __( 'Visitors can change it before or after a scan.', 'qrcode-barcode-scanner' ) }
+						label={ __( 'Profile chosen first', 'qr-code-ai-qr-barcode-scanner' ) }
+						help={ __( 'Visitors can change it before or after a scan.', 'qr-code-ai-qr-barcode-scanner' ) }
 						value={ profile }
 						options={ [
-							{ value: 'full', label: __( 'full, the most thorough', 'qrcode-barcode-scanner' ) },
-							{ value: 'fast', label: __( 'fast, for clear images', 'qrcode-barcode-scanner' ) },
-							{ value: 'frame', label: __( 'frame, the quickest', 'qrcode-barcode-scanner' ) },
+							{ value: 'full', label: __( 'full, the most thorough', 'qr-code-ai-qr-barcode-scanner' ) },
+							{ value: 'fast', label: __( 'fast, for clear images', 'qr-code-ai-qr-barcode-scanner' ) },
+							{ value: 'frame', label: __( 'frame, the quickest', 'qr-code-ai-qr-barcode-scanner' ) },
 						] }
 						onChange={ ( value ) => setAttributes( { profile: value } ) }
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show the full report', 'qrcode-barcode-scanner' ) }
-						help={ __( 'A section with the complete JSON report of the last scan.', 'qrcode-barcode-scanner' ) }
+						label={ __( 'Show the full report', 'qr-code-ai-qr-barcode-scanner' ) }
+						help={ __( 'A section with the complete JSON report of the last scan.', 'qr-code-ai-qr-barcode-scanner' ) }
 						checked={ showReport }
 						onChange={ ( value ) => setAttributes( { showReport: value } ) }
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Show a credit line', 'qrcode-barcode-scanner' ) }
-						help={ __( 'A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.', 'qrcode-barcode-scanner' ) }
+						label={ __( 'Show a credit line', 'qr-code-ai-qr-barcode-scanner' ) }
+						help={ __( 'A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.', 'qr-code-ai-qr-barcode-scanner' ) }
 						checked={ showCredit }
 						onChange={ ( value ) => setAttributes( { showCredit: value } ) }
 					/>
@@ -52,8 +52,8 @@ function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<Placeholder
 				icon={ icon }
-				label={ __( 'QR Code & Barcode Scanner', 'qrcode-barcode-scanner' ) }
-				instructions={ __( 'Visitors choose an image or take a photo, and the codes it holds are listed as text. The image is read in their browser and is never uploaded. Preview the page to try it.', 'qrcode-barcode-scanner' ) }
+				label={ __( 'QR Code AI – QR & Barcode Scanner', 'qr-code-ai-qr-barcode-scanner' ) }
+				instructions={ __( 'Visitors choose an image or take a photo, and the codes it holds are listed as text. The image is read in their browser and is never uploaded. Preview the page to try it.', 'qr-code-ai-qr-barcode-scanner' ) }
 			/>
 		</div>
 	);

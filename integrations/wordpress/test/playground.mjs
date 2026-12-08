@@ -1,6 +1,6 @@
 // The plugin zip on a new WordPress site, installed and removed the way a site owner does it.
 //
-//   node test/playground.mjs [--zip build/qrcode-barcode-scanner-0.1.2.zip] [--wp latest]
+//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.2.zip] [--wp latest]
 //       [--php 8.3] [--out build/acceptance] [--port 9400] [--screenshots DIR] [--headed]
 //
 // It starts WordPress Playground (WordPress on PHP compiled to WebAssembly, with SQLite) with
@@ -29,7 +29,7 @@ import { chromium } from 'playwright';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(HERE, '..', '..');
-const SLUG = 'qrcode-barcode-scanner';
+const SLUG = 'qr-code-ai-qr-barcode-scanner';
 const OWN = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const VERSION = OWN.version;
 const WASM_SHA256 = OWN.config.wasmSha256;
@@ -256,7 +256,7 @@ try {
   check(await row.count() === 1, 'install: the plugin is listed');
   check((await row.getAttribute('class')).split(/\s+/).includes('active'), 'install: the plugin is active');
   const rowText = await row.innerText();
-  check(rowText.includes('QR Code & Barcode Scanner') && rowText.includes(`Version ${VERSION}`),
+  check(rowText.includes('QR Code AI – QR & Barcode Scanner') && rowText.includes(`Version ${VERSION}`),
     'install: name and version as in the header', rowText);
 
   // -------------------------------------------------------------- the editor
@@ -268,7 +268,7 @@ try {
     const type = wp.blocks.getBlockType('qrcode-barcode-scanner/scanner');
     return type ? { title: type.title, attributes: Object.keys(type.attributes).sort() } : null;
   });
-  check(blockType && blockType.title === 'QR Code & Barcode Scanner', 'editor: the block is registered', blockType);
+  check(blockType && blockType.title === 'QR Code AI – QR & Barcode Scanner', 'editor: the block is registered', blockType);
   check(['profile', 'showCredit', 'showReport'].every((name) => blockType.attributes.includes(name)),
     'editor: the block has its three settings', blockType.attributes);
   await page.evaluate(() => {
@@ -280,7 +280,7 @@ try {
   const canvas = page.frameLocator('iframe[name="editor-canvas"]');
   const placeholder = canvas.locator('.wp-block-qrcode-barcode-scanner-scanner .components-placeholder');
   await placeholder.waitFor({ timeout: 60000 });
-  check((await placeholder.innerText()).includes('QR Code & Barcode Scanner'), 'editor: the block shows its preview');
+  check((await placeholder.innerText()).includes('QR Code AI – QR & Barcode Scanner'), 'editor: the block shows its preview');
   await page.evaluate(() => wp.data.dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block'));
   await page.getByText('Show a credit line').first().waitFor({ timeout: 30000 });
   if (screenshots) {

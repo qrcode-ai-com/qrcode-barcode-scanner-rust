@@ -7,8 +7,8 @@
 // module are checked against the pins in package.json. The block's editor script is compiled
 // by @wordpress/scripts from plugin/src; its source ships in the zip next to it. Writes, under
 // DIR (default ./build):
-//   qrcode-barcode-scanner/                the unpacked plugin, as WordPress installs it
-//   qrcode-barcode-scanner-<version>.zip   the plugin zip for the directory and for upload
+//   qr-code-ai-qr-barcode-scanner/                the unpacked plugin, as WordPress installs it
+//   qr-code-ai-qr-barcode-scanner-<version>.zip   the plugin zip for the directory and for upload
 //   build-receipt.json                     the zip's size and SHA-256, and the engine it holds
 //   SHA256SUMS                             the zip's SHA-256, in the format of sha256sum
 // and writes the same SHA256SUMS in this folder, where it is committed: the listing kit cites it.
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { writeZip } from './bytes.mjs';
 
 export const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const SLUG = 'qrcode-barcode-scanner';
+export const SLUG = 'qr-code-ai-qr-barcode-scanner';
 const PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
 // What the scanner loads, and the package's license material. The camera, overlay and
 // destination modules of the package are left out: the plugin does not use them.
@@ -42,7 +42,7 @@ const VENDOR_FILES = [
   'THIRD-PARTY.md',
 ];
 // The plugin's own files, copied as they are. The editor script is added from the compiler.
-const PLUGIN_ROOTS = ['qrcode-barcode-scanner.php', 'readme.txt', 'includes', 'assets', 'src'];
+const PLUGIN_ROOTS = ['qr-code-ai-qr-barcode-scanner.php', 'readme.txt', 'includes', 'assets', 'src'];
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -179,7 +179,7 @@ function licenseNotes(scanner, version) {
   return `Licenses in this plugin
 =======================
 
-QR Code & Barcode Scanner for WordPress ${version}. The plugin, with the scanner engine it
+QR Code AI – QR & Barcode Scanner for WordPress ${version}. The plugin, with the scanner engine it
 includes, is distributed under the MIT License, in LICENSE.
 
 - The plugin's own files (${SLUG}.php, includes/, assets/scanner/, src/ and
@@ -223,7 +223,7 @@ export function pluginFiles(scanner, version, editor, root = HERE) {
   add('LICENSE-NOTES.txt', licenseNotes(scanner, version));
   add('PROVENANCE.json', json({
     schema: 'qrscan-wordpress-plugin-provenance/1',
-    plugin: { name: 'QR Code & Barcode Scanner', slug: SLUG, version },
+    plugin: { name: 'QR Code AI – QR & Barcode Scanner', slug: SLUG, version },
     scanner: {
       package: scanner.name,
       version: scanner.version,

@@ -3,11 +3,11 @@
   "apiVersion": 3,
   "name": "qrcode-barcode-scanner/scanner",
   "version": "0.1.2",
-  "title": "QR Code & Barcode Scanner",
+  "title": "QR Code AI – QR & Barcode Scanner",
   "category": "widgets",
   "description": "Let visitors read the QR codes and barcodes in an image or a photo. The image is read in their browser and is never uploaded.",
   "keywords": ["qr code", "barcode", "scan", "scanner", "reader"],
-  "textdomain": "qrcode-barcode-scanner",
+  "textdomain": "qr-code-ai-qr-barcode-scanner",
   "attributes": {
     "profile": { "type": "string", "enum": ["full", "fast", "frame"], "default": "full" },
     "showReport": { "type": "boolean", "default": false },

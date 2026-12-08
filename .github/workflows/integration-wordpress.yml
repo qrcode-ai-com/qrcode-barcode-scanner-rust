@@ -89,7 +89,7 @@ jobs:
             integrations/wordpress/build/*.zip
             integrations/wordpress/build/*.json
             integrations/wordpress/build/SHA256SUMS
-            integrations/wordpress/build/qrcode-barcode-scanner
+            integrations/wordpress/build/qr-code-ai-qr-barcode-scanner
             integrations/wordpress/build/acceptance
             integrations/wordpress/build/screenshots
           if-no-files-found: error
@@ -119,7 +119,7 @@ jobs:
       # strict makes a warning fail the job, as the directory's reviewers read them.
       - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
-          build-dir: integrations/wordpress/build/qrcode-barcode-scanner
+          build-dir: integrations/wordpress/build/qr-code-ai-qr-barcode-scanner
           include-experimental: 'true'
           strict: 'true'
 

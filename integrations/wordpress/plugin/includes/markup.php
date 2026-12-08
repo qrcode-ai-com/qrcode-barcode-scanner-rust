@@ -29,43 +29,43 @@ function qrcode_barcode_scanner_engine() {
  */
 function qrcode_barcode_scanner_texts() {
 	return array(
-		'idle'         => __( 'Choose an image to read its codes.', 'qrcode-barcode-scanner' ),
-		'loading'      => __( 'Loading the scanner…', 'qrcode-barcode-scanner' ),
+		'idle'         => __( 'Choose an image to read its codes.', 'qr-code-ai-qr-barcode-scanner' ),
+		'loading'      => __( 'Loading the scanner…', 'qr-code-ai-qr-barcode-scanner' ),
 		/* translators: 1: the file name, 2: the profile name (fast, frame or full). */
-		'scanning'     => __( 'Reading %1$s with the %2$s profile…', 'qrcode-barcode-scanner' ),
+		'scanning'     => __( 'Reading %1$s with the %2$s profile…', 'qr-code-ai-qr-barcode-scanner' ),
 		/* translators: %d: the number of codes found. */
-		'found'        => __( 'Codes found: %d.', 'qrcode-barcode-scanner' ),
-		'empty'        => __( 'No QR code or barcode was found in this image.', 'qrcode-barcode-scanner' ),
-		'inconclusive' => __( 'The scan stopped before it finished. Try the full profile.', 'qrcode-barcode-scanner' ),
-		'unsupported'  => __( 'This file type is not supported. Choose a PNG, JPEG, WebP or GIF image.', 'qrcode-barcode-scanner' ),
-		'unreadable'   => __( 'This file could not be read as a PNG, JPEG, WebP or GIF image.', 'qrcode-barcode-scanner' ),
-		'csp'          => __( 'This site does not allow WebAssembly, so the scanner cannot start. A site administrator can allow it with the wasm-unsafe-eval source of the Content Security Policy.', 'qrcode-barcode-scanner' ),
+		'found'        => __( 'Codes found: %d.', 'qr-code-ai-qr-barcode-scanner' ),
+		'empty'        => __( 'No QR code or barcode was found in this image.', 'qr-code-ai-qr-barcode-scanner' ),
+		'inconclusive' => __( 'The scan stopped before it finished. Try the full profile.', 'qr-code-ai-qr-barcode-scanner' ),
+		'unsupported'  => __( 'This file type is not supported. Choose a PNG, JPEG, WebP or GIF image.', 'qr-code-ai-qr-barcode-scanner' ),
+		'unreadable'   => __( 'This file could not be read as a PNG, JPEG, WebP or GIF image.', 'qr-code-ai-qr-barcode-scanner' ),
+		'csp'          => __( 'This site does not allow WebAssembly, so the scanner cannot start. A site administrator can allow it with the wasm-unsafe-eval source of the Content Security Policy.', 'qr-code-ai-qr-barcode-scanner' ),
 		/* translators: %s: a short error code or message. */
-		'loadFailed'   => __( 'The scanner could not start in this browser (%s).', 'qrcode-barcode-scanner' ),
+		'loadFailed'   => __( 'The scanner could not start in this browser (%s).', 'qr-code-ai-qr-barcode-scanner' ),
 		/* translators: %s: the error message. */
-		'scanFailed'   => __( 'The scan failed: %s', 'qrcode-barcode-scanner' ),
-		'copy'         => __( 'Copy text', 'qrcode-barcode-scanner' ),
-		'copied'       => __( 'Copied', 'qrcode-barcode-scanner' ),
-		'copyFailed'   => __( 'Copy failed: select the text', 'qrcode-barcode-scanner' ),
-		'openLink'     => __( 'Open link', 'qrcode-barcode-scanner' ),
-		'linkNote'     => __( 'This link was not opened. Read the address before you open it.', 'qrcode-barcode-scanner' ),
+		'scanFailed'   => __( 'The scan failed: %s', 'qr-code-ai-qr-barcode-scanner' ),
+		'copy'         => __( 'Copy text', 'qr-code-ai-qr-barcode-scanner' ),
+		'copied'       => __( 'Copied', 'qr-code-ai-qr-barcode-scanner' ),
+		'copyFailed'   => __( 'Copy failed: select the text', 'qr-code-ai-qr-barcode-scanner' ),
+		'openLink'     => __( 'Open link', 'qr-code-ai-qr-barcode-scanner' ),
+		'linkNote'     => __( 'This link was not opened. Read the address before you open it.', 'qr-code-ai-qr-barcode-scanner' ),
 		/* translators: %d: the number of invisible characters. */
-		'hidden'       => __( 'This text holds %d invisible or direction-changing characters, shown by their code point. Copy keeps the exact text.', 'qrcode-barcode-scanner' ),
-		'lossy'        => __( 'Some bytes are not text in a known character set and are shown as a replacement character.', 'qrcode-barcode-scanner' ),
+		'hidden'       => __( 'This text holds %d invisible or direction-changing characters, shown by their code point. Copy keeps the exact text.', 'qr-code-ai-qr-barcode-scanner' ),
+		'lossy'        => __( 'Some bytes are not text in a known character set and are shown as a replacement character.', 'qr-code-ai-qr-barcode-scanner' ),
 		'kinds'        => array(
-			'url'               => __( 'Link', 'qrcode-barcode-scanner' ),
-			'wifi'              => __( 'Wi-Fi network', 'qrcode-barcode-scanner' ),
-			'email'             => __( 'Email', 'qrcode-barcode-scanner' ),
-			'sms'               => __( 'Text message', 'qrcode-barcode-scanner' ),
-			'tel'               => __( 'Phone number', 'qrcode-barcode-scanner' ),
-			'geo'               => __( 'Location', 'qrcode-barcode-scanner' ),
-			'gs1'               => __( 'GS1 element string', 'qrcode-barcode-scanner' ),
-			'gs1_digital_link'  => __( 'GS1 Digital Link', 'qrcode-barcode-scanner' ),
-			'me_card'           => __( 'Contact (MECARD)', 'qrcode-barcode-scanner' ),
-			'crypto'            => __( 'Payment address', 'qrcode-barcode-scanner' ),
-			'v_card'            => __( 'Contact (vCard)', 'qrcode-barcode-scanner' ),
-			'v_event'           => __( 'Calendar event', 'qrcode-barcode-scanner' ),
-			'text'              => __( 'Text', 'qrcode-barcode-scanner' ),
+			'url'               => __( 'Link', 'qr-code-ai-qr-barcode-scanner' ),
+			'wifi'              => __( 'Wi-Fi network', 'qr-code-ai-qr-barcode-scanner' ),
+			'email'             => __( 'Email', 'qr-code-ai-qr-barcode-scanner' ),
+			'sms'               => __( 'Text message', 'qr-code-ai-qr-barcode-scanner' ),
+			'tel'               => __( 'Phone number', 'qr-code-ai-qr-barcode-scanner' ),
+			'geo'               => __( 'Location', 'qr-code-ai-qr-barcode-scanner' ),
+			'gs1'               => __( 'GS1 element string', 'qr-code-ai-qr-barcode-scanner' ),
+			'gs1_digital_link'  => __( 'GS1 Digital Link', 'qr-code-ai-qr-barcode-scanner' ),
+			'me_card'           => __( 'Contact (MECARD)', 'qr-code-ai-qr-barcode-scanner' ),
+			'crypto'            => __( 'Payment address', 'qr-code-ai-qr-barcode-scanner' ),
+			'v_card'            => __( 'Contact (vCard)', 'qr-code-ai-qr-barcode-scanner' ),
+			'v_event'           => __( 'Calendar event', 'qr-code-ai-qr-barcode-scanner' ),
+			'text'              => __( 'Text', 'qr-code-ai-qr-barcode-scanner' ),
 		),
 	);
 }
@@ -77,12 +77,12 @@ function qrcode_barcode_scanner_texts() {
  */
 function qrcode_barcode_scanner_credit() {
 	$links = array(
-		'qr_scanner'  => array( 'https://qrcode-ai.com/en-US/qr-code-scanner', __( 'QR code scanner', 'qrcode-barcode-scanner' ) ),
-		'bar_scanner' => array( 'https://qrcode-ai.com/en-US/barcode-scanner', __( 'barcode scanner', 'qrcode-barcode-scanner' ) ),
-		'qr_guide'    => array( 'https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress', __( 'QR code guide', 'qrcode-barcode-scanner' ) ),
-		'bar_guide'   => array( 'https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress', __( 'barcode guide', 'qrcode-barcode-scanner' ) ),
-		'qr_maker'    => array( 'https://qrcode-ai.com/en-US/qr-code-generator', __( 'QR code generator', 'qrcode-barcode-scanner' ) ),
-		'bar_maker'   => array( 'https://qrcode-ai.com/en-US/barcode-generator', __( 'barcode generator', 'qrcode-barcode-scanner' ) ),
+		'qr_scanner'  => array( 'https://qrcode-ai.com/en-US/qr-code-scanner', __( 'QR code scanner', 'qr-code-ai-qr-barcode-scanner' ) ),
+		'bar_scanner' => array( 'https://qrcode-ai.com/en-US/barcode-scanner', __( 'barcode scanner', 'qr-code-ai-qr-barcode-scanner' ) ),
+		'qr_guide'    => array( 'https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress', __( 'QR code guide', 'qr-code-ai-qr-barcode-scanner' ) ),
+		'bar_guide'   => array( 'https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress', __( 'barcode guide', 'qr-code-ai-qr-barcode-scanner' ) ),
+		'qr_maker'    => array( 'https://qrcode-ai.com/en-US/qr-code-generator', __( 'QR code generator', 'qr-code-ai-qr-barcode-scanner' ) ),
+		'bar_maker'   => array( 'https://qrcode-ai.com/en-US/barcode-generator', __( 'barcode generator', 'qr-code-ai-qr-barcode-scanner' ) ),
 	);
 	$html = array();
 	foreach ( $links as $key => $link ) {
@@ -90,7 +90,7 @@ function qrcode_barcode_scanner_credit() {
 	}
 	return sprintf(
 		/* translators: 1: QR code scanner link, 2: barcode scanner link, 3: QR code guide link, 4: barcode guide link, 5: QR code generator link, 6: barcode generator link. */
-		esc_html__( 'Read by the open-source QR Code & Barcode Scanner engine of QR Code AI, also on the web as a %1$s and a %2$s. The %3$s and %4$s explain this plugin, and the %5$s and %6$s make test images.', 'qrcode-barcode-scanner' ),
+		esc_html__( 'Read by the open-source QR Code & Barcode Scanner engine of QR Code AI, also on the web as a %1$s and a %2$s. The %3$s and %4$s explain this plugin, and the %5$s and %6$s make test images.', 'qr-code-ai-qr-barcode-scanner' ),
 		$html['qr_scanner'],
 		$html['bar_scanner'],
 		$html['qr_guide'],
@@ -112,9 +112,9 @@ function qrcode_barcode_scanner_credit() {
  */
 function qrcode_barcode_scanner_markup( $attributes, $wrapper_attributes ) {
 	$profiles = array(
-		'full'  => __( 'full, the most thorough', 'qrcode-barcode-scanner' ),
-		'fast'  => __( 'fast, for clear images', 'qrcode-barcode-scanner' ),
-		'frame' => __( 'frame, the quickest', 'qrcode-barcode-scanner' ),
+		'full'  => __( 'full, the most thorough', 'qr-code-ai-qr-barcode-scanner' ),
+		'fast'  => __( 'fast, for clear images', 'qr-code-ai-qr-barcode-scanner' ),
+		'frame' => __( 'frame, the quickest', 'qr-code-ai-qr-barcode-scanner' ),
 	);
 	$profile = isset( $attributes['profile'] ) && isset( $profiles[ $attributes['profile'] ] )
 		? $attributes['profile'] : 'full';
@@ -132,21 +132,21 @@ function qrcode_barcode_scanner_markup( $attributes, $wrapper_attributes ) {
 			data-qrbs-wasm-sha256="<?php echo esc_attr( $engine['wasm_sha256'] ); ?>"
 			data-qrbs-engine-version="">
 			<div class="qrbs__drop" data-qrbs="drop">
-				<p class="qrbs__lead"><?php esc_html_e( 'Choose an image or take a photo of a QR code or a barcode. The image is read in your browser and is never uploaded.', 'qrcode-barcode-scanner' ); ?></p>
+				<p class="qrbs__lead"><?php esc_html_e( 'Choose an image or take a photo of a QR code or a barcode. The image is read in your browser and is never uploaded.', 'qr-code-ai-qr-barcode-scanner' ); ?></p>
 				<p class="qrbs__actions">
 					<label class="qrbs__button">
 						<input type="file" class="qrbs__input" data-qrbs="file" id="<?php echo esc_attr( $id . '-file' ); ?>"
 							accept="image/png,image/jpeg,image/webp,image/gif">
-						<span><?php esc_html_e( 'Choose an image', 'qrcode-barcode-scanner' ); ?></span>
+						<span><?php esc_html_e( 'Choose an image', 'qr-code-ai-qr-barcode-scanner' ); ?></span>
 					</label>
 					<label class="qrbs__button qrbs__button--quiet">
 						<input type="file" class="qrbs__input" data-qrbs="camera" accept="image/*" capture="environment">
-						<span><?php esc_html_e( 'Take a photo', 'qrcode-barcode-scanner' ); ?></span>
+						<span><?php esc_html_e( 'Take a photo', 'qr-code-ai-qr-barcode-scanner' ); ?></span>
 					</label>
 				</p>
 			</div>
 			<p class="qrbs__controls">
-				<label for="<?php echo esc_attr( $id . '-profile' ); ?>"><?php esc_html_e( 'Profile', 'qrcode-barcode-scanner' ); ?></label>
+				<label for="<?php echo esc_attr( $id . '-profile' ); ?>"><?php esc_html_e( 'Profile', 'qr-code-ai-qr-barcode-scanner' ); ?></label>
 				<select id="<?php echo esc_attr( $id . '-profile' ); ?>" data-qrbs="profile">
 					<?php foreach ( $profiles as $value => $label ) : ?>
 						<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $profile, $value ); ?>><?php echo esc_html( $label ); ?></option>
@@ -158,7 +158,7 @@ function qrcode_barcode_scanner_markup( $attributes, $wrapper_attributes ) {
 				<ol class="qrbs__detections" data-qrbs="detections"></ol>
 			</div>
 			<details class="qrbs__report" <?php echo empty( $attributes['showReport'] ) ? 'hidden' : ''; ?>>
-				<summary><?php esc_html_e( 'Full report (JSON)', 'qrcode-barcode-scanner' ); ?></summary>
+				<summary><?php esc_html_e( 'Full report (JSON)', 'qr-code-ai-qr-barcode-scanner' ); ?></summary>
 				<pre data-qrbs="report" data-scan="0" data-profile=""></pre>
 			</details>
 			<?php if ( ! empty( $attributes['showCredit'] ) ) : ?>

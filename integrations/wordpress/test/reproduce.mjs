@@ -16,7 +16,7 @@ const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const index = process.argv.indexOf('--build');
 const build = resolve(index >= 0 ? process.argv[index + 1] : join(HERE, 'build'));
-const name = `qrcode-barcode-scanner-${own.version}.zip`;
+const name = `qr-code-ai-qr-barcode-scanner-${own.version}.zip`;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 const original = readFileSync(join(build, name));
