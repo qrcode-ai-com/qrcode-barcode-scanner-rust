@@ -28,6 +28,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { pageCheckArgs } from './page-check.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(HERE, '..', '..');
@@ -467,7 +468,7 @@ try {
   const sourceUrl = env.GITHUB_SHA
     ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/tree/${env.GITHUB_SHA}/integrations/joomla`
     : 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla';
-  judge('check-demo-page.py', join(out, 'credit', 'page.json'), '--example', HERE);
+  judge(...pageCheckArgs(join(out, 'credit', 'page.json'), HERE));
   const receipt = join(out, 'receipts', 'module.json');
   mkdirSync(dirname(receipt), { recursive: true });
   const reports = join(out, 'module');

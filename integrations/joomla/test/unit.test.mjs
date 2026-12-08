@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { pageCheckArgs } from './page-check.mjs';
 import { readZip, writeZip } from '../scripts/bytes.mjs';
 import {
   MODULE, PACKAGE_ELEMENT, checkVersions, packageName, scannerPackage, tag, updatesXml,
@@ -24,6 +25,15 @@ const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const PACKAGE = join(HERE, 'build', packageName(own.version));
 const source = (path) => readFileSync(join(HERE, 'extension', path), 'utf8');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+test('the page judge uses Joomla credit rules even when the homepage is on GitHub', () => {
+  const [script, page, ...flags] = pageCheckArgs('credit/page.json', HERE);
+  assert.equal(script, 'check-demo-page.py');
+  assert.equal(page, 'credit/page.json');
+  const options = new Map(Array.from({ length: flags.length / 2 }, (_, i) => flags.slice(i * 2, i * 2 + 2)));
+  assert.equal(options.get('--example'), HERE);
+  assert.equal(options.get('--page-key'), own.repository.directory);
+});
 
 test('the scanner helpers refuse what they must', () => {
   assert.equal(sniffType(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])), 'image/png');
