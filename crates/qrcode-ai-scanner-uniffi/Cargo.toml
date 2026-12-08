@@ -5,7 +5,7 @@
 name = "qrcode-ai-scanner-uniffi"
 version = "0.12.3"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 # The library it builds holds the engine: MIT AND Apache-2.0, as the workspace (LICENSING.md).
 license = "MIT AND Apache-2.0"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
@@ -49,6 +49,7 @@ path = "uniffi-bindgen-swift.rs"
 # overflow-checks turn that into a panic the engine wrapper catches instead of
 # a runaway allocation (root Cargo.toml has the history). The size settings
 # (lto · strip) change what JitPack and the xcframework ship and stay a
-# separate decision.
-[profile.release.package.rxing]
+# separate decision. The table names the decoder's package, qrcode-ai-rxing
+# (its library is `rxing`).
+[profile.release.package.qrcode-ai-rxing]
 overflow-checks = true

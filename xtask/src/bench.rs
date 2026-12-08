@@ -90,6 +90,11 @@ const BASE_VERSION: &str = "0.10.1";
 const CLI_CRATE_SHA256: &str = "74b5cdc747e4faa5f7d509c49acd0a778270d8734af7d8a305d24ab79b23a517";
 /// The directory `prepare-base` extracts that commit into.
 const BASE_DIR: &str = "qrcode-ai-scanner-0.10.1";
+/// The decoder package each worker builds, whose profile table keeps its
+/// overflow checks: the base release links `rxing` from crates.io, this
+/// tree its fork `qrcode-ai-rxing` (library name `rxing`).
+const BASE_DECODER: &str = "rxing";
+const CANDIDATE_DECODER: &str = "qrcode-ai-rxing";
 
 pub(crate) fn run(args: Vec<String>) {
     let mut args = args.into_iter();
@@ -169,9 +174,15 @@ fn write_worker(
 ) -> Result<PathBuf, String> {
     let dir = work.join(format!("worker-{variant}"));
     let worker_rs = root.join("xtask/src/bench/worker.rs");
+    let decoder = if variant == "base" {
+        BASE_DECODER
+    } else {
+        CANDIDATE_DECODER
+    };
     let manifest = WORKER_TOML
         .replace("@VARIANT@", variant)
-        .replace("@DEPENDENCY@", dependency);
+        .replace("@DEPENDENCY@", dependency)
+        .replace("@DECODER@", decoder);
     let main = WORKER_MAIN.replace("@WORKER_RS@", &format!("{:?}", worker_rs.to_string_lossy()));
     let lock = std::fs::read(root.join("Cargo.lock")).map_err(|e| format!("Cargo.lock: {e}"))?;
     write_file(&dir.join("Cargo.toml"), manifest.as_bytes())?;
@@ -1175,24 +1186,42 @@ mod tests {
 
     /// The worker template mirrors the workspace release profile by hand;
     /// this keeps both workers on the workspace release profile when either
-    /// side changes.
+    /// side changes, each with the overflow checks of the decoder package
+    /// it builds.
     #[test]
     fn worker_profiles_match_the_workspace_manifest() {
         let workspace = std::fs::read_to_string(crate::repo_root().join("Cargo.toml"))
             .expect("workspace manifest");
-        let template = WORKER_TOML
-            .replace("@VARIANT@", "base")
-            .replace("@DEPENDENCY@", &base_dependency());
         let profile = |text: &str| {
             manifest::effective_profile(Some(text), &[])
                 .expect("profile")
                 .0
         };
-        assert_eq!(profile(&template), profile(&workspace));
-        assert_eq!(
-            profile(&template).get("lto").map(String::as_str),
-            Some("\"thin\""),
-            "the template carries a profile, not cargo's defaults"
+        for (variant, decoder) in [("base", BASE_DECODER), ("candidate", CANDIDATE_DECODER)] {
+            let template = WORKER_TOML
+                .replace("@VARIANT@", variant)
+                .replace("@DEPENDENCY@", &base_dependency())
+                .replace("@DECODER@", decoder);
+            assert_eq!(profile(&template), profile(&workspace), "{variant}");
+            assert_eq!(
+                profile(&template).get("lto").map(String::as_str),
+                Some("\"thin\""),
+                "the template carries a profile, not cargo's defaults"
+            );
+            let table: toml::Table = toml::from_str(&template).expect("the worker manifest");
+            assert!(
+                table["profile"]["release"]["package"]
+                    .get(decoder)
+                    .is_some(),
+                "{variant}: the table names the package the worker builds"
+            );
+        }
+        let workspace_table: toml::Table = toml::from_str(&workspace).expect("workspace");
+        assert!(
+            workspace_table["profile"]["release"]["package"]
+                .get(CANDIDATE_DECODER)
+                .is_some(),
+            "the workspace tunes the decoder package this tree builds"
         );
     }
 
@@ -1213,7 +1242,8 @@ mod tests {
         let manifest: toml::Table = toml::from_str(
             &WORKER_TOML
                 .replace("@VARIANT@", "base")
-                .replace("@DEPENDENCY@", &base_dependency()),
+                .replace("@DEPENDENCY@", &base_dependency())
+                .replace("@DECODER@", BASE_DECODER),
         )
         .expect("the base worker manifest");
         let requirement = manifest

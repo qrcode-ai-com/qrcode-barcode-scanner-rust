@@ -218,6 +218,7 @@ export const DEFAULT_LABELS = deepFreeze({
     ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E', code128: 'Code 128',
     code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF',
     data_bar: 'GS1 DataBar', data_bar_expanded: 'GS1 DataBar Expanded', telepen: 'Telepen',
+    data_bar_limited: 'GS1 DataBar Limited',
   },
   families: { matrix: '2D matrix code', stacked: '2D stacked code', linear: '1D barcode' },
   kinds: {
@@ -723,13 +724,15 @@ export function quadRegion(points, options) {
 
 // ---------------------------------------------------------- text and detection description
 
-// Derived presentation, never a detected value. Each GS1 DataBar wire value covers linear and
-// stacked prints alike, so neither gets a family.
+// Derived presentation, never a detected value. The GS1 DataBar and DataBar Expanded wire values
+// each cover linear and stacked prints alike, so neither gets a family; DataBar Limited has no
+// stacked form.
 const FAMILIES = {
   qr_code: 'matrix', micro_qr_code: 'matrix', rectangular_micro_qr_code: 'matrix',
   data_matrix: 'matrix', aztec: 'matrix', maxi_code: 'matrix', pdf417: 'stacked',
   ean13: 'linear', ean8: 'linear', upc_a: 'linear', upc_e: 'linear', code128: 'linear',
   code39: 'linear', code93: 'linear', codabar: 'linear', itf: 'linear', telepen: 'linear',
+  data_bar_limited: 'linear',
 };
 
 /** null for data_bar, data_bar_expanded and a symbology this version does not know. */

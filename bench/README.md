@@ -118,7 +118,12 @@ prepare` generated for that side.
   workspace profile — `profile.release.lto=false`,
   `profile.release.codegen-units=16` and
   `profile.release.strip="debuginfo"` — and keeps the workspace's rxing
-  overflow checks: turning them off too is a refused profile.
+  overflow checks: turning them off too is a refused profile. This tree
+  builds the decoder's fork, the `qrcode-ai-rxing` package (library name
+  `rxing`), so its table names that package; profiles and build units
+  compare the decoder under one role key, `rxing`, whichever package
+  name the side built. The worker template names each side's decoder
+  package (`@DECODER@`).
 - **Node addons.** The base addon is rebuilt from the v0.10.1 source — the
   `git archive` of the release commit, extracted outside the workspace by
   `bench prepare-base`, built with its own `Cargo.lock` (`--locked`) and

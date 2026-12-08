@@ -1636,6 +1636,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "qrcode-ai-rxing"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "58510ca2854d70a648f99da10f3e4050d0409b8a52041a5bef1fc53c6fc783b2"
+dependencies = [
+ "chrono",
+ "codepage-437",
+ "encoding_rs",
+ "js-sys",
+ "num",
+ "once_cell",
+ "regex",
+ "rxing-one-d-proc-derive",
+ "thiserror",
+ "unicode-segmentation",
+]
+
+[[package]]
 name = "qrcode-ai-scanner-node"
 version = "0.12.3"
 dependencies = [
@@ -1650,8 +1668,8 @@ dependencies = [
 name = "qrcode-ai-scanner-wasm"
 version = "0.12.3"
 dependencies = [
+ "qrcode-ai-rxing",
  "qrcode-barcode-scanner",
- "rxing",
  "serde",
  "serde-wasm-bindgen",
  "wasm-bindgen",
@@ -1672,9 +1690,9 @@ dependencies = [
  "proptest",
  "qrcode",
  "qrcode-ai-gs1",
+ "qrcode-ai-rxing",
  "rayon",
  "rqrr",
- "rxing",
  "serde",
  "serde_json",
  "thiserror",
@@ -1892,23 +1910,6 @@ dependencies = [
  "quick-error 1.2.3",
  "tempfile",
  "wait-timeout",
-]
-
-[[package]]
-name = "rxing"
-version = "0.9.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6fbf2a0e464c316b30b4cab99e898f20a9d8e42ca3d7a767e670c9a330f2202f"
-dependencies = [
- "chrono",
- "codepage-437",
- "encoding_rs",
- "num",
- "once_cell",
- "regex",
- "rxing-one-d-proc-derive",
- "thiserror",
- "unicode-segmentation",
 ]
 
 [[package]]
@@ -2507,9 +2508,9 @@ version = "0.12.3"
 dependencies = [
  "image",
  "qrcode",
+ "qrcode-ai-rxing",
  "qrcode-barcode-scanner",
  "rayon",
- "rxing",
  "serde",
  "serde_json",
  "sha2",

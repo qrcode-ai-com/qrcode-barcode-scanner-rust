@@ -249,6 +249,11 @@ void main() {
           [Symbology.qrCode, Symbology.code128, Symbology.unknown]);
     });
 
+    test('DataBar Limited has its own label', () {
+      expect(Symbology.from('data_bar_limited'), Symbology.dataBarLimited);
+      expect(Symbology.from('data_bar'), Symbology.dataBar);
+    });
+
     test('two printed copies are one detection with two occurrences', () {
       final r = report(
           ',"occurrences":['

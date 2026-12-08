@@ -1287,8 +1287,8 @@ mod tests {
         }
         assert_eq!(
             Symbology::ALL.into_iter().filter(|s| s.is_linear()).count(),
-            12,
-            "seven of the nineteen symbologies are matrix or stacked"
+            13,
+            "seven of the twenty symbologies are matrix or stacked"
         );
     }
 

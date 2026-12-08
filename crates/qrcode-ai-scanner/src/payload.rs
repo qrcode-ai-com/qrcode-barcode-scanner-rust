@@ -61,7 +61,8 @@ pub enum Payload {
     },
     /// GS1 element string: an FNC1-in-first-position symbol (QR `]Q3`/`]Q4`,
     /// Data Matrix, GS1-128, or a symbology that is no GS1 carrier) or a GS1
-    /// linear carrier (EAN/UPC, `DataBar`, `DataBar` Expanded, ITF-14).
+    /// linear carrier (EAN/UPC, `DataBar`, `DataBar` Limited, `DataBar`
+    /// Expanded, ITF-14).
     /// `conformant` = no issue: every element parsed and validated against
     /// the GS1 Barcode Syntax Dictionary and the association rules that hold
     /// within one symbol; each issue names its violated criterion. The
@@ -397,7 +398,8 @@ fn parse_crypto(scheme: &str, rest: &str) -> Option<Payload> {
 /// check-digit-valid GTIN (AI 01) or a literal GS separator (0x1D — plain
 /// text virtually never contains one; review-proven that "two parseable
 /// elements" alone admits promo-code/date lookalikes like `202690SUMMER`).
-fn sniff_gs1_without_fnc1(text: &str) -> Option<Payload> {
+/// Its one issue is the symbology's ([`fnc1_missing`]).
+fn sniff_gs1_without_fnc1(text: &str, symbology: Symbology) -> Option<Payload> {
     // a leading GS is a legal transmission artifact of GS1 data dumped
     // into a plain carrier — skip it before the digit gate
     let body = text.trim_start_matches('\u{1d}');
@@ -419,14 +421,38 @@ fn sniff_gs1_without_fnc1(text: &str) -> Option<Payload> {
         conformant: false,
         elements: parsed.elements,
         gtin: parsed.gtin,
-        issues: vec![
-            "FNC1-in-first-position mode header missing — valid GS1 element syntax in a \
-             non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"
-                .to_owned(),
-        ],
+        issues: vec![fnc1_missing(symbology)],
         requisites: Vec::new(),
         digital_link: None,
     })
+}
+
+/// The sentence of the no-FNC1 sniff's issue, the same in every symbology.
+const FNC1_MISSING: &str = "FNC1-in-first-position mode header missing — valid GS1 element \
+     syntax in a non-GS1 carrier";
+
+/// The issue of GS1 element syntax that a symbol of `symbology` carries
+/// without FNC1 in first position (the no-FNC1 sniff, spec/05): the same
+/// sentence, then the carrier's criterion. Only a QR Code is advised to be
+/// regenerated in GS1 mode (ISO 18004 §7.4.9): a QR read always observes the
+/// FNC1 position, and another symbology may leave it unreported, so the
+/// sniff alone advises nothing there. A symbology that is no GS1 data
+/// carrier says so. Stable wording: consumers may match it.
+pub(crate) fn fnc1_missing(symbology: Symbology) -> String {
+    match symbology {
+        Symbology::QrCode => {
+            format!("{FNC1_MISSING} (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)")
+        }
+        Symbology::DataMatrix => format!("{FNC1_MISSING} (GenSpecs 5.6)"),
+        Symbology::Code128 => format!("{FNC1_MISSING} (GenSpecs 5.4)"),
+        _ => match excluded_from_gs1_carriers(symbology) {
+            Some(rule) => format!(
+                "{FNC1_MISSING} ({rule}; {} is not a GS1 data carrier)",
+                carrier_name(symbology)
+            ),
+            None => format!("{FNC1_MISSING} (GenSpecs 5.1.1)"),
+        },
+    }
 }
 
 /// The `Gs1` payload of parsed element strings: conformant exactly when no
@@ -452,7 +478,7 @@ fn gs1_payload(parsed: crate::gs1::Gs1Data) -> Payload {
 /// per `GenSpecs`, checked as the element string `01` + those 14 digits
 /// (the mod-10 check digit, same algorithm at every GTIN length).
 /// Non-digit content (decoder add-ons aside, it should never happen) falls
-/// back to text.
+/// back to the text classifier of the symbology.
 ///
 /// UPC-E is special: the decoder yields the COMPRESSED 8-digit form, but its
 /// check digit and GTIN are defined by the 12-digit UPC-A expansion — so a
@@ -461,14 +487,14 @@ fn gs1_payload(parsed: crate::gs1::Gs1Data) -> Payload {
 pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload {
     let digits = text.trim();
     if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) || digits.len() > 14 {
-        return classify(text);
+        return classify_symbol_text(text, symbology, false);
     }
     let gtin_digits = if symbology == Symbology::UpcE {
         match crate::gs1::expand_upce_to_upca(digits) {
             Some(upca) => upca,
             // not a well-formed UPC-E (should never reach here from the
             // decoder) — don't fabricate a GTIN from the compressed form
-            None => return classify(text),
+            None => return classify_symbol_text(text, symbology, false),
         }
     } else {
         digits.to_owned()
@@ -493,6 +519,8 @@ pub(crate) const LINKED_COMPOSITE_NOT_READ: &str = "linked composite component n
 ///   its digits are routed like a retail GTIN. `linked_composite`: the
 ///   linkage flag announced a 2D component the scanner did not read, so the
 ///   payload carries [`LINKED_COMPOSITE_NOT_READ`] and is not conformant.
+/// - `DataBar` Limited: the same, a GTIN-14 whose indicator digit is 0 or 1
+///   (ISO/IEC 24724), transmitted as `]e0` `01` + its 14 digits.
 /// - `DataBar` Expanded whose text is in bracketed form (`(01)…(10)…`, the
 ///   engine's rendering): the element string it denotes, classified as
 ///   FNC1 data.
@@ -507,7 +535,7 @@ pub(crate) fn classify_gs1_carrier(
     linked_composite: bool,
 ) -> Option<Payload> {
     match symbology {
-        Symbology::DataBar => {
+        Symbology::DataBar | Symbology::DataBarLimited => {
             let mut payload = classify_retail_gtin(text, symbology);
             if linked_composite
                 && let Payload::Gs1 {
@@ -588,13 +616,39 @@ pub(crate) fn classify_fnc1(text: &str) -> Payload {
     gs1_payload(parsed)
 }
 
-/// The issue of FNC1-in-first-position data in a symbology that the GS1
-/// General Specifications (5.1.1) do not list as a GS1 data carrier, or
-/// `None` for a carrier: QR Code, Data Matrix, Code 128 (GS1-128) and the
-/// GS1 linear symbologies. Micro QR Code is excluded by name (5.7.1).
-/// Stable wording: consumers may match it.
-pub(crate) fn not_a_gs1_carrier(symbology: Symbology) -> Option<String> {
-    let (name, rule) = match symbology {
+/// The name a GS1 issue gives a symbology. Stable wording: consumers may
+/// match it.
+fn carrier_name(symbology: Symbology) -> &'static str {
+    match symbology {
+        Symbology::QrCode => "QR Code",
+        Symbology::MicroQrCode => "Micro QR Code",
+        Symbology::RectangularMicroQrCode => "rMQR",
+        Symbology::DataMatrix => "Data Matrix",
+        Symbology::Aztec => "Aztec Code",
+        Symbology::Pdf417 => "PDF417",
+        Symbology::MaxiCode => "MaxiCode",
+        Symbology::Ean13 => "EAN-13",
+        Symbology::Ean8 => "EAN-8",
+        Symbology::UpcA => "UPC-A",
+        Symbology::UpcE => "UPC-E",
+        Symbology::Code128 => "Code 128",
+        Symbology::Code39 => "Code 39",
+        Symbology::Code93 => "Code 93",
+        Symbology::Codabar => "Codabar",
+        Symbology::Itf => "ITF",
+        Symbology::DataBar => "GS1 DataBar",
+        Symbology::DataBarExpanded => "GS1 DataBar Expanded",
+        Symbology::Telepen => "Telepen",
+        Symbology::DataBarLimited => "GS1 DataBar Limited",
+    }
+}
+
+/// The criterion that leaves a symbology out of the GS1 data carriers that
+/// the GS1 General Specifications (5.1.1) list, or `None` for a carrier: QR
+/// Code, Data Matrix, Code 128 (GS1-128) and the GS1 linear symbologies.
+/// Micro QR Code is excluded by name (5.7.1).
+fn excluded_from_gs1_carriers(symbology: Symbology) -> Option<&'static str> {
+    match symbology {
         Symbology::QrCode
         | Symbology::DataMatrix
         | Symbology::Code128
@@ -604,22 +658,66 @@ pub(crate) fn not_a_gs1_carrier(symbology: Symbology) -> Option<String> {
         | Symbology::UpcE
         | Symbology::Itf
         | Symbology::DataBar
-        | Symbology::DataBarExpanded => return None,
-        Symbology::MicroQrCode => ("Micro QR Code", "GenSpecs 5.1.1, 5.7.1"),
-        Symbology::RectangularMicroQrCode => ("rMQR", "GenSpecs 5.1.1"),
-        Symbology::Aztec => ("Aztec Code", "GenSpecs 5.1.1"),
-        Symbology::Pdf417 => ("PDF417", "GenSpecs 5.1.1"),
-        Symbology::MaxiCode => ("MaxiCode", "GenSpecs 5.1.1"),
-        Symbology::Code39 => ("Code 39", "GenSpecs 5.1.1"),
-        Symbology::Code93 => ("Code 93", "GenSpecs 5.1.1"),
-        Symbology::Codabar => ("Codabar", "GenSpecs 5.1.1"),
-        Symbology::Telepen => ("Telepen", "GenSpecs 5.1.1"),
-    };
+        | Symbology::DataBarLimited
+        | Symbology::DataBarExpanded => None,
+        Symbology::MicroQrCode => Some("GenSpecs 5.1.1, 5.7.1"),
+        Symbology::RectangularMicroQrCode
+        | Symbology::Aztec
+        | Symbology::Pdf417
+        | Symbology::MaxiCode
+        | Symbology::Code39
+        | Symbology::Code93
+        | Symbology::Codabar
+        | Symbology::Telepen => Some("GenSpecs 5.1.1"),
+    }
+}
+
+/// The issue of FNC1-in-first-position data in a symbology that the GS1
+/// General Specifications (5.1.1) do not list as a GS1 data carrier, or
+/// `None` for a carrier: QR Code, Data Matrix, Code 128 (GS1-128) and the
+/// GS1 linear symbologies. Micro QR Code is excluded by name (5.7.1).
+/// Stable wording: consumers may match it.
+pub(crate) fn not_a_gs1_carrier(symbology: Symbology) -> Option<String> {
+    let rule = excluded_from_gs1_carriers(symbology)?;
+    let name = carrier_name(symbology);
     Some(format!(
         "{name} is not a GS1 data carrier: its FNC1 data is read as GS1 element strings, \
          but GS1 applications expect a GS1 carrier such as GS1 DataMatrix or GS1 QR Code \
          ({rule})"
     ))
+}
+
+/// The issue of a GS1 Digital Link URI read from a symbology that is no GS1
+/// Digital Link carrier, or `None` for a carrier: QR Code and Data Matrix,
+/// the two that the GS1 General Specifications name for GS1 Digital Link URI
+/// syntax (5.1.1, 5.9, 5.10). Stable wording: consumers may match it.
+pub(crate) fn not_a_digital_link_carrier(symbology: Symbology) -> Option<String> {
+    if matches!(symbology, Symbology::QrCode | Symbology::DataMatrix) {
+        return None;
+    }
+    let name = carrier_name(symbology);
+    Some(format!(
+        "{name} is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, \
+         but GS1 applications expect one in a QR Code or a Data Matrix \
+         (GenSpecs 5.1.1, 5.9, 5.10)"
+    ))
+}
+
+/// The Digital Link of a symbol that is no GS1 Digital Link carrier
+/// ([`not_a_digital_link_carrier`]): not conformant, with the carrier issue
+/// first. Every other field stays, `element_string` and `canonical`
+/// included: the data is sound, and `canonical` is the URI to print in a QR
+/// Code or a Data Matrix. Any other payload is returned as it is.
+pub(crate) fn check_digital_link_carrier(mut payload: Payload, symbology: Symbology) -> Payload {
+    if let Some(issue) = not_a_digital_link_carrier(symbology)
+        && let Payload::Gs1DigitalLink {
+            conformant, issues, ..
+        } = &mut payload
+    {
+        *conformant = false;
+        issues.insert(0, issue);
+    }
+    payload
 }
 
 /// Classify the data of a symbol whose FNC1 stands in first position: the
@@ -643,14 +741,18 @@ pub(crate) fn classify_fnc1_symbol(text: &str, symbology: Symbology) -> Payload 
     payload
 }
 
-/// Classify decoded QR text into a typed payload. Total: never fails.
-pub(crate) fn classify(text: &str) -> Payload {
-    classify_with(text, false)
+/// Classify decoded QR text into a typed payload, reading GS1 Digital Link
+/// URIs in their legacy forms too when `dl_legacy`
+/// ([`crate::ScanConfig::gs1_digital_link_legacy`]). Total: never fails.
+pub(crate) fn classify_with(text: &str, dl_legacy: bool) -> Payload {
+    classify_symbol_text(text, Symbology::QrCode, dl_legacy)
 }
 
-/// [`classify`], reading GS1 Digital Link URIs in their legacy forms too when
-/// `dl_legacy` ([`crate::ScanConfig::gs1_digital_link_legacy`]).
-pub(crate) fn classify_with(text: &str, dl_legacy: bool) -> Payload {
+/// [`classify_with`] for the text of a symbol of `symbology` read without
+/// FNC1 in first position: a sniffed GS1 element string carries that
+/// symbology's issue ([`fnc1_missing`]). A Digital Link is read as in any
+/// symbology; [`check_digital_link_carrier`] judges its carrier.
+pub(crate) fn classify_symbol_text(text: &str, symbology: Symbology, dl_legacy: bool) -> Payload {
     if strip_prefix_ci(text, "http://").is_some() || strip_prefix_ci(text, "https://").is_some() {
         if let Some(parsed) = crate::gs1::parse_digital_link(text, dl_legacy) {
             return Payload::Gs1DigitalLink {
@@ -708,7 +810,7 @@ pub(crate) fn classify_with(text: &str, dl_legacy: bool) -> Payload {
             raw: text.to_owned(),
         })
     } else {
-        sniff_gs1_without_fnc1(text)
+        sniff_gs1_without_fnc1(text, symbology)
     };
     parsed.unwrap_or(Payload::Text)
 }
@@ -718,6 +820,11 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
+
+    /// The text classifier of a QR Code, Digital Link legacy forms off.
+    fn classify(text: &str) -> Payload {
+        classify_with(text, false)
+    }
 
     #[test]
     fn url_http_and_https_case_insensitive() {
@@ -1048,7 +1155,11 @@ mod tests {
             } => {
                 assert!(!conformant);
                 assert_eq!(gtin.as_deref(), Some("09506000134352"));
-                assert!(issues.iter().any(|i| i.contains("FNC1")), "{issues:?}");
+                // a QR Code: the one symbology advised to regenerate
+                let issue = "FNC1-in-first-position mode header missing — valid GS1 element \
+                             syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with \
+                             GS1 mode enabled)";
+                assert_eq!(issues, [issue]);
             }
             other => panic!("expected sniffed Gs1, got {other:?}"),
         }
@@ -1386,6 +1497,40 @@ mod tests {
         );
     }
 
+    /// `DataBar` Limited (ISO/IEC 24724) carries AI (01) like `DataBar`: its
+    /// GTIN-14, whose indicator digit is 0 or 1, read as `01` + the 14
+    /// digits; a check digit that fails is an issue, as for `DataBar`.
+    #[test]
+    fn a_databar_limited_is_its_gtin_14() {
+        for gtin in ["09506000134352", "15400141288763"] {
+            assert_eq!(
+                classify_gs1_carrier(gtin, Symbology::DataBarLimited, false),
+                Some(linked(
+                    gs1(&[("01", gtin)], Some(gtin), &[]),
+                    &format!("https://id.gs1.org/01/{gtin}")
+                )),
+                "{gtin}"
+            );
+            assert_eq!(
+                classify_gs1_carrier(gtin, Symbology::DataBarLimited, false),
+                classify_gs1_carrier(gtin, Symbology::DataBar, false),
+                "{gtin}: routed as DataBar"
+            );
+        }
+        match classify_gs1_carrier("09506000134353", Symbology::DataBarLimited, false) {
+            Some(Payload::Gs1 {
+                conformant, issues, ..
+            }) => {
+                assert!(!conformant);
+                assert!(
+                    issues.iter().any(|i| i.contains("check digit")),
+                    "{issues:?}"
+                );
+            }
+            other => panic!("got {other:?}"),
+        }
+    }
+
     #[test]
     fn databar_expanded_brackets_denote_an_element_string() {
         let read = |text: &str| classify_gs1_carrier(text, Symbology::DataBarExpanded, false);
@@ -1516,7 +1661,12 @@ mod tests {
             other => panic!("got {other:?}"),
         }
         // GS1 carriers read exactly as classify_fnc1
-        for symbology in [Symbology::QrCode, Symbology::DataMatrix, Symbology::Code128] {
+        for symbology in [
+            Symbology::QrCode,
+            Symbology::DataMatrix,
+            Symbology::Code128,
+            Symbology::DataBarLimited,
+        ] {
             assert_eq!(not_a_gs1_carrier(symbology), None);
             assert_eq!(
                 classify_fnc1_symbol(data, symbology),
@@ -1553,6 +1703,159 @@ mod tests {
         }
     }
 
+    /// The carrier issue of a GS1 Digital Link URI read from Aztec Code.
+    const AZTEC_DL: &str = "Aztec Code is not a GS1 Digital Link carrier: a GS1 Digital Link URI \
+         is read from it, but GS1 applications expect one in a QR Code or a Data Matrix \
+         (GenSpecs 5.1.1, 5.9, 5.10)";
+
+    /// Every symbology but the two GS1 Digital Link carriers, with its name.
+    const NOT_DL_CARRIERS: [(Symbology, &str); 18] = [
+        (Symbology::MicroQrCode, "Micro QR Code"),
+        (Symbology::RectangularMicroQrCode, "rMQR"),
+        (Symbology::Aztec, "Aztec Code"),
+        (Symbology::Pdf417, "PDF417"),
+        (Symbology::MaxiCode, "MaxiCode"),
+        (Symbology::Ean13, "EAN-13"),
+        (Symbology::Ean8, "EAN-8"),
+        (Symbology::UpcA, "UPC-A"),
+        (Symbology::UpcE, "UPC-E"),
+        (Symbology::Code128, "Code 128"),
+        (Symbology::Code39, "Code 39"),
+        (Symbology::Code93, "Code 93"),
+        (Symbology::Codabar, "Codabar"),
+        (Symbology::Itf, "ITF"),
+        (Symbology::DataBar, "GS1 DataBar"),
+        (Symbology::DataBarExpanded, "GS1 DataBar Expanded"),
+        (Symbology::Telepen, "Telepen"),
+        (Symbology::DataBarLimited, "GS1 DataBar Limited"),
+    ];
+
+    #[test]
+    fn digital_link_carriers_are_qr_code_and_data_matrix_only() {
+        // GS1 General Specifications 5.1.1, 5.9, 5.10
+        for carrier in [Symbology::QrCode, Symbology::DataMatrix] {
+            assert_eq!(
+                not_a_digital_link_carrier(carrier),
+                None,
+                "{carrier:?} carries one"
+            );
+        }
+        assert_eq!(
+            not_a_digital_link_carrier(Symbology::Aztec).as_deref(),
+            Some(AZTEC_DL)
+        );
+        for (symbology, name) in NOT_DL_CARRIERS {
+            assert_eq!(
+                not_a_digital_link_carrier(symbology),
+                Some(format!(
+                    "{name} is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read \
+                     from it, but GS1 applications expect one in a QR Code or a Data Matrix \
+                     (GenSpecs 5.1.1, 5.9, 5.10)"
+                )),
+                "{symbology:?}"
+            );
+        }
+        // with the two carriers, the table names every symbology
+        assert_eq!(NOT_DL_CARRIERS.len() + 2, Symbology::ALL.len());
+    }
+
+    #[test]
+    fn a_digital_link_outside_its_carriers_is_not_conformant_and_keeps_its_data() {
+        // the URI of the spec's Digital Link golden, as a QR Code reads it
+        let url = "https://id.gs1.org/01/09506000134352/10/LOT1?17=271231";
+        let in_qr = serde_json::to_value(classify_with(url, false)).unwrap();
+        assert_eq!(in_qr["conformant"].as_bool(), Some(true), "{in_qr}");
+        assert_eq!(
+            in_qr["element_string"],
+            "010950600013435210LOT1\u{1d}17271231"
+        );
+        assert_eq!(in_qr["canonical"], url);
+        // in Aztec Code: not conformant, the carrier issue first, and every
+        // other field as read, the element string and the canonical URI kept
+        let mut expected = in_qr.clone();
+        expected["conformant"] = false.into();
+        expected["issues"] = serde_json::json!([AZTEC_DL]);
+        let checked = check_digital_link_carrier(classify_with(url, false), Symbology::Aztec);
+        assert_eq!(serde_json::to_value(checked).unwrap(), expected);
+    }
+
+    #[test]
+    fn the_carrier_check_leaves_other_kinds_and_the_two_carriers_alone() {
+        let url = "https://id.gs1.org/01/09506000134352";
+        let fnc1 = classify_fnc1_symbol("0109506000134352", Symbology::Aztec);
+        for (symbology, payload) in [
+            (Symbology::Aztec, classify("https://qrcode-ai.com/x")),
+            (Symbology::Aztec, classify("0109506000134352")),
+            (Symbology::Aztec, fnc1),
+            (Symbology::Code128, Payload::Text),
+            (Symbology::QrCode, classify(url)),
+            (Symbology::DataMatrix, classify(url)),
+        ] {
+            assert_eq!(
+                check_digital_link_carrier(payload.clone(), symbology),
+                payload,
+                "{symbology:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_fnc1_missing_issue_advises_regenerating_a_qr_code_only() {
+        assert_eq!(
+            FNC1_MISSING,
+            "FNC1-in-first-position mode header missing — valid GS1 element syntax in a \
+             non-GS1 carrier"
+        );
+        for (symbology, rule) in [
+            (
+                Symbology::QrCode,
+                "ISO 18004 §7.4.9; regenerate with GS1 mode enabled",
+            ),
+            (Symbology::DataMatrix, "GenSpecs 5.6"),
+            (Symbology::Code128, "GenSpecs 5.4"),
+            (Symbology::Itf, "GenSpecs 5.1.1"),
+            (
+                Symbology::Aztec,
+                "GenSpecs 5.1.1; Aztec Code is not a GS1 data carrier",
+            ),
+            (
+                Symbology::MicroQrCode,
+                "GenSpecs 5.1.1, 5.7.1; Micro QR Code is not a GS1 data carrier",
+            ),
+            (
+                Symbology::RectangularMicroQrCode,
+                "GenSpecs 5.1.1; rMQR is not a GS1 data carrier",
+            ),
+        ] {
+            assert_eq!(
+                fnc1_missing(symbology),
+                format!("{FNC1_MISSING} ({rule})"),
+                "{symbology:?}"
+            );
+        }
+        for symbology in Symbology::ALL {
+            let issue = fnc1_missing(symbology);
+            assert!(issue.starts_with(FNC1_MISSING), "{issue}");
+            // spec/05: another symbology may leave the FNC1 position
+            // unreported, so the sniff alone advises regenerating a QR Code only
+            assert_eq!(
+                issue.contains("ISO 18004") || issue.contains("regenerate"),
+                symbology == Symbology::QrCode,
+                "{issue}"
+            );
+            assert_eq!(
+                issue.contains("is not a GS1 data carrier"),
+                not_a_gs1_carrier(symbology).is_some(),
+                "{issue}"
+            );
+            // the sniff carries it, and only it
+            match classify_symbol_text("0109506000134352", symbology, false) {
+                Payload::Gs1 { issues, .. } => assert_eq!(issues, [issue]),
+                other => panic!("{symbology:?}: {other:?}"),
+            }
+        }
+    }
+
     proptest::proptest! {
         #[test]
         fn classify_never_panics(s in ".*") {
@@ -1570,10 +1873,38 @@ mod tests {
             bracketed in "[()0-9A-Z\u{1d}é]{0,40}",
             linked in proptest::bool::ANY,
         ) {
-            for symbology in [Symbology::DataBar, Symbology::DataBarExpanded, Symbology::Itf] {
+            for symbology in [
+                Symbology::DataBar,
+                Symbology::DataBarLimited,
+                Symbology::DataBarExpanded,
+                Symbology::Itf,
+            ] {
                 let _ = classify_gs1_carrier(&s, symbology, linked);
                 let _ = classify_gs1_carrier(&bracketed, symbology, linked);
             }
+        }
+
+        #[test]
+        fn the_carrier_check_changes_a_digital_link_outside_its_carriers_only(
+            tail in r"(/[0-9A-Za-z%]{0,6}){0,4}(\?[0-9A-Za-z=&]{0,16})?",
+        ) {
+            // a Digital Link, a plain URL or a nonconformant Digital Link
+            let text = format!("https://id.gs1.org/01/09506000134352{tail}");
+            let read = classify_with(&text, false);
+            for carrier in [Symbology::QrCode, Symbology::DataMatrix] {
+                assert_eq!(check_digital_link_carrier(read.clone(), carrier), read);
+            }
+            // in Aztec Code: the same kind and fields, not conformant, the
+            // carrier issue before the URI's own
+            let mut expected = serde_json::to_value(&read).unwrap();
+            if expected["kind"] == "gs1_digital_link" {
+                let mut issues = vec![serde_json::Value::from(AZTEC_DL)];
+                issues.extend(expected["issues"].as_array().unwrap().iter().cloned());
+                expected["issues"] = issues.into();
+                expected["conformant"] = false.into();
+            }
+            let checked = check_digital_link_carrier(read, Symbology::Aztec);
+            assert_eq!(serde_json::to_value(checked).unwrap(), expected);
         }
     }
 }

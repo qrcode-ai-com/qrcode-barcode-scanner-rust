@@ -108,11 +108,12 @@ def main():
     (app / "src").mkdir(parents=True)
     (app / "Cargo.toml").write_text(
         '[package]\nname = "packed-scanner-consumer"\nversion = "0.0.0"\nedition = "2024"\n'
-        'rust-version = "1.88"\n[dependencies]\nqrcode-barcode-scanner = { path = '
+        'rust-version = "1.95"\n[dependencies]\nqrcode-barcode-scanner = { path = '
         + json.dumps(str(core)) + ', features = ["serde"] }\nserde_json = "1"\n'
         # The core pins its GS1 crate exactly; that version is not live yet.
         '[patch.crates-io]\nqrcode-ai-gs1 = { path = ' + json.dumps(str(gs1)) + ' }\n'
-        '[profile.release.package.rxing]\noverflow-checks = true\n', encoding="utf-8")
+        # The decoder's package is qrcode-ai-rxing (library name rxing).
+        '[profile.release.package.qrcode-ai-rxing]\noverflow-checks = true\n', encoding="utf-8")
     (app / "src/main.rs").write_text('''use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();

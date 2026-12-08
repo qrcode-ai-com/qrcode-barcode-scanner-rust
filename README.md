@@ -605,7 +605,7 @@ and exploratory any-text matches are separate measures.
 | ZXing blackbox qrcode-1…6 | **169/179 strict exact**, 9 missed, 1 ambiguous | The nested qrcode-2/16 scene has incomplete truth; it is not an exact success. No blocking wrong/extra output or scan error under the qualified truth/dispositions. |
 | ZXing exploratory tripwire | **170/179 any-text matches** | Per-suite 20 · 35 · 42 · 39 · 19 · 15. Historical ZXing 0° pass thresholds total 157; these are context, not a contemporary comparator ranking. |
 | Production templates (15 single-symbol styles) | **15/15 decoded observations** | No qualified content truth; part of the unlabelled gallery set. |
-| Full artistic gallery | **56/161 decoded**, 105 blind | Detection observations, not exact-content successes. Six gallery images are also retained as vendored frontier fixtures. |
+| Full artistic gallery | **57/161 decoded**, 104 blind | Measured on 8 December; the 13 October diagnostic decoded 56. Detection observations, not exact-content successes. Six gallery images are also retained as vendored frontier fixtures. |
 
 The complete strict run judged 381 images: 179 ZXing, 161 unlabelled gallery
 and 41 vendored. All 522 external file hashes and 41 vendored inputs verified.

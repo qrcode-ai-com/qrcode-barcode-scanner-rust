@@ -311,8 +311,10 @@ fn normalized(key: &str, value: &toml::Value) -> String {
     }
 }
 
-/// Flatten one profile table: scalars by name, `package.<name>.<key>` for
-/// package overrides, `build-override.<key>` for build scripts.
+/// Flatten one profile table: scalars by name, `package.<role>.<key>` for
+/// package overrides (the package's [`role_of`], so the decoder's override
+/// reads one key under either package name), `build-override.<key>` for
+/// build scripts.
 fn flatten_profile(table: &toml::Table, out: &mut BTreeMap<String, String>) {
     for (key, value) in table {
         match (key.as_str(), value) {
@@ -320,7 +322,7 @@ fn flatten_profile(table: &toml::Table, out: &mut BTreeMap<String, String>) {
                 for (name, settings) in packages {
                     if let toml::Value::Table(settings) = settings {
                         for (k, v) in settings {
-                            let key = format!("package.{name}.{k}");
+                            let key = format!("package.{}.{k}", role_of(name));
                             out.insert(key.clone(), normalized(&key, v));
                         }
                     }
@@ -377,7 +379,12 @@ pub(crate) fn effective_profile(
         let parsed: toml::Table = toml::from_str(&format!("v = {}", value.trim()))
             .map_err(|e| format!("--config {item:?}: {e}"))?;
         let value = parsed.get("v").ok_or("--config: no value")?;
-        profile.insert(key.to_owned(), normalized(key, value));
+        // A package override reads its package's role, as a manifest table does.
+        let key = match key.strip_prefix("package.").and_then(|r| r.split_once('.')) {
+            Some((name, leaf)) => format!("package.{}.{leaf}", role_of(name)),
+            None => key.to_owned(),
+        };
+        profile.insert(key.clone(), normalized(&key, value));
     }
     let redundant: Vec<String> = profile
         .iter()
@@ -519,10 +526,14 @@ pub(crate) const ROLES: [&str; 3] = ["artifact", "qrcode-ai-scanner", "rxing"];
 /// The role a library package fills: the scanner role keeps its key
 /// `qrcode-ai-scanner` for both scanner packages — the published base
 /// release under that name and this tree as `qrcode-barcode-scanner` — so
-/// stamped manifests and receipts read one key on either side.
+/// stamped manifests and receipts read one key on either side. The decoder
+/// role keeps its key `rxing` the same way: releases up to 0.12.x built the
+/// `rxing` package, this tree builds its fork `qrcode-ai-rxing` (library
+/// name `rxing`), and a profile table names whichever package it tunes.
 fn role_of(package: &str) -> &str {
     match package {
         "qrcode-barcode-scanner" => "qrcode-ai-scanner",
+        "qrcode-ai-rxing" => "rxing",
         other => other,
     }
 }
@@ -1334,7 +1345,7 @@ mod tests {
     use super::*;
 
     const WORKSPACE_PROFILE: &str = "[profile.release]\nlto = \"thin\"\ncodegen-units = 1\nstrip = true\n\n\
-                                     [profile.release.package.rxing]\noverflow-checks = true\n";
+                                     [profile.release.package.qrcode-ai-rxing]\noverflow-checks = true\n";
 
     fn profile(text: Option<&str>, overrides: &[&str]) -> BTreeMap<String, String> {
         let overrides: Vec<String> = overrides.iter().map(|s| (*s).to_owned()).collect();
@@ -1387,9 +1398,11 @@ mod tests {
     /// The CLI pair: the published crate carries one profile table —
     /// rxing's overflow checks — over cargo's defaults; the candidate
     /// overrides the workspace profile back to the defaults and keeps
-    /// rxing's checks. Both effective profiles are the same map. Turning
-    /// rxing's checks off too, as the 0.9.0 crate (no profile at all)
-    /// needed, is now a refused profile.
+    /// rxing's checks, its table naming the fork package qrcode-ai-rxing.
+    /// Both effective profiles are the same map, the decoder's override
+    /// under its role key. Turning rxing's checks off too, as the 0.9.0
+    /// crate (no profile at all) needed, is now a refused profile, under
+    /// either package name.
     #[test]
     fn profiles_compare_after_defaults_and_overrides() {
         let published = profile(Some(PUBLISHED_CLI_PROFILE), &[]);
@@ -1415,12 +1428,15 @@ mod tests {
             native_parity(("aa", &c1, Some(&base)), ("bb", &c1, Some(&fit))).is_empty(),
             "the three overrides: a fit CLI pair"
         );
-        let mut unchecked = CLI_OVERRIDES.to_vec();
-        unchecked.push("profile.release.package.rxing.overflow-checks=false");
-        let stale = manifest("bb", &c1[0], Some(WORKSPACE_PROFILE), &unchecked);
-        let found = native_parity(("aa", &c1, Some(&base)), ("bb", &c1, Some(&stale)));
-        assert_eq!(whats(&found), vec!["profile"]);
-        assert_eq!(found[0].detail, "package.rxing.overflow-checks: true vs -");
+        for package in ["rxing", "qrcode-ai-rxing"] {
+            let off = format!("profile.release.package.{package}.overflow-checks=false");
+            let mut unchecked = CLI_OVERRIDES.to_vec();
+            unchecked.push(off.as_str());
+            let stale = manifest("bb", &c1[0], Some(WORKSPACE_PROFILE), &unchecked);
+            let found = native_parity(("aa", &c1, Some(&base)), ("bb", &c1, Some(&stale)));
+            assert_eq!(whats(&found), vec!["profile"], "{package}");
+            assert_eq!(found[0].detail, "package.rxing.overflow-checks: true vs -");
+        }
 
         let workspace = profile(Some(WORKSPACE_PROFILE), &[]);
         assert_eq!(workspace.get("lto").map(String::as_str), Some("\"thin\""));
@@ -1703,7 +1719,7 @@ mod tests {
         };
         let stream = [
             message(
-                "registry+https://x#rxing@0.9.1",
+                "registry+https://x#qrcode-ai-rxing@0.10.0",
                 "lib",
                 true,
                 "/t/librxing.rlib",
@@ -1736,6 +1752,7 @@ mod tests {
             vec!["artifact", "qrcode-ai-scanner", "rxing"]
         );
         assert_eq!(units["artifact"].package, "qrcode-ai-scanner-cli");
+        assert_eq!(units["rxing"].package, "qrcode-ai-rxing");
         assert!(units["rxing"].overflow_checks && !units["artifact"].overflow_checks);
         assert_eq!(
             (

@@ -2,7 +2,7 @@
 //! symbologies their readers return (spec/01-report.md § Capabilities).
 //!
 //! Derived from the compiled features, never from [`Symbology`]: that enum
-//! names all 19 symbologies in every build, an rqrr-only build included.
+//! names all 20 symbologies in every build, an rqrr-only build included.
 
 use crate::report::{EngineKind, Symbology, Versions};
 
@@ -25,7 +25,7 @@ pub struct Capabilities {
 }
 
 /// Every symbology, in declaration order (the wire order of the enum).
-const ALL_SYMBOLOGIES: [Symbology; 19] = [
+const ALL_SYMBOLOGIES: [Symbology; 20] = [
     Symbology::QrCode,
     Symbology::MicroQrCode,
     Symbology::RectangularMicroQrCode,
@@ -45,6 +45,7 @@ const ALL_SYMBOLOGIES: [Symbology; 19] = [
     Symbology::DataBar,
     Symbology::DataBarExpanded,
     Symbology::Telepen,
+    Symbology::DataBarLimited,
 ];
 
 impl Capabilities {
@@ -107,6 +108,7 @@ mod tests {
                 Symbology::DataBar => 16,
                 Symbology::DataBarExpanded => 17,
                 Symbology::Telepen => 18,
+                Symbology::DataBarLimited => 19,
             };
             assert_eq!(position, index, "{symbology:?}");
         }

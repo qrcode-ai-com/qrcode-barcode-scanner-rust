@@ -148,14 +148,16 @@ pub(crate) struct RawDetection {
     /// The walk publishes this read only once a read at an independent scale
     /// confirms it (07-pipeline § Acceptance): a symbology the readers invent
     /// from module noise, its payload guarded by a check digit or a checksum
-    /// alone (UPC-E, `DataBar`, `DataBar` Expanded), or a PDF417 symbol at
-    /// error-correction level 0 or 1 (two or four EC codewords) or at no
-    /// stated level. Set by the rxing adapter only.
+    /// alone (UPC-E, `DataBar`, `DataBar` Limited, `DataBar` Expanded), or a
+    /// PDF417 symbol at error-correction level 0 or 1 (two or four EC
+    /// codewords) or at no stated level. Set by the rxing adapter only.
     pub needs_confirmation: bool,
     /// A GS1 `DataBar` read whose linkage flag is set (ISO/IEC 24724): the
     /// symbol belongs to a composite whose 2D component no reader here
     /// decodes, so its element string is incomplete (spec/05). Set by the
-    /// rxing adapter only.
+    /// rxing adapter only, from a text that states the flag; the pinned
+    /// decoder takes the flag off and states it in none, so it stays
+    /// `false`.
     pub linked_composite: bool,
     /// The correction margin of the read's own received word, when the
     /// scanner error-corrected that word itself (the rqrr adapter's
@@ -1112,6 +1114,45 @@ mod tests {
                         footprint.points
                     );
                 }
+            }
+        }
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn databar_limited_is_measured_on_its_outer_bar_edges_in_every_turn() {
+        // bwip-js `databarlimited`, 388 × 137, 4 px modules: its first bar
+        // starts at x = 48 and its last bar ends at x = 340 (pixels 48 to
+        // 339), on rows 48 to 88. The margins are equal (48 px), so every
+        // quarter turn puts the two outer edges at 48 and 340 along the
+        // bars' axis; a reversed read lists them right to left
+        const LIMITED: &[u8] =
+            include_bytes!("../../../../fixtures/symbology/databar-limited-gtin.png");
+        for quarters in 0..4u8 {
+            let luma = turned(LIMITED, quarters);
+            let reads: Vec<_> = footprints(&luma)
+                .into_iter()
+                .filter(|(_, symbology, _)| *symbology == Symbology::DataBarLimited)
+                .collect();
+            assert!(!reads.is_empty(), "turn {quarters}");
+            for (_, _, footprint) in reads {
+                assert_eq!(footprint.kind, occurrence::Kind::Segment, "turn {quarters}");
+                let [a, b] = [footprint.points[0], footprint.points[1]];
+                let (mut along, across) = if quarters % 2 == 0 {
+                    ([a.x, b.x], [a.y, b.y])
+                } else {
+                    ([a.y, b.y], [a.x, b.x])
+                };
+                along.sort_by(f32::total_cmp);
+                let edges = (along[0] - 48.0).abs() <= 0.01 && (along[1] - 340.0).abs() <= 0.01;
+                assert!(
+                    edges,
+                    "turn {quarters}: {footprint:?} is not on the outer bar edges"
+                );
+                assert!(
+                    (across[0] - across[1]).abs() < 1e-4 && on_centre(across[0]),
+                    "turn {quarters}: one scan line on a pixel centre: {footprint:?}"
+                );
             }
         }
     }

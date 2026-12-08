@@ -132,6 +132,9 @@ FLUTTER_DIR = ROOT / "bindings" / "flutter"
 # Every package that ships the engine: its MIT source and its Apache-2.0 parts, the vendored GS1
 # Barcode Syntax Dictionary with what is generated from it and the reader code derived from rxing.
 SPDX = "MIT AND Apache-2.0"
+# The decoder package the engine links: the qrcode-ai-rxing fork of rxing, whose library keeps the
+# name `rxing`. Profile tables, unit graphs, Cargo.lock and build-info name the package.
+DECODER = "qrcode-ai-rxing"
 # The Apache-2.0 text and the notice of the GS1 dictionary, which such a package carries beside
 # LICENSE, each the bytes of its source: the Apache-2.0 text in the core crate, the notice beside
 # the dictionary the GS1 crate vendors.
@@ -733,10 +736,10 @@ def inspect_crate(host: Host, path: pathlib.Path, notes=()) -> Artifact:
     check_stray(art, files)
     # Profiles never ride along from the workspace root: what `cargo install`
     # builds is whatever this manifest itself says.
-    rxing = manifest.get("profile", {}).get("release", {}).get("package", {}).get("rxing", {})
+    rxing = manifest.get("profile", {}).get("release", {}).get("package", {}).get(DECODER, {})
     if name.endswith("-cli"):
-        art.check("packaged CLI manifest keeps rxing overflow-checks", rxing.get("overflow-checks") is True,
-                  f"profile.release.package.rxing = {rxing}")
+        art.check(f"packaged CLI manifest keeps {DECODER} overflow-checks", rxing.get("overflow-checks") is True,
+                  f"profile.release.package.{DECODER} = {rxing}")
     return art
 
 
@@ -2128,9 +2131,9 @@ def inspect_sdist(host: Host, path: pathlib.Path, notes=()) -> Artifact:
     art.check("every packed file is the checkout's, byte for byte (bar what maturin rewrites or generates)",
               not mismatched, f"differ from the checkout: {', '.join(sorted(mismatched))}" if mismatched else "")
     py_manifest = tomllib.loads(files.get("qrcode-ai-scanner-py/Cargo.toml", b"").decode() or "")
-    rxing = py_manifest.get("profile", {}).get("release", {}).get("package", {}).get("rxing", {})
-    art.check("the shipped binding manifest keeps rxing overflow-checks (an sdist build is its own root)",
-              rxing.get("overflow-checks") is True, f"profile.release.package.rxing = {rxing}")
+    rxing = py_manifest.get("profile", {}).get("release", {}).get("package", {}).get(DECODER, {})
+    art.check(f"the shipped binding manifest keeps {DECODER} overflow-checks (an sdist build is its own root)",
+              rxing.get("overflow-checks") is True, f"profile.release.package.{DECODER} = {rxing}")
     check_stray(art, files)
     return art
 
@@ -2455,9 +2458,9 @@ def cmd_flutter(host: Host) -> None:
     check_stray(art, listing)
     check_flutter_precompiled(art, package_root)
     crate = tomllib.loads((package_root / "rust" / "Cargo.toml").read_text())
-    rxing = crate.get("profile", {}).get("release", {}).get("package", {}).get("rxing", {})
-    art.check("rust/Cargo.toml keeps rxing overflow-checks (cargokit builds it as its own root)",
-              rxing.get("overflow-checks") is True, f"profile.release.package.rxing = {rxing}")
+    rxing = crate.get("profile", {}).get("release", {}).get("package", {}).get(DECODER, {})
+    art.check(f"rust/Cargo.toml keeps {DECODER} overflow-checks (cargokit builds it as its own root)",
+              rxing.get("overflow-checks") is True, f"profile.release.package.{DECODER} = {rxing}")
     try:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         published = check_flutter_sources(art, package_root, listing, staging.candidate_snapshot(ROOT, revision), revision)
@@ -2565,7 +2568,7 @@ def cmd_versions(host: Host) -> None:
 
 # ---------------------------------------------------------------- profiles
 
-# Every cargo build root that compiles rxing into something we ship. Cargo
+# Every cargo build root that compiles the decoder (DECODER) into something we ship. Cargo
 # reads [profile] from the root manifest only, so each excluded crate must
 # restate the workspace's release profile itself. `-p` takes a Cargo package
 # name: the published CLI crate's, and the never-published node and wasm
@@ -2584,7 +2587,7 @@ PROFILE_FIELDS = ("opt_level", "lto", "codegen_units", "debug_assertions", "over
 
 def unit_name(unit: dict) -> str:
     pkg_id = unit.get("pkg_id", "")
-    if "#" in pkg_id:  # registry+https://…#rxing@0.9.1 · path+file:///…#0.9.0
+    if "#" in pkg_id:  # registry+https://…#qrcode-ai-rxing@0.10.0 · path+file:///…#0.9.0
         tail_part = pkg_id.rsplit("#", 1)[1]
         name = tail_part.split("@", 1)[0]
         if re.fullmatch(r"\d+\.\d+\.\d+.*", name):  # path ids omit the name when it matches the dir
@@ -2640,14 +2643,14 @@ def cmd_profiles(host: Host) -> None:
                  and "custom-build" not in u.get("target", {}).get("kind", [])]
         roots_idx = graph.get("roots", [])
         root_units = [graph["units"][i] for i in roots_idx]
-        rxing = [u for u in units if unit_name(u) == "rxing"]
+        rxing = [u for u in units if unit_name(u) == DECODER]
         art.notes.append(f"via cargo +{nightly} build --release --unit-graph (no compilation)")
         rows = [("root " + unit_name(u), profile_row(u)) for u in root_units]
-        rows += [("rxing", profile_row(u)) for u in rxing[:1]]
+        rows += [(DECODER, profile_row(u)) for u in rxing[:1]]
         art.listing = [f"{who}: " + ", ".join(f"{k}={v}" for k, v in row.items()) for who, row in rows]
-        art.check("rxing compiled with overflow-checks", bool(rxing) and all(
+        art.check(f"{DECODER} compiled with overflow-checks", bool(rxing) and all(
             u["profile"].get("overflow_checks") is True for u in rxing),
-            f"{len(rxing)} rxing unit(s): overflow_checks={[u['profile'].get('overflow_checks') for u in rxing]}")
+            f"{len(rxing)} {DECODER} unit(s): overflow_checks={[u['profile'].get('overflow_checks') for u in rxing]}")
         art.check("root units unwind on panic (the engine wrapper catches panics)",
                   all(u["profile"].get("panic") == "unwind" for u in root_units),
                   f"{[u['profile'].get('panic') for u in root_units]}")
@@ -2707,7 +2710,7 @@ BUILD_INFO_KEYS = {  # "" is the top level
 }
 DEPENDENCY_KEYS = frozenset({"name", "version", "source", "checksum", "license"})
 # In every linked inventory: an inventory read wrong cannot pass empty.
-CLI_ANCHORS = ("clap", "image", "rqrr", "rxing", "serde_json")
+CLI_ANCHORS = ("clap", "image", "rqrr", DECODER, "serde_json")
 # build-info names each --remap-path-prefix source by placeholder, never by
 # the build host's path; the row flags follow.
 CLI_PLACEHOLDERS = ("<cargo-home>", "<checkout>", "<target-dir>")
@@ -3917,7 +3920,7 @@ def self_test() -> int:
             "Cargo.toml": (
                 f'[package]\nname = "qrcode-barcode-scanner-cli"\nversion = "{version}"\nlicense = "{SPDX}"\n'
                 f'[dependencies.qrcode-barcode-scanner]\nversion = "{version}"\n'
-                '[profile.release.package.rxing]\noverflow-checks = true\n'
+                f'[profile.release.package.{DECODER}]\noverflow-checks = true\n'
             ).encode(),
             "Cargo.toml.orig": (cli_dir / "Cargo.toml").read_bytes(),
             "src/main.rs": b"//! synthetic\n",
@@ -5077,7 +5080,7 @@ def flutter_self_test():
         snapshot[f"{staging.BINDING}/{name}"] = b'include: package:flutter_lints/flutter.yaml\n'
     snapshot[f"{staging.BINDING}/example/pubspec.lock"] = b"packages: {}\n"
     snapshot[f"{staging.BINDING}/pubspec.lock"] = b"packages: {}\n"
-    snapshot[f"{staging.BINDING}/rust/Cargo.toml"] += b'\n[profile.release.package.rxing]\noverflow-checks = true\n'
+    snapshot[f"{staging.BINDING}/rust/Cargo.toml"] += f'\n[profile.release.package.{DECODER}]\noverflow-checks = true\n'.encode()
     pubspec = f"{staging.BINDING}/pubspec.yaml"
     snapshot[pubspec] = f"name: {FLUTTER_NAME}\n".encode() + snapshot[pubspec]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -5220,7 +5223,7 @@ def flutter_self_test():
 CLI_FIXTURE_EPOCH = 1793597346
 CLI_FIXTURE_RUN = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner/actions/runs/1234567890"
 CLI_FIXTURE_LICENSES = {"clap": "MIT OR Apache-2.0", "image": "MIT OR Apache-2.0", "rqrr": "MIT OR Apache-2.0",
-                        "rxing": "Apache-2.0", "serde_json": "MIT OR Apache-2.0"}
+                        DECODER: "Apache-2.0", "serde_json": "MIT OR Apache-2.0"}
 _APACHE_TEXT = b"Apache License\nVersion 2.0, January 2004\n"
 _MIT_TEXT = b"MIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\n"
 GZIP_HEADER = b"\x1f\x8b\x08\x00\0\0\0\0\x02\xff"  # no flag, mtime 0, XFL 2 (level 9), OS 255
@@ -5727,7 +5730,7 @@ def cli_self_test():
                     ("another binary sha256", setter("binary", "sha256", value="0" * 64), "build-info binary"),
                     ("another binary size", setter("binary", "size", value=1), "size 1"),
                     ("fat LTO", setter("profile", "lto", value="fat"), "build-info profile"),
-                    ("rxing without overflow checks", setter("profile", "overflow_checks", value={}),
+                    (f"{DECODER} without overflow checks", setter("profile", "overflow_checks", value={}),
                      "build-info profile"),
                     ("a host path remap", setter("rustflags", 0, value="--remap-path-prefix=/home/runner/.cargo=/c"),
                      "build-info rustflags"),
@@ -5748,7 +5751,7 @@ def cli_self_test():
                     ("a dependency name that is a list", setter("dependencies", 0, "name", value=["clap"]),
                      "a name or version that is no string"),
                     ("an anchor missing", lambda info: info.update(dependencies=[
-                        d for d in info["dependencies"] if d["name"] != "rxing"]), "missing: rxing"),
+                        d for d in info["dependencies"] if d["name"] != DECODER]), f"missing: {DECODER}"),
                     ("a build dependency outside Cargo.lock", setter("build_dependencies", 0, "version", value="0.0.0"),
                      "build_dependencies: ")):
                 info_case(label, edit, needle)

@@ -24,8 +24,8 @@ before_install:
   # .so inside — cargo-ndk had failed on a missing NDK, `;` marched on, and
   # gradle happily packaged an AAR that would UnsatisfiedLinkError at runtime.
   - set -e
-  # Rust toolchain (matches the workspace rust-version 1.88) + Android targets.
-  - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.88.0
+  # Rust toolchain (matches the workspace rust-version 1.95) + Android targets.
+  - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.95.0
   - source "$HOME/.cargo/env"
   - rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
   - cargo install cargo-ndk --version 4.1.2 --locked

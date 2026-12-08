@@ -101,7 +101,8 @@ jobs:
           workspaces: ". -> target/oracle-diagnostic-v1"
       # Unit/contract coverage belongs to the three-OS PR CI. This diagnostic
       # builds only the runtime: its profile is not a shipped artifact or a
-      # performance baseline. Keep rxing's package overflow checks intact.
+      # performance baseline. Keep the decoder package's (qrcode-ai-rxing)
+      # overflow checks intact.
       - name: verify native source identity
         shell: bash
         run: |
@@ -207,7 +208,7 @@ jobs:
                   "codegen_units": os.environ["CARGO_PROFILE_RELEASE_CODEGEN_UNITS"],
                   "cargo_jobs": os.environ["CARGO_BUILD_JOBS"],
                   "target_directory": os.environ["CARGO_TARGET_DIR"],
-                  "rxing_overflow_checks": tomllib.loads(pathlib.Path("Cargo.toml").read_text())["profile"]["release"]["package"]["rxing"]["overflow-checks"],
+                  "rxing_overflow_checks": tomllib.loads(pathlib.Path("Cargo.toml").read_text())["profile"]["release"]["package"]["qrcode-ai-rxing"]["overflow-checks"],
                   "rustflags": os.environ.get("RUSTFLAGS", ""),
                   "guard": json.loads(pathlib.Path("diagnostic-build.json").read_text()),
               },

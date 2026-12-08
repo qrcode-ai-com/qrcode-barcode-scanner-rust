@@ -22,6 +22,15 @@ fn assert_read(bytes: &[u8], symbology: Symbology, text: &str) {
 }
 
 #[test]
+fn bwipp_databar_limited_preserves_its_gtin() {
+    assert_read(
+        include_bytes!("../../../fixtures/symbology/databar-limited-gtin.png"),
+        Symbology::DataBarLimited,
+        "09506000134352",
+    );
+}
+
+#[test]
 fn small_databar_preserves_its_gtin() {
     assert_read(
         include_bytes!("../../../fixtures/symbology/databar-small-regression.png"),

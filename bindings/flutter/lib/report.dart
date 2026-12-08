@@ -40,6 +40,7 @@ enum Symbology {
   dataBar,
   dataBarExpanded,
   telepen,
+  dataBarLimited,
   unknown;
 
   static Symbology from(Object? v) => switch (v) {
@@ -62,6 +63,7 @@ enum Symbology {
         'data_bar' => dataBar,
         'data_bar_expanded' => dataBarExpanded,
         'telepen' => telepen,
+        'data_bar_limited' => dataBarLimited,
         _ => unknown,
       };
 }

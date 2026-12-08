@@ -95,8 +95,48 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   receives it before the core (RELEASING.md). GS1 is a registered trademark
   of GS1 AISBL; the crate is not an official GS1 product.
 
+- **GS1 DataBar Limited is read.** The decoder's new reader (below) gives
+  the scanner a twentieth symbology, `data_bar_limited`: a GTIN-14 whose
+  indicator digit is 0 or 1 (ISO/IEC 24724). It is routed like GS1 DataBar:
+  `content.text` and `raw` are the 14 digits, the identifier is `]e0`, the
+  payload is `gs1` with AI (01) and its check digit verified, and a read
+  waits for an independent confirmation like the other DataBar symbols. Its
+  place is a `segment` on the row it was read: the outer edges of its first
+  and last bars. `formats` accepts it, and `capabilities()` lists it last,
+  after `telepen`, so no other symbology moves in that list or in a format
+  set. The JSON Schema, both TypeScript declarations, the Flutter
+  `Symbology` (`dataBarLimited`) and the camera overlay (`GS1 DataBar
+  Limited`, a 1D barcode) carry it. In Rust, `Symbology`
+  (`#[non_exhaustive]`) gains `DataBarLimited`. A consumer that matches the
+  wire names exhaustively needs the new value; one that reads unknown
+  values leniently, as the contract asks (spec/01), keeps working. The
+  scanner does not read the 2D composite component of a DataBar Limited
+  symbol.
+
 ### Changed
 
+- **The decoder is qrcode-ai-rxing 0.10.0, and the minimum Rust is 1.95.**
+  The engine's rxing reader moves from rxing 0.9.4 to `qrcode-ai-rxing`
+  0.10.0, our fork of [rxing](https://github.com/rxing-core/rxing) by its
+  authors (Apache-2.0), published under that package name: rxing's main
+  branch (0.10.0) with a GS1 DataBar Limited reader, the DataBar linkage flag
+  taken off the GTIN, tied PDF417 values decided in a fixed order and a
+  `wasm_support` without chrono. It also brings rxing 0.10's own changes,
+  among them a new Aztec detector, an updated port of the zxing-cpp QR Code
+  reader and character-set fixes. No pinned image of the external corpus
+  reads worse, and one more artistic gallery image decodes (57 of 161, from
+  56); the GS1 QR Code golden passes the last glare step, which takes its
+  score from 85 to 88. The decoder's library is still `rxing`. A manifest
+  that keeps the decoder's overflow checks names the package:
+  `[profile.release.package.qrcode-ai-rxing]` (the CLI crate and the
+  bindings do). chrono and its time-zone crates leave every build, and with
+  them the advisory exception for chrono in `deny.toml`. The workspace
+  lockfile still lists chrono, without compiling it: the fork's
+  `wasm_support` names the weak feature `chrono?/wasmbind`, and Cargo records
+  an optional dependency that a weak feature names. The fork declares
+  Rust 1.95, so the workspace, the CLI, the GS1 crate and every binding
+  declare `rust-version = "1.95"` (from 1.88), `ci › msrv` checks 1.95, and
+  the JitPack AAR builds with 1.95.0.
 - **Packages that ship the engine are `MIT AND Apache-2.0`.** The engine
   now holds the GS1 Barcode Syntax Dictionary (Apache-2.0) and the code
   generated or rewritten from it, beside the reader code derived from rxing.
@@ -212,6 +252,26 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   A GS character that an Aztec symbol carries as data is unchanged
   (spec/01 § `fnc1`, spec/05 § Symbology-aware routing).
 
+- **A GS1 Digital Link outside QR Code and Data Matrix is not conformant.**
+  A Digital Link URI read from any other symbology (Aztec Code, PDF417,
+  Code 128, rMQR, …) keeps its `gs1_digital_link` payload, its elements and
+  its `element_string` and `canonical`, but `conformant` is now `false`,
+  with one issue first: `{name} is not a GS1 Digital Link carrier: a GS1
+  Digital Link URI is read from it, but GS1 applications expect one in a QR
+  Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)` (stable wording; GS1
+  General Specifications 5.1.1, 5.9, 5.10). QR Code and Data Matrix are
+  unchanged (spec/05 § GS1 Digital Link).
+
+- **The FNC1-missing issue cites the symbology's criterion.** The sentence
+  of the no-FNC1 sniff is unchanged; its parenthesis is now the
+  symbology's. A QR Code keeps `(ISO 18004 §7.4.9; regenerate with GS1 mode
+  enabled)`. Other symbologies may not report an FNC1, so their issue
+  advises nothing: a Data Matrix cites `GenSpecs 5.6`, Code 128
+  `GenSpecs 5.4`, a GS1 linear symbology `GenSpecs 5.1.1`, and a symbology
+  that is no GS1 data carrier its exclusion and name, e.g. `(GenSpecs 5.1.1;
+  Aztec Code is not a GS1 data carrier)` (spec/05 § The GS1 situations a
+  consumer must distinguish).
+
 - **GS1 DataBar and ITF-14 payloads are `gs1`.** These symbologies carry
   GS1 data by definition, and their payload was `{"kind":"text"}`:
   - a GS1 DataBar (Omnidirectional, Truncated, Stacked, Stacked
@@ -298,7 +358,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   arguments, return values and errors do not change; the binding's source
   is unchanged, since it uses none of the APIs PyO3 0.30 removes or
   deprecates. PyO3 0.30.1 and pythonize 0.30.0 declare Rust 1.85, under the
-  1.88 floor.
+  1.95 floor.
 
 - **Mobile, Ruby and .NET bindings: built with UniFFI 0.32.2.** The UniFFI
   crate moves from 0.31.2, and the C# generator of the .NET package from
@@ -371,14 +431,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 - **A GS1 DataBar printed with a composite component is detected.** A
   DataBar whose linkage flag announces a 2D component (ISO/IEC 24724) came
-  back with 15 digits, the flag first and a check digit over all of them,
-  and the read was refused: the symbol was not detected at all. It is now
-  published as its GTIN-14, the check digit computed from its 13 data
-  digits, with a `gs1` payload that is not conformant and carries the
-  stable issue `linked composite component not read: the element string
-  continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC
-  24724)` (spec/05 § Symbology-aware routing, spec/07 property 6). The 2D
-  component itself is still not read.
+  back from rxing 0.9.4 with 15 digits, the flag first and a check digit
+  over all of them, and the read was refused: the symbol was not detected
+  at all. The decoder, now `qrcode-ai-rxing` 0.10.0 (Changed, above), takes
+  the flag off and writes the GTIN-14, which the scanner publishes with a
+  `gs1` payload like any other DataBar. The decoder does not report the
+  flag, so the payload cannot say that a 2D component carries the rest of
+  the message, and that component is still not read. When a decoder states
+  the flag (rxing 0.9.4's 15 digits), the payload is not conformant and
+  carries the stable issue `linked composite component not read: the
+  element string continues in the 2D component (ISO/IEC 24723; linkage
+  flag, ISO/IEC 24724)` (spec/05 § Symbology-aware routing, spec/07
+  property 6).
 
 - **Flutter: the iOS pod has the package's version.** The podspec spelled
   `0.4.0`, so an app's `Podfile.lock` listed the pod at that version whatever

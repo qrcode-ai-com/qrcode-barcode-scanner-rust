@@ -100,13 +100,13 @@ settle a stage, stop S5 or be published:
   with no measured margin — every Micro QR and rMQR read, any other QR
   Code read no parse measured — is published as read, and a margin of
   zero or more does not prove the correction right.
-- **Independent confirmation.** UPC-E, DataBar, DataBar Expanded and
-  PDF417 at EC level 0, 1 or none — the symbologies a reader can invent
+- **Independent confirmation.** UPC-E, DataBar, DataBar Limited, DataBar
+  Expanded and PDF417 at EC level 0, 1 or none — the symbologies a reader can invent
   from noise — wait for a second read of the same symbology and bytes
   from a plane at least 1.25× larger or smaller; right after the first
   read the scanner decodes that symbology once on the plane at three
-  quarters of its size. The pinned rxing 0.9.4 enables this for small
-  DataBar images too. A read still waiting when the walk ends is refused.
+  quarters of its size. The pinned decoder (`qrcode-ai-rxing` 0.10.0, like
+  rxing 0.9.4) enables this for small DataBar images too. A read still waiting when the walk ends is refused.
 - **A second scan line.** A UPC-E, EAN-8, EAN-13 or UPC-A read is kept
   only when its digits read again on a second line: beside the line they
   were read on, between three and eight modules away on either side, or on
@@ -126,10 +126,10 @@ settle a stage, stop S5 or be published:
   modules or less are refused and four or more are read. Every other
   render, bars of 6 to 12, 20, 40 and 69 modules turned up to 25 degrees,
   reads as before; blurred or noisy captures were not measured.
-- **Read checks.** A DataBar text is its GTIN-14 (fourteen digits; on a
-  symbol linked to a composite component, the GTIN behind the linkage flag
-  with its check digit computed again); a plain port read whose bytes are
-  not its text is refused.
+- **Read checks.** A DataBar or DataBar Limited text is its GTIN-14
+  (fourteen digits; the decoder takes the linkage flag of a symbol linked
+  to a composite component off its value); a plain port read whose bytes
+  are not its text is refused.
 
 | Engine | Reads | Contributes |
 |---|---|---|

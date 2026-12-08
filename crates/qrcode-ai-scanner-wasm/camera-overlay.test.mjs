@@ -192,7 +192,7 @@ const SYMBOLOGY_LABELS = Object.freeze([
   ['upc_e', 'UPC-E', 'linear'], ['code128', 'Code 128', 'linear'], ['code39', 'Code 39', 'linear'],
   ['code93', 'Code 93', 'linear'], ['codabar', 'Codabar', 'linear'], ['itf', 'ITF', 'linear'],
   ['data_bar', 'GS1 DataBar', null], ['data_bar_expanded', 'GS1 DataBar Expanded', null],
-  ['telepen', 'Telepen', 'linear'],
+  ['telepen', 'Telepen', 'linear'], ['data_bar_limited', 'GS1 DataBar Limited', 'linear'],
 ].map(([id, label, family]) => Object.freeze({ id, label,
   family: family === null ? null : FAMILY_LABELS[family] })));
 const KIND_LABELS = Object.freeze({ url: 'URL', wifi: 'Wi-Fi', email: 'Email', sms: 'SMS',

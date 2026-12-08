@@ -25,9 +25,11 @@ wasm-bindgen = "0.2"
 serde-wasm-bindgen = "0.6"
 serde.workspace = true
 
-# rxing is pulled transitively; on wasm32 its chrono needs wasmbind
+# rxing (the qrcode-ai-rxing package) is pulled transitively; on wasm32 its
+# result timestamps read the JavaScript clock through js-sys (`wasm_support`),
+# std::time::SystemTime being unavailable there. chrono is not in this graph.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-rxing = { version = "=0.9.4", default-features = false, features = [
+rxing = { package = "qrcode-ai-rxing", version = "=0.10.0", default-features = false, features = [
   "decoders",
   "multi_barcode_readers",
   "full_barcode_format_support",

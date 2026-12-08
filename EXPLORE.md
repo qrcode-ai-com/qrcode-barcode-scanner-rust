@@ -37,7 +37,7 @@ Everything below is one `ScanReport`. `--pretty` renders it like an instrument:
 
 ```text
 content   https://qrc-ai.com/76xMa          ← decoded text
-symbology QrCode                             ← WHAT KIND of code (19 possible)
+symbology QrCode                             ← WHAT KIND of code (20 possible)
 payload   Url { url: "…" }                   ← WHAT IT MEANS, classified (13 kinds)
 symbol    v2 · 25x25 modules                 ← QR geometry
 engines   rxing+rqrr                          ← who decoded (or "rescue")
@@ -75,7 +75,7 @@ it fails in the wild. A plain scanner just says "decoded".
 ```bash
 for f in fixtures/symbology/*; do echo "── $(basename "$f")"; qrscan "$f" --pretty | head -3; done
 ```
-👀 12 codes decode: `Ean13`, `DataMatrix`, `Aztec`, `Pdf417`, `Code128`, `MicroQr`… (of 19 supported).
+👀 12 codes decode: `Ean13`, `DataMatrix`, `Aztec`, `Pdf417`, `Code128`, `MicroQr`… (of 20 supported).
 
 **(b) Payload** — what the content *means*. Mint one of each with `qrencode`:
 ```bash
@@ -173,10 +173,10 @@ ls spec/examples/                    # 12 golden ScanReport JSONs, CI-validated 
 
 ## Reference
 
-**Symbologies (19)** — `qr_code` · `micro_qr_code` · `rectangular_micro_qr_code` ·
+**Symbologies (20)** — `qr_code` · `micro_qr_code` · `rectangular_micro_qr_code` ·
 `data_matrix` · `aztec` · `pdf417` · `maxi_code` · `ean13` · `ean8` · `upc_a` ·
 `upc_e` · `code128` · `code39` · `code93` · `codabar` · `itf` · `data_bar` ·
-`data_bar_expanded` · `telepen`. *(Only the QR family carries geometry, UEC, the ISO card, and rescue.)*
+`data_bar_expanded` · `telepen` · `data_bar_limited`. *(Only the QR family carries geometry, UEC, the ISO card, and rescue.)*
 
 **Payload kinds (13)** — `url` · `gs1` · `gs1_digital_link` · `wifi` · `email` ·
 `sms` · `tel` · `geo` · `me_card` · `crypto` · `v_card` · `v_event` · `text` (fallback).

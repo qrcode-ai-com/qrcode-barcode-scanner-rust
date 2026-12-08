@@ -2053,8 +2053,9 @@ fn d1_fnc1_first_percent_is_the_gs_separator() {
 
 #[test]
 fn d2_fnc1_first_double_percent_is_one_literal_percent() {
-    // ISO 18004 §7.4.8.2: '%%' transmits as one '%'. Only the S5 stage
-    // reads this render; the payload is exactly that — never two GS. A lot
+    // ISO 18004 §7.4.8.2: '%%' transmits as one '%'. The decoder reads this
+    // render in the direct stage (rxing 0.9.4 left it to the S5 stage, the
+    // rescue); the payload is exactly that — never two GS. A lot
     // alone lacks the key it qualifies (GenSpecs 4.13.2), which another
     // symbol on the item may carry: conformant, with that requisite.
     let code = v3(|b| {
@@ -2074,7 +2075,7 @@ fn d2_fnc1_first_double_percent_is_one_literal_percent() {
             r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (10) requires one of (01), (02), (03), (8006), (8026): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}"#
         )
     );
-    assert_eq!(d.engines, vec![EngineKind::Rescue], "{:?}", report.trace);
+    assert_eq!(d.engines, vec![EngineKind::Rxing], "{:?}", report.trace);
 }
 
 #[test]
@@ -2382,7 +2383,8 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
     assert_eq!(gtin.as_deref(), Some("09506000134352"));
     // the corpus fixture of that name carries a literal GS before the
     // element string and no FNC1 codeword (]d1): no position, and the GS1
-    // sniff reports the missing FNC1 mode
+    // sniff reports the missing FNC1 mode with the Data Matrix criterion,
+    // no advice to regenerate (spec/05: a QR Code's only)
     let report = scan_content(&fixture("symbology/datamatrix-gs1.png"));
     let d = one(&report);
     assert_content(
@@ -2396,10 +2398,10 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
     else {
         panic!("{:?}", d.payload);
     };
-    assert!(
-        !*conformant && issues.iter().any(|i| i.contains("FNC1")),
-        "{issues:?}"
-    );
+    assert!(!*conformant);
+    let issue = "FNC1-in-first-position mode header missing — valid GS1 element syntax in a \
+                 non-GS1 carrier (GenSpecs 5.6)";
+    assert_eq!(issues, &[issue]);
 }
 
 #[test]
@@ -3088,13 +3090,12 @@ fn p6_an_itf_of_fourteen_digits_is_a_gtin_only_with_a_valid_check_digit() {
 #[test]
 fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
     // `databaromnicomposite` `(01)09506000134352|(10)ABC123`: the linear
-    // component's linkage flag is set (ISO/IEC 24724), and rxing writes the
-    // flag as a leading `1` followed by a check digit over those fourteen
-    // digits, 15 characters in all. The scanner drops the flag and computes
-    // the GTIN-14 check digit from the 13 data digits: the `2` the GTIN ends
-    // with is that computed digit, never rxing's. The 2D component is not
-    // read, so the element string is incomplete: the payload says so.
-    // zxing-cpp reads the linear part as `]e0` `(01)09506000134352`.
+    // component's linkage flag is set (ISO/IEC 24724). The pinned decoder
+    // takes the flag off the symbol value and writes the GTIN-14, as
+    // zxing-cpp reads the linear part (`]e0` `(01)09506000134352`); it does
+    // not report the flag, so the report cannot tell that a 2D component
+    // carries the rest of the message, and the scanner does not read that
+    // component: the payload is the GTIN alone.
     for profile in [ScanProfile::Frame, ScanProfile::Full] {
         let report = scan_with(
             &fixture("symbology/databar-omni-composite-linked.png"),
@@ -3104,13 +3105,46 @@ fn p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin() {
         let d = one(&report);
         assert_eq!(d.symbology, Symbology::DataBar, "{profile:?}");
         assert_content(d, DATABAR_GTIN, &format!("composite {profile:?}"));
-        assert_eq!(
-            payload(d),
-            wire(
-                r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["linked composite component not read: the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)"]}"#
-            ),
-            "{profile:?}"
+        assert_eq!(payload(d), wire(GS1_GTIN_ONLY), "{profile:?}");
+    }
+}
+
+#[test]
+fn p8_a_databar_limited_is_its_gtin_14() {
+    // `databarlimited` `(01)09506000134352`: ISO/IEC 24724 DataBar Limited
+    // carries AI (01) and a GTIN-14 whose indicator digit is 0 or 1, read
+    // as `]e0` `(01)09506000134352` by zxing-cpp. The scanner publishes it
+    // the way it publishes a DataBar: the 14 digits, `]e0` and AI (01),
+    // once an independent read confirmed it.
+    for profile in [ScanProfile::Frame, ScanProfile::Full] {
+        let report = scan_with(
+            &fixture("symbology/databar-limited-gtin.png"),
+            profile.clone(),
+            None,
         );
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::DataBarLimited, "{profile:?}");
+        assert_content(d, DATABAR_GTIN, &format!("Limited {profile:?}"));
+        assert_eq!(payload(d), wire(GS1_GTIN_ONLY), "{profile:?}");
+    }
+}
+
+#[test]
+fn p9_a_databar_limited_linked_to_a_composite_component_is_its_gtin() {
+    // `databarlimitedcomposite` `(01)09506000134352|(10)ABC123`: the linear
+    // component's linkage flag is set; the decoder takes it off the value,
+    // as zxing-cpp reads the linear part (`]e0` `(01)09506000134352`), and
+    // the 2D component is not read (p7).
+    for profile in [ScanProfile::Frame, ScanProfile::Full] {
+        let report = scan_with(
+            &fixture("symbology/databar-limited-composite-linked.png"),
+            profile.clone(),
+            None,
+        );
+        let d = one(&report);
+        assert_eq!(d.symbology, Symbology::DataBarLimited, "{profile:?}");
+        assert_content(d, DATABAR_GTIN, &format!("Limited composite {profile:?}"));
+        assert_eq!(payload(d), wire(GS1_GTIN_ONLY), "{profile:?}");
     }
 }
 
@@ -3210,12 +3244,65 @@ fn s6_fnc1_data_in_aztec_is_parsed_with_one_carrier_issue() {
 fn s7_a_gs_character_as_aztec_data_stays_in_the_text() {
     // `^029` + the same GTIN and lot, no FNC1 (zxing-cpp: `]z0`, the GS
     // first): the GS is data, so the text keeps it and no FNC1 position is
-    // stated; the element syntax without an FNC1 is the FNC1-missing finding
+    // stated; the element syntax without an FNC1 is the FNC1-missing finding,
+    // with the Aztec Code criterion and no advice to regenerate (spec/05: a
+    // QR Code's only)
     assert_gs1_witness(
         "d7-aztec-literal-gs.png",
         Symbology::Aztec,
         r#"{"text":"\u001d010950600013435210ABC123","raw":"HTAxMDk1MDYwMDAxMzQzNTIxMEFCQzEyMw==","charset":"utf8","symbology_identifier":"]z0"}"#,
-        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"]}"#,
+        r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"ABC123"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (GenSpecs 5.1.1; Aztec Code is not a GS1 data carrier)"]}"#,
+    );
+}
+
+#[test]
+fn s8_a_digital_link_in_aztec_is_not_conformant_and_keeps_its_data() {
+    // the URI of the spec's Digital Link golden in Aztec Code (zxing-cpp:
+    // `]z0`, the URI). GS1 applications expect a Digital Link in a QR Code or
+    // a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10): the golden's payload, not
+    // conformant, the carrier issue first, the element string and the
+    // canonical URI kept
+    assert_gs1_witness(
+        "d8-aztec-digital-link.png",
+        Symbology::Aztec,
+        r#"{"text":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx","charset":"utf8","symbology_identifier":"]z0"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":false,"issues":["Aztec Code is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"}"#,
+    );
+}
+
+#[test]
+fn s9_a_digital_link_in_pdf417_is_not_conformant() {
+    // the same URI in PDF417 (zxing-cpp: `]L2`); the file name keeps the
+    // `pdf417` prefix the fixture walkers skip
+    assert_gs1_witness(
+        "pdf417-digital-link.png",
+        Symbology::Pdf417,
+        r#"{"text":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUyLzEwL0xPVDE/MTc9MjcxMjMx","charset":"utf8","symbology_identifier":"]L2"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231","elements":[{"ai":"01","value":"09506000134352"},{"ai":"10","value":"LOT1"},{"ai":"17","value":"271231"}],"gtin":"09506000134352","conformant":false,"issues":["PDF417 is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"010950600013435210LOT1\u001d17271231","canonical":"https://id.gs1.org/01/09506000134352/10/LOT1?17=271231"}"#,
+    );
+}
+
+#[test]
+fn s10_a_digital_link_in_code_128_is_not_conformant() {
+    // a GTIN-only URI as plain Code 128 data, no FNC1 (zxing-cpp: `]C0`):
+    // Code 128 carries GS1 element strings as GS1-128, never a Digital Link
+    assert_gs1_witness(
+        "d8-code128-digital-link.png",
+        Symbology::Code128,
+        r#"{"text":"https://id.gs1.org/01/09506000134352","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUy","charset":"utf8","symbology_identifier":"]C0"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["Code 128 is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352"}"#,
+    );
+}
+
+#[test]
+fn s11_a_digital_link_in_rmqr_is_not_conformant() {
+    // the GTIN-only URI in an rMQR R13x77 (zxing-cpp: `]Q1`): of the QR
+    // family, only QR Code is a Digital Link carrier
+    assert_gs1_witness(
+        "d8-rmqr-digital-link.png",
+        Symbology::RectangularMicroQrCode,
+        r#"{"text":"https://id.gs1.org/01/09506000134352","raw":"aHR0cHM6Ly9pZC5nczEub3JnLzAxLzA5NTA2MDAwMTM0MzUy","charset":"utf8","symbology_identifier":"]Q1"}"#,
+        r#"{"kind":"gs1_digital_link","url":"https://id.gs1.org/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["rMQR is not a GS1 Digital Link carrier: a GS1 Digital Link URI is read from it, but GS1 applications expect one in a QR Code or a Data Matrix (GenSpecs 5.1.1, 5.9, 5.10)"],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352"}"#,
     );
 }
 

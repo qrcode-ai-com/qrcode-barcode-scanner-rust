@@ -114,8 +114,8 @@ its default is no restriction.
   `qr_code` · `micro_qr_code` · `rectangular_micro_qr_code` ·
   `data_matrix` · `aztec` · `pdf417` · `maxi_code` · `ean13` · `ean8` ·
   `upc_a` · `upc_e` · `code128` · `code39` · `code93` · `codabar` · `itf` ·
-  `data_bar` · `data_bar_expanded` · `telepen`. Order and repetition do
-  not matter. Unset or empty = every symbology.
+  `data_bar` · `data_bar_expanded` · `telepen` · `data_bar_limited`. Order
+  and repetition do not matter. Unset or empty = every symbology.
 - **Surfaces**: Rust `ScanConfig.formats` (`ScanConfig::formats_from_names`
   parses wire names) · CLI `--formats` (comma-separated) · Node `formats` ·
   WASM `formats` (the last positional argument: #11 of `scan_image`, #13 of

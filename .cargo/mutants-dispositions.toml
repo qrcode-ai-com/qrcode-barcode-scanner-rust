@@ -297,6 +297,19 @@
 # dictionary, whose premise a test pins. Now 63 equivalent · 14
 # timeout-structural · 1 debt.
 
+# Re-anchored and extended (2026-12-08) on the tree of the commit that carries
+# this paragraph. Reading GS1 DataBar Limited with qrcode-ai-rxing 0.10.0
+# moved the entries of three files: multi_reader.rs 257 -> 258, 311 -> 312,
+# 391 -> 392 and 417 -> 418; rxing_engine.rs 686 -> 692, 687 -> 693,
+# 700 -> 706, 708 -> 714, 1159 -> 1166 and 1268 -> 1278; lib.rs 122 -> 128,
+# whose exclusion in .cargo/mutants.toml moved with it. The columns, the
+# statements and the bodies of their functions are unchanged, and the
+# arguments that name rxing 0.9.3 were read again in the new decoder: the
+# same orientation, BitMatrix::get and empty Reader::reset. New: the hang of
+# the GS1 crate's pcenc, the one survivor without an entry in deep-checks run
+# 47841626948 (tree 4a183335). Matched by source line; the next deep-checks
+# run is its measure. Now 63 equivalent · 15 timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -425,7 +438,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 257
+line = 258
 column = 9
 mutation = "replace <impl Reader for FormatReader>::reset with ()"
 category = "equivalent"
@@ -436,7 +449,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 311
+line = 312
 column = 66
 mutation = "replace > with >= in decode_multiple"
 category = "equivalent"
@@ -446,7 +459,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 391
+line = 392
 column = 16
 mutation = "replace > with >= in inside"
 category = "equivalent"
@@ -505,7 +518,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 686
+line = 692
 column = 67
 mutation = "replace / with % in code128_fnc1"
 category = "equivalent"
@@ -520,7 +533,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 687
+line = 693
 column = 67
 mutation = "replace % with / in code128_fnc1"
 category = "equivalent"
@@ -532,7 +545,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 700
+line = 706
 column = 26
 mutation = "replace - with + in code128_fnc1"
 category = "equivalent"
@@ -545,7 +558,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 700
+line = 706
 column = 26
 mutation = "replace - with / in code128_fnc1"
 category = "equivalent"
@@ -557,7 +570,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 708
+line = 714
 column = 40
 mutation = "replace | with & in code128_fnc1"
 category = "equivalent"
@@ -569,7 +582,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 708
+line = 714
 column = 40
 mutation = "replace | with ^ in code128_fnc1"
 category = "equivalent"
@@ -579,7 +592,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1159
+line = 1166
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -590,7 +603,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1268
+line = 1278
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -740,7 +753,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/lib.rs"
-line = 122
+line = 128
 column = 9
 mutation = "replace Scanner::builder -> ScannerBuilder with Default::default()"
 category = "equivalent"
@@ -1137,11 +1150,21 @@ reason = """\
   `head *= 1` never advances the deque head, so the left-edge expiry loop spins as soon as the \
   window slides — TIMEOUT in run 37262272113"""
 
+[[mutant]]
+file = "crates/qrcode-ai-gs1/src/lint/simple.rs"
+line = 124
+column = 30
+mutation = "replace += with -= in pcenc"
+category = "timeout-structural"
+reason = """\
+  a valid percent sequence at position 3 or later steps back three bytes instead of forward, and \
+  the walk meets the same sequence again without end — TIMEOUT in run 47841626948"""
+
 # ── debt ────────────────────────────────────────────────────────────────────
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 417
+line = 418
 column = 28
 mutation = "replace + with * in scan_line"
 category = "debt"

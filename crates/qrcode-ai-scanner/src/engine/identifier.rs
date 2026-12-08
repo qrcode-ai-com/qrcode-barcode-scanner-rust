@@ -144,7 +144,10 @@ pub(crate) fn of_read(
             "4" | "5" => fixed(b'U', b'0'),
             _ => None,
         },
-        Symbology::DataBar | Symbology::DataBarExpanded => fixed(b'e', b'0'),
+        // ISO/IEC 24724: every GS1 DataBar symbol, Limited included
+        Symbology::DataBar | Symbology::DataBarExpanded | Symbology::DataBarLimited => {
+            fixed(b'e', b'0')
+        }
     }
 }
 
@@ -430,6 +433,13 @@ mod tests {
                 Symbology::DataBarExpanded,
                 Fnc1::Unobserved,
                 b"(01)1",
+                None,
+                Some("]e0"),
+            ),
+            (
+                Symbology::DataBarLimited,
+                Fnc1::Unobserved,
+                b"09506000134352",
                 None,
                 Some("]e0"),
             ),

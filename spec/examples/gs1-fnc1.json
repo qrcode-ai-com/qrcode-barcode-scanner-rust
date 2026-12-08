@@ -85,7 +85,7 @@
     }
   ],
   "score": {
-    "value": 85,
+    "value": 88,
     "weights_run": 100,
     "grade": "excellent",
     "axes": [
@@ -122,9 +122,9 @@
       },
       {
         "axis": "lighting",
-        "passed": 4,
+        "passed": 5,
         "total": 5,
-        "failed_at": "glare"
+        "failed_at": null
       }
     ],
     "structural": {
@@ -171,12 +171,12 @@
       {
         "stage": "direct",
         "transforms_tried": 1,
-        "ms": 5.413368,
+        "ms": 4.064584000000001,
         "detections_found": 1
       }
     ],
     "engine_panics": 0,
-    "total_ms": 5.437054,
+    "total_ms": 4.161042,
     "budget_exhausted": false,
     "saturation": {
       "reads": false,

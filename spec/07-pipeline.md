@@ -132,11 +132,13 @@ Normative properties:
    the bytes. A `]Q1` read whose bytes mix ASCII with such a pair keeps a
    partial ASCII text and is refused; `rqrr`'s read still publishes that
    content. A DataBar (RSS-14) read is its GTIN-14: fourteen ASCII digits,
-   or fifteen whose first is the `1` `rxing` writes for a set linkage flag
-   (ISO/IEC 24724), read as the thirteen data digits that follow and the
-   GTIN check digit computed from them (`rxing`'s last digit is its check
-   over the flag and those digits, not the GTIN's). Any other DataBar text
-   is refused.
+   or fifteen whose first is the `1` rxing 0.9.4 wrote for a set linkage
+   flag (ISO/IEC 24724), read as the thirteen data digits that follow and
+   the GTIN check digit computed from them (rxing's last digit was its
+   check over the flag and those digits, not the GTIN's). The pinned
+   decoder takes the flag off and writes fourteen digits for every
+   DataBar. Any other DataBar text is refused. A DataBar Limited read is its GTIN-14 too: fourteen ASCII
+   digits, any other text refused.
 
    Error correction accepts any correctable block (2t ≤ the parity
    codewords) on every source except S5 rescue, which keeps the Annex B
@@ -296,10 +298,10 @@ Normative properties:
      and opens nothing at a node whose pixels all have one value. Each crop
      is binarized on its own, so every reader the pass dispatches to sees
      one colour there, plain or inverted, and reads nothing: pinned for
-     each of them (each 1D reader, DataBar and DataBar Expanded, PDF417,
-     Data Matrix, Aztec, MaxiCode, the QR readers) on black, grey and white
-     planes and crops from 1×1 to 2048×2048, the largest side the engines
-     are given, none reading and none panicking.
+     each of them (each 1D reader, DataBar, DataBar Limited and DataBar
+     Expanded, PDF417, Data Matrix, Aztec, MaxiCode, the QR readers) on
+     black, grey and white planes and crops from 1×1 to 2048×2048, the
+     largest side the engines are given, none reading and none panicking.
    - *A pass that reads no QR-family symbol runs only where something else
      can be read.* An attempt runs `rqrr` first. When every pixel of the
      attempt image outside the QR-family symbols known in it has one value,
@@ -388,19 +390,20 @@ protects reads it agrees with and keeps re-derivation running.
    does, 04-score.md § Synthetic UEC). The grid of an `rqrr` read with a
    negative margin is offered to S5 like an undecoded grid.
 2. **Independent confirmation.** A read of UPC-E, DataBar, DataBar
-   Expanded, or PDF417 at error-correction level 0, 1 or none waits until
-   a read of the same symbology and bytes was made on a plane whose
-   longest side differs from its own by a factor of 1.25 or more (the
-   transforms and colour channels of one plane, and an inverted attempt,
-   share its size). Right after the attempt that first reads such a
-   content with no confirming read yet, the scanner decodes that symbology
-   alone on the attempt's plane downscaled to ⌊3L/4⌋ (L its longest side),
-   once per content and at most four times per walk, whatever the budget
-   left and never after cancellation; the decode is an attempt of its own,
-   its time counted in the stage, its reads in no `detections_found`.
-   The pinned rxing 0.9.4 permits this bounded confirmation for DataBar
-   (RSS-14), including images below 640 px that the old pipeline could
-   not confirm. A read still waiting when the walk ends is refused.
+   Limited, DataBar Expanded, or PDF417 at error-correction level 0, 1 or
+   none waits until a read of the same symbology and bytes was made on a
+   plane whose longest side differs from its own by a factor of 1.25 or
+   more (the transforms and colour channels of one plane, and an
+   inverted attempt, share its size). Right after the attempt that first
+   reads such a content with no confirming read yet, the scanner decodes
+   that symbology alone on the attempt's plane downscaled to ⌊3L/4⌋ (L its
+   longest side), once per content and at most four times per walk,
+   whatever the budget left and never after cancellation; the decode is an
+   attempt of its own, its time counted in the stage, its reads in no
+   `detections_found`.
+   The pinned decoder (`qrcode-ai-rxing` 0.10.0, like rxing 0.9.4 before
+   it) permits this bounded confirmation for DataBar (RSS-14), including
+   images below 640 px that the old pipeline could not confirm. A read still waiting when the walk ends is refused.
 3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13 or UPC-A is
    collected only when its bytes read again on a second line. rxing reads
    a linear symbol along one row of the attempt's image or of its quarter

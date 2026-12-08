@@ -15,7 +15,7 @@ export type Symbology =
   | "data_matrix" | "aztec" | "pdf417" | "maxi_code"
   | "ean13" | "ean8" | "upc_a" | "upc_e"
   | "code128" | "code39" | "code93" | "codabar" | "itf"
-  | "data_bar" | "data_bar_expanded" | "telepen";
+  | "data_bar" | "data_bar_expanded" | "telepen" | "data_bar_limited";
 /**
  * "rescue" = the S5 errors-and-erasures stage: a grid the engines detected
  * but could not decode, recovered by treating low-confidence (logo/texture)

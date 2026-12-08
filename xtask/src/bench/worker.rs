@@ -706,6 +706,7 @@ mod tests {
             ("Pdf417", "pdf417"),
             ("UpcA", "upc_a"),
             ("DataBarExpanded", "data_bar_expanded"),
+            ("DataBarLimited", "data_bar_limited"),
         ] {
             assert_eq!(snake_case(debug), wire);
         }

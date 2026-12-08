@@ -36,7 +36,8 @@ keys:
              | "data_matrix" | "aztec" | "pdf417" | "maxi_code"
              | "ean13" | "ean8" | "upc_a" | "upc_e"
              | "code128" | "code39" | "code93" | "codabar" | "itf"
-             | "data_bar" | "data_bar_expanded" | "telepen",
+             | "data_bar" | "data_bar_expanded" | "telepen"
+             | "data_bar_limited",
   "content": {                   // § Content
     "text":    string,           // raw decoded as charset states
     "raw":     string,           // payload bytes, base64 — QR family: ORIGINAL bytes
@@ -248,8 +249,8 @@ that match no refusal, are not checked.
 
 For the QR family the position is observed on every decode path. Other
 symbologies report the positions their identifiers above carry; GS1 DataBar
-(whose decoded text is the GTIN without its application identifier), PDF417
-and the rest leave the key absent.
+and DataBar Limited (whose decoded text is the GTIN without its application
+identifier), PDF417 and the rest leave the key absent.
 
 Data Matrix, Code 128 and Aztec Code place an FNC1 the same way, read from
 the symbol's codewords or corrected data bits: an FNC1 before any data
@@ -292,8 +293,8 @@ reports by default, except where this table differs.
 `raw` is that transmission, except where it keeps the decoding engine's
 form:
 
-- GS1 DataBar: the 14 digits of the GTIN, without the AI (01) that the
-  transmission starts with;
+- GS1 DataBar and DataBar Limited: the 14 digits of the GTIN, without the
+  AI (01) that the transmission starts with;
 - GS1 DataBar Expanded: the element string in bracketed form,
   `(01)…(10)…`, where the transmission has no brackets and a GS after a
   variable-length field that another follows;
@@ -309,7 +310,7 @@ form:
 | Data Matrix | `]d1`; `]d2` with `fnc1` `first`; `]d3` with `fnc1` `second`. The scanner does not tell a DMRE (rectangular extension) symbol apart and gives it the same modifiers, where zxing-cpp adds 6. |
 | Aztec Code | `]z0`; `]z1` with `fnc1` `first`; `]z2` with `fnc1` `second`. |
 | Code 128 | `]C0`; `]C1` with `fnc1` `first` (GS1-128); `]C2` with `fnc1` `second`. An FNC2 symbol is `]C0`: the scanner does not buffer messages. |
-| GS1 DataBar, DataBar Expanded | `]e0` |
+| GS1 DataBar, DataBar Limited, DataBar Expanded | `]e0` |
 | EAN-13, UPC-A, UPC-E | `]E0`, without the add-on |
 | EAN-8 | `]E4` |
 | ITF | `]I1` when `raw` is 14 digits with a valid GS1 check digit (ITF-14), else `]I0` |
@@ -545,8 +546,9 @@ conventions):
 | PDF417 · `rxing` | `quad` within one module of the symbol's corners when the reader returns all eight vertices; otherwise `partial`. |
 | EAN/UPC, Code 128, Code 39, Code 93, ITF · `rxing` | `segment` on the centre of the pixel row it decoded, inside the start and stop patterns (EAN/UPC: the centres of the outer guards; Code 128: of the start pattern and of the stop character's first eleven modules). Turned or reversed symbols move with the image. An EAN/UPC symbol read with its two- or five-digit add-on (whose digits are not published) is `partial`: the main symbol's two points, then the add-on's two (its start guard's centre and the end of its last bar), on the same row. |
 | DataBar, DataBar Expanded · `rxing` | `partial`: the edges of its finder patterns on the decoded row, upright and upside down. |
-| Codabar, Telepen · `rxing` | `unavailable`: the pinned rxing 0.9.3 measures both from the row's first light pixel and past the stop character, so no point lies on the symbol. |
-| MaxiCode · `rxing` | `unavailable`: the pinned rxing 0.9.3 reports no points. |
+| DataBar Limited · `rxing` | `segment` on the centre of the pixel row it decoded: the outer edges of its first and last bars. Turned or reversed symbols move with the image. |
+| Codabar, Telepen · `rxing` | `unavailable`: the pinned decoder (`qrcode-ai-rxing` 0.10.0, as rxing 0.9.3) measures both from the row's first light pixel and past the stop character, so no point lies on the symbol. |
+| MaxiCode · `rxing` | `unavailable`: the pinned decoder (`qrcode-ai-rxing` 0.10.0, as rxing 0.9.3) reports no points. |
 
 `reader` names the decoder that measured the geometry; it is never
 `rescue`. A rescued symbol or a grid the scanner re-derived is measured by
@@ -661,8 +663,8 @@ includes hits the scanner refuses after collecting them or holds for
 confirmation, so a stage can count hits with no published detection —
 read `detections`, not this counter, to know what was found. It leaves out
 what the decoder step itself refuses: an `rqrr` decode whose grid parses
-malformed, and an `rxing` read a read check refuses (a DataBar text that
-is no GTIN-14, a `]Q1` read whose bytes are not its text —
+malformed, and an `rxing` read a read check refuses (a DataBar or DataBar
+Limited text that is no GTIN-14, a `]Q1` read whose bytes are not its text —
 07-pipeline.md property 6) or whose original bytes the adapter cannot
 establish; a confirmation decode's reads are counted nowhere
 (07-pipeline.md § Acceptance).

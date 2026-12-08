@@ -10,6 +10,16 @@ The upstream repository is <https://github.com/rxing-core/rxing>.
 The versioned published crate source is available at
 <https://docs.rs/crate/rxing/0.9.3/source/>.
 
+## Decoder dependency
+
+The scanner's rxing engine links `qrcode-ai-rxing`, our fork of rxing
+(<https://github.com/qrcode-ai-com/rxing>). rxing is the work of its authors
+(<https://github.com/rxing-core/rxing>), a Rust port of ZXing; the fork is
+published on crates.io under that package name and its library keeps the
+name `rxing`. It keeps rxing's Apache-2.0 license and notices, and its
+`FORK.md` lists what it changes from rxing. It is a dependency, not source
+copied into this crate.
+
 ## DataBar Expanded reader
 
 `src/engine/databar_expanded.rs` and its four modules derive from

@@ -139,7 +139,7 @@ cargo +1.99.1 nextest run --workspace --locked  # count = actual executed tests
 cargo +1.99.1 test --doc --workspace --locked
 RUSTFLAGS="-D warnings" cargo +1.99.1 clippy --workspace --all-targets --all-features --locked
 cargo +1.99.1 fmt --all --check
-cargo +1.88 check -p qrcode-barcode-scanner --all-features --locked  # MSRV floor
+cargo +1.95 check -p qrcode-barcode-scanner --all-features --locked  # MSRV floor
 python3 scripts/check-type-parity.py # Rust ↔ TS ↔ JSON-Schema drift gate
 cargo +1.99.1 run --locked -p xtask -- corpus-report
 cargo +1.99.1 run --locked -p xtask -- sync-version --check
@@ -272,7 +272,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 
 ## Style
 
-Edition 2024, MSRV 1.88. Comments explain WHY/constraints, not what the
+Edition 2024, MSRV 1.95. Comments explain WHY/constraints, not what the
 next line does. Doc comments on every public item (`missing_docs` warns).
 Conventional commits, lowercase descriptions.
 

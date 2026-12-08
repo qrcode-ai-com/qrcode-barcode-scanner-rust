@@ -209,7 +209,7 @@ cargo +1.99.1 nextest run -p qrcode-barcode-scanner --locked --no-default-featur
 cargo +1.99.1 nextest run -p qrcode-barcode-scanner --locked --no-default-features \
   --features engine-rxing,serde --test capabilities
 python3 scripts/check-type-parity.py
-cargo +1.88 check -p qrcode-barcode-scanner --all-features --locked   # MSRV
+cargo +1.95 check -p qrcode-barcode-scanner --all-features --locked   # MSRV
 python3 scripts/check-publish-guards.py --self-test   # both workflow policies' own scenarios
 python3 scripts/check-publish-guards.py               # the publishing-job policy (§ Publishing)
 python3 scripts/check-publish-guards.py --toolchains  # one Rust toolchain (§ Toolchain)
@@ -665,7 +665,7 @@ remote SwiftPM consumer readiness.
 
 **Named exception** to "only a tag publishes":
 - JitPack builds the Android AAR from any ref on demand, a branch snapshot
-  included, outside Actions (jitpack.yml: Rust 1.88.0, locked Cargo builds): neither
+  included, outside Actions (jitpack.yml: Rust 1.95.0, locked Cargo builds): neither
   the tag guard nor the inspection applies to it.
 - `pages.yml › deploy` publishes the browser example `examples/web-vite` on
   GitHub Pages from `main`: no registry, no release. It holds `pages: write`
@@ -2267,7 +2267,8 @@ Why 1.99.1: the deliberate 1 November 2026 update selects the stable point
 release that fixes x86_64 FFI `bool` return-value miscompilation and macOS
 `rust-lld` loading, among other fixes ([official release notes](https://blog.rust-lang.org/2026/10/15/Rust-1.99.1/)).
 All workflow pins, the registry Rust consumer and these commands move together;
-the declared MSRV remains 1.88. The earlier 1.97.0 receipts do not qualify this
+the declared MSRV is 1.95 (raised from 1.88 with the qrcode-ai-rxing 0.10
+decoder, which declares 1.95). The earlier 1.97.0 receipts do not qualify this
 compiler. Local checks and fresh three-OS CI/packed-consumer results are separate
 evidence. Run the local checks before integrating the compiler update; the pin
 change alone does not qualify a release.
@@ -2277,8 +2278,8 @@ warp sampling may move in the last ulp across compilers, and its gate is
 same-machine determinism). Keep the exact compiler in the resulting receipts.
 
 Named exceptions, each documented where it lives:
-- **MSRV** — `ci › msrv` checks the 1.88 floor that every `rust-version`
-  declares; jitpack.yml builds the JitPack AAR with 1.88.0, outside Actions.
+- **MSRV** — `ci › msrv` checks the 1.95 floor that every `rust-version`
+  declares; jitpack.yml builds the JitPack AAR with 1.95.0, outside Actions.
 - **Fuzzing** — one dated nightly (`FUZZ_TOOLCHAIN` in deep-checks.yml):
   cargo-fuzz needs nightly sanitizers.
 - **cargokit** — Flutter device builds (and every consuming app's build) can
