@@ -174,30 +174,30 @@
       {
         "stage": "direct",
         "transforms_tried": 1,
-        "ms": 31.695019999999996,
+        "ms": 31.992967999999998,
         "detections_found": 0
       },
       {
         "stage": "enhance",
         "transforms_tried": 3,
-        "ms": 59.317478,
+        "ms": 59.987295,
         "detections_found": 0
       },
       {
         "stage": "deep",
         "transforms_tried": 17,
-        "ms": 93.65100199999999,
+        "ms": 101.320574,
         "detections_found": 0
       },
       {
         "stage": "rescue",
         "transforms_tried": 1,
-        "ms": 0.08269900000000001,
+        "ms": 0.07863300000000001,
         "detections_found": 1
       }
     ],
     "engine_panics": 0,
-    "total_ms": 184.775882,
+    "total_ms": 193.40577000000002,
     "budget_exhausted": false,
     "saturation": {
       "reads": false,
@@ -206,7 +206,7 @@
     }
   },
   "versions": {
-    "scanner": "0.12.3",
+    "scanner": "0.13.0",
     "pipeline": 5,
     "score_contract": 6
   }
