@@ -12,13 +12,16 @@
 //! manifest lists. Its detections, keyed by symbology and text, are the
 //! expected set exactly, each with its symbology identifier, payload kind,
 //! conformance and GTIN. The manifest also records what a scanner in retail
-//! mode 1 or 2 transmits for each item; this replay holds those columns to
-//! the detections they name, not to a scan (`retail_modes.rs` scans a sample
-//! of the situations with the `retail` option).
+//! mode 1 or 2 transmits for each item: each file is scanned again with the
+//! `retail` option in each mode, and the `retail` block it reports is that
+//! record exactly, its member and source keys resolved to indexes in the
+//! scan's own detections.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use qrcode_barcode_scanner::{Detection, ImageInput, ScanProfile, ScanReport, Scanner, ScoreDepth};
+use qrcode_barcode_scanner::{
+    Detection, ImageInput, RetailMode, ScanProfile, ScanReport, Scanner, ScoreDepth,
+};
 use serde_json::Value;
 
 // ------------------------------------------------------------ manifest
@@ -81,14 +84,16 @@ fn fixture(rel: &str) -> Vec<u8> {
     std::fs::read(&path).unwrap_or_else(|e| panic!("missing fixture {path}: {e}"))
 }
 
-/// A scan in the profile named `profile`, with no budget and no score: the
-/// verdict is about what is read, and a budget cut would make it flaky.
-fn scan(png: &[u8], profile: &str) -> ScanReport {
+/// A scan in the profile named `profile` and the retail `mode`, with no
+/// budget and no score: the verdict is about what is read and sent, and a
+/// budget cut would make it flaky.
+fn scan(png: &[u8], profile: &str, mode: RetailMode) -> ScanReport {
     let mut config = ScanProfile::from_name(profile)
         .unwrap_or_else(|| panic!("unknown profile {profile}"))
         .config();
     config.budget_ms = None;
     config.score_depth = ScoreDepth::Off;
+    config.retail = mode;
     Scanner::builder()
         .profile(ScanProfile::Custom(config))
         .build()
@@ -118,10 +123,74 @@ fn observed(detection: &Detection) -> Value {
     })
 }
 
+/// The index in `read`, a scan's detection keys in order, of the detection
+/// the manifest names `name`.
+#[track_caller]
+fn index(read: &[String], name: &Value) -> u64 {
+    let name = name.as_str().expect("a detection is named by its key");
+    let Some(position) = read.iter().position(|k| k == name) else {
+        panic!("{name} is not read: {read:?}");
+    };
+    u64::try_from(position).unwrap()
+}
+
+/// The `retail` block a scan in the mode named `mode` must report for the
+/// recorded transmission `column`: its packs with their member and source
+/// keys turned into indexes in `report.detections`, members ascending and
+/// packs in the order of their first member.
+#[track_caller]
+fn recorded(report: &ScanReport, mode: &str, column: &Value) -> Value {
+    let read: Vec<String> = report.detections.iter().map(key).collect();
+    let mut packs = array(column, "packs").to_vec();
+    for pack in &mut packs {
+        let source = index(&read, &pack["source"]);
+        let mut members: Vec<u64> = array(pack, "members")
+            .iter()
+            .map(|name| index(&read, name))
+            .collect();
+        members.sort_unstable();
+        pack["source"] = source.into();
+        pack["members"] = members.into();
+    }
+    packs.sort_by_key(|pack| pack["members"][0].as_u64());
+    serde_json::json!({
+        "mode": mode,
+        "gtin_conflict": column["gtin_conflict"],
+        "packs": packs,
+    })
+}
+
+/// Scans the situation `row` in `profile` in mode 1 and in mode 2: each scan
+/// reads the symbols `wanted` (their keys, sorted), and its `retail` block is
+/// the transmission the manifest records for that mode, exactly: each pack's
+/// GTIN, native GTIN, members, source, syntax, data (its GS bytes included)
+/// and conflicts, and `gtin_conflict`.
+#[track_caller]
+fn assert_transmissions(row: &Value, png: &[u8], profile: &str, wanted: &[String]) {
+    let id = string(row, "id");
+    for (mode, column) in [(RetailMode::Mode1, "mode1"), (RetailMode::Mode2, "mode2")] {
+        let context = format!("{id} {profile} {column}");
+        let report = scan(png, profile, mode);
+        assert_eq!(
+            report.trace.budget_exhausted,
+            Some(false),
+            "{context}: an unbounded scan is final"
+        );
+        let mut read: Vec<String> = report.detections.iter().map(key).collect();
+        read.sort_unstable();
+        assert_eq!(read, wanted, "{context}: the symbols read");
+        let sent = serde_json::to_value(&report.retail).expect("retail serializes");
+        let want = recorded(&report, column, &row[column]);
+        assert_eq!(sent, want, "{context}: the transmission");
+    }
+}
+
 /// Scans the situation `id` in every profile the manifest lists. Its
 /// detections are the expected set, keyed by symbology and text, and each
 /// has the identifier, payload kind, conformance and GTIN the manifest
-/// states.
+/// states; off, the report carries no `retail` block. Scanned again in mode
+/// 1 and in mode 2, it sends what the manifest records
+/// (`assert_transmissions`).
 #[track_caller]
 fn replay(id: &str) {
     let manifest = manifest();
@@ -132,7 +201,7 @@ fn replay(id: &str) {
     wanted.sort_unstable();
     for profile in array(&manifest, "profiles") {
         let profile = profile.as_str().expect("a profile is a string");
-        let report = scan(&png, profile);
+        let report = scan(&png, profile, RetailMode::Off);
         assert_eq!(
             report.trace.budget_exhausted,
             Some(false),
@@ -150,6 +219,8 @@ fn replay(id: &str) {
                 "{id} {profile}: {name}"
             );
         }
+        assert_eq!(report.retail, None, "{id} {profile}: off sends nothing");
+        assert_transmissions(row, &png, profile, &wanted);
     }
 }
 
@@ -222,12 +293,11 @@ fn every_situation_of_the_manifest_has_its_test() {
 
 #[test]
 fn every_recorded_transmission_names_the_expected_detections() {
-    // The mode 1 and mode 2 columns are not held to a scan here (see
-    // `retail_modes.rs`): they are held to the detections they name, so
-    // that a slip in them shows now. Each item's members and source are
-    // expected detections with the item's GTIN, `gtin_conflict` says whether
-    // the image holds more than one item, and the suite relation has one
-    // entry per item.
+    // The mode 1 and mode 2 columns, which each replay holds to a scan in
+    // that mode, are also held to the detections they name, without a
+    // scan: each item's members and source are expected detections with the
+    // item's GTIN, `gtin_conflict` says whether the image holds more than
+    // one item, and the suite relation has one entry per item.
     let manifest = manifest();
     for row in array(&manifest, "situations") {
         let id = string(row, "id");
