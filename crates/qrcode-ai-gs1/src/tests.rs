@@ -779,3 +779,101 @@ fn linters_the_general_specifications_state_cite_their_section() {
         .collect();
     assert_eq!(actual, expected);
 }
+
+/// Elements written `AI=value`, one pair per word.
+fn elements_of(pairs: &str) -> Vec<Gs1Element> {
+    pairs
+        .split_whitespace()
+        .filter_map(|pair| pair.split_once('='))
+        .map(|(ai, value)| Gs1Element {
+            ai: ai.to_owned(),
+            value: value.to_owned(),
+        })
+        .collect()
+}
+
+#[test]
+fn element_string_of_separates_only_a_variable_length_value_that_another_follows() {
+    let string_of = |pairs: &str| element_string_of(&elements_of(pairs));
+    // (01) and (17) have predefined lengths (Table 7-6): no separator
+    let fixed = string_of("01=09506000134352 17=271231");
+    assert_eq!(fixed, "010950600013435217271231");
+    // (10) has none: a GS ends it before the (17) that follows
+    let lot = string_of("01=09506000134352 10=L4827 17=271231");
+    assert_eq!(lot, "010950600013435210L4827\u{1d}17271231");
+    // nothing follows the last value: no trailing GS
+    let last = string_of("01=09506000134352 10=L4827");
+    assert_eq!(last, "010950600013435210L4827");
+    // the elements' own order, whatever it is
+    let reversed = string_of("17=271231 01=09506000134352");
+    assert_eq!(reversed, "172712310109506000134352");
+    // a four-digit AI of a predefined-length prefix (32)
+    let weight = string_of("01=09506000134352 3202=000125 17=271231");
+    assert_eq!(weight, "0109506000134352320200012517271231");
+    // two variable lengths in a row
+    let both = string_of("10=L4827 21=S1001 17=271231");
+    assert_eq!(both, "10L4827\u{1d}21S1001\u{1d}17271231");
+    // an AI outside the dictionary is judged by its prefix (31: predefined), and an AI
+    // without two digits gets the separator
+    let unknown = string_of("3170=000750 1=X 01=09506000134352");
+    assert_eq!(unknown, "31700007501X\u{1d}0109506000134352");
+    assert_eq!(string_of(""), "");
+}
+
+#[test]
+fn element_string_of_is_the_digital_link_element_string() {
+    // the URI's elements in its order, path then query, give the element string the URI
+    // states, byte for byte
+    for (uri, element_string) in [
+        (
+            "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231",
+            "010950600013435210L4827\u{1d}21S1001\u{1d}17271231",
+        ),
+        (
+            "https://example.com/01/12312312312333/22/TEST/10/ABC/21/XYZ",
+            "011231231231233322TEST\u{1d}10ABC\u{1d}21XYZ",
+        ),
+        (
+            "https://id.gs1.org/01/09506000134352?17=271231&3103=000125",
+            "0109506000134352172712313103000125",
+        ),
+    ] {
+        let link = parse_digital_link(uri, false).expect("a Digital Link URI");
+        assert_eq!(link.issues, Vec::<String>::new(), "{uri}");
+        assert_eq!(
+            link.element_string.as_deref(),
+            Some(element_string),
+            "{uri}"
+        );
+        assert_eq!(element_string_of(&link.elements), element_string, "{uri}");
+    }
+}
+
+/// Valid elements of distinct AIs, fixed and variable lengths mixed, as `AI=value`.
+const ROUND_TRIP: [&str; 9] = [
+    "01=09506000134352",
+    "10=L4827",
+    "17=271231",
+    "21=S1001",
+    "3103=000125",
+    "240=ADD-1",
+    "11=261130",
+    "400=PO77",
+    "90=MUTUAL",
+];
+
+proptest::proptest! {
+    #[test]
+    fn element_string_of_reads_back_to_its_elements(
+        picks in proptest::sample::subsequence(ROUND_TRIP.to_vec(), 0..=ROUND_TRIP.len()),
+        turn in 0..ROUND_TRIP.len(),
+    ) {
+        // a subsequence keeps the table's order: turning it varies which AI comes first
+        let mut picks = picks;
+        let len = picks.len().max(1);
+        picks.rotate_left(turn % len);
+        let elements = elements_of(&picks.join(" "));
+        let data = element_string_of(&elements);
+        proptest::prop_assert_eq!(parse_element_string(&data).elements, elements, "{:?}", data);
+    }
+}

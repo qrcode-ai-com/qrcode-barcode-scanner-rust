@@ -70,7 +70,7 @@ minimum Rust version is the `rust-version` of the crate's manifest. The `serde` 
 ## Read an element string
 
 ```rust
-use qrcode_ai_gs1::parse_element_string;
+use qrcode_ai_gs1::{element_string_of, parse_element_string};
 
 // (01) GTIN, (10) batch ended by a GS, (17) expiry date.
 let data = parse_element_string("010950600013435210ABC123\u{1d}17261231");
@@ -82,6 +82,9 @@ let pairs: Vec<(&str, &str)> = data
     .map(|element| (element.ai.as_str(), element.value.as_str()))
     .collect();
 assert_eq!(pairs, [("01", "09506000134352"), ("10", "ABC123"), ("17", "261231")]);
+
+// And back: the elements written as a reader transmits them.
+assert_eq!(element_string_of(&data.elements), "010950600013435210ABC123\u{1d}17261231");
 
 // A wrong check digit is an issue that cites its rule; the elements are still read.
 let wrong = parse_element_string("0109506000134353");

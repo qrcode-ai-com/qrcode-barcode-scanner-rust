@@ -669,19 +669,10 @@ fn belongs_in_path(path_ais: &[&str], ai: &str) -> bool {
         })
 }
 
-/// The element string of the URI's elements, as a reader transmits it.
+/// The element string of the URI's elements, as a reader transmits it
+/// ([`crate::element_string_of`]).
 fn element_string(found: &[Found]) -> String {
-    let mut out = String::new();
-    let mut separator_due = false;
-    for f in found {
-        if separator_due {
-            out.push('\u{1d}');
-        }
-        out.push_str(f.entry.ai());
-        out.push_str(&f.value);
-        separator_due = !f.entry.has_predefined_length();
-    }
-    out
+    crate::transmitted(found.iter().map(|f| (f.entry.ai(), f.value.as_str())))
 }
 
 /// The canonical URI of a URI's elements: the path as the URI orders it, the attributes in

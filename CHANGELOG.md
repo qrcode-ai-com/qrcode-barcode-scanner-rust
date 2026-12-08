@@ -4,6 +4,15 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Added
+
+- **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
+  set of elements as a reader transmits them, with a GS after each value of
+  no predefined length that another element follows. A Digital Link URI's
+  `element_string` is now written by it, with the same output.
+
 ## 0.13.0 — 2026-12-08
 
 ### Added

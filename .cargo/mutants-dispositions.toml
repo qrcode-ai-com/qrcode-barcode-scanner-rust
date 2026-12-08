@@ -310,6 +310,15 @@
 # 47841626948 (tree 4a183335). Matched by source line; the next deep-checks
 # run is its measure. Now 63 equivalent · 15 timeout-structural · 1 debt.
 
+# Re-anchored (2026-12-08) on the tree of the commit that carries this
+# paragraph. element_string_of, whose writer the Digital Link conversion now
+# shares, took 9 lines out of digital_link.rs below allowed_qualifiers:
+# bits_of_hex 848 -> 839, bits_of_base64url 858 -> 849 and percent_decode
+# 930 -> 921; 586 stays. The columns, the statements and the bodies of their
+# functions are unchanged. element_string_of is new code without an entry:
+# the next deep-checks run is its measure. Still 63 equivalent · 15
+# timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -627,7 +636,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 848
+line = 839
 column = 26
 mutation = "replace | with ^ in bits_of_hex"
 category = "equivalent"
@@ -638,7 +647,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 858
+line = 849
 column = 26
 mutation = "replace | with ^ in bits_of_base64url"
 category = "equivalent"
@@ -649,7 +658,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 930
+line = 921
 column = 34
 mutation = "replace | with ^ in percent_decode"
 category = "equivalent"
