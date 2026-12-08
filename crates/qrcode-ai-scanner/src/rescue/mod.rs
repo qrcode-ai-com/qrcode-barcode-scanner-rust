@@ -527,7 +527,9 @@ pub(crate) mod fuzz_api {
         }
         let bound = data.len() + 1;
         let spans: Vec<DoubleByteSpan> = data
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .take(4)
             .map(|pair| DoubleByteSpan {
                 mode: if pair[0] & 1 == 0 {

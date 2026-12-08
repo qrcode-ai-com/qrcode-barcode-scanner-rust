@@ -123,7 +123,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   taken off the GTIN, tied PDF417 values decided in a fixed order and a
   `wasm_support` without chrono. It also brings rxing 0.10's own changes,
   among them a new Aztec detector, an updated port of the zxing-cpp QR Code
-  reader and character-set fixes. Its library is still `rxing`. A manifest
+  reader and character-set fixes. No pinned image of the external corpus
+  reads worse, and one more artistic gallery image decodes (57 of 161, from
+  56); the GS1 QR Code golden passes the last glare step, which takes its
+  score from 85 to 88. The decoder's library is still `rxing`. A manifest
   that keeps the decoder's overflow checks names the package:
   `[profile.release.package.qrcode-ai-rxing]` (the CLI crate and the
   bindings do). chrono and its time-zone crates leave every build, and with
