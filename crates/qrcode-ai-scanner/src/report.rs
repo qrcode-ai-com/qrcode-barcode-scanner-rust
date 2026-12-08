@@ -1299,8 +1299,8 @@ pub struct RetailPack {
 /// What a point-of-sale scanner in a GS1 retail mode transmits for the
 /// image (spec/01 § Retail): its GS1 symbols grouped into one pack per
 /// GTIN-14. Present only when [`crate::ScanConfig::retail`] is not
-/// [`RetailMode::Off`]; it reads the published detections and adds nothing
-/// to the scan.
+/// [`RetailMode::Off`]; it reads the published detections, which that option
+/// completes after a GS1 Data Matrix read on the downscaled pyramid.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]

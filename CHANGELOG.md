@@ -28,6 +28,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   bindings do not take the option yet. In Rust, `ScanReport` and
   `ScanConfig` (both `#[non_exhaustive]`) gain the field, with the new
   `RetailMode`, `RetailReport`, `RetailPack` and `TransmitSyntax` types.
+- **Retail packs complete a wide image, at a cost, only under the option.**
+  With `retail` set to `mode1` or `mode2`, a GS1 Data Matrix that the
+  downscaled pyramid reads now gets the input-resolution pass of the other
+  symbologies that a QR Code already gets, so a narrow linear symbol beside
+  it (a GS1 DataBar, for one) is read and joins its pack instead of being
+  lost to the downscale (spec/07 property 2). That pass roughly multiplied
+  by eight the time of a 1280×720 frame holding a single EAN-13: a host
+  that asks for packs pays it on each image whose pyramid reads a GS1 Data
+  Matrix. `off`, the default, walks as before. A pyramid that reads only
+  linear symbols still ends the walk, with the option too.
 - **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's

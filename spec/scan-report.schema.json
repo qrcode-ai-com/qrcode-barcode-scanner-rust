@@ -1543,7 +1543,7 @@
     },
     "RetailReport": {
       "type": "object",
-      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14. It reads the published detections and adds nothing to the scan.",
+      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
       "required": [
         "mode",
         "gtin_conflict",

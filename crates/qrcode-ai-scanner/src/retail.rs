@@ -1,13 +1,18 @@
 //! GS1 retail transmit modes (spec/01 § Retail, spec/02 § Retail transmit
 //! mode): the GS1 symbols of one image grouped into one pack per GTIN-14, and
 //! for each pack the data a point-of-sale scanner in the selected mode
-//! transmits. It reads the published detections only: no reader, attempt or
-//! stage, so the walk, the budget and the trace are those of the same scan
-//! without the option.
+//! transmits. The packs read the published detections only. The walk asks
+//! `completes` whether a pyramid read sends it over the image at input
+//! resolution, so that the packs miss no narrow symbol the downscale erased
+//! (spec/07 property 2).
 
 use std::cmp::Reverse;
 
+#[cfg(feature = "engine-rxing")]
+use crate::engine::{content, reconcile::Reconciled};
 use crate::gs1::{self, Gs1Element};
+#[cfg(feature = "engine-rxing")]
+use crate::ladder::{self, ScanConfig};
 use crate::payload::Payload;
 use crate::report::{Detection, RetailMode, RetailPack, RetailReport, Symbology, TransmitSyntax};
 
@@ -197,6 +202,42 @@ fn conflicts(members: &[Member<'_>]) -> Vec<String> {
             })
         })
         .collect()
+}
+
+/// Whether a walk under `config` completes its input-resolution pass of the
+/// symbologies outside the QR family after a pyramid that read `read`
+/// (spec/07 property 2). Under a retail mode a GS1 2D symbol does: an item's
+/// Data Matrix or QR Code can stand beside a narrow symbol of the same item
+/// that the downscale erased, and a host that asks for packs pays that pass
+/// for their completeness. The content is routed as the report routes it.
+#[cfg(feature = "engine-rxing")]
+pub(crate) fn completes(read: &Reconciled, config: &ScanConfig) -> bool {
+    if config.retail == RetailMode::Off {
+        return false;
+    }
+    let reading = content::read(
+        &read.key.raw,
+        &read.key.eci,
+        &read.segments,
+        read.engine_reading,
+        read.symbology.is_qr_family(),
+    );
+    let merged = ladder::merged_detection(read, &reading, Vec::new());
+    let (_, fnc1) = crate::wire_account(&read.key);
+    let payload = crate::routed_payload(&merged, fnc1, config.gs1_digital_link_legacy);
+    gs1_2d(read.symbology, &payload)
+}
+
+/// Whether a symbol of `symbology` whose payload is `payload` is a GS1 2D
+/// symbol: a QR Code or a Data Matrix carrying `gs1` or `gs1_digital_link`
+/// data, conformant or not.
+#[cfg(feature = "engine-rxing")]
+fn gs1_2d(symbology: Symbology, payload: &Payload) -> bool {
+    matches!(symbology, Symbology::QrCode | Symbology::DataMatrix)
+        && matches!(
+            payload,
+            Payload::Gs1 { .. } | Payload::Gs1DigitalLink { .. }
+        )
 }
 
 #[cfg(test)]
@@ -810,6 +851,84 @@ mod tests {
                 "conflicts": ["AI (10) differs"],
             })
         );
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn gs1_data_in_a_qr_code_or_a_data_matrix_is_a_gs1_2d_symbol_and_nothing_else_is() {
+        // what completes a retail walk after its pyramid (spec/07 property
+        // 2): GS1 data in either 2D carrier, conformant or not
+        let gs1 = [
+            fnc1(Symbology::DataMatrix, MATRIX_DATA),
+            fnc1(Symbology::QrCode, MATRIX_DATA),
+            plain(Symbology::DataMatrix, LINK),
+            plain(Symbology::QrCode, LINK),
+            // GS1 syntax without FNC1 in first position (sniffed)
+            plain(Symbology::DataMatrix, GTIN_DATA),
+        ];
+        let others = [
+            retail(Symbology::Ean13, EAN),
+            carrier(Symbology::DataBar, GTIN, false),
+            carrier(Symbology::Itf, ITF_14, false),
+            fnc1(Symbology::Code128, MATRIX_DATA),
+            plain(Symbology::Aztec, LINK),
+            plain(Symbology::DataMatrix, URL),
+            plain(Symbology::QrCode, "INT-4827-A"),
+        ];
+        for (detections, gs1_2d_symbol) in [(&gs1[..], true), (&others[..], false)] {
+            for detection in detections {
+                let (symbology, payload) = (detection.symbology, &detection.payload);
+                let context = format!("{symbology:?} {payload:?}");
+                assert_eq!(gs1_2d(symbology, payload), gs1_2d_symbol, "{context}");
+            }
+        }
+    }
+
+    /// The one content of an engine read of `raw` by `symbology` with its
+    /// FNC1 at `position`, as a walk reconciles it.
+    #[cfg(feature = "engine-rxing")]
+    fn reconciled(symbology: Symbology, raw: &str, position: content::Fnc1) -> Reconciled {
+        use crate::engine::reconcile::{Rank, Read, reconcile};
+        use crate::report::EngineKind;
+        let key = content::ContentKey {
+            raw: raw.as_bytes().to_vec(),
+            eci: content::EciEvidence::Unobserved,
+            fnc1: position,
+        };
+        let rank = Rank {
+            attempt: 0,
+            source: 0,
+            index: 0,
+        };
+        let read = Read::new(symbology, key, Some(EngineKind::Rxing), rank);
+        let mut contents = reconcile(vec![read]);
+        assert_eq!(contents.len(), 1, "{symbology:?} {raw}");
+        contents.pop().unwrap()
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_retail_mode_completes_the_pyramid_after_a_gs1_2d_read_only() {
+        use crate::engine::content::Fnc1;
+        let matrix = reconciled(Symbology::DataMatrix, MATRIX_DATA, Fnc1::First);
+        let link = reconciled(Symbology::DataMatrix, LINK, Fnc1::None);
+        let url = reconciled(Symbology::DataMatrix, URL, Fnc1::None);
+        let ean = reconciled(Symbology::Ean13, EAN, Fnc1::None);
+        let reads = [(matrix, true), (link, true), (url, false), (ean, false)];
+        // off, the default, never completes: the walk is the one without
+        // the option
+        let mut config = ScanConfig::full();
+        for (read, _) in &reads {
+            let text = String::from_utf8_lossy(&read.key.raw);
+            assert!(!completes(read, &config), "off {text}");
+        }
+        for mode in [RetailMode::Mode1, RetailMode::Mode2] {
+            config.retail = mode;
+            for (read, gs1) in &reads {
+                let text = String::from_utf8_lossy(&read.key.raw);
+                assert_eq!(completes(read, &config), *gs1, "{mode:?} {text}");
+            }
+        }
     }
 
     /// The symbols the property draws from, each with the GTIN it joins a

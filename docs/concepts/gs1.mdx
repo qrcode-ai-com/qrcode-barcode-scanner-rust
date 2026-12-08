@@ -219,7 +219,11 @@ and every detection stays in `detections`. Two symbols of one item that state
 an attribute with different values (a lot, an expiry) are listed in the
 pack's `conflicts`; two GTINs in one image are two packs and set
 `gtin_conflict`, since a still image cannot tell two items from one item whose
-symbols disagree. The other bindings do not take the option yet. Normative
+symbols disagree. On a wide image, a mode also reads the image again at full
+resolution when the scanner's downscaled first look finds a GS1 Data Matrix,
+so that a narrow barcode beside it is not lost. Measured on a 1280×720 image
+holding one EAN-13, that pass multiplied the scan time by about eight; only a
+mode pays it. The other bindings do not take the option yet. Normative
 rules: [`spec/01-report.md` § Retail](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
 
 ## The verdict your UI should surface

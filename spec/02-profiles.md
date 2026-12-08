@@ -191,12 +191,17 @@ pack per GTIN, with the data that mode sends for each pack (01-report.md
   symbol with the most elements; an EAN/UPC symbol sends its GTIN and an
   ITF-14 its 14 digits.
 
-The option reads the published detections only: the walk, the budget, the
-trace and every other key are those of the same scan without it, and
-every detection stays in `detections`. A mode name other than `off`,
-`mode1` or `mode2` is refused with `QRS-006` before the input is read
-(§ Option domains); the core parses it for every surface
-(`RetailMode::from_name`).
+The block reads the published detections, and every detection stays in
+`detections`. For the completeness of the packs, a mode changes the walk
+in one case: a GS1 Data Matrix (`gs1` or `gs1_digital_link` data) that the
+downscaled pyramid reads gets the input-resolution pass of the other
+symbologies that a QR Code gets (07-pipeline.md property 2), so a narrow
+linear symbol beside it is not lost to the downscale. That pass roughly
+multiplied by eight the time of a 1280×720 frame holding a single EAN-13;
+a host that turns a mode on pays it on each such image, and `off` never
+does. A mode name other than `off`, `mode1` or `mode2` is refused with
+`QRS-006` before the input is read (§ Option domains); the core parses it
+for every surface (`RetailMode::from_name`).
 
 - **Surfaces**: Rust `ScanConfig.retail` (`RetailMode`) · CLI `--retail
   <off|mode1|mode2>`. The other bindings do not take it yet: their reports

@@ -184,9 +184,9 @@ pub struct ScanConfig {
     pub gs1_digital_link_legacy: bool,
     /// The GS1 retail scanning mode: with `Mode1` or `Mode2`, the report gains `retail`, the
     /// image's GS1 symbols grouped into one pack per GTIN and the data a point-of-sale
-    /// scanner in that mode transmits for each (spec/01 § Retail); it reads the published
-    /// detections and changes nothing else. `Off` (every profile's default) = no `retail`
-    /// key (spec/02 § Retail transmit mode).
+    /// scanner in that mode transmits for each (spec/01 § Retail), and a GS1 Data Matrix read
+    /// on the downscaled pyramid gets the input-resolution pass a QR Code gets (spec/07
+    /// property 2). `Off` (every profile's default) = no `retail` key, the walk unchanged.
     pub retail: crate::report::RetailMode,
 }
 
@@ -2264,8 +2264,8 @@ pub(crate) fn run_seeded(
                 // direct stage for non-QR families before accepting the exit.
                 // This remains a planned, budgeted attempt, with ordinary
                 // cancellation and trace accounting. A thumbnail that read
-                // only other symbologies still ends the walk (07-pipeline
-                // property 2 states the known loss).
+                // only other symbologies ends the walk (07-pipeline property 2,
+                // the known loss) unless a retail mode asks for its GS1 2D read.
                 #[cfg(feature = "engine-rxing")]
                 if let Some(non_qr) = reads.non_qr
                     && !stop
@@ -2274,7 +2274,7 @@ pub(crate) fn run_seeded(
                         .store
                         .reconcile()
                         .iter()
-                        .any(|d| d.symbology.is_qr_family())
+                        .any(|d| d.symbology.is_qr_family() || crate::retail::completes(d, config))
                 {
                     let regions = run.store.qr_regions();
                     let original = run.orig;
@@ -2445,7 +2445,7 @@ impl Run<'_> {
 
 /// A reconciled content as the score and the report see it, with its
 /// occurrences (earliest observed first).
-fn merged_detection(
+pub(crate) fn merged_detection(
     detection: &Reconciled,
     reading: &Reading,
     occurrences: Vec<Footprint>,

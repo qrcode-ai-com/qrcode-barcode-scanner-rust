@@ -836,9 +836,10 @@ fn capabilities_is_exclusive_and_the_image_stays_required() {
     assert!(String::from_utf8_lossy(&nothing.stderr).contains("<IMAGE>"));
 }
 
-/// --retail adds what a point-of-sale scanner in that mode transmits and
-/// changes nothing else; off and no flag add no key; a typo'd mode is a
-/// loud exit-2 carrying its code, never a scan with the block left out.
+/// --retail adds what a point-of-sale scanner in that mode transmits and,
+/// on this QR Code, changes no detection; off and no flag add no key; a
+/// typo'd mode is a loud exit-2 carrying its code, never a scan with the
+/// block left out.
 #[test]
 fn retail_flag_adds_the_transmission_and_rejects_typos() {
     let scan = |retail: Option<&str>| -> serde_json::Value {

@@ -840,8 +840,12 @@ barcode of an item and sends its host one message per item; the GS1
 General Specifications describe two modes of that message for an item that
 carries a linear symbol and a 2D symbol (4.15). This block states that
 message for each item of the image. It reads the published `detections`
-and nothing else: the walk, the budget, the trace and every other key are
-those of the same scan without the option.
+and nothing else. The option changes the walk in one case, for the
+completeness of the packs: a GS1 Data Matrix that the downscaled pyramid
+reads gets the input-resolution pass of the other symbologies that a QR
+Code gets (07-pipeline.md property 2), so `trace.stages` then holds that
+`direct` pass and `detections` what it reads. Otherwise the walk, the
+budget and the trace are those of the same scan without the option.
 
 ```jsonc
 {
@@ -906,10 +910,14 @@ Semantics, normative:
   host decides.
 - **Partial reports.** The block is as complete as `detections`: a cut
   report (`trace.budget_exhausted: true`) or one whose detections reached
-  their capacity (`trace.saturation.detections: true`) can miss a member. So can a wide
-  image whose pyramid reads only symbols outside the QR family: a narrow
-  linear symbol beside a Data Matrix can stay unread (07-pipeline.md
-  property 2), and its pack then holds the Data Matrix alone.
+  their capacity (`trace.saturation.detections: true`) can miss a member.
+  On a wide image, the downscaled pyramid can erase a narrow symbol
+  (07-pipeline.md property 2). A pyramid that reads a QR Code, or under
+  the option a GS1 Data Matrix, is completed at input resolution, so a
+  narrow linear symbol beside it is read and joins its pack. A pyramid
+  that reads only linear symbols is not: a narrow symbol beside them (a
+  DataBar beside an EAN-13) can stay unread, and its pack then misses
+  that member.
 
 ## Machine-readable mirrors
 

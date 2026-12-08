@@ -262,7 +262,7 @@ fn off_is_every_profile_default_and_adds_no_key() {
     assert_eq!(off.retail, None);
     let wire = serde_json::to_value(&off).unwrap();
     assert!(wire.get("retail").is_none(), "{wire}");
-    // a mode reads the published detections and changes none of them
+    // its QR Code already completes the walk: a mode changes no detection
     let detections = serde_json::to_value(&off.detections).unwrap();
     for mode in [RetailMode::Mode1, RetailMode::Mode2] {
         let report = scan(rel, mode);

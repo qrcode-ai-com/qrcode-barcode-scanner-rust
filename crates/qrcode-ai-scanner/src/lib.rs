@@ -429,6 +429,46 @@ fn wire_account(
     (eci, fnc1)
 }
 
+/// The payload of the content `m`, whose FNC1 position the wire states as
+/// `fnc1`, routed by FNC1 position, symbology and charset (spec/05):
+/// FNC1-first data is an element string (not conformant, with a carrier
+/// issue, in a symbology that is no GS1 carrier); retail 1D symbols ARE a
+/// GTIN (AI 01 semantics), and so are GS1 `DataBar`, `DataBar` Limited and a
+/// check-digit-valid ITF-14, while `DataBar` Expanded's bracketed text is an
+/// element string; text the scanner could not read is text; FNC1-second
+/// data belongs to an AIM application; everything else goes through the
+/// text classifier of its symbology. The report and the retail walk
+/// (`retail::completes`) route a content alike.
+fn routed_payload(
+    m: &ladder::MergedDetection,
+    fnc1: Option<Fnc1Position>,
+    dl_legacy: bool,
+) -> Payload {
+    let payload = if m.fnc1 && m.charset.is_lossy() {
+        gs1_not_parsed()
+    } else if m.fnc1 {
+        payload::classify_fnc1_symbol(&m.text, m.symbology)
+    } else if m.symbology.is_retail_gtin() {
+        payload::classify_retail_gtin(&m.text, m.symbology)
+    } else if !m.charset.is_lossy()
+        && let Some(payload) =
+            payload::classify_gs1_carrier(&m.text, m.symbology, m.linked_composite)
+    {
+        // GS1 DataBar and DataBar Limited, DataBar Expanded in bracketed
+        // form, ITF-14
+        payload
+    } else if m.charset.is_lossy() {
+        Payload::Text
+    } else if fnc1 == Some(Fnc1Position::Second) {
+        classify_aim_application(&m.text, dl_legacy)
+    } else {
+        payload::classify_symbol_text(&m.text, m.symbology, dl_legacy)
+    };
+    // a Digital Link (either text route above reads one) outside QR Code and
+    // Data Matrix is not conformant, the carrier issue first
+    payload::check_digital_link_carrier(payload, m.symbology)
+}
+
 /// Assemble the public report from ladder output. Each detection's content
 /// is the scanner's one reading of the reconciled content
 /// (`engine::content::read`): `raw` the original payload, `eci` and `fnc1`
@@ -471,38 +511,7 @@ fn build_report(
         .zip(outcome.contents)
         .map(|(m, (key, _))| {
             let (eci, fnc1) = wire_account(&key);
-            // payload routing (spec/05): FNC1-first data is an element
-            // string (not conformant, with a carrier issue, in a symbology
-            // that is no GS1 carrier); retail 1D symbols ARE a GTIN (AI 01
-            // semantics), and so are GS1 DataBar, DataBar Limited and a
-            // check-digit-valid ITF-14, while DataBar Expanded's bracketed
-            // text is an element string; text the scanner could not read is
-            // text; FNC1-second data belongs to an AIM application;
-            // everything else goes through the text classifier of its
-            // symbology
-            let payload = if m.fnc1 && m.charset.is_lossy() {
-                gs1_not_parsed()
-            } else if m.fnc1 {
-                payload::classify_fnc1_symbol(&m.text, m.symbology)
-            } else if m.symbology.is_retail_gtin() {
-                payload::classify_retail_gtin(&m.text, m.symbology)
-            } else if !m.charset.is_lossy()
-                && let Some(payload) =
-                    payload::classify_gs1_carrier(&m.text, m.symbology, m.linked_composite)
-            {
-                // GS1 DataBar and DataBar Limited, DataBar Expanded in
-                // bracketed form, ITF-14
-                payload
-            } else if m.charset.is_lossy() {
-                Payload::Text
-            } else if fnc1 == Some(Fnc1Position::Second) {
-                classify_aim_application(&m.text, dl_legacy)
-            } else {
-                payload::classify_symbol_text(&m.text, m.symbology, dl_legacy)
-            };
-            // a Digital Link (either text route above reads one) outside QR
-            // Code and Data Matrix is not conformant, the carrier issue first
-            let payload = payload::check_digital_link_carrier(payload, m.symbology);
+            let payload = routed_payload(&m, fnc1, dl_legacy);
             Detection {
                 symbology: m.symbology,
                 content: DecodedContent {
