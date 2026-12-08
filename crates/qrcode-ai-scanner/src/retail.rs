@@ -683,7 +683,10 @@ mod tests {
             );
         }
         for mode in [RetailMode::Mode1, RetailMode::Mode2] {
-            assert_eq!(report(&outsiders, mode), Some(retail_report(mode, Vec::new())));
+            assert_eq!(
+                report(&outsiders, mode),
+                Some(retail_report(mode, Vec::new()))
+            );
         }
         // beside an item, they stay out of its pack and its conflicts
         let mut detections = vec![retail(Symbology::Ean13, EAN)];

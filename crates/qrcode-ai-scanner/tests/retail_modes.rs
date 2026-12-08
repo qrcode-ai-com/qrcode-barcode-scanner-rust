@@ -8,7 +8,9 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use qrcode_barcode_scanner::{ImageInput, RetailMode, ScanProfile, ScanReport, Scanner, ScoreDepth};
+use qrcode_barcode_scanner::{
+    ImageInput, RetailMode, ScanProfile, ScanReport, Scanner, ScoreDepth,
+};
 use serde_json::Value;
 
 /// A committed fixture's bytes.
