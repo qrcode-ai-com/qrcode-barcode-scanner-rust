@@ -347,9 +347,9 @@ Same versioned `ScanReport` contract as the native package — detections,
 ## Camera and visual selection (0.11.0)
 
 `/camera` captures camera frames and follows the codes found in them:
-`createCameraScanner`, `createDetectionTracker`, `projectVideoGeometry`,
-`projectVideoPoint`, `contentKey`, `sameContent`, `TRACKER_LIMITS` and
-`CameraScannerError`. `/camera-overlay` draws the tracked codes over the video
+`createCameraScanner`, `createDetectionTracker`, `createRetailWindow`,
+`projectVideoGeometry`, `projectVideoPoint`, `contentKey`, `sameContent`,
+`TRACKER_LIMITS` and `CameraScannerError`. `/camera-overlay` draws the tracked codes over the video
 and shows the selected one exactly: `createCameraOverlay`, its pure helpers,
 `DEFAULT_LABELS`, `TRACK_COLORS` and `CAMERA_OVERLAY_CSS`. Neither needs a UI
 framework. Importing either requests no camera, touches no DOM and starts no
@@ -481,6 +481,38 @@ transfer and decoding can take that long where your page runs, raise `staleMs`,
 and `reacquireMs` with it, since it must stay at least `staleMs`. The cost: when
 the evidence stops (a stalled camera, a hung decoder, reports cut by their
 budget), an outline stays at its last measured position for up to `staleMs`.
+
+**Retail items.** A scan with the `retail` option reports one pack per GTIN
+for each frame; a point-of-sale host wants one message per item, even when
+one frame holds only the item's QR Code and a later frame only its EAN-13.
+`createRetailWindow` groups the packs of consecutive reports into items and
+sends each item once to `onItem`:
+
+```ts
+import { createRetailWindow } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/camera';
+
+const items = createRetailWindow({
+  mode: 'mode2', // the mode every scan runs in: { retail: 'mode2' }
+  onItem: (item) => sendToRegister(item.data), // { gtin, data, syntax, source, at, conflicts }
+});
+// in createCameraScanner's onResult: (report) => items.push(report)
+// when the session stops: items.flush()
+```
+
+A pack whose GTIN no open item holds opens an item. In mode 1 the item is
+sent at once, with its pack's data. In mode 2 it is held until a pack of that
+GTIN from a QR Code or a Data Matrix arrives, or until `windowMs` (400 by
+default; point-of-sale scanners typically use 200 to 700 ms) after it
+opened, then sent with the best pack seen: a QR Code or a Data Matrix first,
+then the most GS1 elements, then the first seen. An item ends once its GTIN
+has gone unseen for `windowMs`, so an item held in view is sent once, and
+the same GTIN after a gap is a new item. Two GTINs in one frame are two
+items, in pack order. `conflicts` gathers the conflicts of the item's packs
+until it is sent. `flush()` sends the held items and ends every item;
+`reset()` ends them without sending. `push()` throws a TypeError, before any
+change, for a report without `retail` or with the other mode. The window
+reads its time from `clock` (the tracker's form), and `item.at` is the clock
+time of the report whose pack was sent.
 
 **Overlay.** `createCameraOverlay({ video, container })` draws from tracker
 snapshots: one rounded four-corner outline for each valid measured quad, a line

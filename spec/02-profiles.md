@@ -209,6 +209,10 @@ for every surface (`RetailMode::from_name`).
   `ScanOptions.Retail`. The Flutter package does not take it yet: its
   reports never carry the key. The Go and PHP packages drive the `qrscan`
   command and expose no `retail` argument of their own.
+- **Across frames**: a report answers for its own image. The WASM
+  package's `/camera` entry groups the packs of consecutive reports into
+  items, one message per item (`createRetailWindow`, docs/api/wasm.mdx
+  § Retail items); the other bindings give the packs of each image only.
 
 ## Anti-DoS limits (validated BEFORE decode)
 

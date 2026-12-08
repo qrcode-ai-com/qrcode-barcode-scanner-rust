@@ -387,6 +387,46 @@ with it, since it must stay at least `staleMs`. The cost: when the evidence
 stops (a stalled camera, a hung decoder, reports cut by their budget), an
 outline stays at its last measured position for up to `staleMs`.
 
+### Retail items
+
+A scan with the `retail` [named option](#named-options) reports one pack per
+GTIN for each frame (spec/02 § Retail transmit mode). A point-of-sale host
+wants one message per item, even when one frame holds only the item's QR Code
+and a later frame only its EAN-13. `createRetailWindow(options)` groups the
+packs of consecutive reports into items and sends each item once.
+
+```ts
+import { createRetailWindow } from "@qrcode-ai-com/qrcode-barcode-scanner-wasm/camera";
+
+const items = createRetailWindow({
+  mode: "mode2", // the mode every scan runs in: { retail: "mode2" }
+  onItem: (item) => sendToRegister(item.data), // { gtin, data, syntax, source, at, conflicts }
+});
+// in createCameraScanner's onResult: (report) => items.push(report)
+// when the session stops: items.flush()
+```
+
+- **Items.** A pack whose GTIN no open item holds opens an item. Two GTINs in
+  one frame are two items, in pack order, and a pack of an open item is
+  absorbed.
+- **Mode 1** sends the item at once, with the data of the pack that opened it.
+- **Mode 2** holds the item until a pack of that GTIN from a QR Code or a Data
+  Matrix arrives, or until `windowMs` after it opened, then sends the best pack
+  seen: a QR Code or a Data Matrix first, then the most GS1 elements, then the
+  first seen, as the engine ranks a pack's source within one image.
+- **Window.** `windowMs` is 400 by default, finite and positive (point-of-sale
+  scanners typically use 200 to 700 ms). An item ends once its GTIN has gone
+  unseen for `windowMs`: an item held in view is sent once, and the same GTIN
+  after a gap is a new item.
+- **Item.** `{ gtin, data, syntax, source, at, conflicts }`: `source` is the
+  symbology of the detection the data comes from, `at` the clock time of the
+  report whose pack was sent, and `conflicts` the conflicts of the item's
+  packs until it was sent, each once.
+- **Control.** `flush()` sends the held items in opening order and ends every
+  item; `reset()` ends them without sending. `push()` throws a TypeError,
+  before any change, for a report without `retail` or with the other mode.
+  `clock` takes the tracker's form (`now`, `setTimeout`, `clearTimeout`).
+
 ### Overlay
 
 `createCameraOverlay({ video, container })` draws from tracker snapshots: one

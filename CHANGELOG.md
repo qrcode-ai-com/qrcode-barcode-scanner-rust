@@ -52,6 +52,21 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   Ruby and .NET, `ValueError` for Python, a thrown error for Node and WASM).
   The Go and PHP packages drive `qrscan` and expose no `retail` argument of
   their own; the command takes `--retail`.
+- **The camera helper groups retail packs into items.** `/camera` exports
+  `createRetailWindow({ mode, windowMs, onItem, clock })`, which reads the
+  `retail` block of each report a camera session pushes and sends each item
+  once to `onItem` as `{ gtin, data, syntax, source, at, conflicts }`, so a
+  frame holding only an item's QR Code and a later frame holding only its
+  EAN-13 make one item. A new GTIN opens an item: mode 1 sends it at once,
+  mode 2 holds it until a QR Code or a Data Matrix of that GTIN arrives or
+  `windowMs` (400 by default) has passed, then sends the best pack seen, a
+  QR Code or a Data Matrix first, then the most elements. An item ends once
+  its GTIN has gone unseen for `windowMs`; two GTINs are two items, in pack
+  order, and an item carries the conflicts of its packs. `flush()` sends the
+  held items, `reset()` drops them, and a report without `retail` or in the
+  other mode throws a TypeError. Pure JavaScript, tested on a fake clock
+  without a WASM build (`camera-retail.unit.test.mjs`, run by
+  `scripts/build-wasm.sh`).
 
 ## 0.13.0 — 2026-12-08
 
