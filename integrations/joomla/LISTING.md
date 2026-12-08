@@ -1,27 +1,27 @@
 # Joomla Extensions Directory listing kit · QR Code & Barcode Scanner 0.1.3
 
-Use this kit to prepare the GitHub release and the [Joomla Extensions Directory](https://extensions.joomla.org/) entry. On 8 December 2026 the public feed still named 0.1.2 and neither release download was available. Verify the public ZIP and feed before submitting. The tests below cover the candidate whose digest appears in this table.
+Use this kit to prepare the [Joomla Extensions Directory](https://extensions.joomla.org/) entry. The [GitHub release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/joomla-v0.1.3) provides the installable ZIP. Check the public ZIP and feed before submitting.
 
 ## The artifact
 
 | | Value |
 | --- | --- |
 | File | `pkg_qrcodebarcodescanner-0.1.3.zip` |
-| Where | the `joomla-package-joomla-6.2` artifact of the [integration-joomla](../../.github/workflows/integration-joomla.yml) run on the merged commit, or `build/` after `npm ci --ignore-scripts && npm run build` in this folder |
+| Where | [Installable ZIP](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip) or a reproducible build from this folder |
 | SHA-256 | `04c53f90d1f8b0034587afa1ee6d24c0d1c0d5786f8e8414c117f60a5abaf416`, the `<sha256>` of the committed [updates.xml](updates.xml) |
 | Size | 1,064,123 bytes; it holds the package manifest, three licence files and `packages/mod_qrcodebarcodescanner.zip` (1,051,994 bytes, 22 files) |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, module SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35` |
-| Joomla | 5.4 (PHP 8.1 or later) and 6.x (PHP 8.3 or later); verify both CI installation jobs for this exact revision before release |
+| Joomla | 5.4 (PHP 8.1 or later) and 6.x (PHP 8.3 or later) |
 
 To check a downloaded package, in the folder that holds it: `shasum -a 256 pkg_qrcodebarcodescanner-0.1.3.zip` on macOS or `sha256sum pkg_qrcodebarcodescanner-0.1.3.zip` on Linux, and compare with the value above. The package is under the JED's 7 MB upload limit and PHP's default 2 MB upload limit.
 
 ## The release and the update server
 
-The JED requires an update server for every extension submitted after 10 January 2017. The package manifest names `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml`, which is live on `main`. The candidate feed in this branch announces 0.1.3 with this download address and the SHA-256 above:
+The JED requires an update server for every extension submitted after 10 January 2017. The package manifest names `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml`, which is live on `main`. The versioned [feed](updates.xml) announces 0.1.3 with this download address and the SHA-256 above:
 
 `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip`
 
-The address answers once the owner creates the release `joomla-v0.1.3` with that file, as below. Use the direct ZIP above for the JED download field once verified. Keep the release page for installation notes. No workflow creates the release: there is no privileged job, no environment and no token to set up.
+Use the direct ZIP above for the JED download field once verified. Keep the release page for installation notes.
 
 ## The values
 
@@ -116,8 +116,8 @@ The name holds no "Joomla", so it needs no licence from Open Source Matters (che
 
 ## The owner's steps
 
-1. Open the merged pull request's **integration-joomla** run in the repository's **Actions** tab. In **Artifacts**, download **joomla-package-joomla-6.2** and unzip it. Take `pkg_qrcodebarcodescanner-0.1.3.zip` and check its SHA-256 against the value above.
-2. Create the release. In the repository, open **Releases › Draft a new release**. In **Choose a tag**, type `joomla-v0.1.3` and choose to create it on publish, with the merge commit as target. Title it `Joomla package 0.1.3`. Attach the verified zip under its own name. Untick **Set as the latest release**, so that the engine's release stays the latest, then **Publish release**.
+1. Download the [installable package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip). Compare its SHA-256 with the value above and the public feed.
+2. Confirm that the public feed names the correct version and download address.
 3. Check the download: `curl -sL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip | shasum -a 256` must print the SHA-256 above. Optionally, install the package from that address on a test site in **System › Install › Extensions › Install from URL**.
 4. Optional: send the support ticket above and wait for the answer.
 5. Repeat [JED Checker](https://github.com/joomla-extensions/jedchecker/releases/tag/3.4.0) if the ZIP changes. The 3.4.0 CheckerApi ran all 14 rules against this ZIP with Joomla 5.4.10 and 6.2.0. Both reports had zero errors, warnings and compatibility issues. Two notices flag optional author email fields. The third looks for a package language file. The outer package uses literal English labels, while the site module includes its own English language files. The update server rule checks the declaration. Verify the live download separately.
@@ -126,7 +126,7 @@ The name holds no "Joomla", so it needs no licence from Open Source Matters (che
 8. Answer the JED team's tickets from the same account. A requested change goes through a pull request in this repository, with a new version, a new release and the new `updates.xml`.
 9. Once the listing is published, open a pull request here that changes the status paragraph of [README.md](README.md) to the listing's address, with its date.
 
-A new version follows the same path: bump the version in both manifests, `joomla.asset.json` and `package.json`, merge (the workflow rebuilds `updates.xml` with the new SHA-256), create the release `joomla-v<version>` with the new package, then upload it to the JED entry. Joomla sites that installed the package see the update in **System › Update › Extensions**.
+For future releases, update the manifests, asset metadata, npm version and lockfile. Rebuild the feed and verify the package on both Joomla versions. Publish the checked ZIP under `joomla-v<version>` without marking it as the latest engine release. Verify the public download before updating the feed on main. Then update the directory entry. Joomla administrators can check **System › Update › Extensions**.
 
 ## Open points
 

@@ -40,7 +40,7 @@ Help me understand QR Code & Barcode Scanner · Joomla module 0.1.3 (integration
 
 A Joomla package with a site module that reads the QR codes and barcodes in an image or a photo. A visitor chooses an image, or takes a photo with the phone's camera, and each code is listed with its format and its exact text, with a copy button. Decoding runs in the visitor's browser with the published WebAssembly engine 0.12.3, served by your own site: no image is uploaded, the module calls no other server, and a decoded link is never opened by itself.
 
-Version 0.1.3 targets Joomla 5.4 and Joomla 6, but the Joomla Extensions Directory does not list it yet and no release holds its package. Until then, install it from the package that a build of this folder writes, as shown below. The texts, images and steps for the directory are in [LISTING.md](LISTING.md).
+[Download the Joomla 0.1.3 package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip) for Joomla 5.4 or 6. See the [release notes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/joomla-v0.1.3) for upgrade instructions. The Joomla Extensions Directory entry is still in preparation. Its text and images are in [LISTING.md](LISTING.md).
 
 The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. For setup, follow [Install](#install) below. The planned [QR code scanner Joomla guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla) and [barcode scanner Joomla guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla) were unavailable on 8 December 2026.
 
@@ -52,7 +52,15 @@ To make a test image with a known value, use the [QR code generator](https://qrc
 
 ## Install
 
-The package needs Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later. To build it you need Node.js 22.22.2 or later on the 22 line, or Node.js 24.15.0 or later. From a checkout of this repository:
+The package needs Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
+
+1. [Download the installable ZIP](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip) and leave it compressed. Check its SHA-256 against [updates.xml](updates.xml). If upgrading, back up your site first.
+2. In the Joomla administrator, open **System › Install › Extensions** and upload the ZIP under **Upload Package File**.
+3. [Publish the module](#use) in a visible template position. If upgrading from 0.1.2, check your existing instances. The optional credit now displays a single link when enabled.
+
+### Build from source (optional)
+
+Use Node.js 22.22.2 or later on the 22 line, or Node.js 24.15.0 or later on the 24 line. Run the following commands from a checkout of this repository.
 
 ```sh
 cd integrations/joomla
@@ -121,14 +129,14 @@ The Joomla test writes its reports under `build/acceptance/` in the shape of `di
 - `build-receipt.json`, with the sizes and SHA-256 of the package and the module, and the engine they hold;
 - `updates.xml`, the update file, identical to the committed one.
 
-The module holds its PHP, its layout, its language files, its script and stylesheet, and the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, copied unchanged into `media/vendor/qrcode-barcode-scanner-wasm/`. The package manifest names an update server, `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml`, as the directory requires. That file announces version 0.1.3 with the download address of the GitHub release `joomla-v0.1.3` of this repository and the package's SHA-256. The release does not exist yet; [LISTING.md](LISTING.md) gives the owner's steps to create it with the package the workflow builds. The listing icon and screenshots are in [listing-assets/](listing-assets/).
+The module holds its PHP, its layout, its language files, its script and stylesheet, and the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, copied unchanged into `media/vendor/qrcode-barcode-scanner-wasm/`. The package manifest names an update server, `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml`, as the directory requires. That file announces version 0.1.3 with the download address of the GitHub release `joomla-v0.1.3` of this repository and the package's SHA-256. The [directory guide](LISTING.md) explains how to check the package. The listing icon and screenshots are in [listing-assets/](listing-assets/).
 
 ## Limits
 
 - It reads images and photos, not a live camera stream.
 - Its texts ship in British English only.
 - A site whose Content Security Policy forbids WebAssembly cannot run it until `'wasm-unsafe-eval'` is allowed.
-- The previous 0.1.2 package passed the installation tests on the official Docker images of Joomla 6.2.0 with PHP 8.4 and Joomla 5.4.10 with PHP 8.3, with the Cassiopeia template, in Playwright's Chromium. Repeat both jobs on the release revision. It has not been run yet on a hosted site, with another template or in Firefox and Safari.
+- The [installation tests](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48071879814) exercised this exact 0.1.3 ZIP on Joomla 6.2.0 with PHP 8.4 and Joomla 5.4.10 with PHP 8.3, using Cassiopeia and Chromium. Separate local upgrade tests preserved module settings and menu assignments on both versions. Hosted sites, other templates, Firefox and Safari remain unverified.
 
 ## How it works
 
