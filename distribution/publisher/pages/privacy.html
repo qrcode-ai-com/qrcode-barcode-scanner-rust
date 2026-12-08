@@ -4,8 +4,10 @@ that runs it. Its code sends no image, no decoded text and no usage data to QR C
 no analytics, no telemetry, no account and no cookies.</p>
 <p>Where an integration makes a network request, or runs inside a host that keeps its own
 records, the <a href="#integrations">integrations</a> below say so. This page describes the
-code; the source is public, so each statement can be checked in the
+code. You can check its behaviour in the public
 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">scanner's repository</a>.</p>
+
+<p>Jump to <a href="#adobe-express">Adobe Express</a> or <a href="#photoshop">Photoshop</a> for details about page previews, local files and scan history.</p>
 
 <h2 id="engine">The engine</h2>
 <p>The engine decodes the image bytes it is given and returns a report. It opens no network
@@ -35,11 +37,11 @@ address Canva gives it. The engine reads the image in the app's panel, in the br
 has no cookies and no storage, and keeps nothing after you close it.</dd>
 
 <dt id="adobe-express">QR Code AI Scanner for Adobe Express</dt>
-<dd>Versions 0.1.2 and 0.1.3 load the add-on SDK from Adobe. When you scan a design, the add-on asks
+<dd>The add-on loads the SDK from Adobe. When you scan a design, the add-on asks
 Express for page previews. A worker in your browser reads those previews or a local image
 you select. The add-on does not upload the image to a scanning service, send decoded or expected
 text to QR Code AI, or open decoded links. It sets no cookies, records no analytics and saves
-no scan history. Adobe Express handles its own accounts and cloud documents separately.
+no scan history. Close the panel when you finish checking a sensitive value. Adobe Express handles its own accounts and cloud documents separately.
 <a href="/support/#adobe-express">Express guide</a>.</dd>
 
 <dt id="photoshop">QR Code AI Barcode Scanner for Photoshop</dt>

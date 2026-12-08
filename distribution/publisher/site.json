@@ -12,7 +12,7 @@
       "url": "/",
       "nav": "Home",
       "title": "QR Code & Barcode Scanner",
-      "description": "The open-source QR Code & Barcode Scanner by QR Code AI: where each integration is published and where its source lives."
+      "description": "Find QR code and barcode scanner integrations, source code and guides for checking labels in Adobe Express and Photoshop."
     },
     {
       "source": "pages/privacy.html",
@@ -20,7 +20,7 @@
       "url": "/privacy/",
       "nav": "Privacy",
       "title": "Privacy",
-      "description": "What the QR Code & Barcode Scanner and its integrations read, store and send."
+      "description": "See how the QR Code AI scanner handles images, decoded links and scan reports in each integration, including Adobe Express and Photoshop."
     },
     {
       "source": "pages/terms.html",
@@ -28,15 +28,15 @@
       "url": "/terms/",
       "nav": "Licences",
       "title": "Software licences",
-      "description": "The licences under which the QR Code & Barcode Scanner and its integrations are published."
+      "description": "Find the licences and third-party notices for the QR Code AI scanner, its Adobe panels and earlier releases."
     },
     {
       "source": "pages/support.html",
       "path": "support/index.html",
       "url": "/support/",
       "nav": "Support",
-      "title": "Support",
-      "description": "Where to ask a question, report a problem or report a vulnerability in the QR Code & Barcode Scanner."
+      "title": "Guides and support",
+      "description": "Check QR codes and barcodes in Adobe Express or Photoshop. Try a sample label, compare a URL or stock number, troubleshoot scans and report issues."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -113,6 +113,8 @@
     "https://canva.link/zswciazpfk0k7ly": "English tutorial, 21 seconds, played without signing in on 4 December 2026",
     "https://canva.link/s6gtng61w8njz27": "French tutorial, 21 seconds, played without signing in on 4 December 2026",
     "https://canva.link/h1cagfqpk2z8n8g": "Public Canva showcase viewed without signing in on 4 December 2026",
-    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png": "The exact revision of the sample PNG used in the public tutorials"
+    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png": "The exact revision of the sample PNG used in the public tutorials",
+    "https://qrcode-ai.com/en-US/qr-code-scanner": "Official browser tool for exported images. HTTPS 200 and self-canonical URL checked on 8 December 2026.",
+    "https://qrcode-ai.com/en-US/barcode-scanner": "Official browser tool for exported images. HTTPS 200 and self-canonical URL checked on 8 December 2026."
   }
 }
