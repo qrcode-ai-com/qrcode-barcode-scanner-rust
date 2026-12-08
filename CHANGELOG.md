@@ -36,8 +36,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   lost to the downscale (spec/07 property 2). That pass roughly multiplied
   by eight the time of a 1280×720 frame holding a single EAN-13: a host
   that asks for packs pays it on each image whose pyramid reads a GS1 Data
-  Matrix. `off`, the default, walks as before. A pyramid that reads only
-  linear symbols still ends the walk, with the option too.
+  Matrix. `off`, the default, walks as before. A pyramid that reads no QR
+  Code and no GS1 Data Matrix still ends the walk, with the option too.
 - **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's

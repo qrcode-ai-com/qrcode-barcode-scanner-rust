@@ -915,9 +915,10 @@ Semantics, normative:
   (07-pipeline.md property 2). A pyramid that reads a QR Code, or under
   the option a GS1 Data Matrix, is completed at input resolution, so a
   narrow linear symbol beside it is read and joins its pack. A pyramid
-  that reads only linear symbols is not: a narrow symbol beside them (a
-  DataBar beside an EAN-13) can stay unread, and its pack then misses
-  that member.
+  that reads no QR Code and no GS1 Data Matrix is not: a narrow symbol
+  beside what it read (a DataBar beside an EAN-13, or beside a Data Matrix
+  that holds no GS1 data) can stay unread, and its pack then misses that
+  member.
 
 ## Machine-readable mirrors
 

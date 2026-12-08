@@ -353,12 +353,12 @@ mod tests {
     }
 
     /// `packs` with `mode`, as a report holds them.
-    fn retail_report(mode: RetailMode, packs: Vec<RetailPack>) -> Option<RetailReport> {
-        Some(RetailReport {
+    fn retail_report(mode: RetailMode, packs: Vec<RetailPack>) -> RetailReport {
+        RetailReport {
             mode,
             gtin_conflict: packs.len() > 1,
             packs,
-        })
+        }
     }
 
     #[test]
@@ -406,7 +406,7 @@ mod tests {
         let mode1 = with_ean(expected(GTIN, &[0, 1], 0, TransmitSyntax::Plain, EAN));
         assert_eq!(
             report(&detections, RetailMode::Mode1),
-            retail_report(RetailMode::Mode1, vec![mode1])
+            Some(retail_report(RetailMode::Mode1, vec![mode1]))
         );
         let mode2 = with_ean(expected(
             GTIN,
@@ -417,7 +417,7 @@ mod tests {
         ));
         assert_eq!(
             report(&detections, RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![mode2])
+            Some(retail_report(RetailMode::Mode2, vec![mode2]))
         );
     }
 
@@ -440,7 +440,7 @@ mod tests {
                 };
                 assert_eq!(
                     report(&detections, mode),
-                    retail_report(mode, vec![pack]),
+                    Some(retail_report(mode, vec![pack])),
                     "{symbology:?} {mode:?}"
                 );
             }
@@ -464,7 +464,7 @@ mod tests {
             let pack = expected(GTIN, &[0], 0, TransmitSyntax::Plain, GTIN);
             assert_eq!(
                 report(&[detection], RetailMode::Mode1),
-                retail_report(RetailMode::Mode1, vec![pack]),
+                Some(retail_report(RetailMode::Mode1, vec![pack])),
                 "{symbology:?}"
             );
         }
@@ -474,7 +474,7 @@ mod tests {
             let pack = expected(ITF_14, &[0], 0, TransmitSyntax::Plain, ITF_14);
             assert_eq!(
                 report(&itf, mode),
-                retail_report(mode, vec![pack]),
+                Some(retail_report(mode, vec![pack])),
                 "{mode:?}"
             );
         }
@@ -490,7 +490,7 @@ mod tests {
         let pack = with_ean(expected(GTIN, &[0, 1], 1, TransmitSyntax::Plain, EAN));
         assert_eq!(
             report(&detections, RetailMode::Mode1),
-            retail_report(RetailMode::Mode1, vec![pack])
+            Some(retail_report(RetailMode::Mode1, vec![pack]))
         );
     }
 
@@ -532,7 +532,7 @@ mod tests {
             let pack = expected(GTIN, &[0], 0, TransmitSyntax::ElementString, data);
             assert_eq!(
                 report(&[detection], RetailMode::Mode2),
-                retail_report(RetailMode::Mode2, vec![pack]),
+                Some(retail_report(RetailMode::Mode2, vec![pack])),
                 "{symbology:?}"
             );
         }
@@ -553,7 +553,7 @@ mod tests {
         ));
         assert_eq!(
             report(&[ean(), gtin_only()], RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![pack])
+            Some(retail_report(RetailMode::Mode2, vec![pack]))
         );
         // between 2D symbols, the most elements wins
         let detections = [
@@ -571,7 +571,7 @@ mod tests {
         ));
         assert_eq!(
             report(&detections, RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![pack])
+            Some(retail_report(RetailMode::Mode2, vec![pack]))
         );
         // as many elements: the lowest index
         let detections = [
@@ -588,7 +588,7 @@ mod tests {
         ));
         assert_eq!(
             report(&detections, RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![pack])
+            Some(retail_report(RetailMode::Mode2, vec![pack]))
         );
         // without a 2D symbol, the linear symbol with the most elements
         let detections = [
@@ -604,7 +604,7 @@ mod tests {
         );
         assert_eq!(
             report(&detections, RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![pack])
+            Some(retail_report(RetailMode::Mode2, vec![pack]))
         );
     }
 
@@ -683,7 +683,7 @@ mod tests {
             );
         }
         for mode in [RetailMode::Mode1, RetailMode::Mode2] {
-            assert_eq!(report(&outsiders, mode), retail_report(mode, Vec::new()));
+            assert_eq!(report(&outsiders, mode), Some(retail_report(mode, Vec::new())));
         }
         // beside an item, they stay out of its pack and its conflicts
         let mut detections = vec![retail(Symbology::Ean13, EAN)];
@@ -691,7 +691,7 @@ mod tests {
         let pack = with_ean(expected(GTIN, &[0], 0, TransmitSyntax::Plain, EAN));
         assert_eq!(
             report(&detections, RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![pack])
+            Some(retail_report(RetailMode::Mode2, vec![pack]))
         );
     }
 
@@ -721,7 +721,7 @@ mod tests {
         };
         assert_eq!(
             report(&detections, RetailMode::Mode1),
-            retail_report(RetailMode::Mode1, vec![mode1])
+            Some(retail_report(RetailMode::Mode1, vec![mode1]))
         );
         let mode2 = RetailPack {
             conflicts,
@@ -735,7 +735,7 @@ mod tests {
         };
         assert_eq!(
             report(&detections, RetailMode::Mode2),
-            retail_report(RetailMode::Mode2, vec![mode2])
+            Some(retail_report(RetailMode::Mode2, vec![mode2]))
         );
     }
 
