@@ -7,22 +7,25 @@ integration, or <a href="#security">report a security issue privately</a>.</p>
 <p>Open a design and choose <strong>Add-ons</strong> in the left panel. If you have access,
 look for <strong>QR Code AI Scanner</strong> in the submitted 0.1.3 build. The next
 development build (0.1.6) uses <strong>QR Code &amp; Barcode Scanner</strong> in the panel,
-as did 0.1.2. The instructions below use the English controls.</p>
+as did 0.1.2. The instructions below use the English controls. In 0.1.6 the panel
+follows the Express language when available and falls back to English. Choose
+<strong>Language</strong> to change it for the current session.</p>
 <p><a href="#regional-tools">Find QR and barcode readers, generators and examples by region</a>.</p>
 <ol>
 <li>To check a label, enter its exact value in <strong>Expected text</strong>. Leave it empty
 if you only want to read the codes.</li>
-<li>Choose <strong>Scan this page</strong> or <strong>Scan all pages</strong>. The latter
-checks the first 20 pages at most. For a later page, open it and scan it individually.</li>
-<li>Read the format and text under each page. Expand <strong>Full report of the first image</strong>
-for details of the first scan.</li>
+<li>Choose <strong>Scan this page</strong> for one page. For a batch, choose
+<strong>Scan all pages</strong> in 0.1.3 or <strong>Scan first 20 pages</strong> in 0.1.6.
+Both stop after page 20. Open each later page and scan it individually.</li>
+<li>Read the format and text under each page. For the first available scan report, expand
+<strong>Full report of the first image</strong> in 0.1.3 or <strong>Full report</strong> in 0.1.6.</li>
 </ol>
 <p>The scanner sees the rendered design. If another element covers the code, or the code looks
 tiny on the page, try the original file with <strong>Scan an image file</strong>.</p>
 <h3 id="example">Try a two-code label</h3>
 <p>Download the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png">sample label from GitHub</a>
 and place it on the first page of a design. Add a blank second page. Enter <code>STOCK-4827</code>
-and choose <strong>Scan all pages</strong>.</p>
+and use the batch scan described above.</p>
 <ul>
 <li>The Code 128 barcode on page one shows <strong>Matches</strong>.</li>
 <li>The QR code shows <strong>Differs</strong>. It contains a link, so this is expected.</li>
