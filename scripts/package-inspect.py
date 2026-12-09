@@ -2499,8 +2499,10 @@ def cmd_licenses(host: Host) -> None:
     art.listing = [*LICENSE_COPIES, *notice_copies]
     # A Windows checkout (core.autocrlf=true, Git for Windows' default) would
     # write every copy with CRLF, and the win_amd64 wheel would ship that text,
-    # which no longer matches the LF root. .gitattributes pins them to LF.
-    paths = ["LICENSE", *LICENSE_COPIES, *(rel(source) for source in NOTICE_SOURCES.values()), *notice_copies]
+    # which no longer matches the LF root. .gitattributes pins them to LF. THIRD-PARTY.md ships
+    # byte for byte beside them (the CLI archives, the NuGet package, the browser package).
+    paths = ["LICENSE", *LICENSE_COPIES, *(rel(source) for source in NOTICE_SOURCES.values()), *notice_copies,
+             "crates/qrcode-ai-scanner/THIRD-PARTY.md"]
     proc = subprocess.run(["git", "check-attr", "text", "eol", "--", *paths],
                           cwd=ROOT, capture_output=True, text=True)
     attrs: dict = {}
@@ -2509,7 +2511,7 @@ def cmd_licenses(host: Host) -> None:
         attrs.setdefault(path, {})[attr] = value
     loose = [p for p in paths if attrs.get(p) != {"text": "set", "eol": "lf"}]
     art.check("every copy checks out with LF on every platform (.gitattributes: LICENSE, LICENSE-APACHE-2.0, "
-              "NOTICE text eol=lf)",
+              "NOTICE, THIRD-PARTY.md text eol=lf)",
               proc.returncode == 0 and not loose,
               f"git check-attr exit {proc.returncode}: {proc.stderr.strip()}" if proc.returncode
               else "; ".join(f"{p}: {attrs.get(p)}" for p in loose))
