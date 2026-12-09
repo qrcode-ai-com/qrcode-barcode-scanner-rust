@@ -1,5 +1,7 @@
 LICENSE text eol=lf
-# The Apache-2.0 text and the GS1 notice ship in archives beside LICENSE, byte for byte:
-# a CRLF checkout would change the bytes a Windows build packs.
+# The Apache-2.0 text, the GS1 notice and the third-party notes ship in archives beside LICENSE,
+# byte for byte: a CRLF checkout would change the bytes a Windows build packs, and a Windows
+# consumer that compares an archive with its checkout would find them different.
 LICENSE-APACHE-2.0 text eol=lf
 NOTICE text eol=lf
+THIRD-PARTY.md text eol=lf
