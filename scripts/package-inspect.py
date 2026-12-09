@@ -51,7 +51,7 @@ pub.dev's limits, and no other file under doc/screenshots.
   package-inspect.py flutter --package-root D the staged pub.dev package
   package-inspect.py archive FILE...           already-built .crate · .tgz · .whl · .tar.gz · CLI release files
   package-inspect.py pypi-live FILE...         wheels + sdist against what PyPI already serves at this version
-  package-inspect.py licenses [--sync]         every LICENSE copy against the root text
+  package-inspect.py licenses [--sync]         every LICENSE copy against the root text (Flutter's adds Apache-2.0)
   package-inspect.py profiles [--nightly TC]   effective release profile per build root
   package-inspect.py versions [--tag vX.Y.Z]   publish-surface versions (+ the release tag)
   package-inspect.py selftest                  synthetic archives, one defect each: all must fail

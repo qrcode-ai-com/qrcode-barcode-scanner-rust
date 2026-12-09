@@ -49,6 +49,8 @@ class LicensingTests(unittest.TestCase):
         flutter = (ROOT / 'bindings/flutter/LICENSE').read_bytes()
         self.assertEqual(flutter, staging.flutter_license(mit, apache))
         self.assertTrue(flutter.startswith(mit) and flutter.endswith(apache))
+        # The root text ends its last line, so the separator makes one blank line between the two.
+        self.assertTrue(mit.endswith(b'\n') and not mit.endswith(b'\n\n'))
         self.assertRegex(staging.FLUTTER_LICENSE_SEPARATOR, rb'\A\s*\Z')
         self.assertEqual((ROOT / 'bindings/flutter/LICENSE-APACHE-2.0').read_bytes(), apache)
 

@@ -43,7 +43,8 @@ dev_dependencies:
     sdk: flutter
 
 
-# First-party source is MIT; see LICENSE and the repo-root LICENSING.md.
+# First-party source is MIT. This package holds the engine's Apache-2.0 parts too, so it is
+# MIT AND Apache-2.0: LICENSE holds both texts; see NOTICE and the repo-root LICENSING.md.
 # Published archives retain the license shipped with their version.
 
 flutter:
