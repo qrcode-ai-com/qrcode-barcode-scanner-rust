@@ -8,8 +8,8 @@
 //! sync by design); callers move it off the main thread on their side.
 
 use scanner_core::{
-    AlphaBackground, ImageInput, Limits, ScanConfig, ScanProfile, Scanner, ScoreCheck, ScorePreset,
-    StressAxis,
+    AlphaBackground, ImageInput, Limits, RetailMode, ScanConfig, ScanProfile, Scanner, ScoreCheck,
+    ScorePreset, StressAxis,
 };
 
 uniffi::setup_scaffolding!();
@@ -79,6 +79,7 @@ fn profile_from(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<ScanProfile, ScanBindingError> {
     let profile = parse_profile(profile)?;
     // score_skip_axes: axes excluded from scoring, by wire name — the
@@ -158,6 +159,15 @@ fn profile_from(
     // compiling), never a scan silently widened back to all of them.
     let formats = ScanConfig::formats_from_names(&formats.unwrap_or_default())
         .map_err(|e| ScanBindingError::ScanFailed(format!("{} [{}]", e, e.code())))?;
+    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2`).
+    // Unset is off, which adds no `retail` key; an unknown name is the
+    // core's QRS-006 in `ScanFailed`, as for `formats`.
+    let retail = retail
+        .as_deref()
+        .map(RetailMode::from_name)
+        .transpose()
+        .map_err(|e| ScanBindingError::ScanFailed(format!("{} [{}]", e, e.code())))?
+        .unwrap_or_default();
     if budget_ms.is_none()
         && skip.is_empty()
         && checks.is_empty()
@@ -165,6 +175,7 @@ fn profile_from(
         && palette.is_empty()
         && score_preset.is_none()
         && formats.is_empty()
+        && retail == RetailMode::Off
     {
         return Ok(profile);
     }
@@ -179,6 +190,7 @@ fn profile_from(
     }
     config.alpha_palette = palette;
     config.formats = formats;
+    config.retail = retail;
     Ok(ScanProfile::Custom(config))
 }
 
@@ -217,7 +229,12 @@ fn limits_from(max_dimension: Option<u32>, max_pixels: Option<u64>) -> Limits {
 /// symbologies the app handles: no reader of another symbology runs, and the
 /// report says what was looked for (`trace.formats`). Unset or empty = every
 /// symbology; an unknown name is `ScanFailed` ending `[QRS-006]`.
-#[uniffi::export(default(profile = "full", max_dimension = None, max_pixels = None, budget_ms = None, score_skip_axes = None, score_skip_checks = None, alpha_background = None, alpha_palette = None, score_preset = None, formats = None))]
+///
+/// `retail` (`off` | `mode1` | `mode2`) selects the GS1 retail transmit
+/// mode: `mode1` adds `retail` with each item's GTIN, `mode2` with its
+/// richest GS1 data, one pack per GTIN. Unset or `off` = no `retail` key; an
+/// unknown name is `ScanFailed` ending `[QRS-006]`.
+#[uniffi::export(default(profile = "full", max_dimension = None, max_pixels = None, budget_ms = None, score_skip_axes = None, score_skip_checks = None, alpha_background = None, alpha_palette = None, score_preset = None, formats = None, retail = None))]
 #[expect(
     clippy::too_many_arguments,
     reason = "the FFI signature IS the cross-binding contract (profile + caps + budget + skips + alpha)"
@@ -234,6 +251,7 @@ pub fn scan(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<String, ScanBindingError> {
     let report = Scanner::builder()
         .profile(profile_from(
@@ -245,6 +263,7 @@ pub fn scan(
             alpha_palette,
             score_preset,
             formats,
+            retail,
         )?)
         .limits(limits_from(max_dimension, max_pixels))
         .build()
@@ -259,8 +278,8 @@ pub fn scan(
 /// cap attacker-controlled dimensions before any pixel work; `budget_ms`
 /// overrides the profile's wall-clock budget (0 = unbounded) — the camera
 /// loop's per-frame bound. `formats`: see [`scan`] — a camera that only
-/// handles QR Codes names `qr_code`.
-#[uniffi::export(default(profile = "frame", max_dimension = None, max_pixels = None, budget_ms = None, score_skip_axes = None, score_skip_checks = None, alpha_background = None, alpha_palette = None, score_preset = None, formats = None))]
+/// handles QR Codes names `qr_code`. `retail`: see [`scan`].
+#[uniffi::export(default(profile = "frame", max_dimension = None, max_pixels = None, budget_ms = None, score_skip_axes = None, score_skip_checks = None, alpha_background = None, alpha_palette = None, score_preset = None, formats = None, retail = None))]
 #[expect(
     clippy::too_many_arguments,
     reason = "the FFI signature IS the cross-binding contract (dims + profile + caps + budget + skips + alpha)"
@@ -279,6 +298,7 @@ pub fn scan_frame(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<String, ScanBindingError> {
     let report = Scanner::builder()
         .profile(profile_from(
@@ -290,6 +310,7 @@ pub fn scan_frame(
             alpha_palette,
             score_preset,
             formats,
+            retail,
         )?)
         .limits(limits_from(max_dimension, max_pixels))
         .build()
@@ -359,6 +380,7 @@ mod tests {
                 None,
                 None,
                 None,
+                None,
             )
             .unwrap(),
         );
@@ -394,6 +416,7 @@ mod tests {
                 None,
                 None,
                 None,
+                None,
             )
             .unwrap_or_else(|e| panic!("profile `{profile}` should scan: {e}"));
             assert_envelope(&out);
@@ -405,6 +428,7 @@ mod tests {
         let err = scan(
             clean_qr(),
             "turbo".into(),
+            None,
             None,
             None,
             None,
@@ -433,6 +457,7 @@ mod tests {
         let err = scan(
             vec![0xDE, 0xAD, 0xBE, 0xEF, 0x00, 0x01],
             "full".into(),
+            None,
             None,
             None,
             None,
@@ -477,6 +502,7 @@ mod tests {
             None,
             None,
             None,
+            None,
         )
         .unwrap_err();
         assert!(
@@ -492,6 +518,7 @@ mod tests {
             0,
             0,
             "frame".into(),
+            None,
             None,
             None,
             None,
@@ -527,6 +554,7 @@ mod tests {
             None,
             None,
             None,
+            None,
         )
         .expect("a valid blank frame is not an error");
         let v = assert_envelope(&out);
@@ -544,6 +572,7 @@ mod tests {
             clean_qr(),
             "full".into(),
             Some(16),
+            None,
             None,
             None,
             None,
@@ -577,6 +606,7 @@ mod tests {
             None,
             None,
             None,
+            None,
         )
         .unwrap_err();
         let ScanBindingError::ScanFailed(msg) = err else {
@@ -599,6 +629,7 @@ mod tests {
                 None,
                 None,
                 Some(0),
+                None,
                 None,
                 None,
                 None,
@@ -635,6 +666,7 @@ mod tests {
             None,
             None,
             None,
+            None,
         )
         .unwrap();
         let v = assert_envelope(&json);
@@ -653,6 +685,7 @@ mod tests {
             64,
             "frame".into(),
             Some(16),
+            None,
             None,
             None,
             None,
@@ -686,6 +719,7 @@ mod tests {
                 None,
                 None,
                 None,
+                None,
             )
             .unwrap(),
         );
@@ -705,6 +739,7 @@ mod tests {
             None,
             None,
             Some(vec!["perspektive".into()]),
+            None,
             None,
             None,
             None,
@@ -745,6 +780,7 @@ mod tests {
                     None,
                     None,
                     formats,
+                    None,
                 )
                 .unwrap(),
             );
@@ -783,6 +819,7 @@ mod tests {
             None,
             None,
             Some(vec!["qr_code".into(), "ean_13".into()]),
+            None,
         )
         .unwrap_err();
         let image = scan(
@@ -797,6 +834,7 @@ mod tests {
             None,
             None,
             Some(vec!["ean_13".into()]),
+            None,
         )
         .unwrap_err();
         for err in [frame, image] {
@@ -805,6 +843,121 @@ mod tests {
                     if m.contains("unknown symbology `ean_13`") && m.ends_with("[QRS-006]")),
                 "a typo must be the core's refusal with its code, got {err:?}"
             );
+        }
+    }
+
+    /// retail parity: an EAN-13 and a QR Code Digital Link of one item are
+    /// one pack, and the mode chooses what it transmits: the EAN-13's digits
+    /// in mode 1, the link's element string in mode 2. Unset or `off` adds no
+    /// `retail` key; an unknown mode is the core's QRS-006 in `ScanFailed`,
+    /// as for `formats`.
+    #[test]
+    fn retail_modes_send_one_pack_per_item_and_reject_typos() {
+        let item = || {
+            std::fs::read(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/../../fixtures/retail/r32-ean13-qr-dl-full.png"
+            ))
+            .expect("retail fixture present")
+        };
+        let report = |retail: Option<&str>| {
+            assert_envelope(
+                &scan(
+                    item(),
+                    "frame".into(),
+                    None,
+                    None,
+                    Some(0),
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    None,
+                    retail.map(str::to_owned),
+                )
+                .unwrap(),
+            )
+        };
+        // members and source are indexes in the report's own detections
+        let at = |v: &Value, symbology: &str| {
+            v["detections"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .position(|d| d["symbology"] == symbology)
+                .unwrap()
+        };
+        let expected = |v: &Value, mode: &str, source: &str, syntax: &str, data: &str| {
+            let mut members = [at(v, "ean13"), at(v, "qr_code")];
+            members.sort_unstable();
+            serde_json::json!({
+                "mode": mode,
+                "gtin_conflict": false,
+                "packs": [{
+                    "gtin": "09506000134352",
+                    "gtin_native": "9506000134352",
+                    "members": members,
+                    "source": at(v, source),
+                    "syntax": syntax,
+                    "data": data,
+                }],
+            })
+        };
+        for off in [None, Some("off")] {
+            let v = report(off);
+            assert_eq!(v["detections"].as_array().unwrap().len(), 2, "{v}");
+            assert!(v.get("retail").is_none(), "{off:?} adds no retail key: {v}");
+        }
+        let one = report(Some("mode1"));
+        let sent = expected(&one, "mode1", "ean13", "plain", "9506000134352");
+        assert_eq!(one["retail"], sent);
+        let two = report(Some("mode2"));
+        let data = "010950600013435210L4827\u{1d}21S1001\u{1d}17271231";
+        let sent = expected(&two, "mode2", "qr_code", "element_string", data);
+        assert_eq!(two["retail"], sent);
+
+        let frame = scan_frame(
+            vec![255; 16 * 16 * 4],
+            16,
+            16,
+            "frame".into(),
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            Some("mode9".into()),
+        )
+        .unwrap_err();
+        let image = scan(
+            item(),
+            "full".into(),
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            Some("Mode1".into()),
+        )
+        .unwrap_err();
+        for (err, name) in [(frame, "mode9"), (image, "Mode1")] {
+            let ScanBindingError::ScanFailed(msg) = err else {
+                panic!("a typo must be the core's refusal, got {err:?}");
+            };
+            let refusal = format!(
+                "invalid option `retail`: unknown retail mode `{name}`; expected off | mode1 | \
+                 mode2 [QRS-006]"
+            );
+            assert_eq!(msg, refusal);
         }
     }
 
@@ -821,6 +974,7 @@ mod tests {
                 Some(0),
                 None,
                 Some(vec!["uec".into(), "iso15415".into()]),
+                None,
                 None,
                 None,
                 None,
@@ -844,6 +998,7 @@ mod tests {
             None,
             None,
             Some(vec!["margin".into()]),
+            None,
             None,
             None,
             None,
@@ -874,6 +1029,7 @@ mod tests {
                 None,
                 None,
                 None,
+                None,
             )
             .unwrap(),
         );
@@ -890,6 +1046,7 @@ mod tests {
             None,
             None,
             Some("transparent".into()),
+            None,
             None,
             None,
             None,
@@ -924,6 +1081,7 @@ mod tests {
                 None,
                 None,
                 Some(0),
+                None,
                 None,
                 None,
                 None,

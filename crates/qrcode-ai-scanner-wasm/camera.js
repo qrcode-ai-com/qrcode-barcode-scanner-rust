@@ -1738,3 +1738,180 @@ export function createCameraScanner({ video, scanFrame, tracker, onResult, onErr
     },
   };
 }
+
+// -------------------------------------------------------------------------- retail window
+
+const RETAIL_MODES = ['mode1', 'mode2'];
+// The symbologies mode 2 sends first, as the engine ranks a pack's source (spec/02 § Retail
+// transmit mode).
+const RETAIL_MATRIX = ['qr_code', 'data_matrix'];
+
+function readRetailOptions(options) {
+  if (options === null || typeof options !== 'object') {
+    throw new TypeError('Retail window options must be an object.');
+  }
+  const { mode, windowMs = 400, onItem } = options;
+  const clock = options.clock === undefined ? systemClock : options.clock;
+  if (!RETAIL_MODES.includes(mode)) {
+    throw new RangeError('mode must be \'mode1\' or \'mode2\', the retail mode of the scans.');
+  }
+  if (!isPositive(windowMs)) throw new RangeError('windowMs must be finite and positive.');
+  if (typeof onItem !== 'function') throw new TypeError('onItem must be a function.');
+  if (clock === null || typeof clock !== 'object' || typeof clock.now !== 'function' ||
+      typeof clock.setTimeout !== 'function' || typeof clock.clearTimeout !== 'function') {
+    throw new TypeError('clock must provide now(), setTimeout() and clearTimeout().');
+  }
+  return { mode, windowMs, onItem, clock };
+}
+
+/** The packs of one report, each with its source detection's rank; throws before any change. */
+function retailPacks(report, mode) {
+  const retail = report !== null && typeof report === 'object' ? report.retail : undefined;
+  if (retail === null || typeof retail !== 'object') {
+    throw new TypeError('push() needs a report scanned with the retail option: report.retail is ' +
+      'missing.');
+  }
+  if (retail.mode !== mode) {
+    throw new TypeError(`push() needs a report scanned in ${mode}, not in ${String(retail.mode)}.`);
+  }
+  if (!Array.isArray(retail.packs) || !Array.isArray(report.detections)) {
+    throw new TypeError('A retail report needs its packs and its detections as arrays.');
+  }
+  return retail.packs.map(pack => {
+    const detection = pack !== null && typeof pack === 'object' && Number.isInteger(pack.source)
+      ? report.detections[pack.source] : undefined;
+    if (detection === null || typeof detection !== 'object' || typeof pack.gtin !== 'string' ||
+        typeof pack.data !== 'string') {
+      throw new TypeError('A retail pack needs a gtin, its data and a source in ' +
+        'report.detections.');
+    }
+    const payload = detection.payload;
+    return {
+      gtin: pack.gtin, data: pack.data, syntax: pack.syntax, source: detection.symbology,
+      matrix: RETAIL_MATRIX.includes(detection.symbology),
+      elements: payload && Array.isArray(payload.elements) ? payload.elements.length : 0,
+      conflicts: Array.isArray(pack.conflicts) ? pack.conflicts : [],
+    };
+  });
+}
+
+// Mode 2 across frames, as the engine within one image: a QR Code or a Data Matrix first, then
+// the most elements; on a tie the pack held first stays.
+const ranksAbove = (pack, held) => (pack.matrix !== held.matrix ? pack.matrix
+  : pack.elements > held.elements);
+
+const addConflicts = (item, conflicts) => conflicts.forEach(conflict => {
+  if (!item.conflicts.includes(conflict)) item.conflicts.push(conflict);
+});
+
+/**
+ * Groups the retail packs of a camera session's reports into items, one per GTIN, and sends
+ * each item once (GS1 retail scanning modes 1 and 2). A point-of-sale scanner keeps such a
+ * window, typically 200 to 700 ms.
+ */
+export function createRetailWindow(options) {
+  const { mode, windowMs, onItem, clock } = readRetailOptions(options);
+  // By GTIN, in opening order: { gtin, best, at, conflicts, openedAt, seenAt, sent }.
+  const items = new Map();
+  let timer = null;
+
+  const disarm = () => {
+    if (timer !== null) clock.clearTimeout(timer);
+    timer = null;
+  };
+  // The held items whose window closed by `now`, marked sent, in opening order.
+  const closed = now => {
+    const ready = [];
+    items.forEach(item => {
+      if (!item.sent && now >= item.openedAt + windowMs) {
+        item.sent = true;
+        ready.push(item);
+      }
+    });
+    return ready;
+  };
+  // Every item is sent before onItem runs: a throw reaches the caller once all are delivered.
+  const deliver = ready => {
+    let failure = null;
+    ready.forEach(item => {
+      const { gtin, best, at } = item;
+      try {
+        onItem({ gtin, data: best.data, syntax: best.syntax, source: best.source, at,
+          conflicts: item.conflicts.slice() });
+      } catch (error) {
+        if (failure === null) failure = { error };
+      }
+    });
+    if (failure !== null) throw failure.error;
+  };
+  const arm = now => {
+    disarm();
+    let next = Infinity;
+    items.forEach(item => {
+      if (!item.sent) next = Math.min(next, item.openedAt + windowMs);
+    });
+    if (next !== Infinity) timer = clock.setTimeout(expire, Math.max(0, next - now));
+  };
+  function expire() {
+    timer = null;
+    const now = clock.now();
+    const ready = closed(now);
+    arm(now);
+    deliver(ready);
+  }
+
+  return {
+    push(report) {
+      const packs = retailPacks(report, mode);
+      const now = clock.now();
+      const ready = closed(now);
+      // An item ends once its GTIN has gone unseen for windowMs; the line above sent it.
+      items.forEach((item, gtin) => {
+        if (now >= item.seenAt + windowMs) items.delete(gtin);
+      });
+      packs.forEach(pack => {
+        const held = items.get(pack.gtin);
+        if (held === undefined) {
+          const item = { gtin: pack.gtin, best: pack, at: now, conflicts: [], openedAt: now,
+            seenAt: now, sent: false };
+          addConflicts(item, pack.conflicts);
+          items.set(pack.gtin, item);
+          if (mode === 'mode1' || pack.matrix) {
+            item.sent = true;
+            ready.push(item);
+          }
+          return;
+        }
+        held.seenAt = now;
+        if (held.sent) return;
+        addConflicts(held, pack.conflicts);
+        if (ranksAbove(pack, held.best)) {
+          held.best = pack;
+          held.at = now;
+        }
+        if (pack.matrix) {
+          held.sent = true;
+          ready.push(held);
+        }
+      });
+      arm(now);
+      deliver(ready);
+    },
+    flush() {
+      disarm();
+      const held = [];
+      items.forEach(item => {
+        if (!item.sent) {
+          item.sent = true;
+          held.push(item);
+        }
+      });
+      items.clear();
+      deliver(held);
+    },
+    reset() {
+      disarm();
+      items.clear();
+    },
+  };
+}

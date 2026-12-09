@@ -1,7 +1,7 @@
 // scan.d.ts · @qrcode-ai-com/qrcode-barcode-scanner-wasm/scan (0.12.1)
 // Named options over the positional scan_image and scan_frame exports. Imports nothing at run
 // time; the report types are the package's shared ones.
-import type { ScanReport, StressAxis, Symbology } from './report-types.js';
+import type { RetailMode, ScanReport, StressAxis, Symbology } from './report-types.js';
 
 /** Scan profiles: quality gate, upload tool, camera frame. */
 export type ScanProfile = 'full' | 'fast' | 'frame';
@@ -27,6 +27,12 @@ export interface ScanOptions {
    * empty: every symbology. An unknown name throws.
    */
   formats?: readonly Symbology[];
+  /**
+   * The GS1 retail transmit mode: `mode1` adds `report.retail` with each item's GTIN, `mode2`
+   * with its richest GS1 data. Left out or `off`: the report has no `retail` key. An unknown
+   * mode throws `[QRS-006]`.
+   */
+  retail?: RetailMode;
   /**
    * Wall-clock budget in milliseconds, replacing the profile's. `0` (a negative, `NaN` or
    * `Infinity` too) means no limit; a fraction floors to whole milliseconds; above 4294967295
@@ -70,11 +76,11 @@ export interface ScannerModule {
   scan_image(bytes: Uint8Array, profile?: string | null, max_dimension?: number | null, max_pixels?: number | null,
     budget_ms?: number | null, score_skip_axes?: string[] | null, score_skip_checks?: string[] | null,
     alpha_background?: string | null, alpha_palette?: string[] | null, score_preset?: string | null,
-    formats?: string[] | null): ScanReport;
+    formats?: string[] | null, retail?: string | null): ScanReport;
   scan_frame(data: Uint8Array, width: number, height: number, profile?: string | null, budget_ms?: number | null,
     max_dimension?: number | null, max_pixels?: number | null, score_skip_axes?: string[] | null,
     score_skip_checks?: string[] | null, alpha_background?: string | null, alpha_palette?: string[] | null,
-    score_preset?: string | null, formats?: string[] | null): ScanReport;
+    score_preset?: string | null, formats?: string[] | null, retail?: string | null): ScanReport;
 }
 
 export interface BoundScanner {

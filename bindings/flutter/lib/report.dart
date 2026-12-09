@@ -885,6 +885,100 @@ class AlphaReport {
       );
 }
 
+// ─────────────────────────── retail transmission ───────────────────────────
+
+/// A GS1 retail scanning mode (spec/02 § Retail transmit mode). A report's
+/// [RetailReport.mode] is never [off]; a later mode reads as [unknown].
+enum RetailMode {
+  off,
+  mode1,
+  mode2,
+  unknown;
+
+  static RetailMode from(Object? v) => switch (v) {
+        'off' => off,
+        'mode1' => mode1,
+        'mode2' => mode2,
+        _ => unknown,
+      };
+}
+
+/// How [RetailPack.data] is written: plain digits, or a GS1 element string
+/// (each AI then its value, and a GS, U+001D, after a value of no predefined
+/// length that another element follows). A later syntax reads as [unknown].
+enum TransmitSyntax {
+  plain,
+  elementString,
+  unknown;
+
+  static TransmitSyntax from(Object? v) => switch (v) {
+        'plain' => plain,
+        'element_string' => elementString,
+        _ => unknown,
+      };
+}
+
+/// One item of the image: the conformant GS1 symbols that carry one GTIN,
+/// and what a point-of-sale host receives for them (spec/01 § Retail).
+class RetailPack {
+  /// The GTIN-14 every member carries.
+  final String gtin;
+
+  /// The GTIN at the length of the first EAN/UPC member (13, 12 or 8
+  /// digits); null when no member is an EAN/UPC symbol.
+  final String? gtinNative;
+
+  /// Indexes in [ScanReport.detections] of the symbols that carry the GTIN,
+  /// ascending.
+  final List<int> members;
+
+  /// The member whose data is transmitted.
+  final int source;
+  final TransmitSyntax syntax;
+
+  /// What the host receives for the item, without symbology identifier.
+  final String data;
+
+  /// Each AI other than (01) that two members state with different values;
+  /// empty when there is none (the wire omits the key).
+  final List<String> conflicts;
+  const RetailPack(this.gtin, this.gtinNative, this.members, this.source,
+      this.syntax, this.data, this.conflicts);
+  factory RetailPack.fromJson(Map<String, dynamic> j) {
+    final gtinNative = j['gtin_native'];
+    final members = j['members'];
+    return RetailPack(
+      _str(j['gtin']),
+      gtinNative is String ? gtinNative : null,
+      [for (final v in (members is List ? members : const [])) _int(v) ?? 0],
+      _int(j['source']) ?? 0,
+      TransmitSyntax.from(j['syntax']),
+      _str(j['data']),
+      _strList(j['conflicts']),
+    );
+  }
+}
+
+/// What a point-of-sale scanner in a GS1 retail mode transmits for the image:
+/// its conformant GS1 symbols, one pack per GTIN-14. Null unless the scan's
+/// retail mode is mode1 or mode2 (the wire omits the key).
+class RetailReport {
+  final RetailMode mode;
+
+  /// More than one GTIN in the image: several items, or one item whose
+  /// symbols disagree. A still image cannot tell which.
+  final bool gtinConflict;
+
+  /// One pack per GTIN-14, in the order of their first member.
+  final List<RetailPack> packs;
+  const RetailReport(this.mode, this.gtinConflict, this.packs);
+  factory RetailReport.fromJson(Map<String, dynamic> j) => RetailReport(
+        RetailMode.from(j['mode']),
+        j['gtin_conflict'] == true,
+        _objList(j['packs']).map(RetailPack.fromJson).toList(),
+      );
+}
+
 // ─────────────────────────── Hint (tagged union) ───────────────────────────
 
 /// A machine-actionable improvement hint. Unknown hints decode to [HintUnknown].
@@ -1084,8 +1178,13 @@ class ScanReport {
   /// view does not yet model.
   final Map<String, dynamic> raw;
 
+  /// null unless the scan's GS1 retail mode is mode1 or mode2 (the wire
+  /// omits the key entirely).
+  final RetailReport? retail;
+
   const ScanReport(this.detections, this.score, this.hints, this.alpha,
-      this.trace, this.versions, this.raw);
+      this.trace, this.versions, this.raw,
+      [this.retail]);
 
   factory ScanReport.fromJson(Map<String, dynamic> j) => ScanReport(
         _objList(j['detections']).map(Detection.fromJson).toList(),
@@ -1095,6 +1194,7 @@ class ScanReport {
         PipelineTrace.fromJson(_obj(j['trace'])),
         Versions.fromJson(_obj(j['versions'])),
         j,
+        j['retail'] == null ? null : RetailReport.fromJson(_obj(j['retail'])),
       );
 
   /// Parse a raw JSON string (what the native bindings return).

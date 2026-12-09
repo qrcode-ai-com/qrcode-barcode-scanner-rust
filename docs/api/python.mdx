@@ -102,11 +102,17 @@ looked for. Unset or empty reads every symbology; `scan_frame` takes it
 too. The two differences from an unrestricted scan are in
 `spec/02-profiles.md` § Formats.
 
+`retail` selects the GS1 retail transmit mode: `"mode1"` adds
+`report["retail"]` with each item's GTIN, `"mode2"` with its richest GS1
+data, one pack per GTIN whose `members` and `source` index
+`report["detections"]`. Unset or `"off"` adds no `retail` key; `scan_frame`
+takes it too (`spec/02-profiles.md` § Retail transmit mode).
+
 A scan fault raises `ValueError` with a `[QRS-xxx]`-tagged message
 ([catalog](/api/errors)). An unknown name (profile, stress axis, score
 check, alpha background, palette color, preset) or a palette above 32
-colors raises `ValueError` without a code; an unknown `formats` name is a
-scan fault, `ValueError` ending `[QRS-006]`. A negative or non-integer limit
+colors raises `ValueError` without a code; an unknown `formats` name or
+`retail` mode is a scan fault, `ValueError` ending `[QRS-006]`. A negative or non-integer limit
 or budget is refused by the conversion (`OverflowError` / `TypeError`). The
 report shape is the [one contract](/api/report).
 

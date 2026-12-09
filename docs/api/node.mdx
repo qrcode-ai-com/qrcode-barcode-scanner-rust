@@ -95,6 +95,13 @@ A package older than the option ignores the key and its report carries no
 two differences from an unrestricted scan are in `spec/02-profiles.md`
 § Formats.
 
+`retail` selects the GS1 retail transmit mode: `"mode1"` adds `report.retail`
+with each item's GTIN, `"mode2"` with its richest GS1 data, one pack per GTIN
+whose `members` and `source` index `report.detections`. Unset or `"off"` adds
+no `retail` key; an unknown mode rejects with `[QRS-006]`. A package older
+than the option ignores the key, so its report has no `retail` key either
+(`spec/02-profiles.md` § Retail transmit mode).
+
 ## Server recipe (Nitro/Express upload endpoint)
 
 ```ts

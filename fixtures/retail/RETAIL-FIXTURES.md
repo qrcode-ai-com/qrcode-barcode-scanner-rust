@@ -100,8 +100,10 @@ keyed as `symbology:text`, the syntax and the data; and, under `suite`, how
 that transmission relates to the forms the mirrored test accepts (`exact`,
 `order` for the same elements in another order, `form` for the same GTIN in
 another accepted form, `n/a` where the test gives none; one per item, joined
-by `+`). The scanner has no retail mode yet: the test holds those columns to
-the detections they name, not to a scan.
+by `+`). The replay scans each file again with the scanner's `retail` option
+in mode 1 and in mode 2 (spec/02 § Retail transmit mode), in every listed
+profile: the `retail` block of each scan is that mode's column exactly, its
+member and source keys resolved to indexes in the scan's own detections.
 
 The GS1 Barcode Syntax Engine (npm `gs1encoder` 1.4.1) gives the element
 string of every 2D input: it accepts each one, and each equals the `mode2`

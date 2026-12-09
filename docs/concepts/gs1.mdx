@@ -174,9 +174,57 @@ This is a self-run replay, not a GS1 certification:
 it, and
 [`fixtures/retail/RETAIL-FIXTURES.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/fixtures/retail/RETAIL-FIXTURES.md)
 records how each input was made and read back. The manifest also records what
-a scanner in GS1 retail mode 1 or 2 transmits for each item; this scanner does
-not offer those modes yet, so that part is recorded, not tested against a
-scan.
+a scanner in GS1 retail mode 1 or 2 transmits for each item, and the replay
+scans each input again with the `retail` option in each mode (see below): the
+packs it reports must be that record exactly, data included.
+
+## Items with several barcodes
+
+A retail item can carry its GTIN in a linear symbol (EAN/UPC, GS1 DataBar,
+ITF-14) and again, with more data, in a 2D symbol (a GS1 DataMatrix, a GS1 QR
+Code, a Digital Link). A point-of-sale scanner reads them all and sends its
+host one message per item. The `retail` option (CLI `--retail`; Rust
+`ScanConfig.retail`; `off` by default) adds that message to the report:
+
+- `mode1` sends the item's GTIN, at the length of its EAN/UPC symbol when it
+  has one (13 digits for an EAN-13), else as 14 digits;
+- `mode2` sends the item's richest data: the element string of its QR Code or
+  Data Matrix (a Digital Link converted), else of its symbol with the most
+  elements.
+
+```sh
+qrscan item.png --retail mode2
+```
+
+```json
+"retail": {
+  "mode": "mode2",
+  "gtin_conflict": false,
+  "packs": [
+    {
+      "gtin": "09506000134352",
+      "gtin_native": "9506000134352",
+      "members": [0, 1],
+      "source": 1,
+      "syntax": "element_string",
+      "data": "010950600013435210L4827\u001d17271231"
+    }
+  ]
+}
+```
+
+Only conformant GS1 data with a GTIN joins a pack: a URL, a text, GS1 syntax
+without FNC1 or GS1 data in a symbology that does not carry it is never sent,
+and every detection stays in `detections`. Two symbols of one item that state
+an attribute with different values (a lot, an expiry) are listed in the
+pack's `conflicts`; two GTINs in one image are two packs and set
+`gtin_conflict`, since a still image cannot tell two items from one item whose
+symbols disagree. On a wide image, a mode also reads the image again at full
+resolution when the scanner's downscaled first look finds a GS1 Data Matrix,
+so that a narrow barcode beside it is not lost. Measured on a 1280×720 image
+holding one EAN-13, that pass multiplied the scan time by about eight; only a
+mode pays it. The other bindings do not take the option yet. Normative
+rules: [`spec/01-report.md` § Retail](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
 
 ## The verdict your UI should surface
 

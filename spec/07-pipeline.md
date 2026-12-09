@@ -41,11 +41,19 @@ Normative properties:
    barcode bars and small matrix modules lost during downscaling must not be
    suppressed by that QR success. This pass excludes all three QR formats and
    does not rerun rqrr; it covers the retained linear and other matrix families.
-   A pyramid that reads only other symbologies gets no such pass: a narrow
-   symbol the downscale erased beside them stays unreported. This is a known
-   loss (measured: a Code 128 beside a MaxiCode, a PDF417 or an EAN-13 in
-   images over 1100 px wide), kept because the pass roughly multiplied by
-   eight the time of a 1280×720 frame holding a single EAN-13.
+   A pyramid that reads only other symbologies gets no such pass, unless
+   the retail option is on (02-profiles.md § Retail transmit mode) and one
+   of its reads is a GS1 2D symbol: a Data Matrix whose payload is `gs1` or
+   `gs1_digital_link` (05-payloads.md; a GS1 QR Code already has the pass)
+   gets it too, since a host that asks for an item's pack pays for its
+   completeness. Otherwise a narrow symbol the downscale erased beside them
+   stays unreported. This is a known loss (measured: a Code 128 beside a
+   MaxiCode, a PDF417 or an EAN-13 in images over 1100 px wide), kept
+   because the pass roughly multiplied by eight the time of a 1280×720
+   frame holding a single EAN-13; under the retail option an image whose
+   pyramid reads a GS1 Data Matrix pays that time. A pyramid that reads
+   only linear symbols keeps the loss under the option too: an EAN-13 read
+   alone still leaves a DataBar beside it unreported.
    The pyramid's reads and those of the complementary pass enter the same
    content reconciliation; the completion uses the
    existing `direct` trace stage, and runs no reader where property 8

@@ -120,6 +120,7 @@ The positional functions stay on the same object and behave as before.
 |---|---|
 | `profile` | `"full"`, `"fast"` or `"frame"`. Left out, `scan` uses `full` and `scanFrame` uses `frame`. |
 | `formats` | The symbologies to read, by the names a report uses, such as `"qr_code"`, `"ean13"`, `"code128"` or `"data_matrix"`; `capabilities().symbologies` lists them. Left out or empty, every symbology is read. |
+| `retail` | The GS1 retail transmit mode: `"off"`, `"mode1"` or `"mode2"`. `mode1` adds `report.retail` with each item's GTIN, `mode2` with its richest GS1 data, one pack per GTIN. Left out or `"off"`, the report has no `retail` key. |
 | `budgetMs` | The time budget in milliseconds, in place of the profile's. `0` removes the limit. |
 | `retryBudgetMs` | The budget of one second scan, which runs only when the first report is not final. `0` removes the limit for that scan. |
 | `maxDimension`, `maxPixels` | The largest accepted width or height, and the largest pixel count: whole numbers from 1. |
@@ -130,8 +131,8 @@ An option left out keeps the engine's default. A key that is not in this table
 throws a `TypeError` that names it and lists the accepted keys, so a misspelling
 such as `budget_ms` is never ignored. The engine checks each value and throws
 as it does for a positional call: `[QRS-006]` for a number outside its domain
-or an unknown `formats` name, and an error without a code for an unknown
-profile, axis or check name.
+or an unknown `formats` name or `retail` mode, and an error without a code for
+an unknown profile, axis or check name.
 
 `scan` takes a `Uint8Array` (a Node `Buffer` is one) or an `ArrayBuffer`.
 `scanFrame` takes an `ImageData`, or any `{ data, width, height }` whose `data`
@@ -330,7 +331,10 @@ const live = scan_frame(new Uint8Array(frame.data.buffer), w, h);
 // max_dimension, max_pixels, score_skip_axes, score_skip_checks,
 // alpha_background, alpha_palette, score_preset (same domains and errors).
 // From 0.12.1 both functions end with formats, the symbologies to read
-// (absent or empty: all of them), and bindScanner takes every option by name
+// (absent or empty: all of them), and bindScanner takes every option by name.
+// After formats comes retail, the GS1 retail transmit mode (#12 of
+// scan_image, #14 of scan_frame): "mode1" or "mode2" adds report.retail,
+// absent or "off" adds no key, another name throws [QRS-006]
 
 // the readers compiled into the module: versions, engines, symbologies
 // (which readers are included, not that an image decodes)
@@ -343,9 +347,9 @@ Same versioned `ScanReport` contract as the native package — detections,
 ## Camera and visual selection (0.11.0)
 
 `/camera` captures camera frames and follows the codes found in them:
-`createCameraScanner`, `createDetectionTracker`, `projectVideoGeometry`,
-`projectVideoPoint`, `contentKey`, `sameContent`, `TRACKER_LIMITS` and
-`CameraScannerError`. `/camera-overlay` draws the tracked codes over the video
+`createCameraScanner`, `createDetectionTracker`, `createRetailWindow`,
+`projectVideoGeometry`, `projectVideoPoint`, `contentKey`, `sameContent`,
+`TRACKER_LIMITS` and `CameraScannerError`. `/camera-overlay` draws the tracked codes over the video
 and shows the selected one exactly: `createCameraOverlay`, its pure helpers,
 `DEFAULT_LABELS`, `TRACK_COLORS` and `CAMERA_OVERLAY_CSS`. Neither needs a UI
 framework. Importing either requests no camera, touches no DOM and starts no
@@ -477,6 +481,38 @@ transfer and decoding can take that long where your page runs, raise `staleMs`,
 and `reacquireMs` with it, since it must stay at least `staleMs`. The cost: when
 the evidence stops (a stalled camera, a hung decoder, reports cut by their
 budget), an outline stays at its last measured position for up to `staleMs`.
+
+**Retail items.** A scan with the `retail` option reports one pack per GTIN
+for each frame; a point-of-sale host wants one message per item, even when
+one frame holds only the item's QR Code and a later frame only its EAN-13.
+`createRetailWindow` groups the packs of consecutive reports into items and
+sends each item once to `onItem`:
+
+```ts
+import { createRetailWindow } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/camera';
+
+const items = createRetailWindow({
+  mode: 'mode2', // the mode every scan runs in: { retail: 'mode2' }
+  onItem: (item) => sendToRegister(item.data), // { gtin, data, syntax, source, at, conflicts }
+});
+// in createCameraScanner's onResult: (report) => items.push(report)
+// when the session stops: items.flush()
+```
+
+A pack whose GTIN no open item holds opens an item. In mode 1 the item is
+sent at once, with its pack's data. In mode 2 it is held until a pack of that
+GTIN from a QR Code or a Data Matrix arrives, or until `windowMs` (400 by
+default; point-of-sale scanners typically use 200 to 700 ms) after it
+opened, then sent with the best pack seen: a QR Code or a Data Matrix first,
+then the most GS1 elements, then the first seen. An item ends once its GTIN
+has gone unseen for `windowMs`, so an item held in view is sent once, and
+the same GTIN after a gap is a new item. Two GTINs in one frame are two
+items, in pack order. `conflicts` gathers the conflicts of the item's packs
+until it is sent. `flush()` sends the held items and ends every item;
+`reset()` ends them without sending. `push()` throws a TypeError, before any
+change, for a report without `retail` or with the other mode. The window
+reads its time from `clock` (the tracker's form), and `item.at` is the clock
+time of the report whose pack was sent.
 
 **Overlay.** `createCameraOverlay({ video, container })` draws from tracker
 snapshots: one rounded four-corner outline for each valid measured quad, a line
