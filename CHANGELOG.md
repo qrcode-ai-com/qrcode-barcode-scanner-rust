@@ -68,6 +68,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   without a WASM build (`camera-retail.unit.test.mjs`, run by
   `scripts/build-wasm.sh`).
 
+### Changed
+
+- **The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0
+  text.** pana, the analyzer pub.dev runs on an upload, reads licenses from
+  that one file and finds both in it; this takes effect from the next
+  pub.dev upload of `qr_barcode_scanner`, since a published version does not
+  change (the 0.13.0 page keeps `license:mit` alone).
+
 ## 0.13.0 — 2026-12-08
 
 ### Added

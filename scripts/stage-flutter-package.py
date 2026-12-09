@@ -57,11 +57,37 @@ MAX_SCREENSHOT_DESCRIPTION = 160
 MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024
 SCREENSHOT_SIGNATURES = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",),
                          ".gif": (b"GIF87a", b"GIF89a"), ".webp": (b"RIFF",)}
+# pub.dev learns a package's licenses from one file: pana, its analyzer, reads the root file named
+# exactly LICENSE, finds each license text in it, and finds none when more than half of its tokens,
+# or 50 in a row, belong to no license. The package is MIT AND Apache-2.0, so its LICENSE is the
+# root MIT text, one blank line, then the Apache-2.0 text of the core (the bytes the package also
+# carries as LICENSE-APACHE-2.0). The separator holds no word, so pana counts no token in it.
+# Every other package keeps the MIT text alone.
+FLUTTER_LICENSE_SEPARATOR = b"\n"
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def flutter_license(mit, apache):
+    """The Flutter package's LICENSE: the MIT text, FLUTTER_LICENSE_SEPARATOR, the Apache-2.0 text."""
+    return mit + FLUTTER_LICENSE_SEPARATOR + apache
+
+
+def binding_license(snapshot):
+    """The LICENSE the candidate's binding must hold: flutter_license of the root LICENSE and the
+    core's LICENSE-APACHE-2.0."""
+    apache = snapshot.get(f"{CORE}/LICENSE-APACHE-2.0")
+    require(apache is not None, f"the candidate has no {CORE}/LICENSE-APACHE-2.0")
+    return flutter_license(snapshot["LICENSE"], apache)
+
+
+def validate_binding_license(data, snapshot):
+    require(data == binding_license(snapshot),
+            f"binding LICENSE mismatch: not the root LICENSE, {FLUTTER_LICENSE_SEPARATOR!r}, then "
+            f"{CORE}/LICENSE-APACHE-2.0")
 
 
 def safe_name(name):
@@ -449,7 +475,7 @@ def bundle(core_archive, snapshot, revision, gs1_archive=None):
         gs1_source = subfiles(snapshot, GS1)
         validate_gs1(gs1, gs1_source, workspace, revision, snapshot["LICENSE"])
     files = subfiles(snapshot, BINDING)
-    require(files["LICENSE"] == snapshot["LICENSE"], "binding LICENSE mismatch")
+    validate_binding_license(files.get("LICENSE"), snapshot)
     text = files["rust/Cargo.toml"].decode()
     binding = tomllib.loads(text)
     require(binding["package"]["version"] == version, "binding/core version mismatch")
@@ -525,6 +551,7 @@ def verify_staged(files, snapshot, revision, *, unpublished_example_lock=False):
     require(manifest["dependencies"]["scanner-core"]["path"] == "vendor/qrcode-barcode-scanner", "wrong bundled core path")
     manifest["dependencies"]["scanner-core"]["path"] = canonical["dependencies"]["scanner-core"]["path"]
     require(manifest == canonical, "staged binding manifest changed beyond path and bundle metadata")
+    validate_binding_license(files.get("LICENSE"), snapshot)
     for name, data in binding.items():
         if name == "example/pubspec.lock" and unpublished_example_lock:
             continue
@@ -540,12 +567,15 @@ def fixture(version="0.9.0"):
     workspace = b'[workspace.package]\nversion = "0.9.0"\nlicense = "MIT"\n'
     manifest = b'[package]\nname = "qrcode-barcode-scanner"\nversion = "0.9.0"\nlicense = "MIT"\n'
     core = {"Cargo.toml": manifest, "Cargo.toml.orig": original, "LICENSE": b"license\n",
+            "LICENSE-APACHE-2.0": b"apache\n",
             "src/lib.rs": b"pub fn value() -> u32 { 1 }\n", "Cargo.lock": b"version = 4\n",
             ".cargo_vcs_info.json": json.dumps({"git": {"sha1": revision}, "path_in_vcs": CORE}).encode()}
     binding = b'[package]\nname = "qrcode_ai_scanner"\nversion = "0.9.0"\n[dependencies]\nscanner-core = { package = "qrcode-barcode-scanner", path = "../../../crates/qrcode-ai-scanner", features = ["serde"] }\n'
     snapshot = {"Cargo.toml": workspace, "LICENSE": b"license\n", f"{CORE}/Cargo.toml": original,
-                f"{CORE}/LICENSE": b"license\n", f"{CORE}/src/lib.rs": core["src/lib.rs"],
-                f"{BINDING}/LICENSE": b"license\n", f"{BINDING}/pubspec.yaml": b"version: 0.9.0\n",
+                f"{CORE}/LICENSE": b"license\n", f"{CORE}/LICENSE-APACHE-2.0": b"apache\n",
+                f"{CORE}/src/lib.rs": core["src/lib.rs"],
+                f"{BINDING}/LICENSE": flutter_license(b"license\n", b"apache\n"),
+                f"{BINDING}/pubspec.yaml": b"version: 0.9.0\n",
                 f"{BINDING}/rust/Cargo.toml": binding, f"{BINDING}/rust/Cargo.lock": b"version = 4\n"}
     core = {name: data.replace(b"0.9.0", version.encode()) for name, data in core.items()}
     snapshot = {name: data.replace(b"0.9.0", version.encode()) for name, data in snapshot.items()}
@@ -683,6 +713,37 @@ def self_test():
                                 (f"{BINDING}/LICENSE", b"wrong")):
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     bundle(self.pack(), self.snapshot | {name: value}, self.revision)
+
+        def test_binding_license_is_the_mit_text_then_the_apache_text(self):
+            # pana reads one LICENSE: the binding's holds both texts, in this order, byte for byte.
+            mit, apache = self.snapshot["LICENSE"], self.snapshot[f"{CORE}/LICENSE-APACHE-2.0"]
+            staged, _ = bundle(self.pack(), self.snapshot, self.revision)
+            self.assertEqual(staged["LICENSE"], b"license\n\napache\n")
+            verify_staged(staged, self.snapshot, self.revision)
+            for label, wrong in (("the MIT text alone", mit), ("the Apache-2.0 text alone", apache),
+                                 ("the two texts swapped", flutter_license(apache, mit)),
+                                 ("no separator", mit + apache), ("another separator", mit + b"\n---\n" + apache),
+                                 ("a line between them", mit + b"\nApache-2.0:\n" + apache)):
+                self.assertNotEqual(wrong, staged["LICENSE"], label)
+                candidate = self.snapshot | {f"{BINDING}/LICENSE": wrong}
+                with self.subTest(label=label, entrypoint="bundle"), \
+                        self.assertRaisesRegex(ValueError, "binding LICENSE mismatch"):
+                    bundle(self.pack(), candidate, self.revision)
+                # A stage that differs from its candidate, and a stage that copies a wrong candidate.
+                for snapshot in (self.snapshot, candidate):
+                    with self.subTest(label=label, entrypoint="verify_staged"), \
+                            self.assertRaisesRegex(ValueError, "binding LICENSE mismatch"):
+                        verify_staged(staged | {"LICENSE": wrong}, snapshot, self.revision)
+            # The Apache-2.0 text is the core's: when it changes, the binding's LICENSE follows it.
+            changed = b"apache, changed\n"
+            core = self.core | {"LICENSE-APACHE-2.0": changed}
+            candidate = self.snapshot | {f"{CORE}/LICENSE-APACHE-2.0": changed}
+            with self.assertRaisesRegex(ValueError, "binding LICENSE mismatch"):
+                bundle(self.pack(core), candidate, self.revision)
+            bundle(self.pack(core), candidate | {f"{BINDING}/LICENSE": flutter_license(mit, changed)}, self.revision)
+            without = {name: data for name, data in self.snapshot.items() if name != f"{CORE}/LICENSE-APACHE-2.0"}
+            with self.assertRaisesRegex(ValueError, "no crates/qrcode-ai-scanner/LICENSE-APACHE-2.0"):
+                validate_binding_license(staged["LICENSE"], without)
 
         def test_refuses_previous_core_name(self):
             previous = archive_bytes({f"qrcode-ai-scanner-0.9.0/{name}": data for name, data in self.core.items()})
