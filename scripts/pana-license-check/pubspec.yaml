@@ -1,0 +1,12 @@
+name: pana_license_check
+description: Fails unless pana, pub.dev's analyzer, detects both licenses of a package.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+# The one pin of the pana that judges the Flutter package: flutter.yml resolves
+# exactly pubspec.lock (`dart pub get --enforce-lockfile`). Move it by hand and
+# commit the regenerated lockfile with it.
+dependencies:
+  pana: 0.23.19
