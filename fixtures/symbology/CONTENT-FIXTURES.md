@@ -133,6 +133,26 @@ ties in hash order), so only its own row reads it.
 | `d8-code128-digital-link.png` | `code128` | `https://id.gs1.org/01/09506000134352` | `scale: 2` (778 × 193) | `]C0` `https://id.gs1.org/01/09506000134352` | `fb071cbf55dddb0c27857297a92e8aee22bc47891658ac3f66c5e22dcd756cf0` |
 | `d8-rmqr-digital-link.png` | `rectangularmicroqrcode` | `https://id.gs1.org/01/09506000134352` | `version: 'R13x77'` (712 × 200) | `]Q1` `https://id.gs1.org/01/09506000134352` | `6b837b425a2de7b11b39b57bc842c41314c6700f0125648e0b5191d1e7a12ada` |
 
+### Reversed reflectance and Digital Link in Data Matrix
+
+Inputs of the `v1` to `v7` rows of `tests/exact_content.rs` and of
+`gs1_digital_link_data_matrix_end_to_end` in `tests/scan_integration.rs`:
+a GS1 Digital Link URI in a Data Matrix, the other carrier beside QR Code,
+and two symbols rendered in reversed reflectance (light modules on a dark
+ground, the quiet zone dark too). The `v` rows also invert committed
+fixtures in the test, so the reversed inputs come from two independent
+makers. Same writer and base options as the GS1 syntax witnesses above,
+plus the options listed; the URI is that of
+`spec/examples/gs1-digital-link.json`. The reversed GS1 DataMatrix was
+rendered twice, a day apart, with equal bytes. zxing-cpp 3.1.1 reads each
+back with the identifier and text listed.
+
+| File | `bcid` | Input | Extra options (size) | zxing-cpp reads | sha256 |
+|---|---|---|---|---|---|
+| `datamatrix-digital-link.png` | `datamatrix` | `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | none (304 × 304) | `]d1` `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | `05854c5e6264306c64619938c23aaf273376d53c2e2f451f6193860e5e8b3536` |
+| `datamatrix-gs1-reversed.png` | `gs1datamatrix` | `(01)09506000134352(10)ABC123(21)SER42` | `backgroundcolor: '000000', barcolor: 'FFFFFF'` (256 × 256) | `]d2` `(01)09506000134352(10)ABC123(21)SER42` | `913e476d5e558701dbfa48c82217cc80f761f100df2fe8e145faab20f8ea1b1c` |
+| `qr-digital-link-reversed.png` | `qrcode` | `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | `backgroundcolor: '000000', barcolor: 'FFFFFF'` (360 × 360) | `]Q1` `https://id.gs1.org/01/09506000134352/10/LOT1?17=271231` | `b4995b34fe966277cf4376691831b74cafce6c8a97f1b54a34a58ffd7781cdd4` |
+
 ### Symbology identifier witnesses
 
 Inputs of `each_symbology_identifier_witness_reads_as_zxing_cpp_reads_it`

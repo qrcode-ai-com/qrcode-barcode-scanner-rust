@@ -148,6 +148,36 @@ mistake, and the report names it so the UI can too. Other symbologies may not
 report where an FNC1 stands, so their issue cites the symbology's criterion
 and advises nothing.
 
+A **Data Matrix** carrying a GS1 Digital Link URI (`]d1`) gives the same
+`gs1_digital_link` payload as the QR Code carrying it (`]Q1`): Data Matrix is
+the other Digital Link carrier. Symbols printed in **reversed reflectance**
+(light modules on a dark ground) read the same data as their normal-polarity
+twins in every profile; QR Code, Data Matrix and GS1 DataMatrix are tested
+that way. Only a QR Code can report its polarity, in `meta.inverted`, and
+only when the scanner measured its grid: a reversed QR Code that the decoder
+reads on its own reports `null`.
+
+## Retail test situations, replayed
+
+The 35 tests of the GS1 2D Barcodes in Retail test suite (release 1.1) are
+replayed with this project's own GTINs and values, one test per situation:
+a GTIN alone in EAN-8, UPC-A, EAN-13, UPC-E, GS1 DataMatrix, DataBar Expanded
+Stacked, and a Digital Link in QR Code and Data Matrix, reversed reflectance
+included; a Data Matrix and a QR Code that carry no retail item; a GTIN with
+attributes; and linear and 2D symbols on one item, two GTINs on one image
+included. Each input is scanned in the `full` and `frame` profiles with no
+budget, and the symbols read must be exactly those the manifest
+[`fixtures/retail/situations.json`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/fixtures/retail/situations.json)
+lists, each with its symbology identifier, payload kind, conformance and GTIN.
+This is a self-run replay, not a GS1 certification:
+`cargo test --locked -p qrcode-barcode-scanner --test retail_situations` runs
+it, and
+[`fixtures/retail/RETAIL-FIXTURES.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/fixtures/retail/RETAIL-FIXTURES.md)
+records how each input was made and read back. The manifest also records what
+a scanner in GS1 retail mode 1 or 2 transmits for each item; this scanner does
+not offer those modes yet, so that part is recorded, not tested against a
+scan.
+
 ## The verdict your UI should surface
 
 | Situation | Detection | Suggested badge |
