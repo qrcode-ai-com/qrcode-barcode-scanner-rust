@@ -17,7 +17,7 @@ engine tag's commit. Its version is the engine's.
 | Name | QR Code & Barcode Scanner for Android |
 | Description | Read QR codes and barcodes from an image in Kotlin on Android, in process, with the open-source engine's native library inside the AAR. |
 | URL | `https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android` |
-| License | MIT, `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE` (the AAR also carries `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0` and `THIRD-PARTY.md`) |
+| License | one entry, `MIT AND Apache-2.0`, `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md` (the AAR also carries `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0` and `THIRD-PARTY.md`) |
 | Developer | `qrcode-ai-com`, QR Code AI |
 | SCM | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust` |
 | Issues | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
