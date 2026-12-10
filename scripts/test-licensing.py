@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('readme_build', ROOT / 'scripts/build-readme-actions.py')
 readmes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(readmes)
+spec = importlib.util.spec_from_file_location('flutter_staging', ROOT / 'scripts/stage-flutter-package.py')
+staging = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(staging)
 
 
 def listed_readmes():
@@ -31,11 +34,25 @@ class LicensingTests(unittest.TestCase):
             self.assertIn(text, license_text)
         paths = ['crates/qrcode-ai-gs1', 'crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
                  'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-wasm',
-                 'crates/qrcode-ai-scanner-py', 'bindings/flutter', 'integrations/mcp',
+                 'crates/qrcode-ai-scanner-py', 'integrations/mcp',
                  'integrations/openclaw', 'skills/qrcode-barcode-scanner', 'bindings/kotlin']
         for path in paths:
             with self.subTest(path=path):
                 self.assertEqual((ROOT / path / 'LICENSE').read_bytes(), license_text.encode())
+
+    def test_flutter_license_holds_the_mit_text_then_the_apache_text(self):
+        # pana, pub.dev's analyzer, reads only the package's root LICENSE: the Flutter package's holds
+        # the MIT text, then the Apache-2.0 text, so pub.dev finds both. stage-flutter-package.py
+        # defines the form; its separator holds no word, so pana counts no unclaimed token in it.
+        mit = (ROOT / 'LICENSE').read_bytes()
+        apache = (ROOT / 'crates/qrcode-ai-scanner/LICENSE-APACHE-2.0').read_bytes()
+        flutter = (ROOT / 'bindings/flutter/LICENSE').read_bytes()
+        self.assertEqual(flutter, staging.flutter_license(mit, apache))
+        self.assertTrue(flutter.startswith(mit) and flutter.endswith(apache))
+        # The root text ends its last line, so the separator makes one blank line between the two.
+        self.assertTrue(mit.endswith(b'\n') and not mit.endswith(b'\n\n'))
+        self.assertRegex(staging.FLUTTER_LICENSE_SEPARATOR, rb'\A\s*\Z')
+        self.assertEqual((ROOT / 'bindings/flutter/LICENSE-APACHE-2.0').read_bytes(), apache)
 
     def test_aur_recipe_is_0bsd_like_the_published_aur_repository(self):
         # Arch recipes are 0BSD by convention; the packaged qrscan keeps its MIT license.

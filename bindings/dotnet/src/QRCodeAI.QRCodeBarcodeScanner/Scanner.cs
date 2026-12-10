@@ -24,7 +24,7 @@ public static class Scanner
             image, Name(options.Profile ?? ScanProfile.Full), options.MaxDimension, options.MaxPixels,
             options.BudgetMs, Names(options.ScoreSkipAxes), Names(options.ScoreSkipChecks),
             options.AlphaBackground, Names(options.AlphaPalette), options.ScorePreset,
-            Names(options.Formats))));
+            Names(options.Formats), options.Retail)));
     }
 
     /// <summary>Reads the codes of one raw frame: four bytes per pixel, red, green, blue, alpha, row by row.</summary>
@@ -42,7 +42,7 @@ public static class Scanner
             rgba, width, height, Name(options.Profile ?? ScanProfile.Frame), options.MaxDimension,
             options.MaxPixels, options.BudgetMs, Names(options.ScoreSkipAxes), Names(options.ScoreSkipChecks),
             options.AlphaBackground, Names(options.AlphaPalette), options.ScorePreset,
-            Names(options.Formats))));
+            Names(options.Formats), options.Retail)));
     }
 
     /// <summary>

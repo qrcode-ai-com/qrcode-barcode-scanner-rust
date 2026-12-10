@@ -7,8 +7,9 @@
 // reaches the caller as thrown.
 
 // Every accepted option, in the order an error message lists them.
-const OPTION_KEYS = Object.freeze(['profile', 'formats', 'budgetMs', 'retryBudgetMs', 'maxDimension',
-  'maxPixels', 'scoreSkipAxes', 'scoreSkipChecks', 'scorePreset', 'alphaBackground', 'alphaPalette']);
+const OPTION_KEYS = Object.freeze(['profile', 'formats', 'retail', 'budgetMs', 'retryBudgetMs',
+  'maxDimension', 'maxPixels', 'scoreSkipAxes', 'scoreSkipChecks', 'scorePreset', 'alphaBackground',
+  'alphaPalette']);
 
 // The class of a value, read from its tag: an array made in another realm (a frame, a worker
 // message) answers like a local one, where instanceof would say no. A Node Buffer is a Uint8Array.
@@ -46,15 +47,15 @@ function readOptions(options, call) {
     const hint = camel !== key && OPTION_KEYS.includes(camel) ? ` (did you mean ${camel}?)` : '';
     throw new TypeError(`${call}: unknown option "${key}"${hint}; the options are ${OPTION_KEYS.join(', ')}`);
   }
-  const { profile, formats, budgetMs, retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes, scoreSkipChecks,
-    scorePreset, alphaBackground, alphaPalette } = options;
+  const { profile, formats, retail, budgetMs, retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes,
+    scoreSkipChecks, scorePreset, alphaBackground, alphaPalette } = options;
   // The engine checks every value it receives. It never sees this one unless a rerun happens,
   // so a wrong type is refused here, before the first scan.
   if (retryBudgetMs !== undefined && typeof retryBudgetMs !== 'number') {
     throw new TypeError(`${call}: retryBudgetMs must be a number of milliseconds (0 for no limit), not ${describe(retryBudgetMs)}`);
   }
-  return { profile, formats, budgetMs, retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes, scoreSkipChecks,
-    scorePreset, alphaBackground, alphaPalette };
+  return { profile, formats, retail, budgetMs, retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes,
+    scoreSkipChecks, scorePreset, alphaBackground, alphaPalette };
 }
 
 // One scan, and at most one more: when the first report is not final and the caller gave a
@@ -85,7 +86,8 @@ export function bindScanner(module) {
     const input = kind === 'ArrayBuffer' ? new Uint8Array(bytes) : bytes;
     const o = readOptions(options, 'scan(bytes, options)');
     return scanWithRetry((budgetMs) => module.scan_image(input, o.profile, o.maxDimension, o.maxPixels, budgetMs,
-      o.scoreSkipAxes, o.scoreSkipChecks, o.alphaBackground, o.alphaPalette, o.scorePreset, o.formats), o);
+      o.scoreSkipAxes, o.scoreSkipChecks, o.alphaBackground, o.alphaPalette, o.scorePreset, o.formats,
+      o.retail), o);
   }
 
   /** Scan raw RGBA pixels: `{ data, width, height }`, which an ImageData is. */
@@ -102,7 +104,8 @@ export function bindScanner(module) {
     const rgba = kind === 'Uint8Array' ? data : new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
     const o = readOptions(options, 'scanFrame(frame, options)');
     return scanWithRetry((budgetMs) => module.scan_frame(rgba, width, height, o.profile, budgetMs, o.maxDimension,
-      o.maxPixels, o.scoreSkipAxes, o.scoreSkipChecks, o.alphaBackground, o.alphaPalette, o.scorePreset, o.formats), o);
+      o.maxPixels, o.scoreSkipAxes, o.scoreSkipChecks, o.alphaBackground, o.alphaPalette, o.scorePreset, o.formats,
+      o.retail), o);
   }
 
   return Object.freeze({ scan, scanFrame });

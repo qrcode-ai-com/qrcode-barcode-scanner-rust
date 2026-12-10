@@ -12,8 +12,8 @@
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 use qrcode_barcode_scanner::{
-    AlphaBackground, ImageInput, Limits, ScanConfig, ScanProfile, Scanner, ScoreCheck, ScorePreset,
-    StressAxis, options,
+    AlphaBackground, ImageInput, Limits, RetailMode, ScanConfig, ScanProfile, Scanner, ScoreCheck,
+    ScorePreset, StressAxis, options,
 };
 
 /// Server deployments SHOULD lower the input caps (the library default —
@@ -47,6 +47,7 @@ fn profile_from(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<ScanProfile> {
     let profile = match name {
         None => ScanProfile::Full,
@@ -159,12 +160,21 @@ fn profile_from(
     let formats =
         qrcode_barcode_scanner::ScanConfig::formats_from_names(&formats.unwrap_or_default())
             .map_err(|e| scan_error(&e))?;
+    // retail: the GS1 retail transmit mode (off | mode1 | mode2). Unset is
+    // off, which adds no `retail` key; an unknown name is QRS-006.
+    let retail = retail
+        .as_deref()
+        .map(RetailMode::from_name)
+        .transpose()
+        .map_err(|e| scan_error(&e))?
+        .unwrap_or_default();
     if budget_ms.is_none()
         && skip.is_empty()
         && checks.is_empty()
         && alpha.is_none()
         && palette.is_empty()
         && formats.is_empty()
+        && retail == RetailMode::Off
     {
         return Ok(profile);
     }
@@ -179,6 +189,7 @@ fn profile_from(
     }
     config.alpha_palette = palette;
     config.formats = formats;
+    config.retail = retail;
     Ok(ScanProfile::Custom(config))
 }
 
@@ -246,6 +257,7 @@ pub fn scan(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<AsyncTask<ScanTask>> {
     let task = ScanTask {
         bytes: image.to_vec(),
@@ -258,6 +270,7 @@ pub fn scan(
             alpha_palette,
             score_preset,
             formats,
+            retail,
         )?,
         limits: limits_from(max_dimension, max_pixels)?,
     };
@@ -284,6 +297,7 @@ pub fn scan_sync(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<String> {
     let scanner = Scanner::builder()
         .profile(profile_from(
@@ -295,6 +309,7 @@ pub fn scan_sync(
             alpha_palette,
             score_preset,
             formats,
+            retail,
         )?)
         .limits(limits_from(max_dimension, max_pixels)?)
         .build();

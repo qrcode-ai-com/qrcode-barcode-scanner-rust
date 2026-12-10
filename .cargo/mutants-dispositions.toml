@@ -310,6 +310,28 @@
 # 47841626948 (tree 4a183335). Matched by source line; the next deep-checks
 # run is its measure. Now 63 equivalent · 15 timeout-structural · 1 debt.
 
+# Re-anchored (2026-12-08) on the tree of the commit that carries this
+# paragraph. element_string_of, whose writer the Digital Link conversion now
+# shares, took 9 lines out of digital_link.rs below allowed_qualifiers:
+# bits_of_hex 848 -> 839, bits_of_base64url 858 -> 849 and percent_decode
+# 930 -> 921; 586 stays. The columns, the statements and the bodies of their
+# functions are unchanged. element_string_of is new code without an entry:
+# the next deep-checks run is its measure. Still 63 equivalent · 15
+# timeout-structural · 1 debt.
+
+# Re-anchored (2026-12-08) on the tree of the commit that carries this
+# paragraph. The retail transmit modes moved the entries of two files:
+# ScanConfig.retail added 7 lines to ladder.rs above its five entries
+# (Run::reread 1088 -> 1095, Run::rescue_stage 1240 -> 1247,
+# Run::collect_attempt 1318 -> 1325, Run::stage 1550 -> 1557 and
+# exclude_matrix_regions 2116 -> 2123), and the retail module and its
+# re-exports moved lib.rs 128 -> 130. The lib.rs and ladder.rs exclusions of
+# .cargo/mutants.toml moved with their entries, as did the anchors of the
+# self-test of scripts/check-mutants-outcome.py. The columns, the statements
+# and the bodies of their functions are unchanged. retail.rs is new code
+# without an entry: the next deep-checks run is its measure. Still 63
+# equivalent · 15 timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -627,7 +649,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 848
+line = 839
 column = 26
 mutation = "replace | with ^ in bits_of_hex"
 category = "equivalent"
@@ -638,7 +660,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 858
+line = 849
 column = 26
 mutation = "replace | with ^ in bits_of_base64url"
 category = "equivalent"
@@ -649,7 +671,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 930
+line = 921
 column = 34
 mutation = "replace | with ^ in percent_decode"
 category = "equivalent"
@@ -703,7 +725,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1240
+line = 1247
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -715,7 +737,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1318
+line = 1325
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -730,7 +752,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1550
+line = 1557
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -742,7 +764,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2116
+line = 2123
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -753,13 +775,13 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/lib.rs"
-line = 128
+line = 130
 column = 9
 mutation = "replace Scanner::builder -> ScannerBuilder with Default::default()"
 category = "equivalent"
 reason = """\
   the body already is ScannerBuilder::default() and the return type pins Default::default() to \
-  that same call — .cargo/mutants.toml lib.rs 122:9"""
+  that same call — .cargo/mutants.toml lib.rs 130:9"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/matrix/zigzag.rs"
@@ -1121,7 +1143,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1088
+line = 1095
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"

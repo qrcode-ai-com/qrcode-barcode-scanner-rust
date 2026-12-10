@@ -2,7 +2,7 @@
 // package — see bindings/report-types.d.ts at the repo root (copied here
 // as ./report-types.d.ts at pack time by scripts/sync-report-types.mjs).
 export * from "./report-types";
-import type { Capabilities, ScanReport, StressAxis, Symbology } from "./report-types";
+import type { Capabilities, RetailMode, ScanReport, StressAxis, Symbology } from "./report-types";
 
 /** A skippable report section (`score.uec` / `score.iso15415` / `alpha.envelope`) — config-only, never serialized. */
 export type ScoreCheck = "uec" | "iso15415" | "alpha_envelope";
@@ -100,6 +100,13 @@ export interface ScanOptions {
    * symbology; an unknown name rejects `[QRS-006]`.
    */
   formats?: Symbology[];
+  /**
+   * The GS1 retail transmit mode: "mode1" adds `report.retail` with each
+   * item's GTIN, "mode2" with its richest GS1 data (spec/02 § Retail
+   * transmit mode). Unset or "off" = no `retail` key; an unknown name
+   * rejects `[QRS-006]`.
+   */
+  retail?: RetailMode;
 }
 
 /** Runs the Rust scan on the libuv worker pool. */

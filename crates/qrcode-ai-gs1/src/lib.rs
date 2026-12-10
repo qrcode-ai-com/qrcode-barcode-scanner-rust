@@ -226,5 +226,43 @@ pub fn digital_link_of(elements: &[Gs1Element]) -> Option<String> {
     digital_link::generate(elements, digital_link::CANONICAL_STEM)
 }
 
+/// The element string of `elements` as a reader transmits it, in their order: each AI, then
+/// its value, then a GS (`\u{1d}`, the transmitted FNC1) when the AI has no predefined length
+/// (GS1 General Specifications 7.8.3, Table 7-6) and another element follows. It is the
+/// shortest form [`parse_element_string`] reads back to the same elements, and the form a
+/// Digital Link URI's `element_string` takes. An AI is judged by its first two digits, as
+/// Table 7-6 is, so an AI outside the dictionary gets the separator its prefix calls for.
+/// Nothing is checked here: [`parse_element_string`] checks the result.
+#[must_use]
+pub fn element_string_of(elements: &[Gs1Element]) -> String {
+    transmitted(
+        elements
+            .iter()
+            .map(|element| (element.ai.as_str(), element.value.as_str())),
+    )
+}
+
+/// The element string of `(AI, value)` pairs, in their order ([`element_string_of`]).
+fn transmitted<'a>(pairs: impl Iterator<Item = (&'a str, &'a str)>) -> String {
+    let mut out = String::new();
+    let mut separator_due = false;
+    for (ai, value) in pairs {
+        if separator_due {
+            out.push('\u{1d}');
+        }
+        out.push_str(ai);
+        out.push_str(value);
+        separator_due = !has_predefined_length(ai);
+    }
+    out
+}
+
+/// Whether the first two digits of `ai` are a prefix of Table 7-6 (GS1 General
+/// Specifications 7.8.3): the predefined-length flag of every AI in the dictionary, and the
+/// length the parser gives an AI outside it.
+fn has_predefined_length(ai: &str) -> bool {
+    matches!(ai.as_bytes(), &[a, b, ..] if dict::predefined_total_length(a, b).is_some())
+}
+
 #[cfg(test)]
 mod tests;

@@ -4,6 +4,78 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Added
+
+- **Retail transmit modes (opt-in).** A new option, `retail` (`--retail` on
+  the CLI, `ScanConfig.retail` in Rust), takes `mode1` or `mode2`, the GS1
+  retail scanning modes, and adds a `retail` block to the report: the
+  image's conformant GS1 symbols grouped into one pack per GTIN-14, each
+  with the data a point-of-sale scanner in that mode transmits. Mode 1 sends
+  the GTIN, at the length of the item's EAN/UPC symbol when it has one, else
+  as 14 digits; mode 2 sends the element string of the item's QR Code or
+  Data Matrix, else of its symbol with the most elements (a Digital Link is
+  converted; an EAN/UPC or ITF-14 source sends its digits). Every detection
+  stays in `detections`, and packs name their members by index. Within a
+  pack, an attribute that two symbols state with different values is listed
+  in `conflicts` (stable wording); two GTINs in one image are two packs and
+  set `gtin_conflict` (GS1 General Specifications 4.15.1). The default,
+  `off`, leaves every report as it was, byte for byte, and an unknown mode
+  is `QRS-006` (spec/02 § Retail transmit mode, spec/01 § Retail). The JSON
+  Schema, both TypeScript declarations, the Flutter types
+  (`ScanReport.retail`) and the Python stub describe the block. In Rust, `ScanReport` and
+  `ScanConfig` (both `#[non_exhaustive]`) gain the field, with the new
+  `RetailMode`, `RetailReport`, `RetailPack` and `TransmitSyntax` types.
+- **Retail packs complete a wide image, at a cost, only under the option.**
+  With `retail` set to `mode1` or `mode2`, a GS1 Data Matrix that the
+  downscaled pyramid reads now gets the input-resolution pass of the other
+  symbologies that a QR Code already gets, so a narrow linear symbol beside
+  it (a GS1 DataBar, for one) is read and joins its pack instead of being
+  lost to the downscale (spec/07 property 2). That pass roughly multiplied
+  by eight the time of a 1280×720 frame holding a single EAN-13: a host
+  that asks for packs pays it on each image whose pyramid reads a GS1 Data
+  Matrix. `off`, the default, walks as before. A pyramid that reads no QR
+  Code and no GS1 Data Matrix still ends the walk, with the option too.
+- **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
+  set of elements as a reader transmits them, with a GS after each value of
+  no predefined length that another element follows. A Digital Link URI's
+  `element_string` is now written by it, with the same output.
+- **Every binding but Flutter takes the retail mode.** Node `retail`, WASM
+  `retail` (a new last positional argument, #12 of `scan_image` and #14 of
+  `scan_frame`, and a named option of `scan`, `scanFrame` and the example
+  worker), the Python `retail` keyword, Kotlin and Swift `retail` (UniFFI,
+  with a default, so existing calls compile unchanged), Ruby `retail:` and
+  .NET `ScanOptions.Retail`. Each binding hands the name to the core's
+  parser: left out or `off` adds no `retail` key, and an unknown mode is
+  `QRS-006` in the binding's own shape (`ScanFailed` for Kotlin, Swift,
+  Ruby and .NET, `ValueError` for Python, a thrown error for Node and WASM).
+  The Go and PHP packages drive `qrscan` and expose no `retail` argument of
+  their own; the command takes `--retail`.
+- **The camera helper groups retail packs into items.** `/camera` exports
+  `createRetailWindow({ mode, windowMs, onItem, clock })`, which reads the
+  `retail` block of each report a camera session pushes and sends each item
+  once to `onItem` as `{ gtin, data, syntax, source, at, conflicts }`, so a
+  frame holding only an item's QR Code and a later frame holding only its
+  EAN-13 make one item. A new GTIN opens an item: mode 1 sends it at once,
+  mode 2 holds it until a QR Code or a Data Matrix of that GTIN arrives or
+  `windowMs` (400 by default) has passed, then sends the best pack seen, a
+  QR Code or a Data Matrix first, then the most elements. An item ends once
+  its GTIN has gone unseen for `windowMs`; two GTINs are two items, in pack
+  order, and an item carries the conflicts of its packs. `flush()` sends the
+  held items, `reset()` drops them, and a report without `retail` or in the
+  other mode throws a TypeError. Pure JavaScript, tested on a fake clock
+  without a WASM build (`camera-retail.unit.test.mjs`, run by
+  `scripts/build-wasm.sh`).
+
+### Changed
+
+- **The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0
+  text.** pana, the analyzer pub.dev runs on an upload, reads licenses from
+  that one file and finds both in it; this takes effect from the next
+  pub.dev upload of `qr_barcode_scanner`, since a published version does not
+  change (the 0.13.0 page keeps `license:mit` alone).
+
 ## 0.13.0 — 2026-12-08
 
 ### Added

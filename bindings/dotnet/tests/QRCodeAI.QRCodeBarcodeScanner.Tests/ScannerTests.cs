@@ -158,6 +158,66 @@ public class ScannerTests
         Assert.Equal("QRS-006", refusal.Code);
     }
 
+    // An EAN-13 and a QR Code Digital Link of one item are one pack. Mode 1 sends the EAN-13's
+    // digits, mode 2 the link's element string. Members and source index the report's detections.
+    [Fact]
+    public void RetailModesSendOnePackPerItem()
+    {
+        var item = Fixture("retail/r32-ean13-qr-dl-full.png");
+        var frame = Unbounded with { Profile = ScanProfile.Frame };
+        const string Link = "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231";
+
+        foreach (var off in new[] { null, "off" })
+        {
+            var report = Scanner.Scan(item, frame with { Retail = off });
+            Assert.Equal(
+                new[] { ("ean13", "9506000134352", "9506000134352"), ("qr_code", Link, Link) },
+                Contents(report));
+            using var parsed = JsonDocument.Parse(report.Json);
+            Assert.False(parsed.RootElement.TryGetProperty("retail", out _), $"retail {off}");
+        }
+
+        AssertRetail(Scanner.Scan(item, frame with { Retail = "mode1" }), "mode1", "ean13", "plain",
+            "9506000134352");
+        AssertRetail(Scanner.Scan(item, frame with { Retail = "mode2" }), "mode2", "qr_code",
+            "element_string", "010950600013435210L4827\u001d21S1001\u001d17271231");
+    }
+
+    private static void AssertRetail(
+        ScanReport report, string mode, string source, string syntax, string data)
+    {
+        using var parsed = JsonDocument.Parse(report.Json);
+        var detections = parsed.RootElement.GetProperty("detections").EnumerateArray()
+            .Select(found => found.GetProperty("symbology").GetString())
+            .ToList();
+        var retail = parsed.RootElement.GetProperty("retail");
+        Assert.Equal(mode, retail.GetProperty("mode").GetString());
+        Assert.False(retail.GetProperty("gtin_conflict").GetBoolean());
+        var pack = Assert.Single(retail.GetProperty("packs").EnumerateArray());
+        Assert.Equal("09506000134352", pack.GetProperty("gtin").GetString());
+        Assert.Equal("9506000134352", pack.GetProperty("gtin_native").GetString());
+        Assert.Equal(
+            new[] { detections.IndexOf("ean13"), detections.IndexOf("qr_code") }.Order().ToArray(),
+            pack.GetProperty("members").EnumerateArray().Select(member => member.GetInt32()).ToArray());
+        Assert.Equal(detections.IndexOf(source), pack.GetProperty("source").GetInt32());
+        Assert.Equal(syntax, pack.GetProperty("syntax").GetString());
+        Assert.Equal(data, pack.GetProperty("data").GetString());
+        Assert.False(pack.TryGetProperty("conflicts", out _));
+    }
+
+    [Theory]
+    [InlineData("mode9")]
+    [InlineData("Mode1")]
+    public void AnUnknownRetailModeIsRefusedWithTheOptionCode(string mode)
+    {
+        var refusal = Assert.Throws<ScanException>(
+            () => Scanner.ScanFrame(new byte[16 * 16 * 4], 16, 16, new ScanOptions { Retail = mode }));
+
+        Assert.Equal("ScanFailed", refusal.Case);
+        Assert.Equal("QRS-006", refusal.Code);
+        Assert.Contains($"invalid option `retail`: unknown retail mode `{mode}`", refusal.Message);
+    }
+
     [Fact]
     public void APresetAndSkippedAxesTogetherAreRefused()
     {

@@ -835,3 +835,76 @@ fn capabilities_is_exclusive_and_the_image_stays_required() {
     assert_eq!(nothing.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&nothing.stderr).contains("<IMAGE>"));
 }
+
+/// --retail adds what a point-of-sale scanner in that mode transmits and,
+/// on this QR Code, changes no detection; off and no flag add no key; a
+/// typo'd mode is a loud exit-2 carrying its code, never a scan with the
+/// block left out.
+#[test]
+fn retail_flag_adds_the_transmission_and_rejects_typos() {
+    let scan = |retail: Option<&str>| -> serde_json::Value {
+        let mut command = qrscan();
+        command.args(["--profile", "frame", "--budget-ms", "0"]);
+        if let Some(retail) = retail {
+            command.args(["--retail", retail]);
+        }
+        let out = command
+            .arg(fixture("payloads/gs1-digital-link.png"))
+            .output()
+            .unwrap();
+        assert_eq!(out.status.code(), Some(0), "retail {retail:?}");
+        serde_json::from_slice(&out.stdout).unwrap()
+    };
+    let gtin = "09506000134352";
+    let block = |mode: &str, syntax: &str, data: &str| {
+        serde_json::json!({
+            "mode": mode,
+            "gtin_conflict": false,
+            "packs": [
+                {"gtin": gtin, "members": [0], "source": 0, "syntax": syntax, "data": data}
+            ],
+        })
+    };
+    let plain = scan(None);
+    assert!(plain.get("retail").is_none(), "no flag adds no key");
+    assert!(scan(Some("off")).get("retail").is_none(), "off adds no key");
+    let one = scan(Some("mode1"));
+    assert_eq!(one["detections"], plain["detections"]);
+    assert_eq!(one["retail"], block("mode1", "plain", gtin));
+    let two = scan(Some("mode2"));
+    assert_eq!(two["detections"], plain["detections"]);
+    let sent = "010950600013435210LOT1\u{1d}17271231";
+    assert_eq!(two["retail"], block("mode2", "element_string", sent));
+
+    // the pretty view: one line per item, the GS escaped
+    let out = qrscan()
+        .args(["--pretty", "--retail", "mode2"])
+        .args(["--profile", "frame", "--budget-ms", "0"])
+        .arg(fixture("payloads/gs1-digital-link.png"))
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    let lines: Vec<String> = String::from_utf8(out.stdout)
+        .unwrap()
+        .lines()
+        .map(str::to_owned)
+        .collect();
+    let shown = "010950600013435210LOT1\\u{1d}17271231";
+    let pack = format!("gtin {gtin} · source 0 · members 0");
+    let line = format!("retail    mode2 · element_string {shown} · {pack}");
+    assert_line(&lines, &line);
+
+    let out = qrscan()
+        .args(["--retail", "mode9"])
+        .arg(fixture("payloads/gs1-digital-link.png"))
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(2), "typo'd mode = usage error");
+    assert!(out.stdout.is_empty(), "a refused option prints no report");
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("invalid option `retail`: unknown retail mode `mode9`")
+            && stderr.contains("[QRS-006]"),
+        "{stderr}"
+    );
+}

@@ -16,7 +16,7 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use qrcode_barcode_scanner::{Detection, ImageInput, ScanReport, Scanner, Versions};
+use qrcode_barcode_scanner::{Detection, ImageInput, RetailReport, ScanReport, Scanner, Versions};
 
 fn spec_path(rel: &str) -> std::path::PathBuf {
     std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../spec/{rel}"))
@@ -614,6 +614,79 @@ fn saturation_requires_its_three_flags() {
 }
 
 #[test]
+fn retail_report_objects_validate_and_their_negatives_do_not() {
+    // two items: a Digital Link alone, and an EAN-13 whose two symbols
+    // disagree on the lot
+    let conflict = "AI (10) differs between the symbols of this item: \
+                    L1 in detection 0, L2 in detection 2 (GenSpecs 4.15.1)";
+    let two_packs = serde_json::json!({
+        "mode": "mode2",
+        "gtin_conflict": true,
+        "packs": [
+            {
+                "gtin": "09506000134369",
+                "members": [1],
+                "source": 1,
+                "syntax": "element_string",
+                "data": "010950600013436910L4827\u{1d}21S1001\u{1d}17271231"
+            },
+            {
+                "gtin": "09506000134352",
+                "gtin_native": "9506000134352",
+                "members": [0, 2],
+                "source": 2,
+                "syntax": "element_string",
+                "data": "010950600013435210L2",
+                "conflicts": [conflict]
+            }
+        ]
+    });
+    let validator = definition("RetailReport");
+    let nothing = serde_json::json!({"mode": "mode1", "gtin_conflict": false, "packs": []});
+    for valid in [&two_packs, &nothing] {
+        assert!(validator.is_valid(valid), "{valid}");
+        // the serde types read it and write it back unchanged
+        let read: RetailReport = serde_json::from_value(valid.clone()).unwrap();
+        assert_eq!(&serde_json::to_value(&read).unwrap(), valid);
+    }
+    for (pointer, value) in [
+        ("/mode", serde_json::json!("off")),
+        ("/mode", serde_json::json!("mode3")),
+        ("/gtin_conflict", serde_json::json!(1)),
+        ("/packs/0/gtin", serde_json::json!("9506000134369")),
+        ("/packs/1/gtin_native", serde_json::json!("09506000134352")),
+        ("/packs/0/syntax", serde_json::json!("url")),
+        ("/packs/0/members", serde_json::json!([])),
+        ("/packs/1/members", serde_json::json!([0, -1])),
+        ("/packs/0/source", serde_json::json!(16)),
+        ("/packs/0/data", serde_json::json!("")),
+        ("/packs/1/conflicts", serde_json::json!([7])),
+    ] {
+        let mut negative = two_packs.clone();
+        *negative.pointer_mut(pointer).unwrap() = value;
+        assert!(!validator.is_valid(&negative), "{pointer}: {negative}");
+    }
+    for key in ["mode", "gtin_conflict", "packs"] {
+        let mut negative = two_packs.clone();
+        let removed = negative.as_object_mut().unwrap().remove(key);
+        assert!(removed.is_some(), "{key}");
+        assert!(!validator.is_valid(&negative), "without {key}");
+    }
+    for key in ["gtin", "members", "source", "syntax", "data"] {
+        let mut negative = two_packs.clone();
+        let removed = negative["packs"][0].as_object_mut().unwrap().remove(key);
+        assert!(removed.is_some(), "{key}");
+        assert!(!validator.is_valid(&negative), "without {key}");
+    }
+    // the option's domain: a report never carries `off`, the option does
+    let mode = definition("RetailMode");
+    for name in ["off", "mode1", "mode2"] {
+        assert!(mode.is_valid(&serde_json::json!(name)), "{name}");
+    }
+    assert!(!mode.is_valid(&serde_json::json!("mode3")));
+}
+
+#[test]
 fn fresh_scan_validates_against_the_spec_schema() {
     let validator = schema();
     let fixture = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -657,6 +730,8 @@ mod fresh_scan {
         config.formats = Vec::new();
         // no `--gs1-digital-link-legacy`
         config.gs1_digital_link_legacy = false;
+        // no `--retail`: off
+        config.retail = qrcode_barcode_scanner::RetailMode::Off;
         // No `--alpha-background`: the preset's mode stays. For
         // `--alpha-palette`, clap splits the argument at commas, and the
         // CLI's private parser refuses more than `MAX_ALPHA_PALETTE` colors

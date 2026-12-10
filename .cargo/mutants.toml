@@ -68,12 +68,12 @@ test_tool = "nextest"
 #   66:23 / 67:37  `%`→`+` inside is_multiple_of(2): +2 preserves parity
 #     and %2 preserves value mod 2 — same predicate.
 # lib.rs
-#   128:9  `Scanner::builder`→`Default::default()`: the fn body already IS
+#   130:9  `Scanner::builder`→`Default::default()`: the fn body already IS
 #     `ScannerBuilder::default()`, and the `-> ScannerBuilder` return type
 #     pins `Default::default()` to `<ScannerBuilder as Default>::default()`
 #     — the byte-identical call. No test can distinguish them. The killable
-#     builder siblings DISCARD state and ARE caught: `limits` (338:9) and
-#     `profile` (331:9) drop the argument, `build` (345:9) recurses through
+#     builder siblings DISCARD state and ARE caught: `limits` (345:9) and
+#     `profile` (338:9) drop the argument, `build` (352:9) recurses through
 #     `Scanner::default` until the stack overflows. This one alone is a true
 #     equivalent.
 #
@@ -81,11 +81,11 @@ test_tool = "nextest"
 #   Both replace `* 1_000.0` with `/ 1_000.0` in a stage-scope seconds→ms
 #   conversion (`started.elapsed().as_secs_f64() * 1_000.0`). They shrink the
 #   reported `ms` by 1e6 to a smaller-but-still-positive value.
-#   1240:49  Run::rescue_stage `ms`  ·  1550:49  Run::stage `ms`
+#   1247:49  Run::rescue_stage `ms`  ·  1557:49  Run::stage `ms`
 #   The three KILLABLE siblings are caught (ladder_mutant_kills): the `+ 1000`
 #   inflations blow past the `stage.ms <= total_ms` sub-interval invariant
-#   (1550 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
-#   `/ 1000` (2413:59, in Run::finish) drops total below a real stage's ms.
+#   (1557 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
+#   `/ 1000` (2420:59, in Run::finish) drops total below a real stage's ms.
 #   A STAGE-scope `/` has no machine-independent distinguisher: `ms` is a
 #   documented wall-clock field, explicitly excluded from the determinism
 #   contract (lib.rs §Deterministic + the determinism tests skip it), and
@@ -145,9 +145,9 @@ exclude_re = [
     "zigzag\\.rs:33:75: replace < with <= in reserved_cell",
     "zigzag\\.rs:66:23: replace % with \\+ in mask_bit",
     "zigzag\\.rs:67:37: replace % with \\+ in mask_bit",
-    "lib\\.rs:128:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
-    "ladder\\.rs:1240:49: replace \\* with / in Run",
-    "ladder\\.rs:1550:49: replace \\* with / in Run",
+    "lib\\.rs:130:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
+    "ladder\\.rs:1247:49: replace \\* with / in Run",
+    "ladder\\.rs:1557:49: replace \\* with / in Run",
     "bitstream\\.rs:342:42: replace \\| with \\^ in double_byte",
     "bitstream\\.rs:65:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",

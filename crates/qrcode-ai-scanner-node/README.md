@@ -168,6 +168,10 @@ Scan faults other than an abort carry `QRS-xxx` codes, including invalid input a
   `["qr_code", "ean13"]`. No reader of another symbology runs, and
   `report.trace.formats` says what was looked for. Unset or empty reads every
   symbology; an unknown name rejects with `[QRS-006]`.
+- `retail`: the GS1 retail transmit mode, `off`, `mode1` or `mode2`. `mode1`
+  adds `report.retail` with each item's GTIN, `mode2` with its richest GS1
+  data, one pack per GTIN with the detections it groups. Unset or `off` adds
+  no `retail` key; an unknown mode rejects with `[QRS-006]`.
 - `signal`: an `AbortSignal` already aborted at the call, or aborted while the
   task is queued, rejects with an `AbortError` DOMException. A running scan is
   not interrupted; it settles with its report or its own `[QRS-xxx]` fault.

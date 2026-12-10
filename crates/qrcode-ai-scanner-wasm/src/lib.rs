@@ -6,8 +6,8 @@
 //! `raw` as base64) — identical shape to the server/CLI surfaces.
 
 use qrcode_barcode_scanner::{
-    AlphaBackground, Capabilities, ImageInput, Limits, ScanConfig, ScanError, ScanProfile, Scanner,
-    ScoreCheck, ScorePreset, StressAxis, options,
+    AlphaBackground, Capabilities, ImageInput, Limits, RetailMode, ScanConfig, ScanError,
+    ScanProfile, Scanner, ScoreCheck, ScorePreset, StressAxis, options,
 };
 use serde::Serialize as _;
 use wasm_bindgen::prelude::*;
@@ -33,6 +33,7 @@ fn config_from(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<ScanProfile, JsError> {
     let profile = match name.as_deref() {
         None => ScanProfile::Full,
@@ -146,12 +147,21 @@ fn config_from(
     // QRS-006, never a scan silently widened back to all of them.
     let formats =
         ScanConfig::formats_from_names(&formats.unwrap_or_default()).map_err(|e| scan_error(&e))?;
+    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2`).
+    // Unset is off, which adds no `retail` key; an unknown name is QRS-006.
+    let retail = retail
+        .as_deref()
+        .map(RetailMode::from_name)
+        .transpose()
+        .map_err(|e| scan_error(&e))?
+        .unwrap_or_default();
     if budget_ms.is_none()
         && skip.is_empty()
         && checks.is_empty()
         && alpha.is_none()
         && palette.is_empty()
         && formats.is_empty()
+        && retail == RetailMode::Off
     {
         return Ok(profile);
     }
@@ -166,6 +176,7 @@ fn config_from(
     }
     config.alpha_palette = palette;
     config.formats = formats;
+    config.retail = retail;
     Ok(ScanProfile::Custom(config))
 }
 
@@ -226,6 +237,10 @@ fn run_scan(
 /// symbologies the host handles: no reader of another symbology runs, and
 /// the report says what was looked for (`trace.formats`). Unset or empty =
 /// every symbology; an unknown name rejects `[QRS-006]`.
+/// `retail` (`off` | `mode1` | `mode2`) selects the GS1 retail transmit
+/// mode: `mode1` adds `retail` with each item's GTIN, `mode2` with its
+/// richest GS1 data. Unset or `off` = no `retail` key; an unknown name
+/// rejects `[QRS-006]`.
 // allow, not expect: wasm_bindgen re-emits the fn — the lint fires on the
 // generated item, breaking #[expect] fulfillment tracking (napi precedent).
 #[allow(
@@ -245,6 +260,7 @@ pub fn scan_image(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<JsValue, JsError> {
     run_scan(
         ImageInput::encoded(bytes),
@@ -257,6 +273,7 @@ pub fn scan_image(
             alpha_palette,
             score_preset,
             formats,
+            retail,
         )?,
         max_dimension,
         max_pixels,
@@ -272,7 +289,7 @@ pub fn scan_image(
 /// meaning: `max_dimension`, `max_pixels`, `score_skip_axes`,
 /// `score_skip_checks`, `alpha_background` (transparent pixels of the
 /// frame flatten over it before luma), `alpha_palette`, `score_preset`,
-/// `formats`.
+/// `formats`, `retail`.
 // allow, not expect: the same wasm_bindgen re-emission as `scan_image`.
 #[allow(
     clippy::too_many_arguments,
@@ -293,6 +310,7 @@ pub fn scan_frame(
     alpha_palette: Option<Vec<String>>,
     score_preset: Option<String>,
     formats: Option<Vec<String>>,
+    retail: Option<String>,
 ) -> Result<JsValue, JsError> {
     run_scan(
         ImageInput::rgba8(data, width, height),
@@ -305,6 +323,7 @@ pub fn scan_frame(
             alpha_palette,
             score_preset,
             formats,
+            retail,
         )?,
         max_dimension,
         max_pixels,

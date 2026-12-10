@@ -39,6 +39,7 @@ on:
       - fixtures/clean/gen_v5_q.png
       - fixtures/eci/eci899-binary.png
       - fixtures/degraded/FAIL_1491ms_0_584c998c.png
+      - fixtures/retail/r32-ean13-qr-dl-full.png
 
 permissions:
   contents: read

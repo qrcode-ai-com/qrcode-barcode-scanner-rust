@@ -1,4 +1,4 @@
-// scan.test.mjs: S1-S24, the named-options surface of the BUILT pkg/ (run scripts/build-wasm.sh
+// scan.test.mjs: S1-S27, the named-options surface of the BUILT pkg/ (run scripts/build-wasm.sh
 // first; Node >= 22). scan.js (bindScanner, isFinal) on fake modules that record their arguments,
 // the ./auto loader's retry rule under a fake fetch, and the ./node entry on the real module.
 // Node only, never shipped. QRSCAN_SCAN_PACKAGE selects another package folder (default: ./pkg).
@@ -65,24 +65,25 @@ const FRAME = { data: new Uint8Array(16), width: 2, height: 2 };
 // One distinct value per option, so a value in the wrong position cannot pass.
 const EVERY = { profile: 'fast', formats: ['qr_code', 'ean13'], budgetMs: 250, maxDimension: 2048, maxPixels: 4000000,
   scoreSkipAxes: ['perspective'], scoreSkipChecks: ['uec'], scorePreset: 'capture', alphaBackground: '#f3f4f6',
-  alphaPalette: ['white', '#000000'] };
+  alphaPalette: ['white', '#000000'], retail: 'mode2' };
 // The index of each option among the arguments of the two functions, written from their
 // signatures: scan_image(bytes, profile, max_dimension, max_pixels, budget_ms, score_skip_axes,
-// score_skip_checks, alpha_background, alpha_palette, score_preset, formats) and
+// score_skip_checks, alpha_background, alpha_palette, score_preset, formats, retail) and
 // scan_frame(data, width, height, profile, budget_ms, max_dimension, max_pixels,
-// score_skip_axes, score_skip_checks, alpha_background, alpha_palette, score_preset, formats).
+// score_skip_axes, score_skip_checks, alpha_background, alpha_palette, score_preset, formats,
+// retail).
 const IMAGE_INDEX = { profile: 1, maxDimension: 2, maxPixels: 3, budgetMs: 4, scoreSkipAxes: 5, scoreSkipChecks: 6,
-  alphaBackground: 7, alphaPalette: 8, scorePreset: 9, formats: 10 };
+  alphaBackground: 7, alphaPalette: 8, scorePreset: 9, formats: 10, retail: 11 };
 const FRAME_INDEX = { profile: 3, budgetMs: 4, maxDimension: 5, maxPixels: 6, scoreSkipAxes: 7, scoreSkipChecks: 8,
-  alphaBackground: 9, alphaPalette: 10, scorePreset: 11, formats: 12 };
-const OPTION_LIST = 'profile, formats, budgetMs, retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes, '
+  alphaBackground: 9, alphaPalette: 10, scorePreset: 11, formats: 12, retail: 13 };
+const OPTION_LIST = 'profile, formats, retail, budgetMs, retryBudgetMs, maxDimension, maxPixels, scoreSkipAxes, '
   + 'scoreSkipChecks, scorePreset, alphaBackground, alphaPalette';
 
 test('S1 scan() passes every option to scan_image in its positional order', () => {
   const { calls, module } = recorder();
   bindScanner(module).scan(BYTES, EVERY);
   assert.deepEqual(calls, [['scan_image', [BYTES, 'fast', 2048, 4000000, 250, ['perspective'], ['uec'], '#f3f4f6',
-    ['white', '#000000'], 'capture', ['qr_code', 'ean13']]]]);
+    ['white', '#000000'], 'capture', ['qr_code', 'ean13'], 'mode2']]]);
   // The caller's own objects reach the module: the bytes and each array, not copies.
   const [, args] = calls[0];
   assert.equal(args[0], BYTES);
@@ -94,7 +95,7 @@ test('S2 scanFrame() passes every option to scan_frame in its positional order',
   const { calls, module } = recorder();
   bindScanner(module).scanFrame(FRAME, EVERY);
   assert.deepEqual(calls, [['scan_frame', [FRAME.data, 2, 2, 'fast', 250, 2048, 4000000, ['perspective'], ['uec'],
-    '#f3f4f6', ['white', '#000000'], 'capture', ['qr_code', 'ean13']]]]);
+    '#f3f4f6', ['white', '#000000'], 'capture', ['qr_code', 'ean13'], 'mode2']]]);
   assert.equal(calls[0][1][0], FRAME.data);
 });
 
@@ -104,10 +105,10 @@ test('S3 an option left out arrives as undefined, and each option alone lands in
     bindScanner(image.module).scan(BYTES, options);
     bindScanner(frame.module).scanFrame(FRAME, options);
     assert.deepEqual(image.calls, [['scan_image', [BYTES, undefined, undefined, undefined, undefined, undefined,
-      undefined, undefined, undefined, undefined, undefined]]]);
+      undefined, undefined, undefined, undefined, undefined, undefined]]]);
     // scanFrame names no profile of its own: undefined keeps the engine's default, frame.
     assert.deepEqual(frame.calls, [['scan_frame', [FRAME.data, 2, 2, undefined, undefined, undefined, undefined,
-      undefined, undefined, undefined, undefined, undefined, undefined]]]);
+      undefined, undefined, undefined, undefined, undefined, undefined, undefined]]]);
   }
   assert.deepEqual(Object.keys(IMAGE_INDEX).sort(), Object.keys(EVERY).sort());
   assert.deepEqual(Object.keys(FRAME_INDEX).sort(), Object.keys(EVERY).sort());
@@ -115,10 +116,10 @@ test('S3 an option left out arrives as undefined, and each option alone lands in
     const image = recorder(), frame = recorder();
     bindScanner(image.module).scan(BYTES, { [key]: value });
     bindScanner(frame.module).scanFrame(FRAME, { [key]: value });
-    const wantImage = new Array(11).fill(undefined);
+    const wantImage = new Array(12).fill(undefined);
     wantImage[0] = BYTES;
     wantImage[IMAGE_INDEX[key]] = value;
-    const wantFrame = new Array(13).fill(undefined);
+    const wantFrame = new Array(14).fill(undefined);
     wantFrame.splice(0, 3, FRAME.data, 2, 2);
     wantFrame[FRAME_INDEX[key]] = value;
     assert.deepEqual(image.calls, [['scan_image', wantImage]], `scan: ${key}`);
@@ -337,7 +338,7 @@ test('S11 scan.js imports nothing, and ./scan and ./auto import without WebAssem
   assert.deepEqual(JSON.parse(child.stdout.trim().split('\n').pop()), {
     scan: ['bindScanner', 'isFinal'],
     auto: ['ScannerInitError', 'createScannerLoader', 'isFinal', 'loadScanner', 'scannerCapabilities'],
-    lengths: [11, 13], loaded: 'wasm_unavailable', fetchCalls: 0 });
+    lengths: [12, 14], loaded: 'wasm_unavailable', fetchCalls: 0 });
   // The forms a bundler rewrites stay literal in the loader.
   const source = readFileSync(packaged('auto.js'), 'utf8');
   assert.equal(source.split("import('./qrcode-barcode-scanner.js')").length, 2);
@@ -750,5 +751,61 @@ test('S24 a formats name the engine does not know throws, on scan() and scanFram
   for (const formats of [['qr_kode'], ['qr_code', 'ean_13']]) {
     assert.throws(() => scanner.scan(mixed, { ...UNBUDGETED, formats }), Error, `scan: ${formats}`);
     assert.throws(() => scanner.scanFrame(pngFrame(mixed), { ...UNBUDGETED, formats }), Error, `scanFrame: ${formats}`);
+  }
+});
+
+// ---- retail on the real module -----------------------------------------------------------
+// S25 to S27 need the module that reads the trailing `retail` argument: an older module ignores
+// an argument past its last one, adds no `retail` key and refuses no mode.
+
+// An EAN-13 and a QR Code Digital Link of one item: one pack. Members and source are indexes in
+// the report's own detections, resolved here by symbology.
+const RETAIL_ITEM = 'retail/r32-ean13-qr-dl-full.png';
+const RETAIL_LINK = 'https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231';
+const RETAIL_CODES = [['ean13', '9506000134352'], ['qr_code', RETAIL_LINK]];
+const UNBUDGETED_FRAME = { profile: 'frame', budgetMs: 0 };
+const detectionAt = (report, symbology) => report.detections.findIndex((d) => d.symbology === symbology);
+const retailOf = (report, mode, source, syntax, data) => ({ mode, gtin_conflict: false, packs: [{
+  gtin: '09506000134352',
+  gtin_native: '9506000134352',
+  members: [detectionAt(report, 'ean13'), detectionAt(report, 'qr_code')].sort((a, b) => a - b),
+  source: detectionAt(report, source),
+  syntax,
+  data,
+}] });
+const MODE1_DATA = '9506000134352';
+const MODE2_DATA = '010950600013435210L4827\u001d21S1001\u001d17271231';
+
+test('S25 without retail, and with retail off, the report has no retail key', async () => {
+  const scanner = await node.loadScanner();
+  const item = fixture(RETAIL_ITEM);
+  for (const retail of [undefined, 'off']) {
+    const report = scanner.scan(item, { ...UNBUDGETED_FRAME, retail });
+    assert.deepEqual(codes(report), RETAIL_CODES, `retail ${retail}`);
+    assert.equal(Object.hasOwn(report, 'retail'), false, `retail ${retail}: no key, not even null`);
+  }
+  assert.equal(Object.hasOwn(scanner.scanFrame(pngFrame(item), UNBUDGETED_FRAME), 'retail'), false);
+});
+
+test('S26 retail mode1 sends the EAN-13 digits and mode2 the link element string, on scan() and scanFrame()', async () => {
+  const scanner = await node.loadScanner();
+  const item = fixture(RETAIL_ITEM), frame = pngFrame(item);
+  for (const [call, input] of [['scan', item], ['scanFrame', frame]]) {
+    const one = scanner[call](input, { ...UNBUDGETED_FRAME, retail: 'mode1' });
+    assert.deepEqual(codes(one), RETAIL_CODES, `${call} mode1`);
+    assert.deepEqual(one.retail, retailOf(one, 'mode1', 'ean13', 'plain', MODE1_DATA), `${call} mode1`);
+    const two = scanner[call](input, { ...UNBUDGETED_FRAME, retail: 'mode2' });
+    assert.deepEqual(two.retail, retailOf(two, 'mode2', 'qr_code', 'element_string', MODE2_DATA), `${call} mode2`);
+  }
+});
+
+test('S27 a retail mode the engine does not know throws QRS-006, on scan() and scanFrame()', async () => {
+  const scanner = await node.loadScanner();
+  const item = fixture(RETAIL_ITEM);
+  for (const retail of ['mode9', 'Mode1', '']) {
+    const message = `invalid option \`retail\`: unknown retail mode \`${retail}\`; expected off | mode1 | mode2 [QRS-006]`;
+    assert.throws(() => scanner.scan(item, { ...UNBUDGETED_FRAME, retail }), { message }, `scan: ${retail}`);
+    assert.throws(() => scanner.scanFrame(pngFrame(item), { ...UNBUDGETED_FRAME, retail }), { message },
+      `scanFrame: ${retail}`);
   }
 });

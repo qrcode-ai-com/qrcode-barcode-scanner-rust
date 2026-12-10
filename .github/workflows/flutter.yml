@@ -80,8 +80,9 @@ jobs:
           path: flutter-artifact/
           if-no-files-found: error
 
-  # Host gate: analyze + the report.dart contract tests, plus a FRB regen-drift
-  # check so a change to rust/src/api/*.rs without re-running `generate` fails CI.
+  # Host gate: analyze + the report.dart contract tests, pana's license
+  # detection on the staged package, plus a FRB regen-drift check so a change
+  # to rust/src/api/*.rs without re-running `generate` fails CI.
   test:
     needs: stage
     runs-on: ubuntu-24.04
@@ -123,6 +124,17 @@ jobs:
       - name: inspect the pub.dev package
         working-directory: .
         run: python3 scripts/package-inspect.py flutter --package-root /tmp/flutter-validation/bindings/flutter --strict --release-set
+      # pub.dev records a package's licenses from what pana, its analyzer,
+      # detects in the root file named LICENSE. Run pana's own detection on
+      # the staged root the inspection above dry-runs, with the Dart this job
+      # already installed and the pana that scripts/pana-license-check pins
+      # in its lockfile: the step fails unless pana records exactly MIT and
+      # Apache-2.0. The order of the two texts is the stager's check.
+      - name: pana records MIT and Apache-2.0 for the staged package
+        working-directory: scripts/pana-license-check
+        run: |
+          dart pub get --enforce-lockfile
+          dart run bin/pana_license_check.dart /tmp/flutter-validation/bindings/flutter
       - run: flutter analyze
       - name: supply the candidate goldens outside the pub package
         working-directory: .
