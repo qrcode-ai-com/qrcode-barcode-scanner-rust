@@ -120,6 +120,22 @@ class LicensingTests(unittest.TestCase):
                 with self.subTest(path=path, name=name):
                     self.assertEqual((ROOT / path / name).read_bytes(), source.read_bytes())
 
+    def test_swift_package_carries_the_apache_text_and_the_gs1_notice(self):
+        # The xcframework holds the engine: the workflow copies the notices into it, pack refuses
+        # it without them, the satellite takes the same files from the pinned engine commit, and
+        # LICENSE-NOTES.md states the terms of the engine that satellite.json pins.
+        pin = json.loads((ROOT / 'bindings/swift/package/satellite.json').read_text())
+        stage = (ROOT / 'scripts/stage-swift-package.py').read_text()
+        workflow = (ROOT / '.github/workflows/swift-package.yml').read_text()
+        for name, path in (('LICENSE-APACHE-2.0', 'crates/qrcode-ai-scanner/LICENSE-APACHE-2.0'),
+                           ('NOTICE', 'crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE'),
+                           ('LICENSING.md', 'LICENSING.md')):
+            with self.subTest(name=name):
+                self.assertIn(f'"{name}": "{path}"', stage)
+                self.assertIn(f' {path} ', workflow)
+        self.assertIn(f"For engine {pin['engine']['tag'][1:]} this is `MIT AND Apache-2.0`",
+                      ' '.join((ROOT / 'bindings/swift/package/LICENSE-NOTES.md').read_text().split()))
+
     def test_flutter_guide_keeps_the_published_terms(self):
         flutter_guide = (ROOT / 'docs/api/flutter.mdx').read_text()
         self.assertNotIn('almost always needs', flutter_guide)
