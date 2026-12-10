@@ -35,14 +35,16 @@ release or sends a submission is the owner's; no workflow performs it.
 | Binary target | `QrcodeAiScannerFFI`, the zip `QrcodeAiScannerFFI.xcframework.zip` of the engine's release `swift-vX.Y.Z` |
 | Platforms | iOS 13 (`arm64`), iOS simulator (`arm64`, `x86_64`), macOS 11 (`arm64`, `x86_64`) |
 | Engine | the tag `bindings/swift/package/satellite.json` pins, with its full commit |
-| License | the pinned engine version's (`LICENSE` of the satellite, copied from that tag); `LICENSE-NOTES.md` says which part each license covers |
+| License | the pinned engine version's (`LICENSE`, `LICENSE-APACHE-2.0` and `NOTICE` of the satellite, copied from that tag); `LICENSE-NOTES.md` says which part each license covers |
 | Package version | `X.Y.Z`, a tag of the satellite repository |
 
 `satellite.json` pins the engine tag, the package version, the release tag `swift-vX.Y.Z` and the
-sha256 of the zip. The pinned engine today is the published engine tag `v0.12.3`, whose source
-is licensed MIT, so the package 0.12.3 is distributed under the MIT License. Engine tags through
-`v0.11.0` were licensed AGPL-3.0-or-later, and a package built from one of them would carry that
-license (decision 12, which is the owner's). Moving the pin to a later engine tag is one reviewed
+sha256 of the zip. The pinned engine today is the published engine tag `v0.13.0`, which holds the
+GS1 Barcode Syntax Dictionary under the Apache License 2.0, so the package 0.13.0 is distributed
+under `MIT AND Apache-2.0`, with the GS1 `NOTICE` ([LICENSING.md](../../LICENSING.md)). Engine
+tags `v0.12.0` to `v0.12.3` were licensed MIT. Engine tags through `v0.11.0` were licensed
+AGPL-3.0-or-later, and a package built from one of them would carry that license (decision 12,
+which is the owner's). Moving the pin to a later engine tag is one reviewed
 change of that file: a new zip, a new checksum, a new package version.
 
 ## Where the built files are
