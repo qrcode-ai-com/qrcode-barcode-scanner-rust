@@ -3,8 +3,8 @@ name: qrcode-barcode-scanner
 description: Decode QR codes and barcodes from local images and report the scanner's original payload bytes, detections and scannability judgment. Use for supplied image files or generated QR checks.
 license: MIT
 metadata:
-  version: "0.2.4"
-  engine: "@qrcode-ai-com/qrcode-barcode-scanner@0.12.3"
+  version: "0.2.5"
+  engine: "@qrcode-ai-com/qrcode-barcode-scanner@0.13.0"
 ---
 
 # QR Code & Barcode Scanner
@@ -16,7 +16,7 @@ Scan the supplied image locally with `scripts/scan.mjs`. Quote decoded text exac
 Use Node.js 22+ on a supported native platform. Set `skill_dir` to the installed skill directory (`{baseDir}` in OpenClaw) and `image_file` to the supplied image. Set `runtime` to the plugin’s prepared engine directory or install the engine in a project-local directory outside the skill, such as `.qrcode-barcode-scanner-runtime`:
 
 ```sh
-npm install --prefix "$runtime" --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.12.3
+npm install --prefix "$runtime" --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.13.0
 ```
 
 Pass paths as individual process arguments. In a shell, quote the variables and keep `--` before the filename. The helper loads the pinned native package from this runtime and rejects stale dependencies, native overrides and paths that escape it.
@@ -44,7 +44,7 @@ Parse stdout on exit **0** (at least one detection) and **1** (valid empty repor
 
 Check the helper with the [mixed reference image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/agents-v0.3.6/fixtures/symbology/mixed-code128-qr.png) locally. Its QR decodes to `https://qrc-ai.com/76xMa` and its Code 128 to `STOCK-4827`. Validate the user’s image against their own expected content.
 
-See the [versioned report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/spec/01-report.md) and [score contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/spec/04-score.md). QR Code AI provides [QR](https://qrcode-ai.com/en-US/qr-code-scanner/skills) and [barcode](https://qrcode-ai.com/en-US/barcode-scanner/skills) agent guides, [QR](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode](https://qrcode-ai.com/en-US/barcode-scanner) browser scanners, and [QR](https://qrcode-ai.com/en-US/qr-code-generator) and [barcode](https://qrcode-ai.com/en-US/barcode-generator) generators.
+See the [versioned report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/01-report.md) and [score contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/04-score.md). QR Code AI provides [QR](https://qrcode-ai.com/en-US/qr-code-scanner/skills) and [barcode](https://qrcode-ai.com/en-US/barcode-scanner/skills) agent guides, [QR](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode](https://qrcode-ai.com/en-US/barcode-scanner) browser scanners, and [QR](https://qrcode-ai.com/en-US/qr-code-generator) and [barcode](https://qrcode-ai.com/en-US/barcode-generator) generators.
 
 ## About this skill
 
@@ -145,7 +145,7 @@ Codes of different formats in the same image come back in one report.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
