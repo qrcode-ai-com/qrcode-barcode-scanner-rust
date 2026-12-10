@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wrap the verified 0.12.3 CLI in a Debian binary package.
+# Wrap the verified 0.13.0 CLI in a Debian binary package.
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -11,11 +11,11 @@ architecture=$1
 case "$architecture" in
   amd64)
     target=x86_64-unknown-linux-gnu
-    binary_sha256=96ab5c6460962fcab9572a54eaf3a9e5f15dd51f26b06de434fe710c32437518
+    binary_sha256=067af1ad219ab3bd546a62b051c5638e71c3acd6f5c6cb02be837451d3f09cdb
     ;;
   arm64)
     target=aarch64-unknown-linux-gnu
-    binary_sha256=4cb70c429adbc3208091876b5968c1200c89ff7a3242983a8b4c5d3efa03ccb7
+    binary_sha256=aad0b5c8e231af554454bd0a7d00a5dbbed11c5ab21b5246c7c04ec0607006dd
     ;;
   *)
     echo "Unsupported Debian architecture: $architecture" >&2
@@ -24,11 +24,11 @@ case "$architecture" in
 esac
 
 package=qrcode-barcode-scanner
-version=0.12.3
+version=0.13.0
 archive_stem="$package-cli-$version-$target"
 source_archive="$package-cli-$version-source.tar.gz"
 checksums="$package-cli-$version-SHA256SUMS"
-checksums_sha256=2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2
+checksums_sha256=d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
 input_dir=$(cd -- "$2" && pwd)
 output_dir=$(cd -- "$3" && pwd)
 filename="${package}_${version}-1_${architecture}.deb"
@@ -51,28 +51,32 @@ tar -xOzf "$archive" "$archive_stem/qrscan" >"$root/usr/bin/qrscan"
 chmod 0755 "$root/usr/bin/qrscan"
 printf '%s  %s\n' "$binary_sha256" "$root/usr/bin/qrscan" | sha256sum --strict --check
 
-for file in COPYRIGHT-rust-std.html LICENSE LICENSE-APACHE-2.0 LICENSING.md README.md SOURCE.md THIRD-PARTY-LICENSES.txt THIRD-PARTY.md build-info.json; do
+for file in COPYRIGHT-rust-std.html LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE README.md SOURCE.md THIRD-PARTY-LICENSES.txt THIRD-PARTY.md build-info.json; do
   tar -xOzf "$archive" "$archive_stem/$file" >"$docdir/$file"
 done
 
 cat >"$docdir/copyright" <<'COPYRIGHT'
-QR Code & Barcode Scanner is distributed under the MIT License. See LICENSE
-and LICENSING.md in this directory for the license text and details.
+QR Code & Barcode Scanner is distributed under the MIT License and the
+Apache License 2.0, both at once (MIT AND Apache-2.0): MIT for the
+project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary,
+the tables and checks generated or rewritten from it, and the reader code
+derived from rxing. See LICENSE, LICENSE-APACHE-2.0, NOTICE and LICENSING.md
+in this directory for the license texts, the GS1 notice and the details.
 
-THIRD-PARTY.md, THIRD-PARTY-LICENSES.txt, LICENSE-APACHE-2.0 and
-COPYRIGHT-rust-std.html retain upstream third-party notices and licenses.
+THIRD-PARTY.md, THIRD-PARTY-LICENSES.txt and COPYRIGHT-rust-std.html
+retain upstream third-party notices and licenses.
 
 Corresponding source for the executable and its build inputs is identified
 in SOURCE.md and build-info.json. The release source archive is available at:
-https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-source.tar.gz
+https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-source.tar.gz
 COPYRIGHT
 
 gzip -n -9 >"$docdir/changelog.Debian.gz" <<'CHANGELOG'
-qrcode-barcode-scanner (0.12.3-1) stable; urgency=medium
+qrcode-barcode-scanner (0.13.0-1) stable; urgency=medium
 
-  * Package the official QR Code & Barcode Scanner 0.12.3 Linux CLI.
+  * Package the official QR Code & Barcode Scanner 0.13.0 Linux CLI.
 
- -- QR Code AI <contact@qrcode-ai.com>  Wed, 02 Dec 2026 22:35:47 +0000
+ -- QR Code AI <contact@qrcode-ai.com>  Tue, 08 Dec 2026 22:25:42 +0000
 CHANGELOG
 
 installed_size=$(find "$root/usr" -type f -printf '%s\n' \
