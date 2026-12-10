@@ -34,7 +34,7 @@ on:
         default: all
       pubdev_version:
         description: The exact qr_barcode_scanner version pubdev-package and pubdev-package-ios add from pub.dev
-        default: "0.12.3"
+        default: "0.13.0"
   pull_request:
     paths:
       - .github/workflows/destination-acceptance.yml
@@ -57,9 +57,9 @@ concurrency:
 env:
   # The public release the consumer installs, and the sha256 of its checksum list.
   RELEASE_REPOSITORY: qrcode-ai-com/qrcode-barcode-scanner
-  RELEASE_TAG: v0.12.3
-  RELEASE_VERSION: 0.12.3
-  SUMS_SHA256: 2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2
+  RELEASE_TAG: v0.13.0
+  RELEASE_VERSION: 0.13.0
+  SUMS_SHA256: d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
 
 jobs:
   self-test:
@@ -572,7 +572,7 @@ jobs:
     timeout-minutes: 45
     env:
       PACKAGE: qr_barcode_scanner
-      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.12.3' }}
+      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.13.0' }}
       # What the 3.50.1 template builds with, as flutter.yml's flutter-3.50 leg checks it.
       EXPECTED_FLUTTER: 3.50.1
       EXPECTED_GRADLE: 9.5.0
@@ -800,7 +800,7 @@ jobs:
     timeout-minutes: 60
     env:
       PACKAGE: qr_barcode_scanner
-      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.12.3' }}
+      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.13.0' }}
       EXPECTED_FLUTTER: 3.50.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -4,7 +4,7 @@ description: "Decode and grade your first QR on every surface."
 ---
 
 <Note>
-The five runtime entry points below are public in **0.12.3**: Rust core, CLI,
+The five runtime entry points below are public in **0.13.0**: Rust core, CLI,
 Node native, browser WASM and Python. Install and import the new package names
 together. Native Node platform dependencies are selected automatically; the
 browser package uses one portable WASM. See the
@@ -14,7 +14,7 @@ browser package uses one portable WASM. See the
 <Tabs>
   <Tab title="Rust">
     ```bash
-    cargo add qrcode-barcode-scanner@=0.12.3
+    cargo add qrcode-barcode-scanner@=0.13.0
     ```
 
     ```rust
@@ -42,7 +42,7 @@ browser package uses one portable WASM. See the
 
   <Tab title="Node">
     ```bash
-    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.12.3
+    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.13.0
     ```
 
     ```js
@@ -68,7 +68,7 @@ browser package uses one portable WASM. See the
 
   <Tab title="Browser (WASM)">
     ```bash
-    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.3
+    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0
     ```
 
     ```ts
@@ -98,7 +98,7 @@ browser package uses one portable WASM. See the
 
   <Tab title="CLI">
     ```bash
-    cargo install qrcode-barcode-scanner-cli --version 0.12.3 --locked
+    cargo install qrcode-barcode-scanner-cli --version 0.13.0 --locked
 
     qrscan image.png            # full ScanReport JSON on stdout
     qrscan image.png --pretty   # human summary (incl. the ISO grade card)
@@ -116,7 +116,7 @@ browser package uses one portable WASM. See the
     Install the public PyPI package; a matching wheel needs no Rust toolchain:
 
     ```bash
-    python -m pip install qrcode-barcode-scanner==0.12.3
+    python -m pip install qrcode-barcode-scanner==0.13.0
     ```
 
     ```python
@@ -129,7 +129,7 @@ browser package uses one portable WASM. See the
         print(d["content"]["text"], d["payload"]["kind"], (report["score"] or {}).get("value"))
     ```
 
-    The 0.12.3 `abi3` wheel tags declare CPython 3.8 → 3.14 compatibility, and
+    The 0.13.0 `abi3` wheel tags declare CPython 3.8 → 3.14 compatibility, and
     the next release's 3.9 → 3.14; this is not a test of every interpreter
     version. Types ship (`qrcode_barcode_scanner.pyi`).
   </Tab>
