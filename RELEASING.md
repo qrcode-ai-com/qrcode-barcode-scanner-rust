@@ -1716,9 +1716,20 @@ substitute a rebuild.
 The publisher compares the tagged tree with the BOM: the workspace version must
 equal the BOM version, and the ten pinned files must hash to their recorded
 values. The `oci-v` tag therefore goes on a commit of `main` that holds this BOM
-and leaves those files unchanged, before the next version bump. Until its tag run
-and its **public-pull** dispatch have passed, this image is prepared, not
-published.
+and leaves those files unchanged, before the next version bump.
+
+Published on 10 December 2026: the `oci-v0.13.0` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615406264)
+pushed index `sha256:4fad14ab9968fef23603a167a80fc327b0fac30140a973744734a3185bc23a8a`
+(AMD64 manifest `sha256:cf0f537c2e021d5771e851ec034baf32ffa3056b834611f75d6764a8cf62f3c4`, ARM64 manifest
+`sha256:e6df3ef80afaf067e4922073e04e458ce948ce10a50c5a6c26de88934bdeb6d6`) under the tag `0.13.0`, after
+`0.13.0-amd64` and `0.13.0-arm64`. Its receipt is the `qrscan-oci-published`
+artifact of that run. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615973796) passed
+on both native architectures; its receipts are `qrscan-oci-public-<architecture>`.
+`published.json` records the index, and the weekly `image-advisories` job of
+`deep-checks` scans this image again through this recipe folder. When this
+publication was recorded, the tag `0.13.0` was not yet added to the repository
+in the Artifact Hub control panel, so Artifact Hub still listed the previous
+image as its latest version.
 
 ### OCI 0.12.3 — the last image under MIT alone, retained
 
@@ -1786,7 +1797,9 @@ on both native architectures; its receipts are `qrscan-oci-public-<architecture>
 was added to the repository in the Artifact Hub control panel the same day, at
 about 11:44 UTC, as an immutable tag like the earlier version tags; the next tracker
 pass listed 0.12.3 as the latest version of the package, read from the public API
-at 12:03 UTC.
+at 12:03 UTC. From 10 December 2026 that job scans the 0.13.0 image instead,
+which is built on the same base index with the same seven packages; on that
+date the same scanner listed no finding on this image.
 
 ### OCI 0.12.2 — the first image with no shell, retained
 

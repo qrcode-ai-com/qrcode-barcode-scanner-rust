@@ -40,7 +40,7 @@ publication here. The public ClawHub
 skill 0.2.4 and OpenClaw bundle 0.2.6 run the MIT engine 0.12.3. The MCP adapter is 0.3.6
 on npm, on the MIT engine 0.12.3, and the Official MCP Registry lists 0.3.6. The
 skill 0.2.4 is also published as files on the release `agents-v0.3.6`, and the MCP Bundle 0.3.6
-on the release `mcpb-v0.3.6`. Homebrew and GHCR distribute the CLI
+on the release `mcpb-v0.3.6`. GHCR distributes the CLI 0.13.0, and Homebrew the CLI
 0.12.3. See the [distribution guide](distribution/README.md) for coordinates
 and platform evidence. The initial engine npm uploads were manual. The adapter
 0.3.1 to 0.3.6 and PyPI uploads have their own trusted publishing evidence.
