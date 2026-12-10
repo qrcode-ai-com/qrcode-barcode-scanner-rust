@@ -4,7 +4,7 @@ description: "One portable WASM for verify flows and live camera, with checked l
 ---
 
 <Note>
-[`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.12.3)
+[`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.13.0)
 is public on npm. It ships one portable WASM module plus the included camera,
 overlay and optional destination modules. The old `@supernovae-st` 0.10.1
 package remains historical and does not provide those new entries. See the
@@ -12,7 +12,7 @@ package remains historical and does not provide those new entries. See the
 </Note>
 
 ```bash
-npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.3
+npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0
 ```
 
 `wasm-pack` web target: the `.wasm` resolves via `import.meta.url`.
@@ -98,6 +98,7 @@ const live = scanner.scanFrame(
 |---|---|---|
 | `profile` | `profile` | `"full"`, `"fast"` or `"frame"`; left out, `scan` uses `full` and `scanFrame` uses `frame` |
 | `formats` | `formats` | the symbologies to read, by the names a report uses (`capabilities().symbologies` lists them); left out or empty, every symbology |
+| `retail` | `retail` | the GS1 retail transmit mode, `"off"`, `"mode1"` or `"mode2"`; `mode1` and `mode2` add `report.retail`, left out or `off` adds no key |
 | `budgetMs` | `budget_ms` | the time budget in ms; `0` removes the limit (domain in the warning below) |
 | `retryBudgetMs` | none | the budget of one second scan, run only when the first report is not final; `0` removes the limit for that scan |
 | `maxDimension`, `maxPixels` | `max_dimension`, `max_pixels` | input caps, whole numbers from 1 |
@@ -109,9 +110,9 @@ const live = scanner.scanFrame(
   lists the accepted keys, so a misspelling such as `budget_ms` is never
   ignored.
 - **Values.** The engine checks each value and throws as it does for a
-  positional call: `[QRS-006]` for a number outside its domain or an unknown
-  `formats` name, and an error without a code for an unknown profile, axis
-  or check name.
+  positional call: `[QRS-006]` for a number outside its domain, an unknown
+  `formats` name or an unknown `retail` mode, and an error without a code for
+  an unknown profile, axis or check name.
 - **Inputs.** `scan` takes a `Uint8Array` (a Node `Buffer` is one) or an
   `ArrayBuffer`. `scanFrame` takes an `ImageData`, or any
   `{ data, width, height }` whose `data` is a `Uint8Array` or a
@@ -161,18 +162,20 @@ await init(); // once — fetches + instantiates the .wasm
 // encoded bytes (PNG/JPEG/WebP/GIF)
 // args: bytes, profile?, max_dimension?, max_pixels?, budget_ms?,
 //       score_skip_axes?, score_skip_checks?, alpha_background?,
-//       alpha_palette?, score_preset?, formats?
+//       alpha_palette?, score_preset?, formats?, retail?
 //       (alpha_background: "auto" | "white" | "black" | "none" | "#rrggbb"
 //        — the background under transparent pixels; result in report.alpha)
 //       (formats, from 0.12.1: the symbologies to read, such as ["qr_code"];
 //        absent or empty reads them all)
+//       (retail: the GS1 retail transmit mode, "mode1" or "mode2", which adds
+//        report.retail; absent or "off" adds no key)
 const report = scan_image(bytes, "full", undefined, undefined, 1500);
 
 // raw RGBA frames (live camera) — defaults to the `frame` profile
 // args: data, width, height, profile?, budget_ms?, then scan_image's other
 //       options in its order: max_dimension?, max_pixels?, score_skip_axes?,
 //       score_skip_checks?, alpha_background?, alpha_palette?, score_preset?,
-//       formats?
+//       formats?, retail?
 const ctx = canvas.getContext("2d")!;
 const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
 const frame = scan_frame(new Uint8Array(img.data.buffer),
@@ -383,6 +386,46 @@ can take that long where your page runs, raise `staleMs`, and `reacquireMs`
 with it, since it must stay at least `staleMs`. The cost: when the evidence
 stops (a stalled camera, a hung decoder, reports cut by their budget), an
 outline stays at its last measured position for up to `staleMs`.
+
+### Retail items
+
+A scan with the `retail` [named option](#named-options) reports one pack per
+GTIN for each frame (spec/02 § Retail transmit mode). A point-of-sale host
+wants one message per item, even when one frame holds only the item's QR Code
+and a later frame only its EAN-13. `createRetailWindow(options)` groups the
+packs of consecutive reports into items and sends each item once.
+
+```ts
+import { createRetailWindow } from "@qrcode-ai-com/qrcode-barcode-scanner-wasm/camera";
+
+const items = createRetailWindow({
+  mode: "mode2", // the mode every scan runs in: { retail: "mode2" }
+  onItem: (item) => sendToRegister(item.data), // { gtin, data, syntax, source, at, conflicts }
+});
+// in createCameraScanner's onResult: (report) => items.push(report)
+// when the session stops: items.flush()
+```
+
+- **Items.** A pack whose GTIN no open item holds opens an item. Two GTINs in
+  one frame are two items, in pack order, and a pack of an open item is
+  absorbed.
+- **Mode 1** sends the item at once, with the data of the pack that opened it.
+- **Mode 2** holds the item until a pack of that GTIN from a QR Code or a Data
+  Matrix arrives, or until `windowMs` after it opened, then sends the best pack
+  seen: a QR Code or a Data Matrix first, then the most GS1 elements, then the
+  first seen, as the engine ranks a pack's source within one image.
+- **Window.** `windowMs` is 400 by default, finite and positive (point-of-sale
+  scanners typically use 200 to 700 ms). An item ends once its GTIN has gone
+  unseen for `windowMs`: an item held in view is sent once, and the same GTIN
+  after a gap is a new item.
+- **Item.** `{ gtin, data, syntax, source, at, conflicts }`: `source` is the
+  symbology of the detection the data comes from, `at` the clock time of the
+  report whose pack was sent, and `conflicts` the conflicts of the item's
+  packs until it was sent, each once.
+- **Control.** `flush()` sends the held items in opening order and ends every
+  item; `reset()` ends them without sending. `push()` throws a TypeError,
+  before any change, for a report without `retail` or with the other mode.
+  `clock` takes the tracker's form (`now`, `setTimeout`, `clearTimeout`).
 
 ### Overlay
 

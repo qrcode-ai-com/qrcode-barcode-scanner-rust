@@ -296,6 +296,7 @@ without any scans as the engine does by default:
 | --- | --- | --- |
 | `profile` | string | `'full'`, `'fast'` or `'frame'`. Left out, `scan_image` uses `full` and `scan_frame` uses `frame`. |
 | `formats` | array of strings | The symbologies to read, by the names a report uses, such as `'qr_code'`. Left out or empty, every symbology is read. |
+| `retail` | string | The GS1 retail transmit mode: `'off'`, `'mode1'` or `'mode2'`. `'mode1'` and `'mode2'` add `report.retail`; left out or `'off'`, the report has none. |
 | `budgetMs` | number | The time budget in milliseconds, in place of the profile's. `0` runs the scan to its end. |
 | `retryBudgetMs` | number | The budget of one second scan, which runs only when the time budget cut the first. `0` runs that scan to its end. |
 | `maxDimension`, `maxPixels` | number | The largest accepted width or height, and the largest pixel count. |

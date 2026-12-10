@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.12.3.json"
+manifest = "v0.13.0.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -44,8 +44,16 @@ why = "The recipe and record of the 0.12.3 container image: its inputs, labels a
 paths = ["distribution/docker/v0.12.3/**"]
 
 [[frozen]]
+why = "The recipe and record of the 0.13.0 container image: its inputs, labels and receipts pin the 0.13.0 release by hash, and its release BOM pins the recipe files."
+paths = ["distribution/docker/v0.13.0/**"]
+
+[[frozen]]
 why = "Written by its package manager. Regenerate it with that tool."
 paths = ["Cargo.lock", "**/Cargo.lock", "**/package-lock.json", "**/pubspec.lock"]
+
+[[frozen]]
+why = "The build tool vendored from cargokit: it pins its own Dart dependencies (toml 0.14.0), never a release of this engine."
+paths = ["bindings/flutter/cargokit/build_tool/pubspec.yaml"]
 
 [[frozen]]
 why = "Written from the built command by scripts/prepare-release.py."
@@ -378,6 +386,16 @@ match = 'agent integrations are published|native engine\. Choose|with engine \d|
 held = "the agent integrations: they name the engine they were released on"
 paths = ["distribution/README.md", "SOURCE-AND-EXTRACTION.md", "LICENSING.md", "RELEASING.md", "docs/guides/agents.mdx"]
 match = 'the MCP adapter \S+ runs `|Its helper used engine|^`@qrcode-ai-com/qrcode-barcode-scanner@\S+`\.$|^\S+ Its skill archives hold|report naming engine|run the MIT engine|on the MIT engine|hold the MIT server of their version|reuses the published MIT scanner|use the published scanner|the MIT engine \S+ and its six native'
+
+[[line]]
+held = "the agent integrations: they name the engine they were released on"
+paths = ["distribution/README.md"]
+match = '^shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@'
+
+[[line]]
+keep = "The dated record of the OCI 0.12.3 image: the tag added in Artifact Hub on its publication day, and the image the weekly advisory job scans from 3 December 2026."
+paths = ["RELEASING.md"]
+match = 'scans this image again through this recipe folder\. The tag `0\.12\.3`$|^pass listed 0\.12\.3 as the latest version of the package|^0\.12\.3 image instead: on 2 December'
 
 [[line]]
 held = "the JupyterLab extension, under its own tag jupyterlab-v: it bundles the browser module its package.json pins"

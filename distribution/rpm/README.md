@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.12.3">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-fedora-dark.gif?v=32ff0d34d3da">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-fedora-light.gif?v=48020cbb3369" alt="QR Code &amp; Barcode Scanner CLI for Fedora: the Fedora logo, the dnf commands, and a QR code and a barcode being read" width="100%">
@@ -44,7 +44,7 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a known label for the installed Fedora command, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
-This recipe packages the official scanner 0.12.3 GNU/Linux CLI for Fedora.
+This recipe packages the official scanner 0.13.0 GNU/Linux CLI for Fedora.
 The executable stays byte-identical to the published `qrscan` on x86_64 and
 aarch64. The package includes the licenses, notices, and source reference.
 
@@ -52,7 +52,7 @@ aarch64. The package includes the licenses, notices, and source reference.
 
 Use Fedora 44 with `rpm-build`, `coreutils`, `gzip`, and `tar` installed.
 Download both GNU/Linux archives and the corresponding source archive from
-the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.12.3).
+the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.13.0).
 Place the three files under a fresh RPM top directory and build on the desired
 architecture:
 
@@ -65,11 +65,11 @@ rpmbuild -ba --define "_topdir $PWD/rpm-build" distribution/rpm/qrcode-barcode-s
 The spec pins the SHA-256 of all three inputs and verifies the selected
 executable before packaging. The source RPM includes the same three archives
 and spec for an offline rebuild. The binary RPM contains a link to the
-[corresponding source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-source.tar.gz).
+[corresponding source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-source.tar.gz).
 
 ### Rebuild the published files
 
-The published `0.12.3-1.fc44` RPMs were rebuilt byte for byte on Fedora 44 with
+The published `0.13.0-1.fc44` RPMs were rebuilt byte for byte on Fedora 44 with
 rpm 6.0.2, in two commands. On aarch64, `rpmbuild -ba` writes the aarch64 RPM
 and the source RPM. On x86_64, `rpmbuild --rebuild` of that source RPM writes
 the x86_64 RPM; that step was checked under emulation. The build host, set
@@ -85,23 +85,23 @@ rpmbuild -ba --define "_topdir /tmp/rpm" --define "_buildhost reproducible.inval
   distribution/rpm/qrcode-barcode-scanner.spec
 # x86_64, with the source RPM written above or the one of the release
 rpmbuild --rebuild --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
-  qrcode-barcode-scanner-0.12.3-1.fc44.src.rpm
-sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.12.3-1.fc44-SHA256SUMS
+  qrcode-barcode-scanner-0.13.0-1.fc44.src.rpm
+sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.13.0-1.fc44-SHA256SUMS
 ```
 
 ## Install and test
 
 On Fedora 44, choose the RPM for your architecture and verify it against the
 SHA-256 manifest that accompanies the release. The package revision is
-`0.12.3-1.fc44` and the CLI reports `qrscan 0.12.3`.
+`0.13.0-1.fc44` and the CLI reports `qrscan 0.13.0`.
 
 ```sh
-sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.12.3-1.fc44-SHA256SUMS
-sudo dnf install "./qrcode-barcode-scanner-0.12.3-1.fc44.$(uname -m).rpm"
+sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.13.0-1.fc44-SHA256SUMS
+sudo dnf install "./qrcode-barcode-scanner-0.13.0-1.fc44.$(uname -m).rpm"
 qrscan --version
 ```
 
-Download the [mixed fixture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.12.3/fixtures/symbology/mixed-code128-qr.png)
+Download the [mixed fixture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png)
 as `mixed-code128-qr.png`. The report for each profile contains the QR URL
 `https://qrc-ai.com/76xMa` and the Code 128 value `STOCK-4827`. The CLI runs
 locally.

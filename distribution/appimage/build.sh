@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Wrap the verified 0.12.3 CLI in an AppImage: one file that runs on a GNU/Linux desktop or
+# Wrap the verified 0.13.0 CLI in an AppImage: one file that runs on a GNU/Linux desktop or
 # server with no installation. The executable inside stays byte-identical to the published
 # qrscan; nothing is compiled here.
 #
 #   build.sh x86_64|aarch64 INPUT_DIRECTORY OUTPUT_DIRECTORY
 #
 # INPUT_DIRECTORY holds four files, each checked against a SHA-256 pinned below:
-#   qrcode-barcode-scanner-cli-0.12.3-SHA256SUMS         from the engine release v0.12.3
-#   qrcode-barcode-scanner-cli-0.12.3-<target>.tar.gz    from the same release
+#   qrcode-barcode-scanner-cli-0.13.0-SHA256SUMS         from the engine release v0.13.0
+#   qrcode-barcode-scanner-cli-0.13.0-<target>.tar.gz    from the same release
 #   appimagetool-<machine>.AppImage                      appimagetool 1.9.1, for this machine
 #   runtime-<architecture>                               type2-runtime 20251108, for the AppImage
 #
-# It writes OUTPUT_DIRECTORY/qrcode-barcode-scanner-0.12.3-<architecture>.AppImage.
+# It writes OUTPUT_DIRECTORY/qrcode-barcode-scanner-0.13.0-<architecture>.AppImage.
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -23,12 +23,12 @@ architecture=$1
 case "$architecture" in
   x86_64)
     target=x86_64-unknown-linux-gnu
-    binary_sha256=96ab5c6460962fcab9572a54eaf3a9e5f15dd51f26b06de434fe710c32437518
+    binary_sha256=067af1ad219ab3bd546a62b051c5638e71c3acd6f5c6cb02be837451d3f09cdb
     runtime_sha256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
     ;;
   aarch64)
     target=aarch64-unknown-linux-gnu
-    binary_sha256=4cb70c429adbc3208091876b5968c1200c89ff7a3242983a8b4c5d3efa03ccb7
+    binary_sha256=aad0b5c8e231af554454bd0a7d00a5dbbed11c5ab21b5246c7c04ec0607006dd
     runtime_sha256=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
     ;;
   *)
@@ -49,12 +49,12 @@ case "$machine" in
 esac
 
 package=qrcode-barcode-scanner
-version=0.12.3
-# The commit time of the tag v0.12.3, as build-info.json of the archives records it.
-source_date_epoch=1796244199
+version=0.13.0
+# The commit time of the tag v0.13.0, as build-info.json of the archives records it.
+source_date_epoch=1796762402
 archive_stem="$package-cli-$version-$target"
 checksums="$package-cli-$version-SHA256SUMS"
-checksums_sha256=2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2
+checksums_sha256=d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
 recipe_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 input_dir=$(cd -- "$2" && pwd)
 output_dir=$(cd -- "$3" && pwd)
@@ -84,7 +84,7 @@ printf '%s  %s\n' "$binary_sha256" "$appdir/usr/bin/qrscan" | sha256sum --strict
 
 # The licences, the notices and the pointer to the corresponding source travel with the
 # executable, as in the archive it comes from.
-for file in COPYRIGHT-rust-std.html LICENSE LICENSE-APACHE-2.0 LICENSING.md README.md SOURCE.md THIRD-PARTY-LICENSES.txt THIRD-PARTY.md build-info.json; do
+for file in COPYRIGHT-rust-std.html LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE README.md SOURCE.md THIRD-PARTY-LICENSES.txt THIRD-PARTY.md build-info.json; do
   tar -xOzf "$archive" "$archive_stem/$file" >"$docdir/$file"
   chmod 0644 "$docdir/$file"
 done

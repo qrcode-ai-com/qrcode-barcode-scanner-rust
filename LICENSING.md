@@ -24,9 +24,10 @@ Python wheel, the Flutter package, the Android AAR, the iOS xcframework, the Rub
 Apache-2.0 for that material, both at once. Each carries the MIT `LICENSE`, the Apache-2.0 text
 `LICENSE-APACHE-2.0` and the GS1
 [NOTICE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE); keep them with
-any copy. On crates.io the GS1 material is a crate of its own, `qrcode-ai-gs1`, which carries
-all three; the core crate `qrcode-barcode-scanner` depends on it, holds no GS1 material of its
-own and carries `LICENSE` and `LICENSE-APACHE-2.0`. RubyGems takes one license identifier per
+any copy. The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0 text, because
+pub.dev reads licenses from that one file. On crates.io the GS1 material is a crate of its own,
+`qrcode-ai-gs1`, which carries all three; the core crate `qrcode-barcode-scanner` depends on it,
+holds no GS1 material of its own and carries `LICENSE` and `LICENSE-APACHE-2.0`. RubyGems takes one license identifier per
 entry, so the gems list `MIT` and `Apache-2.0`, which apply together. A wrapper that holds no engine (the Go and PHP packages,
 which run `qrscan`) stays MIT, and the engine it runs keeps its own terms.
 

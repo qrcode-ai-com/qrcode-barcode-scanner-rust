@@ -1,4 +1,6 @@
-import type { Detection, Point, ScanReport } from './report-types.js';
+import type {
+  Detection, Point, RetailMode, ScanReport, Symbology, TransmitSyntax,
+} from './report-types.js';
 
 // ------------------------------------------------------------------------- limits
 
@@ -531,3 +533,59 @@ export interface CameraScanner {
 }
 
 export function createCameraScanner(options: CameraScannerOptions): CameraScanner;
+
+// -------------------------------------------------------------------------- retail window
+
+export interface RetailWindowOptions {
+  /** The retail mode the scans run in: every report pushed carries a `retail` block of it. */
+  mode: Exclude<RetailMode, 'off'>;
+  /**
+   * The window in ms (default 400), finite and positive. Mode 2 holds an item at most this long
+   * after it opened, waiting for its QR Code or Data Matrix, and an item ends once its GTIN has
+   * gone unseen this long. A point-of-sale scanner keeps such a window, typically 200 to 700 ms.
+   */
+  windowMs?: number;
+  /** Receives each item once, synchronously, from push(), flush() or the window's timer. */
+  onItem: (item: RetailItem) => void;
+  clock?: Clock;
+}
+
+/** One item of a camera session: what the mode transmits for one GTIN, sent once. */
+export interface RetailItem {
+  /** The GTIN-14 of the item. */
+  gtin: string;
+  /** The `data` of the pack sent: mode 1 the first pack's, mode 2 the best pack's. */
+  data: string;
+  syntax: TransmitSyntax;
+  /** The symbology of the detection the data comes from. */
+  source: Symbology;
+  /** Clock time of the push() that brought the pack sent. */
+  at: number;
+  /**
+   * The `conflicts` of the item's packs until it was sent, each once, in the order first seen:
+   * in mode 1 those of the pack that opened it. Empty when there is none.
+   */
+  conflicts: string[];
+}
+
+export interface RetailWindow {
+  /**
+   * Reads `report.retail.packs`. A pack with a new GTIN opens an item: mode 1 sends it at once,
+   * mode 2 holds it until a pack of that GTIN from a QR Code or a Data Matrix arrives or the
+   * window closes, then sends the best pack seen. A pack of an open item adds its conflicts
+   * until the item is sent and is otherwise absorbed. Throws a TypeError, before any change,
+   * for a report without `retail` or with another mode.
+   */
+  push(report: ScanReport): void;
+  /** Sends every held item now, in the order they opened, and ends every item. */
+  flush(): void;
+  /** Ends every item without sending the held ones. */
+  reset(): void;
+}
+
+/**
+ * Groups the retail packs of consecutive frames into items, one per GTIN, and sends each item
+ * once (GS1 retail scanning modes 1 and 2): the 2D symbol of a frame and the linear symbol of a
+ * later frame are one item.
+ */
+export function createRetailWindow(options: RetailWindowOptions): RetailWindow;

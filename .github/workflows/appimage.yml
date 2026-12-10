@@ -1,7 +1,7 @@
 name: AppImage
 
 # The AppImage recipe of distribution/appimage/, built and judged on each change. The build wraps
-# the public 0.12.3 CLI archive: nothing is compiled from this repository's Rust source. The file
+# the public 0.13.0 CLI archive: nothing is compiled from this repository's Rust source. The file
 # is then inspected, run as a user who just downloaded it, and judged with the destination
 # acceptance contract on this runner and on three clean hosts without network. The result is a
 # workflow artifact. Nothing is attached to a release and nothing is published.
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Also judge the files published under this tag, such as appimage-v0.12.3"
+        description: "Also judge the files published under this tag, such as appimage-v0.13.0"
         required: false
         default: ""
   pull_request:
@@ -34,8 +34,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.12.3
-  VERSION: 0.12.3
+  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.13.0
+  VERSION: 0.13.0
   APPIMAGETOOL: https://github.com/AppImage/appimagetool/releases/download/1.9.1
   RUNTIME: https://github.com/AppImage/type2-runtime/releases/download/20251108
 
@@ -144,7 +144,8 @@ jobs:
           cmp "$tree/usr/bin/qrscan" "$RUNNER_TEMP/qrscan.published"
           cmp "$tree/AppRun" "$RUNNER_TEMP/qrscan.published"
           # The licence, the notices and the pointer to the source are inside.
-          for file in LICENSE LICENSING.md SOURCE.md THIRD-PARTY.md THIRD-PARTY-LICENSES.txt build-info.json; do
+          for file in LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE SOURCE.md THIRD-PARTY.md \
+              THIRD-PARTY-LICENSES.txt build-info.json; do
             test -s "$tree/usr/share/doc/qrcode-barcode-scanner/$file"
           done
           find "$tree" -depth -delete

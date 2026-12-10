@@ -3,7 +3,8 @@
 
 Each target is packed or built locally the way its publish job does it, and
 the resulting archive is read back: the MIT LICENSE text (byte-identical to
-the root copy, where PEP 639 says it is for Python), the README, the type
+the root copy, where PEP 639 says it is for Python; the Flutter package's
+LICENSE adds the Apache-2.0 text after it), the README, the type
 files, the version strings, the file set, and the absence of private or stray
 files. The file set is exact for npm packages and wheels (a Linux wheel may
 add the libraries auditwheel grafts, listed in RECORD); a .crate or an sdist
@@ -50,7 +51,7 @@ pub.dev's limits, and no other file under doc/screenshots.
   package-inspect.py flutter --package-root D the staged pub.dev package
   package-inspect.py archive FILE...           already-built .crate · .tgz · .whl · .tar.gz · CLI release files
   package-inspect.py pypi-live FILE...         wheels + sdist against what PyPI already serves at this version
-  package-inspect.py licenses [--sync]         every LICENSE copy against the root text
+  package-inspect.py licenses [--sync]         every LICENSE copy against the root text (Flutter's adds Apache-2.0)
   package-inspect.py profiles [--nightly TC]   effective release profile per build root
   package-inspect.py versions [--tag vX.Y.Z]   publish-surface versions (+ the release tag)
   package-inspect.py selftest                  synthetic archives, one defect each: all must fail
@@ -162,8 +163,10 @@ LICENSE_COPIES = (
     "crates/qrcode-ai-scanner-node/LICENSE",
     "crates/qrcode-ai-scanner-wasm/LICENSE",
     "crates/qrcode-ai-scanner-py/LICENSE",
-    "bindings/flutter/LICENSE",
 )
+# The Flutter package's LICENSE holds the MIT text, then the Apache-2.0 text: pub.dev's analyzer
+# reads that one file. stage-flutter-package.py's flutter_license is the one definition.
+FLUTTER_LICENSE = "bindings/flutter/LICENSE"
 
 # In publication order: each crate after the crates it depends on.
 PUBLISHED_CRATES = ("qrcode-ai-gs1", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli")
@@ -546,6 +549,24 @@ def check_license(art: Artifact, data, where: str) -> None:
         "LICENSE is the MIT text, byte-identical to the root LICENSE",
         got == want,
         f"{where} sha256 {got[:16]}…" + ("" if got == want else f" ≠ root {want[:16]}…"),
+    )
+
+
+def flutter_license_bytes() -> bytes:
+    """What the Flutter package's LICENSE holds: the root MIT text, then the core's Apache-2.0 text."""
+    return flutter_staging().flutter_license(LICENSE.read_bytes(), NOTICE_SOURCES["LICENSE-APACHE-2.0"].read_bytes())
+
+
+def check_flutter_license(art: Artifact, data, where: str) -> None:
+    want = sha256(flutter_license_bytes())
+    if data is None:
+        art.check("LICENSE present", False, f"no {where} in the package")
+        return
+    got = sha256(data)
+    art.check(
+        "LICENSE is the root MIT text, then the Apache-2.0 text (pub.dev reads this one file)",
+        got == want,
+        f"{where} sha256 {got[:16]}…" + ("" if got == want else f" ≠ expected {want[:16]}…"),
     )
 
 
@@ -2447,8 +2468,8 @@ def cmd_flutter(host: Host) -> None:
     if not listing:
         return
     art.check("LICENSE at the package root", "LICENSE" in listing)
-    check_license(art, (package_root / "LICENSE").read_bytes() if (package_root / "LICENSE").is_file() else None,
-                  "Flutter package LICENSE")
+    check_flutter_license(art, (package_root / "LICENSE").read_bytes() if (package_root / "LICENSE").is_file()
+                          else None, "Flutter package LICENSE")
     for name in NOTICE_SOURCES:
         art.check(f"{name} at the package root", name in listing)
     check_notices(art, {name: (package_root / name).read_bytes() for name in NOTICE_SOURCES
@@ -2486,6 +2507,14 @@ def cmd_licenses(host: Host) -> None:
             same = True
             art.notes.append(f"synced {copy}")
         art.check(f"{copy} byte-identical to LICENSE", same, "" if same else "missing or different (--sync)")
+    path, flutter = ROOT / FLUTTER_LICENSE, flutter_license_bytes()
+    same = path.is_file() and path.read_bytes() == flutter
+    if not same and host.args.sync:
+        path.write_bytes(flutter)
+        same = True
+        art.notes.append(f"synced {FLUTTER_LICENSE}")
+    art.check(f"{FLUTTER_LICENSE} is LICENSE, then {rel(NOTICE_SOURCES['LICENSE-APACHE-2.0'])}", same,
+              "" if same else "missing or different (--sync)")
     # The Apache-2.0 text and the GS1 notice beside each package root's LICENSE.
     notice_copies = [f"{directory}/{name}" for directory in NOTICE_COPIES for name in NOTICE_SOURCES]
     for copy in notice_copies:
@@ -2496,11 +2525,13 @@ def cmd_licenses(host: Host) -> None:
             same = True
             art.notes.append(f"synced {copy}")
         art.check(f"{copy} byte-identical to {rel(source)}", same, "" if same else "missing or different (--sync)")
-    art.listing = [*LICENSE_COPIES, *notice_copies]
+    art.listing = [*LICENSE_COPIES, FLUTTER_LICENSE, *notice_copies]
     # A Windows checkout (core.autocrlf=true, Git for Windows' default) would
     # write every copy with CRLF, and the win_amd64 wheel would ship that text,
-    # which no longer matches the LF root. .gitattributes pins them to LF.
-    paths = ["LICENSE", *LICENSE_COPIES, *(rel(source) for source in NOTICE_SOURCES.values()), *notice_copies]
+    # which no longer matches the LF root. .gitattributes pins them to LF. THIRD-PARTY.md ships
+    # byte for byte beside them (the CLI archives, the NuGet package, the browser package).
+    paths = ["LICENSE", *LICENSE_COPIES, FLUTTER_LICENSE, *(rel(source) for source in NOTICE_SOURCES.values()),
+             *notice_copies, "crates/qrcode-ai-scanner/THIRD-PARTY.md"]
     proc = subprocess.run(["git", "check-attr", "text", "eol", "--", *paths],
                           cwd=ROOT, capture_output=True, text=True)
     attrs: dict = {}
@@ -2509,7 +2540,7 @@ def cmd_licenses(host: Host) -> None:
         attrs.setdefault(path, {})[attr] = value
     loose = [p for p in paths if attrs.get(p) != {"text": "set", "eol": "lf"}]
     art.check("every copy checks out with LF on every platform (.gitattributes: LICENSE, LICENSE-APACHE-2.0, "
-              "NOTICE text eol=lf)",
+              "NOTICE, THIRD-PARTY.md text eol=lf)",
               proc.returncode == 0 and not loose,
               f"git check-attr exit {proc.returncode}: {proc.stderr.strip()}" if proc.returncode
               else "; ".join(f"{p}: {attrs.get(p)}" for p in loose))
@@ -5071,9 +5102,10 @@ def flutter_self_test():
     staging = flutter_staging()
     version = workspace_version()
     core, snapshot, revision = staging.fixture(version)
-    core["LICENSE"] = LICENSE.read_bytes()
-    snapshot.update({"LICENSE": LICENSE.read_bytes(), f"{staging.CORE}/LICENSE": LICENSE.read_bytes(),
-                     f"{staging.BINDING}/LICENSE": LICENSE.read_bytes(),
+    mit, apache = LICENSE.read_bytes(), NOTICE_SOURCES["LICENSE-APACHE-2.0"].read_bytes()
+    core |= {"LICENSE": mit, "LICENSE-APACHE-2.0": apache}
+    snapshot.update({"LICENSE": mit, f"{staging.CORE}/LICENSE": mit, f"{staging.CORE}/LICENSE-APACHE-2.0": apache,
+                     f"{staging.BINDING}/LICENSE": flutter_license_bytes(),
                      f"{staging.BINDING}/README.md": b"readme\n", f"{staging.BINDING}/CHANGELOG.md": b"changes\n",
                      **{f"{staging.BINDING}/{name}": source.read_bytes() for name, source in NOTICE_SOURCES.items()}})
     for name in ("analysis_options.yaml", "example/analysis_options.yaml"):
@@ -5170,6 +5202,16 @@ def flutter_self_test():
         ("a screenshot the pubspec does not declare", clean | {extra_shot: png}, names + [extra_shot], 0, "", FAIL,
          undeclared, True, f"{extra_shot}: a screenshot the pubspec does not declare"),
     ]
+    # pub.dev reads one LICENSE: a package whose LICENSE is not the MIT text then the Apache-2.0
+    # text fails, whether only the stage holds it or the candidate it was staged from does too.
+    licensed = "LICENSE is the root MIT text, then the Apache-2.0 text"
+    for label, wrong in (("the MIT text alone", mit), ("the two texts swapped", staging.flutter_license(apache, mit))):
+        scenarios += [
+            (f"a Flutter LICENSE holding {label}", clean | {"LICENSE": wrong}, names, 0, "", FAIL, snapshot, True,
+             licensed),
+            (f"a candidate and its stage holding {label}", clean | {"LICENSE": wrong}, names, 0, "", FAIL,
+             snapshot | {f"{staging.BINDING}/LICENSE": wrong}, True, licensed),
+        ]
     for key, expected, needle in (("precompiled config", PASS, "public key " + "ab" * 32),
                                   ("local precompiled config", FAIL, "GitHub release download prefix")):
         files, staged_from = variants[key]

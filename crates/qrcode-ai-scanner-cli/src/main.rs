@@ -9,8 +9,8 @@ use std::process::ExitCode;
 
 use clap::{Parser, ValueEnum};
 use qrcode_barcode_scanner::{
-    AlphaBackground, Capabilities, Charset, DecodedContent, ImageInput, ScanConfig, ScanProfile,
-    ScanReport, Scanner, ScoreCheck, ScoreDepth, ScorePreset, StressAxis,
+    AlphaBackground, Capabilities, Charset, DecodedContent, ImageInput, RetailMode, RetailReport,
+    ScanConfig, ScanProfile, ScanReport, Scanner, ScoreCheck, ScoreDepth, ScorePreset, StressAxis,
 };
 
 mod term;
@@ -114,6 +114,13 @@ struct Cli {
     /// default: such a URL is a plain URL (spec/05).
     #[arg(long)]
     gs1_digital_link_legacy: bool,
+
+    /// GS1 retail scanning mode: `mode1` or `mode2` adds `retail` to the
+    /// report, what a point-of-sale scanner in that mode transmits for each
+    /// item of the image (mode 1 its GTIN, mode 2 its richest GS1 data);
+    /// `off` (default) adds nothing (spec/02 § Retail transmit mode).
+    #[arg(long, value_name = "MODE")]
+    retail: Option<String>,
 
     /// Human-readable summary instead of JSON.
     #[arg(long, short = 'p')]
@@ -395,6 +402,38 @@ fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
     }
 }
 
+/// The retail block of the pretty view (`--retail`): one line per item of
+/// the image, what a point-of-sale host receives for it (a GS shown as
+/// `\u{1d}`) and the detections it comes from, then the attributes its
+/// symbols disagree on.
+fn render_retail(retail: Option<&RetailReport>) {
+    let Some(retail) = retail else {
+        return;
+    };
+    let mode = retail.mode.name();
+    if retail.packs.is_empty() {
+        println!("retail    {mode} · nothing to transmit: no GS1 symbol with a GTIN");
+    }
+    for pack in &retail.packs {
+        let members: Vec<String> = pack.members.iter().map(u32::to_string).collect();
+        println!(
+            "retail    {mode} · {} {} · gtin {} · source {} · members {}",
+            wire_name(serde_json::to_value(pack.syntax)),
+            sanitize_terminal(&pack.data, Charset::Utf8),
+            pack.gtin,
+            pack.source,
+            members.join("+")
+        );
+        for conflict in &pack.conflicts {
+            let shown = sanitize_terminal(conflict, Charset::Utf8);
+            println!("  conflict {shown}");
+        }
+    }
+    if retail.gtin_conflict {
+        println!("  gtin conflict: {} GTINs in one image", retail.packs.len());
+    }
+}
+
 fn render_pretty(report: &ScanReport, config: &ScanConfig) {
     let th = term::Theme::auto();
     match report.detections.first() {
@@ -485,6 +524,7 @@ fn render_pretty(report: &ScanReport, config: &ScanConfig) {
     if let Some(alpha) = &report.alpha {
         render_alpha(alpha);
     }
+    render_retail(report.retail.as_ref());
     for hint in &report.hints {
         println!("hint      {hint:?}");
     }
@@ -589,6 +629,19 @@ fn parse_alpha_arg(arg: Option<&str>) -> Result<Option<AlphaBackground>, ExitCod
     Err(ExitCode::from(2))
 }
 
+/// Parse `--retail` through the core's one parser, so a typo is the same
+/// `QRS-006` every surface gives; absent = `off`.
+fn parse_retail_arg(arg: Option<&str>) -> Result<RetailMode, ExitCode> {
+    let Some(name) = arg else {
+        return Ok(RetailMode::Off);
+    };
+    RetailMode::from_name(name).map_err(|error| {
+        let th = term::Theme::auto_stderr();
+        eprintln!("{} {} [{}]", th.err_strong("✖"), error, error.code());
+        ExitCode::from(2)
+    })
+}
+
 /// `--capabilities`: this binary's readers as JSON on stdout (spec/01
 /// § Capabilities), exit 0.
 fn print_capabilities() -> ExitCode {
@@ -631,6 +684,9 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             return Err(ExitCode::from(2));
         }
     };
+    // --retail: a mode name, loud on a typo (an ignored name would turn the
+    // retail block off in silence).
+    let retail = parse_retail_arg(cli.retail.as_deref())?;
     // --budget-ms overrides the preset's wall-clock budget (0 = unbounded) —
     // the same semantics as Node `budgetMs` / WASM / Python / UniFFI.
     Ok(
@@ -642,6 +698,7 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             && cli.score_preset.is_none()
             && formats.is_empty()
             && !cli.gs1_digital_link_legacy
+            && retail == RetailMode::Off
         {
             cli.profile.into()
         } else {
@@ -659,6 +716,7 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             config.alpha_palette = palette;
             config.formats = formats;
             config.gs1_digital_link_legacy = cli.gs1_digital_link_legacy;
+            config.retail = retail;
             ScanProfile::Custom(config)
         },
     )

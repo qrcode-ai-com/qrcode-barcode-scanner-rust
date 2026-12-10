@@ -118,9 +118,8 @@ its default is no restriction.
   and repetition do not matter. Unset or empty = every symbology.
 - **Surfaces**: Rust `ScanConfig.formats` (`ScanConfig::formats_from_names`
   parses wire names) · CLI `--formats` (comma-separated) · Node `formats` ·
-  WASM `formats` (the last positional argument: #11 of `scan_image`, #13 of
-  `scan_frame`) · Python `formats` kwarg · Kotlin/Swift (UniFFI) `formats` ·
-  Ruby `formats:` · .NET `ScanOptions.Formats`. The Flutter package does
+  WASM `formats` (#11 of `scan_image`, #13 of `scan_frame`) · Python
+  `formats` kwarg · Kotlin/Swift (UniFFI) `formats` · Ruby `formats:` · .NET `ScanOptions.Formats`. The Flutter package does
   not take it yet: it looks for every symbology. The Go and PHP packages
   drive the `qrscan` command and expose no `formats` argument of their own.
 - **An unknown name** is `QRS-006` on each of these surfaces, before the
@@ -172,6 +171,49 @@ Digital Link). Every profile takes the option, off by default.
 - **Surfaces**: Rust `ScanConfig.gs1_digital_link_legacy` · CLI
   `--gs1-digital-link-legacy`. The other bindings do not take it yet.
 
+## Retail transmit mode
+
+A point-of-sale scanner sends its host one message per item it reads, in
+one of two GS1 retail scanning modes: mode 1 sends the item's GTIN, mode 2
+its richest GS1 data. The `retail` option names the mode, and the report
+gains a `retail` block: the image's conformant GS1 symbols grouped into one
+pack per GTIN, with the data that mode sends for each pack (01-report.md
+§ Retail).
+
+- **`off`** (every profile's default): no `retail` key; the report is the
+  report of a scan without the option, byte for byte.
+- **`mode1`**: the GTIN alone, at the length of the item's EAN/UPC symbol
+  when it has one (13 digits for an EAN-13, 12 for a UPC-A or UPC-E, 8 for
+  an EAN-8), else as 14 digits.
+- **`mode2`**: the GS1 element string of the item's QR Code or Data Matrix
+  (a Digital Link URI converted to its element string), else of its
+  symbol with the most elements; an EAN/UPC symbol sends its GTIN and an
+  ITF-14 its 14 digits.
+
+The block reads the published detections, and every detection stays in
+`detections`. For the completeness of the packs, a mode changes the walk
+in one case: a GS1 Data Matrix (`gs1` or `gs1_digital_link` data) that the
+downscaled pyramid reads gets the input-resolution pass of the other
+symbologies that a QR Code gets (07-pipeline.md property 2), so a narrow
+linear symbol beside it is not lost to the downscale. That pass roughly
+multiplied by eight the time of a 1280×720 frame holding a single EAN-13;
+a host that turns a mode on pays it on each such image, and `off` never
+does. A mode name other than `off`, `mode1` or `mode2` is refused with
+`QRS-006` before the input is read (§ Option domains); the core parses it
+for every surface (`RetailMode::from_name`).
+
+- **Surfaces**: Rust `ScanConfig.retail` (`RetailMode`) · CLI `--retail
+  <off|mode1|mode2>` · Node `retail` · WASM `retail` (the last positional
+  argument: #12 of `scan_image`, #14 of `scan_frame`) · Python `retail`
+  kwarg · Kotlin/Swift (UniFFI) `retail` · Ruby `retail:` · .NET
+  `ScanOptions.Retail`. The Flutter package does not take it yet: its
+  reports never carry the key. The Go and PHP packages drive the `qrscan`
+  command and expose no `retail` argument of their own.
+- **Across frames**: a report answers for its own image. The WASM
+  package's `/camera` entry groups the packs of consecutive reports into
+  items, one message per item (`createRetailWindow`, docs/api/wasm.mdx
+  § Retail items); the other bindings give the packs of each image only.
+
 ## Anti-DoS limits (validated BEFORE decode)
 
 | Limit | Default | Surface knobs |
@@ -208,6 +250,7 @@ input is read: an invalid option beside unreadable bytes is `QRS-006`, never
 | `max_pixels` | 1 to 2⁶⁴ − 1 px (JavaScript: to 2⁵³ − 1) | `0` |
 | `alpha_palette` (Rust `ScanConfig`) | at most 32 colors | more |
 | `formats` | unset or empty (every symbology) · wire names of `Symbology` (§ Formats) | an unknown name |
+| `retail` | unset or `off` · `mode1` · `mode2` (§ Retail transmit mode) | another name |
 | `pyramid_side` · `max_engine_side` (Rust `ScanConfig`) | 1 or more px | `0` |
 
 The budget's maximum, about 49.7 days, is the one range every binding
@@ -243,8 +286,9 @@ Unknown names (a profile, stress axis, score check, alpha background,
 palette color or preset) keep each binding's own loud error, without a
 `QRS` code. So does a binding's palette list above 32 colors: the bindings
 refuse it before the core sees it (Kotlin/Swift: `PaletteTooLarge`). An
-unknown `formats` name is the one name refused with a code: the core
-parses it for every surface (`QRS-006`, § Formats).
+unknown `formats` name and an unknown `retail` mode are the names refused
+with a code: the core parses them for every surface (`QRS-006`, § Formats,
+§ Retail transmit mode).
 
 ## Cancellation
 

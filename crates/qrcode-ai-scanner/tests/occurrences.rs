@@ -21,8 +21,8 @@
 use qrcode::bits::Bits;
 use qrcode::{EcLevel, QrCode, Version};
 use qrcode_barcode_scanner::{
-    Detection, EngineKind, GeometryKind, ImageInput, Point, ScanProfile, ScanReport, Scanner,
-    ScoreDepth, Symbology,
+    Detection, EngineKind, GeometryKind, ImageInput, Point, RetailMode, ScanProfile, ScanReport,
+    Scanner, ScoreDepth, Symbology, TransmitSyntax,
 };
 
 const BARCODE: &str = "STOCK-4827";
@@ -911,6 +911,120 @@ fn an_ean13_read_on_the_pyramid_leaves_the_databar_beside_it_unreported() {
             .map(|s| s.stage.as_str())
             .collect();
         assert_eq!(stages, ["pyramid"], "{profile:?}");
+        assert_unsaturated(&report);
+    }
+}
+
+/// The GTIN of the EAN-13, `DataBar` and GS1 Data Matrix fixtures, the
+/// `DataBar`'s text.
+const GTIN: &str = "09506000134352";
+/// The EAN-13's text, the digits mode 1 sends for its item.
+const EAN_13: &str = "9506000134352";
+/// The GS1 Data Matrix's text, its element string (`]d2`): the GTIN, lot AB12.
+const GS1_ELEMENTS: &str = "010950600013435210AB12";
+
+/// The stages `report` ran, in order.
+fn stage_names(report: &ScanReport) -> Vec<&str> {
+    report
+        .trace
+        .stages
+        .iter()
+        .map(|s| s.stage.as_str())
+        .collect()
+}
+
+/// The index in `report.detections` of its one `symbology` read of `text`.
+fn index_of(report: &ScanReport, symbology: Symbology, text: &str) -> u32 {
+    let one = only(report, symbology, text);
+    let index = report.detections.iter().position(|d| std::ptr::eq(d, one));
+    u32::try_from(index.unwrap()).unwrap()
+}
+
+#[test]
+fn the_same_row_keeps_its_loss_under_the_retail_option() {
+    // the retail option completes the pyramid after a GS1 2D read only
+    // (07-pipeline property 2): an EAN-13 read there still ends the walk,
+    // and the item's pack holds the EAN-13 alone
+    let databar = fixture(include_bytes!(
+        "../../../fixtures/symbology/databar-gtin.png"
+    ));
+    let ean = fixture(include_bytes!("../../../fixtures/symbology/ean13.png"));
+    let image = on_one_row(&ean, &databar);
+    for profile in &PROFILES {
+        let report = scan_with(&image, profile, |c| c.retail = RetailMode::Mode1);
+        assert_eq!(stage_names(&report), ["pyramid"], "{profile:?}");
+        let [read] = &report.detections[..] else {
+            panic!("{profile:?}: {:?}", report.detections);
+        };
+        assert_eq!(read.symbology, Symbology::Ean13, "{profile:?}");
+        assert_eq!(read.content.text, EAN_13, "{profile:?}");
+        let packs = &report.retail.as_ref().expect("a retail block").packs;
+        let [pack] = &packs[..] else {
+            panic!("{profile:?}: {packs:?}");
+        };
+        assert_eq!(pack.members, [0], "{profile:?}");
+        assert_eq!(pack.data, EAN_13, "{profile:?}");
+    }
+}
+
+#[test]
+fn a_gs1_data_matrix_below_the_row_completes_it_when_retail_packs_are_asked() {
+    // the relief of 07-pipeline property 2: the row of the pins above, a
+    // GS1 Data Matrix of the same GTIN below its DataBar. The pyramid reads
+    // the Data Matrix, so a retail walk reads the image again at input
+    // resolution for the other symbologies: the DataBar is read on its own
+    // bars and the item's pack holds its three symbols. Without the option
+    // the walk still ends at the pyramid.
+    let databar = fixture(include_bytes!(
+        "../../../fixtures/symbology/databar-gtin.png"
+    ));
+    let ean = fixture(include_bytes!("../../../fixtures/symbology/ean13.png"));
+    let matrix = fixture(include_bytes!(
+        "../../../fixtures/symbology/datamatrix-gs1-fnc1.png"
+    ));
+    let row = on_one_row(&ean, &databar);
+    let mut image = canvas(row.width(), row.height() + ROW_GAP + matrix.height());
+    paste(&mut image, &row, 0, 0);
+    let (matrix_x, matrix_y) = (row.width() - matrix.width(), row.height() + ROW_GAP);
+    paste(&mut image, &matrix, matrix_x, matrix_y);
+    let databar_bars = (ean.width() + ROW_GAP, 0, databar.width(), databar.height());
+    for profile in &PROFILES {
+        let context = format!("{profile:?}");
+        let off = scan(&image, profile);
+        assert_eq!(stage_names(&off), ["pyramid"], "{context}");
+        assert_eq!(off.retail, None, "{context}");
+        let report = scan_with(&image, profile, |c| c.retail = RetailMode::Mode1);
+        assert_eq!(stage_names(&report), ["pyramid", "direct"], "{context}");
+        assert_eq!(
+            report.detections.len(),
+            3,
+            "{context}: {:?}",
+            report.detections
+        );
+        let mut members = [
+            index_of(&report, Symbology::Ean13, EAN_13),
+            index_of(&report, Symbology::DataBar, GTIN),
+            index_of(&report, Symbology::DataMatrix, GS1_ELEMENTS),
+        ];
+        let source = members[0];
+        members.sort_unstable();
+        assert_eq!(members, [0, 1, 2], "{context}");
+        let gtin = only(&report, Symbology::DataBar, GTIN);
+        assert_partial_on_row(&image, gtin, databar_bars, &context);
+        // mode 1: one pack, sent as the EAN-13's digits
+        let retail = report.retail.as_ref().expect("a retail block");
+        assert_eq!(retail.mode, RetailMode::Mode1, "{context}");
+        assert!(!retail.gtin_conflict, "{context}");
+        let [pack] = &retail.packs[..] else {
+            panic!("{context}: {:?}", retail.packs);
+        };
+        assert_eq!(pack.gtin, GTIN, "{context}");
+        assert_eq!(pack.gtin_native.as_deref(), Some(EAN_13), "{context}");
+        assert_eq!(pack.members, members, "{context}");
+        assert_eq!(pack.source, source, "{context}");
+        assert_eq!(pack.syntax, TransmitSyntax::Plain, "{context}");
+        assert_eq!(pack.data, EAN_13, "{context}");
+        assert_eq!(pack.conflicts, Vec::<String>::new(), "{context}");
         assert_unsaturated(&report);
     }
 }

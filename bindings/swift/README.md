@@ -138,6 +138,11 @@ import QRCodeBarcodeScanner  // the local source package: import QrcodeAiScanner
 let json = try scan(image: imageData, profile: "full")  // empty detections = no QR (not an error)
 ```
 
+`retail: "mode1"` or `"mode2"`, as in `try scan(image: imageData, profile: "full", retail: "mode2")`,
+adds a `retail` key to the report: what a GS1 point-of-sale scanner in that mode transmits for
+each item, one pack per GTIN. Left out or `"off"`, the report has none; another name throws
+`ScanBindingError.ScanFailed` ending `[QRS-006]`.
+
 Reading the report: `content.charset` is a `String` — test it against
 `"unknown"`, the only lossy value (no verified reading: use `content.raw`,
 the payload's bytes in base64), and read any other value, one your decoder

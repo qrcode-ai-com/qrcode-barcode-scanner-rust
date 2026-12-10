@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.12.3">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-debian-dark.gif?v=6a8c6397a452">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-debian-light.gif?v=674c3047311a" alt="QR Code &amp; Barcode Scanner CLI for Debian and Ubuntu: the Debian logo, the apt commands, and a QR code and a barcode being read" width="100%">
@@ -44,15 +44,15 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a label for a Debian or Ubuntu installation check, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
-This recipe packages the official 0.12.3 GNU/Linux CLI archives for Debian
+This recipe packages the official 0.13.0 GNU/Linux CLI archives for Debian
 `amd64` and `arm64`. It preserves the published `qrscan` executable, licenses,
-notices and source reference. The package revision is `0.12.3-1`.
+notices and source reference. The package revision is `0.13.0-1`.
 
 ## Build
 
-Put the two GNU/Linux archives, `qrcode-barcode-scanner-cli-0.12.3-SHA256SUMS`
-and `qrcode-barcode-scanner-cli-0.12.3-source.tar.gz` from the
-[0.12.3 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.12.3)
+Put the two GNU/Linux archives, `qrcode-barcode-scanner-cli-0.13.0-SHA256SUMS`
+and `qrcode-barcode-scanner-cli-0.13.0-source.tar.gz` from the
+[0.13.0 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.13.0)
 in an input directory. Run on Debian 12 with Bash, GNU tar, GNU coreutils, gzip and
 `dpkg-deb` installed. Use a fresh output directory:
 
@@ -64,20 +64,20 @@ distribution/debian/build.sh arm64 ./input ./out
 
 The recipe verifies the manifest, archive, source and executable hashes
 before creating a package. The original source archive remains at the same
-[corresponding source URL](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-source.tar.gz)
+[corresponding source URL](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-source.tar.gz)
 named in the installed documentation. Its SHA-256 is
-`1c13d89729104f91c45a392f3dea407939bca64b4dcad3382ff661cd3b398639`.
+`3835c7b882acc18406bbbfb273a9688b4f89676ecc75bb1f477752e33d40a311`.
 
 ## Install and test
 
 Download the file for your architecture and check its SHA-256 from the
-[public Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.12.3).
+[public Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0).
 Install the file and check the scanner version:
 
 ```sh
-sudo apt install ./qrcode-barcode-scanner_0.12.3-1_amd64.deb
+sudo apt install ./qrcode-barcode-scanner_0.13.0-1_amd64.deb
 qrscan --version
-curl -fL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png
+curl -fL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner/fd5df49c1a10168c867a337c5834b57b718274f0/fixtures/symbology/mixed-code128-qr.png
 for profile in fast frame full; do
   qrscan mixed-code128-qr.png --profile "$profile" --budget-ms 0
 done

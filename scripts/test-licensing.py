@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('readme_build', ROOT / 'scripts/build-readme-actions.py')
 readmes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(readmes)
+spec = importlib.util.spec_from_file_location('flutter_staging', ROOT / 'scripts/stage-flutter-package.py')
+staging = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(staging)
 
 
 def listed_readmes():
@@ -31,14 +34,29 @@ class LicensingTests(unittest.TestCase):
             self.assertIn(text, license_text)
         paths = ['crates/qrcode-ai-gs1', 'crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
                  'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-wasm',
-                 'crates/qrcode-ai-scanner-py', 'bindings/flutter', 'integrations/mcp',
+                 'crates/qrcode-ai-scanner-py', 'integrations/mcp',
                  'integrations/openclaw', 'skills/qrcode-barcode-scanner', 'bindings/kotlin']
         for path in paths:
             with self.subTest(path=path):
                 self.assertEqual((ROOT / path / 'LICENSE').read_bytes(), license_text.encode())
 
+    def test_flutter_license_holds_the_mit_text_then_the_apache_text(self):
+        # pana, pub.dev's analyzer, reads only the package's root LICENSE: the Flutter package's holds
+        # the MIT text, then the Apache-2.0 text, so pub.dev finds both. stage-flutter-package.py
+        # defines the form; its separator holds no word, so pana counts no unclaimed token in it.
+        mit = (ROOT / 'LICENSE').read_bytes()
+        apache = (ROOT / 'crates/qrcode-ai-scanner/LICENSE-APACHE-2.0').read_bytes()
+        flutter = (ROOT / 'bindings/flutter/LICENSE').read_bytes()
+        self.assertEqual(flutter, staging.flutter_license(mit, apache))
+        self.assertTrue(flutter.startswith(mit) and flutter.endswith(apache))
+        # The root text ends its last line, so the separator makes one blank line between the two.
+        self.assertTrue(mit.endswith(b'\n') and not mit.endswith(b'\n\n'))
+        self.assertRegex(staging.FLUTTER_LICENSE_SEPARATOR, rb'\A\s*\Z')
+        self.assertEqual((ROOT / 'bindings/flutter/LICENSE-APACHE-2.0').read_bytes(), apache)
+
     def test_aur_recipe_is_0bsd_like_the_published_aur_repository(self):
-        # Arch recipes are 0BSD by convention; the packaged qrscan keeps its MIT license.
+        # Arch recipes are 0BSD by convention; the packaged qrscan keeps its own license, which
+        # the test of the pinned public binaries reads.
         # The owner chose 0BSD for this recipe on 23 November 2026, matching the AUR repository.
         recipe = (ROOT / 'distribution/aur/LICENSE').read_text()
         self.assertTrue(recipe.startswith('Copyright (C) 2026 SuperNovae\n'))
@@ -47,7 +65,6 @@ class LicensingTests(unittest.TestCase):
         self.assertNotIn('MIT License', recipe)
         pkgbuild = (ROOT / 'distribution/aur/PKGBUILD').read_text()
         self.assertIn('# SPDX-License-Identifier: 0BSD', pkgbuild)
-        self.assertIn("license=('MIT')", pkgbuild)
         self.assertIn('The recipe is licensed under [0BSD](LICENSE).',
                       (ROOT / 'distribution/aur/README.md').read_text())
 
@@ -103,6 +120,22 @@ class LicensingTests(unittest.TestCase):
                 with self.subTest(path=path, name=name):
                     self.assertEqual((ROOT / path / name).read_bytes(), source.read_bytes())
 
+    def test_swift_package_carries_the_apache_text_and_the_gs1_notice(self):
+        # The xcframework holds the engine: the workflow copies the notices into it, pack refuses
+        # it without them, the satellite takes the same files from the pinned engine commit, and
+        # LICENSE-NOTES.md states the terms of the engine that satellite.json pins.
+        pin = json.loads((ROOT / 'bindings/swift/package/satellite.json').read_text())
+        stage = (ROOT / 'scripts/stage-swift-package.py').read_text()
+        workflow = (ROOT / '.github/workflows/swift-package.yml').read_text()
+        for name, path in (('LICENSE-APACHE-2.0', 'crates/qrcode-ai-scanner/LICENSE-APACHE-2.0'),
+                           ('NOTICE', 'crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE'),
+                           ('LICENSING.md', 'LICENSING.md')):
+            with self.subTest(name=name):
+                self.assertIn(f'"{name}": "{path}"', stage)
+                self.assertIn(f' {path} ', workflow)
+        self.assertIn(f"For engine {pin['engine']['tag'][1:]} this is `MIT AND Apache-2.0`",
+                      ' '.join((ROOT / 'bindings/swift/package/LICENSE-NOTES.md').read_text().split()))
+
     def test_flutter_guide_keeps_the_published_terms(self):
         flutter_guide = (ROOT / 'docs/api/flutter.mdx').read_text()
         self.assertNotIn('almost always needs', flutter_guide)
@@ -137,9 +170,9 @@ class LicensingTests(unittest.TestCase):
 
     def test_pinned_public_binaries_declare_the_license_of_the_version_they_pin(self):
         # Each Linux recipe wraps published CLI bytes, so it states the license of the release it
-        # pins: AGPL-3.0-or-later up to 0.11.x, MIT from 0.12.0 to 0.12.3. The pin is read from the
-        # recipe. A later engine holds the GS1 Barcode Syntax Dictionary (Apache-2.0): re-pinning
-        # one stops here until the recipe states MIT AND Apache-2.0 in its own form.
+        # pins: AGPL-3.0-or-later up to 0.11.x, MIT from 0.12.0 to 0.12.3, MIT AND Apache-2.0 from
+        # 0.13.0, whose engine holds the GS1 Barcode Syntax Dictionary (Apache-2.0): from then on the
+        # archive holds the GS1 NOTICE and each recipe carries it. The pin is read from the recipe.
         def pinned(relative, pattern):
             found = re.search(pattern, (ROOT / relative).read_text(), re.M)
             self.assertIsNotNone(found, f'{relative} does not pin a version')
@@ -147,36 +180,49 @@ class LicensingTests(unittest.TestCase):
 
         def expected(version):
             parts = tuple(int(part) for part in version.split('.'))
-            self.assertLessEqual(parts, (0, 12, 3), f'{version} holds the Apache-2.0 GS1 dictionary: state '
-                                 'MIT AND Apache-2.0 in the recipe and teach this test its form')
+            if parts >= (0, 13, 0):
+                return 'MIT AND Apache-2.0'
             return 'MIT' if parts[:2] >= (0, 12) else 'AGPL-3.0-or-later'
 
-        other = {'MIT': 'AGPL-3.0-or-later', 'AGPL-3.0-or-later': 'MIT'}
+        def carries_notice(relative, license, times=1):
+            # The GS1 NOTICE goes with the Apache-2.0 material, from 0.13.0 on, and only then:
+            # an older archive has no such member, and taking it would fail the build.
+            found = len(re.findall(r'\bNOTICE\b', (ROOT / relative).read_text()))
+            self.assertEqual(found, times if 'Apache-2.0' in license else 0, relative)
         license = expected(pinned('distribution/aur/PKGBUILD', r'^pkgver=(\S+)$'))
         self.assertIn(f"\nlicense=('{license}')\n", (ROOT / 'distribution/aur/PKGBUILD').read_text())
+        carries_notice('distribution/aur/PKGBUILD', license)
         license = expected(pinned('distribution/aur/.SRCINFO', r'^\tpkgver = (\S+)$'))
         self.assertIn(f'\tlicense = {license}\n', (ROOT / 'distribution/aur/.SRCINFO').read_text())
         appdata = ET.parse(ROOT / 'distribution/appimage/qrcode-barcode-scanner.appdata.xml')
         license = expected(appdata.find('.//releases/release').get('version'))
         self.assertEqual(appdata.find('.//project_license').text, license)
         self.assertEqual(expected(pinned('distribution/appimage/build.sh', r'^version=(\S+)$')), license)
+        carries_notice('distribution/appimage/build.sh', license)
         license = expected(pinned('distribution/rpm/qrcode-barcode-scanner.spec', r'^Version:\s+(\S+)$'))
         terms = pinned('distribution/rpm/qrcode-barcode-scanner.spec', r'^License:\s+(.+)$').split(' AND ')
         # The payload's third-party terms include MIT at every version; AGPL is only the scanner's.
-        self.assertEqual(terms[0], license)
+        self.assertEqual(terms[:license.count(' AND ') + 1], license.split(' AND '))
+        carries_notice('distribution/rpm/qrcode-barcode-scanner.spec', license, times=2)
         self.assertEqual(terms.count('AGPL-3.0-or-later'), int(license == 'AGPL-3.0-or-later'))
         license = expected(pinned('distribution/debian/build.sh', r'^version=(\S+)$'))
         copyright = re.search(r"^cat >\"\$docdir/copyright\" <<'COPYRIGHT'\n(.*?)^COPYRIGHT$",
                               (ROOT / 'distribution/debian/build.sh').read_text(), re.M | re.S)[1]
-        spelled = {'MIT': 'distributed under the MIT License', 'AGPL-3.0-or-later': 'distributed under AGPL-3.0-or-later'}
-        self.assertIn(spelled[license], ' '.join(copyright.split()))
-        self.assertNotIn(spelled[other[license]], ' '.join(copyright.split()))
+        spelled = {'MIT': 'distributed under the MIT License.',
+                   'MIT AND Apache-2.0': 'distributed under the MIT License and the Apache License 2.0',
+                   'AGPL-3.0-or-later': 'distributed under AGPL-3.0-or-later'}
+        for terms_of, phrase in spelled.items():
+            (self.assertIn if terms_of == license else self.assertNotIn)(phrase, ' '.join(copyright.split()))
+        # The copyright text names NOTICE once, and the list of files takes it once.
+        carries_notice('distribution/debian/build.sh', license, times=2)
         self.assertIn('retain upstream third-party notices and licenses', ' '.join(copyright.split()))
         # The Termux recipe builds the source archive of the release it pins, a git archive of the
         # tagged tree, and installs license files of that tree.
         termux = 'distribution/termux/qrcode-barcode-scanner/build.sh'
         license = expected(pinned(termux, r'^TERMUX_PKG_VERSION="(\S+)"$'))
-        self.assertIn(f'\nTERMUX_PKG_LICENSE="{license}"\n', (ROOT / termux).read_text())
+        # Termux spells a list of licences with commas.
+        self.assertIn(f'\nTERMUX_PKG_LICENSE="{license.replace(" AND ", ", ")}"\n', (ROOT / termux).read_text())
+        carries_notice(termux, license)
         files = re.search(r'^TERMUX_PKG_LICENSE_FILE="([^"]+)"$', (ROOT / termux).read_text(), re.M)[1]
         for name in files.split(', '):
             self.assertTrue((ROOT / name).is_file(), f'{termux} installs {name}, which the tree lacks')

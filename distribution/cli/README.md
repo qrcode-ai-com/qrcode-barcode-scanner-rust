@@ -282,7 +282,8 @@ not change an older binary’s grant. Next to the program, each archive holds:
 |---|---|
 | `LICENSE` | the exact project license text for the build: MIT in current source, AGPL-3.0-or-later in published 0.11.0 archives |
 | `LICENSING.md` | the source grant, version boundary and third-party obligations for that build |
-| `THIRD-PARTY.md`, `LICENSE-APACHE-2.0` | the notices of the engine code derived from rxing, under Apache-2.0 |
+| `THIRD-PARTY.md`, `LICENSE-APACHE-2.0` | the Apache-2.0 text, which covers the GS1 Barcode Syntax Dictionary, what is generated from it and the engine code derived from rxing, and the notices of that code |
+| `NOTICE` | the GS1 notice of the GS1 Barcode Syntax Dictionary, to keep with any copy |
 | `THIRD-PARTY-LICENSES.txt` | each third-party Rust crate linked into `qrscan`, with its version, license, crates.io source and checksum, then each license text once |
 | `COPYRIGHT-rust-std.html` | the copyright notices of the Rust standard library linked into `qrscan` |
 | `SOURCE.md` | the repository, tag and commit of the build, the build recipe and where its corresponding source is |

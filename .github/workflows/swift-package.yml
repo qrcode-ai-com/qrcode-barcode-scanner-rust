@@ -121,7 +121,9 @@ jobs:
             -library "$RUNNER_TEMP/macos/$lib" -headers "$RUNNER_TEMP/headers" \
             -output "$RUNNER_TEMP/framework/QrcodeAiScannerFFI.xcframework"
           # The terms the library ships under travel inside the bundle SwiftPM extracts.
-          cp LICENSE crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 crates/qrcode-ai-scanner/THIRD-PARTY.md \
+          cp LICENSE LICENSING.md crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 \
+            crates/qrcode-ai-scanner/THIRD-PARTY.md \
+            crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE \
             "$RUNNER_TEMP/framework/QrcodeAiScannerFFI.xcframework/"
           find "$RUNNER_TEMP/framework" -type f | sort
       - name: Pack the zip

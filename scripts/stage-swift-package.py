@@ -19,8 +19,9 @@ of that file, reviewed here.
 `pack` runs where the engine was built (.github/workflows/swift-package.yml, on macOS). It
 writes into DIR the zip of XCFRAMEWORK, every entry sorted with the engine commit's date and
 fixed permissions, the Swift that UniFFI generated (FILE), and `build.json`, which names the
-engine checkout and the sha256 of both. CHECKOUT must be the pinned engine commit. The
-xcframework's Info.plist enters the zip in one canonical form, its libraries sorted by
+engine checkout and the sha256 of both. CHECKOUT must be the pinned engine commit, and
+XCFRAMEWORK must hold at its root the license files the satellite takes from it, byte for byte.
+The xcframework's Info.plist enters the zip in one canonical form, its libraries sorted by
 identifier: `xcodebuild -create-xcframework` lists them in an order that changes between runs.
 
 `stage` reads bindings/swift/package at REV (HEAD by default) from git, never from the working
@@ -31,8 +32,9 @@ tree, and writes into an empty OUT the whole tree of the satellite:
     engine commit;
   - README.md (its relative links become links to this repository), LICENSE-NOTES.md and
     `.gitignore`;
-  - LICENSE and the engine's notices (`LICENSE-APACHE-2.0`, `THIRD-PARTY.md`), byte for byte
-    from the pinned engine commit, the terms the binary target ships under;
+  - LICENSE, LICENSING.md and the engine's notices (`LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, the
+    GS1 `NOTICE`), byte for byte from the pinned engine commit, the terms the binary target ships
+    under;
   - `SOURCE.json`: this repository and REV, the engine pin, and the sha256 of every staged file.
 
 `verify` stages the commit that SATELLITE's SOURCE.json names, with the generated Swift of DIR,
@@ -68,10 +70,14 @@ GENERATED = "qrcode_ai_scanner_uniffi.swift"
 SOURCES = "Sources/QRCodeBarcodeScanner/" + GENERATED
 # The files of bindings/swift/package that the satellite carries as they are.
 COPIED = ("README.md", "LICENSE-NOTES.md", ".gitignore")
-# What the satellite takes from the pinned engine commit: its license and the notices of the code
-# its library derives from (crates/qrcode-ai-scanner).
-FROM_ENGINE = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
-               "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
+# What the satellite takes from the pinned engine commit, and what the xcframework holds at its
+# root: the MIT license and the guide to the engine's terms, the Apache-2.0 text and the notices of
+# the material its library holds under it, the rxing-derived reader (crates/qrcode-ai-scanner) and
+# the GS1 Barcode Syntax Dictionary (crates/qrcode-ai-gs1), from engine 0.13.0 on.
+FROM_ENGINE = {"LICENSE": "LICENSE", "LICENSING.md": "LICENSING.md",
+               "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
+               "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md",
+               "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE"}
 LIMIT = 512 * 1024 * 1024
 TAG = re.compile(r"refs/tags/(swift-v(\d+\.\d+\.\d+))")
 
@@ -276,6 +282,17 @@ def zip_tree(framework, epoch):
     return data
 
 
+def check_notices(framework, engine):
+    """Refuse FRAMEWORK unless its root holds each license file the satellite takes from the engine
+    checkout ENGINE, with the same bytes: the zip SwiftPM extracts carries the terms it ships under."""
+    for name, path in FROM_ENGINE.items():
+        held = pathlib.Path(framework) / name
+        if not held.is_file():
+            raise Refused(f"{framework} has no {name}, which the engine's {path} gives")
+        if held.read_bytes() != (pathlib.Path(engine) / path).read_bytes():
+            raise Refused(f"{framework}/{name} is not the engine's {path}")
+
+
 def pack(framework, swift, engine, out, root=ROOT):
     """Write the zip, the generated Swift and build.json into OUT; return build.json."""
     pin = read_pin("HEAD", root)
@@ -286,6 +303,7 @@ def pack(framework, swift, engine, out, root=ROOT):
     for name in ("Info.plist",):
         if not (pathlib.Path(framework) / name).is_file():
             raise Refused(f"{framework} has no {name}")
+    check_notices(framework, engine)
     data = zip_tree(framework, epoch)
     source = pathlib.Path(swift).read_bytes()
     if MODULE.encode() not in source or b"public func scan(" not in source:
@@ -345,9 +363,16 @@ def self_test():
         run = lambda *args: subprocess.run(["git", *identity, "-C", str(repo), *args], check=True, capture_output=True)
         run("init", "-q", "-b", "main")
         (repo / "LICENSE").write_text("engine license\n")
+        (repo / "LICENSING.md").write_text("licensing guide\n")
         (repo / "crates/qrcode-ai-scanner").mkdir(parents=True)
         (repo / "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0").write_text("Apache License\n")
         (repo / "crates/qrcode-ai-scanner/THIRD-PARTY.md").write_text("rxing\n")
+        run("add", "-A")
+        run("commit", "-q", "-m", "engine without the GS1 dictionary")
+        older = run("rev-parse", "HEAD").stdout.decode().strip()
+        notice = repo / FROM_ENGINE["NOTICE"]
+        notice.parent.mkdir(parents=True)
+        notice.write_text("GS1 notice\n")
         run("add", "-A")
         run("commit", "-q", "-m", "engine")
         engine = run("rev-parse", "HEAD").stdout.decode().strip()
@@ -373,11 +398,14 @@ def self_test():
         revision, count = stage("HEAD", generated, box / "good", repo)
         good = box / "good"
         manifest = (good / "Package.swift").read_text()
-        check("the stage writes the tree", count == 9 and (good / SOURCES).read_bytes() == swift)
+        check("the stage writes the tree", count == 11 and (good / SOURCES).read_bytes() == swift)
         check("Package.swift pins the release asset and its checksum",
               f'url: "{REPOSITORY}/releases/download/swift-v1.2.3/{ASSET}"' in manifest and
               f'checksum: "{"a" * 64}"' in manifest and manifest.startswith("// swift-tools-version:5.9\n"))
         check("the license comes from the engine commit", (good / "LICENSE").read_text() == "engine license\n")
+        check("the GS1 notice and the licensing guide come from the engine commit",
+              (good / "NOTICE").read_text() == "GS1 notice\n" and
+              (good / "LICENSING.md").read_text() == "licensing guide\n")
         check("README links into the engine become absolute",
               f"]({REPOSITORY}/blob/{revision}/README.md)" in (good / "README.md").read_text() and
               "](LICENSE-NOTES.md)" in (good / "README.md").read_text())
@@ -412,6 +440,12 @@ def self_test():
             (folder / PIN).write_text(json.dumps(dict(pin, **change)))
             run("commit", "-q", "-am", label)
             refused(label + " is refused", lambda: stage("HEAD", generated, box / label.replace(" ", "-"), repo), words)
+        (other / GENERATED).write_bytes(swift)
+        (other / "build.json").write_text(json.dumps(dict(build, engine={"tag": "v1.2.3", "commit": older})))
+        (folder / PIN).write_text(json.dumps(dict(pin, engine={"tag": "v1.2.3", "commit": older})))
+        run("commit", "-q", "-am", "an engine without the GS1 notice")
+        refused("an engine without the GS1 notice is refused", lambda: stage("HEAD", other, box / "older", repo),
+                f"{FROM_ENGINE['NOTICE']} is missing at the engine commit")
         (folder / PIN).write_text(json.dumps(pin))
         (folder / "notes.txt").write_text("stray\n")
         run("add", "-A")
@@ -424,6 +458,22 @@ def self_test():
         refused("gate refuses the engine's tag family", lambda: gate("refs/tags/v1.2.3", repo), "not a tag")
         refused("gate refuses another version", lambda: gate("refs/tags/swift-v1.2.4", repo), "not the release tag")
         refused("gate refuses a branch", lambda: gate("refs/heads/main", repo), "not a tag")
+
+        notices = box / "n" / FRAMEWORK
+        notices.mkdir(parents=True)
+        for name, path in FROM_ENGINE.items():
+            (notices / name).write_bytes((repo / path).read_bytes())
+        try:
+            check_notices(notices, repo)
+            check("an xcframework holding the engine's license files is accepted", True)
+        except Refused as error:
+            check("an xcframework holding the engine's license files is accepted", False, str(error))
+        (notices / "LICENSING.md").write_text("edited\n")
+        refused("a license file that is not the engine's", lambda: check_notices(notices, repo),
+                "is not the engine's LICENSING.md")
+        (notices / "LICENSING.md").write_bytes((repo / "LICENSING.md").read_bytes())
+        (notices / "NOTICE").unlink()
+        refused("an xcframework without the GS1 notice", lambda: check_notices(notices, repo), "has no NOTICE")
 
         framework = box / "x" / FRAMEWORK
         (framework / "ios-arm64").mkdir(parents=True)

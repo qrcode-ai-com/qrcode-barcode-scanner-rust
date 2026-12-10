@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.12.3">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-dark.gif?v=095b1eb649ed">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-light.gif?v=9ce18305c427" alt="QR Code &amp; Barcode Scanner CLI as one Linux file: the AppImage logo, the commands that run the file, and a QR code and a barcode being read" width="100%">
@@ -44,18 +44,18 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a local label to scan with the downloaded AppImage, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
-This recipe wraps the official scanner 0.12.3 GNU/Linux CLI in an AppImage: one file that a user
+This recipe wraps the official scanner 0.13.0 GNU/Linux CLI in an AppImage: one file that a user
 downloads, marks executable and runs as `qrscan`, with nothing to install. The executable inside
 stays byte-identical to the published `qrscan` on x86_64 and aarch64. The file also carries the
 licences, the notices and the pointer to the corresponding source.
 
 **Published on GitHub.** The two files and their SHA-256 list are attached to the release
-[`appimage-v0.12.3`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.12.3).
+[`appimage-v0.13.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0).
 The engine release `v0.12.2` and its files did not change. The AppImage catalogue lists the
 application as [qrcode-barcode-scanner](https://appimage.github.io/qrcode-barcode-scanner/)
 since 20 November 2026, from the entry added by
 [AppImage/appimage.github.io#12218](https://github.com/AppImage/appimage.github.io/pull/12218).
-The catalogue last read the entry on 29 November 2026, from the file of an earlier release:
+The catalogue last read the entry on 3 December 2026, from the file of an earlier release:
 [its record](https://github.com/AppImage/appimage.github.io/blob/master/apps/qrcode-barcode-scanner.md)
 keeps that version until the catalogue tests the entry again.
 
@@ -66,8 +66,8 @@ Use a GNU/Linux machine of the architecture you build for, with `bash`, `coreuti
 
 | File | From |
 | --- | --- |
-| `qrcode-barcode-scanner-cli-0.12.3-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.12.3) |
-| `qrcode-barcode-scanner-cli-0.12.3-<target>.tar.gz` | the same release, `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu` |
+| `qrcode-barcode-scanner-cli-0.13.0-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.13.0) |
+| `qrcode-barcode-scanner-cli-0.13.0-<target>.tar.gz` | the same release, `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu` |
 | `appimagetool-<machine>.AppImage` | [appimagetool 1.9.1](https://github.com/AppImage/appimagetool/releases/tag/1.9.1) |
 | `runtime-<architecture>` | [type2-runtime 20251108](https://github.com/AppImage/type2-runtime/releases/tag/20251108) |
 
@@ -77,8 +77,8 @@ bash distribution/appimage/build.sh x86_64 /path/to/inputs out
 ```
 
 `build.sh` pins the SHA-256 of the four inputs and of the executable, and stops when one differs.
-It compiles nothing. It writes `out/qrcode-barcode-scanner-0.12.3-x86_64.AppImage` and prints its
-SHA-256. Every entry of the file tree gets the commit time of the tag `v0.12.3`, and the workflow
+It compiles nothing. It writes `out/qrcode-barcode-scanner-0.13.0-x86_64.AppImage` and prints its
+SHA-256. Every entry of the file tree gets the commit time of the tag `v0.13.0`, and the workflow
 checks that a second build gives the same file.
 
 ## What the file holds
@@ -95,19 +95,19 @@ checks that a second build gives the same file.
 ## Run and test
 
 ```sh
-chmod +x qrcode-barcode-scanner-0.12.3-x86_64.AppImage
-./qrcode-barcode-scanner-0.12.3-x86_64.AppImage --version
-./qrcode-barcode-scanner-0.12.3-x86_64.AppImage label.png --profile full
+chmod +x qrcode-barcode-scanner-0.13.0-x86_64.AppImage
+./qrcode-barcode-scanner-0.13.0-x86_64.AppImage --version
+./qrcode-barcode-scanner-0.13.0-x86_64.AppImage label.png --profile full
 ```
 
 The file mounts itself through FUSE. On a host without FUSE, such as most containers, it unpacks
 itself into a temporary directory and runs from there:
 
 ```sh
-APPIMAGE_EXTRACT_AND_RUN=1 ./qrcode-barcode-scanner-0.12.3-x86_64.AppImage --version
+APPIMAGE_EXTRACT_AND_RUN=1 ./qrcode-barcode-scanner-0.13.0-x86_64.AppImage --version
 ```
 
-Download the [mixed fixture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.12.3/fixtures/symbology/mixed-code128-qr.png)
+Download the [mixed fixture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png)
 as `mixed-code128-qr.png`. The report of each profile contains the QR URL
 `https://qrc-ai.com/76xMa` and the Code 128 value `STOCK-4827`. The scanner runs on this computer
 and opens no link.
@@ -153,7 +153,7 @@ carries: it downloads the file signed out, checks it against the release's SHA-2
 `judge.sh` on it.
 
 ```sh
-gh workflow run appimage.yml -f release_tag=appimage-v0.12.3
+gh workflow run appimage.yml -f release_tag=appimage-v0.13.0
 ```
 
 ## Limits and choices to review
@@ -165,7 +165,7 @@ gh workflow run appimage.yml -f release_tag=appimage-v0.12.3
 - The icon is a neutral drawing, not the QR Code AI logo. Replace
   `qrcode-barcode-scanner.png` to use another one.
 - The AppStream description is under CC0-1.0, the licence AppStream asks for metadata. The
-  program stays under MIT.
+  program is under `MIT AND Apache-2.0`, as the archive it comes from states.
 - The files are released under their own tag, `appimage-vX.Y.Z`, so that the engine release
   stays as it was published.
 - The entry in the [AppImage catalogue](https://appimage.github.io/) is one file under `data/`

@@ -222,6 +222,41 @@ assert.deepEqual(listed.trace.formats, ["qr_code", "code128"]);
 assert.throws(() => scanSync(twoCodes, { formats: ["qr_code", "ean_13"] }),
   /unknown symbology `ean_13`.*\[QRS-006\]/s, "a typo'd symbology must reject loudly, with its code");
 
+// retail: an EAN-13 and a QR Code Digital Link of one item are one pack. Mode 1
+// sends the EAN-13's digits, mode 2 the link's element string (a GS, U+001D,
+// after each value of no predefined length that another element follows);
+// unset or "off" adds no key. Members and source are indexes in the report's
+// own detections, resolved here by symbology.
+const retailItem = fixture("retail/r32-ean13-qr-dl-full.png");
+const RETAIL_LINK = "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231";
+const detectionAt = (r, symbology) => r.detections.findIndex((d) => d.symbology === symbology);
+const retailPack = (r, source, syntax, data) => ({
+  gtin: "09506000134352",
+  gtin_native: "9506000134352",
+  members: [detectionAt(r, "ean13"), detectionAt(r, "qr_code")].sort((a, b) => a - b),
+  source: detectionAt(r, source),
+  syntax,
+  data,
+});
+for (const retail of [undefined, "off"]) {
+  const off = scanSync(retailItem, { profile: "frame", budgetMs: 0, retail });
+  assert.deepEqual(off.detections.map((d) => `${d.symbology}:${d.content.text}`).sort(),
+    ["ean13:9506000134352", `qr_code:${RETAIL_LINK}`]);
+  assert.equal("retail" in off, false, `retail ${retail} adds no key`);
+}
+const mode1 = scanSync(retailItem, { profile: "frame", budgetMs: 0, retail: "mode1" });
+assert.deepEqual(mode1.retail, { mode: "mode1", gtin_conflict: false,
+  packs: [retailPack(mode1, "ean13", "plain", "9506000134352")] });
+const mode2 = await scan(retailItem, { profile: "frame", budgetMs: 0, retail: "mode2" });
+assert.deepEqual(mode2.retail, { mode: "mode2", gtin_conflict: false,
+  packs: [retailPack(mode2, "qr_code", "element_string",
+    "010950600013435210L4827\u001d21S1001\u001d17271231")] });
+assert.throws(() => scanSync(retailItem, { retail: "mode9" }), {
+  message: "invalid option `retail`: unknown retail mode `mode9`; expected off | mode1 | mode2 [QRS-006]",
+}, "a typo'd mode must reject loudly, with its code");
+await assert.rejects(scan(retailItem, { retail: "Mode1" }),
+  /unknown retail mode `Mode1`.*\[QRS-006\]/s, "the mode names are lower case");
+
 // alphaBackground: a transparent input carries the alpha block (auto default);
 // an opaque input NEVER does; "none" restores the drop-the-channel path
 const transparent = readFileSync(here("../../playground/public/samples/transparent.png"));

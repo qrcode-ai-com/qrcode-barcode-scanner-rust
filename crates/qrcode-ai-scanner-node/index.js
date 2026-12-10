@@ -62,6 +62,7 @@ async function scan(image, options = {}) {
       options.alphaPalette,
       options.scorePreset,
       options.formats,
+      options.retail,
     );
     return JSON.parse(json);
   } catch (error) {
@@ -90,6 +91,7 @@ function scanSync(image, options = {}) {
       options.alphaPalette,
       options.scorePreset,
       options.formats,
+      options.retail,
     ),
   );
 }

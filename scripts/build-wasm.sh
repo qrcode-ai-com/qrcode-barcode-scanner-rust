@@ -79,6 +79,8 @@ node camera.test.mjs
 node camera-replay.test.mjs
 # The overlay's pure helpers and import contract (no browser needed).
 node camera-overlay.unit.test.mjs
+# The retail window over reports written out by hand, on a fake clock (no WASM needed).
+node camera-retail.unit.test.mjs
 # The destination suites use fake transports and loopback fixtures only: no
 # request leaves this machine.
 node destination.test.mjs

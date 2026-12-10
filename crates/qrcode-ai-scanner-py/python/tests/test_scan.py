@@ -360,6 +360,42 @@ def test_formats_restrict_the_scan_and_reject_typos():
         qr.scan(image, "fast", formats=["qr_code", "ean_13"])
 
 
+def test_retail_modes_send_one_pack_per_item_and_reject_typos():
+    # An EAN-13 and a QR Code Digital Link of one item: one pack. Mode 1 sends
+    # the EAN-13's digits, mode 2 the link's element string (a GS, U+001D,
+    # after each value of no predefined length that another element follows).
+    image = (REPO / "fixtures" / "retail" / "r32-ean13-qr-dl-full.png").read_bytes()
+    link = "https://id.gs1.org/01/09506000134352/10/L4827/21/S1001?17=271231"
+
+    def at(report, symbology):
+        # members and source index the report's own detections
+        return [d["symbology"] for d in report["detections"]].index(symbology)
+
+    def retail(report, mode, source, syntax, data):
+        members = sorted([at(report, "ean13"), at(report, "qr_code")])
+        pack = {"gtin": "09506000134352", "gtin_native": "9506000134352", "members": members,
+                "source": at(report, source), "syntax": syntax, "data": data}
+        return {"mode": mode, "gtin_conflict": False, "packs": [pack]}
+
+    # unset or off: the same detections and no retail key
+    for options in ({}, {"retail": "off"}):
+        report = qr.scan(image, "frame", budget_ms=0, **options)
+        found = sorted((d["symbology"], d["content"]["text"]) for d in report["detections"])
+        assert found == [("ean13", "9506000134352"), ("qr_code", link)]
+        assert "retail" not in report
+    one = qr.scan(image, "frame", budget_ms=0, retail="mode1")
+    assert one["retail"] == retail(one, "mode1", "ean13", "plain", "9506000134352")
+    two = qr.scan(image, "frame", budget_ms=0, retail="mode2")
+    data = "010950600013435210L4827\x1d21S1001\x1d17271231"
+    assert two["retail"] == retail(two, "mode2", "qr_code", "element_string", data)
+    expected = r"^invalid option `retail`: unknown retail mode `mode9`; expected off \| mode1 \| mode2 \[QRS-006\]$"
+    with pytest.raises(ValueError, match=expected):
+        qr.scan(image, "frame", retail="mode9")
+    # scan_frame takes the keyword too, and checks it before the pixels
+    with pytest.raises(ValueError, match=expected):
+        qr.scan_frame(b"", 1, 1, retail="mode9")
+
+
 def test_score_skip_axes_thread_through_and_reject_typos():
     # Skipped axes are absent from the wire (the engine never ran them and
     # renormalized the composite); a typo'd name raises loudly — never a

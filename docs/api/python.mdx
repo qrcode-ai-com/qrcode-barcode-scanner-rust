@@ -4,7 +4,7 @@ description: "Native PyO3 binding — one abi3 wheel for CPython 3.8 → 3.14 (3
 ---
 
 <Note>
-[`qrcode-barcode-scanner` 0.12.3](https://pypi.org/project/qrcode-barcode-scanner/0.12.3/)
+[`qrcode-barcode-scanner` 0.13.0](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/)
 is public on PyPI; import it as `qrcode_barcode_scanner`. A matching prebuilt
 wheel needs no Rust toolchain. The old `qrcode-ai-scanner` distribution stops at
 0.9.0 and remains separate; uninstall it if you are replacing it in the same
@@ -12,10 +12,10 @@ environment. See the [migration guide](/guides/migrate-to-qrcode-barcode-scanner
 </Note>
 
 ```bash
-python -m pip install qrcode-barcode-scanner==0.12.3
+python -m pip install qrcode-barcode-scanner==0.13.0
 ```
 
-The published 0.12.3 `abi3` wheel tags declare CPython 3.8 → 3.14 compatibility.
+The published 0.13.0 `abi3` wheel tags declare CPython 3.8 → 3.14 compatibility.
 The next release raises the floor to CPython 3.9 (`requires-python >= 3.9`,
 `abi3-py39`): PyO3 0.30 no longer supports Python 3.8.
 Prebuilt wheels cover macOS (arm64/x64), Linux manylinux (x64/aarch64),
@@ -102,11 +102,17 @@ looked for. Unset or empty reads every symbology; `scan_frame` takes it
 too. The two differences from an unrestricted scan are in
 `spec/02-profiles.md` § Formats.
 
+`retail` selects the GS1 retail transmit mode: `"mode1"` adds
+`report["retail"]` with each item's GTIN, `"mode2"` with its richest GS1
+data, one pack per GTIN whose `members` and `source` index
+`report["detections"]`. Unset or `"off"` adds no `retail` key; `scan_frame`
+takes it too (`spec/02-profiles.md` § Retail transmit mode).
+
 A scan fault raises `ValueError` with a `[QRS-xxx]`-tagged message
 ([catalog](/api/errors)). An unknown name (profile, stress axis, score
 check, alpha background, palette color, preset) or a palette above 32
-colors raises `ValueError` without a code; an unknown `formats` name is a
-scan fault, `ValueError` ending `[QRS-006]`. A negative or non-integer limit
+colors raises `ValueError` without a code; an unknown `formats` name or
+`retail` mode is a scan fault, `ValueError` ending `[QRS-006]`. A negative or non-integer limit
 or budget is refused by the conversion (`OverflowError` / `TypeError`). The
 report shape is the [one contract](/api/report).
 

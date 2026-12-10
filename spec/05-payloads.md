@@ -216,7 +216,9 @@ per GS1 Digital Link URI Syntax 1.7.0:
   or 13 digits, zero-filled to 14, and the convenience alphas of Digital
   Link 1.1 (`/gtin/`, `/ser/`, …), each with an issue of the URI's form.
 - **Carriers.** The GS1 General Specifications name two carriers of GS1
-  Digital Link URI syntax, QR Code and Data Matrix (5.1.1, 5.9, 5.10). A
+  Digital Link URI syntax, QR Code and Data Matrix (5.1.1, 5.9, 5.10). The
+  URI is read the same way from both: a QR Code (`]Q1`) and a Data Matrix
+  (`]d1`) carrying it give the same payload. A
   Digital Link read from any other symbology (Aztec Code, PDF417, Code 128,
   Micro QR Code, rMQR, …), whatever its route, keeps its
   `gs1_digital_link` payload but is not conformant, with one issue first:
