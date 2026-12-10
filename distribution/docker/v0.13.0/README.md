@@ -35,21 +35,30 @@ image is published, and another scanner, or the same one with a later
 database, can then report it. The published image is never edited: the answer
 to a finding is a new image. See [Scan again later](#scan-again-later).
 
-## Run the image
+## Run the public image
 
-The image target is `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`, tag `0.13.0`,
-for Linux AMD64 and ARM64. This recipe is prepared; the image is not published
-until the release boundary below is complete, and this section then names the
-verified multi-platform index digest. Until then, the published image is
-[0.12.3](../v0.12.3/README.md#run-the-public-image).
-
-The command is the one of 0.12.3. Put an input image named `label.png` in the
-current directory, set `image` to the published address, then run:
+The [GHCR image 0.13.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0`. The digest below
+names the verified multi-platform index. Put an input image named `label.png`
+in the current directory before running the command.
 
 ```sh
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:4fad14ab9968fef23603a167a80fc327b0fac30140a973744734a3185bc23a8a
+docker pull "$image"
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/label.png --pretty
 ```
+
+The index names the AMD64 manifest `sha256:cf0f537c2e021d5771e851ec034baf32ffa3056b834611f75d6764a8cf62f3c4`
+and the ARM64 manifest `sha256:e6df3ef80afaf067e4922073e04e458ce948ce10a50c5a6c26de88934bdeb6d6`.
+The [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615406264) pushed `0.13.0-amd64`, `0.13.0-arm64` and then
+the index `0.13.0`, so the newest package version is the version tag.
+[Anonymous public pulls](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615973796) and exact scans passed on both
+native architectures. The 0.12.3, 0.12.2, 0.12.1 and 0.12.0 images and their
+tags stay published under the MIT License; see the
+[0.12.3 recipe](../v0.12.3/README.md#run-the-public-image). The 0.11.0 image and
+its tags stay published under the AGPL; see the
+[0.11 recipe](../v0.11/README.md#run-the-public-image).
 
 ### Read a file of the image
 
@@ -149,12 +158,12 @@ puts the receipt in the export.
 
 ## Scan again later
 
-Once the image is published, `published.json` in this folder records its index
-digest. The weekly `deep-checks` workflow then runs
-`scan.py --published`: the same pinned scanner, with the database of that day,
-reads both platforms of the published image from the registry by that digest.
-A finding makes the run fail and its receipt lists it. Until `published.json`
-exists, that job keeps scanning the published 0.12.3 image through the
+`published.json` in this folder records the index digest of the published
+image. The weekly `deep-checks` workflow runs `scan.py --published` from this
+folder: the same pinned scanner, with the database of that day, reads both
+platforms of the published image from the registry by that digest. A finding
+makes the run fail and its receipt lists it. Until 10 December 2026 that job
+scanned the published 0.12.3 image through the
 [0.12.3 recipe](../v0.12.3/README.md#scan-again-later).
 
 ## Release boundary

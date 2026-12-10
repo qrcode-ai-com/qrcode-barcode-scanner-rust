@@ -321,7 +321,7 @@ match = '\[Scoop bucket\]|On Windows x64, install `qrscan`'
 
 [[line]]
 held = "the container image, under its own tag"
-match = 'public GHCR image|\[GitHub Container Registry\]'
+match = 'public GHCR image|\[GitHub Container Registry\]|GHCR distributes the CLI'
 
 # A recipe folder of the image is named after the release it packages, so a path to it names
 # that release wherever it is written: a workflow step, a link, the publish guard.
@@ -396,6 +396,11 @@ match = '^shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanne
 keep = "The dated record of the OCI 0.12.3 image: the tag added in Artifact Hub on its publication day, and the image the weekly advisory job scans from 3 December 2026."
 paths = ["RELEASING.md"]
 match = 'scans this image again through this recipe folder\. The tag `0\.12\.3`$|^pass listed 0\.12\.3 as the latest version of the package|^0\.12\.3 image instead: on 2 December'
+
+[[line]]
+keep = "The dated record of the OCI 0.13.0 image: the Artifact Hub tag still missing when its publication was recorded, and the image the weekly advisory job scans from 10 December 2026."
+paths = ["RELEASING.md"]
+match = '^publication was recorded, the tag `0\.13\.0` was not yet added|From 10 December 2026 that job scans the 0\.13\.0 image instead'
 
 [[line]]
 held = "the JupyterLab extension, under its own tag jupyterlab-v: it bundles the browser module its package.json pins"
