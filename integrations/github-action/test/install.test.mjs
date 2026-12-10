@@ -29,16 +29,24 @@ const FIVE_TARGETS = ['aarch64-apple-darwin', 'aarch64-unknown-linux-gnu', 'x86_
 const SEVEN_TARGETS = [...FIVE_TARGETS, 'aarch64-unknown-linux-musl', 'x86_64-unknown-linux-musl'].sort();
 
 test('the pinned table names every published target of the default version', () => {
-  assert.equal(DEFAULT_VERSION, '0.12.3');
+  assert.equal(DEFAULT_VERSION, '0.13.0');
   const pinned = RELEASES[DEFAULT_VERSION];
   assert.equal(pinned.tag, `v${DEFAULT_VERSION}`);
-  assert.equal(pinned.sums, '2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2');
+  assert.equal(pinned.sums, 'd16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2');
   assert.deepEqual(Object.keys(pinned.archives).sort(), SEVEN_TARGETS);
   for (const value of [pinned.sums, ...Object.values(pinned.archives).flatMap((a) => [a.sha256, a.executable])]) {
     assert.match(value, /^[0-9a-f]{64}$/);
   }
   assert.equal(assetNames(DEFAULT_VERSION, 'x86_64-pc-windows-msvc').archive, `qrcode-barcode-scanner-cli-${DEFAULT_VERSION}-x86_64-pc-windows-msvc.zip`);
   assert.equal(assetNames(DEFAULT_VERSION, 'x86_64-unknown-linux-musl').archive, `qrcode-barcode-scanner-cli-${DEFAULT_VERSION}-x86_64-unknown-linux-musl.tar.gz`);
+});
+
+test('0.12.3 stays pinned with its seven archives, so a workflow that names it keeps installing it', () => {
+  const pinned = RELEASES['0.12.3'];
+  assert.equal(pinned.tag, 'v0.12.3');
+  assert.equal(pinned.sums, '2cfd1dc284519665cfd8ede212879743a38e75deb985e67be499cfae711c78a2');
+  assert.deepEqual(Object.keys(pinned.archives).sort(), SEVEN_TARGETS);
+  assert.equal(trustFor('0.12.3', '').sums, pinned.sums);
 });
 
 test('0.12.1 stays pinned with its seven archives, so a workflow that names it keeps installing it', () => {
