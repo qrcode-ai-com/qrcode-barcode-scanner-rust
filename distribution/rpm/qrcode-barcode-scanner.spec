@@ -1,5 +1,5 @@
 Name:           qrcode-barcode-scanner
-Version:        0.12.3
+Version:        0.13.0
 Release:        1%{?dist}
 Summary:        Offline QR code and barcode scanner
 # Both release archives retain the complete upstream license expressions.
@@ -35,23 +35,23 @@ https://qrcode-ai.com/en-US/barcode-scanner
 
 %prep
 printf '%s  %s\n' \
-  c4d8126e84bb295b895f14b9050de6a1a670a6623cc1bd8fd62199647a7c9a03 '%{SOURCE0}' \
-  34b395dcd8a845acec2808a5b5734d8f7fa9004cea1e3b1a213c5e0a52c33998 '%{SOURCE1}' \
-  1c13d89729104f91c45a392f3dea407939bca64b4dcad3382ff661cd3b398639 '%{SOURCE2}' \
+  97faaccc9ab0bdca5059c285538debfa41ca8bdaf92acc146efd138b35411265 '%{SOURCE0}' \
+  3b25bb544b3f444c45720b60fd4bdd87c5652cc39e21a4383f9da6bdb602daea '%{SOURCE1}' \
+  3835c7b882acc18406bbbfb273a9688b4f89676ecc75bb1f477752e33d40a311 '%{SOURCE2}' \
   | sha256sum --strict --check
 
 %ifarch x86_64
 %global cli_input %{SOURCE0}
-%global executable_sha256 96ab5c6460962fcab9572a54eaf3a9e5f15dd51f26b06de434fe710c32437518
+%global executable_sha256 067af1ad219ab3bd546a62b051c5638e71c3acd6f5c6cb02be837451d3f09cdb
 %endif
 %ifarch aarch64
 %global cli_input %{SOURCE1}
-%global executable_sha256 4cb70c429adbc3208091876b5968c1200c89ff7a3242983a8b4c5d3efa03ccb7
+%global executable_sha256 aad0b5c8e231af554454bd0a7d00a5dbbed11c5ab21b5246c7c04ec0607006dd
 %endif
 %global cli_archive %{archive}-%{_arch}-unknown-linux-gnu
 
 mkdir '%{cli_archive}'
-for name in qrscan LICENSE LICENSE-APACHE-2.0 LICENSING.md THIRD-PARTY.md \
+for name in qrscan LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE THIRD-PARTY.md \
   THIRD-PARTY-LICENSES.txt COPYRIGHT-rust-std.html SOURCE.md README.md build-info.json; do
   tar -xOzf '%{cli_input}' "%{cli_archive}/$name" >"%{cli_archive}/$name"
 done
@@ -61,7 +61,7 @@ cd '%{cli_archive}'
 printf '%s  qrscan\n' '%{executable_sha256}' | sha256sum --strict --check
 install -Dm0755 qrscan '%{buildroot}%{_bindir}/qrscan'
 install -d '%{buildroot}%{_licensedir}/%{name}' '%{buildroot}%{_docdir}/%{name}'
-install -m0644 LICENSE LICENSE-APACHE-2.0 LICENSING.md THIRD-PARTY.md \
+install -m0644 LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE THIRD-PARTY.md \
   THIRD-PARTY-LICENSES.txt COPYRIGHT-rust-std.html SOURCE.md \
   '%{buildroot}%{_licensedir}/%{name}/'
 install -m0644 README.md build-info.json '%{buildroot}%{_docdir}/%{name}/'
@@ -72,6 +72,9 @@ install -m0644 README.md build-info.json '%{buildroot}%{_docdir}/%{name}/'
 %doc %{_docdir}/%{name}
 
 %changelog
+* Tue Dec 08 2026 QR Code AI <contact@qrcode-ai.com> - 0.13.0-1
+- Package the published 0.13.0 CLI for Fedora.
+
 * Wed Dec 02 2026 QR Code AI <contact@qrcode-ai.com> - 0.12.3-1
 - Package the published 0.12.3 CLI for Fedora.
 
