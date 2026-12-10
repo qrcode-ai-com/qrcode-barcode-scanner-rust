@@ -196,13 +196,18 @@ class ReadmeActions(unittest.TestCase):
         self.assertTrue(all(link.endswith('/docker') for link in canonical_links(path)[2:4]))
         # The page states the license of the program its image runs in its own License section, not
         # the source-license section of the READMEs, and names one version: the 0.11 releases and earlier
-        # were AGPL-3.0-or-later, the 0.12 releases and later are MIT (docs/guides/license-history.mdx).
+        # were AGPL-3.0-or-later, the 0.12 releases MIT, and from 0.13 the engine holds Apache-2.0 GS1
+        # material, so the program is MIT AND Apache-2.0 (docs/guides/license-history.mdx, LICENSING.md).
         self.assertNotIn('qrscan-source-license', text)
         runs = re.search(r'This image runs `qrscan` (\d+\.\d+\.\d+)', text)[1]
-        licensed, terms = re.search(r'The (\d+\.\d+\.\d+) program in this image is licensed ([A-Za-z0-9.-]+)\.', text).groups()
+        licensed, terms = re.search(
+            r'The (\d+\.\d+\.\d+) program in this image is licensed `?([A-Za-z0-9.-]+(?: AND [A-Za-z0-9.-]+)*)`?[.:]',
+            text).groups()
         self.assertEqual(runs, licensed)
-        major, minor, _ = map(int, licensed.split('.'))
-        self.assertEqual(terms, 'MIT' if (major, minor) >= (0, 12) else 'AGPL-3.0-or-later')
+        version = tuple(map(int, licensed.split('.')))[:2]
+        expected = ('MIT AND Apache-2.0' if version >= (0, 13)
+                    else 'MIT' if version >= (0, 12) else 'AGPL-3.0-or-later')
+        self.assertEqual(terms, expected)
 
     def test_html_tags_are_found_outside_code_and_comments_only(self):
         self.assertEqual(html_tags('<details>\n<summary>Copy</summary>\n\n</details>'),
