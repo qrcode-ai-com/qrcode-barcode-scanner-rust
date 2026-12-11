@@ -76,6 +76,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   pub.dev upload of `qr_barcode_scanner`, since a published version does not
   change (the 0.13.0 page keeps `license:mit` alone).
 
+### Fixed
+
+- **The UniFFI static library builds to the same bytes, without the
+  generator.** The library behind the Swift, Kotlin, .NET and Ruby packages
+  linked UniFFI's binding generator (uniffi_bindgen, clap, askama, goblin...),
+  which none of its code calls and which UniFFI 0.32.2 does not compile to the
+  same bytes twice: its `#[derive(Node)]` emits code in `HashSet` order (UniFFI
+  0.33.0 fixes that upstream). The generator now comes with the UniFFI crate's
+  default feature `bindgen`, which only its `uniffi-bindgen` and
+  `uniffi-bindgen-swift` bins need, and every library that ships is built with
+  `--no-default-features --lib`. Two cold builds now give the same `.a` byte
+  for byte, and the iOS device library falls from 49.5 MiB to 32.5 MiB; the
+  shared libraries keep their size, since their linker already dropped the
+  unused code. The generated Swift, Kotlin and Ruby are unchanged. The Swift
+  package keeps engine v0.13.0, built as before, until the next engine release
+  moves its pin (RELEASING.md § UniFFI library).
+
 ## 0.13.0 — 2026-12-08
 
 ### Added

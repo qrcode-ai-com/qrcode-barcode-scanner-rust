@@ -67,8 +67,8 @@ jobs:
         run: |
           cargo ndk -t x86_64 \
             -o bindings/kotlin/qrcodeaiscanner/src/main/jniLibs \
-            build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+            build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
+          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
           cargo run --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --bin uniffi-bindgen -- \
             generate --library crates/qrcode-ai-scanner-uniffi/target/release/libqrcode_ai_scanner_uniffi.so \
             --language kotlin \

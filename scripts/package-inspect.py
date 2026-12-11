@@ -2610,7 +2610,8 @@ PROFILE_ROOTS = (
     ("workspace · wasm32", ["--manifest-path", "Cargo.toml", "-p", "qrcode-ai-scanner-wasm",
                             "--target", "wasm32-unknown-unknown"]),
     ("python (maturin)", ["--manifest-path", "crates/qrcode-ai-scanner-py/Cargo.toml"]),
-    ("uniffi (kotlin · swift)", ["--manifest-path", "crates/qrcode-ai-scanner-uniffi/Cargo.toml", "--lib"]),
+    ("uniffi (kotlin · swift)", ["--manifest-path", "crates/qrcode-ai-scanner-uniffi/Cargo.toml",
+                                 "--no-default-features", "--lib"]),
     ("flutter (cargokit)", ["--manifest-path", "bindings/flutter/rust/Cargo.toml"]),
 )
 PROFILE_FIELDS = ("opt_level", "lto", "codegen_units", "debug_assertions", "overflow_checks", "panic", "strip")

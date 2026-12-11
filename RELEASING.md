@@ -2204,6 +2204,37 @@ again from the merge of the change that records this publication, the same
 day, and then holds service 0.1.5; its `SOURCE.json` names the commit of its
 latest stage. The deploy kits' owner steps are unchanged and not submitted.
 
+## UniFFI library — the generator stays with the bins
+
+`crates/qrcode-ai-scanner-uniffi` builds the library that the Swift, Kotlin,
+.NET and Ruby packages ship, and holds the two generators that write their
+bindings, `uniffi-bindgen` and `uniffi-bindgen-swift`, as bins. The code those
+bins need (UniFFI's `cli` feature: uniffi_bindgen, clap, askama, goblin,
+uniffi_udl...) comes with the crate's default feature `bindgen`, which both bins
+require, so every `cargo run --bin uniffi-bindgen…` works unchanged. A library
+that ships is built with `--no-default-features --lib`: mobile.yml,
+swift-package.yml, kotlin-publication.yml, maven-central.yml, dotnet.yml,
+ruby.yml, jitpack.yml and `bindings/swift/release.sh` all do. A bin built in
+the same target directory afterwards does not rebuild the library, which has no
+Rust crate type a bin links.
+
+Linked into the static library, the generator took a third of each `.a` (49.5
+MiB fell to 32.5 MiB for `aarch64-apple-ios`) with code nothing calls, and the
+library did not build to the same bytes twice: UniFFI 0.32.2's `#[derive(Node)]`
+collects field types into a `HashSet` and emits code in its iteration order, so
+every cold build of uniffi_bindgen gave other objects (UniFFI 0.33.0 emits them
+in declaration order). Without it, two cold builds in separate target
+directories give the same `.a` byte for byte. The shared libraries keep their
+size: their linker already dropped the unused code. mobile.yml's `test` job and
+swift-package.yml refuse a library that holds a member of the generator. An
+engine whose crate has no feature `bindgen` (v0.13.0 and earlier) accepts the
+flags and still links the generator; swift-package.yml only notes it.
+
+UniFFI stays on 0.32 while one of the repository's generators lacks 0.33:
+uniffi-bindgen-cs, which dotnet.yml installs at `BINDGEN_TAG`, has no release
+built on UniFFI 0.33.0, which raises the contract version to 31. C# written by
+a 0.32 generator expects 30 and refuses the library when it loads.
+
 ## Swift package — its own repository
 
 SwiftPM and the Swift Package Index read a package from the root of a
