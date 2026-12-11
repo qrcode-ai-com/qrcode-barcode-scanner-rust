@@ -127,7 +127,7 @@ The zip holds the plugin's PHP, its scripts and stylesheet, the block's editor s
 
 - It reads images and photos, not a live camera stream.
 - A site whose Content Security Policy forbids WebAssembly cannot run it until `'wasm-unsafe-eval'` is allowed.
-- It has been tested on WordPress Playground (WordPress 7.1 on PHP 8.3, and WordPress 6.6 on PHP 7.4) in Playwright's Chromium. It has not been run yet from a directory install, on a hosted site or in Firefox and Safari.
+- It has been tested on WordPress Playground (WordPress 7.2 on PHP 8.3, and WordPress 6.6 on PHP 7.4) in Playwright's Chromium. It has not been run yet from a directory install, on a hosted site or in Firefox and Safari.
 
 ## How it works
 

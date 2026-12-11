@@ -10,8 +10,8 @@ The directory reads the page of a plugin from its `readme.txt` and its SVN `asse
 | --- | --- |
 | File | `qrcode-barcode-scanner-0.1.3.zip` |
 | Where | the `wordpress-plugin` artifact of the [integration-wordpress](../../.github/workflows/integration-wordpress.yml) run on the merged commit, or `build/` after `npm ci --ignore-scripts && npm run build` in this folder |
-| SHA-256 | `49ee6b3c8c397141e4db3dc01654c6a1831e2c71b1cd82668cf8ad9dff5b1554`, committed in [SHA256SUMS](SHA256SUMS) |
-| Size | 1,059,062 bytes, 28 files, all under `qrcode-barcode-scanner/` (the directory's limit is 10 MB) |
+| SHA-256 | `5d70890033c4153cf50f0075ad7732d1ab1632518ffe530dcbc5f9f861907ada`, committed in [SHA256SUMS](SHA256SUMS) |
+| Size | 1,125,437 bytes, 29 files, all under `qrcode-barcode-scanner/` (the directory's limit is 10 MB) |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0 (`MIT AND Apache-2.0`), module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
 
 To check a downloaded zip, in the folder that holds it: `shasum -a 256 qrcode-barcode-scanner-0.1.3.zip` on macOS or `sha256sum qrcode-barcode-scanner-0.1.3.zip` on Linux, and compare with the value above. A different value means a different file: do not upload it.
@@ -25,7 +25,7 @@ To check a downloaded zip, in the folder that holds it: `shasum -a 256 qrcode-ba
 | Short description | `Read QR codes and barcodes from an image or a photo, in the visitor's browser. The image is never uploaded. Open source.` (120 characters; the limit is 150) | `readme.txt` |
 | Tags | `qr code`, `barcode`, `scanner`, `qr code reader`, `barcode reader` (the limit is 5) | `readme.txt` |
 | Requires at least | `6.6` | header and `readme.txt` |
-| Tested up to | `7.1` | `readme.txt` |
+| Tested up to | `7.2` | `readme.txt` |
 | Requires PHP | `7.4` | header and `readme.txt` |
 | Stable tag | `0.1.3` | `readme.txt` |
 | Version | `0.1.3` | header, `readme.txt`, `block.json` |
@@ -52,7 +52,7 @@ The files of [directory-assets/](directory-assets/) go into the SVN `assets/` fo
 | `screenshot-1.png` | 1280 × 900 | caption 1: The scanner block on a page, after reading an image with a QR code and a Code 128 barcode. |
 | `screenshot-2.png` | 1280 × 900 | caption 2: The block in the editor, with its three settings. |
 
-The icons are drawn by `npm run assets`, and `npm test` checks that the committed files are the drawn ones. The screenshots come from `node test/playground.mjs --screenshots build/screenshots` on WordPress 7.1 with PHP 8.3, the run the workflow repeats; `npm run assets -- --screenshots build/screenshots` copies them here. There is no banner: `banner-772x250.png` and `banner-1544x500.png` are optional, and the page shows a plain header without them.
+The icons are drawn by `npm run assets`, and `npm test` checks that the committed files are the drawn ones. The screenshots come from `node test/playground.mjs --screenshots build/screenshots` on WordPress 7.2 with PHP 8.3, the run the workflow repeats; `npm run assets -- --screenshots build/screenshots` copies them here. There is no banner: `banner-772x250.png` and `banner-1544x500.png` are optional, and the page shows a plain header without them.
 
 ## Privacy answers
 

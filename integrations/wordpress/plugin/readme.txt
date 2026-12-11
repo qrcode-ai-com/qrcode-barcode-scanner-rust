@@ -1,7 +1,7 @@
 === QR Code & Barcode Scanner ===
 Tags: qr code, barcode, scanner, qr code reader, barcode reader
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.3
 License: MIT
