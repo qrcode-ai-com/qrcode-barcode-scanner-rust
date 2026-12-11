@@ -11,7 +11,7 @@ Railway workspace, so they are the owner's. This kit holds every value to type.
 
 | Item | Value |
 | --- | --- |
-| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. Since 3 December 2026 it holds service 0.1.5 with the engine 0.12.3, which scans a request with no mode in `fast`, the service whose image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.5` is public. Its `package.json` must name service 0.1.6, on the engine 0.13.0, before the template is created: the repository holds 0.1.5 until it is staged again. The template itself is not created or published |
+| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. Since 11 December 2026 it holds service 0.1.6 with the engine 0.13.0, which scans a request with no mode in `fast`, the service whose image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6` is public. The template itself is not created or published |
 | Build | the `Dockerfile` at the root ("Railway will always build with a Dockerfile if it finds one"): Node.js 26 on Chainguard's `cgr.dev/chainguard/node` (Wolfi, glibc), its multi-platform index pinned by digest, the engine `@qrcode-ai-com/qrcode-barcode-scanner@0.13.0` from the lockfile's sha512, user `1000:1000` |
 | Port | Railway injects `PORT`; the service listens on it, on every address |
 | Health check | `GET /healthz`, `200 {"status":"ok","service":"0.1.6","engine":"0.13.0"}` |

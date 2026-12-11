@@ -2213,6 +2213,35 @@ again from the merge of the change that records this publication, the same
 day, and then holds service 0.1.5; its `SOURCE.json` names the commit of its
 latest stage. The deploy kits' owner steps are unchanged and not submitted.
 
+**Published: 0.1.6, 11 December 2026.** The annotated tag `http-v0.1.6` is on
+`76a79c77287f3eb622ad6d2f17ec8b1562b2d26e`, the merge of pull request #401. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48728038667)
+passed the service tests, both images, both clean consumers, the three deploy
+host profiles and the local registry rehearsal on its first attempt, then
+`publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. The 1-Click Droplet on a
+fresh Ubuntu 24.04, which `publish` does not wait for, passed on the second
+attempt; the first stopped while Packer fetched its pinned plugin, on the rate
+limit of Packer's plugin getter, before it installed anything. Its receipt
+`http-published` records the index `0.1.6`,
+`sha256:6e3496bf48b893d1a7f72796e94d2318feefb222d06fbc3c381be87922240fbd`,
+with the AMD64 manifest
+`sha256:9f086be438f27de2a34bfbfc9c31ceff16f25fc0039ebc0ac1f26ab6a160df80`
+(config `sha256:2ae13d0c2104fc7fdc9bf224dcbba5425591fe91b03a99e11de86b08a042967b`)
+and the ARM64 manifest
+`sha256:5ddccb3d83855d0ad6dd16aa1d285e9cde6ae1e78eb75c25bda3d3462db7a213`
+(config `sha256:db539d569d0e761b080e68e6bcfa9e078192ec119c95e080a9421de39cdc8cce`),
+version label 0.1.6, revision `76a79c77`, license label `MIT AND Apache-2.0`,
+user `1000:1000`, engine 0.13.0. A signed-out read of `0.1.6` returned that
+index digest with those two manifests, and their signed-out configs are the two
+above. An ARM64 image pulled without credentials, run read-only and without
+capabilities, passed the 18 checks of the consumer. The package was already
+public, so step 4 did not apply. The satellite
+`qrcode-ai-com/qrcode-barcode-scanner-http` is staged again from the merge of
+the change that records this publication, the same day, and then holds service
+0.1.6; its `SOURCE.json` names the commit of its latest stage. The deploy kits'
+owner steps are unchanged and not submitted.
+
 ## UniFFI library — the generator stays with the bins
 
 `crates/qrcode-ai-scanner-uniffi` builds the library that the Swift, Kotlin,
