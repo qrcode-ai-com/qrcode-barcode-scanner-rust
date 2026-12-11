@@ -1,0 +1,85 @@
+name: joomla-upgrade-check
+
+# The upgrade of the Joomla package from the published 0.1.3 (release joomla-v0.1.3, checked by its
+# SHA-256) to the 0.1.4 built from this branch, on a new site of the official Joomla Docker image
+# (Joomla 6.2 on PHP 8.4, and Joomla 5.4 on PHP 8.3): test/upgrade.mjs. It runs only on pushes to
+# its own branch; nothing is uploaded to a release or to the Joomla Extensions Directory.
+on:
+  push:
+    branches: [claude/joomla-upgrade-check-0.1.4]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: joomla-upgrade-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  upgrade:
+    name: Joomla upgrade 0.1.3 to 0.1.4 · ${{ matrix.joomla.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        joomla:
+          - name: Joomla 6.2 on PHP 8.4
+            slug: joomla-6.2
+            image: joomla:6.2.0-php8.4-apache@sha256:0e1d5c2d7902133caa2f0cd05707de82611f07034dc207c9075f7bbb63dc054c
+          - name: Joomla 5.4 on PHP 8.3
+            slug: joomla-5.4
+            image: joomla:5.4.10-php8.3-apache@sha256:f842910afa51d612c7ff5575e8a5ca07510a232b24b608bc07a3dab82c973301
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/joomla
+    env:
+      JOOMLA_IMAGE: ${{ matrix.joomla.image }}
+      DB_IMAGE: mariadb:11.8@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc
+      RECORD: ${{ matrix.joomla.slug }}
+      FROM_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.3/pkg_qrcodebarcodescanner-0.1.3.zip
+      FROM_SHA256: 04c53f90d1f8b0034587afa1ee6d24c0d1c0d5786f8e8414c117f60a5abaf416
+      TO_SHA256: 32dd416b67a51895723ee57215b5318277e31a62d6c66d1b353e7970cf5158a0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Tool versions
+        run: |
+          node --version
+          npm --version
+          docker --version
+      - name: Install from the lockfile
+        run: npm ci --ignore-scripts
+      - name: Install Playwright's Chromium
+        run: node node_modules/playwright/cli.js install --with-deps chromium
+      - name: Pull the Joomla and MariaDB images by digest
+        run: |
+          docker pull --quiet "$JOOMLA_IMAGE"
+          docker pull --quiet "$DB_IMAGE"
+      - name: Build 0.1.4 to the committed updates.xml and its SHA-256
+        run: |
+          set -euo pipefail
+          node scripts/build.mjs --check
+          echo "$TO_SHA256  build/pkg_qrcodebarcodescanner-0.1.4.zip" | sha256sum --check
+      - name: Download the published 0.1.3
+        run: |
+          set -euo pipefail
+          curl -fsSL -A release-check-script -o "$RUNNER_TEMP/pkg_qrcodebarcodescanner-0.1.3.zip" "$FROM_URL"
+          echo "$FROM_SHA256  $RUNNER_TEMP/pkg_qrcodebarcodescanner-0.1.3.zip" | sha256sum --check
+      - name: 0.1.3, a configured module, then the upgrade to 0.1.4
+        run: >-
+          node test/upgrade.mjs --from "$RUNNER_TEMP/pkg_qrcodebarcodescanner-0.1.3.zip"
+          --zip build/pkg_qrcodebarcodescanner-0.1.4.zip
+          --image "$JOOMLA_IMAGE" --db-image "$DB_IMAGE" --out "build/upgrade/$RECORD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: joomla-upgrade-${{ matrix.joomla.slug }}
+          path: integrations/joomla/build/upgrade
+          if-no-files-found: error
