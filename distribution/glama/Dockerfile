@@ -1,6 +1,6 @@
-# The MCP server @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.6, as Glama builds and runs it.
+# The MCP server @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.7, as Glama builds and runs it.
 # It installs the published npm package from package-lock.json, compiles nothing and speaks MCP
-# over stdio. The native scanner 0.12.3 comes from its pinned linux-x64-gnu or linux-arm64-gnu
+# over stdio. The native scanner 0.13.0 comes from its pinned linux-x64-gnu or linux-arm64-gnu
 # npm package, so the base is glibc, not musl: Chainguard's Node image (Wolfi, Node.js 26 LTS, npm
 # and a busybox shell, no package manager), pinned by the digest of its amd64 and arm64 index.
 # Chainguard's free tier publishes this image as latest only: moving the pin moves the digest,
@@ -18,7 +18,7 @@ WORKDIR /opt/qrscan-mcp
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts \
     && npm cache clean --force \
-    && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner-mcp/package.json").version')" = 0.3.6
+    && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner-mcp/package.json").version')" = 0.3.7
 
 # node, the base image's non-root user. The server reads stdin and writes nothing to disk.
 USER 65532:65532
