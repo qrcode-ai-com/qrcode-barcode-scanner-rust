@@ -47,9 +47,10 @@ WS_VER="$(grep -m1 -E '^version' Cargo.toml | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
 
 echo "==> building the iOS xcframework for $TAG (device + simulator)"
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios >/dev/null
-cargo build --release --locked --manifest-path "$MP" --target aarch64-apple-ios
-cargo build --release --locked --manifest-path "$MP" --target aarch64-apple-ios-sim
-cargo build --release --locked --manifest-path "$MP" --target x86_64-apple-ios
+# Without default features, the library leaves out uniffi's generator, which only the bin needs.
+cargo build --release --locked --manifest-path "$MP" --no-default-features --lib --target aarch64-apple-ios
+cargo build --release --locked --manifest-path "$MP" --no-default-features --lib --target aarch64-apple-ios-sim
+cargo build --release --locked --manifest-path "$MP" --no-default-features --lib --target x86_64-apple-ios
 
 rm -rf bindings/swift/Sources/QrcodeAiScanner build/swift build/sim build/QrcodeAiScannerFFI.xcframework
 mkdir -p bindings/swift/Sources/QrcodeAiScanner build/swift/Modules build/sim

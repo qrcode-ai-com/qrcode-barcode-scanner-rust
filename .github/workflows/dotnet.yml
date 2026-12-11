@@ -125,7 +125,7 @@ jobs:
       # The crate is its own cargo root, with its own lock: UniFFI 0.32.2.
       - name: Build the native library with the locked UniFFI
         run: |
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
           ls -l "crates/qrcode-ai-scanner-uniffi/target/release/$LIBRARY"
       - name: Install the C# generator at the tag of the same UniFFI line
         run: |
@@ -234,13 +234,13 @@ jobs:
           manifest=crates/qrcode-ai-scanner-uniffi/Cargo.toml
           case "$TARGET" in
             *-linux-gnu)
-              cargo zigbuild --release --locked --lib --manifest-path "$manifest" --target "$TARGET.2.28" ;;
+              cargo zigbuild --release --locked --no-default-features --lib --manifest-path "$manifest" --target "$TARGET.2.28" ;;
             *-apple-darwin)
               MACOSX_DEPLOYMENT_TARGET="$DEPLOYMENT" \
-                cargo build --release --locked --lib --manifest-path "$manifest" --target "$TARGET" ;;
+                cargo build --release --locked --no-default-features --lib --manifest-path "$manifest" --target "$TARGET" ;;
             *-windows-msvc)
               RUSTFLAGS="-Ctarget-feature=+crt-static" \
-                cargo build --release --locked --lib --manifest-path "$manifest" --target "$TARGET" ;;
+                cargo build --release --locked --no-default-features --lib --manifest-path "$manifest" --target "$TARGET" ;;
           esac
       - name: Read what the file needs from the system that loads it
         run: |

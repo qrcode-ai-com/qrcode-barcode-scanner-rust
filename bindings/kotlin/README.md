@@ -229,10 +229,12 @@ each one starts `qrscan` and hands you its report.
 # from repo root — the uniffi crate is EXCLUDED from the workspace, so always
 # address it with --manifest-path and read its crate-local target/ dir (NOT -p,
 # NOT the root target/ — that's the gotcha that fails for excluded crates).
+# Without default features, the libraries leave out uniffi's generator, which
+# only the uniffi-bindgen bin needs.
 cargo ndk -t arm64-v8a -t x86_64 \
   -o bindings/kotlin/qrcodeaiscanner/src/main/jniLibs \
-  build --release --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
-cargo build --release --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+  build --release --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
+cargo build --release --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
 cargo run --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --bin uniffi-bindgen -- \
   generate --library crates/qrcode-ai-scanner-uniffi/target/release/libqrcode_ai_scanner_uniffi.so \
   --language kotlin --out-dir bindings/kotlin/qrcodeaiscanner/src/main/kotlin

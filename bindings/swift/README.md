@@ -224,9 +224,11 @@ each one starts `qrscan` and hands you its report.
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 MP=crates/qrcode-ai-scanner-uniffi/Cargo.toml
 T=crates/qrcode-ai-scanner-uniffi/target
-cargo build --release --manifest-path "$MP" --target aarch64-apple-ios
-cargo build --release --manifest-path "$MP" --target aarch64-apple-ios-sim
-cargo build --release --manifest-path "$MP" --target x86_64-apple-ios
+# Without default features, the library leaves out uniffi's generator, which only
+# the uniffi-bindgen-swift bin needs.
+cargo build --release --manifest-path "$MP" --no-default-features --lib --target aarch64-apple-ios
+cargo build --release --manifest-path "$MP" --no-default-features --lib --target aarch64-apple-ios-sim
+cargo build --release --manifest-path "$MP" --no-default-features --lib --target x86_64-apple-ios
 
 mkdir -p bindings/swift/Sources/QrcodeAiScanner build/swift/Modules
 cargo run --manifest-path "$MP" --bin uniffi-bindgen-swift -- \

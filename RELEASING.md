@@ -1664,7 +1664,75 @@ The image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner` repackages the public
 Linux CLI archives of an engine release without recompilation, under its own
 `oci-v` tag. No Docker Hub upload and no `latest` tag are part of it.
 
-### OCI 0.12.3 — the current MIT image
+### OCI 0.13.0 — the current MIT AND Apache-2.0 image
+
+The [0.13.0 recipe](distribution/docker/v0.13.0/README.md) repackages the public
+`v0.13.0` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of the
+previous image: the C library and neither a shell nor a package manager, its
+three C library packages at `glibc` 2.44-r31. The GS1 `NOTICE` of the release
+archives is installed beside `LICENSE`, `LICENSE-APACHE-2.0` and
+`THIRD-PARTY.md`. Its input manifest pins both binaries, the public SHA256SUMS,
+the source archive, both crates, the index of the base image with its seven
+packages, and the scanner image.
+The native `distribution-checks` AMD64/ARM64 matrix, dispatched on `main` at
+`56c0dd1a01bc8bf13e36e59c131f47fd40792842`, prepared the context, executed the shared truth and the mixed
+QR/Code 128 profiles (35 truth inputs, 39 profile runs and 51 CLI commands per
+architecture, two of them on the `--formats` option), read the file system of
+each image from the host, refused any known vulnerability in it (the pinned
+Trivy listed none on either platform that day), and exported each tested
+image once as `qrscan-oci0130-<architecture>`: run `48587626407`, AMD64 artifact
+`16426475350`, ARM64 artifact `16424476821`.
+
+The frozen [0.13.0 BOM](distribution/docker/v0.13.0/release-0.13.0.json) names
+that run, its packaging revision, both artifacts with their ZIP digests, config
+IDs, raw layers and binary hashes, and the hashes of the recipe, verifier, scan
+gate, workflow and consumer truth (the recipe README is left out: it records the
+publication). Each artifact holds the scan receipt of its image beside the
+consumer receipt; the publisher refuses an artifact whose scan receipt is not a
+pass with zero findings for that image.
+Engine source is the commit of the `v0.13.0` tag; the image label
+`org.opencontainers.image.licenses` is `MIT AND Apache-2.0`.
+
+The index of this image carries the Artifact Hub listing keys
+(`index_annotations`), as the index of the previous image does: creation time
+`2026-12-10T16:02:32.911658006Z`, the build time of the later of the two images,
+`MIT AND Apache-2.0`, vendor, keywords, logo, maintainer and
+`distribution/artifacthub/LISTING.md` at `56c0dd1a01bc8bf13e36e59c131f47fd40792842`. The
+version tag `0.13.0` is therefore its own listing tag; the images keep only the
+eight OCI labels. `oci-publish.yml` consumes this BOM through
+`distribution/docker/v0.13.0/publish.py`: default dispatch **inspect** runs only
+the read-only native inspectors; the publisher
+needs the exact `oci-v0.13.0` tag, the `container` environment and a fresh
+in-job reinspection before ephemeral `github.token` authentication. It pushes
+`0.13.0-amd64`, `0.13.0-arm64`, then the index `0.13.0` last, so the newest
+package version is the version tag. After upload, dispatch **public-pull** on the
+same tag; both native anonymous consumers must pass before public delivery is
+claimed. Then add the tag `0.13.0` to the repository in the Artifact Hub control
+panel, record the digest of the published index in `published.json` of the
+recipe folder, and point the weekly `image-advisories` job of `deep-checks` at
+this recipe folder: from then on it scans this image again, because a scan is of
+its day. Producer artifacts have 14-day retention; expiry is not authority to
+substitute a rebuild.
+
+The publisher compares the tagged tree with the BOM: the workspace version must
+equal the BOM version, and the ten pinned files must hash to their recorded
+values. The `oci-v` tag therefore goes on a commit of `main` that holds this BOM
+and leaves those files unchanged, before the next version bump.
+
+Published on 10 December 2026: the `oci-v0.13.0` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615406264)
+pushed index `sha256:4fad14ab9968fef23603a167a80fc327b0fac30140a973744734a3185bc23a8a`
+(AMD64 manifest `sha256:cf0f537c2e021d5771e851ec034baf32ffa3056b834611f75d6764a8cf62f3c4`, ARM64 manifest
+`sha256:e6df3ef80afaf067e4922073e04e458ce948ce10a50c5a6c26de88934bdeb6d6`) under the tag `0.13.0`, after
+`0.13.0-amd64` and `0.13.0-arm64`. Its receipt is the `qrscan-oci-published`
+artifact of that run. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615973796) passed
+on both native architectures; its receipts are `qrscan-oci-public-<architecture>`.
+`published.json` records the index, and the weekly `image-advisories` job of
+`deep-checks` scans this image again through this recipe folder. When this
+publication was recorded, the tag `0.13.0` was not yet added to the repository
+in the Artifact Hub control panel, so Artifact Hub still listed the previous
+image as its latest version.
+
+### OCI 0.12.3 — the last image under MIT alone, retained
 
 The [0.12.3 recipe](distribution/docker/v0.12.3/README.md) repackages the public
 `v0.12.3` Linux CLI archives, MIT, on the base of the 0.12.2 image at a later
@@ -1697,7 +1765,8 @@ The index of this image carries the Artifact Hub listing keys
 MIT, vendor, keywords, logo, maintainer and
 `distribution/artifacthub/LISTING.md` at `733e31d5e20d275a275d1d7da10252c1496e8f0a`. The
 version tag `0.12.3` is therefore its own listing tag; the images keep only the
-eight OCI labels. `oci-publish.yml` consumes this BOM through
+eight OCI labels.
+Until the 0.13.0 retarget, `oci-publish.yml` consumed this BOM through
 `distribution/docker/v0.12.3/publish.py`: default dispatch **inspect** runs only
 the read-only native inspectors; the publisher
 needs the exact `oci-v0.12.3` tag, the `container` environment and a fresh
@@ -1729,7 +1798,9 @@ on both native architectures; its receipts are `qrscan-oci-public-<architecture>
 was added to the repository in the Artifact Hub control panel the same day, at
 about 11:44 UTC, as an immutable tag like the earlier version tags; the next tracker
 pass listed 0.12.3 as the latest version of the package, read from the public API
-at 12:03 UTC.
+at 12:03 UTC. From 10 December 2026 that job scans the 0.13.0 image instead,
+which is built on the same base index with the same seven packages; on that
+date the same scanner listed no finding on this image.
 
 ### OCI 0.12.2 — the first image with no shell, retained
 
@@ -2133,6 +2204,37 @@ apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged
 again from the merge of the change that records this publication, the same
 day, and then holds service 0.1.5; its `SOURCE.json` names the commit of its
 latest stage. The deploy kits' owner steps are unchanged and not submitted.
+
+## UniFFI library — the generator stays with the bins
+
+`crates/qrcode-ai-scanner-uniffi` builds the library that the Swift, Kotlin,
+.NET and Ruby packages ship, and holds the two generators that write their
+bindings, `uniffi-bindgen` and `uniffi-bindgen-swift`, as bins. The code those
+bins need (UniFFI's `cli` feature: uniffi_bindgen, clap, askama, goblin,
+uniffi_udl...) comes with the crate's default feature `bindgen`, which both bins
+require, so every `cargo run --bin uniffi-bindgen…` works unchanged. A library
+that ships is built with `--no-default-features --lib`: mobile.yml,
+swift-package.yml, kotlin-publication.yml, maven-central.yml, dotnet.yml,
+ruby.yml, jitpack.yml and `bindings/swift/release.sh` all do. A bin built in
+the same target directory afterwards does not rebuild the library, which has no
+Rust crate type a bin links.
+
+Linked into the static library, the generator took a third of each `.a` (49.5
+MiB fell to 32.5 MiB for `aarch64-apple-ios`) with code nothing calls, and the
+library did not build to the same bytes twice: UniFFI 0.32.2's `#[derive(Node)]`
+collects field types into a `HashSet` and emits code in its iteration order, so
+every cold build of uniffi_bindgen gave other objects (UniFFI 0.33.0 emits them
+in declaration order). Without it, two cold builds in separate target
+directories give the same `.a` byte for byte. The shared libraries keep their
+size: their linker already dropped the unused code. mobile.yml's `test` job and
+swift-package.yml refuse a library that holds a member of the generator. An
+engine whose crate has no feature `bindgen` (v0.13.0 and earlier) accepts the
+flags and still links the generator; swift-package.yml only notes it.
+
+UniFFI stays on 0.32 while one of the repository's generators lacks 0.33:
+uniffi-bindgen-cs, which dotnet.yml installs at `BINDGEN_TAG`, has no release
+built on UniFFI 0.33.0, which raises the contract version to 31. C# written by
+a 0.32 generator expects 30 and refuses the library when it loads.
 
 ## Swift package — its own repository
 

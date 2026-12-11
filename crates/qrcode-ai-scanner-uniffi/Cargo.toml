@@ -18,8 +18,19 @@ publish = false
 crate-type = ["cdylib", "staticlib"]
 name = "qrcode_ai_scanner_uniffi"
 
+# uniffi's generator (its `cli` feature: uniffi_bindgen, clap, askama, goblin, uniffi_udl...)
+# serves the two bins, never the library. In the static library it took a third of each .a
+# with code nothing calls, and uniffi 0.32's uniffi_bindgen does not compile to the same bytes
+# twice (its `derive(Node)` emits code in HashSet order). `bindgen` is a default feature, so
+# every `cargo run --bin uniffi-bindgen…` works unchanged; a library that ships is built with
+# `--no-default-features --lib`, which an engine tagged before this feature also accepts
+# (RELEASING.md § UniFFI library).
+[features]
+default = ["bindgen"]
+bindgen = ["uniffi/cli"]
+
 [dependencies]
-uniffi = { version = "0.32", features = ["cli"] }
+uniffi = "0.32"
 serde_json = "1"
 thiserror = "2"
 # alias to dodge the name clash with this crate's lib name, same as the py crate.
@@ -34,6 +45,7 @@ uniffi = { version = "0.32", features = ["build"] }
 [[bin]]
 name = "uniffi-bindgen"
 path = "uniffi-bindgen.rs"
+required-features = ["bindgen"]
 
 # The dedicated Swift bindgen for the modern xcframework flow (emits the
 # .swift, the FFI .h, and an xcframework-compatible modulemap). Same version-
@@ -41,6 +53,7 @@ path = "uniffi-bindgen.rs"
 [[bin]]
 name = "uniffi-bindgen-swift"
 path = "uniffi-bindgen-swift.rs"
+required-features = ["bindgen"]
 
 # Workspace-excluded, so cargo-ndk, JitPack and the iOS build compile this
 # crate as its own cargo root and the workspace [profile.release] never

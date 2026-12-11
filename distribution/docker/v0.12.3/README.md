@@ -164,6 +164,13 @@ makes the run fail and its receipt lists it. Until 3 December 2026 that job
 scanned the published 0.12.2 image through the
 [0.12.2 recipe](../v0.12.2/README.md#scan-again-later).
 
+From 10 December 2026 the weekly job scans the 0.13.0 image instead, through the
+[0.13.0 recipe](../v0.13.0/README.md#scan-again-later). No finding moved it: the
+job follows the newest published image, and the 0.13.0 image is built on the
+base index of this one, with the same seven packages. This image is not edited.
+`scan.py --published` in this folder still scans it on demand; on 10 December
+2026 it listed no finding on either platform.
+
 ## Release boundary
 
 Run the native two-architecture producer on `main` first, record its official
