@@ -11,8 +11,8 @@ the submit button. Nothing here has been submitted. The rules are n8n's
 
 | File | What it is | sha256 |
 |---|---|---|
-| [qr-barcode-label-check.json](qr-barcode-label-check.json) | The workflow to submit, exactly as committed | `4b000d5f874eb62356d30facefa84fa775d3d2eed5334fd7ffcd757bcc5a48ac` |
-| `n8n-canvas.png` in the CI artifact | The image of the workflow, 1878 × 978 pixels, from the n8n 2.48.7 editor | `98758a2fbe42ad3ff3ca25fd47f6df642554a92a01575f99375d350c925fab29` |
+| [qr-barcode-label-check.json](qr-barcode-label-check.json) | The workflow to submit, exactly as committed | `5a09e93c519efc24272561f4ea9d7906adbbe364185156e301f67e987801c951` |
+| `n8n-canvas.png` in the CI artifact | The image of the workflow, 1878 × 978 pixels, from the n8n 2.48.7 editor | `bc60fcf87695e20fe54f87bda7770f8710da0b9210105ed304c9add44b3e08d0` |
 
 The workflow's name is `Check QR codes and barcodes in label images against an expected value`.
 The Creator portal writes the library title and description itself, so no other text is needed.
