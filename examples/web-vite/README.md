@@ -209,7 +209,11 @@ its public address and judges it the same way.
 ## License
 
 MIT for project-authored example source. The pinned published engine retains its
-packaged license. See
+packaged license: 0.13.0 is licensed MIT AND Apache-2.0, and its package carries the GS1
+NOTICE. Because the built page serves the package's WebAssembly module, `vite.config.js` copies
+the package's `LICENSE`, `LICENSE-APACHE-2.0` and `NOTICE` into `dist/` as `LICENSE.txt`,
+`LICENSE-APACHE-2.0.txt` and `NOTICE.txt` (the dev server answers the same addresses), and the
+page's footer links them. See
 [Licensing](../../LICENSING.md).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.

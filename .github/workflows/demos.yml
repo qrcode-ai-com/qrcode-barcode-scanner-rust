@@ -77,6 +77,13 @@ jobs:
         run: |
           npm ci
           npm run build
+      # The built page serves the engine's module, so it serves the package's license files too.
+      - name: The built page carries the package's license files and GS1 NOTICE
+        working-directory: examples/web-vite
+        run: |
+          for file in LICENSE LICENSE-APACHE-2.0 NOTICE; do
+            cmp "node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/$file" "dist/$file.txt"
+          done
       # The page driver takes Playwright from the project it runs in. It drives the Chrome of the
       # runner image, so no browser is downloaded.
       - name: Install Playwright for the page driver
