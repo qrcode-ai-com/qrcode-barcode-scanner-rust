@@ -132,4 +132,4 @@ For future releases, update the manifests, asset metadata, npm version and lockf
 
 - The JED may find the name `QR Code & Barcode Scanner` too descriptive (its name rules ask to "avoid overly descriptive names"). It is the product's public name; another name would be the owner's choice.
 - The QR Code AI pages `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla` and `https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla` that the README links are written by the website team; until they exist, the README is the reference.
-- The [candidate CI run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48071879814) passed both Docker jobs with this ZIP. Check the jobs again on the final revision. A manual check on a hosted site and in Firefox and Safari is worth doing before the submission.
+- The [candidate CI run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48751907643) passed both Docker jobs with this ZIP. Check the jobs again on the final revision. A manual check on a hosted site and in Firefox and Safari is worth doing before the submission.

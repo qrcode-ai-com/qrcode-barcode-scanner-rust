@@ -136,7 +136,7 @@ The module holds its PHP, its layout, its language files, its script and stylesh
 - It reads images and photos, not a live camera stream.
 - Its texts ship in British English only.
 - A site whose Content Security Policy forbids WebAssembly cannot run it until `'wasm-unsafe-eval'` is allowed.
-- The [installation tests](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48071879814) exercised this exact 0.1.3 ZIP on Joomla 6.2.0 with PHP 8.4 and Joomla 5.4.10 with PHP 8.3, using Cassiopeia and Chromium. Separate local upgrade tests preserved module settings and menu assignments on both versions. Hosted sites, other templates, Firefox and Safari remain unverified.
+- The [installation tests](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48751907643) exercised this exact 0.1.4 ZIP on Joomla 6.2.0 with PHP 8.4 and Joomla 5.4.10 with PHP 8.3, using Cassiopeia and Chromium. Local upgrade tests preserved module settings and menu assignments on both versions when 0.1.3 was prepared; the upgrade from 0.1.3 to 0.1.4 has not been tested yet. Hosted sites, other templates, Firefox and Safari remain unverified.
 
 ## How it works
 
