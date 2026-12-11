@@ -1,0 +1,55 @@
+GS1 Barcode Syntax Dictionary and GS1 Barcode Syntax Tests
+Copyright (c) 2021-2025 GS1 AISBL, and the contributors named in
+gs1-syntax-dictionary.txt (BWIPP project, Zint Project); the linter sources
+state Copyright (c) 2022-2026 GS1 AISBL.
+Licensed under the Apache License, Version 2.0. Its text is the LICENSE file
+next to gs1-syntax-dictionary.txt in the qrcode-ai-gs1 crate, and
+LICENSE-APACHE-2.0 beside this notice in a package that carries the notice at
+its root.
+
+Source: https://github.com/gs1/gs1-syntax-dictionary
+Tag 2026-01-27, commit 8ad003f83a4ba6c2179ce15d578fae27d6580909.
+
+What the qrcode-ai-gs1 crate (crates/qrcode-ai-gs1/ in the source repository)
+holds from it:
+
+- gs1-syntax-dictionary.txt and LICENSE, copied unchanged
+  (SHA-256 of gs1-syntax-dictionary.txt:
+  6461ece7c03420fb27a3f18163ef9a08694aa4bb2491dea25f63bcdf22451a99).
+- src/dict_generated.rs, generated from gs1-syntax-dictionary.txt by
+  scripts/gen-gs1-dictionary.py (in the source repository), which also checks
+  the hash above.
+- src/lint/, a Rust rewrite of the reference linters (src/lint_*.c and
+  src/gs1syntaxdictionary.h): their checks, error codes and messages, and the
+  order of the checks. Linter::Cset64 and its length and encoding codes follow
+  src/lint_cset64.c, src/gs1syntaxdictionary.h and src/gs1syntaxdictionary.c
+  at commit 022da73889ef5347928b376d383d8d77171a8f69, which fixed the CSET 64
+  rules after the tag (commits 8106e0d97d0a825946708422db72192536f84c5d,
+  b612510bf1e18afd70dfabcc7540a399645d8b27 and
+  e9b7c7cbd2686357f47c7caa935ac21ca1d098c6); the dictionary file stays at the
+  tag. src/lint/tables.rs is generated from lint_iso3166.c,
+  lint_iso3166alpha2.c, lint_iso4217.c, lint_mediatype.c and
+  lint_packagetype.c by scripts/gen-gs1-lint-tables.py.
+- The reference linter unit-test vectors, extracted from the lint_*.c files
+  (lint_cset64.c at the commit above) by scripts/extract-gs1-lint-vectors.py
+  (fixtures/gs1/lint-vectors.tsv in the source repository; not in the
+  published crate).
+
+The parser and association tests in src/syntax_tests/ are rewritten from
+the test cases of the GS1 Syntax Engine (https://github.com/gs1/gs1-syntax-engine,
+commit 3d1ed1d44e29f6fa7543d15a04ec1b86da8c2772, src/c-lib/ai.c), and the
+Digital Link tests in src/digital_link/tests.rs from those of src/c-lib/dl.c
+at the same commit, with the crate's semantics where the two differ, each
+difference stated at the top of that file. The (8030) values of the parser
+and association tests are those of commit
+06adc21c044d7ad24e9c2d5413bee32aeb655c05, which made them canonical CSET 64.
+Copyright (c) 2021-2026 GS1 AISBL, Apache License 2.0.
+
+src/digital_link.rs reads and builds Digital Link URIs from the
+dictionary's dlpkey and ? attributes, following the URI walk, the key-qualifier
+sequence search and the escapes of src/c-lib/dl.c; it is written for this crate,
+not translated from that file.
+
+These files were modified from their originals as described above. This notice
+applies to that material only; the rest of the crate, and of any package that
+holds it, keeps its own license.

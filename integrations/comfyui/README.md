@@ -50,11 +50,13 @@ The node is built and tested in the engine repository. Its own repository,
 [`qrcode-ai-com/qrcode-barcode-scanner-comfyui`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui),
 has been public since 20 November 2026, and its tests pass there. Since that day the node is on the
 [Comfy Registry](https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes) as
-`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.3
-runs on the MIT engine 0.12.3: a UPC-E, EAN-8, EAN-13 or UPC-A misread in the modules of a QR code
-no longer hides that QR code, and many images holding a QR code scan faster. Version 0.1.2 runs on
-the MIT engine 0.12.1, version 0.1.1 on the MIT engine 0.12.0, and version 0.1.0, the first one on
-the registry, on engine 0.11.0.
+`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.4
+runs on the engine 0.13.0, published under `MIT AND Apache-2.0`: each detection of `report_json`
+now states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0` for its
+Code 128), and a GS1 Digital Link is read by URI Syntax 1.7.0 and converted to and from its element
+string offline. Version 0.1.3, active on the registry since 4 December 2026, runs on the MIT engine
+0.12.3, version 0.1.2 on the MIT engine 0.12.1, version 0.1.1 on the MIT engine 0.12.0, and
+version 0.1.0, the first one on the registry, on engine 0.11.0.
 
 ## Install
 
@@ -76,7 +78,7 @@ python -m pip install -r qrcode-barcode-scanner-comfyui/requirements.txt
 
 The portable Windows build has its own Python, `python_embeded\python.exe`; use it for the last
 command. The dependency is the engine wheel
-[`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.12.3/) 0.12.3. PyPI
+[`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/) 0.13.0. PyPI
 has prebuilt wheels for macOS on Apple silicon and Intel, Linux on x86-64 and ARM64, musl Linux on
 x86-64, and 64-bit Windows. Anywhere else pip builds it from source, which needs a Rust toolchain.
 
@@ -105,7 +107,7 @@ The node also prints one line per image in the graph, such as
 
 [`workflows/scan-mixed-fixture.json`](workflows/scan-mixed-fixture.json) is a two-node workflow in
 the API format. It loads
-[`mixed-code128-qr.png`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/fixtures/symbology/mixed-code128-qr.png),
+[`mixed-code128-qr.png`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/fixtures/symbology/mixed-code128-qr.png),
 the engine's sample image, and expects `STOCK-4827`. Copy the sample into `ComfyUI/input` before
 you queue it.
 
@@ -175,10 +177,10 @@ measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 The node returns the texts, the reports as JSON, `matches` and `count`. `report_json` holds one report per image of the batch, in order.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -230,7 +232,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored node source is MIT; see [LICENSE](LICENSE). The node installs the engine wheel `qrcode-barcode-scanner` 0.12.3 from PyPI and does not ship it. Engine 0.12.3 is MIT too: its wheel ships the MIT `LICENSE`. Version 0.1.2 of the node installed the MIT engine 0.12.1, and version 0.1.1 the MIT engine 0.12.0. Version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+Project-authored node source is MIT; see [LICENSE](LICENSE). The node installs the engine wheel `qrcode-barcode-scanner` 0.13.0 from PyPI and does not ship it. Engine 0.13.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Version 0.1.3 of the node installed the MIT engine 0.12.3, version 0.1.2 the MIT engine 0.12.1, and version 0.1.1 the MIT engine 0.12.0. Version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

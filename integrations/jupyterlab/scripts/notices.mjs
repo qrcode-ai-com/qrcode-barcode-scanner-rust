@@ -3,9 +3,9 @@
 //
 // The labextension's static folder must hold exactly one .wasm file, whose SHA-256 is the one the
 // npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm records in build-info.json. licenses/
-// then receives that package's LICENSE (MIT), LICENSE-APACHE-2.0 and THIRD-PARTY.md,
-// unchanged, under names that say whose they are, and ENGINE.json, the record of the bundled
-// module. pyproject.toml lists them as license files of the wheel. The labextension folder, which
+// then receives that package's LICENSE (MIT), LICENSE-APACHE-2.0, the GS1 NOTICE and
+// THIRD-PARTY.md, unchanged, under names that say whose they are, and ENGINE.json, the record of
+// the bundled module. pyproject.toml lists them as license files of the wheel. The labextension folder, which
 // JupyterLab serves from share/jupyter/labextensions, gets the same files and the extension's own
 // LICENSE and LICENSE-NOTES.md in its licenses/ folder.
 import { createHash } from 'node:crypto';
@@ -38,6 +38,7 @@ mkdirSync(out, { recursive: true });
 const version = engine.version;
 for (const [from, to] of [['LICENSE', `ENGINE-${version}-LICENSE`],
   ['LICENSE-APACHE-2.0', `ENGINE-${version}-LICENSE-APACHE-2.0`],
+  ['NOTICE', `ENGINE-${version}-NOTICE`],
   ['THIRD-PARTY.md', `ENGINE-${version}-THIRD-PARTY.md`]]) {
   copyFileSync(join(engineDir, from), join(out, to));
 }
