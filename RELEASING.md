@@ -1397,16 +1397,17 @@ fixed `TZ`: `TZ=Etc/GMT-4` rebuilds it byte for byte
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.3.6 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.3.7 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.3.6` (commit `077157a4`), whose commit and
+`server.json` from `agents-v0.3.7` (commit `956e2553`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
 workflow for review. Run 47016829307 listed 0.3.6 on 3 December 2026 as the
 latest version, in its second attempt; the Registry keeps 0.3.1, 0.3.2, 0.3.3,
-0.3.4 and 0.3.5 as published beside it.
+0.3.4 and 0.3.5 as published beside it. Listing 0.3.7 adds a version beside
+them.
 
 Before dispatch, confirm that the reviewed `mcp-registry` environment admits
 only the `main` branch, requires `ThibautMelen` as its sole reviewer and
@@ -1425,13 +1426,14 @@ run summary. Future adapter versions need their own reviewed pins.
 
 ### MCP Bundle
 
-`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.6: one
-`.mcpb` file with the adapter, the MIT engine 0.12.3 and its six native
+`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.7: one
+`.mcpb` file with the adapter, the engine 0.13.0 (`MIT AND Apache-2.0`) and its six native
 packages, taken from their npm archives by `scripts/build-mcpb-bundle.py` and
 pinned by the lockfile's sha512. It is a packaging release: it rebuilds nothing,
-and the `agents-v0.3.6` release and the npm packages stay as published. The
-bundle 0.3.5 on `mcpb-v0.3.5` keeps the adapter 0.3.5 it was released with, the
-bundle 0.3.4 on `mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
+and the `agents-v0.3.7` release and the npm packages stay as published. The
+bundle 0.3.6 on `mcpb-v0.3.6` keeps the adapter 0.3.6 it was released with, the
+bundle 0.3.5 on `mcpb-v0.3.5` the adapter 0.3.5, the bundle 0.3.4 on
+`mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
 `mcpb-v0.3.3` the adapter 0.3.3 and the bundle 0.3.2 on `mcpb-v0.3.2` the
 adapter 0.3.2. The bundle 0.3.1 on
 `mcpb-v0.3.1` keeps the adapter 0.3.1 and engine 0.11.0 it was released with,
@@ -1469,17 +1471,17 @@ bypass. Add `mcpb-v*` to the tag ruleset of distribution tags.
 
 1. Merge the change to `main`, with `mcpb.yml` green on its pull request.
 2. Tag the merged commit and push the tag:
-   `git tag -a mcpb-v0.3.6 <commit> -m 'MCP Bundle 0.3.6'`, then
-   `git push origin mcpb-v0.3.6`.
+   `git tag -a mcpb-v0.3.7 <commit> -m 'MCP Bundle 0.3.7'`, then
+   `git push origin mcpb-v0.3.7`.
 3. Approve `attest` in the environment once the consumers are green, and wait
    for the attestation.
 4. Download the artifact `mcpb-bundle` of that run into an empty directory.
    Check it there: `shasum -a 256 -c ./*-SHA256SUMS`, then
-   `gh attestation verify qrcode-barcode-scanner-0.3.6.mcpb --repo
+   `gh attestation verify qrcode-barcode-scanner-0.3.7.mcpb --repo
    qrcode-ai-com/qrcode-barcode-scanner-rust`, then
-   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.6`
+   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.7`
    from a checkout.
-5. Create the release `mcpb-v0.3.6` on that tag, not marked as the latest,
+5. Create the release `mcpb-v0.3.7` on that tag, not marked as the latest,
    with the `.mcpb` file and its `SHA256SUMS` file only, and its digest in the
    notes. A published release is immutable: a mistake is a new adapter
    version and a new tag, never a replaced file.
