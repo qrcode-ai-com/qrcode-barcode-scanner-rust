@@ -5,11 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "jupyterlab-qrcode-barcode-scanner"
 readme = "README.md"
-# The extension's own code is MIT, and so is the WebAssembly engine bundled in the labextension, the
-# published @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.12.3; two of its reader parts keep their
-# Apache-2.0 notices. LICENSE-NOTES.md says which file is which; licenses/ is written by the build
-# from the engine package itself.
-license = "MIT"
+# The extension's own code is MIT. The WebAssembly engine bundled in the labextension, the published
+# @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.13.0, is MIT AND Apache-2.0: it holds the GS1 Barcode
+# Syntax Dictionary and the code generated or rewritten from it, and reader parts derived from
+# rxing, under Apache-2.0. The wheel holds both, so it declares both. LICENSE-NOTES.md says which
+# file is which; licenses/ is written by the build from the engine package itself.
+license = "MIT AND Apache-2.0"
 license-files = ["LICENSE", "LICENSE-NOTES.md", "licenses/*"]
 requires-python = ">=3.9"
 authors = [{ name = "Thibaut Mélen" }, { name = "Nicolas Cella" }]

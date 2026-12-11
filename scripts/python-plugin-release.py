@@ -40,9 +40,11 @@ classifier, and whose listing has the SHA-256 the build job recorded. A swapped 
 A labextension wheel must also hold, under share/jupyter/labextensions/<package>, its package.json
 at this version, the install.json that names the project, one WebAssembly module and the
 licenses/ENGINE.json record of it: the engine package and version package.json pins, and that
-module's file and SHA-256, and the engine's license, MIT. The wheel's license files carry the same
-record, its metadata names no engine wheel and its License-Expression includes MIT, the engine's
-license.
+module's file and SHA-256, and the engine's license, `MIT AND Apache-2.0`. Beside the record, the
+engine's LICENSE, LICENSE-APACHE-2.0 and GS1 NOTICE, as `ENGINE-<version>-<file>`. The wheel's
+license files carry the same record and the same three files, byte for byte, its metadata names no
+engine wheel, and its License-Expression holds MIT and Apache-2.0, the engine's licenses, with no
+OR between them.
 
 `pypi-live` reads PyPI's public JSON for the project at this version, with no credential. A 404
 means nothing is live. Otherwise every file PyPI serves there must be in DIR with the same SHA-256,
@@ -74,9 +76,13 @@ VERSION = re.compile(r"\d+\.\d+\.\d+")
 PIN = re.compile(rf"^{re.escape(ENGINE)}==(\d+\.\d+\.\d+)$")
 NAMES_ENGINE = re.compile(rf"^{re.escape(ENGINE)}\b(?!-)")
 WASM_ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
-# The license of the WebAssembly engine a labextension bundles. A record naming another license,
-# such as the AGPL-3.0-or-later of an earlier engine release, is a different engine.
-ENGINE_LICENSE = "MIT"
+# The license of the WebAssembly engine a labextension bundles, as its package.json states it. A
+# record naming another license, such as the AGPL-3.0-or-later of an earlier engine release or the
+# MIT of engines 0.12.x, is a different engine. The wheel's License-Expression must hold each of
+# ENGINE_LICENSES, and the wheel each of ENGINE_NOTICES, copied from the engine package.
+ENGINE_LICENSE = "MIT AND Apache-2.0"
+ENGINE_LICENSES = ("MIT", "Apache-2.0")
+ENGINE_NOTICES = ("LICENSE", "LICENSE-APACHE-2.0", "NOTICE")
 LABEXTENSIONS = "share/jupyter/labextensions"
 
 # One row per plugin package. `classifier` is the one its listing reads. A `python` row names the
@@ -191,9 +197,14 @@ def metadata_problems(fields, name, version, engine, row, where):
         engines = [value for value in requires if NAMES_ENGINE.match(value)]
         if engines:
             out.append(f"{where}: Requires-Dist {engines}: the labextension bundles the engine, it installs none")
-        if ENGINE_LICENSE not in re.split(r"[\s()]+", fields.get("License-Expression") or ""):
-            out.append(f"{where}: License-Expression {fields.get('License-Expression')!r} lacks {ENGINE_LICENSE}, "
-                       "the license of the engine it bundles")
+        tokens = re.split(r"[\s()]+", fields.get("License-Expression") or "")
+        lacking = [license for license in ENGINE_LICENSES if license not in tokens]
+        if lacking:
+            out.append(f"{where}: License-Expression {fields.get('License-Expression')!r} lacks "
+                       f"{' and '.join(lacking)}, of the engine it bundles ({ENGINE_LICENSE})")
+        if "OR" in tokens:
+            out.append(f"{where}: License-Expression {fields.get('License-Expression')!r} offers a choice; "
+                       f"the bundled engine is {ENGINE_LICENSE}, both at once")
     elif f"{ENGINE}=={engine}" not in requires:
         out.append(f"{where}: no Requires-Dist {ENGINE}=={engine}")
     if row["classifier"] not in (fields.get_all("Classifier") or []):
@@ -205,7 +216,8 @@ def metadata_problems(fields, name, version, engine, row, where):
 
 def labextension_problems(archive, name, version, engine, row, where):
     """What a labextension wheel lacks: its served package at this version, the install record, one
-    WebAssembly module and the record of it, the engine package.json pins, in its license files too."""
+    WebAssembly module and the record of it, the engine package.json pins, and the engine's license
+    texts and notice, each in the served licenses/ folder and in its license files, the same bytes."""
     out, norm = [], normalized(name)
     served = f"{norm}-{version}.data/data/{LABEXTENSIONS}/{row['package']}/"
     record_name = f"{norm}-{version}.dist-info/licenses/licenses/ENGINE.json"
@@ -251,6 +263,14 @@ def labextension_problems(archive, name, version, engine, row, where):
         elif len(modules) == 1 and hashlib.sha256(archive.read(modules[0])).hexdigest() != wasm.get("sha256"):
             out.append(f"{where}: {modules[0][len(served):]} is not the module ENGINE.json records "
                        f"({wasm.get('sha256')!r})")
+    for notice in ENGINE_NOTICES:
+        file = f"ENGINE-{engine}-{notice}"
+        served_copy = read(f"{served}licenses/{file}")
+        licensed_copy = read(f"{norm}-{version}.dist-info/licenses/licenses/{file}")
+        if served_copy is not None and licensed_copy is not None and served_copy != licensed_copy:
+            out.append(f"{where}: the license file {file} is not the served licenses/{file}")
+        elif served_copy is not None and not served_copy.strip():
+            out.append(f"{where}: licenses/{file} is empty")
     return out
 
 
@@ -419,7 +439,7 @@ def _fake_labextension(root, name, version, engine, row, *, broken=None):
     out = pathlib.Path(root) / "dist"
     out.mkdir()
     norm = normalized(name)
-    license_expression = "Apache-2.0" if broken == "license" else ENGINE_LICENSE
+    license_expression = {"license": "MIT", "license-or": "MIT OR Apache-2.0"}.get(broken, ENGINE_LICENSE)
     requires = f"Requires-Dist: {ENGINE}=={engine}\n" if broken == "requires" else ""
     meta = (f"Metadata-Version: 2.5\nName: {name}\nVersion: {version}\nLicense-Expression: {license_expression}\n"
             f"Classifier: {row['classifier']}\n{requires}\n")
@@ -441,6 +461,12 @@ def _fake_labextension(root, name, version, engine, row, *, broken=None):
         if broken == "two-modules":
             archive.writestr(served + "static/fedcba9876543210.wasm", LAB_WASM)
         archive.writestr(served + "licenses/ENGINE.json", record_text)
+        for notice in ENGINE_NOTICES:
+            file = f"ENGINE-{engine}-{notice}"
+            text = f"the engine's {notice}\n"
+            if broken != "notice" or notice != "NOTICE":
+                archive.writestr(f"{norm}-{version}.dist-info/licenses/licenses/{file}", text)
+            archive.writestr(f"{served}licenses/{file}", text + ("changed\n" if broken == "notice-bytes" else ""))
     data = meta.encode()
     with tarfile.open(out / f"{norm}-{version}.tar.gz", "w:gz") as archive:
         info = tarfile.TarInfo(f"{norm}-{version}/PKG-INFO")
@@ -589,7 +615,7 @@ def self_test():
         expect("inspect the labextension set as the napari plugin",
                lambda: inspect(ns(directory=lab_good, folder=real_key, sha256=lab_digest)), False)
         for broken in ("module", "two-modules", "engine", "engine-license", "install", "served-version", "requires",
-                       "license", "license-record"):
+                       "license", "license-or", "license-record", "notice", "notice-bytes"):
             bad = lab_release(broken, broken)
             _, bad_digest = listing(sorted(bad.iterdir()))
             expect(f"inspect a labextension wheel with a wrong {broken}",
