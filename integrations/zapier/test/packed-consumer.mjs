@@ -22,7 +22,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const app = resolve(here, '..');
 const checkout = resolve(app, '../..');
 const ENGINE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-const ENGINE_VERSION = '0.12.3';
+const ENGINE_VERSION = '0.13.0';
 const PROFILES = ['fast', 'frame', 'full'];
 const EXPECTED = { qr_code: 'https://qrc-ai.com/76xMa', code128: 'STOCK-4827' };
 const METHOD = 'creates.scan_image.operation.perform';
@@ -64,7 +64,8 @@ const required = [
   'zapierwrapper.js', 'index.js', 'definition.json', 'package.json', 'creates/scan-image.js', 'lib/scan-core.js',
   `node_modules/${ENGINE}/package.json`, `node_modules/${ENGINE}/qrcode-barcode-scanner.js`,
   `node_modules/${ENGINE}/qrcode-barcode-scanner_bg.wasm`, `node_modules/${ENGINE}/LICENSE`,
-  `node_modules/${ENGINE}/LICENSE-APACHE-2.0`, `node_modules/${ENGINE}/THIRD-PARTY.md`,
+  `node_modules/${ENGINE}/LICENSE-APACHE-2.0`, `node_modules/${ENGINE}/NOTICE`,
+  `node_modules/${ENGINE}/THIRD-PARTY.md`,
   'node_modules/zapier-platform-core/LICENSE',
 ];
 for (const path of required) if (!files.includes(path)) fail(`build.zip lacks ${path}`);
@@ -96,7 +97,9 @@ for (const [id, { license, dir }] of packages) {
   // A package published without any license text is accepted only when LICENSE-NOTES.md names it.
   if (!notice && license !== 'Public Domain' && !notes.includes(`\`${id}\``)) fail(`build.zip carries no licence text for ${id}`);
 }
-if (packages.get(`${ENGINE}@${ENGINE_VERSION}`)?.license !== 'MIT') fail(`the engine must be the MIT ${ENGINE_VERSION} package`);
+if (packages.get(`${ENGINE}@${ENGINE_VERSION}`)?.license !== 'MIT AND Apache-2.0') {
+  fail(`the engine must be the MIT AND Apache-2.0 ${ENGINE_VERSION} package`);
+}
 
 // 4. The image, served over HTTP as Zapier hands a file to an action.
 const image = readFileSync(imagePath);
@@ -149,7 +152,9 @@ async function runInNode(base) {
 
 /** The same events through the AWS Lambda base image and its runtime interface emulator. */
 async function runInLambda(imageRef) {
-  // The image is served from inside the container, so the run needs no host network.
+  // The image is served from inside the container, so the run needs no host network. It is served on
+  // the container's bridge address, not on loopback: inside Lambda, zapier-platform-core 19.4 refuses a
+  // request to a loopback, link-local or unspecified address, and a private address is allowed.
   const fixtures = mkdtempSync(join(tmpdir(), 'qrscan-zapier-fixture-'));
   chmodSync(fixtures, 0o755);
   writeFileSync(join(fixtures, 'image.png'), image);
@@ -159,7 +164,7 @@ async function runInLambda(imageRef) {
     require('node:http').createServer((request, response) => {
       try { response.end(readFileSync('/opt/fixture' + new URL(request.url, 'http://x').pathname)); }
       catch { response.statusCode = 404; response.end(); }
-    }).listen(8081, '127.0.0.1', () => writeFileSync('/tmp/fixture-ready', ''));`);
+    }).listen(8081, '0.0.0.0', () => writeFileSync('/tmp/fixture-ready', ''));`);
   const container = execFileSync('docker', [
     'run', '--detach', '--rm', '--read-only', '--tmpfs', '/tmp', '--memory', '256m', '--user', '993:990',
     '--env', 'AWS_LAMBDA_FUNCTION_MEMORY_SIZE=256', '--env', 'AWS_LAMBDA_FUNCTION_TIMEOUT=30',
@@ -181,10 +186,15 @@ async function runInLambda(imageRef) {
       request.end(body);
     });
     const runtime = execFileSync('docker', ['exec', container, 'node', '--version'], { encoding: 'utf8' }).trim();
+    const address = execFileSync('docker', ['inspect', '--format', '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}', container],
+      { encoding: 'utf8' }).trim().split(/\s+/)[0];
+    if (!/^\d+\.\d+\.\d+\.\d+$/.test(address) || address.startsWith('127.')) {
+      throw new Error(`the container has no bridge address to serve the fixture on: ${JSON.stringify(address)}`);
+    }
     const out = [];
     for (const [profile, inputData] of [
-      ...PROFILES.map((name) => [name, { image: 'http://127.0.0.1:8081/image.png', profile: name, budget_ms: 0 }]),
-      ['corrupt', { image: 'http://127.0.0.1:8081/corrupt.png' }],
+      ...PROFILES.map((name) => [name, { image: `http://${address}:8081/image.png`, profile: name, budget_ms: 0 }]),
+      ['corrupt', { image: `http://${address}:8081/corrupt.png` }],
     ]) {
       let response;
       for (let attempt = 0; ; attempt += 1) {

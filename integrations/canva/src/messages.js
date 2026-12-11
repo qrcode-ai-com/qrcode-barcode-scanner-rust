@@ -192,8 +192,8 @@ export const messages = defineMessages({
   },
   license: {
     id: 'scanner.license',
-    defaultMessage: 'The engine is licensed under the MIT License; its source code is public.',
-    description: 'Footer license notice. MIT License is the name of a license and stays as it is.',
+    defaultMessage: 'The engine is licensed under MIT and Apache-2.0; its source code is public.',
+    description: 'Footer license notice. MIT and Apache-2.0 are the names of two licenses and stay as they are.',
   },
   source: {
     id: 'scanner.source',

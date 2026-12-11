@@ -16,7 +16,7 @@ import { Worker } from 'node:worker_threads';
 
 /** The engine package every host depends on, pinned to an exact version. */
 export const ENGINE_PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-export const ENGINE_VERSION = '0.12.3';
+export const ENGINE_VERSION = '0.13.0';
 
 /** The engine profiles. `fast` is the default, `frame` decodes without scoring. */
 export const PROFILES = ['frame', 'fast', 'full'] as const;

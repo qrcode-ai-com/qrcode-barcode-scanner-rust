@@ -1397,16 +1397,17 @@ fixed `TZ`: `TZ=Etc/GMT-4` rebuilds it byte for byte
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.3.6 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.3.7 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.3.6` (commit `077157a4`), whose commit and
+`server.json` from `agents-v0.3.7` (commit `956e2553`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 47016829307 listed 0.3.6 on 3 December 2026 as the
-latest version, in its second attempt; the Registry keeps 0.3.1, 0.3.2, 0.3.3,
-0.3.4 and 0.3.5 as published beside it.
+workflow for review. Run 48722715838 listed 0.3.7 on 11 December 2026 as the
+latest version; the Registry keeps 0.3.1, 0.3.2, 0.3.3, 0.3.4, 0.3.5 and 0.3.6
+as published beside it. Run 47016829307 listed 0.3.6 on 3 December 2026, in its
+second attempt.
 
 Before dispatch, confirm that the reviewed `mcp-registry` environment admits
 only the `main` branch, requires `ThibautMelen` as its sole reviewer and
@@ -1425,13 +1426,14 @@ run summary. Future adapter versions need their own reviewed pins.
 
 ### MCP Bundle
 
-`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.6: one
-`.mcpb` file with the adapter, the MIT engine 0.12.3 and its six native
+`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.7: one
+`.mcpb` file with the adapter, the engine 0.13.0 (`MIT AND Apache-2.0`) and its six native
 packages, taken from their npm archives by `scripts/build-mcpb-bundle.py` and
 pinned by the lockfile's sha512. It is a packaging release: it rebuilds nothing,
-and the `agents-v0.3.6` release and the npm packages stay as published. The
-bundle 0.3.5 on `mcpb-v0.3.5` keeps the adapter 0.3.5 it was released with, the
-bundle 0.3.4 on `mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
+and the `agents-v0.3.7` release and the npm packages stay as published. The
+bundle 0.3.6 on `mcpb-v0.3.6` keeps the adapter 0.3.6 it was released with, the
+bundle 0.3.5 on `mcpb-v0.3.5` the adapter 0.3.5, the bundle 0.3.4 on
+`mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
 `mcpb-v0.3.3` the adapter 0.3.3 and the bundle 0.3.2 on `mcpb-v0.3.2` the
 adapter 0.3.2. The bundle 0.3.1 on
 `mcpb-v0.3.1` keeps the adapter 0.3.1 and engine 0.11.0 it was released with,
@@ -1469,17 +1471,17 @@ bypass. Add `mcpb-v*` to the tag ruleset of distribution tags.
 
 1. Merge the change to `main`, with `mcpb.yml` green on its pull request.
 2. Tag the merged commit and push the tag:
-   `git tag -a mcpb-v0.3.6 <commit> -m 'MCP Bundle 0.3.6'`, then
-   `git push origin mcpb-v0.3.6`.
+   `git tag -a mcpb-v0.3.7 <commit> -m 'MCP Bundle 0.3.7'`, then
+   `git push origin mcpb-v0.3.7`.
 3. Approve `attest` in the environment once the consumers are green, and wait
    for the attestation.
 4. Download the artifact `mcpb-bundle` of that run into an empty directory.
    Check it there: `shasum -a 256 -c ./*-SHA256SUMS`, then
-   `gh attestation verify qrcode-barcode-scanner-0.3.6.mcpb --repo
+   `gh attestation verify qrcode-barcode-scanner-0.3.7.mcpb --repo
    qrcode-ai-com/qrcode-barcode-scanner-rust`, then
-   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.6`
+   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.7`
    from a checkout.
-5. Create the release `mcpb-v0.3.6` on that tag, not marked as the latest,
+5. Create the release `mcpb-v0.3.7` on that tag, not marked as the latest,
    with the `.mcpb` file and its `SHA256SUMS` file only, and its digest in the
    notes. A published release is immutable: a mistake is a new adapter
    version and a new tag, never a replaced file.
@@ -1505,8 +1507,10 @@ its own; its tag is `napari-vX.Y.Z`. The JupyterLab extension
 `jupyterlab-qrcode-barcode-scanner` is a prebuilt labextension: one wheel that
 holds the built frontend, which bundles the published WebAssembly module of
 `@qrcode-ai-com/qrcode-barcode-scanner-wasm` at the exact version its
-`package.json` pins, so it installs no engine wheel; with engine 0.12.0 it is
-distributed under `MIT`. Its version is the one of its `package.json` and
+`package.json` pins, so it installs no engine wheel; with engine 0.13.0 it is
+distributed under `MIT AND Apache-2.0` and carries the engine's
+`LICENSE-APACHE-2.0` and GS1 `NOTICE` beside its `LICENSE` (with engines 0.12.x
+it was `MIT`). Its version is the one of its `package.json` and
 its tag is `jupyterlab-vX.Y.Z`. Each folder's `LISTING.md` lists what its
 listing reads (the napari hub, JupyterLab's Extension Manager) and the steps
 below with every value filled in.
@@ -2011,14 +2015,16 @@ exact artifacts are available; expiry is not authority to substitute a rebuild.
 ## HTTP service image
 
 `distribution/http` is a small HTTP service around the published npm package
-`@qrcode-ai-com/qrcode-barcode-scanner@0.12.3`: `POST /scan` answers with the
+`@qrcode-ai-com/qrcode-barcode-scanner@0.13.0`: `POST /scan` answers with the
 engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 `cgr.dev/chainguard/node` (Wolfi, glibc), whose multi-platform index is pinned
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.12.3`
-and its packages stay as published. Service 0.1.5 runs the MIT engine 0.12.3.
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.13.0`
+and its packages stay as published. Service 0.1.6 runs the engine 0.13.0, under
+`MIT AND Apache-2.0`, and the image's license label is `MIT AND Apache-2.0`.
+Service 0.1.5 runs the MIT engine 0.12.3.
 Service 0.1.4 runs the MIT engine 0.12.2.
 Service 0.1.3 runs the MIT engine 0.12.1.
 Services 0.1.1 and 0.1.2 run the MIT
@@ -2026,15 +2032,19 @@ engine 0.12.0, and the image's license label is `MIT`; 0.1.2 scans a request
 that names no mode with `fast` instead of `frame`. Service 0.1.0 ran the engine
 0.11.0, which keeps its AGPL-3.0-or-later license, and no image of it was
 published. A new engine needs its pins, its lockfile, its notices and the
-constants of `scripts/stage-http-satellite.py` changed in one commit.
+constants of `scripts/stage-http-satellite.py` changed in one commit, and a new
+engine license the label in the `Dockerfile` and `LABELS` in
+`scripts/http-service-release.py` with them.
 Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Service 0.1.5 is built on the index
-`sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05`,
-`latest` on 3 December 2026, with Node.js 26.14.0; the image 0.1.4
-was built on `sha256:74b28494d25c04046835cf2ebb354c992129f9c73a633f051090889d14e0b6f6`,
+`scripts/http-service-release.py` together. Service 0.1.6 is built on the index
+`sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,
+`latest` on 11 December 2026, with Node.js 26.15.0; the image 0.1.5
+was built on `sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05`,
+with Node.js 26.14.0, and the image 0.1.4 on
+`sha256:74b28494d25c04046835cf2ebb354c992129f9c73a633f051090889d14e0b6f6`,
 with Node.js 26.13.1. The published images 0.1.1, 0.1.2 and 0.1.3 run Node.js 22
 on `node:22.22.2-bookworm-slim`, pinned by digest.
 
@@ -2055,9 +2065,9 @@ to a local registry and pulls them back, as the release does.
 On a pull request or a dispatch, nothing more runs. On a tag `http-v*`,
 `publish` runs in the protected environment `container-http`. It runs the gate
 first (`http-service-release.py gate`: the tag must be `http-v` and the service
-version, and the engine pin 0.12.3), downloads the images the consumers judged,
+version, and the engine pin 0.13.0), downloads the images the consumers judged,
 requires their sha256 and config digest to be the ones the consumers recorded,
-then pushes them as `0.1.5-amd64` and `0.1.5-arm64` and their index as `0.1.5`
+then pushes them as `0.1.6-amd64` and `0.1.6-arm64` and their index as `0.1.6`
 to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http` with the job's own
 `github.token`, and reads each back. It never rebuilds, never moves `latest`
 and holds `contents: read` and `packages: write` only.
@@ -2074,14 +2084,14 @@ Both are in place: the environment `container-http` holds these rules, and
 1. Merge the change to `main`, with `http-service.yml` green on its pull
    request.
 2. Tag the merged commit and push the tag:
-   `git tag -a http-v0.1.5 <commit> -m 'HTTP service 0.1.5'`, then
-   `git push origin http-v0.1.5`.
+   `git tag -a http-v0.1.6 <commit> -m 'HTTP service 0.1.6'`, then
+   `git push origin http-v0.1.6`.
 3. Approve `publish` in the environment once the consumers are green. Its
    artifact `http-published` records the digests it pushed.
 4. A new GitHub package starts private: in the package settings of
    `qrcode-barcode-scanner-http`, link it to this repository and make it
    public.
-5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.5`
+5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6`
    and compare its index digest with the receipt. Only then may a README name
    the image as published.
 
@@ -2204,6 +2214,35 @@ apply. The satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged
 again from the merge of the change that records this publication, the same
 day, and then holds service 0.1.5; its `SOURCE.json` names the commit of its
 latest stage. The deploy kits' owner steps are unchanged and not submitted.
+
+**Published: 0.1.6, 11 December 2026.** The annotated tag `http-v0.1.6` is on
+`76a79c77287f3eb622ad6d2f17ec8b1562b2d26e`, the merge of pull request #401. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48728038667)
+passed the service tests, both images, both clean consumers, the three deploy
+host profiles and the local registry rehearsal on its first attempt, then
+`publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. The 1-Click Droplet on a
+fresh Ubuntu 24.04, which `publish` does not wait for, passed on the second
+attempt; the first stopped while Packer fetched its pinned plugin, on the rate
+limit of Packer's plugin getter, before it installed anything. Its receipt
+`http-published` records the index `0.1.6`,
+`sha256:6e3496bf48b893d1a7f72796e94d2318feefb222d06fbc3c381be87922240fbd`,
+with the AMD64 manifest
+`sha256:9f086be438f27de2a34bfbfc9c31ceff16f25fc0039ebc0ac1f26ab6a160df80`
+(config `sha256:2ae13d0c2104fc7fdc9bf224dcbba5425591fe91b03a99e11de86b08a042967b`)
+and the ARM64 manifest
+`sha256:5ddccb3d83855d0ad6dd16aa1d285e9cde6ae1e78eb75c25bda3d3462db7a213`
+(config `sha256:db539d569d0e761b080e68e6bcfa9e078192ec119c95e080a9421de39cdc8cce`),
+version label 0.1.6, revision `76a79c77`, license label `MIT AND Apache-2.0`,
+user `1000:1000`, engine 0.13.0. A signed-out read of `0.1.6` returned that
+index digest with those two manifests, and their signed-out configs are the two
+above. An ARM64 image pulled without credentials, run read-only and without
+capabilities, passed the 18 checks of the consumer. The package was already
+public, so step 4 did not apply. The satellite
+`qrcode-ai-com/qrcode-barcode-scanner-http` is staged again from the merge of
+the change that records this publication, the same day, and then holds service
+0.1.6; its `SOURCE.json` names the commit of its latest stage. The deploy kits'
+owner steps are unchanged and not submitted.
 
 ## UniFFI library — the generator stays with the bins
 

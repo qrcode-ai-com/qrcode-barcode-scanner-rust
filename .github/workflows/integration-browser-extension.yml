@@ -10,7 +10,7 @@ name: integration-browser-extension
 # tiles are captured again from the Chrome build. The reports are judged by the repository's page
 # and acceptance judges, and the packages are rebuilt from the source zip. Three more jobs: safari
 # builds the Safari app on macOS, wasm-rebuild builds the WebAssembly module again from its Rust
-# source at tag v0.12.3 and requires the same bytes, and reproduce rebuilds the packages on Linux,
+# source at tag v0.13.0 and requires the same bytes, and reproduce rebuilds the packages on Linux,
 # macOS and Windows with Node.js 22 and 24 in two time zones, each time to the pinned bytes.
 # Nothing is uploaded to a store.
 on:
@@ -208,26 +208,26 @@ jobs:
             integrations/browser-extension/build/acceptance/webkit-page-run.json
           if-no-files-found: error
 
-  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.12.3 with
+  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.13.0 with
   # the release job's own pinned tools (npm-publish.yml, build-wasm, at that tag) and held to the
   # SHA-256 that package.json pins (config.wasmSha256; a unit test keeps the two equal). SOURCE.md
   # gives a Firefox Add-ons reviewer the same steps. Nothing is published.
   wasm-rebuild:
-    name: Rebuild the WebAssembly module from tag v0.12.3
+    name: Rebuild the WebAssembly module from tag v0.13.0
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      # The Rust of the v0.12.3 release (npm-publish.yml at that tag). It equals the repository's
+      # The Rust of the v0.13.0 release (npm-publish.yml at that tag). It equals the repository's
       # RUST_TOOLCHAIN today, and check-publish-guards.py wants one value: when the repository
-      # moves on, the next engine release's tag replaces v0.12.3 here.
+      # moves on, the next engine release's tag replaces v0.13.0 here.
       RUST_TOOLCHAIN: "1.99.1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v0.12.3
+          ref: v0.13.0
           persist-credentials: false
       - name: The tag is the revision the package records
-        run: test "$(git rev-parse HEAD)" = 0fe9f1c52ace92fc9eee086ee62adbae98a4abd3
+        run: test "$(git rev-parse HEAD)" = fd5df49c1a10168c867a337c5834b57b718274f0
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -236,21 +236,21 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      # wasm-pack and binaryen are those of the v0.12.3 release too (npm-publish.yml at that tag),
+      # wasm-pack and binaryen are those of the v0.13.0 release too (npm-publish.yml at that tag),
       # not the repository's current pins: other tools build other bytes. They move with the tag.
       - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         with:
-          tool: wasm-pack@0.13.1
-      - name: binaryen version_130, sha256-verified
+          tool: wasm-pack@0.15.1
+      - name: binaryen version_134.a, sha256-verified
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/binaryen-version_130-x86_64-linux.tar.gz"
-          release=https://github.com/WebAssembly/binaryen/releases/download/version_130
-          curl -sSfL -o "$archive" "$release/binaryen-version_130-x86_64-linux.tar.gz"
-          echo "0a18362361ad05465118cd8eeb72edaeec89de6894bc283576ef4e07aa3babcc  $archive" \
+          archive="$RUNNER_TEMP/binaryen-version_134.a-x86_64-linux.tar.gz"
+          release=https://github.com/WebAssembly/binaryen/releases/download/version_134.a
+          curl -sSfL -o "$archive" "$release/binaryen-version_134.a-x86_64-linux.tar.gz"
+          echo "1d36402f83ccef82f7d53ed5cc4a1f55b73b4e9e141e469397cdcdc33d46f6dd  $archive" \
             | sha256sum -c -
           tar xzf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/binaryen-version_130/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/binaryen-version_134.a/bin" >> "$GITHUB_PATH"
       - name: Build with the tag's scripts/build-wasm.sh
         run: |
           set -euo pipefail
@@ -261,7 +261,7 @@ jobs:
           set -euo pipefail
           module=crates/qrcode-ai-scanner-wasm/pkg/qrcode-barcode-scanner_bg.wasm
           sha256sum "$module"
-          echo "82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35  $module" \
+          echo "874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef  $module" \
             | sha256sum -c -
 
   # The same bytes everywhere: three systems, the two supported Node.js lines and two time zones,

@@ -141,8 +141,9 @@ const DECODER = `function decodeBase64(text) {
 function banner(scanner) {
   return `/*! QR Code & Barcode Scanner engine ${scanner.version}: the WebAssembly module and JavaScript
  * glue of the npm package ${scanner.name} ${scanner.version}, inlined in one file.
- * License of this part: ${scanner.license}, with Apache-2.0 notices for the code derived from
- * rxing (LICENSE, LICENSE-APACHE-2.0 and THIRD-PARTY.md of that package).
+ * License of this part: ${scanner.license}; Apache-2.0 covers its GS1 Barcode Syntax Dictionary
+ * material and the code derived from rxing (LICENSE, LICENSE-APACHE-2.0, NOTICE and
+ * THIRD-PARTY.md of that package).
  * Corresponding source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag
  * v${scanner.version}, revision ${scanner.source_revision}.
  * Module SHA-256 ${scanner.wasm_sha256}, ${scanner.wasm_bytes} bytes.

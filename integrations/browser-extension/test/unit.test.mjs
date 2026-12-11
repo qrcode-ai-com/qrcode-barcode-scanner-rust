@@ -354,8 +354,9 @@ test('each store package holds exactly the expected files, with the pinned modul
     assert.equal(wasmSha256, own.config.wasmSha256);
     const notice = files.get('NOTICE.md').toString();
     assert.doesNotMatch(notice, /AGPL/);
-    assert.match(notice, /both available under the MIT License/);
-    assert.match(notice, /Apache-2\.0/);
+    assert.match(notice, /extension is available under the MIT License, and the scanner engine it bundles under\nMIT AND Apache-2\.0/);
+    assert.match(notice, /GS1 Barcode Syntax Dictionary/);
+    assert.ok(files.has('vendor/qrcode-barcode-scanner-wasm/NOTICE'), 'the engine NOTICE travels with it');
     assert.match(notice, new RegExp(scanner.source_revision));
   }
 });
@@ -435,7 +436,7 @@ test('the store texts fit their fields and carry the six links in sentences', ()
   }
 });
 
-test('the Firefox metadata repeats the listing and states the MIT license with its notices', () => {
+test('the Firefox metadata repeats the listing and states the MIT and Apache-2.0 licenses', () => {
   const texts = listingTexts();
   const scanner = scannerPackage();
   const license = readFileSync(join(HERE, 'LICENSE'), 'utf8');
@@ -447,8 +448,8 @@ test('the Firefox metadata repeats the listing and states the MIT license with i
   assert.equal(metadata.version.license, undefined);
   const terms = metadata.version.custom_license.text['en-US'];
   assert.ok(terms.includes(license.trimEnd()), 'the MIT text, verbatim');
-  assert.match(terms, /scanner engine it bundles are under the MIT License/);
-  assert.match(terms, /Apache-2\.0/);
+  assert.match(terms, /scanner engine it bundles under MIT AND Apache-2\.0/);
+  assert.match(terms, /GS1 Barcode Syntax Dictionary/);
   assert.doesNotMatch(terms, /AGPL/);
   assert.doesNotMatch(metadata.version.custom_license.name['en-US'], /AGPL/);
   const tag = `tag v${scanner.version} (revision ${scanner.source_revision})`;
