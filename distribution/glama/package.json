@@ -1,9 +1,9 @@
 {
   "name": "qrcode-barcode-scanner-mcp-container",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": true,
-  "description": "The container that runs the published MCP server @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.6 over stdio",
+  "description": "The container that runs the published MCP server @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.7 over stdio",
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.3.6"
+    "@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.3.7"
   }
 }
