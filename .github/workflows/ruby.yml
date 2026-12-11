@@ -93,7 +93,7 @@ jobs:
       # The crate is its own cargo root, with its own lock: UniFFI 0.32.2.
       - name: Build the native library with the locked UniFFI
         run: |
-          cargo build --release --locked --manifest-path "$UNIFFI_CRATE/Cargo.toml"
+          cargo build --release --locked --manifest-path "$UNIFFI_CRATE/Cargo.toml" --no-default-features --lib
           ls -l "$UNIFFI_CRATE/target/release/$LIBRARY"
       # Generated from the library that was just built, by the uniffi-bindgen of the same crate,
       # never from a checked-in file. The five gems carry this one file: the libraries built at
@@ -203,13 +203,13 @@ jobs:
           manifest="$UNIFFI_CRATE/Cargo.toml"
           case "$TARGET" in
             *-linux-gnu)
-              cargo zigbuild --release --locked --lib --manifest-path "$manifest" --target "$TARGET.2.28" ;;
+              cargo zigbuild --release --locked --no-default-features --lib --manifest-path "$manifest" --target "$TARGET.2.28" ;;
             *-apple-darwin)
               MACOSX_DEPLOYMENT_TARGET="$DEPLOYMENT" \
-                cargo build --release --locked --lib --manifest-path "$manifest" --target "$TARGET" ;;
+                cargo build --release --locked --no-default-features --lib --manifest-path "$manifest" --target "$TARGET" ;;
             *-windows-msvc)
               RUSTFLAGS="-Ctarget-feature=+crt-static" \
-                cargo build --release --locked --lib --manifest-path "$manifest" --target "$TARGET" ;;
+                cargo build --release --locked --no-default-features --lib --manifest-path "$manifest" --target "$TARGET" ;;
           esac
       - name: Read what the file needs from the system that loads it
         run: |
