@@ -152,7 +152,7 @@ for (const [host, spec] of Object.entries(HOSTS)) {
   assert.deepEqual(manifest.dependencies, { [ENGINE]: ENGINE_VERSION });
   assert.equal(manifest.license, 'MIT');
   const engine = JSON.parse(readFileSync(join(consumer, 'node_modules', ...ENGINE.split('/'), 'package.json'), 'utf8'));
-  assert.deepEqual([engine.version, engine.license], [ENGINE_VERSION, 'MIT']);
+  assert.deepEqual([engine.version, engine.license], [ENGINE_VERSION, 'MIT AND Apache-2.0']);
 
   const scans = {};
   const reports = {};

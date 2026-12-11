@@ -10,7 +10,7 @@ license. Read this page before you copy, change or redeploy that bundle.
 | --- | --- | --- | --- |
 | This integration (`index.js`, `creates/`, `lib/scan-core.js`, `package.json`) | 0.1.0 | `MIT` | [LICENSE](LICENSE) |
 | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, the scanner engine | 0.13.0 | `MIT AND Apache-2.0` | `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE` in `node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/` |
-| `zapier-platform-core` and `zapier-platform-schema` | 19.3.0 | `SEE LICENSE IN LICENSE` | their `LICENSE` files: the Zapier Platform Agreement, <https://zapier.com/platform/tos> |
+| `zapier-platform-core` and `zapier-platform-schema` | 19.4.0 | `SEE LICENSE IN LICENSE` | their `LICENSE` files: the Zapier Platform Agreement, <https://zapier.com/platform/tos> |
 | The runtime dependencies of `zapier-platform-core` | as locked | `MIT`, `ISC`, `BSD-2-Clause`, `Apache-2.0`, `(MIT AND BSD-3-Clause)`, `Public Domain` | the license file in each package folder |
 | `urlsafe-base64` | 1.0.0 | `none declared` in its `package.json` | the MIT text at the end of its `readme.md` |
 

@@ -10,7 +10,7 @@ The directory reads the page of a plugin from its `readme.txt` and its SVN `asse
 | --- | --- |
 | File | `qrcode-barcode-scanner-0.1.3.zip` |
 | Where | the `wordpress-plugin` artifact of the [integration-wordpress](../../.github/workflows/integration-wordpress.yml) run on the merged commit, or `build/` after `npm ci --ignore-scripts && npm run build` in this folder |
-| SHA-256 | `933aef817f58a9429ec48a2102537637585013319d64d2565865dd8b9b8b42ef`, committed in [SHA256SUMS](SHA256SUMS) |
+| SHA-256 | `49ee6b3c8c397141e4db3dc01654c6a1831e2c71b1cd82668cf8ad9dff5b1554`, committed in [SHA256SUMS](SHA256SUMS) |
 | Size | 1,059,062 bytes, 28 files, all under `qrcode-barcode-scanner/` (the directory's limit is 10 MB) |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0 (`MIT AND Apache-2.0`), module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
 
