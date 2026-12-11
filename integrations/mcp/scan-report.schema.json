@@ -237,6 +237,36 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "requisites": {
+                "description": "Requirements of the trade item that this symbol does not meet (GS1 General Specifications 4.13.2): another symbol on the same item may carry them, so they do not affect conformant. Key absent when empty.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "digital_link": {
+                "description": "gs1 only: the GS1 Digital Link URI of the element string on https://id.gs1.org (GS1 Digital Link URI Syntax 1.7.0 §4.12). Key absent when the element string has an issue, no primary key, an AI that a Digital Link does not carry as a data attribute, or a key without the qualifier its path requires (a payment slip, 415, without its reference, 8020).",
+                "type": "string"
+              },
+              "element_string": {
+                "description": "gs1_digital_link only: the element string the URI states, as a reader transmits it (a GS, 0x1D, after a variable-length value that another follows). Key absent when the URI's GS1 data has an issue (an issue of the URI's form alone leaves it), and for a compressed URI.",
+                "type": "string"
+              },
+              "canonical": {
+                "description": "gs1_digital_link only: the canonical form of the URI (GS1 Digital Link URI Syntax 1.7.0 §4.12): https://id.gs1.org, the path as the URI orders it, the data attributes in the lexical order of their AIs. Absent when element_string is.",
+                "type": "string"
+              },
+              "ignored": {
+                "description": "gs1_digital_link only: the query string parameters that are no AI, as written; every parameter of a compressed URI. Key absent when empty.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "compressed": {
+                "description": "gs1_digital_link only: a compressed URI, whose final path segment is an EPC binary string (SGTIN-96) the scanner decompressed offline to elements; an issue of the URI's form, so the URI is not conformant. The compressed form carries no check digit: the keys are unverified and nothing is derived from them (gtin is null; requisites, element_string and canonical are absent). Key absent when false.",
+                "type": "boolean"
               }
             }
           }
@@ -467,8 +497,13 @@
           }
         },
         "fnc1": {
-          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it.",
+          "description": "FNC1 position. ABSENT when none was observed or the symbology does not report it. `first`: QR ]Q3/]Q4, Data Matrix ]d2/]d5, Code 128 ]C1, Aztec Code ]z1; `second`: ]Q5/]Q6, ]d3/]d6, ]C2, ]z2 (spec/01).",
           "$ref": "#/$defs/Fnc1Position"
+        },
+        "symbology_identifier": {
+          "description": "ISO/IEC 15424 symbology identifier of the symbol as read: ], the symbology's code character and a modifier character (]Q3 for a GS1 QR Code). It names the symbology and the options of its transmission, which carries no ECI escape sequence: it never has an ECI value. raw keeps the decoding engine's form for DataBar, DataBar Expanded, UPC-A, UPC-E and Codabar. Not part of the content identity. ABSENT when unknown (spec/01).",
+          "type": "string",
+          "pattern": "^\\][A-Za-z][0-9A-Za-z]$"
         }
       },
       "allOf": [
@@ -1264,7 +1299,8 @@
         "itf",
         "data_bar",
         "data_bar_expanded",
-        "telepen"
+        "telepen",
+        "data_bar_limited"
       ]
     },
     "AlphaMode": {
@@ -1425,7 +1461,7 @@
       }
     },
     "Fnc1Position": {
-      "description": "FNC1 position (ISO/IEC 18004 7.4.8; AIM identifiers ]Q3-]Q6, ]d2/]d3/]d5/]d6, ]C1/]C2). first: GS1 mode, raw holds GS1 element-string data (QR and Data Matrix transmit 0x1D between fields; GS1-128 read by the current engine does not). second: AIM application mode, raw starts with the application indicator.",
+      "description": "FNC1 position (ISO/IEC 18004 7.4.8; AIM identifiers ]Q3-]Q6, ]d2/]d3/]d5/]d6, ]C1/]C2, ]z1/]z2). first: GS1 mode, raw holds GS1 element-string data (QR, Data Matrix and GS1-128 transmit 0x1D between fields). second: AIM application mode, raw starts with the application indicator.",
       "enum": [
         "first",
         "second"

@@ -66,9 +66,10 @@ reference below remain self-contained.
 Use `scan_image` when your client already holds image bytes, and
 [`scan_file`](#scan-a-file-by-path-scan_file) for regular image files inside
 directories explicitly allowed by the operator. File access is off by default.
-Both tools of adapter 0.3.6 use the published
-[`@qrcode-ai-com/qrcode-barcode-scanner` 0.12.3 engine](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.12.3).
-The adapter and that engine are both under the MIT License. The adapter, engine
+Both tools of adapter 0.3.7 use the published
+[`@qrcode-ai-com/qrcode-barcode-scanner` 0.13.0 engine](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.13.0).
+The adapter is under the MIT License, and that engine under `MIT AND Apache-2.0`.
+The adapter, engine
 and client bundles have independent versions; a change to this README does not
 publish a new package.
 
@@ -76,8 +77,8 @@ publish a new package.
 
 | Component | Version | License | Purpose |
 | --- | --- | --- | --- |
-| MCP adapter | 0.3.6 | MIT | Local stdio transport, tool validation and read-only resources |
-| Scanner engine | 0.12.3 | MIT | Native QR, barcode and matrix-code decoding and QR diagnostics |
+| MCP adapter | 0.3.7 | MIT | Local stdio transport, tool validation and read-only resources |
+| Scanner engine | 0.13.0 | MIT AND Apache-2.0 | Native QR, barcode and matrix-code decoding and QR diagnostics |
 | Report | Pipeline 5 · score contract 6 | MIT | The unchanged engine report and packaged JSON schema |
 
 ## How it works
@@ -107,23 +108,23 @@ adapter test on each claimed target. ARMv7 and musl ARM64 are unsupported.
 The release workflow installs each version in a clean project, before and
 after its upload, and runs modern and legacy official SDK clients against it
 on Linux x64 with Node.js 22 and 24.
-See the [0.3.6 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.6)
+See the [0.3.7 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.7)
 for provenance and verification. Product-client integrations have separate
 installed-consumer checks.
 
 Install the exact adapter version from the public npm registry:
 
 ```sh
-npm install --prefix ./qrscan-mcp-install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.6
+npm install --prefix ./qrscan-mcp-install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7
 ```
 
-Version 0.3.6 moves the adapter to the MIT engine 0.12.3, which no longer
-reports a retail barcode read out of the modules of a QR code, and no longer
-reads one whose bars are only a few modules tall ([what changes](#from-035)).
-Its tools, arguments, resources, limits, default profile and score contract 6
-are those of 0.3.5. If you are reading this file in the repository source
-rather than in the installed package, check the
-[exact npm version](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.3.6)
+Version 0.3.7 moves the adapter to engine 0.13.0, which reads GS1 DataBar
+Limited, states the symbology identifier of each code and checks GS1 data
+against the GS1 Barcode Syntax Dictionary ([what changes](#from-036)). Its
+tools, arguments, resources, limits, default profile and score contract 6 are
+those of 0.3.6. If you are reading this file in the repository source rather
+than in the installed package, check the
+[exact npm version](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.3.7)
 before using its installation command. A checked-in manifest, `server.json` or
 successful build does not establish that a version has been published.
 
@@ -164,7 +165,7 @@ Start the published adapter with `npx`, an exact version and no install script:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.6"]
+      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7"]
     }
   }
 }
@@ -193,6 +194,8 @@ as those for 0.3.5 did on 1 December in
 and those for 0.3.4 on 27 November in
 [run 46020527990](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/46020527990).
 Windows is not checked: a client there may need to start `npx` through `cmd`.
+That job moves to 0.3.7 once 0.3.7 is public on npm; until its receipts exist,
+this check covers 0.3.6 only.
 
 The [0.3.6 release workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47007253191)
 qualified its packed archive, published it through GitHub Trusted Publishing
@@ -207,8 +210,10 @@ the
 [0.3.2 release workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/45401118512)
 and the
 [0.3.1 release workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/43208185486)
-did the same for 0.3.5, 0.3.4, 0.3.3, 0.3.2 and 0.3.1. Bundles keep their own
-versions until their installed-client checks pass.
+did the same for 0.3.5, 0.3.4, 0.3.3, 0.3.2 and 0.3.1. The same workflow runs for
+0.3.7 on its tag `agents-v0.3.7`; this README was packed before that run, so the
+0.3.7 release page records its outcome. Bundles keep their own versions until
+their installed-client checks pass.
 
 This is a stdio server, with stdout reserved for JSON-RPC and diagnostics on
 stderr. The SDK's `serveStdio` entry supports the **2026-07-28** protocol and
@@ -304,7 +309,7 @@ fields. These are selected stable fields from the fixture result:
 
 ```json
 {
-  "versions": { "scanner": "0.12.3", "pipeline": 5, "score_contract": 6 },
+  "versions": { "scanner": "0.13.0", "pipeline": 5, "score_contract": 6 },
   "score": null
 }
 ```
@@ -422,7 +427,7 @@ returns `isError: true` with one of these codes:
 ## What it reads
 
 The adapter holds no decoder: both tools hand the image to the engine, so they
-read what engine 0.12.3 reads. Codes of different formats in the same image
+read what engine 0.13.0 reads. Codes of different formats in the same image
 come back in one report.
 
 <p align="center">
@@ -439,7 +444,7 @@ come back in one report.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The engine's
 [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
@@ -562,6 +567,28 @@ image; do not infer a working scanner from the configuration screen alone.
 
 ## Upgrading
 
+### From 0.3.6
+
+Adapter 0.3.7 changes its engine dependency from 0.12.3 to 0.13.0. A report's
+`versions` now read `"scanner": "0.13.0"`; the pipeline stays 5 and the score
+contract 6. Engine 0.13.0 reads a twentieth symbology, GS1 DataBar Limited
+(`data_bar_limited`). Each detection can carry a new optional key,
+`content.symbology_identifier`, the ISO/IEC 15424 identifier of the symbol as
+read: the QR code of the example above is `]Q1` and its Code 128 `]C0`. GS1
+element strings and GS1 Digital Link URIs are checked against the GS1 Barcode
+Syntax Dictionary: `gs1` and `gs1_digital_link` payloads can carry new keys
+(`requisites`, `digital_link`, `element_string`, `canonical`, `ignored`,
+`compressed`), GS1 DataBar and ITF-14 payloads are now `gs1`, and issue
+wordings name the AI, the value and the rule. A client that reads unknown
+keys and symbologies leniently, as the report contract asks, keeps working.
+`qrscan://scan-report-schema` serves the 0.13.0 schema, which adds these keys.
+The engine is `MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary
+(Apache-2.0) and ships `LICENSE-APACHE-2.0` and the GS1 `NOTICE` beside its
+`LICENSE`. The engine's
+[0.13.0 changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/CHANGELOG.md)
+lists every change. The tools, their arguments, the resources, the limits and
+the default profile do not change.
+
 ### From 0.3.5
 
 Adapter 0.3.6 changes its engine dependency from 0.12.2 to 0.12.3. A report's
@@ -579,7 +606,8 @@ durations aside. The engine's
 [0.12.3 changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/CHANGELOG.md)
 gives the measures. `qrscan://scan-report-schema` serves the 0.12.3 schema,
 byte for byte the one of 0.12.2. The tools, their arguments, the resources, the
-limits and the default profile do not change.
+limits and the default profile do not change. Going on to 0.3.7 also brings
+engine 0.13.0, above.
 
 ### From 0.3.4
 
@@ -591,8 +619,8 @@ of its pixel loops take fewer cycles. The engine's
 [0.12.2 changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.2/CHANGELOG.md)
 gives the measures. `qrscan://scan-report-schema` serves the 0.12.2 schema,
 byte for byte the one of 0.12.1. The tools, their arguments, the resources, the
-limits and the default profile do not change. Going on to 0.3.6 also brings
-engine 0.12.3, above.
+limits and the default profile do not change. Going on to 0.3.6 and 0.3.7 also
+brings engines 0.12.3 and 0.13.0, above.
 
 ### From 0.3.3
 
@@ -609,7 +637,8 @@ lists the measured fixtures. `qrscan://scan-report-schema` serves the 0.12.1
 schema, which adds the optional `trace.formats`; the adapter passes no
 `formats` option, so its reports never carry that key. The tools, their
 arguments, the resources, the limits and the default profile do not change.
-Going on to 0.3.5 and 0.3.6 also brings engines 0.12.2 and 0.12.3, above.
+Going on to 0.3.5, 0.3.6 and 0.3.7 also brings engines 0.12.2, 0.12.3 and
+0.13.0, above.
 
 ### From 0.3.2
 
@@ -623,8 +652,8 @@ on a busy Mac returned only the QR code of the mixed QR/Code 128 image used
 above, with `trace.budget_exhausted: true` after 86 and 188 ms. The engine
 0.12.0, the arguments, the resources, the limits and the report contract do
 not change. To keep the former behavior, pass `"profile": "frame"`. Going on
-to 0.3.4, 0.3.5 and 0.3.6 also brings engines 0.12.1, 0.12.2 and 0.12.3 and
-score contract 6, above.
+to 0.3.4, 0.3.5, 0.3.6 and 0.3.7 also brings engines 0.12.1, 0.12.2, 0.12.3
+and 0.13.0 and score contract 6, above.
 
 ### From 0.3.1
 
@@ -633,16 +662,16 @@ the license of what you install: adapter 0.3.2 and engine 0.12.0 are under the
 MIT License, while the published adapter 0.3.1 and engine 0.11.0 keep the
 AGPL-3.0-or-later license they were released with. The tools, their arguments,
 the resources, the limits and the report contract do not change; a report's
-`versions.scanner` reads `0.12.0`. Going on to 0.3.3, 0.3.4, 0.3.5 and 0.3.6 also
-brings the default profile and engine changes above. Update the exact version in your client configuration, or
+`versions.scanner` reads `0.12.0`. Going on to 0.3.3, 0.3.4, 0.3.5, 0.3.6 and
+0.3.7 also brings the default profile, engine and license changes above. Update the exact version in your client configuration, or
 rerun the install command above in an installed project.
 
 ### From 0.2.1
 
 Adapter 0.3.x keeps the byte-based `scan_image` entry of 0.2.1 and adds
-`scan_file`; going straight to 0.3.6 also brings the engine and license change
-of 0.3.2, the default profile of 0.3.3 and the engines 0.12.1, 0.12.2 and 0.12.3
-of 0.3.4, 0.3.5 and 0.3.6, described above. To use
+`scan_file`; going straight to 0.3.7 also brings the engine and license change
+of 0.3.2, the default profile of 0.3.3 and the engines 0.12.1, 0.12.2, 0.12.3
+and 0.13.0 of 0.3.4, 0.3.5, 0.3.6 and 0.3.7, described above. To use
 `scan_file`, update the pinned adapter version and explicitly allow the
 intended image directories. With that setting absent, file access remains
 disabled. Client bundles and the Official MCP
@@ -708,7 +737,7 @@ are published in the npm archive. The source, runtime entry, schema and
 version-specific license are included.
 
 Adapter source: [integrations/mcp](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp).
-Source engine: [v0.12.3](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.3).
+Source engine: [v0.13.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0).
 The adapter is versioned separately from the engine. A local packed-consumer
 pass qualifies the tested archive and host; public registry installation and
 additional platforms retain separate checks.
@@ -721,10 +750,11 @@ SDK API sources:
 ## License and maintainers
 
 Created and maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**,
-a product of **SuperNovae Studio**. Adapter 0.3.6 is distributed under the
+a product of **SuperNovae Studio**. Adapter 0.3.7 is distributed under the
 **MIT License**; see [LICENSE](LICENSE). It installs the scanner engine
-`@qrcode-ai-com/qrcode-barcode-scanner` 0.12.3 as a separate npm dependency;
-that engine is MIT too and ships its own LICENSE. The MCP server SDK
+`@qrcode-ai-com/qrcode-barcode-scanner` 0.13.0 as a separate npm dependency;
+that engine is `MIT AND Apache-2.0` and ships its own `LICENSE`,
+`LICENSE-APACHE-2.0` and GS1 `NOTICE`. The MCP server SDK
 (Apache-2.0) and zod (MIT) keep their own license notices.
 
 Earlier archives keep the license they were published with. Adapter 0.3.1 and
