@@ -3,11 +3,22 @@
 First-party scanner source is licensed under MIT. Two isolated parts of its rxing
 adapter derive from rxing 0.9.3 (`rxing-core/rxing`), a Rust port of ZXing, and
 retain their original Apache-2.0 copyright and license notices. The Apache
-license is included as `LICENSE-APACHE-2.0`.
+license is included as `LICENSE-APACHE-2.0`. The GS1 validator uses Apache-2.0
+data and code of GS1 AISBL ([GS1 Barcode Syntax Dictionary](#gs1-barcode-syntax-dictionary)).
 
 The upstream repository is <https://github.com/rxing-core/rxing>.
 The versioned published crate source is available at
 <https://docs.rs/crate/rxing/0.9.3/source/>.
+
+## Decoder dependency
+
+The scanner's rxing engine links `qrcode-ai-rxing`, our fork of rxing
+(<https://github.com/qrcode-ai-com/rxing>). rxing is the work of its authors
+(<https://github.com/rxing-core/rxing>), a Rust port of ZXing; the fork is
+published on crates.io under that package name and its library keeps the
+name `rxing`. It keeps rxing's Apache-2.0 license and notices, and its
+`FORK.md` lists what it changes from rxing. It is a dependency, not source
+copied into this crate.
 
 ## DataBar Expanded reader
 
@@ -45,5 +56,33 @@ of the file:
 Remove this local copy when an upstream release preserves equal linear copies
 and stable reads through the scanner's adapter and its occurrence tests.
 
-This notice applies to the copied reader source. It does not change the license
-of the scanner or infer licensing terms for a consuming application.
+## GS1 Barcode Syntax Dictionary
+
+The GS1 element-string validator is the crate `qrcode-ai-gs1`, which the scanner
+depends on (`crates/qrcode-ai-gs1/` in the source repository). It is driven by
+the GS1 Barcode Syntax Dictionary, release 2026-01-27, by GS1 AISBL
+(<https://github.com/gs1/gs1-syntax-dictionary>), under the Apache License 2.0.
+In that crate:
+
+- `third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt` and its
+  `LICENSE` are copied unchanged; `NOTICE` next to them records the commit,
+  the file's SHA-256 and what derives from it;
+- `src/dict_generated.rs` is generated from the dictionary;
+- `src/lint/` rewrites the dictionary's reference linters (the GS1 Barcode
+  Syntax Tests) in Rust: their checks, error codes and messages, with one
+  documented difference; `src/lint/tables.rs` is generated from their code
+  tables.
+
+The validator's tests (not compiled into the library) carry the reference
+linter vectors and test cases rewritten from the GS1 Syntax Engine
+(<https://github.com/gs1/gs1-syntax-engine>), also Apache-2.0 by GS1 AISBL:
+its element-string cases (`src/c-lib/ai.c`) in `src/syntax_tests/` and its
+Digital Link cases (`src/c-lib/dl.c`) in `src/digital_link/tests.rs`. The
+Digital Link reader (`src/digital_link.rs`) takes its primary keys,
+qualifiers and data attributes from the dictionary.
+The compiled library, and so every binary and package built from the scanner,
+contains the dictionary table, the linters and their messages.
+
+This notice applies to the copied reader source and to the GS1 material above.
+It does not change the license of the scanner or infer licensing terms for a
+consuming application.

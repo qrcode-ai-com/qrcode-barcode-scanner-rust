@@ -22,7 +22,7 @@ exports.stopScanner = stopScanner;
 const node_worker_threads_1 = require("node:worker_threads");
 /** The engine package every host depends on, pinned to an exact version. */
 exports.ENGINE_PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-exports.ENGINE_VERSION = '0.12.3';
+exports.ENGINE_VERSION = '0.13.0';
 /** The engine profiles. `fast` is the default, `frame` decodes without scoring. */
 exports.PROFILES = ['frame', 'fast', 'full'];
 // An image scanned with no profile runs fast, whose 800 ms budget suits one uploaded image. frame's

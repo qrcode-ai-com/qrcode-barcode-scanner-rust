@@ -11,8 +11,8 @@ the submit button. Nothing here has been submitted. The rules are n8n's
 
 | File | What it is | sha256 |
 |---|---|---|
-| [qr-barcode-label-check.json](qr-barcode-label-check.json) | The workflow to submit, exactly as committed | `4b000d5f874eb62356d30facefa84fa775d3d2eed5334fd7ffcd757bcc5a48ac` |
-| `n8n-canvas.png` in the CI artifact | The image of the workflow, 1878 × 978 pixels, from the n8n 2.48.7 editor | `98758a2fbe42ad3ff3ca25fd47f6df642554a92a01575f99375d350c925fab29` |
+| [qr-barcode-label-check.json](qr-barcode-label-check.json) | The workflow to submit, exactly as committed | `5a09e93c519efc24272561f4ea9d7906adbbe364185156e301f67e987801c951` |
+| `n8n-canvas.png` in the CI artifact | The image of the workflow, 1878 × 978 pixels, from the n8n 2.48.7 editor | `bc60fcf87695e20fe54f87bda7770f8710da0b9210105ed304c9add44b3e08d0` |
 
 The workflow's name is `Check QR codes and barcodes in label images against an expected value`.
 The Creator portal writes the library title and description itself, so no other text is needed.
@@ -28,10 +28,11 @@ same screenshot, byte for byte, with the sha256 above.
 
 ## What the template depends on
 
-- The community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.3, on the MIT engine
-  `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3; npm must serve it before the template is
-  submitted (owner step 1). Version 0.1.3 moves the node from engine 0.12.0, which 0.1.1 and 0.1.2
-  install, to 0.12.3: the template's branches and fields are unchanged. Version 0.1.2 changed only
+- The community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.4, on the engine
+  `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0 (`MIT AND Apache-2.0`); npm must serve it before the
+  template is submitted (owner step 1). Version 0.1.4 moves the node from engine 0.12.3, which 0.1.3
+  installs, to 0.13.0, and version 0.1.3 moved it from engine 0.12.0, which 0.1.1 and 0.1.2
+  install: the template's branches and fields are unchanged. Version 0.1.2 changed only
   the node's default profile, from frame to fast; the template names its profile, frame. The overview note
   names the package and its version, links n8n's
   [community node installation](https://docs.n8n.io/integrations/community-nodes/installation-and-management)
@@ -44,7 +45,7 @@ same screenshot, byte for byte, with the sha256 above.
 ## Owner steps
 
 1. Check that npm still serves the version the overview note names:
-   `npm view @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner version` must print `0.1.3`. If a
+   `npm view @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner version` must print `0.1.4`. If a
    later version is out, update the note, this file and the template README first.
 2. In a clean self-hosted n8n 2.48.7, open **Settings**, **Community nodes**, select **Install**,
    enter `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner`, accept the risk notice and install.
@@ -71,5 +72,5 @@ result, so read the workflow and its notes before submitting. If the portal asks
 reviewer, this text states the dependency:
 
 ```text
-The scan step is the community node @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner 0.1.3 (unverified, self-hosted n8n only). It decodes QR codes and barcodes on the n8n instance with an open-source engine; no image is uploaded and no credential is needed. Tested on self-hosted n8n 2.48.7 with an image holding a QR code and a Code 128, an image without a code and a corrupt file.
+The scan step is the community node @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner 0.1.4 (unverified, self-hosted n8n only). It decodes QR codes and barcodes on the n8n instance with an open-source engine; no image is uploaded and no credential is needed. Tested on self-hosted n8n 2.48.7 with an image holding a QR code and a Code 128, an image without a code and a corrupt file.
 ```

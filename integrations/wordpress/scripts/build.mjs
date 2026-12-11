@@ -18,7 +18,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
-  mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
+  existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -39,6 +39,7 @@ const VENDOR_FILES = [
   'package.json',
   'LICENSE',
   'LICENSE-APACHE-2.0',
+  'NOTICE',
   'THIRD-PARTY.md',
 ];
 // The plugin's own files, copied as they are. The editor script is added from the compiler.
@@ -68,11 +69,17 @@ export function scannerPackage(root = HERE) {
     fail(`${PACKAGE} is not installed: run npm ci --ignore-scripts first`);
   }
   if (installed.version !== pinned) fail(`${PACKAGE} ${installed.version} installed, ${pinned} pinned`);
-  // The plugin is MIT as a whole because its engine is: a change of the engine's license needs a
-  // review of the plugin header, readme.txt and LICENSE-NOTES.txt before a build.
-  if (installed.license !== 'MIT') fail(`${PACKAGE} ${pinned} is licensed ${installed.license}, not MIT`);
+  // The header and readme.txt name MIT, the license of the plugin's own code (Plugin Check takes one
+  // identifier there and refuses an AND expression); readme.txt and LICENSE-NOTES.txt state the engine's
+  // MIT AND Apache-2.0. A change of the engine's license needs a review of those before a build.
+  if (installed.license !== 'MIT AND Apache-2.0') {
+    fail(`${PACKAGE} ${pinned} is licensed ${installed.license}, not MIT AND Apache-2.0`);
+  }
   if (!/^MIT License\n/.test(readFileSync(join(directory, 'LICENSE'), 'utf8'))) {
     fail(`${PACKAGE} ${pinned} does not ship the MIT License text`);
+  }
+  for (const file of ['LICENSE-APACHE-2.0', 'NOTICE']) {
+    if (!existsSync(join(directory, file))) fail(`${PACKAGE} ${pinned} does not ship its ${file}`);
   }
   const info = JSON.parse(readFileSync(join(directory, 'build-info.json'), 'utf8'));
   const wasm = readFileSync(join(directory, 'qrcode-barcode-scanner_bg.wasm'));
@@ -179,15 +186,17 @@ function licenseNotes(scanner, version) {
   return `Licenses in this plugin
 =======================
 
-QR Code & Barcode Scanner for WordPress ${version}. The plugin, with the scanner engine it
-includes, is distributed under the MIT License, in LICENSE.
+QR Code & Barcode Scanner for WordPress ${version}. The plugin's own code is distributed under
+the MIT License, in LICENSE; the scanner engine it includes is licensed ${scanner.license}.
 
 - The plugin's own files (${SLUG}.php, includes/, assets/scanner/, src/ and
   build/, compiled from src/) are project-authored source of QR Code AI, under the MIT License.
 - assets/vendor/qrcode-barcode-scanner-wasm/ holds files copied unchanged from the published
   npm package ${scanner.name} ${scanner.version}. That package is licensed
-  ${scanner.license} (assets/vendor/qrcode-barcode-scanner-wasm/LICENSE), with Apache-2.0
-  notices for the parts that derive from rxing (LICENSE-APACHE-2.0, THIRD-PARTY.md).
+  ${scanner.license}: MIT for its project-authored source (LICENSE), Apache-2.0
+  (LICENSE-APACHE-2.0) for the GS1 Barcode Syntax Dictionary it holds, the tables and checks
+  generated or rewritten from it, and the parts of its reader derived from rxing. Their notices
+  are NOTICE and THIRD-PARTY.md, beside them.
 - qrcode-barcode-scanner_bg.wasm is compiled code. Its source is the public
   repository https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at revision
   ${scanner.source_revision} (tag v${scanner.version}); build-info.json records the compiler,

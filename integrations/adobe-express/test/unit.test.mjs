@@ -19,13 +19,13 @@ import { combinedState, describeDetections, finalState, visibleText } from '../s
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = '82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35';
+const WASM_SHA256 = '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acceptance.py'), 'stage',
   mkdtempSync(join(tmpdir(), 'qrscan-express-'))], { encoding: 'utf8' }).trim();
 const fixture = readFileSync(fixturePath);
-const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-adobe-express-0.1.2.zip');
+const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-adobe-express-0.1.3.zip');
 
 /** The built worker in its own context, as a browser runs a classic worker script. */
 function startWorker() {
@@ -106,10 +106,13 @@ test('the zip holds dist/ at its root, under the limit, with the same bytes each
   assert.equal(receipt.zip.sha256, sha256(zip));
   assert.equal(receipt.engine.wasm_sha256, WASM_SHA256);
   const notice = entries.get('NOTICE.md').toString('utf8');
-  assert.match(notice, /distributed under the MIT License/);
+  assert.match(notice, /distributed under MIT AND Apache-2\.0/);
+  assert.match(notice, /GS1 Barcode Syntax Dictionary/);
   assert.doesNotMatch(notice, /AGPL/);
-  assert.match(notice, /0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/);
+  assert.match(notice, /fd5df49c1a10168c867a337c5834b57b718274f0/);
   assert.match(entries.get('LICENSE').toString('utf8'), /^MIT License\n/);
+  assert.match(entries.get('LICENSE-APACHE-2.0').toString('utf8'), /Apache License/);
+  assert.equal(entries.get('NOTICE').toString('utf8'), readFileSync(join(HERE, 'node_modules', ...'@qrcode-ai-com/qrcode-barcode-scanner-wasm'.split('/'), 'NOTICE'), 'utf8'));
   assert.throws(() => writeZip([{ name: '../x', bytes: Buffer.from('x') }]), /relative/);
 });
 
@@ -135,7 +138,7 @@ test('the built worker starts the engine and reads the fixture in fast, frame an
   const send = startWorker();
   const init = await send({ type: 'init' });
   assert.equal(init.ok, true);
-  assert.equal(init.version, '0.12.3');
+  assert.equal(init.version, '0.13.0');
   assert.equal(init.engine.wasm_sha256, WASM_SHA256);
   for (const profile of ['fast', 'frame', 'full']) {
     const bytes = new Uint8Array(fixture).buffer;

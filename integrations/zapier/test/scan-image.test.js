@@ -84,7 +84,7 @@ test('the app definition is valid for the schema of its core', async () => {
   // The command the CLI's validate sends to the app: the compiled definition against the schema.
   const handler = zapier.createAppHandler(App);
   assert.deepEqual(await handler({ command: 'validate', calledFromCli: true }, {}), { results: [], status: 'SUCCESS' });
-  assert.equal(App.platformVersion, '19.3.0');
+  assert.equal(App.platformVersion, require('../package.json').dependencies['zapier-platform-core']);
   assert.equal(App.version, require('../package.json').version);
   assert.deepEqual(Object.keys(App.creates), ['scan_image']);
   assert.equal(App.authentication, undefined);

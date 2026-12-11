@@ -111,7 +111,7 @@ const packed = JSON.parse(execFileSync('tar', ['-xzOf', args.tarball, 'package/p
 assert.equal(installed.version, packed.version);
 assert.equal(installed.peerDependencies, undefined);
 const engine = JSON.parse(inN8n(`cat ${PACKAGE_DIR}/node_modules/${ENGINE}/package.json`));
-assert.equal(engine.version, '0.12.3');
+assert.equal(engine.version, '0.13.0');
 assert.deepEqual(JSON.parse(inN8n('cat ~/.n8n/nodes/package.json')).dependencies, { [PACKAGE]: packed.version });
 // The file n8n loads, resolved from ~/.n8n/nodes: found now, and gone after step 6.
 const NODE_FILE = `${PACKAGE}/dist/nodes/QrcodeBarcodeScanner/QrcodeBarcodeScanner.node.js`;
@@ -209,7 +209,7 @@ for (const key of ['shipped', 'fast', 'frame', 'full', 'default']) {
 	const profile = { shipped: 'frame', default: DEFAULT_PROFILE }[key] ?? key;
 	for (const json of scanned) {
 		assert.equal(json.profile, profile);
-		assert.equal(json.engine, '0.12.3');
+		assert.equal(json.engine, '0.13.0');
 		assert.equal('report' in json, key !== 'shipped', `${key}: report kept only in the copies`);
 	}
 	const got = branches(runData);
@@ -220,7 +220,7 @@ for (const key of ['shipped', 'fast', 'frame', 'full', 'default']) {
 	assert.ok(unreadable(got['Unreadable image'][0]));
 	if (key !== 'shipped') {
 		const mixed = scanned.find((json) => json.image.fileName === 'mixed.png');
-		assert.equal(mixed.report.versions.scanner, '0.12.3');
+		assert.equal(mixed.report.versions.scanner, '0.13.0');
 		assert.equal(mixed.report.trace.budget_exhausted, false);
 		mixedReports[key] = mixed.report;
 		if (args.reports) {

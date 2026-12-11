@@ -28,11 +28,11 @@
     "build": "zapier-platform build"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.12.3",
-    "zapier-platform-core": "19.3.0"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.13.0",
+    "zapier-platform-core": "19.4.0"
   },
   "devDependencies": {
-    "zapier-platform-cli": "19.3.0"
+    "zapier-platform-cli": "19.4.0"
   },
   "overrides": {
     "glob": "^14.0.6",

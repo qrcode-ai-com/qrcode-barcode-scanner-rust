@@ -3,7 +3,7 @@
  * Plugin Name:       QR Code & Barcode Scanner
  * Plugin URI:        https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
  * Description:       A block and a shortcode that read QR codes and barcodes from an image or a photo, in the visitor's browser. The image is never uploaded.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            QR Code AI
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QRCODE_BARCODE_SCANNER_VERSION', '0.1.2' );
+define( 'QRCODE_BARCODE_SCANNER_VERSION', '0.1.3' );
 define( 'QRCODE_BARCODE_SCANNER_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/markup.php';

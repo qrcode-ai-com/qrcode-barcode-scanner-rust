@@ -27,13 +27,13 @@ panel says the scanner could not start, stop: the next route is a WebView panel,
 | What | Value |
 | --- | --- |
 | Folder | `integrations/photoshop-uxp/dist/`, from the `photoshop-uxp-plugin` artifact of the `integration-photoshop-uxp` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
-| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.2.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
-| Size | 3,130,677 bytes |
-| SHA-256 | `e30682497ac581b7784c601b12f5997c371e2fb79c86f9f9655a2595827a0e52` |
-| Contents | 13 files, `manifest.json` first, the four panel icons in `icons/`; no hidden file |
-| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, module SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35` |
+| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.3.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
+| Size | 3,344,184 bytes |
+| SHA-256 | `a5bb94b9d3e3bd260a6c58f92c0c7340e1cc71abc22d7cc2f73062618de668bc` |
+| Contents | 14 files, `manifest.json` first, the four panel icons in `icons/`; no hidden file |
+| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
 | Host | Photoshop 25.0 or later, manifest version 5 |
-| License | MIT as a whole, with Apache-2.0 notices for two parts of the engine, see [LICENSE-NOTES.md](LICENSE-NOTES.md) |
+| License | `MIT AND Apache-2.0` as a whole: MIT for the code, Apache-2.0 for the engine's GS1 Barcode Syntax Dictionary material and rxing-derived parts, see [LICENSE-NOTES.md](LICENSE-NOTES.md) |
 
 The ID in `src/manifest.json`, `qrcode-barcode-scanner`, is a placeholder for development. The
 Marketplace takes a plugin only under the ID its Developer Distribution portal generates for the
@@ -70,9 +70,9 @@ end-user license agreement, which the terms page is.
 
 > Read every QR code and barcode in your Photoshop document, in a selection, or in an image file from your computer. The panel lists each code with its format, such as QR Code, Code 128, EAN-13 or Data Matrix, and its exact text. Invisible characters are shown by their code point, so you can see them. Type the text you expect, and each code shows whether it matches, character for character, before you send a file to print or publish it. The document is read as you see it, with every visible layer merged, and is never changed. Choose Full to read the most, Fast for clear images or Frame for the quickest scan. The open-source QR Code & Barcode Scanner engine by QR Code AI runs inside the panel, on your computer: your documents and files are not sent anywhere, no link is opened for you, and nothing is kept after you close the panel. The plugin asks for no network access; it only opens the file you choose. It reads 19 formats, among them QR Code, Micro QR Code, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39 and ITF. Large documents are read at up to 4096 x 4096 pixels; select an area to read a small code at full size.
 
-**Version details** (version 0.1.2):
+**Version details** (version 0.1.3):
 
-> First version. Scan the document, Scan the selection and Scan an image file read the QR codes and barcodes with the scanner engine 0.12.3, in the plugin's panel. Each code shows its format and exact text, and can be compared with the text you expect. Follows Photoshop's light and dark themes.
+> First version. Scan the document, Scan the selection and Scan an image file read the QR codes and barcodes with the scanner engine 0.13.0, in the plugin's panel. Each code shows its format and exact text, and can be compared with the text you expect. Follows Photoshop's light and dark themes.
 
 ## Media
 

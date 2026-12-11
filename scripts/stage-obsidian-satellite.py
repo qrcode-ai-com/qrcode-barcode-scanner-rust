@@ -16,8 +16,8 @@ says how), with:
     (the tests, and the release that builds main.js and opens a draft);
   - the mixed fixture its tests scan, as `test/fixtures/mixed-code128-qr.png`;
   - the engine's license texts for the WebAssembly module main.js embeds: `ENGINE-LICENSE` (this
-    repository's LICENSE, the MIT text the pinned engine package ships) and
-    `ENGINE-LICENSE-APACHE-2.0`;
+    repository's LICENSE, the MIT text the pinned engine package ships),
+    `ENGINE-LICENSE-APACHE-2.0` and `ENGINE-NOTICE` (the GS1 notice of crates/qrcode-ai-gs1);
   - `SOURCE.json`: the commit and the sha256 of every staged file.
 
 Before writing, the stage checks the plugin against the community directory rules it can read
@@ -86,10 +86,11 @@ SATELLITE = Satellite(
         "test/fixtures/mixed-code128-qr.png": "fixtures/symbology/mixed-code128-qr.png",
         "ENGINE-LICENSE": "LICENSE",
         "ENGINE-LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
+        "ENGINE-NOTICE": "crates/qrcode-ai-gs1/NOTICE",
     },
     required=("manifest.json", "versions.json", "styles.css", "package.json", "package-lock.json", "src/main.ts",
               "scripts/build.mjs", "README.md", "LICENSE", "ENGINE-LICENSE", "ENGINE-LICENSE-APACHE-2.0",
-              "ENGINE-THIRD-PARTY.md", ".github/workflows/test.yml", ".github/workflows/release.yml"),
+              "ENGINE-NOTICE", "ENGINE-THIRD-PARTY.md", ".github/workflows/test.yml", ".github/workflows/release.yml"),
     check=check,
 )
 

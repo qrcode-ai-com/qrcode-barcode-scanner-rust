@@ -46,20 +46,23 @@ export function listingTexts(root = HERE) {
 
 /**
  * The add-on create body of the Firefox Add-ons API v5, without the upload, as `web-ext sign
- * --amo-metadata` takes it. The license is custom: the add-on and its engine are MIT, but two
- * parts of the engine keep their Apache-2.0 notices, which the MIT preset would not state.
+ * --amo-metadata` takes it. The license is custom: the add-on is MIT and its engine MIT AND
+ * Apache-2.0, which no single preset states.
  */
 export function amoMetadata(texts, { license, scanner, homepage }) {
-  const text = `This add-on and the scanner engine it bundles are under the MIT License below.
+  const text = `This add-on is under the MIT License below, and the scanner engine it bundles under MIT AND \
+Apache-2.0.
 
 The extension's own files (manifest.json, background.js, scanner.html, scanner.css, scanner.js, \
 scanner-worker.js, results.js and icons/) are project-authored source.
 
 The files in vendor/qrcode-barcode-scanner-wasm/ are copied unchanged from the npm package \
-${scanner.name} ${scanner.version}, published under the MIT License \
-(vendor/qrcode-barcode-scanner-wasm/LICENSE in the add-on). Two isolated parts of the engine's \
-reader derive from rxing, a Rust port of ZXing, and keep their original Apache-2.0 copyright and \
-license notices: vendor/qrcode-barcode-scanner-wasm/LICENSE-APACHE-2.0 and THIRD-PARTY.md. The \
+${scanner.name} ${scanner.version}, published under MIT AND Apache-2.0: MIT for its \
+project-authored source (vendor/qrcode-barcode-scanner-wasm/LICENSE in the add-on), Apache-2.0 for \
+the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, \
+and the parts of its reader derived from rxing, a Rust port of ZXing \
+(vendor/qrcode-barcode-scanner-wasm/LICENSE-APACHE-2.0, with the notices in NOTICE and \
+THIRD-PARTY.md beside it). The \
 engine source is https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag \
 v${scanner.version} (revision ${scanner.source_revision}).
 
@@ -76,7 +79,7 @@ ${license.trimEnd()}
     version: {
       approval_notes: texts.reviewerNotes,
       custom_license: {
-        name: { 'en-US': 'MIT (extension and scanner engine), with Apache-2.0 notices' },
+        name: { 'en-US': 'MIT, with the scanner engine under MIT AND Apache-2.0' },
         text: { 'en-US': text },
       },
     },

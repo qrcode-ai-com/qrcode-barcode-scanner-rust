@@ -14,7 +14,7 @@ Canva's pages behind these values, read on 21 November 2026:
 
 ## The licenses in the file
 
-`dist/app.js` combines engine 0.12.3 (MIT, with Apache-2.0 notices) with Canva's packages, whose
+`dist/app.js` combines engine 0.13.0 (`MIT AND Apache-2.0`, with its GS1 NOTICE) with Canva's packages, whose
 license allows their use on the Canva Platform only. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists
 every part. The license decision that version 0.1.0 needed, with the AGPL engine 0.11.0, no longer
 applies.
@@ -24,10 +24,10 @@ applies.
 | What | Value |
 | --- | --- |
 | File | `integrations/canva/dist/app.js`, from the `canva-app` artifact of the `integration-canva` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
-| Size | 4,214,416 bytes; Canva's limit is 5 MB |
-| SHA-256 | `4b3dfb6b112083aacef129c15d2adaaa61c6c56b2ad11d028a36b76e16b69358` |
-| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3, module SHA-256 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35` |
-| Strings for translation | `integrations/canva/dist/messages_en.json`, 51 strings, SHA-256 `909b1c749288e3e25ebb9c2a26411967cd764caf5b6c1607583cad40901af6b7` |
+| Size | 4,470,803 bytes; Canva's limit is 5 MB |
+| SHA-256 | `9b9789b239ded28357d5243e8c24b5ff1b02c67182c3054c3eba86f71ebc9c40` |
+| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
+| Strings for translation | `integrations/canva/dist/messages_en.json`, 55 strings, SHA-256 `a3cf728437f018e14a9cae8c9f3503c3fbd4aa2626e0d40aadfaeeeecd6f12d1` |
 
 The build gives the same bytes from the same lockfile; `build/build-receipt.json` of the run
 records both hashes. Compare them with the file before uploading it.
