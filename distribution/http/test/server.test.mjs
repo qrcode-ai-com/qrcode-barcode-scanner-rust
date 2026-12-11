@@ -64,7 +64,7 @@ describe("the service on the installed engine", () => {
   before(async () => {
     // The speed of the test machine is not under test: on a CI runner a scan of the sample takes
     // 490 to 650 ms in the engine, close to fast's 800 ms, so these scans run with four times the
-    // budgets. The image jobs judge the engine's own budgets.
+    // budgets, as the image's clean consumers do. The deploy host jobs judge each host's own scale.
     server = createScanServer({ engine, limits: limitsFromEnvironment({}), budgetScale: SCALE, source, log: (line) => lines.push(line) });
     base = await listen(server);
   });

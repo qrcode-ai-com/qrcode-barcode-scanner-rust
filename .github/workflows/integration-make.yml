@@ -55,6 +55,9 @@ jobs:
       - name: Schemas, expressions, review rules and the contract stub
         working-directory: integrations/make
         run: npm test
+      # The service runs with four times the engine's time budgets, as its own tests do: a fast scan
+      # of the sample takes about as long as fast's 800 ms on a runner, and a cut scan has no score.
+      # The app is under test here, not the runner's speed; the contract stub scans unbudgeted.
       - name: The same requests against the scan service of this revision
         run: |
           set -euo pipefail
@@ -63,7 +66,7 @@ jobs:
             exit 0
           fi
           (cd distribution/http && npm ci --ignore-scripts --no-audit --no-fund)
-          PORT=18765 HOST=127.0.0.1 node distribution/http/server.mjs > "$RUNNER_TEMP/http.log" 2>&1 &
+          PORT=18765 HOST=127.0.0.1 QRSCAN_HTTP_BUDGET_SCALE=4 node distribution/http/server.mjs > "$RUNNER_TEMP/http.log" 2>&1 &
           for _ in $(seq 1 60); do
             if curl -sf http://127.0.0.1:18765/healthz > /dev/null; then break; fi
             sleep 0.5

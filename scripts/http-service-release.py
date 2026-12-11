@@ -56,6 +56,12 @@ FIXTURE_SHA256 = "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762e
 # The judge runs in this image, the one the service is built on, with node as its entrypoint.
 NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100"
 REGISTRY_IMAGE = "registry:3.0.0@sha256:6c5666b861f3505b116bb9aa9b25175e71210414bd010d92035ff64018f9457e"
+# The image's own run is judged with four times the engine's time budgets, the scale the service
+# tests use: on a CI runner a fast scan of the sample takes 0.5 to 1 s in the engine, against fast's
+# 800 ms, so the engine's own budgets would judge the runner's speed, not the image. A host's run
+# keeps that host's own variables: scripts/check-http-hosts.py sizes its scale to its plan.
+BUDGET_SCALE = "QRSCAN_HTTP_BUDGET_SCALE"
+CONSUMER_BUDGET_SCALE = "4"
 LABELS = {
     "org.opencontainers.image.title": "QR Code & Barcode Scanner HTTP service",
     "org.opencontainers.image.licenses": "MIT AND Apache-2.0",
@@ -190,13 +196,18 @@ def host_profile(path):
     return profile
 
 
+def service_env(profile):
+    """The variables the service runs with: a host's own, else the consumer's budget scale."""
+    return dict(profile["env"]) if profile else {BUDGET_SCALE: CONSUMER_BUDGET_SCALE}
+
+
 def consume(images, architecture, fixture, receipt, host=None):
     record, tar_path = image_record(images, architecture)
     profile = host_profile(host) if host else None
     port = profile["port"] if profile else 8080
     memory = profile["memory"] if profile else "768m"
-    settings = [argument for key, value in sorted((profile or {}).get("env", {}).items())
-                for argument in ("--env", f"{key}={value}")]
+    env = service_env(profile)
+    settings = [argument for key, value in sorted(env.items()) for argument in ("--env", f"{key}={value}")]
     settings += ["--cpus", profile["cpus"]] if profile else []
     fixture = pathlib.Path(fixture).resolve()
     if sha256(fixture) != FIXTURE_SHA256:
@@ -254,6 +265,7 @@ def consume(images, architecture, fixture, receipt, host=None):
     result = {"schema": "qrscan-http-consumed/1", "architecture": architecture, "sha256": record["sha256"],
               "config": record["config"], "version": record["version"], "revision": record["revision"],
               "isolation": "read-only root filesystem, no capability, internal network with no route out",
+              "budget_scale": int(env.get(BUDGET_SCALE, "1")),
               "removed": True, "passed": bool(judged.get("passed")), "consumer": judged}
     if profile:
         result["host"] = profile
@@ -428,6 +440,10 @@ def self_test():
             host_profile(profile)
         except Refused as error:
             failures.append(f"a host profile was refused: {error}")
+        if service_env(None) != {BUDGET_SCALE: CONSUMER_BUDGET_SCALE}:
+            failures.append(f"the image's own run has the variables {service_env(None)}")
+        if service_env(good) != good["env"]:
+            failures.append(f"a host's run has the variables {service_env(good)}, not the host's own")
         for name, bad in (("a profile whose PORT is not its port", dict(good, port=8080)),
                           ("a profile with another variable", dict(good, env={**good["env"], "NODE_OPTIONS": "1"})),
                           ("a profile with an option in its memory", dict(good, memory="512m --privileged"))):
@@ -435,7 +451,8 @@ def self_test():
             refused(name, lambda: host_profile(profile), "is not a host profile")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (gate, two archive layouts, verify on 4 defects, host profiles)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} "
+          "(gate, two archive layouts, verify on 4 defects, host profiles, run variables)")
     return 1 if failures else 0
 
 
