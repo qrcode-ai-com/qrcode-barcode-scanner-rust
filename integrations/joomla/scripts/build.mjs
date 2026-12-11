@@ -16,7 +16,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
-  mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
+  existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +39,7 @@ const VENDOR_FILES = [
   'package.json',
   'LICENSE',
   'LICENSE-APACHE-2.0',
+  'NOTICE',
   'THIRD-PARTY.md',
 ];
 // The Joomla lines the package is tested on, as the update file's target platform.
@@ -73,9 +74,14 @@ export function scannerPackage(root = HERE) {
   if (installed.version !== pinned) fail(`${ENGINE_PACKAGE} ${installed.version} installed, ${pinned} pinned`);
   // LICENSE-ENGINE.txt and the manifests' <license> tags state the engine's license: a change of it
   // needs a review of those texts before a build.
-  if (installed.license !== 'MIT') fail(`${ENGINE_PACKAGE} ${pinned} is licensed ${installed.license}, not MIT`);
+  if (installed.license !== 'MIT AND Apache-2.0') {
+    fail(`${ENGINE_PACKAGE} ${pinned} is licensed ${installed.license}, not MIT AND Apache-2.0`);
+  }
   if (!/^MIT License\n/.test(readFileSync(join(directory, 'LICENSE'), 'utf8'))) {
     fail(`${ENGINE_PACKAGE} ${pinned} does not ship the MIT License text`);
+  }
+  for (const file of ['LICENSE-APACHE-2.0', 'NOTICE']) {
+    if (!existsSync(join(directory, file))) fail(`${ENGINE_PACKAGE} ${pinned} does not ship its ${file}`);
   }
   const info = JSON.parse(readFileSync(join(directory, 'build-info.json'), 'utf8'));
   const wasm = readFileSync(join(directory, 'qrcode-barcode-scanner_bg.wasm'));
@@ -155,9 +161,11 @@ media/mod_qrcodebarcodescanner/vendor/qrcode-barcode-scanner-wasm/:
   qrcode-barcode-scanner_bg.wasm       the compiled engine (WebAssembly)
   build-info.json, package.json        how the module was built, and its SHA-256
 
-They are licensed under the MIT License, in vendor/qrcode-barcode-scanner-wasm/LICENSE, a
-licence compatible with the GNU GPL, with Apache-2.0 notices for two parts that derive from
-rxing (LICENSE-APACHE-2.0, THIRD-PARTY.md).
+They are licensed MIT AND Apache-2.0: MIT for the engine's project-authored source
+(vendor/qrcode-barcode-scanner-wasm/LICENSE), Apache-2.0 (LICENSE-APACHE-2.0 beside it) for the
+GS1 Barcode Syntax Dictionary the engine holds, the tables and checks generated or rewritten
+from it, and the parts of its reader derived from rxing. Their notices are NOTICE and
+THIRD-PARTY.md, beside them. Both licences are compatible with version 3 of the GNU GPL.
 
 The compiled engine is not encoded or obfuscated. Its source is the public
 repository ${REPOSITORY}
