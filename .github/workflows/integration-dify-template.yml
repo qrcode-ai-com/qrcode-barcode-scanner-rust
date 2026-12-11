@@ -32,7 +32,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Dify 1.20.0, released on 18 November 2026: its tag and the commit the tag names.
+  # Dify 1.20.0, released on 18 November 2026, and the commit its tag named at the release. By
+  # 11 December 2026 the tag names aa516021, a child of that commit that only removes web font
+  # assets, so the job fetches the release commit itself and requires the tag's docker/ folder to
+  # be the same tree.
   DIFY_VERSION: 1.20.0
   DIFY_COMMIT: 7bef4e1b2dc21b2c694d3243425dd3fa6288f916
   # The plugin packaging CLI of the dify-plugin-daemon release the 1.20.0 compose file runs.
@@ -58,9 +61,12 @@ jobs:
           git init -q "$dify"
           git -C "$dify" remote add origin https://github.com/langgenius/dify.git
           git -C "$dify" sparse-checkout set docker
-          git -C "$dify" fetch -q --depth 1 --filter=blob:none origin "refs/tags/$DIFY_VERSION"
-          git -C "$dify" checkout -q FETCH_HEAD
+          git -C "$dify" fetch -q --depth 1 --filter=blob:none origin "$DIFY_COMMIT" \
+            "+refs/tags/$DIFY_VERSION:refs/tags/$DIFY_VERSION"
+          git -C "$dify" checkout -q "$DIFY_COMMIT"
           test "$(git -C "$dify" rev-parse HEAD)" = "$DIFY_COMMIT"
+          test "$(git -C "$dify" rev-parse HEAD:docker)" \
+            = "$(git -C "$dify" rev-parse "refs/tags/$DIFY_VERSION^{commit}:docker")"
       # The README's steps: copy the template, set the sandbox token. Then the overrides this run
       # needs: the unsigned local package, the address the plugin daemon fetches files from, and
       # time to install the plugin's Python dependencies.
