@@ -19,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 
 const ENGINE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-const ENGINE_VERSION = '0.12.3';
+const ENGINE_VERSION = '0.13.0';
 const fixture = readFileSync(new URL('../../../fixtures/symbology/mixed-code128-qr.png', import.meta.url));
 const EXPECTED = ['https://qrc-ai.com/76xMa', 'STOCK-4827'];
 const PROFILES = ['fast', 'frame', 'full'];

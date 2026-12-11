@@ -20,14 +20,14 @@ package, and `build/build-receipt.json` lists them with their versions.
 
 | Part | Version | License |
 | --- | --- | --- |
-| The app's own code, from `src/` | 0.1.3 | MIT |
-| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.12.3 | MIT, with Apache-2.0 notices for the code derived from rxing |
+| The app's own code, from `src/` | 0.1.4 | MIT |
+| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.13.0 | `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the code derived from rxing; its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` are kept in the file |
 | Canva's packages: `@canva/app-ui-kit`, `@canva/app-i18n-kit`, `@canva/design`, `@canva/asset`, `@canva/platform`, `@canva/intents` | as pinned | Canva's license, quoted below |
 | React, React DOM, react-intl, FormatJS, MobX, Floating UI and their helpers | as pinned | MIT, BSD-3-Clause or 0BSD, each named in the file |
 
 The engine module inside the file is the one of the published npm package, byte for byte: SHA-256
-`82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35`, built from revision
-`0fe9f1c52ace92fc9eee086ee62adbae98a4abd3` (tag `v0.12.3`) of this repository. Only its loader
+`874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef`, built from revision
+`fd5df49c1a10168c867a337c5834b57b718274f0` (tag `v0.13.0`) of this repository. Only its loader
 changes, so that it takes the module from the file instead of fetching it. The engine's source is
 that revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>.
 
@@ -60,8 +60,15 @@ the app and the engine, the Apache-2.0 notices of rxing, Canva's license and the
 above. App versions 0.1.2 and 0.1.3 pin engine 0.12.3, under the same MIT License and with the
 same Apache-2.0 notices.
 
-`scripts/build.mjs` refuses an engine that is not MIT or does not ship the MIT text, so a future
-engine under other terms needs the banner, the panel's license line in `src/messages.js` and this
-file reviewed before it can be built.
+App version 0.1.4 pins engine 0.13.0, licensed `MIT AND Apache-2.0`: MIT for the engine's
+project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and
+checks generated or rewritten from it, and its reader parts derived from rxing. Apache-2.0 asks that
+its text and the NOTICE file travel with the work, which the closing comment of `dist/app.js`
+does, and it sets no limit on where the work is used, so it sits beside Canva's terms as the rxing
+notices did. The panel's license line names both licenses.
+
+`scripts/build.mjs` refuses an engine that is not `MIT AND Apache-2.0` or does not ship its MIT
+text, its Apache-2.0 text and its NOTICE, so a future engine under other terms needs the banner, the
+panel's license line in `src/messages.js` and this file reviewed before it can be built.
 
 This note describes the licenses as written. It is not legal advice.

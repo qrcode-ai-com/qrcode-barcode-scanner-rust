@@ -64,6 +64,7 @@ jobs:
           test -f .github/workflows/test.yml
           test -f .github/workflows/release.yml
           test -f ENGINE-LICENSE
+          test -f ENGINE-NOTICE
           npm ci
           npm run typecheck
           npm test

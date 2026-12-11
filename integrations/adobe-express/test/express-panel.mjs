@@ -45,7 +45,7 @@ const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = '82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35';
+const WASM_SHA256 = '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef';
 const SDK_URL = 'https://express.adobe.com/static/add-on-sdk/sdk.js';
 const ORIGIN = 'https://addon.example.com';
 const PANEL = { width: 320, height: 640 };
@@ -176,10 +176,10 @@ mkdirSync(out, { recursive: true });
 mkdirSync(shots, { recursive: true });
 
 // ------------------------------------------------------------------ load
-await page.waitForSelector('#about[data-engine-version="0.12.3"]', { state: 'attached', timeout: 60000 });
+await page.waitForSelector('#about[data-engine-version="0.13.0"]', { state: 'attached', timeout: 60000 });
 await page.waitForSelector('#result[data-state="ready"]', { state: 'attached' });
 const about = await page.evaluate(() => ({ ...document.querySelector('#about').dataset }));
-check('load: the worker starts the engine from the package', about.engineVersion === '0.12.3'
+check('load: the worker starts the engine from the package', about.engineVersion === '0.13.0'
   && about.wasmSha256 === WASM_SHA256, JSON.stringify(about));
 check('load: the buttons are enabled once the engine is ready', !(await page.isDisabled('#scan-page'))
   && !(await page.isDisabled('#scan-document')) && !(await page.isDisabled('#file')));

@@ -27,7 +27,7 @@ export const EXPECTED_FILES = [
   'LICENSE', 'LICENSE-NOTES.txt', 'PROVENANCE.json',
   'assets/scanner/engine.js', 'assets/scanner/results.js', 'assets/scanner/scanner.css',
   'assets/scanner/view.js', 'assets/scanner/worker.js',
-  ...['LICENSE', 'LICENSE-APACHE-2.0', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
+  ...['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
     'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `${VENDOR}/${name}`),
   'build/scanner/block.json', 'build/scanner/index.asset.php', 'build/scanner/index.js',

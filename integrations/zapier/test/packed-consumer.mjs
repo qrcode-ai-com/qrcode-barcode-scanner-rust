@@ -22,7 +22,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const app = resolve(here, '..');
 const checkout = resolve(app, '../..');
 const ENGINE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-const ENGINE_VERSION = '0.12.3';
+const ENGINE_VERSION = '0.13.0';
 const PROFILES = ['fast', 'frame', 'full'];
 const EXPECTED = { qr_code: 'https://qrc-ai.com/76xMa', code128: 'STOCK-4827' };
 const METHOD = 'creates.scan_image.operation.perform';
@@ -64,7 +64,8 @@ const required = [
   'zapierwrapper.js', 'index.js', 'definition.json', 'package.json', 'creates/scan-image.js', 'lib/scan-core.js',
   `node_modules/${ENGINE}/package.json`, `node_modules/${ENGINE}/qrcode-barcode-scanner.js`,
   `node_modules/${ENGINE}/qrcode-barcode-scanner_bg.wasm`, `node_modules/${ENGINE}/LICENSE`,
-  `node_modules/${ENGINE}/LICENSE-APACHE-2.0`, `node_modules/${ENGINE}/THIRD-PARTY.md`,
+  `node_modules/${ENGINE}/LICENSE-APACHE-2.0`, `node_modules/${ENGINE}/NOTICE`,
+  `node_modules/${ENGINE}/THIRD-PARTY.md`,
   'node_modules/zapier-platform-core/LICENSE',
 ];
 for (const path of required) if (!files.includes(path)) fail(`build.zip lacks ${path}`);
@@ -96,7 +97,9 @@ for (const [id, { license, dir }] of packages) {
   // A package published without any license text is accepted only when LICENSE-NOTES.md names it.
   if (!notice && license !== 'Public Domain' && !notes.includes(`\`${id}\``)) fail(`build.zip carries no licence text for ${id}`);
 }
-if (packages.get(`${ENGINE}@${ENGINE_VERSION}`)?.license !== 'MIT') fail(`the engine must be the MIT ${ENGINE_VERSION} package`);
+if (packages.get(`${ENGINE}@${ENGINE_VERSION}`)?.license !== 'MIT AND Apache-2.0') {
+  fail(`the engine must be the MIT AND Apache-2.0 ${ENGINE_VERSION} package`);
+}
 
 // 4. The image, served over HTTP as Zapier hands a file to an action.
 const image = readFileSync(imagePath);

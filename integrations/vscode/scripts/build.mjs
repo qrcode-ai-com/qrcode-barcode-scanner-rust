@@ -26,7 +26,7 @@ const enginePackage = dirname(require.resolve(`${engineName}/package.json`));
 const engine = JSON.parse(readFileSync(join(enginePackage, 'package.json'), 'utf8'));
 // The pin is exact, and the installed package must be that version under its published license.
 assert.equal(engine.version, manifest.devDependencies[engineName], 'The installed engine is not the pinned version');
-assert.equal(engine.license, 'MIT', 'Engine license changed: review the bundle notices before building');
+assert.equal(engine.license, 'MIT AND Apache-2.0', 'Engine license changed: review the bundle notices before building');
 const buildInfo = JSON.parse(readFileSync(join(enginePackage, 'build-info.json'), 'utf8'));
 const wasm = readFileSync(join(enginePackage, buildInfo.wasm.path));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -53,7 +53,7 @@ await build({ ...common, entryPoints: [join(here, 'src', 'extension.mjs')], outf
 await build({ ...common, entryPoints: [join(here, 'src', 'worker.mjs')], outfile: join(stage, 'dist', 'worker.js') });
 
 writeFileSync(join(stage, 'dist', 'qrcode-barcode-scanner_bg.wasm'), wasm);
-for (const file of ['build-info.json', 'LICENSE', 'LICENSE-APACHE-2.0', 'THIRD-PARTY.md']) {
+for (const file of ['build-info.json', 'LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md']) {
   copyFileSync(join(enginePackage, file), join(stage, 'dist', 'engine', file));
 }
 // Text from the checkout gets LF lines: a Windows checkout may hold CRLF, and the VSIX must not
@@ -67,9 +67,11 @@ writeFileSync(join(stage, 'README.md'), marketplaceReadme(text(join(here, 'READM
 const mit = text(join(here, 'LICENSE'));
 writeFileSync(join(stage, 'LICENSE.md'), `# Licenses of this extension
 
-This extension holds its own code and the scanner engine it bundles. Both are available under the
-MIT License. Two isolated parts of the engine's reader derive from rxing, a Rust port of ZXing,
-and keep their original Apache-2.0 copyright and license notices.
+This extension holds its own code, under the MIT License, and the scanner engine it bundles, under
+\`MIT AND Apache-2.0\`: MIT for the engine's project-authored source, Apache-2.0 for the GS1 Barcode
+Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of
+its reader derived from rxing, a Rust port of ZXing. Those parts keep their original copyright and
+license notices.
 
 ## The extension's own code: MIT
 
@@ -80,15 +82,16 @@ under the MIT License:
 ${mit.trim()}
 \`\`\`
 
-## The bundled scanner engine: MIT
+## The bundled scanner engine: MIT AND Apache-2.0
 
 \`dist/qrcode-barcode-scanner_bg.wasm\` and the JavaScript glue bundled in \`dist/worker.js\` are the
-published npm package \`${engineName}@${engine.version}\`, distributed under the MIT License. Its
+published npm package \`${engineName}@${engine.version}\`, distributed under \`MIT AND Apache-2.0\`. Its
 source is revision \`${buildInfo.source_revision}\` of
 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust (tag \`v${engine.version}\`);
 \`dist/engine/build-info.json\` records how the module was built and its SHA-256. The package's
-license file is \`dist/engine/LICENSE\`, and the Apache-2.0 notices it retains are
-\`dist/engine/LICENSE-APACHE-2.0\` and \`dist/engine/THIRD-PARTY.md\`. Its full license text follows.
+MIT license file is \`dist/engine/LICENSE\`, its Apache-2.0 text is \`dist/engine/LICENSE-APACHE-2.0\`,
+and its notices are the GS1 \`dist/engine/NOTICE\` and \`dist/engine/THIRD-PARTY.md\`; keep them with
+any copy. Its MIT license text follows.
 
 \`\`\`text
 ${engineLicense.trim()}

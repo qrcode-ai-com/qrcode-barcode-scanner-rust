@@ -68,7 +68,7 @@ jobs:
           {
             echo "QR Code and Barcode Scanner $GITHUB_REF_NAME for Obsidian, built from $(python3 -c "import json; print(json.load(open('SOURCE.json'))['engine']['revision'])") of the engine repository."
             echo
-            echo "main.js embeds the published engine WebAssembly module, which keeps its own license: see ENGINE-LICENSE."
+            echo "main.js embeds the published engine WebAssembly module, which keeps its own license: see ENGINE-LICENSE, ENGINE-LICENSE-APACHE-2.0 and ENGINE-NOTICE."
             echo
             echo '```text'
             sha256sum main.js manifest.json styles.css

@@ -13,7 +13,7 @@
 //                                 file, relative paths only, the same bytes from the same inputs
 //   build/build-receipt.json      the size and SHA-256 of every file and of the zip, and the pin
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
@@ -35,9 +35,9 @@ export class BuildError extends Error {}
 
 export function workerBanner(version) {
   return `/*! QR Code & Barcode Scanner for Adobe Express ${version}, by QR Code AI: the scanner worker.
- * It holds the scanner engine ${own().dependencies[PACKAGE]} and this add-on's worker code, both
- * under the MIT License, with Apache-2.0 notices for two parts of the engine. NOTICE.md beside
- * this file lists each part and its source.
+ * It holds this add-on's worker code, under the MIT License, and the scanner engine
+ * ${own().dependencies[PACKAGE]}, under MIT AND Apache-2.0. NOTICE.md beside this file lists each part
+ * and its source.
  */`;
 }
 
@@ -67,15 +67,17 @@ export async function bundleWorker() {
 export function notice(version, inline) {
   return `# QR Code & Barcode Scanner for Adobe Express ${version}
 
-This add-on package, by QR Code AI, is distributed under the MIT License, in LICENSE. Two parts
-of the engine derive from rxing and keep their Apache-2.0 notices.
+This add-on package, by QR Code AI, is distributed under MIT AND Apache-2.0: the add-on's code
+and the engine's project-authored source under the MIT License, in LICENSE-MIT.txt and LICENSE,
+and the engine's GS1 Barcode Syntax Dictionary material and its parts derived from rxing under
+Apache-2.0, in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md.
 
 ## Its parts
 
 | Files | What they are | License |
 | --- | --- | --- |
 | index.html, index.js, image.js, results.js, styles.css, manifest.json | the add-on's panel | MIT, in LICENSE-MIT.txt |
-| scanner-worker.js | the add-on's worker code (MIT) with the scanner engine inlined | MIT for the engine, in LICENSE, with Apache-2.0 notices in LICENSE-APACHE-2.0 and THIRD-PARTY.md |
+| scanner-worker.js | the add-on's worker code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
 
 The engine is the published npm package ${inline.package} ${inline.version}. Its WebAssembly
 module is inlined in scanner-worker.js as base64, byte for byte: ${inline.wasm_bytes} bytes,
@@ -101,15 +103,19 @@ export async function packageFiles() {
   const files = new Map([['manifest.json', Buffer.from(manifestText)]]);
   for (const name of PANEL_FILES) files.set(name, readFileSync(join(HERE, 'src', name)));
   const { code, inline } = await bundleWorker();
-  if (inline.license !== 'MIT') {
+  if (inline.license !== 'MIT AND Apache-2.0') {
     throw new BuildError(`the engine ${inline.version} is licensed ${inline.license}: review NOTICE.md and LICENSE-NOTES.md`);
   }
   if (!/^MIT License\n/.test(readFileSync(enginePath('LICENSE'), 'utf8'))) {
     throw new BuildError(`the engine ${inline.version} does not ship the MIT License text`);
   }
+  for (const file of ['LICENSE-APACHE-2.0', 'NOTICE']) {
+    if (!existsSync(enginePath(file))) throw new BuildError(`the engine ${inline.version} does not ship its ${file}`);
+  }
   files.set('scanner-worker.js', code);
   files.set('LICENSE', readFileSync(enginePath('LICENSE')));
   files.set('LICENSE-APACHE-2.0', readFileSync(enginePath('LICENSE-APACHE-2.0')));
+  files.set('NOTICE', readFileSync(enginePath('NOTICE')));
   files.set('THIRD-PARTY.md', readFileSync(enginePath('THIRD-PARTY.md')));
   files.set('LICENSE-MIT.txt', readFileSync(join(HERE, 'LICENSE')));
   files.set('NOTICE.md', Buffer.from(notice(version, inline)));
