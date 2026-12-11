@@ -40,7 +40,7 @@ def test_the_mixed_sample_by_url_gives_both_codes(run_actor, web, mixed_image, p
     assert item["codes"] == [{"symbology": "qr_code", "text": QR}, {"symbology": "code128", "text": CODE128}]
     report = item["report"]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.12.3"
+    assert report["versions"]["scanner"] == "0.13.0"
     assert (report["score"] is None) == (profile == "frame")
     # The item's report is the engine's, unchanged.
     direct = qrcode_barcode_scanner.scan(mixed_image.read_bytes(), profile, budget_ms=0)
@@ -179,10 +179,10 @@ def test_the_actor_definition_is_consistent():
     assert set(view["transformation"]["fields"]) == set(view["display"]["properties"]) <= ITEM_KEYS
     dockerfile = (ACTOR_ROOT / "Dockerfile").read_text()
     assert [line for line in dockerfile.splitlines() if line.startswith("FROM ")] == ["FROM apify/actor-python:3.12"]
-    assert 'org.opencontainers.image.licenses="MIT"' in dockerfile
+    assert 'org.opencontainers.image.licenses="MIT AND Apache-2.0"' in dockerfile
     assert 'CMD ["python", "-m", "qrscan_actor"]' in dockerfile
     assert (ACTOR_ROOT / "requirements.txt").read_text().split() == [
-        "apify==4.3.0", "httpx==0.28.1", "qrcode-barcode-scanner==0.12.3"]
+        "apify==4.3.0", "httpx==0.28.1", "qrcode-barcode-scanner==0.13.0"]
 
 
 def test_the_definition_files_match_apify_published_schemas():
@@ -249,14 +249,25 @@ def test_the_store_page_follows_apify_readme_guidance():
     assert set(json.loads(blocks[1])) == ITEM_KEYS
 
 
-def test_the_engine_notices_are_the_v0_12_3_copies():
-    """LICENSE-NOTES.md names the two engine notices the image carries, by their sha256."""
+# The engine notices of tag v0.13.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
+# and the GS1 notice crates/qrcode-ai-gs1/NOTICE, which the engine wheel ships as NOTICE.
+ENGINE_NOTICES = {
+    "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
+    "NOTICE": "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222",
+    "THIRD-PARTY.md": "131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf",
+}
+
+
+def test_the_engine_notices_are_the_v0_13_0_copies():
+    """The image carries the three engine notices of v0.13.0, which LICENSE-NOTES.md names by sha256."""
     notes = (ACTOR_ROOT / "LICENSE-NOTES.md").read_text()
-    folder = ACTOR_ROOT / "licenses" / "engine-0.12.3"
-    assert sorted(path.name for path in folder.iterdir()) == ["LICENSE-APACHE-2.0", "THIRD-PARTY.md"]
-    for name in ("THIRD-PARTY.md", "LICENSE-APACHE-2.0"):
+    assert sorted(path.name for path in (ACTOR_ROOT / "licenses").iterdir()) == ["engine-0.13.0"]
+    folder = ACTOR_ROOT / "licenses" / "engine-0.13.0"
+    assert sorted(path.name for path in folder.iterdir()) == sorted(ENGINE_NOTICES)
+    for name, expected in ENGINE_NOTICES.items():
         digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
-        assert digest in notes, name
-    assert "| 0.12.3 | MIT |" in notes and "0fe9f1c52ace92fc9eee086ee62adbae98a4abd3" in notes
+        assert digest == expected and digest in notes, name
+    assert "GS1 Barcode Syntax Dictionary" in (folder / "NOTICE").read_text()
+    assert "| 0.13.0 | MIT AND Apache-2.0 |" in notes and "fd5df49c1a10168c867a337c5834b57b718274f0" in notes
     dockerignore = (ACTOR_ROOT / ".dockerignore").read_text().split()
     assert "licenses" not in dockerignore and "LICENSE-NOTES.md" not in dockerignore

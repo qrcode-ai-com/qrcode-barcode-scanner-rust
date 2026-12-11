@@ -18,7 +18,7 @@ from conftest import MODEL_ROOT, kit
 
 PROFILES = ("fast", "frame", "full")
 # The engine wheel requirements.txt pins; every report must name it.
-ENGINE_VERSION = "0.12.3"
+ENGINE_VERSION = "0.13.0"
 
 
 def png(width, height, value=255):
@@ -50,17 +50,29 @@ def test_the_requirements_pin_the_published_engine():
     assert qrcode_barcode_scanner.__version__ == ENGINE_VERSION
 
 
+# The engine notices of tag v0.13.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
+# and the GS1 notice crates/qrcode-ai-gs1/NOTICE, which the engine wheel ships as NOTICE.
+ENGINE_NOTICES = {
+    "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
+    "NOTICE": "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222",
+    "THIRD-PARTY.md": "131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf",
+}
+
+
 def test_the_image_carries_the_engine_notices_of_its_version():
-    """The wheel ships only the MIT LICENSE: the folder carries the engine's Apache-2.0 notices."""
+    """The folder carries the engine's Apache-2.0 text, GS1 notice and third-party notices."""
     notes = (MODEL_ROOT / "LICENSE-NOTES.md").read_text()
     folder = MODEL_ROOT / "licenses" / f"engine-{ENGINE_VERSION}"
     assert sorted(path.name for path in (MODEL_ROOT / "licenses").iterdir()) == [folder.name]
-    assert sorted(path.name for path in folder.iterdir()) == ["LICENSE-APACHE-2.0", "THIRD-PARTY.md"]
-    for name in ("THIRD-PARTY.md", "LICENSE-APACHE-2.0"):
-        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() in notes, name
+    assert sorted(path.name for path in folder.iterdir()) == sorted(ENGINE_NOTICES)
+    for name, expected in ENGINE_NOTICES.items():
+        digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
+        assert digest == expected and digest in notes, name
     assert "First-party scanner source is licensed under MIT." in (folder / "THIRD-PARTY.md").read_text()
+    assert "GS1 Barcode Syntax Dictionary" in (folder / "NOTICE").read_text()
     prose = " ".join(notes.split())
-    assert f"wheel `qrcode-barcode-scanner` {ENGINE_VERSION} from PyPI. That wheel is published under the **MIT License**" in prose
+    assert (f"wheel `qrcode-barcode-scanner` {ENGINE_VERSION} from PyPI. That wheel is published under "
+            "**`MIT AND Apache-2.0`**") in prose
     ignored = (MODEL_ROOT / ".dockerignore").read_text().split()
     assert "licenses/" not in ignored and "licenses" not in ignored and "LICENSE-NOTES.md" not in ignored
 
