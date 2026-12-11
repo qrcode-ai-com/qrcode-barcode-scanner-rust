@@ -21,7 +21,7 @@ QR = "https://qrc-ai.com/76xMa"
 CODE128 = "STOCK-4827"
 PROFILES = ("fast", "frame", "full")
 # The engine version requirements.txt pins; the host kit's default follows the other Python hosts.
-ENGINE_VERSION = "0.12.3"
+ENGINE_VERSION = "0.13.0"
 PICTURES = (page.BANNER, page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)
 # The six QR Code AI pages every scanner destination links in its sentences: the two scanners, the
 # two guides of the route this app uses (Python) and the two generators.
