@@ -256,6 +256,11 @@ jobs:
           node-version: "22"
           package-manager-cache: false
       - name: Validate the Packer template with its pinned plugin
+        env:
+          # packer init lists the plugin's tags through the GitHub API; anonymous requests share
+          # the runner address's limit and fail with 403 when it is spent. The job token only
+          # reads that public repository.
+          PACKER_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 scripts/stage-http-satellite.py stage --out "$RUNNER_TEMP/http"
