@@ -468,6 +468,32 @@
    "score": "present"
   },
   {
+   "id": "data-bar-limited",
+   "file": "symbology/databar-limited-gtin.png",
+   "sha256": "edfa5ebf7ca399fd7234d08c381a5c955b4915ca0bc812036bd77296811307b8",
+   "size": [
+    388,
+    137
+   ],
+   "source": "symbology/CONTENT-FIXTURES.md",
+   "contents": [
+    {
+     "symbology": "data_bar_limited",
+     "text": "09506000134352",
+     "charset": "utf8",
+     "symbology_identifier": "]e0",
+     "occurrences": [
+      {
+       "kind": "segment"
+      }
+     ],
+     "raw_hex": "3039353036303030313334333532"
+    }
+   ],
+   "primary": 0,
+   "score": "present"
+  },
+  {
    "id": "telepen",
    "file": "symbology/telepen.png",
    "sha256": "f54a1bb0deb2ae7239bb71df262f9bb7c0bb4f03e13145ee6981bf0c347ccbff",
