@@ -53,6 +53,8 @@ The [0.2.5 source tree](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 | Discover the skill from software | Read the publisher’s [machine-readable skill index](https://qrcode-ai-com.github.io/.well-known/agent-skills/index.json). It identifies the version and archive offered by that channel. |
 | Call a tool from an MCP client | Configure the [MCP adapter and its `scan_image` tool](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp). The portable skill uses a host that can run local commands. |
 
+In Hermes Agent, follow the [QR code walkthrough](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes) to inspect a link in a screenshot or the [barcode walkthrough](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes) to check a printed product code.
+
 For a single image, use the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in your browser. The [QR agent guide](https://qrcode-ai.com/en-US/qr-code-scanner/skills) and [barcode agent guide](https://qrcode-ai.com/en-US/barcode-scanner/skills) walk through the corresponding agent setup. To check your own design, export it from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) and keep the original value for comparison.
 
 ## How it works
