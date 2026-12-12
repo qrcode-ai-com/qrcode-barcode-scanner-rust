@@ -108,7 +108,7 @@ var report = Scanner.Scan(image, new ScanOptions { Profile = ScanProfile.Fast, B
 | `Retail` | The GS1 retail transmit mode: `mode1` or `mode2` adds a `retail` member to the report, with one pack per GTIN: the item's GTIN in mode 1, its richest GS1 data in mode 2. Left out or `off`, the report has none. Another name is refused with the code `QRS-006`. |
 
 The values each option takes are those of the engine: see the
-[option domains](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/02-profiles.md).
+[option domains](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/02-profiles.md).
 
 ## Read the report
 
@@ -119,7 +119,7 @@ back in the same report, each with its format and the place where the engine mea
 
 `report.Json` is the exact text the engine returned. Nothing is renamed, rounded or
 recalculated, so decode it yourself for the payload, the measured places and the trace. It
-follows the engine's [report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/01-report.md). The other members read the
+follows the engine's [report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md). The other members read the
 most used parts:
 
 | Member | Meaning |
@@ -150,7 +150,7 @@ Every refusal is one exception type, `ScanException`. Its message is the engine'
 | `UnknownAlphaBackground`, `UnknownPaletteColor`, `UnknownScorePreset`, `UnknownStressAxis`, `UnknownScoreCheck`, `PaletteTooLarge`, `ScorePresetConflict` | An option holds a value the engine does not know, or two options that cannot go together. | `null` |
 | `EngineFault` | A fault inside the engine itself, not a refusal of your input. | `null` |
 
-The codes are listed in the engine's [error catalog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+The codes are listed in the engine's [error catalog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
 
 ## What it reads
 

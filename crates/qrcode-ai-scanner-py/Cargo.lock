@@ -559,7 +559,7 @@ dependencies = [
 
 [[package]]
 name = "qrcode-ai-gs1"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "serde",
 ]
@@ -582,7 +582,7 @@ dependencies = [
 
 [[package]]
 name = "qrcode-barcode-scanner"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "base64",
  "encoding_rs",
@@ -599,7 +599,7 @@ dependencies = [
 
 [[package]]
 name = "qrcode-barcode-scanner-py"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "pyo3",
  "pythonize",
