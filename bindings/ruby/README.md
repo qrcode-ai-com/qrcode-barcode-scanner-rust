@@ -102,7 +102,7 @@ report = QrcodeBarcodeScanner.scan(image, profile: :fast, budget_ms: 0)
 | `retail:` | The GS1 retail transmit mode: `:mode1` or `:mode2` adds a `retail` key to the report, with one pack per GTIN: the item's GTIN in mode 1, its richest GS1 data in mode 2. Left out or `:off`, the report has none. An unknown mode raises `ScanError` with the code `QRS-006`. |
 
 The values each option takes are those of the engine: see the
-[option domains](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/02-profiles.md).
+[option domains](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/02-profiles.md).
 
 ## Read the report
 
@@ -114,7 +114,7 @@ back in the same report, each with its format and the place where the engine mea
 `report.json` is the exact text the engine returned. Nothing is renamed, rounded or
 recalculated. `report.to_h` is that text parsed into a Hash with string keys, for the payload,
 the measured places and the trace. It follows the engine's
-[report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/spec/01-report.md).
+[report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md).
 The other methods read the most used parts:
 
 | Method | Meaning |
@@ -156,7 +156,7 @@ end
 
 A profile that is not one of the three raises `ArgumentError`, and an image that is not a String
 raises `TypeError`, before the engine is called. The codes are listed in the engine's
-[error catalog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+[error catalog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
 
 ## What it reads
 

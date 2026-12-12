@@ -4,7 +4,7 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
-## Unreleased
+## 0.14.0 — 2026-12-12
 
 ### Added
 
@@ -92,6 +92,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   unused code. The generated Swift, Kotlin and Ruby are unchanged. The Swift
   package keeps engine v0.13.0, built as before, until the next engine release
   moves its pin (RELEASING.md § UniFFI library).
+- **The locks move serde to 1.0.230.** serde, serde_core and serde_derive
+  1.0.229, which the five lockfiles of 0.13.0 pin, were yanked from
+  crates.io. Each lock root now pins 1.0.230; nothing else in the
+  dependency graph changes.
+- **`THIRD-PARTY.md` is checked out with LF on every platform.** It ships
+  byte for byte beside `LICENSE`, the Apache-2.0 text and the GS1 notice,
+  in the CLI archives, the NuGet package and the browser package, but
+  `.gitattributes` did not pin it to LF, so a Windows checkout wrote it with
+  CRLF and the Windows install check of the 0.13.0 NuGet package compared
+  the package's LF bytes with that CRLF copy. The published files were
+  correct. The attribute now pins it, and `package-inspect.py licenses`
+  covers it.
 
 ## 0.13.0 — 2026-12-08
 

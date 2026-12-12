@@ -345,7 +345,7 @@ void main() {
               '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
               '"engines":["rxing"]}],"score":null,"hints":[],'
               '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-              '"versions":{"scanner":"0.13.0","pipeline":5,"score_contract":6}}')
+              '"versions":{"scanner":"0.14.0","pipeline":5,"score_contract":6}}')
           .detections
           .single
           .content;
@@ -363,7 +363,7 @@ void main() {
     ScanReport withRetail(String retail) => ScanReport.parse(
         '{"detections":[],"score":null,"hints":[],'
         '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-        '"versions":{"scanner":"0.13.0","pipeline":5,"score_contract":6}$retail}');
+        '"versions":{"scanner":"0.14.0","pipeline":5,"score_contract":6}$retail}');
 
     test('a report without the option has no retail block', () {
       expect(withRetail('').retail, isNull);

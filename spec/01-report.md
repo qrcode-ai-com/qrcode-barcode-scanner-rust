@@ -677,7 +677,7 @@ establish; a confirmation decode's reads are counted nowhere
 // `scanner` is illustrative — it carries whatever workspace release produced
 // the report. `pipeline` and `score_contract` are the normative compatibility
 // anchors (bumped only on breaking / semantic change).
-{ "scanner": "0.13.0", "pipeline": 5, "score_contract": 6 }
+{ "scanner": "0.14.0", "pipeline": 5, "score_contract": 6 }
 ```
 
 ## Capabilities
