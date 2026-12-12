@@ -67,6 +67,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   other mode throws a TypeError. Pure JavaScript, tested on a fake clock
   without a WASM build (`camera-retail.unit.test.mjs`, run by
   `scripts/build-wasm.sh`).
+- **`ScannerBuilder::budget_ms` sets the budget alone.** `budget_ms(None)`
+  keeps the chosen profile and removes only its deadline, so a fixture
+  suite can run the `Full` ladder and get the same report on every machine
+  without restating the whole configuration; `budget_ms(Some(ms))` bounds
+  each scan instead. The override applies to the profile the builder holds
+  when it builds, whichever call comes first, and a budget above
+  `ScanConfig::MAX_BUDGET_MS` is still `QRS-006` (#420).
 
 ### Changed
 

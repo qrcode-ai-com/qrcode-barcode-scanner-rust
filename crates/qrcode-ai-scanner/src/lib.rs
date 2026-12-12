@@ -329,6 +329,17 @@ impl Default for Scanner {
 pub struct ScannerBuilder {
     profile: ScanProfile,
     limits: Limits,
+    budget: Budget,
+}
+
+/// The budget a [`ScannerBuilder`] gives the scanner.
+#[derive(Debug, Clone, Copy, Default)]
+enum Budget {
+    /// The profile's own budget.
+    #[default]
+    Profile,
+    /// The budget [`ScannerBuilder::budget_ms`] set (`None`: unbounded).
+    Set(Option<u64>),
 }
 
 impl ScannerBuilder {
@@ -346,11 +357,42 @@ impl ScannerBuilder {
         self
     }
 
+    /// Override the budget of the profile, and nothing else of it:
+    /// `Some(ms)` bounds each scan to `ms` milliseconds, `None` removes the
+    /// bound, so that the same bytes give the same report on every run (the
+    /// crate's determinism contract).
+    ///
+    /// The override applies to the profile the builder holds when it
+    /// builds, in whichever order the calls come: a later
+    /// [`profile`](Self::profile) keeps it, a later `budget_ms` replaces it.
+    /// A budget above [`ScanConfig::MAX_BUDGET_MS`] is refused by the scan
+    /// with `QRS-006`, as it is in a configuration.
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{ScanProfile, Scanner};
+    ///
+    /// // the Full ladder, never cut by the clock: for fixture suites
+    /// let scanner = Scanner::builder()
+    ///     .profile(ScanProfile::Full)
+    ///     .budget_ms(None)
+    ///     .build();
+    /// # let _ = scanner;
+    /// ```
+    #[must_use]
+    pub fn budget_ms(mut self, budget_ms: Option<u64>) -> Self {
+        self.budget = Budget::Set(budget_ms);
+        self
+    }
+
     /// Build the scanner.
     #[must_use]
     pub fn build(self) -> Scanner {
+        let mut config = self.profile.config();
+        if let Budget::Set(budget_ms) = self.budget {
+            config.budget_ms = budget_ms;
+        }
         Scanner {
-            config: self.profile.config(),
+            config,
             limits: self.limits,
         }
     }
@@ -587,6 +629,76 @@ mod tests {
             .profile(ScanProfile::Custom(config))
             .limits(limits)
             .build()
+    }
+
+    #[test]
+    fn budget_ms_replaces_only_the_budget_of_the_held_profile() {
+        let custom = ScanProfile::Custom(ScanConfig {
+            budget_ms: Some(1),
+            pyramid_side: 640,
+            ..ScanConfig::fast()
+        });
+        let profiles = [
+            ScanProfile::Full,
+            ScanProfile::Fast,
+            ScanProfile::Frame,
+            custom,
+        ];
+        for profile in profiles {
+            for budget in [None, Some(1), Some(250), Some(ScanConfig::MAX_BUDGET_MS)] {
+                let expected = ScanConfig {
+                    budget_ms: budget,
+                    ..profile.clone().config()
+                };
+                // either order of the calls
+                let before = Scanner::builder()
+                    .budget_ms(budget)
+                    .profile(profile.clone())
+                    .build();
+                let after = Scanner::builder()
+                    .profile(profile.clone())
+                    .budget_ms(budget)
+                    .build();
+                assert_eq!(before.config, expected, "{profile:?} {budget:?}");
+                assert_eq!(after.config, expected, "{profile:?} {budget:?}");
+            }
+        }
+        // without the call, each profile keeps its own budget
+        for profile in [ScanProfile::Full, ScanProfile::Fast, ScanProfile::Frame] {
+            let built = Scanner::builder().profile(profile.clone()).build();
+            assert!(built.config.budget_ms.is_some(), "{profile:?}");
+            assert_eq!(built.config, profile.config());
+        }
+        // a later call replaces an earlier one
+        let last = Scanner::builder()
+            .budget_ms(Some(5))
+            .budget_ms(None)
+            .build();
+        assert_eq!(last.config.budget_ms, None);
+    }
+
+    #[test]
+    fn a_full_scan_without_a_budget_is_final() {
+        let report = Scanner::builder()
+            .profile(ScanProfile::Full)
+            .budget_ms(None)
+            .build()
+            .scan(ImageInput::encoded(&clean_png()))
+            .unwrap();
+        assert_eq!(report.trace.budget_exhausted, Some(false));
+        assert_eq!(report.detections.len(), 1);
+    }
+
+    #[test]
+    fn a_budget_above_the_ceiling_set_by_the_builder_is_qrs_006() {
+        let err = Scanner::builder()
+            .profile(ScanProfile::Fast)
+            .budget_ms(Some(ScanConfig::MAX_BUDGET_MS + 1))
+            .build()
+            .scan(ImageInput::encoded(&clean_png()))
+            .expect_err("over the ceiling");
+        assert_eq!(err.code(), "QRS-006");
+        assert!(err.to_string().contains("budget_ms"), "{err}");
     }
 
     #[test]
