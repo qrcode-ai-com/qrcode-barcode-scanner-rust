@@ -35,6 +35,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCHEMA = "qrscan-wasmer-truth/1"
 TIMEOUT = 300
 ARGS = ("--profile", "full", "--budget-ms", "0")
+# The versions a qrscan 0.13.0 report states (crates/qrcode-ai-scanner/src/report.rs at v0.13.0,
+# Versions::current): the self-test's stand-in answers with them.
+VERSIONS = {"scanner": "0.13.0", "pipeline": 5, "score_contract": 6}
 
 
 def truth_lib():
@@ -155,7 +158,7 @@ def self_test():
             if "error" in case:
                 table[digest] = {"exit": 2, "stderr": f"✖ not an image [{case['error']}]\n"}
             else:
-                report = lib.conforming_report(case, {"scanner": "0.12.0", "pipeline": 5, "score_contract": 5})
+                report = lib.conforming_report(case, VERSIONS)
                 report["trace"]["engine_panics"] = 0
                 table[digest] = {"exit": expected_exit(case), "report": report}
         (box / "table.json").write_text(json.dumps(table))
@@ -171,13 +174,14 @@ def self_test():
                             "print(json.dumps(report)) if report else sys.stderr.write(row['stderr'])\n"
                             "sys.exit(row['exit'])\n")
             stub.chmod(0o755)
-        if consume(str(box / "qrscan-good"), str(box / "qrscan-good"), "0.12.0", box / "good.json", lib):
+        version = VERSIONS["scanner"]
+        if consume(str(box / "qrscan-good"), str(box / "qrscan-good"), version, box / "good.json", lib):
             failures.append("a conforming stand-in failed")
-        if not consume(str(box / "qrscan-dropping"), None, "0.12.0", box / "bad.json", lib):
+        if not consume(str(box / "qrscan-dropping"), None, version, box / "bad.json", lib):
             failures.append("a stand-in that drops a code passed")
         if not consume(str(box / "qrscan-good"), None, "9.9.9", box / "version.json", lib):
             failures.append("another engine version passed")
-        if not consume(str(box / "qrscan-good"), str(box / "qrscan-dropping"), "0.12.0", box / "native.json", lib):
+        if not consume(str(box / "qrscan-good"), str(box / "qrscan-dropping"), version, box / "native.json", lib):
             failures.append("a native binary with other detections passed")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)

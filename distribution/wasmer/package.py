@@ -6,10 +6,12 @@
   package.py packed DIR UNPACKED
   package.py --self-test
 
-The module is built from the source of tag v0.12.0 (commit ENGINE_COMMIT), checked out at
+The module is built from the source of tag v0.13.0 (commit ENGINE_COMMIT), checked out at
 --engine, for the wasm32-wasip1 target of the pinned toolchain. Its engine code and Cargo.lock
-are those of the 0.12.0 release; the module is a new build target of that source, not one of the
-published 0.12.0 files, which stay as they are.
+are those of the 0.13.0 release; the module is a new build target of that source, not one of the
+published 0.13.0 files, which stay as they are. That source is licensed MIT AND Apache-2.0: MIT
+for the project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary, what is
+generated or rewritten from it, and the reader code derived from rxing (its LICENSING.md).
 
 `assemble` runs where the module was built (it reads `cargo tree`, `cargo metadata` and the
 toolchain, offline) and writes into a new directory the folder `wasmer publish` reads. Wasmer
@@ -19,9 +21,11 @@ packs only the module, the readme, the license file and the directories wasmer.t
   - wasmer.toml and README.md of distribution/wasmer, and its LICENSE-NOTES.md as
     notices/LICENSE-NOTES.md, byte for byte;
   - qrscan.wasm, the module;
-  - LICENSE, the MIT text of the 0.12.0 source (equal to the LICENSE of this repository), and
-    from that source the Apache-2.0 text and THIRD-PARTY.md of the copied reader code, in
-    notices/;
+  - from the 0.13.0 source, the license and notice texts the qrscan 0.13.0 release archives
+    carry, byte for byte (each is held to the sha256 of that archive member): LICENSE, the MIT
+    text, at the root as the package's license file; in notices/, the Apache-2.0 text
+    LICENSE-APACHE-2.0, the GS1 NOTICE, the licensing guide LICENSING.md and THIRD-PARTY.md, the
+    notices of the reader code derived from rxing;
   - notices/COPYRIGHT-rust-std.html, the Rust standard library notice the toolchain ships;
   - notices/THIRD-PARTY-LICENSES.txt: every registry crate the CLI links for wasm32-wasip1, with
     its license expression, checksum and license texts, written as scripts/cli-release.py writes
@@ -31,8 +35,9 @@ packs only the module, the readme, the license file and the directories wasmer.t
   - SHA256SUMS: one `sha256  path` line per file but itself (it is not part of what Wasmer packs).
 
 `verify` checks a folder against those rules with no toolchain: the exact file set, every
-sha256, the manifest, license and README files equal to this checkout's, and the module's sha256
-equal to SOURCE.json and to --module-sha256 when given. `packed` reads UNPACKED, the output of
+sha256, the manifest, the files of this folder equal to this checkout's, the license and notice
+texts of the 0.13.0 source equal to theirs, and the module's sha256 equal to SOURCE.json and to
+--module-sha256 when given. `packed` reads UNPACKED, the output of
 `wasmer package unpack --format webc` for the package Wasmer built from DIR, and requires every
 file of DIR that a user must receive (all but wasmer.toml, which a webc does not keep, and
 SHA256SUMS) to be in it, byte for byte. Exit 0 when the step passes, 1 when it fails, 2 for usage
@@ -53,21 +58,39 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = ROOT / "distribution/wasmer"
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 SCHEMA = "qrscan-wasmer-package/1"
-VERSION = "0.12.0"
-ENGINE_TAG = "v0.12.0"
-ENGINE_COMMIT = "897dd50cdf27cbde54d408bf65e1ca4622035d42"
+VERSION = "0.13.0"
+ENGINE_TAG = "v0.13.0"
+ENGINE_COMMIT = "fd5df49c1a10168c867a337c5834b57b718274f0"
 TARGET = "wasm32-wasip1"
-# The MIT text the 0.12.0 source ships as its LICENSE: the same bytes as this repository's.
+# The license of the 0.13.0 source, as its Cargo.toml and LICENSING.md declare it for every
+# package that holds the engine: both at once.
+LICENSE = "MIT AND Apache-2.0"
+# The MIT text of this repository (the self-test's stand-in for the LICENSE of the source).
 MIT = ROOT / "LICENSE"
 # The AGPL-3.0 text of the engine releases up to 0.11.0: a build of that source is refused.
 AGPL = ROOT / "distribution/releases/historical-agpl-3.0.txt"
-# Package path: source path, of the files copied from this folder and from the 0.12.0 source.
+# Package path: source path, of the files copied from this folder.
 NOTICES = "notices"
 OWN = {"wasmer.toml": "wasmer.toml", "README.md": "README.md",
        f"{NOTICES}/LICENSE-NOTES.md": "LICENSE-NOTES.md"}
-FROM_ENGINE = {"LICENSE": "LICENSE",
-               f"{NOTICES}/LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
-               f"{NOTICES}/THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
+# Package path: (source path, sha256, what it is), of the license and notice texts copied from the
+# 0.13.0 source. They are the members of the qrscan 0.13.0 release archives that
+# scripts/cli-release.py copies from the same paths, and each sha256 is that member's.
+FROM_ENGINE = {
+    "LICENSE": ("LICENSE", "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
+                "the MIT text"),
+    f"{NOTICES}/LICENSE-APACHE-2.0": ("crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
+                                      "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
+                                      "the Apache-2.0 text"),
+    f"{NOTICES}/LICENSING.md": ("LICENSING.md", "e630750855ab6780a7ade0edf4d394d3080170af592f9a8865d271c08840d17c",
+                                "the licensing guide"),
+    f"{NOTICES}/NOTICE": ("crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
+                          "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222", "the GS1 notice"),
+    f"{NOTICES}/THIRD-PARTY.md": ("crates/qrcode-ai-scanner/THIRD-PARTY.md",
+                                  "131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf",
+                                  "the notices of the reader code derived from rxing"),
+}
+TEXTS = {name: digest for name, (_, digest, _) in FROM_ENGINE.items()}
 MODULE = "qrscan.wasm"
 STD_NOTICE = f"{NOTICES}/COPYRIGHT-rust-std.html"
 THIRD_PARTY = f"{NOTICES}/THIRD-PARTY-LICENSES.txt"
@@ -91,7 +114,7 @@ def manifest_problems(data):
     except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
         return [f"wasmer.toml is not TOML: {error}"]
     package = manifest.get("package", {})
-    expected = {"name": "qrcode-ai-com/qrcode-barcode-scanner", "version": VERSION, "license": "MIT",
+    expected = {"name": "qrcode-ai-com/qrcode-barcode-scanner", "version": VERSION, "license": LICENSE,
                 "license-file": "LICENSE", "readme": "README.md", "repository": REPOSITORY, "entrypoint": "qrscan"}
     problems = [f"wasmer.toml [package] {key} is {package.get(key)!r}, not {value!r}"
                 for key, value in expected.items() if package.get(key) != value]
@@ -102,6 +125,13 @@ def manifest_problems(data):
     if manifest.get("fs") != {f"/{NOTICES}": NOTICES}:
         problems.append(f"wasmer.toml [fs] is {manifest.get('fs')!r}, not the one {NOTICES}/ directory of notices")
     return problems
+
+
+def text_problems(files, texts):
+    """Every license or notice text of FILES that is not, byte for byte, the one of the source."""
+    return [f"{name} is not {what} of the {VERSION} source ({path} at {ENGINE_TAG})"
+            for name, (path, _, what) in FROM_ENGINE.items()
+            if name not in files or sha256(files[name]) != texts[name]]
 
 
 def sums_bytes(files):
@@ -121,14 +151,13 @@ def write(out, files):
         os.chmod(path, 0o644)
 
 
-def package_files(module, engine_files, generated, source_facts, packaging_revision):
+def package_files(module, engine_files, generated, source_facts, packaging_revision, texts=TEXTS):
     """The whole folder as {name: bytes}, SOURCE.json and SHA256SUMS included."""
     if not module.startswith(WASM_MAGIC):
         raise Refused(f"{MODULE} is not a WebAssembly 1.0 binary module")
     files = {name: (HERE / source).read_bytes() for name, source in OWN.items()}
     problems = manifest_problems(files["wasmer.toml"])
-    if engine_files["LICENSE"] != MIT.read_bytes():
-        problems.append("the LICENSE of the engine source is not the MIT text of 0.12.0")
+    problems += text_problems(engine_files, texts)
     if problems:
         raise Refused("; ".join(problems))
     files.update(engine_files)
@@ -206,14 +235,14 @@ def assemble(engine, module_path, out):
     version = tomllib.loads((engine / "Cargo.toml").read_text())["workspace"]["package"]["version"]
     if version != VERSION:
         raise Refused(f"the engine source is version {version}, not {VERSION}")
-    engine_files = {name: (engine / path).read_bytes() for name, path in FROM_ENGINE.items()}
+    engine_files = {name: (engine / path).read_bytes() for name, (path, _, _) in FROM_ENGINE.items()}
     generated, facts = generated_files(engine)
     files = package_files(pathlib.Path(module_path).read_bytes(), engine_files, generated, facts, packaging)
     write(out, files)
     return json.loads(files[SOURCE])
 
 
-def verify(directory, module_sha256=None):
+def verify(directory, module_sha256=None, texts=TEXTS):
     directory = pathlib.Path(directory)
     present = {path.relative_to(directory).as_posix(): path for path in directory.rglob("*") if path.is_file()}
     problems = [f"missing {name}" for name in sorted(FILES - set(present))]
@@ -243,8 +272,7 @@ def verify(directory, module_sha256=None):
     problems += manifest_problems(files["wasmer.toml"])
     problems += [f"{name} differs from distribution/wasmer/{source}" for name, source in OWN.items()
                  if files[name] != (HERE / source).read_bytes()]
-    if files["LICENSE"] != MIT.read_bytes():
-        problems.append("LICENSE is not the MIT text of 0.12.0")
+    problems += text_problems(files, texts)
     if problems:
         raise Refused("; ".join(problems))
     return sha256(files[MODULE]), len(files)
@@ -269,16 +297,19 @@ def self_test():
     """A synthetic package verifies; each departure from it is refused for its own reason."""
     failures = []
     module = WASM_MAGIC + b"\x00" * 8
+    # Stand-ins for the texts of the source, held to their own sha256: the MIT text is the real one.
     engine_files = {"LICENSE": MIT.read_bytes(), f"{NOTICES}/LICENSE-APACHE-2.0": b"apache\n",
+                    f"{NOTICES}/LICENSING.md": b"licensing\n", f"{NOTICES}/NOTICE": b"gs1 notice\n",
                     f"{NOTICES}/THIRD-PARTY.md": b"notes\n"}
+    texts = {name: sha256(data) for name, data in engine_files.items()}
     generated = {STD_NOTICE: b"<p>std</p>\n", THIRD_PARTY: b"crates\n"}
-    good = package_files(module, engine_files, generated, {"cargo_lock_sha256": "0" * 64}, "0" * 40)
+    good = package_files(module, engine_files, generated, {"cargo_lock_sha256": "0" * 64}, "0" * 40, texts)
 
     def case(name, files, needle, module_sha256=None):
         with tempfile.TemporaryDirectory() as box:
             write(pathlib.Path(box) / "p", files)
             try:
-                verify(pathlib.Path(box) / "p", module_sha256)
+                verify(pathlib.Path(box) / "p", module_sha256, texts)
             except Refused as error:
                 if needle is None or needle not in str(error):
                     failures.append(f"{name}: refused with {error}")
@@ -296,28 +327,40 @@ def self_test():
     case("a module replaced after the record", edited, "SHA256SUMS")
     case("a file added", dict(good, **{"extra.txt": b"x"}), "not part of the package: extra.txt")
     case("a file missing", {k: v for k, v in good.items() if k != "LICENSE"}, "missing LICENSE")
-    other = package_files(module, dict(engine_files), generated, {}, "0" * 40)
-    other["wasmer.toml"] = good["wasmer.toml"].replace(b'version = "0.12.0"', b'version = "0.12.1"')
-    other["SHA256SUMS"] = sums_bytes({k: v for k, v in other.items() if k != "SHA256SUMS"})
-    case("another package version", other, "[package] version")
-    unmapped = dict(good)
-    unmapped["wasmer.toml"] = good["wasmer.toml"].replace(b'[fs]\n"/notices" = "notices"\n', b"")
-    unmapped["SHA256SUMS"] = sums_bytes({k: v for k, v in unmapped.items() if k != "SHA256SUMS"})
-    case("notices Wasmer would not pack", unmapped, "[fs]")
+    case("the GS1 notice missing", {k: v for k, v in good.items() if k != f"{NOTICES}/NOTICE"},
+         f"missing {NOTICES}/NOTICE")
+
+    def manifest_edited(old, new):
+        files = dict(good)
+        files["wasmer.toml"] = good["wasmer.toml"].replace(old, new)
+        files["SHA256SUMS"] = sums_bytes({k: v for k, v in files.items() if k != "SHA256SUMS"})
+        return files
+
+    case("another package version", manifest_edited(f'version = "{VERSION}"'.encode(), b'version = "9.9.9"'),
+         "[package] version")
+    case("the MIT license alone", manifest_edited(f'license = "{LICENSE}"'.encode(), b'license = "MIT"'),
+         "[package] license")
+    case("notices Wasmer would not pack", manifest_edited(b'[fs]\n"/notices" = "notices"\n', b""), "[fs]")
+    # A folder consistent in itself whose guide is another revision's: SHA256SUMS and SOURCE.json agree.
+    later = dict(engine_files, **{f"{NOTICES}/LICENSING.md": b"licensing, later\n"})
+    other = package_files(module, later, generated, {}, "0" * 40,
+                          dict(texts, **{f"{NOTICES}/LICENSING.md": sha256(b"licensing, later\n")}))
+    case("the licensing guide of another revision", other, f"{NOTICES}/LICENSING.md is not the licensing guide")
+    for name, files, needle in (
+            ("a source whose LICENSE is the AGPL text of 0.11.0", dict(engine_files, LICENSE=AGPL.read_bytes()),
+             "LICENSE is not the MIT text"),
+            ("a source whose LICENSE is not the MIT text", dict(engine_files, LICENSE=b"MIT\n"),
+             "LICENSE is not the MIT text"),
+            ("a source without the GS1 notice", {k: v for k, v in engine_files.items() if k != f"{NOTICES}/NOTICE"},
+             f"{NOTICES}/NOTICE is not the GS1 notice")):
+        try:
+            package_files(module, files, generated, {}, "0" * 40, texts)
+            failures.append(f"{name}: accepted")
+        except Refused as error:
+            if needle not in str(error):
+                failures.append(f"{name}: refused with {error}")
     try:
-        package_files(module, dict(engine_files, LICENSE=AGPL.read_bytes()), generated, {}, "0" * 40)
-        failures.append("a source whose LICENSE is the AGPL text of 0.11.0: accepted")
-    except Refused as error:
-        if "MIT" not in str(error):
-            failures.append(f"a source whose LICENSE is the AGPL text of 0.11.0: refused with {error}")
-    try:
-        package_files(module, dict(engine_files, LICENSE=b"MIT\n"), generated, {}, "0" * 40)
-        failures.append("a source whose LICENSE is not the MIT text: accepted")
-    except Refused as error:
-        if "MIT" not in str(error):
-            failures.append(f"a source whose LICENSE is not the MIT text: refused with {error}")
-    try:
-        package_files(b"\x7fELF", engine_files, generated, {}, "0" * 40)
+        package_files(b"\x7fELF", engine_files, generated, {}, "0" * 40, texts)
         failures.append("a native binary as the module: accepted")
     except Refused:
         pass
@@ -339,7 +382,7 @@ def self_test():
                 failures.append(f"a webc without the third-party licenses: refused with {error}")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (1 package, 9 refusals, 1 webc, 1 refusal)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (1 package, 13 refusals, 1 webc, 1 refusal)")
     return 1 if failures else 0
 
 
