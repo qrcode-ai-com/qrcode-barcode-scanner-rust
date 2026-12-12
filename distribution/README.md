@@ -298,6 +298,10 @@ skill does not install the engine: follow its `SKILL.md` to install the
 engine it pins into a project-local runtime directory. Skill 0.2.5 pins
 `@qrcode-ai-com/qrcode-barcode-scanner@0.13.0`.
 
+After installing the engine, use the [Hermes QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes)
+to check a link in a screenshot or the [Hermes barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes)
+to compare a product identifier with its printed value.
+
 On 10 November 2026, Hermes 0.18.2 installed skill 0.2.0 with engine 0.11.0.
 In a new, empty `HERMES_HOME` on macOS ARM64 and Node.js 22.22.2,
 the install passed Hermes' security scan without `--force`, the five
