@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.4
+
+- Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0 module instead of
+  0.12.3. Its SHA-256 is the one the engine's v0.13.0 release records, and the output channel now
+  names scanner 0.13.0.
+- The engine report can give each code its symbology identifier, `content.symbology_identifier`
+  (such as `]Q1` for a QR code), and engine 0.13.0 checks GS1 element strings and GS1 Digital Link
+  URIs against the GS1 Barcode Syntax Dictionary. Scores still follow contract 6.
+- The engine is licensed `MIT AND Apache-2.0` from 0.13.0. The VSIX carries its `LICENSE`,
+  `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` in `dist/engine/`, `LICENSE.md` states
+  both licenses, and the manifest declares `MIT AND Apache-2.0`.
+- The commands, menus and settings are unchanged.
+
 ## 0.1.3
 
 - Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3 module instead of

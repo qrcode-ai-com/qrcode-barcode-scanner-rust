@@ -71,7 +71,7 @@ jobs:
           ref: ${{ steps.pin.outputs.commit }}
           path: engine
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios,aarch64-apple-darwin,x86_64-apple-darwin
@@ -80,6 +80,10 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
           workspaces: engine/crates/qrcode-ai-scanner-uniffi
+      # Without default features, the library leaves out uniffi's generator (uniffi_bindgen, clap,
+      # askama, goblin...), which only the two bins below need: uniffi 0.32's uniffi_bindgen does
+      # not compile to the same bytes twice. An engine whose crate has no feature `bindgen`
+      # (v0.13.0 and earlier) accepts the flags and still links the generator.
       - name: Build the static library for five targets
         working-directory: engine
         env:
@@ -87,7 +91,27 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: "11.0"
         run: |
           for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin; do
-            cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --target "$target"
+            cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml \
+              --no-default-features --lib --target "$target"
+          done
+      - name: Check that the libraries hold no generator
+        working-directory: engine
+        run: |
+          manifest=crates/qrcode-ai-scanner-uniffi/Cargo.toml
+          features=$(cargo metadata --locked --no-deps --format-version 1 --manifest-path "$manifest" \
+            | python3 -c "import json, sys; print(' '.join(json.load(sys.stdin)['packages'][0]['features']))")
+          case " $features " in
+            *" bindgen "*) ;;
+            *) echo "::notice::the pinned engine's UniFFI crate has no feature bindgen: its library links uniffi's generator"
+               exit 0 ;;
+          esac
+          for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin; do
+            lib=crates/qrcode-ai-scanner-uniffi/target/$target/release/libqrcode_ai_scanner_uniffi.a
+            members=$(ar t "$lib")
+            if grep -E '^(uniffi_bindgen|uniffi_udl|clap|clap_builder|askama|goblin|cargo_metadata)-[0-9a-f]{16}\.' <<< "$members"; then
+              echo "::error::$lib holds members of uniffi's generator"
+              exit 1
+            fi
           done
       # A plain module map: the xcframework holds static libraries with their headers, which SwiftPM
       # puts on the include path, where a `framework module` (--xcframework) finds no header. Its

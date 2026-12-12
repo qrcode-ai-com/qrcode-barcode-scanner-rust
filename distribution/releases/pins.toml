@@ -321,7 +321,7 @@ match = '\[Scoop bucket\]|On Windows x64, install `qrscan`'
 
 [[line]]
 held = "the container image, under its own tag"
-match = 'public GHCR image|\[GitHub Container Registry\]'
+match = 'public GHCR image|\[GitHub Container Registry\]|GHCR distributes the CLI'
 
 # A recipe folder of the image is named after the release it packages, so a path to it names
 # that release wherever it is written: a workflow step, a link, the publish guard.
@@ -344,7 +344,7 @@ paths = [".github/workflows/destination-acceptance.yml"]
 match = 'ADAPTER_ENGINE: '
 
 # The same, for the statements written at the adapter, skill and bundle publications of
-# 3 December 2026: each names the engine that publication runs or holds.
+# 11 December 2026: each names the engine that publication runs or holds.
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "LICENSING.md"]
@@ -398,6 +398,11 @@ paths = ["RELEASING.md"]
 match = 'scans this image again through this recipe folder\. The tag `0\.12\.3`$|^pass listed 0\.12\.3 as the latest version of the package|^0\.12\.3 image instead: on 2 December'
 
 [[line]]
+keep = "The dated record of the OCI 0.13.0 image: the Artifact Hub tag still missing when its publication was recorded, and the image the weekly advisory job scans from 10 December 2026."
+paths = ["RELEASING.md"]
+match = '^publication was recorded, the tag `0\.13\.0` was not yet added|From 10 December 2026 that job scans the 0\.13\.0 image instead'
+
+[[line]]
 held = "the JupyterLab extension, under its own tag jupyterlab-v: it bundles the browser module its package.json pins"
 paths = ["RELEASING.md"]
 match = 'so it installs no engine wheel; with engine'
@@ -405,7 +410,7 @@ match = 'so it installs no engine wheel; with engine'
 [[line]]
 held = "the container image, under its own tag"
 paths = ["RELEASING.md", ".github/workflows/oci-publish.yml"]
-match = '`v0\.12\.\d+` Linux CLI archives, MIT|\[0\.12 BOM\]|^Engine source is the commit of the `v0\.12|`0\.12\.\d+` is therefore its own listing tag|needs the exact `oci-v0\.12|`0\.12\.\d+-amd64`|add the tag `0\.12\.\d+` to the repository in the Artifact Hub|the `oci-v0\.12\.\d+` \[tag run\]|under the tag `0\.12\.\d+`, after|preserves the immutable v0\.12|^### OCI \d+\.\d+\.\d+ '
+match = '`v0\.1[23]\.\d+` Linux CLI archives, `?MIT|\[0\.12 BOM\]|^Engine source is the commit of the `v0\.1[23]|`0\.1[23]\.\d+` is therefore its own listing tag|needs the exact `oci-v0\.1[23]|`0\.1[23]\.\d+-amd64`|add the tag `0\.1[23]\.\d+` to the repository in the Artifact Hub|the `oci-v0\.1[23]\.\d+` \[tag run\]|under the tag `0\.1[23]\.\d+`, after|preserves the immutable v0\.1[23]|^### OCI \d+\.\d+\.\d+ '
 
 [[line]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"

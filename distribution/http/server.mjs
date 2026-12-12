@@ -6,8 +6,8 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const SERVICE_VERSION = "0.1.5";
-export const ENGINE_VERSION = "0.12.3";
+export const SERVICE_VERSION = "0.1.6";
+export const ENGINE_VERSION = "0.13.0";
 export const REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust";
 export const ENGINE_SOURCE = `${REPOSITORY}/tree/v${ENGINE_VERSION}`;
 export const PROFILES = Object.freeze(["fast", "frame", "full"]);
@@ -191,7 +191,7 @@ function describe(limits, budgets, source) {
     limits: { inputBytes: limits.inputBytes, dimension: limits.dimension, pixels: limits.pixels, concurrent: limits.concurrent },
     budgetsMs: budgets,
     privacy: "Images are scanned in memory and never stored. The service makes no outbound request and never opens a decoded link.",
-    license: `MIT: this service and the scanner engine ${ENGINE_VERSION}. Two reader parts of the engine keep their Apache-2.0 notice.`,
+    license: `MIT: this service. MIT AND Apache-2.0: the scanner engine ${ENGINE_VERSION}, whose GS1 Barcode Syntax Dictionary and reader parts derived from rxing keep their Apache-2.0 license and notices.`,
     source,
   };
 }
@@ -224,7 +224,7 @@ button { justify-self: start; padding: .4rem 1rem; }
 <button type="submit">Scan</button>
 </form>
 <p>From a terminal, with this server's address in place of example.com: <code>curl --data-binary @image.png -H 'content-type: image/png' 'https://example.com/scan?mode=fast'</code></p>
-<p>Source: ${link(source.service, "this service")} and ${link(source.engine, `the engine ${ENGINE_VERSION}`)}, both MIT; two reader parts of the engine keep their Apache-2.0 notice. Read ${link(`${REPOSITORY}#readme`, "the scanner repository")} for every other way to run it.</p>
+<p>Source: ${link(source.service, "this service")} and ${link(source.engine, `the engine ${ENGINE_VERSION}`)}. The service is MIT; the engine is MIT AND Apache-2.0, its GS1 Barcode Syntax Dictionary and reader parts derived from rxing keeping their Apache-2.0 license and notices. Read ${link(`${REPOSITORY}#readme`, "the scanner repository")} for every other way to run it.</p>
 </body>
 </html>
 `;

@@ -52,11 +52,13 @@ To make a test image with a known value, use the [QR code generator](https://qrc
 
 The extension is on PyPI as
 [`jupyterlab-qrcode-barcode-scanner`](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/).
-Version 0.1.1 bundles the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3: a
-UPC-E, EAN-8, EAN-13 or UPC-A misread in the modules of a QR code no longer hides that QR code, and
-many images holding a QR code scan faster. Version 0.1.0, on PyPI since 24 November 2026, bundles
-the engine 0.12.0. The engine repository publishes each version from its own tag,
-`jupyterlab-v0.1.1` for this one, after the owner's review, through PyPI trusted publishing: no
+Version 0.1.2 bundles the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0,
+under `MIT AND Apache-2.0`: each detection of the report now states its ISO/IEC 15424 symbology
+identifier (`]Q1` for the sample's QR code, `]C0` for its Code 128), and a GS1 Digital Link is read
+by URI Syntax 1.7.0 and converted to and from its element string offline. Version 0.1.1, on PyPI
+since 5 December 2026, bundles the MIT engine 0.12.3, and version 0.1.0, on PyPI since
+24 November 2026, the MIT engine 0.12.0. The engine repository publishes each version from its own
+tag, `jupyterlab-v0.1.2` for this one, after the owner's review, through PyPI trusted publishing: no
 token is stored. The files on PyPI are the sdist and the wheel that the tag's run built, checked
 with `twine check --strict`, installed with JupyterLab 4.6.6 in a new environment and scanned on
 the sample through the panel in the three profiles and from the file browser.
@@ -92,7 +94,7 @@ npm ci
 python -m pip install jupyter-builder==1.3.0 build
 npm run build:prod
 python -m build
-python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.1-py3-none-any.whl
+python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.2-py3-none-any.whl
 ```
 
 Either way, `jupyter labextension list` shows it as
@@ -183,10 +185,10 @@ Both come back in one report, each with its format, its exact text and the place
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -238,7 +240,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-The wheel's code is all under the MIT License. The extension's own code, from `src/` and `style/`, is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE). The engine it bundles, the labextension's WebAssembly module and its JavaScript glue, is the published npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.12.3`, which is MIT too; two of its reader parts keep their Apache-2.0 notices. Its source is the [`v0.12.3` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.3) of the scanner repository. Version 0.1.0 of the extension bundled the MIT engine 0.12.0. The package therefore declares `MIT`, and [LICENSE-NOTES.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE-NOTES.md) says which file is which. The wheel carries the engine's license, its Apache-2.0 notices and its build record. Engine 0.11.0 keeps its AGPL-3.0-or-later license in its own published archives; no release of this extension bundles it.
+The extension's own code, from `src/` and `style/`, is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE). The engine it bundles, the labextension's WebAssembly module and its JavaScript glue, is the published npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0`, published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its source is the [`v0.13.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0) of the scanner repository. The wheel holds both, so the package declares `MIT AND Apache-2.0`, and [LICENSE-NOTES.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE-NOTES.md) says which file is which. The wheel carries the engine's MIT `LICENSE`, its Apache-2.0 text `LICENSE-APACHE-2.0`, its GS1 `NOTICE`, its third-party notices and its build record. Version 0.1.1 of the extension bundled the MIT engine 0.12.3 and version 0.1.0 the MIT engine 0.12.0, and both declare `MIT`. Engine 0.11.0 keeps its AGPL-3.0-or-later license in its own published archives; no release of this extension bundles it.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

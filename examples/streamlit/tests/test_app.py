@@ -20,8 +20,9 @@ APP = pathlib.Path(__file__).resolve().parents[1]
 QR = "https://qrc-ai.com/76xMa"
 CODE128 = "STOCK-4827"
 PROFILES = ("fast", "frame", "full")
+CUT_WARNING = "The time budget cut the scan, so this result is not final. Raise the budget or set it to 0."
 # The engine version requirements.txt pins; the host kit's default follows the other Python hosts.
-ENGINE_VERSION = "0.12.3"
+ENGINE_VERSION = "0.13.0"
 PICTURES = (page.BANNER, page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)
 # The six QR Code AI pages every scanner destination links in its sentences: the two scanners, the
 # two guides of the route this app uses (Python) and the two generators.
@@ -113,7 +114,13 @@ def test_the_first_visit_scans_the_sample_with_the_fast_profile():
     assert app.success[0].value == "2 code(s) found in mixed-code128-qr.png."
     assert table(app) == [{"Format": "qr_code", "Text": QR, "Kind": "url"},
                           {"Format": "code128", "Text": CODE128, "Kind": "text"}]
-    assert len(scan_images(app)) == 1 and not app.warning
+    assert len(scan_images(app)) == 1
+    # A first visit keeps the fast profile's own 800 ms budget, so where its deadline lands depends
+    # on the machine (spec/02 § Budget semantics). A slow CI runner can cut the scan after both codes
+    # are read, while the engine computes the score. Both codes are still required, exactly, by the
+    # table above. The page may then show one warning, the budget one, and only when the report is cut.
+    cut = json.loads(app.json[0].value)["trace"]["budget_exhausted"]
+    assert [warning.value for warning in app.warning] == ([CUT_WARNING] if cut else [])
     [download] = app.get("download_button")
     assert download.label == "Download the report (JSON)"
 

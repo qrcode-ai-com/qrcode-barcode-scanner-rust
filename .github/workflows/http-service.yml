@@ -1,7 +1,7 @@
 name: HTTP service
 
 # The scanner HTTP service of distribution/http, on GitHub-hosted runners. unit runs its tests on
-# the published engine 0.12.3 and the stagers' self-tests. image stages the tree that the
+# the published engine 0.13.0 and the stagers' self-tests. image stages the tree that the
 # service's own repository holds (scripts/stage-http-satellite.py), builds the image from it on
 # each architecture and saves it. consume runs each saved image fresh, read-only, with no route
 # out of an internal network, judges it from a second container (fast, frame and full, raw and
@@ -256,6 +256,11 @@ jobs:
           node-version: "22"
           package-manager-cache: false
       - name: Validate the Packer template with its pinned plugin
+        env:
+          # packer init lists the plugin's tags through the GitHub API; anonymous requests share
+          # the runner address's limit and fail with 403 when it is spent. The job token only
+          # reads that public repository.
+          PACKER_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 scripts/stage-http-satellite.py stage --out "$RUNNER_TEMP/http"

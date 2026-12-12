@@ -12,7 +12,7 @@
   1. create a virtual environment outside the checkout (`python -m venv`, or DIR when --venv
      names a folder that does not exist yet), with PYTHON (default: this interpreter);
   2. install into it with its own pip, once per --install (each value is split like a shell
-     line: `qrcode-barcode-scanner==0.12.3`, `dist/plugin-0.1.0-py3-none-any.whl napari==0.10.0`,
+     line: `qrcode-barcode-scanner==0.13.0`, `dist/plugin-0.1.0-py3-none-any.whl napari==0.10.0`,
      `-r examples/streamlit/requirements.txt`), then `pip check`;
   3. copy the checked mixed fixture outside the checkout (`destination-acceptance.py stage`);
   4. run the host's scan command inside the environment, from --cwd (default: the checkout).
@@ -206,7 +206,7 @@ out = pathlib.Path(os.environ["QRSCAN_ACCEPTANCE_DIR"])
 assert pathlib.Path(os.environ["QRSCAN_ACCEPTANCE_IMAGE"]).is_file()
 assert os.path.realpath(sys.prefix) == os.path.realpath(os.environ["VIRTUAL_ENV"]), (sys.prefix, os.environ["VIRTUAL_ENV"])
 for profile in ("fast", "frame", "full"):
-    report = truth.conforming_report(case, {{"scanner": sys.argv[1], "pipeline": 5, "score_contract": 5}})
+    report = truth.conforming_report(case, {{"scanner": sys.argv[1], "pipeline": 5, "score_contract": 6}})
     report["trace"]["engine_panics"] = 0
     if profile != "full":
         report["score"] = None
@@ -255,7 +255,7 @@ def self_test():
     # The in-test assertions on the same contract.
     truth = _truth()
     case = next(case for case in truth.load()["cases"] if case["id"] == "qr-and-code128")
-    good = truth.conforming_report(case, {"scanner": kit.ENGINE_VERSION, "pipeline": 5, "score_contract": 5})
+    good = truth.conforming_report(case, {"scanner": kit.ENGINE_VERSION, "pipeline": 5, "score_contract": 6})
     good["trace"]["engine_panics"] = 0
     frame = dict(good, score=None)
     checks = {

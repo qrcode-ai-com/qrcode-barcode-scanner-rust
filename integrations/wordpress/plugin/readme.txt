@@ -1,9 +1,9 @@
 === QR Code & Barcode Scanner ===
 Tags: qr code, barcode, scanner, qr code reader, barcode reader
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -30,7 +30,7 @@ A decoded link is shown as text with an explicit button, and is never opened by 
 
 The plugin and its scanner engine are open source. The source of this plugin, with the script that builds this zip, is at [github.com/qrcode-ai-com/qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress). The editor script in `build/` is compiled from `src/` with @wordpress/scripts; both are in the plugin.
 
-The WebAssembly module `assets/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm` is compiled from the engine's Rust source, at tag [v0.12.3](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.12.3), by the script [scripts/build-wasm.sh](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.12.3/scripts/build-wasm.sh). The file is copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.12.3. Its `build-info.json` records the compiler, the settings and the SHA-256 of the module.
+The WebAssembly module `assets/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm` is compiled from the engine's Rust source, at tag [v0.13.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0), by the script [scripts/build-wasm.sh](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/scripts/build-wasm.sh). The file is copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0. Its `build-info.json` records the compiler, the settings and the SHA-256 of the module.
 
 = Server-side scanning =
 
@@ -42,7 +42,7 @@ The plugin collects no personal data and sends nothing anywhere. The chosen imag
 
 = Licenses =
 
-The plugin and the scanner engine 0.12.3 it includes are distributed under the MIT License (`LICENSE`). Two parts of the engine derive from rxing and keep their Apache-2.0 notices (`assets/vendor/qrcode-barcode-scanner-wasm/LICENSE-APACHE-2.0` and `THIRD-PARTY.md`). `LICENSE-NOTES.txt` lists each part.
+The plugin's own code is distributed under the MIT License (`LICENSE`). The scanner engine 0.13.0 it includes is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its texts and notices are in `assets/vendor/qrcode-barcode-scanner-wasm/` (`LICENSE`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`). `LICENSE-NOTES.txt` lists each part.
 
 == Frequently Asked Questions ==
 
@@ -73,8 +73,11 @@ Nothing. It creates no option, no table and no file, so deleting the plugin remo
 
 == Changelog ==
 
+= 0.1.3 =
+* First release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.13.0. The plugin's own code is under the MIT License, and the engine under MIT AND Apache-2.0.
+
 = 0.1.2 =
-* First release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.12.3. The plugin and its engine are under the MIT License.
+* Prepared with the scanner engine 0.12.3 and never released.
 
 = 0.1.1 =
 * Prepared with the scanner engine 0.12.0 and never released.
@@ -84,5 +87,5 @@ Nothing. It creates no option, no table and no file, so deleting the plugin remo
 
 == Upgrade Notice ==
 
-= 0.1.2 =
+= 0.1.3 =
 First release.

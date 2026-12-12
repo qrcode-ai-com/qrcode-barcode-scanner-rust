@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -90,8 +90,19 @@ jobs:
               ;;
           esac
           exit $fail
+      # Built as every shipping workflow builds it: without default features, the library leaves
+      # out uniffi's generator, which only the two bins need (RELEASING.md § UniFFI library). A bin
+      # built afterwards does not rebuild it.
       - name: build the uniffi wrapper (host)
-        run: cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+        run: cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
+      - name: the library holds no generator
+        run: |
+          members=$(ar t crates/qrcode-ai-scanner-uniffi/target/release/libqrcode_ai_scanner_uniffi.a)
+          if grep -E '^(uniffi_bindgen|uniffi_udl|clap|clap_builder|askama|goblin|cargo_metadata)-[0-9a-f]{16}\.' <<< "$members"; then
+            echo "::error::the library holds members of uniffi's generator"
+            exit 1
+          fi
+          echo "$(grep -c '\.o$' <<< "$members") objects, none from the generator"
       - name: test the uniffi wrapper (profile parse · JSON envelope · FFI-safety no-panic)
         run: cargo test --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
       - name: smoke-generate Kotlin bindings (metadata reads)
@@ -117,7 +128,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
@@ -132,10 +143,10 @@ jobs:
         run: |
           cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -t x86 \
             -o bindings/kotlin/qrcodeaiscanner/src/main/jniLibs \
-            build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+            build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
       - name: generate Kotlin bindings (same commit as the .so above)
         run: |
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
           cargo run --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --bin uniffi-bindgen -- \
             generate --library crates/qrcode-ai-scanner-uniffi/target/release/libqrcode_ai_scanner_uniffi.so \
             --language kotlin \
@@ -198,7 +209,7 @@ jobs:
           fi
       # The xcframework this job zips can ship: third-party actions pinned
       # by commit, and no build cache on a tag.
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
@@ -206,9 +217,10 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
       - name: build static libs (device + both simulator arches)
         run: |
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --target aarch64-apple-ios
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --target aarch64-apple-ios-sim
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --target x86_64-apple-ios
+          for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios; do
+            cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml \
+              --no-default-features --lib --target "$target"
+          done
       # A plain module map: the xcframework holds static libraries with their headers, which SwiftPM
       # puts on the include path, where a `framework module` (--xcframework) finds no header. Its
       # module is the one the generated Swift imports, and it links CoreFoundation, which the

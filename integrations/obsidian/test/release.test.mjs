@@ -56,7 +56,7 @@ test('main.js names the engine and closes with its license texts', () => {
   const engine = JSON.parse(readFileSync(join(enginePackage, 'package.json'), 'utf8'));
   assert.ok(code.startsWith('/* QR Code and Barcode Scanner '));
   assert.ok(code.includes(`${engine.name}@${engine.version} (${engine.license})`));
-  for (const name of ['LICENSE', 'LICENSE-APACHE-2.0', 'THIRD-PARTY.md']) {
+  for (const name of ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md']) {
     assert.ok(code.includes(`----- ${engine.name}@${engine.version} · ${name} -----\n${readFileSync(join(enginePackage, name), 'utf8')}`), name);
   }
   assert.ok(code.trimEnd().endsWith('*/'));
@@ -68,5 +68,7 @@ test('the repository license files are the plugin MIT license and the engine pac
   // engine 0.11.0 and carried its AGPL text instead.
   assert.equal(staged('ENGINE-LICENSE', 'LICENSE'), readFileSync(join(enginePackage, 'LICENSE'), 'utf8'));
   assert.equal(staged('ENGINE-LICENSE-APACHE-2.0', 'crates/qrcode-ai-scanner/LICENSE-APACHE-2.0'), readFileSync(join(enginePackage, 'LICENSE-APACHE-2.0'), 'utf8'));
+  // Engine 0.13.0 and later also ship the GS1 NOTICE of the GS1 Barcode Syntax Dictionary they hold.
+  assert.equal(staged('ENGINE-NOTICE', 'crates/qrcode-ai-gs1/NOTICE'), readFileSync(join(enginePackage, 'NOTICE'), 'utf8'));
   assert.equal(readFileSync(join(HERE, 'ENGINE-THIRD-PARTY.md'), 'utf8'), readFileSync(join(enginePackage, 'THIRD-PARTY.md'), 'utf8'));
 });

@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: x86_64-linux-android
@@ -67,8 +67,8 @@ jobs:
         run: |
           cargo ndk -t x86_64 \
             -o bindings/kotlin/qrcodeaiscanner/src/main/jniLibs \
-            build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
-          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml
+            build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
+          cargo build --release --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
           cargo run --locked --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --bin uniffi-bindgen -- \
             generate --library crates/qrcode-ai-scanner-uniffi/target/release/libqrcode_ai_scanner_uniffi.so \
             --language kotlin \

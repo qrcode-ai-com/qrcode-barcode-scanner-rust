@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the MCP Bundle (.mcpb) of the published MCP server 0.3.6, the same bytes on every host.
+"""Build the MCP Bundle (.mcpb) of the published MCP server 0.3.7, the same bytes on every host.
 
   build-mcpb-bundle.py build --out DIR [--revision REV] [--cache DIR]
   build-mcpb-bundle.py verify FILE [--revision REV] [--cache DIR]
@@ -8,8 +8,8 @@
 
 An MCP Bundle is a ZIP archive with a manifest.json at its root, which MCPB hosts such as Claude
 Desktop install in one step (https://github.com/modelcontextprotocol/mcpb). This one runs the
-published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.6 with its dependencies, the
-scanner engine 0.12.3 and its six native platform packages included: it installs nothing and
+published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.7 with its dependencies, the
+scanner engine 0.13.0 and its six native platform packages included: it installs nothing and
 needs no network. Nothing is compiled.
 
 `build` reads distribution/mcpb at REV (HEAD by default) from git, never from the working tree:
@@ -17,7 +17,7 @@ manifest.json, package.json, package-lock.json and server/launch.mjs. Every npm 
 lock is downloaded from its `resolved` address and must match its `integrity` (SHA-512): npm ci
 would install only the host's native package, the bundle carries all six. Each archive is
 extracted unchanged under node_modules/; a link, a device or a path leaving the package is
-refused. Two notice files of the engine's rxing-derived source come from tag v0.12.3, pinned by
+refused. Two notice files of the engine's rxing-derived source come from tag v0.13.0, pinned by
 SHA-256. The bundle adds icon.png (the QR Code AI logo of the VS Code extension), LICENSE.md,
 SOURCE.md and licenses/LICENSE-MIT (this repository's license at REV, for the bundle's own files).
 
@@ -57,24 +57,27 @@ PACKAGE = "distribution/mcpb"
 SCHEMA = "qrscan-mcpb-build/1"
 NAME = "qrcode-barcode-scanner"
 DISPLAY_NAME = "QR Code & Barcode Scanner"
-VERSION = "0.3.6"
+VERSION = "0.3.7"
 TAG_PREFIX = "refs/tags/mcpb-v"
 BUNDLE = f"{NAME}-{VERSION}.mcpb"
 SUMS = f"{NAME}-mcpb-{VERSION}-SHA256SUMS"
 REGISTRY = "https://registry.npmjs.org/"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-ADAPTER_INTEGRITY = "sha512-J3BrMM4qFt4JNw4rQFb9XJiKDn4uvUOVJQD+GtCoFFCusUuMOKfl+jfA1u3DP+ygrH3p5QjNqahjbe3oCHm3gQ=="
-ADAPTER_COMMIT = "077157a44332fd708e0ce53df17e8ceed911932b"  # tag agents-v0.3.6
+ADAPTER_INTEGRITY = "sha512-15z4gH86sy3wipedRX/yq/y9OK7AVPx/qxww2DJJWPws5/yicNFjIzGjR4PjJZgtoeUnKCDlT9ynLSQC9gs2Hw=="
+ADAPTER_COMMIT = "956e2553e1c04d2150035ce99e1e4efe791df7cf"  # tag agents-v0.3.7
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.12.3"
-ENGINE_COMMIT = "0fe9f1c52ace92fc9eee086ee62adbae98a4abd3"  # tag v0.12.3
+ENGINE_VERSION = "0.13.0"
+ENGINE_COMMIT = "fd5df49c1a10168c867a337c5834b57b718274f0"  # tag v0.13.0
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
 APACHE, MIT = "Apache-2.0", "MIT"
+# The engine from 0.13.0 holds the GS1 Barcode Syntax Dictionary (Apache-2.0): each of its packages carries
+# the MIT LICENSE, LICENSE-APACHE-2.0 and the GS1 NOTICE.
+ENGINE_LICENSE = f"{MIT} AND {APACHE}"
 # Every package the bundle holds: (version, license). The lock may hold no other.
 LOCKED = {
     ADAPTER: (VERSION, MIT),
-    ENGINE: (ENGINE_VERSION, MIT),
-    **{f"{ENGINE}-{native}": (ENGINE_VERSION, MIT) for native in NATIVES},
+    ENGINE: (ENGINE_VERSION, ENGINE_LICENSE),
+    **{f"{ENGINE}-{native}": (ENGINE_VERSION, ENGINE_LICENSE) for native in NATIVES},
     "@modelcontextprotocol/server": ("2.3.1", APACHE),
     "@modelcontextprotocol/core": ("2.3.1", APACHE),
     "zod": ("4.6.7", MIT),
@@ -89,11 +92,11 @@ SERVER_CONFIG = {
 }
 TOOLS = ("scan_image", "scan_file")
 PLATFORMS = ["darwin", "win32", "linux"]
-# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.12.3.
+# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.13.0.
 RAW = f"https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/{ENGINE_COMMIT}/"
 NOTICES = (
     (f"licenses/engine-{ENGINE_VERSION}/THIRD-PARTY.md", RAW + "crates/qrcode-ai-scanner/THIRD-PARTY.md",
-     "sha256-542c2d99262bf4215de4de3d7e1a6e8b065b934b61ccb650dd82d2c4f96a71ab"),
+     "sha256-131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf"),
     (f"licenses/engine-{ENGINE_VERSION}/LICENSE-APACHE-2.0", RAW + "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
      "sha256-865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087"),
 )
@@ -224,8 +227,8 @@ def check_lock(files, adapter_integrity):
 
 
 def license_expression(packages):
-    """The bundle's SPDX expression: every package's license and MIT for the bundle's own files."""
-    return " AND ".join(sorted({package["license"] for package in packages} | {MIT}))
+    """The bundle's SPDX expression: every license a package names and MIT for the bundle's own files."""
+    return " AND ".join(sorted({part for package in packages for part in package["license"].split(" AND ")} | {MIT}))
 
 
 def check_manifest(files, adapter, packages):
@@ -288,6 +291,18 @@ def members(name, data):
     return found
 
 
+def license_files(name, license_id, files):
+    """The license texts and notices at the root of a package: its LICENSE first. A package under
+    ENGINE_LICENSE must carry LICENSE-APACHE-2.0 and the NOTICE beside it."""
+    texts = sorted(path for path in files if re.fullmatch(r"(?i)licen[cs]e(\.(md|txt))?", path))
+    if not texts:
+        raise Refused(f"{name}: the archive carries no LICENSE file")
+    extra = sorted(path for path in files if path in ("LICENSE-APACHE-2.0", "NOTICE"))
+    if license_id == ENGINE_LICENSE and extra != ["LICENSE-APACHE-2.0", "NOTICE"]:
+        raise Refused(f"{name} is {license_id} but does not carry LICENSE-APACHE-2.0 and NOTICE at its root")
+    return texts[:1] + extra
+
+
 def compose(inputs, fetch, adapter_integrity=ADAPTER_INTEGRITY, notices=NOTICES):
     """(tree, packages, manifest): every bundle path with its bytes and mode."""
     packages = check_lock(inputs.files, adapter_integrity)
@@ -301,10 +316,9 @@ def compose(inputs, fetch, adapter_integrity=ADAPTER_INTEGRITY, notices=NOTICES)
         if (published.get("name"), published.get("version"), published.get("license")) != \
                 (package["name"], package["version"], package["license"]):
             raise Refused(f"{package['name']}: its package.json is not {package['version']} ({package['license']})")
-        texts = sorted(path for path in files if re.fullmatch(r"(?i)licen[cs]e(\.(md|txt))?", path))
-        if not texts:
-            raise Refused(f"{package['name']}: the archive carries no LICENSE file")
+        texts = license_files(package["name"], package["license"], files)
         package["license_file"] = f"node_modules/{package['name']}/{texts[0]}"
+        package["license_files"] = [f"node_modules/{package['name']}/{text}" for text in texts]
         manifests[package["name"]] = published
         for path, entry in files.items():
             tree[f"node_modules/{package['name']}/{path}"] = entry
@@ -332,14 +346,14 @@ def compose(inputs, fetch, adapter_integrity=ADAPTER_INTEGRITY, notices=NOTICES)
 
 def license_text(packages, manifest):
     rows = "\n".join(f"| `{package['name']}` | {package['version']} | {package['license']} | "
-                     f"`{package['license_file']}` |" for package in packages)
+                     + ", ".join(f"`{path}`" for path in package["license_files"]) + " |" for package in packages)
     return f"""# Licenses of this bundle
 
 This MCP Bundle holds published npm packages, extracted without change, and a few files of its own.
 Each part keeps its own license. The bundle as a whole is distributed under all of them:
 `{manifest['license']}`.
 
-| Package | Version | License | License text |
+| Package | Version | License | License texts and notices |
 | --- | --- | --- | --- |
 {rows}
 
@@ -347,9 +361,11 @@ The bundle's own files, `manifest.json`, `package.json`, `package-lock.json`, `s
 `LICENSE.md` and `SOURCE.md`, are licensed MIT: `licenses/LICENSE-MIT`. `icon.png` is the QR Code AI
 logo; no license of this bundle grants a trademark right.
 
-The MCP server {VERSION} and the scanner engine {ENGINE_VERSION} are licensed MIT in these published
-versions; `SOURCE.md` names their source. Earlier archives keep the license they were published
-with: the MCP server 0.3.1 and earlier, and the engine 0.11.0 and earlier, remain
+The MCP server {VERSION} is licensed MIT. The scanner engine {ENGINE_VERSION} is licensed
+`{ENGINE_LICENSE}`: it holds the GS1 Barcode Syntax Dictionary, licensed Apache-2.0, and each of its
+packages carries its MIT `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`, listed above. `SOURCE.md`
+names their source. Earlier archives keep the license they were published with: the engine 0.12
+releases are MIT; the MCP server 0.3.1 and earlier, and the engine 0.11.0 and earlier, remain
 AGPL-3.0-or-later, as does the MCP Bundle 0.3.1 that carried them.
 
 The native scanner builds hold two reader parts derived from rxing 0.9.3, a Rust port of ZXing,
@@ -368,7 +384,7 @@ def source_text(commit, packages):
 Built by `scripts/build-mcpb-bundle.py` from commit {commit} of
 {REPOSITORY}, with the files of `{PACKAGE}` at that commit.
 
-Source of the MCP server and the scanner engine, both MIT in these versions:
+Source of the MCP server (MIT) and the scanner engine ({ENGINE_LICENSE}) in these versions:
 
 - MCP server {VERSION}: tag `agents-v{VERSION}`, commit {ADAPTER_COMMIT}, folder `integrations/mcp`.
   The JavaScript in `node_modules/{ADAPTER}` is that source as npm publishes it.
@@ -466,6 +482,8 @@ def synthetic(real):
     for name, (version, license_id) in LOCKED.items():
         meta = {"name": name, "version": version, "license": license_id}
         files = {"LICENSE": f"{license_id} text\n".encode()}
+        if license_id == ENGINE_LICENSE:
+            files.update({"LICENSE-APACHE-2.0": b"Apache-2.0 text\n", "NOTICE": b"GS1 notice\n"})
         if name == ADAPTER:
             meta.update(bin={"qrscan-mcp": "src/cli.mjs"}, engines={"node": "^22.19.0 || >=24.0.0"})
             files["src/cli.mjs"] = b"// cli\n"
@@ -601,9 +619,9 @@ def self_test():
         lock, lambda d: d["packages"]["node_modules/zod"].update(resolved="https://example.com/zod-4.6.7.tgz"))}),
         "not the registry's archive")
     refused("an adapter range in package.json", lambda: attempt(**{"package.json": edited(
-        json.loads(inputs.files["package.json"][0]), lambda d: d["dependencies"].update({ADAPTER: "^0.3.6"}))}), "exactly")
+        json.loads(inputs.files["package.json"][0]), lambda d: d["dependencies"].update({ADAPTER: "^0.3.7"}))}), "exactly")
     refused("a manifest at another version", lambda: attempt(**{"manifest.json": edited(
-        manifest, lambda d: d.update(version="0.3.7"))}), "manifest.json version")
+        manifest, lambda d: d.update(version="0.3.8"))}), "manifest.json version")
     refused("the adapter locked under its earlier AGPL license", lambda: attempt(**{"package-lock.json": edited(
         lock, lambda d: d["packages"][f"node_modules/{ADAPTER}"].update(license="AGPL-3.0-or-later"))}),
         f"not {VERSION} (MIT)")
@@ -627,12 +645,16 @@ def self_test():
             ("a path leaving package/", {"../evil": b"x", "package.json": b"{}"}, (), "outside package/"),
             ("an archive without package.json", {"LICENSE": b"x"}, (), "no package.json")):
         refused(label, lambda files=files, links=links: members("x", tarball(files, links)), needle)
+    refused("an engine package without the GS1 NOTICE", lambda: license_files(
+        ENGINE, ENGINE_LICENSE, {"LICENSE": b"a", "LICENSE-APACHE-2.0": b"b", "package.json": b"{}"}), "NOTICE at its root")
+    if license_files(ADAPTER, MIT, {"LICENSE": b"a", "NOTICE": b"n", "package.json": b"{}"}) != ["LICENSE", "NOTICE"]:
+        failures.append("a package's NOTICE is not listed beside its LICENSE")
     refused("a file twice up to letter case", lambda: members("x", tarball(
         {"package.json": b"{}", "LICENSE": b"a", "license": b"b"})), "twice")
-    refused("the tag of the previous bundle", lambda: gate("refs/tags/mcpb-v0.3.5"), "is not refs/tags/mcpb-v0.3.6")
-    refused("the adapter's tag", lambda: gate("refs/tags/agents-v0.3.6"), "is not refs/tags/mcpb-v0.3.6")
-    refused("the engine's tag", lambda: gate("refs/tags/v0.12.3"), "is not refs/tags/mcpb-v0.3.6")
-    refused("a branch", lambda: gate("refs/heads/main"), "is not refs/tags/mcpb-v0.3.6")
+    refused("the tag of the previous bundle", lambda: gate("refs/tags/mcpb-v0.3.6"), "is not refs/tags/mcpb-v0.3.7")
+    refused("the adapter's tag", lambda: gate("refs/tags/agents-v0.3.7"), "is not refs/tags/mcpb-v0.3.7")
+    refused("the engine's tag", lambda: gate("refs/tags/v0.13.0"), "is not refs/tags/mcpb-v0.3.7")
+    refused("a branch", lambda: gate("refs/heads/main"), "is not refs/tags/mcpb-v0.3.7")
     try:
         gate(TAG_PREFIX + VERSION)
     except Refused as error:

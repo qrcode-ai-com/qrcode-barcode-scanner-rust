@@ -197,14 +197,14 @@ await check('the paths the manifests name exist', async () => {
   return `${paths.length} paths`;
 });
 
-// The skill: the copy every client reads and the Junie copy are the same skill 0.2.4, the source
+// The skill: the copy every client reads and the Junie copy are the same skill 0.2.5, the source
 // skill of this commit (the stage copies it byte for byte).
-await check('the skill copies are skill 0.2.4 and equal', async () => {
+await check('the skill copies are skill 0.2.5 and equal', async () => {
   const root = await read(`skills/${NAME}/SKILL.md`);
   const front = /^---\n([\s\S]*?)\n---\n/.exec(root)?.[1] ?? '';
   expect(/^name: qrcode-barcode-scanner$/m.test(front), 'SKILL.md is not named qrcode-barcode-scanner');
-  expect(/^ {2}version: "0\.2\.4"$/m.test(front), 'SKILL.md is not version 0.2.4');
-  expect(/^ {2}engine: "@qrcode-ai-com\/qrcode-barcode-scanner@0\.12\.3"$/m.test(front), 'SKILL.md does not pin engine 0.12.3');
+  expect(/^ {2}version: "0\.2\.5"$/m.test(front), 'SKILL.md is not version 0.2.5');
+  expect(/^ {2}engine: "@qrcode-ai-com\/qrcode-barcode-scanner@0\.13\.0"$/m.test(front), 'SKILL.md does not pin engine 0.13.0');
   const list = async (folder) => (await readdir(folder, { recursive: true }))
     .filter((file) => statSync(join(folder, file)).isFile()).sort();
   const files = await list(join(stage, 'skills', NAME));
@@ -239,7 +239,7 @@ await check('no unpinned adapter reference', async () => {
     `junie/${NAME}/mcp/.mcp.json`, 'goose/qrscan-extension.yaml', 'opencode/plugin.mjs', 'pi/extension.js', 'package.json'];
   for (const path of own) {
     for (const match of (await read(path)).matchAll(/@qrcode-ai-com\/qrcode-barcode-scanner-mcp(@\d+\.\d+\.\d+(?:-[\w.]+)?|@[A-Za-z][\w.-]*)?/g)) {
-      expect(match[1] === '@0.3.6', `${path} names ${match[0]}`);
+      expect(match[1] === '@0.3.7', `${path} names ${match[0]}`);
     }
     expect(!(await read(path)).includes('@latest'), `${path} names @latest`);
   }

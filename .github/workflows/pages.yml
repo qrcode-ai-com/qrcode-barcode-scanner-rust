@@ -150,6 +150,14 @@ jobs:
           # A page installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
+      # The site serves the engine's module, so it serves the package's license files too.
+      - name: The live page serves the package's license files and GS1 NOTICE
+        run: |
+          set -euo pipefail
+          for file in LICENSE LICENSE-APACHE-2.0 NOTICE; do
+            curl --silent --fail --location "$SITE$file.txt" |
+              cmp - "examples/web-vite/node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/$file"
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

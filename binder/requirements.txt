@@ -1,10 +1,10 @@
 # What a notebook host such as Binder installs before it opens examples/notebooks/: the
 # published package at an exact version. Each --hash is the SHA-256 of one wheel published on
 # PyPI for that version, so pip refuses any other file. The package has no dependency.
-qrcode-barcode-scanner==0.12.3 \
-    --hash=sha256:b111b6ae2ddcc5a8c2ba8476e512cd8b7bd3c1334a1fc64a3a306cceb01e9024 \
-    --hash=sha256:c897e030d51bbad3be64cc85a3f28358cadcbf62b5eb10650a332ad9229b77fe \
-    --hash=sha256:8dbcc6f8fbad3cbdc281c4623457604f077e26b1f84341fcedff5e91fd2ad079 \
-    --hash=sha256:d84cd87e9341e7e64e1f53242fcfa8086f9ecf0b738f01d3a61ec9ebb8ab21e0 \
-    --hash=sha256:34e6a299b28df20f631105e93af0ecb6b93708b25b42e041845aadecf973405e \
-    --hash=sha256:84707fe5d5452eea62d2c4c6ab57980226be76b6c7fd535b7ce56b670678e131
+qrcode-barcode-scanner==0.13.0 \
+    --hash=sha256:3f5b80a7ca4bb564913dc235a052defdbbdf28d63eae4ad4ddd112dd754a658e \
+    --hash=sha256:c776e51f510bb7c46bcb497ea1f5f1a3bed8e369ea8617486301776f03a68f20 \
+    --hash=sha256:d73344c23edc72c58aa604dd4a635e40dff97eb1ac85097716182753ab6b8496 \
+    --hash=sha256:7469646afc8778e50019bbc7cba3613f9b477e5c969f524aa82a2a2b0807174b \
+    --hash=sha256:4126e396f45ddf36e277332a21f146c1a6d307bb2930009e2c869747222ddba8 \
+    --hash=sha256:fc35beca4372a50514cb62b00b2df08699579b87df61a57a7150985733924f4b

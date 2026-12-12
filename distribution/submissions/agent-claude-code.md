@@ -32,6 +32,12 @@ engine 0.12.3, whose reports keep score contract 6. The values to send below now
 and MCP 0.3.6: send them once `v0.3.5` is on the plugin repository, with the commit that tag then
 carries.
 
+Updated on 2026-12-11: `v0.3.5` has been on the plugin repository since 3 December 2026. The
+next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, both MIT, on engine
+0.13.0 (`MIT AND Apache-2.0`), whose reports keep score contract 6. The values to send below now
+name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
+that tag then carries.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
@@ -67,10 +73,10 @@ and submit. Requirements stated there:
 | --- | --- | --- |
 | Source | Repository | `qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Source | Plugin path | leave empty (root) |
-| Source | Branch or tag | `main`, or the tag `v0.3.5`; a tag stays on its commit until it is moved |
+| Source | Branch or tag | `main`, or the tag `v0.3.6`; a tag stays on its commit until it is moved |
 | Listing details | read from `plugin.json` and the README | display name, description and author come from the manifest |
 | Data handling | personal data | The plugin reads only the image files the user names and keeps nothing. |
-| Data handling | data sent elsewhere | Nothing is sent during a scan. On first start, `npx` downloads `@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.6` from the npm registry. |
+| Data handling | data sent elsewhere | Nothing is sent during a scan. On first start, `npx` downloads `@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7` from the npm registry. |
 | Data handling | retention | None; npm keeps its package cache on the user's computer. |
 | Data handling | intended for people under 18 | the owner decides |
 | Compliance | contact email | the owner's address |

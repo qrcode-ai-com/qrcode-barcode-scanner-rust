@@ -125,7 +125,7 @@ test('the engine is the pinned npm package', () => {
   assert.equal(scanner.version, own.dependencies['@qrcode-ai-com/qrcode-barcode-scanner-wasm']);
   assert.equal(scanner.wasm_sha256, own.config.wasmSha256);
   assert.match(scanner.integrity, /^sha512-/);
-  assert.equal(scanner.license, 'MIT');
+  assert.equal(scanner.license, 'MIT AND Apache-2.0');
 });
 
 test('the built zip passes the inspection, and the inspection catches changes', { skip: !existsSync(ZIP) }, () => {

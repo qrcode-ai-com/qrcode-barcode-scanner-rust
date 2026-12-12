@@ -22,9 +22,9 @@ const wasmPath = require.resolve('@qrcode-ai-com/qrcode-barcode-scanner-wasm/qrc
 const wasmSha = createHash('sha256').update(readFileSync(wasmPath)).digest('hex');
 
 // Obsidian installs only main.js, so the engine's own license texts travel inside it: the
-// published package's LICENSE, LICENSE-APACHE-2.0 and THIRD-PARTY.md, byte for byte, in a
+// published package's LICENSE, LICENSE-APACHE-2.0, NOTICE and THIRD-PARTY.md, byte for byte, in a
 // closing comment.
-const notices = ['LICENSE', 'LICENSE-APACHE-2.0', 'THIRD-PARTY.md'].map((name) => {
+const notices = ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md'].map((name) => {
   const text = readFileSync(join(dirname(wasmPath), name), 'utf8');
   if (text.includes('*/')) throw new Error(`${name} of the engine package cannot sit in a comment`);
   return `----- ${engine.name}@${engine.version} · ${name} -----\n${text}`;
@@ -35,7 +35,7 @@ const banner = [
   ' * The plugin source is MIT. This file also embeds the published engine',
   ` * ${engine.name}@${engine.version} (${engine.license}), its WebAssembly module as base64 (sha256 ${wasmSha}).`,
   ` * That component keeps its own license; its source is https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v${engine.version}`,
-  ' * and its license texts close this file (also ENGINE-LICENSE, ENGINE-LICENSE-APACHE-2.0 and ENGINE-THIRD-PARTY.md in the plugin repository). */',
+  ' * and its license texts close this file (also ENGINE-LICENSE, ENGINE-LICENSE-APACHE-2.0, ENGINE-NOTICE and ENGINE-THIRD-PARTY.md in the plugin repository). */',
 ].join('\n');
 const footer = `/*!\n${notices.join('\n')}*/`;
 

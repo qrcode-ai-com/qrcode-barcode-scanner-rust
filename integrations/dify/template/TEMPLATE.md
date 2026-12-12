@@ -28,10 +28,11 @@ The plugin's tests (`pytest` in [integrations/dify](../README.md#develop)) check
 the tool it uses. The [Dify template job](../../../.github/workflows/integration-dify-template.yml)
 then runs it in Dify itself, with [template_in_dify.py](../tests/template_in_dify.py):
 
-1. It starts the `docker/` folder of the Dify 1.20.0 release (tag commit
-   `7bef4e1b2dc21b2c694d3243425dd3fa6288f916`) with Docker Compose, as that folder's README says,
-   with `FORCE_VERIFYING_SIGNATURE=false` so the plugin daemon accepts a package the Marketplace
-   has not signed.
+1. It starts the `docker/` folder of the Dify 1.20.0 release (release commit
+   `7bef4e1b2dc21b2c694d3243425dd3fa6288f916`; the tag, moved since to a commit that only removes
+   web font assets, holds the same `docker/` tree) with Docker Compose, as that folder's README
+   says, with `FORCE_VERIFYING_SIGNATURE=false` so the plugin daemon accepts a package the
+   Marketplace has not signed.
 2. It packages this plugin with the `dify-plugin` command line 0.6.15, pinned by sha256, and
    installs the package as **Plugins**, **Install plugin**, **Local package file** does.
 3. It imports this file unchanged through the console API. Dify 1.20.0 writes DSL 0.7.0 and
