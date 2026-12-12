@@ -2055,7 +2055,9 @@ and a `SOURCE.json` that names the engine commit. Deploy hosts build that tree.
 tree, on Linux x64 and arm64 runners, and saves it with its sha256 and config
 digest. Its consumers (`scripts/http-service-release.py consume`) run each
 image fresh with a read-only root filesystem, no capability and no route out,
-judge it from a second container with `distribution/http/test/consumer.mjs`
+and with four times the engine's time budgets (`QRSCAN_HTTP_BUDGET_SCALE=4`,
+recorded as `budget_scale` in the receipt) so that a slow runner does not cut
+a scan, judge it from a second container with `distribution/http/test/consumer.mjs`
 (the mixed QR code and Code 128 sample in fast, frame and full, raw and
 multipart, and with no mode, which must run fast, exact payloads, every
 refusal), check that it cannot reach the

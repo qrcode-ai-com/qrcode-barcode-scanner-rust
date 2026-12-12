@@ -54,12 +54,14 @@ jobs:
       # A deploy host builds the Dockerfile at the root with no build argument and sets PORT.
       - name: Build the image from the root of this repository
         run: docker build --tag qrscan-http .
+      # Four times the engine's time budgets, as the engine's own CI judges the image: a fast scan of
+      # the sample takes about as long as fast's 800 ms on a runner, which is not under test here.
       - name: Run it read-only on the port a host sets and judge it from outside
         run: |
           set -euo pipefail
           revision=$(python3 -c "import json; print(json.load(open('SOURCE.json'))['engine']['revision'])")
           docker run --detach --name qrscan-http --read-only --cap-drop ALL --security-opt no-new-privileges \
-            --env PORT=10000 --env QRSCAN_HTTP_MAX_CONCURRENT=1 --memory 512m \
+            --env PORT=10000 --env QRSCAN_HTTP_MAX_CONCURRENT=1 --env QRSCAN_HTTP_BUDGET_SCALE=4 --memory 512m \
             --health-interval 2s --publish 127.0.0.1:10000:10000 qrscan-http
           for _ in $(seq 60); do
             status=$(docker inspect --format '{{.State.Health.Status}}' qrscan-http)
