@@ -41,8 +41,10 @@ same license and notice texts as the qrscan 0.13.0 release archives, byte for by
 - Workflow: **Wasmer · WASI module** (`.github/workflows/wasmer.yml`).
 - Artifact: `qrscan-wasmer-package`, a folder with `wasmer.toml`, `README.md`, `LICENSE`,
   `qrscan.wasm`, `notices/` and `SHA256SUMS`.
-- `qrscan.wasm` sha256: the value both builds of a run print in its summary, from the v0.13.0
-  source in two directories; every run of the same source and toolchain must give it.
+- `qrscan.wasm` sha256: `73562e5b1ef8b66c58d43bc43f5675f2902814d9a2cac6d839a0257e9202e1c0`. Both
+  builds of run [48976812665](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48976812665),
+  in two directories, gave it from the v0.13.0 source; every later run of the same source and
+  toolchain must give it too.
 - The same run verified it under Wasmer: the truth set, the native comparison with qrscan
   0.13.0, the acceptance, the notices check and the removal receipt passed there.
 

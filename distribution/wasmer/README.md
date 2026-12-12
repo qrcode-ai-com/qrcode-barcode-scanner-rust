@@ -112,7 +112,7 @@ The workflow `.github/workflows/wasmer.yml` of the [engine repository](https://g
 
 The receipts of each run are kept as the artifact `qrscan-wasmer-receipts`.
 
-When the package moved to the 0.12.0 source, run [45404796632](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/45404796632) built the same module twice, sha256 `643009edfca35c7460dd807137cb9f9894689d57ccd1f593e970665a216618ef`. Under Wasmer 7.5.0 on Ubuntu 24.04 x64, all 35 truth cases passed with the same exit codes and detections as the native qrscan 0.12.0, and the acceptance on the mixed sample passed in the three profiles. The package Wasmer built held every notice, and `wasmer publish --dry-run` answered that no user was logged in.
+When the package moved to the 0.13.0 source, run [48976812665](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48976812665) built the same module twice, sha256 `73562e5b1ef8b66c58d43bc43f5675f2902814d9a2cac6d839a0257e9202e1c0`. Under Wasmer 7.5.0 on Ubuntu 24.04 x64, all 35 truth cases passed with the same exit codes and detections as the native qrscan 0.13.0, and the acceptance on the mixed sample passed in the three profiles. The package Wasmer built held `LICENSE`, the readme and every file of `notices/`, the GS1 `NOTICE`, `LICENSE-APACHE-2.0` and `LICENSING.md` among them, and `wasmer publish --dry-run` answered that no user was logged in.
 
 ## Publish it
 
