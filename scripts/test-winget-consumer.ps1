@@ -7,7 +7,7 @@ if (!$IsWindows -or !$env:RUNNER_TEMP -or [Runtime.InteropServices.RuntimeInform
 }
 
 $id = 'QRCodeAI.QRCodeBarcodeScanner'
-$scannerVersion = '0.12.3'
+$scannerVersion = '0.13.0'
 $clientVersion = '1.29.380'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $manifest = Join-Path $root "distribution/winget/manifests/q/QRCodeAI/QRCodeBarcodeScanner/$scannerVersion"
@@ -70,11 +70,13 @@ if (Get-Command qrscan.exe -CommandType Application -ErrorAction SilentlyContinu
     throw 'The consumer already has a qrscan executable.'
 }
 
+# The release this test qualifies: its Windows zip and the qrscan.exe inside it.
+$installerUrl = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$scannerVersion/qrcode-barcode-scanner-cli-$scannerVersion-x86_64-pc-windows-msvc.zip"
+$installerSha = 'c5e8e0ad6d120dcb582649ca3622e3ffeee2c9fc07847dbf72d6737a8e094a25'
+$executableSha = '9bf8fc3af52ce8c61e2639b6838eb85598973ab730b53bc27862f24f9ee73d2a'
+
 if ($PublicCatalogue) {
     $sourceUrl = 'https://cdn.winget.microsoft.com/cache'
-    $installerUrl = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-x86_64-pc-windows-msvc.zip'
-    $installerSha = '5ba12ddb907c5dbc9bdc369de91600dc6821a082b09521e87cfec99c3bdb4ed8'
-    $executableSha = 'df0153332af0a15b63fb2af5deda4978521084e303ee4d6ed5cce3ec11f3348c'
     $publicPackage = @('--id', $id, '--exact', '--version', $scannerVersion, '--source', 'winget')
     Confirm-PublicCatalogue
     & $winget install @publicPackage --scope user --architecture x64 --silent --accept-source-agreements --accept-package-agreements --disable-interactivity
@@ -94,7 +96,7 @@ $winGetRoot = Join-Path $env:LOCALAPPDATA 'Microsoft/WinGet'
 if (!$cli.StartsWith($winGetRoot, [StringComparison]::OrdinalIgnoreCase)) {
     throw "Unexpected installed executable: $cli"
 }
-if ($PublicCatalogue -and (Get-FileHash -LiteralPath $cli -Algorithm SHA256).Hash -ine $executableSha) {
+if ((Get-FileHash -LiteralPath $cli -Algorithm SHA256).Hash -ine $executableSha) {
     throw 'The installed qrscan executable SHA-256 does not match the qualified release.'
 }
 $banner = ((& $cli --version) -join "`n").Trim()
@@ -136,14 +138,14 @@ $receipt = [ordered]@{
     qrscan = $banner
     fixture_sha256 = $fixtureSha
     scan_profiles = @($results)
+    installer_url = $installerUrl
+    installer_sha256 = $installerSha
+    executable_sha256 = $executableSha
     uninstalled = $true
 }
 if ($PublicCatalogue) {
     $receipt.source = 'winget'
     $receipt.source_url = $sourceUrl
-    $receipt.installer_url = $installerUrl
-    $receipt.installer_sha256 = $installerSha
-    $receipt.executable_sha256 = $executableSha
 }
 else {
     $receipt.source = 'local-manifest'
