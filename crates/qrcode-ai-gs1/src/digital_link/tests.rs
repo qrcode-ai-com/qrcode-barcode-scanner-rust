@@ -1731,3 +1731,261 @@ fn escaping_keeps_the_unreserved_characters_only() {
         assert_eq!(percent_decode(query, Place::Query), value, "{value}");
     }
 }
+
+// --- why a URI is a plain URL ---------------------------------------------------------------
+
+/// The reason of a refused primary key value: the first check its value fails.
+fn refused_key(ai: &str, raw: &str) -> DigitalLinkRefusal {
+    let issue = value_issues(ai, raw)
+        .into_iter()
+        .next()
+        .unwrap_or_else(|| panic!("({ai}) {raw}: the value passes its checks"));
+    DigitalLinkRefusal::KeyValueRefused {
+        ai: ai.to_owned(),
+        issue,
+    }
+}
+
+fn not_a_key(ai: &str) -> DigitalLinkRefusal {
+    DigitalLinkRefusal::NotAPrimaryKey { ai: ai.to_owned() }
+}
+
+#[test]
+fn each_refused_form_says_why() {
+    let cases = [
+        // a convenience alpha, removed in URI Syntax 1.3.0, read only by the legacy option
+        (
+            "https://example.com/gtin/09520123456788",
+            DigitalLinkRefusal::RemovedForm,
+        ),
+        // (02), (03) and (8026) have no dlpkey: they name no Digital Link primary key
+        (
+            "https://example.com/02/09520123456788?37=10",
+            not_a_key("02"),
+        ),
+        ("https://example.com/03/09520123456788", not_a_key("03")),
+        (
+            "https://example.com/8026/095201234567880102?37=1",
+            not_a_key("8026"),
+        ),
+        // (8006) piece 03 of a total of 02: the pieceoftotal check refuses the key
+        (
+            "https://example.com/8006/095201234567880302",
+            refused_key("8006", "095201234567880302"),
+        ),
+        // an SSCC whose check digit is wrong
+        (
+            "https://example.com/00/195201234567891235",
+            refused_key("00", "195201234567891235"),
+        ),
+    ];
+    for (uri, reason) in cases {
+        assert_eq!(parse(uri, false), None, "{uri}");
+        assert_eq!(refusal(uri, false), Some(reason), "{uri}");
+    }
+}
+
+#[test]
+fn a_uri_without_an_allowed_scheme_or_a_host_says_so() {
+    for uri in [
+        "",
+        "not a url",
+        "example.com/01/09520123456788",
+        "ftp://example.com/01/09520123456788",
+        "https:/example.com/01/09520123456788",
+        "http://",
+        "https:///01/09520123456788",
+    ] {
+        assert_eq!(
+            refusal(uri, false),
+            Some(DigitalLinkRefusal::NoSchemeOrHost),
+            "{uri}"
+        );
+    }
+}
+
+#[test]
+fn a_path_that_does_not_end_in_ai_pairs_names_no_ai() {
+    for uri in [
+        "https://example.com",
+        "https://example.com/",
+        "https://example.com/about/us",
+        "https://example.com?01=09520123456788",
+        "https://example.com#/01/09520123456788",
+        "https://example.com/01/09520123456788/foo",
+        // without the legacy option, `gtin` is no AI
+        "https://a/gtin/123",
+    ] {
+        assert_eq!(
+            refusal(uri, false),
+            Some(DigitalLinkRefusal::NoApplicationIdentifier),
+            "{uri}"
+        );
+    }
+    // the walk reads `/15/post` as a pair, as parse_digital_link's walk does: (15) is an AI
+    assert_eq!(
+        refusal("https://example.com/2024/01/15/post", false),
+        Some(not_a_key("15"))
+    );
+}
+
+#[test]
+fn the_rightmost_refused_key_outranks_an_ai_that_is_no_key() {
+    // (10) is no primary key, but the (01) left of it is one, and its check digit is wrong
+    assert_eq!(
+        refusal("https://example.com/01/09520123456787/10/LOT1", false),
+        Some(refused_key("01", "09520123456787"))
+    );
+    // two keys, both refused: the rightmost one is the reason
+    assert_eq!(
+        refusal(
+            "https://example.com/00/195201234567891235/01/09520123456787",
+            false
+        ),
+        Some(refused_key("01", "09520123456787"))
+    );
+}
+
+#[test]
+fn a_trailing_slash_keeps_the_more_telling_reason() {
+    // read as written, (01) has an empty value; read without the slash, no pair is left
+    assert_eq!(
+        refusal("https://example.com/01/", false),
+        Some(refused_key("01", ""))
+    );
+    // read as written, the walk stops at once; read without the slash, the key is refused
+    assert_eq!(
+        refusal("https://example.com/01/09520123456787/", false),
+        Some(refused_key("01", "09520123456787"))
+    );
+    assert_eq!(
+        refusal("https://example.com/02/09520123456788/", false),
+        Some(not_a_key("02"))
+    );
+}
+
+#[test]
+fn a_decoded_nul_in_a_key_value_is_the_reason() {
+    let raw = "1231231231233%003";
+    assert_eq!(
+        refusal(&format!("https://a/01/{raw}"), false),
+        Some(DigitalLinkRefusal::KeyValueRefused {
+            ai: "01".to_owned(),
+            issue: wire(
+                IssueCode::DlDecodedNul,
+                &format!("AI (01) value '{raw}': percent-decoding gives a NUL character"),
+            ),
+        })
+    );
+}
+
+#[test]
+fn the_legacy_option_walks_its_own_forms() {
+    // read by the legacy option: nothing refused it there
+    assert_eq!(
+        refusal("https://example.com/gtin/09520123456788", true),
+        None
+    );
+    assert_eq!(refusal("https://example.com/01/9520123456788", true), None);
+    // a GTIN of 13 digits is a removed form without the option
+    assert_eq!(
+        refusal("https://example.com/01/9520123456788", false),
+        Some(DigitalLinkRefusal::RemovedForm)
+    );
+    // under the option, a convenience alpha names its AI, whose value can still be refused
+    assert_eq!(
+        refusal("https://a/gtin/123", true),
+        Some(refused_key("01", "123"))
+    );
+}
+
+#[test]
+fn the_reasons_read_as_stable_sentences() {
+    let cases = [
+        (
+            DigitalLinkRefusal::NoSchemeOrHost,
+            "not a GS1 Digital Link URI: no http or https scheme, or no host",
+        ),
+        (
+            DigitalLinkRefusal::NoApplicationIdentifier,
+            "not a GS1 Digital Link URI: the path does not end in /AI/value pairs",
+        ),
+        (
+            not_a_key("02"),
+            "not a GS1 Digital Link URI: the path names AI (02), which is not a Digital Link \
+             primary key",
+        ),
+        (
+            DigitalLinkRefusal::KeyValueRefused {
+                ai: "00".to_owned(),
+                issue: "an issue".to_owned(),
+            },
+            "not a GS1 Digital Link URI: the path names the primary key (00), whose value is \
+             refused: an issue",
+        ),
+        (
+            DigitalLinkRefusal::RemovedForm,
+            "a form GS1 Digital Link URI Syntax 1.3.0 removed (a convenience alpha, or a GTIN \
+             of 8, 12 or 13 digits): the legacy option reads it",
+        ),
+    ];
+    for (reason, text) in cases {
+        assert_eq!(reason.to_string(), text);
+    }
+}
+
+/// Every URI this module's tests write, read from its own source.
+fn uris_of_this_module() -> Vec<&'static str> {
+    include_str!("tests.rs")
+        .split('"')
+        .skip(1)
+        .step_by(2)
+        .filter(|literal| literal.starts_with("http"))
+        .collect()
+}
+
+#[test]
+fn a_reason_is_given_exactly_when_a_uri_is_not_read() {
+    let uris = uris_of_this_module();
+    assert!(uris.len() > 150, "{} URIs", uris.len());
+    for uri in uris {
+        for legacy in [false, true] {
+            assert_eq!(
+                refusal(uri, legacy).is_none(),
+                parse(uri, legacy).is_some(),
+                "{uri} legacy={legacy}"
+            );
+        }
+    }
+}
+
+proptest! {
+    #[test]
+    fn a_reason_is_given_exactly_when_a_walked_path_is_not_read(
+        scheme in "(https?://|HTTPS://|ftp://|)",
+        host in "(example\\.com|a|)",
+        path in proptest::collection::vec(
+            "(01|02|03|00|8006|8026|10|21|414|gtin|ser|about|09520123456788|09520123456787|\
+             9520123456788|095201234567880302|195201234567891235|006141411234567890|LOT1|%00|)",
+            0..6,
+        ),
+        query in proptest::option::of("(37=10|17=271231;3103=000500|utm_source=x|01=1)"),
+        legacy in any::<bool>(),
+    ) {
+        let mut uri = format!("{scheme}{host}");
+        for segment in &path {
+            uri.push('/');
+            uri.push_str(segment);
+        }
+        if let Some(query) = query {
+            uri.push('?');
+            uri.push_str(&query);
+        }
+        let reason = refusal(&uri, legacy);
+        prop_assert_eq!(reason.is_none(), parse(&uri, legacy).is_some(), "{}", uri);
+        if reason == Some(DigitalLinkRefusal::RemovedForm) {
+            prop_assert!(!legacy);
+            prop_assert!(parse(&uri, true).is_some());
+        }
+    }
+}

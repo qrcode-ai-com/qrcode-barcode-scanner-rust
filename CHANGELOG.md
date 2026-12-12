@@ -41,6 +41,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's
   `element_string` is now written by it, with the same output.
+- **`qrcode-ai-gs1` says why a URI is no Digital Link.**
+  `digital_link_refusal(url, legacy)` answers `None` exactly when
+  `parse_digital_link` reads the URI, and otherwise a `DigitalLinkRefusal`:
+  no `http` or `https` scheme or no host, a path that does not end in
+  `/AI/value` pairs, an AI that is no Digital Link primary key (such as
+  (02), (03) or (8026)), a primary key whose value fails a check (with the
+  first issue it raises, a check digit or a `pieceoftotal` for instance), or
+  a form URI Syntax 1.3.0 removed, which the legacy option reads. Each reason
+  displays as stable wording, and the `serde` feature serializes it, tagged
+  by `reason`. What `parse_digital_link` returns does not change (#419).
 - **Every binding but Flutter takes the retail mode.** Node `retail`, WASM
   `retail` (a new last positional argument, #12 of `scan_image` and #14 of
   `scan_frame`, and a named option of `scan`, `scanFrame` and the example
