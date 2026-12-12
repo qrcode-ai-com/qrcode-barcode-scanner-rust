@@ -37,6 +37,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   that asks for packs pays it on each image whose pyramid reads a GS1 Data
   Matrix. `off`, the default, walks as before. A pyramid that reads no QR
   Code and no GS1 Data Matrix still ends the walk, with the option too.
+- **`qrcode-ai-gs1` classifies the GS1 Prefix of a GTIN.**
+  `gs1_prefix_range(gtin)` reads 8, 12, 13 or 14 digits and answers a
+  `Gs1PrefixRange` after GS1 General Specifications 26.0: Table 1-4 for the
+  GS1 Prefix of the 13-digit form (a 14-digit value is read after its
+  indicator digit), Table 1-5 for the GS1-8 Prefix of a GTIN-8, also when it
+  is zero-filled to 12, 13 or 14 digits. `is_restricted_circulation` tells a
+  Restricted Circulation Number (§1.2.2.2.1, GS1 Prefixes 02, 04, 20 to 29
+  and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299) from a GTIN. Nothing
+  the scanner reports changes.
 - **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's

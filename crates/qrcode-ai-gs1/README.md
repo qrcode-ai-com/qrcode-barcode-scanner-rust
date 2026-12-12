@@ -51,6 +51,8 @@ To prepare a test symbol with a known payload, use the [QR code generator](https
 - **GS1 Digital Link URIs**, on any host and below any path prefix, read and written offline:
   the primary key and its qualifiers in the path, the data attributes in the query string, the
   element string the URI states and its canonical form on `https://id.gs1.org`.
+- **GS1 Prefixes**: what the GS1 Prefix of a GTIN says the number is for, a GS1 Company
+  Prefix, a GTIN-8, a Restricted Circulation Number, books, coupons or a reserved range.
 
 Nothing here fails: each problem becomes one issue string that names the AI and cites the rule
 it breaks. A requirement that another symbol on the same item may meet is reported apart, in
@@ -93,6 +95,26 @@ assert!(wrong.issues[0].contains("check digit"));
 assert_eq!(wrong.gtin.as_deref(), Some("09506000134353"));
 ```
 
+## Classify a GS1 Prefix
+
+```rust
+use qrcode_ai_gs1::{Gs1PrefixRange, gs1_prefix_range};
+
+// An EAN-13 under GS1 Prefix 20 to 29 is a Restricted Circulation Number, valid only in the
+// area its GS1 Member Organisation defines: no GTIN, and no AI may carry it.
+let range = gs1_prefix_range("2012345000008");
+assert_eq!(range, Some(Gs1PrefixRange::RestrictedWithinRegion));
+assert!(range.is_some_and(Gs1PrefixRange::is_restricted_circulation));
+
+// A GTIN-8 keeps its range in every length that holds it, AI (01) included.
+assert_eq!(gs1_prefix_range("95012346"), Some(Gs1PrefixRange::Gtin8));
+assert_eq!(gs1_prefix_range("00000095012346"), Some(Gs1PrefixRange::Gtin8));
+```
+
+`gs1_prefix_range` reads 8, 12, 13 or 14 digits after Tables 1-4 and 1-5 of the GS1 General
+Specifications, without checking the check digit. The `serde` feature serializes the range as a
+snake-case string.
+
 ## Convert a Digital Link URI
 
 ```rust
@@ -123,7 +145,7 @@ removed (the convenience alphas such as `/gtin/`), each with an issue.
 
 | Standard | Version | What it gives this crate |
 |---|---|---|
-| GS1 General Specifications | Release 26.0 (January 2026) | The AIs, the check digit (7.9.1) and the section each issue cites |
+| GS1 General Specifications | Release 26.0 (January 2026) | The AIs, the check digit (7.9.1), the GS1 Prefix ranges (Tables 1-4 and 1-5) and the section each issue cites |
 | GS1 Barcode Syntax Dictionary and GS1 Barcode Syntax Tests | Release 2026-01-27 | The AI table, the linters and the association rules |
 | GS1 Digital Link URI Syntax | 1.7.0 | Reading, checking and writing Digital Link URIs |
 
