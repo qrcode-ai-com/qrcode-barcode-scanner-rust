@@ -8,7 +8,8 @@
 //! path is decompressed with its keys unverified (the reference does not decompress), and
 //! generated query attributes
 //! are in the lexical order of their AIs (4.12; the reference keeps the predefined-length
-//! ones first). Query parameters are separated by `&` only, as the reference separates them.
+//! ones first). Query parameters are separated by `&` or `;`, as the grammar of URI Syntax
+//! 1.7.0 §4.11 allows (the reference separates them by `&` only).
 //!
 //! The reference's test GTINs, 12312312312333 and 12312312312326, are Restricted Circulation
 //! Numbers (GS1 Prefix 23 after the indicator digit, Table 1-4), which no AI may carry
@@ -385,7 +386,7 @@ fn query_attributes_are_ais_in_the_uris_order_and_sorted_in_the_canonical_form()
 }
 
 #[test]
-fn ampersands_separate_parameters_and_empty_ones_are_skipped() {
+fn ampersands_and_semicolons_separate_parameters_and_empty_ones_are_skipped() {
     let expected = [
         ("01", "09520123456788"),
         ("17", "271231"),
@@ -394,6 +395,11 @@ fn ampersands_separate_parameters_and_empty_ones_are_skipped() {
     for uri in [
         "https://example.com/01/09520123456788?17=271231&3103=000500",
         "https://example.com/01/09520123456788?&&17=271231&&3103=000500&&",
+        // `queryStringDelim = "&" / ";"` (URI Syntax 1.7.0 §4.11): either, or both mixed
+        "https://example.com/01/09520123456788?17=271231;3103=000500",
+        "https://example.com/01/09520123456788?17=271231;&3103=000500",
+        "https://example.com/01/09520123456788?;17=271231&;3103=000500;",
+        "https://example.com/01/09520123456788?;;17=271231;;3103=000500;;",
     ] {
         assert_conformant(
             uri,
@@ -408,20 +414,27 @@ fn ampersands_separate_parameters_and_empty_ones_are_skipped() {
         "00006141411234567890",
         "https://id.gs1.org/00/006141411234567890",
     );
-    // a `;` belongs to its value, as the reference engine reads it (CSET 82 holds it)
+    // a `;` inside a value is escaped, `%3B`, as the canonical form writes it (CSET 82
+    // holds it): the URI reads back to the same value
     assert_conformant(
-        "https://example.com/01/09520123456788?99=A;B",
+        "https://example.com/01/09520123456788?99=A%3BB",
         &[("01", "09520123456788"), ("99", "A;B")],
         "010952012345678899A;B",
         "https://id.gs1.org/01/09520123456788?99=A%3BB",
     );
-    let dl = link("https://example.com/01/09520123456788?17=271231;3103=000500");
-    assert_eq!(dl.issues, value_issues("17", "271231;3103=000500"));
+    // a bare `;` ends the value: what follows is a parameter of its own, here no AI
+    let dl = link("https://example.com/01/09520123456788?99=A;B");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(pairs(&dl), [("01", "09520123456788"), ("99", "A")]);
+    assert_eq!(dl.ignored, ["B"]);
+    // the elements of a `;`-separated query string convert back with `&`
+    let dl = link("https://example.com/01/09520123456788?3103=000500;17=271231;src=mail");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(dl.ignored, ["src=mail"]);
     assert_eq!(
-        pairs(&dl),
-        [("01", "09520123456788"), ("17", "271231;3103=000500")]
+        dl.canonical.as_deref(),
+        Some("https://id.gs1.org/01/09520123456788?17=271231&3103=000500")
     );
-    assert_eq!(dl.element_string, None);
 }
 
 #[test]

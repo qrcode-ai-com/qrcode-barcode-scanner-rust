@@ -16,8 +16,8 @@ homepage.workspace = true
 authors.workspace = true
 
 [features]
-# Serialize and Deserialize for Gs1Element and DigitalLinkRefusal; the scanner's `serde`
-# feature turns it on.
+# Serialize and Deserialize for Gs1Element, DigitalLinkRefusal and Gs1PrefixRange; the
+# scanner's `serde` feature turns it on.
 serde = ["dep:serde"]
 
 [dependencies]

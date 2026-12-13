@@ -127,6 +127,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   Retail packs take only conformant symbols, so such a symbol no longer
   joins one.
 
+- **A Digital Link query string may separate its parameters with `;`.**
+  URI Syntax 1.7.0 §4.11 makes `&` and `;` the two query string delimiters,
+  and `qrcode-ai-gs1` now splits on both, so
+  `?17=271231;3103=000500` reads (17) and (3103) with no issue, where 0.13.0
+  read one value `271231;3103=000500` and reported a length error on (17).
+  This departs from the GS1 Syntax Engine, which splits on `&` alone. A `;`
+  inside a value is written `%3B`, as `canonical` already wrote it; a bare
+  one now ends the value. `canonical` keeps `&` (#417).
+
 - **The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0
   text.** pana, the analyzer pub.dev runs on an upload, reads licenses from
   that one file and finds both in it; this takes effect from the next

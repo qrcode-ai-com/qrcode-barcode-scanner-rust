@@ -183,8 +183,11 @@ per GS1 Digital Link URI Syntax 1.7.0:
   character set whose first four characters are digits, so a path that
   only looks like one (`/reports/8004/2024-q3`) is a conformant Digital
   Link: nothing in the URI tells the two apart.
-- **Query string.** Parameters are separated by `&`, as the reference
-  GS1 Syntax Engine separates them: a `;` belongs to its value. A
+- **Query string.** Parameters are separated by `&` or `;`, the two
+  delimiters of the URI grammar (URI Syntax 1.7.0 §4.11,
+  `queryStringDelim`), where the reference GS1 Syntax Engine splits on
+  `&` alone; a `;` inside a value is written `%3B`, as `canonical`
+  writes it, and empty parameters are skipped. A
   parameter whose key is all digits is an AI, its value empty when it has
   no `=` (`?17`, an issue): one the dictionary does not define is an
   issue, one the dictionary does not permit as a data attribute (its
