@@ -1,10 +1,58 @@
 //! What the GS1 Prefix of a GTIN says the number is for: GS1 General Specifications 26.0,
 //! §1.2.3.1 (Table 1-4, the GS1 Prefix of a 13-digit form) and §1.2.3.2 (Table 1-5, the GS1-8
-//! Prefix of an 8-digit GTIN), with §1.2.2.2.1 for Restricted Circulation Numbers.
+//! Prefix of an 8-digit GTIN), with §1.2.2.2.1 for Restricted Circulation Numbers, which only
+//! an EAN/UPC symbol may carry and no AI.
 
+use std::collections::BTreeSet;
 use std::iter;
 
 use crate::Gs1PrefixRange;
+use crate::element::Element;
+use crate::issue::{Issue, IssueCode};
+
+/// The AIs whose value starts with a GTIN-14: the GTIN of a trade item (01), of the trade items
+/// a logistic unit holds (02), of a made-to-order trade item (03), and the GTIN of the trade
+/// item whose pieces (8006) and (8026) identify.
+const GTIN_AIS: [&str; 5] = ["01", "02", "03", "8006", "8026"];
+
+/// §1.2.2.2.1: a Restricted Circulation Number is no GTIN, and no AI may carry one. One issue
+/// for each AI whose GTIN is one (Table 1-4 or 1-5 read after the indicator digit), in the
+/// order of the elements, once for a repeated AI and value. A value too short to hold a GTIN
+/// or with another character than a digit in it is left to the checks of its value.
+pub(crate) fn restricted_circulation(elements: &[Element<'_>]) -> Vec<Issue> {
+    let mut reported = BTreeSet::new();
+    let mut issues = Vec::new();
+    for element in elements {
+        let (ai, value) = (element.ai(), element.value());
+        if !GTIN_AIS.contains(&ai) {
+            continue;
+        }
+        let Some(gtin) = value.get(..14) else {
+            continue;
+        };
+        let scope = match range(gtin) {
+            Some(Gs1PrefixRange::RestrictedWithinRegion) => "a geographic region",
+            Some(Gs1PrefixRange::RestrictedWithinCompany) => "a company",
+            _ => continue,
+        };
+        if !reported.insert((ai, gtin)) {
+            continue;
+        }
+        let subject = if gtin.len() == value.len() {
+            format!("AI ({ai}) value '{value}'")
+        } else {
+            format!("AI ({ai}) value '{value}': its GTIN part '{gtin}'")
+        };
+        issues.push(Issue::new(
+            IssueCode::RestrictedCirculationNumber,
+            format!(
+                "{subject} is a Restricted Circulation Number for use within {scope}, not a \
+                 GTIN: no AI may carry one"
+            ),
+        ));
+    }
+    issues
+}
 
 /// The range of the GS1 Prefix of `gtin`: 8, 12, 13 or 14 ASCII digits, else `None`.
 pub(crate) fn range(gtin: &str) -> Option<Gs1PrefixRange> {

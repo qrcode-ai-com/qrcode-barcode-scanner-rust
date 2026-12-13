@@ -25,7 +25,7 @@ use super::dict::{self, AiEntry};
 use super::element::Element;
 use super::issue::{Issue, IssueCode};
 use super::parse::check_value;
-use super::{Gs1Element, assoc, check_digit_of};
+use super::{Gs1Element, assoc, check_digit_of, prefix};
 
 /// The stem of the canonical URI (4.12).
 pub(crate) const CANONICAL_STEM: &str = "https://id.gs1.org";
@@ -439,10 +439,10 @@ fn read_query(
     ignored
 }
 
-/// The association rules over every element of the URI: the errors pushed to `issues`, the
-/// item's requisites returned. A repeated AI is already an issue of the URI whatever its
-/// values, and the payment reference a payment slip key lacks in the path is already the
-/// key-qualifier issue.
+/// The association rules over every element of the URI, and the rule that no AI carries a
+/// Restricted Circulation Number: the errors pushed to `issues`, the item's requisites
+/// returned. A repeated AI is already an issue of the URI whatever its values, and the payment
+/// reference a payment slip key lacks in the path is already the key-qualifier issue.
 fn associations(path_ais: &[&str], found: &[Found], issues: &mut Vec<Issue>) -> Vec<String> {
     let elements: Vec<Element<'_>> = found
         .iter()
@@ -466,6 +466,7 @@ fn associations(path_ais: &[&str], found: &[Found], issues: &mut Vec<Issue>) -> 
             issues.push(issue);
         }
     }
+    issues.extend(prefix::restricted_circulation(&elements));
     requisites
 }
 

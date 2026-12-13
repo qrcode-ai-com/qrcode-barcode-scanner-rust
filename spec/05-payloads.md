@@ -38,7 +38,7 @@ Code and Data Matrix is not conformant, with the carrier issue first
 |---|---|---|
 | `url` | `http://` / `https://` (case-insensitive) | `url` |
 | `gs1_digital_link` | URL whose path holds a GS1 Digital Link (below) | `url`, `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?`, `element_string?`, `canonical?`, `ignored[]?`, `compressed?` |
-| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, DataBar Limited, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `conformant`, `issues[]`, `requisites[]?`, `digital_link?` |
+| `gs1` | FNC1-in-first-position symbol (`content.fnc1` `first`), a GS1 linear carrier (EAN/UPC, DataBar, DataBar Limited, bracketed DataBar Expanded, ITF-14: routing above) OR sniffed element string (symbols without FNC1 only) | `elements[]`, `gtin`, `restricted_circulation?`, `conformant`, `issues[]`, `requisites[]?`, `digital_link?` |
 | `wifi` | `WIFI:` | `ssid`, `security`, `password?`, `hidden` |
 | `email` | `mailto:` / `MATMSG:` | `to`, `subject?`, `body?` |
 | `sms` | `sms:` / `SMSTO:` | `number`, `body?` |
@@ -60,7 +60,20 @@ Both GS1 kinds carry the same verdict shape:
 - `elements`: parsed `{ai, value}` pairs in symbol order. An AI that the
   dictionary does not define is left out (its issue says so).
 - `gtin`: the AI 01 value when present — **as written**; check
-  `conformant`/`issues` before trusting it.
+  `conformant`/`issues` before trusting it. For an EAN/UPC symbol, its
+  digits zero-filled to 14, also when they are a Restricted Circulation
+  Number (`restricted_circulation`).
+- `restricted_circulation`: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose
+  digits are a **Restricted Circulation Number** (RCN), not a GTIN
+  (GenSpecs 1.2.2.2.1): the scope it is valid in, `region` (GS1 Prefixes
+  02 and 20 to 29: one geographic region, under rules its GS1 Member
+  Organisation sets, such as variable-measure items) or `company` (GS1
+  Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299: one
+  company, for its own use). These four symbols are the only ones that may
+  carry an RCN, so it is no issue there and the payload stays conformant,
+  with `elements` and `gtin` as for a GTIN; it has no `digital_link`, since
+  no AI may carry an RCN. The key is absent for any other number and any
+  other payload, so a report without an RCN keeps its bytes.
 - `conformant`: `true` exactly when `issues` is empty: every element was
   read and validated against the GS1 Barcode Syntax Dictionary (below),
   the elements of the symbol satisfy the association rules that hold
@@ -111,6 +124,17 @@ Syntax Engine checks them:
   must not appear together (`ex=`, 4.13.1), repeated AIs with different
   values, and a serial component required beside a digital signature
   (8030, which signs the symbol's own data).
+- **Restricted Circulation Numbers** (GenSpecs 1.2.2.2.1), issues: only an
+  EAN-13, EAN-8, UPC-A or UPC-E symbol may carry an RCN, never an AI. A
+  GTIN-keyed AI, (01), (02), (03) and the GTIN part of (8006) and (8026),
+  whose GS1 Prefix after the indicator digit is that of an RCN (Tables 1-4
+  and 1-5) gets one issue, `"AI (01) value '02012345000001' is a Restricted
+  Circulation Number for use within a geographic region, not a GTIN: no AI
+  may carry one (GenSpecs 1.2.2.2.1)"`, in a GS1 DataBar, an ITF-14, an
+  FNC1 element string and a Digital Link URI alike. The GS1 Syntax Engine
+  does not check GS1 Prefix ranges: this is the scanner's own rule, and the
+  reference's test GTIN `12312312312333` (GS1 Prefix 23 after its indicator
+  digit) is one such number.
 - **Requirements of the trade item** (GenSpecs 4.13.2), requisites: the
   required companions of an AI (`req=`: a lot or a date without the key
   it qualifies, a count (37) without its SSCC (00)), and the measure that
@@ -183,7 +207,8 @@ per GS1 Digital Link URI Syntax 1.7.0:
   variable-length value that another follows) and `canonical` the URI on
   `https://id.gs1.org`: the path as the URI orders it, the data attributes
   in the lexical order of their AIs (4.12). A `gs1` element string with no
-  issue gets `digital_link`, its URI on `https://id.gs1.org`: the first
+  issue, other than an EAN/UPC symbol's RCN, gets `digital_link`, its URI
+  on `https://id.gs1.org`: the first
   primary key, the longest sequence of its qualifiers in the path (the
   first in lexical order on a tie), every other AI in the query string in
   the lexical order of the AIs, as in `canonical` (the reference engine
@@ -241,6 +266,7 @@ per GS1 Digital Link URI Syntax 1.7.0:
 | FNC1 in first position (QR, Data Matrix, GS1-128), every element valid | `gs1` | `true` | `content.fnc1` = `first` | an element string whose every element passed the syntax checks above; `fnc1: first` says the symbol signals GS1 mode, not where its indicator stands |
 | FNC1 in first position in a symbology that is no GS1 data carrier (Aztec Code `]z1`) | `gs1` | `false` + the carrier issue first | `content.fnc1` = `first` and `symbology` | the data is GS1 element strings, read and checked, in a symbol GS1 applications do not expect: print it as GS1 DataMatrix or GS1 QR Code |
 | GS1 linear carrier (EAN/UPC, DataBar, DataBar Limited, DataBar Expanded, ITF-14), every element valid | `gs1` | `true` | `symbology` (`content.fnc1` absent) | the symbology carries GS1 data by definition: no FNC1 to signal. A DataBar whose decoder reports a linkage flag is `false`, with that issue: read the 2D component with another reader. The pinned decoder does not report the flag, so a DataBar printed with a composite component is its GTIN, `true`. Never advise regenerating these. |
+| EAN/UPC symbol whose digits are a Restricted Circulation Number | `gs1` | `true` | `restricted_circulation` (`region` or `company`) | a number valid only in its region or company (variable-measure or in-store items), not a GTIN: no `digital_link`. The same number under an AI (a GS1 DataBar, an ITF-14, an element string, a Digital Link URI) is `false`, with the RCN issue: GS1 permits it in EAN/UPC symbols only. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
 | GS1 Digital Link URI in a symbology that is no Digital Link carrier (Aztec Code, PDF417, Code 128, rMQR …) | `gs1_digital_link` | `false` + the carrier issue first | `symbology` | the URI works as a link, but GS1 applications expect a Digital Link in a QR Code or a Data Matrix only: print `canonical` in one of them |
 | GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |

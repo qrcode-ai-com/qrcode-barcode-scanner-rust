@@ -40,6 +40,15 @@ export type StressAxis = "resolution" | "blur" | "contrast" | "perspective" | "r
 /** One GS1 `(AI, value)` element string. */
 export interface Gs1Element { ai: string; value: string }
 
+/**
+ * Where a Restricted Circulation Number is valid (GenSpecs 1.2.2.2.1):
+ * `region`, one geographic region under rules its GS1 Member Organisation
+ * sets (GS1 Prefixes 02 and 20 to 29); `company`, one company for its own
+ * use (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to
+ * 299).
+ */
+export type RestrictedCirculation = "region" | "company";
+
 export type Payload =
   | { kind: "url"; url: string }
   | { kind: "wifi"; ssid: string; security: string; password: string | null; hidden: boolean }
@@ -60,9 +69,16 @@ export type Payload =
    * https://id.gs1.org (DL URI Syntax 1.7.0 §4.12), absent when the element
    * string has an issue, no primary key, an AI a Digital Link does not
    * carry as a data attribute, or a key without the qualifier its path
-   * requires (a payment slip, 415, without its reference, 8020).
+   * requires (a payment slip, 415, without its reference, 8020), and for a
+   * Restricted Circulation Number.
+   * `restricted_circulation`: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose
+   * digits are a Restricted Circulation Number, not a GTIN (GenSpecs
+   * 1.2.2.2.1): the scope it is valid in. Only these four symbols may carry
+   * one, so it is no issue there; under an AI (any other GS1 carrier, a
+   * Digital Link URI) it is an issue. `gtin` keeps the digits zero-filled to
+   * 14. Absent otherwise.
    */
-  | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; digital_link?: string }
+  | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; restricted_circulation?: RestrictedCirculation; conformant: boolean; issues: string[]; requisites?: string[]; digital_link?: string }
   /**
    * GS1 Digital Link URI (DL URI Syntax 1.7.0) on any host and under any
    * path prefix: the rightmost primary key with a valid value roots its

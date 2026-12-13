@@ -9,6 +9,11 @@
 //! generated query attributes
 //! are in the lexical order of their AIs (4.12; the reference keeps the predefined-length
 //! ones first). Query parameters are separated by `&` only, as the reference separates them.
+//!
+//! The reference's test GTINs, 12312312312333 and 12312312312326, are Restricted Circulation
+//! Numbers (GS1 Prefix 23 after the indicator digit, Table 1-4), which no AI may carry
+//! (General Specifications 1.2.2.2.1), a rule the reference does not check: they are 19523123123336 and
+//! 19523123123329 here, GTINs under GS1 Prefix 952, kept for examples.
 
 use proptest::prelude::*;
 
@@ -134,12 +139,12 @@ fn any_host_form_is_accepted() {
         "0xC0.0xA8.0x01.0x01",
         "[2001:db8::1]",
     ] {
-        let uri = format!("https://{host}/01/12312312312333");
+        let uri = format!("https://{host}/01/19523123123336");
         assert_conformant(
             &uri,
-            &[("01", "12312312312333")],
-            "0112312312312333",
-            "https://id.gs1.org/01/12312312312333",
+            &[("01", "19523123123336")],
+            "0119523123123336",
+            "https://id.gs1.org/01/19523123123336",
         );
     }
 }
@@ -171,7 +176,7 @@ fn a_url_without_a_valid_primary_key_is_a_plain_url() {
         "https://example.com/01/09520123456789",
         "https://example.com/2024/01/09520123456789",
         "https://a/01/2112345678900",
-        "https://a/01/12312312312333<bad",
+        "https://a/01/19523123123336<bad",
         "https://a/01/1231231231233%003",
         "https://a/253/1231231231232TEST56789012345678",
         "https://blog.example.com/2026/01/20261205-news",
@@ -179,12 +184,12 @@ fn a_url_without_a_valid_primary_key_is_a_plain_url() {
         "https://example.com/01/09520123456788/89/ABC123?99=XYZ",
         "https://example.com/0123/456789012340123",
         "https://example.com/2024/01/15/post",
-        "https://a/01//12312312312333",
+        "https://a/01//19523123123336",
         "https://example.com/01/09520123456788/foo",
         "https://example.com/01/09520123456788/10",
         // the convenience alphas are read only by the legacy option
-        "https://a/gtin/12312312312333",
-        "https://a/gtin/12312312312333/ser/ABC123",
+        "https://a/gtin/19523123123336",
+        "https://a/gtin/19523123123336/ser/ABC123",
     ] {
         assert_plain(uri);
     }
@@ -207,15 +212,15 @@ fn the_rightmost_valid_primary_key_roots_the_path() {
     );
     // the walk passes over a qualifier pair to find the key
     assert_conformant(
-        "https://a/stem/01/12312312312333/22/TEST/10/ABC/21/XYZ",
+        "https://a/stem/01/19523123123336/22/TEST/10/ABC/21/XYZ",
         &[
-            ("01", "12312312312333"),
+            ("01", "19523123123336"),
             ("22", "TEST"),
             ("10", "ABC"),
             ("21", "XYZ"),
         ],
-        "011231231231233322TEST|10ABC|21XYZ",
-        "https://id.gs1.org/01/12312312312333/22/TEST/10/ABC/21/XYZ",
+        "011952312312333622TEST|10ABC|21XYZ",
+        "https://id.gs1.org/01/19523123123336/22/TEST/10/ABC/21/XYZ",
     );
 }
 
@@ -259,10 +264,10 @@ fn every_primary_key_reads_with_its_qualifiers() {
         "https://id.gs1.org/01/09520123456788/22/2A/10/ABC123/21/12345XYZ",
     );
     assert_conformant(
-        "https://a/01/12312312312333/235/TEST",
-        &[("01", "12312312312333"), ("235", "TEST")],
-        "0112312312312333235TEST",
-        "https://id.gs1.org/01/12312312312333/235/TEST",
+        "https://a/01/19523123123336/235/TEST",
+        &[("01", "19523123123336"), ("235", "TEST")],
+        "0119523123123336235TEST",
+        "https://id.gs1.org/01/19523123123336/235/TEST",
     );
     assert_conformant(
         "https://a/253/1231231231232",
@@ -421,31 +426,31 @@ fn ampersands_separate_parameters_and_empty_ones_are_skipped() {
 
 #[test]
 fn parameters_that_are_no_ai_are_ignored_and_listed() {
-    let ais = [("01", "12312312312333"), ("99", "ABC"), ("98", "XYZ")];
+    let ais = [("01", "19523123123336"), ("99", "ABC"), ("98", "XYZ")];
     for (uri, ignored) in [
         (
-            "https://a/01/12312312312333?99=ABC&unknown=666&98=XYZ",
+            "https://a/01/19523123123336?99=ABC&unknown=666&98=XYZ",
             &["unknown=666"][..],
         ),
         (
-            "https://a/01/12312312312333?unknown=666&99=ABC&98=XYZ",
+            "https://a/01/19523123123336?unknown=666&99=ABC&98=XYZ",
             &["unknown=666"][..],
         ),
         (
-            "https://a/01/12312312312333?99=ABC&singleton&98=XYZ",
+            "https://a/01/19523123123336?99=ABC&singleton&98=XYZ",
             &["singleton"][..],
         ),
         (
-            "https://a/01/12312312312333?singleton1&unknown1=555&99=ABC&singleton2&98=XYZ&23P=1",
+            "https://a/01/19523123123336?singleton1&unknown1=555&99=ABC&singleton2&98=XYZ&23P=1",
             &["singleton1", "unknown1=555", "singleton2", "23P=1"][..],
         ),
-        ("https://a/01/12312312312333?99=ABC&98=XYZ#f=1", &[][..]),
+        ("https://a/01/19523123123336?99=ABC&98=XYZ#f=1", &[][..]),
     ] {
         assert_conformant(
             uri,
             &ais,
-            "011231231231233399ABC|98XYZ",
-            "https://id.gs1.org/01/12312312312333?98=XYZ&99=ABC",
+            "011952312312333699ABC|98XYZ",
+            "https://id.gs1.org/01/19523123123336?98=XYZ&99=ABC",
         );
         assert_eq!(link(uri).ignored, ignored, "{uri}");
     }
@@ -478,17 +483,17 @@ fn an_all_numeric_key_outside_the_dictionary_is_an_issue() {
             ),
         )
     };
-    let dl = link("https://a/01/12312312312333?99=ABC&999=faux");
+    let dl = link("https://a/01/19523123123336?99=ABC&999=faux");
     assert_eq!(dl.issues, [unknown("999")]);
-    assert_eq!(pairs(&dl), [("01", "12312312312333"), ("99", "ABC")]);
+    assert_eq!(pairs(&dl), [("01", "19523123123336"), ("99", "ABC")]);
     assert_eq!(dl.element_string, None);
     assert_eq!(dl.canonical, None);
     let dl = link("https://example.com/01/09520123456788?99=XYZ&89=ABC123");
     assert_eq!(dl.issues, [unknown("89")]);
     // without `=` too
-    let dl = link("https://a/01/12312312312333?999&99=ABC");
+    let dl = link("https://a/01/19523123123336?999&99=ABC");
     assert_eq!(dl.issues, [unknown("999")]);
-    assert_eq!(pairs(&dl), [("01", "12312312312333"), ("99", "ABC")]);
+    assert_eq!(pairs(&dl), [("01", "19523123123336"), ("99", "ABC")]);
 }
 
 #[test]
@@ -530,7 +535,7 @@ fn a_repeated_ai_is_an_issue_whatever_its_values() {
             "https://id.gs1.org/01/09520123456788/10/ABC123?99=XYZ789&99=XYZ789",
             "99",
         ),
-        ("https://a/01/12312312312333/10/A?10=B", "10"),
+        ("https://a/01/19523123123336/10/A?10=B", "10"),
     ] {
         let dl = link(uri);
         assert_eq!(
@@ -543,10 +548,10 @@ fn a_repeated_ai_is_an_issue_whatever_its_values() {
         );
         assert_eq!(dl.element_string, None, "{uri}");
     }
-    let dl = link("https://a/01/12312312312333/10/A?10=B");
+    let dl = link("https://a/01/19523123123336/10/A?10=B");
     assert_eq!(
         pairs(&dl),
-        [("01", "12312312312333"), ("10", "A"), ("10", "B")]
+        [("01", "19523123123336"), ("10", "A"), ("10", "B")]
     );
 }
 
@@ -568,7 +573,7 @@ fn qualifiers_out_of_order_or_foreign_to_the_key_are_an_issue() {
     );
     assert_eq!(dl.element_string, None);
     assert_eq!(dl.canonical, None);
-    let dl = link("https://a/01/12312312312333/99/ABC");
+    let dl = link("https://a/01/19523123123336/99/ABC");
     assert_eq!(
         dl.issues,
         [wire(
@@ -774,25 +779,25 @@ fn there_are_sixteen_primary_keys() {
 #[test]
 fn values_are_percent_decoded_then_checked() {
     assert_conformant(
-        "https://a/01/12312312312333/22/ABC%2d123?99=ABC&98=XYZ%2f987",
+        "https://a/01/19523123123336/22/ABC%2d123?99=ABC&98=XYZ%2f987",
         &[
-            ("01", "12312312312333"),
+            ("01", "19523123123336"),
             ("22", "ABC-123"),
             ("99", "ABC"),
             ("98", "XYZ/987"),
         ],
-        "011231231231233322ABC-123|99ABC|98XYZ/987",
-        "https://id.gs1.org/01/12312312312333/22/ABC-123?98=XYZ%2F987&99=ABC",
+        "011952312312333622ABC-123|99ABC|98XYZ/987",
+        "https://id.gs1.org/01/19523123123336/22/ABC-123?98=XYZ%2F987&99=ABC",
     );
     // `+` is a literal in the path
     assert_conformant(
-        "https://a/01/12312312312333/10/A+B",
-        &[("01", "12312312312333"), ("10", "A+B")],
-        "011231231231233310A+B",
-        "https://id.gs1.org/01/12312312312333/10/A%2BB",
+        "https://a/01/19523123123336/10/A+B",
+        &[("01", "19523123123336"), ("10", "A+B")],
+        "011952312312333610A+B",
+        "https://id.gs1.org/01/19523123123336/10/A%2BB",
     );
     // `+` is a space in the query string, outside CSET 82
-    let dl = link("https://a/01/12312312312333?99=A+B");
+    let dl = link("https://a/01/19523123123336?99=A+B");
     assert_eq!(
         dl.issues,
         [
@@ -805,21 +810,21 @@ fn values_are_percent_decoded_then_checked() {
 
 #[test]
 fn an_empty_or_nul_value_is_an_issue() {
-    let dl = link("https://a/01/12312312312333/10/");
+    let dl = link("https://a/01/19523123123336/10/");
     assert_eq!(
         dl.issues,
         [wire(IssueCode::EmptyValue, "AI (10) has an empty value")]
     );
     assert_eq!(dl.element_string, None);
-    let dl = link("https://a/01/12312312312333?99=");
+    let dl = link("https://a/01/19523123123336?99=");
     assert_eq!(
         dl.issues,
         [wire(IssueCode::EmptyValue, "AI (99) has an empty value")]
     );
     // an all-numeric key without `=` names an AI whose value is empty
     for uri in [
-        "https://a/01/12312312312333?17",
-        "https://a/01/12312312312333?17&99=ABC",
+        "https://a/01/19523123123336?17",
+        "https://a/01/19523123123336?17&99=ABC",
     ] {
         let dl = link(uri);
         assert_eq!(
@@ -833,11 +838,11 @@ fn an_empty_or_nul_value_is_an_issue() {
     }
     for (uri, ai, raw) in [
         (
-            "https://a/01/12312312312333?99=ABC%00DEF",
+            "https://a/01/19523123123336?99=ABC%00DEF",
             "99",
             "ABC%00DEF",
         ),
-        ("https://a/01/12312312312333/10/A%00B", "10", "A%00B"),
+        ("https://a/01/19523123123336/10/A%00B", "10", "A%00B"),
     ] {
         let dl = link(uri);
         assert_eq!(
@@ -849,7 +854,7 @@ fn an_empty_or_nul_value_is_an_issue() {
             "{uri}"
         );
         // the element is dropped: no AI value holds a NUL
-        assert_eq!(pairs(&dl), [("01", "12312312312333")], "{uri}");
+        assert_eq!(pairs(&dl), [("01", "19523123123336")], "{uri}");
     }
 }
 
@@ -859,7 +864,7 @@ fn an_attribute_value_that_fails_its_checks_is_an_issue() {
     assert_eq!(dl.issues, value_issues("01", "2112345678900"));
     assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
     assert_eq!(dl.element_string, None);
-    let dl = link("https://a/01/12312312312333/22/ABC%2d123?99=ABC&98=XYZ+987");
+    let dl = link("https://a/01/19523123123336/22/ABC%2d123?99=ABC&98=XYZ+987");
     assert_eq!(dl.issues, value_issues("98", "XYZ 987"));
     assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
 }
@@ -868,7 +873,7 @@ fn an_attribute_value_that_fails_its_checks_is_an_issue() {
 fn the_uris_form_is_checked_and_leaves_its_data_readable() {
     // `<` and `>` are CSET 82 characters but no URI characters
     for c in ['<', '>', '{', '}', '\\', '^', '`'] {
-        let uri = format!("https://a/01/12312312312333/10/A{c}B");
+        let uri = format!("https://a/01/19523123123336/10/A{c}B");
         let dl = link(&uri);
         assert_eq!(
             dl.issues.first(),
@@ -882,30 +887,30 @@ fn the_uris_form_is_checked_and_leaves_its_data_readable() {
         assert_eq!(dl.issues.len(), if in_cset82 { 1 } else { 2 }, "{uri}");
         assert_eq!(dl.element_string.is_some(), in_cset82, "{uri}");
     }
-    let dl = link("https://a/01/12312312312333/10/A<B");
+    let dl = link("https://a/01/19523123123336/10/A<B");
     assert_eq!(
         dl.canonical.as_deref(),
-        Some("https://id.gs1.org/01/12312312312333/10/A%3CB")
+        Some("https://id.gs1.org/01/19523123123336/10/A%3CB")
     );
     // a `%` that two hexadecimal digits do not follow: no percent-encoding, kept literal
     for (uri, escape, value, canon) in [
         (
-            "https://a/01/12312312312333/10/A%4gB",
+            "https://a/01/19523123123336/10/A%4gB",
             "%4g",
             "A%4gB",
-            "https://id.gs1.org/01/12312312312333/10/A%254gB",
+            "https://id.gs1.org/01/19523123123336/10/A%254gB",
         ),
         (
-            "https://a/01/12312312312333/10/AB%",
+            "https://a/01/19523123123336/10/AB%",
             "%",
             "AB%",
-            "https://id.gs1.org/01/12312312312333/10/AB%25",
+            "https://id.gs1.org/01/19523123123336/10/AB%25",
         ),
         (
-            "https://a/01/12312312312333?99=A%2",
+            "https://a/01/19523123123336?99=A%2",
             "%2",
             "A%2",
-            "https://id.gs1.org/01/12312312312333?99=A%252",
+            "https://id.gs1.org/01/19523123123336?99=A%252",
         ),
     ] {
         let dl = link(uri);
@@ -915,14 +920,14 @@ fn the_uris_form_is_checked_and_leaves_its_data_readable() {
     }
     // in the stem or an ignored parameter too, though no value holds it
     for (uri, escape) in [
-        ("https://a/100%/01/12312312312333", "%/0"),
-        ("https://a/01/12312312312333?q=100%", "%"),
+        ("https://a/100%/01/19523123123336", "%/0"),
+        ("https://a/01/19523123123336?q=100%", "%"),
     ] {
         let dl = link(uri);
         assert_eq!(dl.issues, [escape_issue(escape)], "{uri}");
         assert_eq!(
             dl.element_string.as_deref(),
-            Some("0112312312312333"),
+            Some("0119523123123336"),
             "{uri}"
         );
     }
@@ -932,7 +937,7 @@ fn the_uris_form_is_checked_and_leaves_its_data_readable() {
         ("a$", '$'),
         ("a_b", '_'),
     ] {
-        let uri = format!("https://{host}/01/12312312312333");
+        let uri = format!("https://{host}/01/19523123123336");
         let dl = link(&uri);
         assert_eq!(
             dl.issues,
@@ -944,7 +949,7 @@ fn the_uris_form_is_checked_and_leaves_its_data_readable() {
         );
         assert_eq!(
             dl.canonical.as_deref(),
-            Some("https://id.gs1.org/01/12312312312333"),
+            Some("https://id.gs1.org/01/19523123123336"),
             "{uri}"
         );
     }
@@ -977,7 +982,7 @@ fn a_trailing_slash_is_read_with_an_issue() {
         assert_eq!(dl.canonical.as_deref(), Some(canon), "{uri}");
     }
     // an empty qualifier value is no trailing slash
-    let dl = link("https://a/01/12312312312333/10/");
+    let dl = link("https://a/01/19523123123336/10/");
     assert_eq!(
         dl.issues,
         [wire(IssueCode::EmptyValue, "AI (10) has an empty value")]
@@ -990,16 +995,16 @@ fn a_trailing_slash_is_read_with_an_issue() {
 fn the_legacy_option_reads_a_short_gtin_with_an_issue() {
     for (uri, written, gtin) in [
         (
-            "https://a/01/2112345678900",
-            "2112345678900",
-            "02112345678900",
+            "https://a/01/9523456789011",
+            "9523456789011",
+            "09523456789011",
         ),
         (
-            "https://a/01/416000336108",
-            "416000336108",
-            "00416000336108",
+            "https://a/01/952345678904",
+            "952345678904",
+            "00952345678904",
         ),
-        ("https://a/01/02345673", "02345673", "00000002345673"),
+        ("https://a/01/95234564", "95234564", "00000095234564"),
         (
             "https://brand.example.com/some-extra/pathinfo/01/9520123456788",
             "9520123456788",
@@ -1028,11 +1033,32 @@ fn the_legacy_option_reads_a_short_gtin_with_an_issue() {
             "{uri}"
         );
     }
+    // the reference's short GTINs, 2112345678900, 416000336108 and 02345673, are Restricted
+    // Circulation Numbers, which an EAN/UPC symbol carries and no AI (GenSpecs 1.2.2.2.1):
+    // under (01) the legacy option reads them with that issue too, and derives nothing
+    for (uri, gtin) in [
+        ("https://a/01/2112345678900", "02112345678900"),
+        ("https://a/01/416000336108", "00416000336108"),
+        ("https://a/01/02345673", "00000002345673"),
+    ] {
+        let dl = legacy_link(uri);
+        assert_eq!(dl.issues.len(), 2, "{uri}: {:?}", dl.issues);
+        assert!(
+            dl.issues[1].starts_with(&format!(
+                "AI (01) value '{gtin}' is a Restricted Circulation Number"
+            )),
+            "{uri}: {:?}",
+            dl.issues
+        );
+        assert_eq!(dl.gtin.as_deref(), Some(gtin), "{uri}");
+        assert_eq!(dl.element_string, None, "{uri}");
+        assert_eq!(dl.canonical, None, "{uri}");
+    }
     // in the query string too
-    let dl = legacy_link("https://a/8004/9520614141234567?01=02345673");
+    let dl = legacy_link("https://a/8004/9520614141234567?01=95234564");
     assert_eq!(
         pairs(&dl),
-        [("8004", "9520614141234567"), ("01", "00000002345673")]
+        [("8004", "9520614141234567"), ("01", "00000095234564")]
     );
     assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
     // a GTIN-14 is unaffected
@@ -1056,24 +1082,24 @@ fn the_legacy_option_reads_the_convenience_alphas_with_an_issue() {
             ),
         )
     };
-    let dl = legacy_link("https://a/gtin/12312312312333");
+    let dl = legacy_link("https://a/gtin/19523123123336");
     assert_eq!(dl.issues, [alpha("gtin", "01")]);
-    assert_eq!(pairs(&dl), [("01", "12312312312333")]);
-    let dl = legacy_link("https://a/gtin/12312312312333/ser/ABC123");
+    assert_eq!(pairs(&dl), [("01", "19523123123336")]);
+    let dl = legacy_link("https://a/gtin/19523123123336/ser/ABC123");
     assert_eq!(dl.issues, [alpha("gtin", "01"), alpha("ser", "21")]);
     assert_eq!(
         dl.element_string.as_deref(),
-        Some("011231231231233321ABC123")
+        Some("011952312312333621ABC123")
     );
     assert_eq!(
         dl.canonical.as_deref(),
-        Some("https://id.gs1.org/01/12312312312333/21/ABC123")
+        Some("https://id.gs1.org/01/19523123123336/21/ABC123")
     );
     let dl = legacy_link("https://a/sscc/006141411234567890");
     assert_eq!(pairs(&dl), [("00", "006141411234567890")]);
     // an alpha outside the table, a prefix of one: no AI
-    assert_eq!(parse("https://a/zzz/12312312312333", true), None);
-    assert_eq!(parse("https://a/cps/12312312312333", true), None);
+    assert_eq!(parse("https://a/zzz/19523123123336", true), None);
+    assert_eq!(parse("https://a/cps/19523123123336", true), None);
     assert!(CONVENIENCE_ALPHAS.is_sorted_by_key(|(alpha, _)| *alpha));
     for (alpha, ai) in CONVENIENCE_ALPHAS {
         assert!(dict::lookup(ai).is_some(), "{alpha} → {ai}");
@@ -1348,50 +1374,50 @@ type GenerationCase = (
 const GENERATION_CASES: &[GenerationCase] = &[
     (
         CANONICAL_STEM,
-        &[("01", "12312312312326"), ("21", "abc123")],
-        Some("https://id.gs1.org/01/12312312312326/21/abc123"),
+        &[("01", "19523123123329"), ("21", "abc123")],
+        Some("https://id.gs1.org/01/19523123123329/21/abc123"),
     ),
     (
         "https://example.com",
-        &[("01", "12312312312326"), ("21", "abc123")],
-        Some("https://example.com/01/12312312312326/21/abc123"),
+        &[("01", "19523123123329"), ("21", "abc123")],
+        Some("https://example.com/01/19523123123329/21/abc123"),
     ),
     (
         "https://example.com/",
-        &[("01", "12312312312326")],
-        Some("https://example.com/01/12312312312326"),
+        &[("01", "19523123123329")],
+        Some("https://example.com/01/19523123123329"),
     ),
     (
         "https://example.com",
         &[
-            ("01", "12312312312326"),
+            ("01", "19523123123329"),
             ("22", "ABC"),
             ("10", "DEF"),
             ("21", "GHI"),
             ("95", "INT"),
         ],
-        Some("https://example.com/01/12312312312326/22/ABC/10/DEF/21/GHI?95=INT"),
+        Some("https://example.com/01/19523123123329/22/ABC/10/DEF/21/GHI?95=INT"),
     ),
     // the key need not come first, the qualifiers take their order
     (
         "https://example.com",
         &[
             ("21", "XYZ"),
-            ("01", "12312312312333"),
+            ("01", "19523123123336"),
             ("10", "ABC123"),
             ("99", "XYZ"),
         ],
-        Some("https://example.com/01/12312312312333/10/ABC123/21/XYZ?99=XYZ"),
+        Some("https://example.com/01/19523123123336/10/ABC123/21/XYZ?99=XYZ"),
     ),
     // `+` is escaped in both places
     (
         "https://example.com",
         &[
-            ("01", "12312312312333"),
+            ("01", "19523123123336"),
             ("10", "ABC+123"),
             ("99", "XYZ+QWERTY"),
         ],
-        Some("https://example.com/01/12312312312333/10/ABC%2B123?99=XYZ%2BQWERTY"),
+        Some("https://example.com/01/19523123123336/10/ABC%2B123?99=XYZ%2BQWERTY"),
     ),
     // the first primary key wins, the others are attributes in lexical order
     (
@@ -1420,26 +1446,26 @@ const GENERATION_CASES: &[GenerationCase] = &[
         &[
             ("253", "9526064000028000001"),
             ("99", "000001"),
-            ("01", "12312312312326"),
+            ("01", "19523123123329"),
             ("10", "DEF"),
             ("95", "INT"),
         ],
         Some(
-            "https://example.com/253/9526064000028000001?01=12312312312326&10=DEF&95=INT&99=000001",
+            "https://example.com/253/9526064000028000001?01=19523123123329&10=DEF&95=INT&99=000001",
         ),
     ),
     // repeated elements are written once
     (
         "https://example.com",
         &[
-            ("01", "12312312312326"),
-            ("01", "12312312312326"),
+            ("01", "19523123123329"),
+            ("01", "19523123123329"),
             ("10", "ABC123"),
             ("10", "ABC123"),
             ("99", "XYZ789"),
             ("99", "XYZ789"),
         ],
-        Some("https://example.com/01/12312312312326/10/ABC123?99=XYZ789"),
+        Some("https://example.com/01/19523123123329/10/ABC123?99=XYZ789"),
     ),
     (
         "https://example.com",
@@ -1464,7 +1490,7 @@ const GENERATION_CASES: &[GenerationCase] = &[
     (
         "https://example.com",
         &[
-            ("01", "12312312312326"),
+            ("01", "19523123123329"),
             ("99", "000001"),
             ("8200", "http://example.com"),
             ("95", "INT"),
@@ -1475,7 +1501,7 @@ const GENERATION_CASES: &[GenerationCase] = &[
     (
         "https://example.com",
         &[
-            ("01", "12312312312326"),
+            ("01", "19523123123329"),
             ("235", "TPX9526064"),
             ("99", "000001"),
             ("22", "ABC"),
@@ -1486,7 +1512,7 @@ const GENERATION_CASES: &[GenerationCase] = &[
     (
         "https://example.com",
         &[
-            ("01", "12312312312326"),
+            ("01", "19523123123329"),
             ("22", "ABC"),
             ("10", "DEF"),
             ("99", "000001"),
@@ -1498,7 +1524,7 @@ const GENERATION_CASES: &[GenerationCase] = &[
     // (10) wins the tie with (235) in lexical order
     (
         "https://example.com",
-        &[("01", "12312312312326"), ("235", "ABC"), ("10", "DEF")],
+        &[("01", "19523123123329"), ("235", "ABC"), ("10", "DEF")],
         None,
     ),
 ];
@@ -1540,12 +1566,12 @@ fn query_attributes_follow_the_lexical_order_of_their_ais_both_ways() {
 #[test]
 fn a_uris_canonical_form_keeps_its_own_path() {
     // generation from the elements alone would put (10) in the path and refuse (235)
-    let uri = "https://example.com/01/12312312312326/235/ABC?10=DEF";
+    let uri = "https://example.com/01/19523123123329/235/ABC?10=DEF";
     let dl = link(uri);
     assert_eq!(dl.issues, Vec::<String>::new());
     assert_eq!(
         dl.canonical.as_deref(),
-        Some("https://id.gs1.org/01/12312312312326/235/ABC?10=DEF")
+        Some("https://id.gs1.org/01/19523123123329/235/ABC?10=DEF")
     );
     assert_eq!(generate(&dl.elements, CANONICAL_STEM), None);
 }
@@ -1603,7 +1629,9 @@ fn cset82(max: usize) -> impl Strategy<Value = String> {
 proptest! {
     #[test]
     fn escaped_values_round_trip_through_the_uri(
-        body in "[0-9]{13}",
+        // the second digit keeps the GTIN out of the GS1 Prefixes of Restricted
+        // Circulation Numbers (02, 04, 20 to 29 and the zero-filled GTIN-8s), an issue
+        body in "[0-9][13-9][0-9]{11}",
         lot in cset82(20),
         serial in cset82(20),
         extra in cset82(30),

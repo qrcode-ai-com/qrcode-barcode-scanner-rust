@@ -18,12 +18,14 @@ use super::element::{
     Element, Parsed, UNKNOWN_FIXED_6, UNKNOWN_FIXED_13, UNKNOWN_VARIABLE, last_component,
 };
 use super::issue::{Issue, IssueCode};
+use super::prefix;
 
 /// ASCII group separator: FNC1 as transmitted after a variable-length element string.
 const GS_BYTE: u8 = 0x1D;
 
 /// Parses element strings as a reader transmits them, after the symbology identifier, then
-/// checks the association rules over the elements found.
+/// checks the association rules over the elements found, and that no AI carries a Restricted
+/// Circulation Number.
 ///
 /// A leading separator is skipped and reported: no element string precedes it.
 pub(crate) fn parse_element_strings(input: &str) -> Parsed<'_> {
@@ -39,6 +41,8 @@ pub(crate) fn parse_element_strings(input: &str) -> Parsed<'_> {
     concatenated(input, start, &mut parsed);
     let associations = assoc::check_associations(&parsed.elements);
     parsed.issues.extend(associations);
+    let restricted = prefix::restricted_circulation(&parsed.elements);
+    parsed.issues.extend(restricted);
     parsed
 }
 

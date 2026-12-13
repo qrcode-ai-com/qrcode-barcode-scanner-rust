@@ -62,7 +62,13 @@ fit it, and every linter the dictionary names passes (check digits, dates
 such as `yymmd0`, where day 00 is allowed and 31 February is not, times,
 country and currency codes). Then the association rules that hold within one
 symbol: AIs that must not appear together, a repeated AI with different
-values, a serial beside a digital signature. Digital Link (DL URI Syntax
+values, a serial beside a digital signature. A Restricted Circulation Number
+(GS1 Prefixes 02, 04 and 20 to 29, and their GS1-8 counterparts) may only be
+printed in an EAN-13, EAN-8, UPC-A or UPC-E symbol, never under an AI: in one
+of those four symbols the payload names its scope in `restricted_circulation`
+(`region` or `company`) and stays conformant, without a Digital Link; in a GS1
+DataBar, an ITF-14, an element string or a Digital Link URI it is an issue
+(GenSpecs 1.2.2.2.1). Digital Link (DL URI Syntax
 1.7.0) adds its own grammar: the 16 primary keys and the order of their
 qualifiers (`01 → 22 → 10 → 21`, or `01 → 235`), a 14-digit GTIN, only data
 attributes in the query string, an AI only once. Its values are

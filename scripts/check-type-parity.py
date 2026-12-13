@@ -8,7 +8,8 @@ enum WIRE VALUES *and* on struct FIELD NAMES.
 
 Surfaces compared:
   enums   : Symbology · EngineKind · EcLevel · Charset · Grade · UecGrade ·
-            IsoGrade · StressAxis · GeometryKind (rust ↔ ts ↔ schema ↔ dart)
+            IsoGrade · StressAxis · GeometryKind · RestrictedCirculation
+            (rust ↔ ts ↔ schema ↔ dart)
   payloads: payload.rs Payload             (rust ↔ ts kinds ↔ schema ↔ dart)
   hints   : report.rs  Hint                (rust ↔ ts tags  ↔ schema ↔ dart)
   structs : every contract struct's serde field names
@@ -111,7 +112,11 @@ FLAT_ENUMS = [
     "GeometryKind",
     "RetailMode",
     "TransmitSyntax",
+    "RestrictedCirculation",
 ]
+
+# The Rust source of a flat enum that report.rs does not hold.
+ENUM_SOURCES = {"RestrictedCirculation": PAYLOAD_RS}
 
 # Dart enums whose wire values mirror a same-named Rust enum. UecGrade/IsoGrade
 # are handled apart: Dart folds them into one `LetterGrade` (see main()).
@@ -128,6 +133,7 @@ DART_ENUMS = [
     "GeometryKind",
     "RetailMode",
     "TransmitSyntax",
+    "RestrictedCirculation",
 ]
 
 
@@ -346,7 +352,7 @@ def main() -> None:
 
     # ---- flat enums with a same-named schema def (rust ↔ ts ↔ schema) ----
     for enum_name in FLAT_ENUMS:
-        rust_e = rust_variants(REPORT_RS, enum_name)
+        rust_e = rust_variants(ENUM_SOURCES.get(enum_name, REPORT_RS), enum_name)
         eq(f"{enum_name} rust↔ts", rust_e, ts_union(enum_name))
         eq(f"{enum_name} rust↔schema", rust_e, set(doc["$defs"][enum_name]["enum"]))
 
@@ -376,7 +382,11 @@ def main() -> None:
 
     # ---- Dart mirror: enum wire values (KNOWN set == Rust exactly) ----
     for enum_name in DART_ENUMS:
-        eq(f"{enum_name} rust↔dart", rust_variants(REPORT_RS, enum_name), dart_enum_wire(enum_name))
+        eq(
+            f"{enum_name} rust↔dart",
+            rust_variants(ENUM_SOURCES.get(enum_name, REPORT_RS), enum_name),
+            dart_enum_wire(enum_name),
+        )
     letter = dart_enum_wire("LetterGrade")  # Dart folds UecGrade + IsoGrade
     eq("LetterGrade↔UecGrade rust↔dart", rust_variants(REPORT_RS, "UecGrade"), letter)
     eq("LetterGrade↔IsoGrade rust↔dart", rust_variants(REPORT_RS, "IsoGrade"), letter)

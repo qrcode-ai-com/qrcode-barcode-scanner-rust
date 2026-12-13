@@ -14,8 +14,9 @@ use super::issue::{Issue, IssueCode};
 /// Group separator, as a reader transmits FNC1 after a variable-length element string.
 const GS: char = '\u{1d}';
 
-/// Whether an issue comes from the association rules rather than from the syntax of one
-/// element string.
+/// Whether an issue comes from the rules over the elements found (the association rules, and
+/// the rule that no AI carries a Restricted Circulation Number) rather than from the syntax of
+/// one element string.
 const fn is_association(code: IssueCode) -> bool {
     matches!(
         code,
@@ -24,6 +25,7 @@ const fn is_association(code: IssueCode) -> bool {
             | IssueCode::RepeatedAiDifferentValues
             | IssueCode::SerialNotPresent
             | IssueCode::VariableMeasureWithoutMeasure
+            | IssueCode::RestrictedCirculationNumber
     )
 }
 

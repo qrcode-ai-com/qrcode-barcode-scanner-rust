@@ -46,6 +46,21 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   Restricted Circulation Number (§1.2.2.2.1, GS1 Prefixes 02, 04, 20 to 29
   and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299) from a GTIN. Nothing
   the scanner reports changes.
+- **An EAN/UPC symbol names its Restricted Circulation Number.** A `gs1`
+  payload of an EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a
+  Restricted Circulation Number (GS1 General Specifications 1.2.2.2.1) gains
+  `restricted_circulation`, `region` (GS1 Prefixes 02 and 20 to 29) or
+  `company` (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200
+  to 299). These four symbols are the only ones that may carry one, so the
+  payload stays conformant, with the same `elements` and `gtin` as before;
+  it no longer has a `digital_link`, since no AI may carry an RCN. Any other
+  payload, and an EAN/UPC symbol that carries a GTIN, serializes as before
+  (spec/05). The JSON Schema, both TypeScript declarations (the new
+  `RestrictedCirculation` type) and the Flutter types
+  (`PayloadGs1.restrictedCirculation`) describe it; in Rust, `Payload::Gs1`
+  gains the field and the crate exports `RestrictedCirculation`. `qrcode-ai-gs1` adds
+  `parse_ean_upc`, which reads an EAN/UPC symbol's digits as `parse_gtin`
+  does without that one issue.
 - **`qrcode-ai-gs1` writes element strings.** `element_string_of` writes a
   set of elements as a reader transmits them, with a GS after each value of
   no predefined length that another element follows. A Digital Link URI's
@@ -85,6 +100,22 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `ScanConfig::MAX_BUDGET_MS` is still `QRS-006` (#420).
 
 ### Changed
+
+- **No AI may carry a Restricted Circulation Number.** GS1 General
+  Specifications 1.2.2.2.1 permits an RCN in EAN-8, EAN-13, UPC-A and UPC-E
+  symbols only. A GTIN-keyed AI, (01), (02), (03) and the GTIN part of (8006)
+  and (8026), whose GS1 Prefix after the indicator digit is that of an RCN
+  (Tables 1-4 and 1-5) is now an issue, `"AI (01) value '02012345000001' is
+  a Restricted Circulation Number for use within a geographic region, not a
+  GTIN: no AI may carry one (GenSpecs 1.2.2.2.1)"` (stable wording), so a GS1
+  DataBar, an ITF-14, an FNC1 element string or a Digital Link URI that
+  carries one is no longer conformant and has no `digital_link`, or no
+  `element_string` and `canonical`. The GS1 Syntax Engine does not check
+  GS1 Prefix ranges: this departs from it, and its test GTIN
+  `12312312312333` (GS1 Prefix 23 after the indicator digit) is such a
+  number. The ported reference vectors use `19523123123336` instead.
+  Retail packs take only conformant symbols, so such a symbol no longer
+  joins one.
 
 - **The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0
   text.** pana, the analyzer pub.dev runs on an upload, reads licenses from

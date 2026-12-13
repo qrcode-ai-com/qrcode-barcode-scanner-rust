@@ -73,8 +73,21 @@ pub enum Payload {
         /// dictionary does not define are left out, with an issue).
         elements: Vec<crate::gs1::Gs1Element>,
         /// AI 01 value when present (GTIN-14, as written — check it via
-        /// `conformant`/`issues` before trusting).
+        /// `conformant`/`issues` before trusting). For an EAN/UPC symbol,
+        /// its digits zero-filled to 14, also when they are a Restricted
+        /// Circulation Number (`restricted_circulation`).
         gtin: Option<String>,
+        /// An EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a
+        /// Restricted Circulation Number, not a GTIN (GS1 General
+        /// Specifications 1.2.2.2.1, Tables 1-4 and 1-5): the scope it is
+        /// valid in. These four symbols are the only ones that may carry
+        /// one, so it is no issue there; under an AI (any other GS1
+        /// carrier, a Digital Link URI) it is. Key absent otherwise.
+        #[cfg_attr(
+            feature = "serde",
+            serde(default, skip_serializing_if = "Option::is_none")
+        )]
+        restricted_circulation: Option<RestrictedCirculation>,
         /// No issue: validator-clean per the GS1 Barcode Syntax Dictionary.
         conformant: bool,
         /// Human-readable violations, each citing its criterion.
@@ -97,7 +110,8 @@ pub enum Payload {
         /// when the element string has an issue, no primary key, an AI that
         /// a Digital Link does not carry as a data attribute, or a key
         /// without the qualifier its path requires (a payment slip, 415,
-        /// without its reference, 8020).
+        /// without its reference, 8020), and for a Restricted Circulation
+        /// Number, which no AI, so no Digital Link, may carry.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -203,6 +217,38 @@ pub enum Payload {
     },
     /// Free text — the fallback class.
     Text,
+}
+
+/// Where a Restricted Circulation Number is valid (GS1 General
+/// Specifications 1.2.2.2.1): RCNs share the ranges of GTINs, but no GTIN
+/// is issued under their GS1 Prefixes (Table 1-4) and GS1-8 Prefixes
+/// (Table 1-5), and they hold only inside their scope.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+#[non_exhaustive]
+pub enum RestrictedCirculation {
+    /// Within one geographic region, under rules its GS1 Member
+    /// Organisation sets (variable-measure items, for instance): GS1
+    /// Prefixes 02 and 20 to 29.
+    Region,
+    /// Within one company, for its own use: GS1 Prefixes 04 and 0000000,
+    /// GS1-8 Prefixes 000 to 099 and 200 to 299.
+    Company,
+}
+
+impl RestrictedCirculation {
+    /// The scope of `gtin` (8, 12, 13 or 14 digits, as
+    /// [`crate::gs1::gs1_prefix_range`] reads them) when it is a Restricted
+    /// Circulation Number; `None` for any other number.
+    #[must_use]
+    pub fn of(gtin: &str) -> Option<Self> {
+        match crate::gs1::gs1_prefix_range(gtin)? {
+            crate::gs1::Gs1PrefixRange::RestrictedWithinRegion => Some(Self::Region),
+            crate::gs1::Gs1PrefixRange::RestrictedWithinCompany => Some(Self::Company),
+            _ => None,
+        }
+    }
 }
 
 /// Case-insensitive ASCII prefix strip (UTF-8-boundary safe).
@@ -421,6 +467,7 @@ fn sniff_gs1_without_fnc1(text: &str, symbology: Symbology) -> Option<Payload> {
         conformant: false,
         elements: parsed.elements,
         gtin: parsed.gtin,
+        restricted_circulation: None,
         issues: vec![fnc1_missing(symbology)],
         requisites: Vec::new(),
         digital_link: None,
@@ -456,9 +503,11 @@ pub(crate) fn fnc1_missing(symbology: Symbology) -> String {
 }
 
 /// The `Gs1` payload of parsed element strings: conformant exactly when no
-/// issue, and then with its Digital Link URI when it has one.
-fn gs1_payload(parsed: crate::gs1::Gs1Data) -> Payload {
-    let digital_link = if parsed.issues.is_empty() {
+/// issue, and then with its Digital Link URI when it has one. An EAN/UPC
+/// symbol's Restricted Circulation Number (`restricted`) has none: no AI may
+/// carry it.
+fn gs1_payload(parsed: crate::gs1::Gs1Data, restricted: Option<RestrictedCirculation>) -> Payload {
+    let digital_link = if parsed.issues.is_empty() && restricted.is_none() {
         crate::gs1::digital_link_of(&parsed.elements)
     } else {
         None
@@ -467,6 +516,7 @@ fn gs1_payload(parsed: crate::gs1::Gs1Data) -> Payload {
         conformant: parsed.issues.is_empty(),
         elements: parsed.elements,
         gtin: parsed.gtin,
+        restricted_circulation: restricted,
         issues: parsed.issues,
         requisites: parsed.requisites,
         digital_link,
@@ -479,6 +529,12 @@ fn gs1_payload(parsed: crate::gs1::Gs1Data) -> Payload {
 /// (the mod-10 check digit, same algorithm at every GTIN length).
 /// Non-digit content (decoder add-ons aside, it should never happen) falls
 /// back to the text classifier of the symbology.
+///
+/// These four symbols may also carry a Restricted Circulation Number (GS1
+/// General Specifications 1.2.2.2.1): no issue, the same elements and
+/// `gtin`, its scope in `restricted_circulation`, and no Digital Link URI.
+/// `DataBar` and ITF-14, which carry AI (01), come here too: an RCN in them
+/// is an issue.
 ///
 /// UPC-E is special: the decoder yields the COMPRESSED 8-digit form, but its
 /// check digit and GTIN are defined by the 12-digit UPC-A expansion — so a
@@ -500,8 +556,11 @@ pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload 
         digits.to_owned()
     };
     let gtin14 = format!("{gtin_digits:0>14}");
-    let parsed = crate::gs1::parse_gtin(&gtin14);
-    gs1_payload(parsed)
+    if !symbology.is_retail_gtin() {
+        return gs1_payload(crate::gs1::parse_gtin(&gtin14), None);
+    }
+    let restricted = RestrictedCirculation::of(&gtin14);
+    gs1_payload(crate::gs1::parse_ean_upc(&gtin14), restricted)
 }
 
 /// The issue of a GS1 `DataBar` whose linkage flag (ISO/IEC 24724) says a 2D
@@ -613,7 +672,7 @@ fn bracketed_element_string(text: &str) -> Option<String> {
 /// than falling back to another kind.
 pub(crate) fn classify_fnc1(text: &str) -> Payload {
     let parsed = crate::gs1::parse_element_string(text);
-    gs1_payload(parsed)
+    gs1_payload(parsed, None)
 }
 
 /// The name a GS1 issue gives a symbology. Stable wording: consumers may
@@ -1207,6 +1266,135 @@ mod tests {
     }
 
     #[test]
+    fn an_ean_upc_restricted_circulation_number_is_named_not_an_issue() {
+        // EAN-13 under GS1 Prefix 20, UPC-A under number system 4 (GS1
+        // Prefix 04), EAN-8 under GS1-8 Prefix 023, UPC-E 04252614 expanded
+        // to UPC-A 042100005264 (GS1 Prefix 004: a U.P.C. Company Prefix)
+        let cases = [
+            (
+                "2012345000001",
+                Symbology::Ean13,
+                "02012345000001",
+                Some(RestrictedCirculation::Region),
+            ),
+            (
+                "412345678903",
+                Symbology::UpcA,
+                "00412345678903",
+                Some(RestrictedCirculation::Company),
+            ),
+            (
+                "02345673",
+                Symbology::Ean8,
+                "00000002345673",
+                Some(RestrictedCirculation::Company),
+            ),
+            ("04252614", Symbology::UpcE, "00042100005264", None),
+            ("9506000134352", Symbology::Ean13, "09506000134352", None),
+        ];
+        for (digits, symbology, gtin14, scope) in cases {
+            let payload = classify_retail_gtin(digits, symbology);
+            let Payload::Gs1 {
+                elements,
+                gtin,
+                restricted_circulation,
+                conformant,
+                issues,
+                digital_link,
+                ..
+            } = payload
+            else {
+                panic!("{digits}: {payload:?}");
+            };
+            assert!(conformant, "{digits}: {issues:?}");
+            assert_eq!(issues, Vec::<String>::new(), "{digits}");
+            assert_eq!(gtin.as_deref(), Some(gtin14), "{digits}");
+            assert_eq!(
+                elements,
+                [crate::gs1::Gs1Element {
+                    ai: "01".to_owned(),
+                    value: gtin14.to_owned(),
+                }],
+                "{digits}"
+            );
+            assert_eq!(restricted_circulation, scope, "{digits}");
+            // no AI, so no Digital Link, may carry an RCN; a GTIN has one
+            let expected_link = scope
+                .is_none()
+                .then(|| format!("https://id.gs1.org/01/{gtin14}"));
+            assert_eq!(digital_link, expected_link, "{digits}");
+        }
+    }
+
+    #[test]
+    fn a_restricted_circulation_number_under_ai_01_is_an_issue() {
+        // GS1 DataBar and ITF-14 carry AI (01): the RCN is an issue there
+        for symbology in [
+            Symbology::DataBar,
+            Symbology::DataBarLimited,
+            Symbology::Itf,
+        ] {
+            let payload = classify_gs1_carrier("02012345000001", symbology, false)
+                .expect("a GS1 linear carrier");
+            let Payload::Gs1 {
+                gtin,
+                restricted_circulation,
+                conformant,
+                issues,
+                digital_link,
+                ..
+            } = payload
+            else {
+                panic!("{symbology:?}: {payload:?}");
+            };
+            assert!(!conformant, "{symbology:?}");
+            assert_eq!(
+                issues,
+                [
+                    "AI (01) value '02012345000001' is a Restricted Circulation Number for use \
+                  within a geographic region, not a GTIN: no AI may carry one (GenSpecs 1.2.2.2.1)"
+                ],
+                "{symbology:?}"
+            );
+            assert_eq!(gtin.as_deref(), Some("02012345000001"));
+            assert_eq!(restricted_circulation, None, "{symbology:?}");
+            assert_eq!(digital_link, None, "{symbology:?}");
+        }
+        // and in an FNC1 element string
+        let Payload::Gs1 {
+            conformant, issues, ..
+        } = classify_fnc1("0100412345678903")
+        else {
+            panic!("an element string");
+        };
+        assert!(!conformant);
+        assert_eq!(issues.len(), 1, "{issues:?}");
+        assert!(issues[0].contains("for use within a company"), "{issues:?}");
+    }
+
+    #[cfg(feature = "serde")]
+    #[test]
+    fn the_restricted_circulation_key_is_present_only_for_an_rcn() {
+        let rcn = serde_json::to_string(&classify_retail_gtin("2012345000001", Symbology::Ean13))
+            .expect("serializes");
+        assert_eq!(
+            rcn,
+            r#"{"kind":"gs1","elements":[{"ai":"01","value":"02012345000001"}],"gtin":"02012345000001","restricted_circulation":"region","conformant":true,"issues":[]}"#
+        );
+        let gtin = serde_json::to_string(&classify_retail_gtin("9506000134352", Symbology::Ean13))
+            .expect("serializes");
+        assert_eq!(
+            gtin,
+            r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352"}"#
+        );
+        let back: Payload = serde_json::from_str(&rcn).expect("reads back");
+        assert_eq!(
+            back,
+            classify_retail_gtin("2012345000001", Symbology::Ean13)
+        );
+    }
+
+    #[test]
     fn upce_retail_gtin_expands_before_check_and_gtin14() {
         // UPC-E 04252614 → UPC-A 042100005264 → GTIN-14 00042100005264, and
         // the check digit (defined by the EXPANSION, not the compressed 8) is
@@ -1304,6 +1492,7 @@ mod tests {
                 })
                 .collect(),
             gtin: gtin.map(str::to_owned),
+            restricted_circulation: None,
             conformant: issues.is_empty(),
             issues: issues.iter().map(|issue| (*issue).to_owned()).collect(),
             requisites: requisites

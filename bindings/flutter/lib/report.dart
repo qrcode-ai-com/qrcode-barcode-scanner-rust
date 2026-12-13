@@ -340,6 +340,9 @@ sealed class Payload {
       'gs1' => PayloadGs1(
           elements: _objList(j['elements']).map(Gs1Element.fromJson).toList(),
           gtin: j['gtin'] as String?,
+          restrictedCirculation: j['restricted_circulation'] == null
+              ? null
+              : RestrictedCirculation.from(j['restricted_circulation']),
           conformant: j['conformant'] == true,
           issues: _strList(j['issues']),
           requisites: _strList(j['requisites']),
@@ -430,7 +433,18 @@ class PayloadGs1 implements Payload {
   @override
   String get kind => 'gs1';
   final List<Gs1Element> elements;
+
+  /// AI 01 value when present. For an EAN/UPC symbol, its digits
+  /// zero-filled to 14, also when they are a Restricted Circulation Number
+  /// ([restrictedCirculation]).
   final String? gtin;
+
+  /// An EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a Restricted
+  /// Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1):
+  /// the scope it is valid in. Only these four symbols may carry one, so it
+  /// is no issue there; under an AI (any other GS1 carrier, a Digital Link
+  /// URI) it is. Null otherwise.
+  final RestrictedCirculation? restrictedCirculation;
   final bool conformant;
   final List<String> issues;
 
@@ -444,11 +458,13 @@ class PayloadGs1 implements Payload {
   /// `https://id.gs1.org` (DL URI Syntax 1.7.0 §4.12). Null when the element
   /// string has an issue, no primary key, an AI that a Digital Link does not
   /// carry as a data attribute, or a key without the qualifier its path
-  /// requires (a payment slip, 415, without its reference, 8020).
+  /// requires (a payment slip, 415, without its reference, 8020), and for a
+  /// Restricted Circulation Number.
   final String? digitalLink;
   const PayloadGs1(
       {required this.elements,
       required this.gtin,
+      this.restrictedCirculation,
       required this.conformant,
       required this.issues,
       this.requisites = const [],
@@ -906,6 +922,23 @@ enum RetailMode {
 /// How [RetailPack.data] is written: plain digits, or a GS1 element string
 /// (each AI then its value, and a GS, U+001D, after a value of no predefined
 /// length that another element follows). A later syntax reads as [unknown].
+/// Where a Restricted Circulation Number is valid (GS1 General
+/// Specifications 1.2.2.2.1): one geographic region, under rules its GS1
+/// Member Organisation sets (GS1 Prefixes 02 and 20 to 29), or one company,
+/// for its own use (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099
+/// and 200 to 299). [unknown]: a value newer than this mirror.
+enum RestrictedCirculation {
+  region,
+  company,
+  unknown;
+
+  static RestrictedCirculation from(Object? v) => switch (v) {
+        'region' => region,
+        'company' => company,
+        _ => unknown,
+      };
+}
+
 enum TransmitSyntax {
   plain,
   elementString,

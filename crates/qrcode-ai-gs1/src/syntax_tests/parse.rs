@@ -5,7 +5,10 @@
 //! Cases of the reference that only exist in another notation (bracketed syntax errors,
 //! retail and composite scan data) have no transmitted form and are left out; the scanner's
 //! carrier routing covers them (`payload.rs`). Unknown AIs are strict errors here, so the
-//! reference cases that permit them are reduced to the strict verdict.
+//! reference cases that permit them are reduced to the strict verdict. The reference's test
+//! GTIN, 12312312312333, is a Restricted Circulation Number (GS1 Prefix 23 after the indicator
+//! digit), which no AI may carry (General Specifications 1.2.2.2.1), a rule the reference does not check:
+//! it is 19523123123336 here, a GTIN under GS1 Prefix 952, kept for examples.
 
 use super::{GS, codes, from_bracketed, pairs, syntax_codes, transmitted};
 use crate::issue::IssueCode;
@@ -236,11 +239,11 @@ fn unknown_ais_are_errors_and_parsing_reads_on() {
 #[test]
 fn reference_scan_data_cases() {
     for data in [
-        "011231231231233310ABC123\u{1d}99TESTING",
-        "011231231231233310ABC123\u{1d}99TESTING\u{1d}98XYZ",
-        "011231231231233310ABC123\u{1d}1199122598TESTING\u{1d}97XYZ",
-        "0112312312312333235XYZ\u{1d}10ABC",
-        "0112312312312333235XYZ",
+        "011952312312333610ABC123\u{1d}99TESTING",
+        "011952312312333610ABC123\u{1d}99TESTING\u{1d}98XYZ",
+        "011952312312333610ABC123\u{1d}1199122598TESTING\u{1d}97XYZ",
+        "0119523123123336235XYZ\u{1d}10ABC",
+        "0119523123123336235XYZ",
     ] {
         let parsed = parse_element_strings(data);
         assert_eq!(parsed.issues, [], "{data:?}");
@@ -514,17 +517,20 @@ fn recovery_reports_every_bad_element() {
 #[test]
 fn separators() {
     // A leading separator is reported (it makes the data non-conformant) and skipped; one
-    // after a fixed-length element, or at the end, is tolerated (GenSpecs 7.8.6.3).
-    let data = format!("{GS}0112345678901231{GS}10ABC{GS}");
+    // after a fixed-length element, or at the end, is tolerated (GenSpecs 7.8.6.3). Every
+    // code is checked here, so the GTIN is one no rule over the elements reports (the
+    // reference's 12345678901231 is under GS1 Prefix 23, a range of Restricted Circulation
+    // Numbers).
+    let data = format!("{GS}0119523456789018{GS}10ABC{GS}");
     let parsed = parse_element_strings(&data);
     assert_eq!(codes(&parsed.issues), [IssueCode::LeadingSeparator]);
     assert_eq!(
         parsed.issues[0].to_wire(),
         "the data starts with a separator: no element string precedes it (GenSpecs 7.8.6.3)"
     );
-    assert_eq!(pairs(&parsed), [("01", "12345678901231"), ("10", "ABC")]);
+    assert_eq!(pairs(&parsed), [("01", "19523456789018"), ("10", "ABC")]);
     // Two separators in a row are an error; the elements are still read.
-    let data = format!("0112345678901231{GS}{GS}10ABC");
+    let data = format!("0119523456789018{GS}{GS}10ABC");
     let parsed = parse_element_strings(&data);
     assert_eq!(codes(&parsed.issues), [IssueCode::UnexpectedSeparator]);
     assert_eq!(
@@ -532,7 +538,7 @@ fn separators() {
         "two separators in a row: a separator may only follow an element string \
          (GenSpecs 7.8.6.3)"
     );
-    assert_eq!(pairs(&parsed), [("01", "12345678901231"), ("10", "ABC")]);
+    assert_eq!(pairs(&parsed), [("01", "19523456789018"), ("10", "ABC")]);
     // A missing separator after a variable-length AI runs into the next AI.
     let parsed = parse_element_strings("10ABC21XYZ");
     assert_eq!(pairs(&parsed), [("10", "ABC21XYZ")]);

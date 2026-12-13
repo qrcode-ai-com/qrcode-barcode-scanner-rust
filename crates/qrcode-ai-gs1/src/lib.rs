@@ -19,7 +19,8 @@
 //! - the linters: the GS1 Barcode Syntax Tests the dictionary names (check digits, character
 //!   sets, dates, country and currency codes…), after the reference linters;
 //! - a recovering parser over transmitted data (GS separators);
-//! - the association rules between the AIs of one symbol;
+//! - the association rules between the AIs of one symbol, and the rule that no AI carries a
+//!   Restricted Circulation Number (an EAN/UPC symbol's digits aside, [`parse_ean_upc`]);
 //! - Digital Link URIs, read and written offline, the primary keys and their qualifiers taken
 //!   from the dictionary.
 //!
@@ -117,7 +118,11 @@ fn wire_split(issues: &[Issue]) -> (Vec<String>, Vec<String>) {
 /// trade item that the symbol does not meet in `requisites`.
 #[must_use]
 pub fn parse_element_string(data: &str) -> Gs1Data {
-    let parsed = parse::parse_element_strings(data);
+    data_of(&parse::parse_element_strings(data))
+}
+
+/// The public form of parsed element strings.
+fn data_of(parsed: &element::Parsed<'_>) -> Gs1Data {
     let elements: Vec<Gs1Element> = parsed
         .elements
         .iter()
@@ -135,11 +140,42 @@ pub fn parse_element_string(data: &str) -> Gs1Data {
     }
 }
 
-/// The element string `(01)` + `gtin14` of a symbol that carries a GTIN by definition
-/// (EAN/UPC, GS1 `DataBar`, ITF-14), checked like any other element string.
+/// The element string `(01)` + `gtin14` of a symbol that carries AI (01) by definition (GS1
+/// `DataBar`, ITF-14), checked like any other element string: a Restricted Circulation Number
+/// in it is an issue, since no AI may carry one (GS1 General Specifications 1.2.2.2.1). Read
+/// the digits of an EAN/UPC symbol with [`parse_ean_upc`].
 #[must_use]
 pub fn parse_gtin(gtin14: &str) -> Gs1Data {
     parse_element_string(&format!("01{gtin14}"))
+}
+
+/// The digits of an EAN-13, EAN-8, UPC-A or UPC-E symbol (a UPC-E expanded to its UPC-A
+/// first, [`expand_upce_to_upca`]), zero-filled to 14, checked as [`parse_gtin`] checks them
+/// except for one rule: a Restricted Circulation Number is no issue here. These four symbols
+/// are the only ones that may carry one (GS1 General Specifications 1.2.2.2.1), and they carry
+/// no AI. The element `(01)` and `gtin` still hold the 14 digits, as for a GTIN;
+/// [`gs1_prefix_range`] tells an RCN apart.
+///
+/// ```
+/// use qrcode_ai_gs1::{gs1_prefix_range, parse_ean_upc, parse_gtin};
+///
+/// // an EAN-13 under GS1 Prefix 20: a Restricted Circulation Number, as the symbol may carry
+/// let ean = parse_ean_upc("02012345000001");
+/// assert!(ean.issues.is_empty());
+/// assert!(gs1_prefix_range("02012345000001").is_some_and(|r| r.is_restricted_circulation()));
+/// // the same digits in a GS1 DataBar, under AI (01): an issue
+/// let databar = parse_gtin("02012345000001");
+/// assert_eq!(databar.issues.len(), 1);
+/// assert!(databar.issues[0].ends_with("(GenSpecs 1.2.2.2.1)"));
+/// ```
+#[must_use]
+pub fn parse_ean_upc(gtin14: &str) -> Gs1Data {
+    let data = format!("01{gtin14}");
+    let mut parsed = parse::parse_element_strings(&data);
+    parsed
+        .issues
+        .retain(|issue| issue.code != issue::IssueCode::RestrictedCirculationNumber);
+    data_of(&parsed)
 }
 
 /// GS1 mod-10 check digit (GS1 General Specifications 7.9.1): weights 3,1,3,… from the

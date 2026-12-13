@@ -697,12 +697,14 @@ fn retail_1d_symbols_classify_as_gtin_with_check_digit_verdict() {
     match &report.detections[0].payload {
         Payload::Gs1 {
             gtin,
+            restricted_circulation,
             conformant,
             elements,
             issues,
             requisites,
             digital_link,
         } => {
+            assert_eq!(restricted_circulation, &None);
             assert_eq!(requisites, &Vec::<String>::new());
             assert_eq!(
                 digital_link.as_deref(),

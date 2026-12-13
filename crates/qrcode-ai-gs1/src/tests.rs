@@ -830,8 +830,8 @@ fn element_string_of_is_the_digital_link_element_string() {
             "010950600013435210L4827\u{1d}21S1001\u{1d}17271231",
         ),
         (
-            "https://example.com/01/12312312312333/22/TEST/10/ABC/21/XYZ",
-            "011231231231233322TEST\u{1d}10ABC\u{1d}21XYZ",
+            "https://example.com/01/19523123123336/22/TEST/10/ABC/21/XYZ",
+            "011952312312333622TEST\u{1d}10ABC\u{1d}21XYZ",
         ),
         (
             "https://id.gs1.org/01/09506000134352?17=271231&3103=000125",
@@ -876,4 +876,207 @@ proptest::proptest! {
         let data = element_string_of(&elements);
         proptest::prop_assert_eq!(parse_element_string(&data).elements, elements, "{:?}", data);
     }
+}
+
+/// The issue string of a Restricted Circulation Number under `ai`, as `prefix` writes it.
+fn rcn(subject: &str, scope: &str) -> String {
+    format!(
+        "{subject} is a Restricted Circulation Number for use within {scope}, not a GTIN: no AI \
+         may carry one (GenSpecs 1.2.2.2.1)"
+    )
+}
+
+#[test]
+fn no_ai_may_carry_a_restricted_circulation_number() {
+    let region = "a geographic region";
+    let company = "a company";
+    // AI (01), (02) and (03): the whole value is the GTIN, read after its indicator digit
+    let cases = [
+        ("0102012345000001", "AI (01) value '02012345000001'", region),
+        ("0100212345000007", "AI (01) value '00212345000007'", region),
+        ("0112012345000008", "AI (01) value '12012345000008'", region),
+        (
+            "0100412345678903",
+            "AI (01) value '00412345678903'",
+            company,
+        ),
+        // zero-filled GTIN-8s under GS1-8 Prefixes 000 to 099 and 200 to 299 (Table 1-5)
+        (
+            "0100000002345673",
+            "AI (01) value '00000002345673'",
+            company,
+        ),
+        (
+            "0100000023456785",
+            "AI (01) value '00000023456785'",
+            company,
+        ),
+        (
+            "0100000001234565",
+            "AI (01) value '00000001234565'",
+            company,
+        ),
+        ("0392012345000004", "AI (03) value '92012345000004'", region),
+        // the GS1 Syntax Engine's test GTIN: GS1 Prefix 23 after its indicator digit
+        ("0112312312312333", "AI (01) value '12312312312333'", region),
+    ];
+    for (data, subject, scope) in cases {
+        let parsed = parse_element_string(data);
+        assert_eq!(parsed.issues, [rcn(subject, scope)], "{data}");
+        assert_eq!(parsed.elements.len(), 1, "{data}");
+    }
+    // AI (02) with its count: one issue, the requisite of (02) left as it was
+    let parsed = parse_element_string("020201234500000137012");
+    assert_eq!(
+        parsed.issues,
+        [rcn("AI (02) value '02012345000001'", region)]
+    );
+    // the GTIN part of (8006) and (8026): the 14 digits before the piece numbers
+    for ai in ["8006", "8026"] {
+        let parsed = parse_element_string(&format!("{ai}020123450000010102"));
+        assert_eq!(
+            parsed.issues,
+            [rcn(
+                &format!("AI ({ai}) value '020123450000010102': its GTIN part '02012345000001'"),
+                region
+            )],
+            "{ai}"
+        );
+    }
+    // a variable measure GTIN with a measure: the RCN is the one issue
+    let parsed = parse_element_string("01920123450000043103000750");
+    assert_eq!(
+        parsed.issues,
+        [rcn("AI (01) value '92012345000004'", region)]
+    );
+    assert_eq!(parsed.requisites, Vec::<String>::new());
+}
+
+#[test]
+fn a_gtin_and_the_other_ais_carry_no_restricted_circulation_issue() {
+    for data in [
+        // GS1 Company Prefixes, a U.P.C. Company Prefix, a GTIN-8, demonstration numbers
+        "0109506000134352",
+        "0100012345678905",
+        "0100000095012346",
+        "0109520123456788",
+        // an SSCC and a GLN under GS1 Prefix 02 are no GTIN: the rule leaves them
+        "00002123456789012347",
+        "4140212345678909",
+    ] {
+        let parsed = parse_element_string(data);
+        assert!(
+            parsed
+                .issues
+                .iter()
+                .all(|issue| !issue.contains("Restricted Circulation")),
+            "{data}: {:?}",
+            parsed.issues
+        );
+    }
+    for data in [
+        "0109506000134352",
+        "00002123456789012347",
+        "4140212345678909",
+    ] {
+        assert_eq!(
+            parse_element_string(data).issues,
+            Vec::<String>::new(),
+            "{data}"
+        );
+    }
+}
+
+#[test]
+fn a_restricted_circulation_number_is_reported_once_beside_its_other_issues() {
+    // a wrong check digit is still read for its prefix: both issues, in the order found
+    let parsed = parse_element_string("0102012345000002");
+    assert_eq!(parsed.issues.len(), 2, "{:?}", parsed.issues);
+    assert!(
+        parsed.issues[0].contains("check digit"),
+        "{:?}",
+        parsed.issues
+    );
+    assert_eq!(
+        parsed.issues[1],
+        rcn("AI (01) value '02012345000002'", "a geographic region")
+    );
+    // the same AI and value twice: one issue
+    let parsed = parse_element_string("01020123450000010102012345000001");
+    assert_eq!(
+        parsed.issues,
+        [rcn("AI (01) value '02012345000001'", "a geographic region")]
+    );
+    // a value too short to hold a GTIN is left to its own checks
+    let parsed = parse_element_string("01020123450000");
+    assert!(
+        parsed
+            .issues
+            .iter()
+            .all(|issue| !issue.contains("Restricted Circulation")),
+        "{:?}",
+        parsed.issues
+    );
+}
+
+#[test]
+fn an_ean_upc_symbol_may_carry_a_restricted_circulation_number() {
+    // EAN-13 2012345000001, UPC-A 412345678903, EAN-8 02345673, each zero-filled to 14
+    for gtin14 in ["02012345000001", "00412345678903", "00000002345673"] {
+        let ean = parse_ean_upc(gtin14);
+        assert_eq!(ean.issues, Vec::<String>::new(), "{gtin14}");
+        assert_eq!(ean.gtin.as_deref(), Some(gtin14));
+        assert_eq!(
+            ean.elements,
+            [Gs1Element {
+                ai: "01".into(),
+                value: gtin14.into()
+            }]
+        );
+        // the same digits under AI (01), as GS1 DataBar and ITF-14 carry them: an issue
+        let databar = parse_gtin(gtin14);
+        assert_eq!(databar.issues.len(), 1, "{gtin14}: {:?}", databar.issues);
+        assert!(
+            databar.issues[0].ends_with("(GenSpecs 1.2.2.2.1)"),
+            "{:?}",
+            databar.issues
+        );
+    }
+    // every other rule still applies to an EAN/UPC symbol's digits
+    let wrong = parse_ean_upc("02012345000002");
+    assert_eq!(wrong.issues.len(), 1, "{:?}", wrong.issues);
+    assert!(
+        wrong.issues[0].contains("check digit"),
+        "{:?}",
+        wrong.issues
+    );
+    assert_eq!(
+        parse_ean_upc("09506000134352"),
+        parse_gtin("09506000134352")
+    );
+}
+
+#[test]
+fn a_digital_link_may_carry_no_restricted_circulation_number() {
+    let dl = parse_digital_link("https://id.gs1.org/01/02012345000001", false).expect("DL-shaped");
+    assert_eq!(
+        dl.issues,
+        [rcn("AI (01) value '02012345000001'", "a geographic region")]
+    );
+    assert_eq!(dl.gtin.as_deref(), Some("02012345000001"));
+    assert_eq!(dl.element_string, None);
+    assert_eq!(dl.canonical, None);
+    // a GTIN-8 RCN in a query attribute, (02) of a logistic unit
+    let dl = parse_digital_link(
+        "https://id.gs1.org/00/106141411234567897?02=00000023456785&37=5",
+        false,
+    )
+    .expect("DL-shaped");
+    assert_eq!(
+        dl.issues,
+        [rcn("AI (02) value '00000023456785'", "a company")]
+    );
+    // the same URIs with a GTIN: conformant
+    let dl = parse_digital_link("https://id.gs1.org/01/09506000134352", false).expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
 }

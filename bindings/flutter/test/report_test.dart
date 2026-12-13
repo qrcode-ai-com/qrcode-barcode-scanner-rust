@@ -158,6 +158,28 @@ void main() {
       expect(label.requisites, [open]);
     });
 
+    test('gs1 restricted circulation: absent → null, scopes read, unknown kept',
+        () {
+      String report(String payload) =>
+          '{"detections":[{"symbology":"ean13","content":{"text":"2012345000001","raw":"MjAxMjM0NTAwMDAwMQ==","charset":"utf8"},"payload":$payload,"corners":null,"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
+      PayloadGs1 gs1(String extra) => ScanReport.parse(report(
+              '{"kind":"gs1","elements":[{"ai":"01","value":"02012345000001"}],"gtin":"02012345000001"$extra,"conformant":true,"issues":[]}'))
+          .detections
+          .single
+          .payload as PayloadGs1;
+      expect(gs1('').restrictedCirculation, isNull);
+      expect(gs1(',"restricted_circulation":"region"').restrictedCirculation,
+          RestrictedCirculation.region);
+      expect(gs1(',"restricted_circulation":"company"').restrictedCirculation,
+          RestrictedCirculation.company);
+      expect(gs1(',"restricted_circulation":"elsewhere"').restrictedCirculation,
+          RestrictedCirculation.unknown);
+      final rcn = gs1(',"restricted_circulation":"region"');
+      expect(rcn.gtin, '02012345000001');
+      expect(rcn.conformant, isTrue);
+      expect(rcn.digitalLink, isNull);
+    });
+
     test('gs1 digital link keys: absent → null or empty, present ones kept',
         () {
       String report(String payload) =>

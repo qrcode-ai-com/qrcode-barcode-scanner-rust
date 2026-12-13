@@ -61,7 +61,7 @@ pub use input::{ImageInput, Limits};
 pub use ladder::{
     AlphaBackground, CancelToken, ScanConfig, ScanProfile, ScoreCheck, ScoreDepth, ScorePreset,
 };
-pub use payload::Payload;
+pub use payload::{Payload, RestrictedCirculation};
 pub use report::{
     AlphaEnvelope, AlphaMode, AlphaPaletteProbe, AlphaPlacement, AlphaProbe, AlphaReport,
     AxisScore, Charset, DecodedContent, Detection, EcLevel, EciSegment, EngineKind, Fnc1Position,
@@ -433,6 +433,7 @@ fn gs1_not_parsed() -> Payload {
     Payload::Gs1 {
         elements: Vec::new(),
         gtin: None,
+        restricted_circulation: None,
         conformant: false,
         issues: vec![
             "content has no verified text reading (charset unknown): element string not parsed"

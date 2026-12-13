@@ -42,12 +42,17 @@ To prepare a test symbol with a known payload, use the [QR code generator](https
 - **Element strings**, as a reader transmits them for GS1-128, GS1 DataMatrix, GS1 QR Code and
   GS1 DataBar: Application Identifiers (AIs) and their values concatenated, with a GS character
   (`\u{1d}`, the transmitted FNC1) after each variable-length value that another follows.
-  `parse_gtin` reads the GTIN that EAN/UPC and ITF-14 symbols carry by definition.
+  `parse_gtin` reads the GTIN that GS1 DataBar and ITF-14 symbols carry under AI (01) by
+  definition, `parse_ean_upc` the digits of an EAN/UPC symbol.
 - **Every value**, checked against the AI table of the GS1 Barcode Syntax Dictionary: its
   length, its character set and the GS1 Barcode Syntax Tests the dictionary names for it (check
   digits, dates, country and currency codes and the others).
 - **The AIs of one symbol together**, against the dictionary's association rules: a pair that
   must not appear together, an AI that another one requires.
+- **Restricted Circulation Numbers**: only an EAN-13, EAN-8, UPC-A or UPC-E symbol may carry
+  one, and no AI (GS1 General Specifications 1.2.2.2.1). A GTIN-keyed AI, (01), (02), (03) and
+  the GTIN part of (8006) and (8026), whose GS1 Prefix is that of an RCN is an issue, in an
+  element string and in a Digital Link URI alike; `parse_ean_upc` reports none.
 - **GS1 Digital Link URIs**, on any host and below any path prefix, read and written offline:
   the primary key and its qualifiers in the path, the data attributes in the query string, the
   element string the URI states and its canonical form on `https://id.gs1.org`.
@@ -121,14 +126,14 @@ snake-case string.
 use qrcode_ai_gs1::{digital_link_of, parse_digital_link};
 
 // A Digital Link URI, on any host, to the element string it states and its canonical form.
-let uri = "https://example.com/01/12312312312333/22/TEST/10/ABC/21/XYZ";
+let uri = "https://example.com/01/19523123123336/22/TEST/10/ABC/21/XYZ";
 let link = parse_digital_link(uri, false).expect("a GS1 Digital Link URI");
 assert!(link.issues.is_empty());
 assert_eq!(
     link.element_string.as_deref(),
-    Some("011231231231233322TEST\u{1d}10ABC\u{1d}21XYZ")
+    Some("011952312312333622TEST\u{1d}10ABC\u{1d}21XYZ")
 );
-let canonical = "https://id.gs1.org/01/12312312312333/22/TEST/10/ABC/21/XYZ";
+let canonical = "https://id.gs1.org/01/19523123123336/22/TEST/10/ABC/21/XYZ";
 assert_eq!(link.canonical.as_deref(), Some(canonical));
 
 // And back: the Digital Link URI of a set of elements, on the canonical resolver.
