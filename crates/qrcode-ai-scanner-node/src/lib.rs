@@ -160,7 +160,7 @@ fn profile_from(
     let formats =
         qrcode_barcode_scanner::ScanConfig::formats_from_names(&formats.unwrap_or_default())
             .map_err(|e| scan_error(&e))?;
-    // retail: the GS1 retail transmit mode (off | mode1 | mode2). Unset is
+    // retail: the GS1 retail transmit mode (off | mode1 | mode2 | mode3). Unset is
     // off, which adds no `retail` key; an unknown name is QRS-006.
     let retail = retail
         .as_deref()

@@ -359,10 +359,19 @@ for (const scanRetail of [retailImage, retailFrameScan]) {
   const one = scanRetail("mode1");
   assert.deepEqual(one.retail, retailOf(one, "mode1", "ean13", "plain", "9506000134352"));
   const two = scanRetail("mode2");
-  assert.deepEqual(two.retail,
-    retailOf(two, "mode2", "qr_code", "element_string", "010950600013435210L4827\u001d21S1001\u001d17271231"));
+  const linkData = "010950600013435210L4827\u001d21S1001\u001d17271231";
+  assert.deepEqual(two.retail, retailOf(two, "mode2", "qr_code", "element_string", linkData));
+  // mode 3: mode 2's source, and each member sent under the item's label
+  const three = scanRetail("mode3");
+  const expected = retailOf(three, "mode3", "qr_code", "element_string", linkData);
+  expected.packs[0].label = "00000001";
+  expected.packs[0].transmissions = [
+    { source: detectionAt(three, "ean13"), syntax: "plain", data: "9506000134352" },
+    { source: detectionAt(three, "qr_code"), syntax: "element_string", data: linkData },
+  ].sort((a, b) => a.source - b.source);
+  assert.deepEqual(three.retail, expected);
   assert.throws(() => scanRetail("mode9"),
-    /^Error: invalid option `retail`: unknown retail mode `mode9`; expected off \| mode1 \| mode2 \[QRS-006\]$/);
+    /^Error: invalid option `retail`: unknown retail mode `mode9`; expected off \| mode1 \| mode2 \| mode3 \[QRS-006\]$/);
 }
 
 console.log(`wasm pkg OK — ${version()}`);

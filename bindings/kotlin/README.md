@@ -146,7 +146,7 @@ import uniffi.qrcode_ai_scanner_uniffi.scan
 val json: String = scan(imageBytes, "full")   // "No QR found" = empty detections, not an error
 ```
 
-`retail = "mode1"` or `"mode2"`, as in `scan(imageBytes, "full", retail = "mode2")`, adds a
+`retail = "mode1"`, `"mode2"` or `"mode3"`, as in `scan(imageBytes, "full", retail = "mode2")`, adds a
 `retail` key to the report: what a GS1 point-of-sale scanner in that mode transmits for each
 item, one pack per GTIN. Left out or `"off"`, the report has none; another name throws
 `ScanBindingException.ScanFailed` ending `[QRS-006]`.

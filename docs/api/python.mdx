@@ -104,7 +104,8 @@ too. The two differences from an unrestricted scan are in
 
 `retail` selects the GS1 retail transmit mode: `"mode1"` adds
 `report["retail"]` with each item's GTIN, `"mode2"` with its richest GS1
-data, one pack per GTIN whose `members` and `source` index
+data, `"mode3"` with every symbol under the item's label identification, one
+pack per GTIN whose `members` and `source` index
 `report["detections"]`. Unset or `"off"` adds no `retail` key; `scan_frame`
 takes it too (`spec/02-profiles.md` § Retail transmit mode).
 

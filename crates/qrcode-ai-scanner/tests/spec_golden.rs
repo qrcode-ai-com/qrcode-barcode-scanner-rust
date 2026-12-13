@@ -643,7 +643,48 @@ fn retail_report_objects_validate_and_their_negatives_do_not() {
     });
     let validator = definition("RetailReport");
     let nothing = serde_json::json!({"mode": "mode1", "gtin_conflict": false, "packs": []});
-    for valid in [&two_packs, &nothing] {
+    // mode 3, with an RCN set aside: labels, transmissions and the list
+    let three = serde_json::json!({
+        "mode": "mode3",
+        "gtin_conflict": false,
+        "packs": [{
+            "gtin": "09506000134352",
+            "gtin_native": "9506000134352",
+            "members": [0, 2],
+            "source": 0,
+            "syntax": "element_string",
+            "data": "0109506000134352",
+            "label": "00000001",
+            "transmissions": [
+                {"source": 0, "syntax": "element_string", "data": "0109506000134352"},
+                {"source": 2, "syntax": "plain", "data": "9506000134352"}
+            ]
+        }],
+        "restricted_circulation": [
+            {"source": 1, "scope": "region", "data": "2012345000001", "label": "00000002"}
+        ]
+    });
+    for (pointer, value) in [
+        ("/packs/0/label", serde_json::json!("1")),
+        ("/packs/0/transmissions", serde_json::json!([])),
+        ("/packs/0/transmissions/1/source", serde_json::json!(16)),
+        ("/packs/0/transmissions/1/data", serde_json::json!("")),
+        ("/restricted_circulation", serde_json::json!([])),
+        (
+            "/restricted_circulation/0/scope",
+            serde_json::json!("store"),
+        ),
+        (
+            "/restricted_circulation/0/data",
+            serde_json::json!("02012345000001"),
+        ),
+        ("/restricted_circulation/0/label", serde_json::json!("2")),
+    ] {
+        let mut negative = three.clone();
+        *negative.pointer_mut(pointer).unwrap() = value;
+        assert!(!validator.is_valid(&negative), "{pointer}: {negative}");
+    }
+    for valid in [&two_packs, &nothing, &three] {
         assert!(validator.is_valid(valid), "{valid}");
         // the serde types read it and write it back unchanged
         let read: RetailReport = serde_json::from_value(valid.clone()).unwrap();
@@ -651,7 +692,7 @@ fn retail_report_objects_validate_and_their_negatives_do_not() {
     }
     for (pointer, value) in [
         ("/mode", serde_json::json!("off")),
-        ("/mode", serde_json::json!("mode3")),
+        ("/mode", serde_json::json!("mode4")),
         ("/gtin_conflict", serde_json::json!(1)),
         ("/packs/0/gtin", serde_json::json!("9506000134369")),
         ("/packs/1/gtin_native", serde_json::json!("09506000134352")),
@@ -680,10 +721,10 @@ fn retail_report_objects_validate_and_their_negatives_do_not() {
     }
     // the option's domain: a report never carries `off`, the option does
     let mode = definition("RetailMode");
-    for name in ["off", "mode1", "mode2"] {
+    for name in ["off", "mode1", "mode2", "mode3"] {
         assert!(mode.is_valid(&serde_json::json!(name)), "{name}");
     }
-    assert!(!mode.is_valid(&serde_json::json!("mode3")));
+    assert!(!mode.is_valid(&serde_json::json!("mode4")));
 }
 
 #[test]

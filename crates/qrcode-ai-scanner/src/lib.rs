@@ -67,8 +67,8 @@ pub use report::{
     AxisScore, Charset, DecodedContent, Detection, EcLevel, EciSegment, EngineKind, Fnc1Position,
     GeometryKind, Grade, Hint, Iso15415Report, IsoGrade, IsoParameter, Occurrence,
     OccurrenceGeometry, PipelineTrace, PlateColor, Point, QrMeta, RetailMode, RetailPack,
-    RetailReport, Saturation, ScanReport, Score, StageTrace, StressAxis, StructuralReport,
-    Symbology, TransmitSyntax, UecGrade, UecReport, Versions,
+    RetailReport, RetailRestricted, RetailTransmission, Saturation, ScanReport, Score, StageTrace,
+    StressAxis, StructuralReport, Symbology, TransmitSyntax, UecGrade, UecReport, Versions,
 };
 
 /// Fuzz-only entry points — cargo-fuzz builds the whole graph with

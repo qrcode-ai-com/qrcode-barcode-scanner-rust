@@ -1483,11 +1483,12 @@
       ]
     },
     "RetailMode": {
-      "description": "A GS1 retail scanning mode, the domain of the scan's retail option: off (no retail key, the default), mode1 (each item's GTIN), mode2 (each item's richest GS1 data).",
+      "description": "A GS1 retail scanning mode, the domain of the scan's retail option: off (no retail key, the default), mode1 (each item's GTIN), mode2 (each item's richest GS1 data), mode3 (every symbol of each item, under the item's label identification).",
       "enum": [
         "off",
         "mode1",
-        "mode2"
+        "mode2",
+        "mode3"
       ]
     },
     "TransmitSyntax": {
@@ -1533,7 +1534,7 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 15,
-          "description": "The member whose data is transmitted: in mode1 the first EAN/UPC member, else the first member; in mode2 a QR Code or Data Matrix first, then the member with the most elements, then the first."
+          "description": "The member whose data is transmitted: in mode1 the first EAN/UPC member, else the first member; in mode2 and mode3 a QR Code or Data Matrix first, then the member with the most elements, then the first. In mode3 it is the one set of data the host keeps for the item."
         },
         "syntax": {
           "$ref": "#/$defs/TransmitSyntax"
@@ -1542,6 +1543,18 @@
           "type": "string",
           "minLength": 1,
           "description": "What the host receives for the item, without symbology identifier."
+        },
+        "label": {
+          "$ref": "#/$defs/RetailLabel"
+        },
+        "transmissions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/RetailTransmission"
+          },
+          "description": "mode3 only: what the scanner transmits of each member, in member order, each after label. ABSENT in mode1 and mode2."
         },
         "conflicts": {
           "type": "array",
@@ -1552,9 +1565,67 @@
         }
       }
     },
+    "RetailTransmission": {
+      "type": "object",
+      "description": "One symbol a scanner in mode3 transmits, after its item's label identification.",
+      "required": [
+        "source",
+        "syntax",
+        "data"
+      ],
+      "properties": {
+        "source": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "The member transmitted, by index in detections."
+        },
+        "syntax": {
+          "$ref": "#/$defs/TransmitSyntax"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the host receives for the symbol, as mode2 writes a source: an EAN/UPC symbol's GTIN at its length, an ITF-14's 14 digits, the element string of any other member."
+        }
+      }
+    },
+    "RetailRestricted": {
+      "type": "object",
+      "description": "An EAN/UPC symbol whose digits are a Restricted Circulation Number, set aside from the packs.",
+      "required": [
+        "source",
+        "scope",
+        "data"
+      ],
+      "properties": {
+        "source": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "The symbol, by index in detections."
+        },
+        "scope": {
+          "$ref": "#/$defs/RestrictedCirculation"
+        },
+        "data": {
+          "type": "string",
+          "pattern": "^([0-9]{8}|[0-9]{12}|[0-9]{13})$",
+          "description": "The digits the host receives, at the length of the symbol: 13 (EAN-13), 12 (UPC-A, or a UPC-E's UPC-A expansion) or 8 (EAN-8)."
+        },
+        "label": {
+          "$ref": "#/$defs/RetailLabel"
+        }
+      }
+    },
+    "RetailLabel": {
+      "type": "string",
+      "pattern": "^[0-9]{8}$",
+      "description": "mode3 only: an item's 8-digit label identification, its 1-based rank in the block zero-filled (00000001): the packs first, then the set-aside Restricted Circulation Numbers. A rank within one report, not an identifier that holds across images. ABSENT in mode1 and mode2."
+    },
     "RetailReport": {
       "type": "object",
-      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
+      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14, and its EAN/UPC symbols of a Restricted Circulation Number set aside. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
       "required": [
         "mode",
         "gtin_conflict",
@@ -1565,12 +1636,13 @@
           "description": "The scan's retail mode; never off in a report.",
           "enum": [
             "mode1",
-            "mode2"
+            "mode2",
+            "mode3"
           ]
         },
         "gtin_conflict": {
           "type": "boolean",
-          "description": "More than one GTIN in the image (packs.length > 1): several items, or one item whose symbols disagree. A still image cannot tell which."
+          "description": "More than one GTIN in the image (packs.length > 1): several items, or one item whose symbols disagree. A still image cannot tell which. A Restricted Circulation Number never counts."
         },
         "packs": {
           "type": "array",
@@ -1579,6 +1651,15 @@
             "$ref": "#/$defs/RetailPack"
           },
           "description": "One pack per GTIN-14, in the order of their first member. Empty: no GS1 symbol to transmit."
+        },
+        "restricted_circulation": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/RetailRestricted"
+          },
+          "description": "The EAN/UPC symbols whose digits are a Restricted Circulation Number (05-payloads.md), in detection order: an RCN is no GTIN, so no pack takes one and none counts towards gtin_conflict. ABSENT when there is none."
         }
       }
     }

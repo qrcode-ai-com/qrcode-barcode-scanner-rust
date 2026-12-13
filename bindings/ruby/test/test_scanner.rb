@@ -149,6 +149,16 @@ class ScannerTest < Minitest::Test
     two = QrcodeBarcodeScanner.scan(image, profile: :frame, budget_ms: 0, retail: 'mode2')
     data = "010950600013435210L4827\u001d21S1001\u001d17271231"
     assert_equal retail.call(two, 'mode2', 'qr_code', 'element_string', data), two.to_h['retail']
+    # mode 3: mode 2's source, and each member sent under the item's label
+    three = QrcodeBarcodeScanner.scan(image, profile: :frame, budget_ms: 0, retail: :mode3)
+    at = ->(symbology) { three.detections.index { |row| row['symbology'] == symbology } }
+    expected = retail.call(three, 'mode3', 'qr_code', 'element_string', data)
+    expected['packs'][0]['label'] = '00000001'
+    expected['packs'][0]['transmissions'] = [
+      { 'source' => at.call('ean13'), 'syntax' => 'plain', 'data' => '9506000134352' },
+      { 'source' => at.call('qr_code'), 'syntax' => 'element_string', 'data' => data }
+    ].sort_by { |sent| sent['source'] }
+    assert_equal expected, three.to_h['retail']
   end
 
   def test_an_unknown_retail_mode_raises_the_option_code

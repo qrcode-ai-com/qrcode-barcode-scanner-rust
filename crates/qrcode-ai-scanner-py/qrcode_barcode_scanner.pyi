@@ -50,9 +50,11 @@ class ScanReport(TypedDict):
     retail: NotRequired[dict[str, Any]]
     """What a point-of-sale scanner in a GS1 retail mode transmits for each
     item of the image — the key is ABSENT unless the scan's retail mode is
-    ``"mode1"`` or ``"mode2"`` (spec/01 § Retail): ``mode``, ``gtin_conflict``
-    and ``packs``, one per GTIN-14, whose ``members`` and ``source`` index
-    ``detections``."""
+    ``"mode1"``, ``"mode2"`` or ``"mode3"`` (spec/01 § Retail): ``mode``,
+    ``gtin_conflict`` and ``packs``, one per GTIN-14, whose ``members`` and
+    ``source`` index ``detections`` (in mode 3 each with its ``label`` and
+    ``transmissions``), and ``restricted_circulation``, the EAN/UPC symbols
+    of a Restricted Circulation Number set aside (absent when none)."""
     trace: dict[str, Any]
     """Why the scan succeeded or came back empty. ``trace["budget_exhausted"]``:
     ``True`` when the budget prevented planned work (the report is partial),
@@ -138,7 +140,8 @@ def scan(
     (``report["trace"]["formats"]``). Unset or empty = every symbology; an unknown
     name raises ``ValueError`` ending ``[QRS-006]``.
     retail: the GS1 retail transmit mode — ``"mode1"`` adds ``report["retail"]``
-    with each item's GTIN, ``"mode2"`` with its richest GS1 data (spec/02
+    with each item's GTIN, ``"mode2"`` with its richest GS1 data, ``"mode3"``
+    with every symbol under the item's label identification (spec/02
     § Retail transmit mode). Unset or ``"off"`` = no ``retail`` key; an unknown
     mode raises ``ValueError`` ending ``[QRS-006]``.
     "No QR found" returns a report with empty ``detections``; raises ``ValueError``

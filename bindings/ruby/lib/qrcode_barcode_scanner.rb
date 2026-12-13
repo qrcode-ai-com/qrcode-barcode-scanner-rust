@@ -28,8 +28,8 @@ module QrcodeBarcodeScanner
     #
     # profile: is :full (the default), :fast or :frame. budget_ms: 0 sets no time budget.
     # formats: lists the symbologies to look for, such as %i[qr_code ean13]; left out, every
-    # symbology is read. retail: is the GS1 retail transmit mode, :mode1 or :mode2, which adds a
-    # 'retail' key to the report; left out or :off, the report has none. Every option left out
+    # symbology is read. retail: is the GS1 retail transmit mode, :mode1, :mode2 or :mode3, which
+    # adds a 'retail' key to the report; left out or :off, the report has none. Every option left out
     # keeps the engine's own default. Raises ScanError when the engine refuses the image or an
     # option; an image with no code is a report with no detection.
     def scan(image, profile: :full, budget_ms: nil, max_dimension: nil, max_pixels: nil,

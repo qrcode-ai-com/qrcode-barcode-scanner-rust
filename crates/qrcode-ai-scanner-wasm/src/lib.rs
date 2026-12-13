@@ -147,7 +147,7 @@ fn config_from(
     // QRS-006, never a scan silently widened back to all of them.
     let formats =
         ScanConfig::formats_from_names(&formats.unwrap_or_default()).map_err(|e| scan_error(&e))?;
-    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2`).
+    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2` | `mode3`).
     // Unset is off, which adds no `retail` key; an unknown name is QRS-006.
     let retail = retail
         .as_deref()
@@ -237,10 +237,11 @@ fn run_scan(
 /// symbologies the host handles: no reader of another symbology runs, and
 /// the report says what was looked for (`trace.formats`). Unset or empty =
 /// every symbology; an unknown name rejects `[QRS-006]`.
-/// `retail` (`off` | `mode1` | `mode2`) selects the GS1 retail transmit
-/// mode: `mode1` adds `retail` with each item's GTIN, `mode2` with its
-/// richest GS1 data. Unset or `off` = no `retail` key; an unknown name
-/// rejects `[QRS-006]`.
+/// `retail` (`off` | `mode1` | `mode2` | `mode3`) selects the GS1 retail
+/// transmit mode: `mode1` adds `retail` with each item's GTIN, `mode2` with
+/// its richest GS1 data, `mode3` with every symbol under the item's label
+/// identification. Unset or `off` = no `retail` key; an unknown name rejects
+/// `[QRS-006]`.
 // allow, not expect: wasm_bindgen re-emits the fn — the lint fires on the
 // generated item, breaking #[expect] fulfillment tracking (napi precedent).
 #[allow(

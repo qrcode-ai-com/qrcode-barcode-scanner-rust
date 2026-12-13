@@ -120,7 +120,7 @@ The positional functions stay on the same object and behave as before.
 |---|---|
 | `profile` | `"full"`, `"fast"` or `"frame"`. Left out, `scan` uses `full` and `scanFrame` uses `frame`. |
 | `formats` | The symbologies to read, by the names a report uses, such as `"qr_code"`, `"ean13"`, `"code128"` or `"data_matrix"`; `capabilities().symbologies` lists them. Left out or empty, every symbology is read. |
-| `retail` | The GS1 retail transmit mode: `"off"`, `"mode1"` or `"mode2"`. `mode1` adds `report.retail` with each item's GTIN, `mode2` with its richest GS1 data, one pack per GTIN. Left out or `"off"`, the report has no `retail` key. |
+| `retail` | The GS1 retail transmit mode: `"off"`, `"mode1"`, `"mode2"` or `"mode3"`. `mode1` adds `report.retail` with each item's GTIN, `mode2` with its richest GS1 data, `mode3` with every symbol under the item's label identification, one pack per GTIN. Left out or `"off"`, the report has no `retail` key. |
 | `budgetMs` | The time budget in milliseconds, in place of the profile's. `0` removes the limit. |
 | `retryBudgetMs` | The budget of one second scan, which runs only when the first report is not final. `0` removes the limit for that scan. |
 | `maxDimension`, `maxPixels` | The largest accepted width or height, and the largest pixel count: whole numbers from 1. |
@@ -333,7 +333,7 @@ const live = scan_frame(new Uint8Array(frame.data.buffer), w, h);
 // From 0.12.1 both functions end with formats, the symbologies to read
 // (absent or empty: all of them), and bindScanner takes every option by name.
 // After formats comes retail, the GS1 retail transmit mode (#12 of
-// scan_image, #14 of scan_frame): "mode1" or "mode2" adds report.retail,
+// scan_image, #14 of scan_frame): "mode1", "mode2" or "mode3" adds report.retail,
 // absent or "off" adds no key, another name throws [QRS-006]
 
 // the readers compiled into the module: versions, engines, symbologies

@@ -78,7 +78,9 @@ CONTRACT_STRUCTS = [
     (REPORT_RS, "Saturation"),
     (REPORT_RS, "PipelineTrace"),
     (REPORT_RS, "Versions"),
+    (REPORT_RS, "RetailTransmission"),
     (REPORT_RS, "RetailPack"),
+    (REPORT_RS, "RetailRestricted"),
     (REPORT_RS, "RetailReport"),
     (REPORT_RS, "ScanReport"),
 ]
@@ -94,7 +96,9 @@ OPTIONAL_FIELDS: dict[str, set[str]] = {
     "DecodedContent": {"eci", "fnc1", "symbology_identifier"},
     "Detection": {"occurrences"},
     "PipelineTrace": {"budget_exhausted", "saturation", "formats"},
-    "RetailPack": {"gtin_native", "conflicts"},
+    "RetailPack": {"gtin_native", "label", "transmissions", "conflicts"},
+    "RetailRestricted": {"label"},
+    "RetailReport": {"restricted_circulation"},
 }
 
 # Flat enums with a same-named schema $def (rust ↔ ts ↔ schema).

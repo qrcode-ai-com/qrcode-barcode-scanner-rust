@@ -123,7 +123,7 @@ A budget of `0` is unbounded: the result then does not depend on how busy the ma
 Without a budget the profile's own applies, and a busy machine can cut the scan short.
 
 `scan()` does not take the GS1 retail transmit mode. The `qrscan` command does, as
-`--retail mode1` or `--retail mode2`: run it directly when you need the report's `retail` key.
+`--retail mode1`, `mode2` or `mode3`: run it directly when you need the report's `retail` key.
 
 ## Read the report
 

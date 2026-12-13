@@ -388,7 +388,17 @@ def test_retail_modes_send_one_pack_per_item_and_reject_typos():
     two = qr.scan(image, "frame", budget_ms=0, retail="mode2")
     data = "010950600013435210L4827\x1d21S1001\x1d17271231"
     assert two["retail"] == retail(two, "mode2", "qr_code", "element_string", data)
-    expected = r"^invalid option `retail`: unknown retail mode `mode9`; expected off \| mode1 \| mode2 \[QRS-006\]$"
+    # mode 3: mode 2's source, and each member sent under the item's label
+    three = qr.scan(image, "frame", budget_ms=0, retail="mode3")
+    sent = sorted([
+        {"source": at(three, "ean13"), "syntax": "plain", "data": "9506000134352"},
+        {"source": at(three, "qr_code"), "syntax": "element_string", "data": data},
+    ], key=lambda t: t["source"])
+    expected_three = retail(three, "mode3", "qr_code", "element_string", data)
+    expected_three["packs"][0].update({"label": "00000001", "transmissions": sent})
+    assert three["retail"] == expected_three
+    expected = (r"^invalid option `retail`: unknown retail mode `mode9`; "
+                r"expected off \| mode1 \| mode2 \| mode3 \[QRS-006\]$")
     with pytest.raises(ValueError, match=expected):
         qr.scan(image, "frame", retail="mode9")
     # scan_frame takes the keyword too, and checks it before the pixels

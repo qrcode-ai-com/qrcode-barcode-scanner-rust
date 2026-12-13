@@ -180,8 +180,13 @@ public class ScannerTests
         AssertRetail(Scanner.Scan(item, frame with { Retail = "mode1" }), "mode1", "ean13", "plain",
             "9506000134352");
         AssertRetail(Scanner.Scan(item, frame with { Retail = "mode2" }), "mode2", "qr_code",
-            "element_string", "010950600013435210L4827\u001d21S1001\u001d17271231");
+            "element_string", RetailLinkData);
+        // mode 3: mode 2's source and data, and each member sent under the item's label
+        AssertRetail(Scanner.Scan(item, frame with { Retail = "mode3" }), "mode3", "qr_code",
+            "element_string", RetailLinkData);
     }
+
+    private const string RetailLinkData = "010950600013435210L4827\u001d21S1001\u001d17271231";
 
     private static void AssertRetail(
         ScanReport report, string mode, string source, string syntax, string data)
@@ -203,6 +208,28 @@ public class ScannerTests
         Assert.Equal(syntax, pack.GetProperty("syntax").GetString());
         Assert.Equal(data, pack.GetProperty("data").GetString());
         Assert.False(pack.TryGetProperty("conflicts", out _));
+        Assert.False(retail.TryGetProperty("restricted_circulation", out _));
+        if (mode == "mode3")
+        {
+            Assert.Equal("00000001", pack.GetProperty("label").GetString());
+            var expected = new[]
+            {
+                (detections.IndexOf("ean13"), "plain", "9506000134352"),
+                (detections.IndexOf("qr_code"), "element_string", RetailLinkData),
+            }.OrderBy(sent => sent.Item1).ToArray();
+            var transmissions = pack.GetProperty("transmissions").EnumerateArray()
+                .Select(sent => (
+                    sent.GetProperty("source").GetInt32(),
+                    sent.GetProperty("syntax").GetString()!,
+                    sent.GetProperty("data").GetString()!))
+                .ToArray();
+            Assert.Equal(expected, transmissions);
+        }
+        else
+        {
+            Assert.False(pack.TryGetProperty("label", out _));
+            Assert.False(pack.TryGetProperty("transmissions", out _));
+        }
     }
 
     [Theory]

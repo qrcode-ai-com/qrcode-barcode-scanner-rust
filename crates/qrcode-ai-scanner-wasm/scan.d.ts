@@ -29,8 +29,8 @@ export interface ScanOptions {
   formats?: readonly Symbology[];
   /**
    * The GS1 retail transmit mode: `mode1` adds `report.retail` with each item's GTIN, `mode2`
-   * with its richest GS1 data. Left out or `off`: the report has no `retail` key. An unknown
-   * mode throws `[QRS-006]`.
+   * with its richest GS1 data, `mode3` with every symbol under the item's label identification.
+   * Left out or `off`: the report has no `retail` key. An unknown mode throws `[QRS-006]`.
    */
   retail?: RetailMode;
   /**

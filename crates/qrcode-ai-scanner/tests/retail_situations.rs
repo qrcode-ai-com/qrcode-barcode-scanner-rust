@@ -15,7 +15,8 @@
 //! mode 1 or 2 transmits for each item: each file is scanned again with the
 //! `retail` option in each mode, and the `retail` block it reports is that
 //! record exactly, its member and source keys resolved to indexes in the
-//! scan's own detections.
+//! scan's own detections. Mode 3 is held to the mode 2 record, each pack
+//! with its label and one transmission per member.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -183,6 +184,35 @@ fn assert_transmissions(row: &Value, png: &[u8], profile: &str, wanted: &[String
         let want = recorded(&report, column, &row[column]);
         assert_eq!(sent, want, "{context}: the transmission");
     }
+    // mode 3: the packs mode 2 records, each with its label, its 1-based
+    // rank zero-filled, and one transmission per member in member order,
+    // the source's being the pack's own syntax and data
+    let context = format!("{id} {profile} mode3");
+    let three = scan(png, profile, RetailMode::Mode3);
+    let sent = serde_json::to_value(&three.retail).expect("retail serializes");
+    let mut want = recorded(&three, "mode3", &row["mode2"]);
+    let packs = want["packs"].as_array_mut().expect("packs is an array");
+    for (rank, pack) in packs.iter_mut().enumerate() {
+        pack["label"] = format!("{:08}", rank + 1).into();
+        let transmissions = sent["packs"][rank]["transmissions"].clone();
+        let each = transmissions
+            .as_array()
+            .unwrap_or_else(|| panic!("{context}: pack {rank} has transmissions"));
+        let sources: Vec<&Value> = each.iter().map(|t| &t["source"]).collect();
+        let members: Vec<&Value> = array(pack, "members").iter().collect();
+        assert_eq!(sources, members, "{context}: one transmission per member");
+        let own = each
+            .iter()
+            .find(|t| t["source"] == pack["source"])
+            .expect("the source is transmitted");
+        assert_eq!(
+            (&own["syntax"], &own["data"]),
+            (&pack["syntax"], &pack["data"]),
+            "{context}: the source's transmission is the pack's data"
+        );
+        pack["transmissions"] = transmissions;
+    }
+    assert_eq!(sent, want, "{context}: the transmission");
 }
 
 /// Scans the situation `id` in every profile the manifest lists. Its

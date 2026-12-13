@@ -74,9 +74,10 @@ public sealed record ScanOptions
     public IReadOnlyList<string>? Formats { get; init; }
 
     /// <summary>
-    /// The GS1 retail transmit mode: <c>mode1</c> or <c>mode2</c> adds a <c>retail</c> member to
-    /// the report, with one pack per GTIN: the item's GTIN in mode 1, its richest GS1 data in
-    /// mode 2. <c>null</c> or <c>off</c> adds none. Another name is refused with the code
+    /// The GS1 retail transmit mode: <c>mode1</c>, <c>mode2</c> or <c>mode3</c> adds a
+    /// <c>retail</c> member to the report, with one pack per GTIN: the item's GTIN in mode 1, its
+    /// richest GS1 data in mode 2, every symbol under the item's label identification in mode 3.
+    /// <c>null</c> or <c>off</c> adds none. Another name is refused with the code
     /// <c>QRS-006</c>.
     /// </summary>
     public string? Retail { get; init; }

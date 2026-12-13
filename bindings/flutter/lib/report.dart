@@ -909,12 +909,14 @@ enum RetailMode {
   off,
   mode1,
   mode2,
+  mode3,
   unknown;
 
   static RetailMode from(Object? v) => switch (v) {
         'off' => off,
         'mode1' => mode1,
         'mode2' => mode2,
+        'mode3' => mode3,
         _ => unknown,
       };
 }
@@ -965,21 +967,33 @@ class RetailPack {
   /// ascending.
   final List<int> members;
 
-  /// The member whose data is transmitted.
+  /// The member whose data is transmitted; in mode 3, the one set of data
+  /// the host keeps for the item.
   final int source;
   final TransmitSyntax syntax;
 
   /// What the host receives for the item, without symbology identifier.
   final String data;
 
+  /// Mode 3 only: the item's 8-digit label identification, its 1-based rank
+  /// in the block zero-filled (`00000001`); a rank within one report, not an
+  /// identifier across images. Null in modes 1 and 2 (the wire omits it).
+  final String? label;
+
+  /// Mode 3 only: what is transmitted of each member, in member order, each
+  /// after [label]; empty in modes 1 and 2 (the wire omits the key).
+  final List<RetailTransmission> transmissions;
+
   /// Each AI other than (01) that two members state with different values;
   /// empty when there is none (the wire omits the key).
   final List<String> conflicts;
   const RetailPack(this.gtin, this.gtinNative, this.members, this.source,
-      this.syntax, this.data, this.conflicts);
+      this.syntax, this.data, this.conflicts,
+      {this.label, this.transmissions = const []});
   factory RetailPack.fromJson(Map<String, dynamic> j) {
     final gtinNative = j['gtin_native'];
     final members = j['members'];
+    final label = j['label'];
     return RetailPack(
       _str(j['gtin']),
       gtinNative is String ? gtinNative : null,
@@ -988,27 +1002,87 @@ class RetailPack {
       TransmitSyntax.from(j['syntax']),
       _str(j['data']),
       _strList(j['conflicts']),
+      label: label is String ? label : null,
+      transmissions:
+          _objList(j['transmissions']).map(RetailTransmission.fromJson).toList(),
+    );
+  }
+}
+
+/// One symbol a scanner in mode 3 transmits, after its item's label
+/// identification (spec/01 § Retail).
+class RetailTransmission {
+  /// The member transmitted, by index in [ScanReport.detections].
+  final int source;
+  final TransmitSyntax syntax;
+
+  /// What the host receives for the symbol, as mode 2 writes a source.
+  final String data;
+  const RetailTransmission(this.source, this.syntax, this.data);
+  factory RetailTransmission.fromJson(Map<String, dynamic> j) =>
+      RetailTransmission(
+        _int(j['source']) ?? 0,
+        TransmitSyntax.from(j['syntax']),
+        _str(j['data']),
+      );
+}
+
+/// An EAN/UPC symbol whose digits are a Restricted Circulation Number, set
+/// aside from the packs: an RCN is no GTIN (GS1 General Specifications
+/// 1.2.2.2.1), so no pack takes it and it never sets
+/// [RetailReport.gtinConflict].
+class RetailRestricted {
+  /// The symbol, by index in [ScanReport.detections].
+  final int source;
+
+  /// The scope the number is valid in.
+  final RestrictedCirculation scope;
+
+  /// The digits the host receives, at the length of the symbol (13, 12 or 8).
+  final String data;
+
+  /// Mode 3 only: its label identification, after the packs'; null in modes
+  /// 1 and 2 (the wire omits it).
+  final String? label;
+  const RetailRestricted(this.source, this.scope, this.data, {this.label});
+  factory RetailRestricted.fromJson(Map<String, dynamic> j) {
+    final label = j['label'];
+    return RetailRestricted(
+      _int(j['source']) ?? 0,
+      RestrictedCirculation.from(j['scope']),
+      _str(j['data']),
+      label: label is String ? label : null,
     );
   }
 }
 
 /// What a point-of-sale scanner in a GS1 retail mode transmits for the image:
-/// its conformant GS1 symbols, one pack per GTIN-14. Null unless the scan's
-/// retail mode is mode1 or mode2 (the wire omits the key).
+/// its conformant GS1 symbols, one pack per GTIN-14, and its EAN/UPC symbols
+/// of a Restricted Circulation Number set aside. Null unless the scan's
+/// retail mode is mode1, mode2 or mode3 (the wire omits the key).
 class RetailReport {
   final RetailMode mode;
 
   /// More than one GTIN in the image: several items, or one item whose
-  /// symbols disagree. A still image cannot tell which.
+  /// symbols disagree. A still image cannot tell which. A Restricted
+  /// Circulation Number never counts.
   final bool gtinConflict;
 
   /// One pack per GTIN-14, in the order of their first member.
   final List<RetailPack> packs;
-  const RetailReport(this.mode, this.gtinConflict, this.packs);
+
+  /// The EAN/UPC symbols of a Restricted Circulation Number, in detection
+  /// order; empty when there is none (the wire omits the key).
+  final List<RetailRestricted> restrictedCirculation;
+  const RetailReport(this.mode, this.gtinConflict, this.packs,
+      {this.restrictedCirculation = const []});
   factory RetailReport.fromJson(Map<String, dynamic> j) => RetailReport(
         RetailMode.from(j['mode']),
         j['gtin_conflict'] == true,
         _objList(j['packs']).map(RetailPack.fromJson).toList(),
+        restrictedCirculation: _objList(j['restricted_circulation'])
+            .map(RetailRestricted.fromJson)
+            .toList(),
       );
 }
 
@@ -1211,7 +1285,7 @@ class ScanReport {
   /// view does not yet model.
   final Map<String, dynamic> raw;
 
-  /// null unless the scan's GS1 retail mode is mode1 or mode2 (the wire
+  /// null unless the scan's GS1 retail mode is mode1, mode2 or mode3 (the wire
   /// omits the key entirely).
   final RetailReport? retail;
 

@@ -799,11 +799,30 @@ test('S26 retail mode1 sends the EAN-13 digits and mode2 the link element string
   }
 });
 
+test('S26b retail mode3 sends every member under the label of its pack, on scan() and scanFrame()', async () => {
+  const scanner = await node.loadScanner();
+  const item = fixture(RETAIL_ITEM), frame = pngFrame(item);
+  const sentOf = {
+    ean13: { syntax: 'plain', data: MODE1_DATA },
+    qr_code: { syntax: 'element_string', data: MODE2_DATA },
+  };
+  for (const [call, input] of [['scan', item], ['scanFrame', frame]]) {
+    const three = scanner[call](input, { ...UNBUDGETED_FRAME, retail: 'mode3' });
+    assert.deepEqual(codes(three), RETAIL_CODES, `${call} mode3`);
+    const expected = retailOf(three, 'mode3', 'qr_code', 'element_string', MODE2_DATA);
+    expected.packs[0].label = '00000001';
+    expected.packs[0].transmissions = ['ean13', 'qr_code']
+      .map((symbology) => ({ source: detectionAt(three, symbology), ...sentOf[symbology] }))
+      .sort((a, b) => a.source - b.source);
+    assert.deepEqual(three.retail, expected, `${call} mode3`);
+  }
+});
+
 test('S27 a retail mode the engine does not know throws QRS-006, on scan() and scanFrame()', async () => {
   const scanner = await node.loadScanner();
   const item = fixture(RETAIL_ITEM);
   for (const retail of ['mode9', 'Mode1', '']) {
-    const message = `invalid option \`retail\`: unknown retail mode \`${retail}\`; expected off | mode1 | mode2 [QRS-006]`;
+    const message = `invalid option \`retail\`: unknown retail mode \`${retail}\`; expected off | mode1 | mode2 | mode3 [QRS-006]`;
     assert.throws(() => scanner.scan(item, { ...UNBUDGETED_FRAME, retail }), { message }, `scan: ${retail}`);
     assert.throws(() => scanner.scanFrame(pngFrame(item), { ...UNBUDGETED_FRAME, retail }), { message },
       `scanFrame: ${retail}`);

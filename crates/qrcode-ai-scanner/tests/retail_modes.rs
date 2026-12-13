@@ -1,5 +1,6 @@
 //! The GS1 retail transmit modes on committed images: the `retail` block a
-//! scan in mode 1 and in mode 2 reports for retail and symbology fixtures
+//! scan in mode 1, 2 and 3 reports for retail and symbology fixtures, and on
+//! drawn images, an EAN-13 that carries a Restricted Circulation Number
 //! (spec/01 § Retail, spec/02 § Retail transmit mode).
 //!
 //! Each expected pack names its members and source by symbology and text;
@@ -23,16 +24,97 @@ fn fixture(rel: &str) -> Vec<u8> {
 /// no score: the verdict is about what is read and sent, and a budget cut
 /// would make it flaky.
 fn scan(rel: &str, mode: RetailMode) -> ScanReport {
+    scan_bytes(&fixture(rel), mode)
+}
+
+/// [`scan`] of encoded image bytes.
+fn scan_bytes(png: &[u8], mode: RetailMode) -> ScanReport {
     let mut config = ScanProfile::Frame.config();
     config.budget_ms = None;
     config.score_depth = ScoreDepth::Off;
     config.retail = mode;
-    let png = fixture(rel);
     Scanner::builder()
         .profile(ScanProfile::Custom(config))
         .build()
-        .scan(ImageInput::encoded(&png))
+        .scan(ImageInput::encoded(png))
         .unwrap()
+}
+
+/// The odd-parity (L) code of each digit of an EAN-13 symbol; the R code is
+/// its complement and the even-parity (G) code its reversed complement.
+const L: [&str; 10] = [
+    "0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011",
+    "0110111", "0001011",
+];
+
+/// The 95 modules of the EAN-13 symbol of the 13 digits `ean` (`true` = bar).
+fn ean13_modules(ean: &str) -> Vec<bool> {
+    const PARITY: [&str; 10] = [
+        "LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL",
+        "LGGLGL",
+    ];
+    let right = |d: usize| -> String {
+        L[d].chars()
+            .map(|c| if c == '0' { '1' } else { '0' })
+            .collect()
+    };
+    let all: Vec<usize> = ean.bytes().map(|b| usize::from(b - b'0')).collect();
+    let mut bits = String::from("101");
+    for (parity, &d) in PARITY[all[0]].chars().zip(&all[1..7]) {
+        if parity == 'L' {
+            bits.push_str(L[d]);
+        } else {
+            bits.extend(right(d).chars().rev());
+        }
+    }
+    bits.push_str("01010");
+    for &d in &all[7..] {
+        bits.push_str(&right(d));
+    }
+    bits.push_str("101");
+    bits.chars().map(|c| c == '1').collect()
+}
+
+/// A white canvas holding, one under the other, the EAN-13 symbols of
+/// `eans` (3 px a module, 90 px tall) and the QR Codes of `links` (6 px a
+/// module), each with a wide quiet zone, as PNG bytes.
+fn drawn(eans: &[&str], links: &[&str]) -> Vec<u8> {
+    const MODULE: u32 = 3;
+    const MARGIN: u32 = 48;
+    let mut parts: Vec<image::GrayImage> = Vec::new();
+    for ean in eans {
+        let modules = ean13_modules(ean);
+        let width = u32::try_from(modules.len()).unwrap() * MODULE;
+        let bars = image::GrayImage::from_fn(width, 90, |x, _| {
+            let bar = modules[usize::try_from(x / MODULE).unwrap()];
+            image::Luma([if bar { 0 } else { 255 }])
+        });
+        parts.push(bars);
+    }
+    for link in links {
+        let qr = qrcode::QrCode::new(link.as_bytes())
+            .unwrap()
+            .render::<image::Luma<u8>>()
+            .module_dimensions(6, 6)
+            .build();
+        parts.push(qr);
+    }
+    let width = parts.iter().map(image::GrayImage::width).max().unwrap() + 2 * MARGIN;
+    let height = parts.iter().map(|part| part.height() + MARGIN).sum::<u32>() + MARGIN;
+    let mut canvas = image::GrayImage::from_pixel(width, height, image::Luma([255]));
+    let mut y = MARGIN;
+    for part in &parts {
+        image::imageops::replace(&mut canvas, part, i64::from(MARGIN), i64::from(y));
+        y += part.height() + MARGIN;
+    }
+    let mut bytes = Vec::new();
+    canvas
+        .write_to(
+            &mut std::io::Cursor::new(&mut bytes),
+            image::ImageFormat::Png,
+        )
+        .unwrap();
+    bytes
 }
 
 /// The key of each detection of `report`, in order: `symbology:text`.
@@ -78,17 +160,62 @@ fn expected(report: &ScanReport, mode: &str, packs: &[Value]) -> Value {
     serde_json::json!({ "mode": mode, "gtin_conflict": conflict, "packs": packs })
 }
 
-/// Scans `rel` in mode 1 and in mode 2 and holds each `retail` block to the
-/// packs expected in that mode. Returns the mode 1 report.
+/// Scans `rel` in mode 1, 2 and 3 and holds each `retail` block to the
+/// packs expected in that mode, mode 3 to mode 2's packs, each with its
+/// label and each member sent ([`assert_mode3`]). Returns the mode 1 report.
 #[track_caller]
 fn assert_modes(rel: &str, mode1: &[Value], mode2: &[Value]) -> ScanReport {
     let two = scan(rel, RetailMode::Mode2);
     let sent = serde_json::to_value(&two.retail).unwrap();
     assert_eq!(sent, expected(&two, "mode2", mode2), "{rel} mode2");
+    assert_mode3(rel, mode2);
     let one = scan(rel, RetailMode::Mode1);
     let sent = serde_json::to_value(&one.retail).unwrap();
     assert_eq!(sent, expected(&one, "mode1", mode1), "{rel} mode1");
     one
+}
+
+/// Scans `rel` in mode 3: mode 2's `packs`, each with its label (its rank,
+/// zero-filled) and one transmission per member, in member order, each the
+/// data mode 2 would send of it, the source's being the pack's own.
+#[track_caller]
+fn assert_mode3(rel: &str, mode2: &[Value]) {
+    let three = scan(rel, RetailMode::Mode3);
+    let sent = serde_json::to_value(&three.retail).unwrap();
+    let mut want = expected(&three, "mode3", mode2);
+    let read = keys(&three);
+    for (rank, pack) in want["packs"].as_array_mut().unwrap().iter_mut().enumerate() {
+        pack["label"] = format!("{:08}", rank + 1).into();
+        let transmissions: Vec<Value> = pack["members"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|member| {
+                let at = usize::try_from(member.as_u64().unwrap()).unwrap();
+                let (syntax, data) = if *member == pack["source"] {
+                    (pack["syntax"].clone(), pack["data"].clone())
+                } else {
+                    member_sent(&read[at])
+                };
+                serde_json::json!({"source": member, "syntax": syntax, "data": data})
+            })
+            .collect();
+        pack["transmissions"] = transmissions.into();
+    }
+    assert_eq!(sent, want, "{rel} mode3");
+}
+
+/// What mode 2 sends of the detection `key` (`symbology:text`) that is no
+/// pack's source in these fixtures: an EAN/UPC symbol its digits as read
+/// (a UPC-E its UPC-A expansion is not needed here), an ITF-14 its digits.
+#[track_caller]
+fn member_sent(key: &str) -> (Value, Value) {
+    let (symbology, text) = key.split_once(':').unwrap();
+    assert!(
+        ["ean13", "ean8", "upc_a", "itf"].contains(&symbology),
+        "{key}: a 2D or element string member here is always the source"
+    );
+    ("plain".into(), text.into())
 }
 
 /// A pack of one GTIN with no EAN/UPC member, its members and source named
@@ -266,10 +393,104 @@ fn off_is_every_profile_default_and_adds_no_key() {
     assert!(wire.get("retail").is_none(), "{wire}");
     // its QR Code already completes the walk: a mode changes no detection
     let detections = serde_json::to_value(&off.detections).unwrap();
-    for mode in [RetailMode::Mode1, RetailMode::Mode2] {
+    for mode in [RetailMode::Mode1, RetailMode::Mode2, RetailMode::Mode3] {
         let report = scan(rel, mode);
         let read = serde_json::to_value(&report.detections).unwrap();
         assert_eq!(read, detections, "{mode:?}");
         assert_eq!(report.trace.budget_exhausted, Some(false), "{mode:?}");
+    }
+}
+
+/// An EAN-13 Restricted Circulation Number for use within a geographic
+/// region (GS1 Prefix 20), and a second one (GS1 Prefix 22).
+const RCN: &str = "2012345000001";
+const OTHER_RCN: &str = "2246800001238";
+
+#[test]
+fn an_rcn_linear_and_a_gtin_2d_symbol_are_one_pack_and_one_number_set_aside() {
+    // an item dual-marked while its retailer moves from RCNs to GTINs: its
+    // RCN in an EAN-13, its GTIN and net weight in a QR Code Digital Link.
+    // The RCN joins no pack and sets no gtin_conflict, in every mode
+    let link = "https://id.gs1.org/01/09506000134352?3103=000500";
+    let png = drawn(&[RCN], &[link]);
+    let data = "01095060001343523103000500";
+    for (mode, name) in [
+        (RetailMode::Mode1, "mode1"),
+        (RetailMode::Mode2, "mode2"),
+        (RetailMode::Mode3, "mode3"),
+    ] {
+        let report = scan_bytes(&png, mode);
+        let read = keys(&report);
+        let ean = index(&read, &format!("ean13:{RCN}").into());
+        let qr = index(&read, &format!("qr_code:{link}").into());
+        assert_eq!(read.len(), 2, "{name}: {read:?}");
+        let sent = match mode {
+            RetailMode::Mode1 => ("plain", "09506000134352"),
+            _ => ("element_string", data),
+        };
+        let mut pack = serde_json::json!({
+            "gtin": "09506000134352",
+            "members": [qr],
+            "source": qr,
+            "syntax": sent.0,
+            "data": sent.1,
+        });
+        let mut rcn = serde_json::json!({"source": ean, "scope": "region", "data": RCN});
+        if mode == RetailMode::Mode3 {
+            pack["label"] = "00000001".into();
+            pack["transmissions"] =
+                serde_json::json!([{"source": qr, "syntax": "element_string", "data": data}]);
+            rcn["label"] = "00000002".into();
+        }
+        assert_eq!(
+            serde_json::to_value(&report.retail).unwrap(),
+            serde_json::json!({
+                "mode": name,
+                "gtin_conflict": false,
+                "packs": [pack],
+                "restricted_circulation": [rcn],
+            }),
+            "{name}"
+        );
+        // the EAN-13's payload names the scope and stays conformant
+        let payload =
+            serde_json::to_value(&report.detections[usize::try_from(ean).unwrap()].payload)
+                .unwrap();
+        assert_eq!(payload["restricted_circulation"], "region", "{name}");
+        assert_eq!(payload["conformant"], true, "{name}");
+        assert!(payload.get("digital_link").is_none(), "{name}: {payload}");
+    }
+}
+
+#[test]
+fn two_rcns_alone_give_no_pack_and_no_conflict() {
+    let png = drawn(&[RCN, OTHER_RCN], &[]);
+    for (mode, name) in [(RetailMode::Mode1, "mode1"), (RetailMode::Mode3, "mode3")] {
+        let report = scan_bytes(&png, mode);
+        let read = keys(&report);
+        assert_eq!(read.len(), 2, "{name}: {read:?}");
+        let mut set_aside: Vec<Value> = [RCN, OTHER_RCN]
+            .iter()
+            .map(|rcn| {
+                let at = index(&read, &format!("ean13:{rcn}").into());
+                serde_json::json!({"source": at, "scope": "region", "data": rcn})
+            })
+            .collect();
+        set_aside.sort_by_key(|rcn| rcn["source"].as_u64());
+        if mode == RetailMode::Mode3 {
+            for (rank, rcn) in set_aside.iter_mut().enumerate() {
+                rcn["label"] = format!("{:08}", rank + 1).into();
+            }
+        }
+        assert_eq!(
+            serde_json::to_value(&report.retail).unwrap(),
+            serde_json::json!({
+                "mode": name,
+                "gtin_conflict": false,
+                "packs": [],
+                "restricted_circulation": set_aside,
+            }),
+            "{name}"
+        );
     }
 }

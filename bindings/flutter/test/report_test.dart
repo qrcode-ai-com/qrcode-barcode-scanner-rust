@@ -407,10 +407,47 @@ void main() {
       expect(pack.syntax, TransmitSyntax.elementString);
       expect(pack.data, '010950600013435210L4827\u001d17271231');
       expect(pack.conflicts, isEmpty);
+      expect(pack.label, isNull);
+      expect(pack.transmissions, isEmpty);
+      expect(retail.restrictedCirculation, isEmpty);
+    });
+
+    test('mode 3 reads labels, transmissions and the set-aside RCNs', () {
+      final r = withRetail(',"retail":{"mode":"mode3","gtin_conflict":false,'
+          '"packs":[{"gtin":"09506000134352","gtin_native":"9506000134352",'
+          '"members":[0,2],"source":0,"syntax":"element_string",'
+          '"data":"0109506000134352","label":"00000001","transmissions":['
+          '{"source":0,"syntax":"element_string","data":"0109506000134352"},'
+          '{"source":2,"syntax":"plain","data":"9506000134352"}]}],'
+          '"restricted_circulation":[{"source":1,"scope":"region",'
+          '"data":"2012345000001","label":"00000002"}]}');
+      final retail = r.retail!;
+      expect(retail.mode, RetailMode.mode3);
+      expect(retail.gtinConflict, isFalse);
+      final pack = retail.packs.single;
+      expect(pack.label, '00000001');
+      expect(pack.transmissions.map((t) => t.source).toList(), [0, 2]);
+      expect(pack.transmissions.map((t) => t.syntax).toList(),
+          [TransmitSyntax.elementString, TransmitSyntax.plain]);
+      expect(pack.transmissions.map((t) => t.data).toList(),
+          ['0109506000134352', '9506000134352']);
+      final rcn = retail.restrictedCirculation.single;
+      expect(rcn.source, 1);
+      expect(rcn.scope, RestrictedCirculation.region);
+      expect(rcn.data, '2012345000001');
+      expect(rcn.label, '00000002');
+      // modes 1 and 2 write the set-aside list without labels
+      final one = withRetail(',"retail":{"mode":"mode1","gtin_conflict":false,'
+          '"packs":[],"restricted_circulation":[{"source":0,"scope":"company",'
+          '"data":"02345673"}]}');
+      final company = one.retail!.restrictedCirculation.single;
+      expect(company.scope, RestrictedCirculation.company);
+      expect(company.data, '02345673');
+      expect(company.label, isNull);
     });
 
     test('a later mode or syntax reads as unknown; conflicts read as text', () {
-      final r = withRetail(',"retail":{"mode":"mode3","gtin_conflict":true,'
+      final r = withRetail(',"retail":{"mode":"mode4","gtin_conflict":true,'
           '"packs":[{"gtin":"09506000134352","members":[1],"source":1,'
           '"syntax":"future_syntax","data":"09506000134352",'
           '"conflicts":["AI (10) differs"]}]}');
@@ -423,8 +460,8 @@ void main() {
       expect(pack.syntax, TransmitSyntax.unknown);
       expect(pack.conflicts, ['AI (10) differs']);
       expect(
-          ['off', 'mode1', 'mode2'].map(RetailMode.from).toList(),
-          [RetailMode.off, RetailMode.mode1, RetailMode.mode2]);
+          ['off', 'mode1', 'mode2', 'mode3'].map(RetailMode.from).toList(),
+          [RetailMode.off, RetailMode.mode1, RetailMode.mode2, RetailMode.mode3]);
       expect(TransmitSyntax.from('plain'), TransmitSyntax.plain);
     });
   });

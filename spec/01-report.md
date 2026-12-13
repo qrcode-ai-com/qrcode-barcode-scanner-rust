@@ -835,11 +835,13 @@ Semantics, normative:
 ## Retail — what a point-of-sale scanner transmits
 
 Present ONLY when the scan's `retail` option (spec/02 § Retail transmit
-mode) is `mode1` or `mode2`. A scanner at a point of sale reads every
-barcode of an item and sends its host one message per item; the GS1
+mode) is `mode1`, `mode2` or `mode3`. A scanner at a point of sale reads
+every barcode of an item and sends its host one message per item; the GS1
 General Specifications describe two modes of that message for an item that
-carries a linear symbol and a 2D symbol (4.15). This block states that
-message for each item of the image. It reads the published `detections`
+carries a linear symbol and a 2D symbol (4.15), and the GS1 implementation
+guideline for 2D barcodes at retail point of sale adds a third, which sends
+every symbol of the item under one label identification (7.5.2). This block
+states that message for each item of the image. It reads the published `detections`
 and nothing else. The option changes the walk in one case, for the
 completeness of the packs: a GS1 Data Matrix that the downscaled pyramid
 reads gets the input-resolution pass of the other symbologies that a QR
@@ -849,7 +851,7 @@ budget and the trace are those of the same scan without the option.
 
 ```jsonc
 {
-  "mode": "mode1" | "mode2",   // the option; never "off" in a report
+  "mode": "mode1" | "mode2" | "mode3",  // the option; never "off" in a report
   "gtin_conflict": false,      // more than one pack: more than one GTIN
   "packs": [                   // one per GTIN-14, by their first member
     {
@@ -859,7 +861,21 @@ budget and the trace are those of the same scan without the option.
       "source": 0,                     // the member transmitted
       "syntax": "plain" | "element_string",
       "data": "010950600013435210L4827\u001d17271231",
+      "label": "00000001",             // mode3 only: the item's label id
+      "transmissions": [               // mode3 only: every member, in order
+        { "source": 0, "syntax": "plain", "data": "9506000134352" },
+        { "source": 1, "syntax": "element_string",
+          "data": "010950600013435210L4827\u001d17271231" }
+      ],
       "conflicts": ["AI (17) differs between …"]  // ABSENT when none
+    }
+  ],
+  "restricted_circulation": [  // ABSENT when none: EAN/UPC RCNs set aside
+    {
+      "source": 2,                     // its index in detections
+      "scope": "region" | "company",   // as its payload names it
+      "data": "2012345000001",         // the digits, at the symbol's length
+      "label": "00000002"              // mode3 only, after the packs'
     }
   ]
 }
@@ -876,8 +892,9 @@ Semantics, normative:
   without FNC1 in first position, GS1 data or a Digital Link in a
   symbology that does not carry it, a compressed Digital Link URI, a
   `DataBar` known to continue in a 2D component that was not read (its
-  payload is then not conformant). Every detection stays in `detections`,
-  members included. A `DataBar` whose decoder does not report that link is
+  payload is then not conformant), an EAN/UPC symbol whose digits are a
+  Restricted Circulation Number (`restricted_circulation` below). Every
+  detection stays in `detections`, members included. A `DataBar` whose decoder does not report that link is
   its GTIN alone (05-payloads.md) and joins the pack of that GTIN.
 - **Grouping.** Members with the same `gtin` form one pack; packs come in
   the order of their first member, and each lists its members in
@@ -896,6 +913,21 @@ Semantics, normative:
   (`element_string`): the one a Digital Link URI states (spec/05), or the
   member's elements in symbol order, with a GS (U+001D) after a value of
   no predefined length that another element follows, and nowhere else.
+- **Mode 3** sends every symbol of the item (2D Barcodes at Retail POS
+  7.5.2): `transmissions` lists each member once, in member order, with
+  what mode 2 would send of it as a source (an EAN/UPC symbol's
+  `gtin_native`, an ITF-14's 14 digits, the element string of any other
+  member). A host receives each one after the pack's `label`. `source`,
+  `syntax` and `data` are those mode 2 picks: the one set of data a host
+  keeps for the item, since a host processes only one set of data per item
+  (7.5.2).
+- **`label`**: mode 3 only, the item's 8-digit label identification, which
+  a scanner puts before each symbol it sends so that the host can tell
+  which symbols belong to one item: the 1-based rank of the pack in
+  `packs` zero-filled (`00000001`), then for each set-aside number its
+  rank after the packs' (`restricted_circulation`). The same image gives
+  the same labels; a label is a rank within one report, not an identifier
+  that holds across images or frames.
 - **`data`** carries no symbology identifier: `content.symbology_identifier`
   of the source detection is the one a reader would prefix.
 - **`conflicts`**: each AI other than (01) that two members of the pack
@@ -907,7 +939,19 @@ Semantics, normative:
   data to the linear one), and neither is a value two members agree on.
 - **`gtin_conflict`** is `packs.length > 1`: several items, or one item
   whose symbols disagree on the GTIN. A still image cannot tell which; the
-  host decides.
+  host decides. A Restricted Circulation Number never counts.
+- **`restricted_circulation`**: each EAN-13, EAN-8, UPC-A or UPC-E symbol
+  whose conformant digits are a Restricted Circulation Number (its payload
+  names the scope, spec/05), in detection order. An RCN is no GTIN (GS1
+  General Specifications 1.2.2.2.1): no pack takes it and it never sets
+  `gtin_conflict`, so an item marked with an RCN linear symbol and a GTIN
+  2D symbol, as a retailer may mark it while it moves from RCNs to GTINs
+  (2D Barcodes at Retail POS 6.2.2), is one pack, its 2D GTIN's, and one
+  number set aside. A host that prices from the RCN reads `data`, the
+  digits at the symbol's length: 13 for an EAN-13, 12 for a UPC-A or a
+  UPC-E (its UPC-A expansion), 8 for an EAN-8. Each symbol is listed, two
+  with the same digits included. Key absent when there is none, in every
+  mode, so a report without an RCN keeps its bytes.
 - **Partial reports.** The block is as complete as `detections`: a cut
   report (`trace.budget_exhausted: true`) or one whose detections reached
   their capacity (`trace.saturation.detections: true`) can miss a member.

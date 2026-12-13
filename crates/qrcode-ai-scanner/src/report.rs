@@ -1191,8 +1191,8 @@ impl ScanReport {
 
 /// The GS1 retail scanning mode of a scan ([`crate::ScanConfig::retail`],
 /// spec/02 § Retail transmit mode): what a point-of-sale host receives for
-/// each item of the image. Wire names `off`, `mode1` and `mode2`; a report's
-/// `retail.mode` is never `off`.
+/// each item of the image. Wire names `off`, `mode1`, `mode2` and `mode3`; a
+/// report's `retail.mode` is never `off`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
@@ -1209,16 +1209,21 @@ pub enum RetailMode {
     /// or Data Matrix (a Digital Link URI converted), else the data of its
     /// linear symbol.
     Mode2,
+    /// Mode 3, every symbol of the item: each member's data as mode 2 sends
+    /// a source, each under the item's 8-digit label identification, which
+    /// associates the symbols of one item.
+    Mode3,
 }
 
 impl RetailMode {
-    /// The wire name of the mode (`off`, `mode1`, `mode2`).
+    /// The wire name of the mode (`off`, `mode1`, `mode2`, `mode3`).
     #[must_use]
     pub fn name(self) -> &'static str {
         match self {
             Self::Off => "off",
             Self::Mode1 => "mode1",
             Self::Mode2 => "mode2",
+            Self::Mode3 => "mode3",
         }
     }
 
@@ -1230,13 +1235,13 @@ impl RetailMode {
     /// `QRS-006` naming any other name: a misspelt mode never turns the
     /// option off in silence.
     pub fn from_name(name: &str) -> crate::Result<Self> {
-        [Self::Off, Self::Mode1, Self::Mode2]
+        [Self::Off, Self::Mode1, Self::Mode2, Self::Mode3]
             .into_iter()
             .find(|mode| mode.name() == name)
             .ok_or_else(|| {
                 crate::ScanError::invalid_option(
                     "retail",
-                    format!("unknown retail mode `{name}`; expected off | mode1 | mode2"),
+                    format!("unknown retail mode `{name}`; expected off | mode1 | mode2 | mode3"),
                 )
             })
     }
@@ -1278,13 +1283,32 @@ pub struct RetailPack {
     /// string or GS1 Digital Link URI.
     pub members: Vec<u32>,
     /// The member whose data is transmitted: in mode 1 the first EAN/UPC
-    /// member, else the first member; in mode 2 a QR Code or Data Matrix
-    /// first, then the member with the most elements, then the first.
+    /// member, else the first member; in modes 2 and 3 a QR Code or Data
+    /// Matrix first, then the member with the most elements, then the first.
+    /// In mode 3 it is the one set of data the host keeps for the item, of
+    /// the `transmissions` it receives.
     pub source: u32,
     /// How `data` is written.
     pub syntax: TransmitSyntax,
     /// What the host receives for the item, without symbology identifier.
     pub data: String,
+    /// Mode 3 only: the item's 8-digit label identification, the pack's
+    /// 1-based rank in [`RetailReport::packs`] zero-filled (`00000001`),
+    /// which the scanner puts before each of its `transmissions`. A rank
+    /// within one report, not an identifier that holds across images.
+    /// `None` (key absent) in modes 1 and 2.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub label: Option<String>,
+    /// Mode 3 only: what the scanner transmits of each member, in member
+    /// order, each after `label`. Empty (key absent) in modes 1 and 2.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Vec::is_empty")
+    )]
+    pub transmissions: Vec<RetailTransmission>,
     /// Each AI other than (01) that two members state with different
     /// values: its values in detection order, each with the first detection
     /// that states it (GS1 General Specifications 4.15.1). Stable wording:
@@ -1296,6 +1320,48 @@ pub struct RetailPack {
     pub conflicts: Vec<String>,
 }
 
+/// One symbol a point-of-sale scanner in mode 3 transmits (spec/01 §
+/// Retail), after the label identification of its item.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
+pub struct RetailTransmission {
+    /// The member transmitted, by index in [`ScanReport::detections`].
+    pub source: u32,
+    /// How `data` is written.
+    pub syntax: TransmitSyntax,
+    /// What the host receives for the symbol, as mode 2 writes a source:
+    /// an EAN/UPC symbol's GTIN at its length, an ITF-14's 14 digits, the
+    /// element string of any other member.
+    pub data: String,
+}
+
+/// An EAN/UPC symbol whose digits are a Restricted Circulation Number
+/// (spec/05): an RCN is no GTIN (GS1 General Specifications 1.2.2.2.1), so
+/// no pack takes it and it never sets `gtin_conflict`, but a host may price
+/// an item from it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
+pub struct RetailRestricted {
+    /// The symbol, by index in [`ScanReport::detections`].
+    pub source: u32,
+    /// The scope the number is valid in, as its payload's
+    /// `restricted_circulation` names it.
+    pub scope: crate::payload::RestrictedCirculation,
+    /// The digits the host receives, at the length of the symbol: 13 for an
+    /// EAN-13, 12 for a UPC-A or a UPC-E (its UPC-A expansion), 8 for an
+    /// EAN-8.
+    pub data: String,
+    /// Mode 3 only: its 8-digit label identification, its rank after the
+    /// packs' zero-filled. `None` (key absent) in modes 1 and 2.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub label: Option<String>,
+}
+
 /// What a point-of-sale scanner in a GS1 retail mode transmits for the
 /// image (spec/01 § Retail): its GS1 symbols grouped into one pack per
 /// GTIN-14. Present only when [`crate::ScanConfig::retail`] is not
@@ -1305,15 +1371,23 @@ pub struct RetailPack {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]
 pub struct RetailReport {
-    /// The mode of the scan: `mode1` or `mode2`, never `off`.
+    /// The mode of the scan: `mode1`, `mode2` or `mode3`, never `off`.
     pub mode: RetailMode,
     /// More than one GTIN in the image (`packs.len() > 1`): several items,
     /// or one item whose symbols disagree (GS1 General Specifications
-    /// 4.15.1). A still image cannot tell which: the host decides.
+    /// 4.15.1). A still image cannot tell which: the host decides. A
+    /// Restricted Circulation Number never counts.
     pub gtin_conflict: bool,
     /// One pack per GTIN-14, in the order of their first member. Empty: no
     /// GS1 symbol to transmit.
     pub packs: Vec<RetailPack>,
+    /// The EAN/UPC symbols that carry a Restricted Circulation Number, set
+    /// aside from the packs, in detection order. Empty (key absent): none.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Vec::is_empty")
+    )]
+    pub restricted_circulation: Vec<RetailRestricted>,
 }
 
 #[cfg(test)]

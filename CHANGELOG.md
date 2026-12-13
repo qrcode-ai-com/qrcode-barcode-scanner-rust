@@ -9,9 +9,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 ### Added
 
 - **Retail transmit modes (opt-in).** A new option, `retail` (`--retail` on
-  the CLI, `ScanConfig.retail` in Rust), takes `mode1` or `mode2`, the GS1
-  retail scanning modes, and adds a `retail` block to the report: the
-  image's conformant GS1 symbols grouped into one pack per GTIN-14, each
+  the CLI, `ScanConfig.retail` in Rust), takes `mode1` or `mode2` (and
+  `mode3`, below), the GS1 retail scanning modes, and adds a `retail` block
+  to the report: the image's conformant GS1 symbols grouped into one pack
+  per GTIN-14, each
   with the data a point-of-sale scanner in that mode transmits. Mode 1 sends
   the GTIN, at the length of the item's EAN/UPC symbol when it has one, else
   as 14 digits; mode 2 sends the element string of the item's QR Code or
@@ -27,6 +28,34 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   (`ScanReport.retail`) and the Python stub describe the block. In Rust, `ScanReport` and
   `ScanConfig` (both `#[non_exhaustive]`) gain the field, with the new
   `RetailMode`, `RetailReport`, `RetailPack` and `TransmitSyntax` types.
+- **Retail mode 3.** `retail` also takes `mode3`, the third GS1 retail
+  scanning mode (2D Barcodes at Retail POS Implementation Guideline 7.5.2):
+  every symbol of an item is sent, each after the item's 8-digit label
+  identification. Each pack gains `label`, its 1-based rank in the block
+  zero-filled (`00000001`), and `transmissions`, one `{source, syntax,
+  data}` per member in member order, each the data mode 2 would send of it
+  as a source; the pack's own `source`, `syntax` and `data` are mode 2's
+  choice, the one set of data a host keeps for the item. A label is a rank
+  within one report, the same for the same image, not an identifier that
+  holds across images. Modes 1 and 2 write neither key. Every surface that
+  takes `mode1` and `mode2` takes `mode3` (the CLI's pretty view prints
+  each symbol sent), and an unknown mode's `QRS-006` now lists it. The
+  `/camera` retail window still groups modes 1 and 2 only (spec/01
+  § Retail, spec/02 § Retail transmit mode).
+- **Retail blocks set Restricted Circulation Numbers aside.** An EAN-13,
+  EAN-8, UPC-A or UPC-E symbol whose digits are an RCN joins no pack and
+  never sets `gtin_conflict`, since an RCN is no GTIN: it is listed in the
+  block's new `restricted_circulation`, in detection order, with its
+  detection index, its scope and the digits a host receives at the
+  symbol's length (and, in mode 3, its label after the packs'). An item
+  marked with an RCN linear symbol and a GTIN 2D symbol, as a retailer may
+  mark it while it moves to GTINs, is one pack and one number set aside;
+  two RCNs alone are no pack and no conflict. The key is absent when there
+  is none, so a block without an RCN keeps its bytes. The JSON Schema
+  (`RetailTransmission`, `RetailRestricted`, `RetailLabel`), both
+  TypeScript declarations, the Flutter types and the Python stub describe
+  both changes; in Rust the crate exports `RetailTransmission` and
+  `RetailRestricted`.
 - **Retail packs complete a wide image, at a cost, only under the option.**
   With `retail` set to `mode1` or `mode2`, a GS1 Data Matrix that the
   downscaled pyramid reads now gets the input-resolution pass of the other

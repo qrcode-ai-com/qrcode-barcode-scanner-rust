@@ -373,10 +373,11 @@ export interface AlphaReport {
 
 /**
  * A GS1 retail scanning mode (spec/02 § Retail transmit mode): "mode1" sends
- * each item's GTIN, "mode2" its richest GS1 data; "off" (the default) adds no
- * `retail` key to the report.
+ * each item's GTIN, "mode2" its richest GS1 data, "mode3" every symbol of the
+ * item under its label identification; "off" (the default) adds no `retail`
+ * key to the report.
  */
-export type RetailMode = "off" | "mode1" | "mode2";
+export type RetailMode = "off" | "mode1" | "mode2" | "mode3";
 /**
  * How a pack's `data` is written: plain digits, or a GS1 element string (each
  * AI then its value, and a GS, U+001D, after a value of no predefined length
@@ -392,13 +393,45 @@ export interface RetailPack {
   gtin_native?: string;
   /** Indexes in `detections` of the symbols that carry the GTIN, ascending. */
   members: number[];
-  /** The member whose data is transmitted. */
+  /** The member whose data is transmitted; in "mode3", the one set of data the host keeps. */
   source: number;
   syntax: TransmitSyntax;
   /** What the host receives for the item, without symbology identifier. */
   data: string;
+  /**
+   * "mode3" only: the item's 8-digit label identification, its 1-based rank in
+   * the block zero-filled ("00000001"); a rank within one report, not an
+   * identifier across images. ABSENT in "mode1" and "mode2".
+   */
+  label?: string;
+  /** "mode3" only: what is transmitted of each member, in member order, each after `label`. ABSENT otherwise. */
+  transmissions?: RetailTransmission[];
   /** Each AI other than (01) that two members state with different values. ABSENT when there is none. */
   conflicts?: string[];
+}
+
+/** One symbol a scanner in "mode3" transmits, after its item's label identification. */
+export interface RetailTransmission {
+  /** The member transmitted, by index in `detections`. */
+  source: number;
+  syntax: TransmitSyntax;
+  /** What the host receives for the symbol, as "mode2" writes a source. */
+  data: string;
+}
+
+/**
+ * An EAN/UPC symbol whose digits are a Restricted Circulation Number, set aside
+ * from the packs: an RCN is no GTIN (GS1 General Specifications 1.2.2.2.1).
+ */
+export interface RetailRestricted {
+  /** The symbol, by index in `detections`. */
+  source: number;
+  /** The scope the number is valid in. */
+  scope: RestrictedCirculation;
+  /** The digits the host receives, at the length of the symbol (13, 12 or 8). */
+  data: string;
+  /** "mode3" only: its label identification, after the packs'. ABSENT otherwise. */
+  label?: string;
 }
 
 /**
@@ -408,10 +441,12 @@ export interface RetailPack {
  */
 export interface RetailReport {
   mode: Exclude<RetailMode, "off">;
-  /** More than one GTIN in the image: several items, or one whose symbols disagree. */
+  /** More than one GTIN in the image: several items, or one whose symbols disagree. An RCN never counts. */
   gtin_conflict: boolean;
   /** One pack per GTIN-14, in the order of their first member. */
   packs: RetailPack[];
+  /** The EAN/UPC symbols of a Restricted Circulation Number, in detection order. ABSENT when there is none. */
+  restricted_circulation?: RetailRestricted[];
 }
 
 export interface StageTrace { stage: string; transforms_tried: number; ms: number; detections_found: number }

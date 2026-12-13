@@ -159,7 +159,7 @@ fn profile_from(
     // compiling), never a scan silently widened back to all of them.
     let formats = ScanConfig::formats_from_names(&formats.unwrap_or_default())
         .map_err(|e| ScanBindingError::ScanFailed(format!("{} [{}]", e, e.code())))?;
-    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2`).
+    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2` | `mode3`).
     // Unset is off, which adds no `retail` key; an unknown name is the
     // core's QRS-006 in `ScanFailed`, as for `formats`.
     let retail = retail
@@ -230,9 +230,10 @@ fn limits_from(max_dimension: Option<u32>, max_pixels: Option<u64>) -> Limits {
 /// report says what was looked for (`trace.formats`). Unset or empty = every
 /// symbology; an unknown name is `ScanFailed` ending `[QRS-006]`.
 ///
-/// `retail` (`off` | `mode1` | `mode2`) selects the GS1 retail transmit
-/// mode: `mode1` adds `retail` with each item's GTIN, `mode2` with its
-/// richest GS1 data, one pack per GTIN. Unset or `off` = no `retail` key; an
+/// `retail` (`off` | `mode1` | `mode2` | `mode3`) selects the GS1 retail
+/// transmit mode: `mode1` adds `retail` with each item's GTIN, `mode2` with
+/// its richest GS1 data, `mode3` with every symbol under the item's label
+/// identification, one pack per GTIN. Unset or `off` = no `retail` key; an
 /// unknown name is `ScanFailed` ending `[QRS-006]`.
 #[uniffi::export(default(profile = "full", max_dimension = None, max_pixels = None, budget_ms = None, score_skip_axes = None, score_skip_checks = None, alpha_background = None, alpha_palette = None, score_preset = None, formats = None, retail = None))]
 #[expect(
@@ -916,6 +917,22 @@ mod tests {
         let data = "010950600013435210L4827\u{1d}21S1001\u{1d}17271231";
         let sent = expected(&two, "mode2", "qr_code", "element_string", data);
         assert_eq!(two["retail"], sent);
+        // mode 3: mode 2's source, and each member sent under the label
+        let three = report(Some("mode3"));
+        let mut sent = expected(&three, "mode3", "qr_code", "element_string", data);
+        let mut transmissions = [
+            (at(&three, "ean13"), "plain", "9506000134352"),
+            (at(&three, "qr_code"), "element_string", data),
+        ];
+        transmissions.sort_unstable_by_key(|&(source, _, _)| source);
+        sent["packs"][0]["label"] = "00000001".into();
+        sent["packs"][0]["transmissions"] = transmissions
+            .iter()
+            .map(|&(source, syntax, data)| {
+                serde_json::json!({"source": source, "syntax": syntax, "data": data})
+            })
+            .collect();
+        assert_eq!(three["retail"], sent);
 
         let frame = scan_frame(
             vec![255; 16 * 16 * 4],
@@ -955,7 +972,7 @@ mod tests {
             };
             let refusal = format!(
                 "invalid option `retail`: unknown retail mode `{name}`; expected off | mode1 | \
-                 mode2 [QRS-006]"
+                 mode2 | mode3 [QRS-006]"
             );
             assert_eq!(msg, refusal);
         }

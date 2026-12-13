@@ -875,6 +875,14 @@ fn retail_flag_adds_the_transmission_and_rejects_typos() {
     assert_eq!(two["detections"], plain["detections"]);
     let sent = "010950600013435210LOT1\u{1d}17271231";
     assert_eq!(two["retail"], block("mode2", "element_string", sent));
+    // mode 3: the pack's label, and its one symbol sent under it
+    let three = scan(Some("mode3"));
+    assert_eq!(three["detections"], plain["detections"]);
+    let mut expected = block("mode3", "element_string", sent);
+    expected["packs"][0]["label"] = "00000001".into();
+    expected["packs"][0]["transmissions"] =
+        serde_json::json!([{"source": 0, "syntax": "element_string", "data": sent}]);
+    assert_eq!(three["retail"], expected);
 
     // the pretty view: one line per item, the GS escaped
     let out = qrscan()
@@ -892,6 +900,22 @@ fn retail_flag_adds_the_transmission_and_rejects_typos() {
     let shown = "010950600013435210LOT1\\u{1d}17271231";
     let pack = format!("gtin {gtin} · source 0 · members 0");
     let line = format!("retail    mode2 · element_string {shown} · {pack}");
+    assert_line(&lines, &line);
+    let out = qrscan()
+        .args(["--pretty", "--retail", "mode3"])
+        .args(["--profile", "frame", "--budget-ms", "0"])
+        .arg(fixture("payloads/gs1-digital-link.png"))
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    let lines: Vec<String> = String::from_utf8(out.stdout)
+        .unwrap()
+        .lines()
+        .map(str::to_owned)
+        .collect();
+    let line = format!("retail    mode3 · label 00000001 · element_string {shown} · {pack}");
+    assert_line(&lines, &line);
+    let line = format!("  sent     label 00000001 · element_string {shown} · source 0");
     assert_line(&lines, &line);
 
     let out = qrscan()

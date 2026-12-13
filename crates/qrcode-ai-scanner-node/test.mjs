@@ -251,8 +251,24 @@ const mode2 = await scan(retailItem, { profile: "frame", budgetMs: 0, retail: "m
 assert.deepEqual(mode2.retail, { mode: "mode2", gtin_conflict: false,
   packs: [retailPack(mode2, "qr_code", "element_string",
     "010950600013435210L4827\u001d21S1001\u001d17271231")] });
+// mode 3: mode 2's source and data, then each member sent under the item's
+// label identification, in detection order
+const mode3 = scanSync(retailItem, { profile: "frame", budgetMs: 0, retail: "mode3" });
+const linkData = "010950600013435210L4827\u001d21S1001\u001d17271231";
+const sentOf = {
+  ean13: { syntax: "plain", data: "9506000134352" },
+  qr_code: { syntax: "element_string", data: linkData },
+};
+assert.deepEqual(mode3.retail, { mode: "mode3", gtin_conflict: false,
+  packs: [{
+    ...retailPack(mode3, "qr_code", "element_string", linkData),
+    label: "00000001",
+    transmissions: ["ean13", "qr_code"]
+      .map((symbology) => ({ source: detectionAt(mode3, symbology), ...sentOf[symbology] }))
+      .sort((a, b) => a.source - b.source),
+  }] });
 assert.throws(() => scanSync(retailItem, { retail: "mode9" }), {
-  message: "invalid option `retail`: unknown retail mode `mode9`; expected off | mode1 | mode2 [QRS-006]",
+  message: "invalid option `retail`: unknown retail mode `mode9`; expected off | mode1 | mode2 | mode3 [QRS-006]",
 }, "a typo'd mode must reject loudly, with its code");
 await assert.rejects(scan(retailItem, { retail: "Mode1" }),
   /unknown retail mode `Mode1`.*\[QRS-006\]/s, "the mode names are lower case");

@@ -166,7 +166,8 @@ empty reads every symbology; an unknown name raises `ValueError` ending
 
 `retail` selects the GS1 retail transmit mode: `"mode1"` adds
 `report["retail"]` with each item's GTIN, `"mode2"` with its richest GS1 data,
-one pack per GTIN with the detections it groups. Unset or `"off"` adds no
+`"mode3"` with every symbol under the item's label identification, one pack
+per GTIN with the detections it groups. Unset or `"off"` adds no
 `retail` key; an unknown mode raises `ValueError` ending `[QRS-006]`.
 
 An unset budget uses the profile default: `full` 4000 ms, `fast` 800 ms,

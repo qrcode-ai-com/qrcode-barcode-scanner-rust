@@ -103,7 +103,9 @@ another accepted form, `n/a` where the test gives none; one per item, joined
 by `+`). The replay scans each file again with the scanner's `retail` option
 in mode 1 and in mode 2 (spec/02 § Retail transmit mode), in every listed
 profile: the `retail` block of each scan is that mode's column exactly, its
-member and source keys resolved to indexes in the scan's own detections.
+member and source keys resolved to indexes in the scan's own detections. A
+scan in mode 3 is held to the mode 2 column, each pack with its label and one
+transmission per member, the source's being the pack's data.
 
 The GS1 Barcode Syntax Engine (npm `gs1encoder` 1.4.1) gives the element
 string of every 2D input: it accepts each one, and each equals the `mode2`

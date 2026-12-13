@@ -1,7 +1,9 @@
 //! GS1 retail transmit modes (spec/01 § Retail, spec/02 § Retail transmit
 //! mode): the GS1 symbols of one image grouped into one pack per GTIN-14, and
 //! for each pack the data a point-of-sale scanner in the selected mode
-//! transmits. The packs read the published detections only. The walk asks
+//! transmits; an EAN/UPC symbol that carries a Restricted Circulation Number
+//! is set aside, since an RCN is no GTIN. The packs read the published
+//! detections only. The walk asks
 //! `completes` whether a pyramid read sends it over the image at input
 //! resolution, so that the packs miss no narrow symbol the downscale erased
 //! (spec/07 property 2).
@@ -14,7 +16,10 @@ use crate::gs1::{self, Gs1Element};
 #[cfg(feature = "engine-rxing")]
 use crate::ladder::{self, ScanConfig};
 use crate::payload::Payload;
-use crate::report::{Detection, RetailMode, RetailPack, RetailReport, Symbology, TransmitSyntax};
+use crate::report::{
+    Detection, RetailMode, RetailPack, RetailReport, RetailRestricted, RetailTransmission,
+    Symbology, TransmitSyntax,
+};
 
 /// What a point-of-sale host receives for each item of `detections` under
 /// `mode`. `None` under [`RetailMode::Off`]: the report carries no `retail`
@@ -23,18 +28,62 @@ pub(crate) fn report(detections: &[Detection], mode: RetailMode) -> Option<Retai
     if mode == RetailMode::Off {
         return None;
     }
-    let packs: Vec<RetailPack> = items(detections)
+    let mut packs: Vec<RetailPack> = items(detections)
         .iter()
         .filter_map(|(_, members)| pack(members, mode))
         .collect();
+    let mut restricted: Vec<RetailRestricted> = detections
+        .iter()
+        .zip(0_u32..)
+        .filter_map(|(detection, index)| set_aside(index, detection))
+        .collect();
+    if mode == RetailMode::Mode3 {
+        // one label per item, the packs' first, then the set-aside numbers'
+        let mut ranks = 1_usize..;
+        for (pack, rank) in packs.iter_mut().zip(&mut ranks) {
+            pack.label = Some(label(rank));
+        }
+        for (rcn, rank) in restricted.iter_mut().zip(&mut ranks) {
+            rcn.label = Some(label(rank));
+        }
+    }
     Some(RetailReport {
         mode,
         gtin_conflict: packs.len() > 1,
         packs,
+        restricted_circulation: restricted,
     })
 }
 
-/// A detection that joins a pack: conformant GS1 data that carries a GTIN.
+/// The 8-digit label identification of the item at 1-based `rank`: the rank
+/// zero-filled, the same for the same image.
+fn label(rank: usize) -> String {
+    format!("{rank:08}")
+}
+
+/// The detection at `index` set aside: an EAN/UPC symbol whose conformant
+/// digits are a Restricted Circulation Number, with the digits a host
+/// receives. `None` for any other detection.
+fn set_aside(index: u32, detection: &Detection) -> Option<RetailRestricted> {
+    let Payload::Gs1 {
+        gtin: Some(gtin),
+        restricted_circulation: Some(scope),
+        conformant: true,
+        ..
+    } = &detection.payload
+    else {
+        return None;
+    };
+    Some(RetailRestricted {
+        source: index,
+        scope: *scope,
+        data: native_digits(detection.symbology, gtin)?.to_owned(),
+        label: None,
+    })
+}
+
+/// A detection that joins a pack: conformant GS1 data that carries a GTIN,
+/// not a Restricted Circulation Number.
 struct Member<'a> {
     /// Its index in the report's detections.
     index: u32,
@@ -52,12 +101,14 @@ struct Member<'a> {
 /// conformant GS1 data with a GTIN: a URL, text, GS1 syntax without FNC1 in
 /// first position, FNC1 data or a Digital Link in a symbology that does not
 /// carry it, a compressed Digital Link URI, a `DataBar` known to continue in
-/// an unread 2D component.
+/// an unread 2D component, an EAN/UPC symbol of a Restricted Circulation
+/// Number ([`set_aside`]).
 fn member(index: u32, detection: &Detection) -> Option<Member<'_>> {
     let (gtin, elements, link) = match &detection.payload {
         Payload::Gs1 {
             elements,
             gtin: Some(gtin),
+            restricted_circulation: None,
             conformant: true,
             ..
         } => (gtin, elements, None),
@@ -97,11 +148,12 @@ fn items(detections: &[Detection]) -> Vec<(&str, Vec<Member<'_>>)> {
     items
 }
 
-/// The pack of one item's `members` under `mode` (mode 1 or mode 2); `None`
-/// only for an item without a member, which [`items`] never makes.
+/// The pack of one item's `members` under `mode` (mode 1, 2 or 3), its
+/// label left to [`report`]; `None` only for an item without a member, which
+/// [`items`] never makes.
 fn pack(members: &[Member<'_>], mode: RetailMode) -> Option<RetailPack> {
     let first = members.first()?;
-    let (source, syntax, data) = if mode == RetailMode::Mode2 {
+    let (source, syntax, data) = if matches!(mode, RetailMode::Mode2 | RetailMode::Mode3) {
         let source = members.iter().min_by_key(|m| rank(m)).unwrap_or(first);
         let (syntax, data) = transmission(source);
         (source, syntax, data)
@@ -115,6 +167,22 @@ fn pack(members: &[Member<'_>], mode: RetailMode) -> Option<RetailPack> {
         let data = native_gtin(source).unwrap_or(source.gtin);
         (source, TransmitSyntax::Plain, data.to_owned())
     };
+    // mode 3 sends every member, each as mode 2 sends a source
+    let transmissions = if mode == RetailMode::Mode3 {
+        members
+            .iter()
+            .map(|member| {
+                let (syntax, data) = transmission(member);
+                RetailTransmission {
+                    source: member.index,
+                    syntax,
+                    data,
+                }
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
     Some(RetailPack {
         gtin: first.gtin.to_owned(),
         gtin_native: members.iter().find_map(native_gtin).map(str::to_owned),
@@ -122,6 +190,8 @@ fn pack(members: &[Member<'_>], mode: RetailMode) -> Option<RetailPack> {
         source: source.index,
         syntax,
         data,
+        label: None,
+        transmissions,
         conflicts: conflicts(members),
     })
 }
@@ -151,18 +221,24 @@ fn transmission(member: &Member<'_>) -> (TransmitSyntax, String) {
     (TransmitSyntax::ElementString, data)
 }
 
-/// The GTIN of an EAN/UPC member at the length of its symbol: its GTIN-14
-/// without the zeros that pad it, one for an EAN-13, two for a UPC-A or a
-/// UPC-E (whose GTIN is its UPC-A expansion), six for an EAN-8. `None` for
-/// any other symbology.
+/// The GTIN of an EAN/UPC member at the length of its symbol
+/// ([`native_digits`]). `None` for any other symbology.
 fn native_gtin<'a>(member: &Member<'a>) -> Option<&'a str> {
-    let padding = match member.symbology {
+    native_digits(member.symbology, member.gtin)
+}
+
+/// The digits of an EAN/UPC symbol of `symbology` whose 14 digits are
+/// `gtin14`, at the length of the symbol: without the zeros that pad them,
+/// one for an EAN-13, two for a UPC-A or a UPC-E (whose digits are its UPC-A
+/// expansion), six for an EAN-8. `None` for any other symbology.
+fn native_digits(symbology: Symbology, gtin14: &str) -> Option<&str> {
+    let padding = match symbology {
         Symbology::Ean13 => 1,
         Symbology::UpcA | Symbology::UpcE => 2,
         Symbology::Ean8 => 6,
         _ => return None,
     };
-    member.gtin.get(padding..)
+    gtin14.get(padding..)
 }
 
 /// One entry per AI other than (01) that the members state with different
@@ -245,7 +321,7 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
-    use crate::payload;
+    use crate::payload::{self, RestrictedCirculation};
     use crate::report::{Charset, DecodedContent, QrMeta};
 
     const GTIN: &str = "09506000134352";
@@ -270,6 +346,13 @@ mod tests {
     const ITF_14: &str = "19506000134359";
     /// A URL that is no GS1 data.
     const URL: &str = "https://qrcode-ai.com/p/4827";
+    /// An EAN-13 Restricted Circulation Number for use within a geographic
+    /// region (GS1 Prefix 20), and its 14 digits.
+    const RCN_REGION: &str = "2012345000001";
+    const RCN_REGION_14: &str = "02012345000001";
+    /// An EAN-8 Restricted Circulation Number for use within a company
+    /// (GS1-8 Prefix 023).
+    const RCN_COMPANY: &str = "02345673";
 
     /// A detection of `symbology` whose payload is `payload` (its content
     /// is not read here).
@@ -340,7 +423,28 @@ mod tests {
             source,
             syntax,
             data: data.to_owned(),
+            label: None,
+            transmissions: Vec::new(),
             conflicts: Vec::new(),
+        }
+    }
+
+    /// A set-aside Restricted Circulation Number, without label.
+    fn rcn(source: u32, scope: RestrictedCirculation, data: &str) -> RetailRestricted {
+        RetailRestricted {
+            source,
+            scope,
+            data: data.to_owned(),
+            label: None,
+        }
+    }
+
+    /// What mode 3 transmits of one member.
+    fn transmitted(source: u32, syntax: TransmitSyntax, data: &str) -> RetailTransmission {
+        RetailTransmission {
+            source,
+            syntax,
+            data: data.to_owned(),
         }
     }
 
@@ -358,6 +462,7 @@ mod tests {
             mode,
             gtin_conflict: packs.len() > 1,
             packs,
+            restricted_circulation: Vec::new(),
         }
     }
 
@@ -374,12 +479,13 @@ mod tests {
             (RetailMode::Off, "off"),
             (RetailMode::Mode1, "mode1"),
             (RetailMode::Mode2, "mode2"),
+            (RetailMode::Mode3, "mode3"),
         ] {
             assert_eq!(mode.name(), name);
             assert_eq!(RetailMode::from_name(name).unwrap(), mode);
         }
         assert_eq!(RetailMode::default(), RetailMode::Off);
-        for name in ["", "mode3", "Mode1", "MODE2", "1", "mode 1"] {
+        for name in ["", "mode4", "mode0", "Mode1", "MODE3", "1", "mode 1"] {
             let error = RetailMode::from_name(name).unwrap_err();
             assert_eq!(error.code(), "QRS-006");
             match error {
@@ -387,7 +493,9 @@ mod tests {
                     assert_eq!(option, "retail");
                     assert_eq!(
                         reason,
-                        format!("unknown retail mode `{name}`; expected off | mode1 | mode2")
+                        format!(
+                            "unknown retail mode `{name}`; expected off | mode1 | mode2 | mode3"
+                        )
                     );
                 }
                 other => panic!("{name:?}: {other:?}"),
@@ -806,6 +914,225 @@ mod tests {
 
     #[cfg(feature = "serde")]
     #[test]
+    fn a_restricted_circulation_number_is_set_aside_in_every_mode() {
+        // an item dual-marked during the transition from RCN to GTIN: an
+        // EAN-13 RCN and a QR Code Digital Link of a GTIN (2D Barcodes at
+        // Retail POS 6.2.2). One pack, the 2D GTIN's, and the RCN apart
+        let detections = [
+            retail(Symbology::Ean13, RCN_REGION),
+            plain(Symbology::QrCode, LINK),
+        ];
+        assert!(matches!(
+            detections[0].payload,
+            Payload::Gs1 {
+                restricted_circulation: Some(RestrictedCirculation::Region),
+                conformant: true,
+                ..
+            }
+        ));
+        let region = rcn(0, RestrictedCirculation::Region, RCN_REGION);
+        let one = expected(GTIN, &[1], 1, TransmitSyntax::Plain, GTIN);
+        let two = expected(GTIN, &[1], 1, TransmitSyntax::ElementString, LINK_DATA);
+        for (mode, pack) in [(RetailMode::Mode1, one), (RetailMode::Mode2, two)] {
+            let sent = report(&detections, mode).unwrap();
+            assert_eq!(
+                sent,
+                RetailReport {
+                    restricted_circulation: vec![region.clone()],
+                    ..retail_report(mode, vec![pack])
+                },
+                "{mode:?}"
+            );
+            assert!(!sent.gtin_conflict);
+        }
+        // mode 3: the pack first, then the RCN, each under its own label
+        let sent = report(&detections, RetailMode::Mode3).unwrap();
+        let pack = RetailPack {
+            label: Some("00000001".to_owned()),
+            transmissions: vec![sent_member(1, LINK_DATA)],
+            ..expected(GTIN, &[1], 1, TransmitSyntax::ElementString, LINK_DATA)
+        };
+        let region = RetailRestricted {
+            label: Some("00000002".to_owned()),
+            ..region
+        };
+        assert_eq!(
+            sent,
+            RetailReport {
+                restricted_circulation: vec![region],
+                ..retail_report(RetailMode::Mode3, vec![pack])
+            }
+        );
+    }
+
+    /// What mode 3 transmits of a member sent as an element string.
+    fn sent_member(source: u32, data: &str) -> RetailTransmission {
+        transmitted(source, TransmitSyntax::ElementString, data)
+    }
+
+    #[test]
+    fn restricted_circulation_numbers_alone_give_no_pack_and_no_conflict() {
+        // an EAN-13 for a region, an EAN-8 and a UPC-A for a company: each
+        // listed apart at the length of its symbol, in detection order
+        let detections = [
+            retail(Symbology::Ean13, RCN_REGION),
+            plain(Symbology::QrCode, URL),
+            retail(Symbology::Ean8, RCN_COMPANY),
+            retail(Symbology::UpcA, "412345678903"),
+        ];
+        let set_aside = vec![
+            rcn(0, RestrictedCirculation::Region, RCN_REGION),
+            rcn(2, RestrictedCirculation::Company, RCN_COMPANY),
+            rcn(3, RestrictedCirculation::Company, "412345678903"),
+        ];
+        for mode in [RetailMode::Mode1, RetailMode::Mode2] {
+            let sent = report(&detections, mode).unwrap();
+            assert_eq!(
+                sent,
+                RetailReport {
+                    restricted_circulation: set_aside.clone(),
+                    ..retail_report(mode, Vec::new())
+                },
+                "{mode:?}"
+            );
+        }
+        let sent = report(&detections, RetailMode::Mode3).unwrap();
+        let labels: Vec<Option<&str>> = sent
+            .restricted_circulation
+            .iter()
+            .map(|rcn| rcn.label.as_deref())
+            .collect();
+        assert_eq!(
+            labels,
+            [Some("00000001"), Some("00000002"), Some("00000003")]
+        );
+        assert_eq!(sent.packs, Vec::new());
+        assert!(!sent.gtin_conflict);
+        // the same digits twice are two symbols: each listed
+        let twice = [
+            retail(Symbology::Ean13, RCN_REGION),
+            retail(Symbology::Ean13, RCN_REGION),
+        ];
+        let sent = report(&twice, RetailMode::Mode1).unwrap();
+        assert_eq!(
+            sent.restricted_circulation,
+            [
+                rcn(0, RestrictedCirculation::Region, RCN_REGION),
+                rcn(1, RestrictedCirculation::Region, RCN_REGION),
+            ]
+        );
+    }
+
+    #[test]
+    fn a_restricted_circulation_number_under_an_ai_is_neither_packed_nor_set_aside() {
+        // GS1 General Specifications 1.2.2.2.1: no AI may carry one, so a
+        // DataBar, an ITF-14, a GS1 Data Matrix or a Digital Link of it is
+        // not conformant and sends nothing
+        let databar = carrier(Symbology::DataBar, RCN_REGION_14, false);
+        assert!(matches!(
+            databar.payload,
+            Payload::Gs1 {
+                conformant: false,
+                ..
+            }
+        ));
+        let detections = [
+            databar,
+            carrier(Symbology::Itf, RCN_REGION_14, false),
+            fnc1(Symbology::DataMatrix, &format!("01{RCN_REGION_14}")),
+            plain(
+                Symbology::QrCode,
+                &format!("https://id.gs1.org/01/{RCN_REGION_14}"),
+            ),
+        ];
+        for mode in [RetailMode::Mode1, RetailMode::Mode2, RetailMode::Mode3] {
+            assert_eq!(
+                report(&detections, mode),
+                Some(retail_report(mode, Vec::new())),
+                "{mode:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn mode3_transmits_every_member_under_the_label_of_its_pack() {
+        // two items and an RCN: each pack's members in detection order, as
+        // mode 2 sends a source, the pack's source and data those of mode 2
+        let detections = [
+            retail(Symbology::Ean13, EAN),
+            plain(Symbology::DataMatrix, OTHER_LINK),
+            retail(Symbology::Ean8, RCN_COMPANY),
+            fnc1(Symbology::DataMatrix, MATRIX_DATA),
+            carrier(Symbology::DataBarExpanded, EXPANDED_LOT, false),
+            carrier(Symbology::Itf, ITF_14, false),
+        ];
+        let sent = report(&detections, RetailMode::Mode3).unwrap();
+        let first = RetailPack {
+            label: Some("00000001".to_owned()),
+            transmissions: vec![
+                transmitted(0, TransmitSyntax::Plain, EAN),
+                sent_member(3, MATRIX_DATA),
+                sent_member(4, "010950600013435210L4827"),
+            ],
+            ..with_ean(expected(
+                GTIN,
+                &[0, 3, 4],
+                3,
+                TransmitSyntax::ElementString,
+                MATRIX_DATA,
+            ))
+        };
+        let other = RetailPack {
+            label: Some("00000002".to_owned()),
+            transmissions: vec![sent_member(1, "0109506000134369")],
+            ..expected(
+                OTHER_GTIN,
+                &[1],
+                1,
+                TransmitSyntax::ElementString,
+                "0109506000134369",
+            )
+        };
+        let itf = RetailPack {
+            label: Some("00000003".to_owned()),
+            transmissions: vec![transmitted(5, TransmitSyntax::Plain, ITF_14)],
+            ..expected(ITF_14, &[5], 5, TransmitSyntax::Plain, ITF_14)
+        };
+        let company = RetailRestricted {
+            label: Some("00000004".to_owned()),
+            ..rcn(2, RestrictedCirculation::Company, RCN_COMPANY)
+        };
+        assert_eq!(
+            sent,
+            RetailReport {
+                restricted_circulation: vec![company],
+                ..retail_report(RetailMode::Mode3, vec![first, other, itf])
+            }
+        );
+        // modes 1 and 2 carry neither label nor transmissions, and mode 2
+        // picks the same source and data as mode 3
+        let two = report(&detections, RetailMode::Mode2).unwrap();
+        for (pack, three) in two.packs.iter().zip(&sent.packs) {
+            assert_eq!(pack.label, None);
+            assert_eq!(pack.transmissions, Vec::new());
+            assert_eq!(
+                (pack.source, pack.syntax, &pack.data),
+                (three.source, three.syntax, &three.data)
+            );
+        }
+        assert_eq!(two.restricted_circulation[0].label, None);
+        // the same detections give the same labels
+        assert_eq!(report(&detections, RetailMode::Mode3), Some(sent));
+    }
+
+    #[test]
+    fn a_label_is_the_rank_zero_filled_to_eight_digits() {
+        assert_eq!(label(1), "00000001");
+        assert_eq!(label(12), "00000012");
+        assert_eq!(label(99_999_999), "99999999");
+    }
+
+    #[test]
     fn the_retail_block_is_absent_when_off_and_written_as_the_contract_says() {
         let mut scan = crate::ScanReport::empty();
         let off = serde_json::to_value(&scan).unwrap();
@@ -853,6 +1180,52 @@ mod tests {
                 "data": "09506000134352",
                 "conflicts": ["AI (10) differs"],
             })
+        );
+        // mode 3 with an RCN set aside: the labels, the transmissions and
+        // the set-aside list, which modes 1 and 2 write too
+        let detections = [
+            plain(Symbology::QrCode, LINK),
+            retail(Symbology::Ean13, RCN_REGION),
+            retail(Symbology::Ean13, EAN),
+        ];
+        scan.retail = report(&detections, RetailMode::Mode3);
+        let three = serde_json::to_value(&scan).unwrap();
+        assert_eq!(
+            three["retail"],
+            serde_json::json!({
+                "mode": "mode3",
+                "gtin_conflict": false,
+                "packs": [{
+                    "gtin": "09506000134352",
+                    "gtin_native": "9506000134352",
+                    "members": [0, 2],
+                    "source": 0,
+                    "syntax": "element_string",
+                    "data": "010950600013435210L4827\u{1d}17271231",
+                    "label": "00000001",
+                    "transmissions": [
+                        {
+                            "source": 0,
+                            "syntax": "element_string",
+                            "data": "010950600013435210L4827\u{1d}17271231",
+                        },
+                        { "source": 2, "syntax": "plain", "data": "9506000134352" },
+                    ],
+                }],
+                "restricted_circulation": [{
+                    "source": 1,
+                    "scope": "region",
+                    "data": "2012345000001",
+                    "label": "00000002",
+                }],
+            })
+        );
+        let back: crate::ScanReport = serde_json::from_value(three).unwrap();
+        assert_eq!(back.retail, scan.retail);
+        scan.retail = report(&detections, RetailMode::Mode1);
+        assert_eq!(
+            serde_json::to_value(&scan).unwrap()["retail"]["restricted_circulation"],
+            serde_json::json!([{ "source": 1, "scope": "region", "data": "2012345000001" }])
         );
     }
 
@@ -945,19 +1318,34 @@ mod tests {
             4 => (plain(Symbology::DataMatrix, OTHER_LINK), Some(OTHER_GTIN)),
             5 => (plain(Symbology::QrCode, URL), None),
             6 => (plain(Symbology::DataMatrix, "INT-4827-A"), None),
-            _ => (plain(Symbology::QrCode, GTIN_DATA), None),
+            7 => (plain(Symbology::QrCode, GTIN_DATA), None),
+            8 => (retail(Symbology::Ean13, RCN_REGION), None),
+            _ => (retail(Symbology::Ean8, RCN_COMPANY), None),
         }
+    }
+
+    /// Whether the pool's detection `pick` is an RCN that is set aside.
+    fn is_rcn(pick: usize) -> bool {
+        pick >= 8
     }
 
     proptest::proptest! {
         #[test]
         fn packs_partition_the_members_by_gtin(
-            picks in proptest::collection::vec(0..8_usize, 0..=16),
-            mode2 in proptest::bool::ANY,
+            picks in proptest::collection::vec(0..10_usize, 0..=16),
+            mode in proptest::sample::select(vec![
+                RetailMode::Mode1,
+                RetailMode::Mode2,
+                RetailMode::Mode3,
+            ]),
         ) {
+            let rcns: Vec<u32> = picks
+                .iter()
+                .zip(0_u32..)
+                .filter_map(|(&pick, index)| is_rcn(pick).then_some(index))
+                .collect();
             let (detections, gtins): (Vec<Detection>, Vec<Option<&str>>) =
                 picks.into_iter().map(pool).unzip();
-            let mode = if mode2 { RetailMode::Mode2 } else { RetailMode::Mode1 };
             let sent = report(&detections, mode).expect("a mode reports");
             proptest::prop_assert_eq!(sent.mode, mode);
             // every member once, nothing else
@@ -988,6 +1376,29 @@ mod tests {
             // no attribute: no pack holds a conflict, whatever the mode
             for pack in &sent.packs {
                 proptest::prop_assert_eq!(&pack.conflicts, &Vec::<String>::new());
+            }
+            // every RCN set aside, in detection order, and nothing else
+            let set_aside: Vec<u32> =
+                sent.restricted_circulation.iter().map(|rcn| rcn.source).collect();
+            proptest::prop_assert_eq!(set_aside, rcns);
+            // mode 3 labels the packs then the RCNs 1, 2, 3...; each pack
+            // transmits each of its members once, in order
+            let labels: Vec<Option<String>> = sent
+                .packs
+                .iter()
+                .map(|pack| pack.label.clone())
+                .chain(sent.restricted_circulation.iter().map(|rcn| rcn.label.clone()))
+                .collect();
+            let three = mode == RetailMode::Mode3;
+            let expected: Vec<Option<String>> = (1..=labels.len())
+                .map(|rank| three.then(|| format!("{rank:08}")))
+                .collect();
+            proptest::prop_assert_eq!(labels, expected);
+            for pack in &sent.packs {
+                let sources: Vec<u32> =
+                    pack.transmissions.iter().map(|sent| sent.source).collect();
+                let members = if three { pack.members.clone() } else { Vec::new() };
+                proptest::prop_assert_eq!(sources, members);
             }
         }
     }

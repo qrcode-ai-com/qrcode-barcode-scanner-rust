@@ -174,11 +174,13 @@ Digital Link). Every profile takes the option, off by default.
 ## Retail transmit mode
 
 A point-of-sale scanner sends its host one message per item it reads, in
-one of two GS1 retail scanning modes: mode 1 sends the item's GTIN, mode 2
-its richest GS1 data. The `retail` option names the mode, and the report
-gains a `retail` block: the image's conformant GS1 symbols grouped into one
-pack per GTIN, with the data that mode sends for each pack (01-report.md
-§ Retail).
+one of three GS1 retail scanning modes: mode 1 sends the item's GTIN, mode 2
+its richest GS1 data, mode 3 every symbol of the item under one label
+identification. The `retail` option names the mode, and the report gains a
+`retail` block: the image's conformant GS1 symbols grouped into one pack per
+GTIN, with the data that mode sends for each pack, and its EAN/UPC symbols
+of a Restricted Circulation Number set aside, in every mode, since an RCN is
+no GTIN (01-report.md § Retail).
 
 - **`off`** (every profile's default): no `retail` key; the report is the
   report of a scan without the option, byte for byte.
@@ -189,6 +191,10 @@ pack per GTIN, with the data that mode sends for each pack (01-report.md
   (a Digital Link URI converted to its element string), else of its
   symbol with the most elements; an EAN/UPC symbol sends its GTIN and an
   ITF-14 its 14 digits.
+- **`mode3`**: every symbol of the item, each as mode 2 sends a source, each
+  after the item's 8-digit label identification: its rank in the block,
+  zero-filled, the same for the same image. The pack's own `data` is the one
+  mode 2 picks.
 
 The block reads the published detections, and every detection stays in
 `detections`. For the completeness of the packs, a mode changes the walk
@@ -198,12 +204,12 @@ symbologies that a QR Code gets (07-pipeline.md property 2), so a narrow
 linear symbol beside it is not lost to the downscale. That pass roughly
 multiplied by eight the time of a 1280×720 frame holding a single EAN-13;
 a host that turns a mode on pays it on each such image, and `off` never
-does. A mode name other than `off`, `mode1` or `mode2` is refused with
+does. A mode name other than `off`, `mode1`, `mode2` or `mode3` is refused with
 `QRS-006` before the input is read (§ Option domains); the core parses it
 for every surface (`RetailMode::from_name`).
 
 - **Surfaces**: Rust `ScanConfig.retail` (`RetailMode`) · CLI `--retail
-  <off|mode1|mode2>` · Node `retail` · WASM `retail` (the last positional
+  <off|mode1|mode2|mode3>` · Node `retail` · WASM `retail` (the last positional
   argument: #12 of `scan_image`, #14 of `scan_frame`) · Python `retail`
   kwarg · Kotlin/Swift (UniFFI) `retail` · Ruby `retail:` · .NET
   `ScanOptions.Retail`. The Flutter package does not take it yet: its
@@ -211,8 +217,10 @@ for every surface (`RetailMode::from_name`).
   command and expose no `retail` argument of their own.
 - **Across frames**: a report answers for its own image. The WASM
   package's `/camera` entry groups the packs of consecutive reports into
-  items, one message per item (`createRetailWindow`, docs/api/wasm.mdx
-  § Retail items); the other bindings give the packs of each image only.
+  items, one message per item, in mode 1 or mode 2 (`createRetailWindow`,
+  docs/api/wasm.mdx § Retail items); the other bindings give the packs of
+  each image only. A mode 3 label is a rank within one report, so it names
+  no item across frames.
 
 ## Anti-DoS limits (validated BEFORE decode)
 

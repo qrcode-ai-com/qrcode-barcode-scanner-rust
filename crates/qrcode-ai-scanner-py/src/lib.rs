@@ -143,7 +143,7 @@ fn with_config(
     // scan silently widened back to all of them.
     let formats = scanner_core::ScanConfig::formats_from_names(&formats.unwrap_or_default())
         .map_err(|e| PyValueError::new_err(format!("{} [{}]", e, e.code())))?;
-    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2`).
+    // retail: the GS1 retail transmit mode (`off` | `mode1` | `mode2` | `mode3`).
     // Unset is off, which adds no `retail` key; an unknown name raises
     // `[QRS-006]`.
     let retail = retail

@@ -115,10 +115,12 @@ struct Cli {
     #[arg(long)]
     gs1_digital_link_legacy: bool,
 
-    /// GS1 retail scanning mode: `mode1` or `mode2` adds `retail` to the
-    /// report, what a point-of-sale scanner in that mode transmits for each
-    /// item of the image (mode 1 its GTIN, mode 2 its richest GS1 data);
-    /// `off` (default) adds nothing (spec/02 § Retail transmit mode).
+    /// GS1 retail scanning mode: `mode1`, `mode2` or `mode3` adds `retail`
+    /// to the report, what a point-of-sale scanner in that mode transmits for
+    /// each item of the image (mode 1 its GTIN, mode 2 its richest GS1 data,
+    /// mode 3 every symbol under the item's label identification), with any
+    /// Restricted Circulation Number set aside; `off` (default) adds nothing
+    /// (spec/02 § Retail transmit mode).
     #[arg(long, value_name = "MODE")]
     retail: Option<String>,
 
@@ -404,30 +406,54 @@ fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
 
 /// The retail block of the pretty view (`--retail`): one line per item of
 /// the image, what a point-of-sale host receives for it (a GS shown as
-/// `\u{1d}`) and the detections it comes from, then the attributes its
-/// symbols disagree on.
+/// `\u{1d}`) and the detections it comes from, in mode 3 its label and each
+/// symbol sent, then the attributes its symbols disagree on; then one line
+/// per Restricted Circulation Number set aside.
 fn render_retail(retail: Option<&RetailReport>) {
     let Some(retail) = retail else {
         return;
     };
     let mode = retail.mode.name();
-    if retail.packs.is_empty() {
+    if retail.packs.is_empty() && retail.restricted_circulation.is_empty() {
         println!("retail    {mode} · nothing to transmit: no GS1 symbol with a GTIN");
     }
+    let labelled = |label: Option<&String>| match label {
+        Some(label) => format!("label {label} · "),
+        None => String::new(),
+    };
     for pack in &retail.packs {
         let members: Vec<String> = pack.members.iter().map(u32::to_string).collect();
         println!(
-            "retail    {mode} · {} {} · gtin {} · source {} · members {}",
+            "retail    {mode} · {}{} {} · gtin {} · source {} · members {}",
+            labelled(pack.label.as_ref()),
             wire_name(serde_json::to_value(pack.syntax)),
             sanitize_terminal(&pack.data, Charset::Utf8),
             pack.gtin,
             pack.source,
             members.join("+")
         );
+        for sent in &pack.transmissions {
+            println!(
+                "  sent     {}{} {} · source {}",
+                labelled(pack.label.as_ref()),
+                wire_name(serde_json::to_value(sent.syntax)),
+                sanitize_terminal(&sent.data, Charset::Utf8),
+                sent.source
+            );
+        }
         for conflict in &pack.conflicts {
             let shown = sanitize_terminal(conflict, Charset::Utf8);
             println!("  conflict {shown}");
         }
+    }
+    for rcn in &retail.restricted_circulation {
+        println!(
+            "retail    {mode} · {}restricted circulation {} ({}) · source {}",
+            labelled(rcn.label.as_ref()),
+            rcn.data,
+            wire_name(serde_json::to_value(rcn.scope)),
+            rcn.source
+        );
     }
     if retail.gtin_conflict {
         println!("  gtin conflict: {} GTINs in one image", retail.packs.len());

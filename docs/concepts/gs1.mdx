@@ -196,7 +196,10 @@ host one message per item. The `retail` option (CLI `--retail`; Rust
   has one (13 digits for an EAN-13), else as 14 digits;
 - `mode2` sends the item's richest data: the element string of its QR Code or
   Data Matrix (a Digital Link converted), else of its symbol with the most
-  elements.
+  elements;
+- `mode3` sends every symbol of the item, each as mode 2 would send it, each
+  after the item's 8-digit label identification (`label`, its rank in the
+  block, `00000001` first), listed in the pack's `transmissions`.
 
 ```sh
 qrscan item.png --retail mode2
@@ -225,7 +228,10 @@ and every detection stays in `detections`. Two symbols of one item that state
 an attribute with different values (a lot, an expiry) are listed in the
 pack's `conflicts`; two GTINs in one image are two packs and set
 `gtin_conflict`, since a still image cannot tell two items from one item whose
-symbols disagree. On a wide image, a mode also reads the image again at full
+symbols disagree. An EAN/UPC symbol that carries a Restricted Circulation
+Number joins no pack and sets no conflict: it is listed in
+`restricted_circulation` with its digits, so an item marked with an RCN
+barcode and a GTIN 2D symbol is one pack and one number set aside. On a wide image, a mode also reads the image again at full
 resolution when the scanner's downscaled first look finds a GS1 Data Matrix,
 so that a narrow barcode beside it is not lost. Measured on a 1280×720 image
 holding one EAN-13, that pass multiplied the scan time by about eight; only a
