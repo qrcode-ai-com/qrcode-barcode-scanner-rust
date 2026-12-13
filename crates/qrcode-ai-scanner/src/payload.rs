@@ -477,16 +477,21 @@ fn sniff_gs1_without_fnc1(text: &str, symbology: Symbology) -> Option<Payload> {
 /// The sentence that opens the no-FNC1 sniff's issue, the same in every symbology
 /// (spec/05): valid GS1 element syntax carried by a symbol that is not an
 /// FNC1-in-first-position GS1 carrier. The carrier's criterion follows in
-/// parentheses. Stable wording: a consumer matches an issue to this prefix with
-/// [`str::starts_with`] to decide "the scanner says FNC1 is missing in first
-/// position", without duplicating the sentence.
+/// parentheses, so the issue is matched by its start. Stable wording:
+///
+/// ```
+/// use qrcode_barcode_scanner::FNC1_MISSING_HEADER;
+///
+/// fn fnc1_missing(issues: &[String]) -> bool {
+///     issues.iter().any(|issue| issue.starts_with(FNC1_MISSING_HEADER))
+/// }
+/// // the issue of a QR Code, as the scanner writes it
+/// let qr = format!("{FNC1_MISSING_HEADER} (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)");
+/// assert!(fnc1_missing(&[qr]));
+/// assert!(!fnc1_missing(&["AI (17) value '269931': an illegal month".to_owned()]));
+/// ```
 pub const FNC1_MISSING_HEADER: &str = "FNC1-in-first-position mode header missing — valid GS1 element \
      syntax in a non-GS1 carrier";
-
-/// Legacy alias of [`FNC1_MISSING_HEADER`] kept for internal use; matches
-/// everything the module writes so that one edit of the public const moves
-/// every consumer at once.
-const FNC1_MISSING: &str = FNC1_MISSING_HEADER;
 
 /// The issue of GS1 element syntax that a symbol of `symbology` carries
 /// without FNC1 in first position (the no-FNC1 sniff, spec/05): the same
@@ -498,16 +503,16 @@ const FNC1_MISSING: &str = FNC1_MISSING_HEADER;
 pub(crate) fn fnc1_missing(symbology: Symbology) -> String {
     match symbology {
         Symbology::QrCode => {
-            format!("{FNC1_MISSING} (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)")
+            format!("{FNC1_MISSING_HEADER} (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)")
         }
-        Symbology::DataMatrix => format!("{FNC1_MISSING} (GenSpecs 5.6)"),
-        Symbology::Code128 => format!("{FNC1_MISSING} (GenSpecs 5.4)"),
+        Symbology::DataMatrix => format!("{FNC1_MISSING_HEADER} (GenSpecs 5.6)"),
+        Symbology::Code128 => format!("{FNC1_MISSING_HEADER} (GenSpecs 5.4)"),
         _ => match excluded_from_gs1_carriers(symbology) {
             Some(rule) => format!(
-                "{FNC1_MISSING} ({rule}; {} is not a GS1 data carrier)",
+                "{FNC1_MISSING_HEADER} ({rule}; {} is not a GS1 data carrier)",
                 carrier_name(symbology)
             ),
-            None => format!("{FNC1_MISSING} (GenSpecs 5.1.1)"),
+            None => format!("{FNC1_MISSING_HEADER} (GenSpecs 5.1.1)"),
         },
     }
 }
@@ -575,14 +580,18 @@ pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload 
 
 /// The issue of a GS1 `DataBar` whose linkage flag (ISO/IEC 24724) says a 2D
 /// composite component carries the rest of its message, when the scanner
-/// read the linear component alone: its element string is incomplete. A
-/// consumer that decides "the scanner says the composite's 2D component
-/// was not read" matches it with [`str::starts_with`]:
+/// read the linear component alone: its element string is incomplete. The
+/// issue is this sentence and nothing else, so it is matched whole. Stable
+/// wording:
 ///
 /// ```
 /// use qrcode_barcode_scanner::LINKED_COMPOSITE_NOT_READ;
-/// let issue = format!("{LINKED_COMPOSITE_NOT_READ} — extra context");
-/// assert!(issue.starts_with(LINKED_COMPOSITE_NOT_READ));
+///
+/// fn composite_cut(issues: &[String]) -> bool {
+///     issues.iter().any(|issue| issue == LINKED_COMPOSITE_NOT_READ)
+/// }
+/// assert!(composite_cut(&[LINKED_COMPOSITE_NOT_READ.to_owned()]));
+/// assert!(!composite_cut(&[]));
 /// ```
 pub const LINKED_COMPOSITE_NOT_READ: &str = "linked composite component not read: \
      the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)";
@@ -2008,7 +2017,7 @@ mod tests {
     #[test]
     fn the_fnc1_missing_issue_advises_regenerating_a_qr_code_only() {
         assert_eq!(
-            FNC1_MISSING,
+            FNC1_MISSING_HEADER,
             "FNC1-in-first-position mode header missing — valid GS1 element syntax in a \
              non-GS1 carrier"
         );
@@ -2035,13 +2044,13 @@ mod tests {
         ] {
             assert_eq!(
                 fnc1_missing(symbology),
-                format!("{FNC1_MISSING} ({rule})"),
+                format!("{FNC1_MISSING_HEADER} ({rule})"),
                 "{symbology:?}"
             );
         }
         for symbology in Symbology::ALL {
             let issue = fnc1_missing(symbology);
-            assert!(issue.starts_with(FNC1_MISSING), "{issue}");
+            assert!(issue.starts_with(FNC1_MISSING_HEADER), "{issue}");
             // spec/05: another symbology may leave the FNC1 position
             // unreported, so the sniff alone advises regenerating a QR Code only
             assert_eq!(

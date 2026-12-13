@@ -152,29 +152,26 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   instead of hardcoding `"2026-01-27"`: the next time the dictionary is
   vendored, the reader moves with the crate's pin without a repository-wide
   sweep for the previous tag. The error strings the crate writes already
-  carry the release; this is the first way to read it without parsing one.
+  carry the release; this is the first way to read it without parsing one
+  (#430).
 - **`FNC1_MISSING_HEADER` names the no-FNC1 sniff's issue.** The scanner
-  re-exports the stable sentence that opens the no-FNC1 sniff's issue in
-  every symbology (spec/05), so a consumer that decides "the scanner says
-  FNC1 is missing in first position" matches it with
-  `issue.starts_with(FNC1_MISSING_HEADER)` instead of duplicating the
-  sentence. Nothing a report serializes changes.
-- **`Symbology::name` is `const fn`.** The wire name of a symbology
-  (`qr_code`, `ean13`, …) can now be chained into a consumer's own
-  constants, so the two sides stay in step: `const QR_CODE: &str =
-  Symbology::QrCode.name();`. The returned string, its content and
-  callers of `name()` do not change.
-- **`LINKED_COMPOSITE_NOT_READ` names the linked-composite sniff's issue.**
-  The scanner re-exports the stable sentence that opens the issue of a GS1
-  `DataBar` whose linkage flag says the 2D component carries the rest
-  (ISO/IEC 24723; linkage flag, ISO/IEC 24724). A consumer that decides
-  "the scanner says the composite's 2D component was not read" matches it
-  with `issue.starts_with(LINKED_COMPOSITE_NOT_READ)`. Same pattern as
-  `FNC1_MISSING_HEADER`. Nothing a report serializes changes.
-- **`RetailMode::name` is `const fn`.** Same change for the retail mode's
-  wire name (`off`, `mode1`, `mode2`, `mode3`), so a consumer that
-  switches on the mode can read its serde name in a const:
-  `const MODE_3: &str = RetailMode::Mode3.name();`.
+  exports the stable sentence that opens the no-FNC1 sniff's issue in
+  every symbology (spec/05). The carrier's criterion follows it in
+  parentheses, so a consumer that decides "the scanner says FNC1 is missing
+  in first position" matches the issue's start,
+  `issue.starts_with(FNC1_MISSING_HEADER)`, instead of duplicating the
+  sentence. Nothing a report serializes changes (#431).
+- **`LINKED_COMPOSITE_NOT_READ` names the linked-composite issue.** The
+  scanner exports the stable issue of a GS1 `DataBar` whose linkage flag
+  says a 2D component carries the rest of its message (ISO/IEC 24723;
+  linkage flag, ISO/IEC 24724). The issue is that sentence and nothing
+  else, so a consumer matches it whole, `issue == LINKED_COMPOSITE_NOT_READ`.
+  Nothing a report serializes changes (#435).
+- **`Symbology::name` and `RetailMode::name` are `const fn`.** The wire
+  names (`qr_code`, `ean13`, …; `off`, `mode1`, `mode2`, `mode3`) can be
+  chained into a consumer's own constants, so both sides stay in step:
+  `const QR_CODE: &str = Symbology::QrCode.name();`. The strings and every
+  caller of `name()` are unchanged (#432, #434).
 
 ### Changed
 
