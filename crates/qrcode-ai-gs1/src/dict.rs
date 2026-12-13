@@ -10,8 +10,20 @@
 use super::dict_generated::{RELEASE, TABLE};
 use super::lint::Linter;
 
-/// Release tag of the vendored GS1 Barcode Syntax Dictionary.
-pub(crate) const DICTIONARY_RELEASE: &str = RELEASE;
+/// Release tag of the vendored GS1 Barcode Syntax Dictionary (upstream tag on
+/// `gs1/gs1-syntax-dictionary`, formatted `YYYY-MM-DD`). Re-exported at the
+/// crate root as [`crate::DICTIONARY_RELEASE`] so a consumer can cite the
+/// release its build decided with, without hardcoding it.
+///
+/// ```
+/// use qrcode_ai_gs1::DICTIONARY_RELEASE;
+///
+/// // the tag follows `YYYY-MM-DD`
+/// assert_eq!(DICTIONARY_RELEASE.len(), 10);
+/// assert_eq!(DICTIONARY_RELEASE.as_bytes()[4], b'-');
+/// assert_eq!(DICTIONARY_RELEASE.as_bytes()[7], b'-');
+/// ```
+pub const DICTIONARY_RELEASE: &str = RELEASE;
 
 /// Character set of an AI component.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

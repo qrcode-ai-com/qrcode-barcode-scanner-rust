@@ -145,6 +145,25 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   each scan instead. The override applies to the profile the builder holds
   when it builds, whichever call comes first, and a budget above
   `ScanConfig::MAX_BUDGET_MS` is still `QRS-006` (#420).
+- **`qrcode-ai-gs1` exposes the vendored dictionary release.**
+  `DICTIONARY_RELEASE` is now a `pub const` at the crate root (the upstream
+  tag on `gs1/gs1-syntax-dictionary`, formatted `YYYY-MM-DD`). A consumer
+  that cites the version its build decided with reads it from the crate
+  instead of hardcoding `"2026-01-27"`: the next time the dictionary is
+  vendored, the reader moves with the crate's pin without a repository-wide
+  sweep for the previous tag. The error strings the crate writes already
+  carry the release; this is the first way to read it without parsing one.
+- **`FNC1_MISSING_HEADER` names the no-FNC1 sniff's issue.** The scanner
+  re-exports the stable sentence that opens the no-FNC1 sniff's issue in
+  every symbology (spec/05), so a consumer that decides "the scanner says
+  FNC1 is missing in first position" matches it with
+  `issue.starts_with(FNC1_MISSING_HEADER)` instead of duplicating the
+  sentence. Nothing a report serializes changes.
+- **`Symbology::name` is `const fn`.** The wire name of a symbology
+  (`qr_code`, `ean13`, …) can now be chained into a consumer's own
+  constants, so the two sides stay in step: `const QR_CODE: &str =
+  Symbology::QrCode.name();`. The returned string, its content and
+  callers of `name()` do not change.
 
 ### Changed
 

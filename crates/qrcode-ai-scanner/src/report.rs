@@ -180,9 +180,16 @@ impl Symbology {
     ];
 
     /// The wire name of the symbology (`qr_code`, `ean13`, … — the
-    /// spelling of `detections[].symbology`).
+    /// spelling of `detections[].symbology`). `const` so a consumer can
+    /// chain it into its own constants:
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::Symbology;
+    /// const QR_CODE: &str = Symbology::QrCode.name();
+    /// assert_eq!(QR_CODE, "qr_code");
+    /// ```
     #[must_use]
-    pub fn name(self) -> &'static str {
+    pub const fn name(self) -> &'static str {
         match self {
             Self::QrCode => "qr_code",
             Self::MicroQrCode => "micro_qr_code",
