@@ -145,6 +145,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   each scan instead. The override applies to the profile the builder holds
   when it builds, whichever call comes first, and a budget above
   `ScanConfig::MAX_BUDGET_MS` is still `QRS-006` (#420).
+- **`qrcode-ai-gs1` exposes the vendored dictionary release.**
+  `DICTIONARY_RELEASE` is now a `pub const` at the crate root (the upstream
+  tag on `gs1/gs1-syntax-dictionary`, formatted `YYYY-MM-DD`). A consumer
+  that cites the version its build decided with reads it from the crate
+  instead of hardcoding `"2026-01-27"`: the next time the dictionary is
+  vendored, the reader moves with the crate's pin without a repository-wide
+  sweep for the previous tag. The error strings the crate writes already
+  carry the release; this is the first way to read it without parsing one.
 
 ### Changed
 
