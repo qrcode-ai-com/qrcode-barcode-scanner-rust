@@ -159,6 +159,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   FNC1 is missing in first position" matches it with
   `issue.starts_with(FNC1_MISSING_HEADER)` instead of duplicating the
   sentence. Nothing a report serializes changes.
+- **`Symbology::name` is `const fn`.** The wire name of a symbology
+  (`qr_code`, `ean13`, …) can now be chained into a consumer's own
+  constants, so the two sides stay in step: `const QR_CODE: &str =
+  Symbology::QrCode.name();`. The returned string, its content and
+  callers of `name()` do not change.
 
 ### Changed
 
