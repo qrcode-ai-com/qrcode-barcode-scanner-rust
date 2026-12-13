@@ -1080,3 +1080,53 @@ fn a_digital_link_may_carry_no_restricted_circulation_number() {
     let dl = parse_digital_link("https://id.gs1.org/01/09506000134352", false).expect("DL-shaped");
     assert_eq!(dl.issues, Vec::<String>::new());
 }
+
+// ---------------------------------------------------------------------------
+// GSCN 25-306 regression watch (issue #418)
+//
+// The vendored GS1 Barcode Syntax Dictionary is release 2026-01-27. GSCN 25-306,
+// "Mandatory associations for (03)", is on the dictionary's main branch
+// (commit a8864066, 27 July 2026) under the unreleased heading of its CHANGES
+// file; no dictionary release carries it yet.
+//
+// The tests below pin the pre-GSCN behavior so a silent dictionary bump fails,
+// and each test names what to change once the next dictionary release is
+// vendored. The release string on `dict_generated::RELEASE` and every "2026-01-27"
+// in error messages move with the vendored file.
+// ---------------------------------------------------------------------------
+
+#[test]
+fn gscn_25_306_watch_dictionary_release_is_pinned() {
+    // Guard against a silent bump. Change this string, and every "2026-01-27"
+    // literal in this test file and in the error-message tests above, when the
+    // vendored dictionary moves to the release that carries GSCN 25-306.
+    assert_eq!(crate::dict::DICTIONARY_RELEASE, "2026-01-27");
+}
+
+#[test]
+fn gscn_25_306_watch_ai_03_with_7021_is_an_unmet_requisite_today() {
+    // (03) with (7021) and no other AI. Pre-GSCN the dictionary says (7021)
+    // requires (01) or (8006), so the pair fails a requisite without issues.
+    //
+    // Post-GSCN: `req=01,03,8006`. The requisite disappears and the pair becomes
+    // conformant. When the vendored dictionary moves, this test must flip to
+    //     assert_eq!(parsed.requisites, Vec::<String>::new());
+    let parsed = parse_element_string("03995060001343557021ABCD");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(parsed.requisites, [requires("7021", "one of (01), (8006)")]);
+}
+
+#[test]
+fn gscn_25_306_watch_ai_03_with_8006_is_conformant_today() {
+    // (03) with (8006): pre-GSCN neither excludes the other, and (8006)
+    // has no `req=`. The pair is conformant in one symbol.
+    //
+    // Post-GSCN: (8006) excludes (03). The pair becomes a mutex issue; when
+    // the vendored dictionary moves, replace the assertions with
+    //     assert_eq!(parsed.issues.len(), 1);
+    //     assert!(parsed.issues[0].contains("(8006)") && parsed.issues[0].contains("(03)"));
+    // and keep `requisites` empty.
+    let parsed = parse_element_string("03995060001343558006995060001343550101");
+    assert_eq!(parsed.issues, Vec::<String>::new(), "issues");
+    assert_eq!(parsed.requisites, Vec::<String>::new(), "requisites");
+}
