@@ -409,7 +409,7 @@ protects reads it agrees with and keeps re-derivation running.
    whatever the budget left and never after cancellation; the decode is an
    attempt of its own, its time counted in the stage, its reads in no
    `detections_found`.
-   The pinned decoder (`qrcode-ai-rxing` 0.10.0, like rxing 0.9.4 before
+   The pinned decoder (`qrcode-ai-rxing` 0.10.1, like rxing 0.9.4 before
    it) permits this bounded confirmation for DataBar (RSS-14), including
    images below 640 px that the old pipeline could not confirm. A read still waiting when the walk ends is refused.
 3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13 or UPC-A is

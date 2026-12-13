@@ -61,7 +61,7 @@ pub use input::{ImageInput, Limits};
 pub use ladder::{
     AlphaBackground, CancelToken, ScanConfig, ScanProfile, ScoreCheck, ScoreDepth, ScorePreset,
 };
-pub use payload::{FNC1_MISSING_HEADER, Payload, RestrictedCirculation};
+pub use payload::{FNC1_MISSING_HEADER, LINKED_COMPOSITE_NOT_READ, Payload, RestrictedCirculation};
 pub use report::{
     AlphaEnvelope, AlphaMode, AlphaPaletteProbe, AlphaPlacement, AlphaProbe, AlphaReport,
     AxisScore, Charset, DecodedContent, Detection, EcLevel, EciSegment, EngineKind, Fnc1Position,

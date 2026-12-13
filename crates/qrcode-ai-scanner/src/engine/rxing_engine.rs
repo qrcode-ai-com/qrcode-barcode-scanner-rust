@@ -571,7 +571,7 @@ fn non_qr(
 
 /// A `DataBar` (RSS-14) or `DataBar` Limited text as its GTIN-14, and
 /// whether the symbol's linkage flag is set. ISO/IEC 24724 adds the flag to
-/// the symbol value. The pinned decoder (`qrcode-ai-rxing` 0.10.0) takes it
+/// the symbol value. The pinned decoder (`qrcode-ai-rxing` 0.10.1) takes it
 /// off and writes the GTIN-14 of a linked symbol like any other: its text is
 /// 14 digits and the flag is not reported, so `false`. rxing 0.9.4 wrote,
 /// for a linked `DataBar`, the 14 digits `1` + the 13 GTIN data digits, then
