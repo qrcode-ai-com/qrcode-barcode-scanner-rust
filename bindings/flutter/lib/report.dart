@@ -938,23 +938,6 @@ enum RestrictedCirculation {
       };
 }
 
-/// Where a Restricted Circulation Number is valid (GS1 General
-/// Specifications 1.2.2.2.1): one geographic region, under rules its GS1
-/// Member Organisation sets (GS1 Prefixes 02 and 20 to 29), or one company,
-/// for its own use (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099
-/// and 200 to 299). [unknown]: a value newer than this mirror.
-enum RestrictedCirculation {
-  region,
-  company,
-  unknown;
-
-  static RestrictedCirculation from(Object? v) => switch (v) {
-        'region' => region,
-        'company' => company,
-        _ => unknown,
-      };
-}
-
 /// How [RetailPack.data] is written: plain digits, or a GS1 element string
 /// (each AI then its value, and a GS, U+001D, after a value of no predefined
 /// length that another element follows). A later syntax reads as [unknown].
