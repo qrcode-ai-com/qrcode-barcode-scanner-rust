@@ -332,6 +332,22 @@
 # without an entry: the next deep-checks run is its measure. Still 63
 # equivalent · 15 timeout-structural · 1 debt.
 
+# Re-anchored (2026-12-14) on the tree of the commit that carries this
+# paragraph, against the 0.14.0 candidate 7f1fab24 whose deep-checks run was
+# green. Mode 3 added a line to the doc comment of ScanConfig.retail, above
+# the five entries of ladder.rs (Run::reread 1095 -> 1096,
+# Run::rescue_stage 1247 -> 1248, Run::collect_attempt 1325 -> 1326,
+# Run::stage 1557 -> 1558, exclude_matrix_regions 2123 -> 2124). The refusal
+# reason, the `;` separator and the Restricted Circulation Number rule moved
+# digital_link.rs (allowed_qualifiers 586 -> 750, bits_of_hex 839 -> 1003,
+# bits_of_base64url 849 -> 1013, percent_decode 921 -> 1085) and parse.rs
+# (concatenated 148 -> 152, 165 -> 169, 166 -> 170). The two ladder.rs
+# exclusions of .cargo/mutants.toml and the anchors of the self-test of
+# scripts/check-mutants-outcome.py moved with them. Each anchored line and
+# the fifteen lines on either side are unchanged. prefix.rs and the new
+# retail and payload code are without an entry: deep-checks run 49162772531
+# is their measure. Still 63 equivalent · 15 timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -635,7 +651,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 586
+line = 750
 column = 37
 mutation = "replace && with || in allowed_qualifiers"
 category = "equivalent"
@@ -649,7 +665,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 839
+line = 1003
 column = 26
 mutation = "replace | with ^ in bits_of_hex"
 category = "equivalent"
@@ -660,7 +676,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 849
+line = 1013
 column = 26
 mutation = "replace | with ^ in bits_of_base64url"
 category = "equivalent"
@@ -671,7 +687,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/digital_link.rs"
-line = 921
+line = 1085
 column = 34
 mutation = "replace | with ^ in percent_decode"
 category = "equivalent"
@@ -703,7 +719,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/parse.rs"
-line = 148
+line = 152
 column = 27
 mutation = "replace < with <= in concatenated"
 category = "equivalent"
@@ -714,7 +730,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/parse.rs"
-line = 165
+line = 169
 column = 25
 mutation = "replace < with <= in concatenated"
 category = "equivalent"
@@ -725,7 +741,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1247
+line = 1248
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -737,7 +753,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1325
+line = 1326
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -752,7 +768,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1557
+line = 1558
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -764,7 +780,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2123
+line = 2124
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1132,7 +1148,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/parse.rs"
-line = 166
+line = 170
 column = 23
 mutation = "replace += with *= in concatenated"
 category = "timeout-structural"
@@ -1143,7 +1159,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1095
+line = 1096
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
