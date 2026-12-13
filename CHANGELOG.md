@@ -145,6 +145,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   each scan instead. The override applies to the profile the builder holds
   when it builds, whichever call comes first, and a budget above
   `ScanConfig::MAX_BUDGET_MS` is still `QRS-006` (#420).
+- **`FNC1_MISSING_HEADER` names the no-FNC1 sniff's issue.** The scanner
+  re-exports the stable sentence that opens the no-FNC1 sniff's issue in
+  every symbology (spec/05), so a consumer that decides "the scanner says
+  FNC1 is missing in first position" matches it with
+  `issue.starts_with(FNC1_MISSING_HEADER)` instead of duplicating the
+  sentence. Nothing a report serializes changes.
 
 ### Changed
 

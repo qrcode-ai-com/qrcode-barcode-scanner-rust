@@ -474,9 +474,19 @@ fn sniff_gs1_without_fnc1(text: &str, symbology: Symbology) -> Option<Payload> {
     })
 }
 
-/// The sentence of the no-FNC1 sniff's issue, the same in every symbology.
-const FNC1_MISSING: &str = "FNC1-in-first-position mode header missing — valid GS1 element \
+/// The sentence that opens the no-FNC1 sniff's issue, the same in every symbology
+/// (spec/05): valid GS1 element syntax carried by a symbol that is not an
+/// FNC1-in-first-position GS1 carrier. The carrier's criterion follows in
+/// parentheses. Stable wording: a consumer matches an issue to this prefix with
+/// [`str::starts_with`] to decide "the scanner says FNC1 is missing in first
+/// position", without duplicating the sentence.
+pub const FNC1_MISSING_HEADER: &str = "FNC1-in-first-position mode header missing — valid GS1 element \
      syntax in a non-GS1 carrier";
+
+/// Legacy alias of [`FNC1_MISSING_HEADER`] kept for internal use; matches
+/// everything the module writes so that one edit of the public const moves
+/// every consumer at once.
+const FNC1_MISSING: &str = FNC1_MISSING_HEADER;
 
 /// The issue of GS1 element syntax that a symbol of `symbology` carries
 /// without FNC1 in first position (the no-FNC1 sniff, spec/05): the same
