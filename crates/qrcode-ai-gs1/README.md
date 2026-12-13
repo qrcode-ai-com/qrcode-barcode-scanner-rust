@@ -165,7 +165,7 @@ assert!(matches!(reason, Some(DigitalLinkRefusal::KeyValueRefused { ref ai, .. }
 | Standard | Version | What it gives this crate |
 |---|---|---|
 | GS1 General Specifications | Release 26.0 (January 2026) | The AIs, the check digit (7.9.1), the GS1 Prefix ranges (Tables 1-4 and 1-5) and the section each issue cites |
-| GS1 Barcode Syntax Dictionary and GS1 Barcode Syntax Tests | Release 2026-01-27 | The AI table, the linters and the association rules |
+| GS1 Barcode Syntax Dictionary and GS1 Barcode Syntax Tests | Release 2026-01-27, also `DICTIONARY_RELEASE` | The AI table, the linters and the association rules |
 | GS1 Digital Link URI Syntax | 1.7.0 | Reading, checking and writing Digital Link URIs |
 
 ## Licensing and trademarks

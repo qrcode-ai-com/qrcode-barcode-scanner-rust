@@ -139,6 +139,7 @@ back in the same report, each with its format and the place where the engine mea
 | `score` | QR scannability assessment when available. `None` means no score, never zero. |
 | `hints` | Suggestions derived from the measurements the engine actually made. |
 | `trace.budget_exhausted` | Whether the deadline prevented planned scan work. |
+| `trace.saturation` | Whether a capacity was reached: reads past the walk's capacity, contents past the sixteen published detections, or incomplete occurrences. |
 
 Use the geometry that was measured: a linear barcode can have endpoints instead
 of four corners. Only the QR family carries QR metadata and correction-margin
@@ -163,7 +164,9 @@ branch on `err.code()`. A zero `Limits` cap or `ScanConfig` side, a palette abov
 `ScanConfig::MAX_BUDGET_MS` is refused before the image is read.
 
 The `full`, `fast` and `frame` profiles select the scan workload and default
-budget. A report is final when `report.trace.budget_exhausted == Some(false)`.
+budget. A report is complete when the deadline stopped nothing and no capacity was
+reached: `report.trace.budget_exhausted == Some(false)` and
+`report.trace.saturation.is_some_and(|s| !s.any())`.
 Set the configuration's `budget_ms` to `None` for an unbounded scan; a time-bounded
 scan can stop before planned work finishes, which the trace records. A fixture
 suite that must give the same reports on every machine can keep a profile and
@@ -171,6 +174,12 @@ drop only its deadline: `Scanner::builder().profile(ScanProfile::Full).budget_ms
 `ScanConfig.formats` restricts a scan to the symbologies it lists: no reader of
 another symbology runs, and the report repeats them in `trace.formats`. Empty,
 the default, reads every symbology.
+
+A GS1 payload's `issues` are stable sentences, and two are exported so a program
+need not copy them: an element string read without FNC1 in first position starts
+with `FNC1_MISSING_HEADER`, which the carrier's criterion follows, and a GS1 DataBar
+whose 2D component was not read is exactly `LINKED_COMPOSITE_NOT_READ`. The wire
+name of a symbology is `Symbology::name()`, a `const fn`.
 
 The multi-engine ladder uses rxing and rqrr. QR quality diagnostics include
 survival-ramp stress tests and the synthetic unused-error-correction margin
