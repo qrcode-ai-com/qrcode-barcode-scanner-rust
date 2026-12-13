@@ -164,9 +164,11 @@ branch on `err.code()`. A zero `Limits` cap or `ScanConfig` side, a palette abov
 `ScanConfig::MAX_BUDGET_MS` is refused before the image is read.
 
 The `full`, `fast` and `frame` profiles select the scan workload and default
-budget. A report is complete when the deadline stopped nothing and no capacity was
-reached: `report.trace.budget_exhausted == Some(false)` and
-`report.trace.saturation.is_some_and(|s| !s.any())`.
+budget. A report is final when `report.trace.budget_exhausted == Some(false)`: the
+deadline stopped none of the planned work, so an empty report means no code was
+found. It also lists every content the scan saw when no capacity was reached,
+`report.trace.saturation.is_some_and(|s| !s.any())`; past the sixteen published
+detections, for one, contents are left out.
 Set the configuration's `budget_ms` to `None` for an unbounded scan; a time-bounded
 scan can stop before planned work finishes, which the trace records. A fixture
 suite that must give the same reports on every machine can keep a profile and
