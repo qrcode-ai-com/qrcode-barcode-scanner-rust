@@ -560,12 +560,13 @@ fn read_path(
     path_ais
 }
 
-/// The non-empty parameters of a query string, separated by `&` as the reference engine
-/// separates them: a `;` belongs to its value.
+/// The non-empty parameters of a query string, separated by `&` or `;`, the two delimiters of
+/// the URI Syntax 1.7.0 grammar (§4.11, `queryStringDelim`). The reference engine splits on
+/// `&` alone; a `;` inside a value is written `%3B`, as the canonical form writes it.
 fn parameters(query: Option<&str>) -> impl Iterator<Item = &str> {
     query
         .into_iter()
-        .flat_map(|query| query.split('&'))
+        .flat_map(|query| query.split(['&', ';']))
         .filter(|param| !param.is_empty())
 }
 

@@ -67,7 +67,8 @@ cargo add qrcode-ai-gs1
 Check on [crates.io](https://crates.io/crates/qrcode-ai-gs1) that the version you select exists
 before installation: a source revision and a registry release are available separately. The
 minimum Rust version is the `rust-version` of the crate's manifest. The `serde` feature derives
-`Serialize` and `Deserialize` for `Gs1Element` and `DigitalLinkRefusal`.
+`Serialize` and `Deserialize` for `Gs1Element`, `DigitalLinkRefusal` (tagged by `reason`) and
+`Gs1PrefixRange` (a snake-case string).
 
 ## Read an element string
 
