@@ -58,6 +58,7 @@ mod element;
 mod issue;
 mod lint;
 mod parse;
+mod prefix;
 #[cfg(test)]
 mod syntax_tests;
 
@@ -206,6 +207,100 @@ pub fn expand_upce_to_upca(upce: &str) -> Option<String> {
     expanded.push(check);
     // every pushed byte was an ASCII digit → always valid UTF-8
     String::from_utf8(expanded).ok()
+}
+
+/// What the GS1 Prefix of a GTIN says the number is for ([`gs1_prefix_range`]), after the GS1
+/// General Specifications 26.0: §1.2.3.1, Table 1-4 for a GS1 Prefix, §1.2.3.2, Table 1-5 for
+/// the GS1-8 Prefix of an 8-digit GTIN, and §1.2.2.2.1 for Restricted Circulation Numbers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(rename_all = "snake_case")
+)]
+#[non_exhaustive]
+pub enum Gs1PrefixRange {
+    /// A GS1 Company Prefix: GS1 Prefixes 10 to 19, 300 to 950 and 953 to 976.
+    CompanyPrefix,
+    /// A GS1 Company Prefix whose leading zero, removed, gives a U.P.C. Company Prefix: GS1
+    /// Prefixes 00001 to 00009, 0001 to 0009, 001 to 019, 03, 05 and 06 to 09. Prefix 05 is
+    /// read as Table 1-4 reads it; Table 1-6 lists its U.P.C. Prefix, 5, as reserved.
+    UpcCompanyPrefix,
+    /// A GTIN-8 a GS1 Member Organisation issued: GS1-8 Prefixes 100 to 199, 300 to 951 and
+    /// 953 to 976.
+    Gtin8,
+    /// A Restricted Circulation Number that a company assigns for its own use: GS1 Prefixes
+    /// 0000000 and 04, GS1-8 Prefixes 000 to 099 and 200 to 299. No GTIN, and no AI may carry
+    /// it (§1.2.2.2.1).
+    RestrictedWithinCompany,
+    /// A Restricted Circulation Number for one geographic area, its structure set by the GS1
+    /// Member Organisation there (variable-measure items, for instance): GS1 Prefixes 02 and 20
+    /// to 29. No GTIN, and no AI may carry it (§1.2.2.2.1).
+    RestrictedWithinRegion,
+    /// GS1 Prefix 951, under which General Manager Numbers of the EPC General Identifier were
+    /// once issued (2004 to 2012), and nothing since.
+    FormerGidManagerNumber,
+    /// GS1 Prefix 952, or GS1-8 Prefix 952: numbers for demonstrations and examples.
+    Demonstration,
+    /// GS1 Prefix 977: serial publications, under the ISSN.
+    Issn,
+    /// GS1 Prefixes 978 and 979: books, under the ISBN, and in part of 979 printed music,
+    /// under the ISMN.
+    IsbnOrIsmn,
+    /// GS1 Prefix 980: refund receipts.
+    RefundReceipt,
+    /// GS1 Prefixes 981 to 983: coupons valid across a common currency area.
+    CommonCurrencyCoupon,
+    /// GS1 Prefix 99: coupons, as the GS1 Member Organisation defines them.
+    Coupon,
+    /// Kept for future use: GS1 Prefixes 984 to 989, GS1-8 Prefixes 977 to 999.
+    Reserved,
+}
+
+impl Gs1PrefixRange {
+    /// Whether the number is a Restricted Circulation Number (§1.2.2.2.1): valid only inside
+    /// a company or a geographic area, never a GTIN, and carried only by EAN/UPC symbols.
+    #[must_use]
+    pub const fn is_restricted_circulation(self) -> bool {
+        matches!(
+            self,
+            Self::RestrictedWithinCompany | Self::RestrictedWithinRegion
+        )
+    }
+}
+
+/// What the GS1 Prefix of `gtin` says the number is for: `None` unless `gtin` holds 8, 12, 13
+/// or 14 ASCII digits. The check digit is not checked here ([`check_digit_ok`] does that), and
+/// nothing else of the number is read.
+///
+/// - 8 digits are a GTIN-8 (an EAN-8 symbol's digits; expand a UPC-E symbol's with
+///   [`expand_upce_to_upca`] first), read on Table 1-5 by its GS1-8 Prefix, its first three
+///   digits.
+/// - 12, 13 and 14 digits are read on Table 1-4 in their 13-digit form: a GTIN-12 takes a
+///   leading zero, a 14-digit value drops its indicator digit.
+/// - A 13-digit form that starts with five zeros holds an 8-digit GTIN filled with leading
+///   zeros (§1.3.1, Table 1-9), as AI (01) and every 14-digit field write it. Table 1-4 keeps
+///   that space for it, so it is read on Table 1-5 too: a GTIN-8 gets the same range in every
+///   length that holds it.
+///
+/// ```
+/// use qrcode_ai_gs1::{Gs1PrefixRange, gs1_prefix_range};
+///
+/// // GS1 Prefix 952 is kept for examples
+/// assert_eq!(
+///     gs1_prefix_range("09520123456788"),
+///     Some(Gs1PrefixRange::Demonstration)
+/// );
+/// // an EAN-13 under GS1 Prefix 20 is a Restricted Circulation Number
+/// let range = gs1_prefix_range("2012345000008");
+/// assert!(range.is_some_and(Gs1PrefixRange::is_restricted_circulation));
+/// // the GTIN-8 95012346, alone or zero-filled in AI (01)
+/// assert_eq!(gs1_prefix_range("95012346"), Some(Gs1PrefixRange::Gtin8));
+/// assert_eq!(gs1_prefix_range("00000095012346"), Some(Gs1PrefixRange::Gtin8));
+/// ```
+#[must_use]
+pub fn gs1_prefix_range(gtin: &str) -> Option<Gs1PrefixRange> {
+    prefix::range(gtin)
 }
 
 /// Read `url` as a GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.7.0, any host, any
