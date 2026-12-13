@@ -63,7 +63,7 @@ mod prefix;
 #[cfg(test)]
 mod syntax_tests;
 
-pub use digital_link::DigitalLink;
+pub use digital_link::{DigitalLink, DigitalLinkRefusal};
 use issue::Issue;
 
 /// One parsed `(AI, value)` element string.
@@ -346,6 +346,33 @@ pub fn gs1_prefix_range(gtin: &str) -> Option<Gs1PrefixRange> {
 #[must_use]
 pub fn parse_digital_link(url: &str, legacy: bool) -> Option<DigitalLink> {
     digital_link::parse(url, legacy)
+}
+
+/// Why [`parse_digital_link`] reads `url` as a plain URL under the same `legacy` option:
+/// `None` exactly when it reads `url` as a GS1 Digital Link URI. A caller can then tell an
+/// ordinary web address from one that names a GS1 key it cannot read: an AI that is no
+/// Digital Link primary key, a primary key whose value fails a check (with that check's
+/// issue), or a form URI Syntax 1.3.0 removed. What [`parse_digital_link`] returns does not
+/// change.
+///
+/// ```
+/// use qrcode_ai_gs1::{DigitalLinkRefusal, digital_link_refusal};
+///
+/// // (02) is no Digital Link primary key
+/// let reason = digital_link_refusal("https://example.com/02/09520123456788?37=10", false);
+/// assert_eq!(
+///     reason,
+///     Some(DigitalLinkRefusal::NotAPrimaryKey { ai: "02".to_owned() })
+/// );
+/// // a Digital Link URI is read, so nothing refused it
+/// assert_eq!(
+///     digital_link_refusal("https://example.com/01/09520123456788", false),
+///     None
+/// );
+/// ```
+#[must_use]
+pub fn digital_link_refusal(url: &str, legacy: bool) -> Option<DigitalLinkRefusal> {
+    digital_link::refusal(url, legacy)
 }
 
 /// The Digital Link URI of an element string's elements on the canonical resolver

@@ -139,20 +139,88 @@ struct Found {
     place: Place,
 }
 
-/// Read `uri` as a GS1 Digital Link URI. `None`: no allowed scheme, no host, no path after
-/// the host, or no path whose walk finds a primary key with a valid value (and no compressed
-/// segment that decompresses to one) — a plain URL. `legacy` also reads GTINs of 8, 12 or 13
-/// digits (zero-filled to 14) and the convenience alphas, each with an issue.
-pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
+/// Why a URI is read as a plain URL rather than as a GS1 Digital Link URI
+/// ([`crate::digital_link_refusal`]). The text of each reason is stable wording: callers may
+/// match it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(
+    feature = "serde",
+    derive(serde::Serialize, serde::Deserialize),
+    serde(tag = "reason", rename_all = "snake_case")
+)]
+#[non_exhaustive]
+pub enum DigitalLinkRefusal {
+    /// The URI has no `http` or `https` scheme (4.11), or no host after it.
+    NoSchemeOrHost,
+    /// The path does not end in `/AI/value` pairs: walked from its end, it reaches a segment
+    /// that names no AI before any AI (an ordinary web address), or it is empty.
+    NoApplicationIdentifier,
+    /// The path names this AI, which is no Digital Link primary key (the dictionary gives it
+    /// no `dlpkey`), and names no primary key.
+    NotAPrimaryKey {
+        /// The AI, in digits.
+        ai: String,
+    },
+    /// The path names this primary key, but its value fails a check of the AI.
+    KeyValueRefused {
+        /// The primary key's AI, in digits.
+        ai: String,
+        /// The first check its value fails, as the crate words it in an issue.
+        issue: String,
+    },
+    /// A form URI Syntax 1.3.0 removed (a convenience alpha such as `/gtin/`, or a GTIN of 8,
+    /// 12 or 13 digits), which the legacy option reads.
+    RemovedForm,
+}
+
+impl std::fmt::Display for DigitalLinkRefusal {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NoSchemeOrHost => {
+                f.write_str("not a GS1 Digital Link URI: no http or https scheme, or no host")
+            }
+            Self::NoApplicationIdentifier => {
+                f.write_str("not a GS1 Digital Link URI: the path does not end in /AI/value pairs")
+            }
+            Self::NotAPrimaryKey { ai } => write!(
+                f,
+                "not a GS1 Digital Link URI: the path names AI ({ai}), which is not a Digital \
+                 Link primary key"
+            ),
+            Self::KeyValueRefused { ai, issue } => write!(
+                f,
+                "not a GS1 Digital Link URI: the path names the primary key ({ai}), whose value \
+                 is refused: {issue}"
+            ),
+            Self::RemovedForm => f.write_str(
+                "a form GS1 Digital Link URI Syntax 1.3.0 removed (a convenience alpha, or a \
+                 GTIN of 8, 12 or 13 digits): the legacy option reads it",
+            ),
+        }
+    }
+}
+
+/// The parts of a URI with an allowed scheme and a host (RFC 3986 §3).
+struct Parts<'a> {
+    host: &'a str,
+    /// Empty when no path follows the host, a query or a fragment included.
+    path: &'a str,
+    query: Option<&'a str>,
+}
+
+/// The parts of `uri`; `None` without an allowed scheme or a host.
+fn parts(uri: &str) -> Option<Parts<'_>> {
     let after_scheme = SCHEMES.iter().find_map(|scheme| {
         let (head, rest) = uri.split_at_checked(scheme.len())?;
         head.eq_ignore_ascii_case(scheme).then_some(rest)
     })?;
     // the authority ends at the first `/`, `?` or `#` (RFC 3986 §3.2): a Digital Link's path
     // starts there, so a query or a fragment right after the host leaves no path
-    let host_end = after_scheme.find(['/', '?', '#'])?;
+    let host_end = after_scheme
+        .find(['/', '?', '#'])
+        .unwrap_or(after_scheme.len());
     let (host, path_and_more) = after_scheme.split_at_checked(host_end)?;
-    if host.is_empty() || !path_and_more.starts_with('/') {
+    if host.is_empty() {
         return None;
     }
     let before_fragment = path_and_more
@@ -162,6 +230,89 @@ pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
         Some((path, query)) => (path, Some(query)),
         None => (before_fragment, None),
     };
+    Some(Parts { host, path, query })
+}
+
+/// Why [`parse`] reads `uri` as a plain URL under `legacy`; `None` exactly when it reads it
+/// as a Digital Link URI. The path is walked as [`parse`] walks it, as written and, after a
+/// trailing slash, without it; the more telling of the two reasons is kept.
+pub(crate) fn refusal(uri: &str, legacy: bool) -> Option<DigitalLinkRefusal> {
+    if parse(uri, legacy).is_some() {
+        return None;
+    }
+    if !legacy && parse(uri, true).is_some() {
+        return Some(DigitalLinkRefusal::RemovedForm);
+    }
+    let Some(parts) = parts(uri) else {
+        return Some(DigitalLinkRefusal::NoSchemeOrHost);
+    };
+    let all: Vec<&str> = parts
+        .path
+        .strip_prefix('/')
+        .unwrap_or(parts.path)
+        .split('/')
+        .collect();
+    let mut reason = walk_refusal(&all, legacy);
+    if let Some((last, rest)) = all.split_last()
+        && last.is_empty()
+        && !rest.is_empty()
+    {
+        let trimmed = walk_refusal(rest, legacy);
+        if specificity(&trimmed) > specificity(&reason) {
+            reason = trimmed;
+        }
+    }
+    Some(reason)
+}
+
+/// The reason [`find_root`]'s walk gives for `segments` when it finds no root: from the end,
+/// `/AI/value` pairs until a segment names no AI; the rightmost primary key whose value is
+/// refused, else the rightmost AI that is no primary key.
+fn walk_refusal(segments: &[&str], legacy: bool) -> DigitalLinkRefusal {
+    let mut not_a_key = None;
+    let mut end = segments.len();
+    while let Some(start) = end.checked_sub(2) {
+        let (Some(ai), Some(value)) = (segments.get(start), segments.get(start + 1)) else {
+            break;
+        };
+        let Some((entry, _)) = resolve_ai(ai, legacy) else {
+            break;
+        };
+        if entry.dl_key().is_some() {
+            if let Some(issue) = key_value_issues(entry, value, legacy).first() {
+                return DigitalLinkRefusal::KeyValueRefused {
+                    ai: entry.ai().to_owned(),
+                    issue: issue.to_wire(),
+                };
+            }
+        } else if not_a_key.is_none() {
+            not_a_key = Some(entry.ai().to_owned());
+        }
+        end = start;
+    }
+    not_a_key.map_or(DigitalLinkRefusal::NoApplicationIdentifier, |ai| {
+        DigitalLinkRefusal::NotAPrimaryKey { ai }
+    })
+}
+
+/// How much a walk's reason says: a refused key value, then an AI that is no key, then none.
+fn specificity(reason: &DigitalLinkRefusal) -> u8 {
+    match reason {
+        DigitalLinkRefusal::KeyValueRefused { .. } => 2,
+        DigitalLinkRefusal::NotAPrimaryKey { .. } => 1,
+        _ => 0,
+    }
+}
+
+/// Read `uri` as a GS1 Digital Link URI. `None`: no allowed scheme, no host, no path after
+/// the host, or no path whose walk finds a primary key with a valid value (and no compressed
+/// segment that decompresses to one) — a plain URL. `legacy` also reads GTINs of 8, 12 or 13
+/// digits (zero-filled to 14) and the convenience alphas, each with an issue.
+pub(crate) fn parse(uri: &str, legacy: bool) -> Option<DigitalLink> {
+    let Parts { host, path, query } = parts(uri)?;
+    if !path.starts_with('/') {
+        return None;
+    }
     let all: Vec<&str> = path.strip_prefix('/').unwrap_or(path).split('/').collect();
     let (segments, root, shape) = if let Some(root) = find_root(&all, legacy) {
         (all.as_slice(), root, Shape::default())
@@ -229,12 +380,29 @@ fn resolve_ai(segment: &str, legacy: bool) -> Option<(&'static AiEntry, bool)> {
 
 /// Whether the path value of a primary key passes its checks once decoded.
 fn key_value_is_valid(entry: &AiEntry, raw: &str, legacy: bool) -> bool {
+    key_value_issues(entry, raw, legacy).is_empty()
+}
+
+/// The checks the path value of a primary key fails once decoded: none when it can root a
+/// Digital Link path.
+fn key_value_issues(entry: &AiEntry, raw: &str, legacy: bool) -> Vec<Issue> {
     let decoded = percent_decode(raw, Place::Path);
     if decoded.contains('\0') {
-        return false;
+        return vec![decoded_nul(entry, raw)];
     }
     let (value, _) = legacy_gtin(entry, decoded, legacy);
-    check_value(entry.ai(), &value).is_empty()
+    check_value(entry.ai(), &value)
+}
+
+/// The issue of a value whose percent-decoding gives a NUL, which no AI value holds.
+fn decoded_nul(entry: &AiEntry, raw: &str) -> Issue {
+    Issue::new(
+        IssueCode::DlDecodedNul,
+        format!(
+            "AI ({}) value '{raw}': percent-decoding gives a NUL character",
+            entry.ai()
+        ),
+    )
 }
 
 /// A GTIN of 8, 12 or 13 characters zero-filled to 14 when the legacy option reads it, and
@@ -481,13 +649,7 @@ fn element_value(
 ) -> Option<String> {
     let decoded = percent_decode(raw, place);
     if decoded.contains('\0') {
-        issues.push(Issue::new(
-            IssueCode::DlDecodedNul,
-            format!(
-                "AI ({}) value '{raw}': percent-decoding gives a NUL character",
-                entry.ai()
-            ),
-        ));
+        issues.push(decoded_nul(entry, raw));
         return None;
     }
     let (value, padded) = legacy_gtin(entry, decoded.clone(), legacy);

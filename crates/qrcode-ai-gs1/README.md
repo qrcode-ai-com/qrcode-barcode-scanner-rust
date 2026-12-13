@@ -72,7 +72,7 @@ cargo add qrcode-ai-gs1
 Check on [crates.io](https://crates.io/crates/qrcode-ai-gs1) that the version you select exists
 before installation: a source revision and a registry release are available separately. The
 minimum Rust version is the `rust-version` of the crate's manifest. The `serde` feature derives
-`Serialize` and `Deserialize` for `Gs1Element`.
+`Serialize` and `Deserialize` for `Gs1Element` and `DigitalLinkRefusal`.
 
 ## Read an element string
 
@@ -145,6 +145,19 @@ assert!(parse_digital_link("https://example.com/about", false).is_none());
 
 The second argument of `parse_digital_link` also reads the forms that URI Syntax 1.3.0
 removed (the convenience alphas such as `/gtin/`), each with an issue.
+
+`digital_link_refusal` says why a URI is not read, with the same arguments: no allowed
+scheme or host, a path that does not end in `/AI/value` pairs, an AI that is no Digital Link
+primary key, a primary key whose value fails a check (with that check's issue), or a removed
+form. It answers `None` exactly when `parse_digital_link` reads the URI.
+
+```rust
+use qrcode_ai_gs1::{DigitalLinkRefusal, digital_link_refusal};
+
+// An SSCC whose check digit is wrong: the address names a GS1 key it cannot read.
+let reason = digital_link_refusal("https://example.com/00/195201234567891235", false);
+assert!(matches!(reason, Some(DigitalLinkRefusal::KeyValueRefused { ref ai, .. }) if ai == "00"));
+```
 
 ## Standards
 
