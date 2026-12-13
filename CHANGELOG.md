@@ -164,6 +164,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   constants, so the two sides stay in step: `const QR_CODE: &str =
   Symbology::QrCode.name();`. The returned string, its content and
   callers of `name()` do not change.
+- **`RetailMode::name` is `const fn`.** Same change for the retail mode's
+  wire name (`off`, `mode1`, `mode2`, `mode3`), so a consumer that
+  switches on the mode can read its serde name in a const:
+  `const MODE_3: &str = RetailMode::Mode3.name();`.
 
 ### Changed
 

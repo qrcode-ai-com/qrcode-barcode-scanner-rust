@@ -1223,9 +1223,16 @@ pub enum RetailMode {
 }
 
 impl RetailMode {
-    /// The wire name of the mode (`off`, `mode1`, `mode2`, `mode3`).
+    /// The wire name of the mode (`off`, `mode1`, `mode2`, `mode3`). `const`
+    /// so a consumer can chain it into its own constants:
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::RetailMode;
+    /// const MODE_3: &str = RetailMode::Mode3.name();
+    /// assert_eq!(MODE_3, "mode3");
+    /// ```
     #[must_use]
-    pub fn name(self) -> &'static str {
+    pub const fn name(self) -> &'static str {
         match self {
             Self::Off => "off",
             Self::Mode1 => "mode1",
