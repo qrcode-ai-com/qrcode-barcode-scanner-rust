@@ -179,6 +179,24 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   pub.dev upload of `qr_barcode_scanner`, since a published version does not
   change (the 0.13.0 page keeps `license:mit` alone).
 
+- **The decoder is qrcode-ai-rxing 0.10.1: faster Reed-Solomon decoding, and
+  a corrected block must be a codeword.** 0.10.1 adds two changes proposed
+  to rxing and nothing else
+  ([rxing-core/rxing#144](https://github.com/rxing-core/rxing/pull/144) and
+  [#145](https://github.com/rxing-core/rxing/pull/145)). Reed-Solomon
+  decoding takes the same decisions with less work: the field product
+  without a division, a Chien search over the block's own positions only,
+  and the Euclidean algorithm on reused buffers. A refused block, the common
+  case when a reader tries many candidate grids, now takes between a fifth
+  (version 1-M, 26 codewords) and two fifths (148 codewords, 30 of them for
+  error correction) of its former decoding time. Beyond the correction capacity, a
+  block whose corrections leave it outside the code is now refused, where
+  0.10.0 could accept it unchanged with no correction at all; the engine's
+  own errors-and-erasures rescue already refused such a block. The reports
+  of 3,534 images (the repository's, 1,400 synthetic designs and a private
+  pack), in the full profile and with the editor's setting, are the same,
+  byte for byte, with 0.10.0 and 0.10.1.
+
 ### Fixed
 
 - **The UniFFI static library builds to the same bytes, without the
