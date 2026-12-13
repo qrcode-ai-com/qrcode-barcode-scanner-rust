@@ -217,10 +217,12 @@ for every surface (`RetailMode::from_name`).
   command and expose no `retail` argument of their own.
 - **Across frames**: a report answers for its own image. The WASM
   package's `/camera` entry groups the packs of consecutive reports into
-  items, one message per item, in mode 1 or mode 2 (`createRetailWindow`,
-  docs/api/wasm.mdx § Retail items); the other bindings give the packs of
-  each image only. A mode 3 label is a rank within one report, so it names
-  no item across frames.
+  items, one message per item, in mode 1, 2 or 3 (`createRetailWindow`,
+  docs/api/wasm.mdx § Retail items), a set-aside Restricted Circulation
+  Number included unless a frame shows it beside a 2D pack; the other
+  bindings give the packs of each image only. A mode 3 label in a report
+  is a rank within that report, so it names no item across frames; the
+  window numbers its own items within one session.
 
 ## Anti-DoS limits (validated BEFORE decode)
 

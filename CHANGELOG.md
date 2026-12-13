@@ -40,8 +40,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   holds across images. Modes 1 and 2 write neither key. Every surface that
   takes `mode1` and `mode2` takes `mode3` (the CLI's pretty view prints
   each symbol sent), and an unknown mode's `QRS-006` now lists it. The
-  `/camera` retail window still groups modes 1 and 2 only (spec/01
-  § Retail, spec/02 § Retail transmit mode).
+  `/camera` retail window takes it too, with labels that count the items
+  of one camera session (below).
 - **Retail blocks set Restricted Circulation Numbers aside.** An EAN-13,
   EAN-8, UPC-A or UPC-E symbol whose digits are an RCN joins no pack and
   never sets `gtin_conflict`, since an RCN is no GTIN: it is listed in the
@@ -127,8 +127,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   its GTIN has gone unseen for `windowMs`; two GTINs are two items, in pack
   order, and an item carries the conflicts of its packs. `flush()` sends the
   held items, `reset()` drops them, and a report without `retail` or in the
-  other mode throws a TypeError. Pure JavaScript, tested on a fake clock
-  without a WASM build (`camera-retail.unit.test.mjs`, run by
+  other mode throws a TypeError. Mode 3 groups and times items as mode 2
+  and adds `label`, the item's rank among the items the window sent since
+  it was created or reset (`00000001`), and `transmissions`, every symbol
+  sent for the item in its frames, once each. A Restricted Circulation
+  Number the block sets aside is an item of its own, sent as 0.13.0 sent it
+  (its 14 digits in `gtin`, its digits at the symbol's length in `data`)
+  with the additive `restricted_circulation` scope, unless a frame shows it
+  beside a QR Code or Data Matrix pack: the 2D symbol wins and the number
+  is not sent (2D Barcodes at Retail POS 6.2.2). Pure JavaScript, tested on
+  a fake clock without a WASM build (`camera-retail.unit.test.mjs`, run by
   `scripts/build-wasm.sh`).
 - **`ScannerBuilder::budget_ms` sets the budget alone.** `budget_ms(None)`
   keeps the chosen profile and removes only its deadline, so a fixture

@@ -1,5 +1,5 @@
 import type {
-  Detection, Point, RetailMode, ScanReport, Symbology, TransmitSyntax,
+  Detection, Point, RestrictedCirculation, RetailMode, ScanReport, Symbology, TransmitSyntax,
 } from './report-types.js';
 
 // ------------------------------------------------------------------------- limits
@@ -540,9 +540,9 @@ export interface RetailWindowOptions {
   /** The retail mode the scans run in: every report pushed carries a `retail` block of it. */
   mode: Exclude<RetailMode, 'off'>;
   /**
-   * The window in ms (default 400), finite and positive. Mode 2 holds an item at most this long
-   * after it opened, waiting for its QR Code or Data Matrix, and an item ends once its GTIN has
-   * gone unseen this long. A point-of-sale scanner keeps such a window, typically 200 to 700 ms.
+   * The window in ms (default 400), finite and positive. Modes 2 and 3 hold an item at most this
+   * long after it opened, waiting for its QR Code or Data Matrix, and an item ends once its GTIN
+   * (or number) has gone unseen this long. A point-of-sale scanner keeps such a window, typically 200 to 700 ms.
    */
   windowMs?: number;
   /** Receives each item once, synchronously, from push(), flush() or the window's timer. */
@@ -550,42 +550,79 @@ export interface RetailWindowOptions {
   clock?: Clock;
 }
 
-/** One item of a camera session: what the mode transmits for one GTIN, sent once. */
+/** One symbol of an item, as mode 3 transmits it after the item's label. */
+export interface RetailItemTransmission {
+  /** The symbology of the detection it was read from. */
+  source: Symbology;
+  syntax: TransmitSyntax;
+  data: string;
+}
+
+/**
+ * One item of a camera session: what the mode transmits for one GTIN, or for one Restricted
+ * Circulation Number, sent once.
+ */
 export interface RetailItem {
-  /** The GTIN-14 of the item. */
+  /**
+   * The GTIN-14 of the item; for a Restricted Circulation Number, its digits zero-filled to 14,
+   * as its EAN/UPC payload's `gtin` writes them.
+   */
   gtin: string;
-  /** The `data` of the pack sent: mode 1 the first pack's, mode 2 the best pack's. */
+  /**
+   * The `data` of the pack sent: mode 1 the first pack's, modes 2 and 3 the best pack's. For a
+   * Restricted Circulation Number, its digits at the symbol's length.
+   */
   data: string;
   syntax: TransmitSyntax;
   /** The symbology of the detection the data comes from. */
   source: Symbology;
-  /** Clock time of the push() that brought the pack sent. */
+  /** Clock time of the push() that brought the pack sent, or that showed the number first. */
   at: number;
   /**
    * The `conflicts` of the item's packs until it was sent, each once, in the order first seen:
    * in mode 1 those of the pack that opened it. Empty when there is none.
    */
   conflicts: string[];
+  /**
+   * An item marked only by a Restricted Circulation Number, which the report sets aside
+   * (`retail.restricted_circulation`): its scope. ABSENT for a GTIN item.
+   */
+  restricted_circulation?: RestrictedCirculation;
+  /**
+   * Mode 3 only: the item's 8-digit label identification, its 1-based rank among the items this
+   * window sent since it was created or reset() (`00000001`). A rank within one session, not an
+   * identifier, and not the report's own `label`. ABSENT in modes 1 and 2.
+   */
+  label?: string;
+  /**
+   * Mode 3 only: each symbol transmitted for the item in the frames until it was sent, once by
+   * syntax and data, in the order first seen. ABSENT in modes 1 and 2.
+   */
+  transmissions?: RetailItemTransmission[];
 }
 
 export interface RetailWindow {
   /**
-   * Reads `report.retail.packs`. A pack with a new GTIN opens an item: mode 1 sends it at once,
-   * mode 2 holds it until a pack of that GTIN from a QR Code or a Data Matrix arrives or the
-   * window closes, then sends the best pack seen. A pack of an open item adds its conflicts
-   * until the item is sent and is otherwise absorbed. Throws a TypeError, before any change,
-   * for a report without `retail` or with another mode.
+   * Reads `report.retail.packs` and `report.retail.restricted_circulation`. A pack with a new
+   * GTIN opens an item: mode 1 sends it at once, modes 2 and 3 hold it until a pack of that GTIN
+   * from a QR Code or a Data Matrix arrives or the window closes, then send the best pack seen.
+   * A pack of an open item adds its conflicts (and in mode 3 its transmissions) until the item
+   * is sent and is otherwise absorbed. A Restricted Circulation Number opens an item of its own,
+   * timed the same way, except in a frame that also holds a QR Code or Data Matrix pack: the 2D
+   * symbol wins, and that number is never sent. Throws a TypeError, before any change, for a
+   * report without `retail`, with another mode, or with a malformed pack or number.
    */
   push(report: ScanReport): void;
   /** Sends every held item now, in the order they opened, and ends every item. */
   flush(): void;
-  /** Ends every item without sending the held ones. */
+  /** Ends every item without sending the held ones; mode 3 labels start again at 00000001. */
   reset(): void;
 }
 
 /**
  * Groups the retail packs of consecutive frames into items, one per GTIN, and sends each item
- * once (GS1 retail scanning modes 1 and 2): the 2D symbol of a frame and the linear symbol of a
- * later frame are one item.
+ * once (GS1 retail scanning modes 1, 2 and 3): the 2D symbol of a frame and the linear symbol
+ * of a later frame are one item. A Restricted Circulation Number is an item of its own unless a
+ * frame shows it beside a 2D pack.
  */
 export function createRetailWindow(options: RetailWindowOptions): RetailWindow;

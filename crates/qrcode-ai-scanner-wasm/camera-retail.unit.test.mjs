@@ -1,4 +1,4 @@
-// camera-retail.unit.test.mjs: R1-R12, createRetailWindow of camera.js on reports written out
+// camera-retail.unit.test.mjs: R1-R20, createRetailWindow of camera.js on reports written out
 // by hand, with a fake clock. Node only, no WASM build, never shipped. QRSCAN_CAMERA_PACKAGE
 // selects the package directory (default: the directory of this file). The packs below are what
 // the engine reports for each frame (spec/01 § Retail); expected items are written out, never
@@ -275,9 +275,9 @@ test('R10 invalid options throw', () => {
     assert.throws(() => createRetailWindow({ mode: 'mode2', windowMs, onItem }),
       { name: 'RangeError', message: 'windowMs must be finite and positive.' }, String(windowMs));
   }
-  for (const mode of ['off', 'Mode1', 'mode3', undefined]) {
+  for (const mode of ['off', 'Mode1', 'mode4', undefined]) {
     assert.throws(() => createRetailWindow({ mode, onItem }), { name: 'RangeError',
-      message: 'mode must be \'mode1\' or \'mode2\', the retail mode of the scans.' },
+      message: 'mode must be \'mode1\', \'mode2\' or \'mode3\', the retail mode of the scans.' },
     String(mode));
   }
   assert.throws(() => createRetailWindow({ mode: 'mode1' }),
@@ -322,4 +322,180 @@ test('R12 a throw from onItem reaches the caller after every due item was delive
   clock.advance(100);
   window.push(both);
   assert.deepEqual(seen, [GTIN, OTHER_GTIN], 'both items stay sent');
+});
+
+// ------------------------------------------------------------- restricted circulation numbers
+
+// EAN-13 2012345000001 (GS1 Prefix 20) and UPC-A 412345678903 (GS1 Prefix 04): numbers the
+// report sets aside, never in a pack (spec/01 § Retail).
+const RCN = '02012345000001';
+const RCN_DIGITS = '2012345000001';
+const COMPANY_RCN = '00412345678903';
+const COMPANY_DIGITS = '412345678903';
+const rcnDetection = (symbology, gtin, scope) => ({ symbology, payload: { kind: 'gs1',
+  elements: [element('01', gtin)], gtin, restricted_circulation: scope } });
+const RCN_EAN = rcnDetection('ean13', RCN, 'region');
+const RCN_UPC = rcnDetection('upc_a', COMPANY_RCN, 'company');
+const number = (source, scope, data, extra = {}) => ({ source, scope, data, ...extra });
+// A report whose block sets numbers aside, as the engine writes it: the key only when listed.
+const withNumbers = (mode, detections, packs, numbers) => {
+  const written = report(mode, detections, packs);
+  written.retail.restricted_circulation = numbers;
+  return written;
+};
+const rcnOnly = mode => withNumbers(mode, [RCN_EAN], [], [number(0, 'region', RCN_DIGITS)]);
+// The QR Code Digital Link and the RCN EAN-13 of one item in one frame (dual marking).
+const linkAndRcn = mode => withNumbers(mode, [LINK, RCN_EAN], mode === 'mode1'
+  ? [pack(GTIN, [0], 0, 'plain', GTIN)] : [pack(GTIN, [0], 0, 'element_string', LINK_DATA)],
+[number(1, 'region', RCN_DIGITS)]);
+const RCN_ITEM = { gtin: RCN, data: RCN_DIGITS, syntax: 'plain', source: 'ean13', at: 0,
+  conflicts: [], restricted_circulation: 'region' };
+
+test('R13 mode 1 sends a number alone at once, as 0.13.0 sent it, with its scope', () => {
+  const { clock, items, window } = recorder({ mode: 'mode1' });
+  window.push(rcnOnly('mode1'));
+  assert.deepEqual(items, [RCN_ITEM]);
+  assert.equal(clock.pending(), 0, 'mode 1 arms no timer');
+  clock.advance(200);
+  window.push(rcnOnly('mode1'));
+  window.flush();
+  assert.equal(items.length, 1, 'a number held in view is sent once');
+});
+
+test('R14 modes 2 and 3 hold a number alone and send it at the window end', () => {
+  const held = recorder({ mode: 'mode2' });
+  held.window.push(withNumbers('mode2', [RCN_UPC], [], [number(0, 'company', COMPANY_DIGITS)]));
+  held.clock.advance(399);
+  assert.deepEqual(held.items, [], 'held for the window');
+  held.clock.advance(400);
+  assert.deepEqual(held.items, [{ gtin: COMPANY_RCN, data: COMPANY_DIGITS, syntax: 'plain',
+    source: 'upc_a', at: 0, conflicts: [], restricted_circulation: 'company' }]);
+
+  const labelled = recorder({ mode: 'mode3' });
+  labelled.window.push(withNumbers('mode3', [RCN_EAN], [],
+    [number(0, 'region', RCN_DIGITS, { label: '00000001' })]));
+  labelled.window.flush();
+  assert.deepEqual(labelled.items, [{ ...RCN_ITEM, label: '00000001',
+    transmissions: [{ source: 'ean13', syntax: 'plain', data: RCN_DIGITS }] }]);
+});
+
+test('R15 a number beside a 2D pack in one frame is never sent, in every mode', () => {
+  const sentLink = { gtin: GTIN, data: GTIN, syntax: 'plain', source: 'qr_code', at: 0,
+    conflicts: [] };
+  const one = recorder({ mode: 'mode1' });
+  one.window.push(linkAndRcn('mode1'));
+  assert.deepEqual(one.items, [sentLink], 'mode 1: the 2D item alone');
+
+  const held = recorder({ mode: 'mode2' });
+  held.window.push(linkAndRcn('mode2'));
+  held.clock.advance(150);
+  held.window.push(rcnOnly('mode2'));
+  held.clock.advance(1000);
+  held.window.flush();
+  assert.deepEqual(held.items, [{ ...sentLink, data: LINK_DATA, syntax: 'element_string' }],
+    'mode 2: a later frame of the number alone is absorbed, nothing is held');
+});
+
+test('R16 mode 2 drops a held number once a frame shows it beside a 2D pack', () => {
+  const { clock, items, window } = recorder({ mode: 'mode2' });
+  window.push(rcnOnly('mode2'));
+  clock.advance(200);
+  window.push(linkAndRcn('mode2'));
+  clock.advance(2000);
+  window.flush();
+  assert.deepEqual(items, [{ gtin: GTIN, data: LINK_DATA, syntax: 'element_string',
+    source: 'qr_code', at: 200, conflicts: [] }], 'the 2D item only');
+
+  // A 2D frame that does not show the number says nothing of it: it is sent at its time.
+  const apart = recorder({ mode: 'mode2' });
+  apart.window.push(rcnOnly('mode2'));
+  apart.clock.advance(200);
+  apart.window.push(linkOnly('mode2'));
+  apart.clock.advance(400);
+  assert.deepEqual(apart.items, [{ gtin: GTIN, data: LINK_DATA, syntax: 'element_string',
+    source: 'qr_code', at: 200, conflicts: [] }, RCN_ITEM]);
+});
+
+test('R17 two numbers are two items; the same number twice in a frame is one', () => {
+  const { items, window } = recorder({ mode: 'mode1' });
+  window.push(withNumbers('mode1', [RCN_EAN, RCN_UPC, RCN_EAN], [], [
+    number(0, 'region', RCN_DIGITS), number(1, 'company', COMPANY_DIGITS),
+    number(2, 'region', RCN_DIGITS)]));
+  assert.deepEqual(items, [RCN_ITEM, { gtin: COMPANY_RCN, data: COMPANY_DIGITS, syntax: 'plain',
+    source: 'upc_a', at: 0, conflicts: [], restricted_circulation: 'company' }]);
+});
+
+// Mode 3 reports: each pack carries its label and what is sent of each member.
+const linearMode3 = () => report('mode3', [ean13(GTIN)], [pack(GTIN, [0], 0, 'plain',
+  '9506000134352', { gtin_native: '9506000134352', label: '00000001',
+    transmissions: [{ source: 0, syntax: 'plain', data: '9506000134352' }] })]);
+const linkMode3 = () => report('mode3', [LINK], [pack(GTIN, [0], 0, 'element_string', LINK_DATA,
+  { label: '00000001', transmissions: [{ source: 0, syntax: 'element_string',
+    data: LINK_DATA }] })]);
+
+test('R18 mode 3 groups as mode 2 and sends every symbol seen under the item label', () => {
+  const { clock, items, window } = recorder({ mode: 'mode3' });
+  window.push(linearMode3());
+  clock.advance(50);
+  window.push(linearMode3());
+  assert.deepEqual(items, [], 'the linear alone is held, as in mode 2');
+  clock.advance(100);
+  window.push(linkMode3());
+  clock.advance(700);
+  window.push(withNumbers('mode3', [RCN_EAN], [],
+    [number(0, 'region', RCN_DIGITS, { label: '00000001' })]));
+  window.flush();
+  assert.deepEqual(items, [
+    { gtin: GTIN, data: LINK_DATA, syntax: 'element_string', source: 'qr_code', at: 100,
+      conflicts: [], label: '00000001', transmissions: [
+        { source: 'ean13', syntax: 'plain', data: '9506000134352' },
+        { source: 'qr_code', syntax: 'element_string', data: LINK_DATA }] },
+    { ...RCN_ITEM, at: 700, label: '00000002',
+      transmissions: [{ source: 'ean13', syntax: 'plain', data: RCN_DIGITS }] },
+  ], 'labels count the items of the session, not the report labels');
+});
+
+test('R19 mode 3 labels go on after flush() and start again after reset()', () => {
+  const { clock, items, window } = recorder({ mode: 'mode3' });
+  window.push(linkMode3());
+  window.flush();
+  clock.advance(10);
+  window.push(linkMode3());
+  window.reset();
+  clock.advance(20);
+  window.push(linkMode3());
+  assert.deepEqual(items.map(item => [item.label, item.at]),
+    [['00000001', 0], ['00000002', 10], ['00000001', 20]]);
+  const twoD = withNumbers('mode3', [LINK, RCN_EAN], [pack(GTIN, [0], 0, 'element_string',
+    LINK_DATA, { label: '00000001', transmissions: [{ source: 0, syntax: 'element_string',
+      data: LINK_DATA }] })], [number(1, 'region', RCN_DIGITS, { label: '00000002' })]);
+  window.reset();
+  window.push(twoD);
+  window.flush();
+  assert.deepEqual(items.slice(3).map(item => [item.gtin, item.label]), [[GTIN, '00000001']],
+    'a number beside a 2D pack takes no label');
+});
+
+test('R20 a malformed mode 3 pack or number throws and changes nothing', () => {
+  const { clock, items, window } = recorder({ mode: 'mode3' });
+  window.push(linearMode3());
+  const noTransmissions = report('mode3', [LINK],
+    [pack(GTIN, [0], 0, 'element_string', LINK_DATA, { label: '00000001' })]);
+  assert.throws(() => window.push(noTransmissions), { name: 'TypeError',
+    message: 'A mode3 retail pack needs its transmissions as an array.' });
+  const badTransmission = report('mode3', [LINK], [pack(GTIN, [0], 0, 'element_string',
+    LINK_DATA, { transmissions: [{ source: 4, syntax: 'element_string', data: LINK_DATA }] })]);
+  assert.throws(() => window.push(badTransmission), { name: 'TypeError', message: 'A retail ' +
+    'transmission needs a syntax, its data and a source in report.detections.' });
+  assert.throws(() => window.push(withNumbers('mode3', [LINK], [], { source: 0 })),
+    { name: 'TypeError',
+      message: 'A retail report\'s restricted_circulation, when present, is an array.' });
+  assert.throws(() => window.push(withNumbers('mode3', [], [], [number(0, 'region', RCN_DIGITS)])),
+    { name: 'TypeError', message: 'A restricted circulation number needs its scope, its data ' +
+      'and a source in report.detections.' });
+  assert.deepEqual(items, [], 'the refused 2D frames sent nothing');
+  clock.advance(400);
+  assert.deepEqual(items, [{ gtin: GTIN, data: '9506000134352', syntax: 'plain',
+    source: 'ean13', at: 0, conflicts: [], label: '00000001',
+    transmissions: [{ source: 'ean13', syntax: 'plain', data: '9506000134352' }] }]);
 });

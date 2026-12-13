@@ -414,6 +414,18 @@ const items = createRetailWindow({
   Matrix arrives, or until `windowMs` after it opened, then sends the best pack
   seen: a QR Code or a Data Matrix first, then the most GS1 elements, then the
   first seen, as the engine ranks a pack's source within one image.
+- **Mode 3** groups and times items as mode 2. Each item also carries `label`,
+  its rank among the items the window sent since it was created or reset
+  (`00000001`: a rank within one session, not an identifier, and not the
+  report's own label), and `transmissions`, every symbol sent for the item in
+  its frames as `{ source, syntax, data }`, once each, in the order first seen.
+- **Restricted Circulation Numbers.** A number the report sets aside
+  (`retail.restricted_circulation`) is an item of its own, timed like a linear
+  symbol: `gtin` holds its 14 digits, `data` its digits at the symbol's length,
+  `syntax` is `plain`, and `restricted_circulation` names its scope (`region`
+  or `company`). A frame that shows it beside a QR Code or Data Matrix pack
+  sends the 2D symbol and never the number (2D Barcodes at Retail POS 6.2.2):
+  a 2D frame that does not show the number says nothing of it.
 - **Window.** `windowMs` is 400 by default, finite and positive (point-of-sale
   scanners typically use 200 to 700 ms). An item ends once its GTIN has gone
   unseen for `windowMs`: an item held in view is sent once, and the same GTIN
@@ -421,10 +433,13 @@ const items = createRetailWindow({
 - **Item.** `{ gtin, data, syntax, source, at, conflicts }`: `source` is the
   symbology of the detection the data comes from, `at` the clock time of the
   report whose pack was sent, and `conflicts` the conflicts of the item's
-  packs until it was sent, each once.
+  packs until it was sent, each once. `restricted_circulation` (a number's
+  item only), `label` and `transmissions` (mode 3 only) are added keys; a GTIN
+  item in mode 1 or 2 carries none of them.
 - **Control.** `flush()` sends the held items in opening order and ends every
-  item; `reset()` ends them without sending. `push()` throws a TypeError,
-  before any change, for a report without `retail` or with the other mode.
+  item; `reset()` ends them without sending and starts mode 3 labels again.
+  `push()` throws a TypeError, before any change, for a report without
+  `retail`, with another mode, or with a malformed pack or number.
   `clock` takes the tracker's form (`now`, `setTimeout`, `clearTimeout`).
 
 ### Overlay

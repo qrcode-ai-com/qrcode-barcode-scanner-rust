@@ -510,9 +510,23 @@ the same GTIN after a gap is a new item. Two GTINs in one frame are two
 items, in pack order. `conflicts` gathers the conflicts of the item's packs
 until it is sent. `flush()` sends the held items and ends every item;
 `reset()` ends them without sending. `push()` throws a TypeError, before any
-change, for a report without `retail` or with the other mode. The window
+change, for a report without `retail`, with another mode, or with a
+malformed pack or number. The window
 reads its time from `clock` (the tracker's form), and `item.at` is the clock
 time of the report whose pack was sent.
+
+Mode 3 groups and times items as mode 2, and each item also carries `label`,
+its rank among the items the window sent since it was created or reset
+(`00000001`, a rank within one session, not an identifier), and
+`transmissions`, every symbol sent for it in its frames as `{ source,
+syntax, data }`, once each, in the order first seen. A Restricted
+Circulation Number that a report sets aside (`retail.restricted_circulation`,
+a weight or price label, for instance) is an item of its own, timed like a
+linear symbol: `gtin` holds its 14 digits, `data` its digits at the
+symbol's length, and `restricted_circulation` its scope (`region` or
+`company`). A frame that shows it beside a QR Code or Data Matrix pack, as
+an item marked both ways while a retailer moves to GTINs, sends the 2D
+symbol and never the number.
 
 **Overlay.** `createCameraOverlay({ video, container })` draws from tracker
 snapshots: one rounded four-corner outline for each valid measured quad, a line

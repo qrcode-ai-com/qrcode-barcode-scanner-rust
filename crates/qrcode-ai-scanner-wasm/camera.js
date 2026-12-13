@@ -1741,7 +1741,7 @@ export function createCameraScanner({ video, scanFrame, tracker, onResult, onErr
 
 // -------------------------------------------------------------------------- retail window
 
-const RETAIL_MODES = ['mode1', 'mode2'];
+const RETAIL_MODES = ['mode1', 'mode2', 'mode3'];
 // The symbologies mode 2 sends first, as the engine ranks a pack's source (spec/02 § Retail
 // transmit mode).
 const RETAIL_MATRIX = ['qr_code', 'data_matrix'];
@@ -1753,7 +1753,8 @@ function readRetailOptions(options) {
   const { mode, windowMs = 400, onItem } = options;
   const clock = options.clock === undefined ? systemClock : options.clock;
   if (!RETAIL_MODES.includes(mode)) {
-    throw new RangeError('mode must be \'mode1\' or \'mode2\', the retail mode of the scans.');
+    throw new RangeError('mode must be \'mode1\', \'mode2\' or \'mode3\', the retail mode of the ' +
+      'scans.');
   }
   if (!isPositive(windowMs)) throw new RangeError('windowMs must be finite and positive.');
   if (typeof onItem !== 'function') throw new TypeError('onItem must be a function.');
@@ -1764,10 +1765,36 @@ function readRetailOptions(options) {
   return { mode, windowMs, onItem, clock };
 }
 
-/** The packs of one report, each with its source detection's rank; throws before any change. */
-function retailPacks(report, mode) {
-  const retail = report !== null && typeof report === 'object' ? report.retail : undefined;
-  if (retail === null || typeof retail !== 'object') {
+const isObject = value => value !== null && typeof value === 'object';
+
+/** The detection an index of the report names, or undefined. */
+const detectionAt = (report, index) => (Number.isInteger(index) ? report.detections[index]
+  : undefined);
+
+/** A pack's mode 3 transmissions, each with its member's symbology; throws on a bad one. */
+function packTransmissions(report, pack) {
+  if (!Array.isArray(pack.transmissions)) {
+    throw new TypeError('A mode3 retail pack needs its transmissions as an array.');
+  }
+  return pack.transmissions.map(transmission => {
+    const detection = isObject(transmission) ? detectionAt(report, transmission.source)
+      : undefined;
+    if (!isObject(detection) || typeof transmission.syntax !== 'string' ||
+        typeof transmission.data !== 'string') {
+      throw new TypeError('A retail transmission needs a syntax, its data and a source in ' +
+        'report.detections.');
+    }
+    return { source: detection.symbology, syntax: transmission.syntax, data: transmission.data };
+  });
+}
+
+/**
+ * The packs and the Restricted Circulation Numbers of one report, each with its source
+ * detection's symbology; throws before any change.
+ */
+function retailFrame(report, mode) {
+  const retail = isObject(report) ? report.retail : undefined;
+  if (!isObject(retail)) {
     throw new TypeError('push() needs a report scanned with the retail option: report.retail is ' +
       'missing.');
   }
@@ -1777,11 +1804,14 @@ function retailPacks(report, mode) {
   if (!Array.isArray(retail.packs) || !Array.isArray(report.detections)) {
     throw new TypeError('A retail report needs its packs and its detections as arrays.');
   }
-  return retail.packs.map(pack => {
-    const detection = pack !== null && typeof pack === 'object' && Number.isInteger(pack.source)
-      ? report.detections[pack.source] : undefined;
-    if (detection === null || typeof detection !== 'object' || typeof pack.gtin !== 'string' ||
-        typeof pack.data !== 'string') {
+  const restricted = retail.restricted_circulation === undefined ? []
+    : retail.restricted_circulation;
+  if (!Array.isArray(restricted)) {
+    throw new TypeError('A retail report\'s restricted_circulation, when present, is an array.');
+  }
+  const packs = retail.packs.map(pack => {
+    const detection = isObject(pack) ? detectionAt(report, pack.source) : undefined;
+    if (!isObject(detection) || typeof pack.gtin !== 'string' || typeof pack.data !== 'string') {
       throw new TypeError('A retail pack needs a gtin, its data and a source in ' +
         'report.detections.');
     }
@@ -1791,8 +1821,24 @@ function retailPacks(report, mode) {
       matrix: RETAIL_MATRIX.includes(detection.symbology),
       elements: payload && Array.isArray(payload.elements) ? payload.elements.length : 0,
       conflicts: Array.isArray(pack.conflicts) ? pack.conflicts : [],
+      transmissions: mode === 'mode3' ? packTransmissions(report, pack) : [],
     };
   });
+  const numbers = restricted.map(entry => {
+    const detection = isObject(entry) ? detectionAt(report, entry.source) : undefined;
+    if (!isObject(detection) || typeof entry.data !== 'string' ||
+        typeof entry.scope !== 'string') {
+      throw new TypeError('A restricted circulation number needs its scope, its data and a ' +
+        'source in report.detections.');
+    }
+    const payload = detection.payload;
+    // The zero-filled 14 digits the EAN/UPC payload names, as an item's gtin was in 0.13.0.
+    const gtin = isObject(payload) && typeof payload.gtin === 'string' ? payload.gtin
+      : entry.data.padStart(14, '0');
+    return { gtin, data: entry.data, syntax: 'plain', source: detection.symbology,
+      scope: entry.scope };
+  });
+  return { packs, numbers };
 }
 
 // Mode 2 across frames, as the engine within one image: a QR Code or a Data Matrix first, then
@@ -1804,16 +1850,29 @@ const addConflicts = (item, conflicts) => conflicts.forEach(conflict => {
   if (!item.conflicts.includes(conflict)) item.conflicts.push(conflict);
 });
 
+// Mode 3: each symbol transmitted for the item, once by its syntax and data, as first seen.
+const addTransmissions = (item, transmissions) => transmissions.forEach(transmission => {
+  if (!item.transmissions.some(held => held.syntax === transmission.syntax &&
+      held.data === transmission.data)) {
+    item.transmissions.push(transmission);
+  }
+});
+
 /**
  * Groups the retail packs of a camera session's reports into items, one per GTIN, and sends
- * each item once (GS1 retail scanning modes 1 and 2). A point-of-sale scanner keeps such a
- * window, typically 200 to 700 ms.
+ * each item once (GS1 retail scanning modes 1, 2 and 3). A point-of-sale scanner keeps such a
+ * window, typically 200 to 700 ms. A Restricted Circulation Number the reports set aside is an
+ * item of its own, unless a frame shows it beside a QR Code or Data Matrix pack, which wins.
  */
 export function createRetailWindow(options) {
   const { mode, windowMs, onItem, clock } = readRetailOptions(options);
-  // By GTIN, in opening order: { gtin, best, at, conflicts, openedAt, seenAt, sent }.
+  // By key (a GTIN, or `rcn:` and its 14 digits), in opening order: { gtin, best, at, conflicts,
+  // transmissions, scope, openedAt, seenAt, sent }. A number the 2D wins over is marked sent and
+  // never delivered.
   const items = new Map();
   let timer = null;
+  // Mode 3: the label of the last item delivered in this session.
+  let labelled = 0;
 
   const disarm = () => {
     if (timer !== null) clock.clearTimeout(timer);
@@ -1830,14 +1889,24 @@ export function createRetailWindow(options) {
     });
     return ready;
   };
+  const message = item => {
+    const { gtin, best, at } = item;
+    const sent = { gtin, data: best.data, syntax: best.syntax, source: best.source, at,
+      conflicts: item.conflicts.slice() };
+    if (item.scope !== undefined) sent.restricted_circulation = item.scope;
+    if (mode === 'mode3') {
+      labelled += 1;
+      sent.label = String(labelled).padStart(8, '0');
+      sent.transmissions = item.transmissions.map(transmission => ({ ...transmission }));
+    }
+    return sent;
+  };
   // Every item is sent before onItem runs: a throw reaches the caller once all are delivered.
   const deliver = ready => {
     let failure = null;
     ready.forEach(item => {
-      const { gtin, best, at } = item;
       try {
-        onItem({ gtin, data: best.data, syntax: best.syntax, source: best.source, at,
-          conflicts: item.conflicts.slice() });
+        onItem(message(item));
       } catch (error) {
         if (failure === null) failure = { error };
       }
@@ -1862,19 +1931,20 @@ export function createRetailWindow(options) {
 
   return {
     push(report) {
-      const packs = retailPacks(report, mode);
+      const { packs, numbers } = retailFrame(report, mode);
       const now = clock.now();
       const ready = closed(now);
-      // An item ends once its GTIN has gone unseen for windowMs; the line above sent it.
-      items.forEach((item, gtin) => {
-        if (now >= item.seenAt + windowMs) items.delete(gtin);
+      // An item ends once its key has gone unseen for windowMs; the line above sent it.
+      items.forEach((item, key) => {
+        if (now >= item.seenAt + windowMs) items.delete(key);
       });
       packs.forEach(pack => {
         const held = items.get(pack.gtin);
         if (held === undefined) {
-          const item = { gtin: pack.gtin, best: pack, at: now, conflicts: [], openedAt: now,
-            seenAt: now, sent: false };
+          const item = { gtin: pack.gtin, best: pack, at: now, conflicts: [], transmissions: [],
+            openedAt: now, seenAt: now, sent: false };
           addConflicts(item, pack.conflicts);
+          addTransmissions(item, pack.transmissions);
           items.set(pack.gtin, item);
           if (mode === 'mode1' || pack.matrix) {
             item.sent = true;
@@ -1885,6 +1955,7 @@ export function createRetailWindow(options) {
         held.seenAt = now;
         if (held.sent) return;
         addConflicts(held, pack.conflicts);
+        addTransmissions(held, pack.transmissions);
         if (ranksAbove(pack, held.best)) {
           held.best = pack;
           held.at = now;
@@ -1893,6 +1964,26 @@ export function createRetailWindow(options) {
           held.sent = true;
           ready.push(held);
         }
+      });
+      // A frame with a QR Code or Data Matrix pack: its numbers are that item's linear marking
+      // (2D Barcodes at Retail POS 6.2.2), and the 2D wins.
+      const twoD = packs.some(pack => pack.matrix);
+      numbers.forEach(number => {
+        const key = `rcn:${number.gtin}`;
+        const held = items.get(key);
+        if (held === undefined) {
+          const item = { gtin: number.gtin, best: number, at: now, conflicts: [],
+            transmissions: [{ source: number.source, syntax: number.syntax, data: number.data }],
+            scope: number.scope, openedAt: now, seenAt: now, sent: twoD };
+          items.set(key, item);
+          if (mode === 'mode1' && !twoD) {
+            item.sent = true;
+            ready.push(item);
+          }
+          return;
+        }
+        held.seenAt = now;
+        if (!held.sent && twoD) held.sent = true;
       });
       arm(now);
       deliver(ready);
@@ -1912,6 +2003,7 @@ export function createRetailWindow(options) {
     reset() {
       disarm();
       items.clear();
+      labelled = 0;
     },
   };
 }
