@@ -164,6 +164,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   constants, so the two sides stay in step: `const QR_CODE: &str =
   Symbology::QrCode.name();`. The returned string, its content and
   callers of `name()` do not change.
+- **`LINKED_COMPOSITE_NOT_READ` names the linked-composite sniff's issue.**
+  The scanner re-exports the stable sentence that opens the issue of a GS1
+  `DataBar` whose linkage flag says the 2D component carries the rest
+  (ISO/IEC 24723; linkage flag, ISO/IEC 24724). A consumer that decides
+  "the scanner says the composite's 2D component was not read" matches it
+  with `issue.starts_with(LINKED_COMPOSITE_NOT_READ)`. Same pattern as
+  `FNC1_MISSING_HEADER`. Nothing a report serializes changes.
 
 ### Changed
 

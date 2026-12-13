@@ -575,9 +575,16 @@ pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload 
 
 /// The issue of a GS1 `DataBar` whose linkage flag (ISO/IEC 24724) says a 2D
 /// composite component carries the rest of its message, when the scanner
-/// read the linear component alone: its element string is incomplete.
-/// Stable wording: consumers may match it.
-pub(crate) const LINKED_COMPOSITE_NOT_READ: &str = "linked composite component not read: \
+/// read the linear component alone: its element string is incomplete. A
+/// consumer that decides "the scanner says the composite's 2D component
+/// was not read" matches it with [`str::starts_with`]:
+///
+/// ```
+/// use qrcode_barcode_scanner::LINKED_COMPOSITE_NOT_READ;
+/// let issue = format!("{LINKED_COMPOSITE_NOT_READ} — extra context");
+/// assert!(issue.starts_with(LINKED_COMPOSITE_NOT_READ));
+/// ```
+pub const LINKED_COMPOSITE_NOT_READ: &str = "linked composite component not read: \
      the element string continues in the 2D component (ISO/IEC 24723; linkage flag, ISO/IEC 24724)";
 
 /// Classify the data of a GS1 linear carrier other than EAN/UPC (spec/05):
