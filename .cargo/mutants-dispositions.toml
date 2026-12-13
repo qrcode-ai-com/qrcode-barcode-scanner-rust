@@ -333,8 +333,8 @@
 # equivalent · 15 timeout-structural · 1 debt.
 
 # Re-anchored (2026-12-14) on the tree of the commit that carries this
-# paragraph, against the 0.14.0 candidate 7f1fab24 whose deep-checks run was
-# green. Mode 3 added a line to the doc comment of ScanConfig.retail, above
+# paragraph, against the release candidate 7f1fab24, whose deep-checks run
+# was green. Mode 3 added a line to the doc comment of ScanConfig.retail, above
 # the five entries of ladder.rs (Run::reread 1095 -> 1096,
 # Run::rescue_stage 1247 -> 1248, Run::collect_attempt 1325 -> 1326,
 # Run::stage 1557 -> 1558, exclude_matrix_regions 2123 -> 2124). The refusal
