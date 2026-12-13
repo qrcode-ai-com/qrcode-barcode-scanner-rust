@@ -351,7 +351,7 @@ const linkAndRcn = mode => withNumbers(mode, [LINK, RCN_EAN], mode === 'mode1'
 const RCN_ITEM = { gtin: RCN, data: RCN_DIGITS, syntax: 'plain', source: 'ean13', at: 0,
   conflicts: [], restricted_circulation: 'region' };
 
-test('R13 mode 1 sends a number alone at once, as 0.13.0 sent it, with its scope', () => {
+test('R13 mode 1 sends a number alone at once, as its pack was sent, with its scope', () => {
   const { clock, items, window } = recorder({ mode: 'mode1' });
   window.push(rcnOnly('mode1'));
   assert.deepEqual(items, [RCN_ITEM]);

@@ -1832,7 +1832,8 @@ function retailFrame(report, mode) {
         'source in report.detections.');
     }
     const payload = detection.payload;
-    // The zero-filled 14 digits the EAN/UPC payload names, as an item's gtin was in 0.13.0.
+    // The zero-filled 14 digits the EAN/UPC payload names, the gtin such an item had when it
+    // still joined a pack.
     const gtin = isObject(payload) && typeof payload.gtin === 'string' ? payload.gtin
       : entry.data.padStart(14, '0');
     return { gtin, data: entry.data, syntax: 'plain', source: detection.symbology,
