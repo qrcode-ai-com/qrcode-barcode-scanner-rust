@@ -348,6 +348,14 @@
 # retail and payload code are without an entry: deep-checks run 49162772531
 # is their measure. Still 63 equivalent · 15 timeout-structural · 1 debt.
 
+# Extended (2026-12-14) on the tree of the commit that carries this
+# paragraph. engine/rqrr_engine/sampled.rs is new: cargo-mutants on it, with
+# the rqrr_engine tests, reports 89 mutants, 82 caught, 4 unviable and 3
+# missed. The three are equivalent, argued in .cargo/mutants.toml and
+# checked on all 32,768 format words: the syndromes of a word's complement,
+# and the shift that the last branch of the format locator writes and no
+# round reads. Now 66 equivalent · 15 timeout-structural · 1 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -1038,6 +1046,36 @@ category = "equivalent"
 reason = """\
   for m = k.max(3), (m | 1) / 2 == (m ^ 1) / 2 for every m (odd and even) — .cargo/mutants.toml \
   transform.rs 515:24"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rqrr_engine/sampled.rs"
+line = 157
+column = 54
+mutation = "replace != with == in format_syndromes"
+category = "equivalent"
+reason = """\
+  the mutant sums the zero bits: the complement's syndromes, equal to the word's since the \
+  all-ones word is a BCH(15,5) codeword — .cargo/mutants.toml sampled.rs 157:54"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rqrr_engine/sampled.rs"
+line = 203
+column = 19
+mutation = "replace += with -= in berlekamp_massey"
+category = "equivalent"
+reason = """\
+  the last branch runs only at n = 4 and the round after it has a zero discrepancy, so the shift \
+  it writes is never read — .cargo/mutants.toml sampled.rs 203:19"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rqrr_engine/sampled.rs"
+line = 203
+column = 19
+mutation = "replace += with *= in berlekamp_massey"
+category = "equivalent"
+reason = """\
+  the last branch runs only at n = 4 and the round after it has a zero discrepancy, so the shift \
+  it writes is never read — .cargo/mutants.toml sampled.rs 203:19"""
 
 # ── timeout-structural ──────────────────────────────────────────────────────
 

@@ -120,6 +120,26 @@ test_tool = "nextest"
 #   `+`→`-` at 87:30 also drops the write to locator[len - 1], non-zero
 #   when npar = 2: no longer equivalent, killed by the two-parity row of
 #   only_a_correctable_block_counts_its_errors.
+# engine/rqrr_engine/sampled.rs — the format-word correction ported from
+#   rqrr (correct_format, the only caller of both functions). Its input is a
+#   15-bit word, so its whole domain is 32,768 words, and
+#   format_correction_equals_rqrrs_on_every_word_in_either_copy reads every
+#   one: each mutation below passes it, so each gives the original's answer
+#   on every input. Algebra:
+#   157:54  `!=`→`==` in format_syndromes sums the powers of the zero bits:
+#     the syndromes of the word's complement. The all-ones word is a
+#     codeword of the BCH(15,5) code (1 is not a root of its generator), and
+#     syndromes are linear, so a word and its complement have the same six
+#     syndromes (a_word_and_its_complement_share_their_syndromes).
+#   203:19  `+=`→`-=` and `+=`→`*=` on the shift of berlekamp_massey's last
+#     branch (a non-zero discrepancy with 2L > n). For a binary word
+#     S₂ₖ = Sₖ² (every_even_syndrome_is_the_square_of_its_half), so the
+#     discrepancy of every even syndrome (n = 1, 3, 5) is zero, Berlekamp's
+#     binary simplification; L is at most 1 before n = 2, so that branch runs
+#     only at n = 4 (S₁ = 0, S₃ ≠ 0 made L = 3), and the one round after it,
+#     n = 5, adds nothing: the shift it writes is never read. A replay of the
+#     algorithm over the 32,768 words saw that branch at n = 4 only and the
+#     same locator under both mutations.
 #
 # A caught-by-timeout mutant is deliberately NOT excluded: a timeout IS the
 # catch, unlike the equivalents above. (The last one, in the hand-written GS1
@@ -152,4 +172,7 @@ exclude_re = [
     "bitstream\\.rs:65:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",
     "uec\\.rs:87:30: replace \\+ with \\* in berlekamp_massey",
+    "sampled\\.rs:157:54: replace != with == in format_syndromes",
+    "sampled\\.rs:203:19: replace \\+= with -= in berlekamp_massey",
+    "sampled\\.rs:203:19: replace \\+= with \\*= in berlekamp_massey",
 ]

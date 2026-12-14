@@ -244,7 +244,7 @@ mod tests {
     use std::cell::Cell;
     use std::fmt::Display;
 
-    use super::{Oriented, SampledGrid, correct_format};
+    use super::{Oriented, SampledGrid, correct_format, format_syndromes, mul};
     use crate::engine::locate::{decode_format, format_words};
     use crate::report::{EcLevel, Point};
 
@@ -409,6 +409,40 @@ mod tests {
         // bit errors
         assert_eq!(accepted, 32 * 576);
         assert_eq!(past_three, PAST_THREE);
+    }
+
+    #[test]
+    fn a_word_and_its_complement_share_their_syndromes() {
+        // the all-ones word is a codeword: 1 is not a root of the generator
+        assert_eq!(format_syndromes(0x7fff), [0; 6]);
+        for word in 0..1u16 << 15 {
+            assert_eq!(
+                format_syndromes(word),
+                format_syndromes(!word & 0x7fff),
+                "{word:#06x}"
+            );
+        }
+    }
+
+    #[test]
+    fn every_even_syndrome_is_the_square_of_its_half() {
+        // S₂ₖ = Sₖ² for a binary word: the premise that makes the
+        // discrepancy of every even syndrome zero in berlekamp_massey
+        let mut nonzero = 0;
+        for word in 0..1u16 << 15 {
+            let s = format_syndromes(word);
+            for k in 1..=3 {
+                assert_eq!(
+                    s[2 * k - 1],
+                    mul(s[k - 1], s[k - 1]),
+                    "{word:#06x}, S{}",
+                    2 * k
+                );
+            }
+            nonzero += usize::from(s != [0; 6]);
+        }
+        // every word but the 32 codewords has a syndrome
+        assert_eq!(nonzero, (1 << 15) - 32);
     }
 
     #[test]
