@@ -1903,6 +1903,13 @@ fn a_trailing_slash_keeps_the_more_telling_reason() {
         refusal("https://example.com/02/09520123456788/", false),
         Some(not_a_key("02"))
     );
+    // a tie keeps the reading as written: as written the pairs are (10)"" and (10)21, whose
+    // rightmost AI is (10); without the slash the pair is (21)10. Both name an AI that is no
+    // key, so neither tells more
+    assert_eq!(
+        refusal("https://example.com/10/21/10/", false),
+        Some(not_a_key("10"))
+    );
 }
 
 #[test]

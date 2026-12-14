@@ -390,6 +390,27 @@ fn digital_link_works_on_any_domain() {
 }
 
 #[test]
+fn digital_link_refusal_says_why_a_url_is_read_as_a_plain_url() {
+    // (02) is no Digital Link primary key: the URL is plain, and the reason names (02)
+    assert_eq!(
+        digital_link_refusal("https://example.com/02/09520123456788?37=10", false),
+        Some(DigitalLinkRefusal::NotAPrimaryKey {
+            ai: "02".to_owned()
+        })
+    );
+    // no scheme or host: nothing to walk
+    assert_eq!(
+        digital_link_refusal("example.com/01/09520123456788", false),
+        Some(DigitalLinkRefusal::NoSchemeOrHost)
+    );
+    // a Digital Link URI is read, so nothing refused it
+    assert_eq!(
+        digital_link_refusal("https://example.com/01/09520123456788", false),
+        None
+    );
+}
+
+#[test]
 fn digital_link_qualifier_order_violation_flagged() {
     let dl = parse_digital_link(
         "https://id.gs1.org/01/09506000134352/21/456789/10/ABC123",
