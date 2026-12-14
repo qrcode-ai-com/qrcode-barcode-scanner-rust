@@ -1,10 +1,13 @@
 //! rqrr wrapper — the geometry + metadata engine (quirc lineage).
 //!
-//! Always through `decode_to` raw bytes: rqrr's `decode()` forces UTF-8.
-//! rqrr parses ECI designators and DISCARDS them (verified on 0.11.0), so the
-//! adapter re-derives the segment structure from the sampled grid with the
-//! scanner's own codeword path — interpretation is OUR job, once, in
-//! `engine::content`. The verified stream decides the payload bytes too:
+//! rqrr finds the grids and its `decode_to` decides which of them decode;
+//! the adapter samples each grid once ([`SampledGrid`]) and reads its format
+//! information, version and still-masked stream itself, in both orientations
+//! ([`sampled`]). Always through `decode_to` raw bytes: rqrr's `decode()`
+//! forces UTF-8. rqrr parses ECI designators and DISCARDS them (verified on
+//! 0.11.0), so the adapter re-derives the segment structure from the sampled
+//! grid with the scanner's own codeword path — interpretation is OUR job,
+//! once, in `engine::content`. The verified stream decides the payload bytes too:
 //! rqrr's own conversion is not the truth (0.11.0 still writes the Kanji values
 //! 5949-5951 as Shift JIS DF FD..DF FF — `value + 0x8140 <= 0x9FFC` —
 //! where ISO 18004 §7.4.6 gives 9F FD..9F FF). Which orientation verifies is
@@ -14,19 +17,22 @@
 //! verify ([`rescue_input`]: a mirrored FNC1 symbol), decided once for at
 //! most [`MAX_CANDIDATES`] grids per pass.
 
-use rqrr::BitGrid as _;
+mod sampled;
 
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::locate::{Frame, LocateHint};
 use super::occurrence::{UNIT_PIXEL, rqrr_footprint};
-use super::{Grid, MaskedStream, MatrixRegion, RawDetection, Refusal};
+use super::{Grid, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::bitstream::PortRead;
 use crate::rescue::{Acceptance, MAX_CANDIDATES, Margin, Rederived, RescueCandidate, Unverified};
+use sampled::{Oriented, SampledGrid};
 
 /// rqrr `ecc_level` is the QR format-info two-bit field: M=0 · L=1 · H=2 · Q=3.
 /// Pinned empirically by the engine tests (generated at known EC levels).
+/// Read from the gate's `MetaData` only: the format of the orientation
+/// rqrr decoded.
 fn map_ec(level: u16) -> Option<EcLevel> {
     match level {
         0 => Some(EcLevel::M),
@@ -156,22 +162,23 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
     };
     let mut oriented = 0;
     for grid in prepared.detect_grids() {
+        let sampled = sample(&grid);
         let mut decoded = Vec::new();
         let Ok(meta) = grid.decode_to(&mut decoded) else {
             // RS or the parser gave up — but the grid + format info may
             // still read: that stream is the S5 erasure-rescue input
             let input = if orient_candidates && oriented < MAX_CANDIDATES {
                 oriented += 1;
-                rescue_input(&grid)
+                rescue_input(&sampled)
             } else {
-                sampled_input(&grid)
+                sampled_input(&sampled)
             };
             pass.rescue.extend(input);
             continue;
         };
-        let bounds = corners(&grid);
-        let measured = Grid::of_rqrr(bounds, grid.grid.size(), UNIT_PIXEL);
-        let (derived, orientation) = rederive_decoded(&grid, &decoded);
+        let bounds = sampled.bounds();
+        let measured = Grid::of_rqrr(bounds, sampled.size(), UNIT_PIXEL);
+        let (derived, orientation) = rederive_decoded(&sampled, &decoded);
         let (raw, eci, fnc1, segments, parsed, margin) = match account(decoded, derived) {
             Account::Read {
                 raw,
@@ -197,21 +204,22 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
         if matches!(margin, Margin::Known(margin) if margin < 0) {
             let input = if orient_candidates && oriented < MAX_CANDIDATES {
                 oriented += 1;
-                rescue_input(&grid)
+                rescue_input(&sampled)
             } else {
-                sampled_input(&grid)
+                sampled_input(&sampled)
             };
             pass.rescue.extend(input);
         }
         // a grid that decided nothing: the re-read may still locate the
-        // declarations, at rqrr's bounds and measured version
+        // declarations, at rqrr's bounds and measured version, under the EC
+        // level of the orientation rqrr decoded
         let locate = match (&eci, map_ec(meta.ecc_level)) {
             (EciEvidence::Unobserved, Some(ec)) => Some(LocateHint {
                 points: bounds,
                 frame: Frame::GridBounds,
                 inverted: false,
                 ec,
-                versions: u8::try_from(meta.version.0).map_or(1..=40, |version| version..=version),
+                versions: sampled.version().map_or(1..=40, |v| v..=v),
                 modifier: None,
                 declarations: true,
             }),
@@ -236,7 +244,7 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
                 corners: bounds,
                 grid: measured,
             }),
-            footprint: rqrr_footprint(bounds, grid.grid.size(), UNIT_PIXEL),
+            footprint: rqrr_footprint(bounds, sampled.size(), UNIT_PIXEL),
             locate,
             needs_confirmation: false,
             linked_composite: false,
@@ -253,13 +261,13 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
 /// none when nothing did: the synthetic-UEC input must error-correct under
 /// the version/EC/mask published beside it.
 fn publish_orientation(read: &mut RawDetection, orientation: Option<Oriented>) {
-    let Some((meta, raw_data)) = orientation else {
+    let Some(oriented) = orientation else {
         return;
     };
-    read.masked_stream = Some(masked(&raw_data));
-    read.version = u8::try_from(meta.version.0).ok();
-    read.ec = map_ec(meta.ecc_level);
-    read.mask = u8::try_from(meta.mask).ok();
+    read.masked_stream = Some(oriented.stream);
+    read.version = Some(oriented.version);
+    read.ec = Some(oriented.ec);
+    read.mask = Some(oriented.mask);
 }
 
 /// The detected grid's corners, in attempt-image pixels.
@@ -274,21 +282,29 @@ fn corners<G>(grid: &rqrr::Grid<G>) -> [Point; 4] {
     })
 }
 
+/// rqrr's grid sampled once, one bit per module: rqrr's `bit(y, x)` is
+/// row `y`, column `x`.
+fn sample<G: rqrr::BitGrid>(grid: &rqrr::Grid<G>) -> SampledGrid {
+    SampledGrid::new(grid.grid.size(), corners(grid), |row, column| {
+        grid.grid.bit(row, column)
+    })
+}
+
 /// A grid rqrr detected but could not decode, read in one orientation —
 /// `None` when its format information does not read there.
-fn candidate<G>(
-    grid: &rqrr::Grid<G>,
-    read: Result<(rqrr::MetaData, rqrr::RawData), rqrr::DeQRError>,
+fn candidate(
+    grid: &SampledGrid,
+    read: Option<Oriented>,
     transposed: bool,
 ) -> Option<RescueCandidate> {
-    let (meta, raw_data) = read.ok()?;
+    let oriented = read?;
     Some(RescueCandidate {
-        stream: masked(&raw_data),
-        corners: corners(grid),
+        stream: oriented.stream,
+        corners: grid.bounds(),
         pixel: UNIT_PIXEL,
-        version: u8::try_from(meta.version.0).ok()?,
-        ec: map_ec(meta.ecc_level)?,
-        mask: u8::try_from(meta.mask).ok()?,
+        version: oriented.version,
+        ec: oriented.ec,
+        mask: oriented.mask,
         inverted: false, // stamped by the ladder per attempt
         transposed,
         rederived: None,
@@ -297,8 +313,8 @@ fn candidate<G>(
 
 /// The S5 input of a grid the caller does not re-derive: as sampled, no
 /// RS spent on it.
-fn sampled_input<G: rqrr::BitGrid>(grid: &rqrr::Grid<G>) -> Option<RescueCandidate> {
-    candidate(grid, grid.get_raw_data(), false)
+fn sampled_input(grid: &SampledGrid) -> Option<RescueCandidate> {
+    candidate(grid, grid.read(false), false)
 }
 
 /// The input of a grid rqrr detected but could not decode, in the
@@ -312,9 +328,9 @@ fn sampled_input<G: rqrr::BitGrid>(grid: &rqrr::Grid<G>) -> Option<RescueCandida
 /// another result — two different verifying orientations decide nothing
 /// (no parse, no refusal). When neither verifies — the erasure case S5
 /// exists for — the sampled grid stays the input. Per grid: at most one
-/// extra raw read of rqrr's own grid and two clean RS passes, no image
-/// sampling.
-fn rescue_input<G: rqrr::BitGrid>(grid: &rqrr::Grid<G>) -> Option<RescueCandidate> {
+/// extra read (the transpose of the grid as sampled) and two clean RS
+/// passes, no image sampling.
+fn rescue_input(grid: &SampledGrid) -> Option<RescueCandidate> {
     let rederive = |candidate: &RescueCandidate| {
         crate::rescue::rederive(
             &candidate.stream,
@@ -335,11 +351,7 @@ fn rescue_input<G: rqrr::BitGrid>(grid: &rqrr::Grid<G>) -> Option<RescueCandidat
             .zip(sampled_derived)
             .map(|(candidate, derived)| decided(candidate, derived));
     }
-    let transposed = candidate(
-        grid,
-        rqrr::Grid::new(Transposed(&grid.grid)).get_raw_data(),
-        true,
-    );
+    let transposed = candidate(grid, grid.read(true), true);
     let transposed_derived = transposed.as_ref().map(rederive);
     match (sampled, sampled_derived, transposed, transposed_derived) {
         // malformed as sampled: it stands unless the transpose verifies to
@@ -431,10 +443,6 @@ fn account(decoded: Vec<u8>, derived: Rederived) -> Account {
     }
 }
 
-/// One orientation of rqrr's grid as read: its format information and its
-/// still-masked stream.
-type Oriented = (rqrr::MetaData, rqrr::RawData);
-
 /// Which orientation of rqrr's grid decided ([`settle`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Decision {
@@ -448,26 +456,23 @@ enum Decision {
 }
 
 /// Re-derive what rqrr decoded: the grid as sampled and, when [`settle`]
-/// needs it, its transpose (`MirroredGrid` swaps x and y). Each is unmasked
-/// with the format information read from it. Returns what stands and the
-/// orientation that decided it, as read — its stream and format are the
-/// ones published beside the read.
-fn rederive_decoded<G: rqrr::BitGrid>(
-    grid: &rqrr::Grid<G>,
-    decoded: &[u8],
-) -> (Rederived, Option<Oriented>) {
+/// needs it, its transpose (rqrr's `MirroredGrid` swaps x and y). Each is
+/// unmasked with the format information read from it. Returns what stands
+/// and the orientation that decided it, as read — its stream and format are
+/// the ones published beside the read.
+fn rederive_decoded(grid: &SampledGrid, decoded: &[u8]) -> (Rederived, Option<Oriented>) {
     let derive = |read: &Option<Oriented>| {
         read.as_ref().map_or(
             Rederived::Unverified(Unverified::NothingVerifies),
-            |(meta, raw_data)| rederive_sampled(meta, raw_data),
+            rederive_oriented,
         )
     };
-    let sampled = grid.get_raw_data().ok();
+    let sampled = grid.read(false);
     let mut transposed = None;
     let (derived, decision) = settle(
         derive(&sampled),
         || {
-            transposed = rqrr::Grid::new(Transposed(&grid.grid)).get_raw_data().ok();
+            transposed = grid.read(true);
             derive(&transposed)
         },
         decoded,
@@ -549,37 +554,14 @@ fn rqrr_converts_to(parsed: &[u8], decoded: &[u8]) -> bool {
 
 /// One orientation through the scanner's codeword path, under rqrr's own
 /// acceptance (plain RS — see [`Acceptance::Engine`]).
-fn rederive_sampled(meta: &rqrr::MetaData, raw_data: &rqrr::RawData) -> Rederived {
-    let (Ok(version), Some(ec), Ok(mask)) = (
-        u8::try_from(meta.version.0),
-        map_ec(meta.ecc_level),
-        u8::try_from(meta.mask),
-    ) else {
-        return Rederived::Unverified(Unverified::NothingVerifies);
-    };
-    crate::rescue::rederive(&masked(raw_data), version, ec, mask, Acceptance::Engine)
-}
-
-/// rqrr's sampled stream, still masked.
-fn masked(raw_data: &rqrr::RawData) -> MaskedStream {
-    MaskedStream {
-        bits: raw_data.data[..raw_data.len.div_ceil(8)].to_vec(),
-        bit_len: raw_data.len,
-    }
-}
-
-/// A grid with x and y swapped — what rqrr's mirrored retry reads (a
-/// left-right mirrored symbol samples as a transposed one).
-struct Transposed<'g, G>(&'g G);
-
-impl<G: rqrr::BitGrid> rqrr::BitGrid for Transposed<'_, G> {
-    fn size(&self) -> usize {
-        self.0.size()
-    }
-
-    fn bit(&self, y: usize, x: usize) -> bool {
-        self.0.bit(x, y)
-    }
+fn rederive_oriented(oriented: &Oriented) -> Rederived {
+    crate::rescue::rederive(
+        &oriented.stream,
+        oriented.version,
+        oriented.ec,
+        oriented.mask,
+        Acceptance::Engine,
+    )
 }
 
 #[cfg(test)]
@@ -587,12 +569,12 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
     use super::{
-        Account, Decision, Transposed, account, binarize, decode, quotient, reciprocal,
-        rederive_sampled, rescue_input, settle,
+        Account, Decision, Oriented, SampledGrid, account, binarize, decode, quotient, reciprocal,
+        rederive_oriented, rescue_input, sample, settle,
     };
     use crate::engine::content::{ContentKey, EciEvidence, EciMark, Fnc1, Segments};
     use crate::input::LumaImage;
-    use crate::report::{EcLevel, EngineKind, Symbology};
+    use crate::report::{EcLevel, EngineKind, Point, Symbology};
     use crate::rescue::bitstream::{Parsed, PortRead};
     use crate::rescue::{Acceptance, Margin, Rederived, Unverified, test_symbols};
 
@@ -821,9 +803,9 @@ mod tests {
         assert_eq!(settle(xyz(-1), || xyz(3), b"abc").0, xyz(-1));
     }
 
-    /// For the one grid rqrr detects in `luma`: rqrr's bytes, then the
-    /// re-derivations of its sampled grid and of the transpose.
-    fn orientations(luma: &LumaImage) -> (Vec<u8>, Rederived, Rederived) {
+    /// The one grid rqrr detects in `luma`, sampled, and rqrr's bytes when
+    /// it decodes it.
+    fn detected(luma: &LumaImage) -> (SampledGrid, Option<Vec<u8>>) {
         let width = luma.width() as usize;
         let data = luma.data();
         let mut prepared =
@@ -833,17 +815,23 @@ mod tests {
         let grids = prepared.detect_grids();
         assert_eq!(grids.len(), 1);
         let grid = &grids[0];
-        let mut decoded = Vec::new();
-        grid.decode_to(&mut decoded)
-            .expect("rqrr decodes the render");
-        let derive = |read: Result<(rqrr::MetaData, rqrr::RawData), rqrr::DeQRError>| {
-            read.map_or(nothing(), |(meta, raw_data)| {
-                rederive_sampled(&meta, &raw_data)
-            })
-        };
-        let sampled = derive(grid.get_raw_data());
-        let transposed = derive(rqrr::Grid::new(Transposed(&grid.grid)).get_raw_data());
-        (decoded, sampled, transposed)
+        let mut bytes = Vec::new();
+        let gate = grid.decode_to(&mut bytes);
+        (sample(grid), gate.is_ok().then_some(bytes))
+    }
+
+    /// One orientation of a sampled grid through the codeword path —
+    /// nothing verifies when its format information does not read.
+    fn derive(read: Option<Oriented>) -> Rederived {
+        read.map_or(nothing(), |oriented| rederive_oriented(&oriented))
+    }
+
+    /// For the one grid rqrr detects in `luma`: rqrr's bytes, then the
+    /// re-derivations of its sampled grid and of the transpose.
+    fn orientations(luma: &LumaImage) -> (Vec<u8>, Rederived, Rederived) {
+        let (grid, decoded) = detected(luma);
+        let decoded = decoded.expect("rqrr decodes the render");
+        (decoded, derive(grid.read(false)), derive(grid.read(true)))
     }
 
     #[test]
@@ -1175,20 +1163,11 @@ mod tests {
         assert!(d.parsed);
     }
 
-    /// The raw reads of the one grid rqrr detects in `luma`: as sampled and
+    /// The reads of the one grid rqrr detects in `luma`: as sampled and
     /// transposed.
-    fn raw_reads(luma: &LumaImage) -> (Option<super::Oriented>, Option<super::Oriented>) {
-        let width = luma.width() as usize;
-        let data = luma.data();
-        let mut prepared =
-            rqrr::PreparedImage::prepare_from_greyscale(width, luma.height() as usize, |x, y| {
-                data[y * width + x]
-            });
-        let grid = prepared.detect_grids().remove(0);
-        (
-            grid.get_raw_data().ok(),
-            rqrr::Grid::new(Transposed(&grid.grid)).get_raw_data().ok(),
-        )
+    fn raw_reads(luma: &LumaImage) -> (Option<Oriented>, Option<Oriented>) {
+        let (grid, _) = detected(luma);
+        (grid.read(false), grid.read(true))
     }
 
     #[test]
@@ -1197,8 +1176,8 @@ mod tests {
         // decided — the transpose for a mirrored symbol — and they
         // error-correct errors-only under the published version/EC/mask
         // (the synthetic-UEC input). As sampled, a mirrored format word
-        // still decodes, to another word (rqrr's format decoder corrects
-        // past three bit errors: L/mask 0 reads as H/mask 2): the decode
+        // still decodes, to another word (rqrr's format rule corrects past
+        // three bit errors: L/mask 0 reads as H/mask 2): the decode
         // published that format with the unmirrored stream before.
         let eci4 = |b: &mut qrcode::bits::Bits| {
             b.push_eci_designator(4)?;
@@ -1226,13 +1205,14 @@ mod tests {
         ];
         for (name, luma, mirrored) in cases {
             let (sampled, transposed) = raw_reads(&luma);
-            let (_, expected) = (if mirrored { &transposed } else { &sampled })
+            let expected = (if mirrored { &transposed } else { &sampled })
                 .as_ref()
                 .unwrap();
             let pass = decode(&luma, true);
             let d = pass.found.first().expect("rqrr decodes the render");
             let stream = d.masked_stream.as_ref().expect("the verified stream");
-            assert_eq!(stream.bits, super::masked(expected).bits, "{name}");
+            assert_eq!(stream.bits, expected.stream.bits, "{name}");
+            assert_eq!(stream.bit_len, expected.stream.bit_len, "{name}");
             let (version, ec, mask) = (d.version.unwrap(), d.ec.unwrap(), d.mask.unwrap());
             let Rederived::Parsed { parsed, .. } =
                 crate::rescue::rederive(stream, version, ec, mask, Acceptance::Engine)
@@ -1241,10 +1221,10 @@ mod tests {
             };
             assert_eq!(parsed.bytes, vec![0xA1], "{name}");
             if name == "mirrored L0" {
-                let (meta, _) = sampled.as_ref().expect("the sampled format decodes");
+                let read = sampled.as_ref().expect("the sampled format decodes");
                 assert_eq!(
-                    (meta.ecc_level, meta.mask),
-                    (2, 2),
+                    (read.ec, read.mask),
+                    (EcLevel::H, 2),
                     "{name}: H/2 as sampled"
                 );
                 assert_eq!((ec, mask), (EcLevel::L, 0), "{name}");
@@ -1479,50 +1459,45 @@ mod tests {
         assert_eq!(pass.rescue.len(), 1);
         assert!(!pass.rescue[0].transposed);
         // the same input through the decode-failure branch directly
-        let width = luma.width() as usize;
-        let data = luma.data();
-        let mut prepared =
-            rqrr::PreparedImage::prepare_from_greyscale(width, luma.height() as usize, |x, y| {
-                data[y * width + x]
-            });
-        let grid = prepared.detect_grids().remove(0);
+        let (grid, decoded) = detected(&luma);
+        assert_eq!(decoded, None, "rqrr does not decode it");
         let input = rescue_input(&grid).expect("the format information reads");
         assert!(!input.transposed);
     }
 
-    fn symbol_grid(colors: &[qrcode::Color]) -> rqrr::Grid<rqrr::SimpleGrid> {
+    /// The bounds a synthetic grid carries: any four points, so a candidate
+    /// shows it keeps them.
+    const SOMEWHERE: [Point; 4] = [
+        Point { x: 11.0, y: 13.0 },
+        Point { x: 211.0, y: 17.0 },
+        Point { x: 207.0, y: 219.0 },
+        Point { x: 9.0, y: 215.0 },
+    ];
+
+    fn symbol_grid(colors: &[qrcode::Color]) -> SampledGrid {
         assert_eq!(colors.len(), 25 * 25);
-        rqrr::Grid::new(rqrr::SimpleGrid::from_func(25, |x, y| {
-            colors[y * 25 + x] == qrcode::Color::Dark
-        }))
+        SampledGrid::new(25, SOMEWHERE, |row, column| {
+            colors[row * 25 + column] == qrcode::Color::Dark
+        })
     }
 
     /// Actual sampled/transposed codewords, with the L/0 -> H/2 format
     /// relation checked before imposing any syndrome or payload constraints.
     fn dual_words(colors: &[qrcode::Color]) -> [Vec<u8>; 2] {
         let grid = symbol_grid(colors);
-        // Convert each large raw reading before retaining the other orientation.
-        let read = |(meta, raw): (rqrr::MetaData, rqrr::RawData), ec, mask| {
-            assert_eq!((meta.version.0, meta.ecc_level, meta.mask), (2, ec, mask));
-            assert_eq!(raw.len, 359);
+        let read = |transposed, ec, mask| {
+            let read: Oriented = grid.read(transposed).unwrap();
+            assert_eq!((read.version, read.ec, read.mask), (2, ec, mask));
+            assert_eq!(read.stream.bit_len, 359);
             crate::matrix::zigzag::unmask_to_codewords(
-                &raw.data,
-                raw.len,
+                &read.stream.bits,
+                read.stream.bit_len,
                 2,
-                u8::try_from(meta.mask).unwrap(),
+                read.mask,
             )
             .unwrap()
         };
-        [
-            read(grid.get_raw_data().unwrap(), 1, 0),
-            read(
-                rqrr::Grid::new(Transposed(&grid.grid))
-                    .get_raw_data()
-                    .unwrap(),
-                2,
-                2,
-            ),
-        ]
+        [read(false, EcLevel::L, 0), read(true, EcLevel::H, 2)]
     }
 
     fn bits_of(bytes: &[u8]) -> Vec<bool> {
@@ -1689,30 +1664,22 @@ mod tests {
             ("0100 00000000 0000", empty_byte_segment, ambiguous()),
         ] {
             let colors = dual_symbol([invalid_eci, prefix]);
-            let mut grid = symbol_grid(&colors);
-            grid.bounds = [
-                rqrr::Point { x: 11, y: 13 },
-                rqrr::Point { x: 211, y: 17 },
-                rqrr::Point { x: 207, y: 219 },
-                rqrr::Point { x: 9, y: 215 },
-            ];
-            let (meta, raw) = grid.get_raw_data().unwrap();
-            let (other_meta, other_raw) = rqrr::Grid::new(Transposed(&grid.grid))
-                .get_raw_data()
-                .unwrap();
-            assert_eq!((meta.version.0, meta.ecc_level, meta.mask), (2, 1, 0));
+            let grid = symbol_grid(&colors);
+            let read = grid.read(false).unwrap();
+            let other_read = grid.read(true).unwrap();
+            assert_eq!((read.version, read.ec, read.mask), (2, EcLevel::L, 0));
             assert_eq!(
-                (other_meta.version.0, other_meta.ecc_level, other_meta.mask),
-                (2, 2, 2)
+                (other_read.version, other_read.ec, other_read.mask),
+                (2, EcLevel::H, 2)
             );
-            assert_eq!(rederive_sampled(&meta, &raw), malformed());
-            assert_eq!(rederive_sampled(&other_meta, &other_raw), other);
+            assert_eq!(rederive_oriented(&read), malformed());
+            assert_eq!(rederive_oriented(&other_read), other);
             let input = rescue_input(&grid).expect("both formats read");
             assert_eq!(input.rederived, Some(expected));
             assert_eq!((input.version, input.ec, input.mask), (2, EcLevel::L, 0));
-            assert_eq!(input.corners, super::corners(&grid));
-            assert_eq!(input.stream.bits, super::masked(&raw).bits);
-            assert_eq!(input.stream.bit_len, raw.len);
+            assert_eq!(input.corners, SOMEWHERE);
+            assert_eq!(input.stream.bits, read.stream.bits);
+            assert_eq!(input.stream.bit_len, read.stream.bit_len);
             assert!(!input.transposed);
             assert!(!input.inverted);
         }
@@ -1746,12 +1713,13 @@ mod tests {
             ),
             (2, 1, 0)
         );
-        let (meta, sampled) = grid.get_raw_data().unwrap();
-        let (other_meta, other_raw) = rqrr::Grid::new(Transposed(&grid.grid))
-            .get_raw_data()
-            .unwrap();
-        assert_eq!(rederive_sampled(&meta, &sampled), malformed());
-        let Rederived::Parsed { parsed, margin } = rederive_sampled(&other_meta, &other_raw) else {
+        let sampled = sample(grid);
+        assert_eq!(
+            rederive_oriented(&sampled.read(false).unwrap()),
+            malformed()
+        );
+        let Rederived::Parsed { parsed, margin } = rederive_oriented(&sampled.read(true).unwrap())
+        else {
             panic!("the actual transpose must independently verify");
         };
         assert_eq!(parsed.bytes.as_slice(), b"");
