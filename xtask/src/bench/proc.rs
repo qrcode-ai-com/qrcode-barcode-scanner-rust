@@ -26,10 +26,12 @@
 //!
 //! A stop is no time of the child's: every stop and continue moves the
 //! [`stop_epoch`], a watchdog restarts the wall cap of a call a stop fell
-//! into, and such a call is reported as interrupted — its caller discards
-//! and repeats it, never keeps it as a sample. SIGSTOP and SIGKILL of the
-//! harness itself cannot be handled: the parent guard of the workers and
-//! the CPU limit of one-shot children bound what then runs on.
+//! into and gives no wall verdict inside a pause's epoch (the harness runs
+//! again before its continue handler moves the epoch on), and such a call
+//! is reported as interrupted — its caller discards and repeats it, never
+//! keeps it as a sample. SIGSTOP and SIGKILL of the harness itself cannot
+//! be handled: the parent guard of the workers and the CPU limit of
+//! one-shot children bound what then runs on.
 //!
 //! No reused pid or group is ever signalled: the reaper first waits for
 //! the exit without reaping (`waitid(WNOWAIT)` — the pid, and with it the
@@ -167,6 +169,31 @@ static STOPS: AtomicU64 = AtomicU64::new(0);
 /// stop inside its wall interval.
 pub(crate) fn stop_epoch() -> u64 {
     STOPS.load(SeqCst)
+}
+
+/// The epoch the latest pause moved the stop epoch to (0: none yet).
+static PAUSED: AtomicU64 = AtomicU64::new(0);
+
+/// A pause moves the stop epoch on and records it: until a continue moves
+/// the epoch again, the run stands paused or is about to.
+#[cfg_attr(
+    not(all(
+        any(target_os = "macos", target_os = "linux"),
+        target_pointer_width = "64"
+    )),
+    allow(dead_code, reason = "only the caps platforms' handlers pause")
+)]
+fn pause_epoch() {
+    let epoch = STOPS.fetch_add(1, SeqCst).wrapping_add(1);
+    PAUSED.fetch_max(epoch, SeqCst);
+}
+
+/// Whether `epoch` is a pause's: the run stood stopped, or still stands
+/// so, inside it. The kernel continues every thread before the SIGCONT
+/// handler moves the epoch on, so a clock read in a pause's epoch may hold
+/// stopped time: no wall verdict is given there.
+fn paused_in(epoch: u64) -> bool {
+    epoch != 0 && PAUSED.load(SeqCst) == epoch
 }
 
 /// The resource failure that ended a call, if one did: the watchdog's
@@ -720,7 +747,7 @@ mod sys {
     /// first, then the harness — or the spawn in flight stops them all
     /// once its child is registered.
     extern "C" fn on_pause(_signal: i32) {
-        super::STOPS.fetch_add(1, super::SeqCst);
+        super::pause_epoch();
         super::live::each(SIGSTOP);
         if super::live::pause_now() {
             pause();
@@ -1134,9 +1161,9 @@ fn watchdog(pid: u32, watch: &Watch, sample: Sampler) {
             let epoch = stop_epoch();
             if epoch != watch.epoch.load(Acquire) {
                 watch.rearm(deadline, epoch);
-            } else if nanos(watch.base) >= deadline && stop_epoch() == epoch {
-                // past the wall with no stop in between: the clock read
-                // above holds no stopped time
+            } else if nanos(watch.base) >= deadline && stop_epoch() == epoch && !paused_in(epoch) {
+                // past the wall with no stop in between, outside a pause:
+                // the clock read above holds no stopped time
                 watch.killed.store(KILLED_WALL, Release);
                 sys::kill_group(pid);
                 return;
@@ -1613,7 +1640,7 @@ impl Server {
             let now = stop_epoch();
             if now != seen {
                 (since, seen) = (Instant::now(), now);
-            } else if since.elapsed() >= limit && stop_epoch() == seen {
+            } else if since.elapsed() >= limit && stop_epoch() == seen && !paused_in(seen) {
                 self.child.watch.killed.store(KILLED_WALL, Release);
                 return Err(self.died(started, wall, epoch));
             }
@@ -2293,16 +2320,27 @@ pub(crate) mod tests {
     /// wait did not end the failures: a child was still not seen stopped after 15 s on
     /// 27 November 2026, at the first pause only, and the bare `false` could not say which.
     fn stopped_within(pid: u32, stopped: bool) -> Result<(), String> {
+        seen_within(pid, |state| state.starts_with('T') == stopped)
+    }
+
+    /// The first [`state`] of `pid` that `agrees` within 15 s, or the last line `ps` gave.
+    fn seen_within(pid: u32, agrees: impl Fn(&str) -> bool) -> Result<(), String> {
         let started = Instant::now();
         let mut last = String::new();
         while started.elapsed() < Duration::from_secs(15) {
             last = state(pid);
-            if last.starts_with('T') == stopped {
+            if agrees(&last) {
                 return Ok(());
             }
             std::thread::sleep(Duration::from_millis(20));
         }
         Err(last)
+    }
+
+    /// Asleep in `sleep` (`comm` is a bare name on Linux, may be a path on macOS): past the
+    /// exec from its shell.
+    fn asleep(state: &str) -> bool {
+        state.starts_with('S') && state.ends_with("sleep")
     }
 
     fn signal(pid: u32, number: i32) {
@@ -2346,6 +2384,14 @@ pub(crate) mod tests {
     /// child's group, then the harness; SIGCONT continues both. Left to
     /// run, the child would go on uncapped while the harness's watchdogs
     /// stood still.
+    ///
+    /// The first pause waits for the child to be asleep in `sleep`. Sent
+    /// as soon as the helper named its child, it landed while the shell
+    /// was still becoming `sleep`, and on hosted macOS runners that stop
+    /// was lost: the child was seen running in `sleep` for the whole wait
+    /// (6 and 13 December 2026, at the first pause only), and the
+    /// confirmation, which sends the stop again, did not stop it either.
+    /// Most likely a stop racing an exec, not the pause this test judges.
     #[test]
     fn a_paused_harness_pauses_its_children() {
         let mut harness = helper("bench::proc::tests::pause_helper", "pause")
@@ -2355,7 +2401,7 @@ pub(crate) mod tests {
             .expect("helper");
         let victim = read_pid(harness.stdout.take().expect("stdout"), "victim ");
         let pid = harness.id();
-        let mut seen = Vec::new();
+        let mut seen = vec![(0, "child asleep", seen_within(victim, asleep))];
         for number in PAUSES {
             signal(pid, number);
             seen.push((number, "harness stopped", stopped_within(pid, true)));
@@ -2493,8 +2539,12 @@ pub(crate) mod tests {
         assert_eq!((status.code(), went), (Some(143), true));
     }
 
-    /// The helper side of the stop-and-wall test: one 0.8 s call under a
-    /// 1 s wall cap, its outcome printed.
+    /// The helper side of the stop-and-wall test: one 0.9 s call under a
+    /// 1 s wall cap, its outcome printed. The child writes the test's file
+    /// 0.1 s in, well after its call is armed, and has 0.8 s left for the
+    /// stop to land in. A stop in its first 0.4 s sleep leaves it a second
+    /// one to run after the continue: a call that ended at the continue
+    /// would never meet a watchdog that failed to restart its wall.
     #[test]
     #[ignore = "a helper process of a_stop_never_becomes_a_wall_failure"]
     fn wall_helper() {
@@ -2502,8 +2552,8 @@ pub(crate) mod tests {
             return;
         }
         guard_signals().expect("handlers");
-        println!("ready");
-        let done = run_once(&mut sh("sleep 0.8"), caps(64, Duration::from_secs(1))).expect("runs");
+        let call = "sleep 0.1; echo started > \"$QRSCAN_BENCH_TEST_FILE\"; sleep 0.4; sleep 0.4";
+        let done = run_once(&mut sh(call), caps(64, Duration::from_secs(1))).expect("runs");
         println!(
             "outcome {:?} {}",
             done.failure.map(|f| f.kind),
@@ -2511,33 +2561,105 @@ pub(crate) mod tests {
         );
     }
 
-    /// A stop inside a call is no time of the child's: a 0.8 s call under
-    /// a 1 s wall cap, stopped 0.3 s in for 1.5 s, ends with no failure —
-    /// its group stood stopped with the harness and the watchdog restarted
-    /// its wall — and is marked interrupted, for its caller to repeat.
+    /// A stop inside a call is no time of the child's: a 0.9 s call under
+    /// a 1 s wall cap, stopped for 1.5 s, ends with no failure — its group
+    /// stood stopped with the harness and the watchdog restarted its wall —
+    /// and is marked interrupted, for its caller to repeat.
+    ///
+    /// The test waits for what it needs instead of fixed delays: the child
+    /// to have started its call, then the harness to be seen stopped, and
+    /// only then counts the 1.5 s, so the stop outlasts the wall cap
+    /// however late a loaded machine handles it. The wall failure a loaded
+    /// ubuntu runner once gave here, after 1.8 s, right at the continue,
+    /// came from the watchdog, not the test: it had restarted the wall
+    /// inside the pause, then ran again before the continue handler moved
+    /// the stop epoch on ([`paused_in`]).
     #[test]
     fn a_stop_never_becomes_a_wall_failure() {
+        let file =
+            std::env::temp_dir().join(format!("qrscan-bench-wall-{}.started", std::process::id()));
+        let _ = std::fs::remove_file(&file);
         let mut harness = helper("bench::proc::tests::wall_helper", "wall")
+            .env("QRSCAN_BENCH_TEST_FILE", &file)
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()
             .expect("helper");
-        let mut lines = BufReader::new(harness.stdout.take().expect("stdout")).lines();
-        let ready = lines
-            .by_ref()
-            .map_while(Result::ok)
-            .any(|l| l.trim() == "ready");
-        std::thread::sleep(Duration::from_millis(300));
-        signal(harness.id(), PAUSES[0]);
-        std::thread::sleep(Duration::from_millis(1500));
-        signal(harness.id(), RESUME);
-        let outcome = lines
+        let pid = harness.id();
+        let started = Instant::now();
+        let mut running = false;
+        while !running && started.elapsed() < Duration::from_secs(15) {
+            running = std::fs::read_to_string(&file).is_ok_and(|t| t.trim() == "started");
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        let mut stopped = Err(String::from("never paused"));
+        if running {
+            signal(pid, PAUSES[0]);
+            stopped = stopped_within(pid, true);
+            std::thread::sleep(Duration::from_millis(1500));
+        }
+        signal(pid, RESUME);
+        let outcome = BufReader::new(harness.stdout.take().expect("stdout"))
+            .lines()
             .map_while(Result::ok)
             .find_map(|l| l.strip_prefix("outcome ").map(str::to_owned))
             .unwrap_or_default();
         let _ = harness.wait();
-        assert!(ready, "the helper started");
+        let _ = std::fs::remove_file(&file);
+        assert!(running, "the call started");
+        assert_eq!(stopped, Ok(()), "the harness was seen stopped");
         assert_eq!(outcome, "None true");
+    }
+
+    /// The helper side of the paused-epoch test: a call under a 0.2 s wall
+    /// cap whose watchdog restarted the wall in a pause's epoch, the pause
+    /// recorded as its handler records it but no process stopped — the
+    /// state between the kernel continuing the harness and the continue
+    /// handler. Its own process: the stop epoch it moves is global.
+    #[test]
+    #[ignore = "a helper process of no_wall_verdict_is_given_inside_a_pause"]
+    fn paused_wall_helper() {
+        if helper_role().as_deref() != Some("paused-wall") {
+            return;
+        }
+        let wait_for = |done: &dyn Fn() -> bool| {
+            let started = Instant::now();
+            while !done() && started.elapsed() < Duration::from_secs(15) {
+                std::thread::sleep(Duration::from_millis(5));
+            }
+        };
+        let child = Supervised::spawn(&mut sh("exec sleep 30"), 64 * MIB, None).expect("spawn");
+        child.watch.arm(Duration::from_millis(200));
+        pause_epoch();
+        wait_for(&|| child.watch.epoch.load(Acquire) == stop_epoch());
+        let rearmed = child.watch.epoch.load(Acquire) == stop_epoch();
+        // five watchdog looks past the restarted wall
+        std::thread::sleep(Duration::from_millis(700));
+        let paused = child.watch.cause();
+        STOPS.fetch_add(1, SeqCst);
+        wait_for(&|| child.watch.cause().is_some());
+        println!("outcome {rearmed} {paused:?} {:?}", child.watch.cause());
+    }
+
+    /// A watchdog gives no wall verdict in a pause's epoch: the harness
+    /// runs again before its continue handler moves the epoch on, and a
+    /// wall restarted inside the pause would otherwise read the stopped
+    /// time as the call's. Once the continue moves the epoch on, the
+    /// watchdog restarts the wall and kills at it again.
+    #[test]
+    fn no_wall_verdict_is_given_inside_a_pause() {
+        let mut harness = helper("bench::proc::tests::paused_wall_helper", "paused-wall")
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("helper");
+        let outcome = BufReader::new(harness.stdout.take().expect("stdout"))
+            .lines()
+            .map_while(Result::ok)
+            .find_map(|l| l.strip_prefix("outcome ").map(str::to_owned))
+            .unwrap_or_default();
+        let _ = harness.wait();
+        assert_eq!(outcome, "true None Some(Wall)");
     }
 
     /// The helper side of the interrupted-worker test: two measured calls

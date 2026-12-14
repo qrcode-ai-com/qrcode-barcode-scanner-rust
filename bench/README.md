@@ -321,10 +321,11 @@ The caps outlive the harness:
   signal that lands while a child is being started is held until the
   child is in the table, then acted on with it;
 - a stop is no time of the child's: the watchdog restarts the wall cap of
-  a call a stop fell into, and a call whose wall interval contains a stop
-  is discarded and repeated — never kept as a sample, never a failure —
-  as is a throughput pass or a cold start; the own-load allowance of the
-  gate restarts too;
+  a call a stop fell into and gives no wall verdict from a pause until the
+  continue that ends it is handled, and a call whose wall interval
+  contains a stop is discarded and repeated — never kept as a sample,
+  never a failure — as is a throughput pass or a cold start; the own-load
+  allowance of the gate restarts too;
 - workers — the generated library workers and both Node drivers — exit
   within about 50 ms once their parent changes, even mid-scan;
 - one-shot children (CLI scans, WASM tools) carry a kernel CPU-time limit
