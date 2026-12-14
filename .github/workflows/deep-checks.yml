@@ -46,6 +46,22 @@ jobs:
   # slowest of 85 shards at 90.7 min (16 above 70) and the slowest of 128
   # at 57.6 min (p90 47.9): more shards, the same wall.
   #
+  # 128→192: the dictionary-driven GS1 layer took the crates from 5239
+  # mutants (run 46879862457, 2026-12-02) to 5965 (run 47574757988,
+  # 2026-12-05) and 6438 (2026-12-09). Since then the slowest shard has
+  # taken 79 to 85 min, and runs 48222690222, 48978387741 and 49162772531
+  # lost shards 76, 70+75 and 29 at the wall. Builds are 77% of a shard's
+  # time (a mutant's build ~1 min, its tests ~8 s at the median). Run
+  # 48978387741's per-mutant costs (6438 mutants on 5b9baf9), replayed
+  # round-robin, put the slowest of 128 shards at 80.9 min (5 above 75)
+  # and the slowest of 192 at 54.6 min under the test timeout of the work
+  # step (60.3 at the old one). Runners differ: the baseline test took 102
+  # to 192 s on that one tree, and a shard's builds follow the same speed.
+  # With each shard drawn one of the 128 measured runners, the slowest of
+  # 192 stays under 64 min in 99 of 100 draws (160 shards: 74.7). 192
+  # shards cost ~2% more runner time than 128: 64 more baselines, less the
+  # shorter hangs.
+  #
   # The timeout lives on the WORK STEP, not the job: a job-level timeout
   # kills the upload-artifact step too — `if: always()` cannot save it —
   # and a timed-out shard then reports NOTHING (shards 0+5 vanished from
@@ -61,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 0..127: the `--shard N/128` of the work step and mutants-summary's
+        # 0..191: the `--shard N/192` of the work step and mutants-summary's
         # directory list name the same count.
         shard:
           - 0
@@ -192,6 +208,70 @@ jobs:
           - 125
           - 126
           - 127
+          - 128
+          - 129
+          - 130
+          - 131
+          - 132
+          - 133
+          - 134
+          - 135
+          - 136
+          - 137
+          - 138
+          - 139
+          - 140
+          - 141
+          - 142
+          - 143
+          - 144
+          - 145
+          - 146
+          - 147
+          - 148
+          - 149
+          - 150
+          - 151
+          - 152
+          - 153
+          - 154
+          - 155
+          - 156
+          - 157
+          - 158
+          - 159
+          - 160
+          - 161
+          - 162
+          - 163
+          - 164
+          - 165
+          - 166
+          - 167
+          - 168
+          - 169
+          - 170
+          - 171
+          - 172
+          - 173
+          - 174
+          - 175
+          - 176
+          - 177
+          - 178
+          - 179
+          - 180
+          - 181
+          - 182
+          - 183
+          - 184
+          - 185
+          - 186
+          - 187
+          - 188
+          - 189
+          - 190
+          - 191
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Forensic history of the silent runner deaths (6 runs, always the same
@@ -240,11 +320,28 @@ jobs:
       # mutated, and each mutant runs the tests of both (--test-package),
       # because the core's payload and wire tests kill GS1 mutants too, as
       # they did while the GS1 layer was a module of the core.
-      - name: cargo mutants (shard ${{ matrix.shard }}/128)
+      #
+      # --timeout-multiplier 3: a mutant's tests are stopped at 3× this
+      # shard's own baseline test (120 s at least), not at cargo-mutants'
+      # default 5×. Only the hangs reach it, the 15 timeout-structural
+      # entries of .cargo/mutants-dispositions.toml, which time out in every
+      # run since 2026-12-06; at 5× each held its shard 9 to 15 min, and 6 of
+      # the 8 shards of run 48978387741 that took 75 min or more carried one
+      # (shard 29 of run 49162772531 waited 855 s on one). Of the 7767 test
+      # phases that ended on their own (caught or missed) in runs
+      # 48978387741 and 49162772531, the slowest took 1.51× its shard's
+      # baseline test (a caught mutant) and the slowest full passing suite
+      # (a missed mutant) 1.06×: 3× keeps twice that margin. A multiple, not
+      # a fixed --timeout, because the baseline test of one tree took 102 to
+      # 192 s across runners. A hang is still a TIMEOUT judged against its
+      # disposition, never excluded (.cargo/mutants.toml); a test phase that
+      # would outlast 3× surfaces as an undispositioned TIMEOUT and fails the
+      # verdict, so a too-short timeout is loud, never hidden.
+      - name: cargo mutants (shard ${{ matrix.shard }}/192)
         run: |
           ulimit -v 6291456
           status=0
-          cargo mutants -p qrcode-ai-gs1 -p qrcode-barcode-scanner --test-package qrcode-ai-gs1,qrcode-barcode-scanner --in-place --cargo-arg=--locked --sharding round-robin --shard ${{ matrix.shard }}/128 --minimum-test-timeout 120 -- --all-features || status=$?
+          cargo mutants -p qrcode-ai-gs1 -p qrcode-barcode-scanner --test-package qrcode-ai-gs1,qrcode-barcode-scanner --in-place --cargo-arg=--locked --sharding round-robin --shard ${{ matrix.shard }}/192 --minimum-test-timeout 120 --timeout-multiplier 3 -- --all-features || status=$?
           echo "$status" > mutants-exit-code.txt
           case "$status" in
             0|2|3)
@@ -267,7 +364,7 @@ jobs:
             mutants-exit-code.txt
             mem-telemetry.log
 
-  # The mutation verdict: all 128 shards judged together. A missing or
+  # The mutation verdict: all 192 shards judged together. A missing or
   # unfinished shard, a baseline failure, a tool-level exit code, or any
   # MISSED / TIMEOUT mutant without a covering entry in
   # .cargo/mutants-dispositions.toml fails this job, and with it the run.
@@ -290,7 +387,7 @@ jobs:
           path: mutants-shards
       - name: the gate's own scenarios
         run: python3 scripts/check-mutants-outcome.py --self-test
-      # 0..127 spelled out (= the matrix): a shard whose artifact never
+      # 0..191 spelled out (= the matrix): a shard whose artifact never
       # arrived is a named failure, not a silently shorter list.
       - name: every missed or timed-out mutant is dispositioned
         if: ${{ !cancelled() }}
@@ -299,7 +396,7 @@ jobs:
           --dispositions .cargo/mutants-dispositions.toml
           --exclusions .cargo/mutants.toml
           --markdown "$GITHUB_STEP_SUMMARY"
-          mutants-shards/mutants-report-shard-{0..127}
+          mutants-shards/mutants-report-shard-{0..191}
 
   fuzz:
     runs-on: ubuntu-24.04
