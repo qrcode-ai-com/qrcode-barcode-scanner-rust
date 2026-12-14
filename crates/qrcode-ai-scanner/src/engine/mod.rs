@@ -319,6 +319,28 @@ thread_local! {
         const { std::cell::RefCell::new(None) };
 }
 
+#[cfg(all(test, feature = "engine-rqrr"))]
+thread_local! {
+    /// Test-only: while `Some`, every plane handed to an rqrr pass on this
+    /// thread, in order, repeats included: the planes of the plane corpus
+    /// (`rqrr_engine::plane_corpus`). The two calls of
+    /// `rqrr_engine::decode` record it before rqrr runs, the pass of
+    /// [`decode_narrowed`] (and so of [`decode_filtered`]) and that of
+    /// [`probe`]; a panic of rqrr leaves the plane recorded.
+    static QR_PLANES: std::cell::RefCell<Option<Vec<LumaImage>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Test-only: keeps `luma` while [`QR_PLANES`] records.
+#[cfg(all(test, feature = "engine-rqrr"))]
+fn record_qr_plane(luma: &LumaImage) {
+    QR_PLANES.with(|planes| {
+        if let Some(planes) = planes.borrow_mut().as_mut() {
+            planes.push(luma.clone());
+        }
+    });
+}
+
 /// Test-only: the injected panic of [`PROBE_PANICS`].
 #[cfg(all(test, feature = "engine-rxing"))]
 fn inject_probe_panic(filter: FormatFilter) {
@@ -445,6 +467,8 @@ pub(crate) fn decode_narrowed(
         FormatFilter::All | FormatFilter::QrFamily | FormatFilter::Only(Symbology::QrCode)
     ) || matches!(filter, FormatFilter::Set(set) if set.contains(Symbology::QrCode)))
         && let Some(pass) = run_engine(&mut outcome.panics, || {
+            #[cfg(test)]
+            record_qr_plane(luma);
             rqrr_engine::decode(luma, !matches!(filter, FormatFilter::Only(_)))
         })
     {
@@ -532,6 +556,8 @@ pub(crate) fn probe(
         // none is oriented (`rqrr_engine::decode`)
         #[cfg(feature = "engine-rqrr")]
         EngineKind::Rqrr if symbology == Symbology::QrCode => run_engine(&mut panics, || {
+            #[cfg(test)]
+            record_qr_plane(luma);
             rqrr_engine::decode(luma, false).found.iter().any(admits)
         }),
         _ => None,
@@ -674,6 +700,52 @@ mod tests {
             assert!(!made.accepted, "{symbology:?}");
             assert_eq!(made.panics, 0, "{symbology:?}");
         }
+    }
+
+    #[cfg(feature = "engine-rqrr")]
+    #[test]
+    fn every_plane_handed_to_rqrr_is_recorded_in_order() {
+        let (first, _) = qr_luma(b"https://qrcode-ai.com/first-plane", qrcode::EcLevel::M, 4);
+        let (second, _) = qr_luma(b"https://qrcode-ai.com/second-plane", qrcode::EcLevel::M, 3);
+        assert_ne!(first, second);
+        // which of the two each recorded plane is: 1, 2, or 0 for another
+        let recorded = |work: &dyn Fn()| {
+            QR_PLANES.with(|planes| planes.replace(Some(Vec::new())));
+            work();
+            let planes = QR_PLANES.with(|planes| planes.replace(None)).unwrap();
+            let which = |plane: &LumaImage| [&first, &second].iter().position(|p| *p == plane);
+            planes
+                .iter()
+                .map(|plane| which(plane).map_or(0, |i| i + 1))
+                .collect::<Vec<_>>()
+        };
+        let none = |_: &RawDetection| false;
+        // each pass that runs rqrr hands it its plane, repeats kept: every
+        // filter rqrr reads, a narrowed pass, a probe
+        let read = recorded(&|| {
+            decode_filtered(&first, FormatFilter::All);
+            decode_filtered(&second, FormatFilter::QrFamily);
+            decode_filtered(&first, FormatFilter::Only(Symbology::QrCode));
+            let set = Formats::of(&[Symbology::Code128, Symbology::QrCode]);
+            decode_filtered(&second, FormatFilter::Set(set));
+            decode_narrowed(&second, FormatFilter::All, |_| None);
+            probe(&first, Symbology::QrCode, EngineKind::Rqrr, &none);
+        });
+        assert_eq!(read, [1, 2, 1, 2, 2, 1]);
+        // the passes rqrr does not read hand it nothing
+        let unread = recorded(&|| {
+            decode_filtered(&first, FormatFilter::Only(Symbology::Code128));
+            decode_filtered(
+                &first,
+                FormatFilter::Set(Formats::of(&[Symbology::Code128])),
+            );
+            probe(&first, Symbology::MicroQrCode, EngineKind::Rqrr, &none);
+            probe(&first, Symbology::QrCode, EngineKind::Rxing, &none);
+        });
+        assert_eq!(unread, Vec::<usize>::new());
+        // and nothing is kept while nothing records
+        decode_filtered(&first, FormatFilter::All);
+        assert!(QR_PLANES.with(|planes| planes.borrow().is_none()));
     }
 
     #[cfg(feature = "engine-rxing")]

@@ -238,6 +238,14 @@ pub(super) fn correct_format(word: u16) -> Option<(EcLevel, u8)> {
 }
 
 #[cfg(test)]
+impl SampledGrid {
+    /// Whether each module sampled dark, row-major.
+    pub(super) fn modules(&self) -> &[bool] {
+        &self.modules
+    }
+}
+
+#[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 

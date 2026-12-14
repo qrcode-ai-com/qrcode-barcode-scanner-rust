@@ -17,6 +17,8 @@
 //! verify ([`rescue_input`]: a mirrored FNC1 symbol), decided once for at
 //! most [`MAX_CANDIDATES`] grids per pass.
 
+#[cfg(test)]
+mod plane_corpus;
 mod sampled;
 
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
