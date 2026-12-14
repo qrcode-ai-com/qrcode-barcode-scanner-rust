@@ -68,7 +68,7 @@ pub(super) struct Pass {
 /// stays within `255 * span²`: the reciprocal is exact while `255 * span³`
 /// fits 64 bits (a width of three million pixels), and the division itself
 /// answers past that.
-fn binarize(luma: &LumaImage) -> Vec<bool> {
+pub(super) fn binarize(luma: &LumaImage) -> Vec<bool> {
     let span = (luma.width() as usize / 8).max(1);
     let wide = span as u64;
     if span.is_power_of_two() {

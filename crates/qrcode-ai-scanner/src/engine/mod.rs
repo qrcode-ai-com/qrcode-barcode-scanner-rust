@@ -14,6 +14,13 @@ pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
 pub(crate) mod occurrence;
+// The scanner's own QR grid detector, built to replace rqrr's: its tests
+// compare it with rqrr until it is wired in its place.
+#[cfg_attr(
+    not(test),
+    allow(dead_code, reason = "not wired yet: rqrr still detects every grid")
+)]
+mod qr_grid;
 pub(crate) mod reconcile;
 #[cfg(feature = "engine-rqrr")]
 mod rqrr_engine;

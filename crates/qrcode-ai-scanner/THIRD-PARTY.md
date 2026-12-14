@@ -5,6 +5,8 @@ adapter derive from rxing 0.9.3 (`rxing-core/rxing`), a Rust port of ZXing, and
 retain their original Apache-2.0 copyright and license notices. The Apache
 license is included as `LICENSE-APACHE-2.0`. The GS1 validator uses Apache-2.0
 data and code of GS1 AISBL ([GS1 Barcode Syntax Dictionary](#gs1-barcode-syntax-dictionary)).
+The QR grid detector and the QR version table derive from rqrr, a Rust port of
+quirc, under MIT and ISC ([QR grid detector](#qr-grid-detector-rqrr-and-quirc)).
 
 The upstream repository is <https://github.com/rxing-core/rxing>.
 The versioned published crate source is available at
@@ -56,6 +58,80 @@ of the file:
 Remove this local copy when an upstream release preserves equal linear copies
 and stable reads through the scanner's adapter and its occurrence tests.
 
+## QR grid detector (rqrr and quirc)
+
+`src/engine/qr_grid/` ports the QR grid detector of rqrr 0.11.0
+(<https://github.com/WanzenBug/rqrr>, source at
+<https://docs.rs/crate/rqrr/0.11.0/source/>), a Rust port of quirc
+(<https://github.com/dlbeer/quirc>). rqrr is licensed
+`(MIT OR Apache-2.0) AND ISC`: its own code under MIT or Apache-2.0, at the
+user's choice, and what it derives from quirc under ISC. The scanner takes
+rqrr's code under MIT; both notices follow.
+
+- `mod.rs` (`Point`, `Perspective`) ports `src/identify/mod.rs` and
+  `src/geometry.rs`;
+- `bitmap.rs` ports the region labels and the flood fill of `src/prepare.rs`;
+- `finder.rs` ports the finder pattern detection of `src/detect.rs`.
+
+Local modifications change how values are computed, never which values: the
+binarizer's bitmap is read in place instead of copied; every region keeps an
+exact label instead of a 251-entry least-recently-used cache that fills
+evicted regions again; one flood records a ring's spans for both corner
+searches; where rqrr asserts, the port returns no value instead of
+panicking. The detector's tests (not compiled into the library) carry
+rqrr's own unit tests and its four finder test images, rewritten as text,
+and `rqrr_reference.rs`, a verbatim copy of rqrr's finder detection that the
+port is compared with.
+
+`src/matrix/version_db.rs` was extracted from rqrr 0.10.1's
+`src/version_db.rs` (quirc's version table), under the same terms.
+
+rqrr's MIT notice:
+
+```text
+Copyright 2019 Moritz Wanzenböck <moritz@wanzenbug.xyz>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject
+to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+quirc's ISC notice:
+
+```text
+quirc -- QR-code recognition library
+Copyright (C) 2010-2012 Daniel Beer <dlbeer@gmail.com>
+
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted, provided that the
+above copyright notice and this permission notice appear in all
+copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
+WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+```
+
 ## GS1 Barcode Syntax Dictionary
 
 The GS1 element-string validator is the crate `qrcode-ai-gs1`, which the scanner
@@ -83,6 +159,7 @@ qualifiers and data attributes from the dictionary.
 The compiled library, and so every binary and package built from the scanner,
 contains the dictionary table, the linters and their messages.
 
-This notice applies to the copied reader source and to the GS1 material above.
+This notice applies to the copied reader source, the ported QR grid detector
+and version table, and the GS1 material above.
 It does not change the license of the scanner or infer licensing terms for a
 consuming application.

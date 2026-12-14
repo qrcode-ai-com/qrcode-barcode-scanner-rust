@@ -2,8 +2,9 @@
 //! parameters per EC level.
 //!
 //! Mechanically extracted from rqrr 0.10.1 `version_db.rs` (quirc heritage ·
-//! Apache-2.0/MIT) — NOT hand-typed. Shared by the zigzag walk (function-
-//! pattern map + capacity) and the RS de-interleave (block structure). Pinned
+//! (MIT OR Apache-2.0) AND ISC, notices in `THIRD-PARTY.md`) — NOT
+//! hand-typed. Shared by the zigzag walk (function-pattern map + capacity)
+//! and the RS de-interleave (block structure). Pinned
 //! empirically by the clean-matrix test (any row error scrambles the RS
 //! syndromes of that version).
 
