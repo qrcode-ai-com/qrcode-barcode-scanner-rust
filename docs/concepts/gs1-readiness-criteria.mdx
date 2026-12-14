@@ -1,0 +1,138 @@
+---
+title: "GS1 readiness criteria and the tests"
+description: "Each line of GS1's solution provider 2D readiness criteria for retail point of sale, with the tests that cover it."
+---
+
+GS1 publishes the criteria a solution provider can self-assess against for
+retail point of sale's move to 2D barcodes: *Solution provider 2D
+readiness*, version 1.0.0, April 2025, at
+[ref.gs1.org](https://ref.gs1.org/sme-guidance/solution-provider-2d-readiness/).
+Its summary lists 23 lines in four groups: barcode creation and printing, POS
+scanners, verifiers, and connected data services. This page maps each line
+to the tests of this repository that cover it, and names the lines no test
+covers.
+
+This is a map of tests, not a self-attestation and not a GS1 certification.
+The scanner is a software library: it reads still images, and the browser
+package groups the reports of camera frames into items. It prints no symbol,
+grades no print quality on calibrated hardware and runs no resolver. Each
+criterion is cited by its heading and section and said in our own words; the
+GS1 document is the reference.
+
+A line is **covered** when a test holds the behavior it asks for, **partly**
+covered when a test holds part of it (the row names what is missing), and
+**not covered** when no test holds it.
+
+## Where the tests are
+
+| Name used below | File | Command |
+|---|---|---|
+| situations `r01`–`r35` | [`crates/qrcode-ai-scanner/tests/retail_situations.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/tests/retail_situations.rs) | `cargo test --locked -p qrcode-barcode-scanner --test retail_situations` |
+| `retail_modes` | [`crates/qrcode-ai-scanner/tests/retail_modes.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/tests/retail_modes.rs) | `cargo test --locked -p qrcode-barcode-scanner --test retail_modes` |
+| `retail.rs` | [`crates/qrcode-ai-scanner/src/retail.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/src/retail.rs), its `tests` module | `cargo test --locked -p qrcode-barcode-scanner --lib retail::tests` |
+| `payload.rs` | [`crates/qrcode-ai-scanner/src/payload.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/src/payload.rs), its `tests` module | `cargo test --locked -p qrcode-barcode-scanner --lib payload::tests` |
+| `exact_content` | [`crates/qrcode-ai-scanner/tests/exact_content.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/tests/exact_content.rs) | `cargo test --locked -p qrcode-barcode-scanner --test exact_content` |
+| `formats_option` | [`crates/qrcode-ai-scanner/tests/formats_option.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/tests/formats_option.rs) | `cargo test --locked -p qrcode-barcode-scanner --test formats_option` |
+| `scan_integration` | [`crates/qrcode-ai-scanner/tests/scan_integration.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/tests/scan_integration.rs) | `cargo test --locked -p qrcode-barcode-scanner --test scan_integration` |
+| GS1 crate | [`crates/qrcode-ai-gs1/src/tests.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/src/tests.rs), [`src/digital_link/tests.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/src/digital_link/tests.rs), [`src/syntax_tests/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/crates/qrcode-ai-gs1/src/syntax_tests) | `cargo test --locked -p qrcode-ai-gs1` |
+| camera `R1`–`R20` | [`crates/qrcode-ai-scanner-wasm/camera-retail.unit.test.mjs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner-wasm/camera-retail.unit.test.mjs), the retail window of the browser package's `/camera` entry | `node --test crates/qrcode-ai-scanner-wasm/camera-retail.unit.test.mjs` |
+| CLI | [`crates/qrcode-ai-scanner-cli/tests/cli.rs`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner-cli/tests/cli.rs) | `cargo test --locked -p qrcode-barcode-scanner-cli --test cli` |
+
+Each situation mirrors one test of the GS1 2D Barcodes in Retail test suite
+(release 1.1) with this project's own symbols
+([`fixtures/retail/RETAIL-FIXTURES.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/fixtures/retail/RETAIL-FIXTURES.md)).
+Its test is named after its id: `r05_qr_code_digital_link_gtin` replays
+`r05`. Every situation is scanned in the `full` and `frame` profiles, then
+again in modes 1, 2 and 3, and must report exactly what
+[`situations.json`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/fixtures/retail/situations.json)
+records. A camera test is cited by its number: `R3` is the test whose name
+starts with `R3 `.
+
+## POS scanners (§5)
+
+§5 first states three capabilities, then details the seven summary lines in
+§5.1. The Recognition line has two parts, given one row each.
+
+| Criterion | What it asks | Tests | Status |
+|---|---|---|---|
+| §5, several barcodes on one item | Process an item that carries more than one barcode with GS1 data, such as an EAN-13 and a GS1 DataMatrix of the same GTIN. | `r28`–`r35`; `retail_modes`: `a_upc_a_and_a_gs1_data_matrix_on_one_item_are_one_pack`, `an_ean13_and_a_data_matrix_digital_link_on_one_item_are_one_pack`, `two_gtins_in_one_image_are_two_packs_and_a_gtin_conflict`; `retail.rs`: `an_ean13_and_a_gs1_data_matrix_of_one_gtin_are_one_pack`; camera `R1`, `R2`, `R6` | Covered |
+| §5, identify the syntaxes | Tell a GS1 element string in a GS1 DataMatrix from a Digital Link URI in a Data Matrix or a QR Code. | `r04`–`r08` and `r13`–`r27`, each with its symbology identifier (`]d2`, `]d1` or `]Q1`) and payload kind (`gs1` or `gs1_digital_link`); `r11` and `r12`, which carry no GS1 data; `payload.rs`: `digital_link_carriers_are_qr_code_and_data_matrix_only`, `gs1_without_fnc1_is_sniffed_as_non_conformant` | Covered |
+| §5, convert Digital Link | Convert a Digital Link URI to a GS1 element string. | the mode 2 data of `r05`–`r07`, `r18`–`r27`, `r29`, `r30` and `r32`–`r35`; GS1 crate: `a_canonical_uri_converts_to_its_element_string_and_back`, `element_string_of_is_the_digital_link_element_string`; the payload's `element_string` in `exact_content`: `v6_a_qr_code_rendered_reversed_reads_as_the_digital_link_golden` | Covered |
+| Recognition (§5.1), read and transmit | Read, decode and transmit every retail barcode the General Specifications list: EAN/UPC, the GS1 DataBar retail family, GS1 DataMatrix, and Data Matrix or QR Code with a Digital Link URI. | `r01`–`r03` and `r09` (EAN-8, UPC-A, EAN-13, UPC-E), `r10` (DataBar Expanded Stacked), `r04` (GS1 DataMatrix), `r06` (Data Matrix with a Digital Link), `r05` (QR Code with a Digital Link); `exact_content`: `n8_a_databar_gtin_has_no_fnc1_key`, `p4_a_stacked_omnidirectional_databar_is_a_gtin`, `p5_databar_expanded_brackets_are_an_element_string`, `p8_a_databar_limited_is_its_gtin_14` | Covered |
+| Recognition (§5.1), non-GS1 carriers | Allow the scanner to be set to ignore data carriers that are not GS1. | `formats_option`: `a_mixed_image_reads_only_the_listed_symbologies`; `retail_modes`: `symbols_that_are_no_conformant_gs1_data_send_nothing`, `a_symbol_beside_the_item_that_carries_no_gs1_data_is_never_a_member`; `r11`, `r12`, `r33`, `r34` | Covered. The `formats` option stops an unlisted symbology from being read at all. The `retail` block never sends a symbol without conformant GS1 data, while `detections` still lists every symbol read. |
+| Reflectance (§5.1) | Read GS1 DataMatrix, Data Matrix and QR Code printed in normal and in reversed reflectance. | `r07` (QR Code), `r08` (GS1 DataMatrix); `exact_content`: `v1_a_reversed_gs1_datamatrix_reads_its_element_string`, `v2_a_gs1_datamatrix_rendered_reversed_reads_as_written`, `v3_a_reversed_datamatrix_reads_its_url`, `v4_a_reversed_datamatrix_reads_its_digital_link`, `v5_a_reversed_qr_code_reads_its_digital_link_with_no_measured_polarity`, `v6_a_qr_code_rendered_reversed_reads_as_the_digital_link_golden` | Covered |
+| Mode 1 supported (§5.1) | Once the first GTIN is read, from a linear or a 2D barcode, transmit it once and wait for the next item. | the mode 1 scans of `r01`–`r35`; `retail.rs`: `mode1_sends_the_gtin14_of_any_other_symbol`, `mode1_prefers_the_ean_upc_member_of_a_pack`, `both_modes_send_the_native_gtin_of_an_ean_upc_symbol`; camera `R1` (later frames of the item are absorbed), `R8` | Covered. A still image has no first read: mode 1 sends the item's GTIN at the length of its EAN/UPC symbol when it has one (13 digits for an EAN-13), else as 14 digits, and `gtin` always holds the 14 digits. The audible or visual signal is left to the application. |
+| Scan speed (§5.1) | Transmit one item's result within a set time of its barcode entering the field of view: under 300 ms for a bioptic scanner, under 500 ms for a presentation or handheld one. | none | Not covered. The retail tests scan with no budget. No test measures the time from a symbol entering a camera's view, which depends on the camera, the device and the host. |
+| Mode 2 supported (§5.1) | Give the 2D barcode priority: transmit the GTIN with its other data as a GS1 element string, and send the linear barcode's data when no 2D barcode is found. | the mode 2 scans of `r01`–`r35`, each `data` compared byte for byte, group separators included; `retail.rs`: `mode2_prefers_the_2d_symbol_then_more_elements_then_the_lowest_index`, `mode2_sends_the_element_string_of_each_source_kind`; `retail_modes`: `a_linear_symbol_alone_sends_its_native_digits_or_its_element_string`; camera `R2` (a 2D symbol inside the window is sent), `R3` (the linear symbol is sent at the window's end), `R5` | Covered |
+| Mode 3 supported (§5.1) | Transmit every GS1 retail barcode of the item in one scan, each after a generated 8-digit label identification. | the mode 3 scans of `r01`–`r35` and of every `retail_modes` fixture; `retail.rs`: `mode3_transmits_every_member_under_the_label_of_its_pack`, `a_label_is_the_rank_zero_filled_to_eight_digits`; camera `R18`, `R19`; CLI: `retail_flag_adds_the_transmission_and_rejects_typos` | Covered. A label is the pack's rank within one report. The camera window numbers the items of one session. |
+| Multiple source (§5.1) | Let the retailer choose what is sent: the GTIN alone or with its data, from one barcode or from all of them. | `retail.rs`: `mode_names_round_trip_and_a_typo_is_qrs_006`, `off_reports_nothing`; `retail_modes`: `off_is_every_profile_default_and_adds_no_key`; CLI: `retail_flag_adds_the_transmission_and_rejects_typos`; camera `R10` | Covered. The `retail` option picks mode 1 (the GTIN of one symbol), mode 2 (the GTIN and data of one symbol) or mode 3 (every symbol). |
+
+§5 puts GS1 Composite, GS1 DotCode and GS1 QR Code (an element string in a
+QR Code) out of scope. The scanner reads no DotCode. It reads a GS1 QR Code,
+and the linear part of a GS1 DataBar Composite but not its 2D component
+(`exact_content`: `p7_a_databar_linked_to_a_composite_component_is_published_with_its_gtin`).
+
+## Barcode creation and printing (§4)
+
+The scanner creates and prints no symbol, so no test covers these lines.
+Where the scanner checks the same rule on a symbol it reads, the row names
+that test.
+
+| Criterion | What it asks | Reading-side tests | Status |
+|---|---|---|---|
+| GS1 DataMatrix (§4.1) | Encode and print an ECC 200 GS1 DataMatrix: identifier `]d2`, FNC1 first, element string syntax, a size the General Specifications allow. | `r04`, `r08`, `r13`–`r17` read `]d2` symbols | Not covered |
+| Data Matrix (§4.2) | Encode and print an ECC 200 Data Matrix that carries a Digital Link URI, identifier `]d1`. | `r06`, `r23`–`r27` | Not covered |
+| QR Code (§4.3) | Encode and print a QR Code that carries a Digital Link URI, identifier `]Q1`, sized as ISO/IEC 18004 says. | `r05`, `r07`, `r18`–`r22` | Not covered |
+| GS1 SST (§4.4) | Keep the X-dimension, quiet zone and minimum print quality within the General Specifications' symbol specification tables for retail POS. | none: the scanner measures no X-dimension in millimetres and gives no conformant ISO/IEC 15415 grade ([spec/04](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/04-score.md) § The honesty line) | Not covered |
+| Element string syntax | Encode a GS1 DataMatrix in element string syntax. | `payload.rs`: `gs1_without_fnc1_is_sniffed_as_non_conformant`; `retail_modes`: `symbols_that_are_no_conformant_gs1_data_send_nothing` (GS1 data without FNC1 is not conformant and is not sent) | Not covered |
+| GS1 Digital Link URI syntax | Encode a Data Matrix or a QR Code in Digital Link URI syntax. | `payload.rs`: `digital_link_carriers_are_qr_code_and_data_matrix_only`, `a_digital_link_outside_its_carriers_is_not_conformant_and_keeps_its_data` | Not covered |
+
+## Verifiers (§6)
+
+The scanner is not a verifier. ISO/IEC 15426 sets accuracy requirements for
+verifier hardware that a library reading an uncalibrated image does not meet
+([spec/04](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/04-score.md)
+§ The honesty line).
+
+| Criterion | What it asks | Tests | Status |
+|---|---|---|---|
+| Recognition | Read, decode and deliver the same retail barcodes as a POS scanner. | the tests of Recognition (§5.1), read and transmit | Covered |
+| Alignment | Validate GS1 syntaxes, AI associations included, against the General Specifications and the Digital Link URI standard, or through the GS1 Barcode Syntax Resource. | GS1 crate: `release_and_counts` and `every_line_is_in_the_table` (the AI table generated from the Barcode Syntax Dictionary), `reference_vectors_pass` (its linter vectors), `reference_bracketed_cases_in_transmitted_form` and `reference_scan_data_cases` (its parser and association cases), `qualifiers_out_of_order_or_foreign_to_the_key_are_an_issue` (the Digital Link grammar) | Covered |
+| GS1 SST | Offer a setting for symbol specification table 1 or table 3. | none | Not covered |
+| Reporting, linear | Report a minimum set of ISO/IEC 15416 parameters and GS1 parameters for each retail linear barcode. | the report gives the decoded data, the syntax used (payload kind), the syntax verdict (`conformant`, `issues`) and the elements: `r01`–`r03`, `r09`, `r10`; `payload.rs`: `a_databar_is_its_gtin_14`, `databar_expanded_brackets_denote_an_element_string` | Partly: no ISO/IEC 15416 parameter, and no X-dimension, height, width, quiet zone or human-readable check |
+| Reporting, 2D | Report a minimum set of ISO/IEC 15415 parameters and GS1 parameters for each retail 2D barcode. | the same GS1 parameters for 2D symbols: `r04`–`r08`, `r13`–`r27`; for a QR Code only, an ISO 15415-informed card with unused error correction: `scan_integration`: `iso15415_grade_card_on_a_clean_symbol`, `uec_margin_ships_in_the_report` | Partly: the card is diagnostics, not a verifier grade; no card for Data Matrix; no grid nonuniformity, matrix size, X-dimension, company prefix validity or human-readable check |
+
+## Connected data services (§8)
+
+| Criterion | What it asks | Tests | Status |
+|---|---|---|---|
+| Terminology | Use precise names for the retail 2D barcodes, and keep "GS1 QR Code" for a QR Code with an element string. | none | Not covered: no test checks wording |
+| Internet domain name | Create and manage Digital Link URIs on the brand's own domain. | GS1 crate: `digital_link_works_on_any_domain`, `the_standards_examples_are_conformant_on_any_host_and_stem` (a Digital Link is read on any domain) | Not covered: the public writer, `digital_link_of`, writes on `https://id.gs1.org` only, and nothing manages a domain |
+| Redirection | Redirect from the Digital Link URI to information about the item. | none | Not covered: the scanner never fetches a URI |
+| Beyond the GTIN | Build Digital Link URIs that carry AIs beyond the GTIN, as the standard says, ideally with the GS1 Barcode Syntax Resource. | GS1 crate: `generation_puts_the_longest_qualifier_sequence_in_the_path`, `query_attributes_follow_the_lexical_order_of_their_ais_both_ways`, `a_canonical_uri_converts_to_its_element_string_and_back` | Covered: the URIs carry qualifiers and data attributes, checked against an AI table generated from the Barcode Syntax Dictionary; the Syntax Engine itself is not used |
+| Resolver (optional) | If a resolver is offered, make it conform to the GS1 resolver standard. | none | Not covered: there is no resolver |
+
+## Count
+
+| Group | Rows | Covered | Partly | Not covered |
+|---|---|---|---|---|
+| POS scanners | 11 | 10 | 0 | 1 |
+| Barcode creation and printing | 6 | 0 | 0 | 6 |
+| Verifiers | 5 | 2 | 2 | 1 |
+| Connected data services | 5 | 1 | 0 | 4 |
+| **Total** | **27** | **13** | **2** | **12** |
+
+The 27 rows are the 23 summary lines, the three capabilities §5 states
+before its detail, and the second part of Recognition.
+
+## Beyond the criteria
+
+The retail tests also hold rules that other GS1 documents set. An EAN/UPC
+symbol that carries a Restricted Circulation Number is set aside, never
+packed (`retail_modes`:
+`an_rcn_linear_and_a_gtin_2d_symbol_are_one_pack_and_one_number_set_aside`;
+camera `R13`–`R17`). Two symbols of one item that state an attribute with
+different values are listed in the pack's `conflicts` (`retail.rs`:
+`a_lot_and_an_expiry_that_differ_are_conflicts_of_the_pack`; camera `R7`).
+The modes, the packs and the camera window are described in
+[GS1 & retail readiness](/concepts/gs1#items-with-several-barcodes).

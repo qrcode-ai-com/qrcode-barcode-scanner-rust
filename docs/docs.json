@@ -35,6 +35,7 @@
               "concepts/pipeline",
               "concepts/scoring",
               "concepts/gs1",
+              "concepts/gs1-readiness-criteria",
               "concepts/security"
             ]
           },
