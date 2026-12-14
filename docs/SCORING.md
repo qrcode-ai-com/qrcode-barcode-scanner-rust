@@ -73,7 +73,7 @@ geometry ⇒ `structural: null`, no cap.
 
 The ISO 15415 *Unused Error Correction* computed from a sampled bitstream
 of the symbol (rqrr's own, or the scanner's sampling of the image, below):
-zigzag replay → unmask → ISO 18004 §8.6 de-interleave →
+zigzag replay → unmask → ISO 18004 §7.6 de-interleave →
 per-block RS syndromes → Berlekamp-Massey degree = exact corrected-error
 count `t`. `margin = 1 − 2t/d` (worst block, `d` its parity codewords;
 ISO uses `d − p`, see the known limits) · grades A ≥0.62 · B ≥0.50 ·

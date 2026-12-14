@@ -505,7 +505,7 @@ place can be rescued.
 
 Per candidate:
 
-1. **Unmask + de-interleave** the sampled bitstream (ISO 18004 §8.6 —
+1. **Unmask + de-interleave** the sampled bitstream (ISO 18004 §7.6 —
    exact gather, not the quirc round-slip).
 2. **Per-codeword confidence**: worst |sample − threshold| margin over the
    codeword's 8 modules, sampled at module centers through the detection

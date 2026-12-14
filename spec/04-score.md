@@ -161,7 +161,7 @@ errors-only decode at the acceptance limit caps at 47 to 91 instead
 ISO 15415 *Unused Error Correction* computed from a sampled bitstream of
 the symbol — the geometry engine's own or, from contract v6, the scanner's
 sampling of the image when it reads a wider margin (§ The correction
-margin): zigzag replay → unmask → ISO 18004 §8.6 de-interleave →
+margin): zigzag replay → unmask → ISO 18004 §7.6 de-interleave →
 per-block RS syndromes → Berlekamp-Massey degree = EXACT corrected-error
 count `t`. `margin = 1 − 2t/d` over the worst block, `d` its parity
 codewords.

@@ -276,7 +276,7 @@ pub(crate) fn attempt(luma: &LumaImage, candidate: &RescueCandidate) -> Option<R
 }
 
 /// RS-correct every block and concatenate its data codewords — the data
-/// stream of ISO 18004 §8.6 — with what each block's correction spent.
+/// stream of ISO 18004 §7.6 — with what each block's correction spent.
 /// `erasures_for` marks each block's erasure power positions; `reserved` is
 /// the Annex B misdecode-protection count the acceptance keeps out of the
 /// correction budget. `None` when a block is beyond capacity or past that

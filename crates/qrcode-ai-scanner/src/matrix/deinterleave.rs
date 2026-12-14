@@ -1,4 +1,4 @@
-//! Reed-Solomon block de-interleave — the ISO 18004 §8.6 round-robin split of
+//! Reed-Solomon block de-interleave — the ISO 18004 §7.6 round-robin split of
 //! the interleaved codeword stream back into per-block `data ++ ec`.
 //!
 //! Shared substrate: the UEC margin (`score::uec`) counts errors per block, and
@@ -15,7 +15,7 @@ pub(crate) struct Block {
     pub(crate) origins: Vec<usize>,
 }
 
-/// De-interleave per the ISO 18004 §8.6 round-robin: data round `j` emits
+/// De-interleave per the ISO 18004 §7.6 round-robin: data round `j` emits
 /// one codeword per block that still has a `j`-th data codeword (small
 /// blocks exhaust first), then EC rounds cover every block uniformly.
 ///
