@@ -1,0 +1,8 @@
+# Files under docs/ that are read on GitHub, not pages of the site. Their
+# relative links point into the repository (../spec/, a sibling README) and
+# stay on the tag a reader opened, so they are kept out of the site and out
+# of `mint broken-links` instead of being rewritten as absolute URLs. Every
+# link to them, the site's included, is a GitHub URL.
+ARCHITECTURE.md
+SCORING.md
+assets/**/*.md
