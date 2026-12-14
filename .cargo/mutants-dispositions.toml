@@ -348,6 +348,19 @@
 # retail and payload code are without an entry: deep-checks run 49162772531
 # is their measure. Still 63 equivalent · 15 timeout-structural · 1 debt.
 
+# Pruned (2026-12-14) on the tree of the commit that carries this
+# paragraph: the last debt, scan_line's `i + 1` -> `i * 1` (multi_reader.rs,
+# then 418:28). It differed only for a coordinate that is not finite, where
+# the original's line depended on the order of the reader's points. The
+# contract is now that such a point is left out: scan_line keeps the finite
+# points, its line no longer depends on their order, and the unit test
+# a_point_that_is_not_finite_never_changes_the_scan_line holds it for NaN
+# and both infinities in every position. The mutant, now at 421:27, only
+# adds zero-long self-pairs and is equivalent. cargo-mutants 27.0.0 on the
+# 13 mutants of scan_line, against the tests of multi_reader.rs: 11 caught
+# (the new `&&` of the finiteness filter among them), 1 unviable, this one
+# missed. Now 64 equivalent · 15 timeout-structural · 0 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -504,6 +517,17 @@ category = "equivalent"
 reason = """\
   differs only at length == 0, and the f64 hypot of f32 differences is 0 only when both are 0: \
   cross / length is then NaN and NaN >= -1.0 is false, the original's verdict for that edge"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
+line = 421
+column = 27
+mutation = "replace + with * in scan_line"
+category = "equivalent"
+reason = """\
+  scan_line leaves out every point with a coordinate that is not finite, so `i * 1` only adds each \
+  finite point paired with itself: zero long, never longer than a real pair, and a line under one \
+  pixel is refused either way"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/occurrence.rs"
@@ -1199,15 +1223,3 @@ reason = """\
   the walk meets the same sequence again without end — TIMEOUT in run 47841626948"""
 
 # ── debt ────────────────────────────────────────────────────────────────────
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 418
-column = 28
-mutation = "replace + with * in scan_line"
-category = "debt"
-reason = """\
-  for finite points `i * 1` only adds zero-length self-pairs, giving the same line; it differs for \
-  a non-finite coordinate ([(0,0),(NaN,0),(100,0)] gives None instead of Some), where the \
-  original's answer depends on point order. Decide the non-finite contract (dropping such points \
-  makes the mutant equivalent), then pin it"""

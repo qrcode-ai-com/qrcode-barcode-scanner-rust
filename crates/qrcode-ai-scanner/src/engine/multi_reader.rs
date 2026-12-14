@@ -411,11 +411,14 @@ fn boxes_meet(a: &[rxing::Point], b: &[rxing::Point]) -> bool {
     ax0 <= bx1 && bx0 <= ax1 && ay0 <= by1 && by0 <= ay1
 }
 
-/// The two farthest points of a linear read.
+/// The two farthest points of a linear read. A point with a coordinate that
+/// is not finite has no distance to any other: it is left out, so the line
+/// never depends on the order in which the reader gave its points.
 fn scan_line(points: &[rxing::Point]) -> Option<[Point; 2]> {
+    let finite = |p: &&rxing::Point| p.x.is_finite() && p.y.is_finite();
     let mut best: Option<([Point; 2], f32)> = None;
-    for (i, a) in points.iter().enumerate() {
-        for b in &points[i + 1..] {
+    for (i, a) in points.iter().enumerate().filter(|(_, a)| finite(a)) {
+        for b in points[i + 1..].iter().filter(finite) {
             let length = (a.x - b.x).hypot(a.y - b.y);
             if best.is_none_or(|(_, own)| length > own) {
                 best = Some(([Point { x: a.x, y: a.y }, Point { x: b.x, y: b.y }], length));
@@ -1449,6 +1452,34 @@ mod tests {
         );
         assert_eq!(line(&[(10.0, 10.0), (10.5, 10.5)]), None);
         assert_eq!(line(&[(10.0, 10.0)]), None);
+    }
+
+    #[test]
+    fn a_point_that_is_not_finite_never_changes_the_scan_line() {
+        let line = |points: &[(f32, f32)]| {
+            let points: Vec<_> = points.iter().map(|&(x, y)| point(x, y)).collect();
+            scan_line(&points).map(|ends| ends.map(|p| (p.x, p.y)))
+        };
+        // wherever the point that is not finite stands, the line is the
+        // farthest pair of the finite points
+        let finite_line = Some([(10.0, 10.0), (110.0, 10.0)]);
+        for bad in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert_eq!(
+                line(&[(bad, 10.0), (10.0, 10.0), (110.0, 10.0)]),
+                finite_line
+            );
+            assert_eq!(
+                line(&[(10.0, 10.0), (bad, 10.0), (110.0, 10.0)]),
+                finite_line
+            );
+            assert_eq!(
+                line(&[(10.0, 10.0), (110.0, 10.0), (10.0, bad)]),
+                finite_line
+            );
+            // with fewer than two finite points there is no line
+            assert_eq!(line(&[(bad, 10.0), (10.0, 10.0)]), None);
+            assert_eq!(line(&[(bad, bad), (bad, 10.0)]), None);
+        }
     }
 
     /// PDF417's eight vertices [TL, BL, TR, BR, …] of rows 20 to 60.
