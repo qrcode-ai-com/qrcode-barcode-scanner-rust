@@ -37,12 +37,15 @@ address Canva gives it. The engine reads the image in the app's panel, in the br
 has no cookies and no storage, and keeps nothing after you close it.</dd>
 
 <dt id="adobe-express">Adobe Express add-on</dt>
-<dd>Version 0.1.3 is named QR Code AI Scanner. The 0.1.6 development panel uses
-QR Code &amp; Barcode Scanner. The add-on loads the SDK from Adobe. When you scan a design, the add-on asks
-Express for page previews. A worker in your browser reads those previews or a local image
-you select. The add-on does not upload the image to a scanning service, send decoded or expected
-text to QR Code AI, or open decoded links. It sets no cookies, records no analytics and saves
-no scan history. Close the panel when you finish checking a sensitive value. Adobe Express handles its own accounts and cloud documents separately.
+<dd><strong>QR Code Barcode Scanner</strong> 0.1.9 loads the Adobe Express SDK from Adobe.
+When you scan a design, the add-on asks Express for page previews. A worker in your browser
+reads those previews or an image file you select. The add-on does not upload images to
+a scanning service, send decoded or expected text to QR Code AI, or open decoded links.
+It sets no cookies, records no analytics and saves no scan history.
+The optional regional tools open qrcode-ai.com only when you select a link. The link
+contains the selected region and tool path. It contains neither your image nor the scanned
+or expected text. Close the panel when you finish checking a sensitive value.
+Adobe Express handles its own accounts and cloud documents separately.
 <a href="/support/#adobe-express">Express guide</a>.</dd>
 
 <dt id="photoshop">Photoshop plugin</dt>
