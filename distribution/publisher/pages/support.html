@@ -4,24 +4,24 @@
 integration, or <a href="#security">report a security issue privately</a>.</p>
 
 <h2 id="adobe-express">Check QR codes and barcodes in Adobe Express</h2>
-<p>Open a design and choose <strong>Add-ons</strong> in the left panel. If you have access,
-look for <strong>QR Code AI Scanner</strong> in the submitted 0.1.3 build. The next
-development build (0.1.6) uses <strong>QR Code &amp; Barcode Scanner</strong> in the panel,
-as did 0.1.2. The instructions below use the English controls. In 0.1.6 the panel
-follows the Express language when available. Choose
-<strong>Language</strong> to change it for the current session.</p>
-<p><a href="#regional-tools">Find QR and barcode readers, generators and examples by region</a>.</p>
+<p>In Adobe Express, open a design and choose <strong>Add-ons</strong>. If you have access,
+look for <strong>QR Code Barcode Scanner</strong> by QR Code AI. In version 0.1.9, the panel
+heading reads <strong>QR Code &amp; Barcode Scanner</strong>. The panel follows your Express
+language when available. Use <strong>Language</strong> to change the language and region
+for the current session.</p>
 <ol>
-<li>To check a label, enter its exact value in <strong>Expected text</strong>. Leave it empty
-if you only want to read the codes.</li>
-<li>Choose <strong>Scan this page</strong> for one page. For a batch, choose
-<strong>Scan all pages</strong> in 0.1.3 or <strong>Scan first 20 pages</strong> in 0.1.6.
-Both stop after page 20. Open each later page and scan it individually.</li>
-<li>Read the format and text under each page. For the first available scan report, expand
-<strong>Full report of the first image</strong> in 0.1.3 or <strong>Full report</strong> in 0.1.6.</li>
+<li>To check a label or a link, enter its exact value in <strong>Expected text</strong>.
+Leave it empty to see the decoded values without a comparison.</li>
+<li>Choose <strong>Scan this page</strong> for one page or <strong>Scan first 20 pages</strong>
+for a batch. For page 21 and beyond, open each page and scan it individually.</li>
+<li>Check the format and decoded value under each page. Expand <strong>Full report</strong>
+for the first available scan report.</li>
 </ol>
-<p>The scanner sees the rendered design. If another element covers the code, or the code looks
-tiny on the page, try the original file with <strong>Scan an image file</strong>.</p>
+<p>The scanner sees the rendered design. If the code is tiny or another element covers it,
+try <strong>Scan an image file</strong> with the original PNG, JPEG, WebP or GIF up to 32 MiB.</p>
+<p>Where available, expand <strong>QR Code AI</strong> below the report to open one of six
+tools for your region. These links are independent of the scanned content.
+You can also <a href="#regional-tools">find readers, generators and examples by region</a>.</p>
 <h3 id="example">Try a two-code label</h3>
 <p>Download the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png">sample label from GitHub</a>
 and place it on the first page of a design. Add a blank second page. Enter <code>STOCK-4827</code>
