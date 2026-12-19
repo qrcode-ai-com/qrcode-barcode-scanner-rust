@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-canva",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Canva app that reads the QR codes and barcodes of a selected image with the published WASM",
   "type": "module",
@@ -18,7 +18,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "config": {
-    "wasmSha256": "874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef"
+    "wasmSha256": "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -33,8 +33,7 @@
     "@canva/design": "3.0.0",
     "@canva/error": "2.2.2",
     "@canva/intents": "2.9.0",
-    "@canva/platform": "2.2.3",
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.13.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "7.1.14"

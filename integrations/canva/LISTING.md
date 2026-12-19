@@ -1,6 +1,6 @@
 # Canva listing kit
 
-Everything the owner needs to create, list and submit the QR Code & Barcode Scanner app in the
+Everything the owner needs to create, list and submit the QR Barcode Scanner app in the
 Canva Developer Portal. Nothing here has been sent to Canva: creating the app, accepting Canva's
 terms, uploading the file and submitting it are the owner's steps, in the order below.
 
@@ -14,7 +14,7 @@ Canva's pages behind these values, read on 21 November 2026:
 
 ## The licenses in the file
 
-`dist/app.js` combines engine 0.13.0 (`MIT AND Apache-2.0`, with its GS1 NOTICE) with Canva's packages, whose
+`dist/app.js` combines engine 0.14.0 (`MIT AND Apache-2.0`, with its GS1 NOTICE) with Canva's packages, whose
 license allows their use on the Canva Platform only. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists
 every part. The license decision that version 0.1.0 needed, with the AGPL engine 0.11.0, no longer
 applies.
@@ -24,10 +24,9 @@ applies.
 | What | Value |
 | --- | --- |
 | File | `integrations/canva/dist/app.js`, from the `canva-app` artifact of the `integration-canva` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
-| Size | 4,470,803 bytes; Canva's limit is 5 MB |
-| SHA-256 | `9b9789b239ded28357d5243e8c24b5ff1b02c67182c3054c3eba86f71ebc9c40` |
-| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
-| Strings for translation | `integrations/canva/dist/messages_en.json`, 55 strings, SHA-256 `a3cf728437f018e14a9cae8c9f3503c3fbd4aa2626e0d40aadfaeeeecd6f12d1` |
+| Size and SHA-256 | Use `app.bytes` and `app.sha256` from the same run's `build/build-receipt.json`. Maximum 5,000,000 bytes. |
+| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
+| Strings for translation | `integrations/canva/dist/messages_en.json`. Compare with `messages.sha256` in the same receipt. |
 
 The build gives the same bytes from the same lockfile; `build/build-receipt.json` of the run
 records both hashes. Compare them with the file before uploading it.
@@ -47,17 +46,15 @@ The same intent and permissions are in [canva-app.json](canva-app.json) for the 
 
 ## Listing text
 
-**App name.** `QR Code & Barcode Scanner`, the product's public name. Canva advises names under 10
-characters and says longer ones may not display in full; the owner decides whether to keep the
-full name or choose a shorter one. The name must not contain "Canva".
+**App name** · QR Barcode Scanner
 
-**Short description** (one sentence, starts with a verb, no final punctuation):
+**Short description**
 
-> Read the QR codes and barcodes in an image of your design
+> Scan QR codes and barcodes in your design
 
-**Description** (two or three sentences, plain text, no links):
+**Description**
 
-> Select an image in your design and scan it to see each QR code and barcode it holds, with its format and its exact text. You can type the text you expect, and each code shows whether it matches, character for character. The open-source QR Code & Barcode Scanner engine by QR Code AI runs inside the app, so the image is not sent to any other service.
+> Check a flyer or label before you print. Select an image to see each code’s format and decoded value, then compare the link or product number with the one you expect. Scanning runs in your browser.
 
 **Category.** The owner picks the closest one in the form's list.
 
@@ -69,23 +66,23 @@ workflow's `canva-app` artifact.
 | Field | File | Size |
 | --- | --- | --- |
 | App icon | `build/listing/icon-512.png` | 512 x 512, full bleed, opaque, square corners, no text |
-| Featured image 1 | `build/listing/featured-1.png` | 2400 x 1800 (4:3): the mixed test image beside the panel, light theme |
-| Featured image 2 | `build/listing/featured-2.png` | 2400 x 1800 (4:3): the same, dark theme |
+| Featured image 1 | `build/listing/featured-1.png` | 2400 × 1800 · sample |
+| Featured image 2 | `build/listing/featured-2.png` | 2400 × 1800 · selected label |
+| Featured image 3 | `build/listing/featured-3.png` | 2400 × 1800 · results |
 
-The panel in the featured images is the built `dist/app.js`, captured in the test page that stands
-in for Canva's panel.
+Each image pairs a capture of the current panel under the test host with the actual label.
+Keep the entire panel visible. Do not add headlines or a publisher logo.
 
 ## Links
 
 | Field | Value |
 | --- | --- |
-| Terms and conditions URL | `https://qrcode-ai-com.github.io/terms/` (live after the owner's review) |
-| Privacy policy URL | `https://qrcode-ai-com.github.io/privacy/` (live after the owner's review) |
-| Support URL | `https://qrcode-ai-com.github.io/support/` (live after the owner's review) |
+| Terms and conditions URL | `https://qrcode-ai-com.github.io/terms/` |
+| Privacy policy URL | `https://qrcode-ai-com.github.io/privacy/` |
+| Support URL | `https://qrcode-ai-com.github.io/support/` |
 | Company website URL | `https://qrcode-ai.com/` |
 
-Canva requires the four, reachable without an account. The three policy pages returned 404 on
-21 November 2026: publish them before submitting.
+Verify all four pages without signing in. The three publisher pages must identify QR Barcode Scanner by name.
 
 ## Privacy and data use answers
 
@@ -93,15 +90,15 @@ Canva requires the four, reachable without an account. The three policy pages re
 - **Network:** the app downloads the original file of the selected image from the temporary URL
   that Canva gives it, and makes no other request. The test checks this.
 - **Where the image goes:** nowhere. The engine reads it inside the app's panel, in the browser.
-- **Decoded content:** shown as text in the panel. A decoded link is never opened; the only link
-  the app opens is its source code repository, through Canva's `requestOpenExternalUrl`, after the
-  user clicks it.
+- **Decoded content:** readings appear as plain text. The panel has no external links.
 
 ## Testing instructions for the reviewer
 
-Paste into **Release > Testing instructions**:
-
-> No account or login is needed. Add an image that holds a QR code or a barcode to a design, for example a QR code made with any QR code generator. Open the app, select the image, and click Scan selected image. The app lists each code with its format and exact text. Choose Fast, Frame or Full to change the scanning profile, and type the text you expect in Expected text to see Matches or Differs on each code. Select an image with no code to see the empty state.
+Open QR Barcode Scanner in a blank design. Set Expected text to `STOCK-4827`, then scan the sample.
+Code 128 matches and the QR code `https://qrc-ai.com/76xMa` differs.
+Upload the [original PNG](examples/packing-label/studio-dispatch-packing-label.png) and select the image.
+Test Fast, Frame and Full, show and hide the report, select a photo with no code, then deselect it.
+Repeat in a Canva Doc and check both themes.
 
 ## The owner's steps, in order
 
@@ -112,7 +109,7 @@ Paste into **Release > Testing instructions**:
    will own the app, and read the
    [Terms of Use](https://www.canva.com/policies/terms-of-use/) and the
    [Canva Developer Terms](https://www.canva.com/policies/canva-developer-terms/).
-4. In **Your apps**, create an app for the public audience.
+4. In **Your apps**, open the existing QR Barcode Scanner draft.
 5. Enable the design editor intent and both mandatory read permissions listed above.
 6. Upload `dist/app.js` as the app's bundle, after checking its SHA-256.
 7. Upload `dist/messages_en.json` where the portal takes the app's UI strings for translation.
