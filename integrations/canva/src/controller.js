@@ -30,6 +30,7 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     engineVersion: null,
   };
   let latest = null;
+  let generation = 0;
   const listeners = new Set();
   const set = (change) => {
     state = { ...state, ...change };
@@ -40,8 +41,11 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     scope: 'image',
     onChange: (event) => {
       latest = event;
-      if (state.sample && event.count > 0) {
-        set({ selected: event.count, sample: false, phase: 'ready', items: [], error: null });
+      // A same-size replacement is still a new selection. Drop the previous report
+      // and ignore any outstanding read, including a failure arriving after a new scan.
+      if (state.engineVersion && !(state.sample && event.count === 0)) {
+        generation += 1;
+        set({ selected: event.count, sample: false, phase: 'ready', items: [], error: null, profile: null });
       } else {
         set({ selected: event.count });
       }
@@ -59,11 +63,13 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     }
   })();
 
-  async function readOne(image, profile) {
+  async function readOne(image, profile, current) {
     try {
       const url = image.url ?? (await canva.getTemporaryUrl({ type: 'image', ref: image.ref })).url;
+      if (!current()) return null;
       const { bytes, format } = await readImage(url, fetchImpl);
       await pause(); // let the panel paint "scanning" before the engine holds the thread
+      if (!current()) return null;
       const started = Date.now();
       const report = engine.scan(bytes, profile, BUDGET_MS);
       return { format, bytes: bytes.length, ms: Date.now() - started, report, error: null };
@@ -76,7 +82,9 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
 
   async function scan(profile, sampleUrl) {
     if (!PROFILES.includes(profile)) throw new TypeError(`unknown profile ${profile}`);
-    if (!(await loaded)) return;
+    const id = ++generation;
+    const current = () => generation === id;
+    if (!(await loaded) || !current()) return;
     const number = state.scan + 1;
     if (!sampleUrl && (!latest || state.selected === 0)) {
       set({ scan: number, profile, phase: 'error', items: [], error: { kind: 'no-selection' } });
@@ -85,15 +93,17 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     set({ scan: number, profile, sample: Boolean(sampleUrl), phase: 'scanning', items: [], error: null });
     const items = [];
     if (sampleUrl) {
-      items.push(await readOne({ url: sampleUrl }, profile));
+      items.push(await readOne({ url: sampleUrl }, profile, current));
       // A new design selection takes precedence over a sample still being decoded.
-      if (!state.sample || state.scan !== number) return;
+      if (!current()) return;
     } else {
       let images;
       try {
         const draft = await latest.read();
+        if (!current()) return;
         images = draft.contents.slice(0, MAX_IMAGES);
       } catch (error) {
+        if (!current()) return;
         set({ phase: 'error', error: { kind: 'selection', detail: String(error?.message ?? error) } });
         return;
       }
@@ -101,7 +111,11 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
         set({ phase: 'error', error: { kind: 'no-selection' } });
         return;
       }
-      for (const { ref } of images) items.push(await readOne({ ref }, profile));
+      for (const { ref } of images) {
+        const item = await readOne({ ref }, profile, current);
+        if (!current()) return;
+        items.push(item);
+      }
     }
     const phase = combinedState(items);
     set({ phase, items, error: phase === 'error' ? items[0].error : null });
@@ -116,6 +130,7 @@ export function createScanner({ canva, engine, fetchImpl = (...args) => fetch(..
     scan,
     loaded,
     dispose() {
+      generation += 1;
       if (typeof stop === 'function') stop();
       listeners.clear();
     },

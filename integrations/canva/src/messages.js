@@ -7,18 +7,13 @@ import { defineMessages } from 'react-intl';
 export const messages = defineMessages({
   title: {
     id: 'scanner.title',
-    defaultMessage: 'Read the codes in an image',
+    defaultMessage: 'Scan an image',
     description: 'Heading at the top of the app panel.',
-  },
-  intro: {
-    id: 'scanner.intro',
-    defaultMessage: 'Select an image in your design, then scan it to see which QR codes and barcodes it holds and their exact text.',
-    description: 'First paragraph of the app panel, under the heading.',
   },
   original: {
     id: 'scanner.original',
-    defaultMessage: 'The app reads the original image file you placed, at full size. Cropping, filters, and anything layered over the image on the page are not applied.',
-    description: 'Note under the intro explaining what part of the design is read.',
+    defaultMessage: 'Scans use the original image, before cropping, filters or overlays.',
+    description: 'Note under the selection explaining what part of the design is read.',
   },
   loading: {
     id: 'scanner.loading',
@@ -39,11 +34,6 @@ export const messages = defineMessages({
     id: 'scanner.sample.scan',
     defaultMessage: 'Scan sample label',
     description: 'Button to scan the displayed packing label inside the panel using the current profile.',
-  },
-  openSample: {
-    id: 'scanner.sample.open',
-    defaultMessage: 'Open full-size label',
-    description: 'Opens the original PNG on GitHub so the user can download it for Canva Uploads.',
   },
   sampleHeading: {
     id: 'scanner.sample.heading',
@@ -187,18 +177,8 @@ export const messages = defineMessages({
   },
   about: {
     id: 'scanner.about',
-    defaultMessage: 'Open-source QR Code & Barcode Scanner by QR Code AI, engine {version}. It runs in this panel: the image is not uploaded anywhere.',
-    description: 'Footer. QR Code & Barcode Scanner and QR Code AI are names. {version} is a version number.',
-  },
-  license: {
-    id: 'scanner.license',
-    defaultMessage: 'The engine is licensed under MIT and Apache-2.0; its source code is public.',
-    description: 'Footer license notice. MIT and Apache-2.0 are the names of two licenses and stay as they are.',
-  },
-  source: {
-    id: 'scanner.source',
-    defaultMessage: 'Source code and licenses',
-    description: 'Button in the footer that opens the public source code repository in a new tab.',
+    defaultMessage: 'QR Barcode Scanner · {version}. Images are scanned in your browser.',
+    description: 'Footer. Keep the app name QR Barcode Scanner unchanged. {version} is a version number.',
   },
 });
 
