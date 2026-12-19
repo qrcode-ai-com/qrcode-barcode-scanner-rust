@@ -58,5 +58,9 @@ jobs:
             jq -e '([.detections[] | [.symbology,.content.text]] | sort) == [["code128","STOCK-4827"],["qr_code","https://qrc-ai.com/76xMa"]] and .trace.engine_panics == 0 and .trace.budget_exhausted == false' "/tmp/$profile.json"
           done
           apk del qrcode-barcode-scanner
-          ! command -v qrscan
+          test ! -e /usr/bin/qrscan
+          test ! -e /usr/share/licenses/qrcode-barcode-scanner/NOTICE
+          if apk info -e qrcode-barcode-scanner; then exit 1; fi
+          # A fresh shell avoids BusyBox retaining the old qrscan lookup.
+          sh -c '! command -v qrscan'
           SCAN
