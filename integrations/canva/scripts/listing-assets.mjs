@@ -2,8 +2,7 @@
 // The images the Canva listing form asks for, written to build/listing/:
 //   icon-512.png      the app icon: 512 x 512, full bleed, opaque, no rounded corners, no text,
 //                     drawn from code (three QR finder patterns and four barcode bars)
-//   featured-1.png    2400 x 1800 (4:3): the mixed fixture as a design, beside the panel's light
-//   featured-2.png    screenshot, then its dark one
+//   featured-1..3.png 2400 x 1800: actual app panels next to the original packing label.
 //
 //   node scripts/listing-assets.mjs [--shots build/screenshots] [--out build/listing]
 //
@@ -12,16 +11,13 @@
 // https://www.canva.dev/docs/apps/app-listing-guidelines/app-icon/ and
 // https://www.canva.dev/docs/apps/app-listing-guidelines/featured-image/ (read 21 November 2026).
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { encodePng } from './png.mjs';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const ROOT = resolve(HERE, '..', '..');
 const option = (name, fallback) => {
   const index = process.argv.indexOf(name);
   return index > 0 ? process.argv[index + 1] : fallback;
@@ -77,35 +73,36 @@ export function drawIcon(size = 512) {
 
 const dataUrl = (bytes) => `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`;
 
-function featuredHtml({ fixture, panel, dark }) {
-  const page = dark ? '#16171d' : '#f4f5f8';
+function featuredHtml({ fixture, panel }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-  html, body { margin: 0; width: 1200px; height: 900px; overflow: hidden; }
-  body { background: rgb(${BACKGROUND.join(',')}); font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
-    display: grid; grid-template-columns: 1fr 380px; gap: 48px; padding: 64px; box-sizing: border-box; }
-  .design { background: ${page}; border-radius: 20px; display: grid; place-items: center; padding: 40px; }
-  .design img { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 0 0 0 4px rgb(${FINDER.join(',')}); }
-  .panel { border-radius: 20px; overflow: hidden; background: ${dark ? '#121212' : '#fff'}; }
-  .panel img { width: 100%; display: block; margin-top: -260px; } /* from the profile to the codes found */
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 900px; padding: 36px;
+    display: grid; grid-template-columns: 390px 1fr; gap: 34px; align-items: center;
+    background: #f0f1f3; }
+  img { display: block; max-width: 100%; max-height: 828px; margin: auto; object-fit: contain;
+    box-shadow: 0 2px 12px #1622381a; background: white; }
   </style></head><body>
-  <div class="design"><img src="${dataUrl(fixture)}" alt=""></div>
-  <div class="panel"><img src="${dataUrl(panel)}" alt=""></div>
+  <img src="${dataUrl(panel)}" alt="">
+  <img src="${dataUrl(fixture)}" alt="">
   </body></html>`;
 }
 
 async function main() {
   mkdirSync(out, { recursive: true });
-  const stage = mkdtempSync(join(tmpdir(), 'qrscan-canva-listing-'));
-  const fixturePath = execFileSync('python3', [join(ROOT, 'scripts', 'destination-acceptance.py'),
-    'stage', stage], { encoding: 'utf8' }).trim();
-  const fixture = readFileSync(fixturePath);
+  const fixture = readFileSync(join(HERE, 'examples', 'packing-label', 'studio-dispatch-packing-label.png'));
   const files = { 'icon-512.png': drawIcon(512) };
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
-  for (const [name, dark] of [['featured-1.png', false], ['featured-2.png', true]]) {
-    const panel = readFileSync(join(shots, dark ? 'panel-dark.png' : 'panel-light.png'));
-    await page.setContent(featuredHtml({ fixture, panel, dark }), { waitUntil: 'load' });
-    files[name] = await page.screenshot({ type: 'png' });
+  for (const [index, shot] of ['empty-design.png', 'selected.png', 'compared.png'].entries()) {
+    const panel = readFileSync(join(shots, shot));
+    await page.setContent(featuredHtml({ fixture, panel }), { waitUntil: 'load' });
+    await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
+    const fits = await page.evaluate(() => [...document.images].every((image) => {
+      const rect = image.getBoundingClientRect();
+      return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+    }));
+    if (!fits) throw new Error('cropped image: ' + shot);
+    files[`featured-${index + 1}.png`] = await page.screenshot({ type: 'png' });
   }
   await browser.close();
   const receipt = {};
@@ -117,8 +114,10 @@ async function main() {
       sha256: createHash('sha256').update(bytes).digest('hex') };
     console.log(`${name}  ${width} x ${height}  ${bytes.length} bytes`);
   }
-  if (receipt['icon-512.png'].width !== 512 || receipt['featured-1.png'].width !== 2400
-    || receipt['featured-1.png'].height !== 1800) {
+  if (receipt['icon-512.png'].width !== 512 || [1, 2, 3].some((n) => {
+    const item = receipt[`featured-${n}.png`];
+    return item.width !== 2400 || item.height !== 1800;
+  })) {
     throw new Error('an image does not have the size Canva asks for');
   }
   writeFileSync(join(out, 'listing-assets.json'), `${JSON.stringify(receipt, null, 2)}\n`);
