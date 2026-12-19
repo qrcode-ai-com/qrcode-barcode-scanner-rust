@@ -40,8 +40,12 @@ jobs:
           chmod 755 /home/builder
           su builder -c 'abuild-keygen -n -a'
           cp /home/builder/.config/abuild/*.pub /etc/apk/keys/
-          su builder -c 'apkbuild-lint APKBUILD && abuild sanitycheck && abuild fetch verify && abuild -r'
-          cp /home/builder/packages/testing/*/qrcode-barcode-scanner-0.14.0-r0.apk /verified/
+          mkdir -p /home/builder/packages
+          chown builder:builder /home/builder/packages
+          su builder -c 'export REPODEST=/home/builder/packages; apkbuild-lint APKBUILD && abuild sanitycheck && abuild fetch verify && abuild -P /home/builder/packages -r'
+          package=$(find /home/builder /var/cache /tmp -name qrcode-barcode-scanner-0.14.0-r0.apk -type f -print -quit)
+          test -n "$package"
+          cp "$package" /verified/
           cp /home/builder/.config/abuild/*.pub /verified/
           BUILD
           docker run --rm -i -v "$out:/verified:ro" -v "$PWD/fixtures/symbology:/fixtures:ro" alpine:edge sh -eu <<'SCAN'
