@@ -56,7 +56,7 @@ Téléchargez [le colis](dispatch-parcel.png) ou [l’étiquette seule](dispatch
 
 ## Production
 
-The contextual views pair real captures of the 0.1.5 panel with the example artwork. The still life was generated for this demonstration. Both symbols were encoded separately and tested with scanner 0.14.0. The screenshots show the app in its test host. Access to the editor app depends on Canva distribution.
+The contextual views pair real captures of the [tested panel](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50506074134) with the example artwork. The still life was generated for this demonstration. Both symbols were encoded separately and tested with the same scanner in Fast, Frame and Full. The screenshots show the app in its test host. Access to the editor app depends on Canva distribution.
 
 <!-- qrscan-source-license:v1 -->
 
