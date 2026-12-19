@@ -39,10 +39,10 @@ jobs:
           chown -R builder:builder /home/builder
           chmod 755 /home/builder
           su builder -c 'abuild-keygen -n -a'
-          cp /home/builder/.abuild/*.pub /etc/apk/keys/
+          cp /home/builder/.config/abuild/*.pub /etc/apk/keys/
           su builder -c 'apkbuild-lint APKBUILD && abuild sanitycheck && abuild fetch verify && abuild -r'
           cp /home/builder/packages/testing/*/qrcode-barcode-scanner-0.14.0-r0.apk /verified/
-          cp /home/builder/.abuild/*.pub /verified/
+          cp /home/builder/.config/abuild/*.pub /verified/
           BUILD
           docker run --rm -i -v "$out:/verified:ro" -v "$PWD/fixtures/symbology:/fixtures:ro" alpine:edge sh -eu <<'SCAN'
           cp /verified/*.pub /etc/apk/keys/
