@@ -91,7 +91,7 @@ jobs:
           # The test host is a page, not a Marketplace installation. Confirm it closed
           # without persisted state before finalising the page-only acceptance receipt.
           node - "$reports/run.json" <<'NODE'
-          const checks = require(process.argv[2]).checks;
+          const checks = JSON.parse(require('node:fs').readFileSync(process.argv[2], 'utf8')).checks;
           for (const name of ['remove: no cookie and no storage left behind', 'remove: the page is closed']) {
             if (!checks.some(check => check.name === name && check.ok === true)) throw new Error(name);
           }
