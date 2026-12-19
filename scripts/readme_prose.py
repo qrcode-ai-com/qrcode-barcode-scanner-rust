@@ -52,6 +52,7 @@ GUIDES = {
     'integrations/raycast/README.md': ('integrations/raycast', 'Raycast'),
     'integrations/replicate/README.md': ('sdk/python', 'Python'),
     'integrations/wasm-inline/README.md': ('sdk/javascript', 'JavaScript'),
+    'docs/assets/canva/README.md': ('integrations/canva', 'Canva'),
     'integrations/canva/README.md': ('integrations/canva', 'Canva'),
     'integrations/zapier/README.md': ('integrations/zapier', 'Zapier'),
     'skills/qrcode-barcode-scanner/README.md': ('skills', 'agent skill'),
