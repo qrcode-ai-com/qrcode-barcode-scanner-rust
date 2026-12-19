@@ -88,6 +88,16 @@ jobs:
             --install "npm ci --ignore-scripts && npm run build" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --receipt "$RUNNER_TEMP/receipts/canva.json"
+          # The test host is a page, not a Marketplace installation. Confirm it closed
+          # without persisted state before finalising the page-only acceptance receipt.
+          node - "$reports/run.json" <<'NODE'
+          const checks = require(process.argv[2]).checks;
+          for (const name of ['remove: no cookie and no storage left behind', 'remove: the page is closed']) {
+            if (!checks.some(check => check.name === name && check.ok === true)) throw new Error(name);
+          }
+          NODE
+          python3 scripts/destination-acceptance.py removed --not-applicable --receipt "$RUNNER_TEMP/receipts/canva.json"
+          python3 scripts/destination-acceptance.py check "$RUNNER_TEMP/receipts/canva.json"
       - name: Listing images
         run: npm run listing
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
