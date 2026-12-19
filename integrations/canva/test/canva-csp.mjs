@@ -15,8 +15,7 @@
 //   load      the engine starts under the policy and the packages register their versions
 //   select    an image selection reaches the panel through selection.registerOnChange
 //   profiles  the mixed fixture is read in fast, frame and full through getTemporaryUrl and fetch
-//   links     a decoded link is text, never a link; the source button asks Canva to open the
-//             repository through requestOpenExternalUrl
+//   links     decoded links stay text and the panel offers no external navigation
 //   states    an image with no code, a file that is not an image, a missing file, nothing selected
 //   themes    the panel follows Canva's light and dark themes (screenshots written to --shots)
 //   policy    no violation of the policy; every request is the page, the app, or a temporary URL
@@ -46,9 +45,8 @@ const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const ENGINE = { package: '@qrcode-ai-com/qrcode-barcode-scanner-wasm', version: '0.13.0',
-  wasm_sha256: '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef' };
-const SOURCE_URL = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust';
+const ENGINE = { package: '@qrcode-ai-com/qrcode-barcode-scanner-wasm', version: '0.14.0',
+  wasm_sha256: 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb' };
 const APP_ORIGIN = 'https://app.example.com';
 const PAGE_URL = `${APP_ORIGIN}/canva/index.html`;
 const APP_URL = `${APP_ORIGIN}/canva/app.js`;
@@ -97,6 +95,7 @@ const stageDir = mkdtempSync(join(tmpdir(), 'qrscan-canva-csp-'));
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts', 'destination-acceptance.py'),
   'stage', stageDir], { encoding: 'utf8' }).trim();
 const files = {
+  'label.png': { type: 'image/png', body: readFileSync(join(HERE, 'examples', 'packing-label', 'studio-dispatch-packing-label.png')) },
   'mixed.png': { type: 'image/png', body: readFileSync(fixturePath) },
   'blank.png': { type: 'image/png', body: encodePng(64, 64, new Uint8Array(64 * 64 * 4).fill(255)) },
   'notes.png': { type: 'image/png', body: Buffer.from('this is text, not an image\n') },
@@ -309,7 +308,6 @@ check('load: the SDK packages register their versions', same(registered, {
   asset: dependencies['@canva/asset'],
   design: dependencies['@canva/design'],
   'intents/design': dependencies['@canva/intents'],
-  platform: dependencies['@canva/platform'],
 }), JSON.stringify(registered));
 check('load: one selection listener, scope image', seen.listeners === 1);
 const sampleImage = page.getByRole('img', { name: /Studio Dispatch packing label/ });
@@ -322,10 +320,21 @@ for (const width of [320, PANEL.width]) {
   await page.setViewportSize({ width, height: PANEL.height });
   const image = await sampleImage.boundingBox();
   const button = await sampleButton.boundingBox();
+  const layout = await page.evaluate(() => {
+    const sample = document.querySelector('#sample').getBoundingClientRect();
+    const own = document.querySelector('#selection').getBoundingClientRect();
+    const [heading, note] = document.querySelector('#selection > div').children;
+    return [sample.left, innerWidth - sample.right, own.top - sample.bottom,
+      note?.getBoundingClientRect().top - heading?.getBoundingClientRect().bottom];
+  });
+  check(`spacing: ${width}px margins, sections and selection items`,
+    same(layout.map(Math.round), [16, 16, 24, 8]), JSON.stringify(layout));
   check(`sample: the image and scan button fit the initial ${width}px panel`,
     image && button && image.x >= 0 && image.x + image.width <= width
       && image.y < button.y && button.y + button.height <= PANEL.height);
 }
+check('sample: no outgoing button or link', await page.locator('a').count() === 0
+  && await page.getByRole('button', { name: /Open full-size label|Source code and licenses/ }).count() === 0);
 await page.screenshot({ path: join(shots, 'empty-design.png'), fullPage: true });
 await sampleButton.focus();
 await page.keyboard.press('Enter');
@@ -366,6 +375,15 @@ await page.getByLabel('Expected text').fill('STOCK-4827');
 await page.waitForFunction(() => document.querySelectorAll('.detection').length === 2
   && document.body.textContent.includes('Matches') && document.body.textContent.includes('Differs'));
 check('expected: one code matches the expected text and the other differs', true);
+const sectionGaps = await page.evaluate(() => {
+  const result = document.querySelector('#result');
+  const buttons = result.querySelector('button');
+  const note = buttons.previousElementSibling;
+  return [buttons.getBoundingClientRect().top - note.getBoundingClientRect().bottom,
+    document.querySelector('footer').getBoundingClientRect().top - result.getBoundingClientRect().bottom];
+});
+check('spacing: report action and footer', same(sectionGaps.map(Math.round), [8, 24]), JSON.stringify(sectionGaps));
+check('branding: the footer uses the listing name', (await page.locator('#about').innerText()).includes('QR Barcode Scanner'));
 // The luminance of the title's text color: dark text on the light theme, light text on the dark.
 const titleLight = () => page.evaluate(() => {
   const [r, g, b] = getComputedStyle(document.querySelector('h1, h2, h3, h4')).color.match(/\d+/g).map(Number);
@@ -385,11 +403,17 @@ check('themes: the panel follows the light and dark themes', lightText < 96 && d
   `title luminance ${lightText} light, ${darkText} dark`);
 await page.evaluate(() => window.__host.setTheme('light'));
 await page.getByLabel('Expected text').fill('');
-await page.getByRole('button', { name: 'Source code and licenses' }).click();
-await page.waitForFunction(() => window.__host.opened.length === 1);
 seen = await host(page);
-check('links: the source button asks Canva to open the repository', same(seen.opened, [SOURCE_URL]),
-  JSON.stringify(seen.opened));
+check('links: no navigation from the panel', seen.opened.length === 0 && await page.locator('a').count() === 0);
+await page.evaluate(() => window.__host.select(['label.png']));
+await page.waitForSelector('#result[data-state="ready"]', { state: 'attached' });
+await page.getByLabel('Expected text').fill('STOCK-4827');
+await page.evaluate(() => document.activeElement.blur());
+await page.screenshot({ path: join(shots, 'selected.png'), fullPage: true });
+state = await scanOnce(page, 'full');
+check('listing: the selected packing label returns the same pair', same(state.rows, EXPECTED));
+await page.evaluate(() => document.activeElement.blur());
+await page.screenshot({ path: join(shots, 'compared.png'), fullPage: true });
 
 // ------------------------------------------------------------------ states
 await page.evaluate(() => window.__host.select(['blank.png']));

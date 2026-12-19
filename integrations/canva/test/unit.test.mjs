@@ -19,7 +19,7 @@ import { combinedState, describeDetections, finalState, visibleText } from '../s
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef';
+const WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const scratch = (name) => mkdtempSync(join(tmpdir(), `qrscan-canva-${name}-`));
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
@@ -132,7 +132,7 @@ test('the controller listens to image selections and reads the fixture in fast, 
   assert.deepEqual(host.calls.registered, ['image'], 'one registration, scope image');
   assert.equal(await scanner.loaded, true);
   assert.equal(scanner.getState().phase, 'ready');
-  assert.equal(scanner.getState().engineVersion, '0.13.0');
+  assert.equal(scanner.getState().engineVersion, '0.14.0');
   await scanner.scan('full');
   assert.deepEqual(scanner.getState().error, { kind: 'no-selection' }, 'nothing selected yet');
   host.select(['img-1']);
@@ -234,9 +234,9 @@ test('dist/app.js is one file under 5 MB with the engine inside and nothing load
   const code = readFileSync(path, 'utf8');
   assert.ok(code.length <= 5_000_000, `${code.length} bytes`);
   const { version } = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
-  assert.ok(code.startsWith(`/*! QR Code & Barcode Scanner for Canva ${version}, by QR Code AI.`));
-  assert.match(code, /the scanner engine 0\.13\.0 \(MIT AND\n \* Apache-2\.0, with its GS1 NOTICE\)/, 'the banner names the engine licenses');
-  assert.match(code, /QR Code & Barcode Scanner engine 0\.13\.0/, 'the engine license banner is kept');
+  assert.ok(code.startsWith(`/*! QR Barcode Scanner for Canva ${version}, by QR Code AI.`));
+  assert.match(code, /the scanner engine 0\.14\.0 \(MIT AND\n \* Apache-2\.0, with its GS1 NOTICE\)/, 'the banner names the engine licenses');
+  assert.match(code, /QR Code & Barcode Scanner engine 0\.14\.0/, 'the engine license banner is kept');
   assert.match(code, /License of this part: MIT AND Apache-2\.0;/, 'the engine banner names its licenses');
   // Code built from text, a worker or a module loaded from elsewhere would break under Canva's
   // policy: these strings must not appear in the bundle.
@@ -260,14 +260,14 @@ test('dist/app.js ends with the license text of every package it holds', () => {
   assert.equal(footer.indexOf('*/'), footer.length - 3, 'the footer is one comment');
   const names = receipt.bundled.map((item) => item.name);
   for (const name of ['@qrcode-ai-com/qrcode-barcode-scanner-wasm', '@canva/app-ui-kit', '@canva/design',
-    '@canva/asset', '@canva/platform', '@canva/intents', '@canva/app-i18n-kit', 'react', 'react-dom',
+    '@canva/asset', '@canva/intents', '@canva/app-i18n-kit', 'react', 'react-dom',
     'react-intl']) {
     assert.ok(names.includes(name), name);
   }
   for (const item of receipt.bundled) {
     assert.ok(footer.includes(`${item.name} ${item.version} (${item.license})`), item.name);
   }
-  assert.ok(footer.includes('==== @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.13.0 (MIT AND Apache-2.0)'), 'the engine is MIT AND Apache-2.0');
+  assert.ok(footer.includes('==== @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0 (MIT AND Apache-2.0)'), 'the engine is MIT AND Apache-2.0');
   assert.ok(footer.includes('GS1 Barcode Syntax Dictionary'), 'the engine NOTICE is kept');
   assert.equal(footer.includes('GNU AFFERO GENERAL PUBLIC LICENSE'), false, 'no AGPL part');
   for (const phrase of ['Copyright (c) 2026 SuperNovae Studio', 'Apache License', 'Canva Pty Ltd',
@@ -287,4 +287,80 @@ test('dist/messages_en.json holds every string with a description, under Canva\'
     assert.ok(defaultMessage.length > 0 && defaultMessage.length < 500, id);
     assert.ok(description.length > 0 && description.length < 500, id);
   }
+});
+
+test('the panel label and the original design return both values in every profile', async () => {
+  const dir = join(HERE, 'examples', 'packing-label');
+  const host = fakeCanva({ label: readFileSync(join(dir, 'studio-dispatch-packing-label.png')) });
+  const sample = 'data:image/webp;base64,' + readFileSync(join(dir, 'preview.webp')).toString('base64');
+  const scanner = createScanner({ canva: host.canva, engine,
+    fetchImpl: (url, init) => url === sample ? fetch(url, init) : host.fetchImpl(url, init) });
+  for (const profile of ['fast', 'frame', 'full']) {
+    for (const inPanel of [true, false]) {
+      host.select(inPanel ? [] : ['label']);
+      await scanner.scan(profile, inPanel ? sample : undefined);
+      const { items, phase } = scanner.getState();
+      assert.equal(phase, 'result', profile);
+      assert.deepEqual(contents(items[0].report), EXPECTED, profile);
+      assert.equal(items[0].report.trace.budget_exhausted, false);
+      assert.equal(items[0].report.trace.engine_panics, 0);
+    }
+  }
+  assert.equal(host.calls.urls.length, 3);
+  scanner.dispose();
+});
+
+test('switching images never shows the old report, even if a download finishes late', async () => {
+  const host = fakeCanva({ good: fixture });
+  let release, start;
+  const waiting = new Promise((resolve) => { start = resolve; });
+  const pending = new Promise((resolve) => { release = resolve; });
+  const scanner = createScanner({ canva: host.canva, engine,
+    fetchImpl: (url, init) => {
+      if (!url.endsWith('/slow')) return host.fetchImpl(url, init);
+      start();
+      return pending;
+    } });
+  await scanner.loaded;
+  host.select(['slow', 'stale']);
+  const old = scanner.scan('frame');
+  await waiting;
+  host.select(['good']);
+  await scanner.scan('fast');
+  const current = scanner.getState();
+  assert.equal(current.phase, 'result');
+  release(new Response(null, { status: 404 }));
+  await old;
+  assert.equal(scanner.getState(), current);
+  assert.deepEqual(host.calls.urls.map(({ ref }) => ref), ['slow', 'good']);
+  host.select(['another']);
+  assert.equal(scanner.getState().phase, 'ready');
+  assert.deepEqual(scanner.getState().items, []);
+  scanner.dispose();
+});
+
+test('late selection errors cannot replace a fresh selection', async () => {
+  let changed, fail, ready;
+  const started = new Promise((resolve) => { ready = resolve; });
+  const scanner = createScanner({ canva: { selection: {
+    registerOnChange: ({ onChange }) => { changed = onChange; },
+  } }, engine });
+  await scanner.loaded;
+  changed({ count: 1, read: () => new Promise((resolve, reject) => { fail = reject; ready(); }) });
+  const pending = scanner.scan('fast');
+  await started;
+  changed({ count: 0 });
+  fail(new Error('previous selection expired'));
+  await pending;
+  assert.equal(scanner.getState().phase, 'ready');
+  assert.equal(scanner.getState().error, null);
+  scanner.dispose();
+});
+
+test('the panel keeps the listing name, with no external action or source button', () => {
+  const panel = readFileSync(join(HERE, 'src/app.jsx'), 'utf8');
+  const messages = readFileSync(join(HERE, 'src/messages.js'), 'utf8');
+  assert.match(messages, /QR Barcode Scanner · \{version\}/);
+  assert.doesNotMatch(messages, /QR Code & Barcode Scanner|Source code and licenses|Open full-size label/);
+  assert.doesNotMatch(panel, /requestOpenExternalUrl|window\.open|href=|https?:\/\//);
 });
