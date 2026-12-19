@@ -46,7 +46,7 @@ Download an original PNG. Add it to a Canva design, select it, then enter **STOC
 
 **Essai dans Canva.** Importez le PNG et sélectionnez-le. Saisissez la référence dans **Expected text**, puis lancez **Scan selected image**. Pour vérifier aussi le QR code, remplacez la référence par l’adresse attendue. Scannez le fichier exporté après toute modification de la taille ou du cadrage.
 
-The QR codes in these four designs were rendered with QR Code AI’s Rust generator. Both Orbit prints were checked with Full, Fast and Frame in the Canva editor preview using scanner 0.14.0. The films illustrate the selection and show the decoded values. App access requires Canva preview access until release. The music adapts measures 1–4 of J. S. Bach’s Prelude in C major, BWV 846, twice, from the 1866 Bach-Gesellschaft edition edited by Franz Kroll. The piano was rendered for this film.
+The QR codes in these four designs were rendered with QR Code AI’s Rust generator. Both Orbit prints were checked with Full, Fast and Frame in the Canva editor preview with the submitted app bundle. The films illustrate the selection and show the decoded values. App access requires Canva preview access until release. The music adapts measures 1–4 of J. S. Bach’s Prelude in C major, BWV 846, twice, from the 1866 Bach-Gesellschaft edition edited by Franz Kroll. The piano was rendered for this film.
 
 ## Original scanner sample
 
