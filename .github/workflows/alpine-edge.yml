@@ -1,0 +1,58 @@
+name: Alpine Edge APK verification
+on:
+  push:
+    branches: [alpine-edge-014-dec19]
+    paths: ['distribution/alpine/APKBUILD', '.github/workflows/alpine-edge.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  abuild:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build a local Edge package, run its tests and install it in a clean container
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          docker pull alpine:edge
+          docker run --rm -i -e EXPECTED_ARCH="${{ matrix.arch }}" -v "$PWD/distribution/alpine:/recipe:ro" -v "$out:/verified" alpine:edge sh -eu <<'BUILD'
+          test "$(apk --print-arch)" = "$EXPECTED_ARCH"
+          apk add --no-cache alpine-sdk atools cargo rust cargo-auditable
+          adduser -D builder
+          addgroup builder abuild
+          mkdir -p /home/builder/aports/testing/qrcode-barcode-scanner
+          cd /home/builder/aports/testing/qrcode-barcode-scanner
+          cp /recipe/APKBUILD .
+          chown -R builder:builder /home/builder
+          chmod 755 /home/builder
+          su builder -c 'abuild-keygen -n -a'
+          cp /home/builder/.abuild/*.pub /etc/apk/keys/
+          su builder -c 'apkbuild-lint APKBUILD && abuild sanitycheck && abuild fetch verify && abuild -r'
+          cp /home/builder/packages/testing/*/qrcode-barcode-scanner-0.14.0-r0.apk /verified/
+          cp /home/builder/.abuild/*.pub /verified/
+          BUILD
+          docker run --rm -i -v "$out:/verified:ro" -v "$PWD/fixtures/symbology:/fixtures:ro" alpine:edge sh -eu <<'SCAN'
+          cp /verified/*.pub /etc/apk/keys/
+          apk add --no-cache jq /verified/qrcode-barcode-scanner-0.14.0-r0.apk
+          qrscan --version | grep -F '0.14.0'
+          test -s /usr/share/licenses/qrcode-barcode-scanner/NOTICE
+          for profile in fast frame full; do
+            qrscan --profile "$profile" --budget-ms 0 /fixtures/mixed-code128-qr.png > "/tmp/$profile.json"
+            jq -e '([.detections[] | [.symbology,.content.text]] | sort) == [["code128","STOCK-4827"],["qr_code","https://qrc-ai.com/76xMa"]] and .trace.engine_panics == 0 and .trace.budget_exhausted == false' "/tmp/$profile.json"
+          done
+          apk del qrcode-barcode-scanner
+          ! command -v qrscan
+          SCAN
