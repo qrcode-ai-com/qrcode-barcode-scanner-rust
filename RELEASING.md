@@ -1700,6 +1700,16 @@ run `50913585607`, AMD64 artifact `17487575239`, ARM64 artifact
 `17484979936`. The [record](distribution/docker/v0.14.0/release-0.14.0.json) names
 them.
 
+Published on 21 December 2026: the `oci-v0.14.0` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50918915229)
+pushed index `sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a`
+(AMD64 manifest `sha256:517c573d4e36ba0f2b60b967c0d4b927ad7271c208b7fa73877ed27cb9239635`, ARM64 manifest
+`sha256:fc555952333cc26ef69671b97a0e944767414c0ba5748c15779d9f238a3620cc`) under the tag `0.14.0`. Its first attempt failed on the
+ARM64 upload with `unknown blob`, an answer of the registry; the failed job alone was run again and
+completed the set. Run a stopped publication again the same way: it verifies what is already there
+and never replaces it. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50921662604) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
+
 ### OCI 0.13.0 — the previous MIT AND Apache-2.0 image, retained
 
 The [0.13.0 recipe](distribution/docker/v0.13.0/README.md) repackages the public

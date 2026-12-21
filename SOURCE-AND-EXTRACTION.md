@@ -41,8 +41,8 @@ skill 0.2.4 and OpenClaw bundle 0.2.6 run the MIT engine 0.12.3; the skill 0.2.5
 bundle 0.2.7 are prepared for ClawHub. The MCP adapter is 0.3.7 on npm, on the engine
 0.13.0 (`MIT AND Apache-2.0`), and the Official MCP Registry lists 0.3.7. The
 skill 0.2.5 is also published as files on the release `agents-v0.3.7`, and the MCP Bundle 0.3.7
-on the release `mcpb-v0.3.7`. GHCR distributes the CLI 0.13.0, and Homebrew the CLI
-0.12.3. See the [distribution guide](distribution/README.md) for coordinates
+on the release `mcpb-v0.3.7`. GHCR distributes the CLI 0.14.0, and Homebrew the CLI
+0.14.0. See the [distribution guide](distribution/README.md) for coordinates
 and platform evidence. The initial engine npm uploads were manual. The adapter
 0.3.1 to 0.3.7 and PyPI uploads have their own trusted publishing evidence.
 The agent plugin release `v0.3.6` of `qrcode-ai-com/qrcode-barcode-scanner-plugin` starts the
