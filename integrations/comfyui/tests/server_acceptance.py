@@ -97,10 +97,14 @@ def check(name, got, expected):
 
 
 def scan_prompt(sample, image, profile, expected):
-    """The prompt the node ships for API users, with one PreviewAny on each output to read it."""
+    """The prompt the node ships for API users, with one PreviewAny on each output to read it.
+
+    The time limit differs from the shipped prompt's, so the node scans again: ComfyUI 0.3.75 leaves
+    what a cached node displayed out of its history.
+    """
     prompt = json.loads(json.dumps(sample))
     prompt["1"]["inputs"]["image"] = image
-    prompt["2"]["inputs"].update(profile=profile, expected_text=expected)
+    prompt["2"]["inputs"].update(profile=profile, expected_text=expected, budget_ms=60_000)
     for slot, output in enumerate(("texts", "report_json", "matches", "count")):
         prompt[output] = {"class_type": "PreviewAny", "inputs": {"source": ["2", slot]}}
     return prompt
