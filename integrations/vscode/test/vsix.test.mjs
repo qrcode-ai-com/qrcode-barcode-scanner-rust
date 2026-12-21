@@ -86,19 +86,19 @@ test('the manifest names one universal extension of the proposed publisher', () 
   assert.equal(property('Microsoft.VisualStudio.Services.Branding.Color'), '#18181b');
   assert.match(xml, /<License>extension\/LICENSE\.md<\/License>/);
   assert.match(xml, /<Icon>extension\/images\/icon\.png<\/Icon>/);
-  assert.match(xml, /<Categories>Other<\/Categories>/);
+  assert.match(xml, /<Categories>Other,Testing<\/Categories>/);
   assert.deepEqual(JSON.parse(text('extension/package.json')), manifest, 'the packaged manifest is the source manifest');
   assert.deepEqual([...read('extension/images/icon.png').subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 });
 
-test('the bundled engine is the published 0.13.0 module, byte for byte', () => {
+test('the bundled engine is the published 0.14.0 module, byte for byte', () => {
   const info = JSON.parse(text('extension/dist/engine/build-info.json'));
   assert.deepEqual(info, engineInfo);
   const wasm = read('extension/dist/qrcode-barcode-scanner_bg.wasm');
   assert.equal(sha256(wasm), info.wasm.sha256);
-  // The SHA-256 that distribution/releases/v0.13.0.json records, built at the v0.13.0 tag commit.
-  assert.equal(info.wasm.sha256, '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef');
-  assert.equal(info.source_revision, 'fd5df49c1a10168c867a337c5834b57b718274f0');
+  // The SHA-256 that distribution/releases/v0.14.0.json records, built at the v0.14.0 tag commit.
+  assert.equal(info.wasm.sha256, 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb');
+  assert.equal(info.source_revision, '2cf442052d9c0da247a7e80f6f87db4a28c0314a');
   for (const file of ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md']) {
     assert.ok(read(`extension/dist/engine/${file}`).equals(readFileSync(join(engineRoot, file))), file);
   }
@@ -114,16 +114,17 @@ test('the bundles load only vscode and worker threads, and never fetch', () => {
   }
 });
 
-test('the README holds no SVG image, only absolute links, and the six links in sentences', () => {
+test('the README holds no SVG image, only absolute links, and the ten QR Code AI pages in sentences', () => {
   const readme = text('extension/readme.md');
   assert.ok(!/!\[[^\]]*\]\([^)]*\.svg[^)]*\)/i.test(readme), 'no Markdown SVG image');
   assert.ok(!/<img[^>]+src="[^"]*\.svg/i.test(readme), 'no HTML SVG image');
   for (const [, url] of readme.matchAll(/\]\(([^)\s]+)\)/g)) assert.match(url, /^https:\/\//, url);
   for (const [, url] of readme.matchAll(/(?:src|srcset|href)="([^"]+)"/g)) assert.match(url, /^https:\/\//, url);
   const root = 'https://qrcode-ai.com/en-US/';
-  const six = ['qr-code-scanner', 'barcode-scanner', 'qr-code-scanner/integrations/vscode', 'barcode-scanner/integrations/vscode', 'qr-code-generator', 'barcode-generator'];
+  const pages = ['qr-code-scanner', 'barcode-scanner', 'qr-code-scanner/integrations/vscode', 'barcode-scanner/integrations/vscode',
+    'qr-code-generator', 'barcode-generator', 'qr-code-generator/link', 'barcode-generator/code-128', 'qr-code-scanner/app', 'barcode-scanner/app'];
   const prose = readme.split('\n\n').filter((paragraph) => /^[A-Z]/.test(paragraph) && paragraph.split(/\s+/).length >= 8);
-  for (const path of six) assert.ok(prose.some((paragraph) => paragraph.includes(`](${root}${path})`)), path);
+  for (const path of pages) assert.ok(prose.some((paragraph) => paragraph.includes(`](${root}${path})`)), path);
   assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \*\*QR Code AI\*\*, a product of \*\*SuperNovae Studio\*\*\./);
   assert.ok(readme.includes('[Ask ChatGPT](https://chatgpt.com/?q='), 'the Ask AI badges become text links');
   assert.ok(readme.includes('<!-- qrcode-ai-readme-actions:v2 -->'));
@@ -132,7 +133,7 @@ test('the README holds no SVG image, only absolute links, and the six links in s
   // The five pictures the listings show: each one a light image and its dark variant.
   assert.equal(readme.match(/<picture>/g).length, 5);
   const pictures = [...readme.matchAll(/<img src="https:\/\/[^"]+\/([a-z-]+)-light\.(?:gif|png)\?v=[0-9a-f]+"/g)].map((match) => match[1]);
-  assert.deepEqual(pictures, ['banner-vscode', 'journey-packages', 'examples-mixed', 'formats', 'runtimes']);
+  assert.deepEqual(pictures, ['banner-vscode', 'scan-result', 'formats', 'examples-mixed', 'runtimes']);
   assert.equal(readme.match(/<source media="\(prefers-color-scheme: dark\)" srcset="https:\/\//g).length, 5);
   // The extension is MIT and its engine MIT AND Apache-2.0; AGPL is named only for the history of version 0.1.0.
   for (const paragraph of readme.split('\n\n').filter((part) => /AGPL/.test(part))) {
@@ -140,13 +141,13 @@ test('the README holds no SVG image, only absolute links, and the six links in s
   }
 });
 
-test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 engine 0.13.0 with its notices', () => {
+test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 engine 0.14.0 with its notices', () => {
   const license = text('extension/LICENSE.md');
   assert.match(license, /## The extension's own code: MIT\n/);
   assert.match(license, /## The bundled scanner engine: MIT AND Apache-2\.0\n/);
   assert.equal(license.match(/MIT License\n\nCopyright \(c\) \d{4}/g).length, 2, 'the MIT text of the extension and of the engine package');
-  assert.ok(license.includes('`@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0`'));
-  assert.ok(license.includes('fd5df49c1a10168c867a337c5834b57b718274f0'));
+  assert.ok(license.includes('`@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0`'));
+  assert.ok(license.includes('2cf442052d9c0da247a7e80f6f87db4a28c0314a'));
   assert.ok(license.includes('`dist/engine/LICENSE-APACHE-2.0`'));
   assert.ok(license.includes('`dist/engine/NOTICE`'));
   assert.ok(!/AGPL|AFFERO/i.test(license), 'no AGPL text or name');

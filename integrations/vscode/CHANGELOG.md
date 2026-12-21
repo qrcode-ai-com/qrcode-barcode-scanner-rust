@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.5
+
+- Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 module instead of
+  0.13.0. Its SHA-256 is the one the engine's v0.14.0 release records, and the output channel now
+  names scanner 0.14.0. It reads the same 20 formats, and scores still follow contract 6.
+- The output says "Scan quality score" instead of "QR quality score": an image that holds only a
+  barcode is scored too, and the old label named the wrong kind of code.
+- In the report, a retail barcode that carries a store or company number instead of a GTIN says so
+  in `payload.restricted_circulation`.
+- The README opens on what the extension does, with a picture of a real scan, then the install
+  command and a first scan. It names all 20 formats, GS1 DataBar Limited included.
+- The packaged extension is now installed and driven in a real VS Code, in the oldest version it
+  accepts and in a current one, before each release.
+- The commands, menus and settings are unchanged.
+
 ## 0.1.4
 
 - Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0 module instead of
