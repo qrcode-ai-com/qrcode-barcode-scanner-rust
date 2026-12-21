@@ -5,39 +5,36 @@
     <version>0.14.0</version>
     <title>QR Code &amp; Barcode Scanner</title>
     <authors>QR Code AI</authors>
-    <projectUrl>https://qrcode-ai.com/</projectUrl>
-    <projectSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner</projectSourceUrl>
-    <packageSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner/tree/main/distribution/chocolatey</packageSourceUrl>
-    <docsUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner/blob/v0.14.0/distribution/cli/README.md</docsUrl>
-    <bugTrackerUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner/issues</bugTrackerUrl>
-    <licenseUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner/blob/v0.14.0/LICENSING.md</licenseUrl>
+    <projectUrl>https://qrcode-ai.com/en-US/qr-code-scanner/cli</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.0/integrations/joomla/listing-assets/icon-256x256.png</iconUrl>
+    <projectSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust</projectSourceUrl>
+    <packageSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/chocolatey</packageSourceUrl>
+    <docsUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/distribution/cli/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/LICENSING.md</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <tags>qr-code barcode code128 data-matrix scanner cli portable windows x64</tags>
     <summary>Read QR codes and barcodes from local images with the qrscan CLI.</summary>
     <description><![CDATA[
 ![QR Code & Barcode Scanner on Chocolatey](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-chocolatey-light.gif?v=9fff66062c89)
 
-## Ask AI
+`qrscan` reads QR codes and barcodes from image files on your PC and prints one JSON report. It works offline: no image leaves your machine. This portable package holds the official Windows x64 program and its licenses.
 
-Ask an assistant about this package: [ChatGPT](https://chatgpt.com/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Claude](https://claude.ai/new?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Gemini](https://gemini.google.com/) · [Grok](https://grok.com/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Perplexity](https://www.perplexity.ai/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Copilot](https://copilot.com/) · [DeepSeek](https://chat.deepseek.com/) · [Meta AI](https://www.meta.ai/) · [Qwen](https://qwen.ai/). Gemini, Copilot, DeepSeek, Meta AI and Qwen open empty: paste `How do I install and use https://community.chocolatey.org/packages/qrcode-barcode-scanner?` there. Check each answer against this page.
+1. Install: `choco install qrcode-barcode-scanner`
+2. Scan: `qrscan .\label.png`
+3. Read the report: a label with a QR code and a Code 128 gives `https://qrc-ai.com/76xMa` as `qr_code` and `STOCK-4827` as `code128`.
 
-`qrscan` reads QR codes, barcodes and 2D codes such as Data Matrix in PNG, JPEG, WebP and GIF files on your machine and prints one JSON report. This portable package holds the official Windows x64 executable and its licenses; Chocolatey puts `qrscan` on PATH.
+The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and field.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a code in the browser, and the [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) cover this command; some of these QR Code AI pages are still being prepared. To make a test image, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) and compare the decoded text with what you encoded.
+Without a terminal, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a code in the browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-## How it works
-
-![How qrscan works: install it, pass an image file, read the JSON report](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-cli-light.gif?v=a700b1da82fb)
-
-1. Install the package: `choco install qrcode-barcode-scanner`
-2. Pass an image file: `qrscan .\label.png --profile full`
-3. Read the JSON report: each code comes with its format, its exact text and where the engine measured it.
+For a test image, the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) create any code, such as a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128).
 
 ## What it returns
 
 ![A QR code and a Code 128 decoded from one image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc)
 
-The picture is a recorded scan of one image with a QR code and a Code 128 barcode. Both come back in one report, each with its format, its exact text and the place where the engine measured it.
+A recorded scan of one image: each code comes back with its format, its exact text and its position.
 
 ## What it reads
 
@@ -45,13 +42,13 @@ The picture is a recorded scan of one image with a QR code and a Code 128 barcod
 
 QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen, several at once in one image.
 
-## The same engine in other runtimes
+The [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) also offers the engine for Rust, Node.js, the browser, Python, Go and PHP.
 
-![The same engine in Rust, Node.js, the browser, Python, Go, PHP and qrscan](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba)
+## Ask AI
 
-The Rust, Node.js, browser and Python packages hold the engine; Go and PHP run `qrscan`. The [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) lists every route.
+Ask an assistant about this package: [ChatGPT](https://chatgpt.com/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Claude](https://claude.ai/new?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Gemini](https://gemini.google.com/) · [Grok](https://grok.com/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Perplexity](https://www.perplexity.ai/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Copilot](https://copilot.com/) · [DeepSeek](https://chat.deepseek.com/) · [Meta AI](https://www.meta.ai/) · [Qwen](https://qwen.ai/). Gemini, Copilot, DeepSeek, Meta AI and Qwen open empty: paste `How do I install and use https://community.chocolatey.org/packages/qrcode-barcode-scanner?` there. Check each answer against this page.
 ]]></description>
-    <releaseNotes>https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/tag/v0.14.0</releaseNotes>
+    <releaseNotes>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
