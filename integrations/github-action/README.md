@@ -14,7 +14,7 @@ This GitHub Action reads the QR codes and barcodes in your repository's images d
 ## Scan your first image
 
 Commit an image under `labels/`, for example this
-[sample label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png)
+[test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png)
 saved as `labels/label.png`, and add `.github/workflows/labels.yml`:
 
 ```yaml
@@ -213,7 +213,7 @@ Codes of different formats in one image come back in one report.
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
 `qrscan` reads PNG, JPEG, WebP and GIF files. The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 

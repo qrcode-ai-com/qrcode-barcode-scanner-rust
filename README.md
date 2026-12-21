@@ -394,9 +394,9 @@ python -m pip install qrcode-barcode-scanner==0.14.0
 
 ```python
 from pathlib import Path
-import qrcode_barcode_scanner as scanner
+import qrcode_barcode_scanner as qr
 
-report = scanner.scan(Path("label.png").read_bytes(), "fast")
+report = qr.scan(Path("label.png").read_bytes(), "fast")
 for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```

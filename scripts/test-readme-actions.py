@@ -304,7 +304,7 @@ class ReadmeActions(unittest.TestCase):
             with self.subTest(path=path):
                 text = outputs[path]
                 self.assertEqual(text, (ROOT / path).read_text())
-                prompt = re.search(r'```text\n(.+)\n```', text)[1]
+                prompt = re.search(r'```text\n(.+)\n```', text.split(START)[1])[1]
                 row = text.split('### Ask AI\n\n')[1].split('\n\n')[0]
                 self.assertEqual(row, ' · '.join(f'[Ask {label}]({url})' for _, label, url in ai_links(prompt)))
                 self.assertNotIn('/docs/assets/actions/', text)

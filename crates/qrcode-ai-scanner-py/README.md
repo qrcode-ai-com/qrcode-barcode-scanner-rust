@@ -29,9 +29,9 @@ Save this as `scan.py`:
 ```python
 from pathlib import Path
 
-import qrcode_barcode_scanner as scanner
+import qrcode_barcode_scanner as qr
 
-report = scanner.scan(Path("label.png").read_bytes())
+report = qr.scan(Path("label.png").read_bytes())
 
 for code in report["detections"]:
     print(code["symbology"], code["content"]["text"])
@@ -85,7 +85,7 @@ image already open in Pillow needs no second encoding:
 from PIL import Image
 
 image = Image.open("label.png").convert("RGBA")
-report = scanner.scan_frame(image.tobytes(), image.width, image.height, profile="full")
+report = qr.scan_frame(image.tobytes(), image.width, image.height, profile="full")
 ```
 
 <p align="center">

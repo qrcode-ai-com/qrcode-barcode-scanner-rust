@@ -26,14 +26,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   the Python, .NET and Flutter packages described QR codes alone or left out
   the formats people search for. PyPI also gets its operating systems, a link
   to this changelog, to the issues and to the barcode guide.
-
 - **A CDN address always names an exact version.** jsDelivr, UNPKG and esm.sh
   cache each file on its own, so an address without a version can answer with
   the script of one release and the `.wasm` file of another. A 0.12 script
   stops with a `LinkError` on the `.wasm` of 0.13.0 or 0.14.0. The guides say
   so, and a test refuses such an address in this repository.
 - **The Artifact Hub and GitHub Action pages open with a scan**: the command or
-  the workflow, a sample label, and the lines it prints.
+  the workflow, a test label, and the lines it prints.
 
 ### Fixed
 

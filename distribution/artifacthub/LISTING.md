@@ -9,7 +9,7 @@ with `--network none`.
 
 ## Run it
 
-Download a sample label, then scan it with your folder mounted read-only:
+Download a test label, then scan it with your folder mounted read-only:
 
 ```sh
 curl -fsSL -o label.png \

@@ -47,7 +47,7 @@
     "bindings/kotlin/README.md": {
       "ask": "How do I scan QR codes and barcodes from a Bitmap or a camera frame in an Android app written in Kotlin?",
       "pages": [
-        "https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner-rust",
+        "https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner",
         "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx"
       ]
     },
