@@ -8,17 +8,17 @@ The image Apify builds from them is not only that source. It also holds:
 
 | Part | Version | License | Where its text is in the image |
 | --- | --- | --- | --- |
-| `qrcode-barcode-scanner`, the scanner engine wheel from PyPI | 0.13.0 | MIT AND Apache-2.0 | `LICENSE`, `LICENSE-APACHE-2.0` and `NOTICE` in `qrcode_barcode_scanner-0.13.0.dist-info/licenses/` in the image's `site-packages` |
-| the GS1 Barcode Syntax Dictionary, the tables and checks the engine generates or rewrites from it, and two reader parts the engine derives from rxing 0.9.3 | as in engine 0.13.0 | Apache-2.0 | `/usr/src/app/licenses/engine-0.13.0/` |
+| `qrcode-barcode-scanner`, the scanner engine wheel from PyPI | 0.14.0 | MIT AND Apache-2.0 | `LICENSE`, `LICENSE-APACHE-2.0` and `NOTICE` in `qrcode_barcode_scanner-0.14.0.dist-info/licenses/` in the image's `site-packages` |
+| the GS1 Barcode Syntax Dictionary, the tables and checks the engine generates or rewrites from it, and two reader parts the engine derives from rxing 0.9.3 | as in engine 0.14.0 | Apache-2.0 | `/usr/src/app/licenses/engine-0.14.0/` |
 | the Apify SDK, HTTPX and their dependencies | as pinned in `requirements.txt` and resolved by `pip` | their own licenses | each package's `dist-info` folder in `site-packages` |
 | Python and the base of the `apify/actor-python:3.12` image | as that tag resolves at build time | their own licenses | as that base image ships them |
 
-The engine 0.13.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source,
+The engine 0.14.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source,
 Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or
 rewritten from it, and its reader parts derived from rxing, both at once. The `Dockerfile`
 therefore labels the image `MIT AND Apache-2.0`, while this folder's files stay MIT. The engine
 wheel ships its MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. The
-image also carries the engine's notices itself, in `licenses/engine-0.13.0/`: the same
+image also carries the engine's notices itself, in `licenses/engine-0.14.0/`: the same
 `LICENSE-APACHE-2.0` and `NOTICE`, and `THIRD-PARTY.md`, which says which parts derive from rxing
 and from GS1. The other parts keep their own licenses. Earlier preparations of this Actor installed
 the MIT engine 0.12.3, then labelled `MIT`, before it the MIT engine 0.12.0, and before it the
@@ -27,16 +27,16 @@ published.
 
 ## Corresponding source
 
-- The engine 0.13.0: tag `v0.13.0` of
-  [qrcode-ai-com/qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0),
-  commit `fd5df49c1a10168c867a337c5834b57b718274f0`. The wheel was built from it.
+- The engine 0.14.0: tag `v0.14.0` of
+  [qrcode-ai-com/qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0),
+  commit `2cf442052d9c0da247a7e80f6f87db4a28c0314a`. The wheel was built from it.
 - The Actor: the folder `integrations/apify` of the same repository, at the commit the Actor's
   Git source names when it is built.
 
-`licenses/engine-0.13.0/THIRD-PARTY.md` and `LICENSE-APACHE-2.0` are copies of
+`licenses/engine-0.14.0/THIRD-PARTY.md` and `LICENSE-APACHE-2.0` are copies of
 `crates/qrcode-ai-scanner/THIRD-PARTY.md` and `crates/qrcode-ai-scanner/LICENSE-APACHE-2.0` at tag
-`v0.13.0`, byte for byte (sha256 `131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf`
+`v0.14.0`, byte for byte (sha256 `131e194e4eb24521b45002b9e61d0097b05578aa07189d0d8a4547c214a7dcaf`
 and `865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087`), and
-`licenses/engine-0.13.0/NOTICE` is a copy of the GS1 notice `crates/qrcode-ai-gs1/NOTICE` at that
+`licenses/engine-0.14.0/NOTICE` is a copy of the GS1 notice `crates/qrcode-ai-gs1/NOTICE` at that
 tag, the `NOTICE` the wheel ships (sha256
 `39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222`).

@@ -3,7 +3,7 @@
     "actorSpecification": 1,
     "name": "qrcode-barcode-scanner",
     "title": "QR Code & Barcode Scanner",
-    "description": "Read every QR code and barcode in images given by URL or uploaded to a key-value store. One dataset item per image, with the decoded texts and the engine's full report.",
+    "description": "Scan QR codes and barcodes in batches of image URLs or uploads. Get one dataset row per image with decoded text, formats and a JSON report. Check campaign links, inventory labels and mixed images with QR Code AI.",
     "version": "0.1",
     "buildTag": "latest",
     "minMemoryMbytes": 256,

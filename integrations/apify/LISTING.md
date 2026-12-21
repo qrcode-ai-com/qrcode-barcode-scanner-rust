@@ -1,9 +1,8 @@
 # Apify Store listing · QR Code & Barcode Scanner
 
-The values of the Store listing and the steps left to the owner. Nothing here is pushed or
-published: the Apify account, its terms, the Actor's creation and its publication are the
-owner's. The rules below were read in Apify's documentation on 21 November 2026 (publishing,
-monetization, Actor README, automated testing, `actor.json`).
+[QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
+is public. The version tested on 21 December 2026 was build 0.1.1 on engine 0.14.0.
+Store search visibility is a separate check in the Publishing tab.
 
 ## What is ready
 
@@ -15,7 +14,7 @@ monetization, Actor README, automated testing, `actor.json`).
   it, its cost, input and output examples, and a FAQ. Its only links are the scanner repository,
   QR Code AI and the online demo; its example addresses use example.com.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
-  0.13.0, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
+  0.14.0, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
   `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0`.
 
 The workflow `integration-apify.yml` proves it on every pull request that touches the Actor:
@@ -36,64 +35,33 @@ The artifact `apify-image-acceptance` keeps the receipt and the run logs.
 
 - Actor name (URL): `qrcode-barcode-scanner`
 - Title: `QR Code & Barcode Scanner`
-- Description (in `actor.json`, 168 characters):
+- Description in Console
 
-  ```text
-  Read every QR code and barcode in images given by URL or uploaded to a key-value store. One dataset item per image, with the decoded texts and the engine's full report.
-  ```
+  Scan QR codes and barcodes in batches of image URLs or uploads. Get one dataset row per image with decoded text, formats and a JSON report. Check campaign links, inventory labels and mixed images with QR Code AI.
 
-- SEO title (Console, 40 to 50 characters):
+- SEO title in Console
 
-  ```text
-  QR Code & Barcode Scanner for Image Batches
-  ```
+  QR Code & Barcode Scanner for Images | QR Code AI
 
-- SEO description (Console, 145 to 155 characters):
+- SEO description in Console
 
-  ```text
-  Read QR codes and barcodes in 19 formats, such as Data Matrix, PDF417, EAN, UPC and Code 128, in batches of images, with one dataset item per image.
-  ```
+  Scan QR codes and barcodes from image URLs or uploads. Verify campaign links and stock labels, then export decoded text and formats as JSON.
 
-- Categories: choose them in Console's list; an image utility for developers and automation fits.
-- Logo: the QR Code AI logo, `integrations/raycast/assets/icon.png` (512 × 512 PNG).
-- Pricing: **Pay per usage**, the model Apify describes as "Users can run the Actor without any
-  additional charges beyond the platform usage costs". No event is charged.
-- Memory: 512 MB by default, from 256 MB to 4,096 MB (in `actor.json`).
+- Pricing is pay per usage. The Actor adds no fee to Apify platform costs.
+- Permissions are limited. For private uploads, the user selects a key-value
+  store and grants read access to all records in that store.
 
-## The owner's steps
+## Verify an update
 
-1. **Account.** Sign in to Apify Console with the account that will publish, and set its public
-   username: the Store page is `apify.com/<username>/qrcode-barcode-scanner`.
-2. **Terms.** Accept the Store Publishing Terms and Conditions in Console. Apify asks for an
-   identity verification only for full permissions or more than 10 Actors.
-3. **Create the Actor from the Git source.** In Console, Development, My Actors, create an Actor
-   from a Git repository with this source URL (a public repository, so its source can be shown):
-
-   ```text
-   https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#main:integrations/apify
-   ```
-
-   `#main` follows the branch: every build takes the latest `main`. To pin a version, use a tag or
-   a branch made for the Store in place of `main`. The other route is `apify login`, then
-   `apify push` from `integrations/apify` of a checkout of the chosen commit.
-4. **Build and run once.** Build the Actor, then start it with the default input. The dataset
-   must hold one item whose `texts` are `https://qrc-ai.com/76xMa` and `STOCK-4827`. Run it once
-   more with an uploaded file under **Image files** and check that it is read.
-5. **Publishing tab.** Fill **Display information** (title, description, logo, SEO title, SEO
-   description, categories) with the values above, choose **Pay per usage** under
-   **Monetization**, and complete **Sample output**, **Output schema** and
-   **Actor permissions**. Then select **Publish on Store**.
-6. **Check as a user.** From another Apify account, open the Store page, run the Actor with its
-   default input, and compare the dataset with step 4. From then on, Apify runs the daily test with
-   that input; more than half of its runs failing over three days marks the Actor "Under
-   maintenance".
-
-## Open points
-
-- **Actor permissions.** The Actor reads an uploaded file from the key-value store the input form
-  wrote, with the run's own access. Whether Limited permissions let it open that store was not
-  tried: run step 4's upload under the level chosen in step 5. When the store cannot be opened, the
-  Actor fetches the record's address over HTTP instead, which works only for a public record.
-- **A run on the platform** has not been tried: the image was built and run with Docker only.
-- **The base image tag.** `apify/actor-python:3.12` is resolved when Apify builds; the workflow
-  keeps the digest it used in `base-image.txt` of its artifact.
+1. Use the existing Actor. Build a candidate without moving the production tag.
+   Confirm the Python wheel version and license notices in the candidate.
+2. Run the prefilled example. Expect exactly one complete row with two values,
+   `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+3. Upload the same sample and select its store under **Private image stores**.
+   Leave the URL in place. Test Fast, Frame and Full. Each run should return
+   two complete rows with both values and no errors. Check the rows even when
+   the run succeeds. An inaccessible upload can produce an error row.
+4. Restore example input, remove the test store selection and repeat step 2.
+   When the release is approved, tag the tested build as `latest`.
+5. Check the public README, the two integration guides, both scanners and
+   both generators. Confirm search eligibility separately in Console.

@@ -68,6 +68,9 @@ async def fetch(client: httpx.AsyncClient, url: str) -> bytes:
         raise SourceError("Not an http or https URL.")
     try:
         async with client.stream("GET", url) as response:
+            if response.status_code in (401, 403) and RECORD_URL.match(url):
+                raise SourceError(
+                    "Access denied. Select the upload's store in Private image stores and retry.")
             if response.status_code != 200:
                 raise SourceError(f"The server answered HTTP {response.status_code}.")
             declared = response.headers.get("content-length", "")
@@ -80,7 +83,7 @@ async def fetch(client: httpx.AsyncClient, url: str) -> bytes:
                     raise SourceError(f"The image is over {MAX_BYTES} bytes, the limit.")
             return bytes(body)
     except httpx.HTTPError as error:
-        raise SourceError(f"The download failed: {error}") from error
+        raise SourceError(f"The download failed ({type(error).__name__}).") from error
 
 
 async def read_record(url: str) -> bytes | None:
@@ -114,8 +117,10 @@ def item(field: str, url: str, report: dict | None = None, error: str | None = N
     """One dataset item: the decoded texts first, the engine's report in full."""
     detections = (report or {}).get("detections", [])
     codes = [{"symbology": row["symbology"], "text": row["content"]["text"]} for row in detections]
+    # A signed record URL may include temporary access details.
+    source = url.split("?", 1)[0].split("#", 1)[0] if RECORD_URL.match(url) else url
     return {
-        "source": url,
+        "source": source,
         "input": field,
         "ok": error is None,
         "count": len(codes),

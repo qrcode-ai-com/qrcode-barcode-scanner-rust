@@ -2,7 +2,16 @@
 
 QR Code & Barcode Scanner reads every QR code and barcode in a batch of images. Give it image URLs, upload image files, or both: each image becomes one dataset item with its decoded texts, each code's format, and the engine's full JSON report. An image that cannot be fetched or read becomes an item with its error, and the run goes on.
 
-The scan runs inside the Actor's container with the open-source [QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) engine. The images are sent to no other service and are not stored: only the dataset items are kept.
+The QR Code AI [open-source scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) decodes each file inside the Actor container. Uploaded files live in your Apify key-value store. Dataset items can contain source URLs and decoded text. Use public samples for your first run and check the sharing settings before exporting results.
+
+## Check a campaign or a shipment
+
+| Task | Prepare a test image | Check the result |
+| --- | --- | --- |
+| Campaign link | [Generate a QR code](https://qrcode-ai.com/en-US/qr-code-generator) | [Scan the QR](https://qrcode-ai.com/en-US/qr-code-scanner) and compare the complete URL, including letter case. |
+| Inventory label | [Generate a barcode](https://qrcode-ai.com/en-US/barcode-generator) | [Scan the barcode](https://qrcode-ai.com/en-US/barcode-scanner) and compare the SKU, including hyphens and leading zeros. |
+
+Run the prefilled image first. Expect one dataset row with two readings, a QR ending in `76xMa` and the Code 128 value `STOCK-4827`. Use the [Apify QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) to check a batch of links or the [Apify barcode workflow](https://qrcode-ai.com/en-US/barcode-scanner/integrations/apify) to reconcile a batch of labels.
 
 ## What can it read?
 
@@ -15,11 +24,9 @@ Several codes of different formats in one image come back together, from PNG, JP
 
 ## How to scan images
 
-1. Open the Actor and add your images: paste addresses under **Image URLs**, or upload files under **Image files**.
+1. Open the Actor and add your images: paste addresses under **Image URLs**, or upload files under **Image files**. For private uploads, choose the matching store in **Private image stores**.
 2. Choose a **Scan profile**. Fast, the default, suits uploads and gives a reduced quality score. Frame suits camera frames and gives no score. Full searches deepest, which artistic QR codes need, and gives the full score.
 3. Start the run. When it ends, open the dataset: the **Overview** table shows each image, its texts and its error, and the JSON export holds the full reports.
-
-To try it with a code you know, make one on [QR Code AI](https://qrcode-ai.com/), save the picture, upload it and compare the decoded text with what you encoded.
 
 ## Input
 
@@ -32,7 +39,8 @@ To try it with a code you know, make one on [QR Code AI](https://qrcode-ai.com/)
 ```
 
 - `imageUrls`: public http or https addresses of images, up to 8 MiB each.
-- `imageFiles`: files uploaded in the input form. Each one is kept in a key-value store of your account, which the Actor reads with the run's own access, so a private store works.
+- `imageFiles`: files uploaded to an Apify key-value store.
+- `imageStores`: select only stores containing the uploaded images. The run gets read access to all records in each selected store. Use a dedicated store for images.
 - `profile`: `fast`, `frame` or `full`.
 - `budgetMs`: a time limit per image, from 0 to 60,000 milliseconds. 0, the default, means no limit.
 
@@ -61,7 +69,7 @@ One dataset item per image, in input order:
 
 ## How much does it cost?
 
-The Actor itself is free: you pay only for the Apify platform usage of your runs. Images are read one after the other, with 512 MB of memory by default.
+The Actor itself is free: you pay only for the Apify platform usage of your runs. Images are read one after the other. Check the memory and time limits under Run options.
 
 ## Limits
 
@@ -70,6 +78,10 @@ The Actor itself is free: you pay only for the Apify platform usage of your runs
 - The Actor never opens what a code points to.
 
 ## FAQ
+
+### Why did a run succeed with a missing image?
+
+A successful run can contain failed rows. Check `ok`, `complete` and `error` for each image. For a private upload, select its store in **Private image stores** and run again. Leave the Actor on limited permissions.
 
 ### Is an empty `texts` list an error?
 
@@ -81,6 +93,4 @@ No. Convert each page to a PNG or JPEG image first.
 
 ### Where is the source?
 
-The Actor and the engine are open source, in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and questions are welcome. The Actor's own files are MIT. The image runs the engine 0.13.0, published under MIT AND Apache-2.0, and carries its license texts and notices. You can also scan in a browser with the [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/).
-
-Maintained for [QR Code AI](https://qrcode-ai.com/).
+The Actor and the engine are open source, in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and questions are welcome. The Actor's own files are MIT. The image runs the engine 0.14.0, published under MIT AND Apache-2.0, and carries its license texts and notices. You can also scan in a browser with the [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/).

@@ -11,17 +11,25 @@
             "description": "Public http or https addresses of PNG, JPEG, WebP or GIF images, up to 8 MiB each. A key-value store record address is read with the run's own access.",
             "editor": "stringList",
             "prefill": [
-                "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.13.0/fixtures/symbology/mixed-code128-qr.png"
+                "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png"
             ]
         },
         "imageFiles": {
             "title": "Image files",
             "type": "array",
-            "description": "Upload images to a key-value store of your account, or give the address of a record that already holds one.",
+            "description": "Upload your images. For private files also select their store below to grant read access for this run.",
             "editor": "fileupload",
             "items": {
                 "type": "string"
             }
+        },
+        "imageStores": {
+            "title": "Private image stores",
+            "description": "Select only the stores containing your uploaded images. This grants read access to each selected store for this run. Use a dedicated store for your images.",
+            "type": "array",
+            "editor": "resourcePicker",
+            "resourceType": "keyValueStore",
+            "resourcePermissions": ["READ"]
         },
         "profile": {
             "title": "Scan profile",
