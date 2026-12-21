@@ -34,9 +34,9 @@ defaults:
 env:
   # The public release whose CLI the package drives, and the sha256 of its checksum list.
   RELEASE_REPOSITORY: qrcode-ai-com/qrcode-barcode-scanner
-  RELEASE_TAG: v0.13.0
-  RELEASE_VERSION: 0.13.0
-  SUMS_SHA256: d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
+  RELEASE_TAG: v0.14.0
+  RELEASE_VERSION: 0.14.0
+  SUMS_SHA256: 27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
 
 jobs:
   # The package's own repository is written from a commit of this one by a program. Its self-test

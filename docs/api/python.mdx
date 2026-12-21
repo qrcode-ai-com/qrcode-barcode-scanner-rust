@@ -1,10 +1,10 @@
 ---
 title: "Python — qrcode-barcode-scanner"
-description: "Native PyO3 binding — one abi3 wheel for CPython 3.8 → 3.14 (3.9 → 3.14 from the next release), GIL released during the scan."
+description: "Native PyO3 binding — one abi3 wheel for CPython 3.9 → 3.14, GIL released during the scan."
 ---
 
 <Note>
-[`qrcode-barcode-scanner` 0.13.0](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/)
+[`qrcode-barcode-scanner` 0.14.0](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/)
 is public on PyPI; import it as `qrcode_barcode_scanner`. A matching prebuilt
 wheel needs no Rust toolchain. The old `qrcode-ai-scanner` distribution stops at
 0.9.0 and remains separate; uninstall it if you are replacing it in the same
@@ -12,12 +12,11 @@ environment. See the [migration guide](/guides/migrate-to-qrcode-barcode-scanner
 </Note>
 
 ```bash
-python -m pip install qrcode-barcode-scanner==0.13.0
+python -m pip install qrcode-barcode-scanner==0.14.0
 ```
 
-The published 0.13.0 `abi3` wheel tags declare CPython 3.8 → 3.14 compatibility.
-The next release raises the floor to CPython 3.9 (`requires-python >= 3.9`,
-`abi3-py39`): PyO3 0.30 no longer supports Python 3.8.
+The published 0.14.0 `abi3` wheel tags declare CPython 3.9 → 3.14 compatibility
+(`requires-python >= 3.9`, `abi3-py39`): PyO3 0.30 no longer supports Python 3.8.
 Prebuilt wheels cover macOS (arm64/x64), Linux manylinux (x64/aarch64),
 Linux musllinux (x64), and Windows (x64). A wheel tag is not an executed test of every
 interpreter version; the public-package consumer was checked on Python 3.14.5

@@ -1,5 +1,5 @@
 Name:           qrcode-barcode-scanner
-Version:        0.13.0
+Version:        0.14.0
 Release:        1%{?dist}
 Summary:        Offline QR code and barcode scanner
 # Both release archives retain the complete upstream license expressions.
@@ -35,18 +35,18 @@ https://qrcode-ai.com/en-US/barcode-scanner
 
 %prep
 printf '%s  %s\n' \
-  97faaccc9ab0bdca5059c285538debfa41ca8bdaf92acc146efd138b35411265 '%{SOURCE0}' \
-  3b25bb544b3f444c45720b60fd4bdd87c5652cc39e21a4383f9da6bdb602daea '%{SOURCE1}' \
-  3835c7b882acc18406bbbfb273a9688b4f89676ecc75bb1f477752e33d40a311 '%{SOURCE2}' \
+  009bb8400c5bf9838794d221c139da22663a6478ad4316e6021fcea689eaaacb '%{SOURCE0}' \
+  e491f655847890100e7ea4f163d3051763774ad5e9221ee1894c6b2e0f64500b '%{SOURCE1}' \
+  d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f '%{SOURCE2}' \
   | sha256sum --strict --check
 
 %ifarch x86_64
 %global cli_input %{SOURCE0}
-%global executable_sha256 067af1ad219ab3bd546a62b051c5638e71c3acd6f5c6cb02be837451d3f09cdb
+%global executable_sha256 aeb125a2f3b2aeae7dc1e7da71130a8165c71437b293c372e9c6c3dc28acb850
 %endif
 %ifarch aarch64
 %global cli_input %{SOURCE1}
-%global executable_sha256 aad0b5c8e231af554454bd0a7d00a5dbbed11c5ab21b5246c7c04ec0607006dd
+%global executable_sha256 112a0a77167422b1deef26cba21da6813d8ac03a207586c10761e9b55b82fdce
 %endif
 %global cli_archive %{archive}-%{_arch}-unknown-linux-gnu
 
@@ -72,6 +72,9 @@ install -m0644 README.md build-info.json '%{buildroot}%{_docdir}/%{name}/'
 %doc %{_docdir}/%{name}
 
 %changelog
+* Mon Dec 14 2026 QR Code AI <contact@qrcode-ai.com> - 0.14.0-1
+- Package the published 0.14.0 CLI for Fedora.
+
 * Tue Dec 08 2026 QR Code AI <contact@qrcode-ai.com> - 0.13.0-1
 - Package the published 0.13.0 CLI for Fedora.
 

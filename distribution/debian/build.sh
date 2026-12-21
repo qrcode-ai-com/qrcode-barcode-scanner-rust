@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wrap the verified 0.13.0 CLI in a Debian binary package.
+# Wrap the verified 0.14.0 CLI in a Debian binary package.
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -11,11 +11,11 @@ architecture=$1
 case "$architecture" in
   amd64)
     target=x86_64-unknown-linux-gnu
-    binary_sha256=067af1ad219ab3bd546a62b051c5638e71c3acd6f5c6cb02be837451d3f09cdb
+    binary_sha256=aeb125a2f3b2aeae7dc1e7da71130a8165c71437b293c372e9c6c3dc28acb850
     ;;
   arm64)
     target=aarch64-unknown-linux-gnu
-    binary_sha256=aad0b5c8e231af554454bd0a7d00a5dbbed11c5ab21b5246c7c04ec0607006dd
+    binary_sha256=112a0a77167422b1deef26cba21da6813d8ac03a207586c10761e9b55b82fdce
     ;;
   *)
     echo "Unsupported Debian architecture: $architecture" >&2
@@ -24,11 +24,11 @@ case "$architecture" in
 esac
 
 package=qrcode-barcode-scanner
-version=0.13.0
+version=0.14.0
 archive_stem="$package-cli-$version-$target"
 source_archive="$package-cli-$version-source.tar.gz"
 checksums="$package-cli-$version-SHA256SUMS"
-checksums_sha256=d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
+checksums_sha256=27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
 input_dir=$(cd -- "$2" && pwd)
 output_dir=$(cd -- "$3" && pwd)
 filename="${package}_${version}-1_${architecture}.deb"
@@ -68,15 +68,15 @@ retain upstream third-party notices and licenses.
 
 Corresponding source for the executable and its build inputs is identified
 in SOURCE.md and build-info.json. The release source archive is available at:
-https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-source.tar.gz
+https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
 COPYRIGHT
 
 gzip -n -9 >"$docdir/changelog.Debian.gz" <<'CHANGELOG'
-qrcode-barcode-scanner (0.13.0-1) stable; urgency=medium
+qrcode-barcode-scanner (0.14.0-1) stable; urgency=medium
 
-  * Package the official QR Code & Barcode Scanner 0.13.0 Linux CLI.
+  * Package the official QR Code & Barcode Scanner 0.14.0 Linux CLI.
 
- -- QR Code AI <contact@qrcode-ai.com>  Tue, 08 Dec 2026 22:25:42 +0000
+ -- QR Code AI <contact@qrcode-ai.com>  Mon, 14 Dec 2026 23:21:02 +0000
 CHANGELOG
 
 installed_size=$(find "$root/usr" -type f -printf '%s\n' \

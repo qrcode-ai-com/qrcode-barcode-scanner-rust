@@ -23,8 +23,8 @@ use QrcodeAi\BarcodeScanner\Exception\UnsupportedVersion;
  */
 final class Scanner
 {
-    /** The engine line this package was checked against: every 0.13.x. */
-    public const SUPPORTED_ENGINE = '0.13';
+    /** The engine line this package was checked against: every 0.14.x. */
+    public const SUPPORTED_ENGINE = '0.14';
 
     /** @var array<string, mixed>|null what `qrscan --capabilities` answered, read once */
     private ?array $capabilities = null;
