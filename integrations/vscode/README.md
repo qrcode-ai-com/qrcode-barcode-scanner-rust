@@ -45,8 +45,8 @@ Scan QR codes and barcodes in the image files of your workspace. Right-click a P
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=000000000000">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=000000000000" alt="VS Code after a scan of one image: the list shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, above the output channel with the report" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=ba88408bad99">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=613bf699bbc4" alt="VS Code after a scan of one image: the list shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, above the output channel with the report" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->

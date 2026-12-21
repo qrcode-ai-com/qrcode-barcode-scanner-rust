@@ -201,15 +201,19 @@ try {
     const codes = (await rows(editor)).slice(0, 2).sort();
     assert.deepEqual(codes, [['STOCK-4827', 'Code 128'], ['https://qrc-ai.com/76xMa', 'QR Code']]);
     // The output follows its last line; the wheel shows its first lines and keeps the list open.
-    // The point is the middle of the editor that holds the lines: the element of the lines
-    // themselves is a million pixels wide, so its middle is far outside the window.
-    const pane = await until('the output channel', () => editor.evaluate("all('.output-view .view-lines, .panel .view-lines').map((lines) => box(lines.closest('.monaco-editor'))).find(Boolean) ?? null"));
-    const wheel = (deltaY) => editor.send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...pane, deltaX: 0, deltaY });
+    // The event goes to the lines themselves: a wheel sent to a point of the window reached the
+    // panel of VS Code 1.151 and not the one of 1.74. The pointer waits over the panel, away from
+    // the tabs, so that no tip covers the screenshot.
+    const LINES = "all('.output-view .view-lines, .panel .view-lines').filter(box)";
+    const pane = await until('the output channel', () => editor.evaluate(`${LINES}.map((lines) => box(lines.closest('.monaco-editor'))).find(Boolean) ?? null`));
+    await editor.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...pane });
+    const wheel = (deltaY) => editor.evaluate(`${LINES}.map((lines) => lines.dispatchEvent(new WheelEvent('wheel', { deltaY: ${deltaY}, bubbles: true, cancelable: true }))).length`);
     const shown = () => editor.evaluate("all('.output-view .view-line, .panel .view-line').map((line) => [line.getBoundingClientRect().top, text(line)]).sort((a, b) => a[0] - b[0]).map((line) => line[1])");
     const lines = await until('the first lines of the output', async () => {
       await wheel(-20_000);
       const seen = await shown();
-      return seen.some((line) => line.startsWith('Profile full')) ? seen : null;
+      if (seen.some((line) => line.startsWith('Profile full'))) return seen;
+      throw new Error(`the panel shows ${JSON.stringify(seen)}`);
     });
     assert.ok(lines.includes(`Profile full · budget profile default · scanner ${engine}`), lines.join('\n'));
     assert.ok(lines.some((line) => /^\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)), lines.join('\n'));
