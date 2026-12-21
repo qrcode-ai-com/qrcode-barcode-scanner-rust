@@ -144,6 +144,7 @@ paths = [
   "docs/guides/agents.mdx",
   "docs/guides/choosing-a-surface.mdx",
   "docs/guides/nuxt-verify.mdx",
+  "docs/python-site/*",
   "distribution/README.md",
   "distribution/cli/README.md",
   "distribution/releases/README.md",
