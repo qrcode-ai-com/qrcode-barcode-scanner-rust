@@ -1,6 +1,6 @@
 // The plugin zip on a new WordPress site, installed and removed the way a site owner does it.
 //
-//   node test/playground.mjs [--zip build/qrcode-barcode-scanner-0.1.3.zip] [--wp latest]
+//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.4.zip] [--wp latest]
 //       [--php 8.3] [--out build/acceptance] [--port 9400] [--screenshots DIR] [--headed]
 //
 // It starts WordPress Playground (WordPress on PHP compiled to WebAssembly, with SQLite) with
@@ -9,7 +9,9 @@
 //   editor     the block is in the editor, is inserted with its settings, and the page is published
 //   block      on the published page, as a visitor: the three mixed scans (fast, frame, full),
 //              no request to another server, no link to another site, the worker running
-//   refusals   a BMP image is refused as an unsupported type, a text file as unreadable
+//   images     a QR code alone, a Code 128 alone, both on one label and an image without a code; a
+//              cut PNG and a text file are refused as unreadable, a BMP image as unsupported
+//   phone      the same label at 390 px wide: both codes, and nothing wider than the screen
 //   shortcode  a page with [qrcode_barcode_scanner profile="fast"]: the three mixed scans
 //   credit     a block with the credit line turned on shows the six QR Code AI links
 //   remove     Deactivate, then Delete; the plugin's files answer 404 and no option is left
@@ -24,14 +26,17 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { encodePng } from '../scripts/bytes.mjs';
 import { runCLI } from '@wp-playground/cli';
 import { chromium } from 'playwright';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(HERE, '..', '..');
-const SLUG = 'qrcode-barcode-scanner';
+const SLUG = 'qr-code-ai-qr-barcode-scanner';
+const TITLE = 'QR Code AI – QR & Barcode Scanner';
 const OWN = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const VERSION = OWN.version;
+const ENGINE = OWN.dependencies['@qrcode-ai-com/qrcode-barcode-scanner-wasm'];
 const WASM_SHA256 = OWN.config.wasmSha256;
 const SERVED = join(HERE, 'test', 'served.mjs');
 // The two codes of fixtures/symbology/mixed-code128-qr.png (case qr-and-code128 of
@@ -92,6 +97,13 @@ bmp.fill(0xFF, 54);
 writeFileSync(bmpPath, bmp);
 const textPath = join(stageDir, 'notes.png');
 writeFileSync(textPath, 'this is text, not an image\n');
+const cutPath = join(stageDir, 'cut.png');
+writeFileSync(cutPath, readFileSync(fixture).subarray(0, 4000));
+const blankPath = join(stageDir, 'no-code.png');
+writeFileSync(blankPath, encodePng(320, 240, Buffer.alloc(320 * 240 * 4, 0xFF)));
+const LABEL = join(HERE, 'test', 'shelf-label.png');
+const QR_ALONE = join(ROOT, 'fixtures', 'clean', 'gen_v5_q.png');
+const BARCODE_ALONE = join(ROOT, 'fixtures', 'symbology', 'code128-stock-4827.png');
 
 // ------------------------------------------------------------------ the scanner on a page
 
@@ -202,6 +214,12 @@ console.log(`WordPress Playground at ${base} (WordPress ${wp}, PHP ${php})`);
 // Chromium a tab that followed a link or submitted a form in wp-admin can then stop drawing
 // frames for good (no click, no screenshot), so it is turned off.
 const browser = await chromium.launch({ headless: !headed, args: ['--disable-features=PaintHolding'] });
+// PHP in WebAssembly is slow on a busy computer: a page may take more than Playwright's 30 s.
+const newContext = async (options) => {
+  const opened = await browser.newContext(options);
+  opened.setDefaultTimeout(180000);
+  return opened;
+};
 async function shot(target, path) {
   try {
     await target.screenshot({ path, animations: 'disabled', caret: 'hide', timeout: 90000 });
@@ -209,9 +227,17 @@ async function shot(target, path) {
     console.error(`no screenshot ${path}: ${problem.message.split('\n')[0]}`);
   }
 }
+// The page as a visitor sees it, with the scanner, or one part of it, near the top of the screen.
+async function scannerShot(target, path, part = '[data-qrbs-root]', above = 96) {
+  await target.evaluate(([selector, space]) => {
+    const top = document.querySelector(selector).getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top - space));
+  }, [part, above]);
+  await shot(target, path);
+}
 let failed = false;
 try {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await newContext({ viewport: { width: 1280, height: 900 } });
   // Each admin step opens its page in a new tab of the same browser session, so that no step
   // depends on what an earlier page left running.
   let page = null;
@@ -256,7 +282,7 @@ try {
   check(await row.count() === 1, 'install: the plugin is listed');
   check((await row.getAttribute('class')).split(/\s+/).includes('active'), 'install: the plugin is active');
   const rowText = await row.innerText();
-  check(rowText.includes('QR Code & Barcode Scanner') && rowText.includes(`Version ${VERSION}`),
+  check(rowText.includes(TITLE) && rowText.includes(`Version ${VERSION}`),
     'install: name and version as in the header', rowText);
 
   // -------------------------------------------------------------- the editor
@@ -268,7 +294,7 @@ try {
     const type = wp.blocks.getBlockType('qrcode-barcode-scanner/scanner');
     return type ? { title: type.title, attributes: Object.keys(type.attributes).sort() } : null;
   });
-  check(blockType && blockType.title === 'QR Code & Barcode Scanner', 'editor: the block is registered', blockType);
+  check(blockType && blockType.title === TITLE, 'editor: the block is registered', blockType);
   check(['profile', 'showCredit', 'showReport'].every((name) => blockType.attributes.includes(name)),
     'editor: the block has its three settings', blockType.attributes);
   await page.evaluate(() => {
@@ -280,7 +306,7 @@ try {
   const canvas = page.frameLocator('iframe[name="editor-canvas"]');
   const placeholder = canvas.locator('.wp-block-qrcode-barcode-scanner-scanner .components-placeholder');
   await placeholder.waitFor({ timeout: 60000 });
-  check((await placeholder.innerText()).includes('QR Code & Barcode Scanner'), 'editor: the block shows its preview');
+  check((await placeholder.innerText()).includes(TITLE), 'editor: the block shows its preview');
   await page.evaluate(() => wp.data.dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block'));
   await page.getByText('Show a credit line').first().waitFor({ timeout: 30000 });
   if (screenshots) {
@@ -302,11 +328,12 @@ try {
     const shortcode = await make('Scan with a shortcode', '[qrcode_barcode_scanner profile="fast"]');
     const credit = await make('Scan with the credit line',
       '<!-- wp:qrcode-barcode-scanner/scanner {"showCredit":true} /-->');
-    return { shortcode: shortcode.link, credit: credit.link };
+    const label = await make('Scan a label', '<!-- wp:qrcode-barcode-scanner/scanner /-->');
+    return { shortcode: shortcode.link, credit: credit.link, label: label.link };
   });
 
   // -------------------------------------------------------------- as a visitor
-  const visitor = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const visitor = await newContext({ viewport: { width: 1280, height: 900 } });
   const visit = await visitor.newPage();
   const requests = [];
   visit.on('request', (request) => requests.push(request.url()));
@@ -320,7 +347,7 @@ try {
   check(loadedBefore.length === 0, 'block: the engine is not downloaded with the page', loadedBefore);
   const blockReports = await threeScans(visit, 'block');
   const blockFacts = await pageFacts(visit, blockUrl);
-  check(blockFacts.package.engine_version === '0.13.0', 'block: the engine 0.13.0 is loaded', blockFacts.package);
+  check(blockFacts.package.engine_version === ENGINE, `block: the engine ${ENGINE} is loaded`, blockFacts.package);
   check(await visit.locator('[data-qrbs-root] .qrbs__credit').count() === 0, 'block: no credit line by default');
   // The only links in the scanner are the decoded link's own button, never opened by itself.
   check(blockFacts.links.every((link) => link.href === 'https://qrc-ai.com/76xMa'
@@ -329,22 +356,49 @@ try {
   check(await visit.locator('a[href*="qrcode-ai.com"]').count() === 0, 'block: no link to QR Code AI on the page');
   check(workers.some((url) => url.includes(`/wp-content/plugins/${SLUG}/assets/scanner/worker.js`)),
     'block: the scan runs in the plugin\'s module worker', workers);
-  if (screenshots) {
-    await visit.locator('[data-qrbs-root]').first().scrollIntoViewIfNeeded();
-    await shot(visit, join(screenshots, 'screenshot-1.png'));
-  }
   await writeReports(join(out, 'block'), blockReports, blockFacts, browser, visit);
 
-  // -------------------------------------------------------------- refusals
-  for (const [path, problem, label] of [[bmpPath, 'unsupported', 'a BMP image'],
-    [textPath, 'unreadable', 'a text file']]) {
-    const before = (await scannerState(visit)).scan;
-    await visit.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(path);
-    const seen = await waitFinished(visit, before);
-    const texts = await visit.evaluate(() => JSON.parse(document.querySelector('[data-qrbs-root]').dataset.qrbsTexts));
-    check(seen.state === 'error' && seen.summary === texts[problem] && seen.shown.length === 0,
-      `refusals: ${label} is refused with the ${problem} message, and nothing is shown`, seen);
+  // -------------------------------------------------------------- one image after another
+  await visit.goto(created.label);
+  const choose = async (target, path) => {
+    const before = (await scannerState(target)).scan;
+    await target.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(path);
+    return waitFinished(target, before);
+  };
+  const preview = visit.locator('[data-qrbs-root] [data-qrbs="preview"]');
+  check(await preview.isHidden(), 'images: no preview before an image is chosen');
+  for (const [path, codes, label] of [[QR_ALONE, [['qr_code', 'https://qrcode-ai.com/c/v5q']], 'a QR code alone'],
+    [BARCODE_ALONE, [EXPECTED[0]], 'a Code 128 barcode alone'], [LABEL, EXPECTED, 'both on one label']]) {
+    const seen = await choose(visit, path);
+    check(seen.state === 'result' && same(seen.shown, codes), `images: ${label}`, seen);
+    await preview.waitFor({ state: 'visible', timeout: 10000 });
   }
+  check(true, 'images: the chosen image is shown beside its codes');
+  if (screenshots) await scannerShot(visit, join(screenshots, 'screenshot-1.png'));
+  const texts = await visit.evaluate(() => JSON.parse(document.querySelector('[data-qrbs-root]').dataset.qrbsTexts));
+  for (const [path, state, message, label] of [
+    [blankPath, 'empty', 'empty', 'an image without a code'],
+    [cutPath, 'error', 'unreadable', 'a cut PNG'],
+    [bmpPath, 'error', 'unsupported', 'a BMP image'],
+    [textPath, 'error', 'unreadable', 'a text file']]) {
+    const seen = await choose(visit, path);
+    check(seen.state === state && seen.summary === texts[message] && seen.shown.length === 0,
+      `images: ${label} gives the ${message} message, and no code`, seen);
+  }
+  check(await preview.isHidden(), 'images: a refused file leaves no older preview');
+
+  // -------------------------------------------------------------- on a phone
+  const phone = await newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
+    isMobile: true, hasTouch: true });
+  const mobile = await phone.newPage();
+  mobile.on('request', (request) => requests.push(request.url()));
+  await mobile.goto(created.label);
+  const onPhone = await choose(mobile, LABEL);
+  check(same(onPhone.shown, EXPECTED), 'phone: the QR code and the Code 128 barcode are read', onPhone);
+  const width = await mobile.evaluate(() => document.documentElement.scrollWidth);
+  check(width <= 390, 'phone: nothing is wider than the screen', width);
+  if (screenshots) await scannerShot(mobile, join(screenshots, 'screenshot-3.png'), '[data-qrbs="preview"]', 24);
+  await phone.close();
 
   // -------------------------------------------------------------- the shortcode
   await visit.goto(created.shortcode);
@@ -433,7 +487,7 @@ try {
       '--fast', join(reports, 'fast.json'), '--frame', join(reports, 'frame.json'),
       '--full', join(reports, 'full.json'),
       '--destination', `WordPress plugin zip, ${record}, WordPress ${wp} on PHP ${php} (Playground)`,
-      '--identifier', `${SLUG}-${VERSION}.zip`, '--version', '0.13.0', '--url', sourceUrl,
+      '--identifier', `${SLUG}-${VERSION}.zip`, '--version', ENGINE, '--url', sourceUrl,
       '--install', 'wp-admin Plugins > Add New > Upload Plugin, then Activate',
       ...(runUrl ? ['--run-url', runUrl] : []), '--receipt', receipt);
     await judge('destination-acceptance.py', 'removed', '--gone', `${process.execPath} ${SERVED} ${wasmUrl} ${WASM_SHA256}`,

@@ -2,11 +2,12 @@ name: Swift package
 
 # Builds the Swift package that qrcode-ai-com/qrcode-barcode-scanner-swift serves, from the engine
 # tag that bindings/swift/package/satellite.json pins: the xcframework of the engine's library for
-# iOS devices, the iOS simulator and macOS, its zip and the Swift UniFFI generates. It stages the
-# satellite's tree (scripts/stage-swift-package.py), compares the published satellite with the
-# stage of the commit it names, and installs the staged package in a clean Swift package on macOS,
-# where it reads both codes of the mixed fixture in the fast, full and frame profiles, then builds
-# it for iOS.
+# iOS devices, the iOS simulator and macOS, its zip and the Swift UniFFI generates. It requires the
+# zip the pin names, stages the satellite's tree (scripts/stage-swift-package.py) and installs the
+# staged package in a clean Swift package on macOS, where it reads both codes of the mixed fixture
+# in the fast, full and frame profiles, then builds it for iOS. Once the pinned version is
+# published, it also compares the published satellite with the stage of the commit it names, and
+# its zip with the pin.
 # On a tag swift-vX.Y.Z only, attach uploads the judged zip into the owner's draft release of that
 # tag and reads it back; it never creates, edits or publishes a release (RELEASING.md, Swift
 # package).
@@ -75,11 +76,8 @@ jobs:
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios,aarch64-apple-darwin,x86_64-apple-darwin
-      # The zip a tag attaches is built without a cache.
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        with:
-          workspaces: engine/crates/qrcode-ai-scanner-uniffi
+      # No cache, on any event: a zip is pinned by its sha256, so each run must show that a cold
+      # build gives the same bytes again. A cached library hid that 0.13.0's never did.
       # Without default features, the library leaves out uniffi's generator (uniffi_bindgen, clap,
       # askama, goblin...), which only the two bins below need: uniffi 0.32's uniffi_bindgen does
       # not compile to the same bytes twice. An engine whose crate has no feature `bindgen`
@@ -179,12 +177,27 @@ jobs:
         with:
           name: swift-xcframework
           path: ${{ runner.temp }}/generated
+      # A version of the package is a tag of the satellite. Until it exists, the pin must name the
+      # zip this run built: the refusal prints the command that records it. Once it exists, its zip
+      # never changes, so a build that differs is reported and nothing has to be pinned again.
+      - name: Require the pinned zip
+        id: pinned
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('bindings/swift/package/satellite.json'))['version'])")
+          status=0
+          git ls-remote --exit-code --tags "$SATELLITE" "refs/tags/$version" || status=$?
+          case "$status" in
+            0) published=true flag=--published ;;
+            2) published=false flag= ;;
+            *) echo "::error::$SATELLITE did not answer"; exit 1 ;;
+          esac
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+          python3 scripts/stage-swift-package.py pinned --generated "$RUNNER_TEMP/generated" $flag
       - name: Stage the satellite from this commit
         run: |
           python3 scripts/stage-swift-package.py stage --generated "$RUNNER_TEMP/generated" --out swift-satellite
           find swift-satellite -type f | sort
-      # Uploaded before the comparison: after a change of the pinned engine, the run on main fails
-      # the comparison until the published tree is replaced with this artifact (LISTING.md, step 2).
+      # The release publishes this tree after the zip it pins (LISTING.md, step 8).
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: swift-satellite
@@ -192,44 +205,26 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
-      # The published satellite must be the stage of the commit its SOURCE.json names. Before the
-      # repository exists, a pull request may only say so; a tag or a manual run requires it. Its tree
-      # is compared with the Swift this run generated, so only when it is built from the same engine:
-      # a pull request that moves the pin to another engine says so and compares nothing.
+      # What users get: the satellite's tree is the stage of the commit its SOURCE.json names, it
+      # holds the package this commit pins, and its release serves the pinned zip.
       - name: Compare the published satellite
-        env:
-          EVENT: ${{ github.event_name }}
+        if: steps.pinned.outputs.published == 'true'
         run: |
-          if ! git ls-remote --exit-code "$SATELLITE" HEAD > /dev/null 2>&1; then
-            if [ "$EVENT" = pull_request ]; then
-              echo "::notice::$SATELLITE does not exist yet: nothing to compare."
-              exit 0
-            fi
-            echo "::error::$SATELLITE does not exist: a release needs the satellite it pins."
-            exit 1
-          fi
           git clone --quiet --depth 1 "$SATELLITE" "$RUNNER_TEMP/published"
-          published=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['package']['engine_commit'])" "$RUNNER_TEMP/published/SOURCE.json")
-          built=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['engine']['commit'])" "$RUNNER_TEMP/generated/build.json")
-          if [ "$published" != "$built" ]; then
-            if [ "$EVENT" = pull_request ]; then
-              echo "::warning::the published satellite is built from engine $published and this commit pins $built: nothing to compare. Replace its tree with the swift-satellite artifact of the run on main after the merge."
-              exit 0
-            fi
-            echo "::error::the published satellite is built from engine $published, not the pinned $built: replace its tree with the swift-satellite artifact of this run, in one commit."
-            exit 1
-          fi
           python3 scripts/stage-swift-package.py verify "$RUNNER_TEMP/published" --generated "$RUNNER_TEMP/generated"
           python3 - <<'PY'
-          import json, os, pathlib, sys
+          import hashlib, json, os, pathlib, sys, urllib.request
           published = json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / 'published' / 'SOURCE.json').read_text())
           staged = json.loads(pathlib.Path('swift-satellite/SOURCE.json').read_text())
-          same = published['package'] == staged['package']
-          print(f"published package: {published['package']}")
-          if not same:
-              print('::warning::the published satellite pins another package than this commit: stage it again after the merge')
-          if os.environ['EVENT'] != 'pull_request' and not same:
-              sys.exit(1)
+          package = published['package']
+          print(f'published package: {package}')
+          if package != staged['package']:
+              sys.exit(f"the published satellite is not the pinned package: {staged['package']}")
+          with urllib.request.urlopen(package['binary_target'], timeout=60) as answer:
+              served = hashlib.sha256(answer.read()).hexdigest()
+          if served != package['checksum']:
+              sys.exit(f"{package['binary_target']} serves {served}, which SwiftPM refuses")
+          print('ok    the release serves the pinned zip')
           PY
 
   consumer:
@@ -249,23 +244,21 @@ jobs:
         with:
           name: swift-xcframework
           path: ${{ runner.temp }}/xcframework
-      # SwiftPM accepts the zip only when its checksum is the one Package.swift pins. The URL is
-      # the release asset, which exists once the owner publishes the release; here the same zip
-      # stands at a local path, after that check.
-      - name: Place the zip the staged Package.swift pins
+      # The URL Package.swift pins is the release asset, which exists once the release is published;
+      # here the zip this run built stands at a local path. The satellite job compared it with the pin.
+      - name: Place the zip this run built
+        env:
+          ZIP_SHA256: ${{ needs.xcframework.outputs.sha256 }}
         run: |
           zip="$RUNNER_TEMP/xcframework/QrcodeAiScannerFFI.xcframework.zip"
-          checksum=$(swift package compute-checksum "$zip")
-          echo "zip checksum: $checksum"
-          python3 - "$RUNNER_TEMP/work/satellite/Package.swift" "$checksum" <<'PY'
+          test "$(swift package compute-checksum "$zip")" = "$ZIP_SHA256"
+          python3 - "$RUNNER_TEMP/work/satellite/Package.swift" <<'PY'
           import re, sys
-          path, checksum = sys.argv[1], sys.argv[2]
+          path = sys.argv[1]
           text = open(path).read()
           target = re.search(r'\n( +)url: "(https://[^"]+)",\n +checksum: "([0-9a-f]{64})"\n', text)
           if not target:
               sys.exit('the staged Package.swift has no url and checksum binary target')
-          if target[3] != checksum:
-              sys.exit(f'the staged Package.swift pins {target[3]}, not the zip this run built ({checksum})')
           print(f'pinned: {target[2]} {target[3]}')
           text = text.replace(target[0], f'\n{target[1]}path: "QrcodeAiScannerFFI.xcframework"\n', 1)
           open(path, 'w').write(text)
