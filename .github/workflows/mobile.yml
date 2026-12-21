@@ -23,7 +23,22 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  # A pull request runs this when it touches the engine, this binding or what the jobs read. Any
+  # other change runs it on main, after the merge.
   pull_request:
+    paths:
+      - .github/workflows/mobile.yml
+      - Cargo.toml
+      - Cargo.lock
+      - crates/qrcode-ai-gs1/**
+      - crates/qrcode-ai-scanner/**
+      - crates/qrcode-ai-scanner-uniffi/**
+      - bindings/kotlin/**
+      - bindings/swift/**
+      - scripts/package-inspect.py
+      - fixtures/**
+      - spec/**
+      - jitpack.yml
   workflow_dispatch:
 
 # A new push to a pull request replaces the run of the previous one; every other run finishes.
