@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Freeze a qualified container image build as the record its publisher checks.
+
+`distribution-checks.yml` builds and judges the image on `main`. This script reads that run
+and its two artifacts, writes `distribution/docker/vX.Y.Z/release-X.Y.Z.json`, copies the
+publisher of the previous version onto it, and points `oci-publish.yml` and its guard at both.
+It uploads nothing: the `oci-vX.Y.Z` tag and its environment do (RELEASING.md).
+
+    python3 scripts/freeze-oci-release.py --version X.Y.Z --previous A.B.C --run RUN
+    python3 scripts/freeze-oci-release.py --version A.B.C --run RUN --compare
+"""
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY = "qrcode-ai-com/qrcode-barcode-scanner-rust"
+WORKFLOW = "distribution-checks.yml"
+PUBLISH_WORKFLOW = ROOT / ".github/workflows/oci-publish.yml"
+GUARD = ROOT / "scripts/check-publish-guards.py"
+IMAGE = "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner"
+ARCHITECTURES = ("amd64", "arm64")
+LISTING = "distribution/artifacthub/LISTING.md"
+VERSION = re.compile(r"\d+\.\d+\.\d+")
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit("freeze-oci-release: " + message)
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def gh(path, raw=False):
+    """Read the GitHub API. A dropped connection is tried again; every digest is checked after."""
+    for attempt in range(5):
+        read = subprocess.run(["gh", "api", path], check=False, stdout=subprocess.PIPE)
+        if read.returncode == 0:
+            return read.stdout if raw else json.loads(read.stdout)
+        time.sleep(3 * (attempt + 1))
+    raise SystemExit("freeze-oci-release: GitHub did not answer for " + path)
+
+
+def folder(version):
+    return ROOT / "distribution/docker" / f"v{version}"
+
+
+def at_commit(commit, path):
+    return subprocess.run(
+        ["git", "show", f"{commit}:{path}"], cwd=ROOT, check=True, stdout=subprocess.PIPE
+    ).stdout
+
+
+def qualified_run(run_id):
+    run = gh(f"repos/{REPOSITORY}/actions/runs/{run_id}")
+    require(run["path"].endswith("/" + WORKFLOW), "the run is not a " + WORKFLOW + " run")
+    require(run["conclusion"] == "success", "the run did not succeed")
+    require(run["head_branch"] == "main" and run["event"] == "workflow_dispatch",
+            "the run is not a dispatch on main")
+    return run
+
+
+def read_artifact(run_id, name, architecture, commit, version):
+    listed = gh(f"repos/{REPOSITORY}/actions/runs/{run_id}/artifacts")["artifacts"]
+    found = [a for a in listed if a["name"] == f"{name}-{architecture}"]
+    require(len(found) == 1, f"{name}-{architecture} is not one artifact of the run")
+    data = gh(f"repos/{REPOSITORY}/actions/artifacts/{found[0]['id']}/zip", raw=True)
+    digest = "sha256:" + sha256(data)
+    require(digest == found[0]["digest"], "the artifact differs from the digest GitHub lists")
+    with tempfile.TemporaryFile() as handle:
+        handle.write(data)
+        with zipfile.ZipFile(handle) as archive:
+            files = {entry: archive.read(entry) for entry in sorted(archive.namelist())}
+    candidate, consumer, scan = (
+        json.loads(files[entry]) for entry in ("candidate-bom.json", "consumer.json", "scan.json")
+    )
+    require(candidate["version"] == version and candidate["architecture"] == architecture,
+            "the candidate names another version or architecture")
+    require(candidate["packaging_revision"] == commit == consumer["packaging_revision"],
+            "the image was not packaged at the run's commit")
+    require(consumer["result"] == "PASS" and consumer["execution"] == "native-daemon",
+            "the consumer receipt is not a native pass")
+    require(scan["result"] == "PASS" and scan["problems"] == [] and scan["findings"]["total"] == 0,
+            "the scan receipt is not a pass with zero findings")
+    require(len({r["image_id"] for r in (candidate, consumer, scan)}) == 1,
+            "the receipts name different images")
+    record = {
+        "id": found[0]["id"],
+        "name": found[0]["name"],
+        "official_zip_digest": digest,
+        "files": {entry: sha256(content) for entry, content in files.items()},
+        "archive_sha256": sha256(files["image.tar.gz"]),
+        "image_id": candidate["image_id"],
+        "config_size": candidate["config_size"],
+        "raw_layers": [{k: layer[k] for k in ("digest", "size")} for layer in candidate["raw_layers"]],
+        "binary_sha256": candidate["binary_sha256"],
+        "consumer_case_exits": [case["exit"] for case in consumer["cases"]],
+        "truth_profiles": consumer["truth_profiles"],
+    }
+    inspected = json.loads(files["image-inspect.json"])
+    created = (inspected[0] if isinstance(inspected, list) else inspected)["Created"]
+    return record, candidate, created
+
+
+def build_record(version, run_id, template):
+    commit = qualified_run(run_id)["head_sha"]
+    name = "qrscan-oci" + version.replace(".", "")
+    read = {a: read_artifact(run_id, name, a, commit, version) for a in ARCHITECTURES}
+    engine = {candidate["engine_source"] for _, candidate, _ in read.values()}
+    sources = {json.dumps(c["source_file_sha256"], sort_keys=True) for _, c, _ in read.values()}
+    require(len(engine) == 1 and len(sources) == 1, "the two builds used different sources")
+    engine = engine.pop()
+    files = [entry.replace("v" + template["version"], "v" + version)
+             for entry in template["source_file_sha256"]]
+    annotations = template["annotations"] | {
+        "org.opencontainers.image.documentation":
+            f"https://github.com/{REPOSITORY}/tree/main/distribution/docker/v{version}",
+        "org.opencontainers.image.revision": engine,
+        "org.opencontainers.image.version": version,
+    }
+    listing = template["index_annotations"] | annotations | {
+        "io.artifacthub.package.readme-url":
+            f"https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{LISTING}",
+        # The index is never dated before one of its members.
+        "org.opencontainers.image.created": max(created for _, _, created in read.values()),
+    }
+    return {
+        "schema": 1,
+        "version": version,
+        "tag": "oci-v" + version,
+        "repository": REPOSITORY,
+        "image": IMAGE,
+        "engine_source": engine,
+        "producer_source": commit,
+        "producer_run": run_id,
+        "producer_workflow": WORKFLOW,
+        "image_packaging_revision": commit,
+        "annotations": annotations,
+        "index_annotations": listing,
+        "artifacts": {a: read[a][0] for a in ARCHITECTURES},
+        "source_file_sha256": {entry: sha256(at_commit(commit, entry)) for entry in files},
+    }
+
+
+def next_patch(version):
+    major, minor, patch = version.split(".")
+    return f"{major}.{minor}.{int(patch) + 1}"
+
+
+def replaced(text, pairs, where):
+    for old, new in pairs:
+        require(old in text, f"{where} no longer holds {old}")
+        text = text.replace(old, new)
+    return text
+
+
+def publisher(text, record, digest, template, previous_digest):
+    """The previous publisher, on this record. Its refusal cases move with the versions."""
+    version, previous = record["version"], template["version"]
+    # The refusal cases name the version before and the next patch: moved first, through marks.
+    before = re.search(r'"refs/tags/oci-v(\d+\.\d+\.\d+)",\n\s+"refs/tags/oci-v'
+                       + re.escape(next_patch(previous)), text)
+    require(before, "the previous publisher has no refusal cases to move")
+    text = replaced(
+        text,
+        [(before.group(1), "@BEFORE@"), (next_patch(previous), "@NEXT@"), (previous, version),
+         ("@BEFORE@", previous), ("@NEXT@", next_patch(version)),
+         (previous_digest, digest),
+         (template["engine_source"], record["engine_source"]),
+         (template["producer_source"], record["producer_source"]),
+         (str(template["producer_run"]), str(record["producer_run"]))],
+        "the previous publisher",
+    )
+    return text
+
+
+def retarget(path, record, template):
+    pairs = [("v" + template["version"], "v" + record["version"]),
+             (str(template["producer_run"]), str(record["producer_run"])),
+             (template["producer_source"], record["producer_source"])]
+    pairs += [(str(template["artifacts"][a]["id"]), str(record["artifacts"][a]["id"]))
+              for a in ARCHITECTURES]
+    path.write_text(replaced(path.read_text(), pairs, path.name))
+
+
+def dump(record):
+    return json.dumps(record, indent=2, ensure_ascii=False) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--previous", help="the last frozen version, whose publisher is copied")
+    parser.add_argument("--run", required=True, type=int, help="the distribution-checks run")
+    parser.add_argument("--compare", action="store_true",
+                        help="rebuild a frozen record and compare it, writing nothing")
+    options = parser.parse_args()
+    base = options.version if options.compare else options.previous
+    for version in (options.version, base):
+        require(version and VERSION.fullmatch(version), "a version is X.Y.Z")
+    source = folder(base) / f"release-{base}.json"
+    template = json.loads(source.read_text())
+    record = build_record(options.version, options.run, template)
+    if options.compare:
+        require(record == template, "the rebuilt record differs from the frozen one")
+        print(f"{source.relative_to(ROOT)} is what run {options.run} gives")
+        return
+    target = folder(options.version)
+    written = dump(record)
+    (target / f"release-{options.version}.json").write_text(written)
+    (target / "publish.py").write_text(
+        publisher((folder(base) / "publish.py").read_text(), record,
+                  sha256(written.encode()), template, sha256(source.read_bytes())))
+    (target / "publish.py").chmod((folder(base) / "publish.py").stat().st_mode & 0o777)
+    for path in (PUBLISH_WORKFLOW, GUARD):
+        retarget(path, record, template)
+    print(f"froze {options.version} from run {options.run} at {record['producer_source'][:12]}")
+    for architecture in ARCHITECTURES:
+        artifact = record["artifacts"][architecture]
+        print(f"  {architecture}: artifact {artifact['id']}, image {artifact['image_id'][:19]}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

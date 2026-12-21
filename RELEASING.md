@@ -1668,7 +1668,39 @@ The image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner` repackages the public
 Linux CLI archives of an engine release without recompilation, under its own
 `oci-v` tag. No Docker Hub upload and no `latest` tag are part of it.
 
-### OCI 0.13.0 — the current MIT AND Apache-2.0 image
+### Publish an image, step by step
+
+1. Prepare the recipe folder `distribution/docker/vX.Y.Z` on a pull request.
+   `distribution-checks` builds and judges it on both architectures.
+2. After the merge, dispatch `distribution-checks` on `main`. Its two artifacts are kept
+   14 days, and an expired artifact is never replaced by a rebuild of another commit.
+3. Freeze that run:
+   `python3 scripts/freeze-oci-release.py --version X.Y.Z --previous A.B.C --run RUN`.
+   It writes the record (`release-X.Y.Z.json`), its publisher, and points
+   `oci-publish.yml` and its guard at them. With `--compare` it rebuilds an existing
+   record from its run and must find the same file.
+4. Merge that record, then tag the merge commit `oci-vX.Y.Z` before the next version bump:
+   the publisher compares the workspace version and ten pinned files with the record. The
+   tag run waits for the `container` environment, then pushes `X.Y.Z-amd64`,
+   `X.Y.Z-arm64` and the index `X.Y.Z` last.
+5. Dispatch **public-pull** on the tag. The image is public once both anonymous
+   consumers pass.
+6. Write the digest of the index in `published.json`, point the weekly
+   `image-advisories` job and `destination-acceptance.yml` at the new image, and add the
+   tag to the repository in the Artifact Hub control panel.
+
+### OCI 0.14.0 — the current image
+
+The [0.14.0 recipe](distribution/docker/v0.14.0/README.md) repackages the public
+`v0.14.0` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 19 December 2026.
+Its C library packages are `glibc` 2.44-r38, which fix the two advisories found in the
+previous image. The build on `main` at `0ed7558bcb7d27fa5812d8504e08a03e0cf6074b` ran
+52 commands and 40 profile runs per architecture and found no known vulnerability:
+run `50913585607`, AMD64 artifact `17487575239`, ARM64 artifact
+`17484979936`. The [record](distribution/docker/v0.14.0/release-0.14.0.json) names
+them.
+
+### OCI 0.13.0 — the previous MIT AND Apache-2.0 image, retained
 
 The [0.13.0 recipe](distribution/docker/v0.13.0/README.md) repackages the public
 `v0.13.0` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of the
