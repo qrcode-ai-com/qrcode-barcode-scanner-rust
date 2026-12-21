@@ -55,15 +55,17 @@ def test_the_mixed_sample_is_outlined_with_both_codes(mixed_rgb, notes, profile)
     assert layer.name == "mixed codes"
     assert list(layer.features["text"]) == [QR, CODE128]
     assert list(layer.features["symbology"]) == ["qr_code", "code128"]
+    assert list(layer.features["format"]) == ["QR Code", "Code 128"]
+    assert list(layer.text.values) == [f"QR Code: {QR}", f"Code 128: {CODE128}"]
     assert layer.shape_type == ["polygon", "line"]
     report = layer.metadata["qrcode_barcode_scanner"]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.13.0"
+    assert report["versions"]["scanner"] == "0.14.0"
     assert (report["score"] is None) == (profile == "frame")
     # The outline is the engine's geometry in napari's (row, column) order.
     quad = report["detections"][0]["occurrences"][0]["geometry"]["points"]
     np.testing.assert_allclose(layer.data[0], [[p["y"], p["x"]] for p in quad])
-    assert notes == [f"mixed: 2 code(s) found. qr_code: {QR}; code128: {CODE128}"]
+    assert notes == [f"mixed: 2 codes found. QR Code: {QR}; Code 128: {CODE128}"]
 
 
 def test_the_layer_pixels_reach_the_engine_unchanged(mixed_rgb, mixed_path, notes):
@@ -111,7 +113,15 @@ def test_a_new_scan_replaces_the_codes_layer_and_no_code_removes_it(mixed_rgb, n
     assert notes[-1] == "sample: no QR code or barcode found."
     # Called from a script, without a viewer, it only reports.
     plugin.scan_codes(Image(mixed_rgb, name="script"))
-    assert notes[-1].startswith("script: 2 code(s) found.")
+    assert notes[-1].startswith("script: 2 codes found.")
+
+
+def test_one_code_is_counted_as_one(mixed_rgb, notes):
+    """The left part of the sample holds its Code 128 alone."""
+    viewer = ViewerModel()
+    layer = scan_in_viewer(viewer, viewer.add_image(mixed_rgb[400:720, :640], name="label"))
+    assert list(layer.features["text"]) == [CODE128]
+    assert notes == [f"label: 1 code found. Code 128: {CODE128}"]
 
 
 def test_a_stack_is_refused_with_a_way_out(notes):
@@ -131,6 +141,13 @@ def test_bad_options_and_oversized_images_are_refused(mixed_rgb, notes):
         plugin.scan_codes(Image(np.zeros((8, 10_001), np.uint8)))
 
 
+def test_every_format_of_the_engine_has_a_name_people_read():
+    schema = json.loads((PLUGIN_ROOT.parents[1] / "spec/scan-report.schema.json").read_text())
+    symbologies = schema["$defs"]["Symbology"]["enum"]
+    assert sorted(_widget.FORMATS) == sorted(symbologies) and len(set(_widget.FORMATS.values())) == 20
+    assert _widget.format_name("a_later_format") == "a_later_format"
+
+
 def test_a_budget_cut_says_the_result_is_not_final(mixed_rgb, notes):
     _, meta, _ = plugin.scan_layer(Image(mixed_rgb, name="m"), profile="full", budget_ms=1)
     report = meta["metadata"]["qrcode_barcode_scanner"]
@@ -143,7 +160,7 @@ def test_napari_discovers_the_installed_manifest():
     manifest = PluginManifest.from_distribution("napari-qrcode-barcode-scanner")
     source = PluginManifest.from_file(PLUGIN_ROOT / "src/napari_qrcode_barcode_scanner/napari.yaml")
     assert manifest.name == source.name == "napari-qrcode-barcode-scanner"
-    assert manifest.package_version == plugin.__version__ == "0.1.4"
+    assert manifest.package_version == plugin.__version__ == "0.1.5"
     [command] = manifest.contributions.commands
     assert command.python_name == "napari_qrcode_barcode_scanner._widget:scan_codes"
     assert import_python_name(command.python_name) is plugin.scan_codes
@@ -175,9 +192,11 @@ def test_the_package_metadata_follows_the_napari_hub_rules():
 
     project = tomllib.loads((PLUGIN_ROOT / "pyproject.toml").read_text())["project"]
     assert "Framework :: napari" in project["classifiers"]
+    # The hub lists a plugin for macOS, Windows and Linux when it says OS Independent.
+    assert "Operating System :: OS Independent" in project["classifiers"]
     assert project["entry-points"]["napari.manifest"] == {
         "napari-qrcode-barcode-scanner": "napari_qrcode_barcode_scanner:napari.yaml"}
-    assert "qrcode-barcode-scanner==0.13.0" in project["dependencies"]
+    assert "qrcode-barcode-scanner==0.14.0" in project["dependencies"]
     assert not any(dep.split("[")[0].startswith(("napari", "PyQt", "PySide")) for dep in project["dependencies"])
     assert project["license"] == "MIT"
     # The hub's GitHub link is read from Homepage or "Source Code", a repository root only.

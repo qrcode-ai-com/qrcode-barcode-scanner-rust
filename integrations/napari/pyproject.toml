@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "napari-qrcode-barcode-scanner"
-version = "0.1.4"
-description = "Read the QR codes and barcodes of a napari image layer with the QR Code & Barcode Scanner engine."
+version = "0.1.5"
+description = "Scan QR codes and barcodes in napari: outline each code of an image layer and read its exact text, on your own machine."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -15,16 +15,14 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.24",
     "magicgui>=0.8",
-    "qrcode-barcode-scanner==0.13.0",
+    "qrcode-barcode-scanner==0.14.0",
 ]
 keywords = ["napari", "qr-code", "barcode", "scanner", "decoder"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Framework :: napari",
     "Intended Audience :: Science/Research",
-    "Operating System :: MacOS",
-    "Operating System :: Microsoft :: Windows",
-    "Operating System :: POSIX :: Linux",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Scientific/Engineering :: Image Processing",

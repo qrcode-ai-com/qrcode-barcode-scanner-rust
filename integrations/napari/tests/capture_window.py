@@ -1,25 +1,29 @@
-"""Open a napari window, run the plugin from its dock widget on the mixed sample and save the window.
+"""Open a napari window, scan the mixed sample with the plugin's dock widget and save the window.
 
   python capture_window.py --out FILE.png [--image IMAGE] [--size WIDTHxHEIGHT]
 
 The workflow integration-python-hosts runs it under a virtual display (xvfb) with a pinned PyQt6, in
-a new environment holding the plugin's built wheel and napari. It opens the window napari users
-see, adds the plugin's widget the way the Plugins menu does, sets the `full` profile and presses
-Run. It fails unless the scan outlined exactly the two codes of the sample in a new shapes layer,
-then writes a PNG of the whole window (canvas, layer list and the plugin's form) and prints its
-size and SHA-256. It sends nothing anywhere.
+a new environment holding the plugin's built wheel and napari. It does what a person does: opens the
+image file in napari, adds the plugin's widget the way the Plugins menu does, sets the `full`
+profile and presses Run. It fails unless the scan outlined exactly the two codes of the sample in a
+new shapes layer, each labelled with its format and text. It then writes a PNG of the whole window
+(canvas, layer list, the plugin's form and napari's notification) and prints its size and SHA-256.
+
+After the picture it opens two more files the same way: an image with no code, which must add no
+layer, and a broken PNG, which napari must refuse. It sends nothing anywhere.
 """
 import argparse
 import hashlib
 import pathlib
 import sys
+import tempfile
 
 import numpy as np
 from PIL import Image
 
 PLUGIN = "napari-qrcode-barcode-scanner"
 WIDGET = "Scan QR codes and barcodes"
-EXPECTED = {"https://qrc-ai.com/76xMa", "STOCK-4827"}
+EXPECTED = ["QR Code: https://qrc-ai.com/76xMa", "Code 128: STOCK-4827"]
 SAMPLE = pathlib.Path(__file__).resolve().parents[3] / "fixtures" / "symbology" / "mixed-code128-qr.png"
 
 
@@ -32,35 +36,69 @@ def main(argv=None) -> int:
     width, height = (int(part) for part in args.size.split("x"))
 
     import napari
-    from qtpy.QtWidgets import QApplication
+    from napari.utils.notifications import notification_manager
+    from qtpy.QtCore import Qt
+    from qtpy.QtTest import QTest
 
     viewer = napari.Viewer(title="napari: QR Code & Barcode Scanner", show=True)
     try:
         viewer.window.resize(width, height)
-        image = viewer.add_image(np.asarray(Image.open(args.image).convert("RGB")), name="sample", rgb=True)
-        _, form = viewer.window.add_plugin_dock_widget(PLUGIN, WIDGET)
-        form.image.value = image
+        dock, form = viewer.window.add_plugin_dock_widget(PLUGIN, WIDGET)
+        # Wide enough to read the widget's title, as a drag of its edge does.
+        viewer.window._qt_window.resizeDocks([dock], [300], Qt.Orientation.Horizontal)
+
+        def scan(path):
+            """Open a file, choose it in the form, press Run: the codes layer or None, and the message."""
+            [image] = viewer.open(path, plugin="napari")
+            form.image.value = image
+            form.call_button.native.click()
+            QTest.qWait(1500)  # napari's notification slides in
+            name = f"{image.name} codes"
+            message = notification_manager.records[-1].message if notification_manager.records else None
+            return image, viewer.layers[name] if name in viewer.layers else None, message
+
         form.profile.value = "full"
-        form()
-        QApplication.processEvents()
-        codes = viewer.layers["sample codes"]
-        found = set(codes.features["text"])
-        if found != EXPECTED or len(codes.data) != len(EXPECTED):
-            print(f"capture: the window's scan outlined {sorted(found)} in {len(codes.data)} shapes, "
-                  f"want {sorted(EXPECTED)}", file=sys.stderr)
+        image, codes, message = scan(args.image)
+        found = [] if codes is None else [str(label) for label in codes.text.values]
+        want = f"{image.name}: 2 codes found. " + "; ".join(EXPECTED)
+        if found != EXPECTED or len(codes.data) != len(EXPECTED) or message != want:
+            print(f"capture: the scan labelled {found} and said {message!r}, want {EXPECTED} and {want!r}",
+                  file=sys.stderr)
             return 1
         viewer.layers.selection.active = image
         viewer.reset_view()
-        QApplication.processEvents()
+        QTest.qWait(200)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         pixels = viewer.screenshot(canvas_only=False, flash=False)
         Image.fromarray(np.asarray(pixels)[..., :3]).save(args.out, optimize=True)
+
+        with tempfile.TemporaryDirectory() as folder:
+            blank = pathlib.Path(folder) / "blank.png"
+            Image.new("RGB", (320, 240), "white").save(blank)
+            _, codes, message = scan(blank)
+            if codes is not None or message != "blank: no QR code or barcode found.":
+                print(f"capture: an image with no code gave the layer {codes} and {message!r}", file=sys.stderr)
+                return 1
+            broken = pathlib.Path(folder) / "broken.png"
+            broken.write_bytes(args.image.read_bytes()[:200])
+            before = [layer.name for layer in viewer.layers]
+            try:
+                viewer.open(broken, plugin="napari")
+            except Exception as error:  # the reader's own error; its class is napari's business
+                refused = type(error).__name__
+            else:
+                print("capture: napari opened a broken PNG", file=sys.stderr)
+                return 1
+            if [layer.name for layer in viewer.layers] != before:
+                print("capture: a broken PNG changed the layer list", file=sys.stderr)
+                return 1
     finally:
         viewer.close()
     data = args.out.read_bytes()
     with Image.open(args.out) as saved:
         print(f"capture: {args.out} {saved.width}x{saved.height}, sha256 {hashlib.sha256(data).hexdigest()}, "
-              f"napari {napari.__version__}, outlined {sorted(found)}")
+              f"napari {napari.__version__}, labelled {found}")
+    print(f"capture: an image with no code added no layer; a broken PNG was refused by napari ({refused})")
     return 0
 
 
