@@ -25,14 +25,8 @@ export type Profile = (typeof PROFILES)[number];
 // An image scanned with no profile runs fast: every code, and a reduced QR score.
 export const DEFAULT_PROFILE: Profile = 'fast';
 
-// A scan runs to its end unless the caller sets a budget. The engine's own budgets (80, 800 and
-// 4000 ms) suit a camera or a page someone is waiting for. A host step reads one image once, often as
-// the first scan of a cold process, and those budgets cut it before the stage that reads a barcode.
-// LIMITS bounds the work, and the worker thread keeps the host free meanwhile.
-export const DEFAULT_BUDGET_MS = 0;
-
 /** What a person reads when the time budget ended a scan early. */
-export const CUT_WARNING = 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.';
+export const CUT_WARNING = 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.';
 
 /** The same input boundary as the MCP adapter: bytes, pixels per side, pixels in all. */
 export const LIMITS = Object.freeze({
@@ -42,10 +36,20 @@ export const LIMITS = Object.freeze({
 	budgetMs: 60_000,
 });
 
+// The engine's own budgets (80, 800 and 4000 ms) suit a camera or a page someone is waiting for. A host
+// step reads one image once, often as the first scan of a cold process, and those budgets cut it before
+// the stage that reads a barcode. Hosts also read images from strangers in one shared worker, so a scan
+// always has an end: the largest budget, unless the caller passes another one, or 0 for none.
+export const DEFAULT_BUDGET_MS = LIMITS.budgetMs;
+
+// The engine looks at its budget between two units of work, never inside one. A scan still running this
+// long after its budget is taken for stuck: its worker is ended, and the next image gets a new one.
+export const GUARD_MARGIN_MS = 10_000;
+
 export interface ScanOptions {
 	/** `fast` (default), `frame` or `full`. */
 	profile?: string;
-	/** Milliseconds one image may take. 0, the default, is no limit. It is not a hard timeout. */
+	/** Milliseconds one image may take, 60000 by default. 0 is no limit at all, for images you trust. */
 	budgetMs?: number | null;
 }
 
@@ -113,6 +117,7 @@ const ready = import(pathToFileURL(workerData.entry).href).then((engine) => {
 parentPort.on('message', async (job) => {
 	try {
 		const engine = await ready;
+		parentPort.postMessage({ id: job.id, started: true });
 		const report = engine.scan_image(job.bytes, job.profile, job.dimension, job.pixels, job.budgetMs);
 		parentPort.postMessage({ id: job.id, report });
 	} catch (error) {
@@ -121,14 +126,22 @@ parentPort.on('message', async (job) => {
 });
 `;
 
-interface Pending {
+interface Job {
+	id: number;
+	bytes: Uint8Array;
+	profile: Profile;
+	budgetMs: number;
+	guard?: ReturnType<typeof setTimeout>;
 	resolve: (report: ScanReport) => void;
-	reject: (error: ScanError) => void;
+	reject: (error: Error) => void;
 }
 
+// The worker holds one image at a time and the others wait here, so each image has its own clock and
+// ending a stuck worker loses no other scan.
 let worker: Worker | undefined;
+let running: Job | undefined;
+const waiting: Job[] = [];
 let nextId = 0;
-const pending = new Map<number, Pending>();
 
 /** Turn an engine or worker message into a ScanError, without control characters. */
 function engineError(message: string): ScanError {
@@ -136,9 +149,50 @@ function engineError(message: string): ScanError {
 	return new ScanError(code, message.replace(/\p{Cc}/gu, ' ').slice(0, 300));
 }
 
-function failAll(error: ScanError): void {
-	for (const job of pending.values()) job.reject(error);
-	pending.clear();
+/** Free the worker from its image, answer that image, and give the worker the next one. */
+function settle(answer: (job: Job) => void): void {
+	const job = running;
+	if (!job) return;
+	clearTimeout(job.guard);
+	running = undefined;
+	answer(job);
+	runNext();
+}
+
+/** Start, or start again, the clock of the running image. */
+function guard(job: Job): void {
+	clearTimeout(job.guard);
+	if (job.budgetMs === 0) return;
+	job.guard = setTimeout(() => {
+		const stuck = worker;
+		worker = undefined;
+		void stuck?.terminate();
+		settle(() => job.reject(new ScanError(
+			'QRSCAN_TIMEOUT',
+			`The scan was still running ${GUARD_MARGIN_MS / 1000} seconds after its budget of ${job.budgetMs} ms, so it was ended. Scan a smaller image.`,
+		)));
+	}, job.budgetMs + GUARD_MARGIN_MS);
+}
+
+function runNext(): void {
+	while (!running && waiting.length > 0) {
+		const job = waiting.shift() as Job;
+		try {
+			worker ??= startWorker();
+		} catch (error) {
+			job.reject(error as Error);
+			continue;
+		}
+		running = job;
+		worker.ref();
+		guard(job);
+		const { id, bytes, profile, budgetMs } = job;
+		worker.postMessage({ id, bytes, profile, budgetMs, dimension: LIMITS.dimension, pixels: LIMITS.pixels }, [
+			bytes.buffer as ArrayBuffer,
+		]);
+	}
+	// An idle worker does not keep the host process alive.
+	if (!running) worker?.unref();
 }
 
 function startWorker(): Worker {
@@ -159,21 +213,20 @@ function startWorker(): Worker {
 		eval: true,
 		workerData: { entry, wasm, version: ENGINE_VERSION },
 	});
-	started.on('message', (message: { id: number; report?: ScanReport; error?: string }) => {
-		const job = pending.get(message.id);
-		if (!job) return;
-		pending.delete(message.id);
-		if (pending.size === 0) started.unref();
-		if (message.error !== undefined) job.reject(engineError(message.error));
-		else job.resolve(message.report as ScanReport);
+	started.on('message', (message: { id: number; started?: true; report?: ScanReport; error?: string }) => {
+		if (worker !== started || running?.id !== message.id) return;
+		// The engine is loaded: the time this took is not the image's.
+		if (message.started) guard(running);
+		else if (message.error !== undefined) settle((job) => job.reject(engineError(message.error as string)));
+		else settle((job) => job.resolve(message.report as ScanReport));
 	});
 	const lost = (reason: string) => {
-		if (worker === started) worker = undefined;
-		failAll(new ScanError('QRSCAN_ENGINE', `The scanner worker stopped: ${reason}`));
+		if (worker !== started) return;
+		worker = undefined;
+		settle((job) => job.reject(new ScanError('QRSCAN_ENGINE', `The scanner worker stopped: ${reason}`)));
 	};
 	started.on('error', (error: Error) => lost(error.message));
 	started.on('exit', (code: number) => lost(`exit code ${code}`));
-	started.unref();
 	return started;
 }
 
@@ -205,22 +258,15 @@ export function scanImage(bytes: Uint8Array, options: ScanOptions = {}): Promise
 	let checked: { profile: Profile; budgetMs: number };
 	try {
 		checked = checkInput(bytes, options);
-		worker ??= startWorker();
 	} catch (error) {
 		return Promise.reject(error);
 	}
-	const active = worker;
-	const id = ++nextId;
 	// A copy is transferred, so the caller's buffer, often a slice of a shared pool, stays intact.
 	const copy = new Uint8Array(bytes.byteLength);
 	copy.set(bytes);
 	return new Promise<ScanReport>((resolve, reject) => {
-		pending.set(id, { resolve, reject });
-		active.ref();
-		active.postMessage(
-			{ id, bytes: copy, dimension: LIMITS.dimension, pixels: LIMITS.pixels, ...checked },
-			[copy.buffer],
-		);
+		waiting.push({ id: ++nextId, bytes: copy, ...checked, resolve, reject });
+		runNext();
 	});
 }
 
@@ -238,9 +284,16 @@ export function summarize(report: ScanReport): ScanSummary {
 	return { texts: codes.map((code) => code.text), codes, count: codes.length, complete, ...(complete ? {} : { warning: CUT_WARNING }) };
 }
 
-/** Stop the shared worker. A later scan starts a new one. */
+/** Stop the shared worker and refuse the scans it still held. A later scan starts a new one. */
 export async function stopScanner(): Promise<void> {
 	const active = worker;
 	worker = undefined;
+	const stopped = waiting.splice(0);
+	if (running) stopped.unshift(running);
+	running = undefined;
+	for (const job of stopped) {
+		clearTimeout(job.guard);
+		job.reject(new ScanError('QRSCAN_ENGINE', 'The scanner was stopped before this scan ended'));
+	}
 	if (active) await active.terminate();
 }

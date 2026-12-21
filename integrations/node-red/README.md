@@ -70,7 +70,7 @@ Wire the node after any node that gives an image: **http request** with a binary
 | --- | --- |
 | **Image** | The message property that holds the image, `msg.payload` by default: a Buffer of PNG, JPEG, WebP or GIF bytes, or a file path. |
 | **Profile** | `fast` by default: every code and a short QR quality score. `full` gives the full score and takes longer. `frame` gives no score. |
-| **Budget (ms)** | A time limit for one image. Empty means none, and every scan runs to its end. |
+| **Budget (ms)** | How long one image may take, from 0 to 60000 milliseconds. Empty means 60000, one minute. 0 removes the limit: use it only for images you trust. |
 
 A message can change them for one image with `msg.profile` and `msg.budgetMs`.
 
@@ -80,7 +80,7 @@ The node keeps the rest of the message and sets three properties:
 - `msg.codes`: one object per code, with `symbology` (such as `qr_code` or `code128`), `text`, the exact bytes in base64 as `raw`, `charset` and the parsed `payload`.
 - `msg.payload`: the full report, with positions, scores and trace.
 
-The status under the node says what happened: **2 codes**, **no code**, or an error such as `QRS-001` for a broken file. A **catch** node receives the errors. When a budget you set ends a scan early, the status is yellow and `msg.scanWarning` says that a code may be missing: scan again with a larger budget.
+The status under the node says what happened: **2 codes**, **no code**, or an error such as `QRS-001` for a broken file. A **catch** node receives the errors. When the time budget ends a scan early, the status is yellow and `msg.scanWarning` says that a code may be missing: scan a smaller image, or give the scan more time. An image that holds the scanner more than 10 seconds past its budget is stopped with the error `QRSCAN_TIMEOUT`, and the next image is read as usual.
 
 The node never opens a decoded link. Check a value before a later node acts on it.
 
@@ -114,7 +114,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
-- **0.1.5**: engine 0.14.0. A scan runs to its end instead of stopping after 0.8 seconds, so the first scan after a start also reads its barcode. The status and `msg.scanWarning` say when a budget you set ended a scan early. The example flow downloads its own test image.
+- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The status and `msg.scanWarning` say when the time budget ended a scan early. The example flow downloads its own test image.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
 - **0.1.2**: a new node starts on the `fast` profile. A node saved before keeps the profile in its flow.

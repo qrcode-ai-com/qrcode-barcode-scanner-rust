@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { createAction, Property } from '@activepieces/pieces-framework';
-import { DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, ScanError, scanImage, summarize } from '../scan-core';
+import { DEFAULT_BUDGET_MS, DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, ScanError, scanImage, summarize } from '../scan-core';
 
 export const scanImageAction = createAction({
   name: 'scan_image',
@@ -36,7 +36,7 @@ export const scanImageAction = createAction({
     }),
     budgetMs: Property.Number({
       displayName: 'Budget (ms)',
-      description: `How long the scan may take, from 0 to ${LIMITS.budgetMs}. Empty or 0 means no limit. It is not a hard timeout.`,
+      description: `How long the scan may take, from 0 to ${LIMITS.budgetMs}. Empty means ${DEFAULT_BUDGET_MS}. 0 removes the limit: use it only for images you trust.`,
       required: false,
     }),
     includeReport: Property.Checkbox({

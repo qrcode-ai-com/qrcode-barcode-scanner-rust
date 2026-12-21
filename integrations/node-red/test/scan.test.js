@@ -9,7 +9,8 @@ const { createServer } = require('node:http');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const { after, afterEach, before, test } = require('node:test');
-const TIMEOUT = { timeout: 30_000 };
+// Past the 70 seconds after which the scanner itself ends a stuck scan, so the scanner's error is seen first.
+const TIMEOUT = { timeout: 120_000 };
 const helper = require('node-red-node-test-helper');
 const scanNode = require('../nodes/scan.js');
 const scanCore = require('../nodes/scan-core.js');
@@ -183,7 +184,7 @@ test('a scan that the time budget ended says so in the status', TIMEOUT, async (
   const status = lastStatus(scan);
   assert.equal(status.fill, 'yellow');
   assert.match(status.text, /, time budget reached$/);
-  assert.equal(msg.scanWarning, 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.');
+  assert.equal(msg.scanWarning, 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.');
   assert.deepEqual(scan.warn.lastCall.args[0], msg.scanWarning);
 });
 

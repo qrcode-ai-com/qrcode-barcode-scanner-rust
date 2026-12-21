@@ -106,6 +106,9 @@ test('the default profile is fast', async () => {
 });
 
 test('the first scan of a node left on its defaults reads both codes', async () => {
+	// The option shows the limit that already applies, so adding it does not remove that limit.
+	const options = new QrcodeBarcodeScanner().description.properties.find(({ name }) => name === 'options').options;
+	assert.equal(options.find(({ name }) => name === 'budgetMs').default, scanCore.DEFAULT_BUDGET_MS);
 	await scanCore.stopScanner();
 	const [[item]] = await run([{ json: {}, binary: binary(fixture) }], {});
 	assert.deepEqual([item.json.profile, item.json.texts, item.json.complete], ['fast', EXPECTED, true]);
@@ -113,7 +116,7 @@ test('the first scan of a node left on its defaults reads both codes', async () 
 });
 
 test('a scan cut by its time budget never looks complete', async () => {
-	const warning = 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.';
+	const warning = 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.';
 	const items = [{ json: {}, binary: binary(fixture) }];
 	const hints = [];
 	const cut = context(items, { profile: 'full', options: { budgetMs: 1 } });
@@ -220,7 +223,8 @@ test('the template routes a scan to the branch its result calls for', () => {
 	assert.equal(template.connections[router.name].main.length, 3, 'no code, expected value, wrong value');
 	const scanner = template.nodes.find((node) => node.type.endsWith('.qrcodeBarcodeScanner'));
 	assert.equal(scanner.onError, 'continueErrorOutput');
-	// A budget cut on a busy machine would drop the barcode and report a good label as a wrong value.
+	// It reads files its owner names, so it has no limit: a scan cut on a busy machine would drop the barcode
+	// and report a good label as a wrong value.
 	assert.equal(scanner.parameters.options.budgetMs, 0);
 	assert.equal(template.connections[scanner.name].main.length, 2, 'results and the error output');
 });

@@ -62,7 +62,7 @@ In a Zap, add an action step, choose the **QR Code AI** app, then the **Scan Ima
 | --- | --- | --- |
 | **Image** | yes | A file from an earlier step, or the URL of one. PNG, JPEG, WebP or GIF, at most 8 MiB and 4096 pixels per side. |
 | **Profile** | no | **Fast**, the default, decodes every code and gives a reduced QR score. **Full** gives the full QR score and takes longer. **Frame** decodes without scoring. |
-| **Budget (ms)** | no | How long the scan may take, from 0 to 25000. Empty gives 15000. 0 removes the limit. It is not a hard timeout. |
+| **Budget (ms)** | no | How long the scan may take, from 0 to 25000. Empty gives 15000. 0 removes the limit: use it only for images you trust. |
 
 A file field in Zapier accepts the file of an earlier step, such as an email attachment or a form upload, or a public `http` or `https` URL. The action downloads the image, scans it, and keeps nothing.
 
@@ -94,6 +94,7 @@ A failed step shows one of these codes in the Zap history:
 | `ImageTooLarge` | 413 | The image is larger than 8 MiB. |
 | `InvalidImage` | 400 | The downloaded file is empty. |
 | `QRS-001` and other `QRS-` codes | 422 | The engine refused the file: not an image, an unknown format, or more pixels than the limits. |
+| `ScanTimeout` | 422 | The scan was still running 10 seconds after its budget, so it was stopped. Scan a smaller image. |
 | `InvalidOption`, `InvalidBudget` | 400 | The profile or the budget is out of range. |
 
 ## Limits

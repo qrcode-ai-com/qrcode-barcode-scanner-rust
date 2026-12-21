@@ -136,7 +136,7 @@ test('the default profile is fast, and an empty optional field keeps it', TIMEOU
 test('a scan cut by its time budget never looks complete', TIMEOUT, async () => {
   const result = await run({ image: `${base}/label.png`, profile: 'full', budget_ms: 1 });
   assert.equal(result.budget_exhausted, true);
-  assert.equal(result.warning, 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.');
+  assert.equal(result.warning, 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.');
 });
 
 test('an image without a code is a result with no code, not an error', TIMEOUT, async () => {
@@ -159,6 +159,27 @@ test('a corrupt image or a file that is not an image is refused by the engine', 
     assert.equal(refused.status, 422, path);
     assert.match(refused.message, /^unsupported or corrupt image: .+ \[QRS-001\]$/, path);
   }
+});
+
+test('a scan that had to be stopped is an error of the step', async () => {
+  // The shared core's own tests end a stuck engine. Here, its error reaches the Zap history.
+  const path = require.resolve('../creates/scan-image');
+  const { scanImage } = scanCore;
+  const loaded = require.cache[path];
+  let stuck;
+  try {
+    scanCore.scanImage = () => Promise.reject(new scanCore.ScanError('QRSCAN_TIMEOUT', 'The scan was ended'));
+    delete require.cache[path];
+    stuck = require(path);
+  } finally {
+    scanCore.scanImage = scanImage;
+    require.cache[path] = loaded;
+  }
+  const step = zapier.createAppTester({ ...App, creates: { scan_image: stuck } });
+  await assert.rejects(step(stuck.operation.perform, { inputData: { image: `${base}/white.png` } }), (error) => {
+    assert.deepEqual(JSON.parse(error.message), { message: 'The scan was ended [QRSCAN_TIMEOUT]', code: 'ScanTimeout', status: 422 });
+    return true;
+  });
 });
 
 test('an image over 8 MiB is refused, whether or not its length is declared', TIMEOUT, async () => {

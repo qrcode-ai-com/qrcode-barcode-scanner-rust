@@ -142,13 +142,14 @@ Put the node after any step that gives an image: a form upload, an email attachm
 | **Input Binary Field** | The field that holds the image, `data` by default. PNG, JPEG, WebP and GIF are read. |
 | **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
 | **Output** | `One Item per Image`, or `One Item per Code` to send each code to the next step on its own. |
-| **Options › Budget (Ms)** | A time limit for one image. Without this option there is none, and every scan runs to its end. |
+| **Options › Budget (Ms)** | How long one image may take, from 0 to 60000 milliseconds. Without this option it is 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Options › Include Report** | Keeps or drops the engine's full report: positions, scores and trace. |
 
 An AI Agent in n8n can also use the node as a tool.
 
 - An image without a code is a normal result: `count` is 0 and `texts` is empty.
-- `complete` is true when the scan ran to its end. It is false only when a budget you set ended the scan early: a code may be missing, and `warning` says so. With `One Item per Code`, an image cut before any code was read is an error, never an empty result.
+- `complete` is true when the scan ran to its end. It is false when the time budget ended the scan early: a code may be missing, and `warning` says so. With `One Item per Code`, an image cut before any code was read is an error, never an empty result.
+- An image that holds the scanner more than 10 seconds past its budget is stopped with the error `QRSCAN_TIMEOUT`, and the next image is read as usual.
 - A broken file stops the node with an error such as `Scanner error QRS-001`. With **On Error** set to continue, that item goes to the error output and the next images are still read.
 - The node never opens a decoded link. Check a value before a later step acts on it.
 
@@ -184,7 +185,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
-- **0.1.5**: engine 0.14.0. A scan runs to its end instead of stopping after 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` field says whether the scan had the time to finish. An AI Agent can use the node as a tool.
+- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` field says whether the scan had the time to finish. An AI Agent can use the node as a tool.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
 - **0.1.2**: the default profile is `Fast`. Before, it was `Frame`.

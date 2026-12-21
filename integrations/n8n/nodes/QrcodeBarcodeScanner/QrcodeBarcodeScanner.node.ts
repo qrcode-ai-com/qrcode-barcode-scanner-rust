@@ -7,7 +7,7 @@ import type {
 	INodeTypeDescription,
 } from 'n8n-workflow';
 import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
-import { ENGINE_VERSION, LIMITS, scanImage, summarize } from './scanCore';
+import { DEFAULT_BUDGET_MS, ENGINE_VERSION, LIMITS, scanImage, summarize } from './scanCore';
 
 interface ScanNodeOptions {
 	budgetMs?: number;
@@ -91,10 +91,10 @@ export class QrcodeBarcodeScanner implements INodeType {
 						displayName: 'Budget (Ms)',
 						name: 'budgetMs',
 						type: 'number',
-						default: 0,
+						default: DEFAULT_BUDGET_MS,
 						typeOptions: { minValue: 0, maxValue: LIMITS.budgetMs },
 						description:
-							'How long one image may take, in milliseconds. 0 means no limit, as without this option. It is not a hard timeout.',
+							'How long one image may take, in milliseconds. Without this option it is 60000. 0 removes the limit: use it only for images you trust.',
 					},
 					{
 						displayName: 'Include Report',

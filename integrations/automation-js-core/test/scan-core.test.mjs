@@ -3,8 +3,10 @@
 // refusals, the worker that keeps the event loop free, and a process that still exits when idle.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { after, test } from 'node:test';
 
 const require = createRequire(import.meta.url);
@@ -45,13 +47,73 @@ test('the default profile is fast', async () => {
 });
 
 // The engine's own budgets cut a first scan before the stage that reads its barcode, so a step left
-// on its defaults returned the QR code alone.
-test('a scan that names no budget runs to its end in every profile', async () => {
-	for (const profile of core.PROFILES) assert.deepEqual(core.checkInput(fixture, { profile }), { profile, budgetMs: 0 });
+// on its defaults returned the QR code alone. No limit at all let one image hold the worker for good.
+test('a scan that names no budget gets the largest one, and reads both codes on a first scan', async () => {
+	assert.equal(core.DEFAULT_BUDGET_MS, 60_000);
+	for (const profile of core.PROFILES) assert.deepEqual(core.checkInput(fixture, { profile }), { profile, budgetMs: 60_000 });
+	assert.equal(core.checkInput(fixture, { budgetMs: 0 }).budgetMs, 0, 'no limit stays possible, on purpose');
 	for (const profile of core.PROFILES) {
 		await core.stopScanner();
 		const summary = core.summarize(await core.scanImage(fixture, { profile }));
 		assert.deepEqual([summary.texts, summary.complete], [EXPECTED.map(([, text]) => text), true], `the first ${profile} scan of a process`);
+	}
+});
+
+/** The same core next to an engine whose scan never returns for an image that starts with the byte 1. */
+function coreOnStuckEngine() {
+	const folder = mkdtempSync(join(tmpdir(), 'scan-core-stuck-'));
+	const engine = join(folder, 'node_modules', core.ENGINE_PACKAGE);
+	mkdirSync(engine, { recursive: true });
+	copyFileSync(corePath, join(folder, 'scan-core.cjs'));
+	// (module (func (export "f") (loop (br 0)))): stuck inside WebAssembly, as the real engine would be.
+	writeFileSync(join(engine, 'qrcode-barcode-scanner_bg.wasm'), Buffer.from('0061736d010000000104016000000302010007050101660000' + '0a0901070003400c000b0b', 'hex'));
+	writeFileSync(join(engine, 'package.json'), JSON.stringify({ name: core.ENGINE_PACKAGE, type: 'module', main: 'index.js' }));
+	writeFileSync(join(engine, 'index.js'), `let stuck;
+		export const version = () => '${core.ENGINE_VERSION}';
+		export const initSync = ({ module }) => { stuck = new WebAssembly.Instance(new WebAssembly.Module(module)).exports.f; };
+		export const scan_image = (bytes) => {
+			if (bytes[0] === 1) stuck();
+			return { detections: [], score: null, trace: { budget_exhausted: false }, image: bytes[0] };
+		};`);
+	return { stuckCore: require(join(folder, 'scan-core.cjs')), remove: () => rmSync(folder, { recursive: true, force: true }) };
+}
+
+test('a scan that never returns is ended, and the images behind it are read by a new worker', { timeout: 60_000 }, async () => {
+	const { stuckCore, remove } = coreOnStuckEngine();
+	try {
+		assert.equal((await stuckCore.scanImage(Buffer.from([7]))).image, 7, 'the stand-in engine answers');
+		const started = performance.now();
+		const stuck = stuckCore.scanImage(Buffer.from([1]), { budgetMs: 100 });
+		const behind = [2, 3].map((image) => stuckCore.scanImage(Buffer.from([image]), { budgetMs: 100 }));
+		await assert.rejects(stuck, (error) => {
+			assert.equal(error.name, 'ScanError');
+			assert.equal(error.code, 'QRSCAN_TIMEOUT');
+			assert.equal(error.message, 'The scan was still running 10 seconds after its budget of 100 ms, so it was ended. Scan a smaller image.');
+			return true;
+		});
+		const waited = performance.now() - started;
+		assert.ok(waited >= 100 + core.GUARD_MARGIN_MS, `ended after ${waited} ms, never before its budget and the margin`);
+		// They waited longer than their own budget and margin: the clock of an image starts with its scan.
+		assert.deepEqual((await Promise.all(behind)).map((report) => report.image), [2, 3]);
+		assert.equal((await stuckCore.scanImage(Buffer.from([4]))).image, 4);
+	} finally {
+		await stuckCore.stopScanner();
+		remove();
+	}
+});
+
+test('stopping the scanner refuses the scans it still holds, and only those', { timeout: 60_000 }, async () => {
+	const { stuckCore, remove } = coreOnStuckEngine();
+	try {
+		// A budget of 0 has no guard: only the caller ends such a scan.
+		const held = [1, 2].map((image) => assert.rejects(stuckCore.scanImage(Buffer.from([image]), { budgetMs: 0 }), { code: 'QRSCAN_ENGINE', message: 'The scanner was stopped before this scan ended' }));
+		const stopped = stuckCore.stopScanner();
+		const next = stuckCore.scanImage(Buffer.from([5]));
+		await Promise.all([...held, stopped]);
+		assert.equal((await next).image, 5, 'the end of the old worker does not touch the scan of the new one');
+	} finally {
+		await stuckCore.stopScanner();
+		remove();
 	}
 });
 
@@ -66,7 +128,7 @@ test('a scan cut by its time budget is not complete', async () => {
 	assert.equal(report.trace.budget_exhausted, true);
 	const summary = core.summarize(report);
 	assert.equal(summary.complete, false);
-	assert.equal(summary.warning, 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.');
+	assert.equal(summary.warning, 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.');
 	assert.equal(core.summarize({ ...report, trace: {} }).complete, false, 'a report that does not say is not called complete');
 });
 
@@ -89,7 +151,7 @@ test('inputs outside the boundary never reach the engine', async () => {
 	await refused(Buffer.alloc(core.LIMITS.inputBytes + 1), {}, 'QRSCAN_INPUT_LIMIT');
 	await refused(fixture, { profile: 'slow' }, 'QRSCAN_PROFILE');
 	for (const budgetMs of [-1, 1.5, 60_001, Number.NaN]) await refused(fixture, { budgetMs }, 'QRSCAN_BUDGET');
-	assert.deepEqual(core.checkInput(fixture, { budgetMs: null }), { profile: 'fast', budgetMs: 0 });
+	assert.deepEqual(core.checkInput(fixture, { budgetMs: null }), { profile: 'fast', budgetMs: 60_000 });
 });
 
 test('a scan runs off the event loop and leaves the caller buffer intact', async () => {

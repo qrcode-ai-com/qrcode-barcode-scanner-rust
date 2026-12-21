@@ -103,11 +103,12 @@ To test with your own value, make a [QR code from a link](https://qrcode-ai.com/
 | --- | --- |
 | **Image** | A PNG, JPEG, WebP or GIF file from an earlier step, such as a form upload or an email attachment, or the web address of an image. |
 | **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
-| **Budget (ms)** | A time limit for the scan. Empty means none, and every scan runs to its end. |
+| **Budget (ms)** | How long the scan may take, from 0 to 60000 milliseconds. Empty means 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Include the full report** | Adds the engine's full report: positions, scores and trace. |
 
 - An image without a code is a normal result: `count` is 0 and `texts` is empty.
-- `complete` is true when the scan ran to its end. It is false only when a budget you set ended the scan early: a code may be missing, and `warning` says so.
+- `complete` is true when the scan ran to its end. It is false when the time budget ended the scan early: a code may be missing, and `warning` says so.
+- An image that holds the scanner more than 10 seconds past its budget fails the step with `[QRSCAN_TIMEOUT]`, and the next image is read as usual.
 - A broken file fails the step with a code such as `[QRS-001]`. Turn on **Continue on Failure** to let the flow go on.
 - The action never opens a decoded link. Check a value before a later step acts on it.
 
@@ -145,7 +146,7 @@ Delete the flows that use the piece first. On a plan that manages pieces, the **
 
 ## What changed
 
-- **0.1.5**: engine 0.14.0. A scan runs to its end instead of stopping after 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` output says whether the scan had the time to finish. The piece names its real lowest release, Activepieces 0.82.0.
+- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` output says whether the scan had the time to finish. The piece names its real lowest release, Activepieces 0.82.0.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
 - **0.1.2**: a new step starts on the `Fast` profile. Before, it was `Frame`.

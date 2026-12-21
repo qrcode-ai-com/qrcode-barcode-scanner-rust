@@ -101,7 +101,7 @@ test('empty optional inputs take the profile defaults, and the report can be lef
 test('a scan cut by its time budget never looks complete', async () => {
   const image = () => new ApFile('label.png', fixture, 'png');
   const cut = await run({ image: image(), profile: 'full', budgetMs: 1, includeReport: false });
-  assert.deepEqual([cut.complete, cut.warning], [false, 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.']);
+  assert.deepEqual([cut.complete, cut.warning], [false, 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.']);
   const byDefault = await run({ image: image(), profile: 'fast', includeReport: false });
   assert.deepEqual([byDefault.texts, byDefault.complete, 'warning' in byDefault], [EXPECTED, true, false]);
 });

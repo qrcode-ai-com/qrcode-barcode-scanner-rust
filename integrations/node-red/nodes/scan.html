@@ -45,7 +45,7 @@
   </div>
   <div class="form-row">
     <label for="node-input-budgetMs"><i class="fa fa-clock-o"></i> Budget (ms)</label>
-    <input type="text" id="node-input-budgetMs" placeholder="no limit" style="width: 70%" />
+    <input type="text" id="node-input-budgetMs" placeholder="60000" style="width: 70%" />
   </div>
   <div class="form-row">
     <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
@@ -64,7 +64,8 @@
     <dt class="optional">profile <span class="property-type">string</span></dt>
     <dd>Overrides the configured profile: <code>fast</code>, <code>frame</code> or <code>full</code>.</dd>
     <dt class="optional">budgetMs <span class="property-type">number</span></dt>
-    <dd>How long this image may take, from 0 to 60000 milliseconds. 0, the default, means no limit. It is not a hard timeout.</dd>
+    <dd>How long this image may take, from 0 to 60000 milliseconds. 60000 by default. 0 removes the limit: use it only
+      for images you trust.</dd>
   </dl>
 
   <h3>Outputs</h3>
@@ -77,14 +78,16 @@
     <dd>One object per code: <code>symbology</code>, <code>text</code>, the exact bytes in base64 as <code>raw</code>,
       <code>charset</code> and the parsed <code>payload</code>.</dd>
     <dt class="optional">scanWarning <span class="property-type">string</span></dt>
-    <dd>Present only when a time budget you set ended the scan early: a code may be missing, so scan again with a larger
-      budget. The status is then yellow.</dd>
+    <dd>Present only when the time budget ended the scan early: a code may be missing, so scan a smaller image or give
+      the scan more time. The status is then yellow.</dd>
   </dl>
 
   <h3>Details</h3>
   <p>The engine runs in a worker thread, so a long scan does not block the other flows. Decoded content is untrusted
     data: the node never opens a decoded link. A corrupt image, a missing file or an input over the limits raises an
-    error that a Catch node receives, with a code such as <code>QRS-001</code> or <code>QRSCAN_INPUT_LIMIT</code>.</p>
+    error that a Catch node receives, with a code such as <code>QRS-001</code> or <code>QRSCAN_INPUT_LIMIT</code>. An
+    image that holds the scanner more than 10 seconds past its budget is stopped with <code>QRSCAN_TIMEOUT</code>, and
+    the next image is read as usual.</p>
   <p>The <code>fast</code> profile, the default, decodes and gives a reduced QR score. The <code>frame</code>
     profile decodes without scoring and leaves <code>payload.score</code> null. Use <code>full</code> to measure the scannability of a QR code. A node saved
     before version 0.1.2 keeps the profile its flow names.</p>

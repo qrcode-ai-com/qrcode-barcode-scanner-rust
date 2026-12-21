@@ -7,7 +7,7 @@ const { DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, PROFILES, ScanError, scanImage,
 // Zapier stops an action after about 30 seconds: the download and the scan share that time.
 const DOWNLOAD_TIMEOUT_MS = 15_000;
 const MAX_BUDGET_MS = 25_000;
-// The other hosts let a scan run to its end. A step Zapier stops returns nothing, so here a scan stops
+// The other hosts give a scan up to a minute. A step Zapier stops returns nothing, so here a scan stops
 // first and says it was cut.
 const DEFAULT_BUDGET_MS = 15_000;
 
@@ -100,6 +100,7 @@ function scanFailure(z, error) {
   if (error.code === 'QRSCAN_INPUT_LIMIT') throw new z.errors.Error(message, 'ImageTooLarge', 413);
   if (error.code === 'QRSCAN_INPUT') throw new z.errors.Error(message, 'InvalidImage', 400);
   if (error.code === 'QRSCAN_PROFILE' || error.code === 'QRSCAN_BUDGET') throw new z.errors.Error(message, 'InvalidOption', 400);
+  if (error.code === 'QRSCAN_TIMEOUT') throw new z.errors.Error(message, 'ScanTimeout', 422);
   // QRS-xxx: the engine refused the image (not an image, an unsupported format, too many pixels).
   if (error.code.startsWith('QRS-')) throw new z.errors.Error(message, error.code, 422);
   throw new Error(message);
@@ -166,7 +167,7 @@ module.exports = {
         label: 'Budget (ms)',
         type: 'integer',
         required: false,
-        helpText: `How long the scan may take, from 0 to ${MAX_BUDGET_MS}. Empty gives ${DEFAULT_BUDGET_MS}. 0 removes the limit. Zapier stops a step after about 30 seconds.`,
+        helpText: `How long the scan may take, from 0 to ${MAX_BUDGET_MS}. Empty gives ${DEFAULT_BUDGET_MS}. 0 removes the limit: use it only for images you trust. Zapier stops a step after about 30 seconds.`,
       },
     ],
     perform,
