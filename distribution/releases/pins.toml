@@ -242,6 +242,10 @@ held = "the Wasmer package, built from the source of tag v0.13.0 and published b
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
+held = "the mirrors of a public release: moved when scripts/mirror-release.py copies the next one"
+paths = ["distribution/gitlab/**", "distribution/quay/**", "distribution/sourceforge/**"]
+
+[[file]]
 held = "the hosted examples: examples/README.md says how to update them for a release"
 paths = ["examples/**", "binder/requirements.txt", ".github/workflows/demos.yml",
          ".github/workflows/demo-codepen.yml"]
