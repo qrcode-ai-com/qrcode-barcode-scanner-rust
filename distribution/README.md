@@ -515,8 +515,8 @@ still needs, usually an account or a review in that registry.
 No Rust build of these recipes ran here: each registry compiles the package in its own builders.
 
 The [Wasmer package](wasmer/README.md) is compiled here instead: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.13.0, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.13.0 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.0, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.0 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not
 published; publishing it on the Wasmer registry is the owner's step
 ([LISTING.md](wasmer/LISTING.md)).
