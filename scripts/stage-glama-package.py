@@ -13,7 +13,8 @@ whose content is never edited by hand: `stage` writes it from one commit of this
 `stage` reads distribution/glama at REV (HEAD by default) from git, never from the working tree,
 and writes into an empty DIR: every file of that folder byte for byte (glama.json, Dockerfile,
 package.json, package-lock.json, README.md), LICENSE (this repository's, which covers those
-files) and SOURCE.json, the commit and the sha256 of every staged file. The Dockerfile installs
+files), the sample picture that scan_file reads in Glama's inspector, and SOURCE.json, the commit
+and the sha256 of every staged file. The Dockerfile installs
 the published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.7; nothing is built from
 this source.
 
@@ -33,6 +34,8 @@ REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 PACKAGE = "distribution/glama"
 SCHEMA = "qrscan-glama-stage/1"
 REQUIRED = ("glama.json", "Dockerfile", "package.json", "package-lock.json", "README.md")
+SAMPLE = "samples/qr-code-and-code-128.png"
+SAMPLE_SOURCE = "fixtures/symbology/mixed-code128-qr.png"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 ADAPTER_VERSION = "0.3.7"
 ADAPTER_INTEGRITY = "sha512-15z4gH86sy3wipedRX/yq/y9OK7AVPx/qxww2DJJWPws5/yicNFjIzGjR4PjJZgtoeUnKCDlT9ynLSQC9gs2Hw=="
@@ -84,6 +87,8 @@ def check_contents(files):
     bases = [line for line in lines if line.startswith("FROM ")]
     if not bases or not all("@sha256:" in line for line in bases) or not any("npm ci" in line for line in lines):
         raise Refused("the Dockerfile must install with npm ci from a base pinned by digest")
+    if "COPY samples/ /samples/" not in lines or "ENV QRSCAN_MCP_ALLOWED_DIRECTORIES=/samples" not in lines:
+        raise Refused("the Dockerfile must hold the sample folder and allow no other: scan_file would have nothing to read")
 
 
 def staged(revision, root=ROOT):
@@ -99,7 +104,10 @@ def staged(revision, root=ROOT):
     check_contents(files)
     if "](../" in files["README.md"].decode() or "](./" in files["README.md"].decode():
         raise Refused("README.md links to a relative path, which the listing repository does not hold")
+    if f"/{SAMPLE}" not in files["README.md"].decode():
+        raise Refused(f"README.md does not name the sample picture /{SAMPLE}")
     files["LICENSE"] = git("show", f"{commit}:LICENSE", root=root)
+    files[SAMPLE] = git("show", f"{commit}:{SAMPLE_SOURCE}", root=root)
     record = {"schema": SCHEMA, "engine": {"repository": REPOSITORY, "revision": commit},
               "files": {path: hashlib.sha256(data).hexdigest() for path, data in sorted(files.items())}}
     files["SOURCE.json"] = (json.dumps(record, indent=2) + "\n").encode()
@@ -164,8 +172,11 @@ def self_test():
             good = box / "good"
             if (good / "LICENSE").read_bytes() != git("show", f"{revision}:LICENSE"):
                 failures.append("the staged LICENSE is not this repository's")
-            if sorted(path.name for path in good.iterdir()) != sorted([*REQUIRED, "LICENSE", "SOURCE.json"]):
+            present = sorted(path.relative_to(good).as_posix() for path in good.rglob("*") if path.is_file())
+            if present != sorted([*REQUIRED, "LICENSE", "SOURCE.json", SAMPLE]):
                 failures.append("the stage holds other files than the listing's")
+            if (good / SAMPLE).read_bytes() != git("show", f"{revision}:{SAMPLE_SOURCE}"):
+                failures.append("the staged sample is not the fixture both codes are known for")
             refused("a second stage into the same directory", lambda: stage("HEAD", good), "is not empty")
 
             def copy(name):
@@ -191,11 +202,13 @@ def self_test():
             refused("a glama.json with a field Glama's schema lacks", lambda: check_contents(wider), "may hold only")
             floating = dict(original, **{"package.json": json.dumps({"dependencies": {ADAPTER: f"^{ADAPTER_VERSION}"}}).encode()})
             refused("an adapter range instead of the exact version", lambda: check_contents(floating), "exactly")
+            wide = dict(original, **{"Dockerfile": original["Dockerfile"].replace(b"DIRECTORIES=/samples", b"DIRECTORIES=/opt")})
+            refused("a container that opens another folder", lambda: check_contents(wide), "allow no other")
         refused("a revision that does not exist",
                 lambda: stage("0000000000000000000000000000000000000000", box / "none"), "is not a commit")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (the stage of HEAD, 5 refused trees, 1 refused revision)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (the stage of HEAD, 6 refused trees, 1 refused revision)")
     return 1 if failures else 0
 
 
