@@ -112,6 +112,9 @@ def main():
         raise SystemExit("exactly one Unreleased changelog section is required")
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     changelog.write_text(notes.replace("## Unreleased\n", f"## {version} — {date}\n", 1))
+    # pub.dev looks for the published version in the package's own changelog.
+    flutter = ROOT / "bindings/flutter/CHANGELOG.md"
+    flutter.write_text(flutter.read_text().replace("## Unreleased\n", f"## {version}\n", 1))
     run("cargo", "build", "--release", "--locked", "-p", "qrcode-barcode-scanner-cli")
     cli = target / "release/qrscan"
     for golden, fixture in rows:

@@ -1,6 +1,6 @@
 [package]
 name = "qrcode-ai-scanner-node"
-description = "Node.js bindings for qrcode-barcode-scanner — async QR decoding + scannability scoring"
+description = "Node.js bindings for qrcode-barcode-scanner: read QR codes and barcodes from images"
 publish = false # ships to npm (@qrcode-ai-com/qrcode-barcode-scanner), not crates.io
 version.workspace = true
 edition.workspace = true
