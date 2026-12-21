@@ -1,7 +1,7 @@
 {
   "name": "qrcode-barcode-scanner",
-  "version": "0.2.7",
-  "description": "Local QR and barcode scanning with a portable skill and stdio MCP tools.",
+  "version": "0.2.8",
+  "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
   "author": {
     "name": "QR Code AI",
     "url": "https://qrcode-ai.com/"
@@ -10,12 +10,28 @@
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
   "license": "MIT",
   "keywords": [
-    "qr",
+    "qr code",
     "barcode",
-    "scanner",
-    "mcp",
-    "local"
+    "qr scanner",
+    "barcode scanner",
+    "scan image",
+    "data matrix",
+    "code 128"
   ],
   "skills": "./skills",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "QR Code & Barcode Scanner",
+    "shortDescription": "Read QR codes and barcodes",
+    "developerName": "QR Code AI",
+    "category": "Developer Tools",
+    "websiteURL": "https://qrcode-ai.com/",
+    "supportURL": "https://qrcode-ai-com.github.io/support/",
+    "privacyPolicyURL": "https://qrcode-ai-com.github.io/privacy/",
+    "termsOfServiceURL": "https://qrcode-ai-com.github.io/terms/",
+    "defaultPrompt": ["Which codes are in this picture?"],
+    "brandColor": "#005EFF",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
 }

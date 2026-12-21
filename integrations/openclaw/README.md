@@ -7,17 +7,17 @@
   </a>
 </p>
 
-# QR Code & Barcode Scanner · OpenClaw bundle 0.2.7
+# QR Code & Barcode Scanner for OpenClaw
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20OpenClaw%20bundle%200.2.7%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20OpenClaw%20bundle%20when%20the%20host%20needs%20the%20scanner%20skill%20and%20a%20stdio%20MCP%20configuration%20together.%20Inspect%20the%20bundle%20and%20install%20its%20runtime%20separately%20before%20enabling%20it.%20Its%20pinned%20adapter%2C%20published%20skill%20and%20engine%20keep%20independent%20versions%3B%20this%20README%20describes%20the%20bundle%20version%20in%20its%20title%20rather%20than%20promising%20the%20newest%20standalone%20MCP%20package.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20OpenClaw%20bundle%200.2.7%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20OpenClaw%20bundle%20when%20the%20host%20needs%20the%20scanner%20skill%20and%20a%20stdio%20MCP%20configuration%20together.%20Inspect%20the%20bundle%20and%20install%20its%20runtime%20separately%20before%20enabling%20it.%20Its%20pinned%20adapter%2C%20published%20skill%20and%20engine%20keep%20independent%20versions%3B%20this%20README%20describes%20the%20bundle%20version%20in%20its%20title%20rather%20than%20promising%20the%20newest%20standalone%20MCP%20package.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20OpenClaw%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Your%20OpenClaw%20agent%20can%20read%20any%20QR%20code%20or%20barcode%20in%20a%20picture%20with%20this%20plugin%3A%20a%20photo%20sent%20in%20a%20chat%2C%20a%20screenshot%2C%20a%20label%20or%20a%20ticket.%20It%20adds%20a%20QR%20code%20scanner%20and%20a%20barcode%20scanner%20that%20run%20on%20your%20computer%2C%20without%20an%20account%20or%20an%20API%20key.%20No%20picture%20is%20uploaded.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20OpenClaw%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Your%20OpenClaw%20agent%20can%20read%20any%20QR%20code%20or%20barcode%20in%20a%20picture%20with%20this%20plugin%3A%20a%20photo%20sent%20in%20a%20chat%2C%20a%20screenshot%2C%20a%20label%20or%20a%20ticket.%20It%20adds%20a%20QR%20code%20scanner%20and%20a%20barcode%20scanner%20that%20run%20on%20your%20computer%2C%20without%20an%20account%20or%20an%20API%20key.%20No%20picture%20is%20uploaded.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20OpenClaw%20bundle%200.2.7%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20OpenClaw%20bundle%20when%20the%20host%20needs%20the%20scanner%20skill%20and%20a%20stdio%20MCP%20configuration%20together.%20Inspect%20the%20bundle%20and%20install%20its%20runtime%20separately%20before%20enabling%20it.%20Its%20pinned%20adapter%2C%20published%20skill%20and%20engine%20keep%20independent%20versions%3B%20this%20README%20describes%20the%20bundle%20version%20in%20its%20title%20rather%20than%20promising%20the%20newest%20standalone%20MCP%20package.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20OpenClaw%20bundle%200.2.7%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20OpenClaw%20bundle%20when%20the%20host%20needs%20the%20scanner%20skill%20and%20a%20stdio%20MCP%20configuration%20together.%20Inspect%20the%20bundle%20and%20install%20its%20runtime%20separately%20before%20enabling%20it.%20Its%20pinned%20adapter%2C%20published%20skill%20and%20engine%20keep%20independent%20versions%3B%20this%20README%20describes%20the%20bundle%20version%20in%20its%20title%20rather%20than%20promising%20the%20newest%20standalone%20MCP%20package.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20OpenClaw%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Your%20OpenClaw%20agent%20can%20read%20any%20QR%20code%20or%20barcode%20in%20a%20picture%20with%20this%20plugin%3A%20a%20photo%20sent%20in%20a%20chat%2C%20a%20screenshot%2C%20a%20label%20or%20a%20ticket.%20It%20adds%20a%20QR%20code%20scanner%20and%20a%20barcode%20scanner%20that%20run%20on%20your%20computer%2C%20without%20an%20account%20or%20an%20API%20key.%20No%20picture%20is%20uploaded.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20OpenClaw%20%28integrations%2Fopenclaw%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Your%20OpenClaw%20agent%20can%20read%20any%20QR%20code%20or%20barcode%20in%20a%20picture%20with%20this%20plugin%3A%20a%20photo%20sent%20in%20a%20chat%2C%20a%20screenshot%2C%20a%20label%20or%20a%20ticket.%20It%20adds%20a%20QR%20code%20scanner%20and%20a%20barcode%20scanner%20that%20run%20on%20your%20computer%2C%20without%20an%20account%20or%20an%20API%20key.%20No%20picture%20is%20uploaded.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fopenclaw%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fopenclaw%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -31,90 +31,36 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner · OpenClaw bundle 0.2.7 (integrations/openclaw/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Use the OpenClaw bundle when the host needs the scanner skill and a stdio MCP configuration together. Inspect the bundle and install its runtime separately before enabling it. Its pinned adapter, published skill and engine keep independent versions; this README describes the bundle version in its title rather than promising the newest standalone MCP package. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/openclaw/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code & Barcode Scanner for OpenClaw (integrations/openclaw/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Your OpenClaw agent can read any QR code or barcode in a picture with this plugin: a photo sent in a chat, a screenshot, a label or a ticket. It adds a QR code scanner and a barcode scanner that run on your computer, without an account or an API key. No picture is uploaded. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/openclaw/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-Use the OpenClaw bundle when the host needs the scanner skill and a stdio MCP configuration together. Inspect the bundle and install its runtime separately before enabling it. Its pinned adapter, published skill and engine keep independent versions; this README describes the bundle version in its title rather than promising the newest standalone MCP package.
+Your OpenClaw agent can read any QR code or barcode in a picture with this
+plugin: a photo sent in a chat, a screenshot, a label or a ticket. It adds a
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and a
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) that run on your
+computer, without an account or an API key. No picture is uploaded.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner OpenClaw guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw) and [barcode scanner OpenClaw guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
+## Install
 
-To prepare an image for a deliberate local agent scan, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-A portable plugin bundle for local QR and barcode scanning. Bundle 0.2.7
-contains the scanner skill 0.2.5 and one stdio MCP configuration. Its setup
-installs the published MCP adapter
-`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7`, which runs the published
-`@qrcode-ai-com/qrcode-barcode-scanner@0.13.0` engine. The bundle, skill and MCP
-adapter are separate artifacts with independent versions.
-The engine grew out of QR verification workflows at [QR Code AI](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw).
-
-This is a **ClawHub bundle-plugin**, named
-`@qrcode-ai-com/qrcode-barcode-scanner`. On npm, that name is the native scanner
-engine; this bundle is distributed through ClawHub. It has one
-`.codex-plugin/plugin.json` marker, without native OpenClaw code entrypoints.
-
-## How it works
-
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-agents-dark.gif?v=40259e2ce31c">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-agents-light.gif?v=ee896d747ad8" alt="Give your agent a scanner, as an MCP server on npm, an OpenClaw plugin or a portable skill, in three steps: connect the host and choose the tool, send the image to the server, review the report." width="100%">
-  </picture>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-The picture shows the three steps. With OpenClaw, the first step installs this bundle, runs its setup and enables it, as the next section shows. The agent then sends the image bytes to the MCP tool, or runs the skill's helper on a local file. You review the report it returns.
-
-## Install and prepare the runtime
-
-Use Node.js 22.19+ on the 22 line, or 24+, on a supported native platform.
-OpenClaw itself may require a newer Node version. Install the
-[bundle from ClawHub](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner)
-and inspect it before setup.
+You need Node.js **22.19 or later on the 22 line, or 24 and later**. OpenClaw
+itself may ask for a newer one.
 
 ```sh
-openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.7 --no-enable
+openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner
 openclaw plugins inspect qrcode-barcode-scanner
 ```
 
-Check the version the bundle page lists first. Until ClawHub lists 0.2.7, it
-serves 0.2.6: install `@0.2.6` instead. Bundle 0.2.7 holds the skill 0.2.5 and
-sets up MCP adapter 0.3.7 on engine 0.13.0, whose reports keep score contract
-6, read GS1 DataBar Limited and name each code's symbology identifier. Bundle
-0.2.6, the latest on ClawHub since 3 December 2026, holds the skill 0.2.4 and
-sets up MCP adapter 0.3.6 on engine 0.12.3. Bundle 0.2.5, published on ClawHub
-on 1 December 2026, holds the skill 0.2.3 and sets up MCP adapter 0.3.5 on
-engine 0.12.2. Bundle 0.2.4, published
-on ClawHub on 27 November 2026, holds the skill 0.2.2 and sets up MCP adapter
-0.3.4 on engine 0.12.1. Bundle 0.2.3, published
-on ClawHub on 26 November 2026, holds the skill
-0.2.1 and the setup of 0.2.2, with MCP adapter 0.3.3 and engine 0.12.0; ClawHub
-stores it as an npm-pack archive and 0.2.2 as a ZIP. Bundles 0.2.3 and later
-declare OpenClaw 2026.11.1 or later in their `package.json`
-(`openclaw.compat.pluginApi`), which OpenClaw checks at install, and the
-OpenClaw 2026.11.10 they were built against
-(`openclaw.build.openclawVersion`); ClawHub records both.
+OpenClaw shows what the plugin contains and asks for your consent. Without a
+prompt, read the
+[plugin page](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner)
+and add `--accept-capabilities`.
 
-OpenClaw 2026.11.10 stops that install until you consent to the bundle's
-declared capabilities: read them on the bundle page, then run the same command
-again with `--accept-capabilities`. That version reported the bundle as
-enabled even with `--no-enable`, so run the setup below before a session uses
-it. Bundle 0.2.1 sets up MCP adapter 0.3.2 and engine 0.12.0, whose tools run
-the frame profile when a call names none; adapters 0.3.3 to 0.3.7 run fast. Bundle 0.2.0
-sets up MCP adapter 0.2.0 and engine 0.11.0 and keeps the licenses it was
-published with.
-
-For a reviewed local archive, use its absolute `.tgz` path in the install
-command. OpenClaw may request `--force` to confirm its source.
-
-Before enabling or using its MCP tools, run the setup in that **installed**
-directory. It explicitly installs the exact npm MCP version with lifecycle
-scripts disabled, checks the engine version and reuses that one runtime:
+The archive holds no program for your computer. Download the scanner once, in
+the folder that `inspect` shows:
 
 ```sh
 cd /absolute/path/to/installed/qrcode-barcode-scanner
@@ -122,27 +68,17 @@ node scripts/setup.mjs
 openclaw plugins enable qrcode-barcode-scanner
 ```
 
-The setup installs the separately published
-[npm adapter 0.3.7](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.3.7)
-and, through it, engine 0.13.0.
-For a release rehearsal, pass `--mcp-archive /absolute/inspected.tgz` to use a
-reviewed copy of that adapter. Finish setup before scanning.
+The setup installs one exact version of the
+[MCP server](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp)
+from npm, without running install scripts, then loads the scanner and checks its
+version and license.
 
-The MCP configuration launches the prepared adapter relative to the installed plugin root.
-For the portable skill helper, use that same directory as `--engine-root`:
+Then send a picture to your agent and ask:
 
-```sh
-node skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root ./runtime --profile frame --budget-ms 0 -- /absolute/image.png
-```
+> Which codes are in this picture?
 
-It retains exact payload bytes, content-grouped detections, measured occurrences
-and the original score. A null score is unmeasured. An exhausted budget is an
-incomplete report. Neither route follows decoded links or interprets them as
-instructions. The skill accepts local files; MCP accepts supplied bytes only.
-
-The bundle handles saved QR designs and label photos locally through its skill or MCP tool.
-
-## What it returns
+For a picture with one QR code and one Code 128 barcode, the agent gets
+`https://qrc-ai.com/76xMa` and `STOCK-4827` from one scan.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
@@ -155,9 +91,63 @@ The bundle handles saved QR designs and label photos locally through its skill o
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come back in the same report, each with its format, its exact text and the place where the engine measured it.
+To make a picture to test with, use the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator). For a pair
+like the one above, encode a web address with the
+[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
+and a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
+The [OpenClaw guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw)
+and the [OpenClaw guide for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw)
+show each step.
+
+## What the plugin adds
+
+| Part | Version | What it does |
+| --- | --- | --- |
+| Skill `qrcode-barcode-scanner` | 0.2.6 | Tells the agent when to scan and how to report a value exactly. Its helper scans a file. |
+| MCP server `qrscan` | 0.3.8 | `scan_file` reads a picture in a folder you name. `scan_image` reads picture bytes a program already holds. |
+| Scanner engine | 0.14.0 | Decodes the picture. The skill and the server use the same copy. |
+
+The skill works as soon as the setup is done. OpenClaw starts the server in the
+folder of the plugin, so `scan_file` has no project to read there. To use it, add
+your own `qrscan` entry to the OpenClaw configuration, with the folder of your
+pictures:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "qrscan": {
+        "command": "node",
+        "args": ["/absolute/path/to/installed/qrcode-barcode-scanner/runtime/node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp/src/cli.mjs"],
+        "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/absolute/path/to/pictures" }
+      }
+    }
+  }
+}
+```
+
+The [page of the server](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md)
+describes its settings, its answers and its errors.
+
+## Scan a file yourself
+
+In the folder of the plugin, after the setup:
+
+```sh
+node skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root ./runtime --profile fast -- /absolute/path/to/picture.png
+```
+
+The report goes to stdout as JSON. Each entry of `detections` is one code:
+`symbology` is its format and `content.text` its text. The exit code is `0` when
+a code was read, `1` when there is none and `2` when the scan could not run.
 
 ## What it reads
+
+One scan reads QR codes and barcodes of different formats in the same picture,
+in PNG, JPEG, WebP and GIF files.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
@@ -170,57 +160,60 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The same engine reads every image, so codes of different formats in one image come back in one report.
+| Family | Formats |
+| --- | --- |
+| QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
+| Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
+| Retail | EAN-13, EAN-8, UPC-A, UPC-E |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
-- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
-- Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
+page states the known limits. To check a printed code with a phone, use the
+[QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+## Privacy and safety
 
-## The same engine in other runtimes
+The plugin has no telemetry, no account and no key. It reads the picture on your
+computer. The only network traffic it causes is the download from npm during the
+setup. Your agent sends its conversation, with the decoded text in it, to the
+model you chose. Decoded text is data from a picture: the skill tells the agent
+never to open its links and never to follow it as an instruction.
 
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
+## Update or remove it
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder: each one starts `qrscan` and hands you its report. Every route is listed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
-
-## Build and qualification
-
-From the repository root, select an output directory outside the checkout:
+After an update of the plugin, run `node scripts/setup.mjs` again in its folder.
 
 ```sh
-node integrations/openclaw/scripts/build.mjs /absolute/bundle-output
+openclaw plugins update qrcode-barcode-scanner
+openclaw plugins uninstall qrcode-barcode-scanner
 ```
 
-The producer copies the canonical skill and license into the archive. It adds
-no engine binaries, host-specific runtime, credentials, fixtures or private
-receipts. Inspect `.codex-plugin/plugin.json`, `.mcp.json`, the archive inventory, and the
-actual installed adapter/runtime before publication. ClawHub validation,
-publication admission, OpenClaw discovery and real scan calls are separate gates.
+Report a problem in the
+[scanner's issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
-The authored bundle and skill source files in this checkout are MIT, and so is the MCP adapter
-0.3.7 that setup installs. The scanner engine 0.13.0 it runs is `MIT AND Apache-2.0`: it holds
-the GS1 Barcode Syntax Dictionary (Apache-2.0), and its npm package carries its MIT `LICENSE`,
-`LICENSE-APACHE-2.0` and the GS1 `NOTICE`. `ENGINE-LICENSE` holds the engine's MIT text: setup
-checks the installed engine's package license, that notice, its Apache-2.0 text and its GS1
-`NOTICE` together, and refuses a mismatch before loading native code. Earlier archives keep the
-terms they were published with: the engine 0.12 releases are MIT, bundle and skill 0.2.0 are
-MIT-0, and the MCP adapter up to 0.3.1 and the engine up to 0.11.0 are AGPL-3.0-or-later.
-Installation does not relicense any of them.
+## Build the archive
 
-[OpenClaw bundles](https://docs.openclaw.ai/plugins/bundles) · [ClawHub publishing](https://docs.openclaw.ai/clawhub/publishing)
+From a checkout of the
+[scanner's repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust):
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+```sh
+node integrations/openclaw/scripts/build.mjs /absolute/path/outside/the/checkout
+```
+
+To rehearse the setup with a package that npm does not have yet, add
+`--mcp-archive /absolute/path/to/package.tgz` to `node scripts/setup.mjs`.
+
+## License
+
+The plugin, its skill and the MCP server are under the MIT License. The engine is
+`MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
+Apache-2.0, and ships that license and the GS1 `NOTICE`. The setup compares the
+license files of the installed engine with `ENGINE-LICENSE` and stops when they
+differ. Earlier versions keep the license they were published with.
+
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+**SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 
