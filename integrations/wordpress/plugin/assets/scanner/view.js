@@ -98,6 +98,7 @@ function setup(root) {
   const list = part('detections');
   const report = part('report');
   const drop = part('drop');
+  const preview = part('preview');
 
   let current = null; // { bytes: Uint8Array, name: string }
   let scans = 0;
@@ -106,6 +107,17 @@ function setup(root) {
     result.dataset.state = state;
     summaryText.textContent = message;
   };
+
+  // The chosen image next to its results, from the visitor's own memory. A browser that cannot
+  // draw it, or a site policy that refuses blob: images, simply shows the results alone.
+  const showPreview = (bytes, type) => {
+    if (preview.src) URL.revokeObjectURL(preview.src);
+    preview.hidden = true;
+    preview.removeAttribute('src');
+    if (bytes) preview.src = URL.createObjectURL(new Blob([bytes], { type }));
+  };
+  preview.addEventListener('load', () => { preview.hidden = false; });
+  preview.addEventListener('error', () => { preview.hidden = true; });
 
   const loadFailure = (reply) => {
     const error = reply.error || {};
@@ -206,7 +218,7 @@ function setup(root) {
       return;
     }
     root.dataset.qrbsEngineVersion = loaded.version;
-    setState('scanning', text('scanning', current.name, profile));
+    setState('scanning', text('scanning', current.name));
     const reply = await scanner.scan(current.bytes, profile);
     if (scan !== scans) return;
     if (!reply.ok) {
@@ -223,7 +235,9 @@ function setup(root) {
     if (!file) return;
     const bytes = new Uint8Array(await file.arrayBuffer());
     const name = file.name ? `“${file.name}”` : 'image';
-    if (sniffType(bytes)) {
+    const type = sniffType(bytes);
+    showPreview(type ? bytes : null, type);
+    if (type) {
       current = { bytes, name };
     } else {
       // An image type the engine does not read is refused before any engine work.
@@ -252,7 +266,7 @@ function setup(root) {
     drop.classList.remove('qrbs__drop--over');
     void useFile(event.dataTransfer && event.dataTransfer.files[0]);
   });
-  // The engine (about 2 MB) is fetched once a visitor reaches for the scanner, not with the page.
+  // The engine (about 2.5 MB) is fetched once a visitor reaches for the scanner, not with the page.
   const warm = () => { void engine(); };
   root.addEventListener('pointerenter', warm, { once: true });
   root.addEventListener('focusin', warm, { once: true });
