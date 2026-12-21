@@ -20,8 +20,9 @@
 //   drop      the tab page: drop the image file, then paste it as a screenshot would be
 //   menu      the background's "Scan this image" handler, called with the address of an image as
 //             a click would: an image its site lets others read (then fast, frame and full), a
-//             QR code alone, a Code 128 barcode alone, an image with no code, a data: image, another site's image that needs that site's permission, a blob: image,
-//             and an expired request
+//             QR code alone, a Code 128 barcode alone, an image with no code, a data: image,
+//             another site's image that needs that site's permission, a blob: image, and an
+//             expired request
 //   network   every request goes to the local test server or stays inside the extension
 //   remove    the extension uninstalls itself and its pages are gone
 // The popup and menu reports are written as fast.json, frame.json and full.json, with page.json,
@@ -101,10 +102,10 @@ const context = await chromium.launchPersistentContext('', {
   channel,
   headless: !headed,
   ignoreDefaultArgs: ['--disable-extensions'],
-  // The browser's own language: an environment variable on Linux, an argument elsewhere.
+  // The browser's own language: an environment variable on Linux, an argument on Windows. macOS
+  // gives the language of the system, so there --language must name that one.
   env: { ...process.env, LANGUAGE: language.replace('-', '_') },
   args: [`--lang=${language}`,
-    ...(process.platform === 'darwin' ? ['-AppleLanguages', `(${language})`] : []),
     ...(branded ? ['--enable-unsafe-extension-debugging']
       : [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`])],
 });
