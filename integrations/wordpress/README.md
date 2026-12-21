@@ -7,59 +7,57 @@
   </a>
 </p>
 
-# QR Code & Barcode Scanner · WordPress plugin 0.1.3
+# QR Code & Barcode Scanner · WordPress plugin
 
-A WordPress plugin with a block and a shortcode that read the QR codes and barcodes in an image or a photo. A visitor chooses an image, or takes a photo with the phone's camera, and each code is listed with its format and its exact text, with a copy button. Decoding runs in the visitor's browser with the published WebAssembly engine 0.13.0, served by your own site: no image is uploaded, the plugin calls no other server, and a decoded link is never opened by itself.
+Add a QR code and barcode scanner to any WordPress page, with a block or a shortcode. A visitor takes a photo or chooses an image, and the page shows what each code says, with a button to copy the exact text. The image is read in the visitor's browser and is never uploaded.
 
-Version 0.1.3 is built and tested in this folder, but the WordPress Plugin Directory does not list it yet. Until it does, install it from the zip that a build of this folder writes, as shown below. The texts, images and steps for the directory are in [LISTING.md](LISTING.md).
-
-The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner WordPress guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress) and the [barcode scanner WordPress guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress) explain this plugin for each use. If a page is unavailable, this README and [LISTING.md](LISTING.md) remain the reference.
-
-To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the text you encoded, then compare it with what the block shows, character for character, leading zeroes included.
+In the WordPress Plugin Directory the plugin is called **QR Code AI – QR & Barcode Scanner**.
 
 <p align="center">
-  <img src="directory-assets/screenshot-1.png" alt="The scanner block on a WordPress page after reading an image: a QR code with the link https://qrc-ai.com/76xMa, shown as text with Copy text and Open link, and a Code 128 barcode with the text STOCK-4827" width="80%">
+  <img src="directory-assets/screenshot-1.png" alt="A label read on a WordPress page: the QR code gives https://qrc-ai.com/76xMa and the Code 128 barcode gives STOCK-4827, each with a Copy text button" width="80%">
 </p>
 
 ## Install
 
-The plugin needs WordPress 6.6 or later and PHP 7.4 or later. To build the zip you need Node.js 22.22.2 or later on the 22 line, or Node.js 24.15.0 or later. From a checkout of this repository:
+1. In WordPress, open **Plugins › Add New Plugin** and search for **QR Code AI**.
+2. Choose **Install Now**, then **Activate**.
+3. Edit a page, add the **QR Code AI – QR & Barcode Scanner** block and publish.
 
-```sh
-cd integrations/wordpress
-npm ci --ignore-scripts
-npm run build
+It needs WordPress 6.6 or later and PHP 7.4 or later. If the search does not show the plugin, [build the zip](#build-the-zip) and add it with **Upload Plugin** on the same screen.
+
+To remove it, choose **Deactivate**, then **Delete**. It creates no option, no table and no file, so nothing stays behind.
+
+## Use it on a page
+
+Anywhere a shortcode works, write:
+
+```text
+[qrcode_barcode_scanner]
 ```
 
-The build checks that the installed scanner package is version 0.13.0 under `MIT AND Apache-2.0`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, compiles the block's editor script with `@wordpress/scripts`, then writes `build/qrcode-barcode-scanner-0.1.3.zip`. Its SHA-256 is in [SHA256SUMS](SHA256SUMS); the same inputs give the same bytes on Linux and macOS.
+The block settings and the shortcode choose the same three things:
 
-In WordPress, open **Plugins › Add New Plugin**, choose **Upload Plugin**, select the zip, then **Install Now** and **Activate**.
+| Setting | Shortcode | What it does |
+| --- | --- | --- |
+| Reading mode | `profile="full"`, `"fast"` or `"frame"` | The mode offered first: thorough, fast or quickest. The visitor can change it. |
+| Full report | `report="yes"` | Shows the engine's complete JSON report under the results. |
+| Credit line | `credit="yes"` | Shows a sentence with links to QR Code AI. It is off unless you turn it on. |
 
-To remove it, open **Plugins**, choose **Deactivate**, then **Delete**. The plugin creates no option, no table and no file, so nothing stays behind.
-
-## Use
-
-- **The block.** In the block editor, add the **QR Code & Barcode Scanner** block (Widgets). Its settings are **Profile chosen first**, **Show the full report** and **Show a credit line**. The editor shows a placeholder; preview or publish the page to try it.
-- **The shortcode.** Anywhere a shortcode works, write `[qrcode_barcode_scanner]`. It takes `profile="full"`, `profile="fast"` or `profile="frame"`, `report="yes"` and `credit="yes"`, for example `[qrcode_barcode_scanner profile="fast" report="yes"]`.
-- **On the page.** The visitor chooses **Choose an image** or **Take a photo**. PNG, JPEG, WebP and GIF are read; another file type is refused with a message that names them. **Profile** switches between full (the most thorough), fast (clear images) and frame (the quickest), and reads the same image again.
-
-Each code shows its format (QR Code, Code 128 and so on), its kind (link, text, Wi-Fi network and others) and its exact text. **Copy text** copies that text. Invisible or direction-changing characters are shown by their code point, so a spoofed address stands out; **Copy text** still copies the exact text. A link gets an explicit **Open link** button with a note that it was not opened, and is never opened by itself. **Full report (JSON)** shows the engine's complete report when it is turned on.
-
-The credit line is off unless you turn it on. When it is on, it names the open-source engine and links six QR Code AI pages.
+For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 
 <p align="center">
-  <img src="directory-assets/screenshot-2.png" alt="The QR Code &amp; Barcode Scanner block in the WordPress block editor, with its three settings: Profile chosen first, Show the full report and Show a credit line" width="80%">
+  <img src="directory-assets/screenshot-2.png" alt="The scanner block in the WordPress editor with its settings: Reading mode chosen first, Show the full report and Show a credit line" width="80%">
 </p>
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%200.1.3%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20WordPress%20plugin%20with%20a%20block%20and%20a%20shortcode%20that%20read%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20or%20a%20photo.%20A%20visitor%20chooses%20an%20image%2C%20or%20takes%20a%20photo%20with%20the%20phone%27s%20camera%2C%20and%20each%20code%20is%20listed%20with%20its%20format%20and%20its%20exact%20text%2C%20with%20a%20copy%20button.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%200.1.3%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20WordPress%20plugin%20with%20a%20block%20and%20a%20shortcode%20that%20read%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20or%20a%20photo.%20A%20visitor%20chooses%20an%20image%2C%20or%20takes%20a%20photo%20with%20the%20phone%27s%20camera%2C%20and%20each%20code%20is%20listed%20with%20its%20format%20and%20its%20exact%20text%2C%20with%20a%20copy%20button.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Add%20a%20QR%20code%20and%20barcode%20scanner%20to%20any%20WordPress%20page%2C%20with%20a%20block%20or%20a%20shortcode.%20A%20visitor%20takes%20a%20photo%20or%20chooses%20an%20image%2C%20and%20the%20page%20shows%20what%20each%20code%20says%2C%20with%20a%20button%20to%20copy%20the%20exact%20text.%20The%20image%20is%20read%20in%20the%20visitor%27s%20browser%20and%20is%20never%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Add%20a%20QR%20code%20and%20barcode%20scanner%20to%20any%20WordPress%20page%2C%20with%20a%20block%20or%20a%20shortcode.%20A%20visitor%20takes%20a%20photo%20or%20chooses%20an%20image%2C%20and%20the%20page%20shows%20what%20each%20code%20says%2C%20with%20a%20button%20to%20copy%20the%20exact%20text.%20The%20image%20is%20read%20in%20the%20visitor%27s%20browser%20and%20is%20never%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%200.1.3%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20WordPress%20plugin%20with%20a%20block%20and%20a%20shortcode%20that%20read%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20or%20a%20photo.%20A%20visitor%20chooses%20an%20image%2C%20or%20takes%20a%20photo%20with%20the%20phone%27s%20camera%2C%20and%20each%20code%20is%20listed%20with%20its%20format%20and%20its%20exact%20text%2C%20with%20a%20copy%20button.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%200.1.3%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20WordPress%20plugin%20with%20a%20block%20and%20a%20shortcode%20that%20read%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20or%20a%20photo.%20A%20visitor%20chooses%20an%20image%2C%20or%20takes%20a%20photo%20with%20the%20phone%27s%20camera%2C%20and%20each%20code%20is%20listed%20with%20its%20format%20and%20its%20exact%20text%2C%20with%20a%20copy%20button.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Add%20a%20QR%20code%20and%20barcode%20scanner%20to%20any%20WordPress%20page%2C%20with%20a%20block%20or%20a%20shortcode.%20A%20visitor%20takes%20a%20photo%20or%20chooses%20an%20image%2C%20and%20the%20page%20shows%20what%20each%20code%20says%2C%20with%20a%20button%20to%20copy%20the%20exact%20text.%20The%20image%20is%20read%20in%20the%20visitor%27s%20browser%20and%20is%20never%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Add%20a%20QR%20code%20and%20barcode%20scanner%20to%20any%20WordPress%20page%2C%20with%20a%20block%20or%20a%20shortcode.%20A%20visitor%20takes%20a%20photo%20or%20chooses%20an%20image%2C%20and%20the%20page%20shows%20what%20each%20code%20says%2C%20with%20a%20button%20to%20copy%20the%20exact%20text.%20The%20image%20is%20read%20in%20the%20visitor%27s%20browser%20and%20is%20never%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -73,91 +71,37 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I add a QR code and barcode scanner to a WordPress page, and where are the images decoded? This is about QR Code & Barcode Scanner · WordPress plugin 0.1.3, open source and published by QR Code AI. Provided README context (verify against the sources): A WordPress plugin with a block and a shortcode that read the QR codes and barcodes in an image or a photo. A visitor chooses an image, or takes a photo with the phone's camera, and each code is listed with its format and its exact text, with a copy button. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/wordpress/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I add a QR code and barcode scanner to a WordPress page, and where are the images decoded? This is about QR Code & Barcode Scanner · WordPress plugin, open source and published by QR Code AI. Provided README context (verify against the sources): Add a QR code and barcode scanner to any WordPress page, with a block or a shortcode. A visitor takes a photo or chooses an image, and the page shows what each code says, with a button to copy the exact text. The image is read in the visitor's browser and is never uploaded. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/wordpress/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Privacy
+## Try it with two known codes
 
-Nothing leaves the visitor's browser. The image is read by code served from your site and is discarded when the page closes. The plugin makes no request to another server, sets no cookie, uses no local storage, stores nothing in your database and has no analytics. Its scripts and the engine are files of the plugin, loaded with WordPress's own script functions; nothing is fetched from a CDN.
+Scan [test/shelf-label.png](test/shelf-label.png) on your page. It shows two results:
 
-## Content Security Policy
+| Format | Text |
+| --- | --- |
+| QR Code | `https://qrc-ai.com/76xMa` |
+| Code 128 | `STOCK-4827` |
 
-WordPress sets no Content Security Policy. If your site adds one, the engine needs `'wasm-unsafe-eval'` in `script-src` to compile. Without it, the block shows that WebAssembly is not allowed on this site, and nothing else breaks.
+To make your own test, create a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare the text on the page with the text you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 
-## Server-side scanning
+## What a visitor sees
 
-This plugin reads images in the browser, so it works on any host. To read images on your server instead, in your own PHP code, the engine also has a PHP package on Packagist, `qrcode-ai-com/qrcode-barcode-scanner`. That package runs the separately installed `qrscan` command, which most shared hosts do not allow. This plugin does not use it and does not depend on it.
+- PNG, JPEG, WebP and GIF images are read. Another type is refused with a message that names the four.
+- Each code shows its format, its kind (link, text, Wi-Fi network and others) and its exact text.
+- A link is never opened by itself. It gets an **Open link** button, with a reminder to read the address first.
+- Invisible or direction-changing characters are shown by their code point, so a disguised address stands out. **Copy text** keeps the exact text.
+- When no code is found, the page says so and suggests a sharper, closer photo.
 
-## Build, test and inspect
+This plugin reads images and photos, not a live camera. For a live camera, use the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). On a phone, the free app reads [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-```sh
-npm ci --ignore-scripts
-npm run build              # the plugin zip, build/qrcode-barcode-scanner/ and build/build-receipt.json
-npm run inspect            # opens the zip as the directory's reviewers would
-npm test                   # Node unit tests, no browser
-node node_modules/playwright/cli.js install chromium
-npm run test:playground    # the zip on a new WordPress Playground site, in Playwright's Chromium
-npm run test:reproduce     # rebuild in two time zones and compare with SHA256SUMS
-npm run assets             # redraw the directory icons into directory-assets/
-```
+The step by step guides cover [QR codes in WordPress](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress) and [barcodes in WordPress](https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress).
 
-- `npm run build -- --check` writes nothing in this folder and fails when the committed [SHA256SUMS](SHA256SUMS) is not the zip this build gives.
-- `npm run inspect` checks that the zip holds exactly the expected 28 files, equal to the unpacked build, with the pinned WebAssembly module, agreeing versions in the plugin header, `readme.txt` and `block.json`, at most five tags, a short description of 150 characters or fewer, the `ABSPATH` guard in every PHP file, and no script that builds code from text, loads code from the network or calls another server.
-- `npm test` covers the result helpers, the translated texts, the credit line being off by default, the version pins, the inspection against altered zips, the zip writer and the directory images.
-- `npm run test:playground` starts WordPress Playground with nothing installed and requests to other servers blocked. As an administrator it uploads the zip in **Plugins › Add New Plugin**, activates it, inserts the block in the editor and publishes the page. As a visitor it reads the mixed fixture in fast, frame and full and requires exactly `https://qrc-ai.com/76xMa` and `STOCK-4827`. It checks the refusals of a BMP image and a text file, the same three scans through the shortcode, and the credit line when it is turned on. It checks that no request leaves the site. It then deactivates and deletes the plugin, and checks that its files are no longer served and that it left no option behind. `--wp 6.6 --php 7.4` runs the oldest WordPress and PHP the plugin supports.
-- `npm run test:reproduce` rebuilds the zip in UTC and in UTC+14 and requires the same bytes as `build/` and as [SHA256SUMS](SHA256SUMS).
-
-The Playground test writes its reports under `build/acceptance/` in the shape of `distribution/acceptance/drivers/web-page.mjs`, and judges them with `scripts/check-demo-page.py` and `scripts/destination-acceptance.py`. The workflow [integration-wordpress.yml](../../.github/workflows/integration-wordpress.yml) runs all of this on every change, on the current WordPress with PHP 8.3 and on WordPress 6.6 with PHP 7.4. It also runs the WordPress.org [Plugin Check](https://github.com/WordPress/plugin-check-action) on the unpacked plugin, every category, warnings included, and rebuilds the zip on Linux and macOS with Node.js 22 and 24.
-
-## Directory package
-
-`npm run build` writes these files under `build/`:
-
-- `qrcode-barcode-scanner-0.1.3.zip`, the zip to submit and to upload; its folder is `qrcode-barcode-scanner/`;
-- `qrcode-barcode-scanner/`, the same files unpacked, which become the `trunk/` of the directory's SVN repository;
-- `build-receipt.json`, with the zip's size and SHA-256 and the engine it holds.
-
-The zip holds the plugin's PHP, its scripts and stylesheet, the block's editor script with its source in `src/`, `readme.txt`, and the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, copied unchanged into `assets/vendor/qrcode-barcode-scanner-wasm/`. `readme.txt` links the engine's source and build script for the compiled WebAssembly module, as the directory's guideline on human-readable code asks. The icons and screenshots of the directory page are in [directory-assets/](directory-assets/), for the SVN `assets/` folder. The directory texts, the form values and the owner's steps are in [LISTING.md](LISTING.md).
-
-## Limits
-
-- It reads images and photos, not a live camera stream.
-- A site whose Content Security Policy forbids WebAssembly cannot run it until `'wasm-unsafe-eval'` is allowed.
-- It has been tested on WordPress Playground (WordPress 7.2 on PHP 8.3, and WordPress 6.6 on PHP 7.4) in Playwright's Chromium. It has not been run yet from a directory install, on a hosted site or in Firefox and Safari.
-
-## How it works
-
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-dark.gif?v=32206e525b2c">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-light.gif?v=248e5382e6cc" alt="How the browser package works, in three steps: install and initialize, pass an image or a camera frame to the engine in the page, and read the report" width="100%">
-  </picture>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-The picture shows the three steps of the browser package, and the plugin follows them in the visitor's browser. The page loads a small script module. When the visitor chooses an image, a worker loads the WebAssembly module from your site, once per visit. The page sends the image bytes to the worker, which reads them with the chosen profile. The report comes back to the page, which shows each code as text. A long scan never freezes the page, because it runs in the worker.
-
-## What it returns
-
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. The plugin reads the same fixture in its tests: the QR code gives `https://qrc-ai.com/76xMa` and the barcode gives `STOCK-4827`, in one report. The block lists each code with its format and exact text; the full report also holds where the engine measured it.
-
-## What it reads
+## Codes it reads
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
@@ -170,33 +114,52 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.12.3 reads these 19 formats, and codes of different formats in one image come back in one report.
-
-- QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
-- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
+- QR: QR Code, Micro QR Code, rMQR Code
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
-The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
 
-## The same engine in other runtimes
+## Privacy and speed
 
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
+The image is read by code served from your own site and is forgotten when the page closes. The plugin makes no request to another server, sets no cookie, stores nothing in your database and collects no data.
 
-The plugin uses the browser package. The Rust, Node.js, browser and Python packages hold the same engine. The Go and PHP packages hold no decoder: each one starts `qrscan` and hands you its report. Every route is listed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
+The engine, about 2.5 MB before compression, is downloaded only when a visitor reaches for the scanner. It runs in a worker, so a long scan does not freeze the page.
+
+If your site sets a Content Security Policy, allow `'wasm-unsafe-eval'` in `script-src`. Without it, the scanner says that WebAssembly is not allowed on this site.
+
+## Build the zip
+
+You need Node.js 24.15 or later, or 22.22.2 or later on the 22 line.
+
+```sh
+git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
+cd qrcode-barcode-scanner-rust/integrations/wordpress
+npm ci --ignore-scripts
+npm run build
+```
+
+This writes `build/qr-code-ai-qr-barcode-scanner-0.1.4.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
+
+To run the tests, on a new WordPress site that starts on your computer:
+
+```sh
+npm run inspect
+npm test
+node node_modules/playwright/cli.js install chromium
+npm run test:playground
+```
+
+[LISTING.md](LISTING.md) explains how a version reaches the WordPress Plugin Directory.
+
+## To read images on your server
+
+This plugin works on any host, because the browser does the reading. To read images in your own PHP code, use the Composer package [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner). It runs the `qrscan` command, which you install on the server.
 
 ## License of the plugin
 
-The plugin's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The zip also holds the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, copied unchanged, which are licensed `MIT AND Apache-2.0`: MIT for the engine's project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` travel with it. The plugin header and `readme.txt` name `MIT`, the license of the plugin's own code, because the directory asks for one identifier there; `readme.txt` and `LICENSE-NOTES.txt` state the engine's license, and both licenses are GPL-compatible (Apache-2.0 with GPLv3). Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under AGPL-3.0-or-later, were never released.
+The plugin's own source is under the MIT License, in [LICENSE](LICENSE). The zip also holds the engine's npm package, copied unchanged under `MIT AND Apache-2.0` with its `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE` and `THIRD-PARTY.md`. `LICENSE-NOTES.txt` in the zip lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

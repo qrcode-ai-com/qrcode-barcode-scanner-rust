@@ -1,91 +1,113 @@
-=== QR Code & Barcode Scanner ===
-Tags: qr code, barcode, scanner, qr code reader, barcode reader
+=== QR Code AI – QR & Barcode Scanner ===
+Contributors: qrcodeai
+Tags: qr code, barcode, scanner, barcode scanner, scan
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Read QR codes and barcodes from an image or a photo, in the visitor's browser. The image is never uploaded. Open source.
+Let visitors read a QR code or a barcode from a photo or an image on your site. It runs in their browser: nothing is uploaded.
 
 == Description ==
 
-QR Code & Barcode Scanner adds a block and a shortcode that read the QR codes and barcodes in an image. A visitor chooses an image or takes a photo with the phone's camera, and each code it holds is listed with its format and its exact text, with a button to copy it.
+Add a scanner to any page of your site. A visitor takes a photo or chooses an image, and the page shows what each code says: the link in a QR code, the number under a product barcode, the stock reference on a label. One button copies the exact text.
 
-The image never leaves the visitor's device. The scanner engine is a WebAssembly module packaged inside this plugin, served by your own site and run in the visitor's browser. The plugin makes no request to any other server, sets no cookie, stores nothing in your database and collects no data.
+It helps when:
 
-It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
+* a customer wants to see where a QR code leads before opening it;
+* you want to check a label, a poster or a package before you print it;
+* your team needs the text of a barcode, such as `STOCK-4827`, without typing it.
 
-= Use it =
+There is no account, no API key and no limit on the number of scans. The image stays on the visitor's device, and a link found in a code is never opened by itself.
 
-* In the block editor, add the **QR Code & Barcode Scanner** block. Its settings choose the first profile, show the full JSON report and show an optional credit line.
-* Anywhere a shortcode works, write `[qrcode_barcode_scanner]`. It takes `profile="full"`, `profile="fast"` or `profile="frame"`, `report="yes"` and `credit="yes"`.
+= Use it on a page =
 
-Three profiles trade speed for thoroughness: full reads the hardest images, fast suits clear images and frame is the quickest. Visitors can change the profile and read the same image again.
+* **Block.** In the editor, add the **QR Code AI – QR & Barcode Scanner** block, then publish the page.
+* **Shortcode.** Anywhere a shortcode works, write `[qrcode_barcode_scanner]`.
 
-A decoded link is shown as text with an explicit button, and is never opened by itself. Invisible and direction-changing characters in decoded text are shown by their code point.
+The block settings, and the shortcode, choose three things:
 
-= Open source =
+* the reading mode offered first: thorough (`profile="full"`), fast (`profile="fast"`) or quickest (`profile="frame"`). Visitors can change it;
+* a section with the full technical report (`report="yes"`);
+* a credit line with links to QR Code AI (`credit="yes"`). It is off unless you turn it on.
 
-The plugin and its scanner engine are open source. The source of this plugin, with the script that builds this zip, is at [github.com/qrcode-ai-com/qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress). The editor script in `build/` is compiled from `src/` with @wordpress/scripts; both are in the plugin.
+= Check it with a code you know =
 
-The WebAssembly module `assets/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm` is compiled from the engine's Rust source, at tag [v0.13.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0), by the script [scripts/build-wasm.sh](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/scripts/build-wasm.sh). The file is copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0. Its `build-info.json` records the compiler, the settings and the SHA-256 of the module.
+Make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128), then compare what the page shows with what you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 
-= Server-side scanning =
+= Codes it reads =
 
-This plugin reads images in the browser, so it works on any host. To read images on the server instead, in your own PHP code, the engine also has a PHP package on Packagist, `qrcode-ai-com/qrcode-barcode-scanner`. It runs the separately installed `qrscan` command, which most shared hosts do not allow; this plugin does not use it.
+* QR Code, Micro QR Code and rMQR Code
+* Retail barcodes: EAN-13, EAN-8, UPC-A and UPC-E
+* Stock and shipping barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen
+* Data Matrix, Aztec, PDF417 and MaxiCode
+
+An image can hold several codes of different kinds: all of them are listed.
+
+= Guides, and scanning outside WordPress =
+
+Step by step guides for this plugin: [QR codes on a WordPress page](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress) and [barcodes on a WordPress page](https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress).
+
+This plugin reads photos and images, not a live camera. To scan with a live camera, open the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or install the free iPhone and Android app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app). The plugin works without any of them.
 
 = Privacy =
 
-The plugin collects no personal data and sends nothing anywhere. The chosen image is read in the visitor's browser by code served from your site, and is discarded when the page is closed. No cookie, no local storage, no analytics and no request to a third party.
+The image is read by code served from your own site and is forgotten when the page closes. The plugin makes no request to another server, sets no cookie, stores nothing in your database and collects no data.
 
-= Licenses =
+= Source and licenses =
 
-The plugin's own code is distributed under the MIT License (`LICENSE`). The scanner engine 0.13.0 it includes is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its texts and notices are in `assets/vendor/qrcode-barcode-scanner-wasm/` (`LICENSE`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`). `LICENSE-NOTES.txt` lists each part.
+The plugin and its engine are open source. The [source of the plugin and its build script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress) are public. The editor script in `build/` is compiled from `src/`, which is in the plugin.
+
+`qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
+
+The plugin's own code is under the MIT License. The engine is under MIT AND Apache-2.0. `LICENSE-NOTES.txt` lists each part.
+
+== Installation ==
+
+1. In **Plugins › Add New Plugin**, search for **QR Code AI**, then choose **Install Now** and **Activate**.
+2. Edit a page and add the **QR Code AI – QR & Barcode Scanner** block.
+3. Publish the page, open it on your phone and take a photo of a code.
 
 == Frequently Asked Questions ==
 
+= Is the image sent to my site or to anyone else? =
+
+No. The visitor's browser reads the file. Nothing is sent to your server or to any other server.
+
 = Which images can it read? =
 
-PNG, JPEG, WebP and GIF. Another file type, such as AVIF, BMP or HEIC, is refused with a message that names the supported types. A photo taken with the camera button of a phone is a JPEG.
+PNG, JPEG, WebP and GIF. A photo taken with the camera button of a phone is a JPEG. Another type, such as HEIC, AVIF or BMP, is refused with a message that names the four types.
 
-= Is the image uploaded to my site or to anyone else? =
+= The scanner finds no code. What can I do? =
 
-No. The browser reads the file and gives its bytes to the scanner on the page. Nothing is sent to your server or to any other server.
-
-= Does it work with a Content Security Policy? =
-
-Yes, if the policy allows WebAssembly: add the `'wasm-unsafe-eval'` source to `script-src`. Without it, the scanner shows a message that WebAssembly is not allowed on this site. WordPress itself sets no such policy.
+Take the photo closer and in good light, with the whole code and its white margin in view. Then choose the thorough reading mode: it reads the same image again.
 
 = Does it slow down my pages? =
 
-The block adds a small script and stylesheet. The scanner engine, about 2 MB, is downloaded only when a visitor reaches for the scanner, once per visit, and runs in a background worker so that a long scan never freezes the page.
+The page loads a small script and a stylesheet. The engine, about 2.5 MB before compression, is downloaded only when a visitor reaches for the scanner. It works in the background, so the page stays responsive.
 
-= What does it leave behind when I delete it? =
+= Does it work with a Content Security Policy? =
 
-Nothing. It creates no option, no table and no file, so deleting the plugin removes everything it added.
+Yes, if the policy allows WebAssembly: add `'wasm-unsafe-eval'` to `script-src`. Without it, the scanner says that WebAssembly is not allowed on this site. WordPress itself sets no such policy.
+
+= What stays behind when I delete it? =
+
+Nothing. It creates no option, no table and no file.
 
 == Screenshots ==
 
-1. The scanner block on a page, after reading an image with a QR code and a Code 128 barcode.
-2. The block in the editor, with its three settings.
+1. A label with a QR code and a Code 128 barcode, read on a page: the link and the stock reference, each with its copy button.
+2. The block in the editor, with its settings.
+3. The same scan on a phone.
 
 == Changelog ==
 
-= 0.1.3 =
-* First release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.13.0. The plugin's own code is under the MIT License, and the engine under MIT AND Apache-2.0.
-
-= 0.1.2 =
-* Prepared with the scanner engine 0.12.3 and never released.
-
-= 0.1.1 =
-* Prepared with the scanner engine 0.12.0 and never released.
-
-= 0.1.0 =
-* Prepared with the scanner engine 0.11.0 and never released.
+= 0.1.4 =
+* First public release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.14.0.
 
 == Upgrade Notice ==
 
-= 0.1.3 =
-First release.
+= 0.1.4 =
+First public release.
