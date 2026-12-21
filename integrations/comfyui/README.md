@@ -11,7 +11,7 @@
   &nbsp; · &nbsp;
   <a href="https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99">Watch the 16-second demo</a>
   &nbsp; · &nbsp;
-  <a href="#try-the-sample">Try the sample</a>
+  <a href="#scan-a-product-image">Try the template</a>
 </p>
 
 # QR Code & Barcode Scanner for ComfyUI
@@ -53,7 +53,11 @@ To check one image in a browser, open the [QR code scanner](https://qrcode-ai.co
 
 ## Scan a product image
 
-Open a PNG below, choose **Download raw file**, save it to `ComfyUI/input/`, then select it in **Load Image**. Connect the image to **Scan QR Codes and Barcodes**. Copy the expected value into `expected_text`, then run the workflow. Each image should return one result and `matches = true`.
+In ComfyUI, open **Workflow → Browse Templates** and look for **verify-a-product-label**. You can also [download the workflow JSON](example_workflows/verify-a-product-label.json) and drag it onto the canvas. The template is set up for Sola. Load the PNG yourself before running it. The scanner never downloads an image.
+
+Open the [node help](web/docs/QRCodeAIScanCodes.md) for troubleshooting. For a QR example, replace the SKU with the full URL below.
+
+Choose **Download raw file** on the image page. Upload the PNG in **Load Image** and run the workflow. Each example should return one result and `matches = true` when `expected_text` matches the value below.
 
 | Test image | Format | Expected value |
 | --- | --- | --- |
@@ -84,9 +88,9 @@ The node is built and tested in the engine repository. Its own repository,
 [`qrcode-ai-com/qrcode-barcode-scanner-comfyui`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui),
 has been public since 20 November 2026, and its tests pass there. Since that day the node is on the
 [Comfy Registry](https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes) as
-`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.4
-runs on the engine 0.13.0, published under `MIT AND Apache-2.0`: each detection of `report_json`
-now states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0` for its
+`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.5 adds in-app help, an example template and links to the three sample images.
+Versions 0.1.5 and 0.1.4 use engine 0.13.0, published under `MIT AND Apache-2.0`.
+Each detection in `report_json` states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0` for its
 Code 128), and a GS1 Digital Link is read by URI Syntax 1.7.0 and converted to and from its element
 string offline. Version 0.1.3, active on the registry since 4 December 2026, runs on the MIT engine
 0.12.3, version 0.1.2 on the MIT engine 0.12.1, version 0.1.1 on the MIT engine 0.12.0, and

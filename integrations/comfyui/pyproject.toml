@@ -1,9 +1,9 @@
 [project]
 name = "qrcode-barcode-scanner-nodes"
-version = "0.1.4"
+version = "0.1.5"
 description = """Scan QR codes and barcodes locally in ComfyUI with QR Code AI. Verify a URL after generating QR art or check a product label against its SKU. Connect an IMAGE batch to Scan QR Codes and Barcodes and set expected_text. Use fast for labels and full for QR art.
 
-Select View Repository for the sample workflow and clickable guides.
+Open the node help for both guides, or select View Repository for the video and sample images.
 • QR codes — https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui
 • Barcodes — https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui"""
 readme = "README.md"
@@ -18,8 +18,11 @@ classifiers = [
 
 [project.urls]
 Repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui"
+Homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui"
 Documentation = "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui"
 "Barcode guide" = "https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui"
+Demo = "https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99"
+Examples = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui#scan-a-product-image"
 "Bug Tracker" = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
 Source = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/comfyui"
 
