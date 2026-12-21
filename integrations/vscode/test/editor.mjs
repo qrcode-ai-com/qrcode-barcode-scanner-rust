@@ -201,10 +201,13 @@ try {
     const codes = (await rows(editor)).slice(0, 2).sort();
     assert.deepEqual(codes, [['STOCK-4827', 'Code 128'], ['https://qrc-ai.com/76xMa', 'QR Code']]);
     // The output follows its last line; the wheel shows its first lines and keeps the list open.
-    const pane = await until('the output channel', () => editor.evaluate("all('.output-view .view-lines, .panel .view-lines').map(box).find(Boolean) ?? null"));
+    // The point is the middle of the editor that holds the lines: the element of the lines
+    // themselves is a million pixels wide, so its middle is far outside the window.
+    const pane = await until('the output channel', () => editor.evaluate("all('.output-view .view-lines, .panel .view-lines').map((lines) => box(lines.closest('.monaco-editor'))).find(Boolean) ?? null"));
+    const wheel = (deltaY) => editor.send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...pane, deltaX: 0, deltaY });
     const shown = () => editor.evaluate("all('.output-view .view-line, .panel .view-line').map((line) => [line.getBoundingClientRect().top, text(line)]).sort((a, b) => a[0] - b[0]).map((line) => line[1])");
     const lines = await until('the first lines of the output', async () => {
-      await editor.send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...pane, deltaX: 0, deltaY: -20_000 });
+      await wheel(-20_000);
       const seen = await shown();
       return seen.some((line) => line.startsWith('Profile full')) ? seen : null;
     });
@@ -223,10 +226,12 @@ try {
       await scan(editor, 'code128-stock-4827.png');
       await until('the list of the barcode image', () => editor.find('.quick-input-widget', '1 code found in code128-stock-4827.png'));
       assert.deepEqual((await rows(editor))[0], ['STOCK-4827', 'Code 128']);
+      // From the last line up, by less than the height of the panel so that no line is skipped.
+      await wheel(1_000_000);
       const score = await until('the score line of the barcode image', async () => {
-        await editor.send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...pane, deltaX: 0, deltaY: -400 });
+        await wheel(-150);
         return (await shown()).find((line) => /quality score/.test(line) && !/100 \(excellent\)/.test(line));
-      });
+      }, 120_000);
       assert.match(score, /^Scan quality score: \d+ \([a-z]+\)$/);
       passed(`a barcode alone is listed and scored without the words "QR": ${score}`);
       await editor.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
