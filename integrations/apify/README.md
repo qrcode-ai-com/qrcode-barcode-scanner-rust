@@ -47,8 +47,9 @@ To make test images with known values, use the [QR code generator](https://qrcod
 ## Status
 
 [Run QR Code & Barcode Scanner on Apify](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner).
-Build 0.1.1 uses engine 0.14.0. Fast, Frame and Full each read the QR and Code 128
-in both the prefilled URL and a private upload on Apify. See [STORE.md](STORE.md)
+Build 0.1.2 uses engine 0.14.0. Fast, Frame and Full each returned three rows and
+five codes on Apify. The Orbit URL and its private upload each returned a QR link and
+a Code 128 value. The Miro URL returned the mobile app link. See [STORE.md](STORE.md)
 for examples and [LISTING.md](LISTING.md) for the release checklist.
 
 ## Run it

@@ -1,7 +1,7 @@
 # Apify Store listing · QR Code & Barcode Scanner
 
 [QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
-is public. The version tested on 21 December 2026 was build 0.1.1 on engine 0.14.0.
+is public. The version tested on 21 December 2026 was build 0.1.2 on engine 0.14.0.
 Store search visibility is a separate check in the Publishing tab.
 
 ## What is ready
@@ -11,8 +11,9 @@ Store search visibility is a separate check in the Publishing tab.
   [CHANGELOG.md](CHANGELOG.md) as its changelog.
 - [STORE.md](STORE.md) follows Apify's README guidance: H2 and H3 headings only (the Store uses
   the title as H1), more than 300 words, and the sections it lists: what the Actor does, how to use
-  it, its cost, input and output examples, and a FAQ. Its only links are the scanner repository,
-  QR Code AI and the online demo; its example addresses use example.com.
+  it, its cost, input and output examples, and a FAQ. Two animations show the scan and
+  the input-to-output workflow. Both test photos use the same pinned asset revision.
+  The README links to ten QR Code AI pages, the scanner repository and the online demo.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
   0.14.0, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
   `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0`.
@@ -57,11 +58,14 @@ The artifact `apify-image-acceptance` keeps the receipt and the run logs.
    Confirm the Python wheel version and license notices in the candidate.
 2. Run the prefilled example. Expect exactly one complete row with two values,
    `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify` and `STOCK-4827`.
-3. Upload the same sample and select its store under **Private image stores**.
-   Leave the URL in place. Test Fast, Frame and Full. Each run should return
-   two complete rows with both values and no errors. Check the rows even when
-   the run succeeds. An inaccessible upload can produce an error row.
+3. Keep the Orbit URL, add the Miro URL from [STORE.md](STORE.md) and upload
+   a copy of Orbit. Select its store under **Private image stores**, save the
+   input and check that the JSON includes `imageStores`. Run Fast, Frame and Full.
+   Expect three complete rows and five codes. Miro returns the mobile app link.
+   Inspect every row for errors, including a possible HTTP 403 on a private file.
 4. Restore example input, remove the test store selection and repeat step 2.
    When the release is approved, tag the tested build as `latest`.
 5. Check the public README, the two integration guides, both scanners and
-   both generators. Confirm search eligibility separately in Console.
+   both generators. Check the QR and barcode app pages, the URL generator
+   and the Code 128 generator too. Open the public URL directly and from the
+   changelog to catch stale copies. Confirm search eligibility separately in Console.
