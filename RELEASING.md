@@ -1507,7 +1507,7 @@ its own; its tag is `napari-vX.Y.Z`. The JupyterLab extension
 `jupyterlab-qrcode-barcode-scanner` is a prebuilt labextension: one wheel that
 holds the built frontend, which bundles the published WebAssembly module of
 `@qrcode-ai-com/qrcode-barcode-scanner-wasm` at the exact version its
-`package.json` pins, so it installs no engine wheel; with engine 0.13.0 it is
+`package.json` pins, so it installs no engine wheel; with engine 0.14.0 it is
 distributed under `MIT AND Apache-2.0` and carries the engine's
 `LICENSE-APACHE-2.0` and GS1 `NOTICE` beside its `LICENSE` (with engines 0.12.x
 it was `MIT`). Its version is the one of its `package.json` and

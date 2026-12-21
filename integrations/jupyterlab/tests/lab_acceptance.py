@@ -12,15 +12,18 @@ installed JupyterLab and the extension's wheel. In order, and stopping at the fi
   3. distribution/acceptance/drivers/web-page.mjs opens /lab?qrcode-barcode-scanner, gives IMAGE
      to the panel's file input with the fast, frame and full profiles and writes fast.json,
      frame.json, full.json and page.json to OUT_DIR;
-  4. scripts/check-demo-page.py judges page.json: the six links, the package, its module's SHA-256
-     and the engine version that loaded;
+  4. scripts/check-demo-page.py judges page.json: the scanner, guide and generator links, the package,
+     its module's SHA-256 and the engine version that loaded; the panel's four other links are
+     checked here;
   5. tests/file-browser.mjs right-clicks the copy in the file browser and runs "Scan for QR codes
-     and barcodes", which reads it through the server's contents API: both codes, twice.
+     and barcodes", which reads it through the server's contents API: both codes, twice. With
+     QRSCAN_SCREENSHOT set to a path, it then saves the picture of that page there.
 
 The browser drivers take Playwright from tests/wasm-browser (npm ci there first) and drive the
 installed Chrome (QRSCAN_BROWSER_CHANNEL, default chrome). Stdlib only. Exit 0 when every step
 passes, 1 otherwise.
 """
+import json
 import os
 import pathlib
 import re
@@ -37,6 +40,9 @@ EXTENSION = HERE.parent
 ROOT = EXTENSION.parents[1]
 NAME = "@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner"
 BROWSER = ROOT / "tests" / "wasm-browser"
+SITE = "https://qrcode-ai.com/en-US"
+MORE_LINKS = [f"{SITE}/{path}" for path in (
+    "qr-code-generator/link", "barcode-generator/code-128", "qr-code-scanner/app", "barcode-scanner/app")]
 CHANNEL = os.environ.get("QRSCAN_BROWSER_CHANNEL", "chrome")
 
 
@@ -104,9 +110,14 @@ def main(image, out):
                 sys.executable, ROOT / "scripts" / "check-demo-page.py", out / "page.json",
                 "--example", EXTENSION,
             ])
+            shown = {link.get("href") for link in json.loads((out / "page.json").read_text())["links"]}
+            missing = [address for address in MORE_LINKS if address not in shown]
+            if missing:
+                raise SystemExit(f"lab_acceptance: the panel has no link to {', '.join(missing)}")
+            picture = os.environ.get("QRSCAN_SCREENSHOT")
             step("scan a file of the file browser", [
                 "node", HERE / "file-browser.mjs", f"{base}/lab", image.name, out / "file-browser.json",
-                "--channel", CHANNEL,
+                "--channel", CHANNEL, *(["--screenshot", picture] if picture else []),
             ], cwd=BROWSER)
         finally:
             server.terminate()

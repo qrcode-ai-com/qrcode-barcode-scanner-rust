@@ -25,6 +25,21 @@ export interface Summary {
   rows: { symbology: string; text: string; kind: string }[];
 }
 
+/** The names people read on a package, for the values the report writes. */
+const FORMATS: Record<string, string> = {
+  qr_code: 'QR Code', micro_qr_code: 'Micro QR Code', rectangular_micro_qr_code: 'rMQR Code',
+  data_matrix: 'Data Matrix', aztec: 'Aztec', pdf417: 'PDF417', maxi_code: 'MaxiCode',
+  ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E',
+  code128: 'Code 128', code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF',
+  data_bar: 'GS1 DataBar', data_bar_expanded: 'GS1 DataBar Expanded',
+  data_bar_limited: 'GS1 DataBar Limited', telepen: 'Telepen',
+};
+
+/** The name of a format; a value this version does not know is shown as the report writes it. */
+export function formatName(symbology: string): string {
+  return Object.prototype.hasOwnProperty.call(FORMATS, symbology) ? FORMATS[symbology] : symbology;
+}
+
 /** The list is complete when nothing cut the scan: an absent flag is unknown, never false. */
 export function isComplete(report: Report): boolean {
   const trace = report.trace ?? {};
