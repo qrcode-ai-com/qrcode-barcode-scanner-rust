@@ -1606,9 +1606,10 @@ every push.
 To change the package, change `bindings/php` here, merge, stage the merged
 commit and replace the mirror's tree with the result in one commit. A version
 of the package is a tag `vX.Y.Z` in the mirror. Only the owner creates it.
-The package was listed from the owner's packagist.org sign-in. Packagist is
-not connected to the mirror by a GitHub hook yet: until the owner connects it,
-a new tag is read when the owner presses Update on the package page.
+The package was listed from the owner's packagist.org sign-in. The mirror has a
+GitHub hook to Packagist since 22 November 2026, which reads each push. If a new
+tag is not on the package page a few minutes later, the owner presses Update
+there.
 
 The owner decided on 11 November 2026 that the package is numbered after the
 engine it drives: its first version is 0.11.0, and its minimum PHP is 8.2. A
@@ -1617,13 +1618,13 @@ oldest line it accepts, and it accepts every later release of the same major
 version. An engine release therefore needs no package release, in either
 order; cut one when the package itself or its README changed. The versions
 published before this rule accept their own engine line only, so their users
-update the package once. Raise `SUPPORTED_ENGINE` only when
-the package starts to read a key that line does not print, together with
-`OLDEST_VERSION` and `OLDEST_CHECKSUMS` in `.github/workflows/php-adapter.yml`
-and `bindings/php/mirror/tests.yml`. A package version is cut from a mirror
-commit whose `SOURCE.json` names a merged commit of this repository, after
-that mirror commit's workflow is green. `distribution/README.md` lists the package only once Packagist
-serves it and a consumer installed from Packagist has passed.
+update the package once. Raise `SUPPORTED_ENGINE` only when the package starts
+to read a key that line does not print, together with `OLDEST_VERSION` and
+`OLDEST_CHECKSUMS` in `.github/workflows/php-adapter.yml` and
+`bindings/php/mirror/tests.yml`. A package version is cut from a mirror commit
+whose `SOURCE.json` names a merged commit of this repository, after that mirror
+commit's workflow is green. `distribution/README.md` lists the package only once
+Packagist serves it and a consumer installed from Packagist has passed.
 
 ## Go package — its own repository
 
