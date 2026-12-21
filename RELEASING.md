@@ -1204,11 +1204,13 @@ stays by hand).
 ## Package manager recipes
 
 The recipes of `distribution/` follow the public release: `render --engine`
-moves them (see [the release manifest](#release-manifest--every-public-hash-in-one-file)),
-and that pull request builds each one with its own package manager
+moves them (see [the release
+manifest](#release-manifest--every-public-hash-in-one-file)), and that pull
+request builds each one with its own package manager
 (`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
-`chocolatey-consumer.yml`). Publish only what a green run on `main` built. Each step
-below is the owner's, with the owner's account.
+`chocolatey-consumer.yml`). After the merge, start each workflow on `main`, and
+publish only what its green run built. Each step below is the owner's, with the
+owner's account.
 
 | Destination | Publication of version X.Y.Z |
 | --- | --- |

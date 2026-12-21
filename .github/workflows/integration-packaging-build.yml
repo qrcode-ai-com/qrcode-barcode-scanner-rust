@@ -384,12 +384,14 @@ jobs:
           prepare: pkg install -y git rust jq portlint
           run: |
             set -eu
-            git clone --quiet --depth 1 --filter=blob:none --sparse https://git.FreeBSD.org/ports.git /usr/ports
-            git -C /usr/ports sparse-checkout set Mk Templates Keywords Tools lang/rust graphics/zbar
+            # portlint judges a port as a contributor sends it: in a whole ports tree, under Git.
+            git clone --quiet --depth 1 https://git.FreeBSD.org/ports.git /usr/ports
             cp -R distribution/freebsd/graphics/qrcode-barcode-scanner /usr/ports/graphics/
+            git -C /usr/ports add graphics/qrcode-barcode-scanner
+            echo DEVELOPER=yes >>/etc/make.conf
+            export BATCH=yes
             cd /usr/ports/graphics/qrcode-barcode-scanner
             portlint -AC
-            export BATCH=yes DEVELOPER=yes
             make checksum
             make build
             make test

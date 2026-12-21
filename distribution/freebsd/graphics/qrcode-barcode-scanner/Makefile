@@ -23,10 +23,8 @@ CARGO_BUILD_ARGS=	--package qrcode-barcode-scanner-cli
 CARGO_TEST_ARGS=	--package qrcode-barcode-scanner-cli
 CARGO_INSTALL_PATH=	crates/qrcode-ai-scanner-cli
 
-PLIST_FILES=	bin/qrscan \
-		"%%DATADIR%%/LICENSING.md" \
-		"%%DATADIR%%/NOTICE" \
-		"%%DATADIR%%/THIRD-PARTY.md"
+PLIST_FILES=	bin/qrscan
+PORTDATA=	LICENSING.md NOTICE THIRD-PARTY.md
 
 # The GS1 notice and the third-party notices travel with the program.
 post-install:
