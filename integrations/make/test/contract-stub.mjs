@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 const PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
 const PROFILES = ['fast', 'frame', 'full'];
 const LIMITS = { inputBytes: 8 * 1024 * 1024, dimension: 4096, pixels: 16_000_000 };
-export const SERVICE_VERSION = '0.1.6';
+export const SERVICE_VERSION = '0.1.7';
 export const ENGINE_VERSION = '0.14.0';
 
 class Refusal extends Error {
