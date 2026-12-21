@@ -45,15 +45,12 @@
     "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0"
   },
   "devDependencies": {
-    "node-red": "5.0.10",
+    "node-red": "5.0.12",
     "node-red-node-test-helper": "0.3.6"
   },
   "overrides": {
-    "@node-red/editor-api": {
-      "ws": "^7.5.14"
-    },
-    "@node-red/nodes": {
-      "ws": "^7.5.14"
-    }
+    "css-what": "^8.1.0",
+    "parse5": "^8.1.1",
+    "semver": "^7.8.6"
   }
 }
