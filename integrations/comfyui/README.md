@@ -1,10 +1,17 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-comfyui-dark.gif?v=f158e5a73a13">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-comfyui-light.gif?v=9125358c2b63" alt="QR Code &amp; Barcode Scanner for ComfyUI: the ComfyUI logo, the node and its inputs, and a QR code and a barcode being read" width="100%">
-    </picture>
+  <a href="https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99">
+    <img src="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-workflow.gif?raw=true" width="100%" alt="Watch three ComfyUI scan examples. A blue event pass and a purple record sleeve carry QR codes. A coffee bag carries the Code 128 label STOCK-4827.">
   </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui">Verify QR art in ComfyUI</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui">Read barcode labels in ComfyUI</a></strong>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99">Watch the 16-second demo</a>
+  &nbsp; · &nbsp;
+  <a href="#scan-a-product-image">Try the template</a>
 </p>
 
 # QR Code & Barcode Scanner for ComfyUI
@@ -40,9 +47,40 @@ Help me understand QR Code & Barcode Scanner for ComfyUI (integrations/comfyui/R
 
 A ComfyUI node that reads every QR code and barcode in an image batch. Put it after a generation or an image edit to check that a code still decodes to the text you meant. The open-source engine runs inside ComfyUI's own Python, on your machine, so no image leaves it.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI's scanning pages in the browser. This node follows the same route as the [QR code scanner ComfyUI guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui) and the [barcode scanner ComfyUI guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui). If a page is not online yet, this README is the reference.
+Use the [ComfyUI QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui) to check a URL after an image edit. For product labels, the [ComfyUI barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui) shows how to compare the exact SKU, including leading zeros.
 
-To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the text you encoded and give it to the node's `expected_text` input: `matches` then tells you whether the generated image still holds it.
+To check one image in a browser, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). To make your own test image, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) and keep the original text for `expected_text`.
+
+## Scan a product image
+
+In ComfyUI, open **Workflow → Browse Templates** and look for **verify-a-product-label**. You can also [download the workflow JSON](example_workflows/verify-a-product-label.json) and drag it onto the canvas. The template is set up for Sola. Load the PNG yourself before running it. The scanner never downloads an image.
+
+Open the [node help](web/docs/QRCodeAIScanCodes.md) for troubleshooting. For a QR example, replace the SKU with the full URL below.
+
+Choose **Download raw file** on the image page. Upload the PNG in **Load Image** and run the workflow. Each example should return one result and `matches = true` when `expected_text` matches the value below.
+
+| Test image | Format | Expected value |
+| --- | --- | --- |
+| [Forma event pass](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-forma.png) | QR code | `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui` |
+| [Sola coffee bag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-sola.png) | Code 128 | `STOCK-4827` |
+| [Echo record sleeve](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-echo.png) | QR code | `https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui` |
+
+Try a crop or a color change, then run the scanner again. If `matches` turns false, compare `texts` with the original value before exporting.
+
+## Try the sample
+
+This separate workflow checks a QR code and a barcode in the same image.
+
+1. [Install the node](#install) and save [the sample image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/fixtures/symbology/mixed-code128-qr.png) as `ComfyUI/input/mixed-code128-qr.png`.
+2. Connect **Load Image** to **Scan QR Codes and Barcodes**. Select `fast`, set `expected_text` to `STOCK-4827` and run the workflow. API users can submit the [two-node prompt](workflows/scan-mixed-fixture.json).
+3. Check the outputs. Change the expected value to `STOCK-4828` and run again. The count stays at two and `matches` becomes false.
+
+| Output | First run |
+| --- | --- |
+| `texts` | `https://qrc-ai.com/76xMa` and `STOCK-4827` on separate lines |
+| `count` | `2` |
+| `matches` | `true` |
+| `report_json` | One image report with QR and Code 128 detections |
 
 ## Status
 
@@ -50,9 +88,9 @@ The node is built and tested in the engine repository. Its own repository,
 [`qrcode-ai-com/qrcode-barcode-scanner-comfyui`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui),
 has been public since 20 November 2026, and its tests pass there. Since that day the node is on the
 [Comfy Registry](https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes) as
-`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.4
-runs on the engine 0.13.0, published under `MIT AND Apache-2.0`: each detection of `report_json`
-now states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0` for its
+`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.5 adds in-app help, an example template and links to the three sample images.
+Versions 0.1.5 and 0.1.4 use engine 0.13.0, published under `MIT AND Apache-2.0`.
+Each detection in `report_json` states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0` for its
 Code 128), and a GS1 Digital Link is read by URI Syntax 1.7.0 and converted to and from its element
 string offline. Version 0.1.3, active on the registry since 4 December 2026, runs on the MIT engine
 0.12.3, version 0.1.2 on the MIT engine 0.12.1, version 0.1.1 on the MIT engine 0.12.0, and
@@ -104,12 +142,6 @@ It has four outputs:
 
 The node also prints one line per image in the graph, such as
 `image 1: 2 found: qr_code 'https://qrc-ai.com/76xMa', code128 'STOCK-4827'`.
-
-[`workflows/scan-mixed-fixture.json`](workflows/scan-mixed-fixture.json) is a two-node workflow in
-the API format. It loads
-[`mixed-code128-qr.png`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/fixtures/symbology/mixed-code128-qr.png),
-the engine's sample image, and expects `STOCK-4827`. Copy the sample into `ComfyUI/input` before
-you queue it.
 
 ## Limits
 

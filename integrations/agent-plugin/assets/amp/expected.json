@@ -1,0 +1,16 @@
+{
+  "qr.webp": [
+    { "format": "qr_code", "text": "https://qrc-ai.com/76xMa" }
+  ],
+  "barcode.webp": [
+    { "format": "code128", "text": "STOCK-4827" }
+  ],
+  "mixed.webp": [
+    { "format": "qr_code", "text": "https://qrc-ai.com/76xMa" },
+    { "format": "code128", "text": "STOCK-4827" }
+  ],
+  "parcel-replay.gif": [
+    { "format": "qr_code", "text": "https://qrc-ai.com/76xMa" },
+    { "format": "code128", "text": "STOCK-4827" }
+  ]
+}
