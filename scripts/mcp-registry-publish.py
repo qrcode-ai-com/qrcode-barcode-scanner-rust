@@ -104,7 +104,10 @@ def package_metadata():
     source = fetch(raw_url)[1]
     require(hashlib.sha256(source).hexdigest() == SERVER_SHA256, f"server.json digest differs from agents-v{VERSION}")
     manifest = json.loads(source)
-    require(manifest["name"] == SERVER and manifest["version"] == VERSION and manifest["packages"] == [{
+    # mcp-release.py checks the declared settings (environmentVariables) before the npm release.
+    packages = [{key: value for key, value in package.items() if key != "environmentVariables"}
+                for package in manifest["packages"]]
+    require(manifest["name"] == SERVER and manifest["version"] == VERSION and packages == [{
         "registryType": "npm", "registryBaseUrl": NPM, "identifier": PACKAGE,
         "version": VERSION, "transport": {"type": "stdio"},
     }], "server.json does not describe the pinned stdio adapter")

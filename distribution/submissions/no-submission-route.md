@@ -1,7 +1,7 @@
 # Agent hosts with nothing to submit
 
 Read on 2026-11-21. Each host below was checked on its live pages. None is pending: either it has no
-submission route, or it indexes on its own, or the scanner does not meet its rule today.
+submission route, or it indexes on its own, or its route is closed.
 
 ## No submission route
 
@@ -22,11 +22,11 @@ submission route, or it indexes on its own, or the scanner does not meet its rul
 | --- | --- | --- | --- |
 | round2-1 | Gemini CLI extension gallery | 07:20:14, 08:30:49, 08:31:41 | https://geminicli.com/docs/extensions/releasing.md (200): a repository with the `gemini-cli-extension` topic is crawled daily and "will appear in the gallery if it passes validation". The plugin repository has the topic and a root `gemini-extension.json`; `gemini extensions validate` passes in the engine CI (PR #129). The gallery data file `geminicli.com/extensions.json` was last modified on Fri, 16 Oct 2026 02:36:07 GMT, its newest entry dates from 2026-10-15, and it holds 2198 extensions, none of them ours. The crawler has not run since. Nothing to send; the listing waits for Google's crawler. |
 
-## Open route, not eligible today
+## Closed route
 
 | Id | Host | Read (UTC) | Evidence |
 | --- | --- | --- | --- |
-| expansion-12 | Docker MCP Catalog | 07:23:10 and 08:32:01 | https://hub.docker.com/mcp (200). `docker/mcp-registry` CONTRIBUTING: a PR adds `servers/<name>/server.yaml`, built from a repository Dockerfile, and "Make sure that the license of your MCP Server allows people to consume it. (MIT or Apache 2 are great, GPL is not)". The tooling's license check refuses GitHub license keys starting with `gpl`, `agpl` or `npl`. The repository key is MIT, so the check would pass. The image would still run the published MCP server 0.3.1 and engine 0.11.0, which are AGPL-3.0-or-later, so a submission now would not meet the stated rule. It becomes possible once an MIT-licensed MCP release exists. The queue held 3401 open pull requests, and 2 were merged since 2026-11-07. |
+| expansion-12 | Docker MCP Catalog | 2026-12-21 | The repository that took submissions, [`docker/mcp-registry`](https://github.com/docker/mcp-registry), is archived and read-only. Its last change is of 16 December 2026. There is nothing to submit. |
 
 ## Install guide receipts: Amp, Continue and Zed
 

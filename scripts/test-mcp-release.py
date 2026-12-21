@@ -48,7 +48,7 @@ class ReleaseBoundaries(unittest.TestCase):
     def test_exact_archive(self):
         value = release.archive_info(self.archive)
         self.assertEqual(value["package"], release.PACKAGE)
-        self.assertEqual(value["engine"]["version"], "0.13.0")
+        self.assertEqual(value["engine"]["version"], "0.14.0")
         self.assertEqual(set(value["files"]), set(release.FILES))
 
     def test_product_links_precede_installation(self):
@@ -67,8 +67,8 @@ class ReleaseBoundaries(unittest.TestCase):
     def test_install_examples_use_the_candidate_version(self):
         readme = (release.ROOT / "integrations/mcp/README.md").read_text()
         versions = re.findall(r"@qrcode-ai-com/qrcode-barcode-scanner-mcp@(\d+\.\d+\.\d+)", readme)
-        version = release.metadata()["version"]
-        self.assertEqual(versions, [version, version])
+        self.assertGreaterEqual(len(versions), 2)
+        self.assertEqual(set(versions), {release.metadata()["version"]})
 
     def test_archive_source_substitution(self):
         self.make_archive(lambda name, member, data: data + b"modified" if name == "src/server.mjs" else data)
@@ -117,7 +117,7 @@ class ReleaseBoundaries(unittest.TestCase):
                 archive.addfile(member, io.BytesIO(data))
             extra = tarfile.TarInfo("package/token.txt")
             archive.addfile(extra, io.BytesIO())
-        with self.assertRaisesRegex(ValueError, "exactly seven"):
+        with self.assertRaisesRegex(ValueError, "exactly eight"):
             release.archive_info(self.archive)
 
     def test_engine_pin_schema_and_registry_identity(self):
@@ -125,23 +125,32 @@ class ReleaseBoundaries(unittest.TestCase):
         package_file = root / "integrations/mcp/package.json"
         original = package_file.read_bytes()
         package = json.loads(original)
-        package["dependencies"][release.ENGINE] = "^0.13.0"
+        package["dependencies"][release.ENGINE] = "^0.14.0"
         package_file.write_text(json.dumps(package))
         with self.assertRaisesRegex(ValueError, "exact qualified pins"):
             release.metadata(root)
         package_file.write_bytes(original)
         server_file = root / "integrations/mcp/server.json"
         server = json.loads(server_file.read_text())
-        server["packages"][0]["version"] = "999.0.0"
-        server_file.write_text(json.dumps(server))
-        with self.assertRaisesRegex(ValueError, "registry npm package mismatch"):
-            release.metadata(root)
+        def refused(message, change):
+            changed = json.loads(json.dumps(server))
+            change(changed, changed["packages"][0])
+            server_file.write_text(json.dumps(changed))
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                release.metadata(root)
+        refused("registry npm package mismatch", lambda _, package: package.update(version="999.0.0"))
+        refused("registry npm package mismatch", lambda listing, package: listing["packages"].append(package))
+        refused("environment variables differ", lambda _, package: package.pop("environmentVariables"))
+        refused("environment variables differ", lambda _, package: package["environmentVariables"].append({"name": "QRSCAN_MCP_OTHER"}))
+        refused("needs a description", lambda _, package: package["environmentVariables"][0].pop("description"))
+        refused("leave isRequired and isSecret out", lambda _, package: package["environmentVariables"][0].update(isRequired=False))
+        refused("1 to 100 characters", lambda listing, _: listing.update(description="x" * 101))
 
     def test_independent_tag(self):
         version = release.metadata()["version"]
         self.assertEqual(release.gate(f"refs/tags/agents-v{version}")["version"], version)
         self.assertEqual(release.gate("refs/heads/rehearsal")["version"], version)
-        for ref in ("refs/tags/v0.13.0", "refs/tags/agents-v999.0.0", f"refs/tags/agents-v{version}-wrong"):
+        for ref in ("refs/tags/v0.14.0", "refs/tags/agents-v999.0.0", f"refs/tags/agents-v{version}-wrong"):
             with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "independent adapter version"):
                 release.gate(ref)
 

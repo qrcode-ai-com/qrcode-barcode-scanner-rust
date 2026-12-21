@@ -20,6 +20,11 @@ RUN npm ci --omit=dev --ignore-scripts \
     && npm cache clean --force \
     && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner-mcp/package.json").version')" = 0.3.7
 
+# One picture with a QR code and a Code 128 barcode, so that scan_file has a file to read in Glama's
+# inspector. The server reads this folder and no other.
+COPY samples/ /samples/
+ENV QRSCAN_MCP_ALLOWED_DIRECTORIES=/samples
+
 # node, the base image's non-root user. The server reads stdin and writes nothing to disk.
 USER 65532:65532
 ENTRYPOINT ["node", "/opt/qrscan-mcp/node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp/src/cli.mjs"]

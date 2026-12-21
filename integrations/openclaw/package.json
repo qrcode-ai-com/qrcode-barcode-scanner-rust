@@ -1,8 +1,9 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner",
-  "version": "0.2.7",
+  "version": "0.2.8",
+  "displayName": "QR Code & Barcode Scanner",
   "private": true,
-  "description": "ClawHub Agent Plugins bundle for local QR and barcode scanning",
+  "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw",
@@ -25,6 +26,7 @@
   "files": [
     ".codex-plugin/plugin.json",
     ".mcp.json",
+    "assets/icon.png",
     "skills",
     "scripts/setup.mjs",
     "scripts/runtime-license.mjs",

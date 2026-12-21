@@ -2,19 +2,49 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qrcode-ai-com/qrcode-barcode-scanner",
   "title": "QR Code & Barcode Scanner",
-  "description": "Local MCP server for QR and barcode image scanning, preserved payload bytes and QR diagnostics.",
+  "description": "Read QR codes and barcodes from image files on your computer. Works offline, no account or API key.",
   "websiteUrl": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
+  "icons": [
+    {
+      "src": "https://qrcode-ai.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
     "source": "github",
     "subfolder": "integrations/mcp"
   },
-  "version": "0.3.7",
-  "packages": [{
-    "registryType": "npm",
-    "registryBaseUrl": "https://registry.npmjs.org",
-    "identifier": "@qrcode-ai-com/qrcode-barcode-scanner-mcp",
-    "version": "0.3.7",
-    "transport": { "type": "stdio" }
-  }]
+  "version": "0.3.8",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@qrcode-ai-com/qrcode-barcode-scanner-mcp",
+      "version": "0.3.8",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "QRSCAN_MCP_ALLOWED_DIRECTORIES",
+          "description": "Absolute path of the folder that holds your images. Leave it empty to read the project open in your client. Separate several folders like PATH.",
+          "format": "filepath",
+          "placeholder": "/home/ada/labels"
+        },
+        {
+          "name": "QRSCAN_MCP_FILE_ACCESS",
+          "description": "workspace lets scan_file read the open project, or the folders above. off removes scan_file.",
+          "choices": [
+            "workspace",
+            "off"
+          ],
+          "default": "workspace"
+        }
+      ]
+    }
+  ]
 }
