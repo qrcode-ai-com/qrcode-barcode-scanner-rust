@@ -102,9 +102,9 @@ of a PyPI release cannot change after its upload.
 
 ![The QR Code & Barcode Scanner panel in JupyterLab beside the file browser: the sample image scanned with the full profile lists a QR code with https://qrc-ai.com/76xMa and a Code 128 barcode with STOCK-4827](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
 
-`media/scanner-panel.png` is a real JupyterLab 4.7.0 in Chrome, 1360 by 860 at device scale 2, with
+`media/scanner-panel.png` is a real JupyterLab 4.7.0 in Chromium, 1360 by 860 at device scale 2, with
 this version's wheel, bundling engine 0.14.0, installed in a new environment. The workflow
-`integration-jupyterlab` takes it on every pull request: `tests/file-browser.mjs` right-clicks the
+`integration-jupyterlab` takes the same picture on every pull request, in Chrome: `tests/file-browser.mjs` right-clicks the
 sample in the file browser, chooses **Scan for QR codes and barcodes**, switches the profile to
 `full`, checks that both codes are listed and saves the page.
 

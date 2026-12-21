@@ -17,7 +17,9 @@ installed JupyterLab and the extension's wheel. In order, and stopping at the fi
      checked here;
   5. tests/file-browser.mjs right-clicks the copy in the file browser and runs "Scan for QR codes
      and barcodes", which reads it through the server's contents API: both codes, twice. With
-     QRSCAN_SCREENSHOT set to a path, it then saves the picture of that page there.
+     QRSCAN_SCREENSHOT set to a path, it then saves the picture of that page there;
+  6. the same command on an image with no code, then on a broken PNG: the panel says that the scan
+     finished without a code, then that the engine refused the file, with its error code.
 
 The browser drivers take Playwright from tests/wasm-browser (npm ci there first) and drive the
 installed Chrome (QRSCAN_BROWSER_CHANNEL, default chrome). Stdlib only. Exit 0 when every step
@@ -29,11 +31,13 @@ import pathlib
 import re
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
 import time
 import urllib.request
+import zlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 EXTENSION = HERE.parent
@@ -58,6 +62,15 @@ def free_port():
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         return probe.getsockname()[1]
+
+
+def white_png(width, height):
+    """An image with no code: a white PNG."""
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    header = struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+            + chunk(b"IDAT", zlib.compress((b"\0" + b"\xff" * width) * height)) + chunk(b"IEND", b""))
 
 
 def main(image, out):
@@ -119,6 +132,15 @@ def main(image, out):
                 "node", HERE / "file-browser.mjs", f"{base}/lab", image.name, out / "file-browser.json",
                 "--channel", CHANNEL, *(["--screenshot", picture] if picture else []),
             ], cwd=BROWSER)
+            (root / "blank.png").write_bytes(white_png(320, 240))
+            (root / "broken.png").write_bytes(image.read_bytes()[:200])
+            for name, state, summary in (
+                    ("blank.png", "empty", "No code found in blank.png with the fast profile. The scan finished"),
+                    ("broken.png", "error", "Input error (QRS-001): the scanner refused broken.png.")):
+                step(f"scan {name} of the file browser: {state}", [
+                    "node", HERE / "file-browser.mjs", f"{base}/lab", name, out / f"file-browser-{state}.json",
+                    "--state", state, "--summary", summary, "--channel", CHANNEL,
+                ], cwd=BROWSER)
         finally:
             server.terminate()
             try:
