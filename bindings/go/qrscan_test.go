@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"image"
 	"image/png"
 	"os"
@@ -21,8 +22,9 @@ import (
 )
 
 // The tests run against a real installed qrscan: QRSCAN_BINARY names it and QRSCAN_FIXTURES is
-// the fixtures directory of the engine repository. Nothing is simulated except the stand-in
-// commands of the version and cancellation cases.
+// the fixtures directory of the engine repository. The stand-in commands answer what a real
+// qrscan of today cannot: older, newer and unreadable engines, and a command that hangs. In the
+// engine repository, QRSCAN_REPORTS is its spec/examples: the reports its next release prints.
 
 const (
 	qr      = "https://qrc-ai.com/76xMa"
@@ -47,6 +49,16 @@ func fixture(t testing.TB, relative string) string {
 		t.Fatal(err)
 	}
 	return path
+}
+
+// engineVersion is what the command says of itself, asked without this package.
+func engineVersion(t testing.TB) string {
+	t.Helper()
+	line, err := exec.Command(binary(t), "--version").Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return strings.TrimSpace(strings.TrimPrefix(string(line), "qrscan "))
 }
 
 func mixed(t testing.TB) string { return fixture(t, "symbology/mixed-code128-qr.png") }
@@ -75,6 +87,7 @@ func copyFile(t testing.TB, from, to string) {
 }
 
 func TestMixedImageReturnsBothCodesExactly(t *testing.T) {
+	version := engineVersion(t)
 	for _, profile := range []Profile{Fast, Frame, Full} {
 		report, err := New(binary(t)).Scan(context.Background(), mixed(t), profile, Unbounded)
 		if err != nil {
@@ -83,7 +96,7 @@ func TestMixedImageReturnsBothCodesExactly(t *testing.T) {
 		if got := contents(report); !reflect.DeepEqual(got, both) {
 			t.Errorf("%s: detections %v, want each code once with its exact text and bytes", profile, got)
 		}
-		if report.ExitCode != 0 || !report.Found() || !report.Complete || report.EngineVersion != "0.14.0" {
+		if report.ExitCode != 0 || !report.Found() || !report.Complete || report.EngineVersion != version {
 			t.Errorf("%s: exit %d, found %v, complete %v, engine %q", profile, report.ExitCode, report.Found(), report.Complete, report.EngineVersion)
 		}
 		if profile == Frame && report.Score != nil {
@@ -255,7 +268,7 @@ func TestAMissingCommandIsReportedAndNotRemembered(t *testing.T) {
 func TestCapabilitiesNameTheInstalledEngine(t *testing.T) {
 	scanner := New(binary(t))
 	version, err := scanner.EngineVersion(context.Background())
-	if err != nil || version != "0.14.0" {
+	if err != nil || version == "" || version != engineVersion(t) {
 		t.Fatalf("got %q, %v", version, err)
 	}
 	data, err := scanner.Capabilities(context.Background())
@@ -287,20 +300,132 @@ func standIn(t *testing.T, body string) string {
 	return path
 }
 
-func TestAnotherEngineLineIsRefusedBeforeAnyScan(t *testing.T) {
-	old := standIn(t, `printf '{"versions":{"scanner":"0.9.0","pipeline":4,"score_contract":4},"engines":[],"symbologies":[]}'`)
-	_, err := New(old).Scan(context.Background(), mixed(t), Frame, Unbounded)
-	var refused *UnsupportedVersionError
-	if !errors.As(err, &refused) || refused.Version != "0.9.0" || !strings.Contains(err.Error(), SupportedEngine) {
-		t.Fatalf("got %#v", err)
+// engine writes a stand-in for the qrscan of a version: it answers --capabilities, and prints
+// report for any scan.
+func engine(t *testing.T, version, report string) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "report.json")
+	if err := os.WriteFile(path, []byte(report), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	capabilities := fmt.Sprintf(`{"versions":{"scanner":%q,"pipeline":7,"score_contract":9},"engines":[],"symbologies":[]}`, version)
+	return standIn(t, `if [ "$1" = --capabilities ]; then printf '%s' '`+capabilities+`'; else cat '`+path+`'; fi`)
+}
+
+// A report as an engine of tomorrow may print it: every key this package reads, and new ones.
+const laterReport = `{"detections":[{"symbology":"code_of_tomorrow","content":{"text":"A","raw":"QQ==","new":1},"new":{}}],
+"score":{"value":88,"new":[]},"hints":[],"trace":{"budget_exhausted":false,"new":null},"new":true,
+"versions":{"scanner":"0.99.0","pipeline":7,"score_contract":9}}`
+
+func TestEveryEngineFromTheOldestLineOfThisMajorIsAccepted(t *testing.T) {
+	for _, version := range []string{SupportedEngine + ".0", "0.13.7", "0.20.3", "0.21.4-rc.1", "0.100.0"} {
+		report, err := New(engine(t, version, laterReport)).Scan(context.Background(), mixed(t), Full, Unbounded)
+		if err != nil {
+			t.Errorf("qrscan %s: %v", version, err)
+			continue
+		}
+		if got := contents(report); !reflect.DeepEqual(got, [][3]string{{"code_of_tomorrow", "A", "A"}}) || report.Score == nil || report.Score.Value != 88 {
+			t.Errorf("qrscan %s: detections %v, score %+v", version, got, report.Score)
+		}
+	}
+}
+
+func TestAnotherEngineIsRefusedBeforeAnyScan(t *testing.T) {
+	for version, says := range map[string]string{
+		"0.9.0":   "qrscan: the installed qrscan is version 0.9.0, too old for this package: install qrscan 0.13.0 or a later 0.x release",
+		"0.12.3":  "qrscan: the installed qrscan is version 0.12.3, too old for this package: install qrscan 0.13.0 or a later 0.x release",
+		"1.0.0":   "qrscan: the installed qrscan is version 1.0.0, which this package does not know: update the package, or install qrscan 0.13.0 or a later 0.x release",
+		"13.0.0":  "qrscan: the installed qrscan is version 13.0.0, which this package does not know: update the package, or install qrscan 0.13.0 or a later 0.x release",
+		"":        "qrscan: the installed qrscan does not say its version: install qrscan 0.13.0 or a later 0.x release",
+		"0.14":    "qrscan: the installed qrscan is version 0.14, which this package does not know: update the package, or install qrscan 0.13.0 or a later 0.x release",
+		"nightly": "qrscan: the installed qrscan is version nightly, which this package does not know: update the package, or install qrscan 0.13.0 or a later 0.x release",
+	} {
+		_, err := New(engine(t, version, laterReport)).Scan(context.Background(), mixed(t), Frame, Unbounded)
+		var refused *UnsupportedVersionError
+		if !errors.As(err, &refused) || refused.Version != version || err.Error() != says {
+			t.Errorf("qrscan %q: got %v\nwant %s", version, err, says)
+		}
 	}
 }
 
 func TestACommandWithoutCapabilitiesIsRefused(t *testing.T) {
-	_, err := New(standIn(t, `echo "error: unexpected argument" >&2; exit 2`)).Scan(context.Background(), mixed(t), Frame, Unbounded)
-	var refused *UnsupportedVersionError
-	if !errors.As(err, &refused) || refused.Version != "" {
-		t.Fatalf("got %#v", err)
+	for name, body := range map[string]string{
+		"an unknown option":  `echo "error: unexpected argument" >&2; exit 2`,
+		"text, not JSON":     `echo "qrscan 0.20.3"`,
+		"another shape":      `echo '{"versions":"0.20.3"}'`,
+		"nothing at all":     `exit 0`,
+		"JSON, then a fault": `echo '{"versions":{"scanner":"0.20.3"}}'; exit 2`,
+	} {
+		_, err := New(standIn(t, body)).Scan(context.Background(), mixed(t), Frame, Unbounded)
+		var refused *UnsupportedVersionError
+		if !errors.As(err, &refused) || refused.Version != "" || !strings.Contains(err.Error(), "install qrscan 0.13.0") {
+			t.Errorf("%s: got %#v", name, err)
+		}
+	}
+}
+
+func TestAReportThisPackageCannotReadIsNeverReturned(t *testing.T) {
+	if _, err := New(engine(t, "0.99.0", laterReport)).Scan(context.Background(), mixed(t), Full, Unbounded); err != nil {
+		t.Fatalf("the unaltered report: %v", err)
+	}
+	for _, change := range [][3]string{
+		{`{"detections":`, `{"codes":`, "detections"},
+		{`"symbology":"code_of_tomorrow"`, `"format":"x"`, "detections[0].symbology"},
+		{`"content":{`, `"contents":{`, "detections[0].content"},
+		{`"text":"A"`, `"string":"A"`, "detections[0].content.text"},
+		{`"raw":"QQ=="`, `"bytes":"QQ=="`, "detections[0].content.raw"},
+		{`"score":{`, `"judgment":{`, "score"},
+		{`"value":88`, `"composite":88`, "score.value"},
+		{`"value":88`, `"value":"88"`, "score.value"},
+		{`"budget_exhausted":false`, `"cut":false`, "trace.budget_exhausted"},
+		{`"versions":{"scanner"`, `"versions":{"engine"`, "versions.scanner"},
+		{laterReport, `[]`, ""},
+		{laterReport, `scan done`, ""},
+		{laterReport, ``, ""},
+	} {
+		report, err := New(engine(t, "0.99.0", strings.Replace(laterReport, change[0], change[1], 1))).Scan(context.Background(), mixed(t), Full, Unbounded)
+		var refused *ScanError
+		if report != nil || !errors.As(err, &refused) || refused.ExitCode != 0 {
+			t.Errorf("%s: got %+v, %v", change[1], report, err)
+			continue
+		}
+		for _, part := range []string{"qrscan 0.99.0", change[2], "update the package, or install qrscan 0.13.0"} {
+			if !strings.Contains(err.Error(), part) {
+				t.Errorf("%s: %q does not say %q", change[1], err, part)
+			}
+		}
+	}
+}
+
+// The reports of the commit under test, before a release prints them: a change of the report
+// that this package cannot read, and a new major version, fail here and not in a user's program.
+func TestTheNextEngineIsReadable(t *testing.T) {
+	directory := os.Getenv("QRSCAN_REPORTS")
+	if directory == "" {
+		t.Skip("QRSCAN_REPORTS is not set: this check runs in the engine repository")
+	}
+	files, err := filepath.Glob(filepath.Join(directory, "*.json"))
+	if err != nil || len(files) == 0 {
+		t.Fatalf("no report in %s: %v", directory, err)
+	}
+	for _, file := range files {
+		data, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var printed struct {
+			Detections []json.RawMessage
+			Versions   struct{ Scanner string }
+		}
+		if err := json.Unmarshal(data, &printed); err != nil {
+			t.Fatalf("%s: %v", file, err)
+		}
+		report, err := New(engine(t, printed.Versions.Scanner, string(data))).Scan(context.Background(), mixed(t), Full, Unbounded)
+		if err != nil {
+			t.Errorf("%s: %v", filepath.Base(file), err)
+		} else if len(report.Detections) != len(printed.Detections) || report.EngineVersion != printed.Versions.Scanner {
+			t.Errorf("%s: %d detections of engine %q", filepath.Base(file), len(report.Detections), report.EngineVersion)
+		}
 	}
 }
 

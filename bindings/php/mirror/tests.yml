@@ -24,10 +24,13 @@ env:
   RELEASE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.14.0
   RELEASE_VERSION: 0.14.0
   SUMS_SHA256: 27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
+  # The oldest engine the package accepts (Scanner::SUPPORTED_ENGINE). It moves with that constant only.
+  OLDEST_VERSION: 0.13.0
+  OLDEST_CHECKSUMS: d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
 
 jobs:
   tests:
-    name: Tests · ${{ matrix.target }}
+    name: Tests · ${{ matrix.target }}${{ matrix.engine && ' · oldest engine' || '' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
@@ -40,12 +43,24 @@ jobs:
             target: aarch64-apple-darwin
           - runner: windows-2025
             target: x86_64-pc-windows-msvc
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            engine: oldest
     env:
       TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Take the oldest engine the package accepts
+        if: matrix.engine == 'oldest'
+        run: |
+          grep -F "const SUPPORTED_ENGINE = '${OLDEST_VERSION%.*}'" src/Scanner.php
+          {
+            echo "RELEASE_URL=${RELEASE_URL%/*}/v$OLDEST_VERSION"
+            echo "RELEASE_VERSION=$OLDEST_VERSION"
+            echo "SUMS_SHA256=$OLDEST_CHECKSUMS"
+          } >> "$GITHUB_ENV"
       # The checksum list is pinned here by its own sha256; the archive is then checked against
       # the list. The Windows archive is a zip and its command is qrscan.exe.
       - name: Download the public qrscan without a token and check it

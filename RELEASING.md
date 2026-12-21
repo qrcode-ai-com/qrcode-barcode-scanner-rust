@@ -95,6 +95,11 @@ the dates in parentheses point at the incident.
   (`Copy` on `ScanConfig`, 0.7.0), a signature changes, wire semantics move.
 - The wire report itself is additive-only forever; semantic score changes
   bump `score_contract` inside the report, not just the crate version.
+- **Major (1.0.0)**: publish the Go and PHP packages first. They accept every
+  engine from their oldest line to the end of its major version
+  (`spec/01-report.md` promises the report's keys within a major), so users of
+  a 1.0 engine need a package that knows it. Their workflows read
+  `spec/examples` and fail on the release commit until then.
 
 ## 1 · Bump — one command, one commit
 
@@ -1192,8 +1197,8 @@ python3 scripts/release-fanout.py check --list lines
 then rewrites the install lines, the links to the release, the recipes with
 their hashes and the consumer checks of the release. It leaves what a
 destination holds until its own publication, and every statement of history.
-`--list lines` prints the lines no program can rewrite, such as the engine line
-the Go and PHP packages accept: read each one. Then read the diff. The
+`--list lines` prints the lines no program can rewrite, such as a statement
+about a release line without its last number: read each one. Then read the diff. The
 workflows of the recipes and of the consumers run on that pull request against
 the public release, which qualifies each recipe before its own tag is cut
 ([`distribution/releases/README.md`](distribution/releases/README.md) lists what
@@ -1605,11 +1610,19 @@ The package was listed from the owner's packagist.org sign-in. Packagist is
 not connected to the mirror by a GitHub hook yet: until the owner connects it,
 a new tag is read when the owner presses Update on the package page.
 
-The owner decided on 11 November 2026 that the package follows the engine it
-drives: its first version is 0.11.0, for `qrscan` 0.11.x, and its minimum PHP
-is 8.2. A package version is cut from a mirror commit whose `SOURCE.json`
-names a merged commit of this repository, after that mirror commit's workflow
-is green. `distribution/README.md` lists the package only once Packagist
+The owner decided on 11 November 2026 that the package is numbered after the
+engine it drives: its first version is 0.11.0, and its minimum PHP is 8.2. A
+package accepts more than that engine: `Scanner::SUPPORTED_ENGINE` is the
+oldest line it accepts, and it accepts every later release of the same major
+version. An engine release therefore needs no package release, in either
+order; cut one when the package itself or its README changed. The versions
+published before this rule accept their own engine line only, so their users
+update the package once. Raise `SUPPORTED_ENGINE` only when
+the package starts to read a key that line does not print, together with
+`OLDEST_VERSION` and `OLDEST_CHECKSUMS` in `.github/workflows/php-adapter.yml`
+and `bindings/php/mirror/tests.yml`. A package version is cut from a mirror
+commit whose `SOURCE.json` names a merged commit of this repository, after
+that mirror commit's workflow is green. `distribution/README.md` lists the package only once Packagist
 serves it and a consumer installed from Packagist has passed.
 
 ## Go package — its own repository
@@ -1644,22 +1657,24 @@ the tag the first time someone asks for it, and pkg.go.dev lists the package
 from the proxy. A version the proxy has served cannot be replaced, so a tag
 is never moved or reused.
 
-The owner decided on 11 November 2026 that the package follows the engine it
-drives, like the PHP package: its first version is 0.11.0, for `qrscan`
-0.11.x. A package version is cut from a mirror commit whose `SOURCE.json`
-names a merged commit of this repository, after that mirror commit's workflow
-is green. `distribution/README.md` lists the package only once the proxy
-serves the tag and a consumer that ran `go get` from an empty module has
-passed.
+The owner decided on 11 November 2026 that the package is numbered after the
+engine it drives, like the PHP package: its first version is 0.11.0. It accepts
+the same engines by the same rule: `SupportedEngine` is the oldest line, and it
+moves only with `OLDEST_VERSION` and `OLDEST_CHECKSUMS` in
+`.github/workflows/go-adapter.yml` and `bindings/go/mirror/tests.yml`. A
+package version is cut from a mirror commit whose `SOURCE.json` names a merged
+commit of this repository, after that mirror commit's workflow is green.
+`distribution/README.md` lists the package only once the proxy serves the tag
+and a consumer that ran `go get` from an empty module has passed.
 
-Version 0.11.0 was tagged on 11 November 2026, on the mirror commit staged
-from `e0d5b12`. The release fan-out moves the install line of
-`bindings/go/README.md` to the version being staged, so the README frozen at
-the tag names its own version. After each new tag, move the rest in one pull
-request here: `MODULE_VERSION` of the `go-module` job of
+Version 0.11.0 was tagged on 11 November 2026, on the mirror commit staged from
+`e0d5b12`. The install lines of `bindings/go/README.md` and
+`bindings/php/README.md` name no version, so a README frozen at a tag never
+installs an older package than its own. After each new tag, move the rest in
+one pull request here: `MODULE_VERSION` of the `go-module` job of
 `.github/workflows/destination-acceptance.yml` together with
-`MODULE_ENGINE_TAG` and `MODULE_ENGINE_SUMS`, the engine release that version
-supports, and the row of `distribution/README.md`. The job then proves the new
+`MODULE_ENGINE_TAG` and `MODULE_ENGINE_SUMS`, an engine release that version
+accepts, and the row of `distribution/README.md`. The job then proves the new
 version from the proxy on three systems.
 
 ## OCI container image — unchanged public CLI inputs
@@ -2497,6 +2512,8 @@ runs inspect only.
 
 Tags require the existing protected `rubygems` environment (reviewer `ThibautMelen`, tags `v*`)
 and the owner's pending trusted publisher on rubygems.org for `ruby.yml` and that environment.
+Until the owner creates that environment, a tag checks the gems, skips the publishing job and stays
+green.
 The job checks the receipt, gems, natives, tag and environment before the token is requested and
 again before the push, and pushes only the gems rubygems.org does not hold; a gem it holds must
 be the same file. See [the account setup and the listing fields](bindings/ruby/LISTING.md). No

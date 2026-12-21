@@ -428,11 +428,6 @@ paths = ["RELEASING.md"]
 match = 'qrcode-barcode-scanner@\S+: `POST /scan`|The engine tag `v\S+`$|^engine \S+, and the image.s license label|and the engine pin \S+\), downloads|^engine \S+\. The package is public and linked|user `1000:1000`, engine \S+\.|Service \S+ runs the (MIT )?engine \S+(\.|, under)$'
 
 [[line]]
-held = "the Go module, with its own versions"
-paths = ["bindings/go/README.md"]
-match = '^go get github\.com/qrcode-ai-com/qrcode-barcode-scanner-go@v'
-
-[[line]]
 held = "the PHP package on Packagist, with its own versions"
 paths = ["bindings/php/README.md"]
 match = 'published on Packagist as'
@@ -521,9 +516,24 @@ paths = ["bindings/go/**", "bindings/php/**", "distribution/README.md"]
 match = 'The first version is 0\.11\.0|such as `?0\.11\.0|Version 0\.11\.0 was installed (through|from)|with PHP 8\.4 and the 0\.11\.0 `qrscan` release'
 
 [[line]]
-keep = "What the published 0.11.0 artifact needs, and the JitPack build that was judged."
-paths = ["bindings/kotlin/README.md", "bindings/kotlin/qrcodeaiscanner/build.gradle.kts"]
-match = 'Version 0\.11\.0 was installed|[Ww]ith 0\.11\.0|For 0\.11\.0:|implementation\("com\.github|the 0\.11\.0 AAR'
+keep = "The oldest engine the Go and PHP packages accept: it moves with SupportedEngine and SUPPORTED_ENGINE only."
+paths = [
+  ".github/workflows/go-adapter.yml",
+  ".github/workflows/php-adapter.yml",
+  "bindings/go/**",
+  "bindings/php/**",
+]
+match = 'OLDEST_(VERSION|CHECKSUMS): |`qrscan` 0\.13\.0 and every later|version 0\.13\.0 or later|older than 0\.13\.0|qrscan 0\.13\.0'
+
+[[line]]
+keep = "The engines that the stand-in commands of the Go and PHP tests claim to be."
+paths = ["bindings/go/qrscan_test.go", "bindings/php/tests/ScannerTest.php"]
+match = 'version 0\.12\.3, too old'
+
+[[line]]
+keep = "What the published 0.11.0 artifact lacked."
+paths = ["bindings/kotlin/qrcodeaiscanner/build.gradle.kts"]
+match = 'with 0\.11\.0'
 
 [[line]]
 keep = "The version of another product."
