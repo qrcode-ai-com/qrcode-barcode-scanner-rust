@@ -7,23 +7,63 @@
   </a>
 </p>
 
-# qr_barcode_scanner — Flutter / Dart
+# QR Code & Barcode Scanner for Flutter
+
+Scan QR codes and barcodes in a Flutter app, on Android and iOS, from an image or from camera pixels. You get typed Dart objects with the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is native and works offline.
+
+```sh
+flutter pub add qr_barcode_scanner
+```
+
+## Scan an image
+
+Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png),
+which holds a QR code and a Code 128 barcode, as `assets/label.png`, and list it under
+`flutter: assets:` in your `pubspec.yaml`. Then:
+
+```dart
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await QrcodeAiScanner.init(); // once, before any scan
+
+  final label = await rootBundle.load('assets/label.png');
+  final report = await QrcodeAiScanner.scan(label.buffer.asUint8List());
+
+  for (final code in report.detections) {
+    debugPrint('${code.symbology.name} ${code.content.text}');
+  }
+}
+```
+
+The console shows both values:
+
+```text
+qrCode https://qrc-ai.com/76xMa
+code128 STOCK-4827
+```
+
+An image without a code gives an empty `detections` list, not an error. The scan runs on a native
+worker thread, so `await` does not block the interface.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20qr_barcode_scanner%20%E2%80%94%20Flutter%20%2F%20Dart%20%28bindings%2Fflutter%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20Flutter%20binding%20to%20connect%20image%20import%20or%20application-supplied%20RGBA%20frames%20to%20the%20shared%20native%20scanner.%20The%20package%20supplies%20decoding%20and%20report%20data%3B%20your%20app%20owns%20camera%20acquisition%2C%20permissions%2C%20preview%20and%20the%20response%20to%20decoded%20content.%20Follow%20the%20source%20packaging%20instructions%20below%20when%20evaluating%20an%20upcoming%20version%20instead%20of%20assuming%20that%20published%20and%20working-source%20archives%20are%20identical.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fflutter%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20qr_barcode_scanner%20%E2%80%94%20Flutter%20%2F%20Dart%20%28bindings%2Fflutter%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20Flutter%20binding%20to%20connect%20image%20import%20or%20application-supplied%20RGBA%20frames%20to%20the%20shared%20native%20scanner.%20The%20package%20supplies%20decoding%20and%20report%20data%3B%20your%20app%20owns%20camera%20acquisition%2C%20permissions%2C%20preview%20and%20the%20response%20to%20decoded%20content.%20Follow%20the%20source%20packaging%20instructions%20below%20when%20evaluating%20an%20upcoming%20version%20instead%20of%20assuming%20that%20published%20and%20working-source%20archives%20are%20identical.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fflutter%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20a%20Flutter%20app%2C%20and%20what%20must%20I%20set%20up%20on%20Android%20and%20iOS%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Flutter%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20Flutter%20app%2C%20on%20Android%20and%20iOS%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20You%20get%20typed%20Dart%20objects%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20native%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fpub.dev%2Fpackages%2Fqr_barcode_scanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fflutter.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20a%20Flutter%20app%2C%20and%20what%20must%20I%20set%20up%20on%20Android%20and%20iOS%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Flutter%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20Flutter%20app%2C%20on%20Android%20and%20iOS%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20You%20get%20typed%20Dart%20objects%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20native%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fpub.dev%2Fpackages%2Fqr_barcode_scanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fflutter.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20qr_barcode_scanner%20%E2%80%94%20Flutter%20%2F%20Dart%20%28bindings%2Fflutter%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20Flutter%20binding%20to%20connect%20image%20import%20or%20application-supplied%20RGBA%20frames%20to%20the%20shared%20native%20scanner.%20The%20package%20supplies%20decoding%20and%20report%20data%3B%20your%20app%20owns%20camera%20acquisition%2C%20permissions%2C%20preview%20and%20the%20response%20to%20decoded%20content.%20Follow%20the%20source%20packaging%20instructions%20below%20when%20evaluating%20an%20upcoming%20version%20instead%20of%20assuming%20that%20published%20and%20working-source%20archives%20are%20identical.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fflutter%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20qr_barcode_scanner%20%E2%80%94%20Flutter%20%2F%20Dart%20%28bindings%2Fflutter%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20Flutter%20binding%20to%20connect%20image%20import%20or%20application-supplied%20RGBA%20frames%20to%20the%20shared%20native%20scanner.%20The%20package%20supplies%20decoding%20and%20report%20data%3B%20your%20app%20owns%20camera%20acquisition%2C%20permissions%2C%20preview%20and%20the%20response%20to%20decoded%20content.%20Follow%20the%20source%20packaging%20instructions%20below%20when%20evaluating%20an%20upcoming%20version%20instead%20of%20assuming%20that%20published%20and%20working-source%20archives%20are%20identical.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fflutter%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20a%20Flutter%20app%2C%20and%20what%20must%20I%20set%20up%20on%20Android%20and%20iOS%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Flutter%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20Flutter%20app%2C%20on%20Android%20and%20iOS%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20You%20get%20typed%20Dart%20objects%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20native%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fpub.dev%2Fpackages%2Fqr_barcode_scanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fflutter.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20a%20Flutter%20app%2C%20and%20what%20must%20I%20set%20up%20on%20Android%20and%20iOS%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Flutter%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20Flutter%20app%2C%20on%20Android%20and%20iOS%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20You%20get%20typed%20Dart%20objects%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20native%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fpub.dev%2Fpackages%2Fqr_barcode_scanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fflutter.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fflutter%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
 [![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
 
-Choose an AI assistant to explain this destination using its public sources. Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting the prompt below; the other links include it in their URL. Sign-in or a manual paste may still be required. Check the answer against the documentation.
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
 
 <details>
 <summary>Copy the plain-text prompt</summary>
@@ -31,294 +71,74 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand qr_barcode_scanner — Flutter / Dart (bindings/flutter/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Use the Flutter binding to connect image import or application-supplied RGBA frames to the shared native scanner. The package supplies decoding and report data; your app owns camera acquisition, permissions, preview and the response to decoded content. Follow the source packaging instructions below when evaluating an upcoming version instead of assuming that published and working-source archives are identical. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/flutter/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I scan QR codes and barcodes from an image in a Flutter app, and what must I set up on Android and iOS? This is about QR Code & Barcode Scanner for Flutter, open source and published by QR Code AI. Provided README context (verify against the sources): Scan QR codes and barcodes in a Flutter app, on Android and iOS, from an image or from camera pixels. You get typed Dart objects with the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is native and works offline. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://pub.dev/packages/qr_barcode_scanner https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/flutter.mdx https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-Use the Flutter binding to connect image import or application-supplied RGBA frames to the shared native scanner. The package supplies decoding and report data; your app owns camera acquisition, permissions, preview and the response to decoded content. Follow the source packaging instructions below when evaluating an upcoming version instead of assuming that published and working-source archives are identical.
+## Platforms and build
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner Flutter guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter) and [barcode scanner Flutter guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
+| | Minimum | Processors |
+|---|---|---|
+| Android | Android 5.0 (API 21) | `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86` |
+| iOS | iOS 13 | Devices, Apple silicon simulators, Intel simulators |
+| Flutter | 3.35.3, with Dart 3.9.2 | |
 
-To prepare an image to import into a Flutter screen, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
+**You do not need Rust.** On a machine without rustup, the build downloads the native library of the
+exact package version from its
+[GitHub release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) and checks its signature before using it. If rustup is installed, the
+build compiles the library from source. To use the signed library there too, add this
+`cargokit_options.yaml` next to your app's `pubspec.yaml`:
 
-Scan QR codes and barcodes locally from encoded images or RGBA camera frames.
-QR reports include scannability diagnostics when the selected profile measures
-them. The native Rust core of
-[`qrcode-barcode-scanner`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
-also decodes barcodes and connects to Flutter via
-[flutter_rust_bridge](https://pub.dev/packages/flutter_rust_bridge).
-Returns the same versioned `ScanReport` as the Python / Node / WASM / Kotlin /
-Swift bindings (one serde wire contract).
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-flutter-dark.gif?v=1f761a8bea2f">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-flutter-light.gif?v=293d25559207" alt="How the Flutter package works, in three steps: add the package, pass an image or a camera frame to the engine inside your app, and read the report" width="100%">
-    </picture>
-  </a>
-</p>
-
-## Install
-
-Public Flutter package [`qr_barcode_scanner` 0.14.0](https://pub.dev/packages/qr_barcode_scanner/versions/0.14.0)
-is available under verified publisher `qrcode-ai.com`. In a Flutter project, pin
-the version explicitly:
-
-```bash
-flutter pub add qr_barcode_scanner:0.14.0
+```yaml
+use_precompiled_binaries: true
 ```
 
-The package includes the Rust core sources and `rust/cargokit.yaml`: your
-app's build can use a [signed precompiled library](#signed-precompiled-libraries)
-when the release has published one, and compiles the core otherwise.
-Up to 0.11.0 the package ships no such file and always compiles the core.
-To evaluate an upcoming version from this checkout,
-follow [Packaging from a candidate checkout](#packaging-from-a-candidate-checkout)
-below instead. Working source and the published archive are separate candidates.
+Building from source needs Rust 1.95 or later and, for Android, NDK r28 or later: NDK r28 aligns the
+library for devices with 16 KB memory pages.
 
-> **Toolchain prerequisite.** This package compiles the Rust core at *your* app's
-> build time (via cargokit) — the building machine needs the **Rust toolchain
-> (≥1.95)** and, for Android, the **NDK (r28+)**. No Rust knowledge required;
-> it's a one-time `rustup` install. A release that ships signed precompiled
-> libraries lets the app skip this build: see
-> [Signed precompiled libraries](#signed-precompiled-libraries).
->
-> NDK r28 aligns the native library for Android devices with 16 KB memory
-> pages. A build with NDK r27 is aligned to 4 KB and does not meet that
-> requirement.
+> **Android with Gradle 9 (Flutter 3.50).** The package builds with AGP 8 and Gradle 8, and with AGP 9
+> and Gradle 9. With AGP 9, keep `android.newDsl=false` in `android/gradle.properties`: Flutter 3.50's
+> template sets it.
+> Versions 0.12.2 and earlier stop on Gradle 9 with `Could not find method exec()`; update the package.
 
-> **Android with Gradle 9 (Flutter 3.50).** Flutter 3.50 refuses an Android
-> build below AGP 9.1.1 and Gradle 9.3.1, and Gradle 9 removed
-> `Project.exec()`. The vendored cargokit runs its commands through Gradle's
-> `ExecOperations` service instead, a local patch described in
-> `cargokit/README`, so the package builds both in apps on AGP 8 with Gradle 8
-> and in apps on AGP 9 with Gradle 9. With AGP 9, the app keeps
-> `android.newDsl=false` in `android/gradle.properties`: Flutter 3.50's
-> template sets it, and `flutter build` adds it when it is missing.
-> Versions 0.12.2 and earlier predate the patch: on Gradle 9, their build
-> stops on the task `cargokitCargoBuildQrcode_ai_scanner<Variant>` with
-> `Could not find method exec()`.
+## Scan camera frames
 
-### Signed precompiled libraries
-
-A release that ships `rust/cargokit.yaml` lets your app skip the Rust build.
-Up to 0.11.0 no release ships that file. cargokit, which builds the library
-inside your app, first looks for a library precompiled from the exact package
-sources, in the engine repository's GitHub release `precompiled_<crate hash>`.
-The crate hash covers the package's Rust sources, its manifest (which records the
-bundled core's digest), its lockfile and `cargokit.yaml`. cargokit downloads
-the library and its Ed25519 signature, and uses the library only if the
-signature verifies against the public key in `rust/cargokit.yaml`. If the file
-is missing or the signature does not verify, cargokit builds from source,
-which needs the toolchain above.
-
-- On a machine without rustup, cargokit uses the precompiled library by
-  default.
-- With rustup installed, it builds from source unless the app opts in with a
-  `cargokit_options.yaml` next to the app's `pubspec.yaml`:
-
-  ```yaml
-  use_precompiled_binaries: true
-  ```
-
-The libraries cover Android (`armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`) and
-iOS (devices, Apple silicon simulators and Intel simulators). They are built
-with the release profile, and debug app builds use them too. The dev profile
-described in [Debug builds and scan time](#debug-builds-and-scan-time) applies
-only when cargokit builds from source, and the timings there were measured on
-such builds. The signing key never reaches CI: the repository owner signs each
-set on their own machine
-([RELEASING.md § Flutter precompiled binaries](../../RELEASING.md#flutter-precompiled-binaries--signed-on-the-owners-machine)).
-
-## Public native consumer evidence
-
-The [public-package consumer run of 12 November 2026](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/43278040726)
-installs the exact pub.dev archive in new applications with an empty package
-cache. Android 14 x86_64 passes the mixed QR/Code 128 scans in all three
-profiles, blank and invalid input checks, and uninstall. This run explicitly
-sets `CARGO_PROFILE_DEV_OPT_LEVEL=2` in Flutter debug mode; it does not qualify
-default unoptimized debug builds or physical devices. APK alignment passes for
-16 KB pages; the emulator itself uses 4 KB pages.
-
-On the iOS simulator, both payloads decode, but the fast profile reports
-`budgetExhausted == true` and fails the unchanged acceptance assertion. Common
-iOS acceptance and uninstall are consequently not complete. These are dated
-consumer observations, not a comparative benchmark or a claim that every
-Android or iOS device is supported. The [Flutter API guide](../../docs/api/flutter.mdx)
-keeps installation, build prerequisites and report-budget semantics together.
-
-## Usage
+The package reads pixels; your app opens the camera, asks for the permission and shows the preview.
+Convert a frame to RGBA, four bytes per pixel, and pass it on:
 
 ```dart
-import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
-
-await QrcodeAiScanner.init();                       // once, before any scan
-
-// Decode + score an encoded image (PNG/JPEG/WebP/GIF):
-final report = await QrcodeAiScanner.scan(pngBytes); // profile: 'full' (default)
-if (report.detections.isEmpty) {
-  print('no QR found');                              // a result, not an error
-} else {
-  final d = report.detections.first;
-  print('${d.content.text}  •  grade ${report.score?.grade.name}');
-}
-
-// Decode a raw RGBA camera frame (width*height*4 bytes), no scoring:
-final frame = await QrcodeAiScanner.scanFrame(rgba, w, h); // profile: 'frame'
-
-// Set the wall-clock budget in milliseconds (0 = unbounded):
-final slow = await QrcodeAiScanner.scan(pngBytes, budgetMs: 10000);
+final report = await QrcodeAiScanner.scanFrame(rgba, width, height);
 ```
 
-Scans run on flutter_rust_bridge's Rust worker pool, so `await` never blocks the
-UI isolate. Profiles: `'full'` (full ladder + score), `'fast'` (reduced),
-`'frame'` (per-frame camera decode, no scoring). Errors throw with the
-`[QRS-xxx]` wire code in the message.
+Send one frame at a time and wait for the result before the next one. An Aztec code is read only when
+it covers the center of the frame.
 
-Each profile has a default wall-clock budget: `full` 4000 ms, `fast` 800 ms,
-`frame` 80 ms. The clock starts once the image is decoded. The optional
-`budgetMs` argument of `scan` and `scanFrame` replaces it:
+## Profiles and time limits
 
-| `budgetMs` | Budget |
-|---|---|
-| `null` (omitted) | the profile's default |
-| `0` | unbounded, the reproducible mode (not a zero-millisecond budget) |
-| 1 to 4294967295 | that many milliseconds |
-| above 4294967295 | refused: the scan throws a `String` ending with `[QRS-006]` before the image is read |
-| negative | refused: `RangeError`, before the native call |
+| Profile | Use | Time limit |
+|---|---|---|
+| `'full'` | Reads the codes and judges how well a QR code scans. The default of `scan`. | 4000 ms |
+| `'fast'` | Reads, with a shorter judgment. | 800 ms |
+| `'frame'` | Only reads. The default of `scanFrame`. | 80 ms |
 
-These are the semantics of `budget_ms` in the other bindings. Up to 0.11.0 the
-package has no `budgetMs`. When the budget cuts a scan,
-the report says so: `report.trace.budgetExhausted == true`. Empty detections
-are then not a final "no QR", and a null `score` beside a detection means "not
-judged", never 0.
+`budgetMs` replaces the limit of the profile, and `0` removes it:
 
-The return type [`ScanReport`](lib/report.dart) is fully typed (detections, a
-typed `Payload` sealed class, `Score` with ISO 15415 / UEC grade cards, hints,
-trace, versions). Unknown enum values and payload kinds decode to `unknown` /
-catch-all variants — never a throw (the contract is additively forward-compatible).
-`Charset` and `Fnc1Position` are the exceptions: a newer wire value decodes to
-`unrecognized`. `Charset.unrecognized` is a complete reading, while
-`Charset.unknown` is the wire's lossy value — test `content.charset.isLossy`
-and then use `content.raw`, the payload's bytes.
-`content.eci` and `content.fnc1` are null when none was observed or the
-symbology does not report it — not proof that the symbol declares none.
+```dart
+final report = await QrcodeAiScanner.scan(bytes, profile: 'fast', budgetMs: 0);
+```
+
+When the limit cut a scan, `report.trace.budgetExhausted` is `true`: a code can be missing, and a
+`null` score means "not judged", never zero. A negative `budgetMs` throws a `RangeError`. Other faults
+throw a message that ends with a code such as `[QRS-006]`.
 
 ## Debug builds and scan time
 
-Simulators and emulators run Flutter only in debug mode. In debug mode,
-cargokit builds the Rust core from source with Cargo's dev profile, which the
-package sets in `rust/Cargo.toml`: opt-level 3, no debug assertions, overflow
-checks on and no LTO. Incremental builds and codegen units keep Cargo's dev
-defaults. Up to 0.11.0 the package has no such table, so its debug builds are
-not optimized. A [signed precompiled library](#signed-precompiled-libraries), when
-one is used, is built with the release profile instead.
-
-The budget stops a scan from starting a stage or an attempt once its deadline
-has passed. It does not stop one that is running. A scan can therefore take
-longer than its budget and still be final (`budgetExhausted == false`).
-
-Runs of `flutter-qualification.yml` on 21 November 2026 scanned the mixed
-QR/Code 128 fixture under the default budgets (`fast` 800 ms, `frame` 80 ms,
-`full` 4000 ms), each profile once, `fast` first. The values are the report's
-`trace.totalMs`; "cut" means `budgetExhausted == true`.
-
-| Run | Rust build | Android emulator: fast, frame, full | iPhone simulator: fast, frame, full |
-|---|---|---|---|
-| [44931609066](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/44931609066) | flutter_rust_bridge 2.12.0, this profile, `CARGO_INCREMENTAL=0` from the toolchain action | 762 ms cut, 707 ms, 700 ms | 892 ms cut, 782 ms, 776 ms |
-| [44934537330](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/44934537330) | flutter_rust_bridge 2.13.0, this profile | 849 ms cut, 673 ms, 679 ms | 935 ms cut, 863 ms, 920 ms |
-| [44934540185](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/44934540185) | flutter_rust_bridge 2.13.0, incremental builds off, 16 codegen units | 604 ms, 425 ms, 441 ms | 1532 ms cut, 175 ms cut, 1321 ms |
-| [44940635379](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/44940635379) | the same as the row above | 826 ms cut, 683 ms, 705 ms | 1617 ms cut, 2144 ms, 1264 ms |
-
-Incremental builds off with 16 codegen units gave no gain that held. On the
-Android emulator, the direct stage took about 410 ms in one run and about
-670 ms in the next, as without them. Hosted runners differ from run to run,
-which may explain the difference. The package therefore keeps Cargo's
-defaults for both.
-
-On the Android emulator, `frame` and `full` were final in every run, `fast`
-was cut in three runs of four, and every scan read both codes. The iPhone
-simulator varied more, even within one run: in run 44934537330, two `frame`
-scans of the same image with the same build took 863 ms and 2872 ms, and in
-run 44940635379 two `full` scans took 1264 ms and 9760 ms. `fast` was cut in
-every iOS run. In run 44934540185, the first stage of `frame` alone
-took 174 ms, so the 80 ms budget kept the second stage from starting and the
-scan read the QR code but not the Code 128.
-
-A second attempt of the iOS job of run 44934537330 built the app, but the test
-app never connected to the test runner within 40 minutes. The first attempt,
-with the same build settings, connected. A hang alone therefore does not show
-that a build setting is at fault.
-
-These are CI observations on shared hosted runners: an Android 14 x86_64
-emulator on Ubuntu and an iPhone simulator on macOS 15. They are not device
-performance, and they do not measure release builds, which use the release
-profile (thin LTO, one codegen unit).
-
-So in CI the integration tests require only the `full` default budget to hold.
-A `fast` or `frame` scan that its default budget cuts prints a
-`QRSCAN_BUDGET_CUT` line and must read nothing outside the fixture. On a
-physical device, make the `fast` and `frame` budgets a test too:
-
-```sh
-cd example && flutter test integration_test --dart-define=QRSCAN_STRICT_BUDGETS=true
-```
-
-## Packaging from a candidate checkout
-
-The development binding uses the workspace core by relative path. A pub.dev
-package instead bundles the **same candidate's sources**, from Cargo's normalized
-package archive, under `rust/vendor/qrcode-barcode-scanner`. No published registry
-version is substituted. From a clean, committed checkout, with Python 3.11+:
-
-```bash
-set -o pipefail
-python3 scripts/stage-flutter-package.py --output /tmp/scanner-flutter-validation/bindings/flutter \
-  --archive /tmp/scanner-flutter.tar.gz --receipt /tmp/scanner-flutter.json
-git archive HEAD spec/examples | tar -x -C /tmp/scanner-flutter-validation
-cd /tmp/scanner-flutter-validation/bindings/flutter
-cargo check --locked --manifest-path rust/Cargo.toml --lib
-flutter pub get
-flutter analyze
-test -f ../../spec/examples/clean-url.json
-flutter test
-```
-
-Run the inspector from the candidate checkout, pointing it at that same root:
-
-```bash
-python3 scripts/package-inspect.py flutter --package-root /tmp/scanner-flutter-validation/bindings/flutter \
-  --strict --release-set --record /tmp/scanner-flutter-inspected.sha256
-```
-
-The output directory must not exist. The staging command runs
-`cargo package --locked --no-verify` (packing only); `--core-archive FILE`
-accepts an already packed candidate and `--cargo-wrapper PATH` supports isolated
-Cargo runners. It verifies the revision, source bytes, versions and LICENSE,
-rejects archive links and escaping paths, and preserves the binding lockfile.
-Only the staged binding manifest's core path and bundle metadata change.
-The metadata includes a deterministic core content digest: cargokit hashes the
-binding manifest but does not recursively hash path dependency sources, so a
-core-only change must update that manifest. A staged `.pubignore` preserves the
-core's Cargo provenance file in pub's published file set.
-
-CI creates one staged archive, then uses it outside the checkout for the host
-checks, Android/iOS example builds and the guarded publishing job. Host contract
-tests receive the candidate's canonical JSON goldens outside the package, at
-their expected `../../spec/examples` path; no adjacent Rust checkout is copied.
-Without these fixtures, seven golden tests skip rather than qualify the contract.
-The fixtures do not change the staged archive or pub's file set. The inspector
-requires pub's parsed file tree and completed validation, checks the bundled
-sources recursively, and records the published files' hashes for a final
-same-byte check. Validation warnings remain visible; validation errors and an
-unparsed listing fail. A missing Flutter/Dart SDK is **UNAVAILABLE**, not a pass.
-Portable source inspection alone does not establish pub.dev readiness: the
-real validator and native consumer builds must also pass, and the first upload
-and trusted-publisher setup remain operator steps in `RELEASING.md`.
+Simulators and emulators run Flutter in debug mode only. The native library is optimized there too,
+but an emulator is still much slower than a phone, and the 80 ms of `'frame'` can be too short. Give
+`budgetMs` a larger value while you develop, then measure on a device.
 
 ## What it returns
 
@@ -331,13 +151,21 @@ and trusted-publisher setup remain operator steps in `RELEASING.md`.
   </a>
 </p>
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come
-back in the same report, each with its format and the place where the engine measured it.
+This is a recorded scan of the test label: each code comes back with its format and the place where
+the engine measured it. [`ScanReport`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/bindings/flutter/lib/report.dart) is fully typed:
+
+| Member | Meaning |
+|---|---|
+| `detections` | One entry for each distinct content, with `symbology`, `content` and a typed `payload` (link, Wi-Fi, contact, GS1 data and others). |
+| `score` | How well a QR code will scan, from 0 to 100, with its grades. |
+| `hints` | What would make the QR code easier to scan. |
+| `trace` | What the scan did, and whether the time limit cut it. |
+
+A value that a newer engine adds reads as `unknown` instead of throwing. If
+`content.charset.isLossy` is `true`, use the bytes in `content.raw` instead of the text. The score is
+a software measurement for QR codes; it does not replace a hardware barcode verifier.
 
 ## What it reads
-
-The package holds the engine, so it reads what the engine reads.
-Codes of different formats in the same image come back in one report.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
@@ -355,9 +183,23 @@ Codes of different formats in the same image come back in one report.
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+Codes of different formats in one image come back in one report. The
+[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the repository states the known limits.
 
-## The same engine in other runtimes
+## Codes to point your app at
+
+You need printed or displayed codes to try a camera screen. Make a link with the
+[link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link) and a stock label with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128); the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and
+the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) cover the other types.
+
+To compare your screen with a finished product, try the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app)
+and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) of QR Code AI on the same code, or the
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) that run in a web
+page. The Flutter guides for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter) and for
+[barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter) explain the typed report and the native libraries.
+
+## The same engine in other languages
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -378,25 +220,25 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-dark.png?v=3800932934c8"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-light.png?v=7bdd6884b3a4" alt="" width="24" height="24" align="absmiddle"></picture> PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
+installed `qrscan` command and hand you its report.
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
-## License
+## Documentation and license
 
-Project-authored source in this checkout is **MIT**. See the [source license](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) and
-[licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
-The package holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the
-reader code derived from rxing), so a package built from this source is `MIT AND Apache-2.0`. Its
-`LICENSE` holds the MIT text, then the Apache-2.0 text, because pub.dev reads licenses from that
-one file; `LICENSE-APACHE-2.0` and the GS1 `NOTICE` stay beside it.
-Published archives and separately licensed dependencies retain their original terms.
+[Flutter guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/flutter.mdx) ·
+[Example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/SECURITY.md) ·
+[Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
+
+The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
+the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. The
+`LICENSE` file of the package holds both texts, with the GS1 `NOTICE` beside it, and the
+[licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Developed by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
-SuperNovae Studio maintains the project and its MIT source distribution.
-
-© SuperNovae Studio.
 
 <!-- qrscan-source-license:v1 -->
 

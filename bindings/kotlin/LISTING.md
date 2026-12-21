@@ -138,8 +138,8 @@ gradle -p tests/consumers/jitpack-android :app:connectedDebugAndroidTest \
   -PscannerRepo=https://repo1.maven.org/maven2
 ```
 
-Then replace the "Not published yet" sentence of the [README](README.md#maven-central) with
-the dependency line, in the same change that records the published version.
+Then give the Maven Central dependency line in the [README](README.md), in the same change that
+records the published version: it needs no `jitpack.io` repository.
 
 Sources: [namespaces](https://central.sonatype.org/register/namespace/),
 [requirements](https://central.sonatype.org/publish/requirements/),

@@ -2,147 +2,131 @@
 
 # QR Code & Barcode Scanner for .NET
 
-<!-- qrcode-ai-readme-actions:v2 -->
-
-### Ask AI
-
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%20%28bindings%2Fdotnet%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20binding%20when%20a%20C%23%20service%20or%20desktop%20application%20already%20holds%20image%20bytes%20and%20needs%20the%20scanner%20report%20without%20starting%20a%20subprocess.%20The%20managed%20package%20loads%20its%20bundled%20native%20library%20on%20the%20supported%20operating%20systems.%20It%20installs%20from%20nuget.org%2C%20and%20its%20target%20framework%20and%20native%20runtime%20floors%20below%20are%20part%20of%20the%20installation%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%20%28bindings%2Fdotnet%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20binding%20when%20a%20C%23%20service%20or%20desktop%20application%20already%20holds%20image%20bytes%20and%20needs%20the%20scanner%20report%20without%20starting%20a%20subprocess.%20The%20managed%20package%20loads%20its%20bundled%20native%20library%20on%20the%20supported%20operating%20systems.%20It%20installs%20from%20nuget.org%2C%20and%20its%20target%20framework%20and%20native%20runtime%20floors%20below%20are%20part%20of%20the%20installation%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%20%28bindings%2Fdotnet%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20binding%20when%20a%20C%23%20service%20or%20desktop%20application%20already%20holds%20image%20bytes%20and%20needs%20the%20scanner%20report%20without%20starting%20a%20subprocess.%20The%20managed%20package%20loads%20its%20bundled%20native%20library%20on%20the%20supported%20operating%20systems.%20It%20installs%20from%20nuget.org%2C%20and%20its%20target%20framework%20and%20native%20runtime%20floors%20below%20are%20part%20of%20the%20installation%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%20%28bindings%2Fdotnet%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20binding%20when%20a%20C%23%20service%20or%20desktop%20application%20already%20holds%20image%20bytes%20and%20needs%20the%20scanner%20report%20without%20starting%20a%20subprocess.%20The%20managed%20package%20loads%20its%20bundled%20native%20library%20on%20the%20supported%20operating%20systems.%20It%20installs%20from%20nuget.org%2C%20and%20its%20target%20framework%20and%20native%20runtime%20floors%20below%20are%20part%20of%20the%20installation%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
-[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
-[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
-[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
-
-Choose an AI assistant to explain this destination using its public sources. Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting the prompt below; the other links include it in their URL. Sign-in or a manual paste may still be required. Check the answer against the documentation.
-
-**Copy the plain-text prompt**
-
-Use the code block's copy control, or select its complete text, then paste it into your assistant.
-
-```text
-Help me understand QR Code & Barcode Scanner for .NET (bindings/dotnet/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Use this binding when a C# service or desktop application already holds image bytes and needs the scanner report without starting a subprocess. The managed package loads its bundled native library on the supported operating systems. It installs from nuget.org, and its target framework and native runtime floors below are part of the installation contract. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/dotnet/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet https://qrcode-ai.com/en-US/barcode-scanner/sdk/dotnet https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
-```
-
-<!-- /qrcode-ai-readme-actions:v2 -->
-
-Use this binding when a C# service or desktop application already holds image bytes and needs the scanner report without starting a subprocess. The managed package loads its bundled native library on the supported operating systems. It installs from nuget.org, and its target framework and native runtime floors below are part of the installation contract.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner .NET guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet) and [barcode scanner .NET guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/dotnet) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
-
-To prepare a sample image for a C# import workflow, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-Read QR codes and barcodes from an image in C# and .NET, in process. This package holds the
-[QR Code & Barcode Scanner engine](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
-itself, as a native library, and returns its JSON report unchanged. There is no command to
-install and no network call.
-
-## What you need
-
-- .NET 8 or later. The package targets .NET 8, and its tests run on .NET 8 and on .NET 10.
-  Microsoft ended its support of .NET 8 on 10 November 2026: .NET 10 is the long-term release
-  it supports.
-- One of five systems, whose native library the package carries: Linux x64 or arm64 with
-  glibc 2.28 or later, macOS 10.15 or later on Intel and 11 or later on Apple silicon, or
-  Windows x64. Alpine and other musl systems are not covered.
-
-## How it works
-
-[![Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result.](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started)
-
-The picture shows the three steps of the package route. For .NET they are the next three
-sections: install the package, pass the bytes of an image to `Scanner.Scan`, then read the
-report it returns.
-
-## Install
-
-The package is published on nuget.org as
-[`QRCodeAI.QRCodeBarcodeScanner`](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner).
-Add it to your project:
+Read QR codes and barcodes from an image in C#. Give the scanner the bytes of a file and get the text and the format of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the package. It runs in your process, with no command to install and no network call.
 
 ```sh
 dotnet add package QRCodeAI.QRCodeBarcodeScanner
 ```
 
-The package version is the version of the engine it holds. Maintainers: see the
-[publication setup and release checks](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/dotnet/PUBLISHING.md).
-
 ## Scan an image
+
+Download a test label that holds a QR code and a Code 128 barcode:
+
+```sh
+curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+```
+
+Put this in `Program.cs`:
 
 ```csharp
 using QRCodeAI.QRCodeBarcodeScanner;
 
 var report = Scanner.Scan(File.ReadAllBytes("label.png"));
+
 foreach (var detection in report.Detections)
 {
     Console.WriteLine($"{detection.Symbology} {detection.Text}");
 }
 ```
 
-`Scanner.Scan` takes the bytes of a PNG, JPEG, WebP or GIF file. `Scanner.ScanFrame` takes raw
-pixels, four bytes per pixel in red, green, blue, alpha order, with the width and the height.
-Both run on the calling thread and return when the scan is done, and both are safe to call from
-several threads.
+`dotnet run` prints both values:
 
-Options are one record. Every value left out keeps the engine's own default:
-
-```csharp
-var report = Scanner.Scan(image, new ScanOptions { Profile = ScanProfile.Fast, BudgetMs = 0 });
+```text
+qr_code https://qrc-ai.com/76xMa
+code128 STOCK-4827
 ```
 
-| Profile | What the engine does |
-| --- | --- |
-| `ScanProfile.Frame` | Decodes only. The report carries no score. The default of `ScanFrame`. |
-| `ScanProfile.Fast` | Decodes first, with a reduced judgment. |
-| `ScanProfile.Full` | Decodes and judges how well a QR code scans. The default of `Scan`. |
+An image without a code is not an error: `report.Found` is `false` and nothing is thrown.
+
+<!-- qrcode-ai-readme-actions:v2 -->
+
+### Ask AI
+
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23%2C%20and%20which%20platforms%20does%20the%20NuGet%20package%20support%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23.%20Give%20the%20scanner%20the%20bytes%20of%20a%20file%20and%20get%20the%20text%20and%20the%20format%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20package.%20It%20runs%20in%20your%20process%2C%20with%20no%20command%20to%20install%20and%20no%20network%20call.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fwww.nuget.org%2Fpackages%2FQRCodeAI.QRCodeBarcodeScanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23%2C%20and%20which%20platforms%20does%20the%20NuGet%20package%20support%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23.%20Give%20the%20scanner%20the%20bytes%20of%20a%20file%20and%20get%20the%20text%20and%20the%20format%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20package.%20It%20runs%20in%20your%20process%2C%20with%20no%20command%20to%20install%20and%20no%20network%20call.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fwww.nuget.org%2Fpackages%2FQRCodeAI.QRCodeBarcodeScanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23%2C%20and%20which%20platforms%20does%20the%20NuGet%20package%20support%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23.%20Give%20the%20scanner%20the%20bytes%20of%20a%20file%20and%20get%20the%20text%20and%20the%20format%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20package.%20It%20runs%20in%20your%20process%2C%20with%20no%20command%20to%20install%20and%20no%20network%20call.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fwww.nuget.org%2Fpackages%2FQRCodeAI.QRCodeBarcodeScanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23%2C%20and%20which%20platforms%20does%20the%20NuGet%20package%20support%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20.NET%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20C%23.%20Give%20the%20scanner%20the%20bytes%20of%20a%20file%20and%20get%20the%20text%20and%20the%20format%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20package.%20It%20runs%20in%20your%20process%2C%20with%20no%20command%20to%20install%20and%20no%20network%20call.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fwww.nuget.org%2Fpackages%2FQRCodeAI.QRCodeBarcodeScanner%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fdotnet%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fdotnet%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
+[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
+[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
+[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
+
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
+
+**Copy the plain-text prompt**
+
+Use the code block's copy control, or select its complete text, then paste it into your assistant.
+
+```text
+How do I read QR codes and barcodes from an image in C#, and which platforms does the NuGet package support? This is about QR Code & Barcode Scanner for .NET, open source and published by QR Code AI. Provided README context (verify against the sources): Read QR codes and barcodes from an image in C#. Give the scanner the bytes of a file and get the text and the format of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the package. It runs in your process, with no command to install and no network call. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/dotnet/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet https://qrcode-ai.com/en-US/barcode-scanner/sdk/dotnet https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+```
+
+<!-- /qrcode-ai-readme-actions:v2 -->
+
+## Frameworks and systems
+
+The package targets .NET 8 and is tested on .NET 8 and .NET 10.
+
+| System | Processor | Needs |
+| --- | --- | --- |
+| Windows | x64 | Nothing more |
+| Linux | x64, arm64 | glibc 2.28 or later. Alpine and other musl systems are not covered. |
+| macOS | Intel | macOS 10.15 or later |
+| macOS | Apple silicon | macOS 11 or later |
+
+## Scan uploads, pixels and one format only
+
+`Scanner.Scan` takes the bytes of a PNG, JPEG, WebP or GIF file. `Scanner.ScanFrame` takes raw
+pixels, four bytes per pixel in red, green, blue, alpha order, with the width and the height. Both
+run on the calling thread and are safe to call from several threads.
+
+Options are one record. Every value left out keeps the default of the engine:
+
+```csharp
+var report = Scanner.Scan(image, new ScanOptions
+{
+    Profile = ScanProfile.Fast,
+    Formats = ["qr_code", "ean13"],
+    BudgetMs = 0,
+});
+```
 
 | Option | Meaning |
 | --- | --- |
-| `BudgetMs` | The time budget in milliseconds. Left out, the profile keeps its own budget and a busy machine can cut the scan short. `0` sets none: the result then does not depend on how busy the machine is. |
-| `MaxDimension`, `MaxPixels` | The largest image accepted. A larger one is refused before it is decoded. |
-| `ScoreSkipAxes`, `ScoreSkipChecks`, `ScorePreset` | Which parts of the score are left out. A preset and skipped axes cannot be given together. |
+| `Profile` | `Full` reads the codes and judges how well a QR code scans; it is the default of `Scan`. `Fast` judges less. `Frame` only reads; it is the default of `ScanFrame`. |
+| `Formats` | The formats to look for, by the names a report uses, such as `qr_code` and `ean13`. Left out, every format is read. |
+| `BudgetMs` | The time limit in milliseconds. `0` removes it, so the result does not depend on how busy the machine is. |
+| `MaxDimension`, `MaxPixels` | The largest image accepted. A larger one is refused before it is decoded: set both for files that people upload. |
+| `Retail` | `mode1`, `mode2` or `mode3` groups GS1 codes by product number, the way a checkout scanner sends them. |
+| `ScoreSkipAxes`, `ScoreSkipChecks`, `ScorePreset` | Which QR quality tests are left out. A preset and skipped axes cannot be given together. |
 | `AlphaBackground`, `AlphaPalette` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
-| `Formats` | The symbologies the scan looks for, by the engine's names, such as `qr_code` and `ean13`. No reader of another symbology runs. Left out, every symbology is read. |
-| `Retail` | The GS1 retail transmit mode: `mode1`, `mode2` or `mode3` adds a `retail` member to the report, with one pack per GTIN: the item's GTIN in mode 1, its richest GS1 data in mode 2, every symbol under the item's label identification in mode 3. Left out or `off`, the report has none. Another name is refused with the code `QRS-006`. |
 
-The values each option takes are those of the engine: see the
-[option domains](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/02-profiles.md).
+The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/02-profiles.md) gives the values each one takes.
 
 ## Read the report
 
 [![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come
-back in the same report, each with its format and the place where the engine measured it.
-
-`report.Json` is the exact text the engine returned. Nothing is renamed, rounded or
-recalculated, so decode it yourself for the payload, the measured places and the trace. It
-follows the engine's [report contract](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md). The other members read the
-most used parts:
+This is a recorded scan of the test label: each code comes back with its format and the place where
+the engine measured it.
 
 | Member | Meaning |
 | --- | --- |
-| `Found` | At least one code was decoded. |
-| `Detections` | One entry per distinct content: `Symbology`, `Text` and `Raw`, the exact bytes. |
-| `Score` | The scannability judgment from 0 to 100, or `null`. |
-| `Complete` | `false` when the time budget cut the scan. |
+| `Found` | At least one code was read. |
+| `Detections` | One entry for each distinct content: `Symbology`, `Text` and `Raw`, the exact bytes. |
+| `Score` | How well a QR code will scan, from 0 to 100. `null` means it was not measured, never zero. |
+| `Complete` | `false` when the time limit cut the scan. A code can then be missing: scan again with a larger `BudgetMs`, or with `0`. |
+| `Json` | The whole report as the engine wrote it, with positions, quality hints and the trace. |
 | `EngineVersion` | The engine that wrote the report. |
 
-Three things are easy to get wrong:
-
-- **No code is a result, not an error.** `Found` is `false` and nothing is thrown.
-- **A missing score is not zero.** `Score` is `null` with `ScanProfile.Frame`, or when the
-  budget ran out before the judgment.
-- **An incomplete scan proves nothing.** When `Complete` is `false`, an empty report does not
-  mean the image holds no code. Scan again with a larger budget or with `BudgetMs = 0`.
-
-Decoded text is untrusted data: a QR code can hold any text. Do not follow its links or run it.
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field of `Json`. The score is
+a software measurement for QR codes; it does not replace a hardware barcode verifier. A code can hold
+any text, so check a link before your application follows it.
 
 ## When something fails
 
-Every refusal is one exception type, `ScanException`. Its message is the engine's own sentence.
+Every refusal is a `ScanException`, whose message says what is wrong.
 
 | `Case` | When | `Code` |
 | --- | --- | --- |
@@ -150,12 +134,9 @@ Every refusal is one exception type, `ScanException`. Its message is the engine'
 | `UnknownAlphaBackground`, `UnknownPaletteColor`, `UnknownScorePreset`, `UnknownStressAxis`, `UnknownScoreCheck`, `PaletteTooLarge`, `ScorePresetConflict` | An option holds a value the engine does not know, or two options that cannot go together. | `null` |
 | `EngineFault` | A fault inside the engine itself, not a refusal of your input. | `null` |
 
-The codes are listed in the engine's [error catalog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
+The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) explains each code.
 
 ## What it reads
-
-The package holds the engine, so it reads what the engine reads.
-Codes of different formats in the same image come back in one report.
 
 [![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
 
@@ -166,9 +147,25 @@ Codes of different formats in the same image come back in one report.
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+Codes of different formats in one image come back in one report. The
+[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the repository states the known limits.
 
-## The same engine in other runtimes
+## Test your service with codes you made
+
+For a unit test, generate codes whose value you know: a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128), a product with the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), a web address with the
+[link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or a Wi-Fi network and a contact with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator). Save the image with the test and assert the text.
+
+When a user sends you a photo that does not scan, open it in the online
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or point the
+[QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) at
+the printed code, to know whether the picture or the code is at fault. The .NET guides for
+[QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet) and for [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk/dotnet) cover the
+options and the error handling.
+
+## The same engine in other languages
 
 [![One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started)
 
@@ -182,43 +179,21 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 | PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
 | Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
+installed `qrscan` command and hand you its report.
 
 Language and platform names and logos belong to their owners. They identify a runtime or a destination
 and imply no endorsement.
 
-## How it is built
+## Documentation and license
 
-The package is a thin layer over the engine's UniFFI library, the same one the Kotlin and
-Swift bindings use. Two inputs are produced by the workflow from one commit and are never
-checked in:
+[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/SECURITY.md) ·
+[Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
-- the native library, built from `crates/qrcode-ai-scanner-uniffi` with its locked UniFFI;
-- the C# that [uniffi-bindgen-cs](https://github.com/NordSecurity/uniffi-bindgen-cs) generates
-  from that very library, at the release of the same UniFFI line. It stays internal: the public
-  API is the six types of this folder.
-
-Generating both from one commit is what keeps their contract checksums equal. The workflow
-`.NET binding` of the engine repository (`.github/workflows/dotnet.yml`) does it on each change:
-
-- on three systems it runs the tests of this folder on .NET 8 and on .NET 10;
-- it builds the native library for the five systems at the floors above, and a program reads
-  each file to check what it needs from the system that loads it;
-- it packs the archive, inspects it file by file, then on the five systems a clean project
-  installs it from a folder, scans the engine's mixed fixture with the three profiles and
-  removes it. The engine's acceptance driver judges those scans;
-- on an engine tag, once the owner approves, it uploads that same archive to nuget.org, then on
-  the five systems a fresh project installs the published version, checks nuget.org's
-  signature, scans and removes it.
-
-## License
-
-MIT for project-authored source: see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) and the
-[licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
-The package holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the
-reader code derived from rxing), so a package built from this source is `MIT AND Apache-2.0` and
-carries `LICENSE`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md` at its root.
+The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
+the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. The
+package carries both texts, the GS1 `NOTICE` and `THIRD-PARTY.md` at its root, and the
+[licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

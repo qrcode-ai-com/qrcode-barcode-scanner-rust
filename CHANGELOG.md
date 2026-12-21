@@ -4,6 +4,39 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Changed
+
+- **The package pages start with what a reader came for** (21 December 2026).
+  Each README on crates.io, npm, PyPI, NuGet, pub.dev, Packagist, pkg.go.dev,
+  JitPack and the Swift Package Index now opens with a description that says
+  QR codes and barcodes, the install command, one example to paste and the
+  exact lines it prints. The Ask AI block stands after that example instead of
+  above the description, and its prompt opens with a question about that
+  package. Format tables list GS1 DataBar Limited, read since 0.13.0, and the
+  titles no longer name old versions.
+- **The browser README fits on npm.** npm cuts a README after 65,536
+  characters, which hid the end of this one. It is now less than half of
+  that, and shows a page that loads the module from a CDN with
+  `<script type="module">`: `auto.js` is a module, so a classic
+  `<script src>` tag cannot run it. The loader options and the error codes
+  moved to the web API guide (`docs/api/wasm.mdx`).
+- **Descriptions and keywords name barcodes.** The crates, both npm packages,
+  the Python, .NET and Flutter packages described QR codes alone or left out
+  the formats people search for. PyPI also gets its operating systems, a link
+  to this changelog, to the issues and to the barcode guide.
+
+### Fixed
+
+- **The Android README installs the current release.** It taught 0.11.0 and a
+  workaround that later releases do not need. One dependency line from
+  JitPack is enough.
+- **The .NET package has an icon on nuget.org**, and its inspection requires
+  it.
+- **The Flutter package's changelog names 0.14.0**, whose entry was missing;
+  release preparation now dates its next entry with the version.
+
 ## 0.14.0 — 2026-12-14
 
 ### Added

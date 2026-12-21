@@ -11,6 +11,12 @@ package remains historical and does not provide those new entries. See the
 [migration guide](/guides/migrate-to-qrcode-barcode-scanner).
 </Note>
 
+This package reads QR codes and barcodes in the page itself, from a file, a
+canvas or a camera, and sends no image anywhere. The guides for a
+[QR code scanner in JavaScript](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript)
+and for a [barcode scanner in JavaScript](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript)
+compare it with the other browser libraries.
+
 ```bash
 npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0
 ```
@@ -60,9 +66,70 @@ package's `build-info.json` records the module's hash, the features its code
 uses, the compiled inputs and the build recipe. `variant: "compatible"` selects
 this same module. The 0.10 `compatible/` export paths were removed: import the
 package root instead. `"simd"` is no longer a variant and rejects with
-`invalid_options`. The package README documents the baseline probe, the build
-and the factory options. Physical devices, real Safari and historical browser
+`invalid_options`. Physical devices, real Safari and historical browser
 floors need their own acceptance evidence.
+
+### From a CDN, without a build step
+
+`auto.js` is a JavaScript module, so import it in a `<script type="module">`:
+
+```html
+<script type="module">
+  import { loadScanner }
+    from "https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js";
+
+  const scanner = await loadScanner();
+  const image = await fetch("label.png");
+  const report = scanner.scan(await image.arrayBuffer());
+  for (const { symbology, content } of report.detections) {
+    console.log(symbology, content.text);
+  }
+</script>
+```
+
+The classic `<script src="…">` tag that a CDN page may offer cannot run a
+module. UNPKG serves the same file, and esm.sh serves the entry as `/auto`.
+Keep the exact version in the address: the module then loads the `.wasm` of
+the same version beside it.
+
+### Loader options and error codes
+
+`loadScanner()` takes no option. `createScannerLoader(options)` makes another
+loader, with its own state:
+
+| Option | What it sets |
+|---|---|
+| `variant` | `"auto"`, `"portable"` or `"compatible"`: the three select the package's one module |
+| `wasmUrl` | the address of the `.wasm`, for an asset pipeline that cannot process package URLs; serve the file of the same exact package version |
+
+| `error.code` | `retryable` | What happened |
+|---|---|---|
+| `loader_import_failed` | `true` | the package's JavaScript module did not load |
+| `asset_network_failed` | `true` | the request for the `.wasm` failed |
+| `asset_http_failed` | `true` | the server answered with an error; `error.status` holds it |
+| `asset_read_failed` | `true` | the answer stopped before its end |
+| `wasm_unavailable` | `false` | this runtime has no WebAssembly |
+| `wasm_features_unsupported` | `false` | the runtime lacks a feature of the baseline above |
+| `binary_invalid` | `false` | the bytes are not a WebAssembly module, often an HTML page served in its place |
+| `wasm_validation_failed` | `false` | the runtime refused the module: read `error.cause` and check the file that was served |
+| `wasm_compile_failed` | `false` | the module did not compile, often a Content Security Policy without `wasm-unsafe-eval` |
+| `wasm_instantiate_failed` | `false` | the module compiled and did not start |
+| `invalid_options` | `false` | an option of the loader has an unknown value |
+
+`scannerCapabilities()` answers `{ wasm, simd, baseline }` without loading
+anything. The baseline probe is one small module that uses the six features together:
+
+```wat
+(module
+  (memory 1) (table 1 funcref)
+  (global (export "g") (mut i32) (i32.const 0))
+  (func (result i32 i32)
+    i32.const 0 i32.extend8_s drop
+    f64.const 0 i32.trunc_sat_f64_s drop
+    i32.const 0 i32.const 0 i32.const 0 memory.copy
+    ref.null func drop
+    i32.const 0 i32.const 0))
+```
 
 ## Named options
 
@@ -1180,7 +1247,7 @@ runtime at every call. `/node` is exported the same way.
 <AccordionGroup>
   <Accordion title="Vite / Nuxt">
     Exclude from dependency pre-bundling — esbuild breaks the
-    `import.meta.url` wasm resolution. Name the installed 0.12 package:
+    `import.meta.url` wasm resolution. Name the package:
 
     ```ts
     vite: { optimizeDeps: { exclude: ["@qrcode-ai-com/qrcode-barcode-scanner-wasm"] } }

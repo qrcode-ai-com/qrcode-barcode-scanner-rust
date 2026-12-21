@@ -9,21 +9,76 @@
 
 # QR Code & Barcode Scanner for Swift
 
+Read QR codes and barcodes in an iOS or macOS app, from an image or from camera pixels. One call returns the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is compiled into the package and works offline.
+
+[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift)
+[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift)
+
+## Install
+
+In Xcode, choose **File > Add Package Dependencies** and paste this repository's URL. In a
+`Package.swift`, add:
+
+```swift
+.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")
+```
+
+Then link `.product(name: "QRCodeBarcodeScanner", package: "qrcode-barcode-scanner-swift")` to your
+target. The library comes prebuilt, so you do not need Rust.
+
+## Scan an image
+
+Take the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png),
+which holds a QR code and a Code 128 barcode, and pass its bytes to `scan`:
+
+```swift
+import Foundation
+import QRCodeBarcodeScanner
+
+struct Report: Decodable {
+    struct Detection: Decodable {
+        struct Content: Decodable { let text: String }
+        let symbology: String
+        let content: Content
+    }
+    let detections: [Detection]
+}
+
+let image = try Data(contentsOf: URL(fileURLWithPath: "label.png"))
+let json = try scan(image: image, profile: "full")
+let report = try JSONDecoder().decode(Report.self, from: Data(json.utf8))
+
+for code in report.detections {
+    print(code.symbology, code.content.text)
+}
+```
+
+The console shows both values:
+
+```text
+qr_code https://qrc-ai.com/76xMa
+code128 STOCK-4827
+```
+
+An image without a code gives an empty `detections` array, not an error. `scan` takes the bytes of a
+PNG, JPEG, WebP or GIF file; convert a HEIC photo first, for example with `jpegData`. It returns when
+the scan is done, so call it off the main thread, for example in a `Task.detached`.
+
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%20%28bindings%2Fswift%2Fpackage%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Swift%20package%20reads%20QR%20codes%20and%20barcodes%20from%20an%20image%20on%20iOS%20and%20macOS%2C%20in%20process%2C%20with%20the%20open-source%20engine%20of%20QR%20Code%20%26%20Barcode%20Scanner%20compiled%20into%20an%20xcframework.%20Your%20app%20supplies%20the%20image%20or%20the%20camera%20frame%20and%20owns%20permissions%20and%20presentation%3B%20the%20package%20returns%20one%20JSON%20report%20that%20lists%20every%20code%20it%20found%2C%20with%20its%20format%2C%20its%20content%20and%20where%20it%20sits%20in%20the%20image.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fswift%2Fpackage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%20%28bindings%2Fswift%2Fpackage%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Swift%20package%20reads%20QR%20codes%20and%20barcodes%20from%20an%20image%20on%20iOS%20and%20macOS%2C%20in%20process%2C%20with%20the%20open-source%20engine%20of%20QR%20Code%20%26%20Barcode%20Scanner%20compiled%20into%20an%20xcframework.%20Your%20app%20supplies%20the%20image%20or%20the%20camera%20frame%20and%20owns%20permissions%20and%20presentation%3B%20the%20package%20returns%20one%20JSON%20report%20that%20lists%20every%20code%20it%20found%2C%20with%20its%20format%2C%20its%20content%20and%20where%20it%20sits%20in%20the%20image.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fswift%2Fpackage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20an%20iOS%20or%20macOS%20app%20written%20in%20Swift%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20iOS%20or%20macOS%20app%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20compiled%20into%20the%20package%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20an%20iOS%20or%20macOS%20app%20written%20in%20Swift%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20iOS%20or%20macOS%20app%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20compiled%20into%20the%20package%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%20%28bindings%2Fswift%2Fpackage%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Swift%20package%20reads%20QR%20codes%20and%20barcodes%20from%20an%20image%20on%20iOS%20and%20macOS%2C%20in%20process%2C%20with%20the%20open-source%20engine%20of%20QR%20Code%20%26%20Barcode%20Scanner%20compiled%20into%20an%20xcframework.%20Your%20app%20supplies%20the%20image%20or%20the%20camera%20frame%20and%20owns%20permissions%20and%20presentation%3B%20the%20package%20returns%20one%20JSON%20report%20that%20lists%20every%20code%20it%20found%2C%20with%20its%20format%2C%20its%20content%20and%20where%20it%20sits%20in%20the%20image.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fswift%2Fpackage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%20%28bindings%2Fswift%2Fpackage%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Swift%20package%20reads%20QR%20codes%20and%20barcodes%20from%20an%20image%20on%20iOS%20and%20macOS%2C%20in%20process%2C%20with%20the%20open-source%20engine%20of%20QR%20Code%20%26%20Barcode%20Scanner%20compiled%20into%20an%20xcframework.%20Your%20app%20supplies%20the%20image%20or%20the%20camera%20frame%20and%20owns%20permissions%20and%20presentation%3B%20the%20package%20returns%20one%20JSON%20report%20that%20lists%20every%20code%20it%20found%2C%20with%20its%20format%2C%20its%20content%20and%20where%20it%20sits%20in%20the%20image.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fswift%2Fpackage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20an%20iOS%20or%20macOS%20app%20written%20in%20Swift%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20iOS%20or%20macOS%20app%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20compiled%20into%20the%20package%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20an%20image%20in%20an%20iOS%20or%20macOS%20app%20written%20in%20Swift%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Swift%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20iOS%20or%20macOS%20app%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20compiled%20into%20the%20package%20and%20works%20offline.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fios%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
 [![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
 
-Choose an AI assistant to explain this destination using its public sources. Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting the prompt below; the other links include it in their URL. Sign-in or a manual paste may still be required. Check the answer against the documentation.
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
 
 <details>
 <summary>Copy the plain-text prompt</summary>
@@ -31,70 +86,30 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner for Swift (bindings/swift/package/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): This Swift package reads QR codes and barcodes from an image on iOS and macOS, in process, with the open-source engine of QR Code & Barcode Scanner compiled into an xcframework. Your app supplies the image or the camera frame and owns permissions and presentation; the package returns one JSON report that lists every code it found, with its format, its content and where it sits in the image. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/swift/package/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios https://qrcode-ai.com/en-US/barcode-scanner/sdk/ios https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I scan QR codes and barcodes from an image in an iOS or macOS app written in Swift? This is about QR Code & Barcode Scanner for Swift, open source and published by QR Code AI. Provided README context (verify against the sources): Read QR codes and barcodes in an iOS or macOS app, from an image or from camera pixels. One call returns the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is compiled into the package and works offline. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios https://qrcode-ai.com/en-US/barcode-scanner/sdk/ios https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift)
-[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-swift%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift)
+## Scan camera frames
 
-This Swift package reads QR codes and barcodes from an image on iOS and macOS, in process, with the open-source engine of QR Code & Barcode Scanner compiled into an xcframework. Your app supplies the image or the camera frame and owns permissions and presentation; the package returns one JSON report that lists every code it found, with its format, its content and where it sits in the image.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI's browser scanning entry points. The [QR code scanner iOS guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios) and the [barcode scanner iOS guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/ios) are the development routes for Apple platforms. To prepare a known label for a test, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the payload you encoded to compare it with the report.
-
-## Install
-
-Add the package by this repository's URL, in Xcode or in a `Package.swift`:
+Your app opens the camera with AVFoundation and asks for the permission. Pass each frame as RGBA
+pixels, four bytes each:
 
 ```swift
-.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")
+let json = try scanFrame(rgba: pixels, width: width, height: height, profile: "frame")
 ```
 
-Then link `.product(name: "QRCodeBarcodeScanner", package: "qrcode-barcode-scanner-swift")` to
-your target. SwiftPM fetches the prebuilt xcframework that `Package.swift` pins by its checksum,
-so no Rust toolchain is needed. The package is listed on the
-[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
+| Profile | What it does |
+|---|---|
+| `"full"` | Reads the codes and judges how well a QR code scans. The default of `scan`. |
+| `"fast"` | Reads the codes, with a shorter judgment. |
+| `"frame"` | Only reads the codes. The default of `scanFrame`. |
 
-## How it works
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-dark.gif?v=50f76ea0d290">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076" alt="Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result." width="100%">
-    </picture>
-  </a>
-</p>
-
-The picture shows the three steps of the package route. In Swift they are: add the
-`QRCodeBarcodeScanner` library to your app, pass the bytes of an image to `scan` or the RGBA
-pixels of a camera frame to `scanFrame`, then decode the JSON report each call returns.
-
-## Usage
-
-The library product and module are `QRCodeBarcodeScanner`. `scan` takes the bytes of an encoded
-image (PNG, JPEG and the other formats the engine decodes), `scanFrame` the RGBA pixels of a
-camera frame. Both are synchronous: run them off the main thread.
-
-```swift
-import QRCodeBarcodeScanner
-
-let json = try scan(image: imageData, profile: "full")
-let frameJson = try scanFrame(rgba: pixels, width: width, height: height, profile: "frame")
-```
-
-Each call returns the report as a JSON `String` and throws `ScanBindingError` for an image it
-cannot read or an option it does not know. An image without a code is not an error: its report
-has no detections. The profiles are `fast`, `full` and `frame`; the report's fields are
-described in the engine's [report specification](../../../spec/01-report.md).
-
-Decode the report leniently: it grows by additive keys and enum values, so make new keys
-optional and read enum-like values such as `geometry.kind` as `String`. A report is final only
-when `trace.budget_exhausted` is `false`. Compare contents by `symbology`, `raw`, `fnc1` and
-`eci`, never by `text` alone.
+An image that cannot be read, or an unknown option, throws a `ScanBindingError` whose message says
+what is wrong.
 
 ## What it returns
 
@@ -107,13 +122,21 @@ when `trace.budget_exhausted` is `false`. Compare contents by `symbology`, `raw`
   </a>
 </p>
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come
-back in the same report, each with its format and the place where the engine measured it.
+This is a recorded scan of the test label. The report is one JSON string, the same one that every
+other package of this scanner returns:
+
+| Key | Meaning |
+|---|---|
+| `detections` | One entry for each distinct content. Two printed copies are one entry with two `occurrences`. |
+| `score` | How well a QR code will scan, from 0 to 100. `null` means it was not measured, never zero. |
+| `hints` | What would make the QR code easier to scan. |
+| `trace.budget_exhausted` | `true` when the time limit stopped the search before its end. |
+
+New versions add keys and values, so make new keys optional and read values such as `geometry.kind`
+as `String`. When `content.charset` is `"unknown"`, use the bytes in `content.raw` (base64) instead of
+the text. The [report format](../../../spec/01-report.md) describes every field.
 
 ## What it reads
-
-The package holds the engine, so it reads what the engine reads. Codes of different formats in
-the same image come back in one report.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
@@ -129,11 +152,38 @@ the same image come back in one report.
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+Codes of different formats in one image come back in one report. The
+[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the engine states the known limits.
 
-## The same engine in other runtimes
+## Platforms
+
+| Platform | Minimum | Slices of the xcframework |
+|---|---|---|
+| iOS | 13 | `arm64` |
+| iOS simulator | 13 | `arm64`, `x86_64` |
+| macOS | 11 | `arm64`, `x86_64` |
+
+The library is static: there is no framework to embed or sign in your app. `Package.swift` pins the
+download by its checksum, and SwiftPM refuses any other file.
+
+## Codes to scan while you build
+
+Keep a code on your Mac's screen and point the iPhone at it: a link from the
+[link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), a stock label from the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128), a contact or a Wi-Fi network from the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), or a product code from the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
+
+The [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) of QR Code AI are free on the App Store, useful to
+compare with your own screen on the same label. Without a phone at hand, the
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) run in Safari. The
+iOS guides for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios) and for [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk/ios)
+cover camera capture and the JSON report.
+
+## The same engine in other languages
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -154,38 +204,16 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-dark.png?v=3800932934c8"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-light.png?v=7bdd6884b3a4" alt="" width="24" height="24" align="absmiddle"></picture> PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
+installed `qrscan` command and hand you its report.
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
-## Platforms
+## Source and support
 
-| Platform | Minimum | Slices of the xcframework |
-|---|---|---|
-| iOS | 13 | `arm64` |
-| iOS simulator | 13 | `arm64`, `x86_64` |
-| macOS | 11 | `arm64`, `x86_64` |
-
-The binary target `QrcodeAiScannerFFI` is a static library: it adds no framework to embed or sign
-in your app.
-
-## How this repository is made
-
-The engine repository, [qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust),
-is the only hand-edited source of this package. Its workflow
-[Swift package](../../../.github/workflows/swift-package.yml) builds the engine tag that
-`SOURCE.json` names for iOS and macOS, generates the Swift with UniFFI, and
-[`scripts/stage-swift-package.py`](../../../scripts/stage-swift-package.py) writes this whole tree
-from one commit of the engine repository. The same workflow compares this repository with the
-stage of the commit it names, and installs the staged package in a clean Swift package, where it
-reads both codes of the engine's mixed QR code and Code 128 sample in the three profiles.
-
-`Package.swift` pins the xcframework zip by its sha256: SwiftPM fetches it from the engine's
-release `swift-vX.Y.Z` and refuses any other file. A version of this package is a tag `X.Y.Z` of
-this repository on a commit whose `Package.swift` pins that release.
-
-## License
+The engine and this package are written in the
+[engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), which also takes [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) and lists the changes in its
+[changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md). `SOURCE.json` names the commit that each version is built from.
 
 The package is distributed under the license of the engine version it is built from. For engine
 0.13.0 that is `MIT AND Apache-2.0`: `LICENSE` holds the MIT License, `LICENSE-APACHE-2.0` the

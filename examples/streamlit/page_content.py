@@ -60,21 +60,20 @@ LINKS = (
 )
 
 PROMPT = (
-    "Help me understand Scan images in a Streamlit app (examples/streamlit/README.md) for QR Code & Barcode "
-    "Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README "
-    "context (verify against the sources): A small Streamlit app that reads every QR code and barcode in an "
-    "image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it "
-    "where the engine measured it, and shows the full report. The image is read on the server that runs the "
-    "app, in memory, and the app stores nothing. Read the public documentation below. Explain what this "
-    "destination does, its documented installation or access steps, a minimal example if supported, "
-    "prerequisites, limitations and license. Distinguish published packages from working source and "
-    "preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not "
-    "invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: "
+    "How do I run this Streamlit scanner app on my machine and change it for my own images? This is about "
+    "Scan images in a Streamlit app, part of the open-source QR Code & Barcode Scanner by QR Code AI. "
+    "Provided README context (verify against the sources): A small Streamlit app that reads every QR code "
+    "and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the "
+    "image, outlines it where the engine measured it, and shows the full report. The image is read on the "
+    "server that runs the app, in memory, and the app stores nothing. Read the public pages below first "
+    "and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest "
+    "example that works and the output I should see, then the limits and the license. Do not invent "
+    "installation commands, benchmark results or comparisons. Answer in my language. Public sources: "
     "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md "
     "https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner "
     "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python "
-    "https://qrcode-ai.com/en-US/barcode-scanner/sdk/python "
-    "https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator")
+    "https://qrcode-ai.com/en-US/barcode-scanner/sdk/python https://qrcode-ai.com/en-US/qr-code-generator "
+    "https://qrcode-ai.com/en-US/barcode-generator")
 
 # (badge file, label, address, query parameter that carries the prompt): the README's nine assistants.
 ASSISTANTS = (
@@ -89,9 +88,9 @@ ASSISTANTS = (
     ("qwen", "Qwen", "https://qwen.ai/", None),
 )
 ASK_AI_NOTE = (
-    "Choose an AI assistant to explain this scanner using its public sources. ChatGPT, Claude, Grok and "
-    "Perplexity open with the prompt filled in; Gemini, Copilot, DeepSeek, Meta AI and Qwen open their home "
-    "page, where you paste the prompt below. Sign-in may be required. Check the answer against the documentation.")
+    "ChatGPT, Claude, Grok and Perplexity open with a question about this app. For Gemini, Copilot, DeepSeek, "
+    "Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the "
+    "documentation.")
 
 
 def ask_ai_links(prompt: str = PROMPT) -> list[tuple[str, str]]:

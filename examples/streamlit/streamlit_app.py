@@ -96,7 +96,7 @@ def about_section() -> None:
         "- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)\n"
         "- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode\n"
         "- Retail: EAN-13, EAN-8, UPC-A, UPC-E\n"
-        "- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen")
+        "- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen")
     st.write("Codes of different formats in one image come back in one report. The engine's "
              f"[supported formats]({page.REPOSITORY}#supported-formats) section states the known limits.")
 

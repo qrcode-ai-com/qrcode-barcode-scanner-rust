@@ -11,21 +11,64 @@
 
 # QR Code & Barcode Scanner
 
+Read QR codes and barcodes from an image or a camera frame, in Rust, Node.js, the browser, Python, .NET, Go, PHP, Swift, Kotlin, Flutter or on the command line. One scan returns the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The scanner is open source, runs on your device and sends no image anywhere.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/qrcode-ai-com/qrcode-barcode-scanner-rust/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=source%20license)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
+
+## Quick start
+
+Read a picture on the command line, with Homebrew on macOS or Linux
+([Windows, Debian, Arch, Fedora and others](#command-line)):
+
+```sh
+brew install qrcode-ai-com/tap/qrscan
+curl -fsSL -o label.png \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+qrscan label.png | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+```
+
+The label holds a QR code and a Code 128 barcode. `qrscan` writes a JSON report, and `jq` picks
+two fields of each code:
+
+```text
+qr_code https://qrc-ai.com/76xMa
+code128 STOCK-4827
+```
+
+In a program, install the package of your language:
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # browser
+pip install qrcode-barcode-scanner                       # Python
+cargo add qrcode-barcode-scanner                         # Rust
+dotnet add package QRCodeAI.QRCodeBarcodeScanner         # .NET
+flutter pub add qr_barcode_scanner                       # Flutter
+```
+
+[Examples in each language](#get-started) · [Try it in your browser](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) · [Camera scanning](#camera-scanning) · [Supported formats](#supported-formats) · [Compare scanners](docs/comparison.mdx) · [Documentation](#documentation)
+
+**0.14.0 is released** for Rust, CLI, Node.js, browser WASM and Python.
+[Release and CLI downloads](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0)
+· [Changelog](CHANGELOG.md)
+· [Install the agent skill and scan a sample label](skills/qrcode-barcode-scanner/README.md#choose-how-to-start).
+
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%28README.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20scanner%20to%20import%20a%20QR%20screenshot%2C%20inspect%20a%20product%20label%20or%20process%20camera%20frames%20in%20your%20own%20application.%20Choose%20the%20runtime%20that%20matches%20the%20application%20rather%20than%20installing%20every%20binding%3A%20each%20supported%20surface%20reports%20decoded%20content%20through%20the%20shared%20scanner%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%28README.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20scanner%20to%20import%20a%20QR%20screenshot%2C%20inspect%20a%20product%20label%20or%20process%20camera%20frames%20in%20your%20own%20application.%20Choose%20the%20runtime%20that%20matches%20the%20application%20rather%20than%20installing%20every%20binding%3A%20each%20supported%20surface%20reports%20decoded%20content%20through%20the%20shared%20scanner%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Which%20package%20of%20this%20QR%20code%20and%20barcode%20scanner%20fits%20my%20project%2C%20and%20what%20does%20a%20first%20scan%20look%20like%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20or%20a%20camera%20frame%2C%20in%20Rust%2C%20Node.js%2C%20the%20browser%2C%20Python%2C%20.NET%2C%20Go%2C%20PHP%2C%20Swift%2C%20Kotlin%2C%20Flutter%20or%20on%20the%20command%20line.%20One%20scan%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Which%20package%20of%20this%20QR%20code%20and%20barcode%20scanner%20fits%20my%20project%2C%20and%20what%20does%20a%20first%20scan%20look%20like%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20or%20a%20camera%20frame%2C%20in%20Rust%2C%20Node.js%2C%20the%20browser%2C%20Python%2C%20.NET%2C%20Go%2C%20PHP%2C%20Swift%2C%20Kotlin%2C%20Flutter%20or%20on%20the%20command%20line.%20One%20scan%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%28README.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20scanner%20to%20import%20a%20QR%20screenshot%2C%20inspect%20a%20product%20label%20or%20process%20camera%20frames%20in%20your%20own%20application.%20Choose%20the%20runtime%20that%20matches%20the%20application%20rather%20than%20installing%20every%20binding%3A%20each%20supported%20surface%20reports%20decoded%20content%20through%20the%20shared%20scanner%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%28README.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20the%20scanner%20to%20import%20a%20QR%20screenshot%2C%20inspect%20a%20product%20label%20or%20process%20camera%20frames%20in%20your%20own%20application.%20Choose%20the%20runtime%20that%20matches%20the%20application%20rather%20than%20installing%20every%20binding%3A%20each%20supported%20surface%20reports%20decoded%20content%20through%20the%20shared%20scanner%20contract.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Which%20package%20of%20this%20QR%20code%20and%20barcode%20scanner%20fits%20my%20project%2C%20and%20what%20does%20a%20first%20scan%20look%20like%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20or%20a%20camera%20frame%2C%20in%20Rust%2C%20Node.js%2C%20the%20browser%2C%20Python%2C%20.NET%2C%20Go%2C%20PHP%2C%20Swift%2C%20Kotlin%2C%20Flutter%20or%20on%20the%20command%20line.%20One%20scan%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Which%20package%20of%20this%20QR%20code%20and%20barcode%20scanner%20fits%20my%20project%2C%20and%20what%20does%20a%20first%20scan%20look%20like%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20an%20image%20or%20a%20camera%20frame%2C%20in%20Rust%2C%20Node.js%2C%20the%20browser%2C%20Python%2C%20.NET%2C%20Go%2C%20PHP%2C%20Swift%2C%20Kotlin%2C%20Flutter%20or%20on%20the%20command%20line.%20One%20scan%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
 [![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
 
-Choose an AI assistant to explain this destination using its public sources. Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting the prompt below; the other links include it in their URL. Sign-in or a manual paste may still be required. Check the answer against the documentation.
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
 
 <details>
 <summary>Copy the plain-text prompt</summary>
@@ -33,7 +76,7 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner (README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Use the scanner to import a QR screenshot, inspect a product label or process camera frames in your own application. Choose the runtime that matches the application rather than installing every binding: each supported surface reports decoded content through the shared scanner contract. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk https://qrcode-ai.com/en-US/barcode-scanner/sdk https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Which package of this QR code and barcode scanner fits my project, and what does a first scan look like with it? This is about QR Code & Barcode Scanner, open source and published by QR Code AI. Provided README context (verify against the sources): Read QR codes and barcodes from an image or a camera frame, in Rust, Node.js, the browser, Python, .NET, Go, PHP, Swift, Kotlin, Flutter or on the command line. One scan returns the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk https://qrcode-ai.com/en-US/barcode-scanner/sdk https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
@@ -45,41 +88,9 @@ Open your editor to review the pinned MCP configuration before adding it. Node.j
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-Use the scanner to import a QR screenshot, inspect a product label or process camera frames in your own application. Choose the runtime that matches the application rather than installing every binding: each supported surface reports decoded content through the shared scanner contract.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
-
-To prepare a QR payload or a barcode label, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-[Get started](#get-started) · [Examples](#examples) · [Compare scanners](docs/comparison.mdx) · [Camera scanning](#camera-scanning) · [Documentation](#documentation) · [Distribution guide](distribution/README.md)
-
-[![CI](https://img.shields.io/github/actions/workflow/status/qrcode-ai-com/qrcode-barcode-scanner-rust/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=source%20license)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
-
-Scan QR codes and barcodes from images or camera frames, entirely on your device. One Rust engine reads mixed formats in the same image and reports each code's value and format, plus its position when available. It also scores how reliably a QR design can be read, a check [QR Code AI](https://qrcode-ai.com/) uses before export.
-
-**0.14.0 is released** for Rust, CLI, Node.js, browser WASM and Python.
-[Install a package](#get-started) · [Release and CLI downloads](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0)
-· [Explore the examples](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/README.md)
-· [Install the agent skill and scan a sample label](skills/qrcode-barcode-scanner/README.md#choose-how-to-start).
-
-## Compare scanner options
-
-Choose this scanner when you need a shared report across Rust, CLI, Node.js,
-Python and browser WASM, measured physical occurrences alongside decoded content,
-or QR design diagnostics with explicit budget and missing-score semantics. Review
-the [sourced scanner comparison](docs/comparison.mdx) for ZXing-C++, html5-qrcode,
-Nimiq qr-scanner, jsQR and quirc. It describes their documented formats, interfaces
-and licenses so you can choose around your application's needs.
-
-The comparison is dated and links to exact source revisions. It makes no
-unmeasured speed or accuracy ranking: runtime benchmarks and clean package/device
-qualification remain separate evidence. The engine's
-[licensing guide](LICENSING.md) explains the MIT source grant, the `MIT AND Apache-2.0` terms of the packages that hold the engine, and the original terms retained by published archives.
-
 ## Examples
 
-To scan a QR code from an image or read a barcode label, run the [browser image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml) or the [command-line quick start](#command-line).
+To read a QR code or a barcode label from an image, run the [browser image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml) or the [command-line quick start](#command-line).
 Try it online, with nothing to install. The [Vite example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite) installs the published WebAssembly package 0.13.0 from npm and scans in your browser, on your device; the workflow `pages.yml` publishes its build from `main` on [GitHub Pages](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/), and the same build runs in a [Hugging Face Space](https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner). The [notebook](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) installs the Python package 0.13.0 from PyPI and scans in a Jupyter session, on Binder or on Google Colab. The StackBlitz, Binder and Colab buttons below open a fixed tag, `demos-v0.13.0`, whose examples install 0.13.0.
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.13.0/examples/web-vite) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.13.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.13.0/examples/notebooks/scan-images.ipynb)
@@ -158,7 +169,7 @@ The scanner returns the decoded fields. Your app decides what happens next.
   </a>
 </p>
 
-Choose the runtime your application uses. All five packages are published as 0.14.0:
+Choose the package your application uses:
 
 | Runtime | Package | Version |
 |---|---|---|
@@ -184,9 +195,18 @@ npm selects the native package automatically when you install the Node.js packag
 
 Browser WASM from npm · [jsDelivr](https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js) · [UNPKG](https://unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js) · [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto).
 
-Rust API and package metadata · [docs.rs](https://docs.rs/qrcode-barcode-scanner/0.14.0/qrcode_barcode_scanner/) · [deps.dev](https://deps.dev/npm/%40qrcode-ai-com%2Fqrcode-barcode-scanner/0.14.0) · [Libraries.io](https://libraries.io/npm/@qrcode-ai-com%2Fqrcode-barcode-scanner) · [Lib.rs](https://lib.rs/crates/qrcode-barcode-scanner).
+Rust API and package metadata · [docs.rs](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) · [deps.dev](https://deps.dev/npm/%40qrcode-ai-com%2Fqrcode-barcode-scanner/0.14.0) · [Libraries.io](https://libraries.io/npm/@qrcode-ai-com%2Fqrcode-barcode-scanner) · [Lib.rs](https://lib.rs/crates/qrcode-barcode-scanner).
 
 </details>
+
+These packages hold the same engine for apps and .NET services:
+
+| Runtime | Package | Install |
+|---|---|---|
+| .NET | [`QRCodeAI.QRCodeBarcodeScanner`](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) on NuGet | [C# guide](bindings/dotnet/README.md) |
+| Flutter | [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) on pub.dev | [Flutter guide](bindings/flutter/README.md) |
+| iOS and macOS | [`qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift) with SwiftPM | [Swift guide](bindings/swift/package/README.md) |
+| Android | [`qrcode-barcode-scanner`](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) on JitPack | [Kotlin guide](bindings/kotlin/README.md) |
 
 The same engine reaches each of these destinations. The [distribution guide](distribution/README.md) lists what
 each one installs.
@@ -252,7 +272,7 @@ for detection in &report.detections {
 ```
 
 Use encoded images or raw `ImageInput::rgba8(&frame, width, height)`.
-An empty `detections` list is a valid scan result. [Rust API](https://docs.rs/qrcode-barcode-scanner/0.14.0/qrcode_barcode_scanner/)
+An empty `detections` list is a valid scan result. [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)
 
 ### Command line
 
@@ -265,14 +285,14 @@ An empty `detections` list is a valid scan result. [Rust API](https://docs.rs/qr
   </a>
 </p>
 
-Install the prebuilt `qrscan` 0.12.3 binary on macOS or GNU/Linux with the
+Install the prebuilt `qrscan` binary on macOS or GNU/Linux with the
 [QR Code AI Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap).
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 ```
 
-On Windows x64, install `qrscan` 0.12.3 from the
+On Windows x64, install `qrscan` from the
 [QR Code AI Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket).
 
 ```powershell
@@ -311,9 +331,8 @@ curl -fsSL -o mixed-codes.png \
 qrscan mixed-codes.png --profile fast
 ```
 
-For a custom test label, create a Code 128 symbol with the
-[QR Code AI barcode generator](https://qrcode-ai.com/en-US/barcode-generator)
-and scan the exported PNG with `qrscan`. Use the [CLI reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/cli.mdx)
+To test your own label, encode a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128) and scan the PNG with `qrscan`. Use the [CLI reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/cli.mdx)
 for QR quality checks, scan profiles and JSON output.
 
 <details>
@@ -351,16 +370,16 @@ With an image `File`:
 import { loadScanner } from "@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto";
 
 const scanner = await loadScanner();
-const bytes = new Uint8Array(await file.arrayBuffer());
-const report = scanner.scan_image(bytes, "fast", undefined, undefined, 0);
+const report = scanner.scan(await file.arrayBuffer());
 
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
 ```
 
-Use `scanner.scan_frame(rgba, width, height, "frame", 0)` for raw frames on the
-same instance. A zero budget means unbounded work. The supplied
+Without a build step, import the module from a CDN in a `<script type="module">`: the
+[browser package](crates/qrcode-ai-scanner-wasm/README.md#use-it-from-a-cdn-without-a-build-step)
+shows a complete page. `scanner.scanFrame(imageData)` reads raw pixels. The supplied
 [image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/headless.js)
 runs decoding in a worker and handles load and scan errors.
 
@@ -437,7 +456,7 @@ is `"0.14.0"`. [Migration guide](https://github.com/qrcode-ai-com/qrcode-barcode
 
 ## Camera scanning
 
-The 0.12 browser package includes camera control, occurrence tracking and an
+The browser package includes camera control, occurrence tracking and an
 overlay with shared selection between the scene and the result rail.
 
 Start or stop the camera, switch devices and pass frames to the same WASM used
@@ -513,11 +532,17 @@ GS1 element strings and Digital Link payloads include parsing and validation
 details. Recall and geometry vary by format. Known limits include off-centre
 Aztec and some rotated Aztec/PDF417 scenes. [0.14 changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CHANGELOG.md)
 
+## Compare scanner options
+
+The [scanner comparison](docs/comparison.mdx) puts this engine beside ZXing-C++, html5-qrcode,
+Nimiq qr-scanner, jsQR and quirc: formats, interfaces and licenses, each with its source and its
+date. It makes no claim about speed. Choose this scanner when you want one report in several
+languages, the position of each printed copy, or a judgment of how well a QR design scans. The
+[licensing guide](LICENSING.md) explains the terms of the source and of each package.
+
 ## Documentation
 
-Current installation guides are linked below; report types, schemas and release examples stay pinned to 0.14.0.
-
-[Choose a runtime](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/choosing-a-surface.mdx) · [Rust API](https://docs.rs/qrcode-barcode-scanner/0.14.0/qrcode_barcode_scanner/) · [Node API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx) · [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx) · [Nuxt integration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/nuxt-verify.mdx)
+[Choose a runtime](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/choosing-a-surface.mdx) · [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) · [Node API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx) · [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx) · [Nuxt integration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/nuxt-verify.mdx)
 
 [Report types](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/bindings/report-types.d.ts) · [JSON Schema](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/scan-report.schema.json) · [Specification](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0/spec/) · [Contributing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CONTRIBUTING.md) · [Release runbook](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/RELEASING.md)
 
@@ -552,15 +577,27 @@ The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/
 - The [public GHCR image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) ships `qrscan` 0.13.0, under `MIT AND Apache-2.0`, for Linux AMD64 and ARM64, on a base with no shell and no known vulnerability on the day it was built. Pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.13.0` and follow the [offline container example](distribution/docker/v0.13.0/README.md#run-the-public-image). Anonymous pulls and exact scan checks passed on [both native architectures](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615973796). The 0.12.3, 0.12.2, 0.12.1 and 0.12.0 images stay available under the MIT License, and the 0.11.0 image under the AGPL.
 - For a version-pinned install of the portable skill 0.2.5, use the [GitHub route for Codex](distribution/README.md#install-the-portable-skill-from-git-in-a-codex-project). [OpenCode setup](distribution/README.md#connect-the-published-mcp-adapter-to-opencode) uses the published npm adapter 0.3.3.
 - The [Docker Hub image](https://hub.docker.com/r/thibautmelen/qrcode-ai-scanner) is a historical mirror for 0.10.0. Its pinned digest is in the [historical installation guide](distribution/README.md#docker-run-the-local-cli).
-- Public Flutter package [`qr_barcode_scanner` 0.12.3](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.3) is available under verified publisher `qrcode-ai.com`. Follow the [Flutter installation guide and native consumer limits](docs/api/flutter.mdx): an app build links a signed precompiled native library by default without rustup and compiles the Rust core otherwise. On 4 December 2026, a new app that added the published archive with Rust out of reach scanned with it in debug builds on an Android 14 emulator and an iPhone simulator with iOS 26.2; physical devices, release builds, the iOS device library and the Android 16 KB page-size check are not yet qualified.
+- The Flutter package [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) is on pub.dev, under the verified publisher `qrcode-ai.com`. An app build uses a signed native library, so it needs no Rust. The [Flutter guide](docs/api/flutter.mdx) says which systems were tested.
 - The Swift package `QRCodeBarcodeScanner` 0.12.3 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.12.3`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.3) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
-- [Kotlin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0/bindings/kotlin/) has separate source-build instructions and qualification limits. These are bindings, not mobile applications.
+- The [Android package](bindings/kotlin/README.md) installs from JitPack with one Gradle line.
 
 </details>
 
 ## QR Code AI
 
-Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US/qr-code-scanner/sdk), a product of [SuperNovae Studio](https://github.com/supernovae-st).
+QR Code AI is the product this engine was built for. Its online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner)
+and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera, a file or a pasted image in your browser, a quick
+way to check a picture before you install anything. The free
+[QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) do it
+on iPhone and Android, without a connection.
+
+To make the codes that you will scan, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), its short form for
+a web address, the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator) for EAN, UPC, Data Matrix and Code 128. The developer guides
+for [QR code scanning](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and for [barcode scanning](https://qrcode-ai.com/en-US/barcode-scanner/sdk) cover
+each language in turn.
+
+Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/), a product of [SuperNovae Studio](https://github.com/supernovae-st).
 
 MIT for project-authored source, `MIT AND Apache-2.0` for the packages built from it that hold the engine; published archives retain their packaged license. [Licensing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
 · [Code of Conduct](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CODE_OF_CONDUCT.md) · [Security policy](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md)
@@ -666,8 +703,8 @@ Verifies presence + sha256 of every manifested file, rescans every image
 determinism contract holds per platform; scoring off), prints the
 per-suite table, and exits non-zero on any divergence: a regression AND
 a fresh decode of a pinned-blind image both fail, so pins are flipped
-deliberately by regenerating —
-`cargo run --release -p xtask -- gen-external-manifest` (~20 s) · and
+deliberately by regenerating with
+`cargo run --release -p xtask -- gen-external-manifest` (~20 s) and
 committing the diff. When `corpus-external/` is absent (CI checkouts) the
 gate skips gracefully but loudly, printing exactly how many pins went
 unverified. `scripts/batch-scan.py` and `scripts/zxing-blackbox.py` stay

@@ -7,7 +7,7 @@ import re
 import subprocess
 import tomllib
 from readme_prose import canonical_links
-from readme_actions import PROVIDERS, action_block, badge_svg, brand_logo, insert_actions, mcp_links, question, strip_actions
+from readme_actions import DEFAULT_ASK, PROVIDERS, action_block, badge_svg, brand_logo, insert_actions, mcp_links, question, strip_actions
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/'
@@ -53,15 +53,27 @@ def maintained_readmes():
     return [path for path in paths if '/cargokit/' not in path and not any(fnmatch(path, pattern) for pattern in frozen)]
 
 
+def summary_of(text, limit=320):
+    """The first sentence paragraph of a page as plain text, cut after a whole sentence."""
+    paragraphs = [part.replace('\n', ' ').strip() for part in strip_actions(text).split('\n\n')]
+    found = next((part for part in paragraphs if len(part) > 60 and not part.startswith(('#', '[', '|', '<', '!', '```', '>'))), '')
+    found = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', found)
+    found = re.sub(r'[`<>*]', '', found)
+    if len(found) <= limit:
+        return found
+    whole = re.match(r'.*[.!?](?= )', found[:limit + 1])
+    return whole[0] if whole else found[:limit].rsplit(' ', 1)[0] + ' [...]'
+
+
 def prompt_of(path, text):
-    """The assistant prompt of a document: its title, its first sentence paragraph, its six links."""
-    clean = strip_actions(text)
-    title = re.search(r'^# (.+)$', clean, re.M)[1]
-    paragraphs = [part.replace('\n', ' ').strip() for part in clean.split('\n\n')]
-    context = next((part for part in paragraphs if len(part) > 60 and not part.startswith(('#', '[', '|', '<', '!', '```', '>'))), '')
-    context = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', context)
-    context = re.sub(r'[`<>*]', '', context)[:500]
-    return question(f'{title} ({path})', REPOSITORY + path, canonical_links(path), context=context)
+    """The assistant prompt of a document: the question of its reader (distribution/readme-actions.json),
+    its title, its summary, and the pages that answer: its own source and its six links, or, for a
+    package, the pages its registry and its documentation serve."""
+    readers = json.loads((ROOT / 'distribution/readme-actions.json').read_text())['readers'].get(path, {})
+    title = re.sub(r'[`<>]', '', re.search(r'^# (.+)$', strip_actions(text), re.M)[1])
+    pages = readers.get('pages') or [REPOSITORY + path]
+    return question(title, pages[0], [*pages[1:], *canonical_links(path)], context=summary_of(text),
+                    ask=readers.get('ask', DEFAULT_ASK))
 
 
 def outputs():

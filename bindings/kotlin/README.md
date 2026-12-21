@@ -7,77 +7,9 @@
   </a>
 </p>
 
-# qrcode-barcode-scanner — Kotlin / Android binding
+# QR Code & Barcode Scanner for Android
 
-<!-- qrcode-ai-readme-actions:v2 -->
-
-### Ask AI
-
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20qrcode-barcode-scanner%20%E2%80%94%20Kotlin%20%2F%20Android%20binding%20%28bindings%2Fkotlin%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20binding%20connects%20an%20Android%20application%20to%20the%20shared%20scanner%20through%20generated%20Kotlin%20and%20native%20libraries.%20Your%20application%20supplies%20the%20image%20and%20handles%20camera%20permissions%20or%20file%20selection%3B%20the%20binding%20returns%20the%20scan%20result.%20Read%20the%20installation%20and%20generated-artifact%20requirements%20before%20choosing%20a%20tag%2C%20because%20source%20availability%20alone%20does%20not%20establish%20that%20a%20JitPack%20coordinate%20resolves.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fkotlin%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20qrcode-barcode-scanner%20%E2%80%94%20Kotlin%20%2F%20Android%20binding%20%28bindings%2Fkotlin%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20binding%20connects%20an%20Android%20application%20to%20the%20shared%20scanner%20through%20generated%20Kotlin%20and%20native%20libraries.%20Your%20application%20supplies%20the%20image%20and%20handles%20camera%20permissions%20or%20file%20selection%3B%20the%20binding%20returns%20the%20scan%20result.%20Read%20the%20installation%20and%20generated-artifact%20requirements%20before%20choosing%20a%20tag%2C%20because%20source%20availability%20alone%20does%20not%20establish%20that%20a%20JitPack%20coordinate%20resolves.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fkotlin%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20qrcode-barcode-scanner%20%E2%80%94%20Kotlin%20%2F%20Android%20binding%20%28bindings%2Fkotlin%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20binding%20connects%20an%20Android%20application%20to%20the%20shared%20scanner%20through%20generated%20Kotlin%20and%20native%20libraries.%20Your%20application%20supplies%20the%20image%20and%20handles%20camera%20permissions%20or%20file%20selection%3B%20the%20binding%20returns%20the%20scan%20result.%20Read%20the%20installation%20and%20generated-artifact%20requirements%20before%20choosing%20a%20tag%2C%20because%20source%20availability%20alone%20does%20not%20establish%20that%20a%20JitPack%20coordinate%20resolves.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fkotlin%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20qrcode-barcode-scanner%20%E2%80%94%20Kotlin%20%2F%20Android%20binding%20%28bindings%2Fkotlin%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20binding%20connects%20an%20Android%20application%20to%20the%20shared%20scanner%20through%20generated%20Kotlin%20and%20native%20libraries.%20Your%20application%20supplies%20the%20image%20and%20handles%20camera%20permissions%20or%20file%20selection%3B%20the%20binding%20returns%20the%20scan%20result.%20Read%20the%20installation%20and%20generated-artifact%20requirements%20before%20choosing%20a%20tag%2C%20because%20source%20availability%20alone%20does%20not%20establish%20that%20a%20JitPack%20coordinate%20resolves.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fbindings%2Fkotlin%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
-[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
-[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
-[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
-
-Choose an AI assistant to explain this destination using its public sources. Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting the prompt below; the other links include it in their URL. Sign-in or a manual paste may still be required. Check the answer against the documentation.
-
-<details>
-<summary>Copy the plain-text prompt</summary>
-
-Use the code block's copy control, or select its complete text, then paste it into your assistant.
-
-```text
-Help me understand qrcode-barcode-scanner — Kotlin / Android binding (bindings/kotlin/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): This binding connects an Android application to the shared scanner through generated Kotlin and native libraries. Your application supplies the image and handles camera permissions or file selection; the binding returns the scan result. Read the installation and generated-artifact requirements before choosing a tag, because source availability alone does not establish that a JitPack coordinate resolves. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android https://qrcode-ai.com/en-US/barcode-scanner/sdk/android https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
-```
-
-</details>
-
-<!-- /qrcode-ai-readme-actions:v2 -->
-
-This binding connects an Android application to the shared scanner through generated Kotlin and native libraries. Your application supplies the image and handles camera permissions or file selection; the binding returns the scan result. Read the installation and generated-artifact requirements before choosing a tag, because source availability alone does not establish that a JitPack coordinate resolves.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner Android guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android) and [barcode scanner Android guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/android) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
-
-To prepare a known label for an Android image-import test, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-The Android library module (AAR) for `qrcode-barcode-scanner`, generated from the
-shared UniFFI crate `crates/qrcode-ai-scanner-uniffi` (the engine; this is the
-Gradle shell). One crate produces both this Kotlin binding and the Swift one in
-`../swift/`.
-
-> **Generated, not committed.** `src/main/kotlin/` (UniFFI `.kt`) and
-> `src/main/jniLibs/<abi>/*.so` (cargo-ndk) are produced in CI / JitPack and are
-> git-ignored — git is not the artifact store (architecture plan §1.3).
-
-## License
-
-Project-authored source in this checkout is **MIT**. See the [source license](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE) and
-[licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
-The AAR holds the engine with its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary, the reader
-code derived from rxing), so an AAR built from this source is `MIT AND Apache-2.0`, as its POM
-says, and carries `LICENSE-APACHE-2.0` and the GS1 `NOTICE` at its root.
-Published archives and separately licensed dependencies retain their original terms.
-
-## Install
-
-JitPack builds the AAR from a release tag. Version 0.11.0 was installed from
-jitpack.io by a clean Android project
-([`tests/consumers/jitpack-android`](../../tests/consumers/jitpack-android/)) and
-scanned on an emulator, in a debug build and in an R8-minified build.
-
-JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0
-
-With 0.11.0, add JNA's Android AAR yourself. The module metadata published with
-that version names JNA without its AAR, so Gradle would resolve the plain jar,
-which has no Android native library, and the first scan would fail with an
-`UnsatisfiedLinkError`. The next version no longer publishes that metadata, so
-its one-line dependency is enough; a
-[check](../../.github/workflows/kotlin-publication.yml) installs it that way on
-an emulator. For 0.11.0:
+Read QR codes and barcodes in an Android app, in Kotlin, from an image or from camera pixels. One call returns the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the AAR. It works offline and needs no Google Play services.
 
 ```kotlin
 // settings.gradle.kts
@@ -91,74 +23,101 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.11.0") {
-        exclude(group = "net.java.dev.jna", module = "jna")
-    }
-    implementation("net.java.dev.jna:jna:5.17.0@aar")
+    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0")
 }
 ```
 
-Use JNA 5.17.0 or later: its native library is aligned for Android devices with
-16 KB memory pages on every 64-bit ABI. JNA 5.13.0, the version the published
-POM names, is aligned to 4 KB on x86_64. The scanner's own 64-bit libraries in
-the 0.11.0 AAR are aligned to 16 KB.
+## Scan an image
 
-For a minified build with 0.11.0, also add this line to your ProGuard rules:
-
-```
--dontwarn java.awt.*
-```
-
-Use the version string `0.14.0`, without a `v`. JitPack treats `v0.14.0` as
-another build of the same tag.
-
-## Maven Central
-
-Not published yet: `io.github.qrcode-ai-com:qrcode-barcode-scanner` is not on Maven Central, and
-JitPack above is the only coordinate that resolves today. The workflow
-[Maven Central bundle](../../.github/workflows/maven-central.yml) builds the complete bundle
-Central takes: the AAR with the native library of four Android ABIs (`arm64-v8a`,
-`armeabi-v7a`, `x86_64`, `x86`) and its license files, the POM, the sources and javadoc jars,
-and their checksums. It inspects the bundle, then installs the AAR from that bundle alone in the
-clean Android project on an emulator with 16 KB pages, where it reads the QR code and the
-Code 128 of the mixed fixture in the fast, full and frame profiles. The bundle is unsigned;
-signing it and the upload are the owner's steps, written in [LISTING.md](LISTING.md). The
-license of each part of the AAR is in [LICENSE-NOTES.md](LICENSE-NOTES.md).
-
-## Usage
-
-`scan(...)` returns the `ScanReport` as a **JSON String** (the cross-surface
-wire SSOT — same bytes as the Python / Node / WASM bindings). Decode it with
-`kotlinx.serialization` against `spec/scan-report.schema.json`, leniently: the
-wire grows by additive keys and enum values (pipeline 5 added
-`detections[].occurrences` and `trace.saturation`), so build the decoder with
-`Json { ignoreUnknownKeys = true }`, give new keys defaults, and read enum-like
-values such as `geometry.kind` as `String` or with an unknown fallback. Run it
-off the main thread — the scan is synchronous.
-
-UniFFI 0.32 emits the API into the package `uniffi.qrcode_ai_scanner_uniffi`
-(derived from the crate's `[lib] name`), while the `.so`/AAR ships under the
-module `namespace` `studio.supernovae.qrcodeaiscanner`:
+Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png),
+which holds a QR code and a Code 128 barcode, as `app/src/main/assets/label.png`. Then, off the main
+thread:
 
 ```kotlin
+import org.json.JSONObject
 import uniffi.qrcode_ai_scanner_uniffi.scan
 
-val json: String = scan(imageBytes, "full")   // "No QR found" = empty detections, not an error
+val image = context.assets.open("label.png").use { it.readBytes() }
+val report = JSONObject(scan(image, "full"))
+
+val codes = report.getJSONArray("detections")
+for (i in 0 until codes.length()) {
+    val code = codes.getJSONObject(i)
+    println("${code.getString("symbology")} ${code.getJSONObject("content").getString("text")}")
+}
 ```
 
-`retail = "mode1"`, `"mode2"` or `"mode3"`, as in `scan(imageBytes, "full", retail = "mode2")`, adds a
-`retail` key to the report: what a GS1 point-of-sale scanner in that mode transmits for each
-item, one pack per GTIN. Left out or `"off"`, the report has none; another name throws
-`ScanBindingException.ScanFailed` ending `[QRS-006]`.
+Logcat shows both values:
 
-Reading the report: `content.charset` is a `String` — test it against
-`"unknown"`, the only lossy value (no verified reading: use `content.raw`,
-the payload's bytes in base64), and read any other value, one your decoder
-does not know included, as a complete reading. `content.eci` and
-`content.fnc1` are optional keys. Compare contents by `symbology`, `raw`,
-`fnc1` and `eci`, never by `text`. A report is final only when
-`trace.budget_exhausted` is `false`; a `null` score beside detections then
-means "not judged", never 0 (spec/01).
+```text
+qr_code https://qrc-ai.com/76xMa
+code128 STOCK-4827
+```
+
+An image without a code gives an empty `detections` array, not an error. `scan` takes the bytes of a
+PNG, JPEG, WebP or GIF file and returns when the scan is done, so call it from a worker, for example
+in `withContext(Dispatchers.Default)`.
+
+<!-- qrcode-ai-readme-actions:v2 -->
+
+### Ask AI
+
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20a%20Bitmap%20or%20a%20camera%20frame%20in%20an%20Android%20app%20written%20in%20Kotlin%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Android%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20Android%20app%2C%20in%20Kotlin%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20AAR.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fjitpack.io%2F%23qrcode-ai-com%2Fqrcode-barcode-scanner-rust%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20a%20Bitmap%20or%20a%20camera%20frame%20in%20an%20Android%20app%20written%20in%20Kotlin%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Android%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20Android%20app%2C%20in%20Kotlin%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20AAR.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fjitpack.io%2F%23qrcode-ai-com%2Fqrcode-barcode-scanner-rust%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20a%20Bitmap%20or%20a%20camera%20frame%20in%20an%20Android%20app%20written%20in%20Kotlin%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Android%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20Android%20app%2C%20in%20Kotlin%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20AAR.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fjitpack.io%2F%23qrcode-ai-com%2Fqrcode-barcode-scanner-rust%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20from%20a%20Bitmap%20or%20a%20camera%20frame%20in%20an%20Android%20app%20written%20in%20Kotlin%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Android%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20in%20an%20Android%20app%2C%20in%20Kotlin%2C%20from%20an%20image%20or%20from%20camera%20pixels.%20One%20call%20returns%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code%3A%20QR%20Code%2C%20Data%20Matrix%2C%20PDF417%2C%20EAN-13%2C%20UPC-A%2C%20Code%20128%20and%20more.%20The%20decoder%20is%20a%20native%20library%20inside%20the%20AAR.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fjitpack.io%2F%23qrcode-ai-com%2Fqrcode-barcode-scanner-rust%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fapi%2Fmobile.mdx%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fandroid%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
+[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
+[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
+[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
+
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
+
+<details>
+<summary>Copy the plain-text prompt</summary>
+
+Use the code block's copy control, or select its complete text, then paste it into your assistant.
+
+```text
+How do I scan QR codes and barcodes from a Bitmap or a camera frame in an Android app written in Kotlin? This is about QR Code & Barcode Scanner for Android, open source and published by QR Code AI. Provided README context (verify against the sources): Read QR codes and barcodes in an Android app, in Kotlin, from an image or from camera pixels. One call returns the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the AAR. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner-rust https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android https://qrcode-ai.com/en-US/barcode-scanner/sdk/android https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+```
+
+</details>
+
+<!-- /qrcode-ai-readme-actions:v2 -->
+
+## Install notes
+
+JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0
+
+- Write the version without a `v`. JitPack treats `v0.14.0` as another build of the same release.
+- Android 5.0 (API 21) is the minimum. The AAR holds the library for `arm64-v8a`, `armeabi-v7a`,
+  `x86_64` and `x86`. The 64-bit libraries are aligned for devices with 16 KB memory pages.
+- The AAR brings [JNA](https://github.com/java-native-access/jna), which loads the native library,
+  and its own R8 rules.
+- JitPack is the only place that serves this package. It is not on Maven Central.
+
+## Scan camera frames and set options
+
+`scanFrame` takes raw RGBA pixels, four bytes each, with the width and the height. Your app opens the
+camera, for example with CameraX, and asks for the permission.
+
+```kotlin
+import uniffi.qrcode_ai_scanner_uniffi.scanFrame
+
+val json = scanFrame(rgba, width.toUInt(), height.toUInt())
+```
+
+| Argument | Meaning |
+|---|---|
+| `profile` | `"full"` also judges how well a QR code scans, `"fast"` judges less, `"frame"` only reads. |
+| `formats` | The formats to look for, such as `listOf("qr_code", "ean13")`. Left out, every format is read. |
+| `budgetMs` | The time limit in milliseconds. `0` removes it. |
+| `retail` | `"mode1"`, `"mode2"` or `"mode3"` groups GS1 codes by product number, the way a checkout scanner sends them. |
+
+A refused image or option throws a `ScanBindingException`. For a fault of the scan itself, the message
+ends with a code such as `[QRS-001]`, explained in the [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
 
 ## What it returns
 
@@ -171,13 +130,21 @@ means "not judged", never 0 (spec/01).
   </a>
 </p>
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come
-back in the same report, each with its format and the place where the engine measured it.
+This is a recorded scan of the test label. The report is one JSON string, the same one that every
+other package of this scanner returns:
+
+| Key | Meaning |
+|---|---|
+| `detections` | One entry for each distinct content. Two printed copies are one entry with two `occurrences`. |
+| `score` | How well a QR code will scan, from 0 to 100. `null` means it was not measured, never zero. |
+| `hints` | What would make the QR code easier to scan. |
+| `trace.budget_exhausted` | `true` when the time limit stopped the search before its end. |
+
+If you decode it with `kotlinx.serialization`, use `Json { ignoreUnknownKeys = true }`: new versions
+add keys. When `content.charset` is `"unknown"`, use the bytes in `content.raw` (base64) instead of
+the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field.
 
 ## What it reads
-
-The binding holds the engine, so it reads what the engine reads.
-Codes of different formats in the same image come back in one report.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
@@ -195,9 +162,25 @@ Codes of different formats in the same image come back in one report.
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+Codes of different formats in one image come back in one report. The
+[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the repository states the known limits.
 
-## The same engine in other runtimes
+## Try your screen on real codes
+
+A camera screen is judged in the hand. Print a shelf label with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128) or another type with the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and show a link from the
+[link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link) on your computer. A Wi-Fi code from the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) tests longer text.
+
+QR Code AI's own [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are on Google Play: install one to compare speed and
+distance on the same label. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) pages do the same in Chrome. The Android guides for
+[QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android) and for [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk/android) cover
+camera capture and report handling.
+
+## The same engine in other languages
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -218,19 +201,18 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-dark.png?v=3800932934c8"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-light.png?v=7bdd6884b3a4" alt="" width="24" height="24" align="absmiddle"></picture> PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
+installed `qrscan` command and hand you its report.
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
 ## Build locally
 
-```bash
-# from repo root — the uniffi crate is EXCLUDED from the workspace, so always
-# address it with --manifest-path and read its crate-local target/ dir (NOT -p,
-# NOT the root target/ — that's the gotcha that fails for excluded crates).
-# Without default features, the libraries leave out uniffi's generator, which
-# only the uniffi-bindgen bin needs.
+The Kotlin code and the native libraries are generated from the shared UniFFI crate, so they are not
+in the repository. From its root, with [cargo-ndk](https://github.com/bbqsrc/cargo-ndk), the Android
+NDK r27 and Gradle 8.9:
+
+```sh
 cargo ndk -t arm64-v8a -t x86_64 \
   -o bindings/kotlin/qrcodeaiscanner/src/main/jniLibs \
   build --release --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --no-default-features --lib
@@ -239,29 +221,18 @@ cargo run --manifest-path crates/qrcode-ai-scanner-uniffi/Cargo.toml --bin uniff
   generate --library crates/qrcode-ai-scanner-uniffi/target/release/libqrcode_ai_scanner_uniffi.so \
   --language kotlin --out-dir bindings/kotlin/qrcodeaiscanner/src/main/kotlin
 
-cd bindings/kotlin && gradle :qrcodeaiscanner:assembleRelease   # or ./gradlew if you ran `gradle wrapper`
-# → qrcodeaiscanner/build/outputs/aar/qrcodeaiscanner-release.aar
+cd bindings/kotlin && gradle :qrcodeaiscanner:assembleRelease
+# writes qrcodeaiscanner/build/outputs/aar/qrcodeaiscanner-release.aar
 ```
 
-## The Gradle wrapper JAR (optional · local-dev convenience only)
+On macOS the host library is `libqrcode_ai_scanner_uniffi.dylib`.
 
-Neither CI nor JitPack needs a committed Gradle wrapper jar — both provision
-Gradle 8.9 themselves:
+## License
 
-- **CI** (`.github/workflows/mobile.yml`) uses `gradle/actions/setup-gradle` and
-  invokes `gradle` directly.
-- **JitPack** (`jitpack.yml`) downloads `gradle-8.9-bin.zip` in `before_install`
-  and runs `/opt/gradle-8.9/bin/gradle` — so a tagged release builds with **no
-  committed wrapper jar**.
-
-The committed `gradle-wrapper.properties` pins Gradle 8.9. If you want a
-self-bootstrapping `./gradlew` for local dev, generate it once:
-
-```bash
-cd bindings/kotlin
-gradle wrapper --gradle-version 8.9   # creates gradlew, gradlew.bat, gradle-wrapper.jar
-git add gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar
-```
+The AAR is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
+reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. The AAR
+carries `LICENSE-APACHE-2.0` and the GS1 `NOTICE` at its root, and the
+[licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

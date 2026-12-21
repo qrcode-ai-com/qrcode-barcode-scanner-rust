@@ -5,11 +5,12 @@ import importlib.util
 import json
 from pathlib import Path
 import re
-import re
 import unittest
 from urllib.parse import parse_qs, urlsplit, unquote
 from readme_prose import canonical_links, prose_links
-from readme_actions import ASSETS, action_block, ai_links, html_tags, insert_actions, mcp_links, question, strip_actions
+from readme_actions import (ASSETS, END, START, action_block, action_position, ai_links, html_tags, insert_actions,
+                            mcp_links, question, strip_actions)
+from readme_licensing import START as LICENSE_START, with_license
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('builder', ROOT / 'scripts/build-readme-actions.py')
@@ -19,6 +20,30 @@ spec.loader.exec_module(builder)
 # link around it and shows the image alone. It is not one of the five pictures.
 GLAMA_LISTING = 'https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp'
 GLAMA_BADGE = f'[![qrcode-ai-com/qrcode-barcode-scanner-mcp MCP server]({GLAMA_LISTING}/badges/score.svg)]({GLAMA_LISTING})'
+
+
+# The QR Code AI pages that every package page links in a sentence, beside its two guides.
+TARGETS = ('qr-code-scanner', 'barcode-scanner', 'qr-code-generator', 'qr-code-generator/link',
+           'barcode-generator', 'barcode-generator/code-128', 'qr-code-scanner/app', 'barcode-scanner/app')
+# The pages a package registry or a package directory shows, and the guide of each.
+PACKAGE_PAGES = {
+    'README.md': 'sdk',
+    'crates/qrcode-ai-scanner/README.md': 'sdk/rust',
+    'crates/qrcode-ai-scanner-cli/README.md': 'cli',
+    'crates/qrcode-ai-gs1/README.md': 'sdk/rust',
+    'crates/qrcode-ai-scanner-node/README.md': 'sdk/nodejs',
+    'crates/qrcode-ai-scanner-wasm/README.md': 'sdk/javascript',
+    'crates/qrcode-ai-scanner-py/README.md': 'sdk/python',
+    'distribution/npm/README.md': 'sdk/nodejs',
+    'bindings/dotnet/README.md': 'sdk/dotnet',
+    'bindings/flutter/README.md': 'sdk/flutter',
+    'bindings/go/README.md': 'sdk/go',
+    'bindings/kotlin/README.md': 'sdk/android',
+    'bindings/php/README.md': 'sdk/php',
+    'bindings/ruby/README.md': 'sdk',
+    'bindings/swift/README.md': 'sdk/ios',
+    'bindings/swift/package/README.md': 'sdk/ios',
+}
 
 
 def listed_readmes():
@@ -68,6 +93,91 @@ class ReadmeActions(unittest.TestCase):
         self.assertIn('```text\nExplain this destination.\n```', block)
         self.assertNotIn('Google AI Studio', block)
         self.assertIn('](https://gemini.google.com/)', block)
+
+    def test_the_block_comes_after_the_description_the_installation_and_the_first_example(self):
+        block = action_block('What does it do?')
+        steps = ('## Install\n\n```sh\nnpm install scanner\n```\n\n', '## What it needs\n\nNode.js 18.\n\n',
+                 '## Scan an image\n\n```js\nscan(bytes);\n```\n\n', '## What it returns\n\nA report.\n')
+        page = '# Scanner\n\nReads QR codes and barcodes.\n\n' + ''.join(steps)
+        cases = {
+            'after the example that follows the installation': (page, '## What it returns'),
+            'after the installation that follows the example':
+                ('# Scanner\n\nReads codes.\n\n' + steps[2] + steps[0] + steps[3], '## What it returns'),
+            'after a quick start, which installs and shows':
+                ('# Scanner\n\nReads codes.\n\n## Quick start\n\n```sh\nscan a.png\n```\n\n' + ''.join(steps), '## Install'),
+            'a heading inside a code block does not count':
+                (page.replace('scan(bytes);', '## Not a heading\nscan(bytes);'), '## What it returns'),
+            'a heading inside a folded part does not count':
+                (page.replace('## What it returns', '<details>\n\n## Folded\n\n</details>\n\n## What it returns'), '## What it returns'),
+            'a comment stays with the heading below it':
+                (page.replace('## What it returns', '<!-- kept -->\n## What it returns'), '<!-- kept -->\n## What it returns'),
+            'a page without those headings: after its second code block':
+                ('# A\n\nText.\n\n## One\n\n```sh\na\n```\n\n## Two\n\n```sh\nb\n```\n\n## Three\n\nEnd.\n', '## Three'),
+        }
+        for name, (text, following) in cases.items():
+            with self.subTest(name):
+                rendered = insert_actions(text, block)
+                before, after = rendered.split(START)[0], rendered.split(END + '\n\n')[1]
+                self.assertTrue(after.startswith(following), after[:60])
+                self.assertEqual(before + after, text)
+                self.assertEqual(insert_actions(rendered, block), rendered)
+        # It never enters the source-license section, which always ends the page.
+        for text in ('# A\n\nText.\n', '# A\n\nText.\n\n## Use\n\n```sh\na\n```\n'):
+            licensed = with_license(text)
+            rendered = insert_actions(licensed, block)
+            self.assertLess(rendered.index(END), rendered.index(LICENSE_START))
+            self.assertEqual(strip_actions(rendered), licensed)
+            self.assertEqual(with_license(rendered), rendered)
+
+    def test_every_page_opens_with_its_own_text(self):
+        """The first thing under a title is the description, never the Ask AI block, and a package page
+        shows its installation and its first example before the block."""
+        for path, text in builder.outputs().items():
+            if not path.endswith('.md'):
+                continue
+            with self.subTest(path=path):
+                clean = strip_actions(text)
+                title = re.search(r'^# .+\n\n', text, re.M)
+                self.assertGreater(text.index(START) - title.end(), 60)
+                self.assertEqual(text.index(START), action_position(clean))
+                if path in PACKAGE_PAGES:
+                    self.assertGreaterEqual(text[:text.index(START)].count('```'), 4)
+
+    def test_the_prompt_asks_a_question_of_that_page(self):
+        config = json.loads((ROOT / 'distribution/readme-actions.json').read_text())
+        documents = [*builder.maintained_readmes(), *builder.LISTINGS]
+        notebooks = [path for path in builder.NOTEBOOKS if path in config['readers']]
+        self.assertEqual(sorted(config['readers']), sorted([*documents, *notebooks]), 'one question for each maintained document')
+        asks = [config['readers'][path]['ask'] for path in documents]
+        self.assertEqual(len(asks), len(set(asks)), 'two documents ask the same question')
+        for path in documents:
+            text = (ROOT / path).read_text()
+            prompt = builder.prompt_of(path, text)
+            with self.subTest(path=path):
+                self.assertTrue(prompt.startswith(config['readers'][path]['ask'] + ' '))
+                self.assertNotIn('publication is not implied', prompt)
+                self.assertNotIn('publication is not implied', text)
+                for page in config['readers'][path].get('pages', ()):
+                    self.assertRegex(page, r'^https://[^ ]+$')
+        with self.assertRaises(ValueError):
+            question('Scanner', 'https://qrcode-ai.com/', ask='Tell me about it.')
+
+    def test_package_pages_carry_the_ten_targets_and_every_format(self):
+        """What a registry shows of a package: each QR Code AI page in a sentence, each code family."""
+        for path, page in PACKAGE_PAGES.items():
+            text = (ROOT / path).read_text()
+            with self.subTest(path=path):
+                linked = {url.removeprefix('https://qrcode-ai.com/en-US/') for url in prose_links(text)}
+                guides = {f'qr-code-scanner/{page}', f'barcode-scanner/{page}'}
+                self.assertEqual(sorted(({*TARGETS} | guides) - linked), [])
+                # The GS1 crate reads the text of a code, not an image: it lists no code family.
+                for name in () if 'gs1' in path else ('Data Matrix', 'PDF417', 'EAN-13', 'UPC-A', 'Code 128', 'GS1 DataBar Limited'):
+                    self.assertIn(name, text)
+                self.assertRegex(text.split('```')[0], r'QR codes? and barcodes?|GS1')
+        # npm cuts a README after 65,536 characters.
+        for path in ('crates/qrcode-ai-scanner-node/README.md', 'crates/qrcode-ai-scanner-wasm/README.md',
+                     'distribution/npm/README.md', 'integrations/mcp/README.md'):
+            self.assertLess(len((ROOT / path).read_text()), 60_000, path)
 
     def test_a_page_shown_without_html_gets_its_prompt_unfolded(self):
         original = '# .NET\n\nNatural description.\n'

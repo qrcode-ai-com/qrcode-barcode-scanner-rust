@@ -432,11 +432,6 @@ held = "the Go module, with its own versions"
 paths = ["bindings/go/README.md"]
 match = '^go get github\.com/qrcode-ai-com/qrcode-barcode-scanner-go@v'
 
-[[line]]
-held = "the PHP package on Packagist, with its own versions"
-paths = ["bindings/php/README.md"]
-match = 'published on Packagist as'
-
 # The package README is not held: pub.dev shows the README of each archive, so the version it
 # installs is the version of its own archive, as in the other package READMEs.
 [[line]]
@@ -532,8 +527,8 @@ match = '^rqrr = |verified on 0\.11\.0|0\.11\.0 still writes'
 
 [[line]]
 keep = "The version that added the entry."
-paths = ["crates/qrcode-ai-scanner-wasm/*.js", "crates/qrcode-ai-scanner-wasm/*.d.ts", "crates/qrcode-ai-scanner-wasm/README.md"]
-match = '^// \S+ · @qrcode-ai-com/|^## .*\(0\.11\.0|^## .*\(0\.12\.1\)'
+paths = ["crates/qrcode-ai-scanner-wasm/*.js", "crates/qrcode-ai-scanner-wasm/*.d.ts"]
+match = '^// \S+ · @qrcode-ai-com/'
 
 [[line]]
 keep = "Sample data of a test, whatever this source's version."
@@ -579,8 +574,8 @@ match = '^(> )?Versions 0\.12\.2 and earlier '
 
 [[line]]
 keep = "A measurement of a published 0.11.0 artifact: a later version needs its own."
-paths = ["crates/qrcode-ai-scanner-wasm/README.md", "bindings/flutter/rust/Cargo.toml"]
-match = "the 0\\.11\\.0 module's code uses|of published 0\\.11\\.0 took"
+paths = ["bindings/flutter/rust/Cargo.toml"]
+match = "of published 0\\.11\\.0 took"
 
 [[line]]
 keep = "The immutable AGPL grant of published CLI 0.11.0 archives."

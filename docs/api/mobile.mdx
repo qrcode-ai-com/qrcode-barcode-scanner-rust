@@ -17,19 +17,18 @@ module name `QrcodeAiScanner`.
 ## Kotlin / Android (JitPack)
 
 <Note>
-No JitPack build of this binding has been qualified yet, so there is no
-dependency line to copy: build the AAR from source as shown in the
-[Kotlin binding's README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md#build-locally),
-which also carries the coordinate of the current release.
-
-JitPack coordinate, not yet qualified: com.github.qrcode-ai-com:qrcode-barcode-scanner:&lt;tag&gt;
+JitPack builds the AAR from a release tag. Add the `https://jitpack.io`
+repository, then `com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0`; the
+[Kotlin README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md)
+gives the Gradle lines, a complete example and the commands that build the AAR
+from source.
 </Note>
 
 ```kotlin
 import uniffi.qrcode_ai_scanner_uniffi.scan
 
 val json: String = scan(imageBytes, "full")   // "full" | "fast" | "frame"
-// parse `json` into your ScanReport model; empty detections = no QR
+// parse `json` into your ScanReport model; empty detections = no code found
 
 // the compiled readers as JSON: {"versions", "engines", "symbologies"}
 val readers: String = uniffi.qrcode_ai_scanner_uniffi.capabilities()

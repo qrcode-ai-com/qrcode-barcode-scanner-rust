@@ -10,7 +10,7 @@ GUIDES = {
     'bindings/go/README.md': ('sdk/go', 'Go'),
     'bindings/kotlin/README.md': ('sdk/android', 'Android'),
     'bindings/php/README.md': ('sdk/php', 'PHP'),
-    'bindings/ruby/README.md': ('sdk/ruby', 'Ruby'),
+    'bindings/ruby/README.md': ('sdk', 'SDK'),
     'bindings/swift/README.md': ('sdk/ios', 'iOS'),
     'bindings/swift/package/README.md': ('sdk/ios', 'iOS'),
     'crates/qrcode-ai-gs1/README.md': ('sdk/rust', 'Rust'),
