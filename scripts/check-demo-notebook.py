@@ -76,16 +76,27 @@ def code_cells(notebook):
     return [cell for cell in notebook.get("cells", []) if cell.get("cell_type") == "code"]
 
 
+def joined(outputs):
+    """The outputs of a cell with each stream whole: a host may cut one stream into several outputs,
+    even in the middle of a line."""
+    whole = []
+    for output in outputs:
+        if output.get("output_type") == "stream":
+            printed = text({"source": output.get("text", "")})
+            if whole and whole[-1].get("output_type") == "stream" and whole[-1].get("name") == output.get("name"):
+                printed = "".join(whole.pop()["text"]) + printed
+            output = {**output, "text": printed.splitlines(keepends=True)}
+        whole.append(output)
+    return whole
+
+
 def outputs_of(cell):
     """What a code cell printed and showed, as comparable rows: (stream name, text) or
-    (type, {mime: data}). A host may cut one stream into several outputs, so neighbours are joined."""
+    (type, {mime: data}). The machine's lines are masked once each stream is whole."""
     rows = []
-    for output in cell.get("outputs", []):
+    for output in joined(cell.get("outputs", [])):
         if output.get("output_type") == "stream":
-            row = (str(output.get("name")), MACHINE.sub(r"\1", text({"source": output.get("text", "")})))
-            if rows and rows[-1][0] == row[0]:
-                row = (row[0], rows.pop()[1] + row[1])
-            rows.append(row)
+            rows.append((str(output.get("name")), MACHINE.sub(r"\1", "".join(output["text"]))))
         else:
             rows.append((str(output.get("output_type")),
                          {mime: text({"source": data}).strip() for mime, data in sorted(output.get("data", {}).items())}))
@@ -116,7 +127,7 @@ def save(executed, committed):
     result = json.loads(json.dumps(committed))
     for one, other in zip(code_cells(executed), code_cells(result)):
         other["execution_count"] = one["execution_count"]
-        other["outputs"] = one["outputs"]
+        other["outputs"] = joined(one["outputs"])
     return result
 
 
@@ -240,6 +251,14 @@ def self_test():
         shown[0], {**shown[1], "text": "Python 3.14.0 on Darwin arm64\nqr_code 1\n"}]), None)
     same("cut-stream", lambda nb: nb["cells"][3].update(outputs=[
         shown[0], {**shown[1], "text": "Python 3.12.1 on Linux x86_64\n"}, {**shown[1], "text": ["qr_code 1\n"]}]), None)
+    same("cut-line", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python"}, {**shown[1], "text": [" 3.14.0 on Darwin arm64\n", "qr_code 1\n"]}]), None)
+    same("cut-line-other-text", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python"}, {**shown[1], "text": " 3.14.0 on Darwin arm64\nqr_code 2\n"}]),
+         "same: code cell 2")
+    same("other-stream", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python 3.12.1 on Linux x86_64\n"},
+        {"output_type": "stream", "name": "stderr", "text": "qr_code 1\n"}]), "same: code cell 2")
     same("other-text", lambda nb: nb["cells"][3].update(outputs=[
         shown[0], {**shown[1], "text": "Python 3.12.1 on Linux x86_64\nqr_code 2\n"}]), "same: code cell 2")
     same("other-picture", lambda nb: nb["cells"][3].update(outputs=[
@@ -251,11 +270,16 @@ def self_test():
     bare = json.loads(json.dumps(good))
     for cell in code_cells(bare):
         cell.update(outputs=[], execution_count=None)
-    if save(good, bare) != good:
-        failures.append("save: the outputs of a run are not the ones the notebook stores")
+    cut = json.loads(json.dumps(good))
+    cut["cells"][3]["outputs"] = [
+        shown[0], {**shown[1], "text": "Python"}, {**shown[1], "text": [" 3.12.1 on Linux x86_64\n", "qr_code 1\n"]}]
+    stored = save(cut, bare)
+    if judge_same(good, stored) or stored["cells"][3]["outputs"][1:] != [
+            {**shown[1], "text": ["Python 3.12.1 on Linux x86_64\n", "qr_code 1\n"]}]:
+        failures.append("save: the notebook does not store the outputs of the run, each stream whole")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (17 committed notebooks, 5 executed notebooks, 8 comparisons, 1 save)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (17 committed notebooks, 5 executed notebooks, 11 comparisons, 1 save)")
     return 1 if failures else 0
 
 
