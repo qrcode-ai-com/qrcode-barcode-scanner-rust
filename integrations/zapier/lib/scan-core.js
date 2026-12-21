@@ -3,7 +3,7 @@
 // Do not edit integrations/zapier/lib/scan-core.js: change the source, then run the sync.
 'use strict';
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ScanError = exports.LIMITS = exports.DEFAULT_PROFILE = exports.PROFILES = exports.ENGINE_VERSION = exports.ENGINE_PACKAGE = void 0;
+exports.ScanError = exports.LIMITS = exports.CUT_WARNING = exports.DEFAULT_BUDGET_MS = exports.DEFAULT_PROFILE = exports.PROFILES = exports.ENGINE_VERSION = exports.ENGINE_PACKAGE = void 0;
 exports.checkInput = checkInput;
 exports.scanImage = scanImage;
 exports.summarize = summarize;
@@ -22,13 +22,18 @@ exports.stopScanner = stopScanner;
 const node_worker_threads_1 = require("node:worker_threads");
 /** The engine package every host depends on, pinned to an exact version. */
 exports.ENGINE_PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-exports.ENGINE_VERSION = '0.13.0';
+exports.ENGINE_VERSION = '0.14.0';
 /** The engine profiles. `fast` is the default, `frame` decodes without scoring. */
 exports.PROFILES = ['frame', 'fast', 'full'];
-// An image scanned with no profile runs fast, whose 800 ms budget suits one uploaded image. frame's
-// 80 ms suits a camera frame: when the pyramid stage alone outlasts it, the direct stage never runs,
-// and a barcode only that stage reads is missing from a report flagged budget_exhausted.
+// An image scanned with no profile runs fast: every code, and a reduced QR score.
 exports.DEFAULT_PROFILE = 'fast';
+// A scan runs to its end unless the caller sets a budget. The engine's own budgets (80, 800 and
+// 4000 ms) suit a camera or a page someone is waiting for. A host step reads one image once, often as
+// the first scan of a cold process, and those budgets cut it before the stage that reads a barcode.
+// LIMITS bounds the work, and the worker thread keeps the host free meanwhile.
+exports.DEFAULT_BUDGET_MS = 0;
+/** What a person reads when the time budget ended a scan early. */
+exports.CUT_WARNING = 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.';
 /** The same input boundary as the MCP adapter: bytes, pixels per side, pixels in all. */
 exports.LIMITS = Object.freeze({
     inputBytes: 8 * 1024 * 1024,
@@ -135,8 +140,8 @@ function checkInput(bytes, options = {}) {
     if (!exports.PROFILES.includes(profile)) {
         throw new ScanError('QRSCAN_PROFILE', `The profile must be one of ${exports.PROFILES.join(', ')}`);
     }
-    const budgetMs = options.budgetMs ?? undefined;
-    if (budgetMs !== undefined && !(Number.isInteger(budgetMs) && budgetMs >= 0 && budgetMs <= exports.LIMITS.budgetMs)) {
+    const budgetMs = options.budgetMs ?? exports.DEFAULT_BUDGET_MS;
+    if (!(Number.isInteger(budgetMs) && budgetMs >= 0 && budgetMs <= exports.LIMITS.budgetMs)) {
         throw new ScanError('QRSCAN_BUDGET', `The budget must be a whole number of milliseconds from 0 to ${exports.LIMITS.budgetMs}`);
     }
     return { profile, budgetMs };
@@ -174,7 +179,9 @@ function summarize(report) {
         charset: detection.content.charset,
         payload: detection.payload,
     }));
-    return { texts: codes.map((code) => code.text), codes, count: codes.length };
+    // Only an explicit false means the whole scan ran.
+    const complete = report.trace.budget_exhausted === false;
+    return { texts: codes.map((code) => code.text), codes, count: codes.length, complete, ...(complete ? {} : { warning: exports.CUT_WARNING }) };
 }
 /** Stop the shared worker. A later scan starts a new one. */
 async function stopScanner() {

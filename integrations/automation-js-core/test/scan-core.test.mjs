@@ -21,20 +21,19 @@ after(() => core.stopScanner());
 for (const profile of ['fast', 'frame', 'full']) {
 	test(`the mixed fixture returns both codes in ${profile}`, async () => {
 		const report = await core.scanImage(fixture, { profile, budgetMs: 0 });
-		assert.deepEqual(report.versions, { scanner: '0.13.0', pipeline: 5, score_contract: 6 });
+		assert.deepEqual(report.versions, { scanner: '0.14.0', pipeline: 5, score_contract: 6 });
 		assert.deepEqual(report.detections.map((d) => [d.symbology, d.content.text]), EXPECTED);
 		assert.equal(report.trace.budget_exhausted, false);
 		const summary = core.summarize(report);
 		assert.deepEqual(summary.texts, EXPECTED.map(([, text]) => text));
 		assert.equal(summary.count, 2);
+		assert.equal(summary.complete, true);
 		assert.equal(Buffer.from(summary.codes[1].raw, 'base64').toString('utf8'), 'STOCK-4827');
 		if (profile === 'frame') assert.equal(report.score, null);
 		else assert.equal(typeof report.score.value, 'number');
 	});
 }
 
-// Since the hosts' 0.1.2 a scan that names no profile runs fast: frame's 80 ms camera budget could
-// cut a single image's scan before the stage that reads its barcode.
 test('the default profile is fast', async () => {
 	assert.equal(core.DEFAULT_PROFILE, 'fast');
 	const byDefault = await core.scanImage(fixture, { budgetMs: 0 });
@@ -42,15 +41,33 @@ test('the default profile is fast', async () => {
 	assert.deepEqual(untimed(byDefault), untimed(await core.scanImage(fixture, { profile: 'fast', budgetMs: 0 })));
 	assert.notDeepEqual(untimed(byDefault), untimed(await core.scanImage(fixture, { profile: 'full', budgetMs: 0 })));
 	assert.deepEqual(core.summarize(byDefault).texts, EXPECTED.map(([, text]) => text));
-	const withBudget = await core.scanImage(fixture);
-	assert.deepEqual(core.summarize(withBudget).texts, EXPECTED.map(([, text]) => text), 'the fast budget reads both codes');
 	assert.equal(core.checkInput(fixture).profile, 'fast');
+});
+
+// The engine's own budgets cut a first scan before the stage that reads its barcode, so a step left
+// on its defaults returned the QR code alone.
+test('a scan that names no budget runs to its end in every profile', async () => {
+	for (const profile of core.PROFILES) assert.deepEqual(core.checkInput(fixture, { profile }), { profile, budgetMs: 0 });
+	for (const profile of core.PROFILES) {
+		await core.stopScanner();
+		const summary = core.summarize(await core.scanImage(fixture, { profile }));
+		assert.deepEqual([summary.texts, summary.complete], [EXPECTED.map(([, text]) => text), true], `the first ${profile} scan of a process`);
+	}
 });
 
 test('an image without a code is an empty report, not an error', async () => {
 	const report = await core.scanImage(white, { profile: 'full' });
 	assert.deepEqual(report.detections, []);
-	assert.deepEqual(core.summarize(report), { texts: [], codes: [], count: 0 });
+	assert.deepEqual(core.summarize(report), { texts: [], codes: [], count: 0, complete: true });
+});
+
+test('a scan cut by its time budget is not complete', async () => {
+	const report = await core.scanImage(fixture, { profile: 'full', budgetMs: 1 });
+	assert.equal(report.trace.budget_exhausted, true);
+	const summary = core.summarize(report);
+	assert.equal(summary.complete, false);
+	assert.equal(summary.warning, 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.');
+	assert.equal(core.summarize({ ...report, trace: {} }).complete, false, 'a report that does not say is not called complete');
 });
 
 test('a corrupt image is refused with the engine code', async () => {
@@ -72,7 +89,7 @@ test('inputs outside the boundary never reach the engine', async () => {
 	await refused(Buffer.alloc(core.LIMITS.inputBytes + 1), {}, 'QRSCAN_INPUT_LIMIT');
 	await refused(fixture, { profile: 'slow' }, 'QRSCAN_PROFILE');
 	for (const budgetMs of [-1, 1.5, 60_001, Number.NaN]) await refused(fixture, { budgetMs }, 'QRSCAN_BUDGET');
-	assert.deepEqual(core.checkInput(fixture, { budgetMs: null }), { profile: 'fast', budgetMs: undefined });
+	assert.deepEqual(core.checkInput(fixture, { budgetMs: null }), { profile: 'fast', budgetMs: 0 });
 });
 
 test('a scan runs off the event loop and leaves the caller buffer intact', async () => {

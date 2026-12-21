@@ -40,9 +40,9 @@ Help me understand QR Code & Barcode Scanner · Zapier integration 0.1.0 (integr
 
 This Zapier integration adds one action to your Zaps, Scan Image, under the QR Code AI name. It reads every QR code and barcode in an image file and returns the decoded text for the next step: a spreadsheet row, a message, a database record. The open-source scanner engine reads the image inside the Zap step, compiled to WebAssembly, so the action calls no scanning service and needs no account or API key. Version 0.1.0 is built and tested from this folder. It is not in Zapier's app directory yet, and a Zap can use it only once its owner has pushed it to Zapier.
 
-You can try the same engine in a browser first. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads a QR code image, and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) reads a barcode label. The [QR code scanner guide for Zapier](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/zapier) and the [barcode scanner guide for Zapier](https://qrcode-ai.com/en-US/barcode-scanner/integrations/zapier) explain this action for each kind of code.
+You can try the same engine in a browser first. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads a QR code image, and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) reads a barcode label. The [QR code scanner guide for Zapier](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/zapier) and the [barcode scanner guide for Zapier](https://qrcode-ai.com/en-US/barcode-scanner/integrations/zapier) explain this action for each kind of code. To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-To make test images, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) for a QR code and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) for a barcode. Keep the text you encoded next to the image, then compare it with the action's **Decoded texts**, leading zeroes included.
+To make test images, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), for example for a [link](https://qrcode-ai.com/en-US/qr-code-generator/link), and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), for example for a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). Keep the text you encoded next to the image, then compare it with the action's **Decoded texts**, leading zeroes included.
 
 ## What you can build with it
 
@@ -61,8 +61,8 @@ In a Zap, add an action step, choose the **QR Code AI** app, then the **Scan Ima
 | Field | Required | What it takes |
 | --- | --- | --- |
 | **Image** | yes | A file from an earlier step, or the URL of one. PNG, JPEG, WebP or GIF, at most 8 MiB and 4096 pixels per side. |
-| **Profile** | no | **Fast**, the default, decodes every code and gives a reduced QR score, within an 800 ms budget. **Frame** decodes without scoring, within the 80 ms budget of a camera frame. **Full** gives the full QR score, within 4000 ms. |
-| **Budget (ms)** | no | Replaces the profile's time budget, from 0 to 25000. Leave it empty for the profile default. 0 removes the budget. It is not a hard timeout. |
+| **Profile** | no | **Fast**, the default, decodes every code and gives a reduced QR score. **Full** gives the full QR score and takes longer. **Frame** decodes without scoring. |
+| **Budget (ms)** | no | How long the scan may take, from 0 to 25000. Empty gives 15000. 0 removes the limit. It is not a hard timeout. |
 
 A file field in Zapier accepts the file of an earlier step, such as an email attachment or a form upload, or a public `http` or `https` URL. The action downloads the image, scans it, and keeps nothing.
 
@@ -74,9 +74,10 @@ A file field in Zapier accepts the file of an earlier step, such as an email att
 | First decoded text | `text` | The text of the first code in report order, empty when there is none. |
 | Decoded texts | `texts` | One text per code, in report order. For the image in the picture below: `https://qrc-ai.com/76xMa` and `STOCK-4827`. |
 | Codes | `codes` | One item per code: `symbology` (such as `qr_code` or `code128`), `text`, the exact bytes in base64 as `raw`, `charset` and the parsed `payload`. |
-| Budget exhausted | `budget_exhausted` | `true` when the profile's time budget cut the scan short, so a code may be missing. |
+| Budget exhausted | `budget_exhausted` | `true` when the time budget ended the scan early, so a code may be missing. |
+| Warning | `warning` | Empty after a complete scan. Otherwise a sentence that says a code may be missing. |
 | Profile | `profile` | The profile that ran. |
-| Scanner version | `scanner_version` | The engine version, `0.13.0`. |
+| Scanner version | `scanner_version` | The engine version, `0.14.0`. |
 | Engine report (JSON) | `report_json` | The complete scanner report as JSON text: positions, scores, hints, trace and versions. |
 
 An image without a code is a normal result: the count is 0 and the texts are empty, so a Filter step can stop the Zap there. The **Frame** profile leaves the score of each code null, because it does not score.
@@ -97,11 +98,11 @@ A failed step shows one of these codes in the Zap history:
 
 ## Limits
 
-Each image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in all. Zapier stops an action step after about 30 seconds, and the download and the scan share that time; the default budgets of the three profiles fit well inside it. The action never opens a decoded link: treat every decoded text as untrusted data before a later step acts on it.
+Each image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in all. Zapier stops an action step after about 30 seconds, and the download and the scan share that time; the default budget of 15 seconds fits inside it. The action never opens a decoded link: treat every decoded text as untrusted data before a later step acts on it.
 
 ## How it works
 
-Zapier runs an integration's code on AWS Lambda, in Node.js 22 for `zapier-platform-core` 19. The action downloads the image with Zapier's request client, then hands the bytes to the engine package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, which runs in one worker thread of the step's process. The worker stays loaded between the steps that the same Lambda instance runs, so only the first scan pays for loading the engine.
+Zapier runs an integration's code on AWS Lambda, in Node.js 22 for `zapier-platform-core` 19. The action downloads the image with Zapier's request client, then hands the bytes to the engine package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, which runs in one worker thread of the step's process. The worker stays loaded between the steps that the same Lambda instance runs, so only the first scan pays for loading the engine.
 
 The test suite runs the built bundle in the AWS Lambda Node.js 22 base image, at 256 MB, read-only and as a non-root user, the way Zapier invokes it: the worker thread and the WebAssembly engine load and scan there in the three profiles.
 
@@ -163,7 +164,7 @@ The same engine also runs as an [n8n community node](../n8n/README.md), a [Node-
 
 ## Licensing
 
-The integration's own source is MIT, in [LICENSE](LICENSE). The bundle Zapier runs is not only this source: it holds the published engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, under its license `MIT AND Apache-2.0`, and Zapier's own `zapier-platform-core`, under the Zapier Platform Agreement. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part of the bundle with its license and names the engine's corresponding source.
+The integration's own source is MIT, in [LICENSE](LICENSE). The bundle Zapier runs is not only this source: it holds the published engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, under its license `MIT AND Apache-2.0`, and Zapier's own `zapier-platform-core`, under the Zapier Platform Agreement. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part of the bundle with its license and names the engine's corresponding source.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

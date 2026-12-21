@@ -7,10 +7,13 @@ const { DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, PROFILES, ScanError, scanImage,
 // Zapier stops an action after about 30 seconds: the download and the scan share that time.
 const DOWNLOAD_TIMEOUT_MS = 15_000;
 const MAX_BUDGET_MS = 25_000;
+// The other hosts let a scan run to its end. A step Zapier stops returns nothing, so here a scan stops
+// first and says it was cut.
+const DEFAULT_BUDGET_MS = 15_000;
 
 const PROFILE_CHOICES = [
   { value: 'fast', label: 'Fast: decode and give a reduced QR score (default)', sample: 'fast' },
-  { value: 'frame', label: 'Frame: decode without scoring, for camera frames', sample: 'frame' },
+  { value: 'frame', label: 'Frame: decode without scoring', sample: 'frame' },
   { value: 'full', label: 'Full: decode and give the full QR score', sample: 'full' },
 ];
 
@@ -80,9 +83,9 @@ async function download(z, url) {
   }
 }
 
-/** The budget field: empty keeps the profile's own budget. */
+/** The budget field, in milliseconds. */
 function budget(z, value) {
-  if (value === undefined || value === null || value === '') return undefined;
+  if (value === undefined || value === null || value === '') return DEFAULT_BUDGET_MS;
   const number = Number(value);
   if (!Number.isInteger(number) || number < 0 || number > MAX_BUDGET_MS) {
     throw new z.errors.Error(`The budget must be a whole number of milliseconds from 0 to ${MAX_BUDGET_MS}.`, 'InvalidBudget', 400);
@@ -118,13 +121,14 @@ async function perform(z, bundle) {
   } catch (error) {
     scanFailure(z, error);
   }
-  const { texts, codes, count } = summarize(report);
+  const { texts, codes, count, complete, warning } = summarize(report);
   return {
     count,
     text: texts[0] ?? '',
     texts,
     codes,
-    budget_exhausted: report.trace?.budget_exhausted === true,
+    budget_exhausted: !complete,
+    warning: warning ?? '',
     profile,
     scanner_version: report.versions?.scanner ?? ENGINE_VERSION,
     report_json: JSON.stringify(report),
@@ -155,14 +159,14 @@ module.exports = {
         required: false,
         default: DEFAULT_PROFILE,
         choices: PROFILE_CHOICES,
-        helpText: 'Fast, the default, decodes and gives a reduced QR score within 800 ms. Frame decodes without scoring within the 80 ms of a camera frame. Full gives the full QR score within 4000 ms.',
+        helpText: 'Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.',
       },
       {
         key: 'budget_ms',
         label: 'Budget (ms)',
         type: 'integer',
         required: false,
-        helpText: `Overrides the profile's time budget, from 0 to ${MAX_BUDGET_MS}. 0 removes the budget. Zapier stops a step after about 30 seconds.`,
+        helpText: `How long the scan may take, from 0 to ${MAX_BUDGET_MS}. Empty gives ${DEFAULT_BUDGET_MS}. 0 removes the limit. Zapier stops a step after about 30 seconds.`,
       },
     ],
     perform,
@@ -175,6 +179,7 @@ module.exports = {
         { symbology: 'code128', text: 'STOCK-0001', raw: 'U1RPQ0stMDAwMQ==', charset: 'utf8', payload: { kind: 'text' } },
       ],
       budget_exhausted: false,
+      warning: '',
       profile: 'fast',
       scanner_version: ENGINE_VERSION,
       report_json: '{"detections":[],"score":null,"hints":[],"trace":{},"versions":{}}',
@@ -189,6 +194,7 @@ module.exports = {
       { key: 'codes[]charset', label: 'Code charset', type: 'string' },
       { key: 'codes[]payload__kind', label: 'Code payload kind', type: 'string' },
       { key: 'budget_exhausted', label: 'Budget exhausted', type: 'boolean' },
+      { key: 'warning', label: 'Warning', type: 'string' },
       { key: 'profile', label: 'Profile', type: 'string' },
       { key: 'scanner_version', label: 'Scanner version', type: 'string' },
       { key: 'report_json', label: 'Engine report (JSON)', type: 'string' },

@@ -29,6 +29,8 @@ test('the bundle exports one Piece with the scan action and no connection', () =
   assert.equal(pieces.length, 1);
   const metadata = piece.metadata();
   assert.equal(metadata.displayName, 'QR Code & Barcode Scanner');
+  assert.equal(metadata.minimumSupportedRelease, '0.82.0');
+  assert.deepEqual(metadata.categories, ['CONTENT_AND_FILES']);
   assert.deepEqual(Object.keys(metadata.actions), ['scan_image']);
   assert.deepEqual(Object.keys(metadata.triggers), []);
   assert.equal(metadata.auth, undefined, 'PieceAuth.None(): no connection to set up');
@@ -46,7 +48,7 @@ test('the bundle exports one Piece with the scan action and no connection', () =
 
 test('the published manifest installs only the pinned engine', () => {
   assert.equal(published.main, './src/index.js');
-  assert.deepEqual(published.dependencies, { '@qrcode-ai-com/qrcode-barcode-scanner-wasm': '0.13.0' });
+  assert.deepEqual(published.dependencies, { '@qrcode-ai-com/qrcode-barcode-scanner-wasm': '0.14.0' });
   assert.equal(published.license, 'MIT');
   for (const key of ['scripts', 'devDependencies', 'bundleDeps', 'types']) assert.ok(!(key in published), `${key} is removed`);
   const source = readFileSync(bundlePath, 'utf8');
@@ -68,16 +70,15 @@ for (const profile of ['fast', 'frame', 'full']) {
     assert.deepEqual(result.texts, EXPECTED);
     assert.deepEqual(result.codes.map((code) => code.symbology), ['qr_code', 'code128']);
     assert.equal(result.count, 2);
-    assert.deepEqual([result.profile, result.engine], [profile, '0.13.0']);
+    assert.equal(result.complete, true);
+    assert.deepEqual([result.profile, result.engine], [profile, '0.14.0']);
     assert.deepEqual(result.file, { name: 'label.png', extension: 'png' });
-    assert.equal(result.report.versions.scanner, '0.13.0');
+    assert.equal(result.report.versions.scanner, '0.14.0');
     assert.equal(result.report.trace.budget_exhausted, false);
     assert.equal(result.report.score === null, profile === 'frame');
   });
 }
 
-// Since 0.1.2 a new step starts on fast, and a step saved without a profile runs it: frame's 80 ms
-// camera budget could cut a single image's scan before the stage that reads its barcode.
 test('the default profile is fast', async () => {
   const image = () => new ApFile('label.png', fixture, 'png');
   const fast = await run({ image: image(), profile: 'fast', budgetMs: 0, includeReport: true });
@@ -95,6 +96,14 @@ test('empty optional inputs take the profile defaults, and the report can be lef
   assert.deepEqual(result.texts, EXPECTED);
   assert.equal('report' in result, false);
   assert.deepEqual(result.file, { name: 'label.png', extension: null });
+});
+
+test('a scan cut by its time budget never looks complete', async () => {
+  const image = () => new ApFile('label.png', fixture, 'png');
+  const cut = await run({ image: image(), profile: 'full', budgetMs: 1, includeReport: false });
+  assert.deepEqual([cut.complete, cut.warning], [false, 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.']);
+  const byDefault = await run({ image: image(), profile: 'fast', includeReport: false });
+  assert.deepEqual([byDefault.texts, byDefault.complete, 'warning' in byDefault], [EXPECTED, true, false]);
 });
 
 test('an image without a code is a normal result', async () => {

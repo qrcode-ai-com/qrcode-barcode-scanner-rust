@@ -14,16 +14,23 @@ import { Worker } from 'node:worker_threads';
 
 /** The engine package every host depends on, pinned to an exact version. */
 export const ENGINE_PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-export const ENGINE_VERSION = '0.13.0';
+export const ENGINE_VERSION = '0.14.0';
 
 /** The engine profiles. `fast` is the default, `frame` decodes without scoring. */
 export const PROFILES = ['frame', 'fast', 'full'] as const;
 export type Profile = (typeof PROFILES)[number];
 
-// An image scanned with no profile runs fast, whose 800 ms budget suits one uploaded image. frame's
-// 80 ms suits a camera frame: when the pyramid stage alone outlasts it, the direct stage never runs,
-// and a barcode only that stage reads is missing from a report flagged budget_exhausted.
+// An image scanned with no profile runs fast: every code, and a reduced QR score.
 export const DEFAULT_PROFILE: Profile = 'fast';
+
+// A scan runs to its end unless the caller sets a budget. The engine's own budgets (80, 800 and
+// 4000 ms) suit a camera or a page someone is waiting for. A host step reads one image once, often as
+// the first scan of a cold process, and those budgets cut it before the stage that reads a barcode.
+// LIMITS bounds the work, and the worker thread keeps the host free meanwhile.
+export const DEFAULT_BUDGET_MS = 0;
+
+/** What a person reads when the time budget ended a scan early. */
+export const CUT_WARNING = 'The time budget ended this scan early, so a code may be missing. Scan again with a larger budget.';
 
 /** The same input boundary as the MCP adapter: bytes, pixels per side, pixels in all. */
 export const LIMITS = Object.freeze({
@@ -36,7 +43,7 @@ export const LIMITS = Object.freeze({
 export interface ScanOptions {
 	/** `fast` (default), `frame` or `full`. */
 	profile?: string;
-	/** Profile budget override in milliseconds; 0 is unbounded. It is not a hard timeout. */
+	/** Milliseconds one image may take. 0, the default, is no limit. It is not a hard timeout. */
 	budgetMs?: number | null;
 }
 
@@ -51,6 +58,7 @@ export interface ScanDetection {
 export interface ScanReport {
 	detections: ScanDetection[];
 	score: unknown;
+	trace: { budget_exhausted: boolean; [key: string]: unknown };
 	versions: { scanner: string; pipeline: number; score_contract: number };
 	[key: string]: unknown;
 }
@@ -69,6 +77,10 @@ export interface ScanSummary {
 	texts: string[];
 	codes: ScanCode[];
 	count: number;
+	/** False when the time budget ended the scan early: a code may be missing, so scan again with more time. */
+	complete: boolean;
+	/** Only on a scan that is not complete: the sentence that says so. */
+	warning?: string;
 }
 
 /** A refused input or a failed scan. `code` is `QRS-xxx` from the engine or `QRSCAN_*` here. */
@@ -164,7 +176,7 @@ function startWorker(): Worker {
 }
 
 /** Check the bytes and options before anything reaches the engine. */
-export function checkInput(bytes: unknown, options: ScanOptions = {}): { profile: Profile; budgetMs: number | undefined } {
+export function checkInput(bytes: unknown, options: ScanOptions = {}): { profile: Profile; budgetMs: number } {
 	if (!(bytes instanceof Uint8Array)) {
 		throw new ScanError('QRSCAN_INPUT', 'The image must be a Buffer or a Uint8Array of encoded image bytes');
 	}
@@ -176,8 +188,8 @@ export function checkInput(bytes: unknown, options: ScanOptions = {}): { profile
 	if (!PROFILES.includes(profile)) {
 		throw new ScanError('QRSCAN_PROFILE', `The profile must be one of ${PROFILES.join(', ')}`);
 	}
-	const budgetMs = options.budgetMs ?? undefined;
-	if (budgetMs !== undefined && !(Number.isInteger(budgetMs) && budgetMs >= 0 && budgetMs <= LIMITS.budgetMs)) {
+	const budgetMs = options.budgetMs ?? DEFAULT_BUDGET_MS;
+	if (!(Number.isInteger(budgetMs) && budgetMs >= 0 && budgetMs <= LIMITS.budgetMs)) {
 		throw new ScanError('QRSCAN_BUDGET', `The budget must be a whole number of milliseconds from 0 to ${LIMITS.budgetMs}`);
 	}
 	return { profile, budgetMs };
@@ -188,7 +200,7 @@ export function checkInput(bytes: unknown, options: ScanOptions = {}): { profile
  * No code found is a report with empty detections, never an error.
  */
 export function scanImage(bytes: Uint8Array, options: ScanOptions = {}): Promise<ScanReport> {
-	let checked: { profile: Profile; budgetMs: number | undefined };
+	let checked: { profile: Profile; budgetMs: number };
 	try {
 		checked = checkInput(bytes, options);
 		worker ??= startWorker();
@@ -219,7 +231,9 @@ export function summarize(report: ScanReport): ScanSummary {
 		charset: detection.content.charset,
 		payload: detection.payload,
 	}));
-	return { texts: codes.map((code) => code.text), codes, count: codes.length };
+	// Only an explicit false means the whole scan ran.
+	const complete = report.trace.budget_exhausted === false;
+	return { texts: codes.map((code) => code.text), codes, count: codes.length, complete, ...(complete ? {} : { warning: CUT_WARNING }) };
 }
 
 /** Stop the shared worker. A later scan starts a new one. */
