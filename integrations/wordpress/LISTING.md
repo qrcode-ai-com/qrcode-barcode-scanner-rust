@@ -1,115 +1,62 @@
-# WordPress Plugin Directory listing kit · QR Code & Barcode Scanner 0.1.3
+# Release the plugin to the WordPress Plugin Directory
 
-Everything the owner needs to submit the plugin in this folder to the [WordPress Plugin Directory](https://wordpress.org/plugins/) and to publish it through its SVN repository. Nothing has been submitted or uploaded: the account, the submission, the review answers and the SVN commits are the owner's.
+The plugin was approved on WordPress.org as **QR Code AI – QR & Barcode Scanner**, with the address `https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/`. A release is one commit in its SVN repository, `https://plugins.svn.wordpress.org/qr-code-ai-qr-barcode-scanner`.
 
-The directory reads the page of a plugin from its `readme.txt` and its SVN `assets/` folder. The submission form itself only takes the zip, so most values below are already in the files; they are listed here so they can be checked before the upload.
+## Release a version
 
-## The artifact
+1. Change the version in `package.json`, `plugin/qr-code-ai-qr-barcode-scanner.php` (twice), `plugin/src/scanner/block.json` and `plugin/readme.txt`, and write its changelog entry in `plugin/readme.txt`. The directory only offers an update when the version goes up.
+2. Build, check and prepare the folder to upload:
 
-| | Value |
+   ```sh
+   npm ci --ignore-scripts
+   npm run build
+   npm run inspect
+   npm test
+   npm run svn
+   ```
+
+3. See what the upload would change. This needs Docker, no account, and sends nothing:
+
+   ```sh
+   scripts/publish-svn.sh
+   ```
+
+4. After the pull request is merged and its checks are green, upload. The password is the SVN password of the WordPress.org account, read from standard input. It is set in **Account & Security › SVN credentials** of the WordPress.org profile, and is not the login password:
+
+   ```sh
+   scripts/publish-svn.sh --commit --username qrcodeai
+   ```
+
+5. Check what is public. The page and the zip can take a few hours to appear:
+
+   ```sh
+   npm run test:directory
+   ```
+
+A tag that is already published is refused. A mistake is fixed by a new version.
+
+## What the directory shows
+
+| Part of the page | Where it comes from |
 | --- | --- |
-| File | `qrcode-barcode-scanner-0.1.3.zip` |
-| Where | the `wordpress-plugin` artifact of the [integration-wordpress](../../.github/workflows/integration-wordpress.yml) run on the merged commit, or `build/` after `npm ci --ignore-scripts && npm run build` in this folder |
-| SHA-256 | `5d70890033c4153cf50f0075ad7732d1ab1632518ffe530dcbc5f9f861907ada`, committed in [SHA256SUMS](SHA256SUMS) |
-| Size | 1,125,437 bytes, 29 files, all under `qrcode-barcode-scanner/` (the directory's limit is 10 MB) |
-| Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0 (`MIT AND Apache-2.0`), module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
+| Name, short description, tags, text, questions, changelog | [plugin/readme.txt](plugin/readme.txt) |
+| Lowest WordPress and PHP versions | the header of `plugin/qr-code-ai-qr-barcode-scanner.php` |
+| Icon | `directory-assets/icon-128x128.png` and `icon-256x256.png`, the QR Code AI palm |
+| Banner | `directory-assets/banner-772x250.png` and `banner-1544x500.png`, drawn by `npm run artwork` |
+| Screenshots | `directory-assets/screenshot-1.png` to `screenshot-3.png`, one per caption of `readme.txt` |
+| Live Preview button | `directory-assets/blueprints/blueprint.json`. A committer turns it on once, in the **Advanced** view of the plugin page |
 
-To check a downloaded zip, in the folder that holds it: `shasum -a 256 qrcode-barcode-scanner-0.1.3.zip` on macOS or `sha256sum qrcode-barcode-scanner-0.1.3.zip` on Linux, and compare with the value above. A different value means a different file: do not upload it.
+The screenshots are pictures of a real run. To take them again:
 
-## The values
+```sh
+node test/playground.mjs --screenshots build/screenshots
+npm run assets -- --screenshots build/screenshots
+```
 
-| Field | Value | Where it lives |
-| --- | --- | --- |
-| Plugin name | `QR Code & Barcode Scanner` | `Plugin Name` header, `readme.txt` title |
-| Slug and address | `qrcode-barcode-scanner`, `https://wordpress.org/plugins/qrcode-barcode-scanner/` (expected, see below) | derived by the directory from the name |
-| Short description | `Read QR codes and barcodes from an image or a photo, in the visitor's browser. The image is never uploaded. Open source.` (120 characters; the limit is 150) | `readme.txt` |
-| Tags | `qr code`, `barcode`, `scanner`, `qr code reader`, `barcode reader` (the limit is 5) | `readme.txt` |
-| Requires at least | `6.6` | header and `readme.txt` |
-| Tested up to | `7.2` | `readme.txt` |
-| Requires PHP | `7.4` | header and `readme.txt` |
-| Stable tag | `0.1.3` | `readme.txt` |
-| Version | `0.1.3` | header, `readme.txt`, `block.json` |
-| License | `MIT`, `https://opensource.org/licenses/MIT`: the plugin's own code; `readme.txt` states the engine's `MIT AND Apache-2.0` | header and `readme.txt` |
-| Plugin URI | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust` | header |
-| Author and Author URI | `QR Code AI`, `https://qrcode-ai.com/` | header |
-| Text domain | `qrcode-barcode-scanner` | header, `block.json` |
-| Contributors | none yet | `readme.txt` |
+## Rules to keep
 
-The slug `qrcode-barcode-scanner` was free on 21 November 2026: `https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=qrcode-barcode-scanner` answered `Plugin not found`. It was checked, not reserved. The directory takes the slug from the plugin name at submission and gives `qrcode-barcode-scanner-2` if the name is taken by then. The slug can be changed once before the review starts, and never after approval.
-
-`readme.txt` has no `Contributors` line because it needs the owner's WordPress.org username, which this repository does not know. It is optional. To show the owner as a contributor, add `Contributors: <username>` under the title in [plugin/readme.txt](plugin/readme.txt) in a pull request before the submission: the zip and its SHA-256 then change, and the workflow checks the new value.
-
-The long description, the FAQ, the changelog and the screenshot captions are the sections of [plugin/readme.txt](plugin/readme.txt). The directory publishes them as they are.
-
-## Images
-
-The files of [directory-assets/](directory-assets/) go into the SVN `assets/` folder, not into the zip.
-
-| File | Size | What it shows |
-| --- | --- | --- |
-| `icon-128x128.png` | 128 × 128 | three QR finder patterns and four barcode bars, the icon of the browser extension |
-| `icon-256x256.png` | 256 × 256 | the same icon for high-density screens |
-| `screenshot-1.png` | 1280 × 900 | caption 1: The scanner block on a page, after reading an image with a QR code and a Code 128 barcode. |
-| `screenshot-2.png` | 1280 × 900 | caption 2: The block in the editor, with its three settings. |
-
-The icons are drawn by `npm run assets`, and `npm test` checks that the committed files are the drawn ones. The screenshots come from `node test/playground.mjs --screenshots build/screenshots` on WordPress 7.2 with PHP 8.3, the run the workflow repeats; `npm run assets -- --screenshots build/screenshots` copies them here. There is no banner: `banner-772x250.png` and `banner-1544x500.png` are optional, and the page shows a plain header without them.
-
-## Privacy answers
-
-The directory has no privacy form; reviewers read the code and `readme.txt`. If a reviewer asks:
-
-- Personal data collected: none. Data sent to the plugin's authors or any third party: none.
-- Requests to other servers: none. The engine, the scripts and the stylesheet are files of the plugin, served by the site; the Playground test blocks outside requests and checks that the page makes none.
-- Cookies, local storage, database writes, options, tables: none. The plugin keeps nothing when deleted.
-- The image: read in the visitor's browser and discarded when the page closes; it is never uploaded to the site.
-- The credit line with links to QR Code AI is off by default and shown only when the site owner turns it on (guideline 10).
-
-The QR Code AI privacy, terms and support pages are planned at `https://qrcode-ai-com.github.io/privacy/`, `https://qrcode-ai-com.github.io/terms/` and `https://qrcode-ai-com.github.io/support/`. They are live after the owner's review; until then, do not cite them in a reviewer answer. Support for a directory plugin happens in its WordPress.org support forum, which the directory creates; the repository's issues at `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` take bug reports.
-
-## Licence and compiled code: the verdict
-
-Not blocked. The sources below were read live on 21 November 2026; the FSF licence list was read again on 24 November 2026 for the MIT and Apache-2.0 entries.
-
-- [Detailed Plugin Guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/) (last updated 11 March 2026), guideline 1: "Although any GPL-compatible license is acceptable, using the same license as WordPress — 'GPLv2 or later' — is strongly recommended." The plugin's own files are MIT. The engine 0.13.0 it includes is `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing, with its GS1 `NOTICE` beside them.
-- The FSF [license list](https://www.gnu.org/licenses/license-list.html) calls the Expat License, which "some people call" the MIT License, "a lax, permissive non-copyleft free software license, compatible with the GNU GPL", and the Apache License 2.0 "compatible with version 3 of the GNU GPL" but "not compatible with GPL version 2". A directory plugin is not required to be GPLv2-only, and this one contains no GPLv2-only code.
-- The [Plugin Directory overview](https://developer.wordpress.org/plugins/wordpress-org/) says plugins "must be compatible with the GNU General Public License v2 or later"; the [2012 licensing update](https://make.wordpress.org/core/2012/04/30/the-plugin-directorys-licensing-guidelines-have-been-updated/) allows "code that is licensed under (or compatible with) version 3 of the GPL". [Common issues](https://developer.wordpress.org/plugins/wordpress-org/common-issues/) asks for "a sole license declared for your code": `MIT` in the header and in `readme.txt`.
-- Plugin Check accepts the identifier: its licence pattern in `includes/Traits/License_Utils.php` (read on 24 November 2026) lists `MIT` among the GPL-compatible names. Plugin Check 2.2.0 (`includes/Traits/License_Utils.php` and `includes/Checker/Checks/Plugin_Repo/Plugin_Readme_Check.php` at tag 2.2.0, read on 11 December 2026) takes one SPDX identifier in `readme.txt`, or several joined by `or`, and refuses an `AND` expression as an invalid license: the header and `readme.txt` therefore name `MIT`, the license of the plugin's own code, and `readme.txt` states the engine's license under Licenses. Plugin Check 2.2.0, run on version 0.1.0 of this zip in WordPress 7.1 on 21 November 2026, answered "No errors found." The workflow runs it again on every change, every category included, with warnings counted as failures.
-- Guideline 4 forbids obfuscated code and asks for "public, maintained access to their source code and any build tools", for example "A link in the readme to the development location". The WebAssembly module is compiled, not obfuscated: `readme.txt` links its source at tag `v0.13.0` and the build script `scripts/build-wasm.sh`, and its `build-info.json` records the compiler, the settings and the module's SHA-256. The block's editor script ships with its source in `src/`. The words WebAssembly and wasm do not appear in the guidelines, and Plugin Check's file type check does not list `.wasm`. Directory plugins already ship `.wasm` files, for example [Squeeze](https://wordpress.org/plugins/squeeze/) and Code Block Pro.
-- Guideline 7 (no contact with outside servers without consent) and guideline 8 (local JavaScript and CSS) hold: the test checks that no request leaves the site.
-
-The residual risk is a reviewer who prefers GPLv2-or-later for the whole plugin. If one asks, the answer is the licences: the plugin's own code is MIT, which the guidelines accept, and the engine is `MIT AND Apache-2.0`, whose Apache-2.0 part the 2012 update accepts as GPLv3-compatible. Version 0.1.0 of this kit, with the engine 0.11.0 under AGPL-3.0-or-later, version 0.1.1, with the MIT engine 0.12.0, and version 0.1.2, with the MIT engine 0.12.3, were never submitted.
-
-## The owner's steps
-
-1. Sign in at `https://login.wordpress.org/` with the account that will own the plugin. Two-factor authentication is required for plugin owners and committers: turn it on in **Edit profile › Account & Security** first.
-2. Open the merged pull request's **integration-wordpress** run in the repository's **Actions** tab. In **Artifacts**, download **wordpress-plugin** and unzip it. Take `qrcode-barcode-scanner-0.1.3.zip` and check its SHA-256 against the value above.
-3. Open `https://wordpress.org/plugins/developers/add/`. Read the guidelines it links, choose the zip, tick the confirmations the form shows, and choose **Upload**. The form is shown only after sign-in, so its exact wording was not read for this kit. Check that the address it announces is `https://wordpress.org/plugins/qrcode-barcode-scanner/`.
-4. Wait for the review email, between 1 and 10 days according to the page. Answer from the same account, by replying to the email. If the review asks how the plugin was made, say that it was developed with AI assistance. A requested change goes through a pull request in this repository; upload the new zip that its workflow builds.
-5. After approval, the email gives the SVN address `https://plugins.svn.wordpress.org/qrcode-barcode-scanner/`. Set an SVN password in **Edit profile › Account & Security** if the email asks for one.
-6. In an empty folder:
-
-   ```sh
-   svn checkout https://plugins.svn.wordpress.org/qrcode-barcode-scanner qrcode-barcode-scanner-svn
-   cd qrcode-barcode-scanner-svn
-   ```
-
-   Unzip the verified zip elsewhere and copy the contents of its `qrcode-barcode-scanner/` folder into `trunk/`. Copy the four files of [directory-assets/](directory-assets/) into `assets/`. Then:
-
-   ```sh
-   svn add --force trunk assets
-   svn propset svn:mime-type image/png assets/*.png
-   svn cp trunk tags/0.1.3
-   svn status
-   svn commit -m "Release 0.1.3" --username <the owner's WordPress.org username>
-   ```
-
-   `svn status` must list only the plugin's 29 files, the four images and the tag. The SVN commit is a commit in WordPress.org's repository: it carries no studio trailer.
-7. Once the directory has processed the commit, open `https://wordpress.org/plugins/qrcode-barcode-scanner/`. Check the name, the icon, the two screenshots and the version 0.1.3. On a test site, search **QR Code & Barcode Scanner** in **Plugins › Add New Plugin**, install it, add the block to a page and read an image.
-8. Open a pull request here that changes the status paragraph of [README.md](README.md) to the directory address, with the date of the listing.
-
-A new version follows the same path: bump the version in the plugin header, `readme.txt`, `block.json` and `package.json`, add a changelog entry, merge, then copy the new build into `trunk/` and `svn cp trunk tags/<version>`.
-
-## Open points
-
-- The QR Code AI pages `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress` and `https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress` that the README links are written by the website team; until they exist, the README is the reference.
-- The plugin has been tested on WordPress Playground in Playwright's Chromium only. A manual check on a hosted site, and in Firefox and Safari, is worth doing before the submission.
+- At most five tags, a short description of 150 characters or fewer, and a `readme.txt` under 10 KB. `npm run inspect` checks the first two.
+- The [plugin guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/) ask for a readme written for people, without repeated keywords. Each link to QR Code AI appears once, in a sentence that says what it is for.
+- Links on the visitor's page stay off until the site owner turns the credit line on.
+- The compiled engine needs a public source: `readme.txt` links the engine source and its build script at the exact version.
+- The block name `qrcode-barcode-scanner/scanner` and the shortcode `[qrcode_barcode_scanner]` are saved in people's pages. They never change.

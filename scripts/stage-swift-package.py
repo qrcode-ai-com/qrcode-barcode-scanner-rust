@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Stage the Swift package as the tree of its own repository, and pack its xcframework.
 
+  stage-swift-package.py pin --engine vX.Y.Z [--checksum SHA256]
   stage-swift-package.py pack XCFRAMEWORK --swift FILE --engine CHECKOUT --out DIR
+  stage-swift-package.py pinned --generated DIR [--published]
   stage-swift-package.py stage --generated DIR [--revision REV] --out OUT
   stage-swift-package.py verify SATELLITE --generated DIR
   stage-swift-package.py gate --ref REF
@@ -14,7 +16,8 @@ by hand, and its zip is an asset of this repository's release `swift-vX.Y.Z`.
 
 bindings/swift/package/satellite.json pins what the package holds: the engine tag it is built
 from, the package version, the release tag and the sha256 of the zip. A new engine is a change
-of that file, reviewed here.
+of that file, reviewed here. `pin` writes it for an engine tag this checkout holds: without
+--checksum it pins no zip yet, and the workflow's first run says which sha256 to record.
 
 `pack` runs where the engine was built (.github/workflows/swift-package.yml, on macOS). It
 writes into DIR the zip of XCFRAMEWORK, every entry sorted with the engine commit's date and
@@ -24,14 +27,18 @@ XCFRAMEWORK must hold at its root the license files the satellite takes from it,
 The xcframework's Info.plist enters the zip in one canonical form, its libraries sorted by
 identifier: `xcodebuild -create-xcframework` lists them in an order that changes between runs.
 
+`pinned` compares the zip DIR records with the pin. Before the version is published they must be
+equal: the refusal prints the `pin` command to run. With --published the pinned zip is already in
+the hands of users and never replaced, so another zip is only reported.
+
 `stage` reads bindings/swift/package at REV (HEAD by default) from git, never from the working
 tree, and writes into an empty OUT the whole tree of the satellite:
 
   - `Package.swift` from `Package.swift.in`, with the release asset's URL and pinned sha256;
   - `Sources/QRCodeBarcodeScanner/`, the generated Swift of DIR, which must come from the pinned
     engine commit;
-  - README.md (its relative links become links to this repository), LICENSE-NOTES.md and
-    `.gitignore`;
+  - README.md (its relative links become links to this repository, and its install line names the
+    pinned version), LICENSE-NOTES.md and `.gitignore`;
   - LICENSE, LICENSING.md and the engine's notices (`LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, the
     GS1 `NOTICE`), byte for byte from the pinned engine commit, the terms the binary target ships
     under;
@@ -70,6 +77,9 @@ GENERATED = "qrcode_ai_scanner_uniffi.swift"
 SOURCES = "Sources/QRCodeBarcodeScanner/" + GENERATED
 # The files of bindings/swift/package that the satellite carries as they are.
 COPIED = ("README.md", "LICENSE-NOTES.md", ".gitignore")
+# The terms LICENSE-NOTES.md states for the pinned engine, and where that engine declares them.
+TERMS = re.compile(r"For engine (\d+\.\d+\.\d+) this is `([^`]+)`")
+DECLARED = "crates/qrcode-ai-scanner-uniffi/Cargo.toml"
 # What the satellite takes from the pinned engine commit, and what the xcframework holds at its
 # root: the MIT license and the guide to the engine's terms, the Apache-2.0 text and the notices of
 # the material its library holds under it, the rxing-derived reader (crates/qrcode-ai-scanner) and
@@ -80,6 +90,7 @@ FROM_ENGINE = {"LICENSE": "LICENSE", "LICENSING.md": "LICENSING.md",
                "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE"}
 LIMIT = 512 * 1024 * 1024
 TAG = re.compile(r"refs/tags/(swift-v(\d+\.\d+\.\d+))")
+INSTALL = re.compile(r'(qrcode-barcode-scanner-swift\.git", from: ")\d+\.\d+\.\d+(")')
 
 
 def read_pin(revision, root=ROOT):
@@ -104,6 +115,32 @@ def read_pin(revision, root=ROOT):
     return pin
 
 
+def write_pin(tag, checksum=None, root=ROOT):
+    """Pin the package to the engine TAG in the working tree; return the pin."""
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+        raise Refused(f"{tag!r} is not an engine tag vX.Y.Z")
+    if checksum is not None and not re.fullmatch(r"[0-9a-f]{64}", checksum):
+        raise Refused("the checksum is not a sha256")
+    try:
+        commit = git("rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}", root=root).decode().strip()
+    except subprocess.CalledProcessError as error:
+        raise Refused(f"this checkout holds no tag {tag}: run git fetch origin tag {tag}") from error
+    # The notes name the pinned engine with its terms. They follow the pin only while the terms are
+    # the same: another license is a change for a person to write.
+    path = root / PACKAGE / "LICENSE-NOTES.md"
+    notes = path.read_text(encoding="utf-8")
+    stated = TERMS.findall(notes)
+    declared = re.search(r'(?m)^license = "([^"]+)"$', git("show", f"{commit}:{DECLARED}", root=root).decode())
+    if len(stated) != 1 or not declared or stated[0][1] != declared[1]:
+        raise Refused(f"LICENSE-NOTES.md states {stated} and {DECLARED} at {tag} declares "
+                      f"{declared[1] if declared else 'no license'}: write the terms of {tag} first")
+    path.write_text(TERMS.sub(f"For engine {tag[1:]} this is `{declared[1]}`", notes), encoding="utf-8")
+    pin = {"schema": "qrscan-swift-pin/1", "version": tag[1:], "engine": {"tag": tag, "commit": commit},
+           "release_tag": f"swift-{tag}", "checksum": checksum}
+    (root / PACKAGE / PIN).write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
+    return pin
+
+
 def asset_url(pin):
     return f"{REPOSITORY}/releases/download/{pin['release_tag']}/{ASSET}"
 
@@ -114,7 +151,7 @@ def read_build(directory):
     try:
         build = json.loads((directory / "build.json").read_text(encoding="utf-8"))
         swift = (directory / GENERATED).read_bytes()
-        build["engine"]["tag"], build["engine"]["commit"], build["swift_sha256"]
+        build["engine"]["tag"], build["engine"]["commit"], build["swift_sha256"], build["asset"]["sha256"]
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise Refused(f"{directory} is not the output of pack: {error}") from error
     if build.get("schema") != BUILD_SCHEMA:
@@ -122,6 +159,19 @@ def read_build(directory):
     if hashlib.sha256(swift).hexdigest() != build["swift_sha256"]:
         raise Refused(f"{GENERATED} is not the file build.json records")
     return build, swift
+
+
+def pinned(generated, published=False, root=ROOT):
+    """Say whether the zip GENERATED records is the pinned one. Before PUBLISHED, it must be."""
+    pin, (build, _) = read_pin("HEAD", root), read_build(generated)
+    built, tag = build["asset"]["sha256"], pin["engine"]["tag"]
+    if built == pin["checksum"]:
+        return f"ok    this run built the pinned zip of {pin['version']} again: {built}"
+    if published:
+        return (f"::warning::{pin['version']} is published with the zip {pin['checksum']} and stays so. This run "
+                f"built {built}: the build changed since, and the next version pins its own zip.")
+    raise Refused(f"{PIN} pins {pin['checksum'] or 'no checksum'} and this run built {built}. To record it: "
+                  f"python3 scripts/stage-swift-package.py pin --engine {tag} --checksum {built}")
 
 
 def render(template, pin):
@@ -164,7 +214,10 @@ def staged(revision, generated, root=ROOT):
         except subprocess.CalledProcessError as error:
             raise Refused(f"{engine_path} is missing at the engine commit {pin['engine']['commit']}") from error
     readme = Satellite("stage-swift-package", SCHEMA, PACKAGE)
-    files["README.md"] = readme.readme(files["README.md"].decode(), commit, files).encode()
+    text, installs = INSTALL.subn(rf"\g<1>{pin['version']}\g<2>", files["README.md"].decode())
+    if not installs:
+        raise Refused("README.md shows no install line of the package")
+    files["README.md"] = readme.readme(text, commit, files).encode()
     if "](../" in files["README.md"].decode():
         raise Refused("README.md still links outside the package")
     record = {"schema": SCHEMA, "engine": {"repository": REPOSITORY, "revision": commit},
@@ -367,20 +420,24 @@ def self_test():
         (repo / "crates/qrcode-ai-scanner").mkdir(parents=True)
         (repo / "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0").write_text("Apache License\n")
         (repo / "crates/qrcode-ai-scanner/THIRD-PARTY.md").write_text("rxing\n")
+        (repo / DECLARED).parent.mkdir(parents=True)
+        (repo / DECLARED).write_text('[package]\nlicense = "MIT"\n')
         run("add", "-A")
         run("commit", "-q", "-m", "engine without the GS1 dictionary")
         older = run("rev-parse", "HEAD").stdout.decode().strip()
         notice = repo / FROM_ENGINE["NOTICE"]
         notice.parent.mkdir(parents=True)
         notice.write_text("GS1 notice\n")
+        (repo / DECLARED).write_text('[package]\nlicense = "MIT AND Apache-2.0"\n')
         run("add", "-A")
         run("commit", "-q", "-m", "engine")
         engine = run("rev-parse", "HEAD").stdout.decode().strip()
         folder = repo / PACKAGE
         folder.mkdir(parents=True)
         (folder / "Package.swift.in").write_bytes((ROOT / PACKAGE / "Package.swift.in").read_bytes())
-        (folder / "README.md").write_text("# Swift\n\nSee [the engine](../../../README.md) and [notes](LICENSE-NOTES.md).\n")
-        (folder / "LICENSE-NOTES.md").write_text("notes\n")
+        (folder / "README.md").write_text("# Swift\n\nSee [the engine](../../../README.md) and [notes](LICENSE-NOTES.md).\n\n"
+                                          '.package(url: "https://example.com/qrcode-barcode-scanner-swift.git", from: "0.0.1")\n')
+        (folder / "LICENSE-NOTES.md").write_text("For engine 1.2.3 this is `MIT AND Apache-2.0`.\n")
         (folder / ".gitignore").write_text(".build/\n")
         pin = {"schema": "qrscan-swift-pin/1", "version": "1.2.3", "engine": {"tag": "v1.2.3", "commit": engine},
                "release_tag": "swift-v1.2.3", "checksum": "a" * 64}
@@ -392,7 +449,7 @@ def self_test():
         generated.mkdir()
         (generated / GENERATED).write_bytes(swift)
         build = {"schema": BUILD_SCHEMA, "engine": {"tag": "v1.2.3", "commit": engine},
-                 "swift_sha256": hashlib.sha256(swift).hexdigest()}
+                 "asset": {"name": ASSET, "sha256": "a" * 64}, "swift_sha256": hashlib.sha256(swift).hexdigest()}
         (generated / "build.json").write_text(json.dumps(build))
 
         revision, count = stage("HEAD", generated, box / "good", repo)
@@ -409,7 +466,18 @@ def self_test():
         check("README links into the engine become absolute",
               f"]({REPOSITORY}/blob/{revision}/README.md)" in (good / "README.md").read_text() and
               "](LICENSE-NOTES.md)" in (good / "README.md").read_text())
+        check("the staged README installs the pinned version", 'swift.git", from: "1.2.3")' in (good / "README.md").read_text())
         check("a fresh stage verifies as itself", verify(good, generated, repo) == (revision, count))
+
+        check("a build that gives the pinned zip again", pinned(generated, root=repo).startswith("ok"))
+        rebuilt = box / "rebuilt"
+        rebuilt.mkdir()
+        (rebuilt / GENERATED).write_bytes(swift)
+        (rebuilt / "build.json").write_text(json.dumps(dict(build, asset={"name": ASSET, "sha256": "b" * 64})))
+        refused("another zip than the pinned one, before the version is published",
+                lambda: pinned(rebuilt, root=repo), f"pin --engine v1.2.3 --checksum {'b' * 64}")
+        check("another zip than a published one is only reported",
+              pinned(rebuilt, True, repo).startswith("::warning::1.2.3 is published with the zip " + "a" * 64))
         refused("a second stage into the same directory", lambda: stage("HEAD", generated, good, repo), "not empty")
         edited = box / "edited"
         edited.mkdir()
@@ -440,6 +508,9 @@ def self_test():
             (folder / PIN).write_text(json.dumps(dict(pin, **change)))
             run("commit", "-q", "-am", label)
             refused(label + " is refused", lambda: stage("HEAD", generated, box / label.replace(" ", "-"), repo), words)
+            if change == {"checksum": None}:
+                refused("no zip pinned yet: the run says which", lambda: pinned(generated, root=repo),
+                        f"pins no checksum and this run built {'a' * 64}")
         (other / GENERATED).write_bytes(swift)
         (other / "build.json").write_text(json.dumps(dict(build, engine={"tag": "v1.2.3", "commit": older})))
         (folder / PIN).write_text(json.dumps(dict(pin, engine={"tag": "v1.2.3", "commit": older})))
@@ -453,6 +524,23 @@ def self_test():
         refused("a file the stage does not place", lambda: stage("HEAD", generated, box / "stray", repo), "does not place")
         (folder / "notes.txt").unlink()
         run("commit", "-q", "-am", "clean")
+
+        run("tag", "v1.2.4", engine)
+        moved = write_pin("v1.2.4", root=repo)
+        check("pin writes the engine tag, its commit and no checksum",
+              json.loads((folder / PIN).read_text()) == moved == {
+                  "schema": "qrscan-swift-pin/1", "version": "1.2.4", "engine": {"tag": "v1.2.4", "commit": engine},
+                  "release_tag": "swift-v1.2.4", "checksum": None})
+        check("pin moves the engine that the license notes name",
+              (folder / "LICENSE-NOTES.md").read_text() == "For engine 1.2.4 this is `MIT AND Apache-2.0`.\n")
+        run("tag", "v1.1.0", older)
+        refused("pin refuses an engine under other terms than the notes state", lambda: write_pin("v1.1.0", root=repo),
+                "write the terms of v1.1.0 first")
+        check("a refused pin writes nothing", json.loads((folder / PIN).read_text()) == moved)
+        check("pin records a checksum", write_pin("v1.2.4", "c" * 64, repo)["checksum"] == "c" * 64)
+        refused("pin refuses a tag the checkout lacks", lambda: write_pin("v9.9.9", root=repo), "holds no tag v9.9.9")
+        refused("pin refuses a branch", lambda: write_pin("main", root=repo), "not an engine tag")
+        run("checkout", "-q", "--", PACKAGE)
 
         check("gate accepts the pinned release tag", gate("refs/tags/swift-v1.2.3", repo)["version"] == "1.2.3")
         refused("gate refuses the engine's tag family", lambda: gate("refs/tags/v1.2.3", repo), "not a tag")
@@ -536,6 +624,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--self-test", action="store_true")
     commands = parser.add_subparsers(dest="command")
+    zero = commands.add_parser("pin")
+    zero.add_argument("--engine", required=True)
+    zero.add_argument("--checksum")
+    five = commands.add_parser("pinned")
+    five.add_argument("--generated", type=pathlib.Path, required=True)
+    five.add_argument("--published", action="store_true")
     one = commands.add_parser("pack")
     one.add_argument("framework", type=pathlib.Path)
     one.add_argument("--swift", type=pathlib.Path, required=True)
@@ -554,7 +648,13 @@ def main(argv=None):
     if args.self_test:
         return self_test()
     try:
-        if args.command == "pack":
+        if args.command == "pin":
+            pin = write_pin(args.engine, args.checksum)
+            zipped = pin["checksum"] or "not pinned yet"
+            print(f"{PACKAGE}/{PIN}: package {pin['version']}, engine {pin['engine']['commit']}, zip {zipped}")
+        elif args.command == "pinned":
+            print(pinned(args.generated, args.published))
+        elif args.command == "pack":
             build = pack(args.framework, args.swift, args.engine, args.out)
             print(json.dumps({key: build[key] for key in ("engine", "asset", "pinned", "reproduced")}, indent=2))
         elif args.command == "stage":

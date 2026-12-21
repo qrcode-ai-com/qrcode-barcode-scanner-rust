@@ -44,6 +44,10 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barc
 
 To make a test image with a known payload, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the payload you encoded to compare it with the scan.
 
+## 0.14.0: the version tag is the listing
+
+The index of 0.14.0 carries the listing keys itself, as every index since 0.12.0 does. [release-0.14.0.json](../docker/v0.14.0/release-0.14.0.json) holds them as `index_annotations`. Artifact Hub reads the page of a tag once, from [LISTING.md](LISTING.md) at the commit that index names, so a correction of the page reaches Artifact Hub with the next image only.
+
 ## 0.13.0: the version tag is the listing
 
 The index of 0.13.0 carries the listing keys itself, as the indexes of 0.12.3, 0.12.2, 0.12.1 and 0.12.0 do. [release-0.13.0.json](../docker/v0.13.0/release-0.13.0.json) holds them as `index_annotations`: the eight OCI annotations of the images, plus creation time `2026-12-10T16:02:32.911658006Z` (the build time of the later of the two images, later than `0.12.3`), license `MIT AND Apache-2.0`, vendor, keywords, logo, maintainer and the address of [LISTING.md](LISTING.md) at commit `56c0dd1a01bc8bf13e36e59c131f47fd40792842`. `oci-publish.yml` writes that index under the tag `0.13.0` after both platform images, so `0.13.0` is both the newest package version and the listing tag. Artifact Hub picks it as the latest version because it is created after `0.12.3`. The images themselves keep only their eight OCI labels.
