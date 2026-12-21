@@ -39,9 +39,8 @@ release or sends a submission is the owner's; no workflow performs it.
 | Package version | `X.Y.Z`, a tag of the satellite repository |
 
 `satellite.json` pins the engine tag, the package version, the release tag `swift-vX.Y.Z` and the
-sha256 of the zip. The pinned engine today is the published engine tag `v0.13.0`, which holds the
-GS1 Barcode Syntax Dictionary under the Apache License 2.0, so the package 0.13.0 is distributed
-under `MIT AND Apache-2.0`, with the GS1 `NOTICE` ([LICENSING.md](../../LICENSING.md)). Engine
+sha256 of the zip. Engine tags from `v0.13.0` hold the GS1 Barcode Syntax Dictionary under the
+Apache License 2.0, so a package built from one is distributed under `MIT AND Apache-2.0`, with the GS1 `NOTICE` ([LICENSING.md](../../LICENSING.md)). Engine
 tags `v0.12.0` to `v0.12.3` were licensed MIT. Engine tags through `v0.11.0` were licensed
 AGPL-3.0-or-later, and a package built from one of them would carry that license (decision 12,
 which is the owner's). Moving the pin to a later engine tag is one reviewed
@@ -69,37 +68,59 @@ Every run of the workflow [Swift package](../../.github/workflows/swift-package.
 
 The job `attach` holds `contents: write` only, in that environment, on a `swift-v*` tag only.
 
-## A release, by the owner
+## A release, in this order
 
-1. Check that `main` holds the change, that `satellite.json` pins the checksum, and that the run
-   of `Swift package` on that commit is green with `build.json` reading `"reproduced": true`.
-2. Check that the satellite repository equals the stage of that commit: the job `satellite`
-   compares it; to refresh it, replace its tree with the `swift-satellite` artifact of the run
-   on `main`, in one commit. After a change of the pinned engine, that run fails its comparison
-   until then: re-run its failed jobs once the satellite holds the stage.
-3. Create the draft release of the tag, targeting that commit `SHA`:
+The engine tag comes first: the package is built from a published engine tag, never from a branch.
+Steps 1 to 3 are ordinary pull request work. Steps 4 to 9 publish, and are the owner's.
+
+1. Once the engine release `vX.Y.Z` is public, move the pin on a branch and open a pull request:
+
+   ```sh
+   git fetch origin tag vX.Y.Z
+   python3 scripts/stage-swift-package.py pin --engine vX.Y.Z
+   ```
+
+   The command writes the engine tag, its commit, the package version and the release tag, names
+   that engine in `LICENSE-NOTES.md` when its license is the one stated there, and
+   empties the checksum. The run of `Swift package` then builds the zip and stops at "Require the
+   pinned zip", which prints the next command with the sha256 it built.
+2. Run that command, `python3 scripts/stage-swift-package.py pin --engine vX.Y.Z --checksum SHA256`,
+   and push. The second run builds everything again from nothing. It is green only when it gets the
+   same zip, and its `build.json` then reads `"reproduced": true`.
+3. Merge the pull request, and wait for a green run of `Swift package` on the merge commit `SHA`
+   (`gh workflow run swift-package.yml --ref main` starts it). Do nothing in the package repository
+   yet: the run says the version is not published and does not compare it.
+4. Create the draft release of the tag, targeting `SHA`:
    `gh release create swift-vX.Y.Z --draft --latest=false --target SHA --title swift-vX.Y.Z --notes-file notes.md`.
-4. Tag that commit and push the tag:
+5. Tag that commit and push the tag:
    `git tag -a swift-vX.Y.Z SHA -m 'Swift package X.Y.Z'`, then `git push origin swift-vX.Y.Z`.
-5. When the run on the tag reaches `attach`, open it, **Review deployments**, select **swift**,
+6. When the run on the tag reaches `attach`, open it, **Review deployments**, select **swift**,
    then **Approve and deploy**. The job uploads the zip and `checksum.txt` into the draft, only
    when the zip is the pinned one, and reads it back.
-6. Publish the draft once its readback is green, without marking it as the latest release:
+7. Publish the draft once its readback is green, without marking it as the latest release:
    `gh release edit swift-vX.Y.Z --draft=false --latest=false --verify-tag`. GitHub marks a newly
    published release as the latest unless told otherwise, and the latest release stays the engine's.
-7. In the satellite repository, tag the commit whose `Package.swift` pins that release:
-   `git tag -a X.Y.Z <commit> -m 'QRCodeBarcodeScanner X.Y.Z'`, then `git push origin X.Y.Z`. A tag
-   is never moved or reused.
-8. In an empty Swift package that depends on
+8. Only now, replace the tree of the package repository with the `swift-satellite` artifact of the
+   tag's run, in one commit, and push it. Then tag that commit:
+   `git tag -a X.Y.Z -m 'QRCodeBarcodeScanner X.Y.Z'` and `git push origin X.Y.Z`. In any other
+   order, someone who installs the package gets a manifest whose zip answers 404. A tag is never
+   moved or reused.
+9. Start `Swift package` on `main` once more. The version is published now, so the run compares the
+   package repository with the stage, file by file, and the zip the release serves with the pin.
+   Then, in an empty Swift package that depends on
    `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", exact: "X.Y.Z")`,
    run `swift package resolve` and `swift build`: SwiftPM must fetch the zip and accept its
-   checksum.
+   checksum. The Swift Package Index reads the new tag by itself.
+
+If the run on the tag builds another zip than the pinned one, the runner's image changed after
+step 2. Nothing was published: delete the draft, keep the tag, and start again from step 2 with the
+next package version. Doing steps 2 to 6 on one day makes that unlikely.
 
 ## The Swift Package Index submission, by the owner
 
 The index lists a public repository with a `Package.swift` at its root, at least one semantic
 version tag, valid `swift package dump-package` output and a package that compiles, so it is sent
-after step 7 above.
+after step 8 above.
 
 1. Open [Add Package(s)](https://github.com/SwiftPackageIndex/PackageList/issues/new?template=add_package.yml)
    on `SwiftPackageIndex/PackageList`.
@@ -118,7 +139,7 @@ badges, given by the package page's sidebar link **Do you maintain this package?
 written in `bindings/swift/package/README.md` here. The tag `0.12.0` keeps its old "Not
 published yet" note, since a tag is never moved. The index shows the README of the
 satellite's default branch, which takes the new text when its tree is replaced with a new
-stage (step 2 above): only `README.md` and `SOURCE.json` change, and no tag or release follows.
+stage of the published version: only `README.md` and `SOURCE.json` change, and no tag or release follows.
 
 Sources: [Add a Package](https://swiftpackageindex.com/add-a-package),
 [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).

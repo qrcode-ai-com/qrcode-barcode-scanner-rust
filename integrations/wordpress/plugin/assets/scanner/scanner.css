@@ -73,6 +73,38 @@
   gap: 0.5em;
 }
 
+/* The chosen image and its results: side by side when there is room, stacked on a phone. */
+.qrbs__reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.qrbs__preview {
+  flex: 0 1 11em;
+  box-sizing: border-box;
+  width: 11em;
+  max-width: 100%;
+  height: auto;
+  max-height: 16em;
+  padding: 0.35em;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 0.5em;
+  background: #fff;
+  object-fit: contain;
+}
+
+.qrbs__preview[hidden] {
+  display: none;
+}
+
+.qrbs__result {
+  flex: 1 1 16em;
+  min-width: 0;
+}
+
+.qrbs__result[data-state="result"] .qrbs__summary,
 .qrbs__result[data-state="error"] .qrbs__summary {
   font-weight: 600;
 }
@@ -81,12 +113,21 @@
   display: grid;
   gap: 0.75em;
   margin: 0.75em 0 0;
-  padding-left: 1.25em;
+  padding: 0;
+  list-style: none;
+}
+
+.qrbs__detections:empty {
+  display: none;
 }
 
 .qrbs__detection {
   display: grid;
   gap: 0.35em;
+  margin: 0;
+  padding: 0.75em 1em;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 0.5em;
 }
 
 .qrbs__meta {
@@ -96,6 +137,7 @@
 
 .qrbs__text {
   display: block;
+  font-size: 1.05em;
   overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -112,7 +154,24 @@
 }
 
 .qrbs__copy {
+  padding: 0.35em 0.9em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875em;
   cursor: pointer;
+}
+
+.qrbs__copy:focus-visible,
+.qrbs__open:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.qrbs__open {
+  font-size: 0.875em;
 }
 
 .qrbs__report pre {

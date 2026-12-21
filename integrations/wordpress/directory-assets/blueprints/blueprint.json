@@ -1,0 +1,16 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "qr-code-ai-qr-barcode-scanner" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Scan a QR code or a barcode', 'post_content' => '<!-- wp:qrcode-barcode-scanner/scanner /-->' ) ); update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $id );"
+    }
+  ]
+}

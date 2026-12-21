@@ -15,6 +15,8 @@ on:
       - .github/workflows/integration-wordpress.yml
       - integrations/wordpress/**
       - fixtures/symbology/mixed-code128-qr.png
+      - fixtures/symbology/code128-stock-4827.png
+      - fixtures/clean/gen_v5_q.png
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
   push:
@@ -23,6 +25,8 @@ on:
       - .github/workflows/integration-wordpress.yml
       - integrations/wordpress/**
       - fixtures/symbology/mixed-code128-qr.png
+      - fixtures/symbology/code128-stock-4827.png
+      - fixtures/clean/gen_v5_q.png
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
 
@@ -79,6 +83,9 @@ jobs:
           for receipt in integrations/wordpress/build/acceptance/*/receipts/*.json; do
             python3 scripts/destination-acceptance.py check "$receipt"
           done
+      # The folder scripts/publish-svn.sh uploads: trunk, the version's tag and the directory assets.
+      - name: Lay out the WordPress.org SVN folder
+        run: npm run svn
       - name: Rebuild in two time zones and compare
         run: npm run test:reproduce
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -89,9 +96,10 @@ jobs:
             integrations/wordpress/build/*.zip
             integrations/wordpress/build/*.json
             integrations/wordpress/build/SHA256SUMS
-            integrations/wordpress/build/qrcode-barcode-scanner
+            integrations/wordpress/build/qr-code-ai-qr-barcode-scanner
             integrations/wordpress/build/acceptance
             integrations/wordpress/build/screenshots
+            integrations/wordpress/build/svn
           if-no-files-found: error
 
   plugin-check:
@@ -119,7 +127,7 @@ jobs:
       # strict makes a warning fail the job, as the directory's reviewers read them.
       - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
-          build-dir: integrations/wordpress/build/qrcode-barcode-scanner
+          build-dir: integrations/wordpress/build/qr-code-ai-qr-barcode-scanner
           include-experimental: 'true'
           strict: 'true'
 
