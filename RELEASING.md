@@ -1190,7 +1190,9 @@ python3 scripts/release-fanout.py check --list lines
 
 `render` makes that manifest the one `distribution/releases/pins.toml` names,
 then rewrites the install lines, the links to the release, the recipes with
-their hashes and the consumer checks of the release. It leaves what a
+their hashes and the consumer checks of the release. It also writes the crate
+lists, changelog entries and dates of the package recipes, from the `Cargo.lock`
+of the release commit: fetch the tag first (`git fetch origin tag vX.Y.Z`). It leaves what a
 destination holds until its own publication, and every statement of history.
 `--list lines` prints the lines no program can rewrite, such as the engine line
 the Go and PHP packages accept: read each one. Then read the diff. The
@@ -1198,6 +1200,45 @@ workflows of the recipes and of the consumers run on that pull request against
 the public release, which qualifies each recipe before its own tag is cut
 ([`distribution/releases/README.md`](distribution/releases/README.md) lists what
 stays by hand).
+
+## Package manager recipes
+
+The recipes of `distribution/` follow the public release: `render --engine`
+moves them (see [the release manifest](#release-manifest--every-public-hash-in-one-file)),
+and that pull request builds each one with its own package manager
+(`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
+`chocolatey-consumer.yml`). Publish only what a green run on `main` built. Each step
+below is the owner's, with the owner's account.
+
+| Destination | Publication of version X.Y.Z |
+| --- | --- |
+| Debian, Fedora | A release `linux-packages-vX.Y.Z` and a release `rpm-packages-vX.Y.Z`, not marked latest, with the `debian-package-*` and `fedora-package-*` artifacts of the build run and their SHA-256 list. |
+| AppImage | See below. |
+| Chocolatey | `choco push qrcode-barcode-scanner.X.Y.Z.nupkg --source https://push.chocolatey.org/`, then wait for moderation. |
+| Homebrew, Scoop | A pull request in `homebrew-tap` and in `scoop-bucket` with the version and the hashes of the manifest. |
+| JSR | `stage-jsr-package.py stage --out DIR`, then `npx deno publish` in DIR and the authorization in the browser. |
+| Snap Store | `snapcraft login`, once `snapcraft register qrcode-barcode-scanner`, then `snapcraft upload --release=stable FILE.snap` for each architecture of the run's artifacts. |
+| openSUSE Build Service | In a home project: `osc mkpac qrcode-barcode-scanner`, copy the three files of `distribution/obs`, `osc service manualrun`, `osc addremove`, `osc commit`. |
+| Launchpad PPA | `prepare-source.sh noble DIR`, `debsign` on the `_source.changes` file, `dput ppa:OWNER/qrcode-barcode-scanner` on it, then the same for `resolute`. |
+| conda-forge | A commit on the branch of each open pull request; after the merge, the bot of the feedstock proposes each version. |
+| Termux | Nothing: the update job of TUR follows each `vX.Y.Z` release. A change of the build steps is a pull request to TUR. |
+| Nix | Nothing: the flake is public once the pull request is merged. |
+| Alpine | The owner updates the merge request or the aport, in his own words, then copies its file to `distribution/alpine/APKBUILD`. |
+
+Alpine closes a request that relays an AI tool. Gentoo refuses content made
+with one. Nixpkgs asks for a responsible person, a disclosure, and texts that
+hold no model output. No agent writes to these projects.
+
+**AppImage.** Its update information names the tag `appimage-latest`, because
+the latest release of this repository is the engine, which holds no AppImage.
+
+1. Take the two `.AppImage` files and their `.zsync` files from a green run of
+   `appimage.yml` on `main`, and write the SHA-256 list of the four.
+2. Create the release `appimage-vX.Y.Z` with the five files, not marked latest.
+3. Put the same files on the release `appimage-latest`, not marked latest, and
+   delete the files of the version before. The first time, create that release.
+4. Start `appimage.yml` with `release_tag=appimage-vX.Y.Z`: it judges the public
+   files. Then move the download command of `distribution/appimage/README.md`.
 
 ## Independent MCP npm releases
 

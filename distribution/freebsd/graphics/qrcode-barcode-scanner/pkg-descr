@@ -3,5 +3,5 @@ report. It works offline: no account, no upload and no network access.
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode,
 EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF,
-GS1 DataBar and Telepen. The report keeps the payload bytes and the position
+GS1 DataBar, GS1 DataBar Expanded and Telepen. The report keeps the payload bytes and the position
 of each code, and gives each QR code a scannability score.
