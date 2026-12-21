@@ -7,18 +7,18 @@
   </a>
 </p>
 
-# QR Code and Barcode Scanner · Obsidian plugin
+# QR Code and Barcode Scanner for Obsidian
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
 <div>
-<a href="https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20%C2%B7%20Obsidian%20plugin%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Obsidian%20plugin%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%20and%20writes%20their%20text%20into%20a%20note%20when%20you%20ask.%20The%20scan%20runs%20on%20your%20device%2C%20in%20the%20published%20WebAssembly%20engine%20that%20the%20plugin%20carries.%20It%20makes%20no%20network%20request%20and%20never%20opens%20a%20decoded%20link.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg" alt="ChatGPT" align="left" hspace="2"></a>
-<a href="https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20%C2%B7%20Obsidian%20plugin%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Obsidian%20plugin%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%20and%20writes%20their%20text%20into%20a%20note%20when%20you%20ask.%20The%20scan%20runs%20on%20your%20device%2C%20in%20the%20published%20WebAssembly%20engine%20that%20the%20plugin%20carries.%20It%20makes%20no%20network%20request%20and%20never%20opens%20a%20decoded%20link.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg" alt="Claude" align="left" hspace="2"></a>
+<a href="https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20for%20Obsidian%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%2C%20then%20insert%20their%20exact%20text%20into%20the%20note.%20The%20scan%20runs%20on%20your%20device%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20and%20a%20decoded%20link%20is%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg" alt="ChatGPT" align="left" hspace="2"></a>
+<a href="https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20for%20Obsidian%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%2C%20then%20insert%20their%20exact%20text%20into%20the%20note.%20The%20scan%20runs%20on%20your%20device%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20and%20a%20decoded%20link%20is%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg" alt="Claude" align="left" hspace="2"></a>
 <a href="https://gemini.google.com/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg" alt="Gemini" align="left" hspace="2"></a>
-<a href="https://grok.com/?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20%C2%B7%20Obsidian%20plugin%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Obsidian%20plugin%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%20and%20writes%20their%20text%20into%20a%20note%20when%20you%20ask.%20The%20scan%20runs%20on%20your%20device%2C%20in%20the%20published%20WebAssembly%20engine%20that%20the%20plugin%20carries.%20It%20makes%20no%20network%20request%20and%20never%20opens%20a%20decoded%20link.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg" alt="Grok" align="left" hspace="2"></a>
-<a href="https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20%C2%B7%20Obsidian%20plugin%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Obsidian%20plugin%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%20and%20writes%20their%20text%20into%20a%20note%20when%20you%20ask.%20The%20scan%20runs%20on%20your%20device%2C%20in%20the%20published%20WebAssembly%20engine%20that%20the%20plugin%20carries.%20It%20makes%20no%20network%20request%20and%20never%20opens%20a%20decoded%20link.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg" alt="Perplexity" align="left" hspace="2"></a>
+<a href="https://grok.com/?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20for%20Obsidian%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%2C%20then%20insert%20their%20exact%20text%20into%20the%20note.%20The%20scan%20runs%20on%20your%20device%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20and%20a%20decoded%20link%20is%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg" alt="Grok" align="left" hspace="2"></a>
+<a href="https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20and%20Barcode%20Scanner%20for%20Obsidian%20%28integrations%2Fobsidian%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20of%20your%20vault%2C%20then%20insert%20their%20exact%20text%20into%20the%20note.%20The%20scan%20runs%20on%20your%20device%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20and%20a%20decoded%20link%20is%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fobsidian%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fobsidian%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg" alt="Perplexity" align="left" hspace="2"></a>
 <a href="https://copilot.com/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg" alt="Copilot" align="left" hspace="2"></a>
 <a href="https://chat.deepseek.com/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg" alt="DeepSeek" align="left" hspace="2"></a>
 <a href="https://www.meta.ai/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg" alt="Meta AI" align="left" hspace="2"></a>
@@ -35,67 +35,54 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code and Barcode Scanner · Obsidian plugin (integrations/obsidian/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): This Obsidian plugin reads the QR codes and barcodes in an image of your vault and writes their text into a note when you ask. The scan runs on your device, in the published WebAssembly engine that the plugin carries. It makes no network request and never opens a decoded link. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/obsidian/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/obsidian https://qrcode-ai.com/en-US/barcode-scanner/integrations/obsidian https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code and Barcode Scanner for Obsidian (integrations/obsidian/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Scan the QR codes and barcodes in an image of your vault, then insert their exact text into the note. The scan runs on your device and works offline: no account, no upload, and a decoded link is never opened. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/obsidian/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/obsidian https://qrcode-ai.com/en-US/barcode-scanner/integrations/obsidian https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-This Obsidian plugin reads the QR codes and barcodes in an image of your vault and writes their text into a note when you ask. The scan runs on your device, in the published WebAssembly engine that the plugin carries. It makes no network request and never opens a decoded link.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read the same codes in a browser. The [QR code scanner guide for Obsidian](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/obsidian) and the [barcode scanner guide for Obsidian](https://qrcode-ai.com/en-US/barcode-scanner/integrations/obsidian) show this plugin in a vault, step by step.
-
-To make a test image, encode a known text with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save the picture in your vault and embed it in a note. The plugin should give back exactly the text you encoded, leading zeros included.
-
-Its own repository, [`qrcode-ai-com/qrcode-barcode-scanner-obsidian`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-obsidian), has been public since 20 November 2026, and its tests pass there. Since 20 November 2026 the plugin is listed in [Obsidian's community plugins](https://community.obsidian.md/plugins/qrcode-barcode-scanner), under the QR Code AI organization. To run a change before it is released, build it from this folder and install it by hand, as written below.
-
-## How it works
+Scan the QR codes and barcodes in an image of your vault, then insert their exact text into the note. The scan runs on your device and works offline: no account, no upload, and a decoded link is never opened.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-dark.gif?v=50f76ea0d290">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076" alt="Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result." width="100%">
-  </picture>
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=80c11a30b70d" alt="Obsidian in three steps: the command Scan an image in this note, the window that lists the QR code https://qrc-ai.com/76xMa and the Code 128 barcode STOCK-4827, and the two texts inserted into the note" width="100%">
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture shows the three steps of the package route. In Obsidian they are:
-
-1. Install and enable the plugin. The engine starts on the first scan, from the module inside `main.js`.
-2. Embed or link an image in a note, then run **Scan an image in this note** from the command palette.
-3. Read the codes in the window that opens. Choose **Insert into** the note, or **Copy**. Nothing is written before you choose.
-
 ## Install
 
-In Obsidian, open **Settings → Community plugins**, choose **Browse**, search for **QR Code and Barcode Scanner**, then install and enable it. Obsidian downloads the release files of the plugin's repository.
+1. In Obsidian, open **Settings → Community plugins** and choose **Browse**.
+2. Search for **QR Code and Barcode Scanner**, then choose **Install** and **Enable**.
 
-To install a build of this folder instead, build `main.js` with Node.js 22 or later, in this folder: `integrations/obsidian` of the engine repository, or the root of the plugin repository.
+You can also start from its [page in the Obsidian directory](https://community.obsidian.md/plugins/qrcode-barcode-scanner).
 
-```sh
-npm ci
-npm run build
-```
+## Scan your first image
 
-Then copy `main.js`, `manifest.json` and `styles.css` into the folder `.obsidian/plugins/qrcode-barcode-scanner/` of your vault. Restart Obsidian, open **Settings → Community plugins** and turn on **QR Code and Barcode Scanner**.
+1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in your vault and embed it in a note. It holds one QR code and one Code 128 barcode.
+2. Open the command palette and run **Scan an image in this note**.
+3. Read the codes in the window that opens, then choose **Insert into** the note, or **Copy**. Nothing is written before you choose.
 
-## Use
-
-The plugin adds two commands and one menu item:
-
-- **Scan an image in this note** reads the image the note embeds or links. When the note holds several images, a list opens; the image on the cursor line comes first.
-- **Scan the open image** reads the image open in the current tab.
-- **Scan for QR codes and barcodes**, in the menu of an image file, reads that file.
-
-The window shows each code with its format and its exact text. **Insert into** writes them at the cursor of the note, on lines of their own. **Copy** writes the same text to the system clipboard instead. With the mixed test image, the list looks like this:
+The note then holds these two lines, character for character:
 
 ```markdown
 - QR Code: `https://qrc-ai.com/76xMa`
 - Code 128: `STOCK-4827`
 ```
 
-In the settings, **Inserted text** can write a callout instead:
+To try your own labels, make a code whose text you know. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contact cards and more, and the [link to QR code page](https://qrcode-ai.com/en-US/qr-code-generator/link) turns the address of a page into a code. The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail and stock labels, and its [Code 128 page](https://qrcode-ai.com/en-US/barcode-generator/code-128) takes letters and digits such as `STOCK-4827`. The plugin must give back exactly the text you encoded, leading zeros included.
+
+The [QR code guide for Obsidian](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/obsidian) and the [barcode guide for Obsidian](https://qrcode-ai.com/en-US/barcode-scanner/integrations/obsidian) show each step in a vault.
+
+## Commands
+
+- **Scan an image in this note** reads the image the note embeds or links. When the note holds several images, a list opens; the image on the cursor line comes first.
+- **Scan the open image** reads the image open in the current tab.
+- **Scan for QR codes and barcodes**, in the menu of an image file, reads that file.
+
+## Settings
+
+**Inserted text** writes a list, as above, or a callout:
 
 ```markdown
 > [!info] Codes in mixed-code128-qr.png
@@ -103,24 +90,7 @@ In the settings, **Inserted text** can write a callout instead:
 > - Code 128: `STOCK-4827`
 ```
 
-Decoded text comes from an image anyone can make. The plugin therefore writes it inside code spans, so a link, an embed or HTML in a code stays plain text in your note. Text on several lines goes in a fenced block.
-
-**Scan profile** sets how long the engine searches. Full, the default, searches longest and reads the most damaged codes. Fast and Frame stop sooner; when they run out of time, the window says so, because an empty result is then not final.
-
-## What it returns
-
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come back in the same report, each with its format and its exact text. The plugin keeps the format and the text. A code whose bytes are not all text is marked as incomplete, so you know to check it against the image.
+**Scan profile** sets how long the plugin searches. Full, the default, searches longest and reads the most damaged codes. Fast and Frame stop sooner. When they run out of time, the window says so, because an empty result is then not final.
 
 ## What it reads
 
@@ -135,66 +105,51 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-Codes of different formats in one image come back in one report.
+It reads PNG, JPEG, WebP and GIF files, and 20 code formats. Codes of different formats in one image come back together.
 
-- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
-- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
-- Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail barcodes: EAN-13, EAN-8, UPC-A, UPC-E
+- Other barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
-The plugin reads PNG, JPEG, WebP and GIF files. The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
-## The same engine in other runtimes
+## Private and safe by default
 
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
+The plugin makes no network request, needs no account and collects nothing. The scanner engine travels inside `main.js`, which is why that file weighs about 3 MB.
 
-This plugin embeds the browser package. The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder: each one starts `qrscan` and hands you its report. Every route is listed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
+Anyone can make an image, so the plugin does not trust the text it holds. It writes each text inside a code span, or in a fenced block when it has several lines, so a link, an embed or HTML in a code stays plain text in your note. A code whose bytes are not all text is marked, so you know to check it against the image.
 
-## On your device, on desktop and mobile
+Only **Copy** uses the system clipboard, to write the codes there. The plugin never reads it.
 
-The plugin makes no network request, needs no account and collects nothing. The engine runs inside Obsidian, from the module embedded in `main.js`, so the plugin works offline.
+It uses no desktop-only module, so it also installs in Obsidian on a phone or a tablet. Obsidian waits while a scan runs.
 
-Only **Copy** uses the system clipboard: when you choose it, the plugin writes the codes there, in the Markdown it would insert. The plugin never reads the clipboard, and nothing else in it writes there.
+## Without a vault
 
-It uses no Node.js or Electron module, so the manifest allows mobile. The scan holds Obsidian while it runs: on the test image it takes about half a second on a recent Mac. `main.js` weighs about 3 MB, because the engine travels inside it.
+For a picture that is not in your vault, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera or an image in the browser, with no account. For a printed label, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline on iPhone and Android.
 
-## Tests
+The same engine is a package for Rust, Node.js, the browser and Python, and a command line called `qrscan`. Every install route is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
 
-In the same folder:
+## For contributors
+
+The source lives in `integrations/obsidian` of the [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/obsidian); send changes there. The [plugin repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-obsidian) is written from it by `scripts/stage-obsidian-satellite.py`, and its `SOURCE.json` names the commit and the SHA-256 of every file.
+
+In either folder, with Node.js 22 or later:
 
 ```sh
 npm ci
 npm run typecheck
 npm test
+npm run build
 ```
 
-`npm test` builds `main.js`, loads it the way Obsidian does and drives its commands against a stand-in for the Obsidian API. It scans the mixed test image in the fast, frame and full profiles, and checks the inserted text, the notices for a missing or unreadable image, the image list and the settings. Every network call is refused and counted.
+`npm test` builds `main.js`, loads it the way Obsidian does and drives its commands against a stand-in for the Obsidian API, with every network call refused. With Playwright's browsers installed (`npx playwright-core install chromium webkit`), it also runs `main.js` in Chromium and WebKit, the engines of Obsidian on desktop, Android, iPhone and iPad.
 
-With Playwright's own browsers installed (`npx playwright-core install chromium webkit`), the tests also run `main.js` in Chromium and WebKit, the engines of Obsidian on desktop, Android, iPhone and iPad. CI sets `QRSCAN_OBSIDIAN_BROWSERS=required`, so a missing browser fails instead of skipping.
-
-## Its own repository
-
-Obsidian installs a plugin from the releases of a GitHub repository. This folder is therefore staged as the repository `qrcode-ai-com/qrcode-barcode-scanner-obsidian`, whose content is never edited by hand. From the root of the engine repository:
-
-```sh
-python3 scripts/stage-obsidian-satellite.py stage --out /absolute/empty/folder
-python3 scripts/stage-obsidian-satellite.py verify /absolute/empty/folder
-```
-
-The stage reads one commit, checks the manifest against the community directory rules and writes `SOURCE.json` with the sha256 of every file. The workflows of [mirror/](mirror/test.yml) become the repository's own: its tests, and a release that a tag such as `1.0.0` starts. That release builds `main.js`, runs the tests, attests the build provenance of `main.js` and `styles.css`, and opens a draft with `main.js`, `manifest.json` and `styles.css`. To check a downloaded file against its attestation: `gh attestation verify main.js --repo qrcode-ai-com/qrcode-barcode-scanner-obsidian`.
+To install your build, copy `main.js`, `manifest.json` and `styles.css` into `.obsidian/plugins/qrcode-barcode-scanner/` of your vault, restart Obsidian and turn the plugin on. To check a file you downloaded from a release: `gh attestation verify main.js --repo qrcode-ai-com/qrcode-barcode-scanner-obsidian`.
 
 ## Licenses of what you install
 
-The plugin source is MIT, in [LICENSE](LICENSE). `main.js` also embeds the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. The texts the engine package ships close `main.js` and sit beside it as [ENGINE-LICENSE](../../LICENSE), [ENGINE-LICENSE-APACHE-2.0](../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), [ENGINE-NOTICE](../../crates/qrcode-ai-gs1/NOTICE) and [ENGINE-THIRD-PARTY.md](ENGINE-THIRD-PARTY.md). The source of that engine version is the tag `v0.13.0` of the [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). Plugin release 1.0.5 embeds engine 0.12.3, release 1.0.4 engine 0.12.1 and release 1.0.3 engine 0.12.0, all MIT. Plugin releases up to 1.0.2 embed engine 0.11.0, which keeps its AGPL-3.0-or-later license in those releases.
+The plugin source is MIT, in [LICENSE](LICENSE). `main.js` also embeds the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. The texts the engine package ships close `main.js` and sit beside it as [ENGINE-LICENSE](../../LICENSE), [ENGINE-LICENSE-APACHE-2.0](../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), [ENGINE-NOTICE](../../crates/qrcode-ai-gs1/NOTICE) and [ENGINE-THIRD-PARTY.md](ENGINE-THIRD-PARTY.md). The source of that engine version is the tag [`v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the engine repository. Releases up to 1.0.2 embed engine 0.11.0, which keeps its AGPL-3.0-or-later license in those releases.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

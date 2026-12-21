@@ -128,9 +128,8 @@ AppImage packages. It reads `Cargo.lock` from the commit of the release, so fetc
 `render` writes only the `tree` and `engine` mentions and the pinned values. It cannot write:
 
 - a `held` mention. Each destination moves with its own publication, one at a time;
-- a line that names a release line without its last number, such as "the 0.11 changelog" or
-  the engine line that the Go and PHP packages accept. `check --list lines` prints them: read
-  them at each release;
+- a line that names a release line without its last number, such as "the 0.11
+  changelog". `check --list lines` prints them: read them at each release;
 - a lock file. Regenerate it with its package manager.
 
 The program's self-test rehearses the next release of this repository in memory: it moves the

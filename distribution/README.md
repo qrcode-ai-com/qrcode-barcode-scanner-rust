@@ -388,7 +388,7 @@ a fresh engine 0.13.0.
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0) | 0.13.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0) | 0.13.0 | GNU/Linux x86_64 and aarch64, C library 2.28 or later |
-| [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.13.0 | Linux AMD64 and ARM64 |
+| [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.14.0 | Linux AMD64 and ARM64 |
 
 Install `qrscan` through Homebrew.
 
@@ -430,11 +430,12 @@ is one file that runs `qrscan` with nothing to install. The [AppImage page](appi
 gives the commands, for hosts without FUSE too. The
 [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
 
-For containers, use the [public GHCR image 0.13.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
-on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.13.0/README.md#run-the-public-image)
+For containers, use the [public GHCR image 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.14.0/README.md#run-the-public-image)
 shows how to scan an image locally using the verified index digest. Both
-[native public consumers](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48615973796)
-pulled anonymously and ran the exact-content regression checks. The earlier MIT
+[native public consumers](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50921662604)
+pulled anonymously and ran the exact-content regression checks. The previous image stays
+available with an older C library ([guide](docker/v0.13.0/README.md#run-the-public-image)). The earlier MIT
 images stay available; see the [0.12.3](docker/v0.12.3/README.md#run-the-public-image), [0.12.2](docker/v0.12.2/README.md#run-the-public-image), [0.12.1](docker/v0.12.1/README.md#run-the-public-image) and [0.12 container guides](docker/v0.12/README.md#run-the-public-image). The earlier AGPL
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
