@@ -5,3 +5,8 @@
 qrcode-barcode-scanner source: unpack-message-for-orig qrcode-barcode-scanner_*.orig-vendor.tar.xz . ar failed for vendor/winapi-*-pc-windows-gnu-*/lib/*.a
 qrcode-barcode-scanner source: source-contains-prebuilt-windows-binary [vendor/libloading-*/tests/*.dll]
 qrcode-barcode-scanner source: source-is-missing [vendor/oorandom-*/tarpaulin-report.html]
+# Two example pages hold a very long line, which lintian reads as a generated file without its
+# source. prefill.html is written by build-prefill.py, in the same folder. index.html is written
+# by hand, and one of its links holds a long question.
+qrcode-barcode-scanner source: source-is-missing [examples/codepen/prefill.html]
+qrcode-barcode-scanner source: source-is-missing [examples/web-vite/index.html]

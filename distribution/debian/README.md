@@ -89,6 +89,26 @@ distribution/debian/build.sh arm64 ./input ./out
 
 `d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f`.
 
+## What an official Debian package needs
+
+Debian packages each Rust crate on its own, so a `qrscan` package in the Debian archive needs its crates there first. On Linux, `qrscan` 0.14.0 uses 92 crates from crates.io. On 21 December 2026, Debian sid had 81 of them in a compatible version.
+
+7 crates are in sid only in another major version:
+
+| Crate | Used here | In Debian sid |
+| --- | --- | --- |
+| `anstream` | 1.0.0 | 0.6.21 |
+| `anstyle-parse` | 1.0.0 | 0.2.7 |
+| `base64` | 0.22.1 | 0.23.1 |
+| `hashbrown` | 0.17.1 | 0.14.5, 0.16.1 |
+| `lru` | 0.18.5 | 0.16.4 |
+| `miniz_oxide` | 0.8.9 | 0.9.1 |
+| `weezl` | 0.1.12 | 0.2.1 |
+
+4 crates are not in sid: `qrcode-ai-rxing` 0.10.1, `rxing-one-d-proc-derive` 0.9.0, `core_detect` 1.0.0 and `multiversion_no_op` 1.0.0.
+
+This list compares names and versions of the normal and build dependencies. It does not compare crate features or test dependencies. The [Ubuntu source package](../ppa/README.md) builds today with a copy of the crates beside the source.
+
 ## What it reads
 
 <p align="center">

@@ -16,7 +16,7 @@
     <tags>qr-code barcode code128 data-matrix scanner cli portable windows x64</tags>
     <summary>Read QR codes and barcodes from local images with the qrscan CLI.</summary>
     <description><![CDATA[
-![QR Code & Barcode Scanner on Chocolatey](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-chocolatey-light.gif?v=9fff66062c89)
+![QR Code & Barcode Scanner on Chocolatey](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-chocolatey-light.gif?v=9c894e7f6575)
 
 `qrscan` reads QR codes and barcodes from image files on your PC and prints one JSON report. It works offline: no image leaves your machine. This portable package holds the official Windows x64 program and its licenses.
 

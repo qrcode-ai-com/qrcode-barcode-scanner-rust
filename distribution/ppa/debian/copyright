@@ -13,6 +13,12 @@ Files: *
 Copyright: SuperNovae Studio (QR Code AI), Thibaut Mélen and Nicolas Cella
 License: MIT and Apache-2.0
 
+Files: distribution/appimage/qrcode-barcode-scanner.appdata.xml
+Copyright: SuperNovae Studio (QR Code AI), Thibaut Mélen and Nicolas Cella
+License: CC0-1.0
+Comment: This AppStream file describes the program. The program itself keeps
+ the license of the stanza above.
+
 Files: vendor/*
 Copyright: the authors of each vendored crate, as stated in its Cargo.toml
 License: Apache-2.0 and MIT and BSD-3-Clause and ISC and Zlib
@@ -24,6 +30,10 @@ Comment: Each crate keeps the license expression of its Cargo.toml and its own
 Files: debian/*
 Copyright: QR Code AI / SuperNovae Studio
 License: MIT
+
+License: CC0-1.0
+ On Debian and Ubuntu systems the full text is in
+ /usr/share/common-licenses/CC0-1.0.
 
 License: Apache-2.0
  Licensed under the Apache License, Version 2.0. On Debian and Ubuntu systems

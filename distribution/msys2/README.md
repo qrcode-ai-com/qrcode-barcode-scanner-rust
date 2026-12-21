@@ -49,11 +49,13 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-In a UCRT64 shell of MSYS2, from a checkout of this repository:
+In a UCRT64 shell of MSYS2, from a checkout of this repository, build in a folder with a short path. The build writes deep folders, and `dlltool` cannot open a path over 260 characters:
 
 ```sh
 pacman -S --needed base-devel mingw-w64-ucrt-x86_64-jq
-cd distribution/msys2/mingw-w64-qrcode-barcode-scanner
+mkdir -p /c/_
+cp distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD /c/_/
+cd /c/_
 MINGW_ARCH=ucrt64 makepkg-mingw --syncdeps --noconfirm
 pacman -U ./*.pkg.tar.zst
 ```

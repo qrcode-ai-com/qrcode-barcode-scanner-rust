@@ -45,7 +45,7 @@ Help me understand QR Code & Barcode Scanner source package for Ubuntu (distribu
 The [Debian and Ubuntu package](../debian/README.md) of the release installs with `apt` and compiles nothing. To build the source package instead, on Ubuntu 24.04, from a checkout of this repository:
 
 ```sh
-sudo apt install cargo-1.97 rustc-1.97 debhelper devscripts
+sudo apt install build-essential cargo-1.97 rustc-1.97 debhelper devscripts
 PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$PWD/ppa"
 cd ppa/qrcode-barcode-scanner-0.14.0
 dpkg-buildpackage --build=binary --unsigned-changes

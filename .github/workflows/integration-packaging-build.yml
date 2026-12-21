@@ -268,8 +268,8 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cargo-1.97 rustc-1.97 debhelper devscripts \
-            dpkg-dev xz-utils
+          sudo apt-get install -y --no-install-recommends build-essential cargo-1.97 rustc-1.97 \
+            debhelper devscripts dpkg-dev xz-utils
           PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$RUNNER_TEMP/ppa"
           cd "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-$VERSION"
           sudo unshare --net sudo --user "$USER" dpkg-buildpackage --build=binary --unsigned-changes
@@ -314,11 +314,14 @@ jobs:
           pacman --noconfirm -S --needed base-devel mingw-w64-ucrt-x86_64-jq
       - name: build the package with makepkg-mingw
         run: |
-          cd distribution/msys2/mingw-w64-qrcode-barcode-scanner
+          # dlltool opens no path over 260 characters, and Cargo writes deep ones.
+          mkdir -p /c/_
+          cp distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD /c/_/
+          cd /c/_
           makepkg-mingw --syncdeps --noconfirm --noprogressbar
       - name: install it and scan
         run: |
-          pacman --noconfirm -U distribution/msys2/mingw-w64-qrcode-barcode-scanner/*.pkg.tar.zst
+          pacman --noconfirm -U /c/_/*.pkg.tar.zst
           test "$(qrscan --version | tr -d '\r')" = "qrscan $VERSION"
           test -s /ucrt64/share/licenses/qrcode-barcode-scanner/NOTICE
           qrscan --budget-ms 0 "$FIXTURE" >scan.json
