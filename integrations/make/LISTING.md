@@ -1,6 +1,6 @@
 # Make listing
 
-State on 21 November 2026: source and tests in this folder, **not deployed to Make**. No Make
+State on 21 December 2026: source and tests in this folder, **not deployed to Make**. No Make
 account, app or origin exists for it yet, and `makecomapp.json` holds no origin. **Blocked on a
 hosted endpoint, owner decision 11**: the app calls a scan service. The HTTP service of this
 repository is released since 24 November 2026, as a public image,
@@ -55,9 +55,9 @@ and a review request are not done by automation.
 | Service URL | `https://qrcode-ai.com/` |
 | API documentation link | The scan service's guide in this repository, `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/http/README.md`. |
 | Support contact | The owner's support address at `qrcode-ai.com`. |
-| Privacy policy | `https://qrcode-ai-com.github.io/privacy/`, live after the owner's review. |
-| Terms | `https://qrcode-ai-com.github.io/terms/`, live after the owner's review. |
-| Support page | `https://qrcode-ai-com.github.io/support/`, live after the owner's review. |
+| Privacy policy | `https://qrcode-ai-com.github.io/privacy/` |
+| Terms | `https://qrcode-ai-com.github.io/terms/` |
+| Support page | `https://qrcode-ai-com.github.io/support/` |
 
 ## Owner steps
 
