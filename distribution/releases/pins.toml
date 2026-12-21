@@ -170,6 +170,7 @@ paths = [
   "integrations/**",
   ".github/workflows/integration-apify.yml",
   "skills/**",
+  "scripts/agents-release.py",
   "scripts/mcp-release.py",
   "scripts/test-mcp-release.py",
   ".github/workflows/ecosystem-checks.yml",

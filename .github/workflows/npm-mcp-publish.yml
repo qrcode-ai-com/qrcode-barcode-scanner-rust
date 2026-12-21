@@ -10,6 +10,7 @@ on:
       - "integrations/mcp/**"
       - "scripts/mcp-release.py"
       - "scripts/test-mcp-release.py"
+      - "scripts/agents-release.py"
       - "scripts/check-publish-guards.py"
       - ".github/workflows/npm-mcp-publish.yml"
   workflow_dispatch:
@@ -62,6 +63,7 @@ jobs:
       - name: negative release boundary tests and workflow guard
         run: |
           python3 scripts/test-mcp-release.py
+          python3 scripts/agents-release.py --self-test
           python3 scripts/check-publish-guards.py
       - name: pack once and compare all eight files with source
         id: pack
