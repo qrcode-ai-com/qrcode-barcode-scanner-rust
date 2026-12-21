@@ -428,7 +428,7 @@ and run `makepkg -si`. The [Arch install guide](aur/README.md) covers the
 existing `qrscan` command conflict. In the [destination acceptance run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48562860918)
 of 10 December 2026, a clean Arch Linux container on an x86_64 runner cloned the
 public recipe signed out at AUR commit `315c360`, built and installed the
-0.13.0 package it describes, read both codes in all three profiles, and removed it.
+package it describes, read both codes in all three profiles, and removed it.
 The 0.14.0 recipe adds aarch64. On 21 December 2026 it built and read both codes in
 containers of each architecture.
 
