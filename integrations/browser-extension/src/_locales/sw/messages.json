@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Kisomaji cha misimbo ya QR na misimbo pau"
+  },
+  "extensionDescription": {
+    "message": "Soma misimbo ya QR na misimbo pau kwenye picha ndani ya kivinjari. Kagua anwani kabla ya kufungua kiungo."
+  },
+  "scanMenu": {
+    "message": "Changanua picha hii"
+  },
+  "openTab": {
+    "message": "Fungua kwenye kichupo"
+  },
+  "image": {
+    "message": "Picha"
+  },
+  "allow": {
+    "message": "Ruhusu ufikiaji"
+  },
+  "dropHint": {
+    "message": "Dondosha picha hapa au ubandike picha ya skrini."
+  },
+  "choose": {
+    "message": "Chagua picha"
+  },
+  "mode": {
+    "message": "Hali ya uchanganuzi"
+  },
+  "full": {
+    "message": "Ya kina"
+  },
+  "fast": {
+    "message": "Haraka"
+  },
+  "frame": {
+    "message": "Haraka zaidi"
+  },
+  "loading": {
+    "message": "Inapakia…"
+  },
+  "report": {
+    "message": "Ripoti kamili"
+  },
+  "privacy": {
+    "message": "Misimbo katika picha husomwa ndani ya kivinjari hiki. Hakuna data inayopakiwa kwenye seva."
+  },
+  "scanner": {
+    "message": "Kichanganuzi"
+  },
+  "guide": {
+    "message": "Mwongozo"
+  },
+  "generator": {
+    "message": "Kizalishi"
+  },
+  "barcode": {
+    "message": "Msimbo pau"
+  },
+  "copy": {
+    "message": "Nakili maandishi"
+  },
+  "copied": {
+    "message": "Imenakiliwa"
+  },
+  "copyError": {
+    "message": "Imeshindikana kunakili. Chagua maandishi."
+  },
+  "raw": {
+    "message": "Nakili baiti ghafi"
+  },
+  "openLink": {
+    "message": "Fungua kwenye kichupo kipya"
+  },
+  "checkLink": {
+    "message": "Kagua anwani kabla ya kufungua kiungo hiki."
+  },
+  "hiddenChars": {
+    "message": "Herufi zisizoonekana zimetiwa alama. Ukinakili, maandishi ya awali yanahifadhiwa."
+  },
+  "lossy": {
+    "message": "Baadhi ya baiti haziwezi kuonyeshwa. Nakili baiti ghafi."
+  },
+  "scanning": {
+    "message": "Inachanganua…"
+  },
+  "found": {
+    "message": "Misimbo iliyopatikana"
+  },
+  "empty": {
+    "message": "Hakuna msimbo uliopatikana."
+  },
+  "inconclusive": {
+    "message": "Uchanganuzi haujakamilika. Jaribu uchanganuzi wa kina."
+  },
+  "readError": {
+    "message": "Picha haiwezi kusomwa. Ihifadhi kisha uidondoshe hapa."
+  },
+  "permission": {
+    "message": "Ruhusu ufikiaji wa picha kwenye tovuti hii au uhifadhi picha kisha uidondoshe hapa."
+  },
+  "denied": {
+    "message": "Ufikiaji umekataliwa."
+  },
+  "expired": {
+    "message": "Muda wa ombi umeisha. Changanua picha tena."
+  },
+  "large": {
+    "message": "Ukubwa wa picha unazidi MB 32."
+  },
+  "loadError": {
+    "message": "Kichanganuzi hakikupakia. Fungua kiendelezi tena."
+  },
+  "link": {
+    "message": "Kiungo"
+  },
+  "text": {
+    "message": "Maandishi"
+  },
+  "email": {
+    "message": "Barua pepe"
+  },
+  "phone": {
+    "message": "Simu"
+  },
+  "location": {
+    "message": "Mahali"
+  },
+  "contact": {
+    "message": "Mwasiliani"
+  },
+  "payment": {
+    "message": "Anwani ya malipo"
+  },
+  "event": {
+    "message": "Tukio la kalenda"
+  },
+  "uiLocale": {
+    "message": "sw"
+  }
+}

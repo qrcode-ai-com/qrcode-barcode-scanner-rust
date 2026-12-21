@@ -23,7 +23,7 @@ function createMenu() {
   api.contextMenus.removeAll(() => {
     void api.runtime.lastError;
     api.contextMenus.create(
-      { id: MENU_ID, title: 'Scan this image', contexts: ['image'] },
+      { id: MENU_ID, title: api.i18n.getMessage('scanMenu'), contexts: ['image'] },
       () => void api.runtime.lastError,
     );
   });

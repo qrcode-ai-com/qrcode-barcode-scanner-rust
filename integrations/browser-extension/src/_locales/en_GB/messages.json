@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR Code & Barcode Scanner"
+  },
+  "extensionDescription": {
+    "message": "Read QR codes and barcodes from web images or local files. Check the decoded text before opening a link."
+  },
+  "scanMenu": {
+    "message": "Scan this image"
+  },
+  "openTab": {
+    "message": "Open in a tab"
+  },
+  "image": {
+    "message": "Image"
+  },
+  "allow": {
+    "message": "Allow access"
+  },
+  "dropHint": {
+    "message": "Drop an image here or paste a screenshot."
+  },
+  "choose": {
+    "message": "Choose an image"
+  },
+  "mode": {
+    "message": "Scan mode"
+  },
+  "full": {
+    "message": "Thorough"
+  },
+  "fast": {
+    "message": "Fast"
+  },
+  "frame": {
+    "message": "Quickest"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "report": {
+    "message": "Full report"
+  },
+  "privacy": {
+    "message": "Images are decoded in this browser. Nothing is uploaded."
+  },
+  "scanner": {
+    "message": "Scanner"
+  },
+  "guide": {
+    "message": "Guide"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Barcode"
+  },
+  "copy": {
+    "message": "Copy text"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyError": {
+    "message": "Copy failed. Select the text."
+  },
+  "raw": {
+    "message": "Copy raw bytes"
+  },
+  "openLink": {
+    "message": "Open in a new tab"
+  },
+  "checkLink": {
+    "message": "Check the address before opening this link."
+  },
+  "hiddenChars": {
+    "message": "Invisible characters are marked. Copy preserves the original."
+  },
+  "lossy": {
+    "message": "Some bytes cannot be displayed. Copy the raw bytes."
+  },
+  "scanning": {
+    "message": "Scanning…"
+  },
+  "found": {
+    "message": "Codes found"
+  },
+  "empty": {
+    "message": "No code found."
+  },
+  "inconclusive": {
+    "message": "Scan incomplete. Try thorough mode."
+  },
+  "readError": {
+    "message": "Cannot read the image. Save it and drop it here."
+  },
+  "permission": {
+    "message": "Allow access to images on this site or save the image and drop it here."
+  },
+  "denied": {
+    "message": "Access denied."
+  },
+  "expired": {
+    "message": "Request expired. Scan the image again."
+  },
+  "large": {
+    "message": "Image exceeds 32 MB."
+  },
+  "loadError": {
+    "message": "Scanner failed to load. Reopen the extension."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "Email"
+  },
+  "phone": {
+    "message": "Phone"
+  },
+  "location": {
+    "message": "Location"
+  },
+  "contact": {
+    "message": "Contact"
+  },
+  "payment": {
+    "message": "Payment address"
+  },
+  "event": {
+    "message": "Calendar event"
+  },
+  "uiLocale": {
+    "message": "en_GB"
+  }
+}

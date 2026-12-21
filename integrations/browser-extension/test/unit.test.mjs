@@ -5,29 +5,36 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { inflateSync } from 'node:zlib';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { crc32, encodePng, readZip, writeZip } from '../scripts/bytes.mjs';
 import {
   packageFiles, pinsText, readPins, scannerPackage, sourceFiles,
 } from '../scripts/build.mjs';
-import { ICON_SIZES, drawIcon } from '../scripts/icons.mjs';
-import { EXPECTED_FILES, inspectStore } from '../scripts/inspect.mjs';
-import { LIMITS, SIX_LINKS, amoMetadata, listingTexts } from '../scripts/listing.mjs';
+import { expectedFiles, inspectStore } from '../scripts/inspect.mjs';
 import {
-  CSP, DESCRIPTION, GECKO_ID, HOMEPAGE, NAME, OPTIONAL_HOST_PERMISSIONS, PERMISSIONS, TARGETS,
+  LIMITS, TEN_LINKS, amoMetadata, chromiumListings, firefoxListings, listingTexts,
+} from '../scripts/listing.mjs';
+import {
+  CSP, GECKO_ID, ICON_SIZES, NAME, OPTIONAL_HOST_PERMISSIONS, PERMISSIONS, TARGETS, localesFor,
   manifestFor,
 } from '../scripts/manifest.mjs';
+import { kindLabel } from '../src/i18n.js';
+import { TOOLS, exactRegion } from '../src/region.js';
+import { regions, routes } from '../src/resources.js';
 import {
-  chooseProfile, describeDetections, finalState, fromBase64, openableUrl, payloadName, summary,
+  chooseProfile, describeDetections, finalState, fromBase64, openableUrl, payloadName,
   symbologyName, toBase64, visibleText,
 } from '../src/results.js';
+import { decodePng } from './pictures.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
+const CODES = readdirSync(join(HERE, 'src', '_locales')).sort();
+const catalogs = Object.fromEntries(CODES.map((code) => [code, JSON.parse(readFileSync(
+  join(HERE, 'src', '_locales', code, 'messages.json'), 'utf8'))]));
 
 const detection = (symbology, text, payload, extra = {}) => ({
   symbology, content: { text, raw: Buffer.from(text).toString('base64'), charset: 'utf8' },
@@ -92,14 +99,10 @@ test('a report becomes rows with the exact text kept for copying', () => {
   assert.deepEqual(describeDetections({}), []);
 });
 
-test('the final state and summary follow the page contract', () => {
+test('the final state follows the page contract', () => {
   assert.equal(finalState(mixed), 'result');
   assert.equal(finalState({ detections: [], trace: { budget_exhausted: false } }), 'empty');
   assert.equal(finalState({ detections: [], trace: { budget_exhausted: true } }), 'inconclusive');
-  assert.equal(summary(mixed, { name: 'x.png', profile: 'fast', ms: 12.4 }),
-    'Found 2 codes in x.png (fast profile, 12 ms).');
-  assert.equal(summary({ detections: [], trace: {} }, { profile: 'full' }),
-    'No QR code or barcode found (full profile).');
   assert.equal(chooseProfile('frame'), 'frame');
   assert.equal(chooseProfile('slow'), 'full');
   assert.equal(chooseProfile(null), 'full');
@@ -109,6 +112,76 @@ test('base64 round-trips bytes larger than one chunk', () => {
   const bytes = new Uint8Array(0x8000 * 3 + 17).map((_, index) => (index * 31) & 0xFF);
   assert.deepEqual(fromBase64(toBase64(bytes)), bytes);
   assert.equal(toBase64(new Uint8Array([0, 255, 1])), 'AP8B');
+});
+
+test('every format the engine reads has its name, in the page and in the store text', async () => {
+  const vendor = join(HERE, 'node_modules', '@qrcode-ai-com', 'qrcode-barcode-scanner-wasm');
+  const engine = await import(pathToFileURL(join(vendor, 'qrcode-barcode-scanner.js')).href);
+  engine.initSync({ module: readFileSync(join(vendor, 'qrcode-barcode-scanner_bg.wasm')) });
+  const { symbologies } = engine.capabilities();
+  assert.equal(symbologies.length, 20);
+  const { long } = listingTexts();
+  assert.match(long, new RegExp(`It reads ${symbologies.length} formats: `));
+  const listed = /formats: (.*)\.$/m.exec(long)[1].split(/, | and /);
+  assert.deepEqual(listed.sort(), symbologies.map(symbologyName).sort());
+});
+
+// ------------------------------------------------------------------ languages
+
+test('every catalog holds the same messages, complete and without markup', () => {
+  const keys = Object.keys(catalogs.en).sort();
+  assert.equal(CODES.length, 59);
+  assert.deepEqual(CODES, Object.keys(regions).sort());
+  for (const [code, catalog] of Object.entries(catalogs)) {
+    assert.deepEqual(Object.keys(catalog).sort(), keys, code);
+    for (const [key, { message }] of Object.entries(catalog)) {
+      assert.ok(message.trim() === message && message !== '', `${code} ${key}`);
+      assert.doesNotMatch(message, /[<>\u2014]|\$\w+\$/, `${code} ${key}`);
+    }
+    assert.equal(catalog.uiLocale.message, code, code);
+    assert.ok(catalog.extensionName.message.length <= LIMITS.name, code);
+    assert.ok(catalog.extensionDescription.message.length <= LIMITS.short, code);
+  }
+});
+
+test('the page and the code ask only for messages the catalogs hold', () => {
+  const html = readFileSync(join(HERE, 'src', 'scanner.html'), 'utf8');
+  const code = ['scanner.js', 'i18n.js', 'background.js']
+    .map((name) => readFileSync(join(HERE, 'src', name), 'utf8')).join('\n');
+  const asked = new Set([...html.matchAll(/data-msg="(\w+)"/g), ...code.matchAll(/\bt\('(\w+)'\)/g),
+    ...code.matchAll(/getMessage\('(\w+)'\)/g)].map((match) => match[1]));
+  assert.ok(asked.size > 25, `${asked.size} messages`);
+  for (const key of asked) assert.ok(Object.hasOwn(catalogs.en, key), key);
+  const t = (key) => catalogs.fr[key].message;
+  assert.equal(kindLabel('Link', t), catalogs.fr.link.message);
+  assert.equal(kindLabel('Contact (vCard)', t), `${catalogs.fr.contact.message} (vCard)`);
+  assert.equal(kindLabel('GS1 Digital Link', t), 'GS1 Digital Link');
+  assert.equal(kindLabel('later', t), 'later');
+});
+
+test('the tool links follow the browser\'s language and region, or are hidden', () => {
+  assert.equal(exactRegion('fr', 'fr'), 'fr-FR');
+  assert.equal(exactRegion('fr', 'fr-CA'), 'fr-CA');
+  assert.equal(exactRegion('fr', 'fr-CH'), null);
+  assert.equal(exactRegion('en', 'en-US'), 'en-US');
+  assert.equal(exactRegion('en_GB', 'en-GB'), 'en-GB');
+  assert.equal(exactRegion('zh_TW', 'zh-TW'), 'zh-TW');
+  // The Norwegian pages are Bokmål; the English catalog stands in for a language without one.
+  assert.equal(exactRegion('no', 'nb-NO'), 'no-NO');
+  assert.equal(exactRegion('en', 'nn-NO'), null);
+  assert.equal(exactRegion('en', 'xx'), null);
+  assert.equal(exactRegion('am', 'am'), null);
+  assert.equal(exactRegion('en', undefined), null);
+  assert.equal(exactRegion('../en', 'en'), null);
+  for (const [region, pages] of Object.entries(routes)) {
+    const links = TOOLS.map((tool) => pages[tool]);
+    assert.equal(new Set(links).size, 6, region);
+    for (const link of Object.values(pages)) {
+      assert.ok(link.startsWith(`https://qrcode-ai.com/${region}/`), link);
+    }
+    // The two guides of this extension exist in American English only.
+    assert.equal(Object.keys(pages).length, region === 'en-US' ? 8 : 6, region);
+  }
 });
 
 // ------------------------------------------------------------------ manifests
@@ -123,15 +196,23 @@ test('every manifest asks for the same two permissions and no site at install', 
     assert.deepEqual(manifest.optional_host_permissions, OPTIONAL_HOST_PERMISSIONS);
     assert.equal(manifest.content_security_policy.extension_pages, CSP);
     assert.equal(manifest.update_url, undefined);
-    assert.equal(manifest.name, NAME);
+    assert.equal(manifest.default_locale, 'en');
+    assert.equal(manifest.name, '__MSG_extensionName__');
+    assert.equal(manifest.description, '__MSG_extensionDescription__');
     assert.equal(manifest.version, own.version);
-    assert.doesNotMatch(`${manifest.name} ${manifest.description}`, /chrome|edge|firefox/i);
   }
+  assert.equal(catalogs.en.extensionName.message, NAME);
   // 'wasm-unsafe-eval' lets the module compile; nothing else may run but the package's files.
   assert.equal(CSP, "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'");
-  // The Chrome Web Store and Edge show the manifest description, 132 characters at most.
-  assert.ok(DESCRIPTION.length <= 132, `${DESCRIPTION.length} characters`);
-  assert.ok(NAME.length <= 45);
+});
+
+test('Chrome and Edge leave out the languages they refuse; Firefox and Safari take all', () => {
+  assert.equal(localesFor('chrome', CODES).length, 55);
+  assert.deepEqual(localesFor('edge', CODES), localesFor('chrome', CODES));
+  assert.deepEqual(CODES.filter((code) => !localesFor('chrome', CODES).includes(code)),
+    ['af', 'is', 'nb', 'zh_HK']);
+  assert.deepEqual(localesFor('firefox', CODES), CODES);
+  assert.deepEqual(localesFor('safari', CODES), CODES);
 });
 
 test('Chrome, Edge and Safari run a service worker; Firefox an event page with its ID', () => {
@@ -174,41 +255,37 @@ test('CRC-32, zip and PNG writers give fixed bytes', () => {
   assert.equal(png.readUInt32BE(20), 1);
 });
 
-test('the icon is drawn the same way every time, at each size', () => {
+test('the icons are the palm logo at each size', () => {
   for (const size of ICON_SIZES) {
-    const icon = drawIcon(size);
-    assert.equal(icon.readUInt32BE(16), size);
-    assert.deepEqual(drawIcon(size), icon);
+    const { width, height, rgba } = decodePng(readFileSync(
+      join(HERE, 'src', 'icons', `icon-${size}.png`)));
+    assert.deepEqual([width, height], [size, size]);
+    assert.equal(rgba[(size * (size >> 1) + (size >> 1)) * 4 + 3], 255, `${size}: a solid centre`);
   }
+  const logo = decodePng(readFileSync(join(HERE, 'listing', 'assets', 'logo-300.png')));
+  assert.deepEqual([logo.width, logo.height], [300, 300]);
 });
 
-/** Alpha of each pixel of a PNG that encodePng wrote: one IDAT, filter 0 on every row. */
-function ownPngAlpha(png) {
-  const width = png.readUInt32BE(16);
-  const height = png.readUInt32BE(20);
-  const length = png.readUInt32BE(33);
-  assert.equal(png.toString('latin1', 37, 41), 'IDAT');
-  const rows = inflateSync(png.subarray(41, 41 + length));
-  return { width, height, at: (x, y) => rows[y * (width * 4 + 1) + 1 + x * 4 + 3] };
-}
-
 test('the Chrome store icon is 128 px: 96 px of art inside 16 px of transparent margin', () => {
-  const { width, height, at } = ownPngAlpha(drawIcon(128, 16));
-  assert.equal(width, 128);
-  assert.equal(height, 128);
+  const { width, height, rgba } = decodePng(readFileSync(
+    join(HERE, 'listing', 'assets', 'icon-128.png')));
+  assert.deepEqual([width, height], [128, 128]);
   let [left, top, right, bottom] = [width, height, -1, -1];
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
-      if (at(x, y) === 0) continue;
+      if (rgba[(y * width + x) * 4 + 3] === 0) continue;
       [left, top] = [Math.min(left, x), Math.min(top, y)];
       [right, bottom] = [Math.max(right, x), Math.max(bottom, y)];
     }
   }
   assert.deepEqual([left, top, right, bottom], [16, 16, 111, 111]);
-  assert.equal(at(64, 64), 255);
 });
 
-test('the committed store images have the sizes the stores take', () => {
+// The store pictures and the Chrome and Edge translations are in the repository, not in the source
+// package, where these tests are skipped.
+const inRepository = existsSync(join(HERE, 'listing', 'images'));
+const repositoryOnly = { skip: !inRepository && 'in the repository only' };
+test('the committed store images have the sizes the stores take', repositoryOnly, () => {
   const sizes = {
     'promo-marquee-1400x560.png': [1400, 560],
     'promo-small-440x280.png': [440, 280],
@@ -235,6 +312,7 @@ function background({ fetchPlan = [], granted = false } = {}) {
   const fetched = [];
   const event = (name) => ({ addListener: (fn) => { listeners[name] = fn; } });
   const chrome = {
+    i18n: { getMessage: (key) => catalogs.fr[key].message },
     runtime: {
       id: 'extension-id',
       lastError: undefined,
@@ -274,12 +352,13 @@ const take = (listeners, message, sender = own_) => new Promise((resolve) => {
   if (!async) setTimeout(() => resolve('no answer'), 10);
 });
 
-test('the menu item is created once, for images only', () => {
+test('the menu item is created once, for images only, in the browser\'s language', () => {
   const { listeners, created, plain } = background();
   listeners.installed();
   listeners.startup();
   assert.deepEqual(plain(created),
-    [{ id: 'scan-image', title: 'Scan this image', contexts: ['image'] }]);
+    [{ id: 'scan-image', title: catalogs.fr.scanMenu.message, contexts: ['image'] }]);
+  assert.equal(catalogs.fr.scanMenu.message, 'Scanner cette image');
 });
 
 test('a click opens the scanner next to the tab, and the page takes the bytes once', async () => {
@@ -349,7 +428,7 @@ test('each store package holds exactly the expected files, with the pinned modul
   assert.match(scanner.integrity, /^sha512-/);
   for (const target of TARGETS) {
     const files = packageFiles(target, scanner, own.version);
-    assert.deepEqual([...files.keys()].sort(), EXPECTED_FILES);
+    assert.deepEqual([...files.keys()].sort(), expectedFiles(target));
     const { wasmSha256 } = inspectStore(target, readZip(writeZip(files)));
     assert.equal(wasmSha256, own.config.wasmSha256);
     const notice = files.get('NOTICE.md').toString();
@@ -361,7 +440,7 @@ test('each store package holds exactly the expected files, with the pinned modul
   }
 });
 
-test('SHA256SUMS pins one hash per archive, in sha256sum form, sorted by name', () => {
+test('SHA256SUMS pins one hash per archive, in sha256sum form, sorted by name', repositoryOnly, () => {
   const pins = readPins(join(HERE, 'SHA256SUMS'));
   const names = [...TARGETS.map((target) => `qrcode-barcode-scanner-${target}-${own.version}.zip`),
     `qrcode-barcode-scanner-source-${own.version}.zip`].sort();
@@ -373,7 +452,7 @@ test('SHA256SUMS pins one hash per archive, in sha256sum form, sorted by name', 
   assert.equal(readPins(join(mkdtempSync(join(tmpdir(), 'qrscan-pins-')), 'SHA256SUMS')), null);
 });
 
-test('the source package rebuilds the stores and quotes no archive hash', () => {
+test('the source package rebuilds the stores and quotes no archive hash', repositoryOnly, () => {
   const files = sourceFiles(own.version);
   const top = `qrcode-barcode-scanner-browser-extension-${own.version}/`;
   const inside = [...files.keys()].map((name) => name.slice(top.length));
@@ -382,14 +461,15 @@ test('the source package rebuilds the stores and quotes no archive hash', () => 
   }
   assert.ok(!inside.includes('SHA256SUMS') && !inside.includes('README.md'));
   assert.deepEqual(inside.filter((name) => name.startsWith('listing/')).sort(),
-    ['listing/PRIVACY.md', 'listing/texts.md']);
+    ['listing/PRIVACY.md', 'listing/assets/icon-128.png', 'listing/assets/logo-300.png',
+      'listing/firefox-translations.json', 'listing/texts.md']);
   const pins = [...readPins(join(HERE, 'SHA256SUMS')).values()];
   for (const [name, bytes] of files) {
     for (const hash of pins) assert.ok(!bytes.toString('latin1').includes(hash), name);
   }
 });
 
-test('every archive hash a store kit quotes is the pinned one', () => {
+test('every archive hash a store kit quotes is the pinned one', repositoryOnly, () => {
   const pins = readPins(join(HERE, 'SHA256SUMS'));
   const known = new Set([...pins.values(), own.config.wasmSha256]);
   for (const name of readdirSync(join(HERE, 'listing')).filter((file) => file.endsWith('.md'))) {
@@ -416,34 +496,89 @@ test('the workflow rebuilds the pinned WebAssembly module from the recorded revi
 
 // ------------------------------------------------------------------ store texts
 
-test('the store texts fit their fields and carry the six links in sentences', () => {
+test('the English texts fit their fields and carry the ten pages in sentences', () => {
   const texts = listingTexts();
   assert.equal(texts.name, NAME);
-  assert.equal(texts.short, DESCRIPTION);
-  assert.ok(texts.name.length <= LIMITS.name);
-  assert.ok(texts.short.length <= LIMITS.short, `${texts.short.length} characters`);
-  assert.ok(texts.summary.length <= LIMITS.summary, `${texts.summary.length} characters`);
+  assert.equal(texts.short, catalogs.en.extensionDescription.message);
   assert.ok(texts.long.length >= LIMITS.longMin && texts.long.length <= LIMITS.longMax);
-  for (const link of SIX_LINKS) {
-    const sentence = texts.long.split('\n').find((line) => line.includes(`${link} `)
-      || line.includes(`${link}.`));
-    assert.ok(sentence && sentence.split(' ').length > 12, `${link} is in a sentence`);
+  for (const text of [texts.long, texts.firefoxDescription]) {
+    assert.equal(new Set(TEN_LINKS).size, 10);
+    for (const link of TEN_LINKS) {
+      const sentence = text.split('\n').find((line) => new RegExp(`${link}(?=[),.]|$)`).test(line));
+      assert.ok(sentence && sentence.split(' ').length > 12, `${link} is in a sentence`);
+    }
   }
-  // Edge refuses a listing that names Chrome; no store text needs another browser's name.
   for (const [key, value] of Object.entries(texts)) {
-    assert.doesNotMatch(value, /chrome|firefox|\bedge\b/i, key);
     assert.doesNotMatch(value, /[\u2014\u2013]/, `${key} has no dash`);
+    // Edge refuses a listing that names another browser: the shared texts name none.
+    if (!/^(firefox|release)/.test(key)) assert.doesNotMatch(value, /chrome|firefox|safari/i, key);
   }
+  assert.match(texts.reviewerNotes, new RegExp(`qrcode-barcode-scanner-wasm ${
+    own.dependencies['@qrcode-ai-com/qrcode-barcode-scanner-wasm']}: `));
 });
 
-test('the Firefox metadata repeats the listing and states the MIT and Apache-2.0 licenses', () => {
+const siteLinks = (text) => [...text.matchAll(/https:\/\/qrcode-ai\.com\/[^\s)]+/g)]
+  .map(([link]) => link.replace(/[.,]$/, ''));
+
+test('each Chrome and Edge text names its own browser and links pages in its own language',
+  repositoryOnly, () => {
   const texts = listingTexts();
+  for (const target of ['chrome', 'edge']) {
+    const listings = chromiumListings(texts, target);
+    assert.deepEqual(Object.keys(listings).sort(), localesFor(target, CODES));
+    for (const [code, entry] of Object.entries(listings)) {
+      const label = `${target} ${code}`;
+      assert.ok(entry.description.length >= LIMITS.longMin
+        && entry.description.length <= LIMITS.longMax, label);
+      assert.doesNotMatch(entry.description, /[{}\u2014]/, label);
+      assert.doesNotMatch(entry.description,
+        target === 'edge' ? /chrome|firefox|safari/i : /\bedge\b|firefox|safari/i, label);
+      const links = siteLinks(entry.description);
+      if (code === 'en' || code === 'en_US') continue;
+      if (!entry.region) {
+        assert.deepEqual(links, [], label);
+        continue;
+      }
+      assert.equal(new Set(links).size, 6, label);
+      for (const link of links) {
+        assert.ok(Object.values(routes[entry.region]).includes(link), `${label}: ${link}`);
+      }
+    }
+  }
+  assert.throws(() => chromiumListings(texts, 'firefox'), /no Chromium store/);
+});
+
+test('the Firefox metadata holds every language and both licenses', () => {
+  const texts = listingTexts();
+  const listings = firefoxListings(texts);
   const scanner = scannerPackage();
   const license = readFileSync(join(HERE, 'LICENSE'), 'utf8');
-  const metadata = amoMetadata(texts, { license, scanner, homepage: HOMEPAGE });
-  assert.deepEqual(metadata.categories, { firefox: ['photos-music-videos'] });
-  assert.equal(metadata.summary['en-US'], texts.summary);
-  assert.equal(metadata.description['en-US'], texts.long);
+  const metadata = amoMetadata(texts, listings, { license, scanner });
+  assert.deepEqual(metadata.categories,
+    { firefox: ['photos-music-videos', 'privacy-security'] });
+  assert.equal(Object.keys(listings).length, 44);
+  for (const [language, entry] of Object.entries(listings)) {
+    assert.ok(entry.name.length <= LIMITS.firefoxName, `${language} name`);
+    assert.ok(entry.summary.length <= LIMITS.summary, `${language} summary`);
+    for (const key of ['name', 'summary', 'description', 'developer_comments', 'privacy_policy']) {
+      assert.ok(entry[key], `${language} ${key}`);
+      assert.equal(metadata[key][language], entry[key]);
+      assert.doesNotMatch(entry[key], /\u2014|chrome/i, `${language} ${key}`);
+    }
+    assert.equal(metadata.version.release_notes[language], entry.release_notes);
+    const links = siteLinks(entry.description);
+    if (language === 'en-US') continue;
+    assert.ok([0, 6].includes(links.length), `${language}: ${links.length} links`);
+    // A page in another language is never offered: every link shares the text's language.
+    for (const link of links) {
+      const region = link.split('/')[3];
+      assert.equal(region.split('-')[0], language.split('-')[0], link);
+      assert.ok(Object.values(routes[region]).includes(link), link);
+    }
+  }
+  // The public listing holds a homepage and a support page for each language: they stay.
+  assert.equal(metadata.homepage, undefined);
+  assert.equal(metadata.support_url, undefined);
   assert.equal(metadata.version.approval_notes, texts.reviewerNotes);
   assert.equal(metadata.version.license, undefined);
   const terms = metadata.version.custom_license.text['en-US'];
@@ -454,4 +589,21 @@ test('the Firefox metadata repeats the listing and states the MIT and Apache-2.0
   assert.doesNotMatch(metadata.version.custom_license.name['en-US'], /AGPL/);
   const tag = `tag v${scanner.version} (revision ${scanner.source_revision})`;
   assert.ok(terms.includes(tag), tag);
+});
+
+test('the store kits quote this version, this engine and the live publisher pages', () => {
+  const engine = own.dependencies['@qrcode-ai-com/qrcode-barcode-scanner-wasm'];
+  for (const name of ['chrome-web-store.md', 'edge-add-ons.md', 'firefox-add-ons.md',
+    'safari.md', 'texts.md', 'PRIVACY.md', '../SOURCE.md', '../README.md']) {
+    const path = join(HERE, 'listing', name);
+    if (!existsSync(path)) continue;
+    const text = readFileSync(path, 'utf8');
+    for (const [, version] of text.matchAll(/qrcode-barcode-scanner-\w+-(\d+\.\d+\.\d+)\.zip/g)) {
+      assert.equal(version, own.version, name);
+    }
+    for (const [, version] of text.matchAll(/scanner-wasm` (\d+\.\d+\.\d+)/g)) {
+      assert.equal(version, engine, name);
+    }
+    assert.doesNotMatch(text, /live after the owner's review/, name);
+  }
 });

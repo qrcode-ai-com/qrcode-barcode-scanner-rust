@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QRコード・バーコードリーダー"
+  },
+  "extensionDescription": {
+    "message": "ウェブ上の画像やパソコンのファイルからQRコードとバーコードを読み取ります。リンクを開く前に、読み取った文字列を確認できます。"
+  },
+  "scanMenu": {
+    "message": "この画像をスキャン"
+  },
+  "openTab": {
+    "message": "タブで開く"
+  },
+  "image": {
+    "message": "画像"
+  },
+  "allow": {
+    "message": "アクセスを許可"
+  },
+  "dropHint": {
+    "message": "ここに画像をドロップするか、スクリーンショットを貼り付けてください。"
+  },
+  "choose": {
+    "message": "画像を選択"
+  },
+  "mode": {
+    "message": "スキャンモード"
+  },
+  "full": {
+    "message": "精密"
+  },
+  "fast": {
+    "message": "高速"
+  },
+  "frame": {
+    "message": "最速"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "report": {
+    "message": "詳細レポート"
+  },
+  "privacy": {
+    "message": "画像はこのブラウザー内で解析されます。データはアップロードされません。"
+  },
+  "scanner": {
+    "message": "スキャナー"
+  },
+  "guide": {
+    "message": "ガイド"
+  },
+  "generator": {
+    "message": "生成ツール"
+  },
+  "barcode": {
+    "message": "バーコード"
+  },
+  "copy": {
+    "message": "テキストをコピー"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "copyError": {
+    "message": "コピーできませんでした。テキストを選択してください。"
+  },
+  "raw": {
+    "message": "生のバイト列をコピー"
+  },
+  "openLink": {
+    "message": "新しいタブで開く"
+  },
+  "checkLink": {
+    "message": "リンクを開く前にアドレスを確認してください。"
+  },
+  "hiddenChars": {
+    "message": "不可視文字には印が付いています。コピーすると元の文字が保持されます。"
+  },
+  "lossy": {
+    "message": "表示できないバイトがあります。生のバイト列をコピーしてください。"
+  },
+  "scanning": {
+    "message": "スキャン中…"
+  },
+  "found": {
+    "message": "検出したコード"
+  },
+  "empty": {
+    "message": "コードが見つかりませんでした。"
+  },
+  "inconclusive": {
+    "message": "スキャンが完了しませんでした。精密モードをお試しください。"
+  },
+  "readError": {
+    "message": "画像を読み込めません。画像を保存してここにドロップしてください。"
+  },
+  "permission": {
+    "message": "このサイトの画像へのアクセスを許可するか、画像を保存してここにドロップしてください。"
+  },
+  "denied": {
+    "message": "アクセスが拒否されました。"
+  },
+  "expired": {
+    "message": "リクエストの有効期限が切れました。画像を再度スキャンしてください。"
+  },
+  "large": {
+    "message": "画像が 32 MB を超えています。"
+  },
+  "loadError": {
+    "message": "スキャナーを読み込めませんでした。拡張機能を開き直してください。"
+  },
+  "link": {
+    "message": "リンク"
+  },
+  "text": {
+    "message": "テキスト"
+  },
+  "email": {
+    "message": "メール"
+  },
+  "phone": {
+    "message": "電話番号"
+  },
+  "location": {
+    "message": "位置情報"
+  },
+  "contact": {
+    "message": "連絡先"
+  },
+  "payment": {
+    "message": "支払い先アドレス"
+  },
+  "event": {
+    "message": "カレンダーの予定"
+  },
+  "uiLocale": {
+    "message": "ja"
+  }
+}

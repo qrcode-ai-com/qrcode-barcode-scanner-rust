@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR- ja viivakoodinlukija"
+  },
+  "extensionDescription": {
+    "message": "Lue QR- ja viivakoodit verkkokuvista tai tietokoneen tiedostoista suoraan selaimessa."
+  },
+  "scanMenu": {
+    "message": "Skannaa tämä kuva"
+  },
+  "openTab": {
+    "message": "Avaa välilehdessä"
+  },
+  "image": {
+    "message": "Kuva"
+  },
+  "allow": {
+    "message": "Salli käyttö"
+  },
+  "dropHint": {
+    "message": "Vedä kuva tähän tai liitä kuvakaappaus."
+  },
+  "choose": {
+    "message": "Valitse kuva"
+  },
+  "mode": {
+    "message": "Skannaustila"
+  },
+  "full": {
+    "message": "Perusteellinen"
+  },
+  "fast": {
+    "message": "Nopea"
+  },
+  "frame": {
+    "message": "Nopein"
+  },
+  "loading": {
+    "message": "Ladataan…"
+  },
+  "report": {
+    "message": "Koko raportti"
+  },
+  "privacy": {
+    "message": "Kuvien koodit luetaan tässä selaimessa. Mitään ei lähetetä palvelimelle."
+  },
+  "scanner": {
+    "message": "Skanneri"
+  },
+  "guide": {
+    "message": "Opas"
+  },
+  "generator": {
+    "message": "Generaattori"
+  },
+  "barcode": {
+    "message": "Viivakoodi"
+  },
+  "copy": {
+    "message": "Kopioi teksti"
+  },
+  "copied": {
+    "message": "Kopioitu"
+  },
+  "copyError": {
+    "message": "Kopiointi epäonnistui. Valitse teksti."
+  },
+  "raw": {
+    "message": "Kopioi alkuperäiset tavut"
+  },
+  "openLink": {
+    "message": "Avaa uudessa välilehdessä"
+  },
+  "checkLink": {
+    "message": "Tarkista osoite ennen linkin avaamista."
+  },
+  "hiddenChars": {
+    "message": "Näkymättömät merkit on merkitty. Kopioitaessa saat alkuperäisen tekstin."
+  },
+  "lossy": {
+    "message": "Kaikkia tavuja ei voi näyttää. Kopioi alkuperäiset tavut."
+  },
+  "scanning": {
+    "message": "Skannataan…"
+  },
+  "found": {
+    "message": "Löydetyt koodit"
+  },
+  "empty": {
+    "message": "Koodia ei löytynyt."
+  },
+  "inconclusive": {
+    "message": "Skannaus jäi kesken. Kokeile perusteellista tilaa."
+  },
+  "readError": {
+    "message": "Kuvaa ei voi lukea. Tallenna se ja vedä se tähän."
+  },
+  "permission": {
+    "message": "Salli tämän sivuston kuvien käyttö tai tallenna kuva ja vedä se tähän."
+  },
+  "denied": {
+    "message": "Käyttö estetty."
+  },
+  "expired": {
+    "message": "Pyyntö vanheni. Skannaa kuva uudelleen."
+  },
+  "large": {
+    "message": "Kuva on yli 32 Mt."
+  },
+  "loadError": {
+    "message": "Skannerin lataaminen epäonnistui. Avaa laajennus uudelleen."
+  },
+  "link": {
+    "message": "Linkki"
+  },
+  "text": {
+    "message": "Teksti"
+  },
+  "email": {
+    "message": "Sähköposti"
+  },
+  "phone": {
+    "message": "Puhelin"
+  },
+  "location": {
+    "message": "Sijainti"
+  },
+  "contact": {
+    "message": "Yhteystieto"
+  },
+  "payment": {
+    "message": "Maksuosoite"
+  },
+  "event": {
+    "message": "Kalenteritapahtuma"
+  },
+  "uiLocale": {
+    "message": "fi"
+  }
+}

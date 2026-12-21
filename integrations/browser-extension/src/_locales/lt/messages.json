@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR ir brūkšninių kodų skaitytuvas"
+  },
+  "extensionDescription": {
+    "message": "Skaitykite QR ir brūkšninius kodus iš paveikslėlių naršyklėje. Prieš atverdami nuorodą patikrinkite adresą."
+  },
+  "scanMenu": {
+    "message": "Nuskaityti šį vaizdą"
+  },
+  "openTab": {
+    "message": "Atverti skirtuke"
+  },
+  "image": {
+    "message": "Vaizdas"
+  },
+  "allow": {
+    "message": "Leisti prieigą"
+  },
+  "dropHint": {
+    "message": "Vilkite vaizdą čia arba įklijuokite ekrano kopiją."
+  },
+  "choose": {
+    "message": "Pasirinkti vaizdą"
+  },
+  "mode": {
+    "message": "Nuskaitymo režimas"
+  },
+  "full": {
+    "message": "Išsamus"
+  },
+  "fast": {
+    "message": "Greitas"
+  },
+  "frame": {
+    "message": "Greičiausias"
+  },
+  "loading": {
+    "message": "Įkeliama…"
+  },
+  "report": {
+    "message": "Visa ataskaita"
+  },
+  "privacy": {
+    "message": "Vaizduose esantys kodai nuskaitomi šioje naršyklėje. Į serverį niekas nesiunčiama."
+  },
+  "scanner": {
+    "message": "Skaitytuvas"
+  },
+  "guide": {
+    "message": "Vadovas"
+  },
+  "generator": {
+    "message": "Generatorius"
+  },
+  "barcode": {
+    "message": "Brūkšninis kodas"
+  },
+  "copy": {
+    "message": "Kopijuoti tekstą"
+  },
+  "copied": {
+    "message": "Nukopijuota"
+  },
+  "copyError": {
+    "message": "Nepavyko nukopijuoti. Pažymėkite tekstą."
+  },
+  "raw": {
+    "message": "Kopijuoti pradinius baitus"
+  },
+  "openLink": {
+    "message": "Atverti naujame skirtuke"
+  },
+  "checkLink": {
+    "message": "Prieš atverdami nuorodą patikrinkite adresą."
+  },
+  "hiddenChars": {
+    "message": "Nematomi ženklai pažymėti. Kopijuojant išsaugomas pradinis tekstas."
+  },
+  "lossy": {
+    "message": "Kai kurių baitų parodyti negalima. Nukopijuokite pradinius baitus."
+  },
+  "scanning": {
+    "message": "Nuskaitoma…"
+  },
+  "found": {
+    "message": "Rasti kodai"
+  },
+  "empty": {
+    "message": "Kodų nerasta."
+  },
+  "inconclusive": {
+    "message": "Nuskaitymas nebaigtas. Išbandykite išsamų režimą."
+  },
+  "readError": {
+    "message": "Nepavyko perskaityti vaizdo. Įrašykite jį ir vilkite čia."
+  },
+  "permission": {
+    "message": "Leiskite pasiekti šios svetainės vaizdus arba įrašykite vaizdą ir vilkite jį čia."
+  },
+  "denied": {
+    "message": "Prieiga nesuteikta."
+  },
+  "expired": {
+    "message": "Užklausos laikas baigėsi. Nuskaitykite vaizdą dar kartą."
+  },
+  "large": {
+    "message": "Vaizdas didesnis nei 32 MB."
+  },
+  "loadError": {
+    "message": "Nepavyko įkelti skaitytuvo. Iš naujo atverkite plėtinį."
+  },
+  "link": {
+    "message": "Nuoroda"
+  },
+  "text": {
+    "message": "Tekstas"
+  },
+  "email": {
+    "message": "El. paštas"
+  },
+  "phone": {
+    "message": "Telefonas"
+  },
+  "location": {
+    "message": "Vieta"
+  },
+  "contact": {
+    "message": "Adresatas"
+  },
+  "payment": {
+    "message": "Mokėjimo adresas"
+  },
+  "event": {
+    "message": "Kalendoriaus įvykis"
+  },
+  "uiLocale": {
+    "message": "lt"
+  }
+}

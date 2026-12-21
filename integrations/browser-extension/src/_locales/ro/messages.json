@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Cititor de coduri QR și coduri de bare"
+  },
+  "extensionDescription": {
+    "message": "Citește coduri QR și coduri de bare din imagini de pe web sau de pe calculator, direct în browser."
+  },
+  "scanMenu": {
+    "message": "Scanează această imagine"
+  },
+  "openTab": {
+    "message": "Deschide într-o filă"
+  },
+  "image": {
+    "message": "Imagine"
+  },
+  "allow": {
+    "message": "Permite accesul"
+  },
+  "dropHint": {
+    "message": "Trage aici o imagine sau lipește o captură de ecran."
+  },
+  "choose": {
+    "message": "Alege o imagine"
+  },
+  "mode": {
+    "message": "Mod de scanare"
+  },
+  "full": {
+    "message": "Detaliat"
+  },
+  "fast": {
+    "message": "Rapid"
+  },
+  "frame": {
+    "message": "Cel mai rapid"
+  },
+  "loading": {
+    "message": "Se încarcă…"
+  },
+  "report": {
+    "message": "Raport complet"
+  },
+  "privacy": {
+    "message": "Codurile din imagini sunt citite în acest browser. Nu se încarcă nimic pe server."
+  },
+  "scanner": {
+    "message": "Scaner"
+  },
+  "guide": {
+    "message": "Ghid"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Cod de bare"
+  },
+  "copy": {
+    "message": "Copiază textul"
+  },
+  "copied": {
+    "message": "Copiat"
+  },
+  "copyError": {
+    "message": "Copierea a eșuat. Selectează textul."
+  },
+  "raw": {
+    "message": "Copiază octeții originali"
+  },
+  "openLink": {
+    "message": "Deschide într-o filă nouă"
+  },
+  "checkLink": {
+    "message": "Verifică adresa înainte să deschizi linkul."
+  },
+  "hiddenChars": {
+    "message": "Caracterele invizibile sunt marcate. Copierea păstrează textul original."
+  },
+  "lossy": {
+    "message": "Unii octeți nu pot fi afișați. Copiază octeții originali."
+  },
+  "scanning": {
+    "message": "Se scanează…"
+  },
+  "found": {
+    "message": "Coduri găsite"
+  },
+  "empty": {
+    "message": "Nu s-a găsit niciun cod."
+  },
+  "inconclusive": {
+    "message": "Scanare incompletă. Încearcă modul detaliat."
+  },
+  "readError": {
+    "message": "Imaginea nu poate fi citită. Salveaz-o și trage-o aici."
+  },
+  "permission": {
+    "message": "Permite accesul la imaginile de pe acest site sau salvează imaginea și trage-o aici."
+  },
+  "denied": {
+    "message": "Acces refuzat."
+  },
+  "expired": {
+    "message": "Cererea a expirat. Scanează din nou imaginea."
+  },
+  "large": {
+    "message": "Imaginea depășește 32 MB."
+  },
+  "loadError": {
+    "message": "Scanerul nu s-a încărcat. Redeschide extensia."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Locație"
+  },
+  "contact": {
+    "message": "Contact"
+  },
+  "payment": {
+    "message": "Adresă de plată"
+  },
+  "event": {
+    "message": "Eveniment în calendar"
+  },
+  "uiLocale": {
+    "message": "ro"
+  }
+}
