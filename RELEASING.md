@@ -1482,9 +1482,9 @@ commit=$(git rev-parse 'agents-v<adapter>^{commit}')
 when=$(git show -s --format=%cI "$commit")
 TZ=UTC git archive --format=zip --mtime="$when" \
   --prefix=qrcode-barcode-scanner/ \
-  -o qrcode-barcode-scanner-skill-<skill>.zip "$commit:skills/qrcode-barcode-scanner"
+  -o qrcode-barcode-scanner-skill-<skill>.zip "${commit}:skills/qrcode-barcode-scanner"
 TZ=UTC git archive --format=tar.gz --mtime="$when" \
-  -o qrcode-barcode-scanner-skill-<skill>.tar.gz "$commit:skills/qrcode-barcode-scanner"
+  -o qrcode-barcode-scanner-skill-<skill>.tar.gz "${commit}:skills/qrcode-barcode-scanner"
 ```
 
 `TZ` matters: Git stores the date of a ZIP entry in local time, so the same
