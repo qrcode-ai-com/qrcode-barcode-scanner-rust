@@ -1,0 +1,62 @@
+# Notebook listing kit · Google Colab and Binder
+
+What to do so that `scan-images.ipynb` opens at its new version on Google Colab (destination
+`round2-14`) and on Binder (destination `round2-13`). Neither host has a form to fill or an account
+to create: both open the notebook from a tag of this repository.
+
+## Publish it
+
+1. Merge the change that moves the hosted examples to the new engine version.
+2. Cut the tag on that commit. Only the owner creates a `demos-v*` tag.
+
+   ```sh
+   git fetch origin && git tag -a demos-v0.14.0 origin/main -m 'Hosted examples on engine 0.14.0'
+   git push origin demos-v0.14.0
+   ```
+
+3. Open both addresses once, then point the buttons of the READMEs at the new tag.
+
+| Host | Address |
+| --- | --- |
+| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.0/examples/notebooks/scan-images.ipynb` |
+| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb` |
+
+## Check that Colab is public
+
+Open the Colab address in a private window. Without an account the page must show the title
+`Scan QR codes and barcodes in Python`, the sample label under step 2, and below it the two stored
+lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`.
+
+Then sign in to a Google account once and choose **Runtime › Run all**, then **Run anyway**. Every
+cell must finish without an error, and step 7 must print `qrcode-barcode-scanner 0.14.0` and the
+name of a `manylinux` wheel.
+
+## Check that Binder is public
+
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0'
+```
+
+`200` means that the launch page opens. Then open the address in a private window, wait for
+JupyterLab, choose **Run › Run All Cells** and read the same lines as on Colab.
+
+On 21 December 2026 at 22:50 UTC every page of `mybinder.org` answered `403`, its home page and the
+projects of other people included: https://github.com/jupyterhub/mybinder.org-deploy/issues/4048.
+The hosts behind it worked: `https://2i2c.mybinder.org/v2/gh/...`, with the same path, answered
+`200` and started the notebook. Do not record this destination as verified while the public address
+answers `403`.
+
+## How long a Binder launch takes
+
+Measured on 21 December 2026 on the host `2i2c.mybinder.org`, from the click to a running server:
+
+| Launch | Time |
+| --- | --- |
+| A tag this host built before, machine without its image | 55 seconds |
+| The same tag again on the same machine | 12 seconds |
+| A commit this host never built | 108 seconds |
+
+The last one spends 22 seconds on the clone of this repository, which holds about 300 MB of history,
+and 45 seconds on storing the image layer that carries the clone. The Python environment and the
+package came from the cache of the host. A small repository that holds only the examples would
+avoid most of those 67 seconds.
