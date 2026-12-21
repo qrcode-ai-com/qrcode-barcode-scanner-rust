@@ -281,9 +281,11 @@ installed `qrscan` command and hand you its report.
 The package is written in the
 [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/go) and copied to
 [its own repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go), where Go reads it.
-Send changes and [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
+[One script](../../scripts/stage-go-package.py) writes every file there, the
+[test workflow](mirror/) included, so send changes and
+[bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
 
-The package is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). The `qrscan` command you install has
+The package is under the [MIT License](../../LICENSE). The `qrscan` command you install has
 the license of its own version.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
