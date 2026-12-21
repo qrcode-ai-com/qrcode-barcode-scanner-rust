@@ -70,14 +70,37 @@ async function connect(era, settings = {}, cwd = root) {
 function reportFrom(result) {
   assert.equal(result.isError, false, JSON.stringify(result));
   assert.deepEqual(JSON.parse(result.content.find(({ type }) => type === "text").text), result.structuredContent);
-  // The adapter puts codes, and a note when one is due, in front of the engine's own report.
-  const { codes, note, ...report } = result.structuredContent;
+  // The adapter puts codes, complete, and a note when one is due, in front of the engine's own report.
+  const { codes, complete, note, ...report } = result.structuredContent;
   assert.equal(Object.keys(result.structuredContent)[0], "codes", "the decoded values come first");
   assert.deepEqual(codes.map(({ symbology, text }) => ({ symbology, text })), report.detections.map(({ symbology, content }) => ({ symbology, text: content.text })), "codes repeat each detection");
   for (const code of codes) assert.ok(Object.keys(code).every((key) => ["symbology", "text", "kind", "raw", "copies"].includes(key)), JSON.stringify(code));
+  assert.equal(complete, !report.trace.budget_exhausted, "complete is false exactly when the time limit cut the scan");
   const incomplete = report.trace.budget_exhausted || Object.values(report.trace.saturation).some(Boolean);
   assert.equal(typeof note, codes.length === 0 || incomplete ? "string" : "undefined", "a note exactly when nothing was read or something may be missing");
   return report;
+}
+/** A scan its time limit cut says so in the answer itself: a lost code must not pass for an absent one. */
+async function cutScansSaySo(label, call) {
+  for (const [options, next] of [
+    [{}, 'profile "full" and without budgetMs'],
+    [{ profile: "frame" }, 'profile "full" and without budgetMs'],
+    [{ profile: "fast" }, 'profile "full" and without budgetMs'],
+    [{ profile: "full" }, 'profile "full" and budgetMs 0'],
+  ]) {
+    const result = await call({ ...options, budgetMs: 1 });
+    const report = reportFrom(result);
+    assert.equal(report.trace.budget_exhausted, true, `${label}: 1 ms cuts the scan of the mixed picture`);
+    const text = JSON.parse(result.content.find(({ type }) => type === "text").text);
+    for (const answer of [result.structuredContent, text]) {
+      assert.equal(answer.complete, false, label);
+      assert.equal(answer.note, `The scan stopped at its time limit, so codes may be missing: scan again with ${next}.`, label);
+    }
+  }
+  const whole = await call({ profile: "full", budgetMs: 0 });
+  assert.equal(whole.structuredContent.complete, true, label);
+  assert.equal(whole.structuredContent.note, undefined, label);
+  assert.equal(reportFrom(whole).detections.length, 2, `${label}: the advice reads both codes`);
 }
 function errorFrom(result, code) {
   assert.equal(result.isError, true);
@@ -163,6 +186,7 @@ for (const era of ["modern", "legacy"]) {
       assert.deepEqual(untimed(mixed), untimed(await scan(mixedFixture, { profile, budgetMs: 0, maxDimension: 4096, maxPixels: 16_000_000 })), `${era} ${profile} preserves the complete mixed report`);
       if (profile === "frame") assert.equal(mixed.score, null);
     }
+    await cutScansSaySo(`${era} scan_image`, (options) => call(mixedFixture, options));
     const binary = reportFrom(await call(binaryFixture, { profile: "frame", budgetMs: 0 }));
     assert.equal(binary.detections.length, 1);
     assert.deepEqual(binary.detections[0].content, { text: "����", raw: "AP+Afw==", charset: "unknown", eci: [{ designator: 899, start: 0 }], symbology_identifier: "]Q1" });
@@ -213,6 +237,7 @@ for (const era of ["modern", "legacy"]) {
       assert.deepEqual(untimed(mixed), untimed(await scan(mixedFixture, { profile, budgetMs: 0, maxDimension: 4096, maxPixels: 16_000_000 })), `${era} ${profile} returns the complete report of the file's bytes`);
       if (profile === "frame") assert.equal(mixed.score, null);
     }
+    await cutScansSaySo(`${era} scan_file`, (options) => file(join(allowed, "mixed.png"), options));
     const fileByDefault = reportFrom(await file(join(allowed, "clean.png"), { budgetMs: 0 }));
     assert.equal(fileByDefault.score.value, 100, "scan_file without a profile scores, which frame never does");
     assert.deepEqual(untimed(fileByDefault), untimed(await fastUnbounded(fixture)), "scan_file without a profile runs the fast profile");

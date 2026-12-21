@@ -6,8 +6,10 @@ name: Integration · agent plugin
 # checks every manifest against its published JSON schema, runs Gemini CLI's extension validator
 # and the vally skill lint of the awesome-copilot marketplace on it, then starts the pinned MCP
 # server with each client configuration and scans the mixed fixture in the three profiles, and runs
-# the skill's helper the same way. The destination acceptance contract judges every route, removal
-# included. Nothing is built from the engine's Rust source and nothing is published.
+# the skill's helper the same way. While the pinned server is not on npm yet, npx gets it from a
+# registry on this machine that serves the packed source of integrations/mcp and passes every other
+# package through. The destination acceptance contract judges every route, removal included. Nothing
+# is built from the engine's Rust source and nothing is published.
 on:
   workflow_dispatch:
   pull_request:
@@ -19,7 +21,7 @@ on:
       - docs/favicon.svg
       - LICENSE
       - distribution/readme-actions.json
-      - integrations/mcp/package.json
+      - integrations/mcp/**
       - distribution/acceptance/drivers/mcp-server.mjs
       - scripts/destination-acceptance.py
       - scripts/consumer_truth.py
@@ -36,11 +38,6 @@ concurrency:
 defaults:
   run:
     shell: bash
-
-env:
-  # The engine the reviewed MCP launch (distribution/readme-actions.json, adapter 0.3.7) brings
-  # with it. The skill helper runs on the engine its SKILL.md pins.
-  ENGINE_VERSION: 0.13.0
 
 jobs:
   manifests:
@@ -122,7 +119,7 @@ jobs:
         run: python3 scripts/stage-agent-plugin-satellite.py stage --out "$RUNNER_TEMP/plugin"
       # A new, empty HOME: npx finds no earlier copy and downloads as on a user's first start.
       - name: Start every client configuration and scan through it
-        run: node integrations/agent-plugin/test/check-launch.mjs "$RUNNER_TEMP/plugin" "$RUNNER_TEMP/launch" --version "$ENGINE_VERSION"
+        run: node integrations/agent-plugin/test/check-launch.mjs "$RUNNER_TEMP/plugin" "$RUNNER_TEMP/launch"
       - name: Keep the receipts
         if: always()
         run: |

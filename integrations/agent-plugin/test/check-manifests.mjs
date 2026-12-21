@@ -211,7 +211,7 @@ await check('the listing fields are complete and the same everywhere', async () 
   const claude = await json('.claude-plugin/plugin.json');
   const openai = (await json('plugin.json')).extensions['com.openai'].interface;
   const titles = [claude.displayName, openai.displayName, (await json('.antigravity-plugin/plugin.json')).displayName,
-    (await json('.cursor-plugin/plugin.json')).displayName, (await json('kimi.plugin.json')).interface.displayName,
+    (await json('kimi.plugin.json')).interface.displayName,
     (await json('.claude-plugin/marketplace.json')).plugins[0].displayName];
   for (const title of titles) expect(title === 'QR Code & Barcode Scanner', `a manifest is titled ${title}`);
   for (const key of ['documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) {

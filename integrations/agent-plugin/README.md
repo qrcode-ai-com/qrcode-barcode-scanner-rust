@@ -82,7 +82,8 @@ values from one scan:
   "codes": [
     { "symbology": "qr_code", "text": "https://qrc-ai.com/76xMa", "kind": "url" },
     { "symbology": "code128", "text": "STOCK-4827", "kind": "text" }
-  ]
+  ],
+  "complete": true
 }
 ```
 
