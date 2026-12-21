@@ -1206,14 +1206,29 @@ and `server.json`. Adapters 0.3.2 and 0.3.3 use the published scanner `0.12.0`;
 adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
-adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`. Publishing an
+adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
+adapter 0.3.8 and skill 0.2.6 use the one that
+`python3 scripts/agents-release.py check` prints. Publishing an
 adapter version does not rebuild or republish the Rust, Node, Python or WASM
 engine.
 Published versions and tags are immutable.
 
-The adapter source on `main` may be ahead of the published version: the
-`scan_file` tool landed after 0.2.1. A new adapter version
-is one commit that changes all of these together:
+Before the tag of an adapter, one command moves the engine under the adapter,
+the skill, the plugin's page and the OpenClaw bundle, once that engine is public
+on npm:
+
+```bash
+git fetch origin tag vX.Y.Z
+python3 scripts/agents-release.py engine X.Y.Z
+python3 scripts/build-readme-actions.py
+```
+
+It rewrites every pin, copies the report schema of the tag with its digest and
+locks the integrity npm serves. It refuses an engine with one of its seven npm
+packages missing. Read the diff, then run the checks below.
+
+The adapter source on `main` may be ahead of the published version. A new
+adapter version is one commit that changes all of these together:
 
 - `version` in `integrations/mcp/package.json`, and the two root versions of
   its `package-lock.json`;
@@ -1250,7 +1265,7 @@ launch entries of bundles and install links, and the job that proves them:
 - The launch entry of bundles and install links is `npx --yes
   --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@<version>`, with
   an exact version (owner decision of 11 November 2026). The README's
-  "Start it with npx" section documents that form for its own candidate version.
+  client configurations document that form for its own candidate version.
 - The job `mcp-npx` of `destination-acceptance.yml` starts that entry in an
   empty home and scans through the protocol. After a publication, move its
   `ADAPTER_VERSION`, then read the job's receipts before any bundle or install
@@ -1316,7 +1331,7 @@ On the reviewed independent tag `agents-v<adapter-version>`, the workflow:
 
 1. Checks package, lock and Registry metadata identities, the exact engine pin
    and its schema; rejects an engine tag or a mismatched adapter tag.
-2. Packs once without lifecycle scripts, checks the seven allowed files and
+2. Packs once without lifecycle scripts, checks the eight allowed files and
    their modes against source, and records the tarball and producer receipt
    digests. No scanner compilation or second decoder is involved.
 3. Installs that artifact outside the checkout with an empty npm cache and no
@@ -1371,6 +1386,7 @@ every entry the date of that commit:
 commit=$(git rev-parse 'agents-v<adapter>^{commit}')
 when=$(git show -s --format=%cI "$commit")
 TZ=UTC git archive --format=zip --mtime="$when" \
+  --prefix=qrcode-barcode-scanner/ \
   -o qrcode-barcode-scanner-skill-<skill>.zip "$commit:skills/qrcode-barcode-scanner"
 TZ=UTC git archive --format=tar.gz --mtime="$when" \
   -o qrcode-barcode-scanner-skill-<skill>.tar.gz "$commit:skills/qrcode-barcode-scanner"
@@ -1378,8 +1394,10 @@ TZ=UTC git archive --format=tar.gz --mtime="$when" \
 
 `TZ` matters: Git stores the date of a ZIP entry in local time, so the same
 command gives other bytes in another time zone. The tarball does not depend on
-it. Both archives hold the files at their root, with no top-level folder: the
-install lines extract them into a folder named `qrcode-barcode-scanner`.
+it. Since skill 0.2.6, the ZIP holds one folder, `qrcode-barcode-scanner`, because
+Claude takes an uploaded skill in that form. The tarball keeps its files at the
+root: the install lines extract it into a folder of that name, and
+`scripts/stage-publisher-site.py` reads `SKILL.md` there.
 
 Then, in this order: extract each archive and compare it with the tag file by
 file, run its `scripts/test.mjs` against a fresh engine, attach the five files
@@ -1388,6 +1406,20 @@ compare the digests, install the adapter from its public address in empty
 Node 22 and 24 projects and run `integrations/mcp/test/protocol-consumer.mjs`
 of the tag beside it. Last, list the files and their digests in the release
 notes and in `distribution/README.md`.
+
+A visitor of the release page came for the archive, so the notes open with how to
+install it and how to check it, before any other text:
+
+```bash
+base=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v<adapter>
+curl -fLO "$base/qrcode-barcode-scanner-mcp-<adapter>.tgz"
+curl -fLO "$base/qrcode-barcode-scanner-mcp-<adapter>-SHA256SUMS"
+shasum -a 256 -c qrcode-barcode-scanner-mcp-<adapter>-SHA256SUMS
+npm install --ignore-scripts ./qrcode-barcode-scanner-mcp-<adapter>.tgz
+npx --no-install qrscan-mcp --version
+```
+
+Then come the client configuration, what changed, the links and, last, Ask AI.
 
 The files of `agents-v0.2.1` were attached this way on 11 November 2026,
 with Git 2.54.0. Its ZIP was cut on a machine at UTC+4, before this section
@@ -1424,6 +1456,38 @@ gh workflow run mcp-registry-publish.yml --ref main --repo qrcode-ai-com/qrcode-
 Review the protected deployment and verify the active public record in the
 run summary. Future adapter versions need their own reviewed pins.
 
+### Agent plugin repository
+
+`qrcode-ai-com/qrcode-barcode-scanner-plugin` is staged from a commit of `main`
+by `scripts/stage-agent-plugin-satellite.py`. Its launches name one adapter
+version, so the plugin is released after that adapter is on npm. With `--public`
+the launch check refuses an adapter that npm does not serve, instead of
+rehearsing it from the source:
+
+```bash
+python3 scripts/stage-agent-plugin-satellite.py stage --out <empty-directory>
+python3 scripts/stage-agent-plugin-satellite.py verify <empty-directory>
+node integrations/agent-plugin/test/check-launch.mjs <empty-directory> <receipts> --public
+```
+
+### Glama listing
+
+Glama builds the Dockerfile at the root of `qrcode-ai-com/qrcode-barcode-scanner-mcp`
+and shows the README of that repository. Both come from `distribution/glama`,
+which names an adapter that is already on npm:
+
+1. Run `python3 scripts/stage-glama-package.py stage --out <empty-directory>`,
+   then `python3 scripts/stage-glama-package.py verify <empty-directory>`.
+2. Copy the stage over a clean checkout of that repository and push it to `main`.
+3. Signed in to Glama as `ThibautMelen`, open the
+   [admin page](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp/admin)
+   and run Build & Release. Then call `scan_file` in the inspector with
+   `/samples/qr-code-and-code-128.png`: it returns `https://qrc-ai.com/76xMa` and
+   `STOCK-4827`.
+
+Glama removes HTML and the link around an image, so that README holds plain
+Markdown only; `scripts/test-readme-actions.py` checks it.
+
 ### MCP Bundle
 
 `distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.7: one
@@ -1440,6 +1504,8 @@ adapter 0.3.2. The bundle 0.3.1 on
 and their AGPL-3.0-or-later terms. A bundle's tag is
 `mcpb-v<adapter>`; a new bundle follows a new adapter version, with its pins,
 its lockfile and the constants of the builder changed in one commit.
+The adapter reads the open project by default since 0.3.8. The bundle does not:
+its launcher turns file access off until the user chooses a folder.
 
 `.github/workflows/mcpb.yml` builds the bundle twice, once in another time
 zone without the download cache, and requires the same bytes. Its consumers
