@@ -2,7 +2,7 @@
 //
 //   node scripts/inspect.mjs [BUILD_DIR]
 //
-// The entries are exactly the expected files, all in the qrcode-barcode-scanner/ folder, each
+// The entries are exactly the expected files, all in the qr-code-ai-qr-barcode-scanner/ folder, each
 // equal to the unpacked build; the WebAssembly module and its build-info.json are the pinned
 // ones; the header, the readme and block.json agree; every PHP file stops when it is opened
 // directly; no script or PHP file calls another server, builds code from text or loads code from
@@ -16,7 +16,7 @@ import { readZip } from './bytes.mjs';
 import { headers } from './build.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SLUG = 'qrcode-barcode-scanner';
+const SLUG = 'qr-code-ai-qr-barcode-scanner';
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const VENDOR = 'assets/vendor/qrcode-barcode-scanner-wasm';
@@ -33,7 +33,7 @@ export const EXPECTED_FILES = [
   'build/scanner/block.json', 'build/scanner/index.asset.php', 'build/scanner/index.js',
   'build/scanner/render.php',
   'includes/engine.php', 'includes/markup.php',
-  'qrcode-barcode-scanner.php', 'readme.txt',
+  'qr-code-ai-qr-barcode-scanner.php', 'readme.txt',
   'src/scanner/block.json', 'src/scanner/index.js', 'src/scanner/render.php',
 ].map((name) => `${SLUG}/${name}`).sort();
 
@@ -101,7 +101,7 @@ export function inspectPlugin(files, unpacked = null) {
     problem('includes/engine.php does not name the pinned module');
   }
 
-  const header = headers(text('qrcode-barcode-scanner.php'));
+  const header = headers(text('qr-code-ai-qr-barcode-scanner.php'));
   const readme = headers(text('readme.txt'));
   const block = JSON.parse(text('build/scanner/block.json') || '{}');
   if (header.Version !== own.version || readme['Stable tag'] !== own.version || block.version !== own.version) {
@@ -111,7 +111,7 @@ export function inspectPlugin(files, unpacked = null) {
   for (const field of ['Requires at least', 'Requires PHP', 'License']) {
     if (header[field] !== readme[field]) problem(`${field} differs between the header and readme.txt`);
   }
-  if (!/^=== QR Code & Barcode Scanner ===/.test(text('readme.txt'))) problem('readme.txt does not start with the plugin name');
+  if (!/^=== QR Code AI – QR & Barcode Scanner ===/.test(text('readme.txt'))) problem('readme.txt does not start with the plugin name');
   const tags = (readme.Tags ?? '').split(',').map((tag) => tag.trim()).filter(Boolean);
   if (tags.length === 0 || tags.length > 5) problem(`readme.txt has ${tags.length} tags, the directory reads at most 5`);
   const short = text('readme.txt').split('\n').find((line, index, lines) => index > 0
