@@ -120,14 +120,17 @@ python3 scripts/release-fanout.py render --engine vX.Y.Z.json   # after a releas
 - a hash of a manifest appears where no `[[value]]` rule pins it: add the rule;
 - a rule matches nothing any more: correct or remove it.
 
+With `--engine`, `render` also runs `scripts/sync-packaging-recipes.py write`. That program
+writes what a manifest does not hold: the crate lists of the MacPorts and FreeBSD ports, and
+the dated changelog entries and release dates of the Debian, Ubuntu, Fedora, openSUSE and
+AppImage packages. It reads `Cargo.lock` from the commit of the release, so fetch its tag first.
+
 `render` writes only the `tree` and `engine` mentions and the pinned values. It cannot write:
 
 - a `held` mention. Each destination moves with its own publication, one at a time;
 - a line that names a release line without its last number, such as "the 0.11 changelog" or
   the engine line that the Go and PHP packages accept. `check --list lines` prints them: read
   them at each release;
-- a new entry of a package changelog (`distribution/rpm/qrcode-barcode-scanner.spec`), and
-  the release date in `distribution/appimage/qrcode-barcode-scanner.appdata.xml`;
 - a lock file. Regenerate it with its package manager.
 
 The program's self-test rehearses the next release of this repository in memory: it moves the
