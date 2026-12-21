@@ -40,7 +40,6 @@ assert.ok(existsSync(vsix), `${vsix} is missing: run npm run package first`);
 mkdirSync(out, { recursive: true });
 
 const MENU = 'Scan QR codes and barcodes';
-const THEMES = { light: 'Default Light Modern', dark: 'Default Dark Modern' };
 const root = mkdtempSync(join(tmpdir(), 'qrscan-editor-'));
 const workspace = join(root, 'labels');
 const extensions = join(root, 'extensions');
@@ -59,6 +58,10 @@ listed(['--install-extension', vsix]);
 const identifier = `${manifest.publisher}.${manifest.name}@${manifest.version}`;
 assert.ok(listed(['--list-extensions', '--show-versions']).split(/\r?\n/).includes(identifier), `${identifier} is installed`);
 const version = listed(['--version']).split(/\r?\n/)[0];
+// The current default themes came with 1.77.
+const modern = Number(version.split('.')[1]) >= 77 || Number(version.split('.')[0]) > 1;
+const THEMES = modern ? { light: 'Default Light Modern', dark: 'Default Dark Modern' }
+  : { light: 'Default Light+', dark: 'Default Dark+' };
 
 const freePort = () => new Promise((done, fail) => {
   const server = createServer();
@@ -176,7 +179,7 @@ async function scan(editor, name) {
 
 /** Rows of the open list: [text, format]. */
 const rows = (editor) => editor.evaluate(`all(${JSON.stringify(PICK)}).map((row) => [
-  ...row.querySelectorAll('.label-name, .label-description')].map(text)).filter((row) => row[0])`);
+  ...row.querySelectorAll('.label-name, .label-description')].map(text).slice(0, 2)).filter((row) => row[0])`);
 
 const results = { vscode: version, extension: identifier, engine, vsixSha256: createHash('sha256').update(readFileSync(vsix)).digest('hex'), checks: [] };
 const passed = (what) => {
