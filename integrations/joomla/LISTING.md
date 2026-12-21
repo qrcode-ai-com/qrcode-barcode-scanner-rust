@@ -39,6 +39,8 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
 | Licence | GPLv3 or later, as the package's manifests and PHP files say |
+| Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
+| Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/` |
 | Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.5/pkg_qrcodebarcodescanner-0.1.5.zip` |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
@@ -47,6 +49,9 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Developer backlink | One optional link to the developer, off by default, removable in the module settings |
 | Upload | the verified ZIP |
 | Logo and images | [icon-256x256.png](listing-assets/icon-256x256.png), [module-visitor.png](listing-assets/module-visitor.png), [module-settings.png](listing-assets/module-settings.png) |
+
+The public entry links to the `Install` and `Licensing` headings of the README. Keep both headings, or
+edit the entry when one changes.
 
 ### Short description
 
