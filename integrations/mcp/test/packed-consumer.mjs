@@ -17,7 +17,7 @@ const npmCli = [join(runtime, "node_modules/npm/bin/npm-cli.js"), join(runtime, 
 assert.ok(npmCli, "use npm shipped with the selected Node runtime");
 const npm = (args, cwd) => execFileSync(process.execPath, [npmCli, ...args], { cwd, encoding: "utf8", timeout: 180_000 });
 const packed = JSON.parse(npm(["pack", "--json", "--pack-destination", evidence], pkg))[0];
-assert.deepEqual(packed.files.map(({ path }) => path).sort(), ["LICENSE", "README.md", "package.json", "scan-report.schema.json", "server.json", "src/cli.mjs", "src/server.mjs"]);
+assert.deepEqual(packed.files.map(({ path }) => path).sort(), ["LICENSE", "README.md", "package.json", "scan-report.schema.json", "server.json", "src/cli.mjs", "src/file-access.mjs", "src/server.mjs"]);
 assert.equal(packed.files.find(({ path }) => path === "src/cli.mjs").mode, 0o755);
 const archive = join(evidence, packed.filename);
 const consumer = mkdtempSync(join(tmpdir(), "qrscan-mcp-install-"));
@@ -32,16 +32,16 @@ const white = readFileSync(join(source, "scripts/packed-node-consumer.mjs"), "ut
 assert.ok(white, "reuse the established public negative PNG fixture");
 writeFileSync(join(consumer, "white.png"), Buffer.from(white[1], "base64"));
 const installed = join(consumer, "node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp");
-for (const file of ["README.md", "LICENSE", "scan-report.schema.json", "src/cli.mjs", "src/server.mjs"]) assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(pkg, file)), `installed ${file} matches packed source bytes`);
+for (const file of ["README.md", "LICENSE", "scan-report.schema.json", "src/cli.mjs", "src/file-access.mjs", "src/server.mjs"]) assert.deepEqual(readFileSync(join(installed, file)), readFileSync(join(pkg, file)), `installed ${file} matches packed source bytes`);
 copyFileSync(join(here, "readme-consumer.mjs"), join(consumer, "readme-probe.mjs"));
 execFileSync(process.execPath, ["readme-probe.mjs"], { cwd: consumer, encoding: "utf8", timeout: 120_000 });
 copyFileSync(join(consumer, "readme-example-receipt.json"), join(evidence, "readme-example-receipt.json"));
-// Frozen v0.13.0 (fd5df49) schema, byte-for-byte; update with the engine pin.
-const pinnedEngineSchemaSha256 = "a2cb0a97a12faaf30ea60ed6be3b535b5880042b5327f4c6a35ff4bcade4d213";
+// Frozen v0.14.0 (2cf4420) schema, byte-for-byte; update with the engine pin.
+const pinnedEngineSchemaSha256 = "ccc8dd3a37bf2f811876d6a580d121f4243a72aaab9376a1727d5c7281d30f6e";
 assert.equal(createHash("sha256").update(readFileSync(join(installed, "scan-report.schema.json"))).digest("hex"), pinnedEngineSchemaSha256, "the packaged schema is the pinned engine release's schema");
 assert.deepEqual(readFileSync(join(installed, "LICENSE")), readFileSync(join(source, "LICENSE")));
 const locked = JSON.parse(readFileSync(join(consumer, "package-lock.json")));
-assert.equal(locked.packages["node_modules/@qrcode-ai-com/qrcode-barcode-scanner"].version, "0.13.0");
+assert.equal(locked.packages["node_modules/@qrcode-ai-com/qrcode-barcode-scanner"].version, "0.14.0");
 assert.equal(locked.packages["node_modules/@modelcontextprotocol/server"].version, "2.3.1");
 assert.equal(locked.packages["node_modules/zod"].version, "4.6.7");
 const oversized = spawn(process.execPath, [join(installed, "src/cli.mjs")], { cwd: consumer, env: { PATH: process.env.PATH }, stdio: ["pipe", "pipe", "pipe"] });
@@ -60,10 +60,10 @@ await new Promise((accept, reject) => {
 assert.equal(oversizeStdout, "", "fatal framing diagnostics stay off protocol stdout");
 assert.match(oversizeStderr, /^qrscan-mcp: MCP transport error\n/);
 writeFileSync(join(evidence, "oversize-transport-receipt.json"), JSON.stringify({ verdict: "PASS", inputBytes: 12 * 1024 * 1024 + 1, peerKeptStdinOpen: true, serverExit: 1, stdoutBytes: 0, diagnostic: oversizeStderr, activeNativeWorkInterrupted: "NOT CLAIMED" }));
-// An allowed-directory setting that is empty, relative, missing, a file, a filesystem root or too long stops the server.
+// An allowed-directory setting with an entry that is empty, relative, missing, a file, a filesystem root or too long stops the server.
 const directories = (value) => ({ QRSCAN_MCP_ALLOWED_DIRECTORIES: value });
 for (const settings of [{ QRSCAN_MCP_MAX_INPUT_BYTES: "0" }, { QRSCAN_MCP_MAX_INPUT_BYTES: "8388609" }, { QRSCAN_MCP_MAX_PIXELS: "1.5" }, { QRSCAN_MCP_MAX_CONCURRENT: "3" }, { NAPI_RS_NATIVE_LIBRARY_PATH: "/private/unsupported.node" },
-  directories(""), directories("relative/directory"), directories(join(consumer, "missing-directory")), directories(join(consumer, "package.json")), directories(parse(consumer).root), directories([consumer, ""].join(delimiter)), directories(Array(17).fill(consumer).join(delimiter))]) {
+  directories("relative/directory"), directories(join(consumer, "missing-directory")), directories(join(consumer, "package.json")), directories(parse(consumer).root), directories([consumer, ""].join(delimiter)), directories(Array(17).fill(consumer).join(delimiter))]) {
   const rejected = spawnSync(process.execPath, [join(installed, "src/cli.mjs")], { cwd: consumer, env: { PATH: process.env.PATH, ...settings }, input: "", encoding: "utf8", timeout: 10_000 });
   assert.equal(rejected.status, 1);
   assert.equal(rejected.stdout, "", "startup diagnostics cannot corrupt stdio");
@@ -74,6 +74,22 @@ writeFileSync(join(evidence, "protocol-output.json"), output);
 copyFileSync(join(consumer, "protocol-receipt.json"), join(evidence, "protocol-receipt.json"));
 for (const era of ["modern", "legacy"]) copyFileSync(join(consumer, `${era}-wire.json`), join(evidence, `${era}-wire.json`));
 copyFileSync(join(consumer, "package-lock.json"), join(evidence, "consumer-package-lock.json"));
+// Which files are readable, and which are refused, when the operator sets nothing.
+copyFileSync(join(here, "workspace-consumer.mjs"), join(consumer, "workspace-probe.mjs"));
+execFileSync(process.execPath, ["workspace-probe.mjs"], { cwd: consumer, encoding: "utf8", timeout: 300_000 });
+copyFileSync(join(consumer, "workspace-receipt.json"), join(evidence, "workspace-receipt.json"));
+// The two questions the command answers without starting a server; the version loads the native engine.
+const command = (...args) => spawnSync(process.execPath, [join(installed, "src/cli.mjs"), ...args], { cwd: consumer, env: { PATH: process.env.PATH }, input: "", encoding: "utf8", timeout: 60_000 });
+const versionAnswer = command("--version");
+assert.deepEqual([versionAnswer.status, versionAnswer.stdout, versionAnswer.stderr], [0, "qrscan-mcp 0.3.8, scanner engine 0.14.0\n", ""]);
+const help = command("--help");
+assert.equal(help.status, 0, help.stderr);
+for (const said of ["scan_file", "scan_image", "QRSCAN_MCP_ALLOWED_DIRECTORIES", "QRSCAN_MCP_FILE_ACCESS", "QRSCAN_MCP_MAX_INPUT_BYTES"]) assert.ok(help.stdout.includes(said), `--help names ${said}`);
+for (const args of [["scan.png"], ["--version", "--help"], ["-x"]]) {
+  const refused = command(...args);
+  assert.deepEqual([refused.status, refused.stdout], [1, ""], args.join(" "));
+  assert.match(refused.stderr, /^qrscan-mcp: /);
+}
 const sha256 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 const adapterStatus = execFileSync("git", ["status", "--porcelain", "--untracked-files=all", "--", "integrations/mcp"], { cwd: source, encoding: "utf8" }).trim();
 const receipt = { verdict: "PASS", archive, archiveSha256: sha256(archive), archiveIntegrity: packed.integrity, files: packed.files, sourceRevision: execFileSync("git", ["rev-parse", "HEAD"], { cwd: source, encoding: "utf8" }).trim(), sourceContainsUncommittedAdapter: adapterStatus.length !== 0, adapterWorktreeStatus: adapterStatus.split("\n").filter(Boolean), consumer, node: process.version, protocolReceiptSha256: sha256(join(evidence, "protocol-receipt.json")), clientAcceptance: "SDK consumers only; two real product clients NOT VERIFIED" };

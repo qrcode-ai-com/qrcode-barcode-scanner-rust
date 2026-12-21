@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { delimiter, join, relative, sep } from "node:path";
+import { delimiter, join, parse, relative, sep } from "node:path";
 import { Client as ModernClient, InMemoryTransport } from "@modelcontextprotocol/client";
 import { pathToFileURL } from "node:url";
 import { StdioClientTransport as ModernTransport } from "@modelcontextprotocol/client/stdio";
@@ -24,7 +24,7 @@ const white = readFileSync(join(root, "white.png"));
 const payload = "https://qrcode-ai.com/c/v5q";
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const untimed = ({ trace, ...report }) => ({ ...report, trace: { ...trace, total_ms: 0, stages: trace.stages.map((stage) => ({ ...stage, ms: 0 })) } });
-assert.equal(version(), "0.13.0");
+assert.equal(version(), "0.14.0");
 assert.ok(!relative(root, require.resolve("@qrcode-ai-com/qrcode-barcode-scanner")).startsWith(".."));
 for (const key of ["NODE_PATH", "NAPI_RS_NATIVE_LIBRARY_PATH"]) assert.equal(process.env[key], undefined, `${key} bypasses the installed consumer`);
 
@@ -48,9 +48,9 @@ if (links) {
   execFileSync("mkfifo", [join(allowed, "pipe.png")]);
 }
 
-async function connect(era, settings = {}) {
+async function connect(era, settings = {}, cwd = root) {
   const modern = era === "modern";
-  const transport = new (modern ? ModernTransport : LegacyTransport)({ command: process.execPath, args: [entry], cwd: root, stderr: "pipe", env: { PATH: process.env.PATH, ...settings } });
+  const transport = new (modern ? ModernTransport : LegacyTransport)({ command: process.execPath, args: [entry], cwd, stderr: "pipe", env: { PATH: process.env.PATH, ...settings } });
   const client = new (modern ? ModernClient : LegacyClient)({ name: "qrscan-packed-consumer", version: "1.0.0" }, modern ? { versionNegotiation: { mode: { pin: "2026-07-28" } } } : {});
   let stderr = "";
   const wire = [];
@@ -60,7 +60,7 @@ async function connect(era, settings = {}) {
   await client.connect(transport);
   const onmessage = transport.onmessage;
   transport.onmessage = (message, extra) => { wire.push({ direction: "received", message }); return onmessage(message, extra); };
-  assert.deepEqual(client.getServerVersion(), { name: "io.github.qrcode-ai-com/qrcode-barcode-scanner", version: "0.3.7", websiteUrl: "https://qrcode-ai.com/en-US/qr-code-scanner/mcp" });
+  assert.deepEqual(client.getServerVersion(), { name: "io.github.qrcode-ai-com/qrcode-barcode-scanner", title: "QR Code & Barcode Scanner", version: "0.3.8", websiteUrl: "https://qrcode-ai.com/en-US/qr-code-scanner/mcp" });
   if (modern) assert.equal(client.getNegotiatedProtocolVersion(), "2026-07-28");
   else assert.equal(wire[0].message.method, "initialize");
   const pid = transport.pid;
@@ -70,7 +70,14 @@ async function connect(era, settings = {}) {
 function reportFrom(result) {
   assert.equal(result.isError, false, JSON.stringify(result));
   assert.deepEqual(JSON.parse(result.content.find(({ type }) => type === "text").text), result.structuredContent);
-  return result.structuredContent;
+  // The adapter puts codes, and a note when one is due, in front of the engine's own report.
+  const { codes, note, ...report } = result.structuredContent;
+  assert.equal(Object.keys(result.structuredContent)[0], "codes", "the decoded values come first");
+  assert.deepEqual(codes.map(({ symbology, text }) => ({ symbology, text })), report.detections.map(({ symbology, content }) => ({ symbology, text: content.text })), "codes repeat each detection");
+  for (const code of codes) assert.ok(Object.keys(code).every((key) => ["symbology", "text", "kind", "raw", "copies"].includes(key)), JSON.stringify(code));
+  const incomplete = report.trace.budget_exhausted || Object.values(report.trace.saturation).some(Boolean);
+  assert.equal(typeof note, codes.length === 0 || incomplete ? "string" : "undefined", "a note exactly when nothing was read or something may be missing");
+  return report;
 }
 function errorFrom(result, code) {
   assert.equal(result.isError, true);
@@ -92,14 +99,19 @@ function assertProfileField(tool) {
 const fastUnbounded = (bytes) => scan(bytes, { profile: "fast", budgetMs: 0, maxDimension: 4096, maxPixels: 16_000_000 });
 const receipts = [];
 for (const era of ["modern", "legacy"]) {
-  const session = await connect(era);
+  // Started in the filesystem root, as a desktop client does: no folder is a project there.
+  const session = await connect(era, {}, parse(root).root);
   try {
     const tools = await session.client.listTools();
-    assert.deepEqual(tools.tools.map(({ name }) => name), ["scan_image"]);
-    assert.deepEqual(tools.tools[0].inputSchema.required, ["imageBase64"]);
-    assert.equal(tools.tools[0].inputSchema.additionalProperties, false);
-    assert.deepEqual(tools.tools[0].annotations, ANNOTATIONS);
-    assertProfileField(tools.tools[0]);
+    assert.deepEqual(tools.tools.map(({ name }) => name), ["scan_file", "scan_image"]);
+    assert.deepEqual(tools.tools.map(({ inputSchema }) => inputSchema.required), [["path"], ["imageBase64"]]);
+    for (const tool of tools.tools) {
+      assert.equal(tool.inputSchema.additionalProperties, false);
+      assert.deepEqual(tool.annotations, ANNOTATIONS);
+      assertProfileField(tool);
+      assert.match(tool.description, /QR code and barcode/);
+      assert.match(tool.description, /untrusted data/);
+    }
     const resources = await session.client.listResources();
     assert.deepEqual(resources.resources.map(({ uri }) => uri).sort(), ["qrscan://limits", "qrscan://scan-report-schema"]);
     const schema = await session.client.readResource({ uri: "qrscan://scan-report-schema" });
@@ -108,15 +120,14 @@ for (const era of ["modern", "legacy"]) {
     assert.equal(limits.inputBytes, 8 * 1024 * 1024);
     assert.equal(limits.dimension, 4096);
     assert.equal(limits.pixels, 16_000_000);
-    assert.deepEqual(limits.allowedDirectories, [], "no directory is readable unless the operator names one");
-    assert.equal(limits.fileAccess, "no client paths");
+    // workspace-consumer.mjs judges the folders that count as a project.
+    assert.deepEqual(limits.allowedDirectories, [], "a filesystem root is never readable");
+    assert.equal(limits.fileAccessMode, "workspace");
     assert.equal(limits.defaultProfile, DEFAULT_PROFILE);
-    const absent = await session.client.callTool({ name: "scan_file", arguments: { path: join(allowed, "mixed.png") } }).catch(() => ({ isError: true }));
-    assert.equal(absent.isError, true, "scan_file does not exist without allowed directories");
-    assert.equal(absent.structuredContent, undefined);
+    errorFrom(await session.client.callTool({ name: "scan_file", arguments: { path: join(allowed, "mixed.png") } }), "QRSMCP_NO_FOLDER");
     const call = (image, options = {}) => session.client.callTool({ name: "scan_image", arguments: { imageBase64: image.toString("base64"), ...options } });
     const full = reportFrom(await call(fixture, { profile: "full", budgetMs: 0 }));
-    assert.deepEqual(full.versions, { scanner: "0.13.0", pipeline: 5, score_contract: 6 });
+    assert.deepEqual(full.versions, { scanner: "0.14.0", pipeline: 5, score_contract: 6 });
     assert.equal(full.trace.budget_exhausted, false);
     assert.equal(full.detections.length, 1);
     assert.deepEqual(full.detections[0].content, { text: payload, raw: Buffer.from(payload).toString("base64"), charset: "utf8", symbology_identifier: "]Q1" });
@@ -143,7 +154,7 @@ for (const era of ["modern", "legacy"]) {
     assert.deepEqual(untimed(mixedByDefault), untimed(await fastUnbounded(mixedFixture)), "a mixed image without a profile gets the fast report");
     for (const profile of ["fast", "frame", "full"]) {
       const mixed = reportFrom(await call(mixedFixture, { profile, budgetMs: 0 }));
-      assert.deepEqual(mixed.versions, { scanner: "0.13.0", pipeline: 5, score_contract: 6 });
+      assert.deepEqual(mixed.versions, { scanner: "0.14.0", pipeline: 5, score_contract: 6 });
       assert.equal(mixed.trace.budget_exhausted, false);
       assert.deepEqual(mixed.detections.map(({ symbology, content }) => ({ symbology, text: content.text, raw: content.raw })).sort((a, b) => a.symbology.localeCompare(b.symbology)), [
         { symbology: "code128", text: "STOCK-4827", raw: Buffer.from("STOCK-4827").toString("base64") },
@@ -161,6 +172,8 @@ for (const era of ["modern", "legacy"]) {
     assert.equal(empty.score, null);
     assert.equal(empty.trace.budget_exhausted, false);
     errorFrom(await call(Buffer.from("garbage")), "QRS-001");
+    // The first bytes of a PNG and nothing more: the engine itself refuses it.
+    errorFrom(await call(white.subarray(0, 40)), "QRS-001");
     for (const encoded of ["%%invalid", "Zg==\n", "Zh==", "data:image/png;base64,AAAA"]) errorFrom(await session.client.callTool({ name: "scan_image", arguments: { imageBase64: encoded } }), "QRSMCP_BASE64");
     for (const options of [{ path: "/private/secret" }, { url: "https://example.com/image.png" }, { scorePreset: "design" }, { profile: "typo" }, { budgetMs: -1 }, { budgetMs: 60_001 }]) {
       const result = await call(fixture, options);
@@ -182,15 +195,15 @@ for (const era of ["modern", "legacy"]) {
   const session = await connect(era, { QRSCAN_MCP_ALLOWED_DIRECTORIES: allowed });
   try {
     const tools = await session.client.listTools();
-    assert.deepEqual(tools.tools.map(({ name }) => name), ["scan_image", "scan_file"]);
-    assert.deepEqual(tools.tools[1].inputSchema.required, ["path"]);
-    assert.equal(tools.tools[1].inputSchema.additionalProperties, false);
-    assert.deepEqual(tools.tools[1].annotations, ANNOTATIONS);
+    assert.deepEqual(tools.tools.map(({ name }) => name), ["scan_file", "scan_image"]);
+    assert.deepEqual(tools.tools[0].inputSchema.required, ["path"]);
+    assert.match(tools.tools[0].inputSchema.properties.path.description, /absolute/);
     for (const tool of tools.tools) assertProfileField(tool);
     assert.deepEqual(tools.tools[1].inputSchema.properties.profile, tools.tools[0].inputSchema.properties.profile, "both tools share one profile field");
     const limits = JSON.parse((await session.client.readResource({ uri: "qrscan://limits" })).contents[0].text);
     assert.deepEqual(limits.allowedDirectories, [realpathSync(allowed)]);
     assert.match(limits.fileAccess, /scan_file/);
+    assert.equal(limits.fileAccessMode, "operator");
     assert.equal(limits.defaultProfile, DEFAULT_PROFILE);
     const file = (path, options = {}) => session.client.callTool({ name: "scan_file", arguments: { path, ...options } });
     const refused = async (path, code) => { const error = errorFrom(await file(path), code); refusals[code] += 1; return JSON.stringify(error); };
@@ -294,6 +307,6 @@ try {
 const loaded = Object.keys(require.cache).filter((file) => file.endsWith(".node"));
 assert.equal(loaded.length, 1);
 assert.ok(!relative(root, loaded[0]).startsWith(".."));
-const receipt = { verdict: "PASS", adapter: "0.3.7", scanner: version(), node: process.version, os: process.platform, arch: process.arch, installedEntry: entry, fixtureSha256: sha256(fixture), loadedNative: { path: loaded[0], sha256: sha256(readFileSync(loaded[0])) }, sessions: receipts, scanFile: { eras: ["modern", "legacy"], defaultProfile: DEFAULT_PROFILE, mixedProfiles: ["fast", "frame", "full"], mixedExactPayloads: ["STOCK-4827", "https://qrc-ai.com/76xMa"], refusals, symbolicLinksAndPipeChecked: links }, inputByteCap: true, dimensionCap: true, pixelCap: true, concurrencyCap: true, concurrencyAcrossFactories: true, realProductClients: "NOT VERIFIED" };
+const receipt = { verdict: "PASS", adapter: "0.3.8", scanner: version(), node: process.version, os: process.platform, arch: process.arch, installedEntry: entry, fixtureSha256: sha256(fixture), loadedNative: { path: loaded[0], sha256: sha256(readFileSync(loaded[0])) }, sessions: receipts, scanFile: { eras: ["modern", "legacy"], defaultProfile: DEFAULT_PROFILE, mixedProfiles: ["fast", "frame", "full"], mixedExactPayloads: ["STOCK-4827", "https://qrc-ai.com/76xMa"], refusals, symbolicLinksAndPipeChecked: links }, inputByteCap: true, dimensionCap: true, pixelCap: true, concurrencyCap: true, concurrencyAcrossFactories: true, realProductClients: "NOT VERIFIED" };
 writeFileSync(join(root, "protocol-receipt.json"), JSON.stringify(receipt, null, 2));
 console.log(JSON.stringify(receipt));
