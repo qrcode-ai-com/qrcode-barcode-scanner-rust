@@ -248,10 +248,10 @@ jobs:
       # here the zip this run built stands at a local path. The satellite job compared it with the pin.
       - name: Place the zip this run built
         env:
-          BUILT_SHA256: ${{ needs.xcframework.outputs.sha256 }}
+          ZIP_SHA256: ${{ needs.xcframework.outputs.sha256 }}
         run: |
           zip="$RUNNER_TEMP/xcframework/QrcodeAiScannerFFI.xcframework.zip"
-          test "$(swift package compute-checksum "$zip")" = "$BUILT_SHA256"
+          test "$(swift package compute-checksum "$zip")" = "$ZIP_SHA256"
           python3 - "$RUNNER_TEMP/work/satellite/Package.swift" <<'PY'
           import re, sys
           path = sys.argv[1]
