@@ -1,17 +1,17 @@
 {
     "$schema": "https://apify.com/schemas/v1/input.ide.json",
     "title": "Images to scan",
-    "description": "Give image URLs, upload image files, or both. Each image becomes one dataset item.",
+    "description": "Start with the Orbit pass and parcel. Expect one row with two codes, the QR Code AI guide and STOCK-4827. Replace the example with your own URLs or files to scan a batch.",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
         "imageUrls": {
             "title": "Image URLs",
             "type": "array",
-            "description": "Public http or https addresses of PNG, JPEG, WebP or GIF images, up to 8 MiB each. A key-value store record address is read with the run's own access.",
+            "description": "Paste direct PNG, JPEG, WebP or GIF links, up to 8 MiB each. Add the café card from the README for a second row. A key-value store record address is read with the run's own access.",
             "editor": "stringList",
             "prefill": [
-                "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png"
+                "https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg"
             ]
         },
         "imageFiles": {

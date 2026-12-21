@@ -137,10 +137,8 @@ def test_the_input_rules_match_the_input_schema():
     assert properties["profile"]["enum"] == list(actor.PROFILES) and properties["profile"]["default"] == "fast"
     assert (properties["budgetMs"]["minimum"], properties["budgetMs"]["maximum"]) == (0, actor.MAX_BUDGET_MS)
     assert properties["imageFiles"]["editor"] == "fileupload" and properties["imageUrls"]["editor"] == "stringList"
-    # The prefilled sample is the mixed fixture at the published tag.
-    [prefill] = properties["imageUrls"]["prefill"]
-    assert prefill == ("https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
-                       f"v{qrcode_barcode_scanner.__version__}/fixtures/symbology/mixed-code128-qr.png")
+    # The public example uses content pinned to the reviewed asset commit.
+    assert properties["imageUrls"]["prefill"] == [MEDIA + "orbit-labels.jpg"]
     assert actor.read_input({"imageUrls": [" a "], "imageFiles": ["b"]}) == (
         [("imageUrls", "a"), ("imageFiles", "b")], "fast", 0)
     for bad in ({"imageUrls": "a"}, {"imageUrls": [1]}, {"imageUrls": ["a"], "budgetMs": True},
@@ -212,15 +210,19 @@ def test_the_acceptance_reports_are_written_through_the_actor(run_actor, web, mi
         (pathlib.Path(out_dir) / f"{profile}.json").write_text(json.dumps(item["report"]), encoding="utf-8")
 
 
-# The six site destinations and the open-source documentation and demo.
+# Six canonical destinations, four mobile and creation pages, and four public assets.
+MEDIA = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/"
 WEBSITE_LINKS = {
     "https://qrcode-ai.com/en-US/" + path
     for path in (
         "qr-code-scanner", "barcode-scanner", "qr-code-generator", "barcode-generator",
         "qr-code-scanner/integrations/apify", "barcode-scanner/integrations/apify",
+        "qr-code-scanner/app", "barcode-scanner/app", "qr-code-generator/link", "barcode-generator/code-128",
     )
 }
-LINKS = WEBSITE_LINKS | {"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+ASSETS = {MEDIA + name for name in ("orbit-labels.jpg", "apify-miro-mobile.jpg",
+                                    "apify-qr-barcode-scan.gif", "apify-image-to-dataset.gif")}
+LINKS = WEBSITE_LINKS | ASSETS | {"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
          "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"}
 
 
@@ -246,14 +248,19 @@ def test_the_store_page_follows_apify_readme_guidance():
         assert wanted in h2, wanted
     assert len(re.findall(r"[A-Za-z0-9']+", text)) >= 300
     assert set(re.findall(r"\]\((https?://[^)\s]+)\)", text)) == LINKS
-    bare = {address for address in re.findall(r"https?://[^\s\"')\]]+", text) if "example.com" not in address}
+    bare = {address for address in re.findall(r"https?://[^\s\"')\]]+", text)}
     assert bare <= LINKS, bare - LINKS
     assert "<picture" not in text and "qrcode-ai-readme-actions" not in text and "\u2014" not in text
     # The input example is a valid input; the output example has the dataset item's keys.
     blocks = re.findall(r"```json\n(.*?)```", text, re.S)
     sources, profile, budget = actor.read_input(json.loads(blocks[0]))
     assert (len(sources), profile, budget) == (1, "fast", 0)
-    assert set(json.loads(blocks[1])) == ITEM_KEYS
+    assert sources == [("imageUrls", MEDIA + "orbit-labels.jpg")]
+    example = json.loads(blocks[1])
+    assert set(example) == ITEM_KEYS and example["source"] == sources[0][1]
+    assert example["texts"] == ["https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify", CODE128]
+    assert example["texts"] == [entry["text"] for entry in example["codes"]]
+    assert text.count("![") == 3 and "example.com" not in text
 
 
 # The engine notices of tag v0.14.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,

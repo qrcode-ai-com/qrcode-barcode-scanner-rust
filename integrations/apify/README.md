@@ -53,12 +53,17 @@ for examples and [LISTING.md](LISTING.md) for the release checklist.
 
 ## Run it
 
+[![Orbit pass and parcel read on Apify](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-qr-barcode-scan.gif)](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg)
+
+Scan the badge for the [QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) and the parcel for `STOCK-4827`.
+Add the [café photo](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg) to check the [QR Code AI mobile scanner](https://qrcode-ai.com/en-US/qr-code-scanner/app).
+
 Open the Actor, keep the example or add your own images, and start the run.
 For an API call, pass a JSON object like this one.
 
 ```json
 {
-  "imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png"],
+  "imageUrls": ["https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg"],
   "profile": "fast",
   "budgetMs": 0
 }
@@ -134,8 +139,7 @@ It reads the sample, served from the runner, in the three profiles, then runs th
 prefill the way the Store's daily test does: the run must succeed with a non-empty dataset in
 under five minutes. On a Mac with Docker Desktop, add `--network bridge --url-host
 host.docker.internal`. The workflow also validates the definition files with Apify's CLI
-(`apify validate-schema`) and against the schemas Apify publishes. A run on the Apify platform
-itself has not been tried.
+(`apify validate-schema`) and against the schemas Apify publishes. The Orbit and Miro photos also ran together on Apify. The output held three readings in two rows.
 
 ## How it works
 
@@ -159,7 +163,7 @@ The Actor fetches each image, from its URL or from the key-value store that hold
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
+The picture is a recorded scan of the original test fixture, which holds a QR code and a Code 128 barcode.
 Both come back in one report, each with its format, its exact text and the place where the engine
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 

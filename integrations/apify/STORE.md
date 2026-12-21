@@ -1,96 +1,109 @@
 ## What does QR Code & Barcode Scanner do?
 
-QR Code & Barcode Scanner reads every QR code and barcode in a batch of images. Give it image URLs, upload image files, or both: each image becomes one dataset item with its decoded texts, each code's format, and the engine's full JSON report. An image that cannot be fetched or read becomes an item with its error, and the run goes on.
+Read the URL on an event pass and the stock ID on its parcel in a single photo. QR Code AI returns **one dataset row per image**, even when the image contains several codes. The Actor reads the text without opening the decoded link.
 
-The QR Code AI [open-source scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) decodes each file inside the Actor container. Uploaded files live in your Apify key-value store. Dataset items can contain source URLs and decoded text. Use public samples for your first run and check the sharing settings before exporting results.
+[![QR Code AI on Apify scans the Orbit badge and shipping label, then displays two readings in a single row](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-qr-barcode-scan.gif)](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg)
 
-## Check a campaign or a shipment
-
-| Task | Prepare a test image | Check the result |
-| --- | --- | --- |
-| Campaign link | [Generate a QR code](https://qrcode-ai.com/en-US/qr-code-generator) | [Scan the QR](https://qrcode-ai.com/en-US/qr-code-scanner) and compare the complete URL, including letter case. |
-| Inventory label | [Generate a barcode](https://qrcode-ai.com/en-US/barcode-generator) | [Scan the barcode](https://qrcode-ai.com/en-US/barcode-scanner) and compare the SKU, including hyphens and leading zeros. |
-
-Run the prefilled image first. Expect one dataset row with two readings, a QR ending in `76xMa` and the Code 128 value `STOCK-4827`. Use the [Apify QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) to check a batch of links or the [Apify barcode workflow](https://qrcode-ai.com/en-US/barcode-scanner/integrations/apify) to reconcile a batch of labels.
-
-## What can it read?
-
-- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
-- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
-- Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
-
-Several codes of different formats in one image come back together, from PNG, JPEG, WebP and GIF files.
+[Open the full-size Orbit photo](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg) · [Check the QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) · [Check the barcode workflow](https://qrcode-ai.com/en-US/barcode-scanner/integrations/apify)
 
 ## How to scan images
 
-1. Open the Actor and add your images: paste addresses under **Image URLs**, or upload files under **Image files**. For private uploads, choose the matching store in **Private image stores**.
-2. Choose a **Scan profile**. Fast, the default, suits uploads and gives a reduced quality score. Frame suits camera frames and gives no score. Full searches deepest, which artistic QR codes need, and gives the full score.
-3. Start the run. When it ends, open the dataset: the **Overview** table shows each image, its texts and its error, and the JSON export holds the full reports.
+![Three steps on Apify. Paste the photo URL, start the Fast scan and open the output dataset.](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-image-to-dataset.gif)
+
+1. **Input** · Keep the Orbit example in **Image URLs**. If you have saved input from a previous run, replace it with the JSON below.
+2. **Start** · Choose **Fast**. When the run finishes, open **Output** and switch to the JSON view.
+3. **Check** · Find the two entries under `codes`. Compare each value by format, including letter case and hyphens.
+
+| Printed object | Format | Expected reading |
+| --- | --- | --- |
+| Orbit pass | QR Code | [Apify QR guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) |
+| Crew kit | Code 128 | `STOCK-4827` |
 
 ## Input
 
+Copy this public example into the JSON editor. It needs no private store access.
+
 ```json
 {
-  "imageUrls": ["https://example.com/labels/shelf-12.png"],
+  "imageUrls": ["https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg"],
   "profile": "fast",
   "budgetMs": 0
 }
 ```
 
-- `imageUrls`: public http or https addresses of images, up to 8 MiB each.
-- `imageFiles`: files uploaded to an Apify key-value store.
-- `imageStores`: select only stores containing the uploaded images. The run gets read access to all records in each selected store. Use a dedicated store for images.
-- `profile`: `fast`, `frame` or `full`.
-- `budgetMs`: a time limit per image, from 0 to 60,000 milliseconds. 0, the default, means no limit.
+**Try your own photo.** Add addresses to `imageUrls` or upload files to **Image files** (`imageFiles`). For private uploads, choose the matching store in **Private image stores** (`imageStores`). The run can read every record in a selected store. Use a dedicated store and keep permissions limited.
+
+| Profile | Best for | Quality score |
+| --- | --- | --- |
+| `fast` | Uploaded photos and label batches | Reduced |
+| `frame` | A still frame from a camera | None |
+| `full` | Stylized QR codes and difficult prints | Full |
 
 ## Output
 
-One dataset item per image, in input order:
+Here is the Orbit result with the engine report shortened. Export JSON to keep the original detections, geometry and trace.
 
 ```json
 {
-  "source": "https://example.com/labels/shelf-12.png",
+  "source": "https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg",
   "input": "imageUrls",
   "ok": true,
   "count": 2,
-  "texts": ["https://example.com/p/4827", "STOCK-4827"],
+  "texts": ["https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify", "STOCK-4827"],
   "codes": [
-    {"symbology": "qr_code", "text": "https://example.com/p/4827"},
+    {"symbology": "qr_code", "text": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify"},
     {"symbology": "code128", "text": "STOCK-4827"}
   ],
   "complete": true,
   "error": null,
-  "report": {"detections": ["..."], "score": {"value": 100, "grade": "excellent"}, "trace": {"budget_exhausted": false}}
+  "report": {"trace": {"budget_exhausted": false}}
 }
 ```
 
-`complete` is false when the time budget cut the scan or the image was not read. `report` is the engine's full report: each code's exact bytes, its position in the image, and for a QR code a quality score from 0 to 100 with its grade.
+Before printing a batch, filter for `ok: true` and `complete: true`, then compare each decoded value with your campaign URL or inventory list. An old campaign link can be perfectly readable and still lead to the wrong page.
+
+## Try a second image or scan on your phone
+
+[![Miro café card beside a latte. Scan the teal QR code or tap the image to open the QR Code AI mobile scanner page.](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg)](https://qrcode-ai.com/en-US/qr-code-scanner/app)
+
+**In Apify** · Add the [Miro card photo](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg) as a second URL. Expect **two rows and three codes** in total. The card returns the QR Code AI mobile app page.
+
+**On paper** · Scan the card from another screen, or open the [QR Code AI mobile scanner for iPhone and Android](https://qrcode-ai.com/en-US/qr-code-scanner/app) on this device. For parcel labels, see the [mobile barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
+## Build a test batch
+
+| Goal | Create a sample | Check one file before the batch |
+| --- | --- | --- |
+| Campaign | Use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) to [encode a URL](https://qrcode-ai.com/en-US/qr-code-generator/link). | Upload it to the [online QR scanner](https://qrcode-ai.com/en-US/qr-code-scanner). Check the complete URL. |
+| Inventory | Use the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) to [make a Code 128 label](https://qrcode-ai.com/en-US/barcode-generator/code-128). | Read it with the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). Keep leading zeros. |
+
+Both sample QR codes were rendered with QR Code AI’s Rust generator and checked with its scanner. The badge links to the guide and the café card links to the mobile app page.
+
+## Formats and limits
+
+- **Images** · PNG, JPEG, WebP and GIF. Convert PDF pages to images first.
+- **QR and 2D** · QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417 and MaxiCode.
+- **Retail and linear** · EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen.
+- **Limits** · 8 MiB per image, up to 4,096 pixels per side and 16 million pixels in total. Downloads allow 30 seconds and up to five redirects. Set `budgetMs` from 0 to 60,000 per image. Zero disables the scan time budget.
 
 ## How much does it cost?
 
-The Actor itself is free: you pay only for the Apify platform usage of your runs. Images are read one after the other. Check the memory and time limits under Run options.
-
-## Limits
-
-- Up to 8 MiB per image, refused before the whole file is downloaded. A download has 30 seconds and follows at most five redirects.
-- Up to 4,096 pixels per side and 16 million pixels per image. A larger image becomes an item with the engine's `QRS-` error code.
-- The Actor never opens what a code points to.
+There is no additional Actor fee. Apify charges for platform usage. Images are processed one at a time. Start with one photo and check the run cost before sending a batch.
 
 ## FAQ
 
-### Why did a run succeed with a missing image?
+### Why did the run succeed with a failed row?
 
-A successful run can contain failed rows. Check `ok`, `complete` and `error` for each image. For a private upload, select its store in **Private image stores** and run again. Leave the Actor on limited permissions.
+The Actor continues after a bad file. Look at `error` on each row. For HTTP 403 on a private upload, check the selected store. For an incomplete scan, increase the time budget or try Full.
 
-### Is an empty `texts` list an error?
+### Why are the texts empty?
 
-No. With `ok: true` and no code, the engine read the image and found no code it could decode. A file that is not an image gives `ok: false` with an error instead.
+If `ok` and `complete` are true and `count` is zero, the scanner finished without decoding a code. Try the original image with the entire label and its blank border in view.
 
-### Can it read codes in a PDF?
+### Where are my images and results?
 
-No. Convert each page to a PNG or JPEG image first.
+The engine runs inside the Actor container. Uploaded files live in your Apify key-value store. Source addresses and decoded text can appear in the dataset. Review sharing settings before exporting or sharing a run.
 
-### Where is the source?
+### Can I test the scanner outside Apify?
 
-The Actor and the engine are open source, in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and questions are welcome. The Actor's own files are MIT. The image runs the engine 0.14.0, published under MIT AND Apache-2.0, and carries its license texts and notices. You can also scan in a browser with the [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/).
+Try the [browser demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) or inspect the [open-source scanner and Actor](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). The Actor uses the MIT license. Engine 0.14.0 ships under MIT AND Apache-2.0 with its license texts and notices.

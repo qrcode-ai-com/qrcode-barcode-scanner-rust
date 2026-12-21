@@ -56,7 +56,7 @@ The artifact `apify-image-acceptance` keeps the receipt and the run logs.
 1. Use the existing Actor. Build a candidate without moving the production tag.
    Confirm the Python wheel version and license notices in the candidate.
 2. Run the prefilled example. Expect exactly one complete row with two values,
-   `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+   `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify` and `STOCK-4827`.
 3. Upload the same sample and select its store under **Private image stores**.
    Leave the URL in place. Test Fast, Frame and Full. Each run should return
    two complete rows with both values and no errors. Check the rows even when
