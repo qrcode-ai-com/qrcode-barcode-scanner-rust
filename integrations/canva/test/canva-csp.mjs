@@ -99,6 +99,7 @@ const files = {
   'mixed.png': { type: 'image/png', body: readFileSync(fixturePath) },
   'blank.png': { type: 'image/png', body: encodePng(64, 64, new Uint8Array(64 * 64 * 4).fill(255)) },
   'notes.png': { type: 'image/png', body: Buffer.from('this is text, not an image\n') },
+  'broken.png': { type: 'image/png', body: readFileSync(fixturePath).subarray(0, 16) },
 };
 const appCode = readFileSync(appPath, 'utf8');
 const messages = Object.fromEntries(Object.entries(JSON.parse(readFileSync(join(HERE, 'dist',
@@ -341,8 +342,10 @@ await page.keyboard.press('Enter');
 await page.waitForSelector('#result[data-state="result"]', { timeout: 60000 });
 check('sample: the real engine reads both codes without asking Canva for a user asset',
   same((await resultState(page)).rows, EXPECTED) && (await host(page)).temporary.length === 0);
-check('sample: the result identifies the example label',
-  await page.getByText('Studio Dispatch sample', { exact: false }).isVisible());
+check('sample: the result identifies the example label and WEBP format',
+  await page.getByText('Studio Dispatch sample · WEBP', { exact: false }).isVisible());
+check('expected: the field help does not repeat the optional marker',
+  await page.getByText('Each code is compared with it, character for character.', { exact: true }).isVisible());
 
 // ------------------------------------------------------------------ select and profiles
 await page.evaluate(() => window.__host.select(['mixed.png']));
@@ -370,7 +373,24 @@ check('profiles: each scan downloaded the image once', same(panel.requests.tempo
 let state = await resultState(page);
 check('links: the decoded link is text, not a link', state.links === 0
   && state.rows.some(([, text]) => text === 'https://qrc-ai.com/76xMa'));
-await page.getByRole('button', { name: 'Hide the full report' }).click();
+const toggle = page.getByRole('button', { name: 'Hide the full report' });
+check('report: the open button identifies the expanded report',
+  await toggle.getAttribute('aria-controls') === 'report-json' && await toggle.getAttribute('aria-expanded') === 'true');
+for (const width of [320, PANEL.width]) {
+  await page.setViewportSize({ width, height: PANEL.height });
+  const fits = await page.locator('#report-json').evaluate((report) => {
+    const style = getComputedStyle(report);
+    return style.maxHeight === 'none' && style.overflowY === 'visible'
+      && report.clientHeight >= report.scrollHeight && report.clientWidth >= report.scrollWidth
+      && document.documentElement.scrollWidth <= innerWidth;
+  });
+  check(`report: one scroll area and no horizontal overflow at ${width}px`, fits);
+}
+await toggle.press('Enter');
+const collapsed = page.getByRole('button', { name: 'Show the full report' });
+check('report: keyboard collapse updates the button and the report',
+  await collapsed.getAttribute('aria-expanded') === 'false'
+    && await collapsed.getAttribute('aria-controls') === 'report-json' && await page.locator('#report-json').isHidden());
 await page.getByLabel('Expected text').fill('STOCK-4827');
 await page.waitForFunction(() => document.querySelectorAll('.detection').length === 2
   && document.body.textContent.includes('Matches') && document.body.textContent.includes('Differs'));
@@ -419,10 +439,24 @@ await page.screenshot({ path: join(shots, 'compared.png'), fullPage: true });
 await page.evaluate(() => window.__host.select(['blank.png']));
 state = await scanOnce(page, 'fast');
 check('states: an image with no code', state.state === 'empty' && state.rows.length === 0, state.summary);
+const centered = await page.locator('#summary').evaluate((summary) => {
+  const [title, body] = summary.firstElementChild.children;
+  return [title, body].every((node) => node && getComputedStyle(node).textAlign === 'center')
+    && Math.round(body.getBoundingClientRect().top - title.getBoundingClientRect().bottom) === 8;
+});
+check('states: centered title and advice for a faster scan', centered
+  && state.summary.includes('No QR code or barcode found') && state.summary.includes('Try the Full profile'));
+state = await scanOnce(page, 'full');
+check('states: no redundant Full suggestion after a Full scan',
+  state.state === 'empty' && state.summary.includes('entire code') && !state.summary.includes('Full'));
+await page.evaluate(() => window.__host.select(['broken.png']));
+state = await scanOnce(page, 'fast');
+check('states: a corrupt image offers a way to retry', state.state === 'error'
+  && state.summary.includes('Try another image or the Fast profile.'), state.summary);
 await page.evaluate(() => window.__host.select(['notes.png']));
 state = await scanOnce(page, 'fast');
 check('states: a file that is not an image', state.state === 'error' && state.rows.length === 0
-  && state.summary.includes('format the scanner does not read'), state.summary);
+  && state.summary.includes('Choose a PNG, JPEG, WEBP or GIF file.'), state.summary);
 await page.evaluate(() => window.__host.select(['gone.png']));
 state = await scanOnce(page, 'fast');
 check('states: a file Canva does not return', state.state === 'error' && state.summary.includes('status 404'), state.summary);
@@ -460,7 +494,8 @@ await control.page.waitForSelector('#result[data-state="error"]', { state: 'atta
 const controlSeen = await host(control.page);
 const controlState = await resultState(control.page);
 check('control: without wasm-unsafe-eval the engine cannot start, and the panel says so',
-  controlState.summary.includes('could not start') && controlSeen.violations.some((v) => v.directive === 'script-src'),
+  controlState.summary.includes('could not start') && controlState.summary.includes('Reload the app or try another browser.')
+    && controlSeen.violations.some((v) => v.directive === 'script-src'),
   JSON.stringify(controlSeen.violations));
 await control.context.close();
 await browser.close();
