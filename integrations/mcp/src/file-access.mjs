@@ -5,7 +5,7 @@
 //              server started in, when it is a project folder. Never a home folder or a disk root.
 //   off        QRSCAN_MCP_FILE_ACCESS=off. The server takes image bytes only.
 import { constants, existsSync, realpathSync, statSync } from "node:fs";
-import { open, realpath, stat } from "node:fs/promises";
+import { lstat, open, realpath, stat } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
 import { delimiter, dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -131,10 +131,15 @@ export async function directoriesFromRoots(roots) {
   return directories;
 }
 
-/** The nearest existing parent of a missing path, resolved: where that path would have been. */
+/**
+ * The nearest existing parent of a missing path, resolved: where that path would have been. Null behind
+ * a broken link: its target is somewhere else, and that it is absent there is not for the caller to learn.
+ */
 async function existingParent(path) {
-  for (let current = dirname(path); ; current = dirname(current)) {
-    try { return await realpath(current); } catch { if (dirname(current) === current) return null; }
+  for (let current = path; ; current = dirname(current)) {
+    try { return await realpath(current); } catch {
+      if (dirname(current) === current || await lstat(current).then((entry) => entry.isSymbolicLink(), () => false)) return null;
+    }
   }
 }
 

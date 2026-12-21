@@ -56,6 +56,9 @@ let socket;
 if (posix) {
   symlinkSync(join(home, "work", "outside.png"), join(project, "escape.png"));
   symlinkSync(join(home, "work"), join(project, "escape-folder"));
+  // A project copied from elsewhere may hold links that lead nowhere on this computer.
+  symlinkSync(join(home, "work", "absent.png"), join(project, "broken.png"));
+  symlinkSync(join(home, "absent-folder"), join(project, "broken-folder"));
   symlinkSync("/dev/zero", join(project, "device.png"));
   symlinkSync(join(project, "label.png"), join(project, "inner.png"));
   symlinkSync(join(project, "loop.png"), join(project, "loop.png"));
@@ -173,7 +176,7 @@ for (const era of ["2025-11-25", "2026-07-28"]) {
 await check("traversal, links and outside paths are refused alike", {}, async (session) => {
   const outside = [join(home, "work", "outside.png"), join(home, "work", "missing.png"), join(home, "label.png"), `..${sep}outside.png`, `..${sep}missing.png`,
     `${project}${sep}..${sep}outside.png`, `${project}${sep}..${sep}..${sep}..${sep}..${sep}..${sep}etc${sep}passwd`, join(second, "label.png"), project, ".", "..", home, parse(root).root];
-  if (posix) outside.push("escape.png", join("escape-folder", "outside.png"), join("escape-folder", "missing.png"), "device.png", "/dev/zero", "/etc/passwd", "/proc/self/environ");
+  if (posix) outside.push("escape.png", join("escape-folder", "outside.png"), join("escape-folder", "missing.png"), "broken.png", join("broken-folder", "label.png"), "loop.png", "device.png", "/dev/zero", "/etc/passwd", "/proc/self/environ");
   const answers = new Set();
   for (const path of outside) answers.add(refuses(await session.file(path), "QRSMCP_PATH_DENIED", path));
   assert.equal(answers.size, 1, "one answer for every path outside, existing or not");
@@ -193,8 +196,6 @@ await check("a huge file, a non-image, a pipe, a socket and a folder are refused
   const names = ["folder.png", "empty.png", "missing.png", join("missing-folder", "missing.png")];
   if (posix) names.push("pipe.png", "socket.png");
   for (const name of names) refuses(await session.file(name), "QRSMCP_FILE", name);
-  // A link to itself names nothing.
-  if (posix) refuses(await session.file("loop.png"), "QRSMCP_FILE", "loop.png");
   for (const path of ["label.png\0", "\0"]) refuses(await session.file(path), "QRSMCP_PATH", JSON.stringify(path));
   reads(await session.file("label.png"), "the server still serves after refusals");
 });
