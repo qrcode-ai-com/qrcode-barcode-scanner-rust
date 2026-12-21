@@ -77,7 +77,8 @@ jobs:
       - name: Install ComfyUI, the node's requirements and a browser
         run: |
           python -m pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -q -r comfyui-server/requirements.txt
+          # ComfyUI 0.3.75 imports requests without listing it; its libraries of the time brought it.
+          python -m pip install -q -r comfyui-server/requirements.txt requests
           python -m pip install -q -r "$RUNNER_TEMP/node/requirements.txt" playwright==1.61.0
           python -m pip check
           python -m playwright install --with-deps chromium
@@ -123,4 +124,3 @@ jobs:
               assert kind.split(";")[0] in ("image/svg+xml", "image/png", "image/gif"), kind
               assert 0 < size < limit, size
           PY
-          curl -sI https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/favicon.svg | grep -iE '^HTTP|content-type|nosniff|content-security'
