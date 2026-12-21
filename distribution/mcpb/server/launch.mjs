@@ -6,9 +6,11 @@
 // an `env` value it leaves an array unexpanded. It leaves `${user_config.allowed_directories}` as
 // written when the setting is unset. The server takes no argument and reads its folders from
 // QRSCAN_MCP_ALLOWED_DIRECTORIES, separated like PATH. This file joins the arguments that way.
+// Without a folder it turns file access off: the setting says that the server then reads no file.
 import { delimiter, isAbsolute } from "node:path";
 
 const VARIABLE = "QRSCAN_MCP_ALLOWED_DIRECTORIES";
+const ACCESS = "QRSCAN_MCP_FILE_ACCESS";
 const UNSET = "${user_config.allowed_directories}";
 const SERVER = "../node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp/src/cli.mjs";
 
@@ -21,8 +23,11 @@ try {
     if (folder.includes(delimiter)) throw new Error(`folder ${index + 1} contains "${delimiter}", which separates folders; choose another folder`);
   });
   // The extension settings are the only grant: a value inherited from the host is not used.
-  if (process.env[VARIABLE] !== undefined) process.stderr.write(`qrscan-mcpb: ${VARIABLE} from the environment is not used; allow folders in the extension settings\n`);
-  if (folders.length === 0) delete process.env[VARIABLE];
+  for (const name of [VARIABLE, ACCESS]) {
+    if (process.env[name] !== undefined) process.stderr.write(`qrscan-mcpb: ${name} from the environment is not used; allow folders in the extension settings\n`);
+    delete process.env[name];
+  }
+  if (folders.length === 0) process.env[ACCESS] = "off";
   else process.env[VARIABLE] = folders.join(delimiter);
   // The server refuses any command-line argument.
   process.argv.length = 2;

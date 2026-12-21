@@ -257,9 +257,10 @@ for (const chosen of [[folders.first], [folders.first, folders.second]]) {
 // 4 · A value inherited from the host's environment grants nothing.
 {
   const config = await launchCommand({});
-  const server = await session(config, { QRSCAN_MCP_ALLOWED_DIRECTORIES: folders.outside });
+  const server = await session(config, { QRSCAN_MCP_ALLOWED_DIRECTORIES: folders.outside, QRSCAN_MCP_FILE_ACCESS: "workspace" });
   assert.deepEqual(await toolNames(server), ["scan_image"]);
-  await finish(server, "inherited", { stderr: "qrscan-mcpb: QRSCAN_MCP_ALLOWED_DIRECTORIES from the environment is not used; allow folders in the extension settings\n" });
+  const unused = (name) => `qrscan-mcpb: ${name} from the environment is not used; allow folders in the extension settings\n`;
+  await finish(server, "inherited", { stderr: unused("QRSCAN_MCP_ALLOWED_DIRECTORIES") + unused("QRSCAN_MCP_FILE_ACCESS") });
   cases.push({ setting: "inherited environment only", tools: ["scan_image"] });
 }
 
