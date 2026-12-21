@@ -18,8 +18,6 @@ import { ENGINE } from './engine.js';
 import { KIND_MESSAGES, messages } from './messages.js';
 import { DEFAULT_PROFILE, describeDetections } from './results.js';
 
-const FORMAT_NAMES = { png: 'PNG', jpeg: 'JPEG', webp: 'WebP', gif: 'GIF' };
-
 function errorText(intl, error) {
   switch (error?.kind) {
     case 'no-selection': return intl.formatMessage(messages.errorNoSelection);
@@ -29,8 +27,8 @@ function errorText(intl, error) {
     case 'too-large': return intl.formatMessage(messages.errorTooLarge);
     case 'unsupported':
       return intl.formatMessage(messages.errorUnsupported, { format: String(error.detail).toUpperCase() });
-    case 'engine': return intl.formatMessage(messages.errorEngine, { detail: String(error.detail) });
-    default: return intl.formatMessage(messages.errorScan, { detail: String(error?.detail ?? '') });
+    case 'engine': return intl.formatMessage(messages.errorEngine);
+    default: return intl.formatMessage(messages.errorScan);
   }
 }
 
@@ -43,7 +41,6 @@ function summaryText(intl, state) {
       return intl.formatMessage(messages.scanning, { count: state.sample ? 1 : Math.min(state.selected, MAX_IMAGES), profile });
     }
     case 'result': return intl.formatMessage(messages.found, { count });
-    case 'empty': return intl.formatMessage(messages.empty);
     case 'inconclusive': return intl.formatMessage(messages.inconclusive);
     case 'error': return errorText(intl, state.error);
     default: return '';
@@ -87,7 +84,7 @@ function ImageResult({ item, number, expected, sample }) {
     <Rows spacing="1u">
       <Text size="small" tone="secondary">
         {intl.formatMessage(sample ? messages.sampleHeading : messages.imageHeading, {
-          number, format: FORMAT_NAMES[item.format] ?? item.format, size: Math.ceil(item.bytes / 1024),
+          number, format: item.format.toUpperCase(), size: Math.ceil(item.bytes / 1024),
         })}
       </Text>
       <ul className="detections" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: '8px' }}>
@@ -95,6 +92,25 @@ function ImageResult({ item, number, expected, sample }) {
       </ul>
     </Rows>
   );
+}
+
+function Summary({ state }) {
+  const intl = useIntl();
+  if (state.phase === 'empty') {
+    return (
+      <Rows spacing="1u">
+        <Title size="small" alignment="center">{intl.formatMessage(messages.empty)}</Title>
+        <Text size="small" alignment="center">
+          {intl.formatMessage(state.profile === 'full' ? messages.emptyFull : messages.emptyRetry)}
+        </Text>
+      </Rows>
+    );
+  }
+  const text = summaryText(intl, state);
+  if (state.phase === 'error' || state.phase === 'inconclusive') {
+    return <Alert tone={state.phase === 'error' ? 'critical' : 'warn'}>{text}</Alert>;
+  }
+  return <Text>{text}</Text>;
 }
 
 export function App({ scanner }) {
@@ -105,7 +121,6 @@ export function App({ scanner }) {
   const [showReport, setShowReport] = useState(false);
   const busy = state.phase === 'loading' || state.phase === 'scanning';
   const first = state.items[0]?.report ?? null;
-  const tone = state.phase === 'error' ? 'critical' : state.phase === 'inconclusive' ? 'warn' : 'info';
   const options = ['full', 'fast', 'frame'].map((value) => ({
     value,
     label: intl.formatMessage(messages[`profile${value[0].toUpperCase()}${value.slice(1)}`]),
@@ -117,6 +132,20 @@ export function App({ scanner }) {
       paddingBlock: '16px', paddingInlineEnd: '16px', display: 'grid',
       gridTemplateColumns: 'minmax(0, 1fr)', gap: '24px',
     }}>
+      {/* The kit's Button does not forward aria-controls or aria-expanded. */}
+      <style>{`
+        #report-toggle {
+          min-height: 40px;
+          padding: 8px 16px;
+          border: 0;
+          border-radius: var(--ui-kit-radius-element-standard, 8px);
+          background: transparent;
+          color: inherit;
+          cursor: pointer;
+        }
+        #report-toggle:hover { background: var(--ui-kit-color-action-tertiary-bg-hovered); }
+        #report-toggle:focus-visible { outline: 2px solid var(--ui-kit-color-ui-border-focused, currentColor); }
+      `}</style>
       <div id="sample">
         <Rows spacing="1u">
           <Title size="small">{intl.formatMessage(messages.title)}</Title>
@@ -175,14 +204,9 @@ export function App({ scanner }) {
       <div id="result" data-state={state.phase} data-scan={state.scan} aria-live="polite"
         hidden={state.phase === 'ready'}>
         <div style={{ display: 'grid', gap: '8px', gridTemplateColumns: 'minmax(0, 1fr)' }}>
-          {state.phase !== 'ready' && (
-            <div id="summary">
-              {state.phase === 'result' || state.phase === 'empty' || state.phase === 'loading' || state.phase === 'scanning'
-                ? <Text>{summaryText(intl, state)}</Text>
-                : <Alert tone={tone}>{summaryText(intl, state)}</Alert>}
-            </div>
-          )}
-          {state.items.length > 0 && state.phase !== 'error' && state.items.map((item, index) => (
+          {state.phase !== 'ready' && <div id="summary"><Summary state={state} /></div>}
+          {state.phase !== 'error' && state.items.map((item, index) => (
+            state.phase === 'empty' && item.report ? null :
             // eslint-disable-next-line react/no-array-index-key
             <ImageResult key={index} item={item} number={index + 1} expected={expected} sample={state.sample} />
           ))}
@@ -190,16 +214,19 @@ export function App({ scanner }) {
             <Text size="small" tone="secondary">{intl.formatMessage(messages.untrusted)}</Text>
           )}
           {first && (
-            <Button variant="tertiary" onClick={() => setShowReport(!showReport)}>
-              {intl.formatMessage(showReport ? messages.hideReport : messages.showReport)}
-            </Button>
+            <button type="button" id="report-toggle" aria-expanded={showReport}
+              aria-controls="report-json" onClick={() => setShowReport((open) => !open)}>
+              <Text tagName="span" variant="bold">
+                {intl.formatMessage(showReport ? messages.hideReport : messages.showReport)}
+              </Text>
+            </button>
           )}
           <pre
             id="report-json"
             data-scan={first ? state.scan : 0}
             data-profile={first ? state.profile : ''}
             hidden={!showReport || !first}
-            style={{ margin: 0, maxHeight: '320px', overflow: 'auto', fontSize: '11px', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}
+            style={{ margin: 0, minWidth: 0, fontSize: '12px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', userSelect: 'text' }}
           >
             {first ? JSON.stringify(first, null, 2) : ''}
           </pre>

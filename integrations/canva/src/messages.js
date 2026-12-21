@@ -70,7 +70,7 @@ export const messages = defineMessages({
   },
   expectedHelp: {
     id: 'scanner.expected.help',
-    defaultMessage: 'Optional. Each code is compared with it, character for character.',
+    defaultMessage: 'Each code is compared with it, character for character.',
     description: 'Help text under the expected text field.',
   },
   scan: {
@@ -90,12 +90,22 @@ export const messages = defineMessages({
   },
   empty: {
     id: 'scanner.empty',
-    defaultMessage: 'No QR code or barcode found in the selected image.',
-    description: 'Summary after a scan that found nothing.',
+    defaultMessage: 'No QR code or barcode found',
+    description: 'Heading when a scan finishes without detecting any codes.',
+  },
+  emptyRetry: {
+    id: 'scanner.empty.retry',
+    defaultMessage: 'Try the Full profile or select a clearer image.',
+    description: 'Advice after an empty result with the Fast or Frame profile. Full is a profile name.',
+  },
+  emptyFull: {
+    id: 'scanner.empty.full',
+    defaultMessage: 'Select a clearer image that shows the entire code.',
+    description: 'Advice if the most thorough scan already found no codes.',
   },
   inconclusive: {
     id: 'scanner.inconclusive',
-    defaultMessage: 'The scan stopped at its time limit before it finished. Try the fast profile or a smaller image.',
+    defaultMessage: 'The scan timed out. Try the Fast profile or a smaller image.',
     description: 'Summary when the scan ran out of time.',
   },
   imageHeading: {
@@ -157,23 +167,23 @@ export const messages = defineMessages({
   },
   errorTooLarge: {
     id: 'scanner.error.too_large',
-    defaultMessage: 'The image file is larger than 32 MB, which this app does not read.',
+    defaultMessage: 'This image is too large. Choose an image of 32 MB or less.',
     description: 'Error for an image file that is too large.',
   },
   errorUnsupported: {
     id: 'scanner.error.unsupported',
-    defaultMessage: 'This image is in a format the scanner does not read ({format}). It reads PNG, JPEG, WebP and GIF.',
+    defaultMessage: 'Unsupported image format ({format}). Choose a PNG, JPEG, WEBP or GIF file.',
     description: 'Error for an image format the scanner cannot read. {format} is a short format name such as SVG.',
   },
   errorScan: {
     id: 'scanner.error.scan',
-    defaultMessage: 'The scanner could not read this image: {detail}',
-    description: 'Error when the engine refused the image. {detail} is a technical message.',
+    defaultMessage: 'The scanner could not read this image. Try another image or the Fast profile.',
+    description: 'Recovery steps when the engine cannot read an image.',
   },
   errorEngine: {
     id: 'scanner.error.engine',
-    defaultMessage: 'The scanner could not start in this browser: {detail}',
-    description: 'Error when the scanning engine could not load.',
+    defaultMessage: 'The scanner could not start. Reload the app or try another browser.',
+    description: 'Recovery steps when the scanning engine cannot load.'
   },
   about: {
     id: 'scanner.about',
