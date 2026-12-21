@@ -15,7 +15,8 @@ name: Ruby gem
 #
 # Branches inspect only. Engine tags may publish after all consumers and the owner's protected
 # rubygems approval, through RubyGems trusted publishing. No account, trusted publisher or
-# protected environment is created by this workflow.
+# protected environment is created by this workflow: until the owner creates them for the first
+# publication, an engine tag inspects too, and its run is green.
 on:
   push:
     tags: ["v*"]

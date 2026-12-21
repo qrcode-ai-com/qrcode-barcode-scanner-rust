@@ -123,9 +123,8 @@ python3 scripts/release-fanout.py render --engine vX.Y.Z.json   # after a releas
 `render` writes only the `tree` and `engine` mentions and the pinned values. It cannot write:
 
 - a `held` mention. Each destination moves with its own publication, one at a time;
-- a line that names a release line without its last number, such as "the 0.11 changelog" or
-  the engine line that the Go and PHP packages accept. `check --list lines` prints them: read
-  them at each release;
+- a line that names a release line without its last number, such as "the 0.11
+  changelog". `check --list lines` prints them: read them at each release;
 - a new entry of a package changelog (`distribution/rpm/qrcode-barcode-scanner.spec`), and
   the release date in `distribution/appimage/qrcode-barcode-scanner.appdata.xml`;
 - a lock file. Regenerate it with its package manager.

@@ -16,7 +16,7 @@ One version of the gem `qrcode-barcode-scanner`, as five platform gems built by
 | Summary | Read QR codes and barcodes from an image in Ruby, in process. |
 | Authors | QR Code AI |
 | License | MIT (the gem also ships `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0` and `THIRD-PARTY.md`) |
-| Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby` |
+| Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/sdk` |
 | Source code | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust` |
 | Bug tracker | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Ruby | `>= 3.3`, RubyGems `>= 3.3.22` |
@@ -64,7 +64,9 @@ receipts (`acceptance-ruby-gem-<platform>-ruby<line>.json`) and the `facts-*.jso
 
 The job `preflight` reads that environment (one reviewer, `ThibautMelen`; one tag rule, `v*`)
 and the canonical repository name and immutable ID **before** the publishing job can be
-scheduled. A missing or different environment fails the run; nothing creates it.
+scheduled. Nothing creates it. Before the first publication, a tag without the environment builds
+and checks the gems, publishes none and stays green. A different environment fails the run, and so
+does a missing one once rubygems.org serves the gem.
 
 ## The tag and the owner's approval
 

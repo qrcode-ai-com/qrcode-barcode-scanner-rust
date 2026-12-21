@@ -68,17 +68,17 @@ report.
 ## Install
 
 ```sh
-composer require qrcode-ai-com/qrcode-barcode-scanner:^0.13
+composer require qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-The package follows the engine it drives: version 0.13.x of the package works with `qrscan`
-0.13.x. The first version is 0.11.0.
+The package works with `qrscan` 0.13.0 and every later 0.x release: a newer engine needs no newer
+package. The first version is 0.11.0.
 
 ## What you need
 
 - PHP 8.2 or later, with `proc_open` enabled. Some shared hosts disable it: the package then
   throws `ProcessUnavailable`.
-- The `qrscan` command, version 0.13.x, installed separately. The
+- The `qrscan` command, version 0.13.0 or later, installed separately. The
   [distribution guide](../../distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
@@ -193,8 +193,8 @@ Every failure is a `QrcodeAi\BarcodeScanner\Exception\ScannerException`:
 | Exception | When |
 | --- | --- |
 | `BinaryNotFound` | `qrscan` could not be started: not installed, not on `PATH`, not executable. |
-| `UnsupportedVersion` | The installed `qrscan` is not 0.13.x. The check runs before the first scan. |
-| `ScanFailed` | The engine refused the file or the options. `engineCode` holds its code when it gives one, such as `QRS-001` for a file that is not an image. |
+| `UnsupportedVersion` | The installed `qrscan` is older than 0.13.0 or of another major version. The check runs before the first scan, and the message says what to install. |
+| `ScanFailed` | The engine refused the file or the options, or this package cannot read its report. `engineCode` holds its code when it gives one, such as `QRS-001` for a file that is not an image. |
 | `ScanTimedOut` | `qrscan` did not end within the timeout, 60 seconds by default, and was stopped. |
 | `ProcessUnavailable` | This PHP cannot start a process. |
 
@@ -210,7 +210,8 @@ Every failure is a `QrcodeAi\BarcodeScanner\Exception\ScannerException`:
 
 ## Develop
 
-The tests run against a real `qrscan`, not a stand-in:
+The tests run against a real `qrscan`. Stand-ins play only the engines that do not exist yet or are
+too old:
 
 ```sh
 composer install
@@ -218,9 +219,10 @@ QRSCAN_BINARY=/path/to/qrscan QRSCAN_FIXTURES=/path/to/engine/fixtures vendor/bi
 ```
 
 They cover the three profiles on an image that holds a QR code and a Code 128, an image with no
-code, files that are not images, awkward file names, a missing command, an engine of another
-version and a command that hangs. The workflow `PHP adapter` of the engine repository runs them
-on Linux, macOS and Windows against the released command.
+code, files that are not images, awkward file names, a missing command, older and newer
+engines, a report the package cannot read and a command that hangs. The workflow `PHP adapter` of
+the engine repository runs them on Linux, macOS and Windows against the released command, and
+against the oldest engine the package accepts.
 
 ## The same engine in other runtimes
 
