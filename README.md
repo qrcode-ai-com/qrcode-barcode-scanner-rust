@@ -285,8 +285,8 @@ for amd64 or arm64. Check its SHA-256 and install the local file with
 `sudo apt install ./qrcode-barcode-scanner_0.13.0-1_amd64.deb` (use the arm64
 file on ARM64).
 
-On Arch Linux x86_64, install
-[`qrcode-barcode-scanner-bin` 0.13.0-1 from AUR](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin).
+On Arch Linux, x86_64 or aarch64, install
+[`qrcode-barcode-scanner-bin` 0.14.0-1 from AUR](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin).
 The [Arch install guide](distribution/aur/README.md) shows the commands and
 explains the conflict with packages that already provide `qrscan`.
 

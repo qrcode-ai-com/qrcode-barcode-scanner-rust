@@ -624,7 +624,12 @@ match = '%global executable_sha256 ([0-9a-f]{64})'
 [[value]]
 fact = "release > assets > qrcode-barcode-scanner-cli-{version}-x86_64-unknown-linux-gnu.tar.gz > sha256"
 paths = ["distribution/aur/PKGBUILD", "distribution/aur/.SRCINFO"]
-match = "sha256sums ?= ?\\(?'?([0-9a-f]{64})"
+match = "sha256sums_x86_64 ?= ?\\(?'?([0-9a-f]{64})"
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-aarch64-unknown-linux-gnu.tar.gz > sha256"
+paths = ["distribution/aur/PKGBUILD", "distribution/aur/.SRCINFO"]
+match = "sha256sums_aarch64 ?= ?\\(?'?([0-9a-f]{64})"
 
 [[value]]
 fact = "release > assets > qrcode-barcode-scanner-cli-{version}-x86_64-unknown-linux-gnu.tar.gz > sha256"

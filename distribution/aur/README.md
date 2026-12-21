@@ -45,13 +45,13 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 To prepare a saved image for the installed Arch command, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
 `qrcode-barcode-scanner-bin` installs the upstream `qrscan` executable for
-x86_64 Arch Linux. The recipe verifies the official
+Arch Linux on x86_64 and for Arch Linux ARM on aarch64. The recipe verifies the official
 [0.14.0 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0)
 and keeps the executable bytes unchanged. It conflicts with other packages
 providing `qrscan`, including the unrelated AUR `qrscan-bin`.
 
 Install from the [public AUR package](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin)
-on Arch Linux x86_64.
+on either architecture.
 
 ```sh
 git clone https://aur.archlinux.org/qrcode-barcode-scanner-bin.git
