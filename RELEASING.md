@@ -1230,7 +1230,7 @@ owner's account.
 | conda-forge | A commit on the branch of each open pull request; after the merge, the bot of the feedstock proposes each version. |
 | Termux | Nothing: the update job of TUR follows each `vX.Y.Z` release. A change of the build steps is a pull request to TUR. |
 | Nix | Nothing: the flake is public once the pull request is merged. |
-| Alpine | The owner updates the merge request or the aport, in his own words, then copies its file to `distribution/alpine/APKBUILD`. |
+| Alpine | The owner updates the merge request or the aport, in their own words, then copies its file to `distribution/alpine/APKBUILD`. |
 
 Alpine closes a request that relays an AI tool. Gentoo refuses content made
 with one. Nixpkgs asks for a responsible person, a disclosure, and texts that
