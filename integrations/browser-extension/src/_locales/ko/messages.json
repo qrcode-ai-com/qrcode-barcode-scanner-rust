@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR 코드 및 바코드 스캐너"
+  },
+  "extensionDescription": {
+    "message": "웹 이미지나 컴퓨터에 저장된 파일에서 QR 코드와 바코드를 읽고 링크를 열기 전에 내용을 확인하세요."
+  },
+  "scanMenu": {
+    "message": "이 이미지 스캔"
+  },
+  "openTab": {
+    "message": "탭에서 열기"
+  },
+  "image": {
+    "message": "이미지"
+  },
+  "allow": {
+    "message": "액세스 허용"
+  },
+  "dropHint": {
+    "message": "이미지를 여기에 끌어다 놓거나 스크린샷을 붙여넣으세요."
+  },
+  "choose": {
+    "message": "이미지 선택"
+  },
+  "mode": {
+    "message": "스캔 모드"
+  },
+  "full": {
+    "message": "정밀"
+  },
+  "fast": {
+    "message": "고속"
+  },
+  "frame": {
+    "message": "최고속"
+  },
+  "loading": {
+    "message": "불러오는 중…"
+  },
+  "report": {
+    "message": "전체 보고서"
+  },
+  "privacy": {
+    "message": "이 브라우저에서 이미지를 해독합니다. 어떤 데이터도 업로드하지 않습니다."
+  },
+  "scanner": {
+    "message": "스캐너"
+  },
+  "guide": {
+    "message": "사용 안내"
+  },
+  "generator": {
+    "message": "생성기"
+  },
+  "barcode": {
+    "message": "바코드"
+  },
+  "copy": {
+    "message": "텍스트 복사"
+  },
+  "copied": {
+    "message": "복사됨"
+  },
+  "copyError": {
+    "message": "복사하지 못했습니다. 텍스트를 선택하세요."
+  },
+  "raw": {
+    "message": "원본 바이트 복사"
+  },
+  "openLink": {
+    "message": "새 탭에서 열기"
+  },
+  "checkLink": {
+    "message": "링크를 열기 전에 주소를 확인하세요."
+  },
+  "hiddenChars": {
+    "message": "보이지 않는 문자는 따로 표시됩니다. 복사하면 원본 문자가 유지됩니다."
+  },
+  "lossy": {
+    "message": "일부 바이트를 표시할 수 없습니다. 원본 바이트를 복사하세요."
+  },
+  "scanning": {
+    "message": "스캔 중…"
+  },
+  "found": {
+    "message": "감지된 코드"
+  },
+  "empty": {
+    "message": "코드를 찾지 못했습니다."
+  },
+  "inconclusive": {
+    "message": "스캔이 완료되지 않았습니다. 정밀 모드로 시도하세요."
+  },
+  "readError": {
+    "message": "이미지를 읽을 수 없습니다. 이미지를 저장한 다음 여기에 끌어다 놓으세요."
+  },
+  "permission": {
+    "message": "이 사이트의 이미지에 대한 액세스를 허용하거나 이미지를 저장한 다음 여기에 끌어다 놓으세요."
+  },
+  "denied": {
+    "message": "액세스가 거부되었습니다."
+  },
+  "expired": {
+    "message": "요청이 만료되었습니다. 이미지를 다시 스캔하세요."
+  },
+  "large": {
+    "message": "이미지가 32MB를 초과합니다."
+  },
+  "loadError": {
+    "message": "스캐너를 불러오지 못했습니다. 확장 프로그램을 다시 여세요."
+  },
+  "link": {
+    "message": "링크"
+  },
+  "text": {
+    "message": "텍스트"
+  },
+  "email": {
+    "message": "이메일"
+  },
+  "phone": {
+    "message": "전화번호"
+  },
+  "location": {
+    "message": "위치"
+  },
+  "contact": {
+    "message": "연락처"
+  },
+  "payment": {
+    "message": "결제 주소"
+  },
+  "event": {
+    "message": "캘린더 일정"
+  },
+  "uiLocale": {
+    "message": "ko"
+  }
+}

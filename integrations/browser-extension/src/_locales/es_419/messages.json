@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Lector de códigos QR y de barras"
+  },
+  "extensionDescription": {
+    "message": "Lee códigos QR y de barras de imágenes de la web o de tu equipo. Comprueba el texto antes de abrir un enlace."
+  },
+  "scanMenu": {
+    "message": "Escanear esta imagen"
+  },
+  "openTab": {
+    "message": "Abrir en una pestaña"
+  },
+  "image": {
+    "message": "Imagen"
+  },
+  "allow": {
+    "message": "Permitir acceso"
+  },
+  "dropHint": {
+    "message": "Suelta una imagen aquí o pega una captura de pantalla."
+  },
+  "choose": {
+    "message": "Seleccionar una imagen"
+  },
+  "mode": {
+    "message": "Modo de escaneo"
+  },
+  "full": {
+    "message": "Completo"
+  },
+  "fast": {
+    "message": "Rápido"
+  },
+  "frame": {
+    "message": "Exprés"
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "report": {
+    "message": "Reporte completo"
+  },
+  "privacy": {
+    "message": "Las imágenes se decodifican en este navegador. No se sube nada."
+  },
+  "scanner": {
+    "message": "Lector"
+  },
+  "guide": {
+    "message": "Guía"
+  },
+  "generator": {
+    "message": "Generador"
+  },
+  "barcode": {
+    "message": "Código de barras"
+  },
+  "copy": {
+    "message": "Copiar texto"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copyError": {
+    "message": "No se pudo copiar. Selecciona el texto."
+  },
+  "raw": {
+    "message": "Copiar bytes originales"
+  },
+  "openLink": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "checkLink": {
+    "message": "Revisa la dirección antes de abrir el enlace."
+  },
+  "hiddenChars": {
+    "message": "Los caracteres invisibles están marcados. Al copiar se conserva el original."
+  },
+  "lossy": {
+    "message": "Algunos bytes no se pueden mostrar. Copia los bytes originales."
+  },
+  "scanning": {
+    "message": "Escaneando…"
+  },
+  "found": {
+    "message": "Códigos detectados"
+  },
+  "empty": {
+    "message": "No se encontró ningún código."
+  },
+  "inconclusive": {
+    "message": "Escaneo incompleto. Prueba el modo completo."
+  },
+  "readError": {
+    "message": "No se pudo leer la imagen. Guárdala y suéltala aquí."
+  },
+  "permission": {
+    "message": "Permite el acceso a las imágenes de este sitio o guarda la imagen y suéltala aquí."
+  },
+  "denied": {
+    "message": "Acceso denegado."
+  },
+  "expired": {
+    "message": "La solicitud venció. Vuelve a escanear la imagen."
+  },
+  "large": {
+    "message": "La imagen supera los 32 MB."
+  },
+  "loadError": {
+    "message": "No se pudo cargar el lector. Vuelve a abrir la extensión."
+  },
+  "link": {
+    "message": "Enlace"
+  },
+  "text": {
+    "message": "Texto"
+  },
+  "email": {
+    "message": "Correo electrónico"
+  },
+  "phone": {
+    "message": "Teléfono"
+  },
+  "location": {
+    "message": "Ubicación"
+  },
+  "contact": {
+    "message": "Contacto"
+  },
+  "payment": {
+    "message": "Dirección de pago"
+  },
+  "event": {
+    "message": "Evento del calendario"
+  },
+  "uiLocale": {
+    "message": "es_419"
+  }
+}

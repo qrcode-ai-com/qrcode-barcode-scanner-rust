@@ -1,6 +1,6 @@
 # Rebuilding the QR Code & Barcode Scanner add-on from source
 
-This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.3.
+This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.7.
 It builds the Firefox add-on and the Chrome, Edge and Safari packages. These notes are written for a
 Firefox Add-ons reviewer who wants to rebuild the uploaded add-on and compare it.
 
@@ -24,13 +24,13 @@ npm run build-for-amo
 ```
 
 `npm ci` installs exactly one package from `package-lock.json`:
-`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, checked against its `sha512` integrity.
+`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, checked against its `sha512` integrity.
 `--omit=dev` leaves out the test tools (Playwright and web-ext), and `--ignore-scripts` runs no
 install script. `npm run build-for-amo` runs `node scripts/build.mjs`. It writes:
 
-- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.3.zip`;
+- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.7.zip`;
 - the same for `chrome`, `edge` and `safari`;
-- `build/qrcode-barcode-scanner-source-0.1.3.zip`, this source package;
+- `build/qrcode-barcode-scanner-source-0.1.7.zip`, this source package;
 - `build/build-receipt.json`, with the size and SHA-256 of every archive.
 
 Compare `build/firefox/` with the files of the uploaded add-on: they are the same files, and the
@@ -44,26 +44,28 @@ WebAssembly module, and that no script builds code from text or loads it from th
 
 | Add-on file | Source |
 | --- | --- |
-| `background.js`, `scanner.html`, `scanner.css`, `scanner.js`, `scanner-worker.js`, `results.js` | `src/`, copied as written |
+| `background.js`, `scanner.html`, `scanner.css`, `scanner.js`, `scanner-worker.js`, `results.js`, `i18n.js`, `region.js`, `resources.js` | `src/`, copied as written |
+| `_locales/*/messages.json` | `src/_locales/`, copied as written: 59 languages, 55 in the Chrome and Edge packages, which refuse the other four |
 | `manifest.json` | written by `scripts/manifest.mjs` |
-| `icons/icon-*.png` | drawn by `scripts/icons.mjs`; no image file is in the source |
+| `icons/icon-*.png` | `src/icons/`, copied unchanged: the palm logo of QR Code AI at five sizes |
 | `LICENSE`, `NOTICE.md`, `PROVENANCE.json` | `LICENSE`, and written by `scripts/build.mjs` |
 | `vendor/qrcode-barcode-scanner-wasm/*`, its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` included | copied unchanged from `node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/` |
 
-The build stops if the installed scanner package is not version 0.13.0 under `MIT AND Apache-2.0`,
-if it lacks its `LICENSE-APACHE-2.0` or `NOTICE`, if its lockfile entry differs, or if the SHA-256 of its WebAssembly module is not
-`874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef`. That value is in
+The build stops if the installed scanner package is not version 0.14.0 under `MIT AND Apache-2.0`,
+if it lacks its `LICENSE-APACHE-2.0` or `NOTICE`, if its lockfile entry differs, or if the
+SHA-256 of its WebAssembly module is not
+`f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`. That value is in
 `package.json` (`config.wasmSha256`) and in the package's own `build-info.json`.
 
 ## The WebAssembly module
 
 `qrcode-barcode-scanner_bg.wasm` is the scanner engine. It is the file of the published npm
 package, not a file built here. The package is the official release of the engine at
-<https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.13.0>.
+<https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0>.
 
 Its Rust source is the public repository
-<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust> at tag `v0.13.0`, revision
-`fd5df49c1a10168c867a337c5834b57b718274f0`. That repository's `scripts/build-wasm.sh` is the
+<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust> at tag `v0.14.0`, revision
+`2cf442052d9c0da247a7e80f6f87db4a28c0314a`. That repository's `scripts/build-wasm.sh` is the
 recipe. `build-info.json` in the package records the revision, the SHA-256 of the compiled
 inputs, and the toolchain: rustc 1.99.1, wasm-pack 0.15.1, wasm-bindgen 0.2.130 and wasm-opt
 version 134, for `wasm32-unknown-unknown` without SIMD. `qrcode-barcode-scanner.js` and
@@ -85,8 +87,8 @@ of the package's own tests. Then:
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 cd qrcode-barcode-scanner-rust
-git checkout v0.13.0
-git rev-parse HEAD        # fd5df49c1a10168c867a337c5834b57b718274f0
+git checkout v0.14.0
+git rev-parse HEAD        # 2cf442052d9c0da247a7e80f6f87db4a28c0314a
 
 rustup toolchain install 1.99.1 --profile minimal --target wasm32-unknown-unknown
 cargo +1.99.1 install wasm-pack --version 0.15.1 --locked
@@ -127,19 +129,32 @@ npm run build
 npm test                    # Node unit tests, no browser
 npm run inspect             # the archive checks above
 npm run lint:firefox        # Mozilla's add-on linter, through web-ext
-npm run test:chromium       # the Chrome build in Playwright's Chromium
-npm run test:firefox-addon  # the Firefox zip installed in Firefox (FIREFOX=/path/to/firefox)
-npm run test:firefox-page   # the Firefox build's page in Playwright's Firefox
-npm run test:webkit-page    # the Safari build's page in Playwright's WebKit
 npm run test:reproduce      # rebuild from the source zip and compare the archives
 ```
 
-The browser tests need Playwright's browsers:
+The browser tests in `test/` read their pictures from the public repository, so they run from a
+checkout of it, in `integrations/browser-extension`:
+`npm run test:firefox-addon` installs the Firefox zip in Firefox (`FIREFOX=/path/to/firefox`),
+`npm run test:firefox-page` opens its page in Playwright's Firefox, `npm run test:chromium` loads
+the Chrome build in Playwright's Chromium, and `npm run test:webkit-page` opens the Safari build's
+page in Playwright's WebKit. Playwright's browsers come from
 `node node_modules/playwright/cli.js install chromium firefox webkit`.
+
+## Languages and tool links
+
+The browser picks the catalog of `_locales/` for the menu item and the page. `region.js` then
+compares that catalog with the browser's language. When qrcode-ai.com has pages in that language
+and region, the page shows links to them; otherwise it shows none. The choice is made in the
+browser, no request is made for it, and a link opens only on a click. No scanned value is added
+to an address. To see the links disappear, start Firefox in Swiss French: the page is in French,
+and the links are gone, since the pages exist for France and Canada.
 
 ## License
 
-The extension's own files are under the MIT License (`LICENSE`). The scanner package in
-`vendor/qrcode-barcode-scanner-wasm/` is MIT too (its own `LICENSE`); two isolated parts of its
-reader derive from rxing and keep their Apache-2.0 notices (`LICENSE-APACHE-2.0`,
-`THIRD-PARTY.md`). `NOTICE.md` in each built package states the license of both parts.
+The extension's own files are under the MIT License (`LICENSE`). The palm logo identifies QR Code
+AI and remains the publisher's brand asset. The scanner package in
+`vendor/qrcode-barcode-scanner-wasm/` is under `MIT AND Apache-2.0`: MIT for its project-authored
+source (its own `LICENSE`), Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables
+and checks generated or rewritten from it, and the parts of its reader derived from rxing
+(`LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md`). `NOTICE.md` in each built package states the
+license of both parts.

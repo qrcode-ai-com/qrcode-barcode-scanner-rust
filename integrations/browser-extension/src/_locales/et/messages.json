@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR- ja vöötkoodilugeja"
+  },
+  "extensionDescription": {
+    "message": "Loe piltidelt QR- ja vöötkoode otse brauseris. Enne lingi avamist saad aadressi üle vaadata."
+  },
+  "scanMenu": {
+    "message": "Skanni seda pilti"
+  },
+  "openTab": {
+    "message": "Ava vahelehel"
+  },
+  "image": {
+    "message": "Pilt"
+  },
+  "allow": {
+    "message": "Luba juurdepääs"
+  },
+  "dropHint": {
+    "message": "Lohista pilt siia või kleebi kuvatõmmis."
+  },
+  "choose": {
+    "message": "Vali pilt"
+  },
+  "mode": {
+    "message": "Skannimisrežiim"
+  },
+  "full": {
+    "message": "Põhjalik"
+  },
+  "fast": {
+    "message": "Kiire"
+  },
+  "frame": {
+    "message": "Kiireim"
+  },
+  "loading": {
+    "message": "Laadimine…"
+  },
+  "report": {
+    "message": "Täielik aruanne"
+  },
+  "privacy": {
+    "message": "Piltidel olevad koodid loetakse selles brauseris. Midagi ei laadita üles."
+  },
+  "scanner": {
+    "message": "Skanner"
+  },
+  "guide": {
+    "message": "Juhend"
+  },
+  "generator": {
+    "message": "Generaator"
+  },
+  "barcode": {
+    "message": "Vöötkood"
+  },
+  "copy": {
+    "message": "Kopeeri tekst"
+  },
+  "copied": {
+    "message": "Kopeeritud"
+  },
+  "copyError": {
+    "message": "Kopeerimine nurjus. Vali tekst."
+  },
+  "raw": {
+    "message": "Kopeeri algsed baidid"
+  },
+  "openLink": {
+    "message": "Ava uuel vahelehel"
+  },
+  "checkLink": {
+    "message": "Enne lingi avamist kontrolli aadressi."
+  },
+  "hiddenChars": {
+    "message": "Nähtamatud märgid on tähistatud. Kopeerimisel säilib algne tekst."
+  },
+  "lossy": {
+    "message": "Mõnda baiti ei saa kuvada. Kopeeri algsed baidid."
+  },
+  "scanning": {
+    "message": "Skannimine…"
+  },
+  "found": {
+    "message": "Leitud koodid"
+  },
+  "empty": {
+    "message": "Ühtegi koodi ei leitud."
+  },
+  "inconclusive": {
+    "message": "Skannimine jäi pooleli. Proovi põhjalikku režiimi."
+  },
+  "readError": {
+    "message": "Pilti ei saa lugeda. Salvesta see ja lohista siia."
+  },
+  "permission": {
+    "message": "Luba juurdepääs selle saidi piltidele või salvesta pilt ja lohista see siia."
+  },
+  "denied": {
+    "message": "Juurdepääs keelatud."
+  },
+  "expired": {
+    "message": "Taotlus aegus. Skanni pilt uuesti."
+  },
+  "large": {
+    "message": "Pilt on suurem kui 32 MB."
+  },
+  "loadError": {
+    "message": "Skanneri laadimine nurjus. Ava laiendus uuesti."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Tekst"
+  },
+  "email": {
+    "message": "E-post"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Asukoht"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Makseaadress"
+  },
+  "event": {
+    "message": "Kalendrisündmus"
+  },
+  "uiLocale": {
+    "message": "et"
+  }
+}

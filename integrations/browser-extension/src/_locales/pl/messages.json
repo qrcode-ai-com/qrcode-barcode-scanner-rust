@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Czytnik kodów QR i kodów kreskowych"
+  },
+  "extensionDescription": {
+    "message": "Odczytuj kody QR i kreskowe z obrazów w sieci lub z plików na komputerze. Sprawdź treść przed otwarciem linku."
+  },
+  "scanMenu": {
+    "message": "Zeskanuj ten obraz"
+  },
+  "openTab": {
+    "message": "Otwórz na karcie"
+  },
+  "image": {
+    "message": "Obraz"
+  },
+  "allow": {
+    "message": "Zezwól na dostęp"
+  },
+  "dropHint": {
+    "message": "Przeciągnij tutaj obraz lub wklej zrzut ekranu."
+  },
+  "choose": {
+    "message": "Wybierz obraz"
+  },
+  "mode": {
+    "message": "Tryb skanowania"
+  },
+  "full": {
+    "message": "Dokładny"
+  },
+  "fast": {
+    "message": "Szybki"
+  },
+  "frame": {
+    "message": "Najszybszy"
+  },
+  "loading": {
+    "message": "Ładowanie…"
+  },
+  "report": {
+    "message": "Pełny raport"
+  },
+  "privacy": {
+    "message": "Kody z obrazów są odczytywane w tej przeglądarce. Nic nie jest przesyłane na serwer."
+  },
+  "scanner": {
+    "message": "Skaner"
+  },
+  "guide": {
+    "message": "Poradnik"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Kod kreskowy"
+  },
+  "copy": {
+    "message": "Kopiuj tekst"
+  },
+  "copied": {
+    "message": "Skopiowano"
+  },
+  "copyError": {
+    "message": "Kopiowanie nie powiodło się. Zaznacz tekst."
+  },
+  "raw": {
+    "message": "Kopiuj surowe bajty"
+  },
+  "openLink": {
+    "message": "Otwórz na nowej karcie"
+  },
+  "checkLink": {
+    "message": "Sprawdź adres przed otwarciem tego linku."
+  },
+  "hiddenChars": {
+    "message": "Niewidoczne znaki są oznaczone. Kopiowanie zachowuje oryginalny tekst."
+  },
+  "lossy": {
+    "message": "Niektórych bajtów nie można wyświetlić. Skopiuj surowe bajty."
+  },
+  "scanning": {
+    "message": "Skanowanie…"
+  },
+  "found": {
+    "message": "Znalezione kody"
+  },
+  "empty": {
+    "message": "Nie znaleziono kodu."
+  },
+  "inconclusive": {
+    "message": "Skanowanie przerwane. Wypróbuj tryb dokładny."
+  },
+  "readError": {
+    "message": "Nie można odczytać obrazu. Zapisz go i przeciągnij tutaj."
+  },
+  "permission": {
+    "message": "Zezwól na dostęp do obrazów w tej witrynie lub zapisz obraz i przeciągnij go tutaj."
+  },
+  "denied": {
+    "message": "Odmowa dostępu."
+  },
+  "expired": {
+    "message": "Żądanie wygasło. Zeskanuj obraz ponownie."
+  },
+  "large": {
+    "message": "Obraz przekracza 32 MB."
+  },
+  "loadError": {
+    "message": "Nie udało się załadować skanera. Otwórz rozszerzenie ponownie."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Tekst"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Lokalizacja"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Adres płatności"
+  },
+  "event": {
+    "message": "Wydarzenie w kalendarzu"
+  },
+  "uiLocale": {
+    "message": "pl"
+  }
+}

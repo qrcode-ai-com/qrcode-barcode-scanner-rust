@@ -1,25 +1,22 @@
-# Firefox Add-ons · QR Code & Barcode Scanner 0.1.3
+# Firefox Add-ons · QR Code & Barcode Scanner 0.1.7
 
-Everything addons.mozilla.org (AMO) asks for, ready to paste or to send with `web-ext sign`.
-Nothing here has been submitted: the account, the agreement, the API keys, the upload and the
-submission belong to the owner.
-
-The store rules below were read on the linked pages on 21 November 2026 (see
-[Sources](#sources)). A new Developer Hub rolls out in December 2026 and a policy update takes
-effect on 1 December 2026: open each page again before submitting.
+How to update the public add-on,
+<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. On 21 December 2026 it shows
+version 0.1.2 in 44 languages. No workflow in this repository uploads to Firefox Add-ons: the
+account, the API key, the upload and the submission are the publisher's.
 
 ## The packages
 
 | What | Value |
 |---|---|
-| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.3.zip` |
-| SHA-256 | `33ef22f6c49d7c72f6d5361d0acd70a6c7b97ab1e683d9ae3c0dfe8ce25853ff` |
-| Source package | `build/qrcode-barcode-scanner-source-0.1.3.zip` |
-| SHA-256 | `b7ddf8f63de9083a95e899516c982b5790d70b255d6d1f468fd8c7a527a1bda2` |
-| Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) |
-| Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
+| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.7.zip` |
+| SHA-256 | `9bf43ea8cbf18f8fbf96d7d12994ea3d7cfaab0eeaf07228b02369965d32208e` |
+| Source package | `build/qrcode-barcode-scanner-source-0.1.7.zip` |
+| SHA-256 | `854a9c3060dd4c4080aa117e27bfe0ecb9fbb937eaef0cc015255f3ef0efc49f` |
+| Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
+| Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
-| Manifest | Manifest V3, version 0.1.3, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*` |
+| Manifest | Manifest V3, version 0.1.7, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
@@ -28,70 +25,44 @@ upload: rebuild from a clean checkout of `main`.
 for Android from 142; with 142 the linter reports nothing. The current releases are Firefox 160
 and ESR 153. Without a `gecko_android` key, the add-on is offered on desktop only.
 
-## Before the first upload (the owner)
+## Submit
 
-1. **A Mozilla account** with two-factor authentication on: AMO's Developer Hub requires it.
-2. **The Firefox Add-on Distribution Agreement and the add-on policies**, accepted at the first
-   submission. There is no fee.
-3. **For the command line only:** an API key and secret (the JWT issuer and secret) generated
-   in the Developer Hub. They stay in the owner's shell or keychain, never in a file of this
-   repository.
+```sh
+npm run store-forms
+```
 
-No environment, tag rule or stored secret is needed: no workflow in this repository uploads to
-AMO.
-
-## Submit from the command line
-
-From this folder, after `npm ci && npm run build`:
+`build/store-forms/firefox/FIELDS.md` then holds the command, and each field of the Developer Hub
+for a submission by hand, beside the two packages, the metadata, the pictures and one text file
+per language. From the command line, one command sends the add-on, its source package, the
+reviewer notes and the texts of the 44 languages:
 
 ```sh
 node_modules/.bin/web-ext sign --source-dir build/firefox --channel listed \
   --amo-metadata build/amo-metadata.json \
-  --upload-source-code build/qrcode-barcode-scanner-source-0.1.3.zip \
+  --upload-source-code build/qrcode-barcode-scanner-source-0.1.7.zip \
   --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
 ```
 
-`--channel listed` is required and lists the add-on on AMO. The metadata file is required for
-the first listed version and carries the name, summary, description, category, homepage, support
-address, the reviewer notes and the license. With the API, AMO does not ask for the second
-factor. web-ext packs `build/firefox` itself; its zip holds the same files as the store zip above.
+The API key and its secret come from the Developer Hub. They stay in the publisher's shell, never
+in a file of this repository. web-ext packs `build/firefox` itself; its zip holds the same files as
+the store zip above.
 
-## Or submit in the Developer Hub
+**Fields left as they are.** The metadata holds no homepage and no support site: the public listing
+already gives each language its own, and a field that is left out keeps its value. The add-on ID, the
+address of the page and the four public pictures stay too.
 
-Submit a New Add-on, **On this site**, then upload
-`build/qrcode-barcode-scanner-firefox-0.1.3.zip`. The field names below are those of the current
-Developer Hub; the new one may word them differently. Then:
-
-| Question or field | Value |
-|---|---|
-| Do you need to submit source code? | **Yes**: the package holds generated code, the WebAssembly module and its wasm-bindgen glue. Upload `build/qrcode-barcode-scanner-source-0.1.3.zip`. |
-| Name | `QR Code & Barcode Scanner` (from the manifest) |
-| Add-on URL | `qrcode-barcode-scanner` if free |
-| Summary | The summary for Firefox Add-ons in [texts.md](texts.md#summary-for-firefox-add-ons) (at most 250 characters) |
-| Description | The long description in [texts.md](texts.md#long-description) |
-| Categories | **Photos, Music & Videos** (`photos-music-videos`). AMO allows two; no second one fits. |
-| Support email | Empty |
-| Support website | `https://qrcode-ai-com.github.io/support/` (live after the owner's review); until then `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
-| Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension` |
-| License | **Custom**, with the name and text of `version.custom_license` in `build/amo-metadata.json` |
-| Privacy policy | Not required: AMO asks for one "if any data is being transmitted from the user's device", and none is. To show one anyway, paste [PRIVACY.md](PRIVACY.md). |
-| Notes to reviewer | The notes for reviewers in [texts.md](texts.md#notes-for-reviewers) |
-
-**License.** The extension's own files are MIT, and the bundled engine 0.13.0 is `MIT AND
+**License.** The extension's own files are MIT, and the bundled engine 0.14.0 is `MIT AND
 Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
-generated or rewritten from it, and its reader parts derived from rxing. No AMO preset states both,
-so the license is custom: the MIT text, with a paragraph on the engine and its Apache-2.0 parts.
-
-**Images.** AMO shows the manifest's icon unless another is uploaded. Screenshots: the four
-`listing/images/screenshot-*-1280x800.png` files (AMO recommends 1280 × 800), added on the
-listing's edit page after the first upload.
+generated or rewritten from it, and its reader parts derived from rxing. No preset of the store
+states both, so the license is custom: the MIT text, with a paragraph on the engine and its
+Apache-2.0 parts.
 
 ## Review
 
 Signing "can take up to 24 hours", and a human review can follow "at any time after
 submission". The reviewer reads [SOURCE.md](../SOURCE.md) in the source package: it rebuilds
 every archive with `npm ci --omit=dev --ignore-scripts` and `npm run build-for-amo`, and gives
-the steps to rebuild the WebAssembly module from its Rust source at tag v0.13.0. The repository's
+the steps to rebuild the WebAssembly module from its Rust source at tag v0.14.0. The repository's
 CI runs those steps on every change (job `wasm-rebuild`) and requires the module's pinned
 SHA-256.
 
@@ -109,8 +80,8 @@ accurately state the data collection practices ... including when it does not co
 `required: ["none"]` does so. The extension fetches only the image the user clicked, from the
 address the page already used, and sends nothing to the publisher or anyone else.
 
-Once listed, the address is `https://addons.mozilla.org/firefox/addon/<slug>/`. Add it to the
-extension README's Install section then, not before.
+The proof that the update is public: the version on the add-on's page, or
+`current_version.version` in <https://addons.mozilla.org/api/v5/addons/addon/qr-code-barcode-scanner/>.
 
 ## Sources
 

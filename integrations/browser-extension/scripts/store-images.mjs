@@ -13,14 +13,15 @@
 //   promo-marquee-1400x560.png        the marquee promotional tile
 // The screenshots are full-bleed 1280 x 800 PNGs, a size the Chrome Web Store, Edge Add-ons and
 // Firefox Add-ons all accept. Every address shown is on example.com: Chromium resolves those names
-// to the local test server. Pixels depend on the machine's fonts; sizes and content do not. The
+// to the local test server. The browser runs in
+// American English, whatever the machine's language. Pixels depend on the machine's fonts; sizes
+// and content do not. The
 // committed images in listing/images were made with this script.
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { drawIcon } from './icons.mjs';
 import { NAME } from './manifest.mjs';
 import {
   EXPECTED, HERE, check, finished, option, readState, ready, same, stageFixture,
@@ -33,7 +34,8 @@ mkdirSync(out, { recursive: true });
 
 const fixture = stageFixture(mkdtempSync(join(tmpdir(), 'qrscan-store-images-')));
 const fixtureBytes = readFileSync(fixture);
-const iconUrl = `data:image/png;base64,${drawIcon(256).toString('base64')}`;
+const iconUrl = `data:image/png;base64,${
+  readFileSync(join(HERE, 'listing', 'assets', 'logo-300.png')).toString('base64')}`;
 const COLOURS = { night: '#070a16', panel: '#101629', violet: '#a98bff', teal: '#43dfd2',
   text: '#f5f5ff', muted: '#a2aec7' };
 
@@ -106,7 +108,7 @@ h1 { margin: 0 0 ${large ? 18 : 8}px; font-size: ${large ? 64 : 27}px; line-heig
 p { margin: 0; font-size: ${large ? 28 : 14}px; line-height: 1.4; color: ${COLOURS.muted}; }
 b { color: ${COLOURS.teal}; font-weight: 600; }
 </style></head><body><img src="${iconUrl}" alt=""><div><h1>${escape(NAME)}</h1>
-<p>${large ? 'Reads QR codes and barcodes in images.<br>' : 'QR codes and barcodes in images.<br>'}<b>Runs in your browser.</b> Open source.</p>
+<p>${large ? 'Reads QR codes and barcodes in images.<br>' : 'QR codes and barcodes in images.<br>'}<b>Read in your browser.</b> Free and open source.</p>
 </div></body></html>`;
 }
 
@@ -132,11 +134,12 @@ const shop = 'http://shop.example.com/orders/4827';
 const context = await chromium.launchPersistentContext('', {
   channel: 'chromium',
   headless: !headed,
+  locale: 'en-US',
   viewport: { width: 1280, height: 800 },
   deviceScaleFactor: 1,
   colorScheme: 'light',
-  args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`,
-    `--host-resolver-rules=MAP shop.example.com 127.0.0.1:${port}, `
+  args: ['--lang=en-US', `--disable-extensions-except=${extensionDir}`,
+    `--load-extension=${extensionDir}`, `--host-resolver-rules=MAP shop.example.com 127.0.0.1:${port}, `
     + `MAP images.example.com 127.0.0.1:${port}`],
 });
 let [worker] = context.serviceWorkers();
@@ -209,7 +212,7 @@ await menuPage.waitForFunction(
   { timeout: 120000 });
 const menuState = await readState(menuPage);
 check(menuState.state === 'result' && same(menuState.shown, EXPECTED)
-  && await menuPage.textContent('#source-title') === 'Image from images.example.com',
+  && await menuPage.textContent('#source-title') === 'Image \u00B7 \u2068images.example.com\u2069',
 'the menu tab reads the image and names its site', menuState.summary);
 await framed(menuPage, 'screenshot-3-menu-1280x800.png', EXTENSION_PAGE);
 

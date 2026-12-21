@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Lector de codis QR i de barres"
+  },
+  "extensionDescription": {
+    "message": "Llegeix codis QR i de barres d’imatges al navegador. Comprova l’adreça abans d’obrir un enllaç."
+  },
+  "scanMenu": {
+    "message": "Escaneja aquesta imatge"
+  },
+  "openTab": {
+    "message": "Obre en una pestanya"
+  },
+  "image": {
+    "message": "Imatge"
+  },
+  "allow": {
+    "message": "Permet l’accés"
+  },
+  "dropHint": {
+    "message": "Deixa anar una imatge aquí o enganxa una captura de pantalla."
+  },
+  "choose": {
+    "message": "Tria una imatge"
+  },
+  "mode": {
+    "message": "Mode de lectura"
+  },
+  "full": {
+    "message": "Exhaustiu"
+  },
+  "fast": {
+    "message": "Ràpid"
+  },
+  "frame": {
+    "message": "Exprés"
+  },
+  "loading": {
+    "message": "S’està carregant…"
+  },
+  "report": {
+    "message": "Informe complet"
+  },
+  "privacy": {
+    "message": "Les imatges es descodifiquen en aquest navegador. No es puja res."
+  },
+  "scanner": {
+    "message": "Lector"
+  },
+  "guide": {
+    "message": "Guia"
+  },
+  "generator": {
+    "message": "Generador"
+  },
+  "barcode": {
+    "message": "Codi de barres"
+  },
+  "copy": {
+    "message": "Copia el text"
+  },
+  "copied": {
+    "message": "S’ha copiat"
+  },
+  "copyError": {
+    "message": "No s’ha pogut copiar. Selecciona el text."
+  },
+  "raw": {
+    "message": "Copia els bytes originals"
+  },
+  "openLink": {
+    "message": "Obre en una pestanya nova"
+  },
+  "checkLink": {
+    "message": "Comprova l’adreça abans d’obrir l’enllaç."
+  },
+  "hiddenChars": {
+    "message": "Els caràcters invisibles estan marcats. La còpia conserva l’original."
+  },
+  "lossy": {
+    "message": "Alguns bytes no es poden mostrar. Copia els bytes originals."
+  },
+  "scanning": {
+    "message": "S’està llegint…"
+  },
+  "found": {
+    "message": "Codis detectats"
+  },
+  "empty": {
+    "message": "No s’ha trobat cap codi."
+  },
+  "inconclusive": {
+    "message": "Lectura incompleta. Prova el mode exhaustiu."
+  },
+  "readError": {
+    "message": "No es pot llegir la imatge. Desa-la i deixa-la anar aquí."
+  },
+  "permission": {
+    "message": "Permet l’accés a les imatges d’aquest lloc o desa la imatge i deixa-la anar aquí."
+  },
+  "denied": {
+    "message": "Accés denegat."
+  },
+  "expired": {
+    "message": "La sol·licitud ha caducat. Torna a escanejar la imatge."
+  },
+  "large": {
+    "message": "La imatge supera els 32 MB."
+  },
+  "loadError": {
+    "message": "No s’ha pogut carregar el lector. Torna a obrir l’extensió."
+  },
+  "link": {
+    "message": "Enllaç"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "Correu electrònic"
+  },
+  "phone": {
+    "message": "Telèfon"
+  },
+  "location": {
+    "message": "Ubicació"
+  },
+  "contact": {
+    "message": "Contacte"
+  },
+  "payment": {
+    "message": "Adreça de pagament"
+  },
+  "event": {
+    "message": "Esdeveniment del calendari"
+  },
+  "uiLocale": {
+    "message": "ca"
+  }
+}

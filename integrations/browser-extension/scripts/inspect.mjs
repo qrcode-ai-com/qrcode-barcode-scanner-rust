@@ -12,18 +12,22 @@ import { readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readZip } from './bytes.mjs';
-import { ICON_SIZES } from './icons.mjs';
-import { TARGETS, manifestFor } from './manifest.mjs';
+import { regions } from '../src/resources.js';
+import { ICON_SIZES, TARGETS, localesFor, manifestFor } from './manifest.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const build = resolve(process.argv[2] ?? join(HERE, 'build'));
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
-export const EXPECTED_FILES = [
-  'LICENSE', 'NOTICE.md', 'PROVENANCE.json', 'background.js',
+/** The files of the package of `target`: src/resources.js names every language once. */
+export const expectedFiles = (target) => [
+  'LICENSE', 'NOTICE.md', 'PROVENANCE.json',
+  ...localesFor(target, Object.keys(regions)).map((code) => `_locales/${code}/messages.json`),
+  'background.js', 'i18n.js',
   ...ICON_SIZES.map((size) => `icons/icon-${size}.png`),
-  'manifest.json', 'results.js', 'scanner-worker.js', 'scanner.css', 'scanner.html', 'scanner.js',
+  'manifest.json', 'region.js', 'resources.js', 'results.js', 'scanner-worker.js', 'scanner.css',
+  'scanner.html', 'scanner.js',
   ...['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
     'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `vendor/qrcode-barcode-scanner-wasm/${name}`),
@@ -54,7 +58,7 @@ function walk(directory, base = directory) {
 
 export function inspectStore(target, files, unpacked) {
   const names = [...files.keys()].sort();
-  if (JSON.stringify(names) !== JSON.stringify(EXPECTED_FILES)) {
+  if (JSON.stringify(names) !== JSON.stringify(expectedFiles(target))) {
     problem(`${target}: entries differ from the expected list: ${names.join(', ')}`);
   }
   if (unpacked) {
@@ -74,8 +78,20 @@ export function inspectStore(target, files, unpacked) {
   }
   const text = JSON.stringify(manifest);
   if (/update_url/.test(text)) problem(`${target}: the manifest names an update_url`);
-  if (target !== 'chrome' && /chrome/i.test(`${manifest.name} ${manifest.description}`)) {
-    problem(`${target}: the name or description names Chrome`);
+  // The stores take the name and the summary from the catalogs: 45 and 132 characters at most,
+  // and no browser's name, which Edge refuses.
+  for (const [name, bytes] of files) {
+    if (!name.startsWith('_locales/')) continue;
+    const catalog = JSON.parse(bytes);
+    const title = catalog.extensionName?.message ?? '';
+    const summary = catalog.extensionDescription?.message ?? '';
+    if (!title || title.length > 45) problem(`${target}: ${name}: the name is empty or too long`);
+    if (!summary || summary.length > 132) {
+      problem(`${target}: ${name}: the summary is empty or too long`);
+    }
+    if (/chrome|firefox|safari|microsoft edge/i.test(`${title} ${summary}`)) {
+      problem(`${target}: ${name}: the name or the summary names a browser`);
+    }
   }
   const wasm = files.get('vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm');
   const info = JSON.parse(files.get('vendor/qrcode-barcode-scanner-wasm/build-info.json'));
@@ -96,8 +112,9 @@ function inspectSource(files) {
   const names = [...files.keys()];
   const top = `qrcode-barcode-scanner-browser-extension-${own.version}/`;
   for (const need of ['package.json', 'package-lock.json', 'SOURCE.md', 'LICENSE',
-    'listing/texts.md', 'scripts/build.mjs', 'scripts/bytes.mjs', 'scripts/icons.mjs',
-    'scripts/listing.mjs', 'scripts/manifest.mjs', 'src/background.js', 'src/scanner.js']) {
+    'listing/texts.md', 'scripts/build.mjs', 'scripts/bytes.mjs', 'scripts/listing.mjs',
+    'scripts/manifest.mjs', 'src/_locales/en/messages.json', 'src/background.js',
+    'src/icons/icon-128.png', 'src/scanner.js']) {
     if (!files.has(top + need)) problem(`source: ${need} is missing`);
   }
   for (const name of names) {
@@ -107,8 +124,8 @@ function inspectSource(files) {
       problem(`source: ${name} is a dependency or a build output`);
     }
     // A file that quotes the archives' hashes would make the source package depend on itself.
-    if (inside === 'SHA256SUMS' || (inside.startsWith('listing/')
-        && !['listing/texts.md', 'listing/PRIVACY.md'].includes(inside))) {
+    if (inside === 'SHA256SUMS' || inside === 'README.md'
+        || /^listing\/(?!texts\.md$|PRIVACY\.md$)[^/]+\.md$/.test(inside)) {
       problem(`source: ${name} quotes archive hashes and stays out of the source package`);
     }
   }

@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Läsare för QR-koder och streckkoder"
+  },
+  "extensionDescription": {
+    "message": "Läs QR-koder och streckkoder från bilder på webben eller datorn. Kontrollera texten innan du öppnar en länk."
+  },
+  "scanMenu": {
+    "message": "Skanna den här bilden"
+  },
+  "openTab": {
+    "message": "Öppna i en flik"
+  },
+  "image": {
+    "message": "Bild"
+  },
+  "allow": {
+    "message": "Tillåt åtkomst"
+  },
+  "dropHint": {
+    "message": "Dra hit en bild eller klistra in en skärmbild."
+  },
+  "choose": {
+    "message": "Välj en bild"
+  },
+  "mode": {
+    "message": "Skanningsläge"
+  },
+  "full": {
+    "message": "Noggrant"
+  },
+  "fast": {
+    "message": "Snabbt"
+  },
+  "frame": {
+    "message": "Snabbast"
+  },
+  "loading": {
+    "message": "Läser in…"
+  },
+  "report": {
+    "message": "Fullständig rapport"
+  },
+  "privacy": {
+    "message": "Koderna i bilderna läses av i den här webbläsaren. Ingenting laddas upp."
+  },
+  "scanner": {
+    "message": "Skanner"
+  },
+  "guide": {
+    "message": "Guide"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Streckkod"
+  },
+  "copy": {
+    "message": "Kopiera text"
+  },
+  "copied": {
+    "message": "Kopierat"
+  },
+  "copyError": {
+    "message": "Kopieringen misslyckades. Markera texten."
+  },
+  "raw": {
+    "message": "Kopiera rådata"
+  },
+  "openLink": {
+    "message": "Öppna i en ny flik"
+  },
+  "checkLink": {
+    "message": "Kontrollera adressen innan du öppnar länken."
+  },
+  "hiddenChars": {
+    "message": "Osynliga tecken är markerade. När du kopierar får du originaltexten."
+  },
+  "lossy": {
+    "message": "Vissa byte kan inte visas. Kopiera rådata."
+  },
+  "scanning": {
+    "message": "Skannar…"
+  },
+  "found": {
+    "message": "Hittade koder"
+  },
+  "empty": {
+    "message": "Ingen kod hittades."
+  },
+  "inconclusive": {
+    "message": "Skanningen slutfördes inte. Prova det noggranna läget."
+  },
+  "readError": {
+    "message": "Det går inte att läsa bilden. Spara den och dra hit den."
+  },
+  "permission": {
+    "message": "Tillåt åtkomst till bilder på den här webbplatsen eller spara bilden och dra hit den."
+  },
+  "denied": {
+    "message": "Åtkomst nekad."
+  },
+  "expired": {
+    "message": "Begäran har gått ut. Skanna bilden igen."
+  },
+  "large": {
+    "message": "Bilden är större än 32 MB."
+  },
+  "loadError": {
+    "message": "Det gick inte att läsa in skannern. Öppna tillägget igen."
+  },
+  "link": {
+    "message": "Länk"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "E-post"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Plats"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Betalningsadress"
+  },
+  "event": {
+    "message": "Kalenderhändelse"
+  },
+  "uiLocale": {
+    "message": "sv"
+  }
+}

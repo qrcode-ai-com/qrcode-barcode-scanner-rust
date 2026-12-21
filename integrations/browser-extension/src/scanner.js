@@ -3,8 +3,10 @@
 // finds as text. It follows the page contract of distribution/acceptance/README.md: #file,
 // #profile, #result (data-state, data-scan) and #report-json (data-scan, data-profile).
 import {
-  chooseProfile, describeDetections, finalState, fromBase64, summary,
+  chooseProfile, describeDetections, finalState, fromBase64,
 } from './results.js';
+import { initialize, kindLabel, messages } from './i18n.js';
+import { uiLanguage } from './region.js';
 
 // Absent when the page is opened outside the extension, as the Firefox page test does.
 const api = globalThis.browser ?? globalThis.chrome;
@@ -15,6 +17,10 @@ const firefox = Boolean(globalThis.browser && globalThis.browser.runtime
 const params = new URLSearchParams(location.search);
 const view = params.get('view') === 'popup' ? 'popup' : 'tab';
 document.documentElement.dataset.view = view;
+const t = await messages(api);
+initialize(t, uiLanguage(api));
+// A file name or a host keeps its own direction inside a right-to-left sentence.
+const isolate = (value) => `\u2068${value}\u2069`;
 
 const $ = (id) => document.getElementById(id);
 const fileInput = $('file');
@@ -73,14 +79,9 @@ function ask(request, transfer = []) {
 }
 
 function failure(reply) {
-  const error = reply.error || {};
-  if (reply.phase === 'load') {
-    return `The scanner could not load in this browser (${error.code || error.message}).`;
-  }
-  if (error.qrs === 'QRS-001' || error.qrs === 'QRS-002') {
-    return `This file could not be read as a PNG, JPEG, WebP or GIF image (${error.qrs}).`;
-  }
-  return `The scan failed: ${error.message}`;
+  const code = reply.error?.qrs || reply.error?.code;
+  const message = t(reply.phase === 'load' ? 'loadError' : 'readError');
+  return code ? `${message} (${code})` : message;
 }
 
 // ------------------------------------------------------------------ showing a report
@@ -104,9 +105,9 @@ function copyButton(label, value) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(value);
-      button.textContent = 'Copied';
+      button.textContent = t('copied');
     } catch {
-      button.textContent = 'Copy failed: select the text';
+      button.textContent = t('copyError');
     }
     setTimeout(() => { button.textContent = label; }, 1600);
   });
@@ -125,39 +126,32 @@ function renderDetections(report) {
     const format = document.createElement('span');
     format.className = 'format';
     format.textContent = row.format;
-    meta.append(format, ` \u00B7 ${row.kind}`);
-    if (row.occurrences > 1) meta.append(` \u00B7 seen ${row.occurrences} times in the image`);
+    meta.append(format, ` \u00B7 ${kindLabel(row.kind, t)}`);
+    if (row.occurrences > 1) meta.append(` \u00B7 \u00D7 ${row.occurrences}`);
 
     // Decoded text is shown as text only: textContent, never markup.
     const text = document.createElement('output');
     text.className = 'text';
+    text.dir = row.url ? 'ltr' : 'auto';
     text.textContent = row.shown;
     text.dataset.exact = row.hidden === 0 ? 'true' : 'false';
 
     item.append(meta, text);
-    if (row.hidden > 0) {
-      item.append(note(`This text holds ${row.hidden} invisible or direction-changing `
-        + 'characters, shown here by their code point. Copy keeps the exact text.'));
-    }
-    if (row.lossy) {
-      item.append(note('Some bytes are not text in a known character set; they are shown as '
-        + '\uFFFD. Copy the raw bytes to keep every byte.'));
-    }
-    if (row.url) {
-      item.append(note('This link was not opened. Read the address before you open it.'));
-    }
+    if (row.hidden > 0) item.append(note(`${t('hiddenChars')} (${row.hidden})`));
+    if (row.lossy) item.append(note(t('lossy')));
+    if (row.url) item.append(note(t('checkLink')));
 
     const actions = document.createElement('div');
     actions.className = 'actions';
-    actions.append(copyButton('Copy text', row.text));
-    if (row.lossy) actions.append(copyButton('Copy raw bytes (base64)', row.raw));
+    actions.append(copyButton(t('copy'), row.text));
+    if (row.lossy) actions.append(copyButton(`${t('raw')} (base64)`, row.raw));
     if (row.url) {
       const open = document.createElement('a');
       open.className = 'open';
       open.href = row.url;
       open.target = '_blank';
       open.rel = 'noopener noreferrer';
-      open.textContent = 'Open link in a new tab';
+      open.textContent = t('openLink');
       actions.append(open);
     }
     item.append(actions);
@@ -173,7 +167,7 @@ async function scanCurrent() {
   result.dataset.scan = String(scan);
   // The previous result goes first: a failed or empty scan never leaves an older code on screen.
   clearResults();
-  setState('scanning', `Reading ${current.name} with the ${profile} profile...`);
+  setState('scanning', `${t('scanning')} ${isolate(current.name)}`);
   const bytes = current.bytes.slice().buffer;
   const reply = await ask({ type: 'scan', bytes, profile }, [bytes]);
   if (scan !== scans) return;
@@ -186,8 +180,12 @@ async function scanCurrent() {
   }
   reportJson.textContent = JSON.stringify(reply.report, null, 2);
   renderDetections(reply.report);
-  setState(finalState(reply.report), summary(reply.report,
-    { name: current.name, profile, ms: reply.ms }));
+  const state = finalState(reply.report);
+  const found = reply.report.detections.length;
+  const facts = [state === 'result' ? `${t('found')} \u00B7 ${found}` : t(state),
+    isolate(current.name), t(profile)];
+  if (Number.isFinite(reply.ms)) facts.push(`${Math.round(reply.ms)} ms`);
+  setState(state, facts.join(' \u00B7 '));
 }
 
 function useImage(bytes, name) {
@@ -197,32 +195,36 @@ function useImage(bytes, name) {
 
 async function useFile(file) {
   if (!file) return;
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  await useImage(bytes, file.name ? `\u201C${file.name}\u201D` : 'the pasted image');
+  let bytes;
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+  } catch {
+    scans += 1;
+    current = null;
+    clearResults();
+    reportJson.textContent = '';
+    setState('error', t('readError'));
+    return;
+  }
+  await useImage(bytes, file.name ? `\u201C${file.name}\u201D` : t('image'));
 }
 
 // ------------------------------------------------------------------ the image from the menu
 
 const REASONS = {
-  permission: (answer) => `The site ${answer.host} does not let other sites read this image. `
-    + `Allow the extension to read images from ${answer.host}, or save the image and drop it here.`,
-  unsupported: (answer) => (answer.scheme === 'file'
-    ? 'This image is a file on your computer. Drop it here or choose it, or allow access to file '
-      + 'URLs in the extension settings.'
-    : `This image exists only inside the page (${answer.scheme || 'unknown'} address), so the `
-      + 'extension cannot read it. Save the image, then drop it here or choose it.'),
-  http: (answer) => `The site answered HTTP ${answer.status} for this image. `
-    + 'Save it and drop it here.',
-  'too-large': () => 'This image is larger than 32 MB.',
-  unreadable: () => 'The image could not be read again from its site. Save it and drop it here.',
-  expired: () => 'This request has expired. Right-click the image and choose Scan this image '
-    + 'again.',
+  permission: () => t('permission'),
+  unsupported: () => t('readError'),
+  http: (answer) => `HTTP ${answer.status} \u00B7 ${t('readError')}`,
+  'too-large': () => t('large'),
+  unreadable: () => t('readError'),
+  expired: () => t('expired'),
 };
 
 function showSource(answer) {
   $('source').hidden = false;
   const address = String(answer.srcUrl || '');
-  $('source-title').textContent = answer.host ? `Image from ${answer.host}` : 'Image from the page';
+  $('source-title').textContent = answer.host
+    ? `${t('image')} \u00B7 ${isolate(answer.host)}` : t('image');
   $('source-url').textContent = address.length > 240 ? `${address.slice(0, 240)}...` : address;
   $('source-url').title = address.slice(0, 2048);
   const reason = REASONS[answer.reason] || REASONS.unreadable;
@@ -230,7 +232,7 @@ function showSource(answer) {
   const allow = $('allow-site');
   allow.hidden = answer.reason !== 'permission';
   if (!allow.hidden) {
-    allow.textContent = `Allow ${answer.host}`;
+    allow.textContent = `${t('allow')} \u00B7 ${isolate(answer.host)}`;
     allow.onclick = () => { void allowAndRead(answer); };
   }
 }
@@ -245,8 +247,7 @@ async function allowAndRead(answer) {
     granted = false;
   }
   if (!granted) {
-    $('source-message').textContent = `No permission for ${answer.host}. `
-      + 'Save the image and drop it here.';
+    $('source-message').textContent = `${t('denied')} ${isolate(answer.host)} ${t('readError')}`;
     return;
   }
   let again;
@@ -262,16 +263,16 @@ async function allowAndRead(answer) {
 async function showAnswer(answer) {
   showSource(answer);
   if (answer.ok) {
-    const name = answer.host ? `the image from ${answer.host}` : 'the image';
+    const name = answer.host || t('image');
     await useImage(fromBase64(answer.base64), name);
   } else if (!current) {
-    setState('ready', 'Drop an image here, paste a screenshot or choose a file.');
+    setState('ready', '');
   }
 }
 
 async function takeRequest(id) {
   $('source').hidden = false;
-  $('source-message').textContent = 'Reading the image you chose...';
+  $('source-message').textContent = t('scanning');
   let answer;
   try {
     answer = await api.runtime.sendMessage({ type: 'qrscan:take-request', id });
@@ -322,8 +323,7 @@ drop.addEventListener('drop', (event) => {
   if (file) {
     void useFile(file);
   } else {
-    setState('ready', 'That was an address, not a file. Right-click the image on its page and '
-      + 'choose Scan this image, or save it first.');
+    setState('ready', `${t('readError')} \u00B7 ${t('scanMenu')}`);
   }
 });
 
@@ -361,7 +361,7 @@ async function start() {
   } else if (current) {
     await scanCurrent();
   } else {
-    setState('ready', 'Drop an image here, paste a screenshot or choose a file.');
+    setState('ready', '');
   }
 }
 
