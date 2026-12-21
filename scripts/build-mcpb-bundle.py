@@ -619,9 +619,9 @@ def self_test():
         lock, lambda d: d["packages"]["node_modules/zod"].update(resolved="https://example.com/zod-4.6.7.tgz"))}),
         "not the registry's archive")
     refused("an adapter range in package.json", lambda: attempt(**{"package.json": edited(
-        json.loads(inputs.files["package.json"][0]), lambda d: d["dependencies"].update({ADAPTER: "^0.3.7"}))}), "exactly")
+        json.loads(inputs.files["package.json"][0]), lambda d: d["dependencies"].update({ADAPTER: f"^{VERSION}"}))}), "exactly")
     refused("a manifest at another version", lambda: attempt(**{"manifest.json": edited(
-        manifest, lambda d: d.update(version="0.3.8"))}), "manifest.json version")
+        manifest, lambda d: d.update(version="0.0.0"))}), "manifest.json version")
     refused("the adapter locked under its earlier AGPL license", lambda: attempt(**{"package-lock.json": edited(
         lock, lambda d: d["packages"][f"node_modules/{ADAPTER}"].update(license="AGPL-3.0-or-later"))}),
         f"not {VERSION} (MIT)")
@@ -651,10 +651,11 @@ def self_test():
         failures.append("a package's NOTICE is not listed beside its LICENSE")
     refused("a file twice up to letter case", lambda: members("x", tarball(
         {"package.json": b"{}", "LICENSE": b"a", "license": b"b"})), "twice")
-    refused("the tag of the previous bundle", lambda: gate("refs/tags/mcpb-v0.3.6"), "is not refs/tags/mcpb-v0.3.7")
-    refused("the adapter's tag", lambda: gate("refs/tags/agents-v0.3.7"), "is not refs/tags/mcpb-v0.3.7")
-    refused("the engine's tag", lambda: gate("refs/tags/v0.13.0"), "is not refs/tags/mcpb-v0.3.7")
-    refused("a branch", lambda: gate("refs/heads/main"), "is not refs/tags/mcpb-v0.3.7")
+    other = f"is not {TAG_PREFIX}{VERSION}"
+    refused("the tag of an earlier bundle", lambda: gate(f"{TAG_PREFIX}0.3.1"), other)
+    refused("the adapter's tag", lambda: gate(f"refs/tags/agents-v{VERSION}"), other)
+    refused("the engine's tag", lambda: gate(f"refs/tags/v{ENGINE_VERSION}"), other)
+    refused("a branch", lambda: gate("refs/heads/main"), other)
     try:
         gate(TAG_PREFIX + VERSION)
     except Refused as error:
