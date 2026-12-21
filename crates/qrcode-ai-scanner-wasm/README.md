@@ -93,8 +93,9 @@ Save this as an HTML file, serve it from any web server, and choose an image:
 
 The same module is on [UNPKG](https://unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js)
 and on [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto). Keep
-`type="module"` and a full version in the address: the package holds ES modules only, so a classic
-`<script src="…">` tag stops with a syntax error.
+the full version in the address: without it, a CDN can answer with the script of one release and
+the `.wasm` file of another, which may not load together. Keep `type="module"` too: the package
+holds ES modules only, so a classic `<script src="…">` tag stops with a syntax error.
 
 ## Scan with the camera
 

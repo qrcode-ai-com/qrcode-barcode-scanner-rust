@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 from urllib.parse import parse_qs, urlsplit, unquote
 from readme_prose import canonical_links, prose_links
@@ -178,6 +179,37 @@ class ReadmeActions(unittest.TestCase):
         for path in ('crates/qrcode-ai-scanner-node/README.md', 'crates/qrcode-ai-scanner-wasm/README.md',
                      'distribution/npm/README.md', 'integrations/mcp/README.md'):
             self.assertLess(len((ROOT / path).read_text()), 60_000, path)
+
+    def test_a_scan_with_its_output_stands_before_ask_ai(self):
+        """What a store shows first: the command and the exact lines it prints, then Ask AI."""
+        shown = [path for path in PACKAGE_PAGES if 'gs1' not in path]
+        for path in (*shown, 'distribution/artifacthub/LISTING.md', 'integrations/github-action/README.md'):
+            with self.subTest(path=path):
+                first = (ROOT / path).read_text().split(START)[0]
+                self.assertIn('```', first)
+                self.assertIn('https://qrc-ai.com/76xMa', first)
+                self.assertIn('STOCK-4827', first)
+
+    def test_a_cdn_address_names_an_exact_version(self):
+        """A CDN caches each file on its own: an address without a version can mix two releases."""
+        address = re.compile(r'(?:cdn\.jsdelivr\.net/npm|unpkg\.com|esm\.sh)/@qrcode-ai-com/qrcode-barcode-scanner[\w-]*(.{0,16})')
+        exact = re.compile(r'@\d+\.\d+\.\d+(?![\w.-])')
+        self.assertTrue(exact.match('@9.8.7/auto.js'))
+        for loose in ('/auto.js', '@9/auto.js', '@9.8/auto.js', '@latest/auto.js', '@^9.8.7/auto.js', '@9.8.7-rc.1/a'):
+            self.assertIsNone(exact.match(loose), loose)
+        listed = subprocess.run(['git', 'grep', '-lIE', r'jsdelivr\.net/npm|unpkg\.com|esm\.sh', '--', ':!CHANGELOG.md',
+                                 ':!scripts/test-readme-actions.py', ':!*package-lock.json'],
+                                cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        self.assertIn('crates/qrcode-ai-scanner-wasm/README.md', listed)
+        for path in listed:
+            loose = [found.group(0) for found in address.finditer((ROOT / path).read_text()) if not exact.match(found[1])]
+            self.assertEqual(loose, [], path)
+
+    def test_the_security_policy_names_no_release_line(self):
+        """The policy says which release is supported; release-fanout.py moves the one number it names."""
+        text = (ROOT / 'SECURITY.md').read_text()
+        self.assertNotRegex(text, r'\d+\.\d+\.x|(?<![\d.])\d+\.\d+(?![\d.])')
+        self.assertIn('latest minor release', text)
 
     def test_a_page_shown_without_html_gets_its_prompt_unfolded(self):
         original = '# .NET\n\nNatural description.\n'

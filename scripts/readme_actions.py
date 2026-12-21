@@ -165,7 +165,7 @@ def html_tags(text):
 # The sections a reader needs before asking anything, by the first words of their heading.
 QUICK_START = re.compile(r'quick start\b', re.I)
 INSTALL_SECTION = re.compile(r'(?:install(?! notes)|get started|download|set up)\b', re.I)
-EXAMPLE_SECTION = re.compile(r'(?:use|usage|scan|first scan|examples?|read an?|run|try|commands)\b', re.I)
+EXAMPLE_SECTION = re.compile(r'(?:use|usage|scan|(?:your )?first scan|examples?|read an?|run|try|commands)\b', re.I)
 LICENSE_SECTION = '<!-- qrscan-source-license:v1 -->'
 
 

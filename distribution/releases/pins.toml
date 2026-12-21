@@ -136,6 +136,7 @@ paths = [
   "AGENTS.md",
   "LICENSING.md",
   "RELEASING.md",
+  "SECURITY.md",
   "SOURCE-AND-EXTRACTION.md",
   ".cursor/rules/scanner.mdc",
   ".github/ISSUE_TEMPLATE/bug_report.md",

@@ -90,7 +90,9 @@ floors need their own acceptance evidence.
 The classic `<script src="…">` tag that a CDN page may offer cannot run a
 module. UNPKG serves the same file, and esm.sh serves the entry as `/auto`.
 Keep the exact version in the address: the module then loads the `.wasm` of
-the same version beside it.
+the same version beside it. An address without a version can answer with files
+of different releases, because a CDN caches each file on its own. A script and
+a `.wasm` file of different releases can stop with a `LinkError`.
 
 ### Loader options and error codes
 
