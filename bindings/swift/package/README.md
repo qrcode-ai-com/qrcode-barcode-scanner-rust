@@ -187,7 +187,7 @@ this repository on a commit whose `Package.swift` pins that release.
 
 ## License
 
-The package is distributed under the license of the engine version it is built from. For engine
+The package is distributed under the license of the engine version it is built from. Since engine
 0.13.0 that is `MIT AND Apache-2.0`: `LICENSE` holds the MIT License, `LICENSE-APACHE-2.0` the
 Apache License 2.0 of the GS1 Barcode Syntax Dictionary and the rxing-derived reader the engine
 holds, and `NOTICE` the GS1 notice. [LICENSE-NOTES.md](LICENSE-NOTES.md) says which part of the

@@ -2295,11 +2295,11 @@ license and notices inside, and packs it with
 `scripts/stage-swift-package.py pack`: sorted entries, the engine commit's
 date, fixed permissions. `stage` writes the satellite's tree from one commit of
 this repository; `verify` compares a tree with the stage of the commit its
-`SOURCE.json` names. The job `satellite` compares the published repository that
-way, when it is built from the engine this commit pins: a pull request that
-moves the pin to another engine only says so, and a run on `main` or a tag
-fails until the satellite holds the stage, which the job uploads before it
-compares. `consumer` installs the staged package in
+`SOURCE.json` names. The job `satellite` first requires that the zip this run
+built is the pinned one, and prints the command that pins it when it is not. It
+compares the published repository only when the pinned version is published:
+before that, there is nothing to compare, and after it, any difference fails the
+run. `consumer` installs the staged package in
 `tests/consumers/swift-package` on macOS and builds it for iOS.
 
 On a tag `swift-v*`, `attach` runs in the protected environment `swift` with
@@ -2307,8 +2307,26 @@ On a tag `swift-v*`, `attach` runs in the protected environment `swift` with
 re-inspects the downloaded zip (the sha256 the build recorded and the one
 `satellite.json` pins), uploads it with `checksum.txt` into the owner's draft
 only where no zip is, and reads it back. It never creates, edits or publishes a
-release. `scripts/check-publish-guards.py` holds that job to this contract. The
-owner's setup, release, satellite tag and Swift Package Index submission are in
+release. `scripts/check-publish-guards.py` holds that job to this contract.
+
+The order of a release is fixed, and nothing in it is a race:
+
+1. the engine release `vX.Y.Z` is public;
+2. `python3 scripts/stage-swift-package.py pin --engine vX.Y.Z` on a branch: the
+   first run prints the sha256 of the zip, `pin --checksum` records it, and the
+   second run must build the same zip;
+3. merge, and a green run on `main`;
+4. the draft release `swift-vX.Y.Z`, then its tag, then the approval of `attach`,
+   then the draft is published;
+5. the package repository takes the `swift-satellite` artifact of the tag's run
+   in one commit, and its tag `X.Y.Z`;
+6. a run on `main` compares both published places.
+
+Every build in that workflow is cold. Until 21 December 2026 it kept a Rust
+cache, which hid that a library with uniffi's generator inside never builds twice
+to the same bytes: the pinned sha256 came from cached objects, and no later run
+could build it again. Pin only an engine whose UniFFI crate has the feature
+`bindgen` (see above). The exact commands, the owner's setup, release, satellite tag and Swift Package Index submission are in
 [bindings/swift/LISTING.md](bindings/swift/LISTING.md).
 
 ## Docker publishing — historical 0.10 distribution
