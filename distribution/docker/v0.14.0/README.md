@@ -33,21 +33,35 @@ image is published, and another scanner, or the same one with a later
 database, can then report it. The published image is never edited: the answer
 to a finding is a new image. See [Scan again later](#scan-again-later).
 
-## Run the image
+## Run the public image
 
-The image target is `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`, tag `0.14.0`,
-for Linux AMD64 and ARM64. This recipe is prepared; the image is not published
-until the release boundary below is complete, and this section then names the
-verified multi-platform index digest. Until then, the published image is
-[0.13.0](../v0.13.0/README.md#run-the-public-image).
-
-The command is the one of 0.13.0. Put an input image named `label.png` in the
-current directory, set `image` to the published address, then run:
+The [GHCR image 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0`. The digest below
+names the verified multi-platform index. Put an input image named `label.png`
+in the current directory before running the command.
 
 ```sh
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a
+docker pull "$image"
 docker run --rm --network none --read-only --cap-drop ALL \
-  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/label.png --pretty
+  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/label.png
 ```
+
+The command prints a JSON report that lists every code it found. The option
+`--pretty` prints a short summary of the first code instead.
+
+The index names the AMD64 manifest `sha256:517c573d4e36ba0f2b60b967c0d4b927ad7271c208b7fa73877ed27cb9239635`
+and the ARM64 manifest `sha256:fc555952333cc26ef69671b97a0e944767414c0ba5748c15779d9f238a3620cc`.
+The [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50918915229) pushed `0.14.0-amd64`, `0.14.0-arm64` and then
+the index `0.14.0`, so the newest package version is the version tag. Its first
+attempt stopped on the ARM64 upload, before any version tag; the second
+verified the AMD64 image already there and pushed the rest.
+[Anonymous public pulls](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50921662604) and exact scans passed on both
+native architectures. The 0.13.0 image and its tags stay published; its C
+library has the two advisories named above, so use this image instead. The
+0.12.3, 0.12.2, 0.12.1 and 0.12.0 images stay published under the MIT License,
+and the 0.11.0 image under the AGPL; see the
+[0.13.0 recipe](../v0.13.0/README.md#run-the-public-image).
 
 ### Read a file of the image
 
@@ -147,12 +161,12 @@ puts the receipt in the export.
 
 ## Scan again later
 
-Once the image is published, `published.json` in this folder records its index
-digest. The weekly `deep-checks` workflow then runs
-`scan.py --published`: the same pinned scanner, with the database of that day,
-reads both platforms of the published image from the registry by that digest.
-A finding makes the run fail and its receipt lists it. Until `published.json`
-exists, that job keeps scanning the published 0.13.0 image through the
+`published.json` in this folder records the index digest of the published
+image. The weekly `deep-checks` workflow runs `scan.py --published` from this
+folder: the same pinned scanner, with the database of that day, reads both
+platforms of the published image from the registry by that digest. A finding
+makes the run fail and its receipt lists it. Until 21 December 2026 that job
+scanned the published 0.13.0 image through the
 [0.13.0 recipe](../v0.13.0/README.md#scan-again-later).
 
 ## Release boundary
