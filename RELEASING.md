@@ -1236,7 +1236,11 @@ adapter version is one commit that changes all of these together:
 - `ADAPTER_VERSION` in `integrations/mcp/src/server.mjs`;
 - the two version checks of `integrations/mcp/test/protocol-consumer.mjs`;
 - the version table, the npm and npx install examples and the release paragraph of
-  `integrations/mcp/README.md`.
+  `integrations/mcp/README.md`;
+- the install buttons of that page, which `python3 scripts/build-readme-actions.py`
+  writes from `package.json`. `scripts/mcp-release.py` refuses an archive whose
+  buttons install another version. The buttons of the root `README.md` follow
+  `distribution/readme-actions.json`, once the version is on npm.
 
 The README is frozen inside the npm archive. Its install examples name the
 candidate before packing, with an explicit availability check for readers of
@@ -1404,7 +1408,7 @@ file, run its `scripts/test.mjs` against a fresh engine, attach the five files
 in one `gh release upload` without `--clobber`, download them signed out and
 compare the digests, install the adapter from its public address in empty
 Node 22 and 24 projects and run `integrations/mcp/test/protocol-consumer.mjs`
-of the tag beside it. Last, list the files and their digests in the release
+and `workspace-consumer.mjs` of the tag beside it. Last, list the files and their digests in the release
 notes and in `distribution/README.md`.
 
 A visitor of the release page came for the archive, so the notes open with how to
