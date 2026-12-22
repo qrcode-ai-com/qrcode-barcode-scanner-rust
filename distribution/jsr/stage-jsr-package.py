@@ -5,7 +5,7 @@
   stage-jsr-package.py --self-test
 
 JSR publishes the files of a folder that holds a jsr.json. This script writes that folder from the
-npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0, the published browser build. It
+npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1, the published browser build. It
 compiles nothing: the WebAssembly module and the JavaScript are the npm bytes, checked against the
 npm integrity and the module's SHA-256 before anything is written. JSR needs two small changes
 to the type information, and only these are made:
@@ -39,12 +39,12 @@ import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 NAME = "@qrcode-ai-com/qrcode-barcode-scanner"
-VERSION = "0.14.0"
+VERSION = "0.14.1"
 NPM = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
-TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.14.0.tgz"
-INTEGRITY = "sha512-T9g6shPwirRXOeVEfqjv0a1e7WJf8kVPOirpIGr/lJt8A7+ROcMcUOylUuziWjLuJLOxxRrEpcCyUWQAYcfATQ=="
+TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.14.1.tgz"
+INTEGRITY = "sha512-+PrKbXDvWlXQMF5ZUn0IL/CjdjGoGcYzsNM2m61aklF/JQMeIQEOQ/nUFKPV08hbaZsOTruPlTlksS3w/Vsxag=="
 WASM = "qrcode-barcode-scanner_bg.wasm"
-WASM_SHA256 = "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb"
+WASM_SHA256 = "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3"
 LICENSE = "MIT AND Apache-2.0"
 EXPORTS = {".": "qrcode-barcode-scanner", "./auto": "auto", "./scan": "scan", "./camera": "camera",
            "./camera-overlay": "camera-overlay", "./destination": "destination"}

@@ -23,7 +23,7 @@ pkg install qrcode-barcode-scanner jq
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
@@ -78,7 +78,7 @@ How do I install the qrscan command in Termux and scan a photo on an Android pho
 
 ## What the package builds
 
-[build.sh](qrcode-barcode-scanner/build.sh) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. TUR builds from its own copy of this script, and its update job moves that copy when a new command line release is public, so TUR can be a few days behind. The Termux linter checks the script in this repository; the build itself runs at TUR.
+[build.sh](qrcode-barcode-scanner/build.sh) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. TUR builds from its own copy of this script, and its update job moves that copy when a new command line release is public, so TUR can be a few days behind. The Termux linter checks the script in this repository; the build itself runs at TUR.
 
 ## What it reads
 
@@ -110,7 +110,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.0 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts and the third-party notices with the command.
+qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

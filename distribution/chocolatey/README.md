@@ -25,7 +25,7 @@ qrscan --version
 ## Scan an image
 
 ```powershell
-curl.exe -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl.exe -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 (qrscan label.png | ConvertFrom-Json).detections | ForEach-Object { $_.symbology + ' ' + $_.content.text }
 ```
 
@@ -77,7 +77,7 @@ How do I install the qrscan command on Windows with Chocolatey, and what does th
 
 ## Build and test the package
 
-[build.ps1](build.ps1) checks the SHA-256 of the 0.14.0 Windows archive and of its program, then packs them with the license texts and the verification notes of Chocolatey. [test.ps1](test.ps1) builds the package, installs it, scans the label in the `fast`, `frame` and `full` profiles and uninstalls it. Run it in an elevated PowerShell 7 on a test machine:
+[build.ps1](build.ps1) checks the SHA-256 of the 0.14.1 Windows archive and of its program, then packs them with the license texts and the verification notes of Chocolatey. [test.ps1](test.ps1) builds the package, installs it, scans the label in the `fast`, `frame` and `full` profiles and uninstalls it. Run it in an elevated PowerShell 7 on a test machine:
 
 ```powershell
 ./distribution/chocolatey/test.ps1 -WorkDirectory "$env:TEMP/qrscan-chocolatey-check"
@@ -115,7 +115,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.0 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

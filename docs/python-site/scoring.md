@@ -13,9 +13,9 @@ Here is one QR code twice: a clean one, and a copy with faded ink.
 ```sh
 python -m pip install qrcode-barcode-scanner
 curl -fsSL -o clean.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/clean/gen_v5_q.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/clean/gen_v5_q.png
 curl -fsSL -o faded.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/degraded/gen_v5_q_lowcontrast.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/degraded/gen_v5_q_lowcontrast.png
 ```
 
 ```python

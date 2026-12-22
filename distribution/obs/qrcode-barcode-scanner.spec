@@ -16,7 +16,7 @@
 #
 
 Name:           qrcode-barcode-scanner
-Version:        0.14.0
+Version:        0.14.1
 %global archive qrcode-barcode-scanner-cli-%{version}-source
 Release:        0
 Summary:        Offline QR code and barcode scanner for the command line
@@ -40,7 +40,7 @@ the common linear barcodes. The report keeps the payload bytes and the
 position of each code, and gives each QR code a scannability score.
 
 %prep
-echo 'd804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f  %{SOURCE0}' | sha256sum --strict --check
+echo '6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c  %{SOURCE0}' | sha256sum --strict --check
 %autosetup -n %{archive} -p1 -a1
 
 # The archive holds the whole workspace and its Cargo.lock; only the qrscan crate is built. The

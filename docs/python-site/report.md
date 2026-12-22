@@ -11,7 +11,7 @@ myst:
 ```sh
 python -m pip install qrcode-barcode-scanner
 curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 ```
 
 ```python
@@ -80,7 +80,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.0', 'score_contract': 6}
+{'pipeline': 5, 'scanner': '0.14.1', 'score_contract': 6}
 ```
 
 When `budget_exhausted` is `True`, time ran out. An empty list then means "not finished", not "no code".

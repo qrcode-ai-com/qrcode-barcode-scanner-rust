@@ -4,10 +4,10 @@
 //
 //   deno run --allow-read --allow-net=jsr.io scan-with-deno.mjs IMAGE OUT_DIR [MODULE]
 //
-// MODULE is the package as a user names it, jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.0 by
+// MODULE is the package as a user names it, jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.1 by
 // default. Before publication it can be the staged folder's qrcode-barcode-scanner.js as a file:
 // URL. The module loads its own WebAssembly file next to itself. It judges nothing.
-const [image, out, module = 'jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.0'] = Deno.args;
+const [image, out, module = 'jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.1'] = Deno.args;
 if (!image || !out) {
   console.error('usage: deno run --allow-read --allow-net=jsr.io scan-with-deno.mjs IMAGE OUT_DIR [MODULE]');
   Deno.exit(2);

@@ -11,7 +11,7 @@ The same `scan()` call reads linear barcodes. This sample is an EAN-13, the barc
 ```sh
 python -m pip install qrcode-barcode-scanner
 curl -fsSL -o product.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/ean13.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/ean13.png
 ```
 
 ```python
@@ -48,7 +48,7 @@ Code 128 is common on stock and shipping labels. It can hold letters:
 
 ```sh
 curl -fsSL -o stock.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/code128-stock-4827.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/code128-stock-4827.png
 ```
 
 ```python
