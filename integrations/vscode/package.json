@@ -1,8 +1,8 @@
 {
   "name": "qrcode-barcode-scanner",
   "displayName": "QR Code & Barcode Scanner",
-  "description": "Scan QR codes and barcodes in the image files of your workspace: right-click an image, read the exact text, copy it. Works offline, with no account.",
-  "version": "0.1.6",
+  "description": "QR code reader and barcode scanner for the image files of your workspace: right-click an image, read the exact text, copy it. Works offline, with no account.",
+  "version": "0.1.7",
   "publisher": "qrcode-ai-com",
   "license": "MIT AND Apache-2.0",
   "private": true,
