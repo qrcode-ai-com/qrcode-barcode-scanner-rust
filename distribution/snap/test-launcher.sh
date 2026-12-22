@@ -42,8 +42,12 @@ STUB_STATUS=1 check "an empty scan keeps status 1 and no hint" 1 no "$box/readab
 STUB_STATUS=2 check "an unreadable image gets the hint" 2 yes /tmp/elsewhere/label.png
 STUB_STATUS=2 check "a readable image that fails gets no hint" 2 no "$box/readable.png"
 STUB_STATUS=2 check "an option value is not taken for the image" 2 yes --profile fast /nope.png
+for option in --profile --budget-ms --score-skip-axes --score-preset --score-skip-checks \
+  --alpha-background --alpha-palette --formats --retail; do
+  STUB_STATUS=2 check "the value of $option is not taken for the image" 2 no "$option" value "$box/readable.png"
+done
 STUB_STATUS=2 check "a usage error without an image gets no hint" 2 no --budget-ms
 STUB_STATUS=0 check "capabilities pass through" 0 no --capabilities
 
 [ "$failures" -eq 0 ] || exit 1
-echo "launcher: 7 cases passed"
+echo "launcher: 16 cases passed"

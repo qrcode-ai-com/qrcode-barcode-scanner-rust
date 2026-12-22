@@ -26,7 +26,7 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | 5.7, 5.8 | English, platform naming conventions. | Action **Scan Image**, noun Image, description in the present tense. `zapier-platform validate --fail-for-publishing` reports 28 checks passed, no publishing task and no warning. Met. |
 | 6.1 | Name exactly as the brand; no "app" or "integration". | **QR Code AI**. No app answered at `zapier.com/apps/qr-code-ai` on 21 November 2026 (HTTP 404). Met. |
 | 6.2 | Description starts "QR Code AI is a…", no link, no mention of Zapier. | Value below. Met. |
-| 6.3 | Homepage is the marketing site. | `https://qrcode-ai.com/`. Met. |
+| 6.3 | Homepage is the marketing site. | `https://qrcode-ai.com/en-US`. Met. |
 | 7.1 | A non-expiring test account **in the app** for integration-testing@zapier.com. | The integration has no sign-in, so there is no account of it to give. A QR Code AI account could be created for that address, but the integration never uses it. **Blocked unless the reviewer accepts it.** |
 | 7.2 | An admin team member with an email at the app's domain. | The owner, with a `@qrcode-ai.com` address. |
 
@@ -36,8 +36,8 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | --- | --- |
 | Name (title) | `QR Code AI` |
 | Description (140 characters at most) | `QR Code AI is a QR code and barcode platform: create codes, and read the QR codes and barcodes in your image files.` |
-| Homepage URL | `https://qrcode-ai.com/` |
-| Logo | The QR Code AI logo, 256 × 256 PNG, from the owner's brand files. |
+| Homepage URL | `https://qrcode-ai.com/en-US` |
+| Logo | [`integrations/vscode/images/icon.png`](../vscode/images/icon.png), reduced from 512 to 256 pixels: `sips -z 256 256 icon.png --out logo-256.png` on a Mac. |
 | Category | `images` |
 | Audience | `private` first; `global` only after the decision above |
 | Role | `employee` (the integration's owner works for QR Code AI) |
@@ -68,7 +68,7 @@ export DISABLE_ZAPIER_ANALYTICS=1
 npx zapier-platform login
 npx zapier-platform register "QR Code AI" \
   --desc "QR Code AI is a QR code and barcode platform: create codes, and read the QR codes and barcodes in your image files." \
-  --url https://qrcode-ai.com/ --audience private --role employee --category images --no-subscribe
+  --url https://qrcode-ai.com/en-US --audience private --role employee --category images --no-subscribe
 npx zapier-platform push
 ```
 
