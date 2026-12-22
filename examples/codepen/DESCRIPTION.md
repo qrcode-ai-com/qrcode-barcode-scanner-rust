@@ -10,7 +10,9 @@ To use a camera, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-
 
 To test with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and drop its image on the Pen. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
 
-To add the scanner to your own site, follow the [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) or the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript).
+To add the scanner to your own site, follow the [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) or the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript). The [browser tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/browser) builds a page step by step.
+
+No code found? Press **No code**, the last picture, to see that answer, then read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
 ## What it reads
 

@@ -529,6 +529,9 @@ const REFUSED = {
   'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
 };
 const MAX_BYTES = 32 * 1024 * 1024;
+// The page of the guide for an image that gave no code.
+const GUIDE = 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning';
+
 // An empty image of the size of the small pictures.
 const NO_PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'/%3E";
 
@@ -782,6 +785,13 @@ function startPage({ engine, pictureUrl }) {
     if (source.scene === null) {
       step('Take the picture closer and straight, without glare, and keep the plain margin around the code.',
         'Choose another image', () => view.file.click());
+      const why = element('a', '', 'Why a QR code or a barcode does not scan');
+      why.href = GUIDE;
+      why.target = '_blank';
+      why.rel = 'noopener';
+      const row = element('li', '', 'Read the guide, with pictures: ');
+      row.append(why, '.');
+      steps.append(row);
     }
     const sample = view.gallery.querySelector('[data-picture]');
     if (source.scene !== sample.dataset.picture) {

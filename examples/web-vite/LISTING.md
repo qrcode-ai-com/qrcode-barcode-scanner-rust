@@ -40,6 +40,8 @@ git push origin demos-v0.14.1
 
 The Space belongs to the organization [qrcode-ai-com](https://huggingface.co/qrcode-ai-com). Its former address redirects to it.
 
+Upload after the green run of `pages.yml`: the card takes its sharing picture from GitHub Pages.
+
 To publish a new build, build the page and upload it with its card. `hf auth login` asks for a token with write access to the organization.
 
 ```sh
