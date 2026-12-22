@@ -17,6 +17,7 @@ on:
       - .github/workflows/integration-agent-plugin.yml
       - integrations/agent-plugin/**
       - skills/qrcode-barcode-scanner/**
+      - scripts/build-openai-plugin-zip.py
       - scripts/stage-agent-plugin-satellite.py
       - docs/favicon.svg
       - LICENSE
@@ -52,6 +53,7 @@ jobs:
         with:
           node-version: "24"
       - run: python3 scripts/stage-agent-plugin-satellite.py --self-test
+      - run: python3 scripts/build-openai-plugin-zip.py --self-test
       - name: Stage this commit and check the tree against it
         run: |
           python3 scripts/stage-agent-plugin-satellite.py stage --out "$RUNNER_TEMP/plugin"

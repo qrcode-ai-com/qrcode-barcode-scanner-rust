@@ -15,7 +15,7 @@
     "com.openai": {
       "interface": {
         "displayName": "QR Code & Barcode Scanner",
-        "shortDescription": "Read QR codes and barcodes",
+        "shortDescription": "Scan photos, labels & tickets",
         "longDescription": "Give your agent a picture and it reads every QR code and barcode in it: a photo, a screenshot, a label, an invoice or a ticket. The answer holds the exact text and the format of each code, and a quality score for a QR code. The plugin adds a skill and an MCP server that runs on your computer. It reads the files of the open project, or only the folders you name. It uploads nothing and never opens a decoded link.",
         "developerName": "QR Code AI",
         "category": "Developer Tools",
@@ -23,10 +23,11 @@
         "supportURL": "https://qrcode-ai-com.github.io/support/",
         "privacyPolicyURL": "https://qrcode-ai-com.github.io/privacy/",
         "termsOfServiceURL": "https://qrcode-ai-com.github.io/terms/",
-        "capabilities": ["Read"],
+        "capabilities": ["Read QR codes and barcodes in a picture", "Check how easy a QR code is to scan"],
         "defaultPrompt": [
-          "Read the QR code and the barcode in this image",
-          "Check whether this QR code is easy to scan"
+          "Read every code in this photo and give the exact text of each one",
+          "Does this QR code open the right address, and is it easy to scan?",
+          "Read the barcodes of these labels and list them in a table"
         ],
         "brandColor": "#005EFF",
         "composerIcon": "./assets/logo.svg",
