@@ -596,6 +596,10 @@ folder, and reload the configuration.
 
 ### Continue
 
+Cursor bought Continue, and [its repository](https://github.com/continuedev/continue#readme)
+says that it is no longer maintained. For a new setup, choose [Cursor](#cursor) or another client of
+this page. The configuration below is for people who still use Continue.
+
 Continue takes the server only. Add this item to `~/.continue/config.yaml` for
 the CLI, or save the block as `.continue/mcpServers/qrscan.yaml` in your
 workspace for the editor extension:
