@@ -67,7 +67,8 @@ container recipes pinned to older public CLI bytes retain that CLI's actual lice
 new qualified artifact replaces the pin.
 The MCP Bundle built from `distribution/mcpb` holds the published MCP server, engine and native
 packages unchanged, under their published terms, with the Apache-2.0 and MIT dependencies they
-install: bundle 0.3.7 holds the MIT server 0.3.7 and engine 0.13.0, under
+install: bundle 0.4.0 holds the MIT server 0.4.0 and engine 0.14.0, and
+bundle 0.3.7 holds the MIT server 0.3.7 and engine 0.13.0, both under
 `MIT AND Apache-2.0`,
 bundle 0.3.6 holds the MIT server 0.3.6 and engine 0.12.3,
 bundle 0.3.5 holds the MIT server 0.3.5 and engine 0.12.2,

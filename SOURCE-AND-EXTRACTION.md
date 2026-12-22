@@ -37,16 +37,16 @@ checksum: SwiftPM adds it by repository URL. A macOS SwiftPM consumer of that ta
 scanned a QR code; a scan on an iOS simulator or device is not qualified. It is
 listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). JSR has no qualified
 publication here. The public ClawHub
-skill 0.2.4 and OpenClaw bundle 0.2.6 run the MIT engine 0.12.3; the skill 0.2.5 and the
-bundle 0.2.7 are prepared for ClawHub. The MCP adapter is 0.3.7 on npm, on the engine
-0.13.0 (`MIT AND Apache-2.0`), and the Official MCP Registry lists 0.3.7. The
-skill 0.2.5 is also published as files on the release `agents-v0.3.7`, and the MCP Bundle 0.3.7
-on the release `mcpb-v0.3.7`. GHCR distributes the CLI 0.14.0, and Homebrew the CLI
+skill is 0.2.5, and the OpenClaw bundle 0.2.7 sets up MCP 0.3.7 with engine 0.13.0; the
+skill 0.2.6 and the bundle 0.2.8 are prepared for ClawHub. The MCP adapter is 0.4.0 on npm, on the engine
+0.14.0 (`MIT AND Apache-2.0`), and the Official MCP Registry lists 0.4.0. The
+skill 0.2.6 is also published as files on the release `agents-v0.4.0`, and the MCP Bundle 0.4.0
+on the release `mcpb-v0.4.0`. GHCR distributes the CLI 0.14.0, and Homebrew the CLI
 0.14.0. See the [distribution guide](distribution/README.md) for coordinates
 and platform evidence. The initial engine npm uploads were manual. The adapter
-0.3.1 to 0.3.7 and PyPI uploads have their own trusted publishing evidence.
-The agent plugin release `v0.3.6` of `qrcode-ai-com/qrcode-barcode-scanner-plugin` starts the
-adapter 0.3.7 with the skill 0.2.5.
+0.3.1 to 0.4.0 and PyPI uploads have their own trusted publishing evidence.
+The agent plugin release `v0.3.7` of `qrcode-ai-com/qrcode-barcode-scanner-plugin` starts the
+adapter 0.4.0 with the skill 0.2.6.
 
 These spellings stay as they were in 0.11; none of them is an install name:
 

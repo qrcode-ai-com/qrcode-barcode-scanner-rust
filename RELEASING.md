@@ -1645,11 +1645,12 @@ Markdown only; `scripts/test-readme-actions.py` checks it.
 
 ### MCP Bundle
 
-`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.7: one
-`.mcpb` file with the adapter, the engine 0.13.0 (`MIT AND Apache-2.0`) and its six native
+`distribution/mcpb` holds the MCP Bundle of the published adapter 0.4.0: one
+`.mcpb` file with the adapter, the engine 0.14.0 (`MIT AND Apache-2.0`) and its six native
 packages, taken from their npm archives by `scripts/build-mcpb-bundle.py` and
 pinned by the lockfile's sha512. It is a packaging release: it rebuilds nothing,
-and the `agents-v0.3.7` release and the npm packages stay as published. The
+and the `agents-v0.4.0` release and the npm packages stay as published. The
+bundle 0.3.7 on `mcpb-v0.3.7` keeps the adapter 0.3.7 it was released with, the
 bundle 0.3.6 on `mcpb-v0.3.6` keeps the adapter 0.3.6 it was released with, the
 bundle 0.3.5 on `mcpb-v0.3.5` the adapter 0.3.5, the bundle 0.3.4 on
 `mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
@@ -1692,17 +1693,17 @@ bypass. Add `mcpb-v*` to the tag ruleset of distribution tags.
 
 1. Merge the change to `main`, with `mcpb.yml` green on its pull request.
 2. Tag the merged commit and push the tag:
-   `git tag -a mcpb-v0.3.7 <commit> -m 'MCP Bundle 0.3.7'`, then
-   `git push origin mcpb-v0.3.7`.
+   `git tag -a mcpb-v<adapter> <commit> -m 'MCP Bundle <adapter>'`, then
+   `git push origin mcpb-v<adapter>`.
 3. Approve `attest` in the environment once the consumers are green, and wait
    for the attestation.
 4. Download the artifact `mcpb-bundle` of that run into an empty directory.
    Check it there: `shasum -a 256 -c ./*-SHA256SUMS`, then
-   `gh attestation verify qrcode-barcode-scanner-0.3.7.mcpb --repo
+   `gh attestation verify qrcode-barcode-scanner-<adapter>.mcpb --repo
    qrcode-ai-com/qrcode-barcode-scanner-rust`, then
-   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.7`
+   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v<adapter>`
    from a checkout.
-5. Create the release `mcpb-v0.3.7` on that tag, not marked as the latest,
+5. Create the release `mcpb-v<adapter>` on that tag, not marked as the latest,
    with the `.mcpb` file and its `SHA256SUMS` file only, and its digest in the
    notes. A published release is immutable: a mistake is a new adapter
    version and a new tag, never a replaced file.

@@ -474,8 +474,11 @@ repository builds and tests it. The Termux User Repository serves its package. T
 their registry yet; each recipe page says how to install the scanner on that system today.
 
 The Glama container and the MCP Bundle hold the published MCP server instead, with the engine it was
-released on, each package pinned by its npm integrity. Both are public:
-Glama, which lists the MCP server since 20 November 2026, the MCP Bundle, whose 0.3.7 file is on
+released on, each package pinned by its npm integrity. The listing repository of
+[Glama](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-mcp) holds the server 0.4.0 since
+22 December 2026; Glama builds it when the owner runs Build & Release. Both are public:
+Glama, which lists the MCP server since 20 November 2026, the MCP Bundle, whose 0.4.0 file is on
+the release [`mcpb-v0.4.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.0) since 22 December 2026, its 0.3.7 file on
 the release [`mcpb-v0.3.7`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.7) since 11 December 2026, its 0.3.6 file on
 the release [`mcpb-v0.3.6`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.6) since 3 December 2026, its 0.3.5 file on
 the release [`mcpb-v0.3.5`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.5) since 1 December 2026, its 0.3.4 file on
@@ -489,7 +492,7 @@ on the release [`mcpb-v0.3.2`](https://github.com/qrcode-ai-com/qrcode-barcode-s
 | Artifact Hub | [artifacthub](artifacthub/README.md) | prepared | index composed against the pinned GHCR digests |
 | JSR | [jsr](jsr/README.md) | prepared | staged, dry-run and scanned with Deno |
 | Glama | [glama](glama/README.md) | [listed](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp) | MCP container built and judged offline on amd64 and arm64 |
-| MCP Bundle for Claude for macOS and Windows | [mcpb](mcpb/README.md) | [released: 0.3.7](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.7) | `mcpb.yml` builds the MCP Bundle twice to the same bytes, runs `mcpb validate` and drives its server over MCP stdio on Linux, macOS and Windows runners and offline in glibc and musl containers |
+| MCP Bundle for Claude for macOS and Windows | [mcpb](mcpb/README.md) | [released: 0.4.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.0) | `mcpb.yml` builds the MCP Bundle twice to the same bytes, runs `mcpb validate` and drives its server over MCP stdio on Linux, macOS and Windows runners and offline in glibc and musl containers |
 | conda-forge | [conda-forge](conda-forge/README.md) | under review: [CLI](https://github.com/conda-forge/staged-recipes/pull/35745), [Python](https://github.com/conda-forge/staged-recipes/pull/35746) | both recipes built and tested with `rattler-build` on Linux |
 | Nix | [nix](nix/README.md) | a flake of this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Linux, x86_64 and aarch64 |
 | openSUSE | [obs](obs/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Tumbleweed, `rpmlint` |
