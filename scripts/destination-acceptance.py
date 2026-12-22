@@ -51,6 +51,7 @@ import argparse
 import datetime
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -277,8 +278,11 @@ def write(receipt, path):
     receipt["verdict"] = verdict(receipt)
     problems = validate(receipt)
     assert not problems, problems
-    pathlib.Path(path).write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps(receipt, indent=2, ensure_ascii=False))
+    text = json.dumps(receipt, indent=2, ensure_ascii=False)
+    pathlib.Path(path).write_text(text + "\n", encoding="utf-8")
+    # A refusal of qrscan holds a sign that a Windows console (cp1252) cannot print.
+    console = sys.stdout.encoding or "utf-8"
+    print(text.encode(console, "backslashreplace").decode(console))
 
 
 def new_receipt(args, truth, case, kind, command, now=None):
@@ -660,6 +664,19 @@ def self_test():
             failures.append("stage --edges did not write the two edge inputs")
         if inside_code != 2:
             failures.append("stage accepted a directory inside the checkout")
+
+        # The refusal is printed on a console that has no sign for it, and kept whole in the file.
+        shown = json.loads(edged.read_text(encoding="utf-8"))
+        shown["edges"][1]["answer"] = "\u2716 unknown image format [QRS-001]"
+        stdout, sys.stdout = sys.stdout, io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        try:
+            write(shown, box / "console.json")
+        except UnicodeEncodeError:
+            failures.append("a receipt could not be printed on a cp1252 console")
+        finally:
+            sys.stdout = stdout
+        if "\u2716" not in (box / "console.json").read_text(encoding="utf-8"):
+            failures.append("the receipt file lost a sign the console could not print")
 
         # A receipt whose verdict does not follow from its content, or with a stray field, is refused.
         tampered = json.loads(passed.read_text())
