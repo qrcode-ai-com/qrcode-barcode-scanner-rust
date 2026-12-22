@@ -91,14 +91,14 @@ test('the manifest names one universal extension of the proposed publisher', () 
   assert.deepEqual([...read('extension/images/icon.png').subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 });
 
-test('the bundled engine is the published 0.14.0 module, byte for byte', () => {
+test('the bundled engine is the published 0.14.1 module, byte for byte', () => {
   const info = JSON.parse(text('extension/dist/engine/build-info.json'));
   assert.deepEqual(info, engineInfo);
   const wasm = read('extension/dist/qrcode-barcode-scanner_bg.wasm');
   assert.equal(sha256(wasm), info.wasm.sha256);
-  // The SHA-256 that distribution/releases/v0.14.0.json records, built at the v0.14.0 tag commit.
-  assert.equal(info.wasm.sha256, 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb');
-  assert.equal(info.source_revision, '2cf442052d9c0da247a7e80f6f87db4a28c0314a');
+  // The SHA-256 that distribution/releases/v0.14.1.json records, built at the v0.14.1 tag commit.
+  assert.equal(info.wasm.sha256, 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3');
+  assert.equal(info.source_revision, '9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a');
   for (const file of ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md']) {
     assert.ok(read(`extension/dist/engine/${file}`).equals(readFileSync(join(engineRoot, file))), file);
   }
@@ -141,13 +141,13 @@ test('the README holds no SVG image, only absolute links, and the ten QR Code AI
   }
 });
 
-test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 engine 0.14.0 with its notices', () => {
+test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 engine 0.14.1 with its notices', () => {
   const license = text('extension/LICENSE.md');
   assert.match(license, /## The extension's own code: MIT\n/);
   assert.match(license, /## The bundled scanner engine: MIT AND Apache-2\.0\n/);
   assert.equal(license.match(/MIT License\n\nCopyright \(c\) \d{4}/g).length, 2, 'the MIT text of the extension and of the engine package');
-  assert.ok(license.includes('`@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0`'));
-  assert.ok(license.includes('2cf442052d9c0da247a7e80f6f87db4a28c0314a'));
+  assert.ok(license.includes('`@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1`'));
+  assert.ok(license.includes('9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a'));
   assert.ok(license.includes('`dist/engine/LICENSE-APACHE-2.0`'));
   assert.ok(license.includes('`dist/engine/NOTICE`'));
   assert.ok(!/AGPL|AFFERO/i.test(license), 'no AGPL text or name');
@@ -169,6 +169,6 @@ test('the unpacked VSIX passes the extension tests', () => {
   });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const passed = Number(/^# pass (\d+)$/m.exec(result.stdout)?.[1]);
-  assert.ok(passed >= 17, `${passed} extension tests passed on the unpacked VSIX`);
+  assert.ok(passed >= 19, `${passed} extension tests passed on the unpacked VSIX`);
   assert.match(result.stdout, /^# fail 0$/m);
 });

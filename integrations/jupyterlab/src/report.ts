@@ -80,6 +80,20 @@ export function qrsCode(message: string): string | null {
   return found ? found[1] : null;
 }
 
+/**
+ * What the panel says when the engine refuses the image NAME: the reason as a sentence, then the
+ * code once. MESSAGE is the engine's own text, "<reason> [QRS-001]".
+ */
+export function refusal(message: string, name: string): string {
+  const code = qrsCode(message);
+  const reason = message.replace(/\s*\[QRS-\d{3}\]\s*$/, '').replace(/\.$/, '');
+  const invalid = /^unsupported or corrupt image: (.+)$/s.exec(reason);
+  const sentence = invalid
+    ? `it is not a PNG, JPEG, WebP or GIF image, or the file is damaged. The decoder says: ${invalid[1]}`
+    : reason;
+  return `The scanner cannot read ${name}: ${sentence}. Error code ${code}.`;
+}
+
 /** Base64 text (the Jupyter contents API's format for a binary file) as bytes. */
 export function base64Bytes(text: string): Uint8Array {
   const binary = atob(text.replace(/\s+/g, ''));

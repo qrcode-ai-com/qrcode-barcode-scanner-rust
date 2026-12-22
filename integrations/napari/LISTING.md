@@ -10,9 +10,11 @@ on 27 November 2026. Version 0.1.2, on the MIT engine 0.12.1, has been on PyPI s
 on 4 December 2026. Version 0.1.3, on the MIT engine 0.12.3, has been on PyPI since 5 December
 2026, published from the tag `napari-v0.1.3`, and napari's plugin index served it when it was read
 on 11 December 2026. Version 0.1.4, on the engine 0.13.0, published under `MIT AND Apache-2.0`,
-came from the tag `napari-v0.1.4`. Version 0.1.5, on the engine 0.14.0, under the same
-`MIT AND Apache-2.0`, goes to PyPI from the tag `napari-v0.1.5`; neither listing shows a version
-before PyPI serves it.
+has been on PyPI since 11 December 2026, published from the tag `napari-v0.1.4`. Version 0.1.5, on
+the engine 0.14.0, under the same `MIT AND Apache-2.0`, has been on PyPI since 22 December 2026,
+published from the tag `napari-v0.1.5`. Version 0.1.6, on the engine 0.14.1, goes to PyPI from the
+tag `napari-v0.1.6`; neither listing shows a version before PyPI serves it. [CHANGELOG.md](CHANGELOG.md)
+says what each version changed.
 
 The napari hub lists a plugin that has a release on PyPI with the `Framework :: napari` classifier,
 a valid npe2 manifest declared by the `napari.manifest` entry point and `visibility: public`. It
@@ -24,11 +26,11 @@ every 4 hours. There is no submission form.
 | Field | Value |
 |---|---|
 | PyPI project | `napari-qrcode-barcode-scanner` |
-| Version | 0.1.5, tag `napari-v0.1.5` |
-| Engine | `qrcode-barcode-scanner==0.14.0`, installed from PyPI as a dependency; the plugin does not bundle it |
-| Licence | MIT (`License-Expression: MIT`, `LICENSE`) for the plugin; the engine wheel 0.14.0 is `MIT AND Apache-2.0` and ships its own `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE` |
-| Wheel | `napari_qrcode_barcode_scanner-0.1.5-py3-none-any.whl` |
-| sdist | `napari_qrcode_barcode_scanner-0.1.5.tar.gz` |
+| Version | 0.1.6, tag `napari-v0.1.6` |
+| Engine | `qrcode-barcode-scanner==0.14.1`, installed from PyPI as a dependency; the plugin does not bundle it |
+| Licence | MIT (`License-Expression: MIT`, `LICENSE`) for the plugin; the engine wheel 0.14.1 is `MIT AND Apache-2.0` and ships its own `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE` |
+| Wheel | `napari_qrcode_barcode_scanner-0.1.6-py3-none-any.whl` |
+| sdist | `napari_qrcode_barcode_scanner-0.1.6.tar.gz` |
 
 Version 0.1.3 installed the MIT engine wheel 0.12.3, version 0.1.2 the MIT engine wheel 0.12.1,
 and version 0.1.1 the MIT engine wheel 0.12.0.
@@ -74,7 +76,21 @@ e2a696229bfa5389570e0e2a9ce417999e7edb70f4ff95760b426317f96af0ce  napari_qrcode_
 cf699af491e4565a57d1a094ebee8e7f169f01bb3e916079b1afbdbe91de3171  napari_qrcode_barcode_scanner-0.1.3.tar.gz
 ```
 
-The run of the tag `napari-v0.1.5` prints the two digests of 0.1.5 the same way.
+For 0.1.4, PyPI serves the files of the run of the tag `napari-v0.1.4`:
+
+```text
+46c9da8c7327c7174cc69b1d5fdf994ace7c000cb80551d79dd4f4ac720bb3b6  napari_qrcode_barcode_scanner-0.1.4-py3-none-any.whl
+81e16de06b6331c2c47fcebfdbd04f8e96a15ee857d21362b0bd6cba70e1f19c  napari_qrcode_barcode_scanner-0.1.4.tar.gz
+```
+
+For 0.1.5, PyPI serves the files of the run of the tag `napari-v0.1.5`:
+
+```text
+38147f8e310413d35a995b4661f0d9905eebd6f77b973e132dae2ce6783b2abf  napari_qrcode_barcode_scanner-0.1.5-py3-none-any.whl
+98d25b6155a97e87f0d36934a009176787db3d9e58c5d6abc8c8b284d1185fb9  napari_qrcode_barcode_scanner-0.1.5.tar.gz
+```
+
+The run of the tag `napari-v0.1.6` prints the two digests of 0.1.6 the same way.
 
 ## What the listing reads
 
@@ -91,7 +107,7 @@ The run of the tag `napari-v0.1.5` prints the two digests of 0.1.5 the same way.
 | Licence | MIT | `pyproject.toml` `license` |
 | Python | >= 3.11 (napari 0.10 needs 3.11) | `pyproject.toml` `requires-python` |
 | Operating systems | macOS, Windows, Linux | the classifier `Operating System :: OS Independent` |
-| Requirements | numpy >= 1.24, magicgui >= 0.8, qrcode-barcode-scanner == 0.14.0; napari and Qt are the user's | `pyproject.toml` `dependencies` |
+| Requirements | numpy >= 1.24, magicgui >= 0.8, qrcode-barcode-scanner == 0.14.1; napari and Qt are the user's | `pyproject.toml` `dependencies` |
 | Homepage | <https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari> | `[project.urls]` |
 | Documentation | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/napari> | `[project.urls]` |
 | Source Code (the hub's GitHub link) | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust> | `[project.urls]` |
@@ -109,10 +125,12 @@ of a PyPI release cannot change after its upload.
 `media/napari-window.png` is the window of a real napari 0.10.0, 1440 by 900 pixels, with PyQt6
 6.12.1 on a virtual display (xvfb, 1600 by 1000). The job `napari-window` of
 `integration-python-hosts` takes it on every pull request with this version's wheel, installed with
-engine 0.14.0 in a new environment (`tests/capture_window.py`). It opens the mixed sample from its
+engine 0.14.1 in a new environment (`tests/capture_window.py`). It opens the mixed sample from its
 file, adds the widget as the Plugins menu does, runs a `full` scan and checks both labels and the
 notification before it saves the window. It then opens an image with no code, which adds no layer,
-and a broken PNG, which napari refuses.
+and a broken PNG, which napari refuses. Last, it presses **Run** on a stack, on a window that holds
+only a points layer and on an empty window: each gives one warning that says what to do, and no
+error box.
 
 ## The owner's steps
 
@@ -158,18 +176,18 @@ none of them again: it starts at step 4.
    answers.
 
 5. **The tag.** Tag the merged commit and push the tag:
-   `git tag -a napari-v0.1.5 <commit> -m 'napari plugin 0.1.5'`, then
-   `git push origin napari-v0.1.5`.
+   `git tag -a napari-v0.1.6 <commit> -m 'napari plugin 0.1.6'`, then
+   `git push origin napari-v0.1.6`.
 
 6. **The run.** Open **Actions**, **Publish · Python plugins**, the run of that tag. When
    `napari-build` has passed, it prints the two digests. `napari-publish` waits: press **Review
    deployments**, tick `pypi-napari` and **Approve and deploy**. It checks the tag, re-inspects the
    two files, compares them with what PyPI serves and uploads them through OIDC.
 
-7. **Read back PyPI.** Open <https://pypi.org/project/napari-qrcode-barcode-scanner/0.1.5/>.
+7. **Read back PyPI.** Open <https://pypi.org/project/napari-qrcode-barcode-scanner/0.1.6/>.
    **Download files** lists the wheel and the sdist with the digests the run printed, and each
-   file's **Provenance** names the workflow `python-plugins-publish.yml`. Installing version 0.1.5
-   from PyPI in a new environment must install the engine wheel 0.14.0 with it.
+   file's **Provenance** names the workflow `python-plugins-publish.yml`. Installing version 0.1.6
+   from PyPI in a new environment must install the engine wheel 0.14.1 with it.
 
 8. **Read back the napari hub.** After npe2api's next daily build and up to 4 hours more, the
    plugin's page at <https://napari-hub.org/plugins/napari-qrcode-barcode-scanner> shows the new
