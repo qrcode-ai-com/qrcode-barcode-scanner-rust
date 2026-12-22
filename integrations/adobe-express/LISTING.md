@@ -1,6 +1,8 @@
 # QR Code & Barcode Scanner
 
-This is a local update for the existing Adobe Express listing. QR Code AI is the publisher. The portal rejected the ampersand on December 17. Use the accepted 23-character title in the listing and keep the full name in the panel. The [manifest reference](https://developer.adobe.com/express/add-ons/docs/references/manifest/) defines the optional name as a development label. This package omits it.
+Version 0.1.9 was submitted to Adobe on 17 December 2026 and is in review. It is not public. This folder holds its exact source: the build gives the submitted ZIP, byte for byte. Do not change that ZIP or submit another one before Adobe answers.
+
+QR Code AI is the publisher. Adobe does not accept an ampersand in the title. Use the accepted 23-character title in the listing and keep the full name in the panel. The [manifest reference](https://developer.adobe.com/express/add-ons/docs/references/manifest/) defines the optional name as a development label. This package omits it.
 
 | Field | Limit | Value |
 | --- | --- | --- |
@@ -46,6 +48,10 @@ Code 128 · https://qrcode-ai.com/en-US/barcode-generator/code-128
 | SHA-256 | `ce4265c78fb8ec09ed6cea24cb9752b9114e7dd65e93c56c8d8279d8530b40dd` |
 
 See [build instructions](README.md) and [licenses](LICENSE-NOTES.md). The open-source scanner uses engine 0.14.0, reads preview renditions and requires no separate account. It uses no generative AI.
+
+## Next change
+
+Version 0.1.10 names GS1 DataBar Limited in the results. Version 0.1.9 reads this format but shows the technical name `data_bar_limited`, because `src/results.js` has no label for it. Build 0.1.10 after Adobe's answer on 0.1.9, with a unit test that checks a label for every format of the engine.
 
 ## Artwork and review
 

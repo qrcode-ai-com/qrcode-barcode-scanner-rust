@@ -40,7 +40,7 @@ Help me understand QR Code & Barcode Scanner · Adobe Express add-on 0.1.9 (inte
 
 An Adobe Express add-on that reads the QR codes and barcodes on a page of your design. Click Scan this page, Scan first 20 pages or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.0 runs inside the add-on's panel, in your browser: the page is not sent to any other service, and a decoded link is never opened for you.
 
-The 0.1.9 Marketplace package uses scanner 0.14.0. Check the [Express guide](https://qrcode-ai-com.github.io/support/#adobe-express) for panel instructions.
+Version 0.1.9, with scanner 0.14.0, is in review at Adobe since 17 December 2026. It is not public yet, so you cannot find it in the Adobe Express add-ons. Until Adobe lists it, you can run it from a build of this folder with a private link of your own, as shown below. Check the [Express guide](https://qrcode-ai-com.github.io/support/#adobe-express) for panel instructions.
 
 For exported images, try the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). See the Express guides for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/adobe-express) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/adobe-express). Use the [URL QR example](https://qrcode-ai.com/en-US/qr-code-generator/link) or [Code 128 example](https://qrcode-ai.com/en-US/barcode-generator/code-128) to prepare a test label.
 
@@ -50,7 +50,7 @@ To make a test page with a known value, use the [QR code generator](https://qrco
 
 ![Melo beverage label and matching Code 128 value in the scanner panel](listing/02-Melo.jpg)
 
-These captures show the private 0.1.8 panel in Express. The Marketplace build uses the same panel and scanner. The QR code contains a sample URL. The label encodes `48270136`.
+These captures show the private 0.1.8 panel in Express. The 0.1.9 package uses the same panel and scanner. The QR code contains a sample URL. The label encodes `48270136`.
 
 ## Use
 
@@ -83,7 +83,7 @@ npm run build
 
 The build checks that the installed scanner package is version 0.14.0 under MIT AND Apache-2.0 and that its WebAssembly module has the pinned SHA-256, then writes `dist/`, the package `build/qrcode-barcode-scanner-adobe-express-0.1.9.zip` and `build/build-receipt.json`.
 
-From the Adobe Express home page, open **Add-ons** in the left-hand navigation, open the existing listing, and in its **Private link** tab upload the zip, as Adobe's [private link guide](https://developer.adobe.com/express/add-ons/docs/guides/build/distribute/private-dist) describes. Adobe checks the package and gives a link that opens the add-on for you and anyone you share it with. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you share it.
+From the Adobe Express home page, open **Add-ons** in the left-hand navigation, create a listing, and in its **Private link** tab upload the zip, as Adobe's [private link guide](https://developer.adobe.com/express/add-ons/docs/guides/build/distribute/private-dist) describes. Adobe checks the package and gives a link that opens the add-on for you and anyone you share it with. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you share it.
 
 ## Build and test
 
@@ -104,7 +104,7 @@ Adobe Express itself is not part of these tests. The `integration-adobe-express`
 
 ## What Adobe Express receives
 
-The ZIP has 18 files, with the manifest at the root. The panel loads a single worker with the WebAssembly engine embedded. The signed-off inputs, engine revision and checksums are recorded by the build. See [license notes](LICENSE-NOTES.md) for all components.
+The ZIP has 18 files, with the manifest at the root. The panel loads a single worker with the WebAssembly engine embedded. The build records the checksum of each file and the revision of the engine. See [license notes](LICENSE-NOTES.md) for all components.
 
 The engine runs in a dedicated worker, so the panel stays responsive while it reads. Each scan stops at 20 seconds and says so. The listing values, the media and the owner's steps are in [LISTING.md](LISTING.md).
 
@@ -114,7 +114,8 @@ The engine runs in a dedicated worker, so the panel stays responsive while it re
 - Files and renditions larger than 32 MiB are refused. Scan first 20 pages reads the first 20 pages.
 - A page is read as rendered by Adobe Express, at its rendition size.
 - The language menu offers 51 regional settings across 43 dictionaries. Automatic mode follows Adobe Express. Unknown languages use the English panel without tool links. The 48 locales with complete regional pages show the six fixed links. Bengali (India), Welsh (United Kingdom) and Filipino (Philippines) keep scanning without them. A language change keeps the last result.
-- Retest this candidate in Adobe Express before updating the listing.
+- GS1 DataBar Limited is read, but version 0.1.9 shows it under its technical name, `data_bar_limited`.
+- The tests run in Playwright's Chromium with a stand-in for Adobe Express. Build 0.1.8, with the same panel, was run in Adobe Express. Version 0.1.9 was not.
 
 ## How it works
 
@@ -157,12 +158,12 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.14.0 reads these 19 formats, and codes of different formats in one image come back in one report.
+The WebAssembly module of engine 0.14.0 reads these 20 formats, and codes of different formats in one image come back in one report.
 
 - QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
