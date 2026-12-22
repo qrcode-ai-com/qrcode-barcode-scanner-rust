@@ -1262,6 +1262,14 @@ the public release, which qualifies each recipe before its own tag is cut
 ([`distribution/releases/README.md`](distribution/releases/README.md) lists what
 stays by hand).
 
+`destination-acceptance.yml` is one of them. It installs that version from npm,
+PyPI, NuGet, JitPack, jsDelivr, UNPKG, the Homebrew tap and the Scoop bucket, so
+open the pull request once they serve it: the NuGet package is published, the
+JitPack build is `ok`, and the tap and the bucket have merged theirs. The same
+workflow runs each Tuesday on Linux and Windows. The macOS jobs run only when it
+is started by hand with `job=all`. Its job `Report` says which jobs got no machine:
+run those again, and read nothing into them.
+
 ## Package manager recipes
 
 The recipes of `distribution/` follow the public release: `render --engine`
@@ -2029,7 +2037,8 @@ one pull request here: `MODULE_VERSION` of the `go-module` job of
 `.github/workflows/destination-acceptance.yml` together with
 `MODULE_ENGINE_TAG` and `MODULE_ENGINE_SUMS`, an engine release that version
 accepts, and the row of `distribution/README.md`. The job then proves the new
-version from the proxy on three systems.
+version from the proxy on three systems. After a tag of the PHP package, move
+`PACKAGIST_VERSION` of the `packagist-package` job in the same way.
 
 ## OCI container image — unchanged public CLI inputs
 

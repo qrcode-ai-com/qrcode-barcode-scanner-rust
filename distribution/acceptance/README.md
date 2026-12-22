@@ -31,6 +31,7 @@ on a clean host, through the destination's own install route.
 | Profiles | `fast`, `frame` and `full`, each with no budget (`--budget-ms 0`). |
 | Each report | Exit 0, `trace.budget_exhausted` false, `trace.engine_panics` 0, and the same engine version in the three reports, equal to the version the artifact states. |
 | The `full` report | It also meets the shared truth case: measured geometry inside the stated areas, the QR code as primary detection, a score present. `scripts/consumer_truth.py` judges it. |
+| Edge inputs, when a consumer hands them over | A blank image gives a finished `full` report with no code, and `qrscan` exits with 1. A file that is not an image is refused with `QRS-001`, and `qrscan` exits with 2. |
 | Removal | After the scans, the destination's own uninstall is run and the command is gone. A route with no uninstall, such as an unpacked archive, records "not applicable". |
 
 The fixture is copied outside the checkout before it is scanned, as a user's own file would be.
@@ -44,6 +45,8 @@ Every check writes one JSON receipt, schema `qrscan-destination-acceptance/1`, d
 - the artifact's identifier and version, and the engine versions the reports name;
 - the commit of this repository that supplied the driver and the fixture, with both hashes;
 - for each profile: the exit code, every detection as symbology and text, and each problem found;
+- for each edge input, when they were handed over: the exit code, the answer, and each problem
+  found;
 - the removal step, and the hosted run when there is one;
 - the verdict: `PASS`, `INCOMPLETE` while the removal step is not recorded, or `FAIL`.
 
@@ -75,7 +78,8 @@ python3 scripts/destination-acceptance.py removed \
   --receipt receipt.json
 ```
 
-`--qrscan` takes a name looked up on `PATH` or a path to the executable. Validate any receipt
+`--qrscan` takes a name looked up on `PATH` or a path to the executable. With `--edges`, `cli`
+also scans a blank image and a file that is not an image, both made by the driver. Validate any receipt
 with `python3 scripts/destination-acceptance.py check receipt.json`. The driver needs Python 3
 and nothing else.
 
@@ -206,16 +210,26 @@ python3 /path/to/scripts/destination-acceptance.py removed \
 ```
 
 The programs are in [`drivers/`](drivers/): `node-package.mjs` for the Node.js package,
-`python-package.py` for the Python package, and `php-package.php` and `go-package.go` for the
-PHP and Go packages, which drive an installed `qrscan`. The Flutter package scans on a device:
+`python-package.py` for the Python package, `dotnet-package.cs` for the .NET package, and
+`php-package.php` and `go-package.go` for the PHP and Go packages, which drive an installed
+`qrscan`. Two packages scan on a device. The Android library does so in `android-package.kt`, an
+instrumented test of an app that added it, and the host reads the reports from the app's files.
+The Flutter package scans on a device:
 `flutter-package.dart` runs there as an integration test of the app that added the package, and
 `flutter-package-driver.dart`, its `flutter drive` driver, writes the three reports the device
 sends back on the host. Each one only scans and writes `fast.json`, `frame.json` and
 `full.json`; it judges nothing. A report read from a file has no exit code, so the receipt
 records `null` for it.
 
+To judge the edge inputs too, copy them with `stage --edges`: `blank.png` and `not-an-image.png`
+then sit beside the fixture. The .NET, PHP and Android programs scan both and write `blank.json`
+and `not-an-image.json`, each the report or `{"refused": "the message"}`. Give those two files to
+`reports` with `--blank` and `--not-an-image`.
+
+## What the workflow runs
+
 The workflow [`destination-acceptance.yml`](../../.github/workflows/destination-acceptance.yml)
-runs the driver's self-test and real consumers of the public 0.11.0 artifacts:
+runs the driver's self-test, then real consumers of the public artifacts:
 
 - the CLI archive, on Linux x64, Linux arm64, macOS arm64 and Windows x64: downloaded
   anonymously, checked against the release's checksum list, unpacked and judged;
@@ -234,10 +248,48 @@ runs the driver's self-test and real consumers of the public 0.11.0 artifacts:
   `pubdev-package` builds the APK (AGP 9, Gradle 9) and scans on an Android emulator;
   `pubdev-package-ios` builds the app for the iOS simulator with the pod the package ships,
   checks that each architecture it linked came from a precompiled simulator library, and scans on
-  an iPhone simulator. The package declares Android and iOS only, so no desktop host can run it.
+  an iPhone simulator. The package declares Android and iOS only, so no desktop host can run it;
+- the Android library from JitPack, in a copy of the app of
+  [`tests/consumers/jitpack-android`](../../tests/consumers/jitpack-android/README.md), on an
+  Android emulator. JitPack builds a version when somebody first asks for it, so the job reads its
+  list of builds first and never starts one;
+- the PHP package from Packagist, required by Composer in an empty project, with the public CLI
+  archive as the installed `qrscan`;
+- the .NET package from NuGet, added to a new console project on Linux x64 and Windows x64;
+- the formula of the Homebrew tap, on Linux x64, and the package of the Scoop bucket, on Windows
+  x64. Both serve their newest version only, and the job fails when that is not the release it
+  expects;
+- the browser package from jsDelivr and from UNPKG: a page that imports it from the address of the
+  CDN, in headless Chromium. Each file the page took must be the file of the npm package.
+
+The consumers of the last five points also hand over the two edge inputs.
 
 A dispatch of the workflow runs every consumer, or only the one its `job` input names;
-`pubdev_version` chooses the pub.dev version.
+`pubdev_version` chooses the pub.dev version. Once a week it runs by itself on Linux and Windows. A
+hosted machine with macOS can take hours to come, so the macOS jobs run by hand only. The choice
+`weekly` starts the same set by hand.
+
+### Read the result
+
+The job `Report` writes one line per job in the summary of the run. It tells a broken destination
+from a job that got no machine, which GitHub shows as cancelled, like a job that somebody stopped:
+
+| State | Meaning |
+| --- | --- |
+| `broken` | A step failed, and the line names it. Read that job's log. |
+| `stopped` | The job had a machine and did not finish. |
+| `no machine` | No hosted machine took the job. It says nothing about the package: run it again. |
+| `waiting`, `running` | The run is not over. |
+| `passed` | Installed, scanned, uninstalled. |
+
+`Report` waits for every job. To read a run before that, from any computer:
+
+```sh
+python3 scripts/acceptance-week.py report --run RUN_ID
+```
+
+It reads the GitHub API through the `gh` command, signed in. A weekly run with a broken job is red, and
+GitHub notifies the person who last changed its schedule.
 
 ## Run it for an MCP server
 
@@ -342,7 +394,9 @@ python3 /path/to/scripts/destination-acceptance.py removed --not-applicable --re
 Besides the three reports, the program writes `page.json`: the address that was opened, the
 frame the page was found in, the browser and its version, the package and engine the page names,
 and every link it shows. `scripts/check-demo-page.py` judges that file. The program itself judges
-nothing. `--channel chrome` runs an installed Chrome in place of Playwright's Chromium, and
+nothing. With `--edges DIR`, the folder `stage --edges` wrote, it also scans the two edge inputs and
+writes `blank.json` and `not-an-image.json`. With `--loaded`, `page.json` lists every file the page
+took from another address, with its status and SHA-256. `--channel chrome` runs an installed Chrome in place of Playwright's Chromium, and
 `--wait` sets how long the page may take to appear, 300 seconds by default.
 
 The workflow [`demos.yml`](../../.github/workflows/demos.yml) runs this on
@@ -447,7 +501,8 @@ runs the harness's self-test and the harness itself on the public wheel, on Linu
 ## What is covered today
 
 Four kinds of surface: an installed `qrscan` command, a container image, a language package, with
-programs for Node.js and Python, and a web page that follows the page contract. A notebook
+programs for Node.js, Python, .NET, PHP, Go, Android and Flutter, and a web page that follows the
+page contract. A notebook
 session is judged as a language package, through `binder-session.mjs`, and a Python host in a new
 virtual environment, through `python-host-consumer.py`. Other bindings, host
 integrations and agent clients keep their own consumers, listed in
