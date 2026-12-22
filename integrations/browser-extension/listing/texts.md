@@ -30,25 +30,39 @@ Read QR codes and barcodes from web images or local files. Check the decoded tex
 
 ### Long description
 
-Plain text, for the Chrome Web Store and Edge, which show the addresses as written. It links only
+Plain text, for the Chrome Web Store and Edge, which show the addresses as written and keep the line
+breaks: the titles in capitals and the short lines are what a visitor skims. It links only
 what concerns this extension: the same scanner online, and its two guides. The Chrome Web Store
 [refuses](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) what "is not directly
 relevant to the extension", so the generators are not named here.
 
 ```text
-Check what a QR code says before you open it, or copy a barcode number without typing it again. QR Code & Barcode Scanner reads the codes in an image, inside your browser.
+Check what a QR code says before you open it, or copy a barcode number without typing it again. QR Code & Barcode Scanner is a QR code reader and a barcode reader for the images you see in your browser.
 
-On a web page, right-click the image and choose "Scan this image". For a screenshot or a file, open the extension from the toolbar, then paste, drop or choose the image. One image can hold several codes: a parcel label with a QR code and a Code 128 barcode gives two results.
+HOW TO SCAN
+1. On a web page, right-click the image and choose "Scan this image".
+2. For a screenshot or a file, open the extension from the toolbar, then paste, drop or choose the image.
+3. Read the format and the exact text of each code. Copy it, or open the link.
 
-Each result shows the format and the exact text, with a button to copy it. A link is never opened for you. Characters that hide or reverse part of an address are marked, so a fake address is easier to see.
+WHAT YOU GET
+- Every code in the image. A parcel label with a QR code and a Code 128 barcode gives two results, each outlined on the picture.
+- The site of a link in bold, before you open it. A link is never opened for you.
+- A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
+- PNG, JPEG, WebP and GIF images, up to 32 MB.
+- The language of your browser, among 55.
+- No account, no ads and no scan history.
 
+FORMATS
 It reads 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
 
-Your images stay in the browser. The scanner is part of the extension, so no image and no result is uploaded. For an image on a page, the extension fetches it again from its own site. If that site refuses, you can allow that one site, or save the image and drop it in.
+YOUR IMAGES STAY IN THE BROWSER
+The scanner is part of the extension, so no image and no result is uploaded. For an image on a page, the extension fetches it again from its own site. If that site refuses, you can allow that one site, or save the image and drop it in.
 
-This extension reads images. To use a camera, open the same scanner online, https://qrcode-ai.com/en-US/qr-code-scanner or https://qrcode-ai.com/en-US/barcode-scanner.
-
-Two short guides show each step with this extension, with pictures: https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension and https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension.
+QUESTIONS
+Can it use my camera? No, it reads images. To use a camera, open the same scanner online, https://qrcode-ai.com/en-US/qr-code-scanner or https://qrcode-ai.com/en-US/barcode-scanner.
+Can it read a code in a PDF or a video? Take a screenshot, then paste it in the popup.
+It says "No code found." What can I do? Choose the "Thorough" mode, or a larger picture that shows the whole code with the light margin around it.
+Is there a guide with pictures? Yes, one for each kind of code: https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension and https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension.
 
 Free and open source, by QR Code AI, a SuperNovae Studio product. Source code: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/browser-extension
 ```
@@ -117,27 +131,47 @@ Permissions: contextMenus for the menu item, and nothing else at install. Host a
 At most 250 characters.
 
 ```text
-Read QR codes and barcodes from images. Right-click an image on a page, or drop a file in the toolbar popup. Each code shows its format and exact text. Decoding runs in your browser, no image is uploaded, and a link is never opened for you.
+QR code reader and barcode scanner for images. Right-click an image on a page, or drop a file in the toolbar popup. See the format and exact text of each code. Images are decoded in your browser, and a link is never opened for you.
 ```
 
 ### Description for Firefox Add-ons
 
-Firefox Add-ons accepts Markdown links.
+Firefox Add-ons accepts Markdown: links, lists and bold text. It also turns an e-mail address into a
+link to its own home page, in every field that accepts Markdown (seen on the public page on
+22 December 2026): these texts give the support page instead. The listing shows the support e-mail
+in its own field.
 
 ```text
-Check a QR code or product barcode before you open a link or use a stock number. Right-click an image on a web page and choose “Scan this image”. You can also open the toolbar popup and drop, paste or choose an image file.
+Check a QR code or a product barcode before you open a link or use a stock number. This add-on is a QR code reader and a barcode reader for the images you see in Firefox.
 
-To check an image outside the extension, try it in the [QR code reader](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). To scan a printed code with a phone, see the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+**How to scan**
 
-Each result shows its format and exact text. Copy an individual value or view the full report. An image can contain several formats, including QR Code, Code 128, EAN, UPC and Data Matrix. Decoded links open only if you choose to open them.
+1. Right-click an image on a web page and choose “Scan this image”.
+2. For a screenshot or a file, open the toolbar popup, then drop, paste or choose the image.
+3. Read the format and the exact text of each code. Copy it, or open the link.
 
-Make a sample with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then compare the scanned result with the value you entered.
+**What you get**
+
+- Every code in the image. A parcel label with a QR code and a Code 128 barcode gives two results, each outlined on the picture.
+- The site of a link in bold, before you open it. A link is never opened for you.
+- A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
+- 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
+- PNG, JPEG, WebP and GIF images, up to 32 MB.
+- No account, no ads and no scan history.
+
+**Your images stay in Firefox**
 
 Files are decoded inside Firefox. For an image on a website, the extension retrieves the image from its original host. If that host restricts access, Firefox can ask for permission for that site. The scanner sends no image or result to QR Code AI.
 
-To recreate the parcel label in the first screenshot, make a [QR code containing a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) for the stock number.
+**Go further**
 
-Two guides show each step: [scan a QR code with the extension](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and [scan a barcode with the extension](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension).
+To check an image or use a camera without the add-on, open the [QR code reader](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) online. To scan a printed code with a phone, see the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
+Two guides show each step with pictures: [scan a QR code with the extension](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and [scan a barcode with the extension](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension).
+
+Make a sample with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then compare the scanned result with the value you entered. To recreate the parcel label in the first screenshot, make a [QR code containing a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) for the stock number.
+
+If a code is not found, choose the “Thorough” mode, or a larger picture that shows the whole code with the light margin around it. For a code in a PDF or a video, take a screenshot and paste it in the popup.
 
 Free and open source. Published by QR Code AI, a SuperNovae Studio product.
 ```
@@ -145,7 +179,7 @@ Free and open source. Published by QR Code AI, a SuperNovae Studio product.
 ### Developer comments
 
 ```text
-Try scanning a photo of a visitor badge that has both a QR code and a Code 128 barcode. Check the web address before opening the QR link, then copy the badge ID exactly as it appears in the barcode result. Send your ideas for the scanner to contact@qrcode-ai.com.
+Try it on a photo of a parcel label that has both a QR code and a Code 128 barcode. Check the web address before you open the QR link, then copy the stock number exactly as it appears in the barcode result. Tell us what you would like the scanner to do on the [support page](https://qrcode-ai-com.github.io/support/).
 ```
 
 ### Privacy policy for Firefox Add-ons
@@ -159,13 +193,17 @@ Decoded text is copied only when you choose Copy text. Links are never opened au
 
 Firefox’s language chooses the texts and the links to the online tools, inside the browser. Such a link opens only when you click it and carries no scanned value.
 
-Contact and support: contact@qrcode-ai.com
+Contact and support: https://qrcode-ai-com.github.io/support/
 ```
 
 ### Release notes
 
 ```text
-The scanner now speaks the language of Firefox, in 59 languages, and shows the QR Code AI palm in the toolbar. Links to the online tools appear only when a page exists for your language and region. Engine 0.14.1 also reads GS1 DataBar Limited.
+The scanner shows the picture it read, with each code outlined on it, and the site of a link in bold before you open it.
+
+It speaks the language of Firefox, in 59 languages. Links to the online tools appear only when a page exists for your language and region.
+
+Engine 0.14.1 also reads GS1 DataBar Limited. The toolbar shows the QR Code AI palm.
 ```
 
 ## Addresses

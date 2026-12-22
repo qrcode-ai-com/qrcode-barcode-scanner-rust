@@ -38,7 +38,7 @@ and [chromium-translations.json](chromium-translations.json).
   `.example`.
 - **Name and summary.** The store reads them from the catalogs of the package, in 55 languages:
   45 and 132 characters at most, which `npm test` checks.
-- **Languages without links.** Fifteen languages have no page on qrcode-ai.com. Their
+- **Languages without links.** Thirteen languages have no page on qrcode-ai.com. Their
   description holds no link, rather than a link to a page in another language.
 - **Links: the scanner and its guides.** The store's
   [spam FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) says "Don't

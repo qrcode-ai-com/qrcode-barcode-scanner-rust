@@ -717,6 +717,17 @@ test('each Chrome and Edge text names its own browser and links pages in its own
   assert.throws(() => chromiumListings(texts, 'firefox'), /no Chromium store/);
 });
 
+test('each Firefox language has a caption for each screenshot', repositoryOnly, () => {
+  const captions = JSON.parse(readFileSync(join(HERE, 'listing', 'firefox-captions.json'), 'utf8'));
+  assert.deepEqual(Object.keys(captions), Object.keys(firefoxListings(listingTexts())));
+  for (const [language, lines] of Object.entries(captions)) {
+    assert.equal(lines.length, 4, language);
+    // The store takes 280 characters. The third caption names the menu item as the add-on shows it.
+    for (const line of lines) assert.ok(line.length > 0 && line.length <= 280, language);
+    assert.deepEqual(quoted(lines[2]), [catalogs[catalogOf(language)].scanMenu.message], language);
+  }
+});
+
 test('the Firefox metadata holds every language and both licenses', () => {
   const texts = listingTexts();
   const listings = firefoxListings(texts);
@@ -731,6 +742,8 @@ test('the Firefox metadata holds every language and both licenses', () => {
     assert.ok(entry.summary.length <= LIMITS.summary, `${language} summary`);
     for (const key of ['name', 'summary', 'description', 'developer_comments', 'privacy_policy']) {
       assert.ok(entry[key], `${language} ${key}`);
+      // The store turns an e-mail address in these fields into a link to its own home page.
+      assert.doesNotMatch(entry[key], /@/, `${language} ${key} has no e-mail address`);
       assert.equal(metadata[key][language], entry[key]);
       assert.doesNotMatch(entry[key], /\u2014|chrome/i, `${language} ${key}`);
     }
@@ -741,7 +754,8 @@ test('the Firefox metadata holds every language and both licenses', () => {
     // A page in another language is never offered: every link shares the text's language.
     for (const link of links) {
       const region = link.split('/')[3];
-      assert.equal(region.split('-')[0], language.split('-')[0], link);
+      // The site publishes Norwegian Bokmål as no-NO.
+      assert.equal(region.split('-')[0], language.split('-')[0].replace('nb', 'no'), link);
       assert.ok(Object.values(routes[region]).includes(link), link);
     }
   }

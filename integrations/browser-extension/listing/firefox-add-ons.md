@@ -12,7 +12,7 @@ account, the API key, the upload and the submission are the publisher's.
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.7.zip` |
 | SHA-256 | `58b3426cf4397438738cc91b6fcdfa0501732ae9d9b7a158da6cd800ac2e6604` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.7.zip` |
-| SHA-256 | `e5b15b1e4c06d146268226e40b6f6b8a683522ff8aae93033bf75733b5b35653` |
+| SHA-256 | `681bfd5571ce714c28ad9b09f78d488b4ff4e63af261d988f7d6f51105d64ebe` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
@@ -49,8 +49,11 @@ the store zip above.
 
 **Fields left as they are.** The metadata holds no homepage and no support site: the public listing
 already gives each language its own, and a field that is left out keeps its value. The add-on ID and
-the address of the page stay too. The metadata carries no picture: replace the four public ones by
-hand on the listing's edit page, because the description names the parcel label of the first one.
+the address of the page stay too. The metadata carries no picture:
+with the same key, `node listing/firefox-pictures.mjs --send` puts the four new ones in place of the
+public ones, with the captions of [firefox-captions.json](firefox-captions.json) in 44 languages.
+Without `--send` it only says what it would do. By hand, use the listing's edit page. Do it with the
+update: the description names the parcel label of the first picture.
 
 **License.** The extension's own files are MIT, and the bundled engine 0.14.1 is `MIT AND
 Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
