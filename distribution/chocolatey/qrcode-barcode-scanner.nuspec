@@ -9,32 +9,32 @@
     <iconUrl>https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.1/integrations/joomla/listing-assets/icon-256x256.png</iconUrl>
     <projectSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust</projectSourceUrl>
     <packageSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/chocolatey</packageSourceUrl>
-    <docsUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/distribution/cli/README.md</docsUrl>
+    <docsUrl>https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line</docsUrl>
     <bugTrackerUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues</bugTrackerUrl>
     <licenseUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/LICENSING.md</licenseUrl>
+    <copyright>Copyright (c) 2026 SuperNovae Studio, QR Code AI, by Thibaut Mélen &amp; Nicolas Cella</copyright>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <tags>qr-code barcode code128 data-matrix scanner cli portable windows x64</tags>
-    <summary>Read QR codes and barcodes from local images with the qrscan CLI.</summary>
+    <tags>qrscan qr-code qrcode qr-code-reader qr-code-scanner barcode barcode-reader barcode-scanner data-matrix pdf417 ean-13 upc code128 cli json portable foss</tags>
+    <summary>Read QR codes and barcodes from image files on the command line.</summary>
     <description><![CDATA[
 ![QR Code & Barcode Scanner on Chocolatey](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-chocolatey-light.gif?v=6463a07f490c)
 
-`qrscan` reads QR codes and barcodes from image files on your PC and prints one JSON report. It works offline: no image leaves your machine. This portable package holds the official Windows x64 program and its licenses.
+`qrscan` reads the QR codes, Data Matrix codes and barcodes in a picture and prints a JSON report. It works offline, and your pictures stay on your PC. This portable package holds the official Windows x64 program and its licenses.
 
-1. Install: `choco install qrcode-barcode-scanner`
-2. Scan: `qrscan .\label.png`
-3. Read the report: a label with a QR code and a Code 128 gives `https://qrc-ai.com/76xMa` as `qr_code` and `STOCK-4827` as `code128`.
+1. Install it, in PowerShell as administrator: `choco install qrcode-barcode-scanner`
+2. Take a test photo: `curl.exe -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg`
+3. Scan it: `qrscan --pretty parcel.jpg`
+4. Read the answer: `https://qrc-ai.com/76xMa` from the QR code and `STOCK-4827` from the Code 128 barcode.
 
-The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and field.
+![A yellow parcel with a QR code and a Code 128 barcode, and the two values read from the photo](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114)
+
+In a script, `(qrscan parcel.jpg | ConvertFrom-Json).detections` gives one object per code. The exit code is 0 when a code was read, 1 when the picture holds none, and 2 when the file cannot be read.
+
+The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and field. If a code does not scan, read [how to fix it](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
 Without a terminal, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a code in the browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 For a test image, the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) create any code, such as a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128).
-
-## What it returns
-
-![A QR code and a Code 128 decoded from one image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114)
-
-A recorded scan of a parcel: each code comes back with its format, its exact text and its position.
 
 ## What it reads
 
