@@ -24,7 +24,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("satellite", HERE / "stage-agent-plugin-satellite.py")
 satellite = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(satellite)
-KEPT = re.compile(r"LICENSE|assets/logo\.svg|skills/.+")
+# The README of the skill is a page for a repository; an agent never reads it.
+KEPT = re.compile(r"LICENSE|assets/logo\.svg|skills/(?!.*README\.md$).+")
 DESCRIPTION = """\
 Give a picture and get the exact text of every QR code and barcode in it: a photo, a screenshot, \
 a label, an invoice or a ticket. It reads QR Code, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 \
