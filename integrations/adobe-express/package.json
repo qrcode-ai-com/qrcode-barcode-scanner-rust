@@ -22,7 +22,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/unit.test.mjs test/links.test.mjs",
+    "test": "node --test test/unit.test.mjs test/links.test.mjs test/counts.test.mjs",
     "test:express": "node test/express-panel.mjs",
     "listing": "node scripts/listing-assets.mjs"
   },
