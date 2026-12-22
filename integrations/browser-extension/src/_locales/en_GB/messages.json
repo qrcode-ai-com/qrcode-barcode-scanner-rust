@@ -3,7 +3,7 @@
     "message": "QR Code & Barcode Scanner"
   },
   "extensionDescription": {
-    "message": "Read QR codes and barcodes from web images or local files. Check the decoded text before opening a link."
+    "message": "QR code and barcode reader for images, screenshots and files. See the decoded text before you open a link."
   },
   "scanMenu": {
     "message": "Scan this image"

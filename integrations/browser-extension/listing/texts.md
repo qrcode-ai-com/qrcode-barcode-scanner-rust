@@ -25,7 +25,7 @@ The `extensionDescription` of the English catalog. The Chrome Web Store and Edge
 summary, at most 132 characters.
 
 ```text
-Read QR codes and barcodes from web images or local files. Check the decoded text before opening a link.
+QR code and barcode reader for images, screenshots and files. See the decoded text before you open a link.
 ```
 
 ### Long description

@@ -8,7 +8,7 @@ store: the account, its agreement, the upload and the submit button are the publ
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-chrome-0.1.8.zip` |
-| SHA-256 | `a25ebaf21a10ede715f4a0e4c3f315d41747792ffa17f04d4de3e0453903ed19` |
+| SHA-256 | `2b19c9c86f9625b368114ce2bff2348599af3d73d4cd8244e57abc6f49ef50f6` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
 | Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
