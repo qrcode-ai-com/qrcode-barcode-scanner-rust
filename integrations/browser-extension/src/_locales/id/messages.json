@@ -23,6 +23,9 @@
   "choose": {
     "message": "Pilih gambar"
   },
+  "another": {
+    "message": "Pindai gambar lain"
+  },
   "mode": {
     "message": "Mode pemindaian"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kode pada gambar dibaca di browser ini. Tidak ada data yang diunggah."
+  },
+  "about": {
+    "message": "Tentang"
   },
   "scanner": {
     "message": "Pemindai"

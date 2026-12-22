@@ -12,7 +12,7 @@ The Apple pages below were read on 21 November 2026 (see [Sources](#sources)).
 | What | Value |
 |---|---|
 | Extension | `build/qrcode-barcode-scanner-safari-0.1.7.zip`, and the same files unpacked in `build/safari/` |
-| SHA-256 | `73ce2bc9a083f3d6d953ad77adfe45a2f26ca4baf231e28eb7930fb46bab949b` |
+| SHA-256 | `a6ea942edc0191bdb89159c67337353a554a862874ac76cbfc4dedca7514b038` |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Manifest | Manifest V3, version 0.1.7, background service worker, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, `browser_specific_settings.safari.strict_min_version` 26.0 |
 | App, unsigned | `qrcode-barcode-scanner-safari-macos-unsigned.zip` in the `browser-extension-safari` artifact of each CI run (not pinned: Xcode writes it) |
@@ -111,9 +111,10 @@ extension on, which is a help screen. Guideline 4.4.2 says Safari extensions "sh
 access to more websites than strictly necessary": the extension asks for no site at install, and
 for one site at a time when the user clicks Allow.
 
-**Open point for review.** The scanner page ends with links to the QR Code AI scanner, guides
-and generators. Chrome, Edge and Firefox accept that as information; an App Reviewer could read
-it as marketing under 4.4. If review objects, the Safari build can drop that paragraph.
+**Open point for review.** The scanner page ends with an "About" section that links to the QR Code
+AI scanner, guides and generators. Chrome, Edge and Firefox accept that as information; an App
+Reviewer could read it as marketing under 4.4. If review objects, the Safari build can drop those
+links.
 
 No workflow in this repository signs, notarizes or uploads anything for Safari, and none needs a
 secret or an environment.

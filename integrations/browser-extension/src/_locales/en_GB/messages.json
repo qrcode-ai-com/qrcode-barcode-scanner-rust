@@ -23,6 +23,9 @@
   "choose": {
     "message": "Choose an image"
   },
+  "another": {
+    "message": "Read another image"
+  },
   "mode": {
     "message": "Scan mode"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Images are decoded in this browser. Nothing is uploaded."
+  },
+  "about": {
+    "message": "About"
   },
   "scanner": {
     "message": "Scanner"

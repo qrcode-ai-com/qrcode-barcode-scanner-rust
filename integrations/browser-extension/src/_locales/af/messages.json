@@ -23,6 +23,9 @@
   "choose": {
     "message": "Kies ’n beeld"
   },
+  "another": {
+    "message": "Skandeer nog ’n beeld"
+  },
   "mode": {
     "message": "Skandeermodus"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Hierdie blaaier lees die beelde. Niks word opgelaai nie."
+  },
+  "about": {
+    "message": "Oor"
   },
   "scanner": {
     "message": "Skandeerder"

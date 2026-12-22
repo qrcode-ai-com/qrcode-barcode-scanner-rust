@@ -23,6 +23,9 @@
   "choose": {
     "message": "Bild auswählen"
   },
+  "another": {
+    "message": "Weiteres Bild scannen"
+  },
   "mode": {
     "message": "Scanmodus"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Die Bilder werden in diesem Browser ausgewertet. Es wird nichts hochgeladen."
+  },
+  "about": {
+    "message": "Info"
   },
   "scanner": {
     "message": "Scanner"

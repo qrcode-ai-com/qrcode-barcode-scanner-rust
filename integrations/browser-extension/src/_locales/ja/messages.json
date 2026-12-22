@@ -23,6 +23,9 @@
   "choose": {
     "message": "画像を選択"
   },
+  "another": {
+    "message": "別の画像をスキャン"
+  },
   "mode": {
     "message": "スキャンモード"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "画像はこのブラウザー内で解析されます。データはアップロードされません。"
+  },
+  "about": {
+    "message": "情報"
   },
   "scanner": {
     "message": "スキャナー"

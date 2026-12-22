@@ -47,6 +47,11 @@ export function initialize(t, requested) {
   for (const element of document.querySelectorAll('[data-msg]')) {
     element.textContent = t(element.dataset.msg);
   }
+  // A button that shows an icon only: its name for a screen reader, and on hover.
+  for (const element of document.querySelectorAll('[data-msg-label]')) {
+    element.title = t(element.dataset.msgLabel);
+    element.setAttribute('aria-label', element.title);
+  }
   const nav = document.getElementById('resources');
   nav.replaceChildren();
   const region = exactRegion(t('uiLocale'), requested);

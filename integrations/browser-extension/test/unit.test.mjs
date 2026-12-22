@@ -23,11 +23,12 @@ import {
   manifestFor,
 } from '../scripts/manifest.mjs';
 import { kindLabel } from '../src/i18n.js';
+import { asShown, jpegOrientation, outline, shapes } from '../src/picture.js';
 import { TOOLS, exactRegion } from '../src/region.js';
 import { regions, routes } from '../src/resources.js';
 import {
   chooseProfile, describeDetections, finalState, fromBase64, openableUrl, payloadName,
-  symbologyName, toBase64, visibleText,
+  siteParts, symbologyName, toBase64, visibleText,
 } from '../src/results.js';
 import { decodePng } from './pictures.mjs';
 
@@ -86,6 +87,28 @@ test('hidden and direction-changing characters are shown as marks, and counted',
   assert.deepEqual(zero, { shown: 'a⟨U+200B⟩b⟨U+0007⟩c', hidden: 2 });
 });
 
+test('a link shows in bold the site it opens, or nothing in bold', () => {
+  const parts = (shown, url = shown) => {
+    const found = siteParts(shown, url);
+    if (found) assert.equal(found.join(''), shown);
+    return found && found[1];
+  };
+  assert.equal(parts('https://qrc-ai.com/76xMa'), 'qrc-ai.com');
+  assert.equal(parts('HTTPS://Example.COM:8443/a?b=c@d.example#e'), 'Example.COM');
+  assert.equal(parts('http://[::1]:8080/'), '[::1]');
+  assert.equal(parts('https://пример.example/'), 'пример.example');
+  // A user name before the @ can look like a site: the site comes after it.
+  assert.equal(parts('https://bank.example@other.example/pay'), 'other.example');
+  assert.equal(parts('https://bank.example:x@y@other.example\\@z.example'), 'other.example');
+  // The text of a code can leave the scheme out.
+  assert.equal(parts('example.com/menu', 'https://example.com/menu'), 'example.com');
+  // Anything the text does not show as it is gets no bold at all.
+  assert.equal(parts('https://exa⟨U+200B⟩mple.com/', 'https://exa\u200Bmple.com/'), null);
+  assert.equal(parts('https:/example.com/'), null);
+  assert.equal(parts('https://a.example/', 'https://b.example/'), null);
+  assert.equal(parts('tel:+33100000000', 'not a url'), null);
+});
+
 test('a report becomes rows with the exact text kept for copying', () => {
   const rows = describeDetections(mixed);
   assert.deepEqual(rows.map((row) => [row.format, row.kind, row.text, row.url]), [
@@ -127,6 +150,74 @@ test('every format the engine reads has its name, in the page and in the store t
   assert.deepEqual(listed.sort(), symbologies.map(symbologyName).sort());
 });
 
+// ------------------------------------------------------------------ picture.js
+
+/** The first bytes of a JPEG whose EXIF block, after an unrelated one, holds `value`. */
+function jpegWith(value, little) {
+  const word = (number) => (little ? [number, 0] : [0, number]);
+  const long = (number) => (little ? [number, 0, 0, 0] : [0, 0, 0, number]);
+  return new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 1, 1, 0xFF, 0xE1, 0, 46,
+    ...Buffer.from('Exif\0\0'), ...Buffer.from(little ? 'II' : 'MM'), ...word(42), ...long(8),
+    ...word(2), ...(little ? [0x0F, 1] : [1, 0x0F]), ...word(2), ...long(1), ...long(0),
+    ...(little ? [0x12, 1] : [1, 0x12]), ...word(3), ...long(1), ...word(value), 0, 0,
+    ...long(0), 0xFF, 0xDA]);
+}
+
+test('the orientation of a phone\'s photo is read, and a broken file has none', () => {
+  for (const little of [true, false]) {
+    for (let value = 1; value <= 8; value += 1) {
+      assert.equal(jpegOrientation(jpegWith(value, little)), value, `${value} ${little}`);
+    }
+    assert.equal(jpegOrientation(jpegWith(0, little)), 1);
+    assert.equal(jpegOrientation(jpegWith(9, little)), 1);
+    const whole = jpegWith(6, little);
+    for (let length = 0; length < 50; length += 1) {
+      assert.equal(jpegOrientation(whole.subarray(0, length)), 1, `${length} bytes`);
+    }
+    // Bytes that start inside a larger buffer.
+    const padded = new Uint8Array([9, 9, 9, ...whole]);
+    assert.equal(jpegOrientation(padded.subarray(3)), 6);
+  }
+  assert.equal(jpegOrientation(encodePng(2, 2, new Uint8Array(16))), 1);
+});
+
+test('a stored pixel is placed where its orientation shows it', () => {
+  // EXIF names the side of the picture the first row and the first column are on. The stored
+  // picture is 40 by 30: its first corner, and the end of its first row.
+  const places = { 1: ['top left', 'top right'], 2: ['top right', 'top left'],
+    3: ['bottom right', 'bottom left'], 4: ['bottom left', 'bottom right'],
+    5: ['top left', 'bottom left'], 6: ['top right', 'bottom right'],
+    7: ['bottom right', 'top right'], 8: ['bottom left', 'top left'] };
+  for (const [key, corners] of Object.entries(places)) {
+    const orientation = Number(key);
+    const [width, height] = orientation < 5 ? [40, 30] : [30, 40];
+    const named = [{ x: 0, y: 0 }, { x: 40, y: 0 }].map((point) => {
+      const { x, y } = asShown(point, orientation, width, height);
+      assert.ok([0, width].includes(x) && [0, height].includes(y), `${orientation}: ${x} ${y}`);
+      return `${y === 0 ? 'top' : 'bottom'} ${x === 0 ? 'left' : 'right'}`;
+    });
+    assert.deepEqual(named, corners, key);
+  }
+});
+
+test('a code has one outline per place it was seen, and a barcode a line', () => {
+  const square = [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }];
+  const line = [{ x: 5, y: 9 }, { x: 95, y: 9 }];
+  const seen = (...points) => points.map((list) => ({ geometry: { points: list } }));
+  const report = { detections: [
+    { occurrences: seen(square, square) },
+    { occurrences: [...seen([{ x: 1, y: NaN }, { x: 2, y: 2 }], [{ x: 1, y: 1 }], undefined), {},
+      null] },
+    { occurrences: seen(line) }, {},
+  ] };
+  assert.deepEqual(shapes(report).map(({ index, points }) => [index, points.length]),
+    [[0, 4], [0, 4], [2, 2]]);
+  assert.deepEqual(shapes({}), []);
+  assert.deepEqual(shapes(null), []);
+  assert.equal(outline(square), 'M-4.0 -4.0L104.0 -4.0L104.0 104.0L-4.0 104.0Z');
+  assert.equal(outline(line), 'M5.0 9.0L95.0 9.0');
+});
+
 // ------------------------------------------------------------------ languages
 
 test('every catalog holds the same messages, complete and without markup', () => {
@@ -149,7 +240,8 @@ test('the page and the code ask only for messages the catalogs hold', () => {
   const html = readFileSync(join(HERE, 'src', 'scanner.html'), 'utf8');
   const code = ['scanner.js', 'i18n.js', 'background.js']
     .map((name) => readFileSync(join(HERE, 'src', name), 'utf8')).join('\n');
-  const asked = new Set([...html.matchAll(/data-msg="(\w+)"/g), ...code.matchAll(/\bt\('(\w+)'\)/g),
+  const asked = new Set([...html.matchAll(/data-msg(?:-label)?="(\w+)"/g),
+    ...code.matchAll(/\bt\('(\w+)'\)/g),
     ...code.matchAll(/getMessage\('(\w+)'\)/g)].map((match) => match[1]));
   assert.ok(asked.size > 25, `${asked.size} messages`);
   for (const key of asked) assert.ok(Object.hasOwn(catalogs.en, key), key);

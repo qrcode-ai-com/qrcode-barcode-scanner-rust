@@ -24,6 +24,7 @@ import {
   ENGINE, HERE, check, checkCount, finished, option, pageFacts, readState, ready, same,
   threeProfiles,
 } from './page-contract.mjs';
+import { pictureChecks } from './panel.mjs';
 import { stagePictures } from './pictures.mjs';
 
 const ENGINES = {
@@ -110,6 +111,7 @@ await page.setInputFiles('#file', pictures.notImage.path);
 seen = await finished(page, seen.scan);
 check(seen.state === 'error' && seen.shown.length === 0 && seen.json === '',
   'a file that is not an image: an error, nothing shown', seen.summary);
+await pictureChecks(page, pictures);
 const refused = messages.filter((line) => /content[- ]security|CSP|blocked/i.test(line));
 check(refused.length === 0, 'no policy refusal was reported', refused);
 await page.close();

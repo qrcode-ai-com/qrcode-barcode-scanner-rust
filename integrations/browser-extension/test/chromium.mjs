@@ -35,11 +35,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { readZip } from '../scripts/bytes.mjs';
+import { localesFor } from '../scripts/manifest.mjs';
 import { regions, routes } from '../src/resources.js';
 import {
-  ENGINE, EXPECTED, HERE, check, checkCount, finished, judge, option, pageFacts, readState, ready,
-  same, threeProfiles,
+  ENGINE, EXPECTED, HERE, check, checkCount, chosenProfile, finished, judge, option, pageFacts,
+  readState, ready, same, threeProfiles,
 } from './page-contract.mjs';
+import { comfortChecks, panelChecks, pictureChecks } from './panel.mjs';
 import { stagePictures } from './pictures.mjs';
 
 const packageZip = option('--package', null);
@@ -168,6 +170,20 @@ check(menu, `the "${texts.scanMenu}" menu item exists`);
 
 const popup = await context.newPage();
 await popup.setViewportSize({ width: 400, height: 640 });
+// Count the addresses given to pictures: each one must be released.
+await popup.addInitScript(() => {
+  window.addresses = { made: 0, open: 0 };
+  const { createObjectURL, revokeObjectURL } = URL;
+  URL.createObjectURL = (blob) => {
+    window.addresses.made += 1;
+    window.addresses.open += 1;
+    return createObjectURL.call(URL, blob);
+  };
+  URL.revokeObjectURL = (address) => {
+    window.addresses.open -= 1;
+    revokeObjectURL.call(URL, address);
+  };
+});
 await popup.goto(`${base}/scanner.html?view=popup`);
 let seen = await ready(popup);
 check(seen.state === 'ready', 'the popup loads the scanner', seen.summary);
@@ -211,9 +227,20 @@ await popup.evaluate(() => {
   });
 });
 const copyButtons = popup.locator('.detection .copy');
+const confirmed = [];
 for (let index = 0; index < await copyButtons.count(); index += 1) {
+  const [label, { width }] = [await copyButtons.nth(index).textContent(),
+    await copyButtons.nth(index).boundingBox()];
   await copyButtons.nth(index).click();
+  await popup.waitForFunction(({ at, text }) => document.querySelectorAll('.detection .copy')[at]
+    .textContent === text, { at: index, text: texts.copied });
+  confirmed.push(Math.abs((await copyButtons.nth(index).boundingBox()).width - width) < 1
+    || (await copyButtons.nth(index).boundingBox()).width > width);
+  await popup.waitForFunction(({ at, text }) => document.querySelectorAll('.detection .copy')[at]
+    .textContent === text, { at: index, text: label });
 }
+check(confirmed.length === 2 && confirmed.every(Boolean),
+  `each copy is confirmed on its button ("${texts.copied}"), which never gets narrower`);
 const copied = (await popup.evaluate(() => window.copied)).sort();
 check(same(copied, EXPECTED.map((row) => row[1]).sort()), 'copy gives the exact decoded texts',
   copied);
@@ -233,6 +260,16 @@ await popup.setInputFiles('#file', pictures.notImage.path);
 seen = await finished(popup, seen.scan);
 check(seen.state === 'error' && seen.shown.length === 0 && seen.json === '',
   'a file that is not an image: an error, nothing shown', seen.summary);
+const after = await popup.evaluate(() => ({
+  picture: document.getElementById('frame').hidden
+    && !document.getElementById('preview').hasAttribute('src'),
+  drop: !document.getElementById('drop').hidden, addresses: window.addresses }));
+check(after.picture && after.drop, 'after an error the drop zone is back, and no picture', after);
+check(after.addresses.made === 5 && after.addresses.open === 0,
+  'the address of each picture shown was released', after.addresses);
+await pictureChecks(popup, pictures);
+await panelChecks(popup, { texts, pictures,
+  codes: localesFor('chrome', Object.keys(regions)) });
 
 // ------------------------------------------------------------------ drop and paste
 
@@ -254,9 +291,10 @@ for (const how of ['drop', 'paste']) {
       document.dispatchEvent(new ClipboardEvent('paste', { ...init, clipboardData: transfer }));
     }
   }, { data: base64, kind: how });
-  judge(await finished(tab, before), how, await tab.inputValue('#profile'));
+  judge(await finished(tab, before), how, await chosenProfile(tab));
 }
 await tab.screenshot({ path: join(out, 'screenshots', 'result-1280x800.png') });
+await comfortChecks(tab, pictures);
 
 // ------------------------------------------------------------------ the menu item
 
@@ -290,9 +328,12 @@ await firstScan(corsPage);
 seen = await readState(corsPage);
 check(seen.state === 'result' && same(seen.shown, EXPECTED),
   'menu: an image its site lets others read is scanned', seen.summary);
-check(await corsPage.textContent('#source-title')
-  === `${texts.image} \u00B7 ${isolated('localhost')}`,
-  'menu: the page names the site the image came from');
+const from = await corsPage.evaluate(() => ({
+  site: document.getElementById('image-name').textContent,
+  address: document.getElementById('image-name').title,
+  box: document.getElementById('source').hidden }));
+check(from.site === isolated('localhost') && from.address === `${otherSite}/cors/mixed.png`
+  && from.box, 'menu: the page names the site the image came from, beside the image', from);
 await threeProfiles(corsPage, 'menu', join(out, 'menu'));
 await pageFacts(corsPage, join(out, 'menu'), { name: 'chromium', version: browserVersion });
 

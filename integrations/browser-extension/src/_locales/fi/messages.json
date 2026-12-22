@@ -23,6 +23,9 @@
   "choose": {
     "message": "Valitse kuva"
   },
+  "another": {
+    "message": "Skannaa toinen kuva"
+  },
   "mode": {
     "message": "Skannaustila"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kuvien koodit luetaan tässä selaimessa. Mitään ei lähetetä palvelimelle."
+  },
+  "about": {
+    "message": "Tietoja"
   },
   "scanner": {
     "message": "Skanneri"

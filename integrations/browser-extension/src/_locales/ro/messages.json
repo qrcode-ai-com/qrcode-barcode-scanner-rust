@@ -23,6 +23,9 @@
   "choose": {
     "message": "Alege o imagine"
   },
+  "another": {
+    "message": "Scanează altă imagine"
+  },
   "mode": {
     "message": "Mod de scanare"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Codurile din imagini sunt citite în acest browser. Nu se încarcă nimic pe server."
+  },
+  "about": {
+    "message": "Despre"
   },
   "scanner": {
     "message": "Scaner"

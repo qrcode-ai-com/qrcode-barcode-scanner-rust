@@ -23,6 +23,9 @@
   "choose": {
     "message": "Velg et bilde"
   },
+  "another": {
+    "message": "Skann et annet bilde"
+  },
   "mode": {
     "message": "Skannemodus"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kodene i bildene leses i denne nettleseren. Ingenting lastes opp."
+  },
+  "about": {
+    "message": "Om"
   },
   "scanner": {
     "message": "Skanner"

@@ -23,6 +23,9 @@
   "choose": {
     "message": "Odaberi sliku"
   },
+  "another": {
+    "message": "Skeniraj drugu sliku"
+  },
   "mode": {
     "message": "Način skeniranja"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kodovi na slikama očitavaju se u ovom pregledniku. Ništa se ne šalje na poslužitelj."
+  },
+  "about": {
+    "message": "O proširenju"
   },
   "scanner": {
     "message": "Čitač"

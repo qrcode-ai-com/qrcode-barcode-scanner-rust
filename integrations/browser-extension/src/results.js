@@ -70,6 +70,23 @@ export function openableUrl(detection) {
   return parsed.href;
 }
 
+/**
+ * A link's text in three parts, with the site that opening it would reach in the middle, or null
+ * when that site cannot be found in the text as shown. `https://bank.example@other.example/`
+ * leads to other.example: what stands before the @ is a user name.
+ */
+export function siteParts(shown, url) {
+  let site;
+  try { site = new URL(url).hostname; } catch { return null; }
+  const [, scheme, authority] = /^((?:[a-z][a-z0-9+.-]*:)?\/\/|)([^/?#\\]*)/i.exec(shown);
+  const host = authority.slice(authority.lastIndexOf('@') + 1).replace(/:\d*$/, '');
+  try {
+    if (!host || new URL(`https://${host}`).hostname !== site) return null;
+  } catch { return null; }
+  const start = scheme.length + authority.lastIndexOf('@') + 1;
+  return [shown.slice(0, start), host, shown.slice(start + host.length)];
+}
+
 // Characters that change how text looks without being visible themselves: C0 and C1 controls
 // (tab and line breaks stay), direction overrides and isolates, and zero-width characters.
 // They can make a link look like another one.

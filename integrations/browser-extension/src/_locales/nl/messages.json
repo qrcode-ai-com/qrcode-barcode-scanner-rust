@@ -23,6 +23,9 @@
   "choose": {
     "message": "Afbeelding kiezen"
   },
+  "another": {
+    "message": "Andere afbeelding scannen"
+  },
   "mode": {
     "message": "Scanmodus"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Deze browser leest de codes in je afbeeldingen. Er wordt niets geüpload."
+  },
+  "about": {
+    "message": "Over"
   },
   "scanner": {
     "message": "Scanner"

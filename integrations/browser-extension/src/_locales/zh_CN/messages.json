@@ -23,6 +23,9 @@
   "choose": {
     "message": "选择图片"
   },
+  "another": {
+    "message": "扫描其他图片"
+  },
   "mode": {
     "message": "扫描模式"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "图片在此浏览器中解码，不会上传任何数据。"
+  },
+  "about": {
+    "message": "关于"
   },
   "scanner": {
     "message": "扫描器"

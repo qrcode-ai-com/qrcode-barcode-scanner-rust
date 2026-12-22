@@ -44,7 +44,7 @@ WebAssembly module, and that no script builds code from text or loads it from th
 
 | Add-on file | Source |
 | --- | --- |
-| `background.js`, `scanner.html`, `scanner.css`, `scanner.js`, `scanner-worker.js`, `results.js`, `i18n.js`, `region.js`, `resources.js` | `src/`, copied as written |
+| `background.js`, `scanner.html`, `scanner.css`, `scanner.js`, `scanner-worker.js`, `results.js`, `picture.js`, `i18n.js`, `region.js`, `resources.js` | `src/`, copied as written |
 | `_locales/*/messages.json` | `src/_locales/`, copied as written: 59 languages, 55 in the Chrome and Edge packages, which refuse the other four |
 | `manifest.json` | written by `scripts/manifest.mjs` |
 | `icons/icon-*.png` | `src/icons/`, copied unchanged: the palm logo of QR Code AI at five sizes |
@@ -144,9 +144,9 @@ page in Playwright's WebKit. Playwright's browsers come from
 
 The browser picks the catalog of `_locales/` for the menu item and the page. `region.js` then
 compares that catalog with the browser's language. When qrcode-ai.com has pages in that language
-and region, the page shows links to them; otherwise it shows none. The choice is made in the
-browser, no request is made for it, and a link opens only on a click. No scanned value is added
-to an address. To see the links disappear, start Firefox in Swiss French: the page is in French,
+and region, the page shows links to them under "About"; otherwise it shows none. The choice is
+made in the browser, no request is made for it, and a link opens only on a click. No scanned value
+is added to an address. To see the links disappear, start Firefox in Swiss French: the page is in French,
 and the links are gone, since the pages exist for France and Canada.
 
 ## License

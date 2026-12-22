@@ -23,6 +23,9 @@
   "choose": {
     "message": "Izvēlēties attēlu"
   },
+  "another": {
+    "message": "Skenēt citu attēlu"
+  },
   "mode": {
     "message": "Skenēšanas režīms"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Attēlos redzamie kodi tiek nolasīti šajā pārlūkprogrammā. Nekas netiek augšupielādēts."
+  },
+  "about": {
+    "message": "Par"
   },
   "scanner": {
     "message": "Skeneris"
