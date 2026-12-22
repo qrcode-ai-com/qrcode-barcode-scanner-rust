@@ -17,4 +17,4 @@ repository. The outlines, texts and scores come from the scanner 0.14.1 on these
 those of the agent and Flutter pictures come from the answer and the capture they name. Each finished picture was
 scanned again, and its code still reads.
 
-The pictures of the Python site are in [`python-site/_static`](../python-site/_static), made in the same way.
+The pictures of the Python site are in [`python-site/images`](../python-site/images), made in the same way.

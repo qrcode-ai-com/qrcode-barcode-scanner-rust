@@ -80,8 +80,21 @@ A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. 
 
 ## Leave a white margin around a barcode
 
-<img class="scan only-light-scan" src="_static/margin-light.webp" width="1280" height="720" alt="One EAN-13 barcode twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 9506000134352" loading="lazy">
-<img class="scan only-dark-scan" src="_static/margin-dark.webp" width="1280" height="720" alt="One EAN-13 barcode twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 9506000134352" loading="lazy">
+```{image} images/margin-light.webp
+:alt: One EAN-13 barcode twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 9506000134352
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/margin-dark.webp
+:alt: One EAN-13 barcode twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 9506000134352
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 An EAN or UPC barcode cut close to its bars is not read, at any size. It needs a white margin about 4 bars of the thinnest kind wide on each side, and 7 for UPC-E. When your images are cropped, add the margin yourself:
 

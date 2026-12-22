@@ -44,8 +44,21 @@ The barcode of a book is an EAN-13 too: its 13 digits start with 978 or 979 and 
 
 ## Keep the leading zeros
 
-<img class="scan only-light-scan" src="_static/barcode-light.webp" width="1280" height="720" alt="A cereal box with a UPC-A barcode, underlined where the scanner read it, beside the Python lines that print its format, its 12 digits and its 14-digit product number" loading="lazy">
-<img class="scan only-dark-scan" src="_static/barcode-dark.webp" width="1280" height="720" alt="A cereal box with a UPC-A barcode, underlined where the scanner read it, beside the Python lines that print its format, its 12 digits and its 14-digit product number" loading="lazy">
+```{image} images/barcode-light.webp
+:alt: A cereal box with a UPC-A barcode, underlined where the scanner read it, beside the Python lines that print its format, its 12 digits and its 14-digit product number
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/barcode-dark.webp
+:alt: A cereal box with a UPC-A barcode, underlined where the scanner read it, beside the Python lines that print its format, its 12 digits and its 14-digit product number
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 A UPC-A, the product barcode of North America, has 12 digits. The first one is often a zero:
 

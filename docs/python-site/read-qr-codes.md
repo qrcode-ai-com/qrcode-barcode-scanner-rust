@@ -65,8 +65,21 @@ The other kinds are `url`, `email`, `sms`, `tel`, `geo`, `me_card`, `v_card`, `v
 
 ## Find where the code is
 
-<img class="scan only-light-scan" src="_static/corners-light.webp" width="1280" height="720" alt="A concert poster with its QR code outlined and its four corners numbered clockwise from the top left, beside the pixel coordinates of each corner" loading="lazy">
-<img class="scan only-dark-scan" src="_static/corners-dark.webp" width="1280" height="720" alt="A concert poster with its QR code outlined and its four corners numbered clockwise from the top left, beside the pixel coordinates of each corner" loading="lazy">
+```{image} images/corners-light.webp
+:alt: A concert poster with its QR code outlined and its four corners numbered clockwise from the top left, beside the pixel coordinates of each corner
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/corners-dark.webp
+:alt: A concert poster with its QR code outlined and its four corners numbered clockwise from the top left, beside the pixel coordinates of each corner
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 Each printed copy of a code is one entry in `occurrences`, with points in the pixels of the original image. This sample holds two copies of one QR code and a Code 128 barcode:
 

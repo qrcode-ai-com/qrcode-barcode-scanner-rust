@@ -33,8 +33,21 @@ clean.png https://qrcode-ai.com/c/v5q 100 excellent
 faded.png https://qrcode-ai.com/c/v5q 68 acceptable
 ```
 
-<img class="scan only-light-scan" src="_static/score-light.webp" width="1280" height="720" alt="Two copies of one QR code. The clean one scores 100, with six full bars. The faded one scores 68 and loses margin in perspective, rotation and lighting" loading="lazy">
-<img class="scan only-dark-scan" src="_static/score-dark.webp" width="1280" height="720" alt="Two copies of one QR code. The clean one scores 100, with six full bars. The faded one scores 68 and loses margin in perspective, rotation and lighting" loading="lazy">
+```{image} images/score-light.webp
+:alt: Two copies of one QR code. The clean one scores 100, with six full bars. The faded one scores 68 and loses margin in perspective, rotation and lighting
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/score-dark.webp
+:alt: Two copies of one QR code. The clean one scores 100, with six full bars. The faded one scores 68 and loses margin in perspective, rotation and lighting
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 Both can be read today. The faded one has less margin, and `axes` shows where it is lost:
 

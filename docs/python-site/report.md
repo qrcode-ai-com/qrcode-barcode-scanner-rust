@@ -37,8 +37,21 @@ print(sorted(report))
 
 ## One detection
 
-<img class="scan only-light-scan" src="_static/report-light.webp" width="1280" height="720" alt="A yellow parcel with its QR code numbered 1 and its barcode numbered 2, beside the report entry of each one: format, text, kind and geometry" loading="lazy">
-<img class="scan only-dark-scan" src="_static/report-dark.webp" width="1280" height="720" alt="A yellow parcel with its QR code numbered 1 and its barcode numbered 2, beside the report entry of each one: format, text, kind and geometry" loading="lazy">
+```{image} images/report-light.webp
+:alt: A yellow parcel with its QR code numbered 1 and its barcode numbered 2, beside the report entry of each one: format, text, kind and geometry
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/report-dark.webp
+:alt: A yellow parcel with its QR code numbered 1 and its barcode numbered 2, beside the report entry of each one: format, text, kind and geometry
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 ```python
 code = report["detections"][1]

@@ -12,6 +12,7 @@ extensions = ["myst_parser", "sphinx_copybutton"]
 source_suffix = {".md": "markdown"}
 exclude_patterns = ["_build", "LISTING.md"]
 myst_heading_anchors = 3
+myst_enable_extensions = ["colon_fence"]  # ::: opens a warning
 copybutton_exclude = ".linenos, .gp"
 
 html_theme = "furo"

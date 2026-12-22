@@ -30,8 +30,21 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-<img class="scan only-light-scan" src="_static/frame-light.webp" width="1280" height="720" alt="A boarding pass seen through a camera view, its Aztec code outlined, beside the call that passes the pixels, the width and the height, and the text it returns" loading="lazy">
-<img class="scan only-dark-scan" src="_static/frame-dark.webp" width="1280" height="720" alt="A boarding pass seen through a camera view, its Aztec code outlined, beside the call that passes the pixels, the width and the height, and the text it returns" loading="lazy">
+```{image} images/frame-light.webp
+:alt: A boarding pass seen through a camera view, its Aztec code outlined, beside the call that passes the pixels, the width and the height, and the text it returns
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/frame-dark.webp
+:alt: A boarding pass seen through a camera view, its Aztec code outlined, beside the call that passes the pixels, the width and the height, and the text it returns
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 ## Give four bytes for each pixel
 
