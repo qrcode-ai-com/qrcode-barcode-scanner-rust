@@ -1,6 +1,6 @@
 [![QR Code & Barcode Scanner for the browser: the JavaScript and TypeScript logo, the quick start in the page, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=1ab06a2a50e5)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen)
 
-Read every QR code and barcode in an image, in your browser. Choose or drop a picture, or press **Scan the sample**: it holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`. Each code is outlined on the picture, with its format, its exact text and a Copy button. The image stays on your device.
+Read every QR code and barcode in an image, in your browser. The Pen scans its first picture at once: a parcel with a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`. Press another picture, choose your own, paste one or drop it on the page. Each code is outlined on the picture, with a card for its format, its exact text and a Copy button. The image stays on your device.
 
 There is no build step. The script loads the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1) 0.14.1 from jsDelivr, checks the SHA-256 of its WebAssembly module and scans in a worker. Fork the Pen to start your own scanner page.
 

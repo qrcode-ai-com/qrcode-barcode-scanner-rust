@@ -13,59 +13,30 @@
 //
 // It is a classic script with no import statement, so it runs the same whether a host includes
 // it as a classic or a module script, and only once if it is included twice.
+//
+// In the repository, script.js is assembled by examples/build-demos.py: examples/codepen/src/engine.js
+// around the page that the Vite example examples/web-vite runs too.
 (function () {
   'use strict';
   if (window.qrscanCodepenDemo) return;
   window.qrscanCodepenDemo = true;
 
-  var VERSION = '0.14.1';
-  var PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-  var CDN = 'https://cdn.jsdelivr.net/npm/' + PACKAGE + '@' + VERSION + '/';
-  var AUTO_URL = CDN + 'auto.js';
-  var WASM_URL = CDN + 'qrcode-barcode-scanner_bg.wasm';
-  var PACKAGE_JSON_URL = CDN + 'package.json';
+  const PACKAGE_URL = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
+  const LOADER_URL = `${PACKAGE_URL}auto.js`;
   // wasm.sha256 of the package's build-info.json at 0.14.1.
-  var WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
-  // The tagged sample through jsDelivr's GitHub files, which carry CORS headers and do not answer
-  // HTTP 429 to busy shared addresses as raw.githubusercontent.com does.
-  var SAMPLE_URL = 'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@' +
-    'v0.14.1/fixtures/symbology/mixed-code128-qr.png';
-  var SAMPLE_SHA256 = 'c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8';
-  var SAMPLE_CODES = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
-  var SAMPLE_NAME = 'mixed-code128-qr.png';
-  var PROFILES = ['fast', 'frame', 'full'];
-  // One line for each profile, shown under the three buttons when it is the selected one.
-  var PROFILE_LINES = {
-    fast: 'Searches less than Full.',
-    frame: 'Only reads, as for camera frames.',
-    full: 'Searches the most, and scores how well a QR code scans.',
-  };
-  // The names people know the formats by. A format that is not listed shows the report's own name.
-  var LABELS = {
-    qr_code: 'QR Code', micro_qr_code: 'Micro QR', rectangular_micro_qr_code: 'rMQR',
-    data_matrix: 'Data Matrix', aztec: 'Aztec', pdf417: 'PDF417', maxi_code: 'MaxiCode',
-    ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E', code128: 'Code 128',
-    code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF', telepen: 'Telepen',
-    data_bar: 'GS1 DataBar', data_bar_limited: 'GS1 DataBar Limited',
-    data_bar_expanded: 'GS1 DataBar Expanded',
-  };
-  // The formats drawn in the colour of the 2D codes. Every other one has the colour of the barcodes.
-  var MATRIX = ['qr_code', 'micro_qr_code', 'rectangular_micro_qr_code', 'data_matrix', 'aztec', 'pdf417', 'maxi_code'];
-  // The inputs a visitor can put right, by error code: what is wrong with the file, then what to do.
-  var REFUSED = {
-    'QRS-001': 'is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file.',
-    'QRS-002': 'is too wide or too high for the scanner. Choose a smaller image.',
-    'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
-  };
+  const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+  // The pictures of the gallery, at one commit of the repository: jsDelivr serves the same bytes
+  // from it for ever, and lets a page on another site read them. index.html holds the SHA-256 of
+  // each picture, and the page scans no other bytes.
+  const PICTURES_URL =
+    'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@0000000000000000000000000000000000000000/docs/assets/scenes/';
   // 0: no time budget, so a scan always runs to its end and a report is never cut short.
-  var BUDGET_MS = 0;
-  var MAX_BYTES = 32 * 1024 * 1024;
-  var WORKER_START_MS = 60000;
-  var SVG = 'http://www.w3.org/2000/svg';
+  const BUDGET_MS = 0;
+  const WORKER_START_MS = 60000;
 
   // The worker: the package's loader, given the verified bytes, and one scan at a time.
-  var WORKER_SOURCE = [
-    "import { createScannerLoader } from '" + AUTO_URL + "';",
+  const WORKER_SOURCE = [
+    "import { createScannerLoader } from '" + LOADER_URL + "';",
     'let load = null;',
     'const QRS = /\\[(QRS-\\d{3})\\]/;',
     'function describe(error) {',
@@ -99,716 +70,1172 @@
     '};',
   ].join('\n');
 
-  var byId = function (id) { return document.getElementById(id); };
-  var view = null;
-  var engine = null; // { runtime, version, scan(bytes, profile) -> Promise<reply> }
-  var failed = false; // the scanner did not load, and will not before the page is reloaded
-  var scans = 0;
-  // What to scan: { name, caption, alt, note, open() -> Promise<Blob> }, a file or the sample.
-  var chosen = null;
-  var shown = null; // the one whose image is on the page
-  var previewUrl = null;
-  var sample = null; // the promise of the checked sample
-  var compared = false;
-
-  function element(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-
-  function hex(buffer) {
-    return Array.prototype.map.call(new Uint8Array(buffer), function (byte) {
-      return byte.toString(16).padStart(2, '0');
-    }).join('');
-  }
-
-  function sha256(bytes) {
-    return crypto.subtle.digest('SHA-256', bytes).then(hex);
-  }
-
-  function fetchBytes(url) {
-    return fetch(url).then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url);
-      return response.arrayBuffer();
-    });
+  async function fetchBytes(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+    return response.arrayBuffer();
   }
 
   function describe(error) {
-    var object = error !== null && typeof error === 'object';
-    var message = object && error.message !== undefined ? String(error.message) : String(error);
-    var qrs = /\[(QRS-\d{3})\]/.exec(message);
-    return { name: object && error.name ? String(error.name) : 'Error', message: message,
-      code: object && typeof error.code === 'string' ? error.code : null, qrs: qrs ? qrs[1] : null };
-  }
-
-  // One place writes the result region: its state, the summary and the cards, all as text.
-  function show(state, summary, details) {
-    var extra = details || {};
-    view.result.dataset.state = state;
-    view.result.dataset.scan = String(scans);
-    if (extra.error) view.result.dataset.error = extra.error; else delete view.result.dataset.error;
-    if (extra.code) view.result.dataset.code = extra.code; else delete view.result.dataset.code;
-    view.summary.textContent = summary;
-    if (extra.keep) return; // the cards and the report of the same image stay until the new ones
-    if (!extra.report) view.reportJson.textContent = '';
-    view.reportDetails.hidden = !extra.report;
-    view.outlines.replaceChildren();
-    view.outlineTags.replaceChildren();
-    view.detections.replaceChildren.apply(view.detections, extra.items || []);
-  }
-
-  function duration(ms) {
-    return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(1) + ' s';
-  }
-
-  function codesOf(report) {
-    var detections = Array.isArray(report.detections) ? report.detections : [];
-    return detections.map(function (detection) {
-      var content = detection.content || {};
-      return String(detection.symbology) + ':' + String(content.text);
-    }).sort();
-  }
-
-  // The list is complete when the time budget cut nothing and no capacity left a read or a
-  // content out. Only then does an empty list prove that the image holds no code.
-  function complete(report) {
-    var trace = report.trace !== null && typeof report.trace === 'object' ? report.trace : {};
-    var saturation = trace.saturation !== null && typeof trace.saturation === 'object'
-      ? trace.saturation : {};
-    return trace.budget_exhausted === false && saturation.reads === false &&
-      saturation.detections === false;
-  }
-
-  function family(detection) {
-    return MATRIX.indexOf(detection.symbology) >= 0 ? 'matrix' : 'linear';
-  }
-
-  // The address of a decoded text that is one whole http or https address, and nothing else.
-  function webAddress(text) {
-    if (!/^https?:\/\/[^\s\u0000-\u001f\u007f]+$/i.test(text)) return null;
-    try { return new URL(text); } catch (error) { return null; }
-  }
-
-  // The clipboard API first. A frame that refuses it still allows the older command.
-  function copyText(text) {
-    var direct = navigator.clipboard && navigator.clipboard.writeText
-      ? navigator.clipboard.writeText(text) : Promise.reject(new Error('no clipboard API'));
-    return direct.catch(function () {
-      var focused = document.activeElement;
-      var area = element('textarea', 'offstage');
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      var exact = function (event) { // a text area changes line ends: hand over the text itself
-        event.clipboardData.setData('text/plain', text);
-        event.preventDefault();
-      };
-      document.addEventListener('copy', exact);
-      var done = document.execCommand('copy');
-      document.removeEventListener('copy', exact);
-      area.remove();
-      if (focused) focused.focus({ preventScroll: true });
-      if (!done) throw new Error('the browser refused the copy');
-    });
-  }
-
-  function copyButton(text, value, describedBy) {
-    var button = element('button', 'button copy', 'Copy');
-    var timer = null;
-    button.type = 'button';
-    button.setAttribute('aria-describedby', describedBy);
-    button.addEventListener('click', function () {
-      copyText(text).then(function () {
-        button.textContent = 'Copied';
-        view.notice.textContent = 'Copied.';
-      }, function () {
-        getSelection().selectAllChildren(value);
-        button.textContent = 'Not copied';
-        view.notice.textContent = 'The browser refused the copy. The text is selected: copy it with the keyboard.';
-      }).then(function () {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          button.textContent = 'Copy';
-          view.notice.textContent = '';
-        }, 2000);
-      });
-    });
-    return button;
-  }
-
-  // One card: the format, the exact text, Copy, and Open for a web address. With several codes, the
-  // number on the card is the one beside its outline.
-  function renderDetection(detection, index, detections) {
-    var text = (detection.content || {}).text;
-    var known = typeof text === 'string' && text !== '';
-    var id = 'code-' + (index + 1);
-    var places = Array.isArray(detection.occurrences) ? detection.occurrences.length : 0;
-    var item = element('li', 'card ' + family(detection));
-    var head = element('header');
-    var title = element('h3', 'symbology', LABELS[detection.symbology] || String(detection.symbology));
-    title.id = id;
-    if (detections.length > 1) head.appendChild(element('span', 'tag', String(index + 1)));
-    head.appendChild(title);
-    item.appendChild(head);
-    if (places > 1) item.appendChild(element('p', 'places muted', 'In ' + places + ' places on the image.'));
-    if (!known) {
-      item.appendChild(element('p', 'muted', 'This code holds no text.'));
-      return item;
-    }
-    var value = element('pre', 'value', text);
-    var actions = element('div', 'actions');
-    var address = webAddress(text);
-    item.appendChild(value);
-    actions.appendChild(copyButton(text, value, id));
-    if (address !== null) {
-      // The host is the one the browser goes to, whatever the text looks like.
-      var link = element('a', 'button open', 'Open ' + address.host);
-      link.href = address.href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer nofollow';
-      link.appendChild(element('span', 'offstage', ' in a new tab'));
-      actions.appendChild(link);
-    }
-    item.appendChild(actions);
-    // A card that scrolls under a pointer at rest is not pointed at: only a movement counts.
-    item.addEventListener('mousemove', function (event) {
-      if (event.movementX !== 0 || event.movementY !== 0) pointAt(index);
-    });
-    item.addEventListener('mouseleave', function () { pointAt(null); });
-    item.addEventListener('focusin', function () { pointAt(index); });
-    item.addEventListener('focusout', function () { pointAt(null); });
-    return item;
-  }
-
-  // The outline of the card under the pointer or the focus stays; the others step back.
-  function pointAt(index) {
-    [view.outlines, view.outlineTags].forEach(function (layer) {
-      Array.prototype.forEach.call(layer.children, function (node) {
-        node.classList.toggle('dim', index !== null && node.dataset.code !== String(index + 1));
-      });
-    });
-  }
-
-  // The EXIF orientation of a JPEG, 1 to 8; 1, as stored, for every other file. The report counts
-  // pixels in the stored image, and a browser turns a phone photo before it shows it.
-  function orientationOf(buffer) {
-    var data = new DataView(buffer);
-    if (data.byteLength < 4 || data.getUint16(0) !== 0xffd8) return 1;
-    var at = 2;
-    while (at + 4 <= data.byteLength) {
-      var marker = data.getUint16(at);
-      if (marker < 0xff01 || marker === 0xffda) return 1;
-      if (marker === 0xffe1 && at + 18 <= data.byteLength && data.getUint32(at + 4) === 0x45786966) {
-        var tiff = at + 10;
-        var little = data.getUint16(tiff) === 0x4949;
-        var entries = tiff + data.getUint32(tiff + 4, little);
-        if (entries + 2 > data.byteLength) return 1;
-        var count = data.getUint16(entries, little);
-        for (var index = 0; index < count; index += 1) {
-          var entry = entries + 2 + index * 12;
-          if (entry + 10 > data.byteLength) return 1;
-          if (data.getUint16(entry, little) === 0x0112) {
-            var value = data.getUint16(entry + 8, little);
-            return value >= 1 && value <= 8 ? value : 1;
-          }
-        }
-        return 1;
-      }
-      at += 2 + data.getUint16(at + 2);
-    }
-    return 1;
-  }
-
-  // A point of the stored image, in the displayed one of this width and height.
-  function turned(point, orientation, width, height) {
-    var x = point.x;
-    var y = point.y;
-    switch (orientation) {
-      case 2: return [width - x, y];
-      case 3: return [width - x, height - y];
-      case 4: return [x, height - y];
-      case 5: return [y, x];
-      case 6: return [width - y, x];
-      case 7: return [width - y, height - x];
-      case 8: return [y, height - x];
-      default: return [x, y];
-    }
-  }
-
-  function shape(tag, className, attributes) {
-    var node = document.createElementNS(SVG, tag);
-    node.setAttribute('class', className);
-    Object.keys(attributes).forEach(function (name) { node.setAttribute(name, attributes[name]); });
-    return node;
-  }
-
-  // Each place the scanner measured, over the image: four corners for a 2D code, a line for a
-  // barcode. A code without a measured place has a card and no outline.
-  function drawOutlines(detections, orientation) {
-    var width = view.previewImage.naturalWidth;
-    var height = view.previewImage.naturalHeight;
-    if (view.previewImage.hidden || !width || !height) return;
-    view.outlines.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    detections.forEach(function (detection, index) {
-      (Array.isArray(detection.occurrences) ? detection.occurrences : []).forEach(function (occurrence) {
-        var geometry = occurrence.geometry || {};
-        var points = (Array.isArray(geometry.points) ? geometry.points : [])
-          .filter(function (point) { return point && isFinite(point.x) && isFinite(point.y); })
-          .map(function (point) { return turned(point, orientation, width, height); });
-        var quad = geometry.kind === 'quad' && points.length === 4;
-        if (!quad && !(geometry.kind === 'segment' && points.length === 2)) return;
-        var group = shape('g', family(detection), {});
-        var line = { points: points.map(function (point) { return point.join(','); }).join(' ') };
-        group.dataset.code = String(index + 1);
-        group.appendChild(shape(quad ? 'polygon' : 'polyline', 'halo', line));
-        group.appendChild(shape(quad ? 'polygon' : 'polyline', 'edge', line));
-        // A line of no length with round ends is a dot that keeps its size at every scale.
-        group.appendChild(shape('path', 'points', { d: points.map(function (point) {
-          return 'M' + point.join(' ') + 'h0.01';
-        }).join('') }));
-        view.outlines.appendChild(group);
-        if (detections.length > 1) {
-          var corner = points.slice().sort(function (a, b) { return (a[0] + a[1]) - (b[0] + b[1]); })[0];
-          var tag = element('span', 'tag ' + family(detection), String(index + 1));
-          tag.dataset.code = String(index + 1);
-          // Clear of the code: outside the corner of a 2D code, under the line of a barcode. Never
-          // outside the image.
-          tag.style.left = 'clamp(0px, calc(' + corner[0] / width * 100 + '% - ' + (quad ? '1.75rem' : '4px') + '), calc(100% - 1.375rem))';
-          tag.style.top = 'clamp(0px, calc(' + corner[1] / height * 100 + '% ' + (quad ? '- 1.75rem' : '+ 0.5rem') + '), calc(100% - 1.375rem))';
-          view.outlineTags.appendChild(tag);
-        }
-      });
-    });
-  }
-
-  function showReport(reply, source, profile, orientation) {
-    var report = reply.report;
-    view.reportJson.textContent = JSON.stringify(report, null, 2);
-    view.reportJson.dataset.scan = String(scans);
-    view.reportJson.dataset.profile = profile;
-    var detections = Array.isArray(report.detections) ? report.detections : [];
-    var whole = complete(report);
-    if (detections.length === 0) {
-      show(whole ? 'empty' : 'inconclusive', whole
-        ? 'No code found in ' + source.name + ', in ' + duration(reply.ms) + '. If you can see one in it, try a sharper or closer picture.'
-        : 'No code listed for ' + source.name + ', but the scan stopped before its end, so the image may still hold one.',
-        { report: true });
-      return;
-    }
-    var count = detections.length === 1 ? '1 code' : detections.length + ' codes';
-    show('result', count + ' found in ' + source.name + ', in ' + duration(reply.ms) + '.' + (whole ? '' : ' The image may hold more.'),
-      { items: detections.map(renderDetection), report: true });
-    drawOutlines(detections, orientation);
-    // A long text scrolls inside its card: the keyboard must reach it.
-    Array.prototype.forEach.call(view.detections.querySelectorAll('.value'), function (value) {
-      if (value.scrollHeight > value.clientHeight + 1) value.tabIndex = 0;
-    });
-  }
-
-  function showError(reply, name, profile) {
-    var error = reply.error || {};
-    view.reportJson.dataset.scan = String(scans);
-    view.reportJson.dataset.profile = profile;
-    if (reply.phase === 'scan' && error.qrs) {
-      show('error', 'Input error (' + error.qrs + '): ' + name + ' ' +
-        (REFUSED[error.qrs] || 'was refused by the scanner. ' + error.message),
-        { error: 'input', code: error.qrs });
-      return;
-    }
-    show('error', 'Scanner error: ' + name + ' could not be scanned (' + (error.message || 'no details') +
-      '). Reload the page before scanning again.',
-      { error: reply.phase === 'load' ? 'loading' : 'fault', code: error.code });
-  }
-
-  function calm() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  // Once something is chosen, the viewfinder gives its room to the result: it shrinks in place, or
-  // goes beside the title in a wide window.
-  function makeRoom() {
-    if (view.firstScreen.classList.contains('used')) return;
-    var before = view.dropZone.getBoundingClientRect();
-    view.firstScreen.classList.add('used');
-    var after = view.dropZone.getBoundingClientRect();
-    if (calm() || !view.dropZone.animate) return;
-    view.dropZone.animate(after.width === before.width
-      ? [{ height: before.height + 'px' }, { height: after.height + 'px' }]
-      : [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
-  }
-
-  // Bring the result into the window by the shortest way, and only when a part of it is outside.
-  function bringIntoView() {
-    var margin = 16;
-    var top = view.summary.getBoundingClientRect().top;
-    var last = view.resultBody.hidden ? view.summary : view.detections.lastElementChild || view.stage;
-    var bottom = Math.max(last.getBoundingClientRect().bottom,
-      view.resultBody.hidden ? 0 : view.stage.getBoundingClientRect().bottom);
-    var room = window.innerHeight;
-    if (top >= 0 && bottom <= room) return;
-    var fits = bottom - top + 2 * margin <= room;
-    window.scrollBy({ top: fits && top >= margin ? bottom - room + margin : top - margin,
-      behavior: calm() ? 'auto' : 'smooth' });
-  }
-
-  // The image is shown from memory: it never leaves the browser. The promise settles once the
-  // browser has shown it, or has said that it cannot.
-  function preview(source, blob) {
-    if (shown === source) return source.displayed;
-    shown = source;
-    if (previewUrl !== null) URL.revokeObjectURL(previewUrl);
-    previewUrl = URL.createObjectURL(blob);
-    var size = blob.size < 1024 ? blob.size + ' bytes'
-      : blob.size < 1048576 ? Math.round(blob.size / 1024) + ' KiB' : (blob.size / 1048576).toFixed(1) + ' MiB';
-    view.previewCaption.textContent = source.caption + ', ' + size;
-    source.displayed = new Promise(function (resolve) {
-      view.previewImage.onload = function () {
-        view.previewCaption.textContent = source.caption + ', ' + view.previewImage.naturalWidth + ' × ' +
-          view.previewImage.naturalHeight + ' pixels, ' + size;
-        resolve();
-      };
-      view.previewImage.onerror = function () {
-        view.stage.hidden = true;
-        view.previewCaption.textContent += '. This browser cannot show it; the scanner reads the file itself.';
-        resolve();
-      };
-    });
-    view.stage.hidden = false;
-    view.previewImage.alt = source.alt;
-    view.previewImage.src = previewUrl;
-    view.resultBody.hidden = false;
-    return source.displayed;
-  }
-
-  // Scan what is chosen, with the selected profile. byHand: the visitor just chose it, so the page
-  // makes room for the result and brings it into view. Another profile changes nothing but the
-  // cards, and the page stays where it is.
-  function scanChosen(byHand) {
-    var source = chosen;
-    var profile = view.profile.value;
-    scans += 1;
-    var serial = scans;
-    if (byHand) makeRoom();
-    var bringHere = function () {
-      if (!byHand || serial !== scans) return;
-      var moving = view.dropZone.getAnimations ? view.dropZone.getAnimations() : [];
-      Promise.all(moving.map(function (animation) { return animation.finished; }))
-        .then(bringIntoView, bringIntoView);
-    };
-    view.resultBody.style.minHeight = view.resultBody.hidden ? '' : view.resultBody.offsetHeight + 'px';
-    var finish = function () { view.resultBody.style.minHeight = ''; bringHere(); };
-    if (failed) {
-      show('error', 'Nothing was scanned: the scanner did not load. Reload the page to try again.', { error: 'loading' });
-      finish();
-      return;
-    }
-    if (engine === null) { // start() scans it as soon as the scanner has loaded
-      show('loading', 'Loading the scanner. Next: ' + source.name + '…');
-    } else {
-      show('scanning', 'Scanning ' + source.name + source.note + ' with the ' + profile + ' profile…',
-        { keep: shown === source });
-    }
-    var orientation = 1;
-    source.open().then(function (blob) {
-      if (serial !== scans) return null;
-      if (blob.size > MAX_BYTES) return { ok: false, phase: 'size' };
-      var displayed = preview(source, blob);
-      if (engine === null) return null;
-      return blob.arrayBuffer().then(function (bytes) {
-        orientation = orientationOf(bytes);
-        return engine.scan(bytes, profile);
-      }).then(function (reply) {
-        return displayed.then(function () { return reply; });
-      });
-    }).catch(function (error) {
-      return { ok: false, phase: 'read', error: describe(error) };
-    }).then(function (reply) {
-      if (reply === null || serial !== scans) return; // a newer image or profile replaced this scan
-      if (reply.ok) showReport(reply, source, profile, orientation);
-      else if (reply.phase === 'size') show('error', 'Input error: ' + source.name + ' is larger than 32 MiB. Choose a smaller image.', { error: 'input' });
-      else if (reply.phase === 'read') show('error', 'Input error: ' + source.unread(reply.error), { error: 'input' });
-      else showError(reply, source.name, profile);
-      // Beside an error, no image of an earlier choice, and no empty frame for a file that is not one.
-      if (!reply.ok && (shown !== source || view.stage.hidden)) {
-        shown = null;
-        view.resultBody.hidden = true;
-      }
-      finish();
-    });
-  }
-
-  function chooseFile(file, note) {
-    chosen = {
-      name: file.name, caption: file.name, alt: 'The chosen image, ' + file.name, note: note,
-      open: function () { return Promise.resolve(file); },
-      unread: function () { return file.name + ' could not be read. Choose it again.'; },
-    };
-    scanChosen(true);
-  }
-
-  // The tagged sample, fetched once, when someone asks for it. Other bytes are refused.
-  function openSample() {
-    if (sample === null) {
-      sample = fetchBytes(SAMPLE_URL).then(function (bytes) {
-        return sha256(bytes).then(function (digest) {
-          if (digest !== SAMPLE_SHA256) throw new Error('its SHA-256 is ' + digest + ', not the pinned one');
-          return new Blob([bytes], { type: 'image/png' });
-        });
-      });
-      sample.catch(function () { sample = null; }); // the next press fetches it again
-    }
-    return sample;
-  }
-
-  function chooseSample() {
-    chosen = {
-      name: 'the sample', caption: SAMPLE_NAME, note: '', open: openSample,
-      alt: 'The sample: a Code 128 barcode on the left and a QR code on the right',
-      unread: function (error) {
-        return 'the sample could not be loaded (' + error.message + '). Try again, or choose an image of yours.';
-      },
-    };
-    scanChosen(true);
+    const message = String(error?.message ?? error);
+    const qrs = /\[(QRS-\d{3})\]/.exec(message);
+    return { name: String(error?.name ?? 'Error'), message,
+      code: typeof error?.code === 'string' ? error.code : null, qrs: qrs ? qrs[1] : null };
   }
 
   // The package's loader in a module worker, given the verified module bytes.
   function workerEngine(wasm) {
-    return new Promise(function (resolve, reject) {
-      var source = URL.createObjectURL(new Blob([WORKER_SOURCE], { type: 'text/javascript' }));
-      var worker;
-      try { worker = new Worker(source, { type: 'module' }); } catch (error) { reject(error); return; }
-      var pending = new Map();
-      var last = 0;
-      var started = false;
-      var timer = setTimeout(function () {
-        if (!started) { worker.terminate(); reject(new Error('the scanner worker did not answer')); }
-      }, WORKER_START_MS);
-      function request(message, transfer) {
-        last += 1;
-        var id = last;
-        return new Promise(function (done) {
-          pending.set(id, done);
-          message.id = id;
-          worker.postMessage(message, transfer || []);
-        });
-      }
-      worker.onmessage = function (event) {
-        var reply = event.data || {};
-        var done = pending.get(reply.id);
-        if (done === undefined) return;
-        pending.delete(reply.id);
-        done(reply);
+    return new Promise((resolve, reject) => {
+      const address = URL.createObjectURL(new Blob([WORKER_SOURCE], { type: 'text/javascript' }));
+      const worker = new Worker(address, { type: 'module' });
+      const pending = new Map(); // request id -> what waits for its reply
+      let last = 0;
+      let started = false;
+      const refuse = (message) => {
+        clearTimeout(timer);
+        worker.terminate();
+        reject(new Error(message));
       };
-      worker.onerror = function (event) {
+      const timer = setTimeout(() => refuse('the scanner worker did not answer'), WORKER_START_MS);
+      const request = (message, transfer) => new Promise((done) => {
+        last += 1;
+        pending.set(last, done);
+        worker.postMessage({ id: last, ...message }, transfer);
+      });
+      worker.onmessage = ({ data }) => {
+        pending.get(data?.id)?.(data);
+        pending.delete(data?.id);
+      };
+      worker.onerror = (event) => {
         event.preventDefault();
-        if (!started) { clearTimeout(timer); worker.terminate(); reject(new Error(event.message || 'the scanner worker did not start')); return; }
-        pending.forEach(function (done) { done({ ok: false, phase: 'scan', error: { name: 'WorkerError', message: event.message || 'the scanner worker stopped' } }); });
+        const message = event.message || 'the scanner worker stopped';
+        if (!started) { refuse(message); return; }
+        for (const done of pending.values()) done({ ok: false, phase: 'scan', error: describe(new Error(message)) });
         pending.clear();
       };
-      var copy = wasm.slice(0);
-      request({ type: 'load', wasm: copy }, [copy]).then(function (reply) {
+      const copy = wasm.slice(0);
+      request({ type: 'load', wasm: copy }, [copy]).then((reply) => {
+        if (!reply.ok) { refuse(reply.error.message); return; }
         started = true;
         clearTimeout(timer);
-        if (!reply.ok) { worker.terminate(); reject(new Error(reply.error.message)); return; }
         resolve({
           runtime: 'a module worker',
           version: String(reply.version),
-          scan: function (bytes, profile) {
-            var data = bytes.slice(0);
-            return request({ type: 'scan_image', bytes: data, profile: profile, budgetMs: BUDGET_MS }, [data]);
-          },
+          scan: (bytes, profile) => request({ type: 'scan_image', bytes, profile, budgetMs: BUDGET_MS }, [bytes]),
         });
       });
     });
   }
 
   // The same loader on the page, for a sandbox that refuses a Blob module worker.
-  function pageEngine(wasm) {
-    return import(AUTO_URL).then(function (auto) {
-      var url = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }));
-      return auto.createScannerLoader({ wasmUrl: url })();
-    }).then(function (scanner) {
-      var queue = Promise.resolve();
-      return {
-        runtime: 'the page (no worker)',
-        version: String(scanner.version()),
-        scan: function (bytes, profile) {
-          var run = queue.then(function () {
-            var started = performance.now();
-            try {
-              var report = scanner.scan_image(new Uint8Array(bytes), profile, undefined, undefined, BUDGET_MS);
-              return { ok: true, report: report, ms: performance.now() - started };
-            } catch (error) {
-              return { ok: false, phase: 'scan', error: describe(error) };
-            }
-          });
-          queue = run;
-          return run;
-        },
-      };
-    });
-  }
-
-  function sampleRow(profile) {
-    return view.sample.querySelector('tr[data-profile="' + profile + '"]');
-  }
-
-  // The sample in the three profiles, once, when the comparison is opened and the scanner is loaded.
-  function compareProfiles() {
-    if (compared || failed || !view.compare.open) return;
-    if (engine === null) {
-      view.sampleStatus.textContent = 'The comparison starts when the scanner has loaded.';
-      return;
-    }
-    compared = true;
-    delete view.sampleStatus.dataset.state;
-    view.sampleStatus.textContent = 'Scanning the sample in the three profiles…';
-    openSample().then(function (blob) { return blob.arrayBuffer(); }).then(function (bytes) {
-      var passed = 0;
-      return PROFILES.reduce(function (chain, profile) {
-        return chain.then(function () {
-          var row = sampleRow(profile);
-          row.querySelector('.codes').textContent = 'scanning';
-          return engine.scan(bytes, profile).then(function (reply) {
-            if (!reply.ok) {
-              row.dataset.state = 'fail';
-              row.querySelector('.codes').textContent = 'error: ' + reply.error.message;
-              return;
-            }
-            var codes = codesOf(reply.report);
-            var trace = reply.report.trace || {};
-            var ok = codes.join('\n') === SAMPLE_CODES.join('\n') && trace.budget_exhausted === false;
-            if (ok) passed += 1;
-            row.dataset.state = ok ? 'pass' : 'fail';
-            row.dataset.codes = JSON.stringify(codes);
-            row.dataset.budgetExhausted = String(trace.budget_exhausted);
-            row.dataset.engine = reply.report.versions ? String(reply.report.versions.scanner) : '';
-            // The two expected codes by their format; anything else with its text.
-            row.querySelector('.codes').textContent = reply.report.detections.map(function (detection) {
-              var label = LABELS[detection.symbology] || String(detection.symbology);
-              return ok ? label : label + ': ' + String((detection.content || {}).text);
-            }).join(', ') || 'none';
-            row.querySelector('.ms').textContent = duration(reply.ms);
-            row.querySelector('.complete').textContent = complete(reply.report) ? 'yes' : 'not proven';
-          });
-        });
-      }, Promise.resolve()).then(function () {
-        var all = passed === PROFILES.length;
-        view.sampleStatus.dataset.state = all ? 'pass' : 'fail';
-        view.sampleStatus.textContent = all
-          ? 'Both codes of the sample were read, in each of the three profiles.'
-          : 'The sample did not return both codes in every profile.';
-      });
-    }).catch(function (error) {
-      compared = false;
-      view.sampleStatus.dataset.state = 'error';
-      view.sampleStatus.textContent = 'The sample could not be loaded (' + error.message +
-        '). Close this comparison and open it again to retry.';
-    });
-  }
-
-  function showPackage() {
-    return fetch(PACKAGE_JSON_URL).then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.json();
-    }).then(function (manifest) {
-      view.packageName.textContent = String(manifest.name);
-      view.packageVersion.textContent = String(manifest.version);
-    }, function (error) {
-      view.packageName.textContent = 'unavailable (' + error.message + ')';
-      view.packageVersion.textContent = 'unavailable';
-    });
-  }
-
-  function start() {
-    view = {
-      firstScreen: byId('first-screen'), dropZone: byId('drop-zone'), file: byId('file'),
-      profile: byId('profile'), profileHint: byId('profile-hint'),
-      profileButtons: document.querySelectorAll('input[name="profile-choice"]'),
-      result: byId('result'), summary: byId('summary'), resultBody: byId('result-body'),
-      stage: byId('stage'), previewImage: byId('preview-image'), previewCaption: byId('preview-caption'),
-      outlines: byId('outlines'), outlineTags: byId('outline-tags'), detections: byId('detections'),
-      notice: byId('notice'), reportJson: byId('report-json'), reportDetails: byId('report-details'),
-      compare: byId('compare'), sample: byId('sample-table'), sampleStatus: byId('sample-status'),
-      packageName: byId('package-name'), packageVersion: byId('package-version'),
-      wasmSha256: byId('wasm-sha256'), engineVersion: byId('engine-version'), runtime: byId('runtime'),
+  async function pageEngine(wasm) {
+    const { createScannerLoader } = await import(LOADER_URL);
+    const wasmUrl = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }));
+    const scanner = await createScannerLoader({ wasmUrl })();
+    return {
+      runtime: 'the page (no worker)',
+      version: String(scanner.version()),
+      async scan(bytes, profile) {
+        await new Promise((painted) => { setTimeout(painted, 30); }); // the scan holds the page: show it first
+        const started = performance.now();
+        try {
+          const report = scanner.scan_image(new Uint8Array(bytes), profile, undefined, undefined, BUDGET_MS);
+          return { ok: true, report, ms: performance.now() - started };
+        } catch (error) {
+          return { ok: false, phase: 'scan', error: describe(error) };
+        }
+      },
     };
-    show('loading', 'Loading the scanner…');
-    showPackage();
-    fetchBytes(WASM_URL).then(function (wasm) {
-      return sha256(wasm).then(function (digest) {
-        view.wasmSha256.textContent = digest;
-        if (digest !== WASM_SHA256) throw new Error('the module has SHA-256 ' + digest + ', not the pinned ' + WASM_SHA256);
-        return workerEngine(wasm).catch(function () { return pageEngine(wasm); });
-      });
-    }).then(function (loaded) {
-      engine = loaded;
-      view.engineVersion.textContent = engine.version;
-      view.runtime.textContent = engine.runtime;
-      if (chosen !== null) scanChosen(true);
-      else show('ready', 'Ready to scan.');
-      compareProfiles();
-    }).catch(function (error) {
-      failed = true;
-      show('error', 'Loading error: the scanner did not load, so nothing was scanned (' + error.message +
-        '). Reload the page to try again.', { error: 'loading' });
-      view.engineVersion.textContent = 'not loaded';
-      view.sampleStatus.dataset.state = 'error';
-      view.sampleStatus.textContent = 'The sample was not scanned: the scanner did not load.';
-    });
+  }
 
-    view.file.addEventListener('change', function () {
-      var file = view.file.files && view.file.files[0];
-      if (file) chooseFile(file, '');
-      view.file.value = ''; // the same file can be chosen again
-    });
-    byId('scan-sample').addEventListener('click', chooseSample);
-    // The whole box opens the file picker; its two buttons keep their own action.
-    view.dropZone.addEventListener('click', function (event) {
-      if (!event.target.closest('input, label, button')) view.file.click();
-    });
-    // The three buttons and the #profile list hold one choice.
-    view.profileButtons.forEach(function (button) {
-      button.addEventListener('change', function () {
-        view.profile.value = button.value;
-        view.profile.dispatchEvent(new Event('change'));
-      });
-    });
-    view.profile.addEventListener('change', function () {
-      view.profileButtons.forEach(function (button) { button.checked = button.value === view.profile.value; });
-      view.profileHint.textContent = PROFILE_LINES[view.profile.value];
-      if (chosen !== null) scanChosen(false);
-    });
-    view.compare.addEventListener('toggle', compareProfiles);
-    // A file dropped outside the box would make the browser open it in place of this page.
-    window.addEventListener('dragover', function (event) { event.preventDefault(); });
-    window.addEventListener('drop', function (event) { event.preventDefault(); });
-    ['dragenter', 'dragover'].forEach(function (type) {
-      view.dropZone.addEventListener(type, function (event) {
-        event.preventDefault();
-        if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
-        view.dropZone.classList.add('dragging');
-      });
-    });
-    view.dropZone.addEventListener('dragleave', function (event) {
-      if (!view.dropZone.contains(event.relatedTarget)) view.dropZone.classList.remove('dragging');
-    });
-    view.dropZone.addEventListener('drop', function (event) {
+  const write = (id, text) => { document.getElementById(id).textContent = text; };
+
+  async function loadEngine() {
+    try {
+      const wasm = await fetchBytes(`${PACKAGE_URL}qrcode-barcode-scanner_bg.wasm`);
+      const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', wasm))]
+        .map((byte) => byte.toString(16).padStart(2, '0')).join('');
+      write('wasm-sha256', digest);
+      if (digest !== WASM_SHA256) throw new Error(`the module has SHA-256 ${digest}, not the pinned one`);
+      const loaded = await workerEngine(wasm).catch(() => pageEngine(wasm));
+      write('engine-version', loaded.version);
+      write('runtime', loaded.runtime);
+      return loaded;
+    } catch (error) {
+      write('engine-version', 'not loaded');
+      throw error;
+    }
+  }
+
+  async function showPackage() {
+    try {
+      const { name, version } = JSON.parse(new TextDecoder().decode(await fetchBytes(`${PACKAGE_URL}package.json`)));
+      write('package-name', String(name));
+      write('package-version', String(version));
+    } catch (error) {
+      write('package-name', `unavailable (${error.message})`);
+      write('package-version', 'unavailable');
+    }
+  }
+
+// Draws where the scanner measured each code, over the displayed image.
+//
+// The report counts pixels in the stored image. A browser turns a phone photo the way its EXIF tag
+// says before it shows it, so each point is turned the same way first.
+
+const SVG = 'http://www.w3.org/2000/svg';
+
+// The EXIF orientation of a JPEG, 1 to 8. 1, as stored, for every other file.
+function orientationOf(buffer) {
+  const view = new DataView(buffer);
+  if (view.byteLength < 4 || view.getUint16(0) !== 0xffd8) return 1;
+  let at = 2;
+  while (at + 4 <= view.byteLength) {
+    const marker = view.getUint16(at);
+    if (marker < 0xff01 || marker === 0xffda) return 1;
+    const size = view.getUint16(at + 2);
+    if (marker === 0xffe1 && at + 18 <= view.byteLength && view.getUint32(at + 4) === 0x45786966) {
+      const tiff = at + 10;
+      const little = view.getUint16(tiff) === 0x4949;
+      const entries = tiff + view.getUint32(tiff + 4, little);
+      if (entries + 2 > view.byteLength) return 1;
+      const count = view.getUint16(entries, little);
+      for (let index = 0; index < count; index += 1) {
+        const entry = entries + 2 + index * 12;
+        if (entry + 10 > view.byteLength) return 1;
+        if (view.getUint16(entry, little) === 0x0112) {
+          const value = view.getUint16(entry + 8, little);
+          return value >= 1 && value <= 8 ? value : 1;
+        }
+      }
+      return 1;
+    }
+    at += 2 + size;
+  }
+  return 1;
+}
+
+// A point of the stored image, in the displayed one. width and height are the displayed size.
+function turned({ x, y }, orientation, width, height) {
+  switch (orientation) {
+    case 2: return [width - x, y];
+    case 3: return [width - x, height - y];
+    case 4: return [x, height - y];
+    case 5: return [y, x];
+    case 6: return [width - y, x];
+    case 7: return [width - y, height - x];
+    case 8: return [y, height - x];
+    default: return [x, y];
+  }
+}
+
+const sizes = new WeakMap(); // layer -> what keeps its line widths
+
+function node(tag, attributes) {
+  const made = document.createElementNS(SVG, tag);
+  for (const [name, value] of Object.entries(attributes)) made.setAttribute(name, value);
+  return made;
+}
+
+function clearOutlines(svg, tags) {
+  sizes.get(svg)?.disconnect();
+  svg.replaceChildren();
+  tags.replaceChildren();
+}
+
+// The frame around the bars of a barcode, as four points of the displayed image, or null.
+//
+// For a barcode the report gives one line, where the scanner read across the bars, and not how high
+// they are. The picture says the rest: this walks away from the line on both sides for as long as
+// the same bars are still there, once near each end because a label is seldom level, and past both
+// ends for as long as a bar comes before the empty margin.
+function frameOfBars(image, [start, end], width, height) {
+  const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+  if (length < 24) return null;
+  const along = [(end[0] - start[0]) / length, (end[1] - start[1]) / length];
+  const across = [-along[1], along[0]];
+  const point = (at, away) => [0, 1].map((axis) => start[axis] + along[axis] * at + across[axis] * away);
+  const spare = length * 0.15; // how far past an end a bar may be
+  const beyond = length * 0.35; // and how far the empty margin after it is looked for
+  const reach = length * 1.2; // how far from the line the bars may go
+
+  // The part of the image around the line, as light and dark.
+  const around = [-beyond, length + beyond].flatMap((at) => [-reach, reach].map((away) => point(at, away)));
+  const [left, right] = [Math.min, Math.max].map((pick) => pick(...around.map(([x]) => x)));
+  const [top, bottom] = [Math.min, Math.max].map((pick) => pick(...around.map(([, y]) => y)));
+  const box = [Math.max(0, Math.floor(left)), Math.max(0, Math.floor(top)),
+    Math.min(width, Math.ceil(right)), Math.min(height, Math.ceil(bottom))];
+  const scale = Math.min(1, 900 / length);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round((box[2] - box[0]) * scale));
+  canvas.height = Math.max(1, Math.round((box[3] - box[1]) * scale));
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  let data;
+  try {
+    context.drawImage(image, box[0], box[1], box[2] - box[0], box[3] - box[1], 0, 0, canvas.width, canvas.height);
+    ({ data } = context.getImageData(0, 0, canvas.width, canvas.height));
+  } catch {
+    return null; // a picture the page may show and not read
+  }
+  const light = ([x, y]) => {
+    const [column, row] = [Math.floor((x - box[0]) * scale), Math.floor((y - box[1]) * scale)];
+    if (column < 0 || row < 0 || column >= canvas.width || row >= canvas.height) return NaN;
+    const at = (row * canvas.width + column) * 4;
+    return 0.299 * data[at] + 0.587 * data[at + 1] + 0.114 * data[at + 2];
+  };
+
+  const count = Math.max(24, Math.round(length * scale));
+  const step = length / count;
+  const line = Float64Array.from({ length: count }, (_, index) => light(point((index + 0.5) * step, 0)));
+  // How alike the bars of the line and those at this distance are, moved by shift, over the samples
+  // first to last: 1 for the same bars, about 0 for anything else.
+  const likeness = (away, shift, first, last) => {
+    let [n, x, y, xx, yy, xy] = [0, 0, 0, 0, 0, 0];
+    for (let index = first; index < last; index += 1) {
+      const [one, other] = [line[index], light(point((index + 0.5 + shift) * step, away))];
+      if (Number.isNaN(one) || Number.isNaN(other)) continue;
+      n += 1; x += one; y += other; xx += one * one; yy += other * other; xy += one * other;
+    }
+    if (n < (last - first) * 0.9) return 0;
+    const spread = Math.sqrt((n * xx - x * x) * (n * yy - y * y));
+    return spread > 0 ? (n * xy - x * y) / spread : 0;
+  };
+  const stride = Math.max(1 / scale, length / 300);
+  // How far the bars go on one side, and how much they lean on the way.
+  const walk = (side, first, last) => {
+    let [reached, moved, missed] = [0, 0, 0];
+    for (let away = stride; away <= reach && missed <= 3; away += stride) {
+      const [best, shift] = [-2, -1, 0, 1, 2]
+        .map((move) => [likeness(side * away, moved + move, first, last), moved + move])
+        .reduce((one, other) => (other[0] > one[0] ? other : one));
+      if (best > 0.7) [reached, moved, missed] = [away, shift, 0];
+      else missed += 1;
+    }
+    return { away: side * reached, lean: reached === 0 ? 0 : (moved * step) / (side * reached) };
+  };
+  const part = Math.round(count * 0.3);
+  const [first, last] = [[0, part], [count - part, count]].map((ends) => [walk(-1, ...ends), walk(1, ...ends)]);
+  if ([first, last].some(([above, below]) => below.away - above.away < length * 0.04)) return null;
+
+  // Past each end: the margin starts where no bar comes for six times the thinnest one. Inside a
+  // barcode no gap is wider than four.
+  const middle = (Math.min(...line) + Math.max(...line)) / 2;
+  const runs = [];
+  line.forEach((value, index) => {
+    if (index > 0 && (value < middle) === (line[index - 1] < middle)) runs[runs.length - 1] += 1;
+    else runs.push(1);
+  });
+  const thin = [...runs].sort((one, other) => one - other)[Math.floor(runs.length / 5)];
+  const past = (from, side) => {
+    let last = 0;
+    for (let out = 1; out * step <= beyond; out += 1) {
+      if (light(point(from + side * out * step, 0)) < middle) {
+        if (out * step > spare) return 0;
+        last = out;
+      } else if (out - last > 6 * thin) {
+        return last * step;
+      }
+    }
+    return 0; // no margin was met: the line alone is known
+  };
+  const margin = Math.max(length * 0.008, 1);
+  // Both edges are straight: they pass through what was measured near each end.
+  const corner = (at, side, { lean }) => {
+    const share = (at / length - 0.15) / 0.7;
+    const away = first[side].away + (last[side].away - first[side].away) * share + (side === 0 ? -margin : margin);
+    return point(at + lean * away, away);
+  };
+  const from = -past(0, -1) - margin;
+  const to = length + past(length, 1) + margin;
+  return [corner(from, 0, first[0]), corner(to, 0, last[0]), corner(to, 1, last[1]), corner(from, 1, first[1])];
+}
+
+// Each place the scanner measured: four corners for a 2D code. For a barcode, the frame around the
+// bars it crossed, or the line alone when the picture does not show where they end.
+// A code without a measured place has a card and no outline. tags is the layer of the numbers, one
+// button per place, shown when there are several codes.
+function drawOutlines(svg, tags, image, detections, orientation, isMatrix) {
+  const { naturalWidth: width, naturalHeight: height } = image;
+  clearOutlines(svg, tags);
+  if (!width || !height) return;
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  // One pixel of the page, in pixels of the image: the lines keep their width at every size.
+  const measure = () => svg.style.setProperty('--px', String(width / (svg.getBoundingClientRect().width || width)));
+  const observer = new ResizeObserver(measure);
+  observer.observe(svg);
+  sizes.set(svg, observer);
+  measure();
+
+  const prism = node('linearGradient', { id: 'prism', x1: 0, y1: 1, x2: 1, y2: 0 });
+  for (const [offset, name] of [[0, 'violet'], [0.5, 'blue'], [1, 'turquoise']]) {
+    prism.append(node('stop', { offset, class: name }));
+  }
+  svg.append(prism);
+
+  detections.forEach((detection, index) => {
+    for (const occurrence of Array.isArray(detection.occurrences) ? detection.occurrences : []) {
+      const geometry = occurrence?.geometry ?? {};
+      const points = (Array.isArray(geometry.points) ? geometry.points : [])
+        .filter((point) => Number.isFinite(point?.x) && Number.isFinite(point?.y))
+        .map((point) => turned(point, orientation, width, height));
+      const kind = isMatrix(detection) ? 'matrix' : 'linear';
+      let quad = geometry.kind === 'quad' && points.length === 4;
+      const dots = geometry.kind === 'partial' && points.length > 0; // points that form no known shape
+      if (!quad && !dots && !(geometry.kind === 'segment' && points.length === 2)) continue;
+      const frame = !quad && !dots && kind === 'linear' ? frameOfBars(image, points, width, height) : null;
+      if (frame !== null) {
+        points.splice(0, 2, ...frame);
+        quad = true;
+      }
+      if (quad) points.splice(0, 4, ...standClear(points, kind, width));
+      const code = String(index + 1);
+      const group = node('g', { class: quad ? kind : `${kind} ${dots ? 'dots' : 'line'}`, 'data-code': code });
+      group.style.setProperty('--turn', String(Math.min(index, 7)));
+      const line = { points: points.map((point) => point.join(',')).join(' '), pathLength: 1 };
+      for (const part of dots ? [] : ['halo', 'edge']) {
+        group.append(node(quad ? 'polygon' : 'polyline', { class: part, ...line }));
+      }
+      if (!quad) { // a line of no length with round ends is a dot
+        const at = points.map(([x, y]) => `M${x} ${y}h0.01`).join('');
+        if (dots) group.append(node('path', { class: 'ends halo', d: at }));
+        group.append(node('path', { class: 'ends', d: at }));
+      }
+      svg.append(group);
+      if (detections.length > 1) tags.append(numberTag(code, kind, points, width, height));
+    }
+  });
+}
+
+// The frame of a code, moved outward. A reader needs the empty margin around a code: a line drawn on
+// its edge would stop a phone from scanning the picture on the screen. A barcode needs that margin at
+// its two ends, and its first two points are the two ends of one side.
+function standClear(points, kind, width) {
+  const side = (from, to) => Math.hypot(points[to][0] - points[from][0], points[to][1] - points[from][1]);
+  const thin = width * 0.004;
+  const [along, across] = kind === 'linear' ? [side(0, 1) * 0.07 + thin, thin]
+    : Array(2).fill(Math.min(side(0, 1), side(1, 2)) * 0.07 + thin);
+  return points.map((point, index) => {
+    const moved = [...point];
+    for (const [other, by] of [[index ^ 1, along], [3 - index, across]]) {
+      const length = side(other, index) || 1;
+      for (const axis of [0, 1]) moved[axis] += (point[axis] - points[other][axis]) / length * by;
+    }
+    return moved;
+  });
+}
+
+// The number of a code, clear of the code itself: past its highest left corner, seen from its
+// middle, and never outside the image.
+function numberTag(code, kind, points, width, height) {
+  const middle = [0, 1].map((axis) => points.reduce((sum, point) => sum + point[axis], 0) / points.length);
+  const corner = [...points].sort((one, other) => (one[0] + one[1]) - (other[0] + other[1]))[0];
+  const length = Math.hypot(corner[0] - middle[0], corner[1] - middle[1]) || 1;
+  const tag = document.createElement('button');
+  tag.type = 'button';
+  tag.className = `tag ${kind}`;
+  tag.dataset.code = code;
+  tag.textContent = code;
+  tag.setAttribute('aria-label', `Code ${code}: go to its card`);
+  ['left', 'top'].forEach((side, axis) => {
+    const at = corner[axis] / (axis === 0 ? width : height) * 100;
+    const away = (corner[axis] - middle[axis]) / length * 1.3;
+    tag.style[side] = `clamp(1rem, calc(${at.toFixed(3)}% + ${away.toFixed(3)}rem), calc(100% - 1rem))`;
+  });
+  return tag;
+}
+
+// The colour a picture leaves on the page: the hue its vivid pixels share, and how vivid they are.
+//
+// Each pixel counts as much as it is colourful, so a grey table does not dull the red cup on it.
+// Hue and chroma are those of the CSS oklch() function.
+
+const linear = (value) => {
+  const part = value / 255;
+  return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+};
+
+// The a and b axes of OKLab, for one sRGB colour of 0 to 255.
+function axes(red, green, blue) {
+  const [r, g, b] = [linear(red), linear(green), linear(blue)];
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+
+const NEUTRAL = { hue: 268, chroma: 0.02 };
+
+// image: an image the page has decoded and may read.
+function colourOf(image) {
+  const side = 32;
+  const canvas = document.createElement('canvas');
+  canvas.width = side;
+  canvas.height = side;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  try {
+    context.drawImage(image, 0, 0, side, side);
+    const { data } = context.getImageData(0, 0, side, side);
+    let [a, b, weight] = [0, 0, 0];
+    for (let at = 0; at < data.length; at += 4) {
+      if (data[at + 3] < 128) continue;
+      const [x, y] = axes(data[at], data[at + 1], data[at + 2]);
+      const strength = Math.hypot(x, y);
+      a += x * strength;
+      b += y * strength;
+      weight += strength;
+    }
+    if (weight === 0) return NEUTRAL;
+    const chroma = Math.hypot(a, b) / weight;
+    if (chroma < 0.02) return NEUTRAL;
+    return { hue: Math.round((Math.atan2(b, a) * 180 / Math.PI + 360) % 360), chroma: Math.min(0.2, Number(chroma.toFixed(3))) };
+  } catch {
+    return NEUTRAL; // a picture the page may not read leaves no colour
+  }
+}
+
+// The page around the scanner: the gallery, the picture with its outlines, one card per code.
+//
+// It knows nothing of where the engine and the pictures come from. The caller hands it both, so the
+// same file runs in the Vite example and, joined to another loader, in the CodePen demo.
+//
+// Three rules hold everywhere below. Decoded text is written as text, never as markup. A decoded
+// address opens only when the visitor presses Open, and only when the whole text is one http or
+// https address. A card shows the fields the report states and adds no meaning of its own.
+
+// The names people know the formats by. A format that is not listed shows the report's own name.
+const FORMATS = {
+  qr_code: 'QR Code', micro_qr_code: 'Micro QR', rectangular_micro_qr_code: 'rMQR',
+  data_matrix: 'Data Matrix', aztec: 'Aztec', pdf417: 'PDF417', maxi_code: 'MaxiCode',
+  ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E', code128: 'Code 128',
+  code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF', telepen: 'Telepen',
+  data_bar: 'GS1 DataBar', data_bar_limited: 'GS1 DataBar Limited',
+  data_bar_expanded: 'GS1 DataBar Expanded',
+};
+const MATRIX = ['qr_code', 'micro_qr_code', 'rectangular_micro_qr_code', 'data_matrix', 'aztec',
+  'pdf417', 'maxi_code'];
+
+// The three profiles of the package, in plain words, from the lightest search to the deepest.
+const PROFILES = {
+  frame: ['Quick', 'The lightest search, made for camera images.'],
+  fast: ['Normal', 'Searches more than Quick and scores the first code.'],
+  full: ['Thorough', 'Searches the most and scores the first code.'],
+};
+
+// The inputs a visitor can put right, by error code: what is wrong with the file, then what to do.
+const REFUSED = {
+  'QRS-001': 'is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file.',
+  'QRS-002': 'is too wide or too high for the scanner. Choose a smaller image.',
+  'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
+};
+const MAX_BYTES = 32 * 1024 * 1024;
+
+// One line drawing per kind of content, in a 24 pixel square.
+const ICONS = {
+  link: 'M9.5 14.5l5-5M8 11l-2.2 2.2a3.5 3.5 0 0 0 5 5L13 16M16 13l2.2-2.2a3.5 3.5 0 0 0-5-5L11 8',
+  wifi: 'M3.5 9.5a12.5 12.5 0 0 1 17 0M6.5 13a8 8 0 0 1 11 0M9.5 16.4a3.6 3.6 0 0 1 5 0M12 19.5h.01',
+  product: 'M4 6v12M7.5 6v12M11 6v12M13.5 6v12M17 6v12M20 6v12',
+  contact: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20a7.5 7.5 0 0 1 15 0',
+  mail: 'M4 6.5h16v11H4zM4 7l8 6 8-6',
+  phone: 'M7.5 4H5a1 1 0 0 0-1 1 15 15 0 0 0 15 15 1 1 0 0 0 1-1v-2.5l-4-1.5-1.8 1.8a12 12 0 0 1-5-5L11 10z',
+  message: 'M4 5h16v11h-8l-4 3.5V16H4z',
+  place: 'M12 20.5s6.5-6 6.5-10.8a6.5 6.5 0 0 0-13 0C5.5 14.5 12 20.5 12 20.5M12 12a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6',
+  date: 'M5 6.5h14V19H5zM5 10.5h14M8.5 4v4M15.5 4v4',
+  payment: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16M14.5 9.5c-.6-.9-1.5-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.8 0 2.6 5 1.2 5 3.8 0 1.1-1.1 1.8-2.5 1.8-1.1 0-2-.4-2.5-1.3M12 6.8v10.4',
+  text: 'M5 7h14M5 12h14M5 17h9',
+};
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function icon(name) {
+  const svg = document.createElementNS(SVG, 'svg');
+  const path = document.createElementNS(SVG, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  path.setAttribute('d', ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+// What a mark on the picture is, when it is not the edge of the code.
+const SHAPES = [['line', 'The line on the picture is where the scanner read across the bars.'],
+  ['dots', 'The dots on the picture are the points the scanner measured. It could not confirm the edge of this code.']];
+
+function emptyCard() {
+  const card = element('li', 'card empty');
+  card.setAttribute('aria-hidden', 'true');
+  return card;
+}
+
+const record = (value) => (value !== null && typeof value === 'object' ? value : {});
+const list = (value) => (Array.isArray(value) ? value : []);
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const duration = (ms) => (ms < 1000 ? `${Math.round(ms)}\u00a0ms` : `${(ms / 1000).toFixed(1)}\u00a0s`);
+const plural = (count) => (count === 1 ? '1 code' : `${count} codes`);
+
+// The address of a decoded text that is one whole http or https address, and nothing else.
+function webAddress(text) {
+  if (!/^https?:\/\/[^\s\u0000-\u001f\u007f]+$/i.test(text)) return null;
+  try { return new URL(text); } catch { return null; }
+}
+
+// The list is complete when the time budget cut nothing and no capacity left a read or a content
+// out. Only then does an empty list prove that the image holds no code this profile can read.
+function isComplete(report) {
+  const trace = record(report.trace);
+  const saturation = record(trace.saturation);
+  return trace.budget_exhausted === false && saturation.reads === false
+    && saturation.detections === false;
+}
+
+// The GS1 elements a label carries most often, by their application identifier. A date is the six
+// digits of the code, year first: the card does not guess its century.
+const ELEMENTS = { 10: 'Batch or lot', 11: 'Made, yymmdd', 15: 'Best before, yymmdd', 17: 'Expires, yymmdd', 21: 'Serial number' };
+
+// What a card says about the content, from the payload the report states and nothing else:
+// [icon, title, fields, note], a field being [label, value]. An unknown kind is plain text.
+function describeContent(detection) {
+  const payload = record(detection.payload);
+  const fields = [];
+  const field = (label, value) => {
+    if ((typeof value === 'string' && value !== '') || typeof value === 'number') {
+      fields.push([label, String(value)]);
+    }
+  };
+  switch (payload.kind) {
+    case 'url':
+      return ['link', 'Web address', fields];
+    case 'wifi':
+      field('Network', payload.ssid);
+      field('Password', payload.password);
+      field('Security', payload.security);
+      if (payload.hidden === true) field('Hidden network', 'yes');
+      return ['wifi', 'Wi-Fi network', fields];
+    case 'gs1':
+    case 'gs1_digital_link': {
+      // A number that a region or a company assigned for its own use is no product number.
+      const own = { region: 'one region', company: 'one company' }[payload.restricted_circulation];
+      // The digits of a retail barcode are the number: they are not repeated as a field.
+      if (!own && !/^\d+$/.test(record(detection.content).text)) field('GTIN', payload.gtin);
+      for (const { ai, value } of list(payload.elements).map(record)) {
+        if (ai !== '01') field(ELEMENTS[ai] ?? `GS1 (${ai})`, value);
+      }
+      if (payload.conformant === false) field('Check', list(payload.issues)[0]);
+      if (payload.kind === 'gs1_digital_link') return ['link', 'GS1 Digital Link', fields];
+      if (own) return ['product', 'Number for internal use', fields, `It is unique inside ${own} only.`];
+      return ['product', payload.gtin ? 'Product number' : 'GS1 data', fields];
+    }
+    case 'me_card':
+      field('Name', payload.name);
+      field('Phone', payload.tel);
+      field('Email', payload.email);
+      field('Address', payload.url);
+      return ['contact', 'Contact', fields];
+    case 'v_card':
+      return ['contact', 'Contact', fields];
+    case 'v_event':
+      return ['date', 'Calendar event', fields];
+    case 'email':
+      field('To', payload.to);
+      field('Subject', payload.subject);
+      field('Message', payload.body);
+      return ['mail', 'Email', fields];
+    case 'sms':
+      field('Number', payload.number);
+      field('Message', payload.body);
+      return ['message', 'Text message', fields];
+    case 'tel':
+      field('Number', payload.number);
+      return ['phone', 'Phone number', fields];
+    case 'geo':
+      field('Latitude', payload.lat);
+      field('Longitude', payload.lon);
+      return ['place', 'Location', fields];
+    case 'crypto':
+      field('Scheme', payload.scheme);
+      field('Address', payload.address);
+      field('Amount', payload.amount);
+      return ['payment', 'Payment address', fields];
+    default:
+      return ['text', 'Text', fields];
+  }
+}
+
+// The clipboard API first. A frame that refuses it still allows the older command.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const focused = document.activeElement;
+    const area = element('textarea', 'offstage');
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    const exact = (event) => { // a text area changes line ends: hand over the text itself
+      event.clipboardData.setData('text/plain', text);
       event.preventDefault();
-      event.stopPropagation();
-      view.dropZone.classList.remove('dragging');
-      var files = event.dataTransfer ? event.dataTransfer.files : null;
-      if (!files || files.length === 0) {
-        scans += 1;
-        show('error', 'Input error: the drop held no file. Drop an image file.', { error: 'input' });
+    };
+    document.addEventListener('copy', exact);
+    const done = document.execCommand('copy');
+    document.removeEventListener('copy', exact);
+    area.remove();
+    focused?.focus({ preventScroll: true });
+    if (!done) throw new Error('the browser refused the copy');
+  }
+}
+
+// The bytes of a picture of the gallery, once they are known to be that picture. A preview that went
+// to sleep can answer with a web page in its place: that is a picture that did not load, never one
+// the scanner refused.
+async function checkedPicture(blob, sha256) {
+  if (!blob.type.startsWith('image/')) throw new Error('the server did not send the picture');
+  if (globalThis.crypto?.subtle) { // browsers offer it on https and on this computer only
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
+    const found = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    if (found !== sha256) throw new Error('the server sent another file in its place');
+  }
+  return blob;
+}
+
+// engine: a promise of { scan(bytes, profile) }, which resolves to { ok: true, report, ms } or
+//   { ok: false, phase: 'load' or 'scan', error: { name, message, code, qrs } }.
+// openPicture(name): a promise of the Blob of a picture of the gallery.
+// pictureUrl(name, small): the address the page shows that picture from.
+function startPage({ engine, openPicture, pictureUrl }) {
+  const byId = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const view = {
+    scanner: byId('scanner'), stage: byId('drop-zone'), photo: byId('photo'),
+    image: byId('preview-image'), outlines: byId('outlines'), tags: byId('outline-tags'),
+    file: byId('file'), paste: byId('paste'), hint: byId('hint'), gallery: byId('gallery'),
+    result: byId('result'), headline: byId('headline'), detail: byId('detail'),
+    cards: byId('detections'), next: byId('next'), notice: byId('notice'), choices: byId('profile-choice'),
+    profile: byId('profile'), profileHint: byId('profile-hint'),
+    report: byId('report-details'), json: byId('report-json'),
+    compare: byId('compare'), compareStatus: byId('compare-status'), compareTable: byId('compare-table'),
+  };
+  let ready = null; // the engine, once it has loaded
+  let failed = false; // it did not load, and will not before the page is reloaded
+  let scans = 0; // scans started; a reply is shown only while its scan is the latest
+  let chosen = null; // what to scan: { name, scene, alt, open(), unread(error) }
+  let shown = null; // the one whose image is on the page
+  let previewUrl = null;
+  let compared = null; // the picture the comparison table is about
+
+  // One place writes the result region: its state, what it says, the cards and the report.
+  function show(state, headline, detail = '', { cards = null, next = null, report = null, keep = false, error, code } = {}) {
+    view.scanner.dataset.state = state;
+    view.result.dataset.state = state;
+    view.result.dataset.scan = String(scans);
+    for (const [name, value] of Object.entries({ error, code })) {
+      if (value) view.result.dataset[name] = value; else delete view.result.dataset[name];
+    }
+    view.headline.textContent = headline;
+    view.detail.textContent = detail === '' ? '' : ` ${detail}`;
+    if (keep) return; // the cards and the report of the same picture stay until the new ones
+    view.json.textContent = report === null ? '' : JSON.stringify(report, null, 2);
+    view.report.hidden = report === null;
+    clearOutlines(view.outlines, view.tags);
+    // While the first cards are on their way, two empty ones hold their place: the page does not jump.
+    const pending = state === 'loading' || state === 'scanning';
+    view.cards.replaceChildren(...(cards ?? (pending ? [emptyCard(), emptyCard()] : [])));
+    view.next.hidden = next === null;
+    view.next.replaceChildren(...(next ?? []));
+  }
+
+  // What to do when a picture gave no code: the search that goes further, when there is one, then
+  // a better picture, then a picture of the gallery that works.
+  function nextSteps(source, profile) {
+    const steps = element('ul');
+    const step = (text, label, action) => {
+      const row = element('li', '', text);
+      if (label) {
+        const button = element('button', 'button', label);
+        button.type = 'button';
+        button.addEventListener('click', action);
+        row.append(element('br'), button);
+      }
+      steps.append(row);
+    };
+    if (profile !== 'full') {
+      step(`The ${PROFILES[profile][0].toLowerCase()} search does not try everything.`, 'Run the thorough search', () => selectProfile('full'));
+    }
+    if (source.scene === null) {
+      step('Take the picture closer and straight, without glare, and keep the plain margin around the code.',
+        'Choose another image', () => view.file.click());
+    }
+    const sample = view.gallery.querySelector('[data-picture]');
+    if (source.scene !== sample.dataset.picture) {
+      step('See what a scan shows on a picture that holds two codes.', `Scan the ${sample.dataset.title} picture`,
+        () => choosePicture(sample, true));
+    }
+    return steps.children.length === 0 ? null : [element('h3', '', 'What to try next'), steps];
+  }
+
+  // The card under the pointer or the focus and its outline light up together; the rest steps back.
+  function pointAt(index) {
+    for (const layer of [view.outlines, view.tags]) {
+      for (const node of layer.querySelectorAll('[data-code]')) {
+        node.classList.toggle('dim', index !== null && node.dataset.code !== String(index));
+        node.classList.toggle('lit', node.dataset.code === String(index));
+      }
+    }
+    for (const card of view.cards.children) {
+      card.classList.toggle('lit', card.dataset.code === String(index));
+    }
+  }
+
+  // A thing that scrolls under a pointer at rest is not pointed at: only a movement counts.
+  function pointsTo(node, index) {
+    node.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'touch' && (event.movementX !== 0 || event.movementY !== 0)) pointAt(index);
+    });
+    node.addEventListener('pointerleave', () => pointAt(null));
+    // Chrome puts a shape that listens to the focus on the way of the Tab key, without a name.
+    if (node instanceof SVGElement) return;
+    node.addEventListener('focusin', () => pointAt(index));
+    node.addEventListener('focusout', () => pointAt(null));
+  }
+
+  function copyButton(text, source, label, what) {
+    const button = element('button', 'button copy');
+    const words = element('span', '', label);
+    let timer = null;
+    button.type = 'button';
+    button.append(words, element('span', 'offstage', ` ${what}`));
+    button.addEventListener('click', async () => {
+      let done = true;
+      try { await copyText(text); } catch { done = false; }
+      if (!done) getSelection().selectAllChildren(source);
+      button.dataset.done = String(done);
+      words.textContent = done ? 'Copied' : 'Not copied';
+      view.notice.textContent = done ? `Copied ${what}.`
+        : 'The browser refused the copy. The text is selected: copy it with the keyboard.';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        delete button.dataset.done;
+        words.textContent = label;
+        view.notice.textContent = '';
+      }, 2000);
+    });
+    return button;
+  }
+
+  // One card: what the content is, the format, the exact text and what can be done with it. With
+  // several codes, the number on the card is the one beside its outline.
+  function renderCard(detection, index, detections, report) {
+    const text = record(detection.content).text;
+    const known = typeof text === 'string' && text !== '';
+    const [picture, title, fields, note] = known ? describeContent(detection) : ['text', 'No text', []];
+    const places = list(detection.occurrences).length;
+    const card = element('li', `card ${MATRIX.includes(detection.symbology) ? 'matrix' : 'linear'}`);
+    card.dataset.code = String(index + 1);
+    card.tabIndex = -1;
+    card.style.setProperty('--turn', String(Math.min(index, 7)));
+
+    const head = element('div', 'card-head');
+    const badge = element('span', 'kind');
+    badge.append(icon(picture));
+    const names = element('div', 'names');
+    names.append(element('h3', '', title),
+      element('p', 'symbology', FORMATS[detection.symbology] ?? String(detection.symbology)));
+    head.append(badge, names);
+    if (detections.length > 1) head.append(element('span', 'tag', String(index + 1)));
+    card.append(head);
+    if (places > 1) card.append(element('p', 'muted', `In ${places} places on the image.`));
+    if (!known) {
+      card.append(element('p', 'muted', 'This code holds no text.'));
+      return card;
+    }
+
+    const value = element('pre', 'value', text);
+    if (fields.length > 0) {
+      const facts = element('dl', 'fields');
+      for (const [label, content] of fields) {
+        const row = element('div');
+        const said = element('dd', '', content);
+        row.append(element('dt', '', label), said);
+        if (label === 'Network' || label === 'Password') {
+          const cell = element('dd', 'cell');
+          cell.append(copyButton(content, said, 'Copy', `the ${label.toLowerCase()}`));
+          row.append(cell);
+        }
+        facts.append(row);
+      }
+      card.append(facts);
+    }
+    card.append(value);
+    if (note) card.append(element('p', 'muted', note));
+
+    const actions = element('div', 'card-actions');
+    const address = webAddress(text);
+    if (address !== null) {
+      // The host is the one the browser goes to, whatever the text looks like.
+      const link = element('a', 'button open', `Open ${address.host}`);
+      link.href = address.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer nofollow';
+      link.append(element('span', 'offstage', ' in a new tab'));
+      actions.append(link);
+    }
+    actions.append(copyButton(text, value, fields.length > 0 ? 'Copy all' : 'Copy',
+      detections.length > 1 ? `the text of code ${index + 1}` : 'the text'));
+    card.append(actions);
+
+    // The score judges the first code, and only some profiles compute one. null is not zero.
+    const score = record(report.score);
+    if (index === 0 && typeof score.value === 'number') {
+      const quality = element('div', 'quality');
+      const meter = element('meter');
+      Object.assign(meter, { min: 0, max: 100, value: score.value });
+      meter.setAttribute('aria-hidden', 'true');
+      quality.append(element('span', '', `Scan quality ${score.value} out of 100, ${score.grade}`), meter);
+      card.append(quality);
+    }
+    pointsTo(card, index + 1);
+    return card;
+  }
+
+  function showReport(reply, source, profile, orientation, again) {
+    const { report } = reply;
+    const detections = list(report.detections);
+    const whole = isComplete(report);
+    const { naturalWidth: width, naturalHeight: height, hidden } = view.image;
+    const size = hidden || !width ? '' : `, ${width}\u00a0×\u00a0${height} pixels`;
+    const where = `in ${source.name}${size}, in\u00a0${duration(reply.ms)}.`;
+    view.cards.classList.toggle('again', again);
+    if (detections.length === 0) {
+      show(whole ? 'empty' : 'inconclusive', whole ? 'No code found' : 'No code listed', whole
+        ? where
+        : `in ${source.name}, but the scan stopped before its end, so the image may still hold one.`,
+      { report, next: nextSteps(source, profile) });
+    } else {
+      show('result', `${plural(detections.length)} found`, `${where}${whole ? '' : ' The image may hold more.'}`, {
+        report, cards: detections.map((row, index, rows) => renderCard(row, index, rows, report)),
+      });
+      if (!hidden) {
+        drawOutlines(view.outlines, view.tags, view.image, detections, orientation,
+          (row) => MATRIX.includes(row.symbology));
+        for (const shape of view.outlines.querySelectorAll('[data-code]')) {
+          pointsTo(shape, Number(shape.dataset.code));
+          const head = view.cards.children[Number(shape.dataset.code) - 1].querySelector('.card-head');
+          const said = SHAPES.find(([name]) => shape.classList.contains(name))?.[1];
+          if (said && !head.nextElementSibling?.classList.contains('line-note')) head.after(element('p', 'muted line-note', said));
+        }
+        for (const tag of view.tags.children) {
+          pointsTo(tag, Number(tag.dataset.code));
+          tag.addEventListener('click', () => {
+            const card = view.cards.children[Number(tag.dataset.code) - 1];
+            card.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
+            card.focus({ preventScroll: true });
+          });
+        }
+      }
+      // A long text scrolls inside its card: the keyboard must reach it.
+      for (const value of view.cards.querySelectorAll('.value')) {
+        if (value.scrollHeight > value.clientHeight + 1) value.tabIndex = 0;
+      }
+    }
+    view.json.dataset.scan = String(scans);
+    view.json.dataset.profile = profile;
+  }
+
+  // A loading error, an input the scanner refused and a scanner fault are told apart from each
+  // other and from an empty result. Each one says what to do next.
+  function showError(reply, source, profile) {
+    const error = record(reply.error);
+    const { name } = source;
+    view.json.dataset.scan = String(scans);
+    view.json.dataset.profile = profile;
+    if (reply.phase === 'size') {
+      show('error', 'This image is too large', `${name} is larger than 32 MiB. Choose a smaller image.`, { error: 'input' });
+    } else if (reply.phase === 'read') {
+      show('error', source.scene === null ? 'The file could not be read' : 'The picture did not load',
+        source.unread(error), { error: 'input' });
+    } else if (reply.phase === 'load') {
+      show('error', 'The scanner did not load', `Nothing was scanned. Reload the page to try again. (${error.message})`,
+        { error: 'loading', code: error.code });
+    } else if (error.qrs) {
+      show('error', 'This file cannot be scanned', `${name} ${REFUSED[error.qrs] ?? `was refused: ${error.message}`} (${error.qrs})`,
+        { error: 'input', code: error.qrs });
+    } else {
+      show('error', 'The scanner stopped', `It stopped while scanning ${name}. Reload the page before scanning again. (${error.message})`,
+        { error: 'fault', code: error.code });
+    }
+  }
+
+  // Bring the picture and the first card into the window by the shortest way, and only when a part
+  // of them is outside.
+  function bringIntoView() {
+    const margin = 12;
+    const { top } = view.stage.getBoundingClientRect();
+    const last = view.cards.firstElementChild ?? view.headline;
+    const bottom = Math.max(last.getBoundingClientRect().bottom, view.stage.getBoundingClientRect().bottom);
+    const room = window.innerHeight;
+    if (top >= 0 && bottom <= room) return;
+    const fits = bottom - top + 2 * margin <= room;
+    window.scrollBy({ top: fits && top >= margin ? bottom - room + margin : top - margin,
+      behavior: calm() ? 'auto' : 'smooth' });
+  }
+
+  // The page takes the hue of the picture. Only the hue and its strength change: the lightness of
+  // each surface is fixed in the style sheet, so the text keeps its contrast.
+  function light({ hue, chroma }) {
+    root.style.setProperty('--hue', String(hue));
+    root.style.setProperty('--chroma', String(chroma));
+  }
+
+  // Shows a picture. The promise settles once the browser has drawn it, or has said that it cannot.
+  function display(source, address) {
+    if (shown === source) return source.displayed;
+    shown = source;
+    view.image.alt = source.alt;
+    view.image.hidden = false;
+    view.photo.classList.remove('unseen');
+    source.displayed = (async () => {
+      if (view.image.getAttribute('src') !== address) {
+        view.image.removeAttribute('srcset');
+        view.image.src = address;
+      }
+      try {
+        await view.image.decode();
+      } catch {
+        if (shown !== source) return;
+        view.image.hidden = true;
+        view.photo.classList.add('unseen');
         return;
       }
-      chooseFile(files[0], files.length > 1 ? ' (the first of ' + files.length + ' dropped files)' : '');
+      if (shown !== source) return;
+      const { naturalWidth: width, naturalHeight: height } = view.image;
+      view.photo.style.setProperty('--w', String(width));
+      view.photo.style.setProperty('--h', String(height));
+      if (source.scene === null) light(colourOf(view.image));
+    })();
+    return source.displayed;
+  }
+
+  // Scan what is chosen, with the selected profile. byHand: the visitor just chose it, so the page
+  // brings the result into view.
+  async function scanChosen(byHand) {
+    const source = chosen;
+    const profile = view.profile.value;
+    const again = shown === source;
+    scans += 1;
+    const serial = scans;
+    for (const button of view.gallery.querySelectorAll('[data-picture]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.picture === source.scene));
+    }
+    say(null);
+    // A picture of the gallery is on the page at once, from its own address.
+    if (source.scene !== null) display(source, pictureUrl(source.scene, false));
+    if (failed) {
+      show('error', 'The scanner did not load', 'Nothing was scanned. Reload the page to try again.', { error: 'loading' });
+      return;
+    }
+    if (ready === null) show('loading', 'Loading the scanner…', `Next: ${source.name}.`); // scanned once it has loaded
+    else show('scanning', 'Scanning…', `${source.name}, ${PROFILES[profile][0].toLowerCase()} search.`, { keep: again });
+
+    let reply;
+    let orientation = 1;
+    try {
+      const blob = await source.open();
+      if (serial !== scans) return;
+      if (blob.size > MAX_BYTES) {
+        reply = { ok: false, phase: 'size' };
+      } else {
+        if (source.scene === null && shown !== source) {
+          if (previewUrl !== null) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(blob);
+          display(source, previewUrl);
+        }
+        if (ready === null) return;
+        const bytes = await blob.arrayBuffer();
+        orientation = orientationOf(bytes);
+        reply = await ready.scan(bytes, profile);
+      }
+    } catch (error) {
+      reply = { ok: false, phase: 'read', error: { message: String(error?.message ?? error) } };
+    }
+    if (serial !== scans) return; // a newer picture or profile replaced this scan
+    if (reply.ok) await source.displayed; // the outlines need the size of the image
+    if (serial !== scans) return;
+    if (reply.ok) showReport(reply, source, profile, orientation, again);
+    else showError(reply, source, profile);
+    if (byHand) bringIntoView();
+  }
+
+  function chooseFile(file, name = file.name) {
+    chosen = {
+      name, scene: null, alt: `The chosen image, ${name}`, open: async () => file,
+      unread: () => `${name} could not be read. Choose it again.`,
+    };
+    scanChosen(true);
+  }
+
+  function choosePicture(button, byHand) {
+    const { picture, title, hue, chroma, sha256 } = button.dataset;
+    light({ hue, chroma });
+    chosen = {
+      name: `the ${title} picture`, scene: picture, alt: button.dataset.alt,
+      open: async () => checkedPicture(await openPicture(picture), sha256),
+      unread: (error) => `Nothing was scanned, because ${error.message}. Reload the page to try again.`,
+    };
+    scanChosen(byHand);
+  }
+
+  // The line under the buttons: its own text, or what just went wrong with a paste.
+  function say(text) {
+    view.hint.textContent = text ?? view.hint.dataset.text;
+    view.hint.toggleAttribute('data-said', text !== null);
+  }
+
+  const isImage = (type) => /^image\//.test(type);
+
+  async function pasteImage() {
+    try {
+      for (const item of await navigator.clipboard.read()) {
+        const type = item.types.find(isImage);
+        if (type) {
+          chooseFile(await item.getType(type), 'the pasted image');
+          return;
+        }
+      }
+      say('The clipboard holds no image. Copy one, then paste it here.');
+    } catch {
+      say('The browser did not hand over the clipboard. Press Ctrl+V, or ⌘V on a Mac.');
+    }
+  }
+
+  // The three profiles on the picture of the page, when the comparison is opened.
+  async function compareProfiles() {
+    if (!view.compare.open || chosen === null || ready === null || compared === chosen) return;
+    const source = chosen;
+    compared = source;
+    view.compareStatus.dataset.state = 'scanning';
+    view.compareStatus.textContent = `Scanning ${source.name} with each search…`;
+    try {
+      const bytes = await (await source.open()).arrayBuffer();
+      for (const row of view.compareTable.querySelectorAll('tr[data-profile]')) {
+        const reply = await ready.scan(bytes.slice(0), row.dataset.profile);
+        if (compared !== source) return;
+        const [codes, time] = row.querySelectorAll('td');
+        if (!reply.ok) throw new Error(reply.error.message);
+        const found = list(reply.report.detections);
+        row.dataset.codes = JSON.stringify(found.map((one) => `${one.symbology}:${record(one.content).text}`).sort());
+        row.dataset.engine = String(record(reply.report.versions).scanner);
+        row.dataset.complete = String(isComplete(reply.report));
+        codes.textContent = found.length === 0 ? 'none'
+          : found.map((one) => FORMATS[one.symbology] ?? String(one.symbology)).join(', ');
+        time.textContent = duration(reply.ms);
+      }
+      view.compareStatus.dataset.state = 'done';
+      view.compareStatus.textContent = `The codes read in ${source.name}, and the time each scan took on this device.`;
+    } catch (error) {
+      compared = null;
+      view.compareStatus.dataset.state = 'error';
+      view.compareStatus.textContent = `The comparison stopped: ${error.message}`;
+    }
+  }
+
+  // The same choice in the three buttons and in the #profile list.
+  function selectProfile(profile) {
+    view.profile.value = profile;
+    view.choices.querySelector(`input[value="${profile}"]`).checked = true;
+    view.profileHint.textContent = PROFILES[profile][1];
+    if (chosen !== null) scanChosen(false);
+  }
+
+  view.hint.dataset.text = view.hint.textContent;
+  // Where a page cannot name its pictures in its markup, they get their addresses here.
+  const opening = view.gallery.querySelector('[data-picture]').dataset;
+  if (!view.image.hasAttribute('src')) view.image.src = pictureUrl(opening.picture, false);
+  for (const button of view.gallery.querySelectorAll('[data-picture]')) {
+    const small = button.querySelector('img');
+    if (!small.hasAttribute('src')) small.src = pictureUrl(button.dataset.picture, true);
+    button.addEventListener('click', () => choosePicture(button, true));
+  }
+  view.file.addEventListener('change', () => {
+    const file = view.file.files?.[0];
+    if (file) chooseFile(file);
+    view.file.value = ''; // the same file can be chosen again
+  });
+  if (navigator.clipboard?.read) {
+    view.paste.hidden = false;
+    view.paste.addEventListener('click', pasteImage);
+  }
+  window.addEventListener('paste', (event) => {
+    const file = [...(event.clipboardData?.files ?? [])].find(({ type }) => isImage(type));
+    if (!file) return;
+    event.preventDefault();
+    chooseFile(file, 'the pasted image');
+  });
+
+  // The whole page takes a dropped file, and the picture shows it while the file is over the page.
+  let over = 0;
+  const holdsFile = (event) => [...(event.dataTransfer?.types ?? [])].includes('Files');
+  const settle = () => { over = 0; view.scanner.classList.remove('dragging'); };
+  window.addEventListener('dragenter', (event) => {
+    if (!holdsFile(event)) return;
+    over += 1;
+    view.scanner.classList.add('dragging');
+  });
+  window.addEventListener('dragleave', (event) => {
+    if (!holdsFile(event)) return;
+    over -= 1;
+    if (over <= 0) settle();
+  });
+  window.addEventListener('dragover', (event) => event.preventDefault());
+  window.addEventListener('drop', (event) => {
+    event.preventDefault();
+    settle();
+    const file = event.dataTransfer?.files?.[0];
+    if (file) chooseFile(file);
+  });
+
+  view.profile.addEventListener('change', () => selectProfile(view.profile.value));
+  for (const input of view.choices.querySelectorAll('input')) {
+    input.addEventListener('change', () => selectProfile(input.value));
+  }
+  view.compare.addEventListener('toggle', compareProfiles);
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    const source = byId(button.dataset.copy);
+    button.replaceWith(copyButton(source.textContent, source, 'Copy', button.dataset.what));
+  }
+
+  show('loading', 'Loading the scanner…');
+  // The first picture of the gallery is the one on the page: it is scanned as soon as the scanner
+  // has loaded, unless the visitor was faster or asked the browser to save data.
+  engine.then((loaded) => {
+    ready = loaded;
+    if (chosen !== null) scanChosen(true);
+    else if (navigator.connection?.saveData) show('ready', 'Ready to scan', 'Press a picture, or choose one of yours.');
+    else choosePicture(view.gallery.querySelector('[data-picture]'), false);
+  }, (error) => {
+    failed = true;
+    show('error', 'The scanner did not load', `Nothing was scanned. Reload the page to try again. (${error.message})`,
+      { error: 'loading', code: error.code });
+  });
+}
+
+  function start() {
+    const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
+    showPackage();
+    startPage({
+      engine: loadEngine(),
+      pictureUrl,
+      async openPicture(name) {
+        const response = await fetch(pictureUrl(name, false));
+        if (!response.ok) throw new Error(`the server answered HTTP ${response.status}`);
+        return response.blob();
+      },
     });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
-}());
+})();
