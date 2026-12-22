@@ -38,6 +38,10 @@ next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, bot
 name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
 that tag then carries.
 
+Updated on 2026-12-22: `v0.3.7` has been on the plugin repository since that day, at commit
+`b0148de`. It starts the MCP server 0.4.0 and carries skill 0.2.6, both MIT, on engine 0.14.0
+(`MIT AND Apache-2.0`). The values to send below now name `v0.3.7` and MCP 0.4.0.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
@@ -73,14 +77,14 @@ consistency check.
 | GitHub repository | `qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Plugin path inside the repository | leave empty (root) |
 | Ref to review | leave empty |
-| Commit SHA to review | the commit of tag `v0.3.6` (see the note above) |
-| Version | `0.3.6` |
+| Commit SHA to review | the commit of tag `v0.3.7` (see the note above) |
+| Version | `0.3.7` |
 | License identifier | `MIT` |
 | Author name | `QR Code AI` |
 | Author URL | `https://qrcode-ai.com/` |
 | Homepage URL | `https://qrcode-ai.com/` |
 | Keywords | `qr-code`, `barcode`, `qr-scanner`, `barcode-scanner`, `mcp`, `agent-skill` (one per line) |
-| Additional notes for reviewers | Scanning runs on the user's computer. The MCP server is started with `npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7`, pinned to an exact version. The plugin source is MIT, and so are the published MCP server 0.3.7 and engine 0.13.0 it starts. |
+| Additional notes for reviewers | Scanning runs on the user's computer. The MCP server is started with `npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0`, pinned to an exact version. The plugin source is MIT, and so are the published MCP server 0.4.0 and engine 0.14.0 it starts. |
 
 The keywords are lowercase and hyphenated because the form asks for lowercase tags. The manifest
 keeps its own spaced keywords.

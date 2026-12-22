@@ -38,6 +38,12 @@ next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, bot
 name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
 that tag then carries.
 
+Updated on 2026-12-22: `v0.3.7` has been on the plugin repository since that day, at commit
+`b0148de`. It starts the MCP server 0.4.0 and carries skill 0.2.6, both MIT, on engine 0.14.0
+(`MIT AND Apache-2.0`). The values to send below now name `v0.3.7` and MCP 0.4.0.
+The two `validate.py` runs, the local install and the session that the pull request text reports
+were made on an earlier commit: run them again on this one before you send it.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
@@ -80,7 +86,7 @@ Branch from `main` of the owner's fork. The diff, after `validate.py --fix` sort
 +    {
 +      "source": "url",
 +      "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin.git",
-+      "sha": "f37ab720795a7a15f27d5a00c302afdb321b9b3d"
++      "sha": "b0148de45360e0eb8f9841a3b36775c17bb6381a"
      }
    ]
  }
@@ -96,9 +102,9 @@ PR body (their template):
 ## Summary
 
 Adds QR Code & Barcode Scanner as an optional third-party plugin, pinned to commit
-f37ab720795a7a15f27d5a00c302afdb321b9b3d of qrcode-ai-com/qrcode-barcode-scanner-plugin. It reads
+b0148de45360e0eb8f9841a3b36775c17bb6381a of qrcode-ai-com/qrcode-barcode-scanner-plugin. It reads
 QR codes and barcodes in local images through a skill and a local MCP server pinned to
-@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7. Scanning runs on the user's computer and needs no
+@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0. Scanning runs on the user's computer and needs no
 credential.
 
 `python3 scripts/validate.py --fix` and `python3 scripts/validate.py --fetch` pass. Installed with

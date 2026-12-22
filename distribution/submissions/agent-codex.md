@@ -39,6 +39,10 @@ next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, bot
 name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
 that tag then carries.
 
+Updated on 2026-12-22: `v0.3.7` has been on the plugin repository since that day, at commit
+`b0148de`. It starts the MCP server 0.4.0 and carries skill 0.2.6, both MIT, on engine 0.14.0
+(`MIT AND Apache-2.0`). The values to send below now name `v0.3.7` and MCP 0.4.0.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |

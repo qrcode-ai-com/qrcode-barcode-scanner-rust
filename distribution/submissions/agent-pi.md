@@ -38,6 +38,10 @@ next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, bot
 name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
 that tag then carries.
 
+Updated on 2026-12-22: `v0.3.7` has been on the plugin repository since that day, at commit
+`b0148de`. It starts the MCP server 0.4.0 and carries skill 0.2.6, both MIT, on engine 0.14.0
+(`MIT AND Apache-2.0`). The values to send below now name `v0.3.7` and MCP 0.4.0.
+
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
@@ -61,13 +65,13 @@ Mechanism: no form and no pull request. The gallery indexes npm packages that ca
 
 ## What the listing needs
 
-A first npm publication of `@qrcode-ai-com/qrcode-barcode-scanner-plugin` 0.3.6 by the owner.
+A first npm publication of `@qrcode-ai-com/qrcode-barcode-scanner-plugin` 0.3.7 by the owner.
 Publishing is outside what this preparation may do, and the scope's npm account needs the owner's
 OTP. No publish workflow exists for this package in either repository.
 
 If the owner decides to publish:
 
-1. From a clean clone of `qrcode-ai-com/qrcode-barcode-scanner-plugin` at tag `v0.3.6`, check the
+1. From a clean clone of `qrcode-ai-com/qrcode-barcode-scanner-plugin` at tag `v0.3.7`, check the
    file list with `npm pack --dry-run`.
 2. Run `npm publish --access public` and enter the OTP.
 3. Optionally, on npmjs.com, add a trusted publisher for a future release workflow so that later
