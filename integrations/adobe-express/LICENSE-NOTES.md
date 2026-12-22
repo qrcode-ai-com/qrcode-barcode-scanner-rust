@@ -19,21 +19,21 @@ from these parts. Its `NOTICE.md` lists them again inside the package.
 
 | Files in the package | What they are | Version | License |
 | --- | --- | --- | --- |
-| `manifest.json`, `index.html`, `index.js`, `image.js`, `results.js`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.3 | MIT, in `LICENSE-MIT.txt` |
-| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.3, engine 0.13.0 | MIT for the worker code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
-| `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.13.0 | |
-| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.3 | |
+| `manifest.json`, `index.html`, `index.js`, `image.js`, `results.js`, `i18n.js`, `messages.js`, `regions.js`, `regions-data.js`, `panel-palm.png`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.9 | MIT, in `LICENSE-MIT.txt` |
+| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.9, engine 0.14.0 | MIT for the worker code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
+| `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.0 | |
+| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.9 | |
 
 The package as a whole is distributed under `MIT AND Apache-2.0`: the add-on's code and the
 engine's project-authored source are MIT, and Apache-2.0 covers the GS1 Barcode Syntax Dictionary
-the engine 0.13.0 holds, the tables and checks generated or rewritten from it, and its reader parts
+the engine 0.14.0 holds, the tables and checks generated or rewritten from it, and its reader parts
 derived from rxing. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with
 the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under
 AGPL-3.0-or-later, were never submitted.
 
 The engine module inside `scanner-worker.js` is the one of the published npm package, byte for byte:
-SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef`, built from revision
-`fd5df49c1a10168c867a337c5834b57b718274f0` (tag `v0.13.0`) of this repository. Only its loader changes, so that it
+SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`, built from revision
+`2cf442052d9c0da247a7e80f6f87db4a28c0314a` (tag `v0.14.0`) of this repository. Only its loader changes, so that it
 takes the module from the file instead of fetching it. The engine's source is that
 revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>, named in `NOTICE.md`.
 
@@ -41,8 +41,7 @@ revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>, name
 
 The panel imports the Adobe Express add-on SDK from `https://express.adobe.com/static/add-on-sdk/sdk.js`
 when it runs, as Adobe's documentation shows. The SDK is Adobe's, served by Adobe, and no copy of
-it is in this folder or in the package. The build checks that the panel names no other remote
-address.
+it is in this folder or in the package. The panel only imports code from this SDK and its own files. The links to QR Code AI tools open on request.
 
 So the package combines no code under another vendor's license, and `MIT AND Apache-2.0` applies
 to it as it is. Adobe's developer terms, which the owner accepts in the Adobe Express distribution flow,

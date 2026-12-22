@@ -178,7 +178,7 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.12.3 reads these 19 formats, and codes of different formats in one image come back in one report.
+The WebAssembly module of engine 0.14.0 reads these 20 formats, and codes of different formats in one image come back in one report.
 
 - QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode

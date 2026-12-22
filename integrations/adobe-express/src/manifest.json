@@ -1,7 +1,6 @@
 {
   "testId": "qrcode-barcode-scanner",
-  "name": "QR Code & Barcode Scanner",
-  "version": "0.1.3",
+  "version": "0.1.9",
   "manifestVersion": 2,
   "requirements": {
     "apps": [
@@ -16,7 +15,12 @@
     {
       "type": "panel",
       "id": "panel1",
-      "main": "index.html"
+      "main": "index.html",
+      "permissions": {
+        "sandbox": [
+          "allow-popups"
+        ]
+      }
     }
   ]
 }

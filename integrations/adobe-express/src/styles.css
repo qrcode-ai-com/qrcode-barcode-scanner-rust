@@ -37,7 +37,7 @@ legend, .field { font-weight: 700; padding: 0; margin-bottom: 4px; }
 .optional { font-weight: 400; color: var(--muted); }
 .segments { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .segments label { text-align: center; padding: 6px 0; cursor: pointer; }
-.segments label + label { border-left: 1px solid var(--line); }
+.segments label + label { border-inline-start: 1px solid var(--line); }
 .segments input { position: absolute; opacity: 0; }
 .segments label:has(input:checked) { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
 .segments label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
@@ -58,3 +58,21 @@ button:disabled, .button[aria-disabled="true"] { opacity: 0.45; cursor: default;
 #report pre { max-height: 300px; overflow: auto; font-size: 11px; white-space: pre-wrap; word-break: break-all; }
 footer { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
 .source { user-select: text; }
+
+.language { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.language select { max-width: 100%; min-width: 0; font: inherit; color: var(--fg); background: var(--field); border-radius: 6px; padding: 5px; }
+main { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+#expected { min-width: 0; }
+.button:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+:root[data-theme="dark"] .badge { color: #141414; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { flex: 0 0 40px; border-radius: 9px; }
+.brand h1 { font-size: 17px; line-height: 1.25; }
+
+#web-tools { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+#web-tools summary { cursor: pointer; font-weight: 600; padding-block: 4px; }
+#web-tools ul { list-style: none; padding: 0; margin: 4px 0 0; }
+#web-tools li:nth-child(odd):not(:first-child) { border-block-start: 1px solid var(--line); margin-block-start: 4px; padding-block-start: 4px; }
+#web-tools a { display: block; padding-block: 6px; color: #284ac9; text-underline-offset: 3px; }
+:root[data-theme="dark"] #web-tools a { color: #a4bbff; }
+#web-tools a:focus-visible, #web-tools summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

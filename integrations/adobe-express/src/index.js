@@ -10,6 +10,8 @@
 // .detection[data-symbology] .text each decoded text, and #report-json the report of the first
 // image with data-scan and data-profile.
 import addOnUISdk from 'https://express.adobe.com/static/add-on-sdk/sdk.js';
+import { matchRegion, populateChoices, updateTools } from './regions.js';
+import { resolveLocale, translate } from './i18n.js';
 import { MAX_BYTES, SUPPORTED, imageFormat } from './image.js';
 import { DEFAULT_PROFILE, PROFILES, combinedState, describeDetections } from './results.js';
 
@@ -63,29 +65,45 @@ function setBusy(value) {
   $('#choose-file').setAttribute('aria-disabled', String(value));
 }
 
+let hostLocale = null;
+let locale = 'en';
+let summaryText = () => t('loading');
+const t = (key, values) => translate(locale, key, values);
+
+function applyLocale() {
+  const selection = $('#language').value || hostLocale;
+  locale = resolveLocale(selection);
+  updateTools(selection);
+  document.documentElement.lang = locale;
+  document.documentElement.dir = ['ar', 'he'].includes(locale) ? 'rtl' : 'ltr';
+  document.title = t('title');
+  const automatic = matchRegion(hostLocale) || resolveLocale(hostLocale);
+  const detected = new Intl.DisplayNames([locale], { type: 'language' }).of(automatic);
+  $('#language').options[0].textContent = t('auto') + ' · ' + detected;
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  $('#summary').textContent = summaryText();
+  render();
+}
+
 function setState(state, summary) {
+  summaryText = summary;
   $('#result').dataset.state = state;
   $('#result').dataset.scan = String(scanNumber);
-  $('#summary').textContent = summary;
+  $('#summary').textContent = summaryText();
 }
 
 const FORMAT_NAMES = { png: 'PNG', jpeg: 'JPEG', webp: 'WebP', gif: 'GIF' };
-const KIND_NAMES = {
-  url: 'Link', wifi: 'Wi-Fi network', email: 'Email', sms: 'Text message', tel: 'Phone number',
-  geo: 'Location', gs1: 'GS1 element string', gs1_digital_link: 'GS1 Digital Link',
-  me_card: 'Contact (MECARD)', crypto: 'Payment address', v_card: 'Contact (vCard)',
-  v_event: 'Calendar event', text: 'Text',
-};
+function kindName(kind) {
+  if (kind === 'gs1_digital_link') return 'GS1 Digital Link';
+  if (kind === 'me_card' || kind === 'v_card') return t('contact') + (kind === 'me_card' ? ' (MECARD)' : ' (vCard)');
+  return t(kind);
+}
 
 function errorText(error) {
-  switch (error?.kind) {
-    case 'unsupported':
-      return `This file is in a format the scanner does not read (${String(error.detail).toUpperCase()}). It reads PNG, JPEG, WebP and GIF.`;
-    case 'too-large': return 'This file is larger than 32 MB, which this add-on does not read.';
-    case 'rendition': return `Adobe Express could not render the page: ${error.detail}`;
-    case 'engine': return `The scanner could not start: ${error.detail}`;
-    default: return `The scanner could not read this image: ${error?.detail ?? ''}`;
-  }
+  if (error?.kind === 'too-large') return t('tooLarge');
+  if (error?.kind === 'unsupported') return t('unsupported', { detail: String(error.detail).toUpperCase() });
+  const key = error?.kind === 'rendition' ? 'rendition' : error?.kind === 'engine' ? 'engineError' : 'scanError';
+  return t(key, { detail: error?.detail ?? '' });
 }
 
 function element(tag, attributes = {}, text = null) {
@@ -101,33 +119,36 @@ function render() {
   const expected = $('#expected').value;
   for (const item of lastItems) {
     const section = element('section', { class: 'item' });
+    const label = typeof item.label === 'function' ? item.label() : item.label;
     if (!item.report) {
-      section.append(element('h2', {}, item.label), element('p', { class: 'error' }, errorText(item.error)));
+      section.append(element('h2', { dir: 'auto' }, label), element('p', { class: 'error' }, errorText(item.error)));
       items.append(section);
       continue;
     }
-    const heading = `${item.label}: ${FORMAT_NAMES[item.format] ?? item.format}, ${Math.ceil(item.bytes / 1024)} KB`;
-    section.append(element('h2', {}, heading));
+    const heading = `${label}: ${FORMAT_NAMES[item.format] ?? item.format}, ${Math.ceil(item.bytes / 1024)} KiB`;
+    section.append(element('h2', { dir: 'auto' }, heading));
     const rows = describeDetections(item.report, expected);
-    if (rows.length === 0) section.append(element('p', { class: 'help' }, 'No code on this image.'));
+    if (rows.length === 0) section.append(element('p', { class: 'help' }, t('empty')));
     const list = element('ul', { class: 'detections' });
     for (const row of rows) {
       const li = element('li', { class: 'detection', 'data-symbology': row.symbology });
-      li.append(element('p', { class: 'format' }, `${row.format} · ${KIND_NAMES[row.kind]}`));
-      li.append(element('p', { class: 'text' }, row.shown));
+      li.append(element('p', { class: 'format' }, `${row.format} · ${kindName(row.kind)}`));
+      li.append(element('p', { class: 'text', dir: 'auto' }, row.shown));
       if (row.matches !== null) {
-        li.append(element('p', { class: `badge ${row.matches ? 'match' : 'differ'}` }, row.matches ? 'Matches' : 'Differs'));
+        li.append(element('p', { class: `badge ${row.matches ? 'match' : 'differ'}` }, t(row.matches ? 'matches' : 'differs')));
       }
       if (row.hidden > 0) {
-        li.append(element('p', { class: 'help' }, `${row.hidden} invisible character${row.hidden === 1 ? ' is' : 's are'} shown by ${row.hidden === 1 ? 'its' : 'their'} code point.`));
+        li.append(element('p', { class: 'help' }, t('hidden', { count: row.hidden })));
       }
-      if (row.lossy) li.append(element('p', { class: 'help' }, 'Some bytes are not text in a known character set.'));
+      if (row.lossy) li.append(element('p', { class: 'help' }, t('lossy')));
       list.append(li);
     }
     section.append(list);
     items.append(section);
   }
-  const first = lastItems.find((item) => item.report)?.report ?? null;
+  const firstItem = lastItems.find((item) => item.report);
+  const first = firstItem?.report ?? null;
+  $('#report-image').textContent = typeof firstItem?.label === 'function' ? firstItem.label() : firstItem?.label ?? '';
   const report = $('#report-json');
   report.textContent = first ? JSON.stringify(first, null, 2) : '';
   report.dataset.scan = first ? String(scanNumber) : '0';
@@ -143,7 +164,7 @@ async function renditions(range, label) {
     constants.RenditionIntent.preview,
   );
   return Promise.all(pages.slice(0, MAX_PAGES).map(async (page, index) => ({
-    label: label(index), bytes: new Uint8Array(await page.blob.arrayBuffer()),
+    label: () => label(index), bytes: new Uint8Array(await page.blob.arrayBuffer()),
   })));
 }
 
@@ -165,7 +186,7 @@ async function scan(source) {
   const chosen = profile();
   scanNumber += 1;
   setBusy(true);
-  setState('scanning', `Reading with the ${chosen} profile…`);
+  setState('scanning', () => t('reading', { profile: chosen[0].toUpperCase() + chosen.slice(1) }));
   lastItems = [];
   render();
   let images;
@@ -174,7 +195,7 @@ async function scan(source) {
   } catch (error) {
     lastItems = [];
     render();
-    setState('error', errorText({ kind: 'rendition', detail: String(error?.message ?? error) }));
+    setState('error', () => errorText({ kind: 'rendition', detail: String(error?.message ?? error) }));
     setBusy(false);
     return;
   }
@@ -184,14 +205,8 @@ async function scan(source) {
   lastProfile = chosen;
   const state = images.length === 0 ? 'empty' : combinedState(items);
   const count = items.reduce((sum, item) => sum + (item.report?.detections.length ?? 0), 0);
-  const summaries = {
-    result: `Found ${count} code${count === 1 ? '' : 's'}.`,
-    empty: 'No QR code or barcode found.',
-    inconclusive: 'The scan stopped at its time limit before it finished. Try the fast profile.',
-    error: errorText(items[0]?.error),
-  };
   render();
-  setState(state, summaries[state]);
+  setState(state, () => state === 'error' ? errorText(items[0]?.error) : t(state, { count }));
   setBusy(false);
 }
 
@@ -206,7 +221,16 @@ async function main() {
     input.addEventListener('change', () => { $('#profile').dataset.value = profile(); });
   }
   $('#expected').addEventListener('input', render);
+  const selector = $('#language');
+  populateChoices(selector);
+  selector.addEventListener('change', applyLocale);
   await addOnUISdk.ready;
+  hostLocale = addOnUISdk.app.ui.locale;
+  applyLocale();
+  addOnUISdk.app.on('localechange', (data) => {
+    hostLocale = data?.locale ?? addOnUISdk.app.ui.locale;
+    applyLocale();
+  });
   applyTheme(addOnUISdk.app.ui.theme);
   addOnUISdk.app.on('themechange', (data) => applyTheme(data.theme));
   try {
@@ -217,19 +241,19 @@ async function main() {
     about.dataset.wasmSha256 = engine.wasm_sha256;
     about.dataset.engineVersion = version;
   } catch (error) {
-    setState('error', errorText({ kind: 'engine', detail: String(error?.message ?? error) }));
+    setState('error', () => errorText({ kind: 'engine', detail: String(error?.message ?? error) }));
     return;
   }
   const { Range } = addOnUISdk.constants;
-  $('#scan-page').addEventListener('click', () => scan(() => renditions(Range.currentPage, () => 'This page')));
-  $('#scan-document').addEventListener('click', () => scan(() => renditions(Range.entireDocument, (index) => `Page ${index + 1}`)));
+  $('#scan-page').addEventListener('click', () => scan(() => renditions(Range.currentPage, () => t('page'))));
+  $('#scan-document').addEventListener('click', () => scan(() => renditions(Range.entireDocument, (index) => `${t('page')} ${index + 1}`)));
   $('#file').addEventListener('change', (event) => {
     const [file] = event.target.files;
     event.target.value = '';
     if (file) scan(async () => [{ label: file.name, bytes: new Uint8Array(await file.arrayBuffer()) }]);
   });
   setBusy(false);
-  setState('ready', '');
+  setState('ready', () => '');
 }
 
 main();

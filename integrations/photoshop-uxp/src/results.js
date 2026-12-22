@@ -24,6 +24,7 @@ const SYMBOLOGY_NAMES = {
   codabar: 'Codabar',
   itf: 'ITF',
   data_bar: 'GS1 DataBar',
+  data_bar_limited: 'GS1 DataBar Limited',
   data_bar_expanded: 'GS1 DataBar Expanded',
   telepen: 'Telepen',
 };
