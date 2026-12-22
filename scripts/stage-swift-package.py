@@ -39,6 +39,7 @@ tree, and writes into an empty OUT the whole tree of the satellite:
     engine commit;
   - README.md (its relative links become links to this repository, and its install line names the
     pinned version), LICENSE-NOTES.md and `.gitignore`;
+  - `.spi.yml` and the front page of the documentation that the Swift Package Index builds and hosts;
   - LICENSE, LICENSING.md and the engine's notices (`LICENSE-APACHE-2.0`, `THIRD-PARTY.md`, the
     GS1 `NOTICE`), byte for byte from the pinned engine commit, the terms the binary target ships
     under;
@@ -77,6 +78,11 @@ GENERATED = "qrcode_ai_scanner_uniffi.swift"
 SOURCES = "Sources/QRCodeBarcodeScanner/" + GENERATED
 # The files of bindings/swift/package that the satellite carries as they are.
 COPIED = ("README.md", "LICENSE-NOTES.md", ".gitignore")
+# What the Swift Package Index builds the hosted documentation from: its configuration, and the front
+# page in the target's DocC catalog. A commit older than these files stages without them, so that
+# `verify` still reads a package published before them.
+DOCUMENTATION = {".spi.yml": ".spi.yml",
+                 "QRCodeBarcodeScanner.md": "Sources/QRCodeBarcodeScanner/QRCodeBarcodeScanner.docc/QRCodeBarcodeScanner.md"}
 # The terms LICENSE-NOTES.md states for the pinned engine, and where that engine declares them.
 TERMS = re.compile(r"For engine (\d+\.\d+\.\d+) this is `([^`]+)`")
 DECLARED = "crates/qrcode-ai-scanner-uniffi/Cargo.toml"
@@ -200,7 +206,7 @@ def staged(revision, generated, root=ROOT):
         raise Refused(f"the generated Swift comes from {build['engine']['tag']} {build['engine']['commit']}, "
                       f"not the pinned engine {pin['engine']['tag']} {pin['engine']['commit']}")
     package = tree(commit, PACKAGE, root)
-    unknown = sorted(set(package) - {*COPIED, PIN, "Package.swift.in"})
+    unknown = sorted(set(package) - {*COPIED, *DOCUMENTATION, PIN, "Package.swift.in"})
     if unknown:
         raise Refused(f"{PACKAGE} holds {unknown}, which the stage does not place")
     files = {"Package.swift": render(package["Package.swift.in"], pin), SOURCES: swift}
@@ -208,6 +214,7 @@ def staged(revision, generated, root=ROOT):
         if name not in package:
             raise Refused(f"{PACKAGE}/{name} is missing at {commit}")
         files[name] = package[name]
+    files.update({place: package[name] for name, place in DOCUMENTATION.items() if name in package})
     for staged_path, engine_path in FROM_ENGINE.items():
         try:
             files[staged_path] = git("show", f"{pin['engine']['commit']}:{engine_path}", root=root)
@@ -468,6 +475,19 @@ def self_test():
               "](LICENSE-NOTES.md)" in (good / "README.md").read_text())
         check("the staged README installs the pinned version", 'swift.git", from: "1.2.3")' in (good / "README.md").read_text())
         check("a fresh stage verifies as itself", verify(good, generated, repo) == (revision, count))
+        check("a package without documentation files stages without them", not (good / ".spi.yml").exists())
+        for name in DOCUMENTATION:
+            (folder / name).write_bytes((ROOT / PACKAGE / name).read_bytes())
+        run("add", "-A")
+        run("commit", "-q", "-m", "documentation")
+        revision_documented, more = stage("HEAD", generated, box / "documented", repo)
+        check("the documentation files are placed where the index reads them", more == count + 2 and all(
+            (box / "documented" / place).read_bytes() == (ROOT / PACKAGE / name).read_bytes()
+            for name, place in DOCUMENTATION.items()))
+        check("the package published before them still verifies", verify(good, generated, repo) == (revision, count) and
+              verify(box / "documented", generated, repo) == (revision_documented, more))
+        run("rm", "-q", *(f"{PACKAGE}/{name}" for name in DOCUMENTATION))
+        run("commit", "-q", "-m", "without documentation again")
 
         check("a build that gives the pinned zip again", pinned(generated, root=repo).startswith("ok"))
         rebuilt = box / "rebuilt"

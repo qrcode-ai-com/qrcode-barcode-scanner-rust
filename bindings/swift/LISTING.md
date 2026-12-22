@@ -41,6 +41,7 @@ release or sends a submission is the owner's; no workflow performs it.
 | Engine | the tag `bindings/swift/package/satellite.json` pins, with its full commit |
 | License | the pinned engine version's (`LICENSE`, `LICENSE-APACHE-2.0` and `NOTICE` of the satellite, copied from that tag); `LICENSE-NOTES.md` says which part each license covers |
 | Package version | `X.Y.Z`, a tag of the satellite repository |
+| Documentation | built and hosted by the Swift Package Index: `.spi.yml` names the target, `QRCodeBarcodeScanner.md` is its front page |
 
 `satellite.json` pins the engine tag, the package version, the release tag `swift-vX.Y.Z` and the
 sha256 of the zip. Engine tags from `v0.13.0` hold the GS1 Barcode Syntax Dictionary under the
