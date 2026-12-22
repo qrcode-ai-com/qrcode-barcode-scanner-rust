@@ -3,6 +3,7 @@
 The pixels are the layer's own, mapped through its contrast limits as napari shows them, and are
 read by the published engine wheel inside napari's process. Nothing is sent anywhere.
 """
+import re
 from typing import Annotated, Literal
 
 import numpy as np
@@ -25,6 +26,14 @@ FORMATS = {
 }
 
 
+class ScanRefused(ValueError):
+    """A layer or an option the scanner does not take.
+
+    napari shows the first 45 characters or so of a notification, for a few seconds: the text opens
+    on what to do, then says why.
+    """
+
+
 def format_name(symbology: str) -> str:
     """The name of a format; a value this version does not know is shown as the report writes it."""
     return FORMATS.get(symbology, symbology)
@@ -33,9 +42,8 @@ def format_name(symbology: str) -> str:
 def to_rgba(image) -> tuple[bytes, int, int]:
     """The plane of a 2D image layer as RGBA bytes, through the layer's contrast limits."""
     if image.ndim != 2:
-        raise ValueError(
-            f"The layer {image.name!r} has {image.ndim} dimensions. Scan a 2D image: "
-            "split a stack with Layers > Split Stack, or project it first.")
+        raise ScanRefused("Right-click the layer, then Split Stack: the scanner reads 2D images, "
+                          f"and {image.name!r} has {image.ndim} dimensions.")
     data = np.asarray(image.data[0] if image.multiscale else image.data)
     if image.rgb:
         channels = data.shape[-1]
@@ -90,16 +98,36 @@ def notify(message: str) -> None:
     show_info(message)
 
 
+def warn(message: str) -> None:
+    from napari.utils.notifications import show_warning
+
+    show_warning(message)
+
+
 def scan_layer(image, profile: str = "fast", budget_ms: int = 0):
-    """The codes of a 2D image layer as a napari layer data tuple (data, metadata, "shapes")."""
+    """The codes of a 2D image layer as a napari layer data tuple (data, metadata, "shapes").
+
+    A layer or an option the scanner does not take raises ScanRefused, a ValueError.
+    """
+    from napari.layers import Image
+
     if image is None:
-        raise ValueError("Open or select an image layer to scan.")
+        raise ScanRefused("Open or select an image layer to scan.")
+    if not isinstance(image, Image):
+        raise ScanRefused(f"Select an image layer to scan: {getattr(image, 'name', image)!r} is a "
+                          f"{type(image).__name__} layer.")
     if profile not in PROFILES:
-        raise ValueError(f"Unknown profile {profile!r}: use fast, frame or full.")
+        raise ScanRefused(f"Unknown profile {profile!r}: use fast, frame or full.")
     if isinstance(budget_ms, bool) or not 0 <= int(budget_ms) <= MAX_BUDGET_MS:
-        raise ValueError(f"budget_ms must be from 0 to {MAX_BUDGET_MS}.")
+        raise ScanRefused(f"budget_ms must be from 0 to {MAX_BUDGET_MS}.")
     rgba, width, height = to_rgba(image)
-    report = scanner.scan_frame(rgba, width, height, profile=profile, budget_ms=int(budget_ms))
+    try:
+        report = scanner.scan_frame(rgba, width, height, profile=profile, budget_ms=int(budget_ms))
+    except ValueError as error:
+        # The engine ends a refusal with its code, such as [QRS-002]. Anything else is a fault.
+        if re.search(r"\[QRS-\d{3}\]$", str(error)) is None:
+            raise
+        raise ScanRefused(f"Cannot scan {image.name!r}: {error}") from error
     data, types, features = shapes(report)
     meta = {
         "name": f"{image.name} codes",
@@ -131,10 +159,15 @@ def scan_codes(
     """Read every QR code and barcode in the image layer and outline them in a "<layer> codes" layer.
 
     A new scan replaces the codes layer of the same image. With no code found, it is removed.
+    A layer the scanner does not take is a warning in napari, and no layer changes.
     """
     from napari.layers import Layer
 
-    data, meta, kind = scan_layer(image, profile, budget_ms)
+    try:
+        data, meta, kind = scan_layer(image, profile, budget_ms)
+    except ScanRefused as refused:
+        warn(str(refused))
+        return
     notify(summary(image.name, meta["metadata"]["qrcode_barcode_scanner"]))
     if viewer is None:
         return

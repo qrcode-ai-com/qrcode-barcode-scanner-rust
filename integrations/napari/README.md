@@ -106,7 +106,7 @@ print(meta["features"]["text"])
 
 The codes layer has one shape for each place where the engine measured a code. Its features are the code's `text`, its `format` as people write it and its `symbology` as the report writes it. The layer takes the scale, translation, rotation and shear of the image, so the outlines sit on the codes.
 
-The full report is in the layer's metadata, under `qrcode_barcode_scanner`: exact text and bytes, position, and a scan quality score from 0 to 100. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) describes every field. An image the engine refuses gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) that starts with `QRS-`.
+The full report is in the layer's metadata, under `qrcode_barcode_scanner`: exact text and bytes, position, and a scan quality score from 0 to 100. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx) describes every field. An image the engine refuses gives a warning with an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) that starts with `QRS-`.
 
 ## What it reads
 
@@ -130,7 +130,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 
 ## Limits
 
-- It reads 2D images: grey, RGB or RGBA. A stack or a volume is refused with a way out: split it with **Layers**, **Split Stack**, or project it first. A multiscale image is read at its full resolution.
+- It reads 2D images: grey, RGB or RGBA. For a stack or a volume, a warning says what to do: right-click the layer in the layer list, choose **Split Stack**, then scan one of its planes. A projection of the stack works too. A multiscale image is read at its full resolution.
 - The pixels are read through the contrast limits of the layer, as napari shows them.
 - Some barcodes, such as Codabar, can be read without a measured place. They are named in the notification and get no outline.
 - An image may measure up to 10,000 pixels on a side and 64 million pixels.
@@ -174,11 +174,11 @@ python -m venv .venv
 .venv/bin/python -m pytest integrations/napari/tests
 ```
 
-The tests scan the test image in the three profiles and in grey, float, 16-bit and RGBA layers, and check that the image layer is untouched. The project's checks also install the built wheel in a new environment, open a real napari window, scan the test image from its file, and try an image with no code and a broken file. The picture above comes from that window.
+The tests scan the test image in the three profiles and in grey, float, 16-bit and RGBA layers, and check that the image layer is untouched. The project's checks also install the built wheel in a new environment, open a real napari window, scan the test image from its file, and try an image with no code, a broken file and layers the plugin cannot scan. The picture above comes from that window.
 
 ## Licensing
 
-The plugin's own code is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE). It installs the engine [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0 from PyPI and does not ship it. That engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it, and its reader parts derived from rxing. Its wheel carries both texts and the GS1 notice. Versions 0.1.1 to 0.1.3 of the plugin installed MIT engines, and version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part.
+The plugin's own code is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE). It installs the engine [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1 from PyPI and does not ship it. That engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it, and its reader parts derived from rxing. Its wheel carries both texts and the GS1 notice. Versions 0.1.1 to 0.1.3 of the plugin installed MIT engines, and version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part, and the [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/CHANGELOG.md) says what each version of the plugin changed.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
@@ -186,10 +186,10 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product o
 
 ## Source license
 
-Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+The code and documentation written for this project are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute them in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
 
 Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
 
-Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+Published archives retain the license shipped with their version, and the engine a package installs or contains can have other terms than the package itself. Read the license files of the version you install; the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) covers the older ones.
 
 <!-- /qrscan-source-license:v1 -->
