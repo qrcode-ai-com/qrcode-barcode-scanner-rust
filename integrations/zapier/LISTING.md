@@ -37,7 +37,7 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | Name (title) | `QR Code AI` |
 | Description (140 characters at most) | `QR Code AI is a QR code and barcode platform: create codes, and read the QR codes and barcodes in your image files.` |
 | Homepage URL | `https://qrcode-ai.com/` |
-| Logo | The QR Code AI logo, 256 × 256 PNG, from the owner's brand files. |
+| Logo | [`integrations/vscode/images/icon.png`](../vscode/images/icon.png), reduced from 512 to 256 pixels: `sips -z 256 256 icon.png --out logo-256.png` on a Mac. |
 | Category | `images` |
 | Audience | `private` first; `global` only after the decision above |
 | Role | `employee` (the integration's owner works for QR Code AI) |

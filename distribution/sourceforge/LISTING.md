@@ -18,7 +18,8 @@ The project `https://sourceforge.net/projects/qrcode-barcode-scanner/` answered 
 | Tools | **Files** only: no wiki, tickets, forum or code repository |
 | Support page | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Icon | `integrations/vscode/images/icon.png`, 512 by 512 pixels |
-| Screenshot | `docs/assets/brand/examples-mixed-light.png`, caption `A QR code and a Code 128 barcode read from the same image` |
+| Screenshot 1 | `docs/assets/brand/examples-mixed-light.png`, caption `A QR code and a Code 128 barcode read from the same image` |
+| Screenshot 2 | `docs/assets/scenes/market.jpg`, caption `A sample image: one scan reads the five codes on this market table` |
 
 ### Full description
 
@@ -43,19 +44,19 @@ The folder of each release shows its own `README.md`, written from [FILES.md](FI
 5. From a checkout of `main`, stage the files and send them:
 
    ```sh
-   python3 scripts/mirror-release.py files --out /tmp/qrscan-0.14.0
-   rsync -av -e ssh /tmp/qrscan-0.14.0/ <sourceforge user>@frs.sourceforge.net:/home/frs/project/qrcode-barcode-scanner/v0.14.0/
+   python3 scripts/mirror-release.py files --out /tmp/qrscan-0.14.1
+   rsync -av -e ssh /tmp/qrscan-0.14.1/ <sourceforge user>@frs.sourceforge.net:/home/frs/project/qrcode-barcode-scanner/v0.14.1/
    ```
 
    The script downloads the nine files of the GitHub release and refuses one whose size or SHA-256 is not the recorded one.
-6. In **Files**, open `v0.14.0` and use the **i** button of three files to make them the default download: the `x86_64-pc-windows-msvc.zip` for Windows, the `aarch64-apple-darwin.tar.gz` for Mac and the `x86_64-unknown-linux-gnu.tar.gz` for Linux.
+6. In **Files**, open `v0.14.1` and use the **i** button of three files to make them the default download: the `x86_64-pc-windows-msvc.zip` for Windows, the `aarch64-apple-darwin.tar.gz` for Mac and the `x86_64-unknown-linux-gnu.tar.gz` for Linux.
 
 Repeat steps 5 and 6 for each release.
 
 ## Check that it is public
 
 ```sh
-python3 scripts/mirror-release.py files --check https://downloads.sourceforge.net/project/qrcode-barcode-scanner/v0.14.0
+python3 scripts/mirror-release.py files --check https://downloads.sourceforge.net/project/qrcode-barcode-scanner/v0.14.1
 ```
 
 It downloads the nine files again without a login and compares each with the GitHub release.
