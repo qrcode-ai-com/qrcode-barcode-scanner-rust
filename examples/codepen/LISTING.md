@@ -9,9 +9,24 @@ and keeps its own license, `MIT AND Apache-2.0`, which the page and the descript
 
 A Pen does not follow this folder. After a change here is merged, first wait for the green run of
 [`pages.yml`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/pages.yml)
-on that merge: the Pen takes its pictures from the site this run publishes. Then sign in as the
-Pen's owner and open the address above. Copy each file from the merged commit; on a Mac, `pbcopy` puts it on the
-clipboard:
+on that merge: the Pen takes its pictures from the site this run publishes.
+
+**With one command.** CodePen's [API](https://blog.codepen.io/docs/api/api-v2/) is open to Free
+accounts. Once, sign in as the Pen's owner, open **Settings**, **API**, press **Generate API Key** and
+keep the key in a password manager: it acts on the whole account. Then, from the merged commit:
+
+```sh
+read -rs CODEPEN_API_KEY && export CODEPEN_API_KEY   # paste the key: it is not shown
+python3 examples/codepen/update-pen.py               # what differs, nothing is written
+python3 examples/codepen/update-pen.py --try         # builds on CodePen, saves nothing
+python3 examples/codepen/update-pen.py --publish     # the three files, title, description and tags
+```
+
+`--publish` stops when the site does not serve one of the pictures yet, and when somebody saved the
+Pen in between. CodePen keeps the older versions.
+
+**By hand.** Sign in as the Pen's owner and open the address above. Copy each file from the merged
+commit; on a Mac, `pbcopy` puts it on the clipboard:
 
 | Place in CodePen | Value | Copy it with |
 | --- | --- | --- |
@@ -28,14 +43,18 @@ For each one: click in the panel, select everything, paste, then save. The addre
 [`prefill.html`](prefill.html) creates a new Pen from the same files, for a copy or if the Pen is
 lost: open the file in a browser and press **Create the Pen on CodePen**.
 
+A Free Pen holds three files and no picture, so its thumbnail is the one CodePen takes of the page. A
+paid plan would let a file named `screenshot.png` at the root replace it.
+
 ## Look at it before you leave
 
 - The page opens on the parcel picture and scans it: `Web address` with `https://qrc-ai.com/76xMa`,
   Open and Copy, then `Text` with `STOCK-4827` and Copy. Both codes are outlined on the picture.
 - Another picture of the row is scanned as soon as you press it, and the page takes its colour.
+- The last picture, **No code**, is a coffee: the page answers `No code found` and offers the parcel.
 - **Copy** puts the text on the clipboard and reads **Copied**. **Open** opens a new tab.
 - **Compare the three searches** fills three rows. For the parcel, each one reads
-  `QR Code, Code 128`, and **Complete** reads `yes`.
+  `QR Code, Code 128` with its time.
 - Under **What runs here**, **Package version** and **Engine version** read `0.14.1`, and
   **WASM SHA-256** reads
   `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`.

@@ -12,6 +12,8 @@ without a build step. Both show the same page, so one source feeds both:
     -> examples/web-vite/public/scenes/DATE, a copy, and that folder in the addresses of both pages
     -> the gallery of examples/web-vite/index.html, with the hue each picture gives the page
     -> its formats section: one code of the pictures per family, with the text it holds
+  docs/assets/readme/objects    the picture without a code, the last of the gallery
+    -> the same folder and the same gallery, under the name coffee
   docs/assets/brand/mark-*.png  the logos of the languages
     -> examples/web-vite/public/marks, a copy
   examples/web-vite             the shared page
@@ -43,9 +45,9 @@ PEN = ROOT / "examples/codepen"
 SCENES = ROOT / "docs/assets/scenes"
 PUBLISHED = "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/"
 # Each folder of pictures the site serves, with the SHA-256 of its files together (set_digest). The
-# last one holds the pictures of docs/assets/scenes, and both pages show it.
+# last one holds the pictures of docs/assets/scenes and the one without a code; both pages show it.
 SCENE_SETS = {
-    "2026-12-22": "da18e954c170277fcd6ea73abb36a6dff54cd2301285a3407fc6e685b95ea446",
+    "2026-12-22": "501aedf4aae63d3ea210386db3611f9c4a2c6005adfb4f905169578796d0c6ad",
 }
 *FROZEN, CURRENT = SCENE_SETS
 MARKS = ("mark-lang-go", "mark-lang-nodejs", "mark-lang-php", "mark-lang-python", "mark-lang-rust", "mark-terminal")
@@ -65,7 +67,15 @@ FAMILIES = (
 )
 CROP = (640, 480)
 # The word under a picture of the gallery, where the name of its file is not that word.
-LABELS = {"boarding": "Boarding pass", "cafe": "Café"}
+LABELS = {"cafe": "Café"}
+# How a sentence names it, where its label is too short for that: "in the boarding pass picture".
+WORDS = {"boarding": "boarding pass"}
+# The last picture of the gallery holds no code, so that a visitor sees that answer too. It is not one
+# of docs/assets/scenes, where every picture holds one.
+OBJECTS = ROOT / "docs/assets/readme/objects"
+WITHOUT_CODE = {"name": "coffee", "label": "No code", "word": "coffee", "dominant_color": "#c96a24",
+                "source": "coffee-without-code", "codes": [],
+                "alt": "A flat white and a croissant on a sunny cafe table, with no code in the picture."}
 
 
 def oklch(colour):
@@ -110,16 +120,27 @@ def scenes_of(folder):
     for scene in scenes:
         scene["hue"], scene["chroma"] = oklch(scene["dominant_color"])
         scene["label"] = LABELS.get(scene["name"], scene["name"].capitalize())
+        scene["word"] = WORDS.get(scene["name"], scene["label"].lower())
     # The picture the acceptance driver's two values are on is the one the page opens with.
     return sorted(scenes, key=lambda scene: scene["name"] != "parcel")
+
+
+def without_code():
+    """The picture that holds no code, as scenes_of gives the others, and its two files."""
+    scene = dict(WITHOUT_CODE)
+    files = {f"{scene['name']}.jpg": (OBJECTS / f"{scene['source']}.jpg").read_bytes(),
+             f"{scene['name']}-thumb.webp": (OBJECTS / f"{scene['source']}-thumb.webp").read_bytes()}
+    scene["image"] = {"sha256": hashlib.sha256(files[f"{scene['name']}.jpg"]).hexdigest()}
+    scene["hue"], scene["chroma"] = oklch(scene["dominant_color"])
+    return scene, files
 
 
 def gallery(scenes):
     rows = []
     for scene in scenes:
-        said = {key: html.escape(str(scene[key]), quote=True) for key in ("name", "label", "alt")}
+        said = {key: html.escape(str(scene[key]), quote=True) for key in ("name", "label", "word", "alt")}
         rows.append(
-            f'      <button type="button" class="picture" data-picture="{said["name"]}" data-title="{said["label"].lower()}"\n'
+            f'      <button type="button" class="picture" data-picture="{said["name"]}" data-title="{said["word"]}"\n'
             f'        data-hue="{scene["hue"]}" data-chroma="{scene["chroma"]}" data-alt="{said["alt"]}"\n'
             f'        data-sha256="{scene["image"]["sha256"]}" aria-pressed="false">\n'
             f'        <img src="/scenes/{CURRENT}/{said["name"]}-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{said["label"]}</span></button>')
@@ -168,7 +189,7 @@ def site_page(scenes):
     text = between(text, "first-picture",
                    f'        <img id="preview-image" src="/scenes/{CURRENT}/{first["name"]}.jpg" width="1500" height="1000" '
                    f'fetchpriority="high" alt="{html.escape(first["alt"], quote=True)}">', "examples/web-vite/index.html")
-    text = between(text, "gallery", gallery(scenes), "examples/web-vite/index.html")
+    text = between(text, "gallery", gallery([*scenes, without_code()[0]]), "examples/web-vite/index.html")
     text = between(text, "families", families(scenes), "examples/web-vite/index.html")
     return dated(text, "examples/web-vite/index.html")
 
@@ -216,8 +237,9 @@ def outputs():
     scenes = scenes_of(SCENES)
     pictures = {name: (SCENES / name).read_bytes() for scene in scenes
                 for name in (f"{scene['name']}.jpg", f"{scene['name']}-thumb.webp")}
+    pictures.update(without_code()[1])
     if set_digest(pictures) != SCENE_SETS[CURRENT]:
-        raise SystemExit(f"The pictures of {SCENES.relative_to(ROOT)} are not those of scenes/{CURRENT}. Once that folder is "
+        raise SystemExit(f"The pictures of {SCENES.relative_to(ROOT)} and the one without a code are not those of scenes/{CURRENT}. Once that folder is "
                          f"published it never changes: add a line to SCENE_SETS, today's date and {set_digest(pictures)}")
     files = {SITE / "public/scenes" / CURRENT / name: content for name, content in pictures.items()}
     for mark in MARKS:

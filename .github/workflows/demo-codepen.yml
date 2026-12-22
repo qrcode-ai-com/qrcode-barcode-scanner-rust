@@ -18,6 +18,7 @@ on:
       - examples/web-vite/src/**
       - examples/web-vite/index.html
       - docs/assets/scenes/**
+      - docs/assets/readme/objects/coffee-without-code*
       - distribution/acceptance/**
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
@@ -54,6 +55,8 @@ jobs:
         run: python3 examples/build-demos.py --check
       - name: The prefill form holds the three files of the Pen
         run: python3 examples/codepen/build-prefill.py --check
+      - name: The update program writes the files, the texts and nothing else
+        run: python3 examples/codepen/test/test_update_pen.py
       # The checks take Playwright from this project. They drive the Chrome of the runner image,
       # so no browser is downloaded.
       - name: Install Playwright for the page checks

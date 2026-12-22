@@ -47,4 +47,4 @@ How do I scan a QR code or a barcode in a web page without a build step? This is
 
 The [source of this Pen](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen) is MIT. The engine it loads, version 0.14.1, is licensed MIT AND Apache-2.0, with a [GS1 notice](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE). Its source is the tag [v0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1). The same engine is also on [npm for Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), [PyPI](https://pypi.org/project/qrcode-barcode-scanner/) and [crates.io](https://crates.io/crates/qrcode-barcode-scanner).
 
-Made by [QR Code AI](https://qrcode-ai.com/).
+Made by [QR Code AI](https://qrcode-ai.com/en-US).
