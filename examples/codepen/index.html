@@ -9,82 +9,162 @@
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<main>
-  <h1>Scan a QR code or barcode from an image</h1>
-  <p>Free, open source, in your browser. Your image stays on this device. This sample holds a QR
-    code and a Code 128 barcode.</p>
+<!-- shared -->
+<div class="lit-by-picture">
+<header class="site">
+  <a class="brand" href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAACi1BMVEX///8+Ve86W+46Wu46a+oybucyc+YweuQufeMtg+Esht8pk9smm9kln9ckpNYjqtIjrc4js8ojt8YjvcEjvcAjwrwjxbkkvcBDSvM9T/I7UvE7V/A5W+45Ye02ZOsnldojwMEjw7wjwb0jx7dDT/FVOvZLQvRGRvRCSvM9TfIjv78jybYjyrhXOfZTQvVTO/ZOPvU3Vu8jyLdZOPdcNPd8GvxkLfloKvlhMPhqKfornNp1HvttJfo2Xe06dugvdOU0qNkqqNYeq85yIfpDU/JIWfJXZ/NmePN4ifWImvWYqvaouPe6x/jH2Pi81PaYt/NnmOxZquSWye622fPE5fS74/Gl2e6Y1Op1xeRox9xNtts7s9YrtcxpJvlYWfSlqPnHyvvY2fzs7P709P7///+mxvNFhec8kuH1+f3n8vvZ8Pcyts+Hd/jM1Ps3h+Or1PHJ5vVwy92Sj/hzpO15tOuNzed2Hvvy7f5VNvdoR/jY6PlJluSBFv2Td/p5lPJukPBYiOxnteWJyeqz4e+5qfu1uvp5dvdmaPXs8/xYlujUyP13HPvl2P5eLvh0VvhnV/ZAX+9pweJSw9WBFfyDE/2KZ/pcRvZymu/KuvxohfGggft+F/yrmftMpuFbdvEsiuDHp/3k6/xkiu42mN6MDP50MvrWuP759v9JZPBnqOh3ZvfT2vtVfO5Ws+Hc5PvbxP5HeepOSvVFae54KfuRCP62l/ySB/+TUPyWafvn5f16SfqHWPp8ofCGt+6Ip/KJNfymdPyJGf3GmP6pVf64iP2kZvxmN/jSpP7Dg/64bv4jqtGRCP+sUP6hL//w5P+OKv2XGf8kp9Pgwf4mnNhXO/WMCv4qmNowfOM0cOctIwyVAAAAAXRSTlMAQObYZgAADQZJREFUaN6lmvlfU1cah+OCBcGlTmmnYKAOLZBCAUdxLMhWIUAWFkXApQnkBgiVgAUrQhRTBRIcXDojU9wJImFpIyqmpIy4oM50sK1TRzt/zrxnuTd3RefT81OEy33yfbfzvueoUknWElhLly5btmx5SEjIClhvvBEaFha2ElZ4eHhERMSq1bDWrFmzdu3aN2GtW/e7t956KzIy8u133lG9Yi35/dJ3342Kio6OXq9Wq2NiYqSAWCkBMdB6770NG/4QFxmn9Pb3P4hPSEjUaKJ4BAyQElZzBD5g3YcbYCUlJcfJMd7/KCU+JSUxkSUggFogIYwAZIwkAAAB1tvi93+QmpoGgAREAMDG9espIUZRwhqJhA10JSUnJ/1R+P6PNqWmpiJAApUQBISIAeECGwkkBAGA4Hv8o80IkBYfH68oIez/kZCMEEk8+2zevJkFvEqCfKhSwocCCZyV0rdsgoUIaYtIeC0jUUJcMl6sp/+0ZStLIEaSl7BotrEASiAAGq3pH29ZRIJitgW9sJYfqet4hCRC+AAAChJothEjKUhYIwwkaqU4noSPAcBKSOX5eSMhxAi8wGZbhkxJknEDsdDHChKCRpJKCFdM53U8ALZR5jYsYSuVkMaTsDErS61evjwbrRU5xM8EEBubkZGbm5uXl4cIn8gUjDhESIpEMbRdKiEhMb9AW1hUrNMbDEa8SkrL3ggN+rl8x84KtHbtqqyqqt69Z8/efbISkIJPt2/fJpJgKjLX1FoYq2AxdfWhVELDDtHvbI2fVVTt3i/0QjLN5u0IwJeQ0mS3yq66ZuKFhhbZX9sOfL5PLAEUpLMAVkJKq0X+/VZbG5Fw0Kb0wBd8Aq4X76jSD2FAUEJTu1VplWQjQPNOxQdsn/ONRJyAAUEJhzvE9rHZGIZ+5c56BHB0sr+AJXr4wH6+kZKSYeM5cogjYMBR6lJLrd2gN+uKi7u6jh3rMuIfWpzIRo5G/I+dX6JVXX28qvJERWcjRX0u8nOkKhMBqBdQPnfj53p6XaaC/PwokgxZah3+qbsvB3Khz43/sSM2NpZk25q83L17dlfin1bJAQRGOom/f28C3v81bDoTAFPGBwhr3ie7sYZd+wQEyLQ/HxJI6OjHtnDF0w4jPxoTOAAUjDKGA8RGZOTSjWHtHmy5z/YLAXEYEJRw6jSO0dozADC1tur0PT3FZzmADQPaiLl3rAyPzTjYUllZdfyrvSBhL/a9+y+imqf66zmOgAAD+OvZ/wbpXEPcZikEDQRg/RpqHh9QTqxlqwDC/gr8UQFwiEo4RYJoMCU+vpVGHnNeCMhps1LAythyGju2avD0CX4YcTZSnaMAKuECfqo7JS2NAyAFevKer0MEgHAWYD0OXiBh9IWw5sUB4CJLQBIu4acuQUkyKwLIW+sAcNlNH6oCQBX5JNx5EIAQqJ+7WUBKN/1byxUI1R7COoYAZQTQcpUHqATAcfJJtLchwDkeYAg/deFwEODRwvZsIIBhaAByaJi2NK9c6fCwgLzVq6vxpxOivQ0DeBIG8VNHAdBD/9ZeEBV1lkSUexg2zxyaaCUAuFYhAezaJ2ySVCMCCddH0UNeAKResDBehrHU9EI6j5EK6HZCixHiJABjA2w94xWNbih5jdWQbF9h01XIAjjCdVwpvE0ASJlo6u11uQpQvRibJO74BjUxTmKXAw60eV67XA4l79tcIYBHUI2MSAEMAkAXlkb3f43WR9yBAfWkXHc6SKuKa16ELGBdEMB64foNDBjg7/8IQL60bwr1MPWU5uA3wwD4kgD2C1tVAPAlEID3KN094+Nv3jSZtNpiEjiTt1CXNEU2B+agw+FouIa7sIyMCE7B/jcFBBZAJdzGJrKevISW2Wzu7qmxT/o8tIkwLEeA7BJaHxo7Ow8YW1p2kFW1y0oAayUAjgCAUesiS0f6vNLFntmVJ+zCVNOUQCXcWeRvPVeyMMHpWeShKlE/r/JP87xw6NB3yj2FVbeeAJYvIsH9rWh4JoAgYREJPWNsMzxlUBaQJ5qqVH5OAqmq14e88vbRjQWnqqlSeSvZKnPF7TYF8EL19sxgf6C9nWEABLWi3RIIQAejK8zHDQAxUky2s7TE6PO43W7GRpbb3di5szpvtQxAKAElw/ezs7MDA01HjzY1TUy4zphMpgI8VRUZDOfpwBCyIru+vr6vr698fBw3SOXll3NzZSYGFiAoGNu2oe351KbDhw/zCkZUoYXkGnvEkBPKDQyxXMGQA/hFoUo7DMlUVYzyF4dq9lR2yGsMhm+yAL8QQLdn3sBApqpC8Kz9Fhp69B7j36dQhxEadrfFQYce+fGcAMReYG0ERqKzLSKAD3oKUSDdQmHaOTcFTVKYkSmnRpIZDDmAX5ALt+8hJ8/MHAUvD0xMnAEv36R9Hg2kYVxQS5GEvrZmZKRr48d3wDT1xR6xBArgSbh9f7TfAmHqRfngZdohTmvtNWYXmTxher5y/vzwHMoD41R2MzsYHqTb/4FckQQK4CRcvKeQaBazCRO0eg/DuH3ofR690djS1oAIzexUZftWJIEFsBIePFQuFYigNYqT19gGkdRs5AP4BBbASphfpNiZ8zVReitj1+sMbt6P3QfDwhoOcIBVwlDlADQXlAWgNliTX9xTNDZWVMMbY21W97gYsFoGQIz0YPENR6OBqWdMz//+ntISz11ubrO6L68SZlsQgI1EAaOP7pDVPXjSXtsfYLfMfPDCWdSn+oISSpv7GoKAxsuiXOABpjmA9zE7227d+qSj4/TpC+R9dmiSNEWMldHrWIANj56hnIl2ZogOw3gAJOEBaVsec902GT1PB/Bf15oSNfnQReqvQKc3idpJi4GO53c9qF53tlyOFaUzHzDNKmDmeVUVAc7gyc0a0CZotAHrpLbQbfWd1zMe6+TXjLUUF1VHX5/DcS08VnyeJwsAE0FGfzczMzP7/RNE6KglYeRK0LgsVt3GLqu7S23w6ZnSqU6oGNw5j6iqSgBAoAAoGfctXq+3PWAf2AwAOwtINAVgYDjvgw7G4HMOT8XoEUB8JMkzEh+AvECiCAC3h6jbTj4BCaSrh/E5MVFnzo+K1p5dP2bEnWT9nHNFWV2f/MYgAUyP/AO/6T4PEPj+FA+QkJifT8bzMXtgip5J1iFHNzgccsfzQoB/mmTyIzARm9OW0wAYCgLY87wxOzTbZPN0tjWH9pW4Pceb2Z0nuLepRoSEf3KARxTAzEKodpPPTeiEgTQAG8cm3QiQnY1255xm1LAy49I7DDHgB/yihw8uXuQDttJ2rCktwWSuMWuRkcbsDLQY3xjm8P5fhsvHXc5ILOBfqgUhYJ6UCgA8pvuCdwCy7RILiL+Ea1IUHqu6stTHGH0MHj1RatvGg9sz9YIE8BS/9sYD2HlGCcEyKwCg2VCfGIUHw7ks9S2IVESoRxtCS0NwIolQAPz4E3pR/8+wed57/OjRw6Gh+6hgEIC3KS2tN8BMupCfzxqsejVtkpCj6wx3HdKjZwngGS4KgR+DIwnvAIDphQbD1aslJ0l60sOoY5xzZdmio2cuF/4tdvI0LUYAuMg7JKGAiTTewXCx1YK7MGen1VOGT56lp+cAyBQC/CT8h+a/u/fzA0rY9ukWEkXtE2yf54LxHzpJHeq20bQwB5FUXy+TzlLAPHGt96f+G6NDdx7dvz+D1iDNOdqGuWprCjTgBB+S0MVYfcPw/hJDs7DmIQmRqiMiwLNfRPsklDyGRmx/Bz09N5lboWDA1mMAL9zq0g3HIEBdmPQa5rkqXQTwP1XuKwaFFwBo8zRc4brtqWxB2Yb3R8gCpn9QIsD4jIbnFOQF3ElqYVPzzU0hQkhISI7gAgB1qgD4j0rllxCe/iLf3HU/Qe32mYledIahLSg4m1+IzjB8+q5hp9NZVtZXLw6kiFUqleqFhOB/Nv9wtP8n0RF++50OMjGkmM70traazfqenp5JWnF9RoN+ri87h1zoXeUKxksALPhl1sjIsx+fzv8AmTw6Onrjxo2Tg3dmt7ITA555bhZoXYVFRcVodR0b/oaOJKHCUEWATL88geu20bp+G51tC69hNORkOAsdPbNTlfje9jm6JJIFCGdb+amKvUnKUr63RQCVImDknOhIUjpVydwYsgQsAd+jLbxaAv8CYBP/WlV4GcY30lVEeEmuGmUBwqmKL0Hmuk0tvW67ijQ8J5eZ/t8gIWgk4Y3hyqsg4SW9jT3yGyUIL4apBAR4zl4ov4YX2EDiQlUkYb04kEDDr8Er8RevKeGVl54rgvfzV18G369Kf6EkQXrCwBLk7+cJABH471eyEt9I3AnDFqGERDkJ4IVfVaKVPq0MOCeRIJ9t6CApBkv4dYnM/w1JX1hUguQYRioBRSrqJWVfTxiZC0JvSE6SRF7gJERHR6P3q5cv/a/i2zlK+pHMzJGFhRcvRsh6hYR3YS1buhTevETm3f8DH36EaA0BTSsAAAAASUVORK5CYII=" alt="" width="40" height="40">
+    <span><strong>QR Code &amp; Barcode Scanner</strong> <span>by QR Code AI</span></span>
+  </a>
+  <button type="button" class="menu-button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Scanner pages">
+    <a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a>
+    <a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">Barcode scanner</a>
+    <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">JavaScript guide</a>
+    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started" rel="noopener" target="_blank">Packages</a>
+    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust" rel="noopener" target="_blank">Source code</a>
+  </nav>
+</header>
+<main id="top">
+  <div class="intro">
+    <h1>Scan a QR code or barcode from an image</h1>
+    <p>Free and open source. Your image stays on this device.</p>
+  </div>
 
-  <section aria-label="The sample">
-    <figure id="sample-figure" hidden>
-      <img id="sample-image" alt="The sample: a Code 128 barcode on the left and a QR code on the right">
-    </figure>
-    <p id="sample-status" class="muted" data-state="waiting">The sample is scanned once the scanner has loaded.</p>
-    <div class="table-wrap">
-      <table id="sample-table">
-        <thead><tr><th scope="col">Profile</th><th scope="col">Codes read in the sample</th><th scope="col">Time</th><th scope="col">Complete</th></tr></thead>
-        <tbody>
-          <tr data-profile="fast"><th scope="row">fast</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
-          <tr data-profile="frame"><th scope="row">frame</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
-          <tr data-profile="full"><th scope="row">full</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
-        </tbody>
-      </table>
+  <section id="scanner" class="scanner" data-state="loading" aria-label="Scanner">
+    <div id="drop-zone" class="stage">
+      <div id="photo" class="photo" style="--w:1500;--h:1000">
+        <img id="preview-image" crossorigin="anonymous" width="1500" height="1000" fetchpriority="high" alt="A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.">
+        <svg id="outlines" aria-hidden="true" focusable="false"></svg>
+        <div class="beam" aria-hidden="true"></div>
+        <div id="outline-tags"></div>
+      </div>
+      <p class="drop-cue" aria-hidden="true">Drop it to scan it</p>
+    </div>
+
+    <div class="choose">
+      <input id="file" class="offstage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="hint">
+      <label for="file" class="button primary">Choose an image</label>
+      <button id="paste" type="button" class="button" hidden>Paste</button>
+      <p id="hint" class="muted" role="status">PNG, JPEG, WebP or GIF, or drop one anywhere on the page.</p>
+    </div>
+
+    <div id="gallery" class="gallery" role="group" aria-label="Pictures to try">
+      <button type="button" class="picture" data-picture="parcel" data-title="parcel"
+        data-hue="88" data-chroma="0.163" data-alt="A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons."
+        data-sha256="a249b539957cd94385bb4e6d8ad1213590dc89d7964a4047801fe5ee90e59072" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Parcel</span></button>
+      <button type="button" class="picture" data-picture="concert" data-title="concert"
+        data-hue="304" data-chroma="0.181" data-alt="A framed gig poster on a wet violet tiled wall at night, a wave of coloured glass in front of a setting sun, with a large QR code for the tickets and pink neon reflections in the street."
+        data-sha256="4aa12d52e6df8b6187fe0c429b616bad75079c872679d5d04c9f303f8a724d08" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Concert</span></button>
+      <button type="button" class="picture" data-picture="drink" data-title="drink"
+        data-hue="32" data-chroma="0.2" data-alt="A cold drink can lying on a coral red ground among cut blood oranges and ice, its label showing a laughing fox hugging half an orange next to a barcode."
+        data-sha256="53af48159ef2a58bbc13a5fe5f3dab94fead4d6a5b08ccc11ce3747095458a1a" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Drink</span></button>
+      <button type="button" class="picture" data-picture="cafe" data-title="café"
+        data-hue="54" data-chroma="0.169" data-alt="An orange tent card with a large brown QR code on a sunny cafe table, beside a flat white, a croissant and an orange ranunculus in an amber vase; the card says Scan for the menu."
+        data-sha256="df9be64309780ee0909bc14e95d9be23f17b6ba1e4b05fe9b95e1f3842db01b1" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Café</span></button>
+      <button type="button" class="picture" data-picture="boarding" data-title="boarding pass"
+        data-hue="264" data-chroma="0.2" data-alt="A white and orange Demo Air boarding pass from SUN to SEA with an Aztec code on its yellow stub, lying over a red passport cover on a cobalt blue ground with amber sunglasses and a sky blue scarf."
+        data-sha256="4f9ae1843ed9e579f2dd93e89dec507698f0d75c97e91affa1d6d4e48f6cb8fb" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Boarding pass</span></button>
+      <button type="button" class="picture" data-picture="skincare" data-title="skincare"
+        data-hue="0" data-chroma="0.197" data-alt="A tall pale pink cosmetic carton with a paper-cut peony and a dark square Data Matrix code, on a glossy pink surface beside a rose tube, an open jar of cream and a peony in bloom."
+        data-sha256="b1eb22ef18740971a2a7af64301ac5060e143ce4d1a80d030b8868355cab2439" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Skincare</span></button>
+      <button type="button" class="picture" data-picture="museum" data-title="museum"
+        data-hue="192" data-chroma="0.126" data-alt="A white placard for Room 4 on a turquoise gallery wall, filled by a rounded blue QR code with the QR Code AI logo in its centre, beside a looping sculpture in coral, yellow and blue."
+        data-sha256="a999b5b74dc417f84f4aa2a6e4542810edae11c7561a8a058ad4d77ff5da92c7" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Museum</span></button>
+      <button type="button" class="picture" data-picture="market" data-title="market"
+        data-hue="123" data-chroma="0.145" data-alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt."
+        data-sha256="25454e8bcda64ee018c14d00f3bc64f20448bcfd85d5044c3c6774666042c5b6" aria-pressed="false">
+        <img crossorigin="anonymous" alt="" width="480" height="320" decoding="async"><span>Market</span></button>
+    </div>
+
+    <section id="result" data-state="loading" data-scan="0" aria-label="Result">
+      <p id="summary" role="status"><strong id="headline">Loading the scanner…</strong><span id="detail"></span></p>
+      <ol id="detections" class="cards"><li class="card empty" aria-hidden="true"></li><li class="card empty" aria-hidden="true"></li></ol>
+      <div id="next" class="card next" hidden></div>
+      <div id="profile-choice" class="profile">
+        <fieldset aria-describedby="profile-hint">
+          <legend>Search</legend>
+          <div class="segments">
+            <label><input type="radio" name="profile-choice" value="frame"><span>Quick <small>frame</small></span></label>
+            <label><input type="radio" name="profile-choice" value="fast"><span>Normal <small>fast</small></span></label>
+            <label><input type="radio" name="profile-choice" value="full" checked><span>Thorough <small>full</small></span></label>
+          </div>
+        </fieldset>
+        <p id="profile-hint" class="muted">Searches the most and scores the first code.</p>
+      </div>
+      <p id="notice" class="offstage" role="status"></p>
+    </section>
+
+    <!-- The selected profile as a list, kept in step with the three buttons, for the programs that
+         check this page through #profile. Visitors and screen readers use the buttons. -->
+    <select id="profile" class="offstage" tabindex="-1" aria-hidden="true">
+      <option value="full" selected>full</option>
+      <option value="fast">fast</option>
+      <option value="frame">frame</option>
+    </select>
+
+    <div class="more-of-the-scan">
+      <details id="report-details" hidden>
+        <summary>Full report (JSON)</summary>
+        <pre id="report-json" data-scan="0" tabindex="0" aria-label="Full report"></pre>
+      </details>
+      <details id="compare">
+        <summary>Compare the three searches on this picture</summary>
+        <p id="compare-status" class="muted">The picture is scanned three times when you open this.</p>
+        <table id="compare-table">
+          <thead><tr><th scope="col">Search</th><th scope="col">Codes read</th><th scope="col">Time</th></tr></thead>
+          <tbody>
+            <tr data-profile="frame"><th scope="row">Quick</th><td></td><td></td></tr>
+            <tr data-profile="fast"><th scope="row">Normal</th><td></td><td></td></tr>
+            <tr data-profile="full"><th scope="row">Thorough</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </details>
     </div>
   </section>
-
-  <section aria-labelledby="input-title">
-    <h2 id="input-title">Scan your own image</h2>
-    <div id="drop-zone" class="drop-zone">
-      <label for="file">Choose an image (PNG, JPEG, WebP or GIF)</label>
-      <input id="file" type="file" accept="image/*" aria-describedby="drop-hint">
-      <p id="drop-hint" class="muted">Or drop an image file on this box.</p>
-    </div>
-    <figure id="preview" hidden>
-      <img id="preview-image" alt="">
-      <figcaption id="preview-caption" class="muted"></figcaption>
-    </figure>
-    <div class="field">
-      <label for="profile">Profile</label>
-      <select id="profile" aria-describedby="profile-hint">
-        <option value="full" selected>full</option>
-        <option value="fast">fast</option>
-        <option value="frame">frame</option>
-      </select>
-      <p id="profile-hint" class="muted"><strong>full</strong> searches the most and scores how well
-        a QR code scans. <strong>fast</strong> searches less. <strong>frame</strong> only reads, as
-        for camera frames.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="result-title">
-    <h2 id="result-title">Result</h2>
-    <div id="result" data-state="loading" data-scan="0">
-      <p id="summary" role="status" aria-live="polite">Loading the scanner…</p>
-      <ol id="detections"></ol>
-    </div>
-    <details id="report-details" hidden>
-      <summary>Full report (JSON)</summary>
-      <pre id="report-json" data-scan="0"></pre>
-    </details>
-  </section>
-
+</main>
+</div>
+<!-- /shared -->
+<div class="reading">
   <section aria-labelledby="more-title">
-    <h2 id="more-title">Scan with a camera, or make a code to test</h2>
-    <p>This Pen reads image files. To use a camera, open the
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a> or the
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">barcode scanner</a> of QR Code AI. On a phone, take the
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" rel="noopener" target="_blank">QR code scanner app</a> or the
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner/app" rel="noopener" target="_blank">barcode scanner app</a>.</p>
-    <p>To test with a value you know, make a
-      <a href="https://qrcode-ai.com/en-US/qr-code-generator/link" rel="noopener" target="_blank">QR code for a link</a> or a
-      <a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" rel="noopener" target="_blank">Code 128 barcode</a> and drop its image here. The
-      <a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> also makes codes for Wi-Fi, contacts
-      and files, and the <a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">barcode generator</a> makes EAN and UPC.</p>
-    <p>To add the scanner to your own page, follow the
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">QR code scanner JavaScript guide</a> or the
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">barcode scanner JavaScript guide</a>.</p>
+    <h2 id="more-title">Use a camera, make a code to test, or add the scanner to your page</h2>
+    <div class="links three">
+      <div class="camera">
+        <h3>Scan with a camera</h3>
+        <ul>
+          <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a></li>
+          <li><a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">Barcode scanner</a></li>
+          <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" rel="noopener" target="_blank">QR code scanner app</a></li>
+          <li><a href="https://qrcode-ai.com/en-US/barcode-scanner/app" rel="noopener" target="_blank">Barcode scanner app</a></li>
+        </ul>
+      </div>
+      <div class="maker">
+        <h3>Make a code</h3>
+        <ul>
+          <li><a href="https://qrcode-ai.com/en-US/qr-code-generator/link" rel="noopener" target="_blank">QR code for a link</a></li>
+          <li><a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" rel="noopener" target="_blank">Code 128 barcode</a></li>
+          <li><a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> for Wi-Fi, contacts and files</li>
+          <li><a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">Barcode generator</a> for EAN and UPC</li>
+        </ul>
+      </div>
+      <div class="builder">
+        <h3>Add it to your page</h3>
+        <ul>
+          <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">QR code scanner JavaScript guide</a></li>
+          <li><a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">Barcode scanner JavaScript guide</a></li>
+          <li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm" rel="noopener" target="_blank">npm package</a> that this Pen loads</li>
+        </ul>
+      </div>
+    </div>
   </section>
-
-  <section aria-labelledby="package-title">
+  <section class="side" aria-labelledby="package-title">
     <h2 id="package-title">What runs here</h2>
     <dl class="facts">
       <div><dt>npm package</dt><dd id="package-name" class="mono">reading</dd></div>
@@ -93,20 +173,12 @@
       <div><dt>Engine version</dt><dd id="engine-version" class="mono">not loaded yet</dd></div>
       <div><dt>Runs in</dt><dd id="runtime" class="mono">not loaded yet</dd></div>
     </dl>
-    <p class="muted">The package name and version come from its package.json on jsDelivr. The
-      WebAssembly module is checked against its pinned SHA-256 before it runs. The engine version
-      is the one the loaded module reports.</p>
+    <p class="muted">The package name and version come from its package.json on jsDelivr. The WebAssembly module is checked against its pinned SHA-256 before it runs. The engine version is the one the loaded module reports.</p>
   </section>
-</main>
+</div>
 <footer>
-  <p>The QR Code &amp; Barcode Scanner is open source, built for QR Code AI by Thibaut Mélen
-    and Nicolas Cella, SuperNovae Studio.</p>
-  <p class="muted">This page's own code:
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen" rel="noopener" target="_blank">examples/codepen</a>.
-    The engine it loads, version 0.14.1, is licensed MIT AND Apache-2.0, with the GS1 NOTICE; its
-    source is the tag
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1" rel="noopener" target="_blank">v0.14.1</a>
-    of the scanner repository.</p>
+  <p>The QR Code &amp; Barcode Scanner is open source, built for QR Code AI by Thibaut Mélen and Nicolas Cella, SuperNovae Studio.</p>
+  <p>This page's own code: <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen" rel="noopener" target="_blank">examples/codepen</a>. The engine it loads, version 0.14.1, is licensed MIT AND Apache-2.0, with the GS1 NOTICE; its source is the tag <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1" rel="noopener" target="_blank">v0.14.1</a> of the scanner repository.</p>
 </footer>
 <script src="./script.js"></script>
 </body>

@@ -150,6 +150,19 @@ jobs:
           # A page installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
+      # The CodePen demo takes its pictures from this site: the same bytes, which a page on another
+      # site may read.
+      - name: The live site serves the pictures of the CodePen demo
+        run: |
+          set -euo pipefail
+          pictures=$(sed -n "s|^ *'\($SITE.*/\)';$|\1|p" examples/codepen/src/engine.js)
+          [ -n "$pictures" ]
+          for file in docs/assets/scenes/*.jpg docs/assets/scenes/*-thumb.webp; do
+            curl --silent --show-error --fail --retry 6 --retry-delay 20 --retry-all-errors \
+              --dump-header "$RUNNER_TEMP/headers" "$pictures$(basename "$file")" | cmp - "$file"
+            grep -qi '^access-control-allow-origin: \*' "$RUNNER_TEMP/headers"
+          done
+          echo "The pictures of $pictures are the checked ones."
       # The site serves the engine's module, so it serves the package's license files too.
       - name: The live page serves the package's license files and GS1 NOTICE
         run: |

@@ -53,6 +53,7 @@ const read = () => page.evaluate(() => {
     alphaPlacement: txt('.alpha-placement'),
     alphaProbes: document.querySelectorAll('.alpha-probe').length,
     alphaTiles: document.querySelectorAll('.alpha-tile').length,
+    links: document.querySelectorAll('.kv a').length,
     // the flag rides in the raw report the page prints
     budgetExhausted: (() => {
       try {
@@ -76,6 +77,8 @@ for (const s of SAMPLES) {
   await page.screenshot({ path: `${OUT}/pg-${s.name}.png`, fullPage: true });
   const ok =
     got.verdict?.includes(s.expect) && got.symbology === s.sym && got.kind === s.kind &&
+    // the rescue sample's address is no page: every other address is a link
+    got.links === (s.kind === 'url' && !s.rescue ? 1 : 0) &&
     (!s.rescue || (got.rescueBadge && got.uecDanger && got.critHint)) &&
     (!s.alpha || (got.alphaPlacement === s.alpha && got.alphaProbes >= 5 && got.alphaTiles >= 7 && got.hints >= 2));
   results.push({ sample: s.name, ok, got });

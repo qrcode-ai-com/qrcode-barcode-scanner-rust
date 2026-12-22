@@ -21,11 +21,11 @@ tags:
 
 # Scan a QR code or barcode from an image
 
-Press **Scan the sample**, or choose your own picture. The page lists every QR code and barcode it finds, with its exact text, and outlines each one on the image. The image stays on your device: a WebAssembly module reads it in your browser.
+The page scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. Every QR code and barcode is outlined on the image, with a card for its format and its exact text. The image stays on your device: a WebAssembly module reads it in your browser.
 
-The sample holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`.
+The parcel picture holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`.
 
-![A QR code and a Code 128 barcode in one image, each outlined, with the two values read](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/preview.png)
+![A yellow parcel whose QR code and Code 128 barcode are outlined, with a card for each value read](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/preview.png)
 
 ## Scan with a camera, or make a code to test
 

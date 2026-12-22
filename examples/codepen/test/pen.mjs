@@ -1,203 +1,128 @@
 // Checks of the CodePen demo beyond the page contract, in a real browser:
 //
-//   node pen.mjs URL FIXTURE NOT_AN_IMAGE OUT_DIR [--channel NAME]
+//   node pen.mjs URL FIXTURE NOT_AN_IMAGE OUT_DIR [--channel NAME] [--scenes DIR]
 //
-// 1. The page loads the scanner in a module worker, from the pinned jsDelivr files only, and
-//    scans the tagged sample in fast, frame and full: both codes, engine 0.14.1, no budget cut.
-//    Every request it makes outside URL is one of the pinned addresses.
-// 2. A file dropped on the drop zone is scanned.
-// 3. An image without a code gives an empty result, and a file that is not an image gives an input
-//    error with its QRS code and what to choose instead.
-// 4. A page that cannot start a worker scans on the page instead.
-// 5. A module whose bytes are not the pinned ones is refused: nothing is scanned.
-// 6. A file chosen while the scanner still loads waits for it, then is scanned: no error between.
-// It writes a screenshot of check 1 to OUT_DIR. Run it from a project that installed Playwright.
+// First the checks this page shares with the Vite example, listed in examples/test/page-checks.mjs.
+// Then what is particular to a Pen:
+//   1. Every request outside URL is a pinned address: the package at its version, the pictures in
+//      one dated folder. The module, its loader and the engine's version are the published ones.
+//   2. A page that cannot start a worker scans on the page instead.
+//   3. A module whose bytes are not the pinned ones is refused: nothing is scanned.
+//   4. A file chosen while the scanner still loads waits for it, then is scanned: no error between,
+//      and the first picture does not take its place.
+// It writes screenshot.png, the picture of the README, and screenshot-dark.png to OUT_DIR. With
+// --scenes, the pictures come from that folder in place of the site: they are checked before the
+// site serves them. Run it from a project that installed Playwright.
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { basename, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { clipboard, codesOf, lastScan, PARCEL, scanCount, sharedChecks } from '../../test/page-checks.mjs';
 
 const args = process.argv.slice(2);
-const channelAt = args.indexOf('--channel');
-const channel = channelAt >= 0 ? args.splice(channelAt, 2)[1] : undefined;
+const option = (name) => {
+  const at = args.indexOf(name);
+  return at >= 0 ? args.splice(at, 2)[1] : undefined;
+};
+const channel = option('--channel');
+const local = option('--scenes');
 const [url, fixture, notImage, out] = args;
 if (!url || !fixture || !notImage || !out) {
-  console.error('usage: node pen.mjs URL FIXTURE NOT_AN_IMAGE OUT_DIR [--channel NAME]');
+  console.error('usage: node pen.mjs URL FIXTURE NOT_AN_IMAGE OUT_DIR [--channel NAME] [--scenes DIR]');
   process.exit(2);
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
+const scenes = local ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../docs/assets/scenes');
 
-const CDN = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
-const SAMPLE = 'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.1/fixtures/symbology/mixed-code128-qr.png';
+const PACKAGE = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
+const PICTURE = /^https:\/\/qrcode-ai-com\.github\.io\/qrcode-barcode-scanner-rust\/scenes\/\d{4}-\d{2}-\d{2}\/[a-z]+(-thumb\.webp|\.jpg)$/;
+const WASM = `${PACKAGE}qrcode-barcode-scanner_bg.wasm`;
 const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
-const CODES = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
 const failures = [];
 const check = (ok, what) => {
   console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}`);
   if (!ok) failures.push(what);
 };
+const prepare = async (context) => {
+  if (!local) return;
+  await context.route(PICTURE, async (route) => {
+    const name = route.request().url().split('/').pop();
+    await route.fulfill({ body: await readFile(join(local, name)), contentType: name.endsWith('.jpg') ? 'image/jpeg' : 'image/webp',
+      headers: { 'access-control-allow-origin': '*' } });
+  });
+};
 
-async function opened(browser, { init, route } = {}) {
-  const context = await browser.newContext();
+const browser = await chromium.launch({ channel });
+async function opened({ init, route, device } = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...device });
   const requests = [];
   context.on('request', (request) => requests.push(request.url()));
   if (init) await context.addInitScript(init);
+  await prepare(context);
   if (route) await context.route(route.pattern, route.handler);
   const page = await context.newPage();
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(url, { waitUntil: 'domcontentloaded' });
-  return { context, page, requests, errors };
+  return { context, page, requests };
 }
+const text = (page, id) => page.textContent(`#${id}`);
 
-const sampleDone = (page) => page.waitForFunction(() => {
-  const state = document.getElementById('sample-status').dataset.state;
-  return state === 'pass' || state === 'fail' || state === 'error';
-}, null, { timeout: 180000 });
-
-async function judgeSample(page, runtime, label) {
-  await sampleDone(page);
-  const facts = await page.evaluate(() => ({
-    status: document.getElementById('sample-status').dataset.state,
-    said: document.getElementById('sample-status').textContent,
-    rows: [...document.querySelectorAll('#sample-table tbody tr')].map((row) => ({
-      profile: row.dataset.profile, state: row.dataset.state, codes: row.dataset.codes,
-      budget: row.dataset.budgetExhausted, engine: row.dataset.engine })),
-    engine: document.getElementById('engine-version').textContent,
-    runtime: document.getElementById('runtime').textContent,
-    wasm: document.getElementById('wasm-sha256').textContent,
-  }));
-  check(facts.status === 'pass', `${label}: the sample passes (${facts.status}: ${facts.said})`);
-  for (const row of facts.rows) {
-    check(row.state === 'pass' && row.codes === JSON.stringify(CODES) && row.budget === 'false' &&
-      row.engine === '0.14.1', `${label}: ${row.profile} returns ${row.codes}, budget_exhausted ${row.budget}, engine ${row.engine}`);
-  }
-  check(facts.rows.map((row) => row.profile).join() === 'fast,frame,full', `${label}: the three profiles`);
-  check(facts.engine === '0.14.1', `${label}: engine version ${facts.engine}`);
-  check(facts.runtime === runtime, `${label}: runs in ${facts.runtime}`);
-  check(facts.wasm === WASM_SHA256, `${label}: WASM SHA-256 ${facts.wasm}`);
-}
-
-async function lastScan(page, before) {
-  await page.waitForFunction((count) => {
-    const result = document.getElementById('result');
-    return Number(result.dataset.scan) > count && !['scanning', 'loading', 'ready'].includes(result.dataset.state);
-  }, before, { timeout: 120000 });
-  return page.evaluate(() => {
-    const result = document.getElementById('result');
-    const json = document.getElementById('report-json').textContent;
-    return { state: result.dataset.state, error: result.dataset.error ?? null, code: result.dataset.code ?? null,
-      summary: document.getElementById('summary').textContent, report: json ? JSON.parse(json) : null };
-  });
-}
-
-const scanCount = (page) => page.evaluate(() => Number(document.getElementById('result').dataset.scan));
-const codesOf = (report) => report.detections.map((row) => `${row.symbology}:${row.content.text}`).sort();
-
-const browser = await chromium.launch({ channel });
 try {
   await mkdir(out, { recursive: true });
-  const origin = new URL(url).origin;
+  await sharedChecks({ browser, url, fixture, notImage, scenes, check, prepare });
 
-  // 1. The page as a visitor opens it.
-  {
-    const { context, page, requests, errors } = await opened(browser);
-    await judgeSample(page, 'a module worker', 'worker');
-    const outside = [...new Set(requests)].filter((address) => !address.startsWith(origin) &&
-      !address.startsWith('blob:') && !address.startsWith('data:'));
-    const unexpected = outside.filter((address) => !address.startsWith(CDN) && address !== SAMPLE);
-    check(unexpected.length === 0, `requests outside the page: only the pinned CDN files and the sample (${unexpected.join(' ') || 'none other'})`);
-    check(outside.includes(CDN + 'qrcode-barcode-scanner_bg.wasm') && outside.includes(CDN + 'auto.js'), 'the module and its loader come from the pinned CDN files');
-    check(errors.length === 0, `no page error (${errors.join(' | ') || 'none'})`);
-    await page.screenshot({ path: join(out, 'codepen-demo.png'), fullPage: true });
-
-    // 2. A dropped file.
-    const before = await scanCount(page);
-    const bytes = [...await readFile(fixture)];
-    const transfer = await page.evaluateHandle(([data, name]) => {
-      const dt = new DataTransfer();
-      dt.items.add(new File([new Uint8Array(data)], name, { type: 'image/png' }));
-      return dt;
-    }, [bytes, basename(fixture)]);
-    await page.dispatchEvent('#drop-zone', 'drop', { dataTransfer: transfer });
-    const dropped = await lastScan(page, before);
-    check(dropped.state === 'result' && JSON.stringify(codesOf(dropped.report)) === JSON.stringify(CODES) &&
-      dropped.report.trace.budget_exhausted === false, `a dropped image: ${dropped.state}, ${dropped.report ? codesOf(dropped.report).join(' ') : dropped.summary}`);
-
-    // 3. An image without a code, made in the page, then a file that is not an image.
-    const white = Buffer.from(await page.evaluate(() => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 320;
-      canvas.height = 200;
-      const context = canvas.getContext('2d');
-      context.fillStyle = '#ffffff';
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL('image/png').split(',')[1];
-    }), 'base64');
-    const blank = await scanCount(page);
-    await page.setInputFiles('#file', { name: 'blank.png', mimeType: 'image/png', buffer: white });
-    const none = await lastScan(page, blank);
-    check(none.state === 'empty' && none.report?.detections.length === 0 && none.report.trace.budget_exhausted === false,
-      `an image without a code: ${none.state}: ${none.summary}`);
-    const next = await scanCount(page);
-    await page.setInputFiles('#file', notImage);
-    const refused = await lastScan(page, next);
-    check(refused.state === 'error' && refused.error === 'input' && /^QRS-\d{3}$/.test(refused.code ?? '') &&
-      refused.summary.includes('Choose a PNG, JPEG, WebP or GIF file') && refused.report === null,
-      `a file that is not an image: ${refused.state}, ${refused.error}, ${refused.code}: ${refused.summary}`);
+  // 1. The addresses and the published module, then the pictures of the README.
+  for (const colorScheme of ['light', 'dark']) {
+    const { context, page, requests } = await opened({ init: clipboard(), device: { colorScheme, deviceScaleFactor: 2 } });
+    const read = await lastScan(page, 0);
+    if (colorScheme === 'light') {
+      await page.waitForFunction(() => document.getElementById('package-version').textContent !== 'reading');
+      const outside = [...new Set(requests)].filter((address) => !/^(blob|data):/.test(address) && !address.startsWith(new URL(url).origin));
+      const others = outside.filter((address) => !address.startsWith(PACKAGE) && !PICTURE.test(address));
+      check(others.length === 0 && outside.includes(WASM) && outside.includes(`${PACKAGE}auto.js`), `requests outside the page: ${outside.length}, all of them pinned (${others.join(' ') || 'no other'})`);
+      const facts = await Promise.all(['package-name', 'package-version', 'wasm-sha256', 'engine-version', 'runtime'].map((id) => text(page, id)));
+      check(JSON.stringify(facts) === JSON.stringify(['@qrcode-ai-com/qrcode-barcode-scanner-wasm', '0.14.1', WASM_SHA256, '0.14.1', 'a module worker']), `what runs here: ${facts.join(' ')}`);
+    }
+    check(read.state === 'result', `the ${colorScheme} picture of the README: ${read.summary}`);
+    await page.waitForFunction(() => [...document.images].every((image) => image.complete));
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: join(out, colorScheme === 'light' ? 'screenshot.png' : 'screenshot-dark.png'), animations: 'disabled' });
     await context.close();
   }
 
-  // 4. No worker: the same scans on the page.
+  // 2. No worker: the same scan on the page.
   {
-    const { context, page } = await opened(browser, {
-      init: () => { window.Worker = function Worker() { throw new Error('workers are refused here'); }; },
-    });
-    await judgeSample(page, 'the page (no worker)', 'no worker');
+    const { context, page } = await opened({ init: () => { window.Worker = function Worker() { throw new Error('workers are refused here'); }; } });
+    const read = await lastScan(page, 0);
+    check(read.state === 'result' && JSON.stringify(codesOf(read.report)) === JSON.stringify(PARCEL) && await text(page, 'runtime') === 'the page (no worker)',
+      `without a worker, in ${await text(page, 'runtime')}: ${read.summary}`);
     await context.close();
   }
 
-  // 5. A module that is not the pinned one.
+  // 3. A module that is not the pinned one: its header, then other bytes, served as the CDN does.
   {
-    const { context, page } = await opened(browser, {
-      // A module header followed by other bytes: served as the CDN serves the module.
-      route: { pattern: `${CDN}qrcode-barcode-scanner_bg.wasm`, handler: (route) => route.fulfill({
-        status: 200, contentType: 'application/wasm', headers: { 'access-control-allow-origin': '*' },
-        body: Buffer.concat([Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]), Buffer.alloc(1024)]),
-      }) },
-    });
-    await page.waitForFunction(() => document.getElementById('result').dataset.state !== 'loading', null, { timeout: 120000 });
-    const facts = await page.evaluate(() => ({
-      state: document.getElementById('result').dataset.state,
-      error: document.getElementById('result').dataset.error,
-      sample: document.getElementById('sample-status').dataset.state,
-      engine: document.getElementById('engine-version').textContent,
-    }));
-    check(facts.state === 'error' && facts.error === 'loading' && facts.sample === 'error' && facts.engine === 'not loaded',
-      `a changed module is refused before it runs: ${JSON.stringify(facts)}`);
+    const { context, page } = await opened({ route: { pattern: WASM, handler: (route) => route.fulfill({ contentType: 'application/wasm',
+      headers: { 'access-control-allow-origin': '*' }, body: Buffer.concat([Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]), Buffer.alloc(1024)]) }) } });
+    await page.waitForFunction(() => document.getElementById('result').dataset.state === 'error', null, { timeout: 120000 });
+    const summary = await text(page, 'summary');
+    await page.click('[data-picture] >> nth=1');
+    const pressed = await page.evaluate(() => [document.getElementById('result').dataset.state, document.getElementById('result').dataset.error, document.getElementById('detections').childElementCount]);
+    check(summary.includes('not the pinned one') && await text(page, 'engine-version') === 'not loaded' && JSON.stringify(pressed) === '["error","loading",0]',
+      `a changed module is refused before it runs: ${summary}`);
     await context.close();
   }
 
-  // 6. A file chosen before the scanner has loaded.
+  // 4. A file chosen before the scanner has loaded.
   {
     let release;
-    const held = new Promise((resolve) => { release = resolve; });
-    const { context, page } = await opened(browser, {
-      route: { pattern: `${CDN}qrcode-barcode-scanner_bg.wasm`, handler: async (route) => {
-        await held;
-        await route.continue();
-      } },
-    });
+    const held = new Promise((done) => { release = done; });
+    const { context, page } = await opened({ route: { pattern: WASM, handler: async (route) => { await held; await route.continue(); } } });
     await page.setInputFiles('#file', fixture);
-    const waiting = await page.evaluate(() => ({
-      state: document.getElementById('result').dataset.state,
-      summary: document.getElementById('summary').textContent,
-    }));
-    check(waiting.state === 'loading', `a file chosen while the scanner loads: ${waiting.state}: ${waiting.summary}`);
-    const early = await scanCount(page);
+    const waiting = await page.evaluate(() => [document.getElementById('result').dataset.state, document.getElementById('summary').textContent]);
+    const before = await scanCount(page);
     release();
-    const scanned = await lastScan(page, early);
-    check(scanned.state === 'result' && JSON.stringify(codesOf(scanned.report)) === JSON.stringify(CODES),
-      `it is scanned once the scanner has loaded: ${scanned.state}, ${scanned.report ? codesOf(scanned.report).join(' ') : scanned.summary}`);
+    const read = await lastScan(page, before);
+    check(waiting[0] === 'loading' && read.state === 'result' && JSON.stringify(codesOf(read.report)) === JSON.stringify(PARCEL) && read.summary.includes('mixed'),
+      `a file chosen while the scanner loads: ${waiting.join(': ')} Then: ${read.summary}`);
     await context.close();
   }
 } finally {
