@@ -1,0 +1,516 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "A box of lemons ready to ship",
+      "alt": "A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.",
+      "dominant_color": "#f3c021",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 247963,
+        "sha256": "a249b539957cd94385bb4e6d8ad1213590dc89d7964a4047801fe5ee90e59072"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24134,
+        "sha256": "39e1044cd545ee5e1c72bffcd05ef2f886817d456e94aeaa3215ce2624a54d10"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrc-ai.com/76xMa",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 684.7041,
+                "y": 286.498
+              },
+              {
+                "x": 961.6028,
+                "y": 303.97293
+              },
+              {
+                "x": 947.0067,
+                "y": 577.1574
+              },
+              {
+                "x": 668.2255,
+                "y": 560.4625
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 301.0,
+                "y": 673.5
+              },
+              {
+                "x": 782.5,
+                "y": 673.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "A poster for a night by the harbour",
+      "alt": "A framed gig poster on a wet violet tiled wall at night, a wave of coloured glass in front of a setting sun, with a large QR code for the tickets and pink neon reflections in the street.",
+      "dominant_color": "#5a158f",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290630,
+        "sha256": "5c621a51dc0821e6a7abd4dc058a1bf1301279bcaa37ef0b7c02eeddfdf38bea"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23964,
+        "sha256": "8b1d469ca43fbe3b7e8f00d5395a2c73e5f7066b15895f1d8a1f0b0a2fafdfef"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://example.com/tickets",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 461.82288,
+                "y": 581.2807
+              },
+              {
+                "x": 782.46234,
+                "y": 581.4778
+              },
+              {
+                "x": 783.33215,
+                "y": 901.45886
+              },
+              {
+                "x": 463.54416,
+                "y": 903.7048
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "drink",
+      "title": "A can of blood orange soda",
+      "alt": "A cold drink can lying on a coral red ground among cut blood oranges and ice, its label showing a laughing fox hugging half an orange next to a barcode.",
+      "dominant_color": "#eb4c32",
+      "score": 39,
+      "grade": "poor",
+      "image": {
+        "file": "drink.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 248498,
+        "sha256": "53af48159ef2a58bbc13a5fe5f3dab94fead4d6a5b08ccc11ce3747095458a1a"
+      },
+      "thumbnail": {
+        "file": "drink-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24272,
+        "sha256": "a7c842a39ad0a1dc2da906e4a9db17e91cd0e287ef1cd9092fd74a7070b8bfe4"
+      },
+      "codes": [
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400482700159",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 821.77734,
+                "y": 602.6393
+              },
+              {
+                "x": 1198.2422,
+                "y": 602.6393
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "A Wi-Fi card on a cafe table",
+      "alt": "An orange tent card with a large brown QR code on a sunny cafe table, beside a flat white, a croissant and an orange ranunculus in an amber vase; the card names the network Cafe Guest.",
+      "dominant_color": "#f07f20",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 224711,
+        "sha256": "a343946ae64a8a5d1b129eb3b897e28197a2b08e0daeb61a94ecaece5819cc1e"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23556,
+        "sha256": "c8de4e1c343d920adeecf5dfa7b78c4d9a25606c5ecf6e6d2dc39297d7f711bb"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 282.48108,
+                "y": 327.5754
+              },
+              {
+                "x": 674.90295,
+                "y": 323.64066
+              },
+              {
+                "x": 689.95325,
+                "y": 711.5153
+              },
+              {
+                "x": 299.04135,
+                "y": 725.5387
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "boarding",
+      "title": "A boarding pass from Sun to Sea",
+      "alt": "A white and orange Demo Air boarding pass from SUN to SEA with an Aztec code on its yellow stub, lying over a red passport cover on a cobalt blue ground with amber sunglasses and a sky blue scarf.",
+      "dominant_color": "#073ccf",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "boarding.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 249625,
+        "sha256": "4f9ae1843ed9e579f2dd93e89dec507698f0d75c97e91affa1d6d4e48f6cb8fb"
+      },
+      "thumbnail": {
+        "file": "boarding-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23518,
+        "sha256": "0f3a00b5dc420694c49c5d943bc0ca1cfcc94deafbc044a9bdc4310d8b917e94"
+      },
+      "codes": [
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "DEMO AIR QA042 SEAT 12A",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1278.6124,
+                "y": 284.75565
+              },
+              {
+                "x": 1296.4233,
+                "y": 580.62256
+              },
+              {
+                "x": 1002.3943,
+                "y": 596.5844
+              },
+              {
+                "x": 983.3374,
+                "y": 299.07132
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "skincare",
+      "title": "A carton of peony cream",
+      "alt": "A tall pale pink cosmetic carton with a paper-cut peony and a dark square Data Matrix code, on a glossy pink surface beside a rose tube, an open jar of cream and a peony in bloom.",
+      "dominant_color": "#e64b88",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "skincare.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292676,
+        "sha256": "b1eb22ef18740971a2a7af64301ac5060e143ce4d1a80d030b8868355cab2439"
+      },
+      "thumbnail": {
+        "file": "skincare-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22878,
+        "sha256": "e4ab468b06b425c40e99c5a337ed684d679b488e5269ecdd78739739ae727ca1"
+      },
+      "codes": [
+        {
+          "format": "GS1 Data Matrix",
+          "symbology": "data_matrix",
+          "text": "010950600013435210AB12",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 254.45473,
+                "y": 659.9927
+              },
+              {
+                "x": 448.88614,
+                "y": 659.2129
+              },
+              {
+                "x": 448.397,
+                "y": 856.3589
+              },
+              {
+                "x": 254.46307,
+                "y": 852.83936
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "museum",
+      "title": "A placard in a turquoise gallery",
+      "alt": "A white placard for Room 4 on a turquoise gallery wall, filled by a rounded blue QR code with the QR Code AI logo in its centre, beside a looping sculpture in coral, yellow and blue.",
+      "dominant_color": "#12c5c1",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 284034,
+        "sha256": "1fc27d3b7f19ecd04df5eeca2f0ceaecf841fd711cf53da091f3e9ddb46b8f42"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22656,
+        "sha256": "fe0e249c1524b248fdf9870e65accc77b0277816e829e2030bdb78d0bf0c8af0"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://example.com/room-4",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 764.2394,
+                "y": 269.44968
+              },
+              {
+                "x": 1204.5006,
+                "y": 269.45142
+              },
+              {
+                "x": 1204.7885,
+                "y": 710.34644
+              },
+              {
+                "x": 764.3052,
+                "y": 710.0623
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Five codes on a market table",
+      "alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
+      "dominant_color": "#90af3c",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289407,
+        "sha256": "4f1f3a97611826b321f9966fcabf09c26aeea70c0f26dcf5eb1c23a56d3d056a"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23990,
+        "sha256": "f719f81373cc2c8ddafc84b7c38899e166e7740f8a3a796a9700b2e10baa0c28"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://example.com/pesto",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 603.4977,
+                "y": 386.72284
+              },
+              {
+                "x": 886.20776,
+                "y": 386.8129
+              },
+              {
+                "x": 886.67993,
+                "y": 666.6989
+              },
+              {
+                "x": 603.3615,
+                "y": 666.8808
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 326.5,
+                "y": 221.5
+              },
+              {
+                "x": 571.0,
+                "y": 221.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CRATE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 286.85373,
+                "y": 728.94617
+              },
+              {
+                "x": 454.28796,
+                "y": 728.6332
+              },
+              {
+                "x": 454.14493,
+                "y": 894.82666
+              },
+              {
+                "x": 286.85202,
+                "y": 896.2806
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1081.0,
+                "y": 648.5
+              },
+              {
+                "x": 1282.0,
+                "y": 648.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "PAID 14.50",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1102.0698,
+                "y": 728.1556
+              },
+              {
+                "x": 1267.0704,
+                "y": 727.7391
+              },
+              {
+                "x": 1267.0704,
+                "y": 893.0336
+              },
+              {
+                "x": 1102.0698,
+                "y": 893.01154
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}
