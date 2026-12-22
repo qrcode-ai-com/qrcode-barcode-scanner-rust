@@ -44,6 +44,7 @@ export function createVscode({ workspaceRoot }) {
     config: {},
     openDialogResult: undefined,
     choose: () => undefined,
+    press: () => undefined,
     onProgress: () => {},
     onRead: () => {},
     sizes: new Map(),
@@ -51,7 +52,7 @@ export function createVscode({ workspaceRoot }) {
   };
   const message = (level) => async (text, ...items) => {
     state.messages.push({ level, text, items });
-    return undefined;
+    return state.press(text, items);
   };
   const vscode = {
     Uri,

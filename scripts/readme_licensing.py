@@ -9,6 +9,7 @@ ROOT = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/'
 PACKAGED = (
     'integrations/jupyterlab/README.md',
     'integrations/napari/README.md',
+    'integrations/vscode/README.md',
 )
 
 

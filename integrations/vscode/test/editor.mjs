@@ -9,6 +9,7 @@
 //   mixed-code128-qr.png    a QR code (https://qrc-ai.com/76xMa) and a Code 128 (STOCK-4827)
 //   code128-stock-4827.png  the barcode alone
 //   blank.png               no code
+//   broken.png              a text file with the name of an image
 // It writes a light and a dark screenshot of the first scan and editor.json into DIR
 // (out/editor by default). VSCODE_BINARY is the editor's executable, such as
 // VSCode-linux-x64/code; on Linux without a display, run it under xvfb-run. Exits 1 on the first
@@ -211,23 +212,20 @@ try {
     await until('the list of codes', () => editor.find(PICK, 'STOCK-4827'));
     const codes = (await rows(editor)).slice(0, 2).sort();
     assert.deepEqual(codes, [['STOCK-4827', 'Code 128'], ['https://qrc-ai.com/76xMa', 'QR Code']]);
-    // The output follows its last line; the wheel shows its first lines and keeps the list open.
-    // The event goes to the lines themselves: a wheel sent to a point of the window reached the
-    // panel of VS Code 1.151 and not the one of 1.74. The editor scrolls by wheelDeltaY, which a
-    // made event leaves at 0 unless it is given. The pointer waits over the panel, away from the
-    // tabs, so that no tip covers the screenshot.
+    // What the panel shows by itself, with nothing scrolled: the whole answer. The pointer waits
+    // over the panel, away from the tabs, so that no tip covers the screenshot.
     const LINES = "all('.output-view .view-lines, .panel .view-lines').filter(box)";
     const pane = await until('the output channel', () => editor.evaluate(`${LINES}.map((lines) => box(lines.closest('.monaco-editor'))).find(Boolean) ?? null`));
     await editor.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...pane });
-    const wheel = (deltaY) => editor.evaluate(`${LINES}.map((lines) => lines.dispatchEvent(new WheelEvent('wheel', { deltaY: ${deltaY}, wheelDeltaY: ${-deltaY}, bubbles: true, cancelable: true }))).length`);
     const shown = () => editor.evaluate("all('.output-view .view-line, .panel .view-line').map((line) => [line.getBoundingClientRect().top, text(line)]).sort((a, b) => a[0] - b[0]).map((line) => line[1])");
-    const lines = await until('the first lines of the output', async () => {
-      await wheel(-20_000);
-      const seen = await shown();
-      if (seen.some((line) => line.startsWith('Profile full'))) return seen;
+    const lines = await until('the answer in the output', async () => {
+      const seen = (await shown()).filter(Boolean);
+      if (seen.at(-1)?.startsWith('Profile full')) return seen;
       throw new Error(`the panel shows ${JSON.stringify(seen)}`);
     });
-    assert.ok(lines.includes(`Profile full · budget profile default · scanner ${engine}`), lines.join('\n'));
+    assert.equal(lines[0], '2 codes found in mixed-code128-qr.png', lines.join('\n'));
+    assert.equal(lines.at(-1), `Profile full · budget profile default · scanner ${engine}`, lines.join('\n'));
+    assert.equal(lines.length, 5, lines.join('\n'));
     assert.ok(lines.some((line) => /^\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)), lines.join('\n'));
     assert.ok(lines.some((line) => /^\d\. Code 128: STOCK-4827$/.test(line)), lines.join('\n'));
     assert.ok(await editor.find(PICK, 'STOCK-4827'), 'the list is still open');
@@ -242,12 +240,8 @@ try {
       await scan(editor, 'code128-stock-4827.png');
       await until('the list of the barcode image', () => editor.find('.quick-input-widget', '1 code found in code128-stock-4827.png'));
       assert.deepEqual((await rows(editor))[0], ['STOCK-4827', 'Code 128']);
-      // From the last line up, by less than the height of the panel so that no line is skipped.
-      await wheel(1_000_000);
-      const score = await until('the score line of the barcode image', async () => {
-        await wheel(-150);
-        return (await shown()).find((line) => /quality score/.test(line) && !/100 \(excellent\)/.test(line));
-      }, 120_000);
+      const score = await until('the score line of the barcode image', async () => (
+        (await shown()).find((line) => /quality score/.test(line) && !/100 \(excellent\)/.test(line))));
       assert.match(score, /^Scan quality score: \d+ \([a-z]+\)$/);
       passed(`a barcode alone is listed and scored without the words "QR": ${score}`);
       await editor.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -255,6 +249,33 @@ try {
       await scan(editor, 'blank.png');
       await message(editor, 'No QR code or barcode found in blank.png');
       passed('an image without a code says so');
+      // A message slides into its place: press its button once it has stopped moving.
+      const button = () => editor.find('.notification-toast .monaco-button', 'Copy the engine report as JSON');
+      const still = await until('the button of that message to settle', async () => {
+        const before = await button();
+        await sleep(300);
+        const after = await button();
+        return before && after && before.x === after.x && before.y === after.y ? after : null;
+      });
+      await editor.mouse(still);
+      await message(editor, 'Copied the engine report as JSON.');
+      passed('the message of an image without a code copies its report');
+    } else {
+      // Written now, after both pictures: the README shows the three good images only.
+      writeFileSync(join(workspace, 'broken.png'), 'a text file with the name of an image');
+      await until('broken.png in the Explorer', () => editor.find(ROW, 'broken.png'));
+      await editor.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await editor.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await scan(editor, 'broken.png');
+      await message(editor, 'Could not scan broken.png: it is not a PNG, JPEG, WebP, GIF or BMP image, or the file is damaged.');
+      // The panel wraps a long line: its rows make the reason together.
+      const reason = await until('the reason in the output', async () => {
+        const seen = (await shown()).filter(Boolean);
+        const at = seen.lastIndexOf('Could not scan broken.png');
+        return at >= 0 && seen.at(-1).endsWith('QRS-001.') ? seen.slice(at + 1).join(' ') : null;
+      });
+      assert.match(reason, /^Reason: it is not a PNG, [^[\]]+ Error code QRS-001\.$/);
+      passed('a file that is not an image gets a reason in sentences and its error code once');
     }
     await editor.close();
     editor = null;
