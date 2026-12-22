@@ -41,7 +41,7 @@ def head(app, pagename, templatename, context, doctree):
     """Give _templates/page.html the description of a page and the picture of its link preview."""
     metas = doctree.findall(nodes.meta) if doctree else ()
     context["description"] = next((meta["content"] for meta in metas if meta.get("name") == "description"), "")
-    context["preview"] = html_baseurl + "_static/scan-light.png"
+    context["preview"] = html_baseurl + "_static/scan-light.jpg"
 
 
 def setup(app):

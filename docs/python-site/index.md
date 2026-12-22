@@ -40,8 +40,8 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-<img class="scan only-light-scan" src="_static/scan-light.png" width="1920" height="840" alt="The test label: a QR code outlined by its four corners and a Code 128 barcode with its two end points, beside the Python call and the two texts it returns">
-<img class="scan only-dark-scan" src="_static/scan-dark.png" width="1920" height="840" alt="The test label: a QR code outlined by its four corners and a Code 128 barcode with its two end points, beside the Python call and the two texts it returns">
+<img class="scan only-light-scan" src="_static/scan-light.jpg" width="1920" height="840" alt="A yellow parcel of lemons, its QR code and its barcode marked where the scanner found them, beside the Python call and the two texts it returns: https://qrc-ai.com/76xMa and STOCK-4827" loading="lazy">
+<img class="scan only-dark-scan" src="_static/scan-dark.jpg" width="1920" height="840" alt="A yellow parcel of lemons, its QR code and its barcode marked where the scanner found them, beside the Python call and the two texts it returns: https://qrc-ai.com/76xMa and STOCK-4827" loading="lazy">
 
 An image without a code is not an error: `report["detections"]` is an empty list.
 
