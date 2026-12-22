@@ -1,7 +1,7 @@
 [package]
 name = "qrcode-barcode-scanner-cli"
-description = "CLI for QR code decoding and scannability scoring — artistic, AI-generated, and photo-captured QR codes"
-keywords = ["qrcode", "qr", "scanner", "cli", "validation"]
+description = "Read QR codes and barcodes from image files on the command line: text or JSON output, exit codes for scripts, and a score of how well a QR design scans"
+keywords = ["qrcode", "barcode", "scanner", "cli", "datamatrix"]
 categories = ["command-line-utilities", "multimedia::images"]
 readme = "README.md"
 version.workspace = true

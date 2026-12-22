@@ -844,8 +844,9 @@ performs them):
    the bundled-core digest to the staged manifest to invalidate cargokit's
    cache on core-only edits. Its receipt records source, content and archive
    hashes. Inspect that same root and run the native example builds before
-   claiming readiness; source-only checks are insufficient. See
-   `bindings/flutter/README.md` for the staging and inspection commands.
+   claiming readiness; source-only checks are insufficient. The
+   staging and inspection commands are under § Flutter package — from a
+   candidate checkout.
    When the package ships `rust/cargokit.yaml`, sign and publish its
    precompiled binaries before this upload, from the same tag
    (§ Flutter precompiled binaries).
@@ -1088,11 +1089,64 @@ AlmaLinux 8 containers). Every consumer receipt lists the cases it leaves
 out, among them exit 3, which depends on the budget and the machine, and a
 panic inside the engine, which no fixture triggers deterministically.
 
+## Flutter package — from a candidate checkout
+
+The development binding uses the workspace core by relative path. A pub.dev
+package instead bundles the **same candidate's sources**, from Cargo's normalized
+package archive, under `rust/vendor/qrcode-barcode-scanner`. No published registry
+version is substituted. From a clean, committed checkout, with Python 3.11+:
+
+```bash
+set -o pipefail
+python3 scripts/stage-flutter-package.py --output /tmp/scanner-flutter-validation/bindings/flutter \
+  --archive /tmp/scanner-flutter.tar.gz --receipt /tmp/scanner-flutter.json
+git archive HEAD spec/examples | tar -x -C /tmp/scanner-flutter-validation
+cd /tmp/scanner-flutter-validation/bindings/flutter
+cargo check --locked --manifest-path rust/Cargo.toml --lib
+flutter pub get
+flutter analyze
+test -f ../../spec/examples/clean-url.json
+flutter test
+```
+
+Run the inspector from the candidate checkout, pointing it at that same root:
+
+```bash
+python3 scripts/package-inspect.py flutter --package-root /tmp/scanner-flutter-validation/bindings/flutter \
+  --strict --release-set --record /tmp/scanner-flutter-inspected.sha256
+```
+
+The output directory must not exist. The staging command runs
+`cargo package --locked --no-verify` (packing only); `--core-archive FILE`
+accepts an already packed candidate and `--cargo-wrapper PATH` supports isolated
+Cargo runners. It verifies the revision, source bytes, versions and LICENSE,
+rejects archive links and escaping paths, and preserves the binding lockfile.
+Only the staged binding manifest's core path and bundle metadata change.
+The metadata includes a deterministic core content digest: cargokit hashes the
+binding manifest but does not recursively hash path dependency sources, so a
+core-only change must update that manifest. A staged `.pubignore` preserves the
+core's Cargo provenance file in pub's published file set.
+
+CI creates one staged archive, then uses it outside the checkout for the host
+checks, Android/iOS example builds and the guarded publishing job. Host contract
+tests receive the candidate's canonical JSON goldens outside the package, at
+their expected `../../spec/examples` path; no adjacent Rust checkout is copied.
+Without these fixtures, seven golden tests skip rather than qualify the contract.
+The fixtures do not change the staged archive or pub's file set. The inspector
+requires pub's parsed file tree and completed validation, checks the bundled
+sources recursively, and records the published files' hashes for a final
+same-byte check. Validation warnings remain visible; validation errors and an
+unparsed listing fail. A missing Flutter/Dart SDK is **UNAVAILABLE**, not a pass.
+Portable source inspection alone does not establish pub.dev readiness: the
+real validator and native consumer builds must also pass, and the first upload
+and trusted-publisher setup are the operator steps above
+(§ First publication of a new name).
+
 ## Flutter precompiled binaries — signed on the owner's machine
 
 cargokit can download a precompiled native library instead of building the
 Flutter package's Rust crate inside the consuming app
-(`bindings/flutter/README.md` § Signed precompiled libraries). It fetches
+(`docs/api/flutter.mdx` § Precompiled or built native library). It fetches
 `<url_prefix><crate hash>/<target>_libqrcode_ai_scanner.{so,a}` and the `.sig`
 beside it. It uses the file only if the Ed25519 signature verifies against the
 `public_key` in the package's `rust/cargokit.yaml`. No workflow holds the key
@@ -1645,18 +1699,13 @@ Markdown only; `scripts/test-readme-actions.py` checks it.
 
 ### MCP Bundle
 
-`distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.7: one
-`.mcpb` file with the adapter, the engine 0.13.0 (`MIT AND Apache-2.0`) and its six native
-packages, taken from their npm archives by `scripts/build-mcpb-bundle.py` and
-pinned by the lockfile's sha512. It is a packaging release: it rebuilds nothing,
-and the `agents-v0.3.7` release and the npm packages stay as published. The
-bundle 0.3.6 on `mcpb-v0.3.6` keeps the adapter 0.3.6 it was released with, the
-bundle 0.3.5 on `mcpb-v0.3.5` the adapter 0.3.5, the bundle 0.3.4 on
-`mcpb-v0.3.4` the adapter 0.3.4, the bundle 0.3.3 on
-`mcpb-v0.3.3` the adapter 0.3.3 and the bundle 0.3.2 on `mcpb-v0.3.2` the
-adapter 0.3.2. The bundle 0.3.1 on
-`mcpb-v0.3.1` keeps the adapter 0.3.1 and engine 0.11.0 it was released with,
-and their AGPL-3.0-or-later terms. A bundle's tag is
+`distribution/mcpb` holds the MCP Bundle of the published adapter that
+`scripts/build-mcpb-bundle.py` names in `VERSION`: one `.mcpb` file with the
+adapter, its engine and the six native packages of that engine, taken from their
+npm archives by that script and pinned by the lockfile's sha512. It is a packaging
+release: it rebuilds nothing, and the `agents-v` release and the npm packages stay
+as published. Each earlier bundle keeps the adapter, the engine and the licence it
+was released with, on its own release. A bundle's tag is
 `mcpb-v<adapter>`; a new bundle follows a new adapter version, with its pins,
 its lockfile and the constants of the builder changed in one commit.
 The adapter reads the open project by default since 0.4.0. The bundle does not:
@@ -1692,17 +1741,17 @@ bypass. Add `mcpb-v*` to the tag ruleset of distribution tags.
 
 1. Merge the change to `main`, with `mcpb.yml` green on its pull request.
 2. Tag the merged commit and push the tag:
-   `git tag -a mcpb-v0.3.7 <commit> -m 'MCP Bundle 0.3.7'`, then
-   `git push origin mcpb-v0.3.7`.
+   `git tag -a mcpb-vX.Y.Z <commit> -m 'MCP Bundle X.Y.Z'`, then
+   `git push origin mcpb-vX.Y.Z`.
 3. Approve `attest` in the environment once the consumers are green, and wait
    for the attestation.
 4. Download the artifact `mcpb-bundle` of that run into an empty directory.
    Check it there: `shasum -a 256 -c ./*-SHA256SUMS`, then
-   `gh attestation verify qrcode-barcode-scanner-0.3.7.mcpb --repo
+   `gh attestation verify qrcode-barcode-scanner-X.Y.Z.mcpb --repo
    qrcode-ai-com/qrcode-barcode-scanner-rust`, then
-   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-v0.3.7`
+   `python3 scripts/build-mcpb-bundle.py verify <file> --revision mcpb-vX.Y.Z`
    from a checkout.
-5. Create the release `mcpb-v0.3.7` on that tag, not marked as the latest,
+5. Create the release `mcpb-vX.Y.Z` on that tag, not marked as the latest,
    with the `.mcpb` file and its `SHA256SUMS` file only, and its digest in the
    notes. A published release is immutable: a mistake is a new adapter
    version and a new tag, never a replaced file.
@@ -2947,7 +2996,8 @@ Before freezing any package or archive, review each maintained README separately
 Its introduction must explain that directory's actual role, prerequisites and
 publication boundaries in natural English paragraphs. Integrate all six canonical
 scanner links in meaningful sentences: both browser scanner entry points, the
-destination's two guide pages, and both generators. A table or badge row may be
+destination's two guide pages, and both generators. A package README also links
+the link QR code generator, the Code 128 generator and both app pages. A table or badge row may be
 additional navigation, but cannot substitute for that prose. Keep installation
 commands, compatibility and measurements grounded in the exact artifact; do not
 claim ranking gains. An unavailable product page does not establish a working
@@ -2961,8 +3011,12 @@ vendored documents and published archives; improvements travel with the next
 qualified release. These editorial checks do not replace clean consumer tests
 or a rendered read-back of the packaged README.
 
-Each Ask AI block offers nine assistants and a destination-specific plain-text
-prompt with public source links. Gemini opens `https://gemini.google.com/`, not
+The generator places the Ask AI block after the description, the installation and
+the first example of a page, never above them and never inside its source-license
+section. Each block offers nine assistants and a plain-text prompt with public
+source links. The prompt opens with a question a reader of that page would ask,
+kept in `readers` of `distribution/readme-actions.json`: a new maintained README
+needs its own. Gemini opens `https://gemini.google.com/`, not
 Google AI Studio. Gemini, Copilot, DeepSeek, Meta AI and Qwen have homepage links;
 copy the complete prompt from the code block and paste it there. The other links
 include the prompt in their URL, although sign-in or pasting may still be needed.

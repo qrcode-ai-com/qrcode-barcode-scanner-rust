@@ -54,6 +54,8 @@ NOTICES = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner
            "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 PROJECT_URL = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet"
+# The picture nuget.org shows beside the package, at its root.
+ICON = "icon.png"
 SCHEMA = "qrscan-dotnet-native/1"
 STEM = "qrcode_ai_scanner_uniffi"
 GENERATED = f"{STEM}.cs"
@@ -243,7 +245,7 @@ def inspect(archive, folder, version, commit):
     except zipfile.BadZipFile as error:
         raise Refused(f"not an archive: {error}") from error
     content = {name for name in files if not ENVELOPE.fullmatch(name)}
-    wanted = {f"{PACKAGE}.nuspec", "README.md", f"lib/{FRAMEWORK}/{PACKAGE}.dll", f"lib/{FRAMEWORK}/{PACKAGE}.xml"}
+    wanted = {f"{PACKAGE}.nuspec", "README.md", ICON, f"lib/{FRAMEWORK}/{PACKAGE}.dll", f"lib/{FRAMEWORK}/{PACKAGE}.xml"}
     wanted |= {f"runtimes/{rid}/native/{record['file']}" for rid, (record, _) in libraries.items()}
     wanted |= set(NOTICES)
     require(content == wanted, f"the archive holds {sorted(content - wanted) or 'nothing more'} beyond the package "
@@ -254,6 +256,8 @@ def inspect(archive, folder, version, commit):
     for name, path in NOTICES.items():
         require(files[name] == (ROOT / path).read_bytes(), f"the archive's {name} is not the bytes of {path}")
     require(files[f"lib/{FRAMEWORK}/{PACKAGE}.dll"][:2] == b"MZ", "the assembly is not a .NET assembly")
+    require(files[ICON] == (ROOT / "bindings/dotnet" / ICON).read_bytes(),
+            f"the archive's {ICON} is not the bytes of bindings/dotnet/{ICON}")
     manifest = files[f"{PACKAGE}.nuspec"]
     # A nuspec declares no document type and no entity: one that does is not read at all.
     require(b"<!DOCTYPE" not in manifest and b"<!ENTITY" not in manifest,
@@ -266,7 +270,7 @@ def inspect(archive, folder, version, commit):
         field = {child.tag.removeprefix(schema[0]): child for child in metadata}
         told = {"id": field["id"].text, "version": field["version"].text,
                 "license": (field["license"].get("type"), field["license"].text),
-                "projectUrl": field["projectUrl"].text, "readme": field["readme"].text,
+                "projectUrl": field["projectUrl"].text, "readme": field["readme"].text, "icon": field["icon"].text,
                 "repository": (field["repository"].get("type"), field["repository"].get("url"),
                                field["repository"].get("commit"))}
         groups = [(group.get("targetFramework"), [dependency.get("id") for dependency in group])
@@ -274,7 +278,8 @@ def inspect(archive, folder, version, commit):
     except (ET.ParseError, KeyError, AttributeError) as error:
         raise Refused(f"the nuspec cannot be read: {error!r}") from error
     wanted_fields = {"id": PACKAGE, "version": version, "license": ("expression", LICENSE),
-                     "projectUrl": PROJECT_URL, "readme": "README.md", "repository": ("git", REPOSITORY, commit)}
+                     "projectUrl": PROJECT_URL, "readme": "README.md", "icon": ICON,
+                     "repository": ("git", REPOSITORY, commit)}
     for name, value in wanted_fields.items():
         require(told[name] == value, f"the nuspec says {name} {told[name]!r}, not {value!r}")
     require(all(not ids for _, ids in groups), f"the package depends on another package: {groups}")
@@ -305,14 +310,14 @@ def canned(target):
 
 def nuspec(version="9.8.7", commit="c" * 40, **changes):
     fields = {"id": PACKAGE, "version": version, "license": LICENSE, "license_type": "expression",
-              "projectUrl": PROJECT_URL, "readme": "README.md", "url": REPOSITORY, "commit": commit,
+              "projectUrl": PROJECT_URL, "readme": "README.md", "icon": ICON, "url": REPOSITORY, "commit": commit,
               "dependencies": '<group targetFramework="net8.0" />',
               "schema": "http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"}
     fields.update(changes)
     return (f'<?xml version="1.0" encoding="utf-8"?><package xmlns="{fields["schema"]}"><metadata>'
             f'<id>{fields["id"]}</id><version>{fields["version"]}</version><authors>QR Code AI</authors>'
             f'<license type="{fields["license_type"]}">{fields["license"]}</license>'
-            f'<readme>{fields["readme"]}</readme><projectUrl>{fields["projectUrl"]}</projectUrl>'
+            f'<readme>{fields["readme"]}</readme><icon>{fields["icon"]}</icon><projectUrl>{fields["projectUrl"]}</projectUrl>'
             f'<repository type="git" url="{fields["url"]}" commit="{fields["commit"]}" />'
             f'<dependencies>{fields["dependencies"]}</dependencies></metadata></package>').encode()
 
@@ -324,6 +329,7 @@ def packed(folder, drop=(), add=None, **changes):
              "package/services/metadata/core-properties/0123456789abcdef.psmdcp": b"<coreProperties/>"}
     for rid, (record, data) in natives(folder).items():
         files[f"runtimes/{rid}/native/{record['file']}"] = data
+    files[ICON] = (ROOT / "bindings/dotnet" / ICON).read_bytes()
     files.update({name: (ROOT / path).read_bytes() for name, path in NOTICES.items()})
     files.update(add or {})
     buffer = io.BytesIO()
@@ -440,6 +446,9 @@ def self_test():
                 ("a file beside the properties file", "beyond the package",
                  packed(out, add={"package/services/metadata/core-properties/run.ps1": b"x"})),
                 ("an archive with no README", "lacks", packed(out, drop=("README.md",))),
+                ("an archive with no icon", "lacks", packed(out, drop=(ICON,))),
+                ("another icon", "is not the bytes of", packed(out, add={ICON: b"\x89PNG another"})),
+                ("an icon the nuspec does not name", "says icon", packed(out, icon="other.png")),
                 ("an archive without the GS1 notice", "lacks", packed(out, drop=("NOTICE",))),
                 ("an archive without the Apache-2.0 text", "lacks", packed(out, drop=("LICENSE-APACHE-2.0",))),
                 ("a notice that is not the engine's", "not the bytes of", packed(out, add={"NOTICE": b"another notice\n"})),

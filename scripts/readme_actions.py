@@ -31,22 +31,31 @@ def public_url(value):
     return value
 
 
-def question(title, source_url, links=(), scope='scanner', status='Source documentation; publication is not implied.', context=''):
-    if len(context) > 800 or any(c in title + status + context for c in '\r\n`<>'):
-        raise ValueError('README title and status must be plain single-line text')
-    product = 'QR Code & Barcode Scanner, the open-source scanner' if scope == 'scanner' else 'QR Code AI, the connected product'
-    if scope not in ('scanner', 'qrcodeai'):
+DEFAULT_ASK = 'What does it do, what do I need before I start, and how do I check that my first scan is right?'
+
+
+def question(title, source_url, links=(), scope='scanner', status='', context='', ask=DEFAULT_ASK):
+    """The prompt an assistant opens with: one question a reader of this page would ask, the page's
+    own summary, and the public pages that hold the answer."""
+    if len(context) > 800 or any(c in title + status + context + ask for c in '\r\n`<>'):
+        raise ValueError('README title, status, context and question must be plain single-line text')
+    if not ask.endswith('?'):
+        raise ValueError('The question of a README must end with a question mark')
+    about = {'scanner': f'{title}, open source and published by QR Code AI' if 'QR Code & Barcode Scanner' in title
+             else f'{title}, part of the open-source QR Code & Barcode Scanner by QR Code AI',
+             'qrcodeai': f'{title}, part of QR Code AI, the connected product'}
+    if scope not in about:
         raise ValueError('Unknown product scope')
     sources = list(dict.fromkeys([public_url(source_url), *(public_url(url) for url in links)]))
     if len(sources) > 8:
         raise ValueError('Too many public context links')
-    return (f'Help me understand {title} for {product}. {status} '
-            + (f'Provided README context (verify against the sources): {context} ' if context else '') +
-            'Read the public documentation below. Explain what this destination does, its documented '
-            'installation or access steps, a minimal example if supported, prerequisites, limitations and license. '
-            'Distinguish published packages from working source and preparation. Cite your sources; if a page '
-            'is unavailable or a fact cannot be checked, say so. Do not invent installation commands, '
-            'benchmark results or comparisons. Answer in my language. Public sources: ' + ' '.join(sources))
+    return (f'{ask} This is about {about[scope]}. '
+            + (f'{status} ' if status else '')
+            + (f'Provided README context (verify against the sources): {context} ' if context else '')
+            + 'Read the public pages below first and cite them; if a page is unavailable or a fact cannot be '
+            'checked, say so. Give me the shortest example that works and the output I should see, then the '
+            'limits and the license. Do not invent installation commands, benchmark results or comparisons. '
+            'Answer in my language. Public sources: ' + ' '.join(sources))
 
 
 def ai_links(prompt):
@@ -88,9 +97,12 @@ def strip_actions(text):
         raise ValueError('Unknown or mismatched README action format')
     before, rest = text.split(tokens[0])
     block, after = rest.split(tokens[1])
-    if not block.startswith('\n') or not after.startswith('\n\n'):
-        raise ValueError('Malformed README action boundary')
-    return before + after[2:]
+    if block.startswith('\n') and after.startswith('\n\n'):
+        return before + after[2:]
+    # A block that ends its page (insert_actions wrote it after the last paragraph).
+    if block.startswith('\n') and after in ('', '\n') and before.endswith('\n\n'):
+        return before[:-2] + after
+    raise ValueError('Malformed README action boundary')
 
 
 def badge_url(key):
@@ -134,10 +146,9 @@ def action_block(prompt, installers=(), access='', markdown_only=False, text_lin
                         'Open your editor to review the pinned MCP configuration before adding it. '
                         'Node.js must already be installed. ' + access)
     return (START + '\n\n### Ask AI\n\n' + assistants + '\n\n'
-            'Choose an AI assistant to explain this destination using its public sources. '
-            'Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require '
-            'pasting the prompt below; the other links include it in their URL. Sign-in or a manual '
-            'paste may still be required. Check the answer against the documentation.\n\n'
+            'ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, '
+            'DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer '
+            'against the documentation.\n\n'
             + ('**Copy the plain-text prompt**\n\n' if markdown_only else '<details>\n<summary>Copy the plain-text prompt</summary>\n\n')
             + 'Use the code block\'s copy control, or select its complete text, then paste it into your assistant.\n\n'
             '```text\n' + prompt + '\n```' + ('' if markdown_only else '\n\n</details>')
@@ -162,12 +173,79 @@ def html_tags(text):
     return re.findall(r'</?[A-Za-z][\w-]*(?:\s[^<>]*)?/?>', '\n'.join(kept))
 
 
+# The sections a reader needs before asking anything, by the first words of their heading.
+QUICK_START = re.compile(r'quick start\b', re.I)
+INSTALL_SECTION = re.compile(r'(?:install(?! notes)|get started|download|set up)\b', re.I)
+EXAMPLE_SECTION = re.compile(r'(?:use|usage|scan|(?:your )?first scan|examples?|read an?|run|try|commands)\b', re.I)
+LICENSE_SECTION = '<!-- qrscan-source-license:v1 -->'
+
+
+def sections(text):
+    """The level-two sections of a page as (heading, start, code blocks before the next one).
+
+    The first row is the introduction, with an empty heading. Headings inside a code block or a
+    <details> do not count, and a section starts at the comment that stands right above its heading.
+    """
+    rows, fence, folded, offset, comment = [['', 0, 0]], None, 0, 0, None
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line.rstrip('\r\n'))
+        if fence is not None:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+        elif marker and not (marker[1][0] == '`' and '`' in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            rows[-1][2] += 1
+        else:
+            folded += line.count('<details') - line.count('</details>')
+            if line.startswith('## ') and not folded:
+                rows.append([line[3:].strip(), offset if comment is None else comment, 0])
+            if line.strip():
+                comment = offset if re.fullmatch(r'<!--.*-->\s*', line) else None
+        offset += len(line)
+    return [tuple(row) for row in rows]
+
+
+def action_position(text):
+    """Where the Ask AI block goes: after the description, the installation and the first example.
+
+    That is the end of the quick start of the page, else the end of the later of two sections among
+    its first six, the one that installs and the first one that shows a use. A page without them gets the block after its
+    second code block, else after its first, else after its first section. It never enters the
+    source-license section, and a page of one section gets it at its end.
+    """
+    rows = sections(text)
+    license_at = text.find(LICENSE_SECTION)
+    ends = [start for _, start, _ in rows[1:]] + [len(text)]
+    if license_at >= 0:
+        rows, ends = zip(*[(row, min(end, license_at)) for row, end in zip(rows, ends) if row[1] < license_at])
+    near = rows[:6]
+    first = lambda pattern: next((i for i, (heading, _, _) in enumerate(near) if pattern.match(heading)), None)
+    quick = first(QUICK_START)
+    if quick is not None:
+        return ends[quick]
+    installs, shows = first(INSTALL_SECTION), first(EXAMPLE_SECTION)
+    if shows is not None:
+        return ends[max(shows, installs or 0)]
+    counted, seen = [], 0
+    for row in near:
+        seen += row[2]
+        counted.append(seen)
+    for wanted in (2, 1):
+        for index, count in enumerate(counted):
+            if count >= wanted:
+                return ends[max(index, installs or 0)]
+    return ends[max(installs or 0, min(1, len(rows) - 1) if len(rows) > 2 else 0)]
+
+
 def insert_actions(text, block):
     clean = strip_actions(text)
-    heading = re.search(r'^# .+\n\n', clean, re.M)
-    if not heading:
+    if not re.search(r'^# .+\n\n', clean, re.M):
         raise ValueError('README needs a top-level heading')
-    return clean[:heading.end()] + block + clean[heading.end():]
+    at = action_position(clean)
+    if at < len(clean):
+        return clean[:at] + block + clean[at:]
+    body = clean.rstrip('\n')
+    return body + '\n\n' + block.rstrip('\n') + clean[len(body):][:1]
 
 
 SVG = 'http://www.w3.org/2000/svg'

@@ -18,9 +18,10 @@ pubspec = YAML.safe_load(File.read(File.expand_path('../pubspec.yaml', __dir__))
 Pod::Spec.new do |s|
   s.name             = 'qr_barcode_scanner'
   s.version          = pubspec.fetch('version')
-  s.summary          = 'QR decoding + scannability scoring for artistic / AI-generated QR codes.'
+  s.summary          = 'Read QR codes and barcodes from images and camera frames, on the device.'
   s.description      = <<-DESC
-Native Rust core (via flutter_rust_bridge) for QR decoding + scannability scoring.
+The iOS part of the qr_barcode_scanner Flutter plugin. Its native Rust engine reads QR Code,
+Data Matrix, PDF417, EAN, UPC, Code 128 and more, offline.
                        DESC
   s.homepage         = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust'
   s.license          = { :file => '../LICENSE' }

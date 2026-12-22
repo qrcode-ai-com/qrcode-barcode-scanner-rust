@@ -1,7 +1,6 @@
 """Type stubs for qrcode-barcode-scanner (PyO3 native bindings).
 
-QR decoding + scannability scoring for artistic, AI-generated and photo-captured
-QR codes. Every call returns the same versioned ScanReport (the cross-surface
+Read QR codes and barcodes from images, and score how well a QR design scans. Every call returns the same versioned ScanReport (the cross-surface
 contract — full schema: spec/scan-report.schema.json).
 """
 from typing import Any, TypedDict

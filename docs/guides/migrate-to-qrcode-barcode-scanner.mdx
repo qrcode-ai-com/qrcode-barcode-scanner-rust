@@ -4,21 +4,13 @@ description: "From 0.11.0 the scanner's packages carry new names. What changed, 
 ---
 
 <Note>
-**Availability update — 14 November 2026.** The rename narrative and publication
-table below retain the **5 November 2026** snapshot. Flutter has since been
-published as [`qr_barcode_scanner` 0.11.0](https://pub.dev/packages/qr_barcode_scanner/versions/0.11.0)
-under verified publisher `qrcode-ai.com`; follow the [current Flutter guide](/api/flutter)
-for installation, its Rust build requirement and the remaining iOS budget failure.
-Agent and container versions also have separate subsequent publications: use the
-[current distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner/blob/main/distribution/README.md)
-for those coordinates. This update changes neither the historical archives nor
-the dated publication record below.
-
-**23 November 2026.** The Swift package `QRCodeBarcodeScanner` 0.12.0 is public
-from [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift):
-SwiftPM adds it by repository URL, as the [mobile page](/api/mobile) shows. Its
-module is `QRCodeBarcodeScanner`; the local source package in `bindings/swift`
-keeps `QrcodeAiScanner`.
+This page records the rename of **5 November 2026**, so its commands name 0.11.0,
+the first version under the new names. For a new install, use the commands of
+[choosing a surface](/guides/choosing-a-surface). The Flutter, Android and Swift
+packages, the MCP server, the agent skill and the container image followed under
+the new names after that day; the
+[distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/README.md)
+links each one.
 </Note>
 
 <Note>
@@ -41,8 +33,8 @@ name per registry:
 - `@qrcode-ai-com/qrcode-barcode-scanner` (Node, native) and
   `@qrcode-ai-com/qrcode-barcode-scanner-wasm` (browser) on npm.
 
-The Flutter package is not yet published on pub.dev. The source repository is
-[`qrcode-ai-com/qrcode-barcode-scanner`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner);
+The Flutter package is `qr_barcode_scanner` on pub.dev. The source repository is
+[`qrcode-ai-com/qrcode-barcode-scanner-rust`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust);
 its former addresses redirect to it.
 
 ## What did not change
@@ -75,12 +67,12 @@ name.
 | Node (native) | `@supernovae-st/qrcode-ai-scanner` and six platform packages (last release 0.10.1) | `@qrcode-ai-com/qrcode-barcode-scanner` and `@qrcode-ai-com/qrcode-barcode-scanner-<suffix>`, with the same six suffixes |
 | Browser | `@supernovae-st/qrcode-ai-scanner-wasm` (last release 0.10.1) | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` |
 | Python | `qrcode-ai-scanner` (last release 0.9.0; PyPI never had 0.10.x), `import qrcode_ai_scanner` | `qrcode-barcode-scanner`, `import qrcode_barcode_scanner` |
-| Flutter | never published (built from source) | not yet published (built from source) |
-| Kotlin | a JitPack coordinate under the former repository owner, never qualified | com.github.qrcode-ai-com:qrcode-barcode-scanner, once a JitPack build of the release tag succeeds |
+| Flutter | never published (built from source) | [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) on pub.dev |
+| Kotlin | a JitPack coordinate under the former repository owner, never qualified | `com.github.qrcode-ai-com:qrcode-barcode-scanner` on JitPack |
 | Swift | built from source | built from source in 0.11; from 0.12.0, `QRCodeBarcodeScanner` by SwiftPM from qrcode-ai-com/qrcode-barcode-scanner-swift |
-| MCP server | adapter 0.1.0 on engine 0.10.0, a GitHub release asset, never on npm | `@qrcode-ai-com/qrcode-barcode-scanner-mcp` with its own version and the MCP Registry name `io.github.qrcode-ai-com/qrcode-barcode-scanner`, announced when published |
-| Agent skill | ClawHub `@thibautmelen/qr-image-scanner` 0.1.0, on engine 0.10.0 | [qrcode-ai-com/qrcode-barcode-scanner](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner), wrapper 0.1.1 on engine 0.10.0; upgrade to engine 0.11 still pending |
-| Container | `ghcr.io/supernovae-st/qrcode-ai-scanner:0.10.0` and `docker.io/thibautmelen/qrcode-ai-scanner:0.10.0` | ghcr.io/qrcode-ai-com/qrcode-barcode-scanner, announced when published; no Docker Hub image for 0.11 |
+| MCP server | adapter 0.1.0 on engine 0.10.0, a GitHub release asset, never on npm | `@qrcode-ai-com/qrcode-barcode-scanner-mcp` with its own version and the MCP Registry name `io.github.qrcode-ai-com/qrcode-barcode-scanner` |
+| Agent skill | ClawHub `@thibautmelen/qr-image-scanner` 0.1.0, on engine 0.10.0 | [qrcode-ai-com/qrcode-barcode-scanner](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) on ClawHub |
+| Container | `ghcr.io/supernovae-st/qrcode-ai-scanner:0.10.0` and `docker.io/thibautmelen/qrcode-ai-scanner:0.10.0` | `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`; nothing newer on Docker Hub |
 
 ## Steps
 
@@ -191,22 +183,24 @@ for API and compatibility details.
 
 ### Flutter, Kotlin and Swift
 
-The Flutter package is not yet published on pub.dev: build it from source as
-the [Flutter page](/api/flutter) shows. No JitPack build of the Kotlin binding
-is qualified yet: build it from source as the [mobile page](/api/mobile) shows.
-The Swift package was a local source build in 0.11; from 0.12.0 SwiftPM adds it
+The Flutter package installs from pub.dev as the [Flutter page](/api/flutter)
+shows, and the Android library from JitPack as the [mobile page](/api/mobile)
+shows. The Swift package was a local source build in 0.11; from 0.12.0 SwiftPM adds it
 by repository URL, as the same page shows. Their module names are unchanged in
 0.11: Kotlin imports `uniffi.qrcode_ai_scanner_uniffi` and Swift imports
 `QrcodeAiScanner`; the published Swift package imports `QRCodeBarcodeScanner`.
 
 ### MCP server, agent skill and container
 
-The [current ClawHub skill](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner)
-is wrapper 0.1.1 on engine 0.10.0. Its engine update, the plugin and the npm MCP
-executable remain separate, pending deliveries. The existing GitHub MCP adapter
-0.1.0 and container images 0.10.0 keep their bytes and digests. The `qrscan-mcp`
-command and its settings retain their names. Publishing the five runtime
-packages does not update these adapters or publish the new GHCR image.
+Replace the GitHub MCP adapter 0.1.0 with the npm package
+`@qrcode-ai-com/qrcode-barcode-scanner-mcp`: its
+[README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md)
+gives the configuration of each client. The `qrscan-mcp` command keeps its name.
+Replace the skill `@thibautmelen/qr-image-scanner` with
+[qrcode-ai-com/qrcode-barcode-scanner](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner)
+on ClawHub. For the container, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`
+and pin the version you tested. The old adapter, skill and images keep their bytes
+and digests.
 
 ## Things that bite
 

@@ -1,7 +1,7 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner",
   "version": "0.14.0",
-  "description": "QR decoding + scannability scoring for artistic and AI-generated QR codes — async native bindings (Rust)",
+  "description": "Read QR codes and barcodes from images in Node.js: QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more. Native, async, offline, with TypeScript types.",
   "main": "index.js",
   "types": "index.d.ts",
   "license": "MIT AND Apache-2.0",
@@ -12,13 +12,20 @@
   },
   "keywords": [
     "qrcode",
-    "qr",
+    "qr-code",
+    "barcode",
+    "qrcode-scanner",
+    "barcode-scanner",
+    "qrcode-reader",
+    "barcode-reader",
     "scanner",
-    "validation",
-    "rust",
-    "napi",
-    "artistic-qr",
-    "ai-qr"
+    "decoder",
+    "datamatrix",
+    "pdf417",
+    "ean",
+    "upc",
+    "code128",
+    "gs1"
   ],
   "files": [
     "LICENSE",

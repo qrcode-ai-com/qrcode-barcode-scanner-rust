@@ -1,6 +1,6 @@
 [package]
 name = "qrcode-ai-scanner-wasm"
-description = "Browser WASM bindings for qrcode-barcode-scanner — QR decoding + scannability scoring"
+description = "Browser WASM bindings for qrcode-barcode-scanner: read QR codes and barcodes from images and camera frames"
 publish = false # ships to npm (@qrcode-ai-com/qrcode-barcode-scanner-wasm), not crates.io
 version.workspace = true
 edition.workspace = true

@@ -4,6 +4,58 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Changed
+
+- **The package pages start with what a reader came for** (21 December 2026).
+  Each README on crates.io, npm, PyPI, NuGet, pub.dev, Packagist, pkg.go.dev,
+  JitPack and the Swift Package Index now opens with a description that says
+  QR codes and barcodes, the install command, one example to paste and the
+  exact lines it prints. The Ask AI block stands after that example instead of
+  above the description, and its prompt opens with a question about that
+  package. Format tables list GS1 DataBar Limited, read since 0.13.0, and the
+  titles no longer name old versions.
+- **The browser README fits on npm.** npm cuts a README after 65,536
+  characters, which hid the end of this one. It is now less than half of
+  that, and shows a page that loads the module from a CDN with
+  `<script type="module">`: `auto.js` is a module, so a classic
+  `<script src>` tag cannot run it. The loader options and the error codes
+  moved to the web API guide (`docs/api/wasm.mdx`).
+- **Descriptions and keywords name barcodes.** The crates, both npm packages,
+  the Python, .NET and Flutter packages described QR codes alone or left out
+  the formats people search for. PyPI also gets its operating systems, a link
+  to this changelog, to the issues and to the barcode guide.
+- **A CDN address always names an exact version.** jsDelivr, UNPKG and esm.sh
+  cache each file on its own, so an address without a version can answer with
+  the script of one release and the `.wasm` file of another. A 0.12 script
+  stops with a `LinkError` on the `.wasm` of 0.13.0 or 0.14.0. The guides say
+  so, and a test refuses such an address in this repository.
+- **The Artifact Hub and GitHub Action pages open with a scan**: the command or
+  the workflow, a test label, and the lines it prints.
+
+### Fixed
+
+- **The security policy names the release it supports.** `SECURITY.md` still
+  said 0.12. Fixes go to the latest minor release, and the release fan-out now
+  checks and moves the version the policy names.
+- **The Android README installs the current release.** It taught 0.11.0 and a
+  workaround that later releases do not need. One dependency line from
+  JitPack is enough.
+- **Pages and guides say what is published today** (22 December 2026). The
+  Swift package is 0.14.0 in every guide. The repository README names the
+  stores that list the scanner and the ones that do not yet, links the Python
+  documentation site, and gives the new address of the Hugging Face Space.
+  The remaining format lists name GS1 DataBar Limited. PyPI's Documentation
+  link opens the documentation site. The Flutter guide records the scans of the
+  package pub.dev serves, on an Android emulator and an iPhone simulator. The
+  guides install the Android library from JitPack instead of building it from
+  source. The migration guide says where each package is now.
+- **The .NET package has an icon on nuget.org**, and its inspection requires
+  it.
+- **The Flutter package's changelog names 0.14.0**, whose entry was missing;
+  release preparation now dates its next entry with the version.
+
 ## 0.14.0 — 2026-12-14
 
 ### Added

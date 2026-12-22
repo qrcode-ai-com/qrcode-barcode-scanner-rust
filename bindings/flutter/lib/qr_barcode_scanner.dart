@@ -1,6 +1,6 @@
-/// QR Code AI Scanner — QR decoding + scannability scoring for artistic /
-/// AI-generated QR codes (the ones that break standard scanners). Native Rust
-/// core via flutter_rust_bridge.
+/// Reads QR codes and barcodes (Data Matrix, PDF417, EAN, UPC, Code 128 and
+/// more) from an image or a camera frame, on the device, and scores how well a
+/// QR design scans. The engine is native Rust, through flutter_rust_bridge.
 ///
 /// ```dart
 /// import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
@@ -8,7 +8,7 @@
 /// await QrcodeAiScanner.init();                 // once, before any scan
 /// final report = await QrcodeAiScanner.scan(pngBytes);
 /// final text = report.detections.isEmpty
-///     ? 'no QR'
+///     ? 'no code'
 ///     : report.detections.first.content.text;   // typed, no JSON wrangling
 /// ```
 library;
