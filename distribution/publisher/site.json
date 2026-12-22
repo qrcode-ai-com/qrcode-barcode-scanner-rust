@@ -5,38 +5,20 @@
   "brand": "QR Code AI",
   "product": "QR Code & Barcode Scanner",
   "canonical_urls": true,
+  "card_alt": "A label on a parcel, with a QR code and a Code 128 barcode for the stock reference STOCK-4827",
+  "demo": {
+    "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+    "nav": "Try the demo",
+    "nav_fr": "Essayer la démo"
+  },
   "pages": [
     {
       "source": "pages/index.html",
       "path": "index.html",
       "url": "/",
       "nav": "Home",
-      "title": "QR Code & Barcode Scanner",
-      "description": "Find QR code and barcode scanner integrations, source code and guides for checking labels in Adobe Express and Photoshop."
-    },
-    {
-      "source": "pages/privacy.html",
-      "path": "privacy/index.html",
-      "url": "/privacy/",
-      "nav": "Privacy",
-      "title": "Privacy",
-      "description": "See how the QR Code AI scanner handles images, decoded links and scan reports in each integration, including Adobe Express and Photoshop."
-    },
-    {
-      "source": "pages/terms.html",
-      "path": "terms/index.html",
-      "url": "/terms/",
-      "nav": "Licences",
-      "title": "Software licences",
-      "description": "Find the licences and third-party notices for the QR Code AI scanner, its Adobe panels and earlier releases."
-    },
-    {
-      "source": "pages/support.html",
-      "path": "support/index.html",
-      "url": "/support/",
-      "nav": "Support",
-      "title": "Guides and support",
-      "description": "Check QR codes and barcodes in Adobe Express or Photoshop. Try a sample label, compare a URL or stock number, troubleshoot scans and report issues."
+      "title": "Open-source QR code and barcode scanner",
+      "description": "Read QR codes and barcodes from a photo, a screenshot or a label. Try the open-source scanner in your browser, or add it to your app, editor or website."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -44,14 +26,15 @@
       "url": "/canva-qr-barcode-scanner/",
       "nav": "Canva guide",
       "lang": "en",
-      "title": "Scan QR codes and barcodes in Canva",
+      "title": "How to scan QR codes and barcodes in Canva",
       "description": "Watch a 21-second Canva tutorial, then scan a sample image to compare a Code 128 barcode and a QR code with the expected product number STOCK-4827.",
       "alternates": {
         "en": "/canva-qr-barcode-scanner/",
         "fr": "/fr/scanner-qr-code-canva/",
         "x-default": "/canva-qr-barcode-scanner/"
       },
-      "poster": "/assets/canva-guide-en.jpg"
+      "poster": "/assets/canva-guide-en.jpg",
+      "poster_alt": "Scan two codes in Canva, with a QR code and barcode under a scanner."
     },
     {
       "source": "pages/canva-guide-fr.html",
@@ -65,9 +48,59 @@
         "fr": "/fr/scanner-qr-code-canva/",
         "x-default": "/canva-qr-barcode-scanner/"
       },
-      "poster": "/assets/canva-guide-fr.jpg"
+      "poster": "/assets/canva-guide-fr.jpg",
+      "poster_alt": "Scanner deux codes dans Canva, avec un QR code et un code-barres sous un portique de lecture."
+    },
+    {
+      "source": "pages/support.html",
+      "path": "support/index.html",
+      "url": "/support/",
+      "nav": "Support",
+      "title": "QR code and barcode scanner help and support",
+      "description": "Help with the QR code and barcode scanner: steps for Canva, Adobe Express and Photoshop, image formats and sizes, codes that do not scan, bug reports."
+    },
+    {
+      "source": "pages/terms.html",
+      "path": "terms/index.html",
+      "url": "/terms/",
+      "nav": "Licences",
+      "title": "Licences of the QR code and barcode scanner",
+      "description": "The licences of the QR Code AI scanner: MIT source code, Apache-2.0 parts, the notices of its Adobe panels, and the terms each earlier release keeps."
+    },
+    {
+      "source": "pages/privacy.html",
+      "path": "privacy/index.html",
+      "url": "/privacy/",
+      "nav": "Privacy",
+      "title": "Privacy of the QR code and barcode scanner",
+      "description": "See what the QR Code AI scanner reads, stores and sends in each integration: browser extension, Canva, Adobe Express, Photoshop, VS Code and more."
     }
   ],
+  "not_found": {
+    "source": "pages/404.html",
+    "path": "404.html",
+    "title": "Page not found",
+    "description": "This address holds no page of the QR code and barcode scanner site."
+  },
+  "pictures": {
+    "assets/icon-96.png": "integrations/openclaw/assets/icon.png",
+    "assets/apple-touch-icon.png": "integrations/openclaw/assets/icon.png",
+    "assets/card.jpg": "docs/assets/canva/dispatch-parcel.webp",
+    "assets/parcel.webp": "docs/assets/canva/dispatch-parcel.webp",
+    "assets/firefox.webp": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
+    "assets/joomla.webp": "integrations/joomla/listing-assets/module-visitor.png",
+    "assets/wordpress.webp": "integrations/wordpress/directory-assets/screenshot-1.png",
+    "assets/canva-panel.webp": "integrations/canva/examples/packing-label/read-results.jpg",
+    "assets/adobe-express.webp": "integrations/adobe-express/media/screenshot-light.png",
+    "assets/photoshop.webp": "integrations/photoshop-uxp/media/screenshot-light.png",
+    "assets/vscode.webp": "integrations/vscode/images/scan-result-light.png",
+    "assets/obsidian.webp": "integrations/obsidian/media/scan-in-a-note.gif",
+    "assets/jupyterlab.webp": "integrations/jupyterlab/media/scanner-panel.png",
+    "assets/napari.webp": "integrations/napari/media/napari-window.png",
+    "assets/comfyui.webp": "integrations/comfyui/media/check-a-qr-code.png",
+    "assets/agents.webp": "integrations/agent-plugin/assets/amp/mixed.webp",
+    "assets/http.webp": "distribution/http/media/upload-page.png"
+  },
   "skill": {
     "name": "qrcode-barcode-scanner",
     "version": "0.2.7",
@@ -126,6 +159,7 @@
     "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code/lien": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
-    "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026."
+    "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner": "The install guide on GitBook. HTTP 200, indexable, read on 22 December 2026"
   }
 }
