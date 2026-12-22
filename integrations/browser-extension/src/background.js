@@ -96,10 +96,12 @@ async function readImage(srcUrl, pageUrl) {
       return { ...base, ok: false, reason: 'http', status: first.status };
     }
     // activeTab lets the extension read the page's own site after the click. The browser may
-    // apply that grant a moment after the click event: one retry covers it.
+    // apply that grant a moment after the click event: one retry covers it. The Firefox package
+    // does not hold activeTab, which opens no site to a request there.
+    const activeTab = api.runtime.getManifest().permissions.includes('activeTab');
     let samePage = false;
     try {
-      samePage = source.kind === 'web' && new URL(pageUrl).origin === source.origin;
+      samePage = activeTab && source.kind === 'web' && new URL(pageUrl).origin === source.origin;
     } catch {
       samePage = false;
     }

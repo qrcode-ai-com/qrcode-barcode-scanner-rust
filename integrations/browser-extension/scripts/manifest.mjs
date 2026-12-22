@@ -29,7 +29,15 @@ export const CSP = "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'";
 // the image again from the site of the page it was clicked on. Images from other sites need
 // that site's permission, asked for on a click in the scanner page only: an optional
 // permission, never granted at install.
-export const PERMISSIONS = ['contextMenus', 'activeTab'];
+// Firefox's activeTab does not open the page's site to a request of the background
+// (test/firefox-addon.mjs reads such an image after a real click), so its package does not ask for
+// it: there, the page's own site is asked for like any other.
+export const PERMISSIONS = {
+  chrome: ['contextMenus', 'activeTab'],
+  edge: ['contextMenus', 'activeTab'],
+  firefox: ['contextMenus'],
+  safari: ['contextMenus', 'activeTab'],
+};
 export const OPTIONAL_HOST_PERMISSIONS = ['https://*/*', 'http://*/*'];
 
 function icons(sizes) {
@@ -50,7 +58,7 @@ export function manifestFor(target, version) {
       default_popup: 'scanner.html?view=popup',
       default_icon: icons([16, 32]),
     },
-    permissions: PERMISSIONS,
+    permissions: PERMISSIONS[target],
     optional_host_permissions: OPTIONAL_HOST_PERMISSIONS,
     content_security_policy: { extension_pages: CSP },
   };

@@ -13,17 +13,21 @@ const SITE = 'https://qrcode-ai.com/en-US';
 
 export const LIMITS = { name: 45, short: 132, firefoxName: 50, summary: 250, longMin: 250,
   longMax: 10000 };
-export const TEN_LINKS = [
+/** The pages of the long description of Chrome and Edge, and of the Firefox description. */
+export const OWN_LINKS = [
   `${SITE}/qr-code-scanner`,
   `${SITE}/barcode-scanner`,
+  `${SITE}/qr-code-scanner/integrations/browser-extension`,
+  `${SITE}/barcode-scanner/integrations/browser-extension`,
+];
+export const TEN_LINKS = [
+  ...OWN_LINKS,
   `${SITE}/qr-code-scanner/app`,
   `${SITE}/barcode-scanner/app`,
   `${SITE}/qr-code-generator`,
   `${SITE}/barcode-generator`,
   `${SITE}/qr-code-generator/link`,
   `${SITE}/barcode-generator/code-128`,
-  `${SITE}/qr-code-scanner/integrations/browser-extension`,
-  `${SITE}/barcode-scanner/integrations/browser-extension`,
 ];
 export const SUPPORT_EMAIL = 'contact@qrcode-ai.com';
 export const ADDRESSES = {
@@ -42,6 +46,7 @@ const FIELDS = {
   hostPermissions: 'Optional host permissions',
   remoteCode: 'Remote code',
   reviewerNotes: 'Notes for reviewers',
+  firefoxPermissions: 'Permissions, for Firefox reviewers',
   summary: 'Summary for Firefox Add-ons',
   firefoxDescription: 'Description for Firefox Add-ons',
   developerComments: 'Developer comments',
@@ -64,6 +69,14 @@ export function listingTexts(root = HERE) {
   const markdown = readFileSync(join(root, 'listing', 'texts.md'), 'utf8');
   return Object.fromEntries(Object.entries(FIELDS)
     .map(([key, title]) => [key, field(markdown, title)]));
+}
+
+/** The notes for the reviewers of Firefox Add-ons, whose package holds other permissions. */
+export function firefoxReviewerNotes(texts) {
+  const paragraphs = texts.reviewerNotes.split('\n\n');
+  const at = paragraphs.findIndex((text) => text.startsWith('Permissions: '));
+  if (at < 0) throw new Error('the notes for reviewers have no paragraph on permissions');
+  return paragraphs.with(at, texts.firefoxPermissions).join('\n\n');
 }
 
 /** The Firefox Add-ons texts by language of that store, English first. */
@@ -158,7 +171,7 @@ ${license.trimEnd()}
     is_experimental: false,
     version: {
       release_notes: byLanguage(listings, 'release_notes'),
-      approval_notes: texts.reviewerNotes,
+      approval_notes: firefoxReviewerNotes(texts),
       custom_license: {
         name: { 'en-US': 'MIT, with the scanner engine under MIT AND Apache-2.0' },
         text: { 'en-US': text },

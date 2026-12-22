@@ -31,12 +31,12 @@ Removing the extension removes it.
 ## Permissions
 
 - `contextMenus` adds "Scan this image" to the right-click menu of images.
-- `activeTab` lets the extension fetch the image you clicked from the page's site, for that tab
-  and at that moment only.
-- Access to another site is never granted at install. When an image comes from a site that does
-  not let other sites read it, the scanner page shows an "Allow access" button for that one site. The
-  browser then asks you to confirm. You can remove that access at any time in the browser's
-  extension settings.
+- `activeTab`, in Chrome, Edge and Safari, lets the extension fetch the image you clicked from the
+  page's site, for that tab and at that moment only. The Firefox version does not ask for it.
+- Access to a site is never granted at install. When an image comes from a site that does not let
+  other sites read it, the scanner page shows an "Allow access" button for that one site. In
+  Firefox, this can be the site of the page itself. The browser then asks you to confirm. You can
+  remove that access at any time in the browser's extension settings.
 
 ## Code
 

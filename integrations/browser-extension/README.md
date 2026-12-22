@@ -92,11 +92,11 @@ No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US
 
 ## Permissions, and why
 
-The extension asks for two permissions at install, `contextMenus` and `activeTab`, and for no site.
+The extension asks for no site at install, and for two permissions at most: `contextMenus`, and `activeTab` in Chrome, Edge and Safari.
 
 - `contextMenus` adds Scan this image to the right-click menu of images.
-- `activeTab` lets the extension fetch the image you clicked from the page's own site. It holds for that tab, at the moment of the click.
-- An image often comes from another site. When that site allows other sites to read its images, no extra permission is needed. When it does not, the scanner tab shows an **Allow access** button for that one site, and the browser asks you to confirm. You can remove that access later in the extension's settings.
+- `activeTab` lets the extension fetch the image you clicked from the page's own site. It holds for that tab, at the moment of the click. In Firefox it does not open the site to such a request, so the Firefox version does not ask for it.
+- When a site allows other sites to read its images, no extra permission is needed. When it does not, the scanner tab shows an **Allow access** button for that one site, and the browser asks you to confirm. In Firefox, this can be the site of the page itself. You can remove that access later in the extension's settings.
 
 It has no content script and no `tabs`, `scripting`, `downloads` or `storage` permission.
 
@@ -130,7 +130,7 @@ The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 
 - It reads images, not the camera.
 - An image that exists only inside the page, such as a `blob:` address or a canvas, cannot be fetched again. Save it, then drop it in the popup.
-- A `file:` image needs the browser's Allow access to file URLs setting for the extension.
+- **Scan this image** cannot read an image of a page opened from your disk, whose address starts with `file:`. Drop or choose the file in the popup.
 - Images larger than 32 MB are refused.
 - Firefox for Android is not supported.
 

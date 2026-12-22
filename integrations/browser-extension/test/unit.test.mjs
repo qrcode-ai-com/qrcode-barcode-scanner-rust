@@ -15,7 +15,8 @@ import {
 } from '../scripts/build.mjs';
 import { expectedFiles, inspectStore } from '../scripts/inspect.mjs';
 import {
-  LIMITS, TEN_LINKS, amoMetadata, chromiumListings, firefoxListings, listingTexts,
+  LIMITS, OWN_LINKS, TEN_LINKS, amoMetadata, chromiumListings, firefoxListings,
+  firefoxReviewerNotes, listingTexts,
 } from '../scripts/listing.mjs';
 import {
   CSP, GECKO_ID, ICON_SIZES, NAME, OPTIONAL_HOST_PERMISSIONS, PERMISSIONS, TARGETS, localesFor,
@@ -186,12 +187,15 @@ test('the tool links follow the browser\'s language and region, or are hidden', 
 
 // ------------------------------------------------------------------ manifests
 
-test('every manifest asks for the same two permissions and no site at install', () => {
+test('every manifest asks for its short list of permissions and no site at install', () => {
+  assert.deepEqual(PERMISSIONS, {
+    chrome: ['contextMenus', 'activeTab'], edge: ['contextMenus', 'activeTab'],
+    firefox: ['contextMenus'], safari: ['contextMenus', 'activeTab'],
+  });
   for (const target of TARGETS) {
     const manifest = manifestFor(target, own.version);
     assert.equal(manifest.manifest_version, 3);
-    assert.deepEqual(manifest.permissions, ['contextMenus', 'activeTab']);
-    assert.deepEqual(manifest.permissions, PERMISSIONS);
+    assert.deepEqual(manifest.permissions, PERMISSIONS[target]);
     assert.equal(manifest.host_permissions, undefined);
     assert.deepEqual(manifest.optional_host_permissions, OPTIONAL_HOST_PERMISSIONS);
     assert.equal(manifest.content_security_policy.extension_pages, CSP);
@@ -306,7 +310,7 @@ test('the committed store images have the sizes the stores take', repositoryOnly
 
 // ------------------------------------------------------------------ background.js
 
-function background({ fetchPlan = [], granted = false } = {}) {
+function background({ fetchPlan = [], granted = false, target = 'chrome' } = {}) {
   const listeners = {};
   const created = [];
   const fetched = [];
@@ -317,6 +321,7 @@ function background({ fetchPlan = [], granted = false } = {}) {
       id: 'extension-id',
       lastError: undefined,
       getURL: (path) => `chrome-extension://extension-id/${path}`,
+      getManifest: () => manifestFor(target, own.version),
       onInstalled: event('installed'),
       onStartup: event('startup'),
       onMessage: event('message'),
@@ -405,6 +410,15 @@ test('an image of the page\'s own site is tried again once, for the activeTab gr
   const answer = await context.readImage('https://example.org/a.png', 'https://example.org/page');
   assert.equal(answer.ok, true);
   assert.equal(fetched.length, 3);
+});
+
+test('in Firefox, which has no such grant, the page asks for the site at once', async () => {
+  const { context, fetched } = background({ target: 'firefox',
+    fetchPlan: [{ throws: true }, { throws: true }] });
+  const answer = await context.readImage('https://example.org/a.png', 'https://example.org/page');
+  assert.equal(answer.reason, 'permission');
+  assert.equal(answer.pattern, 'https://example.org/*');
+  assert.equal(fetched.length, 2);
 });
 
 test('messages from anything but the extension\'s own pages are ignored', async () => {
@@ -496,15 +510,15 @@ test('the workflow rebuilds the pinned WebAssembly module from the recorded revi
 
 // ------------------------------------------------------------------ store texts
 
-test('the English texts fit their fields and carry the ten pages in sentences', () => {
+test('the English texts fit their fields and carry their pages in sentences', () => {
   const texts = listingTexts();
   assert.equal(texts.name, NAME);
   assert.equal(texts.short, catalogs.en.extensionDescription.message);
   assert.ok(texts.long.length >= LIMITS.longMin && texts.long.length <= LIMITS.longMax);
-  for (const text of [texts.long, texts.firefoxDescription]) {
-    assert.equal(new Set(TEN_LINKS).size, 10);
-    for (const link of TEN_LINKS) {
-      const sentence = text.split('\n').find((line) => new RegExp(`${link}(?=[),.]|$)`).test(line));
+  for (const [text, pages] of [[texts.long, OWN_LINKS], [texts.firefoxDescription, TEN_LINKS]]) {
+    assert.deepEqual(siteLinks(text).sort(), [...pages].sort());
+    for (const link of pages) {
+      const sentence = text.split('\n').find((line) => new RegExp(`${link}(?=[),. ]|$)`).test(line));
       assert.ok(sentence && sentence.split(' ').length > 12, `${link} is in a sentence`);
     }
   }
@@ -539,10 +553,8 @@ test('each Chrome and Edge text names its own browser and links pages in its own
         assert.deepEqual(links, [], label);
         continue;
       }
-      assert.equal(new Set(links).size, 6, label);
-      for (const link of links) {
-        assert.ok(Object.values(routes[entry.region]).includes(link), `${label}: ${link}`);
-      }
+      // The same scanner online. The store refuses what does not concern the extension.
+      assert.deepEqual(links, [routes[entry.region].QR_SCAN, routes[entry.region].BAR_SCAN], label);
     }
   }
   assert.throws(() => chromiumListings(texts, 'firefox'), /no Chromium store/);
@@ -579,7 +591,11 @@ test('the Firefox metadata holds every language and both licenses', () => {
   // The public listing holds a homepage and a support page for each language: they stay.
   assert.equal(metadata.homepage, undefined);
   assert.equal(metadata.support_url, undefined);
-  assert.equal(metadata.version.approval_notes, texts.reviewerNotes);
+  // The notes name the permissions of this package, not those of Chrome and Edge.
+  assert.equal(metadata.version.approval_notes, firefoxReviewerNotes(texts));
+  assert.doesNotMatch(metadata.version.approval_notes, /activeTab/);
+  assert.match(metadata.version.approval_notes, /^Permissions: contextMenus .* nothing else/m);
+  assert.match(texts.reviewerNotes, /^Permissions: contextMenus .* activeTab /m);
   assert.equal(metadata.version.license, undefined);
   const terms = metadata.version.custom_license.text['en-US'];
   assert.ok(terms.includes(license.trimEnd()), 'the MIT text, verbatim');
@@ -589,6 +605,50 @@ test('the Firefox metadata holds every language and both licenses', () => {
   assert.doesNotMatch(metadata.version.custom_license.name['en-US'], /AGPL/);
   const tag = `tag v${scanner.version} (revision ${scanner.source_revision})`;
   assert.ok(terms.includes(tag), tag);
+});
+
+// A store text that names a button must name it as that language's extension shows it. The pairs of
+// quotation marks are those the texts use; German closes with the mark that opens an English
+// quotation.
+const QUOTED = /„([^“”„]+)[“”]|«\s?([^»]+?)\s?»|»([^«]+)«|“([^”“]+)”|”([^”]+)”|‘([^’]+)’|「([^」]+)」|"([^"]+)"|״([^״]+)״/g;
+const quoted = (text) => [...text.matchAll(QUOTED)].map((match) => match.slice(1).find(Boolean));
+
+// The catalog a browser takes for a language of Firefox Add-ons: its own, the language without
+// the region, or English, the default of the manifest.
+const catalogOf = (language) => [language.replace('-', '_'), language.split('-')[0]]
+  .find((code) => Object.hasOwn(catalogs, code)) ?? 'en';
+
+test('every button a Firefox text names has that name in the extension', () => {
+  assert.equal(catalogOf('nb-NO'), 'nb');
+  assert.equal(catalogOf('es-MX'), 'es');
+  assert.equal(catalogOf('dsb'), 'en');
+  assert.deepEqual(quoted('„a b“ „c” « d » «e» »f« “g” ”h” ‘i’ 「j」 "k" ״l״'),
+    ['a b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l']);
+  for (const [language, entry] of Object.entries(firefoxListings(listingTexts()))) {
+    const catalog = catalogs[catalogOf(language)];
+    const names = Object.values(catalog).map(({ message }) => message);
+    for (const [key, text] of Object.entries(entry)) {
+      for (const name of quoted(text)) assert.ok(names.includes(name), `${language} ${key}: ${name}`);
+    }
+    // The privacy policy names the menu item, in its own quotation marks.
+    assert.ok(quoted(entry.privacy_policy).includes(catalog.scanMenu.message), language);
+    // It has the paragraph on the language and the links, before the contact.
+    assert.equal(entry.privacy_policy.split('\n\n').length, 5, language);
+  }
+});
+
+test('every button a Chrome or Edge text names has that name in the extension', repositoryOnly,
+  () => {
+  for (const target of ['chrome', 'edge']) {
+    for (const [code, entry] of Object.entries(chromiumListings(listingTexts(), target))) {
+      // Lithuanian also puts the names of products in quotation marks.
+      const names = ['QR Code AI', 'Google Chrome', 'Microsoft Edge',
+        ...Object.values(catalogs[code]).map(({ message }) => message)];
+      const found = quoted(entry.description);
+      for (const name of found) assert.ok(names.includes(name), `${target} ${code}: ${name}`);
+      assert.ok(found.includes(catalogs[code].scanMenu.message), `${target} ${code}`);
+    }
+  }
 });
 
 test('the store kits quote this version, this engine and the live publisher pages', () => {

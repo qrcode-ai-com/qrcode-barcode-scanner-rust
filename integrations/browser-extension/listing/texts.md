@@ -2,8 +2,8 @@
 
 The English texts every store shows. This file is the one copy of them: the build writes
 `build/amo-metadata.json` for Firefox Add-ons from it, `npm run store-forms` writes the folder to
-upload for each store, and `npm test` checks the lengths and the ten QR Code AI pages. The other
-languages are in [chromium-translations.json](chromium-translations.json) (Chrome Web Store and
+upload for each store, and `npm test` checks the lengths, the QR Code AI pages and the names of the
+buttons. The other languages are in [chromium-translations.json](chromium-translations.json) (Chrome Web Store and
 Edge) and [firefox-translations.json](firefox-translations.json); the name and the summary that
 Chrome and Edge show come from the catalogs of [`src/_locales`](../src/_locales).
 
@@ -30,7 +30,10 @@ Read QR codes and barcodes from web images or local files. Check the decoded tex
 
 ### Long description
 
-Plain text, for the Chrome Web Store and Edge, which show the addresses as written.
+Plain text, for the Chrome Web Store and Edge, which show the addresses as written. It links only
+what concerns this extension: the same scanner online, and its two guides. The Chrome Web Store
+[refuses](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) what "is not directly
+relevant to the extension", so the generators are not named here.
 
 ```text
 Check what a QR code says before you open it, or copy a barcode number without typing it again. QR Code & Barcode Scanner reads the codes in an image, inside your browser.
@@ -43,11 +46,9 @@ It reads 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF4
 
 Your images stay in the browser. The scanner is part of the extension, so no image and no result is uploaded. For an image on a page, the extension fetches it again from its own site. If that site refuses, you can allow that one site, or save the image and drop it in.
 
-No extension at hand? The same scanner runs on the web as a QR code scanner, https://qrcode-ai.com/en-US/qr-code-scanner, and as a barcode scanner, https://qrcode-ai.com/en-US/barcode-scanner. To scan a printed code with a phone, see the QR code scanner app, https://qrcode-ai.com/en-US/qr-code-scanner/app, and the barcode scanner app, https://qrcode-ai.com/en-US/barcode-scanner/app.
+This extension reads images. To use a camera, open the same scanner online, https://qrcode-ai.com/en-US/qr-code-scanner or https://qrcode-ai.com/en-US/barcode-scanner.
 
-To make a code and test it here, use the QR code generator, https://qrcode-ai.com/en-US/qr-code-generator, or the barcode generator, https://qrcode-ai.com/en-US/barcode-generator. For the two codes of the screenshots, start with a QR code for a link, https://qrcode-ai.com/en-US/qr-code-generator/link, and a Code 128 barcode, https://qrcode-ai.com/en-US/barcode-generator/code-128.
-
-Two short guides show each step with this extension: one for QR codes, https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension, and one for barcodes, https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension.
+Two short guides show each step with this extension, with pictures: https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension and https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension.
 
 Free and open source, by QR Code AI, a SuperNovae Studio product. Source code: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/browser-extension
 ```
@@ -102,6 +103,15 @@ Code: no remote code and no minified code. The extension's own files are written
 
 ## Firefox Add-ons texts
 
+### Permissions, for Firefox reviewers
+
+The Firefox package does not ask for `activeTab`. This paragraph takes the place of the one that
+starts with "Permissions:" in the notes above.
+
+```text
+Permissions: contextMenus for the menu item, and nothing else at install. Host access is optional and requested for one site only, when the user clicks "Allow access" for an image that its site does not let other sites read. The site of the page is no exception: the menu click alone opens no site to the extension.
+```
+
 ### Summary for Firefox Add-ons
 
 At most 250 characters.
@@ -143,7 +153,7 @@ Try scanning a photo of a visitor badge that has both a QR code and a Code 128 b
 ```text
 QR Code & Barcode Scanner decodes files inside Firefox. The extension has no user account, analytics, advertising or server of its own. It does not collect, sell or share the images or decoded values.
 
-Images you choose, paste or drop are read in memory and discarded when you close the scanner. When you select “Scan this image” on a web page, the extension requests that image from its original host. It requests without cookies first. If the origin refuses, it can retry with that origin’s cookies. For images hosted on another origin, the extension can ask you for access to that specific site. You can revoke this in the browser settings. No images or results are sent to QR Code AI.
+Images you choose, paste or drop are read in memory and discarded when you close the scanner. When you select “Scan this image” on a web page, the extension requests that image from its original host. It requests without cookies first. If the origin refuses, it can retry with that origin’s cookies. If that also fails, the extension can ask you for access to that specific site. You can revoke this in the browser settings. No images or results are sent to QR Code AI.
 
 Decoded text is copied only when you choose Copy text. Links are never opened automatically. The extension remembers your last scanner profile (fast, frame or full) in local storage. Removing the extension removes this preference. All code, including the scanner engine, ships with the extension.
 

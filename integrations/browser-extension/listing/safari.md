@@ -12,7 +12,7 @@ The Apple pages below were read on 21 November 2026 (see [Sources](#sources)).
 | What | Value |
 |---|---|
 | Extension | `build/qrcode-barcode-scanner-safari-0.1.7.zip`, and the same files unpacked in `build/safari/` |
-| SHA-256 | `2430d5c3de54a4c3a0eadbbc027664e41dbb7a28218fde79f1cb1bc93ac2345f` |
+| SHA-256 | `5e988ace673e36f193e47d5d832c4e048f7aa792f39e04773f5a0568edaa7579` |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Manifest | Manifest V3, version 0.1.7, background service worker, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, `browser_specific_settings.safari.strict_min_version` 26.0 |
 | App, unsigned | `qrcode-barcode-scanner-safari-macos-unsigned.zip` in the `browser-extension-safari` artifact of each CI run (not pinned: Xcode writes it) |

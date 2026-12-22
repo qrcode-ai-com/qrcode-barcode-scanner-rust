@@ -17,7 +17,7 @@ import {
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ADDRESSES, SUPPORT_EMAIL, chromiumListings, firefoxListings, listingTexts,
+  ADDRESSES, SUPPORT_EMAIL, chromiumListings, firefoxListings, firefoxReviewerNotes, listingTexts,
 } from './listing.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -291,7 +291,7 @@ Open <https://addons.mozilla.org/developers/addon/qr-code-barcode-scanner/versio
 - **Release notes:** the last block of \`texts/<language>.md\`, for each language
 - **Notes to reviewer:**
 
-${block(texts.reviewerNotes)}
+${block(firefoxReviewerNotes(texts))}
 
 Then, on the listing's edit page:
 

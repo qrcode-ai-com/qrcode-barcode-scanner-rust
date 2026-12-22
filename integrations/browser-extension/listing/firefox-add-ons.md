@@ -10,13 +10,13 @@ account, the API key, the upload and the submission are the publisher's.
 | What | Value |
 |---|---|
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.7.zip` |
-| SHA-256 | `9bf43ea8cbf18f8fbf96d7d12994ea3d7cfaab0eeaf07228b02369965d32208e` |
+| SHA-256 | `65bd070f328334378106e709848aac4c65f4ac4417183d83e29b0ea169556a89` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.7.zip` |
-| SHA-256 | `0e5ad93244b2c638951cb753a465b4c98fb318aa498688ff2ee1bbb262380a77` |
+| SHA-256 | `05baa6b351ef9fa34002f8472b272e4f986018f0c336a45516101415b3b0655f` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
-| Manifest | Manifest V3, version 0.1.7, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*` |
+| Manifest | Manifest V3, version 0.1.7, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.

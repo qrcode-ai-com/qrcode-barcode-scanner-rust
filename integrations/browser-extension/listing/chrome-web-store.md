@@ -8,7 +8,7 @@ store: the account, its agreement, the upload and the submit button are the publ
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-chrome-0.1.7.zip` |
-| SHA-256 | `98770c84b70921deb0808648bf9da20c4fd881603f551156318140a74c0236c3` |
+| SHA-256 | `3030c9b7a3b8773194c629daa3dab5e4477787e1a679bec605370c4cdf21180f` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
 | Manifest | Manifest V3, version 0.1.7, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
@@ -39,6 +39,12 @@ and [chromium-translations.json](chromium-translations.json).
   45 and 132 characters at most, which `npm test` checks.
 - **Languages without links.** Fifteen languages have no page on qrcode-ai.com. Their
   description holds no link, rather than a link to a page in another language.
+- **Links: the scanner and its guides.** The store's
+  [spam FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) says "Don't
+  provide information that is not directly relevant to the extension", and its
+  [listing rules](https://developer.chrome.com/docs/webstore/program-policies/listing-requirements)
+  refuse lists of keywords "without substantial added value". Each description therefore links the
+  same scanner online, and the English one its two guides. It names no generator.
 - **Data usage: Website content.** The store asks for local handling too: "Extensions are
   required to disclose how they handle user data, even when data is processed or stored locally
   on a user's device and is not transmitted to external servers or third parties." The extension
