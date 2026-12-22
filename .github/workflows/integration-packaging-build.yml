@@ -17,6 +17,7 @@ on:
       - "distribution/freebsd/graphics/**"
       - "distribution/jsr/*.py"
       - "distribution/jsr/*.mjs"
+      - "distribution/jsr/PAGE.md"
       - "distribution/macports/graphics/**"
       - "distribution/msys2/mingw-w64-qrcode-barcode-scanner/**"
       - "distribution/nix/flake.*"
@@ -491,3 +492,10 @@ jobs:
           for profile in fast frame full; do
             grep -qxF "$profile qr_code:https://qrc-ai.com/76xMa code128:STOCK-4827" "$RUNNER_TEMP/jsr.txt"
           done
+          # The first example of the page JSR shows, with the staged files behind its jsr: import.
+          awk '/^```js$/ { n++; on = n == 1; next } /^```$/ { on = 0 } on' README.md >"$RUNNER_TEMP/scan.js"
+          printf '{"imports":{"jsr:@qrcode-ai-com/qrcode-barcode-scanner@%s/auto":"file://%s/auto.js"}}' \
+            "$VERSION" "$stage" >"$RUNNER_TEMP/import-map.json"
+          npx --yes deno@2.9.9 run --import-map="$RUNNER_TEMP/import-map.json" --allow-read \
+            "$RUNNER_TEMP/scan.js" "$fixture" | tee "$RUNNER_TEMP/page.txt"
+          printf 'qr_code https://qrc-ai.com/76xMa\ncode128 STOCK-4827\n' | cmp - "$RUNNER_TEMP/page.txt"

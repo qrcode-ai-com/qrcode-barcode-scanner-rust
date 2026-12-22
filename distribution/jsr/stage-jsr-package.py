@@ -20,8 +20,9 @@ The camera modules name browser types (HTMLVideoElement, MediaDevices). JSR refu
 `/// <reference lib="dom" />` line in a package, so jsr.json sets the DOM library in its
 compilerOptions for the check that `jsr publish` runs.
 
-Without --tarball the tarball is downloaded from the npm registry. The package README is
-distribution/jsr/README.md. DIR also receives SOURCE.json: the tarball, its integrity, and for every
+Without --tarball the tarball is downloaded from the npm registry. The page JSR shows is
+distribution/jsr/PAGE.md, staged as README.md: it imports the package from JSR, where the README of
+this folder tells how to use the npm package until then. DIR also receives SOURCE.json: the tarball, its integrity, and for every
 staged file its npm path, both SHA-256 and the change made, if any. Stdlib only. Exit 0 when the
 step passes, 1 when it fails, 2 for usage.
 """
@@ -139,7 +140,7 @@ def stage(out, tarball):
     out = pathlib.Path(out)
     if out.exists() and any(out.iterdir()):
         raise Refused(f"{out} is not empty")
-    files = staged(tarball, (HERE / "README.md").read_bytes())
+    files = staged(tarball, (HERE / "PAGE.md").read_bytes())
     for path, data in files.items():
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -207,6 +208,9 @@ def self_test():
         failures.append("the DOM library is not set in jsr.json, or a banned reference line was added")
     if b"'./report-types.d.ts'" not in files["camera.d.ts"] or b'"./report-types.d.ts"' not in files["camera.d.ts"]:
         failures.append("the relative type imports were not made explicit")
+    page = (HERE / "PAGE.md").read_text()
+    if f"jsr:{NAME}@{VERSION}" not in page or "npm:" in page or "not serve" in page:
+        failures.append("PAGE.md does not show the package as JSR serves it")
     record = json.loads(files["SOURCE.json"])
     if record["files"][WASM]["change"] is not None or record["files"]["camera.js"]["change"] is None:
         failures.append("SOURCE.json does not record which files changed")
