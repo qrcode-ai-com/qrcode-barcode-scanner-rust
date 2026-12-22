@@ -12,7 +12,9 @@ Let visitors read a QR code or a barcode from a photo or an image on your site. 
 
 == Description ==
 
-Add a scanner to any page of your site. A visitor takes a photo or chooses an image, and the page shows what each code says: the link in a QR code, the number under a product barcode, the stock reference on a label. One button copies the exact text.
+Add a scanner to any page of your site. A visitor takes a photo or chooses an image, and the page shows what each code says: the link in a QR code, the number under a product barcode, the stock reference on a label. The picture stays in view with each code marked on it, and one button copies the exact text.
+
+The buttons take the colour and the corners of your theme's own buttons, on a light or a dark page. When a text would be hard to read on them, the scanner uses its own colours.
 
 It helps when:
 
@@ -29,7 +31,7 @@ There is no account, no API key and no limit on the number of scans. The image s
 
 The block settings, and the shortcode, choose three things:
 
-* the reading mode offered first: thorough (`profile="full"`), fast (`profile="fast"`) or quickest (`profile="frame"`). Visitors can change it;
+* the reading mode offered first: thorough (`profile="full"`), fast (`profile="fast"`) or quickest (`profile="frame"`). Visitors can change it under the results;
 * a section with the full technical report (`report="yes"`);
 * a credit line with links to QR Code AI (`credit="yes"`). It is off unless you turn it on.
 
@@ -82,7 +84,7 @@ PNG, JPEG, WebP and GIF. A photo taken with the camera button of a phone is a JP
 
 = The scanner finds no code. What can I do? =
 
-Take the photo closer and in good light, with the whole code and its white margin in view. Then choose the thorough reading mode: it reads the same image again.
+Take the photo closer and in good light, with the whole code and its white margin in view. Then try the thorough reading mode under the result: it reads the same image again.
 
 = Does it slow down my pages? =
 
@@ -98,9 +100,9 @@ Nothing. It creates no option, no table and no file.
 
 == Screenshots ==
 
-1. A label with a QR code and a Code 128 barcode, read on a page: the link and the stock reference, each with its copy button.
-2. The block in the editor, with its settings.
-3. The same scan on a phone.
+1. A parcel label read on a shop's page: the picture with its QR code and its barcode marked, then the link and the stock reference, each with its copy button.
+2. The block in the editor, drawn as visitors see it, with its settings.
+3. The code of a cafe's menu card, read on a phone.
 
 == Changelog ==
 

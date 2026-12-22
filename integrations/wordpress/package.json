@@ -20,7 +20,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "inspect": "node scripts/inspect.mjs build",
-    "test": "node --test test/unit.test.mjs",
+    "test": "node --test test/unit.test.mjs test/component.test.mjs",
     "test:playground": "node test/playground.mjs",
     "test:reproduce": "node test/reproduce.mjs",
     "artwork": "node scripts/artwork.mjs",

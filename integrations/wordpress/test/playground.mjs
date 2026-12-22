@@ -140,13 +140,16 @@ async function threeScans(page, label) {
   const reports = {};
   let seen = await scannerState(page);
   check(seen.state === 'idle' && seen.scan === 0, `${label}: the scanner waits for an image`, seen);
-  for (const [index, profile] of PROFILES.entries()) {
+  // The image is read in the profile the page starts with; the choice then shows under the results.
+  const select = page.locator('[data-qrbs-root] [data-qrbs="profile"]').first();
+  check(await select.isHidden(), `${label}: no reading mode to choose before a scan`);
+  const first = await select.inputValue();
+  for (const profile of [first, ...PROFILES.filter((name) => name !== first)]) {
     const before = seen.scan;
-    const select = page.locator('[data-qrbs-root] [data-qrbs="profile"]').first();
-    // The first profile is chosen before any image, so it starts no scan: the image does.
-    await select.selectOption(profile);
-    if (index === 0) {
+    if (profile === first) {
       await page.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
+    } else {
+      await select.selectOption(profile);
     }
     seen = await waitFinished(page, before);
     check(FINAL.includes(seen.state) && seen.profile === profile,
@@ -254,7 +257,10 @@ try {
   await adminTab(`${base}/wp-login.php`);
   await page.locator('#user_login').fill('admin');
   await page.locator('#user_pass').fill('password');
-  await Promise.all([page.waitForURL(/\/wp-admin\/?$/), page.locator('#wp-submit').click()]);
+  await page.locator('#wp-submit').click();
+  // The dashboard is enough once it is there: its news boxes can hold the page's load event.
+  await page.waitForURL(/\/wp-admin\/?$/, { waitUntil: 'commit' });
+  await page.locator('#wpadminbar').waitFor({ state: 'attached' });
   check(await page.locator('#wpadminbar').count() === 1, 'the administrator is signed in');
 
   // -------------------------------------------------------------- the site before
@@ -304,9 +310,43 @@ try {
     wp.data.dispatch('core/editor').editPost({ title: 'Scan a code', status: 'publish' });
   });
   const canvas = page.frameLocator('iframe[name="editor-canvas"]');
-  const placeholder = canvas.locator('.wp-block-qrcode-barcode-scanner-scanner .components-placeholder');
-  await placeholder.waitFor({ timeout: 60000 });
-  check((await placeholder.innerText()).includes(TITLE), 'editor: the block shows its preview');
+  // The block draws itself: the text and the two buttons a visitor finds, with the theme's button.
+  const drawn = canvas.locator('.wp-block-qrcode-barcode-scanner-scanner .qrbs');
+  await drawn.locator('.qrbs__drop').waitFor({ timeout: 60000 });
+  await canvas.locator('.qrbs[data-qrbs-colours]').waitFor({ timeout: 60000 });
+  const editorLook = await drawn.evaluate((root) => ({
+    lead: root.querySelector('.qrbs__lead').textContent,
+    buttons: [...root.querySelectorAll('.qrbs__button')].map((button) => button.textContent),
+    active: root.querySelectorAll('input, button, a, select').length,
+    colours: root.dataset.qrbsColours,
+    accent: root.style.getPropertyValue('--qrbs-accent'),
+    radius: root.style.getPropertyValue('--qrbs-radius'),
+  }));
+  check(same(editorLook.buttons, ['Choose an image', 'Take a photo']) && editorLook.active === 0,
+    'editor: the block shows itself, with nothing to press', editorLook);
+  await page.evaluate(() => {
+    const [id] = wp.data.select('core/block-editor').getBlocksByName('qrcode-barcode-scanner/scanner');
+    wp.data.dispatch('core/block-editor').updateBlockAttributes(id, { showCredit: true });
+  });
+  await canvas.locator('.qrbs__credit').waitFor();
+  check(/QR code scanner and a barcode scanner/.test(await canvas.locator('.qrbs__credit').innerText()),
+    'editor: the credit line shows when it is turned on');
+  // The same block in a column of 200 px, as in the editor of a sidebar.
+  const narrow = await drawn.evaluate((root) => {
+    root.parentElement.style.width = '200px';
+    const box = root.getBoundingClientRect();
+    const outside = [...root.querySelectorAll('*')].filter((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return left < box.left - 1 || right > box.right + 1;
+    }).length;
+    root.parentElement.style.width = '';
+    return { width: Math.round(box.width), outside };
+  });
+  check(narrow.width === 200 && narrow.outside === 0, 'editor: the block fits a column of 200 px', narrow);
+  await page.evaluate(() => {
+    const [id] = wp.data.select('core/block-editor').getBlocksByName('qrcode-barcode-scanner/scanner');
+    wp.data.dispatch('core/block-editor').updateBlockAttributes(id, { showCredit: false });
+  });
   await page.evaluate(() => wp.data.dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block'));
   await page.getByText('Show a credit line').first().waitFor({ timeout: 30000 });
   if (screenshots) {
@@ -343,6 +383,16 @@ try {
   await visit.goto(blockUrl);
   check(await visit.locator('[data-qrbs-root]').count() === 1, 'block: one scanner on the page');
   check(await visit.locator('#wpadminbar').count() === 0, 'block: seen by a visitor who is not signed in');
+  const visitorLook = await visit.locator('[data-qrbs-root]').evaluate((root) => ({
+    lead: root.querySelector('.qrbs__lead').textContent,
+    buttons: [...root.querySelectorAll('.qrbs__button')].filter((button) => button.getClientRects().length)
+      .map((button) => button.innerText.trim()),
+    colours: root.dataset.qrbsColours,
+    accent: root.style.getPropertyValue('--qrbs-accent'),
+    radius: root.style.getPropertyValue('--qrbs-radius'),
+  }));
+  check(same(visitorLook, { ...editorLook, active: undefined }), 'block: the visitor sees what the editor shows',
+    { visitorLook, editorLook });
   const loadedBefore = requests.filter((url) => url.endsWith('.wasm'));
   check(loadedBefore.length === 0, 'block: the engine is not downloaded with the page', loadedBefore);
   const blockReports = await threeScans(visit, 'block');
@@ -365,15 +415,18 @@ try {
     await target.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(path);
     return waitFinished(target, before);
   };
-  const preview = visit.locator('[data-qrbs-root] [data-qrbs="preview"]');
+  const preview = visit.locator('[data-qrbs-root] [data-qrbs="picture"]');
   check(await preview.isHidden(), 'images: no preview before an image is chosen');
   for (const [path, codes, label] of [[QR_ALONE, [['qr_code', 'https://qrcode-ai.com/c/v5q']], 'a QR code alone'],
     [BARCODE_ALONE, [EXPECTED[0]], 'a Code 128 barcode alone'], [LABEL, EXPECTED, 'both on one label']]) {
     const seen = await choose(visit, path);
     check(seen.state === 'result' && same(seen.shown, codes), `images: ${label}`, seen);
     await preview.waitFor({ state: 'visible', timeout: 10000 });
+    const marks = await visit.locator('[data-qrbs-root] .qrbs__mark').count();
+    check(marks === codes.length, `images: ${label}: the image is shown with a mark on each code`, marks);
+    const counted = codes.length === 1 ? '1 code found' : `${codes.length} codes found`;
+    check(seen.summary === counted, `images: ${label}: ${counted}`, seen.summary);
   }
-  check(true, 'images: the chosen image is shown beside its codes');
   if (screenshots) await scannerShot(visit, join(screenshots, 'screenshot-1.png'));
   const texts = await visit.evaluate(() => JSON.parse(document.querySelector('[data-qrbs-root]').dataset.qrbsTexts));
   for (const [path, state, message, label] of [
@@ -397,7 +450,7 @@ try {
   check(same(onPhone.shown, EXPECTED), 'phone: the QR code and the Code 128 barcode are read', onPhone);
   const width = await mobile.evaluate(() => document.documentElement.scrollWidth);
   check(width <= 390, 'phone: nothing is wider than the screen', width);
-  if (screenshots) await scannerShot(mobile, join(screenshots, 'screenshot-3.png'), '[data-qrbs="preview"]', 24);
+  if (screenshots) await scannerShot(mobile, join(screenshots, 'screenshot-3.png'), '[data-qrbs="source"]', 24);
   await phone.close();
 
   // -------------------------------------------------------------- the shortcode
