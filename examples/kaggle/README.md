@@ -17,7 +17,7 @@ A Kaggle notebook that reads QR codes and barcodes with the open-source Python p
 
 [`qrcode-barcode-scanner-demo.ipynb`](qrcode-barcode-scanner-demo.ipynb) stores the results of one run, so you can read them here before you run anything. On Kaggle, the images are read in the Kaggle session, not on your computer.
 
-The notebook is not on Kaggle yet. Until it is, run it on your machine as below, or open its shorter sibling in [`examples/notebooks/`](../notebooks/) on Google Colab.
+Open [the notebook on Kaggle](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo) and choose **Copy & Edit** to run it on images of your own. You can also run it on your machine as below, or open its shorter sibling in [`examples/notebooks/`](../notebooks/) on Google Colab.
 
 No code to write? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). For a Python project, follow the [QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) or the [barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
 
@@ -30,7 +30,7 @@ To test the notebook with a value you know, make a [QR code for a link](https://
 | Install | `%pip install qrcode-barcode-scanner==0.14.1`. The package has no dependency. |
 | Scan a QR code and a barcode | A picture of a parcel, downloaded from the source repository and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
 | Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
-| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
+| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes, each once, with the time budget off and its flag printed as `False`. |
 | Save the reports | `scan-reports/fast.json`, `frame.json` and `full.json` in the working folder: on Kaggle, `/kaggle/working`, shown under the notebook's **Output**. |
 | Scan your own images | Every image you added to your copy as an input, up to one hundred. |
@@ -119,8 +119,8 @@ pushed to Kaggle. What each cell prints must be what the committed notebook stor
 that name the machine. The notebook installs the package itself, as on Kaggle; the three reports it
 saves are judged by the
 [destination acceptance](../../distribution/acceptance/README.md) contract, and after its last
-cell the package must no longer import in that environment. A run on Kaggle itself has not been
-made.
+cell the package must no longer import in that environment. This workflow does not start a run on
+Kaggle: [`LISTING.md`](LISTING.md) says how the public copy is updated and checked.
 
 ## How it works
 

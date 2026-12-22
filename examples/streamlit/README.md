@@ -20,7 +20,7 @@ A small Streamlit app that reads every QR code and barcode in an image. Take the
   </picture>
 </p>
 
-The [online app](https://qrcode-barcode-scanner.streamlit.app) scans eight sample pictures: a parcel, a concert poster, a drink can, a café card, a boarding pass, a skincare box, a museum label and a market table. Run it on your machine to scan your own images.
+The [online app](https://qrcode-barcode-scanner.streamlit.app) scans eight sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label and a market table. Run it on your machine to scan your own images.
 
 ## Run it on your machine
 
