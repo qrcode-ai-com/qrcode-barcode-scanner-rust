@@ -4,127 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Scan QR codes and barcodes in the browser with the QR Code &amp; Barcode Scanner WebAssembly package. The image stays on your device.">
-<title>QR Code &amp; Barcode Scanner: browser example</title>
-<link rel="icon" href="data:,">
+<title>Scan a QR code or barcode from an image · QR Code &amp; Barcode Scanner</title>
+<meta name="description" content="Read every QR code and barcode in an image, in your browser. Free and open source. The image stays on your device. Try the sample or choose your own picture.">
+<link rel="canonical" href="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scan a QR code or barcode from an image">
+<meta property="og:description" content="Read every QR code and barcode in an image, in your browser. The image stays on your device.">
+<meta property="og:url" content="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/">
+<meta property="og:image" content="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/preview.png">
+<meta property="og:image:alt" content="A QR code and a Code 128 barcode in one image, each outlined, with the two values read: https://qrc-ai.com/76xMa and STOCK-4827">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b57d0'/%3E%3Cpath d='M4 4h8v8H4zm2 2v4h4V6z' fill='%23fff' fill-rule='evenodd'/%3E%3C/svg%3E">
 <script type="module" src="/src/main.js"></script>
 </head>
 <body>
 <main>
-  <p class="banner">
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-dark.gif?v=74f967bc6d23">
-        <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=1ab06a2a50e5" alt="QR Code &amp; Barcode Scanner for the browser: the JavaScript and TypeScript logo, the quick start in the page, and a QR code and a barcode being read" width="1280" height="480" decoding="async">
-      </picture>
-    </a>
-  </p>
-  <h1>QR Code &amp; Barcode Scanner</h1>
+  <p class="brand"><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">QR Code &amp; Barcode Scanner</a> by
+    <a href="https://qrcode-ai.com/">QR Code AI</a></p>
+  <h1>Scan a QR code or barcode from an image</h1>
+  <p class="lead">Free, open source, in your browser. Your image stays on this device.</p>
+
+  <section class="scan" aria-label="Scan an image">
+    <div id="drop-zone" class="drop-zone">
+      <figure id="preview">
+        <div class="stage">
+          <img id="preview-image" src="/samples/mixed-code128-qr.png" width="1666" height="1120" alt="The sample: a Code 128 barcode on the left and a QR code on the right">
+          <svg id="outlines" aria-hidden="true"></svg>
+        </div>
+        <figcaption id="preview-caption" class="muted">Sample: one Code 128 barcode and one QR code</figcaption>
+      </figure>
+      <div class="actions">
+        <button type="button" class="primary" data-sample="mixed">Scan the sample</button>
+        <input id="file" type="file" accept="image/*" aria-describedby="drop-hint">
+        <label for="file" class="button">Choose your image</label>
+      </div>
+      <p id="drop-hint" class="muted">PNG, JPEG, WebP or GIF.
+        <span class="drop-only">You can also drop a file here.</span></p>
+    </div>
+
+    <div class="answer">
+      <h2 id="result-title">Result</h2>
+      <div id="result" data-state="loading" data-scan="0">
+        <p id="summary" role="status" aria-live="polite">Loading the scanner…</p>
+        <ol id="detections"></ol>
+        <p id="score" hidden></p>
+        <p id="timing" class="muted" hidden></p>
+      </div>
+      <details id="report-details" hidden>
+        <summary>Full report (JSON)</summary>
+        <pre id="report-json" data-scan="0"></pre>
+      </details>
+      <div class="field">
+        <label for="profile">Profile</label>
+        <select id="profile" aria-describedby="profile-hint">
+          <option value="full" selected>full</option>
+          <option value="fast">fast</option>
+          <option value="frame">frame</option>
+        </select>
+        <p id="profile-hint" class="muted"><strong>full</strong> searches the most and scores how
+          well a QR code scans. <strong>fast</strong> searches less. <strong>frame</strong> only
+          reads, as for camera frames.</p>
+      </div>
+      <p class="muted">See the other outcomes:
+        <button type="button" class="plain" data-sample="blank">an image without a code</button> or
+        <button type="button" class="plain" data-sample="invalid">a file that is not an image</button>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">Scan with a camera, or make a code to test</h2>
+    <p>This page reads image files. To use a camera or a webcam, open the
+      <a href="https://qrcode-ai.com/en-US/qr-code-scanner">QR code scanner</a> or the
+      <a href="https://qrcode-ai.com/en-US/barcode-scanner">barcode scanner</a> of QR Code AI. On a phone, take the
+      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app">QR code scanner app</a> or the
+      <a href="https://qrcode-ai.com/en-US/barcode-scanner/app">barcode scanner app</a>.</p>
+    <p>To test with a value you know, make a
+      <a href="https://qrcode-ai.com/en-US/qr-code-generator/link">QR code for a link</a> or a
+      <a href="https://qrcode-ai.com/en-US/barcode-generator/code-128">Code 128 barcode</a>, scan its image here and compare
+      the two values. The <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a> also makes codes for
+      Wi-Fi, contacts and files, and the <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a> makes
+      EAN and UPC.</p>
+  </section>
+
+  <section aria-labelledby="code-title">
+    <h2 id="code-title">Add it to your page</h2>
+    <p>This page runs the npm package
+      <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm"><code>@qrcode-ai-com/qrcode-barcode-scanner-wasm</code></a>
+      in a worker.</p>
+    <pre><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></pre>
+    <pre><code id="snippet">import { createScannerLoader } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
+
+const load = createScannerLoader();
+
+export async function readCodes(file) {
+  const scanner = await load();
+  const report = scanner.scan_image(new Uint8Array(await file.arrayBuffer()), 'full');
+  return report.detections.map((code) =&gt; [code.symbology, code.content.text]);
+}</code></pre>
+    <p>With the sample, <code>readCodes</code> returns <code>qr_code</code> with
+      <code>https://qrc-ai.com/76xMa</code> and <code>code128</code> with <code>STOCK-4827</code>.
+      The <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript">QR code scanner JavaScript guide</a> and the
+      <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript">barcode scanner JavaScript guide</a> cover the
+      camera, workers and bundlers. The
+      <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite">source of this page</a>
+      is a small Vite project you can copy.</p>
+  </section>
+
+  <section aria-labelledby="formats-title">
+    <h2 id="formats-title">What it reads</h2>
+    <p>Codes of different formats in one image come back in one report.</p>
+    <table>
+      <thead><tr><th scope="col">Family</th><th scope="col">Formats</th></tr></thead>
+      <tbody>
+        <tr><td>QR</td><td>QR Code, Micro QR, rectangular Micro QR (rMQR)</td></tr>
+        <tr><td>Matrix, stacked</td><td>Data Matrix, Aztec, PDF417, MaxiCode</td></tr>
+        <tr><td>Retail</td><td>EAN-13, EAN-8, UPC-A, UPC-E</td></tr>
+        <tr><td>Other linear</td><td>Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen</td></tr>
+      </tbody>
+    </table>
+    <p>The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">list of supported formats</a>
+      states the known limits of each one.</p>
+  </section>
+
+  <section aria-labelledby="runtimes-title">
+    <h2 id="runtimes-title">The same scanner in other languages</h2>
+    <table>
+      <thead><tr><th scope="col">Runtime</th><th scope="col">Package</th></tr></thead>
+      <tbody>
+        <tr><td>Node.js</td><td><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner"><code>@qrcode-ai-com/qrcode-barcode-scanner</code></a> on npm</td></tr>
+        <tr><td>Python</td><td><a href="https://pypi.org/project/qrcode-barcode-scanner/"><code>qrcode-barcode-scanner</code></a> on PyPI</td></tr>
+        <tr><td>Rust</td><td><a href="https://crates.io/crates/qrcode-barcode-scanner"><code>qrcode-barcode-scanner</code></a> on crates.io</td></tr>
+        <tr><td>Go</td><td><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go"><code>qrcode-barcode-scanner-go</code></a>, through the installed <code>qrscan</code> command</td></tr>
+        <tr><td>PHP</td><td><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php"><code>qrcode-barcode-scanner-php</code></a>, through the installed <code>qrscan</code> command</td></tr>
+        <tr><td>Command line</td><td><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line"><code>qrscan</code></a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <!-- qrcode-ai-readme-actions:v2 -->
   <section class="ask-ai" aria-labelledby="ask-ai-title">
     <h2 id="ask-ai-title">Ask AI</h2>
     <p class="ask-ai-links">
-      <a href="https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20browser%20example%20on%20GitHub%20Pages%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg" alt="Ask ChatGPT" width="148" height="36"></a>
-      <a href="https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20browser%20example%20on%20GitHub%20Pages%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg" alt="Ask Claude" width="140" height="36"></a>
-      <a href="https://gemini.google.com/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg" alt="Ask Gemini" width="140" height="36"></a>
-      <a href="https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20browser%20example%20on%20GitHub%20Pages%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg" alt="Ask Grok" width="124" height="36"></a>
-      <a href="https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20browser%20example%20on%20GitHub%20Pages%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg" alt="Ask Perplexity" width="172" height="36"></a>
-      <a href="https://copilot.com/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg" alt="Ask Copilot" width="148" height="36"></a>
-      <a href="https://chat.deepseek.com/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg" alt="Ask DeepSeek" width="156" height="36"></a>
-      <a href="https://www.meta.ai/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg" alt="Ask Meta AI" width="148" height="36"></a>
-      <a href="https://qwen.ai/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg" alt="Ask Qwen" width="124" height="36"></a>
+      <a href="https://chatgpt.com/?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/chatgpt-v2.svg" alt="Ask ChatGPT" width="148" height="36" loading="lazy"></a>
+      <a href="https://claude.ai/new?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/claude-v2.svg" alt="Ask Claude" width="140" height="36" loading="lazy"></a>
+      <a href="https://gemini.google.com/"><img src="/actions/gemini-v2.svg" alt="Ask Gemini" width="140" height="36" loading="lazy"></a>
+      <a href="https://grok.com/?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/grok-v2.svg" alt="Ask Grok" width="124" height="36" loading="lazy"></a>
+      <a href="https://www.perplexity.ai/?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/perplexity-v2.svg" alt="Ask Perplexity" width="172" height="36" loading="lazy"></a>
+      <a href="https://copilot.com/"><img src="/actions/copilot-v2.svg" alt="Ask Copilot" width="148" height="36" loading="lazy"></a>
+      <a href="https://chat.deepseek.com/"><img src="/actions/deepseek-v2.svg" alt="Ask DeepSeek" width="156" height="36" loading="lazy"></a>
+      <a href="https://www.meta.ai/"><img src="/actions/meta-ai-v2.svg" alt="Ask Meta AI" width="148" height="36" loading="lazy"></a>
+      <a href="https://qwen.ai/"><img src="/actions/qwen-v2.svg" alt="Ask Qwen" width="124" height="36" loading="lazy"></a>
     </p>
-    <p class="muted">Choose an AI assistant to explain this page using its public sources.
-      Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting
-      the prompt below; the other links include it in their address. Sign-in or a manual paste may
-      still be required. Check the answer against the documentation.</p>
+    <p class="muted">ChatGPT, Claude, Grok and Perplexity open with a question about this page. For
+      Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required.
+      Check the answer against the documentation.</p>
     <details>
       <summary>Copy the plain-text prompt</summary>
       <p class="muted">Select the complete text, then paste it into your assistant.</p>
-      <pre class="prompt">Help me understand QR Code &amp; Barcode Scanner browser example on GitHub Pages for QR Code &amp; Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Scan a QR code or a barcode from an image, in your browser. The image is decoded on this device by a WebAssembly module: it is never uploaded. Decoded links are shown as text and never opened. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk https://qrcode-ai.com/en-US/barcode-scanner/sdk https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator</pre>
+      <pre class="prompt">How do I put this in-browser scanner for QR codes and barcodes in my own web page? This is about the QR Code &amp; Barcode Scanner demo page, open source and published by QR Code AI. Provided README context (verify against the sources): Scan a QR code or a barcode from an image, in your browser. The image is decoded on this device by a WebAssembly module: it is never uploaded. Decoded links are shown as text and never opened. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator</pre>
     </details>
   </section>
   <!-- /qrcode-ai-readme-actions:v2 -->
-  <p>Scan a QR code or a barcode from an image, in your browser. The image is decoded on this
-    device by a WebAssembly module: it is never uploaded. Decoded links are shown as text and
-    never opened.</p>
-  <p>The <a href="https://qrcode-ai.com/en-US/qr-code-scanner">QR code scanner</a> and the
-    <a href="https://qrcode-ai.com/en-US/barcode-scanner">barcode scanner</a> are QR Code AI’s own scanning pages. To
-    add this engine to your code, start with the <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk">QR code scanner
-    SDK guide</a> or the <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk">barcode scanner SDK guide</a>, which cover
-    every runtime. To make a test image with a known payload, use the
-    <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a> or the
-    <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a>, then compare the scan with the value you
-    encoded.</p>
-
-  <nav class="links" aria-label="QR Code AI">
-    <p><strong>Try the scanner live</strong>
-      <a id="link-qr" href="https://qrcode-ai.com/en-US/qr-code-scanner">QR code scanner</a> ·
-      <a id="link-barcode" href="https://qrcode-ai.com/en-US/barcode-scanner">Barcode scanner</a></p>
-    <p><strong>JavaScript guide</strong>
-      <a id="link-qr-page" href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript">for QR codes</a> ·
-      <a id="link-barcode-page" href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript">for barcodes</a></p>
-    <p><strong>Create a code</strong>
-      <a id="link-qr-generator" href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a> ·
-      <a id="link-barcode-generator" href="https://qrcode-ai.com/en-US/barcode-generator">Barcode generator</a></p>
-  </nav>
-
-  <section aria-labelledby="how-title">
-    <h2 id="how-title">How it works</h2>
-    <div class="picture">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-dark.gif?v=32206e525b2c">
-        <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-light.gif?v=248e5382e6cc" alt="How the browser package works, in three steps: install and initialize, pass an image or a camera frame to the engine in the page, and read the report" width="1280" height="600" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <p>The browser package works in three steps: install and initialize it, pass an image or a
-      camera frame to the engine in the page, then read the report. This page does the same with the
-      image you choose below: its worker loads the published WebAssembly package, scans the image
-      and shows the report.</p>
-  </section>
-
-  <section aria-labelledby="input-title">
-    <h2 id="input-title">Choose an image</h2>
-    <div class="samples" role="group" aria-label="Sample inputs">
-      <button type="button" data-sample="mixed">QR code and Code 128 sample</button>
-      <button type="button" data-sample="blank">Image without a code</button>
-      <button type="button" data-sample="invalid">A file that is not an image</button>
-    </div>
-    <div id="drop-zone" class="drop-zone">
-      <label for="file">Or your own image (PNG, JPEG, WebP or GIF)</label>
-      <input id="file" type="file" accept="image/*" aria-describedby="drop-hint">
-      <p id="drop-hint" class="muted">You can also drop an image file on this box.</p>
-    </div>
-    <div class="field">
-      <label for="profile">Profile</label>
-      <select id="profile" aria-describedby="profile-hint">
-        <option value="full" selected>full</option>
-        <option value="fast">fast</option>
-        <option value="frame">frame</option>
-      </select>
-      <p id="profile-hint" class="muted">full runs every stage and scores how well a QR code
-        scans; fast skips the deep QR stages; frame only decodes, as for camera frames. Every
-        scan here runs to its end, without a time budget.</p>
-    </div>
-    <figure id="preview" hidden>
-      <img id="preview-image" alt="">
-      <figcaption id="preview-caption" class="muted"></figcaption>
-    </figure>
-  </section>
-
-  <section aria-labelledby="result-title">
-    <h2 id="result-title">Result</h2>
-    <div id="result" data-state="loading" data-scan="0">
-      <p id="summary" role="status" aria-live="polite">Loading the scanner…</p>
-      <p id="score" hidden></p>
-      <p id="timing" class="muted" hidden></p>
-      <ol id="detections"></ol>
-    </div>
-    <details id="report-details" hidden>
-      <summary>Full report (JSON)</summary>
-      <pre id="report-json" data-scan="0"></pre>
-    </details>
-  </section>
 
   <section aria-labelledby="package-title">
     <h2 id="package-title">What runs here</h2>
@@ -134,81 +174,16 @@
       <div><dt>WASM SHA-256</dt><dd id="wasm-sha256" class="mono"></dd></div>
       <div><dt>Engine version</dt><dd id="engine-version" class="mono">not loaded yet</dd></div>
     </dl>
-    <p class="muted">The package name, its version and the SHA-256 of its WebAssembly module
-      are read from the installed package. The engine version comes from the loaded module.</p>
-  </section>
-
-  <section aria-labelledby="returns-title">
-    <h2 id="returns-title">What it returns</h2>
-    <div class="picture">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-        <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="2560" height="1120" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <p>The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode,
-      the image of the first sample button above. Both come back in the same report, each with its
-      format and the place where the engine measured it.</p>
-  </section>
-
-  <section aria-labelledby="formats-title">
-    <h2 id="formats-title">What it reads</h2>
-    <p>The browser package holds the engine, so it reads what the engine reads. Codes of different
-      formats in the same image come back in one report.</p>
-    <div class="picture">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-        <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="1280" height="528" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <table>
-      <thead><tr><th>Family</th><th>Formats</th></tr></thead>
-      <tbody>
-        <tr><td>QR</td><td>QR Code, Micro QR, rectangular Micro QR (rMQR)</td></tr>
-        <tr><td>Matrix and stacked</td><td>Data Matrix, Aztec, PDF417, MaxiCode</td></tr>
-        <tr><td>Retail</td><td>EAN-13, EAN-8, UPC-A, UPC-E</td></tr>
-        <tr><td>Other linear</td><td>Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen</td></tr>
-      </tbody>
-    </table>
-    <p>The engine’s <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">supported formats</a> section states the
-      known limits.</p>
-  </section>
-
-  <section aria-labelledby="runtimes-title">
-    <h2 id="runtimes-title">The same engine in other runtimes</h2>
-    <div class="picture">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-        <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line" width="2560" height="704" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <table>
-      <thead><tr><th>Runtime</th><th>Package</th><th>How it scans</th></tr></thead>
-      <tbody>
-        <tr><td>Rust</td><td><a href="https://crates.io/crates/qrcode-barcode-scanner"><code>qrcode-barcode-scanner</code></a> on crates.io</td><td>In process</td></tr>
-        <tr><td>Node.js</td><td><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner"><code>@qrcode-ai-com/qrcode-barcode-scanner</code></a> on npm</td><td>In process, native</td></tr>
-        <tr><td>Browser</td><td><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm"><code>@qrcode-ai-com/qrcode-barcode-scanner-wasm</code></a> on npm</td><td>In the page, WebAssembly</td></tr>
-        <tr><td>Python</td><td><a href="https://pypi.org/project/qrcode-barcode-scanner/"><code>qrcode-barcode-scanner</code></a> on PyPI</td><td>In process</td></tr>
-        <tr><td>Go</td><td><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go"><code>qrcode-barcode-scanner-go</code></a></td><td>Through the installed <code>qrscan</code></td></tr>
-        <tr><td>PHP</td><td><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php"><code>qrcode-barcode-scanner-php</code></a></td><td>Through the installed <code>qrscan</code></td></tr>
-        <tr><td>Command line</td><td><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line"><code>qrscan</code></a></td><td>One command, one JSON report</td></tr>
-      </tbody>
-    </table>
-    <p>The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold
-      no decoder: each one starts <code>qrscan</code> and hands you its report.</p>
-    <p class="muted">Language and platform names belong to their owners. They identify a runtime
-      and imply no endorsement.</p>
+    <p class="muted">The name, the version and the SHA-256 come from the installed package. The
+      engine version comes from the module that runs in this page.</p>
   </section>
 </main>
 <footer>
-  <p>Built for QR Code AI.</p>
-  <p class="muted">Source:
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite">examples/web-vite</a>
-    in the QR Code &amp; Barcode Scanner repository.</p>
-  <p class="muted">The scanner engine this page runs, the npm package
-    <code>@qrcode-ai-com/qrcode-barcode-scanner-wasm</code>, is licensed MIT AND Apache-2.0: its
+  <p class="muted">The scanner engine, the npm package
+    <code>@qrcode-ai-com/qrcode-barcode-scanner-wasm</code>, is licensed MIT AND Apache-2.0. Its
     <a href="LICENSE.txt">MIT License</a>, the <a href="LICENSE-APACHE-2.0.txt">Apache License
     2.0</a> and the <a href="NOTICE.txt">GS1 NOTICE</a> are served with this page.</p>
+  <p class="muted">Language and product names belong to their owners and imply no endorsement.</p>
 </footer>
 </body>
 </html>

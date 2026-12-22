@@ -1,8 +1,8 @@
 // QR Code & Barcode Scanner, browser image demo for CodePen. MIT License.
 //
 // This file is glue only. The scanner engine is the published npm package
-// @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.13.0, loaded from jsDelivr at that exact version
-// and licensed MIT AND Apache-2.0, with the GS1 NOTICE (source: tag v0.13.0 of
+// @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0, loaded from jsDelivr at that exact version
+// and licensed MIT AND Apache-2.0, with the GS1 NOTICE (source: tag v0.14.0 of
 // https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). Nothing of the engine is copied
 // here. The page fetches the WebAssembly module itself, refuses it unless its SHA-256 is the
 // pinned one, and hands those verified bytes to the package's own loader, in a module worker
@@ -17,18 +17,18 @@
   if (window.qrscanCodepenDemo) return;
   window.qrscanCodepenDemo = true;
 
-  var VERSION = '0.13.0';
+  var VERSION = '0.14.0';
   var PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
   var CDN = 'https://cdn.jsdelivr.net/npm/' + PACKAGE + '@' + VERSION + '/';
   var AUTO_URL = CDN + 'auto.js';
   var WASM_URL = CDN + 'qrcode-barcode-scanner_bg.wasm';
   var PACKAGE_JSON_URL = CDN + 'package.json';
-  // wasm.sha256 of the package's build-info.json at 0.13.0.
-  var WASM_SHA256 = '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef';
+  // wasm.sha256 of the package's build-info.json at 0.14.0.
+  var WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
   // The tagged sample through jsDelivr's GitHub files, which carry CORS headers and do not answer
   // HTTP 429 to busy shared addresses as raw.githubusercontent.com does.
   var SAMPLE_URL = 'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@' +
-    'v0.13.0/fixtures/symbology/mixed-code128-qr.png';
+    'v0.14.0/fixtures/symbology/mixed-code128-qr.png';
   var SAMPLE_SHA256 = 'c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8';
   var SAMPLE_CODES = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
   var PROFILES = ['fast', 'frame', 'full'];
@@ -161,13 +161,12 @@
     var ms = Math.round(reply.ms) + ' ms';
     if (detections.length === 0) {
       show(whole ? 'empty' : 'inconclusive', whole
-        ? 'No code found in ' + name + ' with the ' + profile + ' profile (' + ms + '). The scan finished: an image without a readable code is a valid result.'
-        : 'No code listed for ' + name + ' with the ' + profile + ' profile, and the report does not prove the image holds none.');
+        ? 'No code found in ' + name + ' (' + ms + '). The scan finished: an image without a readable code is a valid result.'
+        : 'No code listed for ' + name + ', but the scan stopped before its end, so the image may still hold one.');
       return;
     }
     var count = detections.length === 1 ? '1 code' : detections.length + ' codes';
-    show('result', count + ' found in ' + name + ' with the ' + profile + ' profile (' + ms + ').' +
-      (whole ? ' The scan finished and lists every code it read.' : ' More codes may be present than listed.'),
+    show('result', count + ' found in ' + name + ' (' + ms + ').' + (whole ? '' : ' The image may hold more.'),
       { items: detections.map(renderDetection) });
   }
 
@@ -345,7 +344,7 @@
           var all = passed === PROFILES.length;
           view.sampleStatus.dataset.state = all ? 'pass' : 'fail';
           view.sampleStatus.textContent = all
-            ? 'The sample returned its QR code and its Code 128 barcode in the three profiles.'
+            ? 'Both codes were read, in each of the three profiles.'
             : 'The sample did not return both codes in every profile.';
         });
       });
