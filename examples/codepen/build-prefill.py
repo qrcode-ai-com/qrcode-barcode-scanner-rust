@@ -26,7 +26,7 @@ ENDPOINTS = (
     ("https://codepen.io/cpe/pen/define/", "Create the Pen on CodePen"),
     ("https://codepen.io/pen/define", "Use the endpoint for when the 2.0 editor is the only one"),
 )
-TITLE = "QR Code & Barcode Scanner: browser image demo"
+TITLE = "QR code and barcode scanner: read an image in the browser"
 
 
 def payload():

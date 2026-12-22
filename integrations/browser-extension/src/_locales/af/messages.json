@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR- en strepieskodeleser"
+  },
+  "extensionDescription": {
+    "message": "Lees QR-kodes en strepieskodes in webbeelde of plaaslike lêers. Gaan die teks na voordat jy ’n skakel oopmaak."
+  },
+  "scanMenu": {
+    "message": "Skandeer hierdie beeld"
+  },
+  "openTab": {
+    "message": "Maak in ’n oortjie oop"
+  },
+  "image": {
+    "message": "Beeld"
+  },
+  "allow": {
+    "message": "Laat toegang toe"
+  },
+  "dropHint": {
+    "message": "Sleep ’n beeld hierheen of plak ’n skermskoot."
+  },
+  "choose": {
+    "message": "Kies ’n beeld"
+  },
+  "mode": {
+    "message": "Skandeermodus"
+  },
+  "full": {
+    "message": "Deeglik"
+  },
+  "fast": {
+    "message": "Vinnig"
+  },
+  "frame": {
+    "message": "Vinnigste"
+  },
+  "loading": {
+    "message": "Laai tans…"
+  },
+  "report": {
+    "message": "Volledige verslag"
+  },
+  "privacy": {
+    "message": "Hierdie blaaier lees die beelde. Niks word opgelaai nie."
+  },
+  "scanner": {
+    "message": "Skandeerder"
+  },
+  "guide": {
+    "message": "Gids"
+  },
+  "generator": {
+    "message": "Skepper"
+  },
+  "barcode": {
+    "message": "Strepieskode"
+  },
+  "copy": {
+    "message": "Kopieer teks"
+  },
+  "copied": {
+    "message": "Gekopieer"
+  },
+  "copyError": {
+    "message": "Kon nie kopieer nie. Kies die teks."
+  },
+  "raw": {
+    "message": "Kopieer rou grepe"
+  },
+  "openLink": {
+    "message": "Maak in ’n nuwe oortjie oop"
+  },
+  "checkLink": {
+    "message": "Gaan die adres na voordat jy hierdie skakel oopmaak."
+  },
+  "hiddenChars": {
+    "message": "Ons merk onsigbare karakters. Die kopie behou die oorspronklike teks."
+  },
+  "lossy": {
+    "message": "Sommige grepe kan nie vertoon word nie. Kopieer die rou grepe."
+  },
+  "scanning": {
+    "message": "Skandeer tans…"
+  },
+  "found": {
+    "message": "Kodes gevind"
+  },
+  "empty": {
+    "message": "Geen kode gevind nie."
+  },
+  "inconclusive": {
+    "message": "Skandering is onvolledig. Probeer die deeglike modus."
+  },
+  "readError": {
+    "message": "Kan nie die beeld lees nie. Stoor dit en sleep dit hierheen."
+  },
+  "permission": {
+    "message": "Laat toegang tot beelde op hierdie werf toe of stoor die beeld en sleep dit hierheen."
+  },
+  "denied": {
+    "message": "Toegang geweier."
+  },
+  "expired": {
+    "message": "Die versoek het verval. Skandeer die beeld weer."
+  },
+  "large": {
+    "message": "Die beeld is groter as 32 MB."
+  },
+  "loadError": {
+    "message": "Kon nie die skandeerder laai nie. Maak die uitbreiding weer oop."
+  },
+  "link": {
+    "message": "Skakel"
+  },
+  "text": {
+    "message": "Teks"
+  },
+  "email": {
+    "message": "E-pos"
+  },
+  "phone": {
+    "message": "Telefoon"
+  },
+  "location": {
+    "message": "Ligging"
+  },
+  "contact": {
+    "message": "Kontak"
+  },
+  "payment": {
+    "message": "Betaaladres"
+  },
+  "event": {
+    "message": "Kalendergebeurtenis"
+  },
+  "uiLocale": {
+    "message": "af"
+  }
+}

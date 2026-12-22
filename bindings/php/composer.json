@@ -14,8 +14,8 @@
     ],
     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/php",
     "support": {
-        "issues": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner/issues",
-        "source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner/tree/main/bindings/php"
+        "issues": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
+        "source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/php"
     },
     "require": {
         "php": ">=8.2",

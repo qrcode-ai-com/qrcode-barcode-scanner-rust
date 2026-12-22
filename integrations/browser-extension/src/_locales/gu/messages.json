@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR કોડ અને બારકોડ રીડર"
+  },
+  "extensionDescription": {
+    "message": "બ્રાઉઝરમાં જ છબીમાંથી QR કોડ અને બારકોડ વાંચો. લિંક ખોલતાં પહેલાં સરનામું તપાસો."
+  },
+  "scanMenu": {
+    "message": "આ છબી સ્કૅન કરો"
+  },
+  "openTab": {
+    "message": "ટૅબમાં ખોલો"
+  },
+  "image": {
+    "message": "છબી"
+  },
+  "allow": {
+    "message": "ઍક્સેસની મંજૂરી આપો"
+  },
+  "dropHint": {
+    "message": "અહીં છબી છોડો અથવા સ્ક્રીનશૉટ પેસ્ટ કરો."
+  },
+  "choose": {
+    "message": "છબી પસંદ કરો"
+  },
+  "mode": {
+    "message": "સ્કૅન મોડ"
+  },
+  "full": {
+    "message": "વિગતવાર"
+  },
+  "fast": {
+    "message": "ઝડપી"
+  },
+  "frame": {
+    "message": "સૌથી ઝડપી"
+  },
+  "loading": {
+    "message": "લોડ થઈ રહ્યું છે…"
+  },
+  "report": {
+    "message": "સંપૂર્ણ રિપોર્ટ"
+  },
+  "privacy": {
+    "message": "છબીમાંના કોડ આ જ બ્રાઉઝરમાં વાંચવામાં આવે છે. કોઈ ડેટા અપલોડ થતો નથી."
+  },
+  "scanner": {
+    "message": "સ્કૅનર"
+  },
+  "guide": {
+    "message": "માર્ગદર્શિકા"
+  },
+  "generator": {
+    "message": "જનરેટર"
+  },
+  "barcode": {
+    "message": "બારકોડ"
+  },
+  "copy": {
+    "message": "ટેક્સ્ટ કૉપિ કરો"
+  },
+  "copied": {
+    "message": "કૉપિ કર્યું"
+  },
+  "copyError": {
+    "message": "કૉપિ થઈ શક્યું નથી. ટેક્સ્ટ પસંદ કરો."
+  },
+  "raw": {
+    "message": "મૂળ બાઇટ કૉપિ કરો"
+  },
+  "openLink": {
+    "message": "નવા ટૅબમાં ખોલો"
+  },
+  "checkLink": {
+    "message": "આ લિંક ખોલતાં પહેલાં સરનામું તપાસો."
+  },
+  "hiddenChars": {
+    "message": "અદૃશ્ય અક્ષરોને ચિહ્નિત કર્યા છે. કૉપિ કરતી વખતે મૂળ ટેક્સ્ટ જળવાય છે."
+  },
+  "lossy": {
+    "message": "અમુક બાઇટ બતાવી શકાતી નથી. મૂળ બાઇટ કૉપિ કરો."
+  },
+  "scanning": {
+    "message": "સ્કૅન થઈ રહ્યું છે…"
+  },
+  "found": {
+    "message": "મળેલા કોડ"
+  },
+  "empty": {
+    "message": "કોઈ કોડ મળ્યો નથી."
+  },
+  "inconclusive": {
+    "message": "સ્કૅન અધૂરું છે. વિગતવાર મોડ અજમાવો."
+  },
+  "readError": {
+    "message": "છબી વાંચી શકાતી નથી. તેને સાચવીને અહીં છોડો."
+  },
+  "permission": {
+    "message": "આ સાઇટની છબીઓ ઍક્સેસ કરવાની મંજૂરી આપો અથવા છબી સાચવીને અહીં છોડો."
+  },
+  "denied": {
+    "message": "ઍક્સેસ નકારવામાં આવી."
+  },
+  "expired": {
+    "message": "વિનંતીની સમયમર્યાદા પૂરી થઈ. છબી ફરી સ્કૅન કરો."
+  },
+  "large": {
+    "message": "છબી 32 MB કરતાં મોટી છે."
+  },
+  "loadError": {
+    "message": "સ્કૅનર લોડ થયું નથી. એક્સ્ટેન્શન ફરી ખોલો."
+  },
+  "link": {
+    "message": "લિંક"
+  },
+  "text": {
+    "message": "ટેક્સ્ટ"
+  },
+  "email": {
+    "message": "ઈમેલ"
+  },
+  "phone": {
+    "message": "ફોન"
+  },
+  "location": {
+    "message": "સ્થાન"
+  },
+  "contact": {
+    "message": "સંપર્ક"
+  },
+  "payment": {
+    "message": "ચુકવણીનું સરનામું"
+  },
+  "event": {
+    "message": "કૅલેન્ડર ઇવેન્ટ"
+  },
+  "uiLocale": {
+    "message": "gu"
+  }
+}

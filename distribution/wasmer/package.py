@@ -6,10 +6,10 @@
   package.py packed DIR UNPACKED
   package.py --self-test
 
-The module is built from the source of tag v0.13.0 (commit ENGINE_COMMIT), checked out at
+The module is built from the source of tag v0.14.0 (commit ENGINE_COMMIT), checked out at
 --engine, for the wasm32-wasip1 target of the pinned toolchain. Its engine code and Cargo.lock
-are those of the 0.13.0 release; the module is a new build target of that source, not one of the
-published 0.13.0 files, which stay as they are. That source is licensed MIT AND Apache-2.0: MIT
+are those of the 0.14.0 release; the module is a new build target of that source, not one of the
+published 0.14.0 files, which stay as they are. That source is licensed MIT AND Apache-2.0: MIT
 for the project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary, what is
 generated or rewritten from it, and the reader code derived from rxing (its LICENSING.md).
 
@@ -18,10 +18,10 @@ toolchain, offline) and writes into a new directory the folder `wasmer publish` 
 packs only the module, the readme, the license file and the directories wasmer.toml maps under
 [fs], so every notice the module needs sits in `notices/`, which the manifest maps to /notices:
 
-  - wasmer.toml and README.md of distribution/wasmer, and its LICENSE-NOTES.md as
-    notices/LICENSE-NOTES.md, byte for byte;
+  - wasmer.toml of distribution/wasmer, its PAGE.md as README.md, the text of the registry
+    page, and its LICENSE-NOTES.md as notices/LICENSE-NOTES.md, byte for byte;
   - qrscan.wasm, the module;
-  - from the 0.13.0 source, the license and notice texts the qrscan 0.13.0 release archives
+  - from the 0.14.0 source, the license and notice texts the qrscan 0.14.0 release archives
     carry, byte for byte (each is held to the sha256 of that archive member): LICENSE, the MIT
     text, at the root as the package's license file; in notices/, the Apache-2.0 text
     LICENSE-APACHE-2.0, the GS1 NOTICE, the licensing guide LICENSING.md and THIRD-PARTY.md, the
@@ -36,7 +36,7 @@ packs only the module, the readme, the license file and the directories wasmer.t
 
 `verify` checks a folder against those rules with no toolchain: the exact file set, every
 sha256, the manifest, the files of this folder equal to this checkout's, the license and notice
-texts of the 0.13.0 source equal to theirs, and the module's sha256 equal to SOURCE.json and to
+texts of the 0.14.0 source equal to theirs, and the module's sha256 equal to SOURCE.json and to
 --module-sha256 when given. `packed` reads UNPACKED, the output of
 `wasmer package unpack --format webc` for the package Wasmer built from DIR, and requires every
 file of DIR that a user must receive (all but wasmer.toml, which a webc does not keep, and
@@ -58,11 +58,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = ROOT / "distribution/wasmer"
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 SCHEMA = "qrscan-wasmer-package/1"
-VERSION = "0.13.0"
-ENGINE_TAG = "v0.13.0"
-ENGINE_COMMIT = "fd5df49c1a10168c867a337c5834b57b718274f0"
+VERSION = "0.14.0"
+ENGINE_TAG = "v0.14.0"
+ENGINE_COMMIT = "2cf442052d9c0da247a7e80f6f87db4a28c0314a"
 TARGET = "wasm32-wasip1"
-# The license of the 0.13.0 source, as its Cargo.toml and LICENSING.md declare it for every
+# The license of the 0.14.0 source, as its Cargo.toml and LICENSING.md declare it for every
 # package that holds the engine: both at once.
 LICENSE = "MIT AND Apache-2.0"
 # The MIT text of this repository (the self-test's stand-in for the LICENSE of the source).
@@ -71,10 +71,10 @@ MIT = ROOT / "LICENSE"
 AGPL = ROOT / "distribution/releases/historical-agpl-3.0.txt"
 # Package path: source path, of the files copied from this folder.
 NOTICES = "notices"
-OWN = {"wasmer.toml": "wasmer.toml", "README.md": "README.md",
+OWN = {"wasmer.toml": "wasmer.toml", "README.md": "PAGE.md",
        f"{NOTICES}/LICENSE-NOTES.md": "LICENSE-NOTES.md"}
 # Package path: (source path, sha256, what it is), of the license and notice texts copied from the
-# 0.13.0 source. They are the members of the qrscan 0.13.0 release archives that
+# 0.14.0 source. They are the members of the qrscan 0.14.0 release archives that
 # scripts/cli-release.py copies from the same paths, and each sha256 is that member's.
 FROM_ENGINE = {
     "LICENSE": ("LICENSE", "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
@@ -82,7 +82,7 @@ FROM_ENGINE = {
     f"{NOTICES}/LICENSE-APACHE-2.0": ("crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
                                       "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
                                       "the Apache-2.0 text"),
-    f"{NOTICES}/LICENSING.md": ("LICENSING.md", "e630750855ab6780a7ade0edf4d394d3080170af592f9a8865d271c08840d17c",
+    f"{NOTICES}/LICENSING.md": ("LICENSING.md", "6e77eb6df826a57fbc8035de0da67ab78ec6003baea6c4b6dad0fb8bd2876f01",
                                 "the licensing guide"),
     f"{NOTICES}/NOTICE": ("crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
                           "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222", "the GS1 notice"),

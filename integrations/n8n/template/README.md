@@ -9,15 +9,15 @@
 
 # QR Code & Barcode Scanner · n8n workflow template
 
-This n8n workflow reads every label image in a folder, decodes its QR codes and barcodes on your own n8n server, and checks each image against the value you expect. Each image ends in one of four results: expected value found, wrong value, no code found, or unreadable image. The file is [qr-barcode-label-check.json](qr-barcode-label-check.json). It is prepared for the n8n template library and has not been submitted yet.
+This n8n workflow reads every label image in a folder, decodes its QR codes and barcodes on your own n8n server, and checks each image against the value you expect. Each image ends in one of four results: expected value found, wrong value, no code found, or unreadable image. The file is [qr-barcode-label-check.json](qr-barcode-label-check.json). Import it into your own n8n to use it.
 
 The scan step is the [QR Code & Barcode Scanner community node](../README.md). In a browser, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read the same codes one image at a time. The [QR code scanner guide for n8n](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/n8n) and the [barcode scanner guide for n8n](https://qrcode-ai.com/en-US/barcode-scanner/integrations/n8n) explain the node and this workflow. For code instead of a workflow, read the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and the [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
 
-The workflow fits a print or packaging check: make the codes with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), export the label images, and let the workflow confirm that every label carries the right value before it goes out.
+The workflow fits a print or packaging check: make the codes with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), for example a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128), export the label images, and let the workflow confirm that every label carries the right value before it goes out. To check a printed label with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 ## Requirements
 
-You need a self-hosted n8n with the community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.4 installed, as its [README](../README.md#install) explains. n8n Cloud cannot install that node, so the template runs on self-hosted n8n only. The other nodes are n8n core nodes: Manual Trigger, Edit Fields (Set) 3.4, Read/Write Files from Disk 1.1 and Switch 3.2. The workflow was tested on n8n 2.48.7.
+You need a self-hosted n8n with the community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.5 installed, as its [README](../README.md#install) explains. n8n Cloud cannot install that node, so the template runs on self-hosted n8n only. The other nodes are n8n core nodes: Manual Trigger, Edit Fields (Set) 3.4, Read/Write Files from Disk 1.1 and Switch 3.2. The workflow was tested on n8n 2.48.7.
 
 ## Set up and run
 
@@ -70,7 +70,7 @@ Connect a spreadsheet, a chat message or a ticket after the branches you care ab
 
 ## How it was checked
 
-The node's test suite, `npm test` in [integrations/n8n](../README.md#build-and-test-from-source), checks this file: every scan parameter is a real node parameter, every connection points to an existing node, the file holds no credential, pinned data, webhook id or local path, and n8n's own filter sends a scan to the branch its result calls for.
+The node's test suite, `npm test` in [integrations/n8n](../README.md#build-from-source), checks this file: every scan parameter is a real node parameter, every connection points to an existing node, the file holds no credential, pinned data, webhook id or local path, and n8n's own filter sends a scan to the branch its result calls for.
 
 The [n8n template job](../../../.github/workflows/integration-n8n-template.yml) then runs the file in the n8n server itself, with [template-in-n8n.mjs](../test/template-in-n8n.mjs). It starts the official `n8nio/n8n` 2.48.7 image, pinned by digest, and installs the node packed from this checkout with the steps n8n's own installer takes under **Settings**, **Community nodes**; only the download differs, because the package comes from the packed file instead of npm. It imports the file unchanged with `n8n import:workflow` and runs it with `n8n execute` on a folder that holds the mixed fixture (a QR code and a Code 128), an image without a code and a file that is not an image:
 
@@ -118,7 +118,7 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
@@ -137,7 +137,7 @@ The same engine runs in a [Node-RED node](../../node-red/README.md), an [Activep
 
 ## Licensing
 
-The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.4 of the community node it needs installs the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, licensed `MIT AND Apache-2.0`: the GS1 Barcode Syntax Dictionary material it holds and its reader parts derived from rxing are Apache-2.0, and the engine package ships `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Versions 0.1.1 to 0.1.3 installed the engines 0.12.0 and 0.12.3, which are MIT, two of their reader parts keeping their Apache-2.0 notices. Version 0.1.0 of the node installed engine 0.11.0, which keeps its AGPL-3.0-or-later license.
+The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.5 of the community node installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

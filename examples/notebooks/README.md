@@ -9,29 +9,25 @@
 
 # Scan in a notebook
 
-Use this notebook to inspect scanner output in Python without building the engine from source. The package is installed into the session that executes the cells, so a hosted session processes images on that host rather than on your laptop. Keep the installed version and exact expected payloads visible when sharing results; Binder and Colab access are separate host-specific routes.
+Read QR codes and barcodes from images in a Jupyter notebook. [`scan-images.ipynb`](scan-images.ipynb) installs the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0 and scans a sample label with it. Its second code cell prints both codes of the label:
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
+```text
+qr_code https://qrc-ai.com/76xMa
+code128 STOCK-4827
+```
 
-To prepare a notebook input with an expected text value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.0/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb)
 
-[`scan-images.ipynb`](scan-images.ipynb) is a Jupyter notebook that installs the published Python
-package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/) 0.13.0
-and scans a sample image with it. The scanner is a local Rust engine: every image is decoded in
-the session that runs the notebook.
+- **[Google Colab](https://colab.research.google.com/)** shows the notebook to everyone and runs it for a signed-in Google account: choose **Runtime › Run all**. Colab warns that Google did not write the notebook. It installs the package, downloads the sample and scans it, and reads no Drive file.
+- **[Binder](https://mybinder.org/)** runs it without an account, on a free public service. The first launch prepares the session and can take a few minutes. A session ends after about ten minutes without activity.
 
-[![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.13.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.13.0/examples/notebooks/scan-images.ipynb)
+The buttons open the fixed tag `demos-v0.14.0`, whose notebook installs 0.14.0.
 
-The badges open a fixed tag, `demos-v0.13.0`, whose notebook installs 0.13.0. The first badge
-opens the notebook on [mybinder.org](https://mybinder.org/), a free public service with no
-account. It prepares a session with the package already installed, which can take a few minutes,
-and the session ends after about ten minutes of inactivity.
+The images are read on the machine that runs the notebook: Google's or Binder's when you use a button, yours when you run it at home. The notebook stores the results of one run, so you can read them before you run anything.
 
-The second badge opens it in [Google Colab](https://colab.research.google.com/). Colab runs code
-only for a signed-in Google account, and its first code cell installs the package into the Colab
-runtime: choose **Runtime › Run all**. Colab warns that the notebook was not written by Google.
-The notebook installs the package, downloads the sample image and scans it; it reads no Drive
-file.
+No code to write? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). For a Python project, follow the [QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) or the [barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
+
+To test the notebook with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC. Compare the text the scan prints with the value you encoded.
 
 ## Run it on your machine
 
@@ -54,11 +50,11 @@ in the notebook.
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20notebook%20to%20inspect%20scanner%20output%20in%20Python%20without%20building%20the%20engine%20from%20source.%20The%20package%20is%20installed%20into%20the%20session%20that%20executes%20the%20cells%2C%20so%20a%20hosted%20session%20processes%20images%20on%20that%20host%20rather%20than%20on%20your%20laptop.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20notebook%20to%20inspect%20scanner%20output%20in%20Python%20without%20building%20the%20engine%20from%20source.%20The%20package%20is%20installed%20into%20the%20session%20that%20executes%20the%20cells%2C%20so%20a%20hosted%20session%20processes%20images%20on%20that%20host%20rather%20than%20on%20your%20laptop.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20images%20in%20a%20Jupyter%20notebook.%20scan-images.ipynb%20installs%20the%20Python%20package%20qrcode-barcode-scanner%200.14.0%20and%20scans%20a%20sample%20label%20with%20it.%20Its%20second%20code%20cell%20prints%20both%20codes%20of%20the%20label%3A%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20images%20in%20a%20Jupyter%20notebook.%20scan-images.ipynb%20installs%20the%20Python%20package%20qrcode-barcode-scanner%200.14.0%20and%20scans%20a%20sample%20label%20with%20it.%20Its%20second%20code%20cell%20prints%20both%20codes%20of%20the%20label%3A%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20notebook%20to%20inspect%20scanner%20output%20in%20Python%20without%20building%20the%20engine%20from%20source.%20The%20package%20is%20installed%20into%20the%20session%20that%20executes%20the%20cells%2C%20so%20a%20hosted%20session%20processes%20images%20on%20that%20host%20rather%20than%20on%20your%20laptop.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20notebook%20to%20inspect%20scanner%20output%20in%20Python%20without%20building%20the%20engine%20from%20source.%20The%20package%20is%20installed%20into%20the%20session%20that%20executes%20the%20cells%2C%20so%20a%20hosted%20session%20processes%20images%20on%20that%20host%20rather%20than%20on%20your%20laptop.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20images%20in%20a%20Jupyter%20notebook.%20scan-images.ipynb%20installs%20the%20Python%20package%20qrcode-barcode-scanner%200.14.0%20and%20scans%20a%20sample%20label%20with%20it.%20Its%20second%20code%20cell%20prints%20both%20codes%20of%20the%20label%3A%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20QR%20codes%20and%20barcodes%20in%20a%20Jupyter%20or%20Colab%20notebook%20with%20my%20own%20images%3F%20This%20is%20about%20Scan%20in%20a%20notebook%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Read%20QR%20codes%20and%20barcodes%20from%20images%20in%20a%20Jupyter%20notebook.%20scan-images.ipynb%20installs%20the%20Python%20package%20qrcode-barcode-scanner%200.14.0%20and%20scans%20a%20sample%20label%20with%20it.%20Its%20second%20code%20cell%20prints%20both%20codes%20of%20the%20label%3A%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fnotebooks%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -72,7 +68,7 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I scan QR codes and barcodes in a Jupyter or Colab notebook with my own images? This is about Scan in a notebook, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): Use this notebook to inspect scanner output in Python without building the engine from source. The package is installed into the session that executes the cells, so a hosted session processes images on that host rather than on your laptop. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I scan QR codes and barcodes in a Jupyter or Colab notebook with my own images? This is about Scan in a notebook, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): Read QR codes and barcodes from images in a Jupyter notebook. scan-images.ipynb installs the Python package qrcode-barcode-scanner 0.14.0 and scans a sample label with it. Its second code cell prints both codes of the label: Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
@@ -88,21 +84,20 @@ How do I scan QR codes and barcodes in a Jupyter or Colab notebook with my own i
   </picture>
 </p>
 
-The notebook follows the three steps of the Python package. Its first code cell installs the
-package, the scan cells pass the bytes of an image to the engine inside the session's Python
-process, and the next cells read the report it returns.
+The first code cell installs the package. The next one passes the bytes of an image to the engine,
+inside the session's Python process, and the one after reads the report it returns.
 
 ## What the notebook does
 
 | Step | Result |
 | --- | --- |
-| Install | `qrcode-barcode-scanner==0.13.0`. The package has no dependency. |
-| Check what is installed | The Python version, the platform and the package version. The SHA-256 of the installed native module must be the one of a wheel published on PyPI. |
-| Get the sample | One image with a QR code and a Code 128 barcode, downloaded from the release tag and checked against its SHA-256. |
-| Scan | The `fast`, `frame` and `full` profiles each return the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
-| Read a report | The symbology, text, payload kind and measured position of each code. |
+| Install | `qrcode-barcode-scanner==0.14.0`. The package has no dependency. |
+| Scan a QR code and a barcode | One sample image, downloaded from the release tag and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
+| Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
+| Scan your own image | Set a file name and run the cell. |
+| Choose a profile | `fast`, `frame` and `full` each return the same two codes. |
 | Other outcomes | A white image gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
-| Your own image | Set a path and run the cell. |
+| Check the wheel | The SHA-256 of the installed native module must be the one of a wheel published on PyPI. The output names that wheel. |
 
 Each cell asserts its own result, so a cell that finishes without an error did what it says.
 Every scan runs with `budget_ms=0`, which removes the time budget.
@@ -126,10 +121,10 @@ In Python a report is a `dict`. The notebook prints the symbology, text, payload
 position of each code, and checks that each profile returns exactly these two codes.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -147,7 +142,7 @@ is an error with a `QRS-` code instead, listed in the
 | QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
 | Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
+| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited, Telepen |
 
 The notebook reads what the engine reads, from PNG, JPEG, WebP or GIF bytes. Codes of different
 formats in one image come back in one report. The engine's
@@ -198,18 +193,26 @@ Three places hold the version: the notebook's install cell and its `VERSION`,
 `binder/requirements.txt`, and the sample's address. The notebook also lists the SHA-256 of the
 native module inside each published wheel: unpack each wheel of the new version and hash its
 `.so` or `.pyd` file. `binder/requirements.txt` lists the SHA-256 of each wheel, as PyPI shows it.
-Commit the notebook without outputs.
+
+Then store the outputs of one run: run the notebook from top to bottom, for example with
+`jupyter execute scan-images.ipynb --output executed.ipynb`, and copy its outputs into the
+committed file:
+
+```sh
+python3 scripts/check-demo-notebook.py save executed.ipynb examples/notebooks/scan-images.ipynb
+```
 
 ## Checked on every change
 
 The workflow [`demos.yml`](../../.github/workflows/demos.yml) checks that the committed notebook
-has no stored output, carries the six QR Code AI links and pins the same version as
-`binder/requirements.txt`. It then installs that file in a new environment, runs the notebook
-from top to bottom and checks that every cell ran without an error.
+stores one complete run, links the ten QR Code AI pages and pins the same version as
+`binder/requirements.txt`. It then installs that file in a new environment on Python 3.12 and
+3.14, runs the notebook from top to bottom, and compares what each cell printed and showed with
+what the notebook stores. Only the lines that name the Python version, the platform and the wheel
+may differ.
 
-The first markdown cells carry this README's pictures, and the first one its Ask AI links:
-[`build-readme-actions.py`](../../scripts/build-readme-actions.py) writes those links from the
-notebook's title and introduction, and its `--check` in `ci.yml` fails when they are stale.
+[`build-readme-actions.py`](../../scripts/build-readme-actions.py) writes the Ask AI links of the
+first cell, and its `--check` in `ci.yml` fails when they are stale.
 
 ## License
 

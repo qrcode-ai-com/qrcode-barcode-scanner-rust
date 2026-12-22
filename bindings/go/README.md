@@ -14,20 +14,20 @@ Read QR codes and barcodes from an image file in Go. One call returns the text a
 ## Install
 
 ```sh
-go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.13.0
+go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest
 ```
 
 ```go
 import qrscan "github.com/qrcode-ai-com/qrcode-barcode-scanner-go"
 ```
 
-The package follows the engine it drives: version 0.13.x of the package works with `qrscan`
-0.13.x. The first version is 0.11.0.
+The package works with `qrscan` 0.13.0 and every later 0.x release: a newer engine needs no newer
+package. The first version is 0.11.0.
 
 ## What you need
 
 - Go 1.24 or later. `CGO_ENABLED=0` works: there is no C code.
-- The `qrscan` command, version 0.13.x, installed separately. The
+- The `qrscan` command, version 0.13.0 or later, installed separately. The
   [distribution guide](../../distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
@@ -194,8 +194,8 @@ states the known limits.
 | Error | When |
 | --- | --- |
 | `qrscan.ErrBinaryNotFound` (with `errors.Is`) | `qrscan` could not be started: not installed, not on `PATH`, not executable. It is not remembered: install the command and the same `Scanner` works. |
-| `*qrscan.UnsupportedVersionError` | The installed `qrscan` is not 0.13.x. The check runs before the first scan. |
-| `*qrscan.ScanError` | The engine refused the file or the options. `EngineCode` holds its code when it gives one, such as `QRS-001` for a file that is not an image. |
+| `*qrscan.UnsupportedVersionError` | The installed `qrscan` is older than 0.13.0 or of another major version. The check runs before the first scan, and the message says what to install. |
+| `*qrscan.ScanError` | The engine refused the file or the options, or this package cannot read its report. `EngineCode` holds its code when it gives one, such as `QRS-001` for a file that is not an image. |
 | the context's error | The context was cancelled or its deadline passed; the command was stopped. |
 
 ## Install qrscan on your system
@@ -239,16 +239,18 @@ process for each scan is the right choice.
 
 ## Develop
 
-The tests run against a real `qrscan`, not a stand-in:
+The tests run against a real `qrscan`. Stand-ins play only the engines that do not exist yet or are
+too old:
 
 ```sh
 QRSCAN_BINARY=/path/to/qrscan QRSCAN_FIXTURES=/path/to/engine/fixtures go test ./...
 ```
 
 They cover the three profiles on an image that holds a QR code and a Code 128, an image with no
-code, files that are not images, awkward file names, a missing command, an engine of another
-version and a cancelled context. The workflow `Go adapter` of the engine repository runs them
-on Linux, macOS and Windows against the released command.
+code, files that are not images, awkward file names, a missing command, older and newer
+engines, a report the package cannot read and a cancelled context. The workflow `Go adapter` of the
+engine repository runs them on Linux, macOS and Windows against the released command, and against
+the oldest engine the package accepts.
 
 ## The same engine in other languages
 

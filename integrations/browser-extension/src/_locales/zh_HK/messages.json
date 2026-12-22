@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR Code 與條碼掃描器"
+  },
+  "extensionDescription": {
+    "message": "從網頁圖片或電腦檔案讀取 QR Code 和條碼。解碼在瀏覽器中完成，開啟連結前可先核對內容。"
+  },
+  "scanMenu": {
+    "message": "掃描這張圖片"
+  },
+  "openTab": {
+    "message": "在分頁中開啟"
+  },
+  "image": {
+    "message": "圖片"
+  },
+  "allow": {
+    "message": "允許存取"
+  },
+  "dropHint": {
+    "message": "將圖片拖曳至此，或貼上螢幕截圖。"
+  },
+  "choose": {
+    "message": "選擇圖片"
+  },
+  "mode": {
+    "message": "掃描模式"
+  },
+  "full": {
+    "message": "精細"
+  },
+  "fast": {
+    "message": "快速"
+  },
+  "frame": {
+    "message": "極速"
+  },
+  "loading": {
+    "message": "載入中…"
+  },
+  "report": {
+    "message": "完整報告"
+  },
+  "privacy": {
+    "message": "圖片會在這個瀏覽器中解碼，不會上傳任何資料。"
+  },
+  "scanner": {
+    "message": "掃描器"
+  },
+  "guide": {
+    "message": "使用指南"
+  },
+  "generator": {
+    "message": "產生器"
+  },
+  "barcode": {
+    "message": "條碼"
+  },
+  "copy": {
+    "message": "複製文字"
+  },
+  "copied": {
+    "message": "已複製"
+  },
+  "copyError": {
+    "message": "複製失敗。請選取文字。"
+  },
+  "raw": {
+    "message": "複製原始位元組"
+  },
+  "openLink": {
+    "message": "在新分頁中開啟"
+  },
+  "checkLink": {
+    "message": "開啟連結前，請先確認網址。"
+  },
+  "hiddenChars": {
+    "message": "已標示無法看見的字元。複製時會保留原始字元。"
+  },
+  "lossy": {
+    "message": "部分位元組無法顯示。請複製原始位元組。"
+  },
+  "scanning": {
+    "message": "掃描中…"
+  },
+  "found": {
+    "message": "偵測到的碼"
+  },
+  "empty": {
+    "message": "找不到任何碼。"
+  },
+  "inconclusive": {
+    "message": "掃描未完成。請嘗試精細模式。"
+  },
+  "readError": {
+    "message": "無法讀取圖片。請儲存圖片後將其拖曳至此。"
+  },
+  "permission": {
+    "message": "請允許存取這個網站上的圖片，或儲存圖片後將其拖曳至此。"
+  },
+  "denied": {
+    "message": "存取遭拒。"
+  },
+  "expired": {
+    "message": "要求已逾時。請重新掃描圖片。"
+  },
+  "large": {
+    "message": "圖片大小超過 32 MB。"
+  },
+  "loadError": {
+    "message": "無法載入掃描器。請重新開啟擴充功能。"
+  },
+  "link": {
+    "message": "連結"
+  },
+  "text": {
+    "message": "文字"
+  },
+  "email": {
+    "message": "電子郵件"
+  },
+  "phone": {
+    "message": "電話"
+  },
+  "location": {
+    "message": "位置"
+  },
+  "contact": {
+    "message": "聯絡人"
+  },
+  "payment": {
+    "message": "收款地址"
+  },
+  "event": {
+    "message": "行事曆活動"
+  },
+  "uiLocale": {
+    "message": "zh_HK"
+  }
+}

@@ -5,13 +5,13 @@
   stage-jsr-package.py --self-test
 
 JSR publishes the files of a folder that holds a jsr.json. This script writes that folder from the
-npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.11.0, the published browser build. It
+npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0, the published browser build. It
 compiles nothing: the WebAssembly module and the JavaScript are the npm bytes, checked against the
 npm integrity and the module's SHA-256 before anything is written. JSR needs two small changes
 to the type information, and only these are made:
 
   - each exported JavaScript file starts with a `@ts-self-types` comment naming its own .d.ts, so
-    JSR finds the types (qrcode-barcode-scanner.js already has it, the four others gain one line);
+    JSR finds the types (qrcode-barcode-scanner.js already has it, the others gain one line);
   - relative imports inside the .d.ts files name their file exactly (`./report-types` becomes
     `./report-types.d.ts`), because JSR resolves no extensionless or `.js`-for-`.d.ts` path. An
     import of a staged .js module stays as it is: its `@ts-self-types` line names its types.
@@ -39,16 +39,17 @@ import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 NAME = "@qrcode-ai-com/qrcode-barcode-scanner"
-VERSION = "0.11.0"
+VERSION = "0.14.0"
 NPM = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
-TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.11.0.tgz"
-INTEGRITY = "sha512-ER8yFXFrXIXpLLGHmtIvtUdc4421YKxh6eHGMER6VkzwK0vmhfVXTbp43Z9vcCSGdSuuuoLiUnaw1YZAYrZbKA=="
+TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.14.0.tgz"
+INTEGRITY = "sha512-T9g6shPwirRXOeVEfqjv0a1e7WJf8kVPOirpIGr/lJt8A7+ROcMcUOylUuziWjLuJLOxxRrEpcCyUWQAYcfATQ=="
 WASM = "qrcode-barcode-scanner_bg.wasm"
-WASM_SHA256 = "a5d684cec3863e210bbb7f473267dcf07a8321ff57bf17a321af58f5d261ab68"
-LICENSE = "AGPL-3.0-or-later"
-EXPORTS = {".": "qrcode-barcode-scanner", "./auto": "auto", "./camera": "camera",
+WASM_SHA256 = "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb"
+LICENSE = "MIT AND Apache-2.0"
+EXPORTS = {".": "qrcode-barcode-scanner", "./auto": "auto", "./scan": "scan", "./camera": "camera",
            "./camera-overlay": "camera-overlay", "./destination": "destination"}
-KEPT = (WASM, "report-types.d.ts", "build-info.json", "LICENSE", "LICENSE-APACHE-2.0", "THIRD-PARTY.md")
+KEPT = (WASM, "report-types.d.ts", "build-info.json", "LICENSE", "LICENSE-APACHE-2.0", "NOTICE",
+        "THIRD-PARTY.md")
 SPECIFIER = re.compile(r"""(from\s+|import\()(['"])\./([A-Za-z0-9_-]+?)(\.js)?\2""")
 # The camera modules name browser types; Deno checks them only with the DOM library.
 LIBRARIES = ["dom", "dom.iterable", "esnext", "deno.ns"]
@@ -178,7 +179,7 @@ def self_test():
     wasm = b"\0asm\1\0\0\0"
     npm = {"package.json": json.dumps({"name": NPM, "version": VERSION, "license": LICENSE}).encode(),
            WASM: wasm, "report-types.d.ts": b"export type ScanReport = {};\n", "build-info.json": b"{}",
-           "LICENSE": b"AGPL", "LICENSE-APACHE-2.0": b"Apache", "THIRD-PARTY.md": b"notices",
+           "LICENSE": b"MIT", "LICENSE-APACHE-2.0": b"Apache", "NOTICE": b"GS1", "THIRD-PARTY.md": b"notices",
            "examples/headless.js": b"// not staged\n"}
     for stem in EXPORTS.values():
         npm[f"{stem}.js"] = f"export const {stem.replace('-', '_')} = 1;\n".encode()
@@ -191,9 +192,11 @@ def self_test():
     files = staged(tarball, b"# readme\n", good, sha256(wasm))
     config = json.loads(files["jsr.json"])
     if config["name"] != NAME or config["license"] != LICENSE or set(config["exports"]) != set(EXPORTS):
-        failures.append("jsr.json does not name the package, its license and its five exports")
+        failures.append("jsr.json does not name the package, its license and its exports")
     if files[WASM] != wasm:
         failures.append("the WebAssembly module was changed")
+    if files.get("NOTICE") != b"GS1":
+        failures.append("the NOTICE of the GS1 part was left out")
     if "examples/headless.js" in files:
         failures.append("an example was staged")
     if files["camera.js"] != b'/* @ts-self-types="./camera.d.ts" */\n' + npm["camera.js"]:
@@ -209,9 +212,9 @@ def self_test():
         failures.append("SOURCE.json does not record which files changed")
     refused("a tarball with another integrity", lambda: staged(tarball, b"", INTEGRITY, sha256(wasm)), "not the published")
     refused("another WebAssembly module", lambda: staged(tarball, b"", good, "0" * 64), "not the published module")
-    relicensed = dict(npm, **{"package.json": json.dumps({"name": NPM, "version": VERSION, "license": "MIT"}).encode()})
+    relicensed = dict(npm, **{"package.json": json.dumps({"name": NPM, "version": VERSION, "license": "AGPL-3.0-or-later"}).encode()})
     other = sample(relicensed)
-    refused("a package under another license", lambda: staged(other, b"", integrity(other), sha256(wasm)), "under AGPL")
+    refused("a package under another license", lambda: staged(other, b"", integrity(other), sha256(wasm)), "under MIT AND Apache-2.0")
     broken = dict(npm, **{"camera.d.ts": b"import type { X } from './missing';\n"})
     other = sample(broken)
     refused("a type import with no file", lambda: staged(other, b"", integrity(other), sha256(wasm)), "has no missing.d.ts")

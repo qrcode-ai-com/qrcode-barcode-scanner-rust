@@ -1,0 +1,56 @@
+name: Python documentation site
+
+# docs/python-site is the documentation Read the Docs publishes for the PyPI package. This job
+# builds it as .readthedocs.yaml asks, with every warning an error, then gives each page a new
+# environment with only what that page tells the reader to install, and runs its examples: each
+# must print exactly what its page shows. The
+# samples are downloaded from the release tag and every link must answer. Nothing is published.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/python-site.yml
+      - .readthedocs.yaml
+      - docs/python-site/**
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/python-site.yml
+      - .readthedocs.yaml
+      - docs/python-site/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-site-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  site:
+    name: Build and run the examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Build the site as Read the Docs does
+        run: |
+          python -m venv "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/site/bin/pip" install --require-hashes --only-binary=:all: -r docs/python-site/requirements.txt
+          cd docs/python-site
+          "$RUNNER_TEMP/site/bin/python" -m sphinx -T -W --keep-going -b dirhtml . "$RUNNER_TEMP/html"
+          test -f "$RUNNER_TEMP/html/index.html"
+          test -f "$RUNNER_TEMP/html/read-barcodes/index.html"
+      - name: Run every example with the public package
+        run: |
+          python docs/python-site/check.py --self-test
+          python docs/python-site/check.py --clean --network

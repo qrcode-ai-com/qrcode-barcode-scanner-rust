@@ -12,7 +12,7 @@ import { createScannerLoader, type LoadedScanner } from '@qrcode-ai-com/qrcode-b
 import enginePackage from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/package.json';
 import buildInfo from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/build-info.json';
 
-import { qrsCode, summarize } from './report';
+import { formatName, qrsCode, summarize } from './report';
 
 const PROFILES: [string, string][] = [
   ['fast', 'fast: made for uploads, with a reduced quality score'],
@@ -22,13 +22,19 @@ const PROFILES: [string, string][] = [
 // 0 removes the time budget: every scan runs to its end.
 const BUDGET_MS = 0;
 const SITE = 'https://qrcode-ai.com/en-US';
-const LINKS: [string, [string, string][]][] = [
-  ['Try the scanner on the web', [['QR code scanner', `${SITE}/qr-code-scanner`],
-    ['Barcode scanner', `${SITE}/barcode-scanner`]]],
-  ['JupyterLab guide', [['for QR codes', `${SITE}/qr-code-scanner/integrations/jupyterlab`],
-    ['for barcodes', `${SITE}/barcode-scanner/integrations/jupyterlab`]]],
-  ['Create a code', [['QR code generator', `${SITE}/qr-code-generator`],
-    ['Barcode generator', `${SITE}/barcode-generator`]]],
+// Where to go next: sentences of plain text and [link text, address] pairs.
+const NEXT: (string | [string, string])[][] = [
+  ['To make a test image, use the ', ['QR code generator', `${SITE}/qr-code-generator`],
+    ' or turn one address into a code with the ', ['link to QR code page', `${SITE}/qr-code-generator/link`],
+    '. For labels, there is the ', ['barcode generator', `${SITE}/barcode-generator`],
+    ' and its ', ['Code 128 page', `${SITE}/barcode-generator/code-128`], '.'],
+  ['Outside JupyterLab, the ', ['QR code scanner', `${SITE}/qr-code-scanner`], ' and the ',
+    ['barcode scanner', `${SITE}/barcode-scanner`], ' read a camera or an image in the browser. The free ',
+    ['QR code scanner app', `${SITE}/qr-code-scanner/app`], ' and ',
+    ['barcode scanner app', `${SITE}/barcode-scanner/app`], ' work offline on a phone.'],
+  ['The guides for JupyterLab show this panel step by step, ',
+    ['for QR codes', `${SITE}/qr-code-scanner/integrations/jupyterlab`], ' and ',
+    ['for barcodes', `${SITE}/barcode-scanner/integrations/jupyterlab`], '.'],
 ];
 const SOURCE = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/jupyterlab';
 
@@ -40,6 +46,14 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', class
   if (className) node.className = className;
   if (text) node.textContent = text;
   return node;
+}
+
+function anchor(text: string, href: string): HTMLAnchorElement {
+  const link = element('a', text);
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
 }
 
 function fact(list: HTMLElement, term: string, id: string, value: string): HTMLElement {
@@ -79,18 +93,6 @@ export class ScannerPanel extends Widget {
       'Choose an image, or right-click one in the file browser, to read every QR code and barcode in '
       + 'it. The open-source engine runs in this browser tab as WebAssembly: the image is read here, '
       + 'and nothing is sent to the Jupyter server or anywhere else.'));
-    for (const [label, pair] of LINKS) {
-      const line = element('p', `${label} · `, 'jp-qrscan-links');
-      pair.forEach(([text, href], index) => {
-        const link = element('a', text);
-        link.href = href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        line.append(link);
-        if (index === 0) line.append(' · ');
-      });
-      intro.append(line);
-    }
 
     const input = element('section', '', 'jp-qrscan-input');
     const fileLabel = element('label', 'Image (PNG, JPEG, WebP or GIF)');
@@ -133,22 +135,26 @@ export class ScannerPanel extends Widget {
     this.details.append(element('summary', "The engine's full report (JSON)"), this.reportJson);
     output.append(element('h3', 'Result'), this.result, this.details);
 
+    const next = element('section', '', 'jp-qrscan-links');
+    next.append(element('h3', 'Make and check codes'));
+    for (const sentence of NEXT) {
+      const line = element('p');
+      for (const part of sentence) line.append(typeof part === 'string' ? part : anchor(part[0], part[1]));
+      next.append(line);
+    }
+
     const about = element('section', '', 'jp-qrscan-about');
     const list = element('dl');
     fact(list, 'npm package', 'package-name', String(enginePackage.name));
     fact(list, 'Package version', 'package-version', String(enginePackage.version));
     fact(list, 'WASM SHA-256', 'wasm-sha256', String((buildInfo as { wasm?: { sha256?: string } }).wasm?.sha256 ?? ''));
     this.engineVersion = fact(list, 'Engine version', 'engine-version', 'not loaded yet');
-    const source = element('a', 'Source code');
-    source.href = SOURCE;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
     const sourceLine = element('p', '', 'jp-qrscan-muted');
-    sourceLine.append(source, ` · MIT for the extension; the bundled engine ${String(enginePackage.version)} is `
+    sourceLine.append(anchor('Source code', SOURCE), ` · MIT for the extension; the bundled engine ${String(enginePackage.version)} is `
       + `${String(enginePackage.license)}.`);
     about.append(element('h3', 'What runs here'), list, sourceLine);
 
-    root.append(intro, input, output, about);
+    root.append(intro, input, output, next, about);
 
     this.file.addEventListener('change', () => {
       const chosen = this.file.files?.[0];
@@ -211,7 +217,7 @@ export class ScannerPanel extends Widget {
     this.score.textContent = score ?? '';
     this.detections.replaceChildren(...rows.map((row) => {
       const item = element('li');
-      item.append(element('span', `${row.symbology} · ${row.kind}`, 'jp-qrscan-format'),
+      item.append(element('span', `${formatName(row.symbology)} · ${row.kind}`, 'jp-qrscan-format'),
         element('pre', row.text, 'jp-qrscan-value'));
       return item;
     }));

@@ -5,10 +5,12 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { mkdtempSync, readFileSync, copyFileSync } = require('node:fs');
+const { createServer } = require('node:http');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const { after, afterEach, before, test } = require('node:test');
-const TIMEOUT = { timeout: 30_000 };
+// Past the 70 seconds after which the scanner itself ends a stuck scan, so the scanner's error is seen first.
+const TIMEOUT = { timeout: 120_000 };
 const helper = require('node-red-node-test-helper');
 const scanNode = require('../nodes/scan.js');
 const scanCore = require('../nodes/scan-core.js');
@@ -16,6 +18,7 @@ const catchNode = require('@node-red/nodes/core/common/25-catch.js');
 const switchNode = require('@node-red/nodes/core/function/10-switch.js');
 const commentNode = require('@node-red/nodes/core/common/90-comment.js');
 const injectNode = require('@node-red/nodes/core/common/20-inject.js');
+const httpRequestNode = require('@node-red/nodes/core/network/21-httprequest.js');
 
 helper.init(require.resolve('node-red'));
 
@@ -70,7 +73,7 @@ for (const profile of ['fast', 'frame', 'full']) {
     const { msg, scan } = await exchange({ payload: fixture, profile, budgetMs: 0, topic: 'label' });
     assert.deepEqual(msg.texts, EXPECTED);
     assert.deepEqual(msg.codes.map((code) => code.symbology), ['qr_code', 'code128']);
-    assert.equal(msg.payload.versions.scanner, '0.13.0');
+    assert.equal(msg.payload.versions.scanner, '0.14.0');
     assert.equal(msg.payload.trace.budget_exhausted, false);
     assert.equal(msg.payload.score === null, profile === 'frame');
     assert.equal(msg.topic, 'label', 'the rest of the message is kept');
@@ -78,8 +81,6 @@ for (const profile of ['fast', 'frame', 'full']) {
   });
 }
 
-// Since 0.1.2 a new node starts on fast, and a node whose flow names no profile runs it: frame's
-// 80 ms camera budget could cut a single image's scan before the stage that reads its barcode.
 test('the default profile is fast', TIMEOUT, async () => {
   assert.equal(scanCore.DEFAULT_PROFILE, 'fast');
   const editor = readFileSync(join(__dirname, '../nodes/scan.html'), 'utf8');
@@ -133,12 +134,19 @@ test('a corrupt image, a missing file and a wrong input reach the Catch node', T
   }
 });
 
-test('the packaged example flow loads and routes each result', TIMEOUT, async () => {
+test('the packaged example flow loads and routes each result', TIMEOUT, async (context) => {
   const example = JSON.parse(readFileSync(join(__dirname, '../examples/scan-image.json'), 'utf8'));
   const manifest = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf8'));
   assert.deepEqual(Object.keys(manifest['node-red'].nodes), [example.find((node) => node.type !== 'comment' && node.type.startsWith('qrcode')).type]);
   // The three debug nodes become helper nodes with the same ids; every other node is the packaged one.
   const debugIds = example.filter((node) => node.type === 'debug').map((node) => node.id);
+  // The test image comes from this process instead of GitHub; its published address is the fixture's.
+  const download = example.find((node) => node.type === 'http request');
+  assert.match(download.url, /^https:\/\/raw\.githubusercontent\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust\/v\d+\.\d+\.\d+\/fixtures\/symbology\/mixed-code128-qr\.png$/);
+  const server = createServer((request, response) => response.end(fixture));
+  await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  context.after(() => server.close());
+  download.url = `http://127.0.0.1:${server.address().port}/`;
   // Imported into a tab, as the editor does with an example that names none.
   const nodes = [{ id: 'tab', type: 'tab', label: 'example' }, ...example.map((node) => ({
     ...(node.type === 'debug' ? { id: node.id, x: node.x, y: node.y, type: 'helper', name: node.name, wires: [] } : node),
@@ -146,7 +154,7 @@ test('the packaged example flow loads and routes each result', TIMEOUT, async ()
   }))];
   const [codes, none, failed] = debugIds;
   const scanId = example.find((node) => node.type === 'qrcode-barcode-scanner').id;
-  await new Promise((resolve, reject) => helper.load([scanNode, switchNode, catchNode, commentNode, injectNode], nodes, (error) => (error ? reject(error) : resolve())));
+  await new Promise((resolve, reject) => helper.load([scanNode, switchNode, catchNode, commentNode, injectNode, httpRequestNode], nodes, (error) => (error ? reject(error) : resolve())));
   // A Node-RED node keeps its own list of input handlers, so each end node gets one lasting listener.
   let arrived;
   for (const [id, name] of [[codes, 'codes'], [none, 'none'], [failed, 'error']]) {
@@ -156,10 +164,36 @@ test('the packaged example flow loads and routes each result', TIMEOUT, async ()
     arrived = resolve;
     helper.getNode(scanId).receive({ payload });
   });
+  const button = example.find((node) => node.name === 'get the test image');
+  const downloaded = await new Promise((resolve) => {
+    arrived = resolve;
+    helper.getNode(button.id).receive({});
+  });
+  assert.deepEqual([downloaded.name, downloaded.msg.texts], ['codes', EXPECTED]);
   const found = await route(fixturePath);
   assert.deepEqual([found.name, found.msg.texts], ['codes', EXPECTED]);
   assert.equal((await route(white)).name, 'none');
   const error = await route(Buffer.from('garbage'));
   assert.equal(error.name, 'error');
   assert.match(error.msg.error.message, /\[QRS-001\]/);
+});
+
+test('a scan that the time budget ended says so in the status', TIMEOUT, async () => {
+  const { msg, scan } = await exchange({ payload: fixture, profile: 'full', budgetMs: 1 });
+  assert.equal(msg.payload.trace.budget_exhausted, true);
+  const status = lastStatus(scan);
+  assert.equal(status.fill, 'yellow');
+  assert.match(status.text, /, time budget reached$/);
+  assert.equal(msg.scanWarning, 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.');
+  assert.deepEqual(scan.warn.lastCall.args[0], msg.scanWarning);
+});
+
+test('the first scan of a node left on its defaults reads both codes', TIMEOUT, async () => {
+  const { stopScanner } = require('../nodes/scan-core.js');
+  await stopScanner();
+  const { msg, scan } = await exchange({ payload: fixture, scanWarning: 'from an earlier scan' }, { profile: 'fast' });
+  assert.deepEqual(msg.texts, EXPECTED);
+  assert.equal(msg.payload.trace.budget_exhausted, false);
+  assert.deepEqual(lastStatus(scan), { fill: 'green', shape: 'dot', text: '2 codes' });
+  assert.equal('scanWarning' in msg, false);
 });

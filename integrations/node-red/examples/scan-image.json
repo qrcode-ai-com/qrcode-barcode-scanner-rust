@@ -2,25 +2,72 @@
   {
     "id": "f0c1a7e2b3d40001",
     "type": "comment",
-    "name": "Scan an image file for QR codes and barcodes",
-    "info": "Set the inject node's payload to the path of an image on the Node-RED host, or wire any node that\nputs image bytes in msg.payload (file in, http request, MQTT). The scan node returns the report in\nmsg.payload and the decoded texts in msg.texts. Decoded links are never opened.",
+    "name": "Read the QR code and the barcode of a test image",
+    "info": "Deploy, then press the button of \"get the test image\". The debug sidebar shows\n[\"https://qrc-ai.com/76xMa\", \"STOCK-4827\"].\n\nTo read your own image, put its path in \"use a file\", or wire any node that puts image bytes in\nmsg.payload (file in, http request, MQTT). Decoded links are never opened.",
     "x": 250,
     "y": 60,
     "wires": []
   },
   {
-    "id": "f0c1a7e2b3d40002",
+    "id": "f0c1a7e2b3d40009",
     "type": "inject",
-    "name": "image path",
-    "props": [{ "p": "payload" }],
+    "name": "get the test image",
+    "props": [],
     "repeat": "",
     "once": false,
     "topic": "",
-    "payload": "/data/mixed-code128-qr.png",
-    "payloadType": "str",
     "x": 130,
     "y": 120,
-    "wires": [["f0c1a7e2b3d40003"]]
+    "wires": [
+      [
+        "f0c1a7e2b3d4000a"
+      ]
+    ]
+  },
+  {
+    "id": "f0c1a7e2b3d4000a",
+    "type": "http request",
+    "name": "download it",
+    "method": "GET",
+    "ret": "bin",
+    "paytoqs": "ignore",
+    "url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 310,
+    "y": 120,
+    "wires": [
+      [
+        "f0c1a7e2b3d40003"
+      ]
+    ]
+  },
+  {
+    "id": "f0c1a7e2b3d40002",
+    "type": "inject",
+    "name": "use a file",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "topic": "",
+    "payload": "/data/label.png",
+    "payloadType": "str",
+    "x": 130,
+    "y": 180,
+    "wires": [
+      [
+        "f0c1a7e2b3d40003"
+      ]
+    ]
   },
   {
     "id": "f0c1a7e2b3d40003",
@@ -29,9 +76,13 @@
     "property": "payload",
     "profile": "fast",
     "budgetMs": "",
-    "x": 330,
-    "y": 120,
-    "wires": [["f0c1a7e2b3d40004"]]
+    "x": 510,
+    "y": 140,
+    "wires": [
+      [
+        "f0c1a7e2b3d40004"
+      ]
+    ]
   },
   {
     "id": "f0c1a7e2b3d40004",
@@ -39,13 +90,29 @@
     "name": "any code?",
     "property": "texts.length",
     "propertyType": "msg",
-    "rules": [{ "t": "gt", "v": "0", "vt": "num" }, { "t": "else" }],
+    "rules": [
+      {
+        "t": "gt",
+        "v": "0",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
     "checkall": "false",
     "repair": false,
     "outputs": 2,
-    "x": 530,
-    "y": 120,
-    "wires": [["f0c1a7e2b3d40005"], ["f0c1a7e2b3d40006"]]
+    "x": 690,
+    "y": 140,
+    "wires": [
+      [
+        "f0c1a7e2b3d40005"
+      ],
+      [
+        "f0c1a7e2b3d40006"
+      ]
+    ]
   },
   {
     "id": "f0c1a7e2b3d40005",
@@ -57,8 +124,8 @@
     "tostatus": false,
     "complete": "texts",
     "targetType": "msg",
-    "x": 730,
-    "y": 100,
+    "x": 880,
+    "y": 120,
     "wires": []
   },
   {
@@ -71,19 +138,26 @@
     "tostatus": false,
     "complete": "payload.detections",
     "targetType": "msg",
-    "x": 750,
-    "y": 140,
+    "x": 900,
+    "y": 160,
     "wires": []
   },
   {
     "id": "f0c1a7e2b3d40007",
     "type": "catch",
-    "name": "scan errors",
-    "scope": ["f0c1a7e2b3d40003"],
+    "name": "errors",
+    "scope": [
+      "f0c1a7e2b3d40003",
+      "f0c1a7e2b3d4000a"
+    ],
     "uncaught": false,
-    "x": 330,
-    "y": 200,
-    "wires": [["f0c1a7e2b3d40008"]]
+    "x": 510,
+    "y": 240,
+    "wires": [
+      [
+        "f0c1a7e2b3d40008"
+      ]
+    ]
   },
   {
     "id": "f0c1a7e2b3d40008",
@@ -95,8 +169,8 @@
     "tostatus": false,
     "complete": "error",
     "targetType": "msg",
-    "x": 530,
-    "y": 200,
+    "x": 690,
+    "y": 240,
     "wires": []
   }
 ]

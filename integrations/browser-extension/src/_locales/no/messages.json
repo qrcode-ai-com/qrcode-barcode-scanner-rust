@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Skanner for QR-koder og strekkoder"
+  },
+  "extensionDescription": {
+    "message": "Les QR-koder og strekkoder fra bilder på nettet eller datamaskinen direkte i nettleseren."
+  },
+  "scanMenu": {
+    "message": "Skann dette bildet"
+  },
+  "openTab": {
+    "message": "Åpne i en fane"
+  },
+  "image": {
+    "message": "Bilde"
+  },
+  "allow": {
+    "message": "Tillat tilgang"
+  },
+  "dropHint": {
+    "message": "Dra et bilde hit eller lim inn et skjermbilde."
+  },
+  "choose": {
+    "message": "Velg et bilde"
+  },
+  "mode": {
+    "message": "Skannemodus"
+  },
+  "full": {
+    "message": "Grundig"
+  },
+  "fast": {
+    "message": "Rask"
+  },
+  "frame": {
+    "message": "Raskest"
+  },
+  "loading": {
+    "message": "Laster inn…"
+  },
+  "report": {
+    "message": "Full rapport"
+  },
+  "privacy": {
+    "message": "Kodene i bildene leses i denne nettleseren. Ingenting lastes opp."
+  },
+  "scanner": {
+    "message": "Skanner"
+  },
+  "guide": {
+    "message": "Veiledning"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Strekkode"
+  },
+  "copy": {
+    "message": "Kopier tekst"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "copyError": {
+    "message": "Kopieringen mislyktes. Marker teksten."
+  },
+  "raw": {
+    "message": "Kopier rå byte"
+  },
+  "openLink": {
+    "message": "Åpne i en ny fane"
+  },
+  "checkLink": {
+    "message": "Kontroller adressen før du åpner lenken."
+  },
+  "hiddenChars": {
+    "message": "Usynlige tegn er markert. Når du kopierer, får du originalteksten."
+  },
+  "lossy": {
+    "message": "Enkelte byte kan ikke vises. Kopier de rå bytene."
+  },
+  "scanning": {
+    "message": "Skanner…"
+  },
+  "found": {
+    "message": "Koder funnet"
+  },
+  "empty": {
+    "message": "Ingen kode funnet."
+  },
+  "inconclusive": {
+    "message": "Skanningen ble ikke fullført. Prøv grundig skanning."
+  },
+  "readError": {
+    "message": "Kan ikke lese bildet. Lagre det og dra det hit."
+  },
+  "permission": {
+    "message": "Tillat tilgang til bilder på dette nettstedet, eller lagre bildet og dra det hit."
+  },
+  "denied": {
+    "message": "Tilgang nektet."
+  },
+  "expired": {
+    "message": "Forespørselen er utløpt. Skann bildet på nytt."
+  },
+  "large": {
+    "message": "Bildet er større enn 32 MB."
+  },
+  "loadError": {
+    "message": "Kunne ikke laste inn skanneren. Åpne utvidelsen på nytt."
+  },
+  "link": {
+    "message": "Lenke"
+  },
+  "text": {
+    "message": "Tekst"
+  },
+  "email": {
+    "message": "E-post"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Sted"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Betalingsadresse"
+  },
+  "event": {
+    "message": "Kalenderhendelse"
+  },
+  "uiLocale": {
+    "message": "no"
+  }
+}

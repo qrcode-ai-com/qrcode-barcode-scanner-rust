@@ -2,22 +2,30 @@
 """Check the demo notebook: as it is committed, and after a host has run it.
 
   check-demo-notebook.py source NOTEBOOK --requirements FILE --page-key KEY
-  check-demo-notebook.py executed NOTEBOOK
+  check-demo-notebook.py executed NOTEBOOK [--saved COMMITTED]
+  check-demo-notebook.py save NOTEBOOK COMMITTED
   check-demo-notebook.py --self-test
 
 `source` judges the notebook as committed:
 
-  clean     no stored output and no execution count: a visitor sees only what their own run prints
-  links     its first cell shows the six QR Code AI links, each with its exact address: the two
+  saved     every code cell stores what one run from top to bottom printed, and no cell an error:
+            a visitor who cannot run it yet, as on Colab without an account, sees the results
+  links     its first cell shows six QR Code AI links, each with its exact address: the two
             scanner pages, the two guides of the notebook (its page KEY on the site, such as
-            sdk/python) and the two generator pages
+            sdk/python) and the two generator pages; its text cells also show the link QR code
+            generator, the Code 128 generator and the two scanner apps
   version   the version its install cell pins is the one FILE pins (binder/requirements.txt, which
             a notebook host installs before the notebook opens)
   hashes    FILE pins that one requirement with --hash values, so pip refuses any other file
 
 `executed` judges a copy a host ran from top to bottom (Run All, `jupyter execute` or
 `jupyter nbconvert --execute`): every code cell ran, in order, and none ended in an error. The
-cells assert their own results, so a cell without an error did what it says.
+cells assert their own results, so a cell without an error did what it says. With `--saved`, the
+outputs the committed notebook stores must be the ones of this run: the same text and the same
+pictures, cell by cell. Only the lines that name the machine may differ (MACHINE below), and what
+pip prints in the install cell, which depends on the host.
+
+`save` copies the outputs of such a run into the committed notebook, once both hold the same code.
 
 Stdlib only. Exit 0 when the notebook passes, 1 when it does not, 2 for usage or a missing input.
 """
@@ -43,6 +51,18 @@ def links_of(page_key):
     )
 
 
+def more_links():
+    """The four links the text cells show besides those six."""
+    return (
+        f"{SITE}/qr-code-generator/link",
+        f"{SITE}/barcode-generator/code-128",
+        f"{SITE}/qr-code-scanner/app",
+        f"{SITE}/barcode-scanner/app",
+    )
+
+
+# The start of each printed line that names the machine: its Python, and the wheel pip chose for it.
+MACHINE = re.compile(r"^(Python |Native module SHA-256: |It is the module of the PyPI wheel ).*$", re.M)
 PIN = re.compile(rf"(?<![\w.-]){re.escape(PACKAGE)}==([0-9]+\.[0-9]+\.[0-9]+)(?![\w.])")
 MARKDOWN_LINK = re.compile(r"\]\(([^)\s]+)\)")
 
@@ -56,18 +76,73 @@ def code_cells(notebook):
     return [cell for cell in notebook.get("cells", []) if cell.get("cell_type") == "code"]
 
 
+def joined(outputs):
+    """The outputs of a cell with each stream whole: a host may cut one stream into several outputs,
+    even in the middle of a line."""
+    whole = []
+    for output in outputs:
+        if output.get("output_type") == "stream":
+            printed = text({"source": output.get("text", "")})
+            if whole and whole[-1].get("output_type") == "stream" and whole[-1].get("name") == output.get("name"):
+                printed = "".join(whole.pop()["text"]) + printed
+            output = {**output, "text": printed.splitlines(keepends=True)}
+        whole.append(output)
+    return whole
+
+
+def outputs_of(cell):
+    """What a code cell printed and showed, as comparable rows: (stream name, text) or
+    (type, {mime: data}). The machine's lines are masked once each stream is whole."""
+    rows = []
+    for output in joined(cell.get("outputs", [])):
+        if output.get("output_type") == "stream":
+            rows.append((str(output.get("name")), MACHINE.sub(r"\1", "".join(output["text"]))))
+        else:
+            rows.append((str(output.get("output_type")),
+                         {mime: text({"source": data}).strip() for mime, data in sorted(output.get("data", {}).items())}))
+    return rows
+
+
+def judge_saved(notebook):
+    """The problems of the outputs a committed notebook stores; none when one run wrote them all."""
+    cells = code_cells(notebook)
+    problems = [problem.replace("executed:", "saved:", 1) for problem in judge_executed(notebook)]
+    problems += [f"saved: code cell {index} stores no output" for index, cell in enumerate(cells, 1)
+                 if not cell.get("outputs")]
+    return problems
+
+
+def judge_same(executed, committed):
+    """The problems of a run against the notebook it ran; none when it printed what is stored."""
+    ran, stored = code_cells(executed), code_cells(committed)
+    if [text(cell) for cell in ran] != [text(cell) for cell in stored]:
+        return ["same: the run and the committed notebook do not hold the same code cells"]
+    return [f"same: code cell {index} stores another output than this run gave"
+            for index, (one, other) in enumerate(zip(ran, stored), 1)
+            if "pip install" not in text(one) and outputs_of(one) != outputs_of(other)]
+
+
+def save(executed, committed):
+    """The committed notebook with the outputs of a run of the same code."""
+    result = json.loads(json.dumps(committed))
+    for one, other in zip(code_cells(executed), code_cells(result)):
+        other["execution_count"] = one["execution_count"]
+        other["outputs"] = joined(one["outputs"])
+    return result
+
+
 def judge_source(notebook, requirements, page_key):
     """The problems of the committed notebook, as text; none when it passes."""
-    problems = []
-    for index, cell in enumerate(code_cells(notebook), 1):
-        if cell.get("outputs") or cell.get("execution_count") is not None:
-            problems.append(f"clean: code cell {index} stores an output or an execution count")
+    problems = judge_saved(notebook)
     cells = notebook.get("cells", [])
     first = text(cells[0]) if cells and cells[0].get("cell_type") == "markdown" else ""
     shown = MARKDOWN_LINK.findall(first)
     for address in links_of(page_key):
         if address not in shown:
             problems.append(f"links: the first cell has no link to {address}")
+    anywhere = {address for cell in cells if cell.get("cell_type") == "markdown"
+                for address in MARKDOWN_LINK.findall(text(cell))}
+    problems += [f"links: no text cell has a link to {address}" for address in more_links() if address not in anywhere]
     pinned = sorted({version for cell in code_cells(notebook) for version in PIN.findall(text(cell))
                      if "pip install" in text(cell)})
     lines = [line.strip() for line in requirements.splitlines()
@@ -108,10 +183,15 @@ def self_test():
     requirements = f"# pinned\n{PACKAGE}==9.9.9 \\\n    --hash=sha256:{'ab' * 32} \\\n    --hash=sha256:{'cd' * 32}\n"
     links = links_of("sdk/test")
     intro = "# Title\n\n" + " · ".join(f"[page {index}]({address})" for index, address in enumerate(links))
+    more = "Also " + " and ".join(f"[page]({address})" for address in more_links())
     good = {"cells": [
         {"cell_type": "markdown", "source": intro},
-        {"cell_type": "code", "source": [f"%pip install --quiet {PACKAGE}==9.9.9\n"], "outputs": [], "execution_count": None},
-        {"cell_type": "code", "source": "print(1)", "outputs": [], "execution_count": None},
+        {"cell_type": "code", "source": [f"%pip install --quiet {PACKAGE}==9.9.9\n"], "execution_count": 1,
+         "outputs": [{"output_type": "stream", "name": "stdout", "text": ["Note: restart\n"]}]},
+        {"cell_type": "markdown", "source": more},
+        {"cell_type": "code", "source": "print(1)", "execution_count": 2, "outputs": [
+            {"output_type": "display_data", "data": {"image/png": "aGk=\n"}, "metadata": {}},
+            {"output_type": "stream", "name": "stdout", "text": "Python 3.12.1 on Linux x86_64\nqr_code 1\n"}]},
     ]}
     failures = []
 
@@ -125,8 +205,14 @@ def self_test():
         expect(name, judge_source(notebook, requirements, "sdk/test"), needle)
 
     source("good", lambda nb: None, None)
-    source("stored-output", lambda nb: nb["cells"][2].update(outputs=[{"output_type": "stream"}]), "clean: code cell 2")
-    source("stored-count", lambda nb: nb["cells"][1].update(execution_count=3), "clean: code cell 1")
+    source("no-output", lambda nb: nb["cells"][3].update(outputs=[]), "saved: code cell 2 stores no output")
+    source("no-count", lambda nb: nb["cells"][1].update(execution_count=None), "saved: code cell 1 did not run")
+    source("two-runs", lambda nb: nb["cells"][1].update(execution_count=3), "saved: the cells did not run once each, in order")
+    source("stored-error", lambda nb: nb["cells"][3].update(
+        outputs=[{"output_type": "error", "ename": "ValueError", "evalue": "QRS-001"}]), "saved: code cell 2 ended in ValueError")
+    for address in more_links():
+        source(f"missing {address}", lambda nb: nb["cells"][2].update(source=more.replace(f"({address})", "(https://example.test/)")),
+               f"no text cell has a link to {address}")
     source("missing-scanner-page", lambda nb: nb["cells"][0].update(source=intro.replace(f"({links[1]})", "(https://example.test/)")),
            "no link to https://qrcode-ai.com/en-US/barcode-scanner")
     source("missing-guide", lambda nb: nb["cells"][0].update(source=intro.replace(f"({links[2]})", "(https://example.test/)")),
@@ -144,20 +230,56 @@ def self_test():
 
     def executed(name, change, needle):
         notebook = json.loads(json.dumps(good))
-        for count, cell in enumerate(code_cells(notebook), 1):
-            cell["execution_count"] = count
         change(notebook)
         expect(name, judge_executed(notebook), needle)
 
     executed("ran", lambda nb: None, None)
-    executed("not-run", lambda nb: nb["cells"][2].update(execution_count=None), "code cell 2 did not run")
-    executed("error", lambda nb: nb["cells"][2].update(
+    executed("not-run", lambda nb: nb["cells"][3].update(execution_count=None), "code cell 2 did not run")
+    executed("error", lambda nb: nb["cells"][3].update(
         outputs=[{"output_type": "error", "ename": "AssertionError", "evalue": "fast"}]), "ended in AssertionError: fast")
     executed("out-of-order", lambda nb: nb["cells"][1].update(execution_count=5), "did not run once each, in order")
     executed("no-code", lambda nb: nb.update(cells=[nb["cells"][0]]), "has no code cell")
+
+    def same(name, change, needle):
+        notebook = json.loads(json.dumps(good))
+        change(notebook)
+        expect(name, judge_same(notebook, good), needle)
+
+    shown = good["cells"][3]["outputs"]
+    same("same", lambda nb: None, None)
+    same("other-machine", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python 3.14.0 on Darwin arm64\nqr_code 1\n"}]), None)
+    same("cut-stream", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python 3.12.1 on Linux x86_64\n"}, {**shown[1], "text": ["qr_code 1\n"]}]), None)
+    same("cut-line", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python"}, {**shown[1], "text": [" 3.14.0 on Darwin arm64\n", "qr_code 1\n"]}]), None)
+    same("cut-line-other-text", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python"}, {**shown[1], "text": " 3.14.0 on Darwin arm64\nqr_code 2\n"}]),
+         "same: code cell 2")
+    same("other-stream", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python 3.12.1 on Linux x86_64\n"},
+        {"output_type": "stream", "name": "stderr", "text": "qr_code 1\n"}]), "same: code cell 2")
+    same("other-text", lambda nb: nb["cells"][3].update(outputs=[
+        shown[0], {**shown[1], "text": "Python 3.12.1 on Linux x86_64\nqr_code 2\n"}]), "same: code cell 2")
+    same("other-picture", lambda nb: nb["cells"][3].update(outputs=[
+        {**shown[0], "data": {"image/png": "aG8="}}, shown[1]]), "same: code cell 2")
+    same("missing-line", lambda nb: nb["cells"][3].update(outputs=[shown[0], {**shown[1], "text": "qr_code 1\n"}]), "same: code cell 2")
+    same("pip-notice", lambda nb: nb["cells"][1].update(outputs=[
+        {"output_type": "stream", "name": "stderr", "text": "[notice] A new release of pip is available\n"}]), None)
+    same("other-code", lambda nb: nb["cells"][3].update(source="print(2)"), "do not hold the same code cells")
+    bare = json.loads(json.dumps(good))
+    for cell in code_cells(bare):
+        cell.update(outputs=[], execution_count=None)
+    cut = json.loads(json.dumps(good))
+    cut["cells"][3]["outputs"] = [
+        shown[0], {**shown[1], "text": "Python"}, {**shown[1], "text": [" 3.12.1 on Linux x86_64\n", "qr_code 1\n"]}]
+    stored = save(cut, bare)
+    if judge_same(good, stored) or stored["cells"][3]["outputs"][1:] != [
+            {**shown[1], "text": ["Python 3.12.1 on Linux x86_64\n", "qr_code 1\n"]}]:
+        failures.append("save: the notebook does not store the outputs of the run, each stream whole")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (11 committed notebooks, 5 executed notebooks)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (17 committed notebooks, 5 executed notebooks, 11 comparisons, 1 save)")
     return 1 if failures else 0
 
 
@@ -171,6 +293,10 @@ def main(argv=None):
     one.add_argument("--page-key", required=True, help="the notebook's guide on the site, such as sdk/python")
     two = commands.add_parser("executed", help="judge a copy a host ran from top to bottom")
     two.add_argument("notebook")
+    two.add_argument("--saved", help="the committed notebook, whose stored outputs must be the ones of this run")
+    three = commands.add_parser("save", help="store the outputs of a run in the committed notebook")
+    three.add_argument("notebook", help="the notebook a host ran")
+    three.add_argument("committed", help="the committed notebook, rewritten in place")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
@@ -180,14 +306,25 @@ def main(argv=None):
     try:
         notebook = json.loads(pathlib.Path(args.notebook).read_text(encoding="utf-8"))
         requirements = pathlib.Path(args.requirements).read_text(encoding="utf-8") if args.command == "source" else ""
+        beside = args.committed if args.command == "save" else getattr(args, "saved", None)
+        committed = json.loads(pathlib.Path(beside).read_text(encoding="utf-8")) if beside else None
     except (OSError, ValueError) as error:
         print(f"check-demo-notebook: {error}", file=sys.stderr)
         return 2
-    if not isinstance(notebook, dict):
+    if not isinstance(notebook, dict) or (beside and not isinstance(committed, dict)):
         print("check-demo-notebook: the file does not hold one notebook", file=sys.stderr)
         return 2
-    problems = (judge_source(notebook, requirements, args.page_key) if args.command == "source"
-                else judge_executed(notebook))
+    if args.command == "source":
+        problems = judge_source(notebook, requirements, args.page_key)
+    elif args.command == "save":
+        problems = judge_executed(notebook)
+        if [text(cell) for cell in code_cells(notebook)] != [text(cell) for cell in code_cells(committed)]:
+            problems.append("save: the run and the committed notebook do not hold the same code cells")
+        if not problems:
+            pathlib.Path(beside).write_text(
+                json.dumps(save(notebook, committed), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    else:
+        problems = judge_executed(notebook) + (judge_same(notebook, committed) if committed else [])
     for problem in problems:
         print(f"FAILED · {problem}", file=sys.stderr)
     print(f"{'FAILED' if problems else 'ok'}    {args.notebook} · {args.command}")

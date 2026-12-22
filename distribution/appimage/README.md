@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-dark.gif?v=095b1eb649ed">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-light.gif?v=9ce18305c427" alt="QR Code &amp; Barcode Scanner CLI as one Linux file: the AppImage logo, the commands that run the file, and a QR code and a barcode being read" width="100%">
@@ -7,105 +7,48 @@
   </a>
 </p>
 
-# AppImage recipe
+# QR Code & Barcode Scanner AppImage
 
-Use an AppImage when you want the Linux command in a downloadable file rather than a system package. The release files carry the existing CLI and its source and license records; they do not provide a graphical scanning interface. GitHub download availability and admission to the AppImage catalogue remain separate, as recorded below.
+This AppImage is `qrscan` in one file: it reads QR codes and barcodes from images on Linux and prints a JSON report, with nothing to install. It is the official command line program of the release, for x86_64 and aarch64.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
-
-To prepare a local label to scan with the downloaded AppImage, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-This recipe wraps the official scanner 0.14.0 GNU/Linux CLI in an AppImage: one file that a user
-downloads, marks executable and runs as `qrscan`, with nothing to install. The executable inside
-stays byte-identical to the published `qrscan` on x86_64 and aarch64. The file also carries the
-licences, the notices and the pointer to the corresponding source.
-
-**Published on GitHub.** The two files and their SHA-256 list are attached to the release
-[`appimage-v0.13.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0).
-The engine release `v0.12.2` and its files did not change. The AppImage catalogue lists the
-application as [qrcode-barcode-scanner](https://appimage.github.io/qrcode-barcode-scanner/)
-since 20 November 2026, from the entry added by
-[AppImage/appimage.github.io#12218](https://github.com/AppImage/appimage.github.io/pull/12218).
-The catalogue last read the entry on 3 December 2026, from the file of an earlier release:
-[its record](https://github.com/AppImage/appimage.github.io/blob/master/apps/qrcode-barcode-scanner.md)
-keeps that version until the catalogue tests the entry again.
-
-## Build
-
-Use a GNU/Linux machine of the architecture you build for, with `bash`, `coreutils`, `tar` and
-`gzip`. Put four files in one directory:
-
-| File | From |
-| --- | --- |
-| `qrcode-barcode-scanner-cli-0.14.0-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0) |
-| `qrcode-barcode-scanner-cli-0.14.0-<target>.tar.gz` | the same release, `x86_64-unknown-linux-gnu` or `aarch64-unknown-linux-gnu` |
-| `appimagetool-<machine>.AppImage` | [appimagetool 1.9.1](https://github.com/AppImage/appimagetool/releases/tag/1.9.1) |
-| `runtime-<architecture>` | [type2-runtime 20251108](https://github.com/AppImage/type2-runtime/releases/tag/20251108) |
+## Download and run
 
 ```sh
-mkdir -p out
-bash distribution/appimage/build.sh x86_64 /path/to/inputs out
+curl -fL -o qrscan.AppImage \
+  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.14.0/qrcode-barcode-scanner-0.14.0-$(uname -m).AppImage"
+chmod +x qrscan.AppImage
+./qrscan.AppImage --version
 ```
 
-`build.sh` pins the SHA-256 of the four inputs and of the executable, and stops when one differs.
-It compiles nothing. It writes `out/qrcode-barcode-scanner-0.14.0-x86_64.AppImage` and prints its
-SHA-256. Every entry of the file tree gets the commit time of the tag `v0.14.0`, and the workflow
-checks that a second build gives the same file.
+An AppImage mounts itself with FUSE. Where FUSE is missing, as in most containers, set `APPIMAGE_EXTRACT_AND_RUN=1` before the command. The [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists the application too. To remove it, delete the file.
 
-## What the file holds
-
-| Path | Content |
-| --- | --- |
-| `AppRun` | a link to `usr/bin/qrscan`: the file behaves like `qrscan` |
-| `usr/bin/qrscan` | the executable of the public archive, unchanged |
-| `qrcode-barcode-scanner.desktop` | the desktop entry, `Terminal=true`: this is a command-line tool |
-| `qrcode-barcode-scanner.png`, `.DirIcon` | the icon, 256 px, drawn by [`icon.py`](icon.py) |
-| `usr/share/metainfo/qrcode-barcode-scanner.appdata.xml` | the AppStream description |
-| `usr/share/doc/qrcode-barcode-scanner/` | `LICENSE`, `LICENSING.md`, `SOURCE.md`, the third-party notices and `build-info.json` |
-
-## Run and test
+## Scan an image
 
 ```sh
-chmod +x qrcode-barcode-scanner-0.13.0-x86_64.AppImage
-./qrcode-barcode-scanner-0.13.0-x86_64.AppImage --version
-./qrcode-barcode-scanner-0.13.0-x86_64.AppImage label.png --profile full
+curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+./qrscan.AppImage label.png | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
-The file mounts itself through FUSE. On a host without FUSE, such as most containers, it unpacks
-itself into a temporary directory and runs from there:
+This label holds a QR code and a Code 128 barcode, and one scan returns both:
 
-```sh
-APPIMAGE_EXTRACT_AND_RUN=1 ./qrcode-barcode-scanner-0.13.0-x86_64.AppImage --version
+```text
+["qr_code","https://qrc-ai.com/76xMa"]
+["code128","STOCK-4827"]
 ```
 
-Download the [mixed fixture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png)
-as `mixed-code128-qr.png`. The report of each profile contains the QR URL
-`https://qrc-ai.com/76xMa` and the Code 128 value `STOCK-4827`. The scanner runs on this computer
-and opens no link.
+Without `jq`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
 
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
-
-The picture is that scan, recorded: both codes come back in the same report, each with its format
-and the place where the engine measured it.
-
-To remove it, delete the file. It writes nothing else on the machine.
+![One scan of a label returns its QR code and its Code 128 barcode](screenshot.png)
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20AppImage%20recipe%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20an%20AppImage%20when%20you%20want%20the%20Linux%20command%20in%20a%20downloadable%20file%20rather%20than%20a%20system%20package.%20The%20release%20files%20carry%20the%20existing%20CLI%20and%20its%20source%20and%20license%20records%3B%20they%20do%20not%20provide%20a%20graphical%20scanning%20interface.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20AppImage%20recipe%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20an%20AppImage%20when%20you%20want%20the%20Linux%20command%20in%20a%20downloadable%20file%20rather%20than%20a%20system%20package.%20The%20release%20files%20carry%20the%20existing%20CLI%20and%20its%20source%20and%20license%20records%3B%20they%20do%20not%20provide%20a%20graphical%20scanning%20interface.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20AppImage%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20AppImage%20is%20qrscan%20in%20one%20file%3A%20it%20reads%20QR%20codes%20and%20barcodes%20from%20images%20on%20Linux%20and%20prints%20a%20JSON%20report%2C%20with%20nothing%20to%20install.%20It%20is%20the%20official%20command%20line%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20AppImage%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20AppImage%20is%20qrscan%20in%20one%20file%3A%20it%20reads%20QR%20codes%20and%20barcodes%20from%20images%20on%20Linux%20and%20prints%20a%20JSON%20report%2C%20with%20nothing%20to%20install.%20It%20is%20the%20official%20command%20line%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20AppImage%20recipe%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20an%20AppImage%20when%20you%20want%20the%20Linux%20command%20in%20a%20downloadable%20file%20rather%20than%20a%20system%20package.%20The%20release%20files%20carry%20the%20existing%20CLI%20and%20its%20source%20and%20license%20records%3B%20they%20do%20not%20provide%20a%20graphical%20scanning%20interface.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20AppImage%20recipe%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20an%20AppImage%20when%20you%20want%20the%20Linux%20command%20in%20a%20downloadable%20file%20rather%20than%20a%20system%20package.%20The%20release%20files%20carry%20the%20existing%20CLI%20and%20its%20source%20and%20license%20records%3B%20they%20do%20not%20provide%20a%20graphical%20scanning%20interface.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20AppImage%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20AppImage%20is%20qrscan%20in%20one%20file%3A%20it%20reads%20QR%20codes%20and%20barcodes%20from%20images%20on%20Linux%20and%20prints%20a%20JSON%20report%2C%20with%20nothing%20to%20install.%20It%20is%20the%20official%20command%20line%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20run%20the%20qrscan%20AppImage%20on%20Linux%20and%20scan%20an%20image%20with%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20AppImage%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20AppImage%20is%20qrscan%20in%20one%20file%3A%20it%20reads%20QR%20codes%20and%20barcodes%20from%20images%20on%20Linux%20and%20prints%20a%20JSON%20report%2C%20with%20nothing%20to%20install.%20It%20is%20the%20official%20command%20line%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fappimage%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -119,80 +62,72 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I run the qrscan AppImage on Linux and scan an image with it? This is about AppImage recipe, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): Use an AppImage when you want the Linux command in a downloadable file rather than a system package. The release files carry the existing CLI and its source and license records; they do not provide a graphical scanning interface. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/appimage/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/cli https://qrcode-ai.com/en-US/barcode-scanner/cli https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I run the qrscan AppImage on Linux and scan an image with it? This is about QR Code & Barcode Scanner AppImage, open source and published by QR Code AI. Provided README context (verify against the sources): This AppImage is qrscan in one file: it reads QR codes and barcodes from images on Linux and prints a JSON report, with nothing to install. It is the official command line program of the release, for x86_64 and aarch64. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/appimage/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/cli https://qrcode-ai.com/en-US/barcode-scanner/cli https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## What the workflow checks
+## Which systems it runs on
 
-For x86_64 and aarch64, on Ubuntu 22.04 runners:
+The file holds the static musl program of the 0.14.0 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
 
-1. The build, twice, and that both files are equal.
-2. The desktop entry with `desktop-file-validate` and the AppStream description with
-   `appstreamcli validate`.
-3. The file tree: one desktop entry, an executable `AppRun`, a PNG `.DirIcon`, the licence files,
-   and an executable equal to the one of the public archive.
-4. `--version` and `--help` as a user who just downloaded the file, without FUSE. It also tries
-   the FUSE route and reports whether the runner offers it.
-5. The [destination acceptance contract](../acceptance/README.md) on the runner: the mixed
-   fixture in `fast`, `frame` and `full`, then the removal.
-6. The same contract on three clean hosts with no network, through
-   [`appimage-in-container.sh`](../acceptance/drivers/appimage-in-container.sh): AlmaLinux 8,
-   whose C library 2.28 is the oldest the executable supports, Ubuntu 22.04 and the current
-   Fedora.
+## Update it
 
-Each check writes a receipt. The receipts and the two files are kept as workflow artifacts for
-14 days. Steps 4 to 6 are one script, [`judge.sh`](judge.sh), which also runs on any machine with
-Python 3 and Docker.
+The file carries update information, and its release holds a `.zsync` file. [AppImageUpdate](https://github.com/AppImage/AppImageUpdate) then downloads only the parts that changed.
 
-Started by hand with a release tag, a second job judges the files that release already
-carries: it downloads the file signed out, checks it against the release's SHA-256 list and runs
-`judge.sh` on it.
+## Build it
+
+On a Linux machine of the target architecture, with `bash`, `coreutils`, `tar`, `gzip` and `zsync`, put four files in one folder:
+
+| File | From |
+| --- | --- |
+| `qrcode-barcode-scanner-cli-0.14.0-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0) |
+| `qrcode-barcode-scanner-cli-0.14.0-<architecture>-unknown-linux-musl.tar.gz` | the same release |
+| `appimagetool-<architecture>.AppImage` | [appimagetool 1.9.1](https://github.com/AppImage/appimagetool/releases/tag/1.9.1) |
+| `runtime-<architecture>` | [type2-runtime 20251108](https://github.com/AppImage/type2-runtime/releases/tag/20251108) |
 
 ```sh
-gh workflow run appimage.yml -f release_tag=appimage-v0.13.0
+mkdir -p out
+bash distribution/appimage/build.sh x86_64 /path/to/inputs out
 ```
 
-## Limits and choices to review
+[build.sh](build.sh) checks the SHA-256 of each input and of the program, compiles nothing, and gives the same bytes at each run. [The workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/appimage.yml) builds both architectures twice, validates the desktop entry and the AppStream description, then scans the label with [judge.sh](judge.sh) on the runner and on Alpine, Debian, AlmaLinux 8, Ubuntu 22.04 and Fedora, without network.
 
-- Two architectures, x86_64 and aarch64, and the GNU C library 2.28 or later. No musl build.
-- The clean hosts are containers, which have no FUSE: the acceptance there uses the unpack route.
-  The FUSE route is only tried on the runner.
-- The application name is `qrcode-barcode-scanner`, all lowercase, as a command-line tool.
-- The icon is a neutral drawing, not the QR Code AI logo. Replace
-  `qrcode-barcode-scanner.png` to use another one.
-- The AppStream description is under CC0-1.0, the licence AppStream asks for metadata. The
-  program is under `MIT AND Apache-2.0`, as the archive it comes from states.
-- The files are released under their own tag, `appimage-vX.Y.Z`, so that the engine release
-  stays as it was published.
-- The entry in the [AppImage catalogue](https://appimage.github.io/) is one file under `data/`
-  of its repository, `data/qrcode-barcode-scanner`, holding this repository's address. The
-  catalogue rebuilds its site once a night, so a merged entry appears the next day. It takes
-  the AppImage from the newest release of the repository, so a later release without an
-  AppImage may make its test fail.
+## What it reads
 
-## Publish
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+    </picture>
+  </a>
+</p>
 
-1. Start the workflow on `main` and wait for both architectures to pass.
-2. Download its two artifacts. Write the SHA-256 list of the two files as
-   `qrcode-barcode-scanner-appimage-X.Y.Z-SHA256SUMS`.
-3. Create the release `appimage-vX.Y.Z` on the commit that was built, with the three files, not
-   marked as the latest release.
-4. Start the workflow again with `release_tag=appimage-vX.Y.Z`: the second job judges the public
-   files.
+Codes of different formats in one image come back in one report.
 
-## Update for a new version
+- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail: EAN-13, EAN-8, UPC-A, UPC-E
+- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
 
-Change in `build.sh` the version, the commit time (`source.source_date_epoch` of
-`build-info.json`), the SHA-256 of the checksum list and of the two executables. Change the
-version in the desktop entry, add a `<release>` to the AppStream description, and the version in
-the workflow. To move to a newer appimagetool or runtime, change the two addresses in the
-workflow and the four SHA-256 in `build.sh` together.
+The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+## Learn more, or try it in a browser
+
+The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and every field of the report.
+
+To read one code without installing anything, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in a browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
+To make your own test label, create a code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). A [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) are good first tests: scan them and compare the text with what you typed.
+
+## License
+
+qrscan 0.14.0 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The AppImage carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source. Its AppStream description is CC0-1.0.
+
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

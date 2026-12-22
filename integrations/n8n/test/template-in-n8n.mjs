@@ -14,6 +14,9 @@
 // kept and no time budget, so --reports can write the three acceptance reports), one copy removes
 // the profile, so n8n runs the node's default, which must be the fast report, and one copy expects
 // a value the labels do not carry. Each branch's items are compared with exact values.
+// The template of ../template/built-in-nodes/, which calls the scanner's HTTP service instead of the
+// community node, runs the same way against scan-service.mjs on the container's loopback: unchanged,
+// with a value the labels do not carry, and with scans cut by their time budget.
 // --screenshot starts the editor, signs in a throwaway owner and saves the canvas of the template.
 // The workflows are deleted through n8n's REST API and must be gone; the node is uninstalled and
 // must be gone too. Needs Docker and, for --screenshot, the playwright package in the current folder.
@@ -39,6 +42,7 @@ for (const name of ['image', 'tarball', 'work']) if (!args[name]) throw new Erro
 
 const here = new URL('.', import.meta.url);
 const TEMPLATE = new URL('../template/qr-barcode-label-check.json', here);
+const BUILT_IN = new URL('../template/built-in-nodes/qr-barcode-label-check.json', here);
 const MIXED = args.mixed ?? new URL('../../../fixtures/symbology/mixed-code128-qr.png', here);
 const PACKAGE = '@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner';
 const ENGINE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
@@ -56,6 +60,7 @@ copyFileSync(MIXED, join(dirs.labels, 'mixed.png'));
 writeFileSync(join(dirs.labels, 'blank.png'), BLANK);
 writeFileSync(join(dirs.labels, 'corrupt.png'), 'not an image');
 copyFileSync(args.tarball, join(dirs.stage, 'node.tgz'));
+copyFileSync(new URL('scan-service.mjs', here), join(dirs.stage, 'scan-service.mjs'));
 
 // The image runs as the user node (uid 1000); the runner's user is another one.
 function openUp(dir) {
@@ -111,7 +116,7 @@ const packed = JSON.parse(execFileSync('tar', ['-xzOf', args.tarball, 'package/p
 assert.equal(installed.version, packed.version);
 assert.equal(installed.peerDependencies, undefined);
 const engine = JSON.parse(inN8n(`cat ${PACKAGE_DIR}/node_modules/${ENGINE}/package.json`));
-assert.equal(engine.version, '0.13.0');
+assert.equal(engine.version, '0.14.0');
 assert.deepEqual(JSON.parse(inN8n('cat ~/.n8n/nodes/package.json')).dependencies, { [PACKAGE]: packed.version });
 // The file n8n loads, resolved from ~/.n8n/nodes: found now, and gone after step 6.
 const NODE_FILE = `${PACKAGE}/dist/nodes/QrcodeBarcodeScanner/QrcodeBarcodeScanner.node.js`;
@@ -124,9 +129,9 @@ const shipped = readFileSync(TEMPLATE, 'utf8');
 writeFileSync(join(dirs.stage, 'workflows', 'template.json'), shipped);
 const template = JSON.parse(shipped);
 const variants = {};
-function variant(key, change) {
-	const copy = structuredClone(template);
-	copy.name = `${template.name} [${key}]`;
+function variant(key, change, from = template) {
+	const copy = structuredClone(from);
+	copy.name = `${from.name} [${key}]`;
 	change(copy, (name) => copy.nodes.find((node) => node.name === name));
 	writeFileSync(join(dirs.stage, 'workflows', `${key}.json`), JSON.stringify(copy));
 	variants[key] = copy.name;
@@ -145,6 +150,16 @@ variant('default', (_, node) => {
 variant('wrong', (_, node) => {
 	node('Settings').parameters.assignments.assignments.find((row) => row.name === 'expectedText').value = 'STOCK-0001';
 });
+const shippedBuiltIn = readFileSync(BUILT_IN, 'utf8');
+const builtIn = JSON.parse(shippedBuiltIn);
+writeFileSync(join(dirs.stage, 'workflows', 'built-in.json'), shippedBuiltIn);
+variants['built-in'] = builtIn.name;
+variant('built-in-wrong', (_, node) => {
+	node('Settings').parameters.assignments.assignments.find((row) => row.name === 'expectedText').value = 'STOCK-0001';
+}, builtIn);
+variant('built-in-cut', (_, node) => {
+	node('Scan on this host').parameters.url += '&budget=1';
+}, builtIn);
 openUp(dirs.stage);
 
 // 3. Import them all with the CLI, then read their ids.
@@ -155,10 +170,14 @@ const ids = { shipped: listed.get(template.name) };
 for (const [key, name] of Object.entries(variants)) ids[key] = listed.get(name);
 for (const [key, id] of Object.entries(ids)) assert.ok(id, `workflow ${key} imported (listed: ${[...listed.keys()].join(', ')})`);
 
-// 4. Execute each one with the CLI and keep its execution data.
+// 4. Execute each one with the CLI and keep its execution data. The built-in-nodes template finds
+// its service on the loopback of the same container.
+const SERVICE = `node /stage/scan-service.mjs ${PACKAGE_DIR}/node_modules/${ENGINE} &
+until node -e "fetch('http://127.0.0.1:8080/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"; do sleep 1; done
+`;
 const runs = {};
 for (const [key, id] of Object.entries(ids)) {
-	const raw = inN8n(`n8n execute --id=${id} --rawOutput`);
+	const raw = inN8n(`${key.startsWith('built-in') ? SERVICE : ''}n8n execute --id=${id} --rawOutput`);
 	// n8n prints its start-up lines before the JSON of the execution, and its task runner can
 	// log a line such as `Registered runner "JS Task Runner"` after it. The JSON is indented,
 	// so it is exactly the lines from the first `{` to the first `}` that stand alone.
@@ -209,7 +228,7 @@ for (const key of ['shipped', 'fast', 'frame', 'full', 'default']) {
 	const profile = { shipped: 'frame', default: DEFAULT_PROFILE }[key] ?? key;
 	for (const json of scanned) {
 		assert.equal(json.profile, profile);
-		assert.equal(json.engine, '0.13.0');
+		assert.equal(json.engine, '0.14.0');
 		assert.equal('report' in json, key !== 'shipped', `${key}: report kept only in the copies`);
 	}
 	const got = branches(runData);
@@ -220,7 +239,7 @@ for (const key of ['shipped', 'fast', 'frame', 'full', 'default']) {
 	assert.ok(unreadable(got['Unreadable image'][0]));
 	if (key !== 'shipped') {
 		const mixed = scanned.find((json) => json.image.fileName === 'mixed.png');
-		assert.equal(mixed.report.versions.scanner, '0.13.0');
+		assert.equal(mixed.report.versions.scanner, '0.14.0');
 		assert.equal(mixed.report.trace.budget_exhausted, false);
 		mixedReports[key] = mixed.report;
 		if (args.reports) {
@@ -241,6 +260,20 @@ console.log(`default: the node with no profile ran ${DEFAULT_PROFILE}, its repor
 	assert.deepEqual(got['No code found'], [{ file: 'blank.png', status: 'no code' }]);
 	assert.equal(got['Unreadable image'].length, 1);
 	console.log('wrong: mixed.png wrong value (expected STOCK-0001)');
+}
+
+// The template with built-in nodes: each file in the branch its report calls for, on an engine whose
+// version the workflow does not name. A cut scan is never a match, a wrong value or a blank label.
+{
+	const names = [...BRANCHES, 'Review scan or service'];
+	const files = (key) => Object.fromEntries(names.map((name) => [name, (runs[key][name] ? outputs(runs[key], name)[0] : []).map((json) => json.file)]));
+	assert.deepEqual(files('built-in'), { 'Expected value found': ['mixed.png'], 'Wrong value': [], 'No code found': ['blank.png'], 'Unreadable image': ['corrupt.png'], 'Review scan or service': [] });
+	assert.deepEqual(outputs(runs['built-in'], 'Expected value found')[0][0].found, EXPECTED);
+	assert.deepEqual(files('built-in-wrong'), { 'Expected value found': [], 'Wrong value': ['mixed.png'], 'No code found': ['blank.png'], 'Unreadable image': ['corrupt.png'], 'Review scan or service': [] });
+	const cut = files('built-in-cut');
+	assert.ok(cut['Review scan or service'].includes('mixed.png'), 'a cut scan is reviewed');
+	assert.deepEqual([cut['Expected value found'], cut['Wrong value']], [[], []]);
+	console.log('built-in nodes: match, wrong value, no code, unreadable (QRS-001), and a cut scan sent to review');
 }
 
 // 5. The server: a throwaway owner, the canvas screenshot, then the workflows deleted.

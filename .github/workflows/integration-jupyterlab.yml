@@ -40,7 +40,7 @@ defaults:
 env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   # The JupyterLab the clean consumer installs, and the builder of the labextension.
-  JUPYTERLAB_VERSION: 4.6.6
+  JUPYTERLAB_VERSION: 4.7.0
   JUPYTER_BUILDER_VERSION: 1.3.0
   FOLDER: integrations/jupyterlab
 
@@ -95,7 +95,10 @@ jobs:
       - name: Install Playwright for the page drivers
         working-directory: tests/wasm-browser
         run: npm ci
+      # The picture of the README is this one: receipt/scanner-panel.png.
       - name: The wheel in a new environment with JupyterLab, scanned through the panel
+        env:
+          QRSCAN_SCREENSHOT: ${{ github.workspace }}/receipt/scanner-panel.png
         run: |
           mkdir -p receipt
           wheel=$(ls "$FOLDER"/dist/jupyterlab_qrcode_barcode_scanner-*-py3-none-any.whl)

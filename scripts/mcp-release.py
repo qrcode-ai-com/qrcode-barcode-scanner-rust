@@ -23,13 +23,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.13.0"
+ENGINE_VERSION = "0.14.0"
 MCP_NAME = "io.github.qrcode-ai-com/qrcode-barcode-scanner"
 REPOSITORY = "qrcode-ai-com/qrcode-barcode-scanner-rust"
 REPOSITORY_ID = "1126991539"
 ENVIRONMENT = "npm-agents"
-SCHEMA_SHA256 = "a2cb0a97a12faaf30ea60ed6be3b535b5880042b5327f4c6a35ff4bcade4d213"
-FILES = ("LICENSE", "README.md", "package.json", "scan-report.schema.json", "server.json", "src/cli.mjs", "src/server.mjs")
+SCHEMA_SHA256 = "ccc8dd3a37bf2f811876d6a580d121f4243a72aaab9376a1727d5c7281d30f6e"
+FILES = ("LICENSE", "README.md", "package.json", "scan-report.schema.json", "server.json", "src/cli.mjs", "src/file-access.mjs", "src/server.mjs")
+# The settings a client that installs from the MCP Registry offers its user. VS Code asks for each one
+# declared, so the size limits stay in --help and the README.
+REGISTRY_VARIABLES = ("QRSCAN_MCP_ALLOWED_DIRECTORIES", "QRSCAN_MCP_FILE_ACCESS")
 SEMVER = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?"
 LIMIT = 2 * 1024 * 1024
 # How long a version npm accepted is read back while it answers 404.
@@ -54,6 +57,37 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
+def registry_listing(server: dict, version: str) -> None:
+    """server.json names one npm package and the settings its user may fill in, in fields the registry keeps."""
+    require(len(server.get("description", "")) in range(1, 101), "the registry accepts a description of 1 to 100 characters")
+    packages = server.get("packages")
+    require(isinstance(packages, list) and len(packages) == 1, "registry npm package mismatch")
+    package = dict(packages[0])
+    variables = package.pop("environmentVariables", [])
+    require(package == {"registryType": "npm", "registryBaseUrl": "https://registry.npmjs.org", "identifier": PACKAGE, "version": version, "transport": {"type": "stdio"}}, "registry npm package mismatch")
+    require(tuple(variable.get("name") for variable in variables) == REGISTRY_VARIABLES, "registry environment variables differ")
+    for variable in variables:
+        require(bool(variable.get("description")), f"{variable['name']} needs a description")
+        # The registry omits these two when false, so its answer would differ from this file after publication.
+        require("isRequired" not in variable and "isSecret" not in variable, f"{variable['name']} is optional and public: leave isRequired and isSecret out")
+
+
+def button_versions(readme: str) -> dict:
+    """The server version each install button of a README installs, read as its editor reads it."""
+    launches = {}
+    for address in re.findall(r"\]\((https://(?:cursor\.com/install-mcp|vscode\.dev/redirect)\?[^)]+)\)", readme):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(address).query)
+        if "config" in query:
+            launches["cursor"] = base64.b64decode(query["config"][0]).decode()
+        elif "url" in query:
+            launches["vscode"] = urllib.parse.unquote(query["url"][0].partition("?")[2])
+    versions = {}
+    for editor, launch in launches.items():
+        package, _, version = json.loads(launch)["args"][-1].rpartition("@")
+        versions[editor] = version if package == PACKAGE else package
+    return versions
+
+
 def metadata(root: Path = ROOT) -> dict:
     directory = root / "integrations/mcp"
     package = json.loads((directory / "package.json").read_text())
@@ -71,8 +105,9 @@ def metadata(root: Path = ROOT) -> dict:
     require(package.get("devDependencies") == {"@modelcontextprotocol/client": "2.3.1", "@modelcontextprotocol/sdk": "1.32.1"}, "consumer SDK pins differ")
     require(server.get("name") == MCP_NAME and server.get("version") == version, "registry identity/version mismatch")
     require(server.get("repository") == {"url": f"https://github.com/{REPOSITORY}", "source": "github", "subfolder": "integrations/mcp"}, "registry source repository mismatch")
-    require(server.get("packages") == [{"registryType": "npm", "registryBaseUrl": "https://registry.npmjs.org", "identifier": PACKAGE, "version": version, "transport": {"type": "stdio"}}], "registry npm package mismatch")
+    registry_listing(server, version)
     require(sha((directory / "scan-report.schema.json").read_bytes()) == SCHEMA_SHA256, "schema differs from the pinned engine")
+    require(button_versions((directory / "README.md").read_text()) == {"cursor": version, "vscode": version}, "the README's install buttons do not install this version: run scripts/build-readme-actions.py")
     require((directory / "LICENSE").read_bytes() == (root / "LICENSE").read_bytes(), "license differs from engine license")
     lock = json.loads((directory / "package-lock.json").read_text())
     require(lock.get("name") == PACKAGE and lock.get("version") == version, "lock identity/version mismatch")
@@ -139,7 +174,7 @@ def archive_info(archive: Path, root: Path = ROOT) -> dict:
     files = {}
     with tarfile.open(archive, "r:gz") as tar:
         members = tar.getmembers()
-        require(len(members) == len(FILES), "archive must contain exactly seven regular files")
+        require(len(members) == len(FILES), "archive must contain exactly eight regular files")
         for member in members:
             require(member.isfile() and not member.issym() and not member.islnk(), "archive contains a link or non-regular member")
             require(member.name.startswith("package/"), "archive must use npm package/ root")
@@ -289,6 +324,10 @@ def consume(archive: Path, receipt: Path, expected: str, out: Path, registry: bo
     (out / "protocol-output.json").write_text(result.stdout)
     for name in ("protocol-receipt.json", "modern-wire.json", "legacy-wire.json", "package-lock.json"):
         shutil.copyfile(consumer / name, out / name)
+    # Which files are readable, and which are refused, when the operator sets nothing.
+    shutil.copyfile(ROOT / "integrations/mcp/test/workspace-consumer.mjs", consumer / "workspace-probe.mjs")
+    subprocess.run(["node", "workspace-probe.mjs"], cwd=consumer, env=environment, text=True, capture_output=True, timeout=300, check=True)
+    shutil.copyfile(consumer / "workspace-receipt.json", out / "workspace-receipt.json")
     write_json(out / "consumer.json", {"outcome": "PASS", "installSource": "registry" if registry else "qualified_archive", "sourceRevision": measured["sourceRevision"], "archiveSha256": measured["archiveSha256"], "node": subprocess.check_output(["node", "--version"], text=True).strip(), "engineVersion": ENGINE_VERSION, "adapterVersion": measured["version"], "consumerOutsideCheckout": True, "productClientAcceptance": "NOT_CLAIMED"})
 
 

@@ -1,9 +1,9 @@
 name: integration-packaging-lint
 
-# Lints the packaging recipes of qrscan 0.11.0 (distribution/<channel>) with each host's own
+# Lints the packaging recipes of qrscan 0.14.0 (distribution/<channel>) with each host's own
 # tools, without compiling anything: no Rust build, no upload, no secret. A source package is
 # prepared where the host's tool needs one (the Launchpad source package vendors the crates of
-# Cargo.lock; the Nix job fetches them to compute the vendor hash), but nothing is built from it.
+# Cargo.lock), but nothing is built from it here: integration-packaging-build.yml builds them.
 on:
   workflow_dispatch:
   pull_request:
@@ -21,8 +21,11 @@ on:
       - "distribution/macports/**"
       - "distribution/freebsd/**"
       - "distribution/msys2/**"
+      - "distribution/releases/pins.toml"
       - "scripts/check-packaging-recipes.py"
+      - "scripts/sync-packaging-recipes.py"
       - "scripts/stage-glama-package.py"
+      - ".github/workflows/integration-packaging-build.yml"
       - ".github/workflows/integration-packaging-lint.yml"
       - ".github/workflows/integration-snap.yml"
       - ".github/workflows/integration-glama.yml"
@@ -35,8 +38,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.11.0/qrcode-barcode-scanner-cli-0.11.0-source.tar.gz
-  SOURCE_SHA256: 8e5e09f0ec8d93ae49ca35615c05bb1d326448b6de9757cef86ef48d7bf3a96d
+  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
+  SOURCE_SHA256: d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f
 
 jobs:
   recipes:
@@ -78,6 +81,8 @@ jobs:
           python scripts/check-packaging-recipes.py --self-test
           python scripts/check-packaging-recipes.py --archive "$RUNNER_TEMP/source.tar.gz" \
             --conda-schema "$RUNNER_TEMP/recipe-schema.json"
+          python scripts/sync-packaging-recipes.py --self-test
+          python scripts/sync-packaging-recipes.py check --archive "$RUNNER_TEMP/source.tar.gz"
       - name: run the self-tests of the staging scripts and the recipe harnesses
         run: |
           set -euo pipefail
@@ -91,7 +96,8 @@ jobs:
           set -euo pipefail
           # Recipe files set variables their build tool reads (SC2034) and read variables it sets
           # (SC2154); makepkg runs each function with errexit, so a failed cd stops it (SC2164).
-          shellcheck -s sh -e SC2034,SC2154 distribution/alpine/APKBUILD
+          # abuild runs an APKBUILD with the ash of BusyBox, which has `local`, as dash does.
+          shellcheck -s dash -e SC2034,SC2154 distribution/alpine/APKBUILD
           shellcheck -s bash -e SC2034,SC2154,SC2164 \
             distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD
           shellcheck -s bash -e SC2034,SC2154 distribution/termux/qrcode-barcode-scanner/build.sh
@@ -101,6 +107,7 @@ jobs:
       - name: actionlint the packaging workflows
         run: |
           "$RUNNER_TEMP/actionlint" .github/workflows/integration-packaging-lint.yml \
+            .github/workflows/integration-packaging-build.yml \
             .github/workflows/integration-snap.yml .github/workflows/integration-glama.yml
       - name: read the FreeBSD port with bmake
         run: |
@@ -120,15 +127,17 @@ jobs:
             [ "$got" = "$2" ] || { echo "expected $1 = $2" >&2; return 1; }
           }
           expect PORTNAME qrcode-barcode-scanner
-          expect DISTVERSION 0.11.0
-          expect DISTFILES qrcode-barcode-scanner-cli-0.11.0-source.tar.gz
-          expect MASTER_SITES https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.11.0/
-          expect LICENSE AGPLv3+
+          expect DISTVERSION 0.14.0
+          expect DISTFILES qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
+          expect MASTER_SITES https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/
+          expect LICENSE 'APACHE20 MIT'
+          expect LICENSE_COMB multi
           expect USES cargo
           expect CARGO_BUILD_ARGS '--package qrcode-barcode-scanner-cli'
           crates=$(bmake -m "$stub" -v CARGO_CRATES | wc -w)
           echo "CARGO_CRATES: $crates crates"
-          test "$crates" -eq 263
+          test "$crates" -eq "$(tar -xzOf "$RUNNER_TEMP/source.tar.gz" --wildcards '*-source/Cargo.lock' \
+            | grep -c '^source = "registry')"
           bmake -m "$stub" -n post-test
 
   alpine:
@@ -164,50 +173,24 @@ jobs:
           docker run -d --name obs -v "$PWD/distribution/obs:/recipe:ro" \
             opensuse/tumbleweed@sha256:873ddd8d2a548bbd38c9d8485bd710ab6d17d013cacb38a252005f634b3ab187 \
             sleep infinity
+          # Tumbleweed is rolling: the image is older than the repository. Installing into it alone
+          # mixes two snapshots (an old librpm on Lua 5.4 with a new librpmbuild on Lua 5.5, and
+          # rpmspec aborts), so the whole system moves to one snapshot first.
+          # Only the download of the repository index is tried again, for a mirror that times out.
+          for attempt in 1 2 3; do
+            if docker exec obs zypper --non-interactive refresh; then break; fi
+            echo "::warning::the openSUSE mirror did not answer (attempt $attempt of 3)"
+            sleep 30
+          done
+          docker exec obs zypper --non-interactive dup --no-recommends
           docker exec obs zypper --non-interactive install --no-recommends rpm-build rpmlint \
             cargo-packaging libxml2-tools
           docker exec obs rpmspec -P /recipe/qrcode-barcode-scanner.spec | tee expanded.spec
-          grep -qE '^Version: +0\.11\.0$' expanded.spec
-          grep -qE '^License: +AGPL-3\.0-or-later' expanded.spec
+          grep -qE '^Version: +0\.14\.0$' expanded.spec
+          grep -qE '^License: +MIT AND Apache-2\.0' expanded.spec
           docker exec obs rpmlint /recipe/qrcode-barcode-scanner.spec
           docker exec obs xmllint --noout /recipe/_service
           docker rm -f obs
-
-  nix:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: parse and evaluate the derivation against nixpkgs, and fetch its crates
-        run: |
-          set -euo pipefail
-          docker run -d --name nix -v "$PWD/distribution/nix:/recipe:ro" \
-            nixos/nix:2.28.4@sha256:85169a7ff4ac6928b70b15ced20c74770e07e8fbc7f97e92f64c1fca47ea9486 \
-            sleep infinity
-          docker exec nix nix-instantiate --parse /recipe/package.nix >/dev/null
-          attribute() {
-            docker exec nix nix-instantiate --eval --strict --json /recipe/ci.nix -A "$1"
-          }
-          test "$(attribute pname)" = '"qrcode-barcode-scanner"'
-          test "$(attribute version)" = '"0.11.0"'
-          test "$(attribute meta.license.spdxId)" = '"AGPL-3.0-or-later"'
-          test "$(attribute meta.mainProgram)" = '"qrscan"'
-          docker exec nix nix-instantiate /recipe/ci.nix
-          # Fetching the crates downloads them and computes the vendor hash; nothing is compiled.
-          # With the lib.fakeHash placeholder this fails and prints the hash for cargoHash; with the
-          # recorded hash it must succeed.
-          status=0
-          docker exec nix nix-build --option sandbox false --no-out-link /recipe/ci.nix -A cargoDeps \
-            >cargo-deps.log 2>&1 || status=$?
-          tail -n 20 cargo-deps.log
-          if grep -qF 'cargoHash = lib.fakeHash;' distribution/nix/package.nix; then
-            grep -E 'got: +sha256-' cargo-deps.log
-          else
-            test "$status" -eq 0
-          fi
-          docker rm -f nix
 
   ppa:
     runs-on: ubuntu-24.04
@@ -220,17 +203,17 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cargo-1.91 debhelper devscripts \
+          sudo apt-get install -y --no-install-recommends cargo-1.97 debhelper devscripts \
             dpkg-dev lintian xz-utils
-          PATH="/usr/lib/rust-1.91/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$RUNNER_TEMP/ppa"
+          PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$RUNNER_TEMP/ppa"
           ls -l "$RUNNER_TEMP/ppa"
           # The clean of the source build must keep every Cargo.toml.orig that the vendored
           # checksums list, or Launchpad's offline build refuses the vendored crates.
-          expected=$(tar -tJf "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.11.0.orig-vendor.tar.xz" \
+          expected=$(tar -tJf "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.14.0.orig-vendor.tar.xz" \
             | grep -c '/Cargo.toml.orig$')
-          test "$(find "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-0.11.0/vendor" -name Cargo.toml.orig | wc -l)" \
+          test "$(find "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-0.14.0/vendor" -name Cargo.toml.orig | wc -l)" \
             -eq "$expected"
-          lintian --fail-on error --info "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.11.0-1~ppa1~ubuntu24.04.1_source.changes"
+          lintian --fail-on error --info "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.14.0-1~ppa1~ubuntu24.04.1_source.changes"
 
   termux:
     runs-on: ubuntu-24.04
@@ -273,8 +256,8 @@ jobs:
         run: |
           cd distribution/msys2/mingw-w64-qrcode-barcode-scanner
           makepkg-mingw --printsrcinfo | tee SRCINFO.txt
-          grep -qF 'license = spdx:AGPL-3.0-or-later' SRCINFO.txt
-          grep -qF 'pkgver = 0.11.0' SRCINFO.txt
+          grep -qF 'license = spdx:MIT AND Apache-2.0' SRCINFO.txt
+          grep -qF 'pkgver = 0.14.0' SRCINFO.txt
           # makepkg looks for the strip of the environment before it does anything else.
           pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-binutils
           MINGW_ARCH=ucrt64 makepkg-mingw --verifysource --nodeps

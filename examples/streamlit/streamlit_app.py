@@ -1,9 +1,11 @@
-"""Upload an image, or take the sample, and read every QR code and barcode in it.
+"""Take a sample or upload an image, and read every QR code and barcode in it.
 
 Run it with `streamlit run examples/streamlit/streamlit_app.py`. The engine runs in the process of
-this app, on the machine that serves it. The image is read in memory and is not stored.
+this app, on the machine that serves it. The image is read in memory and is not stored. With the
+environment variable QRSCAN_SAMPLE_ONLY=1 the page offers its samples and takes no upload.
 """
 import json
+import os
 
 import qrcode_barcode_scanner as scanner
 import streamlit as st
@@ -11,7 +13,9 @@ import streamlit as st
 import page_content as page
 import scan_view
 
-st.set_page_config(page_title="QR Code & Barcode Scanner", page_icon="🔎", layout="centered")
+st.set_page_config(page_title="QR code and barcode scanner: read an image", page_icon="🔎", layout="centered")
+UPLOAD = "Upload an image"
+SAMPLE_ONLY = os.environ.get("QRSCAN_SAMPLE_ONLY") == "1"
 # None until the browser has reported its theme: the light pictures, as on a light page.
 DARK = st.context.theme.type == "dark"
 
@@ -22,45 +26,54 @@ def picture(item: page.Picture) -> None:
 
 
 def scanner_section() -> None:
-    """The scanner: the image, the profile and the budget, then the codes found and the report."""
-    source = st.radio("Image", ["Sample image", "Upload an image"], horizontal=True)
-    profile = st.selectbox("Scan profile", list(scan_view.PROFILES), format_func=scan_view.PROFILES.get)
-    budget = st.number_input(
-        "Time budget in milliseconds", min_value=0, max_value=scan_view.MAX_BUDGET_MS, value=None, step=100,
-        placeholder="The profile's own budget",
-        help="Empty keeps the profile's budget: fast 800 ms, frame 80 ms, full 4000 ms. 0 removes the budget.")
+    """The scanner: the image, the codes found, then the options and the report."""
+    source = st.radio("Image", [*scan_view.SAMPLES, *([] if SAMPLE_ONLY else [UPLOAD])], horizontal=True,
+                      label_visibility="collapsed")
+    result = st.container()
+    with st.expander("Scan options"):
+        profile = st.selectbox("Scan profile", list(scan_view.PROFILES), format_func=scan_view.PROFILES.get)
+        budget = st.number_input(
+            "Time limit in milliseconds", min_value=0, max_value=scan_view.MAX_BUDGET_MS,
+            value=scan_view.UPLOAD_BUDGET_MS if source == UPLOAD else 0, step=1000, help="0 lets the scan run to its end.")
 
-    if source == "Sample image":
-        name, data = scan_view.SAMPLE_NAME, scan_view.sample()
-        st.caption("The sample holds a QR code and a Code 128 barcode.")
-    else:
-        upload = st.file_uploader("PNG, JPEG, WebP or GIF", type=["png", "jpg", "jpeg", "webp", "gif"],
-                                  max_upload_size=scan_view.MAX_BYTES // (1024 * 1024))
-        if upload is None:
-            st.info("Choose an image to scan.")
+    with result:
+        if source == UPLOAD:
+            upload = st.file_uploader("PNG, JPEG, WebP or GIF", type=["png", "jpg", "jpeg", "webp", "gif"],
+                                      max_upload_size=scan_view.MAX_BYTES // (1024 * 1024))
+            if upload is None:
+                st.info("Choose an image to scan.")
+                return
+            name, data, holds = upload.name, upload.getvalue(), None
+        else:
+            path, holds = scan_view.SAMPLES[source]
+            name, data = path.rpartition("/")[2], scan_view.sample(path)
+
+        try:
+            report = scan_view.scan(data, profile, int(budget or 0))
+        except ValueError as error:
+            st.error(f"This image cannot be read: {error}")
             return
-        name, data = upload.name, upload.getvalue()
 
-    try:
-        report = scan_view.scan(data, profile, None if budget is None else int(budget))
-    except ValueError as error:
-        st.error(f"This image cannot be read: {error}")
-        return
+        # Side by side on a desktop; on a phone the codes come first, the image under them.
+        codes, image = st.columns(2, gap="medium")
+        found = scan_view.rows(report)
+        with codes:
+            if found:
+                st.success(f"{len(found)} code{'' if len(found) == 1 else 's'} found in {name}.")
+                st.dataframe(found, hide_index=True)
+            else:
+                st.warning(f"No QR code or barcode found in {name}.")
+            if report["trace"]["budget_exhausted"]:
+                st.warning("The time limit stopped the scan, so codes may be missing. Raise it in Scan options.")
+            if holds:
+                st.caption(holds)
+        with image:
+            try:
+                st.image(scan_view.outlined(data, report), caption="Each code is outlined where it was found.")
+            except (OSError, ValueError):
+                st.caption("This image has no preview here; the report below is complete.")
 
-    found = scan_view.rows(report)
-    if found:
-        st.success(f"{len(found)} code(s) found in {name}.")
-        st.dataframe(found, hide_index=True)
-    else:
-        st.warning(f"No QR code or barcode found in {name}.")
-    if report["trace"]["budget_exhausted"]:
-        st.warning("The time budget cut the scan, so this result is not final. Raise the budget or set it to 0.")
-    try:
-        st.image(scan_view.outlined(data, report), caption="Each code is outlined where the engine measured it.")
-    except (OSError, ValueError):
-        st.caption("This image has no preview here; the report below is complete.")
-
-    with st.expander("The engine's full report"):
+    with st.expander("Full report (JSON)"):
         st.json(report, expanded=False)
     st.download_button("Download the report (JSON)", json.dumps(report, ensure_ascii=False, indent=2),
                        file_name="scan-report.json", mime="application/json")
@@ -69,7 +82,8 @@ def scanner_section() -> None:
 def about_section() -> None:
     """Below the scanner: the QR Code AI pages, Ask AI, then how the engine works and what it reads."""
     st.divider()
-    st.subheader("Try it on QR Code AI")
+    picture(page.BANNER)
+    st.subheader("Scan with a camera, or make a code to test")
     for paragraph in page.LINKS:
         st.markdown(paragraph)
 
@@ -96,7 +110,8 @@ def about_section() -> None:
         "- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)\n"
         "- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode\n"
         "- Retail: EAN-13, EAN-8, UPC-A, UPC-E\n"
-        "- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen")
+        "- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, "
+        "GS1 DataBar Expanded, Telepen")
     st.write("Codes of different formats in one image come back in one report. The engine's "
              f"[supported formats]({page.REPOSITORY}#supported-formats) section states the known limits.")
 
@@ -107,21 +122,20 @@ def about_section() -> None:
              f"[scanner repository]({page.REPOSITORY}) lists every route.")
 
 
-picture(page.BANNER)
-st.title("QR Code & Barcode Scanner")
-st.write(
-    "Read every QR code and barcode in an image with the open-source "
-    "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) engine, "
-    f"version {scanner.__version__}. The scan runs on the machine that serves this page, "
-    "and the image is read in memory: this app stores nothing.")
-st.caption(
-    "On Streamlit Community Cloud, that machine is a Streamlit server in the United States, and "
-    "Streamlit records usage statistics of the page. Run the app on your own machine to keep your "
-    "images there.")
-st.markdown(
-    "From [QR Code AI](https://qrcode-ai.com/): the "
-    "[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the "
-    "[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in the browser.")
+st.title("Scan a QR code or barcode")
+st.write("Read every code in an image, free and open source. " + (
+    "Pick a sample and see." if SAMPLE_ONLY else "Pick a sample, or upload your own image."))
 
 scanner_section()
+
+if SAMPLE_ONLY:
+    st.markdown(
+        f"This page scans its samples only. To scan your own image, open the online "
+        f"[QR code scanner]({page.SITE}qr-code-scanner) or [barcode scanner]({page.SITE}barcode-scanner), or "
+        f"[run this app on your machine]({page.REPOSITORY}/tree/main/examples/streamlit#run-it-on-your-machine).")
+st.caption(
+    f"[QR Code & Barcode Scanner]({page.REPOSITORY}) {scanner.__version__} runs on the machine that serves this "
+    "page. The image is read in memory and this app stores nothing. On Streamlit Community Cloud, that machine is "
+    "a Streamlit server in the United States, and Streamlit records usage statistics of the page.")
+
 about_section()

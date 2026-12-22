@@ -1,0 +1,88 @@
+---
+myst:
+  html_meta:
+    description: Limits and errors of the Python QR code and barcode scanner. Time budgets, image size, wrong input, untrusted uploads and what the scanner cannot read.
+---
+
+# Limits and errors
+
+## No code is not an error
+
+A blank image returns an empty list and no exception. This example draws one with [Pillow](https://pypi.org/project/pillow/):
+
+```sh
+python -m pip install qrcode-barcode-scanner pillow
+```
+
+```python
+import io
+
+import qrcode_barcode_scanner as qr
+from PIL import Image
+
+blank = io.BytesIO()
+Image.new("RGB", (200, 200), "white").save(blank, "PNG")
+print(qr.scan(blank.getvalue(), budget_ms=0)["detections"])
+```
+
+```text
+[]
+```
+
+## Wrong input raises ValueError
+
+The message ends with a stable code, so you can test for it:
+
+```python
+try:
+    qr.scan(b"not an image")
+except ValueError as error:
+    print(str(error)[-9:])
+```
+
+```text
+[QRS-001]
+```
+
+| Code | When |
+| --- | --- |
+| `QRS-001` | the bytes are not an image that can be read |
+| `QRS-002` | the image is wider or taller than `max_dimension` |
+| `QRS-003` | the image has more pixels than `max_pixels` |
+| `QRS-006` | an option has a value the scanner does not know |
+
+## Set limits for uploads
+
+By default an image may have 10,000 pixels on a side and 64 million pixels in all. Lower both when strangers send you files. The size is checked before the pixels are read:
+
+```sh
+curl -fsSL -o label.png \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+```
+
+```python
+with open("label.png", "rb") as image:
+    data = image.read()
+
+try:
+    qr.scan(data, max_dimension=1000)
+except ValueError as error:
+    print(error)
+```
+
+```text
+image 1666x1120 exceeds limit 1000 [QRS-002]
+```
+
+## Time budgets
+
+A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. Pass `budget_ms` to choose another time, or `0` for no limit. The time starts after the file is decoded. When it runs out, `report["trace"]["budget_exhausted"]` is `True` and the report holds what was found so far.
+
+## What to expect
+
+- One report holds 16 different codes at most, and 16 copies of each.
+- A code that is cut, covered or very blurred may not be read, even when a phone reads it after several frames.
+- The text is data from a stranger. Do not open a link, run a command or build a query from it without a check.
+- Dates, prices and product names are not in an EAN or UPC barcode. It holds a number that you look up.
+
+A bug or a code that should be read? [Open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) with the image, if you can share it. For a security problem, follow the [security policy](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md).

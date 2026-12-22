@@ -9,78 +9,64 @@
 
 # QR Code & Barcode Scanner · Raycast extension
 
-This Raycast extension reads the QR codes and barcodes in an image on your Mac. Select the image in Finder, or copy the image file, then run **Scan Image for Codes**. The codes appear in a list, and you copy or paste the exact text of each one. The scan runs on your Mac with `qrscan`, the scanner's command line, and nothing is sent anywhere.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read the same codes in a browser. The [QR code scanner guide for Raycast](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and the [barcode scanner guide for Raycast](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast) show this extension at work, step by step.
-
-To make a test image, encode a known text with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save the picture, select it in Finder and run the command. The list should give back exactly the text you encoded, leading zeros included.
-
-The extension is not in the Raycast Store yet. Until it is, run it from this folder, as written below. The submission is prepared: see [Raycast Store](#raycast-store).
-
-## How it works
+Scan the QR codes and barcodes in an image on your Mac, from Raycast. Select the image in Finder, or copy the image file, and run **Scan Image for Codes**. Each code is one item of a list, and Enter copies its exact text. The scan runs on your Mac with `qrscan`, the scanner's command line, and the image is not sent anywhere.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-dark.gif?v=50f76ea0d290">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076" alt="Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result." width="100%">
-  </picture>
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+    </picture>
+  </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture shows the three steps of the package route. In Raycast they are:
-
-1. Install `qrscan` once, then the extension. The extension finds `qrscan` by itself.
-2. Select an image in Finder, or copy an image file, and run **Scan Image for Codes**.
-3. Read the list. Press Enter to copy a code's text, or choose **Paste Text**, **Copy All Texts** or **Copy Scan Report** in the actions.
+The picture shows the test image used below. It holds two codes, and the list gives both.
 
 ## Install
 
-Install `qrscan` with the [QR Code AI Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap):
+Install `qrscan` with Homebrew:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 ```
 
-The extension looks for `qrscan` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.cargo/bin`. If yours is elsewhere, set **qrscan Path** in the extension's preferences.
-
-Then run the extension from this folder with Node.js 22 or later and Raycast open:
+The extension is not in the Raycast Store yet. Until it is, run it from this folder with Node.js 22 or later and Raycast open:
 
 ```sh
+git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
+cd qrcode-barcode-scanner-rust/integrations/raycast
 npm ci
 npm run dev
 ```
 
-`npm run dev` adds the extension to Raycast in development mode. Once the extension is in the store, you will find it in the Raycast Store under the same name.
+`npm run dev` adds the extension to Raycast in development mode, and it stays there after you stop the command. The extension finds `qrscan` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.cargo/bin`. If yours is elsewhere, set **qrscan Path** in the extension's preferences.
 
-## Use
+## Scan your first image
 
-**Scan Image for Codes** takes the first PNG, JPEG, WebP or GIF image selected in Finder. When Finder is not in front, it takes the image file on the clipboard instead.
+1. Save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.0/fixtures/symbology/mixed-code128-qr.png). It holds one QR code and one Code 128 barcode.
+2. Select it in Finder, open Raycast and run **Scan Image for Codes**.
+3. The list shows both codes, character for character:
 
-Each code is one item of the list: its text, its format, and a tag when some of its bytes are not text. Text on several lines shows on one line in the list, with `↵` where a line ends; the copied text keeps its line breaks. The actions are:
+```text
+https://qrc-ai.com/76xMa    QR Code
+STOCK-4827                  Code 128
+```
 
-- **Copy Text**, the default: the exact text of the code.
-- **Paste Text**: the same text, into the app in front.
-- **Copy All Texts**: every text of the image, one per line.
-- **Copy Scan Report**: the JSON report of `qrscan`, with the formats, the exact bytes, the positions and the quality score.
+The [QR code guide for Raycast](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and the [barcode guide for Raycast](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast) show the same steps for each kind of code.
 
-With the Full and Fast profiles, the first item also carries a score tag, from 0 to 100 with its grade, that says how well that code scans; it is the code the report judges, QR codes first. Frame decodes only and gives no score.
-
-Decoded text comes from an image anyone can make. The extension only shows, copies and pastes it: it never opens a link it reads.
-
-**Scan Profile** in the preferences sets how long `qrscan` searches. Full, the default, searches longest and reads the most damaged codes. Fast and Frame stop sooner; when they run out of time, the list says so, because an empty result is then not final. **Time Limit** keeps each profile's own limit (4 seconds for Full, 0.8 for Fast, 0.08 for Frame) or, set to No Limit, lets the scan run to its end.
-
-When `qrscan` is missing, the extension says where it looked, and offers to copy the install command or open the install guide. A file that is not an image gives the reason `qrscan` reports.
+To check your own artwork or labels, make a code whose text you know. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contact cards and more, and the [link to QR code page](https://qrcode-ai.com/en-US/qr-code-generator/link) turns one address into a code. The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail and stock labels, and its [Code 128 page](https://qrcode-ai.com/en-US/barcode-generator/code-128) takes letters and digits such as `STOCK-4827`. Save the picture, scan it from Finder and compare the text, leading zeros included.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Raycast%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20then%20run%20Scan%20Image%20for%20Codes.%20The%20codes%20appear%20in%20a%20list%2C%20and%20you%20copy%20or%20paste%20the%20exact%20text%20of%20each%20one.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Raycast%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20then%20run%20Scan%20Image%20for%20Codes.%20The%20codes%20appear%20in%20a%20list%2C%20and%20you%20copy%20or%20paste%20the%20exact%20text%20of%20each%20one.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac%2C%20from%20Raycast.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20and%20run%20Scan%20Image%20for%20Codes.%20Each%20code%20is%20one%20item%20of%20a%20list%2C%20and%20Enter%20copies%20its%20exact%20text.%20The%20scan%20runs%20on%20your%20Mac%20with%20qrscan%2C%20the%20scanner%27s%20command%20line%2C%20and%20the%20image%20is%20not%20sent%20anywhere.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac%2C%20from%20Raycast.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20and%20run%20Scan%20Image%20for%20Codes.%20Each%20code%20is%20one%20item%20of%20a%20list%2C%20and%20Enter%20copies%20its%20exact%20text.%20The%20scan%20runs%20on%20your%20Mac%20with%20qrscan%2C%20the%20scanner%27s%20command%20line%2C%20and%20the%20image%20is%20not%20sent%20anywhere.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Raycast%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20then%20run%20Scan%20Image%20for%20Codes.%20The%20codes%20appear%20in%20a%20list%2C%20and%20you%20copy%20or%20paste%20the%20exact%20text%20of%20each%20one.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20Raycast%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20then%20run%20Scan%20Image%20for%20Codes.%20The%20codes%20appear%20in%20a%20list%2C%20and%20you%20copy%20or%20paste%20the%20exact%20text%20of%20each%20one.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac%2C%20from%20Raycast.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20and%20run%20Scan%20Image%20for%20Codes.%20Each%20code%20is%20one%20item%20of%20a%20list%2C%20and%20Enter%20copies%20its%20exact%20text.%20The%20scan%20runs%20on%20your%20Mac%20with%20qrscan%2C%20the%20scanner%27s%20command%20line%2C%20and%20the%20image%20is%20not%20sent%20anywhere.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20the%20QR%20codes%20and%20barcodes%20of%20an%20image%20from%20Raycast%20on%20a%20Mac%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20Raycast%20extension%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20on%20your%20Mac%2C%20from%20Raycast.%20Select%20the%20image%20in%20Finder%2C%20or%20copy%20the%20image%20file%2C%20and%20run%20Scan%20Image%20for%20Codes.%20Each%20code%20is%20one%20item%20of%20a%20list%2C%20and%20Enter%20copies%20its%20exact%20text.%20The%20scan%20runs%20on%20your%20Mac%20with%20qrscan%2C%20the%20scanner%27s%20command%20line%2C%20and%20the%20image%20is%20not%20sent%20anywhere.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fraycast%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fraycast%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -94,27 +80,33 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I scan the QR codes and barcodes of an image from Raycast on a Mac? This is about QR Code & Barcode Scanner · Raycast extension, open source and published by QR Code AI. Provided README context (verify against the sources): This Raycast extension reads the QR codes and barcodes in an image on your Mac. Select the image in Finder, or copy the image file, then run Scan Image for Codes. The codes appear in a list, and you copy or paste the exact text of each one. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/raycast/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I scan the QR codes and barcodes of an image from Raycast on a Mac? This is about QR Code & Barcode Scanner · Raycast extension, open source and published by QR Code AI. Provided README context (verify against the sources): Scan the QR codes and barcodes in an image on your Mac, from Raycast. Select the image in Finder, or copy the image file, and run Scan Image for Codes. Each code is one item of a list, and Enter copies its exact text. The scan runs on your Mac with qrscan, the scanner's command line, and the image is not sent anywhere. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/raycast/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## What it returns
+## Actions
 
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
+The command takes the first PNG, JPEG, WebP or GIF image selected in Finder. When Finder is not in front, it takes the image file on the clipboard instead.
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come back in the same report, each with its format and its exact text. For that image, the list holds two items: `https://qrc-ai.com/76xMa`, a QR Code, and `STOCK-4827`, a Code 128.
+- **Copy Text**, the default: the exact text of the code.
+- **Paste Text**: the same text, into the app in front.
+- **Copy All Texts**: every text of the image, one per line.
+- **Copy Scan Report**: the JSON report of `qrscan`, with the formats, the exact bytes, the positions and the quality score.
+
+With the Full and Fast profiles, the first item also carries a score from 0 to 100 that says how well that code scans.
+
+Text on several lines shows on one line in the list, with `↵` where a line ends; the copied text keeps its line breaks. Decoded text comes from an image anyone can make, so the extension only shows, copies and pastes it. It never opens a link it reads.
+
+An image with no code gives **No QR code or barcode found**. A file that is not an image gives the reason `qrscan` reports. When `qrscan` is missing, the extension says where it looked and offers to copy the install command.
+
+## Preferences
+
+- **Scan Profile**: Full, the default, searches longest and reads the most damaged codes. Fast stops sooner. Frame only decodes and gives no score.
+- **Time Limit**: each profile has its own limit, 4 seconds for Full, 0.8 for Fast and 0.08 for Frame. When a scan runs out of time, the list says so, because the result is then not final. **No Limit** lets every scan run to its end.
+- **qrscan Path**: the full path of `qrscan`, when it is not in one of the usual places.
 
 ## What it reads
 
@@ -129,16 +121,31 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-Codes of different formats in one image come back in one report.
+It reads 20 formats. Codes of different formats in one image come back together.
 
-- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
-- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
-- Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail barcodes: EAN-13, EAN-8, UPC-A, UPC-E
+- Other barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
-`qrscan` reads PNG, JPEG, WebP and GIF files; it does not read HEIC, TIFF or BMP. The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+`qrscan` reads PNG, JPEG, WebP and GIF files. It does not read HEIC, TIFF or BMP. The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
-## The same engine in other runtimes
+## How it works
+
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-dark.gif?v=50f76ea0d290">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076" alt="Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result." width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
+The picture shows the three steps of a scan with this engine. In Raycast, you install `qrscan` once, you select an image, and the list is the result.
+
+## Without Raycast
+
+For a picture on another computer, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera or an image in the browser, with no account. For a printed label, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline on iPhone and Android.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
@@ -151,15 +158,9 @@ Codes of different formats in one image come back in one report.
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The extension runs the `qrscan` command line. The Rust, Node.js, browser and Python packages hold the same engine, for a scan inside your own program. Every route is listed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
+To scan a folder of images from a terminal, use `qrscan` directly. Every install route is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
 
-## Raycast Store
-
-The Store takes an extension through a pull request to [raycast/extensions](https://github.com/raycast/extensions). [`scripts/stage-store.py`](scripts/stage-store.py) writes the folder that pull request carries from a commit of this repository, with [STORE.md](STORE.md) as its README, and checks it against the Store rules. It can also commit that folder on a new branch of a clone of the fork; it never pushes.
-
-[LISTING.md](LISTING.md) holds the listing values, the pull request text and the steps left to the owner: a Raycast account whose username becomes the author, the screenshots, the fork and the pull request.
-
-## Tests
+## Test a change
 
 In this folder:
 
@@ -168,27 +169,18 @@ npm ci
 npm run typecheck
 npx eslint src
 npx prettier --check src package.json
-npx ray build --non-interactive --environment dist --output /absolute/empty/folder
-QRSCAN=/opt/homebrew/bin/qrscan npm test
+QRSCAN="$(command -v qrscan)" npm test
 ```
 
-`npm test` drives the command against a stand-in for the Raycast API. It checks how the extension finds `qrscan`, the arguments it passes, every way `qrscan` can end (codes, no code, an unreadable file, a missing program, a crash, a timeout, output that is not a report) and the list shown for each. With `QRSCAN` set, it also scans the mixed fixture in the fast, frame and full profiles, from a Finder selection and from the clipboard. CI downloads the published `qrscan` with the checked installer of the GitHub Action and sets `QRSCAN_RAYCAST_LIVE=required`, so a missing `qrscan` fails instead of skipping.
+`npm test` runs the command against a stand-in for the Raycast API. It checks how the extension finds `qrscan`, every way a scan can end, and the list shown for each. With `QRSCAN` set, it also scans the test image in the three profiles, an image with no code and a broken file, and the report must name the version that `qrscan --version` prints.
 
-`ray build` needs no Raycast account. `ray lint` is not part of these tests, because it asks the Raycast store about the author.
+[STORE.md](STORE.md) is the page the Raycast Store will show, and [LISTING.md](LISTING.md) holds the listing and the steps of its submission.
 
-A second CI job checks the Store folder the way raycast/extensions does. It stages the folder twice in two time zones and compares the archives, runs `npm ci`, `ray validate` against the Store schema and `ray build -e dist`, and runs Raycast's own screenshot checker at a pinned commit. `ray validate` reports one expected error until the owner's Raycast username is the author, and the job refuses any other. The built extension is then copied into a new folder, scans the mixed fixture with the published `qrscan` in the three profiles, and the destination acceptance driver judges the reports, removes the folder and closes the receipt. Locally, after `npx ray build --environment dist --output <folder>`:
+## Licensing
 
-```sh
-python3 scripts/stage-store.py --self-test
-node test/dist-consumer.mjs --build <folder> --qrscan /opt/homebrew/bin/qrscan \
-  --image ../../fixtures/symbology/mixed-code128-qr.png --reports /absolute/reports/folder
-```
+The extension is MIT, in [LICENSE](LICENSE). It carries no engine code: it runs the `qrscan` you install as a separate program. `qrscan` 0.14.0, the version Homebrew installs, is licensed `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds and for its parts derived from rxing. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part. The icon is the QR Code AI logo.
 
-## Licenses of what you install
-
-The extension source is MIT, in [LICENSE](LICENSE), as the Raycast Store requires. The extension carries no engine code: it runs the `qrscan` you install as a separate program. `qrscan` 0.11.0, the version of the Homebrew tap, keeps the license of its published archives, AGPL-3.0-or-later, and installing the extension does not change it. The icon is the QR Code AI logo.
-
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

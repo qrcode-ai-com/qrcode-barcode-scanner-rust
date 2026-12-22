@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR kod ve barkod okuyucu"
+  },
+  "extensionDescription": {
+    "message": "Web'deki veya bilgisayarınızdaki görsellerden QR kodlarını ve barkodları tarayın. Bağlantıyı açmadan önce metni kontrol edin."
+  },
+  "scanMenu": {
+    "message": "Bu görseli tara"
+  },
+  "openTab": {
+    "message": "Sekmede aç"
+  },
+  "image": {
+    "message": "Görsel"
+  },
+  "allow": {
+    "message": "Erişime izin ver"
+  },
+  "dropHint": {
+    "message": "Buraya bir görsel bırakın veya ekran görüntüsü yapıştırın."
+  },
+  "choose": {
+    "message": "Görsel seç"
+  },
+  "mode": {
+    "message": "Tarama modu"
+  },
+  "full": {
+    "message": "Ayrıntılı"
+  },
+  "fast": {
+    "message": "Hızlı"
+  },
+  "frame": {
+    "message": "En hızlı"
+  },
+  "loading": {
+    "message": "Yükleniyor…"
+  },
+  "report": {
+    "message": "Tam rapor"
+  },
+  "privacy": {
+    "message": "Görsellerdeki kodlar bu tarayıcıda okunur. Sunucuya hiçbir şey yüklenmez."
+  },
+  "scanner": {
+    "message": "Tarayıcı"
+  },
+  "guide": {
+    "message": "Kılavuz"
+  },
+  "generator": {
+    "message": "Oluşturucu"
+  },
+  "barcode": {
+    "message": "Barkod"
+  },
+  "copy": {
+    "message": "Metni kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
+  "copyError": {
+    "message": "Kopyalanamadı. Metni seçin."
+  },
+  "raw": {
+    "message": "Ham baytları kopyala"
+  },
+  "openLink": {
+    "message": "Yeni sekmede aç"
+  },
+  "checkLink": {
+    "message": "Bağlantıyı açmadan önce adresi kontrol edin."
+  },
+  "hiddenChars": {
+    "message": "Görünmeyen karakterler işaretlenir. Kopyaladığınızda özgün metin korunur."
+  },
+  "lossy": {
+    "message": "Bazı baytlar görüntülenemiyor. Ham baytları kopyalayın."
+  },
+  "scanning": {
+    "message": "Taranıyor…"
+  },
+  "found": {
+    "message": "Bulunan kodlar"
+  },
+  "empty": {
+    "message": "Kod bulunamadı."
+  },
+  "inconclusive": {
+    "message": "Tarama tamamlanamadı. Ayrıntılı modu deneyin."
+  },
+  "readError": {
+    "message": "Görsel okunamıyor. Kaydedip buraya sürükleyin."
+  },
+  "permission": {
+    "message": "Bu sitedeki görsellere erişime izin verin veya görseli kaydedip buraya sürükleyin."
+  },
+  "denied": {
+    "message": "Erişim reddedildi."
+  },
+  "expired": {
+    "message": "İsteğin süresi doldu. Görseli yeniden tarayın."
+  },
+  "large": {
+    "message": "Görsel 32 MB’tan büyük."
+  },
+  "loadError": {
+    "message": "Tarayıcı yüklenemedi. Eklentiyi yeniden açın."
+  },
+  "link": {
+    "message": "Bağlantı"
+  },
+  "text": {
+    "message": "Metin"
+  },
+  "email": {
+    "message": "E-posta"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Konum"
+  },
+  "contact": {
+    "message": "Kişi"
+  },
+  "payment": {
+    "message": "Ödeme adresi"
+  },
+  "event": {
+    "message": "Takvim etkinliği"
+  },
+  "uiLocale": {
+    "message": "tr"
+  }
+}

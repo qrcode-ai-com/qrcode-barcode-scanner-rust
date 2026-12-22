@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { createAction, Property } from '@activepieces/pieces-framework';
-import { DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, ScanError, scanImage, summarize } from '../scan-core';
+import { DEFAULT_BUDGET_MS, DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, ScanError, scanImage, summarize } from '../scan-core';
 
 export const scanImageAction = createAction({
   name: 'scan_image',
@@ -22,21 +22,21 @@ export const scanImageAction = createAction({
     }),
     profile: Property.StaticDropdown({
       displayName: 'Profile',
-      description: 'Fast, the default, decodes and gives a reduced QR score within 800 ms. Frame decodes without scoring within the 80 ms of a camera frame. Full gives the full QR score within 4000 ms.',
+      description: 'Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.',
       required: true,
       defaultValue: DEFAULT_PROFILE,
       options: {
         disabled: false,
         options: [
           { label: 'Fast: decode and give a reduced QR score (default)', value: 'fast' },
-          { label: 'Frame: decode without scoring, for camera frames', value: 'frame' },
+          { label: 'Frame: decode without scoring', value: 'frame' },
           { label: 'Full: decode and give the full QR score', value: 'full' },
         ],
       },
     }),
     budgetMs: Property.Number({
       displayName: 'Budget (ms)',
-      description: `Overrides the profile's time budget, from 0 to ${LIMITS.budgetMs}. 0 removes the budget. It is not a hard timeout.`,
+      description: `How long the scan may take, from 0 to ${LIMITS.budgetMs}. Empty means ${DEFAULT_BUDGET_MS}. 0 removes the limit: use it only for images you trust.`,
       required: false,
     }),
     includeReport: Property.Checkbox({

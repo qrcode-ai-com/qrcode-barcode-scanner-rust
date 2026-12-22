@@ -167,3 +167,19 @@ footer p { margin: 0 0 6px; }
 footer a { color: var(--accent); }
 
 footer code { overflow-wrap: anywhere; }
+
+.identity { flex: 1; min-width: 0; }
+.identity strong { color: var(--accent); font-size: 12px; }
+main { overflow-wrap: anywhere; }
+header .quiet { max-width: 34%; }
+.controls { flex-wrap: wrap; }
+select { max-width: 100%; }
+#detections { padding-inline: 0; }
+.detection { min-width: 0; }
+footer nav { display: grid; gap: 4px; }
+footer nav div { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+footer nav b { min-width: 6em; }
+#summary:empty { display: none; }
+
+footer nav[hidden] { display: none; }
+#publisher { display: block; margin-block: 4px; }

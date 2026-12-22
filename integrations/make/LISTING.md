@@ -1,10 +1,10 @@
 # Make listing
 
-State on 21 November 2026: source and tests in this folder, **not deployed to Make**. No Make
+State on 22 December 2026: source and tests in this folder, **not deployed to Make**. No Make
 account, app or origin exists for it yet, and `makecomapp.json` holds no origin. **Blocked on a
 hosted endpoint, owner decision 11**: the app calls a scan service. The HTTP service of this
 repository is released since 24 November 2026, as a public image,
-`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6` since 11 December, but no scan service
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7` since 22 December, but no scan service
 is hosted for Make users. Nothing here hosts one. Every step below is the owner's: an account, an API key, a deployment to Make, a publication
 and a review request are not done by automation.
 
@@ -55,16 +55,16 @@ and a review request are not done by automation.
 | Service URL | `https://qrcode-ai.com/` |
 | API documentation link | The scan service's guide in this repository, `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/http/README.md`. |
 | Support contact | The owner's support address at `qrcode-ai.com`. |
-| Privacy policy | `https://qrcode-ai-com.github.io/privacy/`, live after the owner's review. |
-| Terms | `https://qrcode-ai-com.github.io/terms/`, live after the owner's review. |
-| Support page | `https://qrcode-ai-com.github.io/support/`, live after the owner's review. |
+| Privacy policy | `https://qrcode-ai-com.github.io/privacy/` |
+| Terms | `https://qrcode-ai-com.github.io/terms/` |
+| Support page | `https://qrcode-ai-com.github.io/support/` |
 
 ## Owner steps
 
 ### 1. A scan service
 
 1. Run the scanner's HTTP service, the public image
-   `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6`, on a server you control, behind HTTPS.
+   `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, on a server you control, behind HTTPS.
    It has no authentication of its own: keep it on a private network, or behind a gateway that
    only your Make organization can reach.
 2. Check it answers: `curl https://scan.example.com/healthz` with your own address must return
@@ -115,7 +115,7 @@ The [integration workflow](../../.github/workflows/integration-make.yml) validat
 `makecomapp.json` and every file it names against Make's Apps Editor schemas, pinned by commit and
 SHA-256. It checks the exact file set, the exact IML expressions and the addresses the app may
 contain. It then evaluates the connection and both modules, sends their requests to a contract
-stub of the scan service backed by the published WebAssembly engine 0.13.0, and checks the mixed
+stub of the scan service backed by the published WebAssembly engine 0.14.0, and checks the mixed
 fixture's two codes in the fast, frame and full profiles, with the error messages Make would show.
 Once `distribution/http` is on the revision under test, the same requests go to that service,
 started in the job; until then the workflow says the live run is pending. It does not prove how

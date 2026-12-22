@@ -11,35 +11,13 @@
 
 A small Streamlit app that reads every QR code and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it where the engine measured it, and shows the full report. The image is read on the server that runs the app, in memory, and the app stores nothing.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are [QR Code AI](https://qrcode-ai.com/)'s scanning pages in the browser; the app links all three under its introduction, and all six pages of this README below its results. The app uses the Python package, which has the [QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and the [barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python). If a page is not online yet, this README is the reference.
-
-To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Upload the exported image and compare the text in the table with the value you encoded, leading zeroes included.
-
-[`streamlit_app.py`](streamlit_app.py) is the page. [`scan_view.py`](scan_view.py) holds what it
-shows for an image: the scan with its limits, the table and the outlined image.
-[`page_content.py`](page_content.py) holds what it shows around the scanner, the same as this
-README: the banner above the title, then below the results the six QR Code AI links, the Ask AI
-links with their prompt, and the pictures of how it works, what it returns, what it reads and the
-other runtimes. The browser loads each picture from its address on GitHub.
-
-The app uses the published Python package
-[`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/) 0.13.0 and
-Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
-
 <p align="center">
-  <img src="media/app-sample-scan.png" alt="The Streamlit app after scanning its sample image: under its banner and its title, a table lists the QR code https://qrc-ai.com/76xMa and the Code 128 STOCK-4827, and the image below shows each code outlined where the engine measured it" width="600">
+  <img src="media/app-sample-scan.png" alt="The Streamlit app on its first screen: the sample image with its QR code and its barcode outlined, and a table with the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="600">
 </p>
-
-## Status
-
-The app is built and tested in the engine repository, and it is ready to deploy on Streamlit
-Community Cloud from this repository as it is. It is not deployed yet: the public address is
-not live. The picture above is the app served on a local machine, after it scanned its sample with
-version 0.11.0.
 
 ## Run it on your machine
 
-You need Python 3.11 or later, as Streamlit 1.67 does. From the root of the repository:
+You need Python 3.11 or later. From the root of a clone of the repository:
 
 ```sh
 python3 -m venv .venv
@@ -47,8 +25,9 @@ python3 -m venv .venv
 .venv/bin/streamlit run examples/streamlit/streamlit_app.py
 ```
 
-Streamlit opens the app in your browser. It starts on the sample image, which holds a QR code and
-a Code 128 barcode. Choose **Upload an image** to scan your own.
+Streamlit opens the app in your browser with the first sample already read: `qr_code` `https://qrc-ai.com/76xMa` and `code128` `STOCK-4827`. Pick another sample, or **Upload an image** for your own.
+
+The app uses the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0 and Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -79,89 +58,45 @@ How do I run this Streamlit scanner app on my machine and change it for my own i
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Deploy it on Streamlit Community Cloud
+## Scan with a camera, or make a code to test
 
-Community Cloud runs an app straight from a public GitHub repository, and this folder is laid out
-the way it reads one:
+To scan with a camera, open the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). On a phone, take the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-| Community Cloud reads | Here |
-| --- | --- |
-| The main file | `examples/streamlit/streamlit_app.py`, started with `streamlit run` from the root of the repository, which is where the sample image is found |
-| The dependencies | [`requirements.txt`](requirements.txt) beside the main file, which wins over any file at the root: Streamlit, Pillow and `qrcode-barcode-scanner==0.13.0`, each at an exact version |
-| The configuration | [`.streamlit/config.toml`](.streamlit/config.toml) beside the main file: an 8 MB upload limit, the app's own limit |
-| The Python version | No file: it is chosen in the deploy form. Pick 3.12, the version the tests run on |
+To test with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128), upload its image and compare the text, leading zeros included. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
 
-The steps, for the repository's owner:
-
-1. Sign in at [share.streamlit.io](https://share.streamlit.io/) with an emailed code, Google or
-   GitHub, and fill in the account form. Streamlit's
-   [terms of use](https://streamlit.io/terms-of-use) govern the hosted app, including what
-   personal data it may process.
-2. Connect GitHub from **Workspaces**. Read the scopes on GitHub's consent screen first, and do
-   not add access to private repositories: this app needs none. Deploying from a repository needs
-   admin rights on it, and an organization's repositories need that organization's grant.
-3. Click **Create app**, then **Yup, I have an app**. Repository
-   `qrcode-ai-com/qrcode-barcode-scanner-rust`, branch `main`, file path
-   `examples/streamlit/streamlit_app.py`. App URL: `qrcode-barcode-scanner`, if that subdomain is
-   free.
-4. Open **Advanced settings**, choose Python 3.12, leave the secrets empty, then **Save** and
-   **Deploy**. The Python version cannot change after deployment without deleting the app.
-5. Open the address signed out, wait for the app to wake up, and check that the sample shows
-   `https://qrc-ai.com/76xMa` and `STOCK-4827` in each profile with version 0.13.0.
-
-[`LISTING.md`](LISTING.md) holds the field values, the owner decisions to settle first and the
-checks to read back after the deploy. Once the app is live, add this badge under the title of
-this README, with the app's real address:
-
-```markdown
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://qrcode-barcode-scanner.streamlit.app)
-```
+To add this scan to your own Python program, follow the [QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) or the [barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
 
 ## What it does with an image
 
-- On Streamlit Community Cloud, the image is processed on Streamlit's servers, which are all in
-  the United States, and Streamlit records usage statistics of the page whatever the app's
-  configuration says. The page states both under its introduction. A copy you run on your own
-  machine sends no usage statistics: the configuration beside the app turns them off.
-- An uploaded image is sent to the server that runs the app. Streamlit holds it in memory for
-  the session, the engine reads it there, and the app writes it nowhere. On a hosted app, the
-  host's own terms and logs apply.
-- Up to 8 MB per file, PNG, JPEG, WebP or GIF, 4,096 pixels per side and 16 million pixels. A
-  larger image is refused with the engine's `QRS-` code.
-- The time budget is the profile's own unless you set one: 800 ms for `fast`, 80 ms for `frame`,
-  4,000 ms for `full`. `0` removes it. When the budget cuts a scan, the app says that the result
-  is not final.
-- The app never opens what a code points to. Decoded text is shown as text.
+- An uploaded image goes to the server that runs the app. The engine reads it in memory, and the
+  app writes it nowhere. On your own machine, it does not leave your machine.
+- It takes PNG, JPEG, WebP and GIF files up to 8 MB, 4,096 pixels per side and 16 million pixels.
+  A larger image is refused with the engine's `QRS-` code.
+- The scan of an uploaded image stops after 10 seconds, and the app says so when it does. **Scan
+  options** changes that limit and the profile: `fast`, `frame` or `full`.
+- Decoded text is shown as text. The app never opens a link found in a code.
 
-## Develop
+## Change it
 
-The tests drive the app with Streamlit's own test runner, widget by widget:
+| File | What it holds |
+| --- | --- |
+| [`streamlit_app.py`](streamlit_app.py) | The page |
+| [`scan_view.py`](scan_view.py) | The scan with its limits, the samples, the table and the outlined image. It does not import Streamlit, so you can reuse it. |
+| [`page_content.py`](page_content.py) | The links and pictures under the scanner |
+| [`.streamlit/config.toml`](.streamlit/config.toml) | The 8 MB upload limit, and no usage statistics on your own machine |
+
+The tests drive the page as a visitor would:
 
 ```sh
 .venv/bin/python -m pip install -r examples/streamlit/tests/requirements.txt
 .venv/bin/python -m pytest examples/streamlit/tests
 ```
 
-They check the first visit on the sample, an upload in the three profiles, the upload limits, an
-image with no code, a file that is not an image, an oversized image, a cut budget and the
-configuration beside the app. On each view, the section below the scanner must hold the six links in
-sentences, the Ask AI links and the four pictures, and the banner, pictures, prompt and Ask AI links
-must be this README's own. Each scan of the mixed image is held to the exact two codes by the
-engine repository's [Python host kit](../../scripts/python_host_kit.py).
+## Put your own copy online
 
-[`tests/served_smoke.py`](tests/served_smoke.py) also serves the app as Community Cloud does,
-with `streamlit run` from the root of the repository. It waits for the health endpoint, checks the
-page, runs the tests against the same checkout, and checks that the scans left no file in the
-repository:
+[Streamlit Community Cloud](https://share.streamlit.io/) runs an app from a public GitHub repository. Fork this one, click **Create app**, choose your fork and give the file path `examples/streamlit/streamlit_app.py`. Under **Advanced settings**, choose Python 3.12.
 
-```sh
-.venv/bin/python examples/streamlit/tests/served_smoke.py --port 8501
-```
-
-The workflow `integration-python-hosts` runs the tests, then the served smoke in a new virtual
-environment through [`python-host-consumer.py`](../../scripts/python-host-consumer.py): it
-installs the two requirement files, judges the three acceptance reports, uninstalls the engine
-and checks that it no longer imports. A deployed copy has not been tried yet.
+There, images are read on Streamlit's servers in the United States, and Streamlit records usage statistics. Its [terms of use](https://streamlit.io/terms-of-use) limit the personal data an app may process, and codes on tickets or contact cards hold such data. For a public page, set `QRSCAN_SAMPLE_ONLY = "1"` in **Secrets**: the page then shows its samples and takes no upload.
 
 ## How it works
 
@@ -192,10 +127,10 @@ measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 The app shows a table of the codes with their format, text and payload kind, the image with each code outlined, and the engine's full report, which you can download as JSON.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -247,7 +182,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored example source is MIT; see [LICENSE](LICENSE). It installs the engine wheel `qrcode-barcode-scanner` 0.13.0 from PyPI. The published engine 0.13.0 ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`), with the GS1 NOTICE; read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+Project-authored example source is MIT; see [LICENSE](LICENSE). It installs the engine wheel `qrcode-barcode-scanner` 0.14.0 from PyPI. The published engine 0.14.0 ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`), with the GS1 NOTICE; read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

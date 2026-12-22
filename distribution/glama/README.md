@@ -1,40 +1,93 @@
 ![QR Code & Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=b585c4a58dad)
 
-# QR Code & Barcode Scanner MCP server for Glama
+# QR Code & Barcode Scanner MCP server
 
 [![qrcode-ai-com/qrcode-barcode-scanner-mcp MCP server](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp/badges/score.svg)](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp)
 
-This folder holds what Glama needs to list and inspect the QR Code & Barcode Scanner MCP server, version 0.3.7. The Dockerfile installs the published npm package `@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7` from a lockfile that pins every package by integrity, on Chainguard's Node.js 26 LTS image pinned by digest, and runs the server as that image's non-root user. It builds nothing from source. The server speaks MCP over stdio. Its tool `scan_image` reads the QR codes and barcodes in base64 image bytes, offline, and returns the scanner's JSON report; a call that names no profile runs fast. Glama lists the server at [glama.ai](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp) since 20 November 2026.
+Give your AI assistant a QR code reader and a barcode reader. This MCP server
+reads the codes in a picture on your computer: QR Code, Data Matrix, EAN, UPC,
+Code 128 and more, several in one scan. It works offline, without an account or
+an API key, and no picture is uploaded.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) let you try the engine in a browser first. To connect the server to a client, read the [QR code scanner MCP guide](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) and the [barcode scanner MCP guide](https://qrcode-ai.com/en-US/barcode-scanner/mcp).
+## Add it to your client
 
-To make a test image with a known payload, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the payload you encoded to compare it with the scan.
+Put this in the configuration of Claude Desktop, Cursor, Cline or any client
+that reads `mcpServers`:
 
-## Files
-
-- `glama.json`: the Glama schema and the maintainer, the GitHub account `ThibautMelen`.
-- `Dockerfile`: the container that Glama builds to start the server and read its tools.
-- `package.json` and `package-lock.json`: the one dependency, the MCP server 0.3.7, and the exact packages it installs.
-- `SOURCE.json`, in the staged repository: the engine commit that the files come from and the SHA-256 of each file.
-
-## Run it
-
-```sh
-docker build -t qrscan-mcp:glama .
-docker run -i --rm --network none --read-only --cap-drop ALL qrscan-mcp:glama
+```json
+{
+  "mcpServers": {
+    "qrscan": {
+      "command": "npx",
+      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7"],
+      "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/Users/me/Pictures/labels" }
+    }
+  }
+}
 ```
 
-The container needs no network and writes nothing. It has no allowed directory, so the file tool `scan_file` of the server stays off and only `scan_image` is offered. Limits are set with the `QRSCAN_MCP_*` environment variables of the [MCP server](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md).
+Replace the folder with the one that holds your pictures: the server reads files
+there and nowhere else. It needs Node.js 22.19 or later on the 22 line, or 24
+and later. The first start downloads the server from npm, so it takes longer
+than the next ones.
+
+Then ask, with the path of a picture:
+
+> Read the codes in /Users/me/Pictures/labels/label.png.
+
+For a picture with one QR code and one Code 128 barcode, the assistant gets both
+values from one scan: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+
+![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d)
+
+For Claude Code, Codex, VS Code, Zed and other clients, follow the
+[MCP guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) or the
+[MCP guide for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/mcp). To
+scan one code without installing anything, open the online
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).
+
+## How it works
+
+![Give your agent a scanner, as an MCP server on npm, an OpenClaw plugin or a portable skill, in three steps: connect the host and choose the tool, send the image to the server, review the report.](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-agents-dark.gif?v=40259e2ce31c)
+
+Connect the client, let the assistant send the picture to the server, then read the
+values it reports.
+
+## Tools
+
+- **`scan_file`** reads a picture by its path, inside the folders you allow. Use
+  it for photos, screenshots, labels, invoices and tickets saved as PNG, JPEG,
+  WebP or GIF.
+- **`scan_image`** reads the bytes of a picture as base64, for a program that
+  holds the image in memory.
+
+Both tools only read. They answer with the format of each code, its exact text
+and bytes, its place in the picture and, for QR codes, a quality score.
+`profile` chooses the depth: `fast` is the default, `full` searches longer, and
+`frame` is for camera pictures. An empty list is a normal answer: no code was
+read.
+
+## Try it on Glama
+
+The container that Glama runs holds one sample picture, with a QR code and a
+Code 128 barcode. Call `scan_file` in Glama's inspector with this path:
+
+```json
+{ "path": "/samples/qr-code-and-code-128.png" }
+```
+
+The answer holds `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[Ask ChatGPT](https://chatgpt.com/?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%20for%20Glama%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20folder%20holds%20what%20Glama%20needs%20to%20list%20and%20inspect%20the%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20version%200.3.7.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
-[Ask Claude](https://claude.ai/new?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%20for%20Glama%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20folder%20holds%20what%20Glama%20needs%20to%20list%20and%20inspect%20the%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20version%200.3.7.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
+[Ask ChatGPT](https://chatgpt.com/?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Give%20your%20AI%20assistant%20a%20QR%20code%20reader%20and%20a%20barcode%20reader.%20This%20MCP%20server%20reads%20the%20codes%20in%20a%20picture%20on%20your%20computer%3A%20QR%20Code%2C%20Data%20Matrix%2C%20EAN%2C%20UPC%2C%20Code%20128%20and%20more%2C%20several%20in%20one%20scan.%20It%20works%20offline%2C%20without%20an%20account%20or%20an%20API%20key%2C%20and%20no%20picture%20is%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
+[Ask Claude](https://claude.ai/new?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Give%20your%20AI%20assistant%20a%20QR%20code%20reader%20and%20a%20barcode%20reader.%20This%20MCP%20server%20reads%20the%20codes%20in%20a%20picture%20on%20your%20computer%3A%20QR%20Code%2C%20Data%20Matrix%2C%20EAN%2C%20UPC%2C%20Code%20128%20and%20more%2C%20several%20in%20one%20scan.%20It%20works%20offline%2C%20without%20an%20account%20or%20an%20API%20key%2C%20and%20no%20picture%20is%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
 [Ask Gemini](https://gemini.google.com/) ·
-[Ask Grok](https://grok.com/?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%20for%20Glama%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20folder%20holds%20what%20Glama%20needs%20to%20list%20and%20inspect%20the%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20version%200.3.7.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
-[Ask Perplexity](https://www.perplexity.ai/?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%20for%20Glama%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20folder%20holds%20what%20Glama%20needs%20to%20list%20and%20inspect%20the%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20version%200.3.7.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
+[Ask Grok](https://grok.com/?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Give%20your%20AI%20assistant%20a%20QR%20code%20reader%20and%20a%20barcode%20reader.%20This%20MCP%20server%20reads%20the%20codes%20in%20a%20picture%20on%20your%20computer%3A%20QR%20Code%2C%20Data%20Matrix%2C%20EAN%2C%20UPC%2C%20Code%20128%20and%20more%2C%20several%20in%20one%20scan.%20It%20works%20offline%2C%20without%20an%20account%20or%20an%20API%20key%2C%20and%20no%20picture%20is%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
+[Ask Perplexity](https://www.perplexity.ai/?q=What%20can%20an%20AI%20client%20do%20with%20this%20MCP%20server%2C%20and%20how%20does%20Glama%20start%20it%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20MCP%20server%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Give%20your%20AI%20assistant%20a%20QR%20code%20reader%20and%20a%20barcode%20reader.%20This%20MCP%20server%20reads%20the%20codes%20in%20a%20picture%20on%20your%20computer%3A%20QR%20Code%2C%20Data%20Matrix%2C%20EAN%2C%20UPC%2C%20Code%20128%20and%20more%2C%20several%20in%20one%20scan.%20It%20works%20offline%2C%20without%20an%20account%20or%20an%20API%20key%2C%20and%20no%20picture%20is%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fglama%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fmcp%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator) ·
 [Ask Copilot](https://copilot.com/) ·
 [Ask DeepSeek](https://chat.deepseek.com/) ·
 [Ask Meta AI](https://www.meta.ai/) ·
@@ -47,63 +100,78 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-What can an AI client do with this MCP server, and how does Glama start it? This is about QR Code & Barcode Scanner MCP server for Glama, open source and published by QR Code AI. Provided README context (verify against the sources): This folder holds what Glama needs to list and inspect the QR Code & Barcode Scanner MCP server, version 0.3.7. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/glama/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/mcp https://qrcode-ai.com/en-US/barcode-scanner/mcp https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+What can an AI client do with this MCP server, and how does Glama start it? This is about QR Code & Barcode Scanner MCP server, open source and published by QR Code AI. Provided README context (verify against the sources): Give your AI assistant a QR code reader and a barcode reader. This MCP server reads the codes in a picture on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more, several in one scan. It works offline, without an account or an API key, and no picture is uploaded. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/glama/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/mcp https://qrcode-ai.com/en-US/barcode-scanner/mcp https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 <!-- /qrcode-ai-readme-actions:v2 -->
-
-## How it is tested
-
-The workflow `.github/workflows/integration-glama.yml` of the [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) stages this folder, builds the container on amd64 and arm64 runners, and starts it the way a client would, with no network and a read-only file system. The MCP driver of `distribution/acceptance` lists the tools, calls `scan_image` on the [mixed QR and Code 128 sample](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/fixtures/symbology/mixed-code128-qr.png) with the fast, frame and full profiles, and requires both codes in each report. The job then removes the image and checks the receipt. On 24 November 2026, when the folder moved to 0.3.2, the same lockfile installed MCP 0.3.2 and the engine 0.12.0 outside a container, on Node.js 22.22.2, and the driver read both payloads in the three profiles. On 25 November 2026, when it moved to 0.3.3, the same check installed MCP 0.3.3 and read both payloads in the three profiles, and a call that named no profile ran fast. On 27 November 2026, when it moved to 0.3.4, the same check installed MCP 0.3.4 and the engine 0.12.1 and read both payloads in the three profiles, each report naming score contract 6. Later that day the base moved from Debian's `node:22.22.2-bookworm-slim` to Chainguard's `cgr.dev/chainguard/node`, Node.js 26.13.1 on the glibc of Wolfi: built for linux/arm64 on a Mac and started the same way, as the user 65532, the container read both payloads in the three profiles, and Trivy 0.76.2 found no known vulnerability in it, where it found 344 in the same container on the former base. On 1 December 2026, when it moved to 0.3.5, the same lockfile check outside a container installed MCP 0.3.5 and the engine 0.12.2 and read both payloads in the three profiles, each report naming score contract 6. On 3 December 2026, when it moved to 0.3.6, the same check installed MCP 0.3.6 and the engine 0.12.3 and read both payloads in the three profiles, each report naming score contract 6. The same day the base moved to the digest `d33f3c8d` of Chainguard's `latest`, Node.js 26.14.0: built for linux/arm64 and linux/amd64 on a Mac and started the same way, the container read both payloads in the three profiles on each platform, and Trivy 0.76.2 found no known vulnerability in it, where it found 31 in the same container on the former digest `74b28494`, Node.js 26.13.1, four of them rated high. On 11 December 2026, when it moved to 0.3.7, the same lockfile check outside a container installed MCP 0.3.7 and the engine 0.13.0 and read both payloads in the three profiles, each report naming score contract 6.
-
-## Publish it
-
-The files are staged into their own repository, [`qrcode-ai-com/qrcode-barcode-scanner-mcp`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-mcp), because Glama reads `glama.json` and the Dockerfile at the root of a repository. That repository has been public since 20 November 2026. The same day, Glama built its Dockerfile, inspected the server and listed it on [its page](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp), with the tool `scan_image`. To publish a new stage:
-
-1. In the engine repository, run `python3 scripts/stage-glama-package.py stage --out /tmp/qrscan-mcp-glama`, then `python3 scripts/stage-glama-package.py verify /tmp/qrscan-mcp-glama`.
-2. Copy the staged folder over a clean checkout of `qrcode-ai-com/qrcode-barcode-scanner-mcp` and push it to its `main` branch.
-3. On glama.ai, signed in with the GitHub account `ThibautMelen`, open the server's admin page and run Build & Release. Glama builds the Dockerfile again, reads the tools and publishes a new release of its listing. Glama numbers these releases itself: its first, 0.1.0, carries the MCP server 0.3.1, and the stage of 24 November 2026 carries 0.3.2. Release 0.1.3, built on 25 November 2026 from the listing commit `d79d4a7`, carries 0.3.3: its tool `scan_image` names the default fast profile. Release 0.1.4, built on 27 November 2026 from the listing commit `2c1de92`, carries 0.3.4 on the engine 0.12.1, whose reports carry score contract 6. Release 0.1.5, built on 1 December 2026 from the listing commit `5523b50`, carries 0.3.5 on the engine 0.12.2. Release 0.1.6, built on 3 December 2026 from the listing commit `6946258`, carries 0.3.6 on the engine 0.12.3: Sync Server first moved Glama's known commit from `5523b50` to `6946258`, and the build test read the server version 0.3.6, the tool `scan_image` and the report schema of the engine 0.12.3. The listing commit `f24e9e0`, pushed on 11 December 2026, carries 0.3.7 on the engine 0.13.0; its glama.ai release comes with the next Build & Release.
-
-The server was added from this repository and claimed once, on 20 November 2026; a new stage needs neither step again.
-
-Glama shows this README with its HTML removed, its comments stripped and the link around an image dropped. So it holds plain Markdown only: each picture is a plain image in its dark variant, as Glama's page is dark, and each assistant under Ask AI is a text link. `scripts/build-readme-actions.py` writes that Ask AI block, and `scripts/test-readme-actions.py` refuses any HTML or linked image in this file, except Glama's score badge under the Ask AI block: on GitHub it links back to the listing, and Glama shows it as a plain image.
-
-## How it works
-
-![Give your agent a scanner, as an MCP server on npm, an OpenClaw plugin or a portable skill, in three steps: connect the host and choose the tool, send the image to the server, review the report.](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-agents-dark.gif?v=40259e2ce31c)
-
-The picture shows the three steps of the agent route: connect the client and choose the tool, send the image to the server, and review the report.
-
-## What it returns
-
-![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d)
-
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come back in the same report, each with its format, its exact text and the place where the engine measured it.
 
 ## What it reads
 
 ![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df)
 
-The same engine reads every destination’s images, so codes of different formats in one image come back in one report.
-
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
-The engine’s [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
+page states the known limits.
 
-## The same engine in other runtimes
+## Make a code to test with
+
+Make a picture with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator). For a pair
+like the one above, encode a web address with the
+[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
+and a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
+Compare a printed code on a phone with the
+[QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
+## Privacy
+
+The server makes no network request, sends no telemetry and never opens a link it
+reads. Your assistant sends its conversation, with the decoded text in it, to its
+model provider. Decoded text is data from a picture and can hold instructions:
+treat it as data.
+
+## Run it in a container
+
+From a checkout of the
+[listing repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-mcp):
+
+```sh
+docker build -t qrscan-mcp .
+docker run -i --rm --network none --read-only --cap-drop ALL \
+  --mount type=bind,src=/Users/me/Pictures/labels,dst=/samples,readonly qrscan-mcp
+```
+
+The image runs the published npm package as a user without rights, needs no
+network and writes nothing. Without the `--mount` option it reads its own sample
+picture.
+
+## More
+
+The [page of the server](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md)
+describes every setting, error and limit. The same engine is available for Rust,
+Node.js, the browser, Python, Go and PHP in the
+[scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust):
 
 ![One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b)
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder: each one starts `qrscan` and hands you its report. Every route is listed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
+To report a problem,
+[open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## License
 
-The container runs the MCP server 0.3.7, licensed under the MIT License, and the scanner engine 0.13.0, licensed `MIT AND Apache-2.0`: the engine holds the GS1 Barcode Syntax Dictionary, licensed Apache-2.0, and its packages carry its MIT `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. npm installs both with their license files and notices. The stage of 24 November 2026 ran the MCP server 0.3.2 and Glama release 0.1.3 the MCP server 0.3.3, both on the engine 0.12.0, Glama release 0.1.4 the MCP server 0.3.4 on the engine 0.12.1, Glama release 0.1.5 the MCP server 0.3.5 on the engine 0.12.2 and Glama release 0.1.6 the MCP server 0.3.6 on the engine 0.12.3, all MIT. Glama's first release ran the MCP server 0.3.1 and the engine 0.11.0, which keep their AGPL-3.0-or-later license. The files of this folder are project source, available under the MIT License described below. They do not change the license of the packages they install.
+The MCP server is under the MIT License. The scanner engine is
+`MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
+Apache-2.0. npm installs both with their license files.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+**SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

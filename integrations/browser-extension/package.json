@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-browser-extension",
-  "version": "0.1.3",
+  "version": "0.1.7",
   "private": true,
   "description": "Browser extension that reads QR codes and barcodes with the published WASM",
   "type": "module",
@@ -15,7 +15,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "config": {
-    "wasmSha256": "874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef"
+    "wasmSha256": "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -24,6 +24,7 @@
     "pin": "node scripts/build.mjs --pin",
     "safari": "node scripts/safari.mjs",
     "store-images": "node scripts/store-images.mjs",
+    "store-forms": "node scripts/store-forms.mjs",
     "inspect": "node scripts/inspect.mjs build",
     "test": "node --test test/unit.test.mjs",
     "test:chromium": "node test/chromium.mjs",
@@ -34,10 +35,13 @@
     "lint:firefox": "node scripts/lint-firefox.mjs"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.13.0"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0"
   },
   "devDependencies": {
     "playwright": "1.61.0",
     "web-ext": "10.8.0"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }

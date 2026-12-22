@@ -3,7 +3,7 @@
 // Do not edit integrations/node-red/nodes/scan-core.js: change the source, then run the sync.
 'use strict';
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ScanError = exports.LIMITS = exports.DEFAULT_PROFILE = exports.PROFILES = exports.ENGINE_VERSION = exports.ENGINE_PACKAGE = void 0;
+exports.ScanError = exports.GUARD_MARGIN_MS = exports.DEFAULT_BUDGET_MS = exports.LIMITS = exports.CUT_WARNING = exports.DEFAULT_PROFILE = exports.PROFILES = exports.ENGINE_VERSION = exports.ENGINE_PACKAGE = void 0;
 exports.checkInput = checkInput;
 exports.scanImage = scanImage;
 exports.summarize = summarize;
@@ -22,13 +22,13 @@ exports.stopScanner = stopScanner;
 const node_worker_threads_1 = require("node:worker_threads");
 /** The engine package every host depends on, pinned to an exact version. */
 exports.ENGINE_PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-exports.ENGINE_VERSION = '0.13.0';
+exports.ENGINE_VERSION = '0.14.0';
 /** The engine profiles. `fast` is the default, `frame` decodes without scoring. */
 exports.PROFILES = ['frame', 'fast', 'full'];
-// An image scanned with no profile runs fast, whose 800 ms budget suits one uploaded image. frame's
-// 80 ms suits a camera frame: when the pyramid stage alone outlasts it, the direct stage never runs,
-// and a barcode only that stage reads is missing from a report flagged budget_exhausted.
+// An image scanned with no profile runs fast: every code, and a reduced QR score.
 exports.DEFAULT_PROFILE = 'fast';
+/** What a person reads when the time budget ended a scan early. */
+exports.CUT_WARNING = 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.';
 /** The same input boundary as the MCP adapter: bytes, pixels per side, pixels in all. */
 exports.LIMITS = Object.freeze({
     inputBytes: 8 * 1024 * 1024,
@@ -36,6 +36,14 @@ exports.LIMITS = Object.freeze({
     pixels: 16_000_000,
     budgetMs: 60_000,
 });
+// The engine's own budgets (80, 800 and 4000 ms) suit a camera or a page someone is waiting for. A host
+// step reads one image once, often as the first scan of a cold process, and those budgets cut it before
+// the stage that reads a barcode. Hosts also read images from strangers in one shared worker, so a scan
+// always has an end: the largest budget, unless the caller passes another one, or 0 for none.
+exports.DEFAULT_BUDGET_MS = exports.LIMITS.budgetMs;
+// The engine looks at its budget between two units of work, never inside one. A scan still running this
+// long after its budget is taken for stuck: its worker is ended, and the next image gets a new one.
+exports.GUARD_MARGIN_MS = 10_000;
 /** A refused input or a failed scan. `code` is `QRS-xxx` from the engine or `QRSCAN_*` here. */
 class ScanError extends Error {
     code;
@@ -63,6 +71,7 @@ const ready = import(pathToFileURL(workerData.entry).href).then((engine) => {
 parentPort.on('message', async (job) => {
 	try {
 		const engine = await ready;
+		parentPort.postMessage({ id: job.id, started: true });
 		const report = engine.scan_image(job.bytes, job.profile, job.dimension, job.pixels, job.budgetMs);
 		parentPort.postMessage({ id: job.id, report });
 	} catch (error) {
@@ -70,18 +79,60 @@ parentPort.on('message', async (job) => {
 	}
 });
 `;
+// The worker holds one image at a time and the others wait here, so each image has its own clock and
+// ending a stuck worker loses no other scan.
 let worker;
+let running;
+const waiting = [];
 let nextId = 0;
-const pending = new Map();
 /** Turn an engine or worker message into a ScanError, without control characters. */
 function engineError(message) {
     const code = /\[(QRS-\d{3}|QRSCAN_[A-Z_]+)\]/.exec(message)?.[1] ?? 'QRSCAN_ENGINE';
     return new ScanError(code, message.replace(/\p{Cc}/gu, ' ').slice(0, 300));
 }
-function failAll(error) {
-    for (const job of pending.values())
-        job.reject(error);
-    pending.clear();
+/** Free the worker from its image, answer that image, and give the worker the next one. */
+function settle(answer) {
+    const job = running;
+    if (!job)
+        return;
+    clearTimeout(job.guard);
+    running = undefined;
+    answer(job);
+    runNext();
+}
+/** Start, or start again, the clock of the running image. */
+function guard(job) {
+    clearTimeout(job.guard);
+    if (job.budgetMs === 0)
+        return;
+    job.guard = setTimeout(() => {
+        const stuck = worker;
+        worker = undefined;
+        void stuck?.terminate();
+        settle(() => job.reject(new ScanError('QRSCAN_TIMEOUT', `The scan was still running ${exports.GUARD_MARGIN_MS / 1000} seconds after its budget of ${job.budgetMs} ms, so it was ended. Scan a smaller image.`)));
+    }, job.budgetMs + exports.GUARD_MARGIN_MS);
+}
+function runNext() {
+    while (!running && waiting.length > 0) {
+        const job = waiting.shift();
+        try {
+            worker ??= startWorker();
+        }
+        catch (error) {
+            job.reject(error);
+            continue;
+        }
+        running = job;
+        worker.ref();
+        guard(job);
+        const { id, bytes, profile, budgetMs } = job;
+        worker.postMessage({ id, bytes, profile, budgetMs, dimension: exports.LIMITS.dimension, pixels: exports.LIMITS.pixels }, [
+            bytes.buffer,
+        ]);
+    }
+    // An idle worker does not keep the host process alive.
+    if (!running)
+        worker?.unref();
 }
 function startWorker() {
     let entry;
@@ -100,25 +151,24 @@ function startWorker() {
         workerData: { entry, wasm, version: exports.ENGINE_VERSION },
     });
     started.on('message', (message) => {
-        const job = pending.get(message.id);
-        if (!job)
+        if (worker !== started || running?.id !== message.id)
             return;
-        pending.delete(message.id);
-        if (pending.size === 0)
-            started.unref();
-        if (message.error !== undefined)
-            job.reject(engineError(message.error));
+        // The engine is loaded: the time this took is not the image's.
+        if (message.started)
+            guard(running);
+        else if (message.error !== undefined)
+            settle((job) => job.reject(engineError(message.error)));
         else
-            job.resolve(message.report);
+            settle((job) => job.resolve(message.report));
     });
     const lost = (reason) => {
-        if (worker === started)
-            worker = undefined;
-        failAll(new ScanError('QRSCAN_ENGINE', `The scanner worker stopped: ${reason}`));
+        if (worker !== started)
+            return;
+        worker = undefined;
+        settle((job) => job.reject(new ScanError('QRSCAN_ENGINE', `The scanner worker stopped: ${reason}`)));
     };
     started.on('error', (error) => lost(error.message));
     started.on('exit', (code) => lost(`exit code ${code}`));
-    started.unref();
     return started;
 }
 /** Check the bytes and options before anything reaches the engine. */
@@ -135,8 +185,8 @@ function checkInput(bytes, options = {}) {
     if (!exports.PROFILES.includes(profile)) {
         throw new ScanError('QRSCAN_PROFILE', `The profile must be one of ${exports.PROFILES.join(', ')}`);
     }
-    const budgetMs = options.budgetMs ?? undefined;
-    if (budgetMs !== undefined && !(Number.isInteger(budgetMs) && budgetMs >= 0 && budgetMs <= exports.LIMITS.budgetMs)) {
+    const budgetMs = options.budgetMs ?? exports.DEFAULT_BUDGET_MS;
+    if (!(Number.isInteger(budgetMs) && budgetMs >= 0 && budgetMs <= exports.LIMITS.budgetMs)) {
         throw new ScanError('QRSCAN_BUDGET', `The budget must be a whole number of milliseconds from 0 to ${exports.LIMITS.budgetMs}`);
     }
     return { profile, budgetMs };
@@ -149,20 +199,16 @@ function scanImage(bytes, options = {}) {
     let checked;
     try {
         checked = checkInput(bytes, options);
-        worker ??= startWorker();
     }
     catch (error) {
         return Promise.reject(error);
     }
-    const active = worker;
-    const id = ++nextId;
     // A copy is transferred, so the caller's buffer, often a slice of a shared pool, stays intact.
     const copy = new Uint8Array(bytes.byteLength);
     copy.set(bytes);
     return new Promise((resolve, reject) => {
-        pending.set(id, { resolve, reject });
-        active.ref();
-        active.postMessage({ id, bytes: copy, dimension: exports.LIMITS.dimension, pixels: exports.LIMITS.pixels, ...checked }, [copy.buffer]);
+        waiting.push({ id: ++nextId, bytes: copy, ...checked, resolve, reject });
+        runNext();
     });
 }
 /** The decoded codes of a report, in report order, with their exact bytes. */
@@ -174,12 +220,22 @@ function summarize(report) {
         charset: detection.content.charset,
         payload: detection.payload,
     }));
-    return { texts: codes.map((code) => code.text), codes, count: codes.length };
+    // Only an explicit false means the whole scan ran.
+    const complete = report.trace.budget_exhausted === false;
+    return { texts: codes.map((code) => code.text), codes, count: codes.length, complete, ...(complete ? {} : { warning: exports.CUT_WARNING }) };
 }
-/** Stop the shared worker. A later scan starts a new one. */
+/** Stop the shared worker and refuse the scans it still held. A later scan starts a new one. */
 async function stopScanner() {
     const active = worker;
     worker = undefined;
+    const stopped = waiting.splice(0);
+    if (running)
+        stopped.unshift(running);
+    running = undefined;
+    for (const job of stopped) {
+        clearTimeout(job.guard);
+        job.reject(new ScanError('QRSCAN_ENGINE', 'The scanner was stopped before this scan ended'));
+    }
     if (active)
         await active.terminate();
 }

@@ -28,8 +28,11 @@ import (
 	"sync"
 )
 
-// SupportedEngine is the engine line this package was checked against: every 0.14.x.
-const SupportedEngine = "0.14"
+// SupportedEngine is the oldest engine line this package accepts. It accepts that line and every
+// later release of the same major version: within a major version the engine adds keys to its
+// report and never renames or removes one, so a newer qrscan needs no newer package. A report
+// that lacks a key this package reads is refused all the same.
+const SupportedEngine = "0.13"
 
 // Profile says how much work one scan does. The values are the ones `qrscan --profile` takes.
 type Profile string
@@ -55,19 +58,44 @@ const (
 // PATH or not executable.
 var ErrBinaryNotFound = errors.New("qrscan: the qrscan command could not be started")
 
-// UnsupportedVersionError means the installed qrscan is not a version this package was checked
-// against.
+// UnsupportedVersionError means the installed qrscan is not one this package accepts: older than
+// SupportedEngine, of another major version, or a command that does not say its version.
 type UnsupportedVersionError struct {
 	// Version is what the command reported, empty when it reported none.
 	Version string
 }
 
 func (e *UnsupportedVersionError) Error() string {
-	version := e.Version
-	if version == "" {
-		version = "unknown"
+	major, _, _ := strings.Cut(SupportedEngine, ".")
+	install := fmt.Sprintf("install qrscan %s.0 or a later %s.x release", SupportedEngine, major)
+	switch _, older := accepts(e.Version); {
+	case e.Version == "":
+		return "qrscan: the installed qrscan does not say its version: " + install
+	case older:
+		return fmt.Sprintf("qrscan: the installed qrscan is version %s, too old for this package: %s", e.Version, install)
+	default:
+		return fmt.Sprintf("qrscan: the installed qrscan is version %s, which this package does not know: update the package, or %s", e.Version, install)
 	}
-	return fmt.Sprintf("qrscan: the installed qrscan is version %s; this package supports %s.x", version, SupportedEngine)
+}
+
+var engineRelease = regexp.MustCompile(`^(\d{1,9})\.(\d{1,9})\.\d+(?:[-+].*)?$`)
+
+// accepts says whether this package reads the reports of an engine version, and whether that
+// version is older than the ones it reads.
+func accepts(version string) (accepted, older bool) {
+	installed, oldest := engineRelease.FindStringSubmatch(version), engineRelease.FindStringSubmatch(SupportedEngine+".0")
+	if installed == nil {
+		return false, false
+	}
+	// The pattern leaves digits only, few enough for an int.
+	major, _ := strconv.Atoi(installed[1])
+	minor, _ := strconv.Atoi(installed[2])
+	oldestMajor, _ := strconv.Atoi(oldest[1])
+	oldestMinor, _ := strconv.Atoi(oldest[2])
+	if major != oldestMajor {
+		return false, major < oldestMajor
+	}
+	return minor >= oldestMinor, minor < oldestMinor
 }
 
 // ScanError means the engine refused the file or the options, or its output could not be read.
@@ -81,7 +109,7 @@ type ScanError struct {
 	Message string
 }
 
-func (e *ScanError) Error() string { return "qrscan: the scan was refused: " + e.Message }
+func (e *ScanError) Error() string { return "qrscan: the scan failed: " + e.Message }
 
 // Detection is one decoded content. The full entry, with its payload and measured places, is
 // in Report.JSON.
@@ -154,7 +182,8 @@ func (s *Scanner) Scan(ctx context.Context, imagePath string, profile Profile, b
 	if budgetMs < ProfileBudget {
 		return nil, errors.New("qrscan: the budget is ProfileBudget, Unbounded or a number of milliseconds")
 	}
-	if _, _, err := s.probe(ctx); err != nil {
+	_, version, err := s.probe(ctx)
+	if err != nil {
 		return nil, err
 	}
 	arguments := []string{"--profile", string(profile)}
@@ -170,33 +199,77 @@ func (s *Scanner) Scan(ctx context.Context, imagePath string, profile Profile, b
 	if exit != 0 && exit != 1 {
 		return nil, refusal(exit, stderr)
 	}
+	report, err := read(stdout)
+	if err != nil {
+		return nil, &ScanError{ExitCode: exit, Message: fmt.Sprintf(
+			"the report of qrscan %s cannot be read (%v): update the package, or install qrscan %s.0", version, err, SupportedEngine)}
+	}
+	report.ExitCode = exit
+	return report, nil
+}
+
+// read gives the fields of a printed report. Every key it reads must be there: a report that
+// lacks one is an error, never a code with an empty text or a scan that looks complete.
+func read(printed []byte) (*Report, error) {
 	var decoded struct {
 		Detections []struct {
-			Symbology string `json:"symbology"`
-			Content   struct {
-				Text string `json:"text"`
-				Raw  []byte `json:"raw"`
+			Symbology *string `json:"symbology"`
+			Content   *struct {
+				Text *string `json:"text"`
+				Raw  *[]byte `json:"raw"`
 			} `json:"content"`
 		} `json:"detections"`
 		Score *struct {
-			Value int `json:"value"`
+			Value *int `json:"value"`
 		} `json:"score"`
 		Trace struct {
-			BudgetExhausted bool `json:"budget_exhausted"`
+			BudgetExhausted *bool `json:"budget_exhausted"`
 		} `json:"trace"`
 		Versions struct {
 			Scanner string `json:"scanner"`
 		} `json:"versions"`
 	}
-	if err := json.Unmarshal(stdout, &decoded); err != nil {
-		return nil, &ScanError{ExitCode: exit, Message: "qrscan did not print a JSON report: " + err.Error()}
+	if err := json.Unmarshal(printed, &decoded); err != nil {
+		return nil, err
 	}
-	report := &Report{JSON: stdout, ExitCode: exit, Complete: !decoded.Trace.BudgetExhausted, EngineVersion: decoded.Versions.Scanner}
-	for _, row := range decoded.Detections {
-		report.Detections = append(report.Detections, Detection{Symbology: row.Symbology, Text: row.Content.Text, Raw: row.Content.Raw})
+	// A null score is a scan without a judgment. Only the keys tell it from a missing one.
+	var keys map[string]json.RawMessage
+	if err := json.Unmarshal(printed, &keys); err != nil {
+		return nil, err
+	}
+	_, scored := keys["score"]
+	switch {
+	case decoded.Detections == nil:
+		return nil, errors.New("no detections")
+	case !scored:
+		return nil, errors.New("no score")
+	case decoded.Score != nil && decoded.Score.Value == nil:
+		return nil, errors.New("no score.value")
+	case decoded.Trace.BudgetExhausted == nil:
+		return nil, errors.New("no trace.budget_exhausted")
+	case decoded.Versions.Scanner == "":
+		return nil, errors.New("no versions.scanner")
+	}
+	report := &Report{JSON: printed, Complete: !*decoded.Trace.BudgetExhausted, EngineVersion: decoded.Versions.Scanner}
+	for index, row := range decoded.Detections {
+		missing := ""
+		switch {
+		case row.Symbology == nil:
+			missing = "symbology"
+		case row.Content == nil:
+			missing = "content"
+		case row.Content.Text == nil:
+			missing = "content.text"
+		case row.Content.Raw == nil:
+			missing = "content.raw"
+		}
+		if missing != "" {
+			return nil, fmt.Errorf("no detections[%d].%s", index, missing)
+		}
+		report.Detections = append(report.Detections, Detection{Symbology: *row.Symbology, Text: *row.Content.Text, Raw: *row.Content.Raw})
 	}
 	if decoded.Score != nil {
-		report.Score = &Score{Value: decoded.Score.Value}
+		report.Score = &Score{Value: *decoded.Score.Value}
 	}
 	return report, nil
 }
@@ -209,7 +282,7 @@ func (s *Scanner) Capabilities(ctx context.Context) ([]byte, error) {
 }
 
 // EngineVersion returns the version of the installed engine, such as 0.11.0. It fails with
-// UnsupportedVersionError when that version is outside the supported line.
+// UnsupportedVersionError when this package does not accept that version.
 func (s *Scanner) EngineVersion(ctx context.Context) (string, error) {
 	_, version, err := s.probe(ctx)
 	return version, err
@@ -238,7 +311,7 @@ func (s *Scanner) probe(ctx context.Context) ([]byte, string, error) {
 		return nil, "", s.failure
 	}
 	s.capabilities, s.version = stdout, decoded.Versions.Scanner
-	if !strings.HasPrefix(s.version, SupportedEngine+".") {
+	if accepted, _ := accepts(s.version); !accepted {
 		s.failure = &UnsupportedVersionError{Version: s.version}
 	}
 	return s.capabilities, s.version, s.failure

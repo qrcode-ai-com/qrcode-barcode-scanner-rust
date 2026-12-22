@@ -28,14 +28,14 @@ set extract.suffix .tar.gz
 source $portfile
 
 proc option {key} { return [join [dict get $::options $key]] }
-foreach {key want} {name qrcode-barcode-scanner version 0.11.0 license AGPL-3+ conflicts qrscan
+foreach {key want} {name qrcode-barcode-scanner version 0.14.0 license {MIT Apache-2} conflicts qrscan
         categories graphics build.args-append {-p qrcode-barcode-scanner-cli}} {
     if {[option $key] ne $want} { fail "$key is [option $key], not $want" }
 }
-if {![string match https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.11.0/ [option master_sites]]} {
-    fail "master_sites is not the v0.11.0 release download"
+if {![string match https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/ [option master_sites]]} {
+    fail "master_sites is not the v0.14.0 release download"
 }
-if {[option distname] ne "qrcode-barcode-scanner-cli-0.11.0-source"} { fail "distname is [option distname]" }
+if {[option distname] ne "qrcode-barcode-scanner-cli-0.14.0-source"} { fail "distname is [option distname]" }
 set crates [join [dict get $::options cargo.crates]]
 if {[llength $crates] % 3 != 0} { fail "cargo.crates is not a list of name, version, checksum" }
 foreach {crate release checksum} $crates {

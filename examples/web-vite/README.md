@@ -7,54 +7,40 @@
   </a>
 </p>
 
-# Scan in the browser with Vite
+# Scan QR codes and barcodes in the browser with Vite
 
-Use this example as a starting point for an image-import screen backed by a browser worker. It consumes the published WebAssembly package, so its installed-package behavior can be evaluated independently of a source build. The page displays scanner output while the application decides what to do with decoded data; it does not automatically open a decoded address.
+A small web page that reads every QR code and barcode in an image, in the browser. The image stays on the device. Copy this folder to start your own scanner page: it runs the published npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0) 0.14.0 in a worker.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
+**[Open the page](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)** and press **Scan the sample**, or open the code and the page side by side:
 
-To prepare a saved label to select in the Vite page, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.0/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner)
 
-A small web page that scans QR codes and barcodes from an image, in the browser. It installs the
-published WebAssembly package
-[`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.13.0)
-0.13.0 from npm and runs it in a worker. The image stays on your device.
+![The page after a scan: a QR code and a Code 128 barcode in one image, each outlined, and the two values read, https://qrc-ai.com/76xMa and STOCK-4827](public/preview.png)
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.13.0/examples/web-vite)
-
-The button opens this folder in StackBlitz, which installs it and runs it in your browser. You
-need no account. The folder stands alone: it depends on nothing else in this repository.
-
-The workflow [`pages.yml`](../../.github/workflows/pages.yml) publishes the built page on GitHub
-Pages, at <https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/>. It builds this folder
-from `main` with `npm run build -- --base /qrcode-barcode-scanner-rust/`, the path of that
-address. That page follows `main`; the button opens a fixed tag, `demos-v0.13.0`, whose
-folder installs 0.13.0. The same page, built with `--base ./`, also runs in the Hugging Face Space
-[`ThibautMELEN/qrcode-barcode-scanner`](https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner).
+StackBlitz needs no account. The same page also runs as a [Hugging Face Space](https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner).
 
 ## Run it on your machine
 
 You need Node.js 20.19 or later, or 22.12 or later.
 
 ```sh
-git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
+git clone --depth 1 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
 cd qrcode-barcode-scanner-rust/examples/web-vite
 npm ci
 npm run dev
 ```
 
-Open the address Vite prints. `npm run build` writes the static page to `dist/`, and
-`npm run preview` serves that folder.
+Open the address Vite prints. `npm run build` writes the static page to `dist/`, and `npm run preview` serves that folder.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20example%20as%20a%20starting%20point%20for%20an%20image-import%20screen%20backed%20by%20a%20browser%20worker.%20It%20consumes%20the%20published%20WebAssembly%20package%2C%20so%20its%20installed-package%20behavior%20can%20be%20evaluated%20independently%20of%20a%20source%20build.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20example%20as%20a%20starting%20point%20for%20an%20image-import%20screen%20backed%20by%20a%20browser%20worker.%20It%20consumes%20the%20published%20WebAssembly%20package%2C%20so%20its%20installed-package%20behavior%20can%20be%20evaluated%20independently%20of%20a%20source%20build.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20small%20web%20page%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%2C%20in%20the%20browser.%20The%20image%20stays%20on%20the%20device.%20Copy%20this%20folder%20to%20start%20your%20own%20scanner%20page%3A%20it%20runs%20the%20published%20npm%20package%20%40qrcode-ai-com%2Fqrcode-barcode-scanner-wasm%200.14.0%20in%20a%20worker.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20small%20web%20page%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%2C%20in%20the%20browser.%20The%20image%20stays%20on%20the%20device.%20Copy%20this%20folder%20to%20start%20your%20own%20scanner%20page%3A%20it%20runs%20the%20published%20npm%20package%20%40qrcode-ai-com%2Fqrcode-barcode-scanner-wasm%200.14.0%20in%20a%20worker.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20example%20as%20a%20starting%20point%20for%20an%20image-import%20screen%20backed%20by%20a%20browser%20worker.%20It%20consumes%20the%20published%20WebAssembly%20package%2C%20so%20its%20installed-package%20behavior%20can%20be%20evaluated%20independently%20of%20a%20source%20build.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Use%20this%20example%20as%20a%20starting%20point%20for%20an%20image-import%20screen%20backed%20by%20a%20browser%20worker.%20It%20consumes%20the%20published%20WebAssembly%20package%2C%20so%20its%20installed-package%20behavior%20can%20be%20evaluated%20independently%20of%20a%20source%20build.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20small%20web%20page%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%2C%20in%20the%20browser.%20The%20image%20stays%20on%20the%20device.%20Copy%20this%20folder%20to%20start%20your%20own%20scanner%20page%3A%20it%20runs%20the%20published%20npm%20package%20%40qrcode-ai-com%2Fqrcode-barcode-scanner-wasm%200.14.0%20in%20a%20worker.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20add%20an%20image%20scanner%20to%20a%20Vite%20project%20and%20keep%20the%20page%20responsive%3F%20This%20is%20about%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20browser%20with%20Vite%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20small%20web%20page%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%2C%20in%20the%20browser.%20The%20image%20stays%20on%20the%20device.%20Copy%20this%20folder%20to%20start%20your%20own%20scanner%20page%3A%20it%20runs%20the%20published%20npm%20package%20%40qrcode-ai-com%2Fqrcode-barcode-scanner-wasm%200.14.0%20in%20a%20worker.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fexamples%2Fweb-vite%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -68,97 +54,46 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I add an image scanner to a Vite project and keep the page responsive? This is about Scan in the browser with Vite, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): Use this example as a starting point for an image-import screen backed by a browser worker. It consumes the published WebAssembly package, so its installed-package behavior can be evaluated independently of a source build. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/web-vite/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I add an image scanner to a Vite project and keep the page responsive? This is about Scan QR codes and barcodes in the browser with Vite, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): A small web page that reads every QR code and barcode in an image, in the browser. The image stays on the device. Copy this folder to start your own scanner page: it runs the published npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0 in a worker. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/web-vite/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## What the page shows
-
-Three sample inputs, each with a different outcome, and your own images:
+## What you see
 
 | Input | Outcome |
 | --- | --- |
-| QR code and Code 128 sample | Two codes: the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
-| Image without a code | No code found. A valid result, not an error. |
-| A file that is not an image | An input error, `QRS-001`: the scanner refuses bytes it cannot decode as an image. |
+| The sample | Two codes: the QR code `https://qrc-ai.com/76xMa` and the Code 128 barcode `STOCK-4827`, each outlined on the image. |
+| An image without a code | "No code found". This is a valid result, not an error. |
+| A file that is not an image | An input error, `QRS-001`. |
 
-Under its introduction the page shows the six QR Code AI links above, one line per pair.
+Each code comes with its format and its exact text. A decoded link is shown as text and never opened. **Full report (JSON)** shows everything the scanner returned; the [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) explains each field, and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) explain each `QRS-` number.
 
-For each code the page lists its symbology, the kind of payload and the decoded text. A decoded
-link is shown as text and never opened. The `full` profile also scores how well the first code
-scans. **Full report (JSON)** shows the complete report the scanner returned.
+## Scan without code, or make a code to test
 
-Every scan runs to its end, without a time budget (`budget_ms` 0). The page reads from the report
-whether the list is complete: only a scan that finished and reached no capacity proves that an
-image holds no code.
+No code to write? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
+To test the page with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128), and compare the result with the value you encoded. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
 
 ## How it works
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-dark.gif?v=32206e525b2c">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-light.gif?v=248e5382e6cc" alt="How the browser package works, in three steps: install and initialize, pass an image or a camera frame to the engine in the page, and read the report" width="100%">
-  </picture>
-</p>
-
-The page follows the three steps of the browser package. `npm ci` installs the package and the
-worker initializes its WebAssembly module once, the page passes the worker the bytes of the image
-you choose, and the page reads the report it gets back. The files:
-
 | File | Role |
 | --- | --- |
-| `src/scanner.worker.js` | A module worker. It loads the scanner once with `createScannerLoader()` from the package's `/auto` entry and calls `scan_image`. |
-| `src/main.js` | The page script. It sends the bytes of the chosen image to the worker and writes the reply as text. |
-| `vite.config.js` | Two settings the package needs under Vite, explained below. |
-| `public/samples/mixed-code128-qr.png` | The sample image. It is a copy of `fixtures/symbology/mixed-code128-qr.png`. |
+| `src/scanner.worker.js` | A module worker. It loads the scanner once with `createScannerLoader()` and calls `scan_image`, so the page stays responsive during a scan. |
+| `src/main.js` | The page script. It sends the bytes of the image to the worker and writes the reply as text. |
+| `src/outlines.js` | Draws where each code was measured. It turns the points of a phone photo the way the browser turns the photo. |
+| `vite.config.js` | Two settings the package needs, below. |
 
 The two Vite settings:
 
-- `optimizeDeps.exclude` names the package. Its modules find the `.wasm` file next to themselves,
-  through `import.meta.url`. The dev server would otherwise pre-bundle a copy that is not next to
-  that file.
-- `worker.format: 'es'` builds the worker as a module, which the `/auto` loader needs.
+- `optimizeDeps.exclude` names the package. Its modules find the `.wasm` file next to themselves, and the dev server would otherwise move them away from it.
+- `worker.format: 'es'` builds the worker as a module, which the loader needs.
 
-The package and Vite are pinned to exact versions, and `package-lock.json` is committed, so every
-install gets the same files.
-
-## What it returns
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
-
-The picture is a recorded scan of the page's sample image, which holds a QR code and a Code 128
-barcode. Both come back in one report, each with its format, its exact text and the place where
-the engine measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
-
-The page lists each code with its symbology, the kind of payload and the decoded text, and
-**Full report (JSON)** shows the whole report the engine returned.
-
-The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
-An empty list of detections means the image holds no code the engine could read. A refused file
-is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+Every scan runs to its end (`budget_ms` 0), so a slow phone takes longer but misses nothing. The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) cover the camera, other bundlers and Node.js.
 
 ## What it reads
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
-    </picture>
-  </a>
-</p>
 
 | Family | Formats |
 |---|---|
@@ -167,21 +102,9 @@ is an error with a `QRS-` code instead, listed in the
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-The page reads what the engine reads, from a PNG, JPEG, WebP or GIF image. Codes of different
-formats in one image come back in one report. The engine's
-[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
-section states the known limits.
+It takes PNG, JPEG, WebP and GIF images. The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
 ## The same engine in other runtimes
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line" width="100%">
-    </picture>
-  </a>
-</p>
 
 | Runtime | Package | How it scans |
 |---|---|---|
@@ -198,25 +121,15 @@ each one starts `qrscan` and hands you its report.
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
-## Checked on every change
+## Tests
 
-The workflow [`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its
-lockfile, builds it, serves it and scans the sample through the page with the `fast`, `frame` and
-`full` profiles. The [destination acceptance contract](../../distribution/acceptance/README.md)
-judges the three reports. After each deployment, `pages.yml` scans through the published page at
-its public address and judges it the same way.
+[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans the sample through the page with the `fast`, `frame` and `full` profiles. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main` and repeats the same scans at its public address. [LISTING.md](LISTING.md) has the steps for each public copy.
 
-## License
+## Licence
 
-MIT for project-authored example source. The pinned published engine retains its
-packaged license: 0.13.0 is licensed MIT AND Apache-2.0, and its package carries the GS1
-NOTICE. Because the built page serves the package's WebAssembly module, `vite.config.js` copies
-the package's `LICENSE`, `LICENSE-APACHE-2.0` and `NOTICE` into `dist/` as `LICENSE.txt`,
-`LICENSE-APACHE-2.0.txt` and `NOTICE.txt` (the dev server answers the same addresses), and the
-page's footer links them. See
-[Licensing](../../LICENSING.md).
+The files of this example are MIT. The engine they install, version 0.14.0, is licensed MIT AND Apache-2.0 and carries a GS1 notice. The built page contains the engine, so `vite.config.js` puts the three licence files next to it and the page links them. Keep them when you publish your own copy. See [Licensing](../../LICENSING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -1,117 +1,89 @@
-# Wasmer registry · the owner's publication kit
+# Wasmer registry page
 
-Status when this file was written (21 November 2026), and read again on 24 November and
-12 December 2026: **not published**. The registry knew no namespace `qrcode-ai-com` and no package
-`qrcode-ai-com/qrcode-barcode-scanner` (its GraphQL API answered `null` for both). No workflow publishes: Wasmer has no publication from CI without a
-stored token, and this repository stores none. The owner publishes from their own machine, from
-the package folder a workflow run built and tested.
+The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Not published: on 21 December 2026 the registry knew neither the namespace `qrcode-ai-com` nor the package.
 
-## What gets published
+No workflow publishes, and this repository stores no Wasmer token. The package comes from a workflow run that built and tested it.
+
+## Fields
+
+All of them come from `wasmer.toml`, so there is nothing to type:
 
 | Field | Value |
-| --- | --- |
+|---|---|
 | Package | `qrcode-ai-com/qrcode-barcode-scanner` |
-| Version | `0.13.0` |
-| Description | Open-source QR code and barcode scanner: the qrscan command as a WASI module. It reads an image file and prints the JSON report, locally. |
-| License | `MIT AND Apache-2.0`, file `LICENSE` (the MIT text of the 0.13.0 source); the Apache-2.0 text, the GS1 `NOTICE` and the licensing guide are in `notices/` |
-| Readme | `README.md` (the README of this folder) |
+| Version | `0.14.0` |
+| Description | `Read QR codes and barcodes in images from the command line. Open source, runs on your computer, prints a JSON report.` |
+| License | `MIT AND Apache-2.0`, file `LICENSE`; the other texts and notices are in `notices/` |
+| Readme | [PAGE.md](PAGE.md), packed as `README.md` |
 | Homepage | `https://qrcode-ai.com/` |
 | Repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust` |
-| Module | `qrscan.wasm`, ABI `wasi`, built from tag v0.13.0, commit `fd5df49c1a10168c867a337c5834b57b718274f0` |
-| Command | `qrscan`, runner `wasi`, also the package entrypoint |
-| Mapped directory | `notices/` at `/notices`: the license notes, the Apache-2.0 text, the GS1 `NOTICE`, `LICENSING.md`, the notices of the rxing-derived code, third-party licenses, Rust standard library notice and `SOURCE.json` |
+| Module | `qrscan.wasm`, built from tag v0.14.0, commit `2cf442052d9c0da247a7e80f6f87db4a28c0314a` |
+| Command | `qrscan`, also the entrypoint |
 
-Every value comes from `wasmer.toml`; `package.py verify` refuses a folder whose manifest says
-otherwise. The page of the package will be `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`.
+Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
 
-Wasmer's manifest documentation calls `license` an SPDX identifier and gives single identifiers
-as examples; Wasmer 7.5.0 reads the field as text and does not check it (`wasmer-config`,
-`Package::license`). `MIT AND Apache-2.0` is an SPDX license expression. Whether the registry
-accepts and shows it is read at publication, in steps 7 and 9; it is not to be shortened to
-`MIT`, which would state less than the source declares.
+## Steps for the owner in person
 
-The module is a new build of the immutable tag v0.13.0 for the `wasm32-wasip1` target. It
-republishes none of the 0.13.0 release files, whose bytes stay as they are; the published
-package names the tag as its corresponding source. Its license is the one the 0.13.0 source
-declares for every package that holds the engine, `MIT AND Apache-2.0`; the package carries the
-same license and notice texts as the qrscan 0.13.0 release archives, byte for byte.
+1. **Plan.** Read `https://wasmer.io/pricing`. On 21 December 2026 it said that commercial use needs Pro, from $10 a month, in a rule about hosting apps. It did not say whether a published package needs a paid plan. Decide, or ask Wasmer, before step 2.
+2. **Account.** Create it at `https://wasmer.io/signup` and accept the terms.
 
-## The artifact to publish
+## Steps in a signed-in session
 
-- Workflow: **Wasmer · WASI module** (`.github/workflows/wasmer.yml`).
-- Artifact: `qrscan-wasmer-package`, a folder with `wasmer.toml`, `README.md`, `LICENSE`,
-  `qrscan.wasm`, `notices/` and `SHA256SUMS`.
-- `qrscan.wasm` sha256: `73562e5b1ef8b66c58d43bc43f5675f2902814d9a2cac6d839a0257e9202e1c0`. Both
-  builds of run [48976812665](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48976812665),
-  in two directories, gave it from the v0.13.0 source; every later run of the same source and
-  toolchain must give it too.
-- The same run verified it under Wasmer: the truth set, the native comparison with qrscan
-  0.13.0, the acceptance, the notices check and the removal receipt passed there.
-
-Take the artifact of the latest green run on `main` for the merged commit: its
-`notices/SOURCE.json` names that commit as the packaging revision. A run on a pull request
-records a temporary merge commit instead. The module sha256 is the same in both, since the
-module depends only on the 0.13.0 source and the toolchain.
-
-## Cost
-
-Read live on <https://wasmer.io/pricing> on 21 November 2026. **Hobby** is free ("Free hosting
-for personal, noncommercial projects", one member seat, 1 GB of package storage). **Pro** is $10
-a month, or $5 a month for the first 12 months with the offer that ends on 30 November 2026,
-with team seats. The page's FAQ entry "Can I run ads or use the Hobby plan commercially?" holds
-the rule for a company namespace; its answer did not load when this was read, so the owner reads
-it before choosing the plan. `notices/SOURCE.json` gives the size of the module.
-
-## Steps
-
-The owner does each step; none of them runs in CI.
-
-1. Install Wasmer 7.5.0 from its release archive and check it. On macOS arm64:
+3. Install Wasmer 7.6.0. On an Apple Silicon Mac:
 
    ```sh
-   mkdir -p ~/.local/wasmer-7.5.0 && cd ~/.local/wasmer-7.5.0
-   curl -fsSLO https://github.com/wasmerio/wasmer/releases/download/v7.5.0/wasmer-darwin-arm64.tar.gz
-   echo "fd6526fdce3f8c68a8c3139e9b0e438991d04bafda3d0f091bf98c1600ea0401  wasmer-darwin-arm64.tar.gz" | shasum -a 256 -c -
+   mkdir -p ~/.local/wasmer-7.6.0 && cd ~/.local/wasmer-7.6.0
+   curl -fsSLO https://github.com/wasmerio/wasmer/releases/download/v7.6.0/wasmer-darwin-arm64.tar.gz
+   echo "d3f071b3c09cf0ba847d0a734ee8da50fe37d4c97d2cea36a7230cf93cbe227a  wasmer-darwin-arm64.tar.gz" | shasum -a 256 -c -
    tar -xzf wasmer-darwin-arm64.tar.gz && export PATH="$PWD/bin:$PATH" && wasmer --version
    ```
 
-   On Linux x64 the archive is `wasmer-linux-amd64.tar.gz`, sha256
-   `23f99818deaad93859f8bb8292af81f0c39f25aea19eaccfb72fc7c9e8a3fae9`.
-2. Create the account at <https://wasmer.io/signup> and accept Wasmer's terms there.
-3. Sign in from the terminal: `wasmer login`. It opens the browser; if it cannot, create a token
-   at <https://wasmer.io/settings/access-tokens> and paste it when `wasmer login` asks. The
-   token stays in the Wasmer home on this machine; it is never stored in the repository.
-4. Create the namespace: `wasmer namespace create qrcode-ai-com --display-name "QR Code AI"`.
-   `wasmer namespace list` then shows it.
-5. Download the artifact `qrscan-wasmer-package` of the run named above, from the run's page on
-   GitHub (section **Artifacts**), and unzip it into an empty folder, for example
-   `~/Downloads/qrscan-wasmer-package`.
-6. Check it from a checkout of this repository at the same commit:
+   On Linux x86-64 the archive is `wasmer-linux-amd64.tar.gz`, SHA-256 `82f7efcd2af16a79498d2edde4ea1b6588440c88e7ec82560feea92f6fd5c417`.
+4. Sign in and create the namespace:
 
    ```sh
-   cd ~/Downloads/qrscan-wasmer-package && shasum -a 256 -c SHA256SUMS && cd -
-   python3 distribution/wasmer/package.py verify ~/Downloads/qrscan-wasmer-package --module-sha256 <qrscan.wasm sha256 above>
+   wasmer login
+   wasmer namespace create qrcode-ai-com --display-name "QR Code AI"
    ```
 
-   Both must pass. Do not edit any file of the folder: `verify` refuses a changed file.
-7. Look at what will be sent, still without publishing:
-   `wasmer publish --dry-run ~/Downloads/qrscan-wasmer-package`. It needs the login of step 3.
-8. Publish: `wasmer publish ~/Downloads/qrscan-wasmer-package`. A version is immutable once
-   published: a fix becomes a new version.
-9. Read the page back at <https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner>: version
-   0.13.0, the license `MIT AND Apache-2.0`, the README, the `qrscan` command.
-10. Run it from the registry on a fresh Wasmer home, as a user would:
+5. Take the package of the latest green run on `main`, from an up-to-date checkout of `main`, and check it. Do not take the run of a pull request: its record names a temporary commit.
 
-    ```sh
-    export WASMER_DIR="$(mktemp -d)"
-    mkdir -p /tmp/images && cp fixtures/symbology/mixed-code128-qr.png /tmp/images/label.png
-    wasmer run --volume /tmp/images:/data qrcode-ai-com/qrcode-barcode-scanner@0.13.0 -- /data/label.png
-    ```
+   ```sh
+   run=$(gh run list --workflow wasmer.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+   gh run download "$run" --name qrscan-wasmer-package --dir /tmp/qrscan-wasmer-package
+   python3 distribution/wasmer/package.py verify /tmp/qrscan-wasmer-package --module-sha256 9d2f5a74087a4beccb2cf63786a66e1f5f80787071c8b623ecd4b909ed58798d
+   ```
 
-    The report must hold `https://qrc-ai.com/76xMa` and `STOCK-4827`. For the full truth set,
-    run `QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.13.0
-    python3 distribution/wasmer/consume.py --qrscan "$PWD/distribution/wasmer/qrscan-in-wasmer.sh"
-    --version 0.13.0 --receipt /tmp/wasmer-registry-truth.json`.
+   When `main` has no run yet, start one first: `gh workflow run wasmer.yml --ref main`.
+6. Look, then publish. A published version cannot be replaced: a fix is a new version.
 
-After publication, the README of this folder and `distribution/README.md` get the registry route
-and its first verified run in a follow-up change; until then they give no install command for it.
+   ```sh
+   wasmer publish --dry-run /tmp/qrscan-wasmer-package
+   wasmer publish /tmp/qrscan-wasmer-package
+   ```
+
+## Check that it is public
+
+Without a login:
+
+```sh
+curl -s https://registry.wasmer.io/graphql -H 'content-type: application/json' \
+  -d '{"query":"{getPackage(name:\"qrcode-ai-com/qrcode-barcode-scanner\"){name lastVersion{version license}}}"}'
+```
+
+It must name version `0.14.0`. Then run it from the registry with a new Wasmer home, as a visitor would:
+
+```sh
+export WASMER_DIR="$(mktemp -d)"
+wasmer run --volume "$PWD/fixtures/symbology:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.0 -- /data/mixed-code128-qr.png
+```
+
+The report must hold `https://qrc-ai.com/76xMa` and `STOCK-4827`. For the full test set:
+
+```sh
+QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.0 \
+  python3 distribution/wasmer/consume.py --qrscan "$PWD/distribution/wasmer/qrscan-in-wasmer.sh" \
+  --version 0.14.0 --receipt /tmp/wasmer-registry-truth.json
+```
+
+On `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, read the version, the licence, the command and the ten links of the page. After that, the README of this folder gets the registry command in place of the sentence that says the package is not there yet.

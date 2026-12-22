@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Pemindai kode QR dan kode batang"
+  },
+  "extensionDescription": {
+    "message": "Baca kode QR dan kode batang pada gambar langsung di browser. Periksa alamat sebelum membuka tautan."
+  },
+  "scanMenu": {
+    "message": "Pindai gambar ini"
+  },
+  "openTab": {
+    "message": "Buka di tab"
+  },
+  "image": {
+    "message": "Gambar"
+  },
+  "allow": {
+    "message": "Izinkan akses"
+  },
+  "dropHint": {
+    "message": "Letakkan gambar di sini atau tempel tangkapan layar."
+  },
+  "choose": {
+    "message": "Pilih gambar"
+  },
+  "mode": {
+    "message": "Mode pemindaian"
+  },
+  "full": {
+    "message": "Teliti"
+  },
+  "fast": {
+    "message": "Cepat"
+  },
+  "frame": {
+    "message": "Tercepat"
+  },
+  "loading": {
+    "message": "Memuat…"
+  },
+  "report": {
+    "message": "Laporan lengkap"
+  },
+  "privacy": {
+    "message": "Kode pada gambar dibaca di browser ini. Tidak ada data yang diunggah."
+  },
+  "scanner": {
+    "message": "Pemindai"
+  },
+  "guide": {
+    "message": "Panduan"
+  },
+  "generator": {
+    "message": "Pembuat"
+  },
+  "barcode": {
+    "message": "Kode batang"
+  },
+  "copy": {
+    "message": "Salin teks"
+  },
+  "copied": {
+    "message": "Disalin"
+  },
+  "copyError": {
+    "message": "Gagal menyalin. Pilih teks."
+  },
+  "raw": {
+    "message": "Salin byte mentah"
+  },
+  "openLink": {
+    "message": "Buka di tab baru"
+  },
+  "checkLink": {
+    "message": "Periksa alamat sebelum membuka tautan ini."
+  },
+  "hiddenChars": {
+    "message": "Karakter tak terlihat diberi tanda. Teks asli tetap utuh saat disalin."
+  },
+  "lossy": {
+    "message": "Sebagian byte tidak dapat ditampilkan. Salin byte mentah."
+  },
+  "scanning": {
+    "message": "Memindai…"
+  },
+  "found": {
+    "message": "Kode yang ditemukan"
+  },
+  "empty": {
+    "message": "Tidak ada kode yang ditemukan."
+  },
+  "inconclusive": {
+    "message": "Pemindaian belum selesai. Coba mode Teliti."
+  },
+  "readError": {
+    "message": "Gambar tidak dapat dibaca. Simpan lalu letakkan di sini."
+  },
+  "permission": {
+    "message": "Izinkan akses ke gambar di situs ini atau simpan gambar lalu letakkan di sini."
+  },
+  "denied": {
+    "message": "Akses ditolak."
+  },
+  "expired": {
+    "message": "Permintaan telah kedaluwarsa. Pindai kembali gambar."
+  },
+  "large": {
+    "message": "Ukuran gambar melebihi 32 MB."
+  },
+  "loadError": {
+    "message": "Pemindai gagal dimuat. Buka kembali ekstensi."
+  },
+  "link": {
+    "message": "Tautan"
+  },
+  "text": {
+    "message": "Teks"
+  },
+  "email": {
+    "message": "Email"
+  },
+  "phone": {
+    "message": "Telepon"
+  },
+  "location": {
+    "message": "Lokasi"
+  },
+  "contact": {
+    "message": "Kontak"
+  },
+  "payment": {
+    "message": "Alamat pembayaran"
+  },
+  "event": {
+    "message": "Acara kalender"
+  },
+  "uiLocale": {
+    "message": "id"
+  }
+}

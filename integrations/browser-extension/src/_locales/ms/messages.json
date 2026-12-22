@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Pengimbas kod QR dan kod bar"
+  },
+  "extensionDescription": {
+    "message": "Baca kod QR dan kod bar pada imej terus dalam pelayar. Semak alamat sebelum membuka pautan."
+  },
+  "scanMenu": {
+    "message": "Imbas imej ini"
+  },
+  "openTab": {
+    "message": "Buka dalam tab"
+  },
+  "image": {
+    "message": "Imej"
+  },
+  "allow": {
+    "message": "Benarkan akses"
+  },
+  "dropHint": {
+    "message": "Lepaskan imej di sini atau tampal tangkapan skrin."
+  },
+  "choose": {
+    "message": "Pilih imej"
+  },
+  "mode": {
+    "message": "Mod imbasan"
+  },
+  "full": {
+    "message": "Teliti"
+  },
+  "fast": {
+    "message": "Pantas"
+  },
+  "frame": {
+    "message": "Paling pantas"
+  },
+  "loading": {
+    "message": "Memuatkan…"
+  },
+  "report": {
+    "message": "Laporan penuh"
+  },
+  "privacy": {
+    "message": "Kod dalam imej dibaca dalam penyemak imbas ini. Tiada data dimuat naik."
+  },
+  "scanner": {
+    "message": "Pengimbas"
+  },
+  "guide": {
+    "message": "Panduan"
+  },
+  "generator": {
+    "message": "Penjana"
+  },
+  "barcode": {
+    "message": "Kod bar"
+  },
+  "copy": {
+    "message": "Salin teks"
+  },
+  "copied": {
+    "message": "Disalin"
+  },
+  "copyError": {
+    "message": "Gagal menyalin. Pilih teks."
+  },
+  "raw": {
+    "message": "Salin bait mentah"
+  },
+  "openLink": {
+    "message": "Buka dalam tab baharu"
+  },
+  "checkLink": {
+    "message": "Semak alamat sebelum membuka pautan ini."
+  },
+  "hiddenChars": {
+    "message": "Aksara yang tidak kelihatan ditandakan. Teks asal dikekalkan apabila disalin."
+  },
+  "lossy": {
+    "message": "Sesetengah bait tidak dapat dipaparkan. Salin bait mentah."
+  },
+  "scanning": {
+    "message": "Mengimbas…"
+  },
+  "found": {
+    "message": "Kod yang ditemukan"
+  },
+  "empty": {
+    "message": "Tiada kod ditemukan."
+  },
+  "inconclusive": {
+    "message": "Imbasan tidak lengkap. Cuba mod Teliti."
+  },
+  "readError": {
+    "message": "Imej tidak dapat dibaca. Simpan imej dan lepaskannya di sini."
+  },
+  "permission": {
+    "message": "Benarkan akses kepada imej di laman ini atau simpan imej dan lepaskannya di sini."
+  },
+  "denied": {
+    "message": "Akses ditolak."
+  },
+  "expired": {
+    "message": "Permintaan telah tamat tempoh. Imbas imej sekali lagi."
+  },
+  "large": {
+    "message": "Saiz imej melebihi 32 MB."
+  },
+  "loadError": {
+    "message": "Pengimbas gagal dimuatkan. Buka semula sambungan."
+  },
+  "link": {
+    "message": "Pautan"
+  },
+  "text": {
+    "message": "Teks"
+  },
+  "email": {
+    "message": "E-mel"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Lokasi"
+  },
+  "contact": {
+    "message": "Kenalan"
+  },
+  "payment": {
+    "message": "Alamat pembayaran"
+  },
+  "event": {
+    "message": "Acara kalendar"
+  },
+  "uiLocale": {
+    "message": "ms"
+  }
+}

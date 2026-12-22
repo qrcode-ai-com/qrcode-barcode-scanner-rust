@@ -24,6 +24,7 @@ const SYMBOLOGY_NAMES = {
   itf: 'ITF',
   data_bar: 'GS1 DataBar',
   data_bar_expanded: 'GS1 DataBar Expanded',
+  data_bar_limited: 'GS1 DataBar Limited',
   telepen: 'Telepen',
 };
 
@@ -124,19 +125,6 @@ export function finalState(report) {
   if (found > 0) return 'result';
   const exhausted = Boolean(report && report.trace && report.trace.budget_exhausted === true);
   return exhausted ? 'inconclusive' : 'empty';
-}
-
-/** A short sentence for the result region. */
-export function summary(report, { name, profile, ms }) {
-  const found = report.detections.length;
-  const where = name ? ` in ${name}` : '';
-  const how = `${profile} profile${Number.isFinite(ms) ? `, ${Math.round(ms)} ms` : ''}`;
-  if (found === 0) {
-    return finalState(report) === 'inconclusive'
-      ? `The scan stopped before it finished${where} (${how}). Try the full profile.`
-      : `No QR code or barcode found${where} (${how}).`;
-  }
-  return `Found ${found} ${found === 1 ? 'code' : 'codes'}${where} (${how}).`;
 }
 
 /** The profile to use: a stored choice when it is valid, else the default. */

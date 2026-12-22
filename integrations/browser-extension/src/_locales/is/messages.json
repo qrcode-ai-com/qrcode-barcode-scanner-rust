@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR- og strikamerkjalesari"
+  },
+  "extensionDescription": {
+    "message": "Lestu QR-kóða og strikamerki úr myndum á vefnum eða í tölvunni. Athugaðu textann áður en þú opnar tengil."
+  },
+  "scanMenu": {
+    "message": "Skanna þessa mynd"
+  },
+  "openTab": {
+    "message": "Opna í flipa"
+  },
+  "image": {
+    "message": "Mynd"
+  },
+  "allow": {
+    "message": "Leyfa aðgang"
+  },
+  "dropHint": {
+    "message": "Dragðu mynd hingað eða límdu inn skjámynd."
+  },
+  "choose": {
+    "message": "Velja mynd"
+  },
+  "mode": {
+    "message": "Skönnunarstilling"
+  },
+  "full": {
+    "message": "Ítarleg"
+  },
+  "fast": {
+    "message": "Hröð"
+  },
+  "frame": {
+    "message": "Hraðasta"
+  },
+  "loading": {
+    "message": "Hleð…"
+  },
+  "report": {
+    "message": "Heildarskýrsla"
+  },
+  "privacy": {
+    "message": "Vafrinn les myndirnar. Ekkert er sent á netið."
+  },
+  "scanner": {
+    "message": "Lesari"
+  },
+  "guide": {
+    "message": "Leiðbeiningar"
+  },
+  "generator": {
+    "message": "Búa til"
+  },
+  "barcode": {
+    "message": "Strikamerki"
+  },
+  "copy": {
+    "message": "Afrita texta"
+  },
+  "copied": {
+    "message": "Afritað"
+  },
+  "copyError": {
+    "message": "Ekki tókst að afrita. Veldu textann."
+  },
+  "raw": {
+    "message": "Afrita óunnin bæti"
+  },
+  "openLink": {
+    "message": "Opna í nýjum flipa"
+  },
+  "checkLink": {
+    "message": "Athugaðu slóðina áður en þú opnar tengilinn."
+  },
+  "hiddenChars": {
+    "message": "Ósýnilegir stafir eru merktir. Upprunalegi textinn helst óbreyttur þegar þú afritar hann."
+  },
+  "lossy": {
+    "message": "Ekki er hægt að birta öll bætin. Afritaðu óunnu bætin."
+  },
+  "scanning": {
+    "message": "Skanna…"
+  },
+  "found": {
+    "message": "Kóðar sem fundust"
+  },
+  "empty": {
+    "message": "Enginn kóði fannst."
+  },
+  "inconclusive": {
+    "message": "Skönnun lauk ekki. Prófaðu ítarlega skönnun."
+  },
+  "readError": {
+    "message": "Ekki er hægt að lesa myndina. Vistaðu hana og dragðu hana hingað."
+  },
+  "permission": {
+    "message": "Leyfðu aðgang að myndum á þessum vef eða vistaðu myndina og dragðu hana hingað."
+  },
+  "denied": {
+    "message": "Aðgangi hafnað."
+  },
+  "expired": {
+    "message": "Beiðnin er útrunnin. Skannaðu myndina aftur."
+  },
+  "large": {
+    "message": "Myndin er stærri en 32 MB."
+  },
+  "loadError": {
+    "message": "Ekki tókst að hlaða lesaranum. Opnaðu viðbótina aftur."
+  },
+  "link": {
+    "message": "Tengill"
+  },
+  "text": {
+    "message": "Texti"
+  },
+  "email": {
+    "message": "Netfang"
+  },
+  "phone": {
+    "message": "Sími"
+  },
+  "location": {
+    "message": "Staðsetning"
+  },
+  "contact": {
+    "message": "Tengiliður"
+  },
+  "payment": {
+    "message": "Greiðslufang"
+  },
+  "event": {
+    "message": "Dagbókarfærsla"
+  },
+  "uiLocale": {
+    "message": "is"
+  }
+}
