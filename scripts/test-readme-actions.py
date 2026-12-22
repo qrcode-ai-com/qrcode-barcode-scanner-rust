@@ -174,7 +174,8 @@ class ReadmeActions(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertTrue(prompt.startswith(config['readers'][path]['ask'] + ' '))
                 self.assertNotIn('publication is not implied', prompt)
-                self.assertNotIn('publication is not implied', text)
+                if not builder.published(path):
+                    self.assertNotIn('publication is not implied', text)
                 for page in config['readers'][path].get('pages', ()):
                     self.assertRegex(page, r'^https://[^ ]+$')
         with self.assertRaises(ValueError):
@@ -406,12 +407,24 @@ class ReadmeActions(unittest.TestCase):
         self.assertFalse(any('/cargokit/' in path for path in paths))
         outputs = builder.outputs()
         for path in paths:
+            if builder.published(path):
+                continue
             self.assertEqual(outputs[path].count('### Ask AI'), 1)
             ask = ('[Ask ChatGPT](https://chatgpt.com/?q=' if path in builder.TEXT_LINKS | builder.GALLERY_IMAGES
                    else '<img src="' + ASSETS + 'chatgpt-v2.svg" alt="ChatGPT" align="left"' if path in builder.BLOCK_IMAGES
                    else '[![ChatGPT]')
             self.assertEqual(outputs[path].count(ask), 1)
             self.assertEqual('Add to Cursor' in outputs[path], path in ('README.md', 'integrations/mcp/README.md'))
+
+    def test_a_page_of_a_published_version_keeps_its_bytes_until_it_changes(self):
+        self.assertLessEqual(set(builder.PUBLISHED), set(builder.maintained_readmes()))
+        outputs = builder.outputs()
+        for path in builder.PUBLISHED:
+            with self.subTest(path=path):
+                data = (ROOT / path).read_bytes()
+                self.assertEqual(path in outputs, not builder.published(path))
+                self.assertFalse(builder.published(path, data + b'\n'))
+        self.assertFalse(builder.published('README.md'))
 
     def test_a_notebook_a_host_opens_carries_the_block_in_its_first_cell_only(self):
         outputs = builder.outputs()
@@ -514,6 +527,8 @@ class ReadmeActions(unittest.TestCase):
         for key, label, *_ in builder.PROVIDERS:
             self.assertEqual((ROOT / f'docs/assets/actions/{key}-v1.svg').read_text(), badge_svg('Ask ' + label))
         for path in sorted(set(builder.maintained_readmes()) - builder.TEXT_LINKS - builder.GALLERY_IMAGES):
+            if builder.published(path):
+                continue
             for key, *_ in builder.PROVIDERS:
                 self.assertTrue(f'/{key}-v2.svg' in outputs[path], path + ': missing colored ' + key)
 
