@@ -1690,9 +1690,18 @@ which names an adapter that is already on npm:
 2. Copy the stage over a clean checkout of that repository and push it to `main`.
 3. Signed in to Glama as `ThibautMelen`, open the
    [admin page](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp/admin)
-   and run Build & Release. Then call `scan_file` in the inspector with
-   `/samples/qr-code-and-code-128.png`: it returns `https://qrc-ai.com/76xMa` and
-   `STOCK-4827`.
+   and pin the commit you pushed. The build specification holds two build steps,
+   `npm ci --omit=dev --ignore-scripts` and `cp -r samples /samples`, and this
+   command, which lets the server read the samples only:
+
+   ```json
+   ["mcp-proxy", "--", "env", "QRSCAN_MCP_ALLOWED_DIRECTORIES=/samples", "node", "/app/node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp/src/cli.mjs"]
+   ```
+
+   Run Build & Release and give the release the version of the npm adapter. Then
+   call `scan_file` in the inspector with `/samples/qr-code-and-code-128.png`: it
+   returns `https://qrc-ai.com/76xMa` and `STOCK-4827`. With `/etc/passwd` it
+   returns the error `QRSMCP_PATH_DENIED`.
 
 Glama removes HTML and the link around an image, so that README holds plain
 Markdown only; `scripts/test-readme-actions.py` checks it.

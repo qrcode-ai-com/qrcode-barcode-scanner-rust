@@ -18,7 +18,8 @@ the same sample, and judges its three reports.
    from PyPI ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`, with
    the GS1 NOTICE), and no engine source is pasted in a cell. Publishing means
    accepting that Kaggle shows the cells under Apache 2.0 as well.
-3. **Kaggle username.** The notebook's address is `https://www.kaggle.com/code/<username>/qr-code-barcode-scanner-demo`.
+3. **Kaggle username.** The account is [`qrcodeai`](https://www.kaggle.com/qrcodeai), opened on
+   22 December 2026. The notebook's address will be `https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo`.
    The slug follows the title (Kaggle lowercases it and turns every other character into a
    dash), so the title below gives that slug.
 
@@ -84,13 +85,10 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
    /tmp/kaggle-cli/bin/kaggle auth login
    ```
 
-4. Copy the folder, put the account's username in the copy's metadata, and push it. The edited copy
-   is never committed.
+4. Push the folder.
 
    ```sh
-   cp -R examples/kaggle /tmp/kaggle-push
-   sed -i.bak "s/KAGGLE_USERNAME/<username>/" /tmp/kaggle-push/kernel-metadata.json
-   /tmp/kaggle-cli/bin/kaggle kernels push -p /tmp/kaggle-push
+   /tmp/kaggle-cli/bin/kaggle kernels push -p examples/kaggle
    ```
 
    The first push creates the notebook and runs it from a clean state on Kaggle's CPU machine.
@@ -99,8 +97,8 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
 5. Poll the run until it reads `complete`, then fetch what it wrote:
 
    ```sh
-   /tmp/kaggle-cli/bin/kaggle kernels status <username>/qr-code-barcode-scanner-demo
-   /tmp/kaggle-cli/bin/kaggle kernels output <username>/qr-code-barcode-scanner-demo -p /tmp/kaggle-output
+   /tmp/kaggle-cli/bin/kaggle kernels status qrcodeai/qr-code-barcode-scanner-demo
+   /tmp/kaggle-cli/bin/kaggle kernels output qrcodeai/qr-code-barcode-scanner-demo -p /tmp/kaggle-output
    ```
 
    `/tmp/kaggle-output` then holds the log and `scan-reports/fast.json`, `frame.json` and
@@ -113,7 +111,7 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
      --frame /tmp/kaggle-output/scan-reports/frame.json \
      --full /tmp/kaggle-output/scan-reports/full.json \
      --destination "Kaggle Notebooks" --identifier qrcode-barcode-scanner --version 0.14.0 \
-     --url https://www.kaggle.com/code/<username>/qr-code-barcode-scanner-demo \
+     --url https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo \
      --install "%pip install qrcode-barcode-scanner==0.14.0, in the notebook" \
      --receipt /tmp/kaggle-receipt.json
    python3 scripts/destination-acceptance.py removed --not-applicable --receipt /tmp/kaggle-receipt.json

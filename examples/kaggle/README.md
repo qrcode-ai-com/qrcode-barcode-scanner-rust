@@ -86,8 +86,8 @@ How do I read the QR codes and barcodes of an image dataset in a Kaggle notebook
 `kernel-metadata.json` holds what Kaggle needs to create the notebook: the title
 `QR Code & Barcode Scanner demo`, which gives the slug `qr-code-barcode-scanner-demo`, the
 notebook file, Python, public visibility, no accelerator, Internet on for the install and the
-sample, the original environment pinned, and four tags. Its `id` names `KAGGLE_USERNAME`, which
-the owner replaces with the Kaggle account's username in the copy that is pushed. `kaggle kernels
+sample, the original environment pinned, and four tags. Its `id` names `qrcodeai`, the
+account QR Code AI opened on Kaggle, which refuses dashes in a username. `kaggle kernels
 push` sends only the notebook and the metadata; this README and `LISTING.md` stay here.
 
 The notebook's first cell links the source repository, the PyPI page and six QR Code AI pages, and

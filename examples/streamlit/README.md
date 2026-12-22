@@ -9,11 +9,15 @@
 
 # Scan images in a Streamlit app
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://qrcode-barcode-scanner.streamlit.app)
+
 A small Streamlit app that reads every QR code and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it where the engine measured it, and shows the full report. The image is read on the server that runs the app, in memory, and the app stores nothing.
 
 <p align="center">
   <img src="media/app-sample-scan.png" alt="The Streamlit app on its first screen: the sample image with its QR code and its barcode outlined, and a table with the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="600">
 </p>
+
+The [online app](https://qrcode-barcode-scanner.streamlit.app) scans three samples. Run it on your machine to scan your own images.
 
 ## Run it on your machine
 
