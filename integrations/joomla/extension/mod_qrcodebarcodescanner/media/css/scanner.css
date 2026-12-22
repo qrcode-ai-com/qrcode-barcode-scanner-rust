@@ -1,117 +1,413 @@
-/* The scanner takes the theme's fonts and colors; only spacing and borders are its own. */
+/* The scanner takes the page's font, text colour and background. Its filled buttons take the
+   colours and the corner radius of the theme's own primary button: theme.js measures them, checks
+   that their text can be read, and sets the --qrbs-* values used here. The WordPress plugin and
+   the Joomla module ship this same file. */
 .qrbs {
+  --qrbs-line: color-mix(in srgb, currentColor 22%, transparent);
+  --qrbs-soft: color-mix(in srgb, currentColor 5%, transparent);
+  --qrbs-mark: #e0287a;
+  --qrbs-mark-end: #6a4fd8;
+  --qrbs-mark-edge: #fff;
+  --qrbs-corner: var(--qrbs-radius, 0.5em);
+  /* Boxes follow the buttons: square with a square theme, never rounder than 0.875em. */
+  --qrbs-box: min(var(--qrbs-corner) * 1.6, 0.875em);
+  position: relative;
   display: grid;
-  gap: 1em;
-  padding: 1.25em;
-  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-  border-radius: 0.75em;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875em;
+  min-width: 0;
+  line-height: 1.5;
+  text-align: start;
 }
 
+.qrbs[data-qrbs-scheme="light"] {
+  color-scheme: light;
+}
+
+.qrbs[data-qrbs-scheme="dark"] {
+  --qrbs-mark: #43dfd2;
+  --qrbs-mark-end: #a98bff;
+  --qrbs-mark-edge: #070a16;
+  color-scheme: dark;
+}
+
+.qrbs *,
+.qrbs *::before {
+  box-sizing: border-box;
+}
+
+.qrbs [hidden],
+.qrbs__result[data-state="idle"],
+.qrbs__detections:empty,
+.qrbs__report:has(pre:empty) {
+  display: none !important;
+}
+
+.qrbs :is(.qrbs__lead, .qrbs__actions, .qrbs__controls, .qrbs__summary, .qrbs__privacy,
+  .qrbs__meta, .qrbs__text, .qrbs__note, .qrbs__item-actions, .qrbs__credit) {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- the start area */
+
 .qrbs__drop {
-  padding: 1em;
-  border: 2px dashed color-mix(in srgb, currentColor 28%, transparent);
-  border-radius: 0.5em;
+  padding: 1.25em 1em;
+  border: 2px dashed var(--qrbs-line);
+  border-radius: var(--qrbs-box);
   text-align: center;
 }
 
-.qrbs__drop--over {
+.qrbs--over .qrbs__drop,
+.qrbs--over .qrbs__source {
   border-color: currentColor;
+  background: var(--qrbs-soft);
 }
 
-.qrbs__lead,
-.qrbs__actions,
-.qrbs__controls,
-.qrbs__summary,
-.qrbs__meta,
-.qrbs__note,
-.qrbs__item-actions,
-.qrbs__credit {
-  margin: 0;
+/* A scan frame around the corner of a QR code: a drawing, silent for screen readers. */
+.qrbs .qrbs__art {
+  display: block;
+  width: 2.5em;
+  height: 2.5em;
+  margin: 0 auto 0.75em;
+  overflow: visible;
+}
+
+.qrbs__art-frame {
+  fill: none;
+  stroke: var(--qrbs-accent, currentColor);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+}
+
+.qrbs__art-code {
+  fill: currentColor;
+  fill-rule: evenodd;
 }
 
 .qrbs__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5em;
-  margin-top: 0.75em;
+  gap: 0.625em;
 }
 
-.qrbs__button {
+.qrbs .qrbs__lead + .qrbs__actions {
+  margin-top: 1em;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+/* Outlined until theme.js has measured the page, so that no other colour shows first. */
+.qrbs .qrbs__button {
   position: relative;
-  display: inline-block;
-  padding: 0.5em 1em;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 2.75em;
+  margin: 0;
+  padding: 0.5em 1.1em;
+  border: 1px solid var(--qrbs-accent, currentColor);
+  border-radius: var(--qrbs-corner);
+  background: var(--qrbs-accent, transparent);
+  box-shadow: none;
+  color: var(--qrbs-ink, inherit);
+  font: inherit;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
 }
 
-.qrbs__button--quiet {
-  font-weight: 400;
+.qrbs .qrbs__button:hover {
+  border-color: var(--qrbs-hover, currentColor);
+  background: var(--qrbs-hover, var(--qrbs-soft));
 }
 
-.qrbs__button:focus-within {
-  outline: 2px solid currentColor;
+.qrbs .qrbs__button--quiet {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+}
+
+.qrbs .qrbs__button--quiet:hover {
+  border-color: currentColor;
+  background: var(--qrbs-soft);
+}
+
+.qrbs .qrbs__button:focus-within,
+.qrbs .qrbs__button:focus-visible,
+.qrbs select:focus-visible,
+.qrbs summary:focus-visible {
+  outline: 2px solid var(--qrbs-text, currentColor);
   outline-offset: 2px;
 }
 
 /* The real input stays in the page for keyboards and screen readers, over its label. */
-.qrbs__input {
+.qrbs .qrbs__input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
   opacity: 0;
   cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- the image that was read */
+
+.qrbs__result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75em;
+  min-width: 0;
+}
+
+/* The picture takes two fifths of the row. In a scanner narrower than about 480 px it goes above the
+   text, at full width: the bases below are nothing in a wide row, and more than all of a narrow one. */
+.qrbs__source {
+  --qrbs-turn: calc((28em - 100%) * 999);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875em;
+  padding: 0.75em;
+  border: 1px solid var(--qrbs-line);
+  border-radius: var(--qrbs-box);
+  background: var(--qrbs-soft);
+}
+
+.qrbs__picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 2 1 var(--qrbs-turn);
+  justify-items: center;
+  min-width: 0;
+  line-height: 0;
+}
+
+/* The picture and its outlines share one box, with the proportions of the picture that view.js sets:
+   the outlines fall on the codes at every size. The height leaves the first code in view. */
+.qrbs .qrbs__preview,
+.qrbs .qrbs__marks {
+  display: block;
+  grid-area: 1 / 1;
+  width: min(100%, min(17em, 36vh) * var(--qrbs-ratio, 1));
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: calc(var(--qrbs-box) * 0.6);
+  aspect-ratio: var(--qrbs-ratio, 1);
+}
+
+.qrbs .qrbs__preview {
+  background: #fff;
+}
+
+.qrbs__marks path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.qrbs__mark {
+  stroke: var(--qrbs-mark);
+  stroke-width: 2.5px;
+}
+
+.qrbs__mark-edge {
+  stroke: var(--qrbs-mark-edge);
+  stroke-width: 5px;
+}
+
+/* The scan line of a barcode, inside its bars, with a dot at each end. */
+.qrbs__from {
+  stop-color: var(--qrbs-mark);
+}
+
+.qrbs__to {
+  stop-color: var(--qrbs-mark-end);
+}
+
+.qrbs__line-edge,
+.qrbs__dot-edge {
+  stroke: var(--qrbs-mark-edge);
+  stroke-width: 5px;
+}
+
+.qrbs__dot-edge {
+  stroke-width: 10px;
+}
+
+.qrbs__line {
+  stroke-width: 2.5px;
+}
+
+.qrbs__dot {
+  stroke-width: 6.5px;
+}
+
+.qrbs__about {
+  display: grid;
+  flex: 3 1 var(--qrbs-turn);
+  gap: 0.25em;
+  justify-items: start;
+  min-width: 0;
+}
+
+.qrbs__summary {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.qrbs__result[data-state="result"] .qrbs__summary {
+  font-size: 1.125em;
+}
+
+.qrbs__privacy,
+.qrbs__meta,
+.qrbs__note,
+.qrbs__credit {
+  color: var(--qrbs-muted, inherit);
+  font-size: 0.875em;
+}
+
+/* The site a link opens, when its text writes another one: as strong as the text itself. */
+.qrbs__opens {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* The sentence of a finished reading: not beside a file or an engine that failed. */
+.qrbs__result[data-state="error"] .qrbs__privacy {
+  display: none;
+}
+
+.qrbs .qrbs__again {
+  min-height: 2.5em;
+  margin-top: 0.4em;
+  font-size: 0.875em;
+}
+
+/* Nothing was read: choosing another image is the next step, so its button is the filled one. */
+.qrbs__result:is([data-state="empty"], [data-state="error"]) .qrbs__again {
+  border-color: var(--qrbs-accent, currentColor);
+  background: var(--qrbs-accent, transparent);
+  color: var(--qrbs-ink, inherit);
+}
+
+.qrbs__result:is([data-state="empty"], [data-state="error"]) .qrbs__again:hover {
+  background: var(--qrbs-hover, var(--qrbs-soft));
+}
+
+/* ---------------------------------------------------------------- one card for each code */
+
+.qrbs .qrbs__detections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qrbs .qrbs__detection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35em;
+  min-width: 0;
+  margin: 0;
+  padding: 0.875em 1em;
+  border: 1px solid var(--qrbs-line);
+  border-radius: var(--qrbs-box);
+}
+
+.qrbs .qrbs__text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* An address reads left to right, on the side where the page's own lines start. */
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.qrbs__text strong,
+.qrbs__opens strong {
+  font-weight: 700;
+}
+
+.qrbs__item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.qrbs .qrbs__detection .qrbs__item-actions {
+  margin-top: 0.4em;
+}
+
+.qrbs__item-actions .qrbs__button {
+  font-size: 0.9375em;
+}
+
+.qrbs__copy--done::before {
+  content: "";
+  width: 0.35em;
+  height: 0.7em;
+  margin-block-start: -0.15em;
+  margin-inline-end: 0.55em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------- under the results */
+
+.qrbs .qrbs__credit a {
+  color: inherit;
 }
 
 .qrbs__controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.35em 0.6em;
 }
 
-.qrbs__result[data-state="error"] .qrbs__summary {
-  font-weight: 600;
+.qrbs .qrbs__controls label {
+  margin: 0;
+  color: var(--qrbs-muted, inherit);
+  font: inherit;
 }
 
-.qrbs__detections {
-  display: grid;
-  gap: 0.75em;
-  margin: 0.75em 0 0;
-  padding-left: 1.25em;
+.qrbs .qrbs__controls select {
+  width: auto;
+  max-width: 100%;
+  min-height: 2.25em;
+  margin: 0;
+  padding: 0.25em 0.5em;
+  border: 1px solid var(--qrbs-line);
+  border-radius: min(var(--qrbs-corner), 0.75em);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
 }
 
-.qrbs__detection {
-  display: grid;
-  gap: 0.35em;
+.qrbs .qrbs__controls option {
+  background: Canvas;
+  color: CanvasText;
 }
 
-.qrbs__meta {
-  font-size: 0.875em;
-  opacity: 0.8;
-}
-
-.qrbs__text {
-  display: block;
-  overflow-wrap: anywhere;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-.qrbs__note {
-  font-size: 0.875em;
-}
-
-.qrbs__item-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75em;
-}
-
-.qrbs__copy {
+.qrbs__report summary {
   cursor: pointer;
 }
 
@@ -119,10 +415,111 @@
   max-height: 24em;
   overflow: auto;
   font-size: 0.8em;
+  text-align: left;
   white-space: pre-wrap;
+  direction: ltr;
 }
 
-.qrbs__credit {
-  font-size: 0.875em;
-  opacity: 0.85;
+/* Read by screen readers, never drawn. */
+.qrbs .qrbs__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A button that theme.js measures for a moment. Its radius is in a layer: any rule of the page wins
+   over it, so that theme.js sees it again only when nothing on the page rounds or squares buttons. */
+.qrbs__probe {
+  position: absolute !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+@layer qrbs {
+  .qrbs__probe {
+    border-radius: 7.25px;
+  }
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .qrbs .qrbs__button {
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .qrbs__art-frame {
+    transition: transform 0.18s ease-out;
+  }
+
+  /* The frame opens a little for the image that is about to be dropped. */
+  .qrbs--over .qrbs__art-frame {
+    transform: scale(1.14);
+  }
+
+  .qrbs__source,
+  .qrbs__detection {
+    animation: qrbs-in 0.22s ease-out;
+  }
+
+  .qrbs__marks {
+    animation: qrbs-show 0.3s ease-out;
+  }
+
+  .qrbs__result:is([data-state="loading"], [data-state="scanning"]) .qrbs__summary::before {
+    content: "";
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-inline-end: 0.5em;
+    border: 2px solid var(--qrbs-line);
+    border-block-start-color: currentColor;
+    border-radius: 50%;
+    vertical-align: -0.1em;
+    animation: qrbs-turn 0.9s linear infinite;
+  }
+}
+
+@keyframes qrbs-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes qrbs-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes qrbs-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (forced-colors: active) {
+  .qrbs__art-frame {
+    stroke: currentColor;
+  }
+
+  .qrbs__mark {
+    stroke: Highlight;
+  }
+
+  .qrbs__mark-edge,
+  .qrbs__line-edge,
+  .qrbs__dot-edge {
+    stroke: Canvas;
+  }
+
+  .qrbs__from,
+  .qrbs__to {
+    stop-color: Highlight;
+  }
 }

@@ -25,8 +25,9 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 export const EXPECTED_FILES = [
   'LICENSE', 'LICENSE-NOTES.txt', 'PROVENANCE.json',
-  'assets/scanner/engine.js', 'assets/scanner/results.js', 'assets/scanner/scanner.css',
-  'assets/scanner/view.js', 'assets/scanner/worker.js',
+  'assets/scanner/engine.js', 'assets/scanner/picture.js', 'assets/scanner/results.js',
+  'assets/scanner/scanner.css', 'assets/scanner/theme.js', 'assets/scanner/view.js',
+  'assets/scanner/worker.js',
   ...['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
     'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `${VENDOR}/${name}`),

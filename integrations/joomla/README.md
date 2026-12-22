@@ -15,14 +15,14 @@ Add a QR code and barcode scanner to a Joomla page. A visitor chooses an image o
 
 You need Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
 
-1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.6/pkg_qrcodebarcodescanner-0.1.6.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
+1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
 2. In the Joomla administrator, open **System › Install › Extensions** and drop the zip under **Upload Package File**.
 3. Open **Content › Site Modules** and open **QR Code & Barcode Scanner**. Choose a **Position** (for the Cassiopeia template, `main-top` is above the article), set **Status** to **Published**, choose the pages under **Menu Assignment**, then **Save & Close**.
 
 To update later, open **System › Update › Extensions**. Your module settings are kept.
 
 <p align="center">
-  <img src="listing-assets/module-visitor.png" alt="The scanner module on a Joomla 6.2 page with the Cassiopeia template, after reading an image: a QR code with the link https://qrc-ai.com/76xMa, shown as text with Copy text and Open link, and a Code 128 barcode with the text STOCK-4827" width="80%">
+  <img src="listing-assets/module-visitor.png" alt="The scanner module on the Joomla 6.2 site of an invented gallery, with the Cassiopeia template in blue and turquoise, after reading the photo of a placard: the photo with its QR code outlined, 1 code found, then a card with the link https://qrcode-ai.com/barcode-scanner and the Copy text and Open link buttons" width="80%">
 </p>
 
 ## Try it with a known result
@@ -69,11 +69,13 @@ How do I add a QR code and barcode scanner to a Joomla page, and where are the i
 
 | Setting | What it does |
 | --- | --- |
-| **Profile chosen first** | `full` is the most thorough, `fast` suits clear images, `frame` is the quickest. The visitor can change it. |
+| **Reading mode chosen first** | **Thorough** is for difficult images, **Fast** for clear ones, **Quickest** for very clear ones. The visitor can change it under the results. |
 | **Show the full report** | Adds a section with the engine's complete JSON report. |
 | **Show a credit line** | Off by default. When on, it names the open-source engine and links once to the QR Code AI website. |
 
-The module reads PNG, JPEG, WebP and GIF images. A decoded link is shown as text with an **Open link** button, and is never opened by itself. Hidden or direction-changing characters are shown by their code point, so a disguised address stands out.
+The module reads PNG, JPEG, WebP and GIF images. After a scan, the picture stays in view with each code marked on it, above one card per code. A decoded link is shown as text, its site in bold, with an **Open link** button, and is never opened by itself. When the text writes the site in another way than the browser, such as letters of another alphabet that look like Latin ones, the card names the site the link really opens. Hidden or direction-changing characters are shown by their code point, so a disguised address stands out, and an address that holds one, a user name or a password has no **Open link** button.
+
+The buttons take the colour and corners of your template's main button. When its text would be hard to read, under 4.5 to 1, the module uses its own colours. It follows a light or a dark page.
 
 The texts are in British English. Change or translate them with a Joomla language override.
 
@@ -119,6 +121,7 @@ Open **System › Manage › Extensions**, search for **QR Code & Barcode Scanne
 
 ## What changed
 
+- **0.1.7**: a new look. The picture that was read stays in view with each code marked on it, each code has its own card, and the site of a link is in bold. The buttons take the colour and corners of your template when its text is readable on them. The reading mode moves under the results, with plain names, and each message says what to do next. A link in look-alike letters names the site it really opens, and an address with an invisible character, a user name or a password is no longer a link. Your settings are kept, and the engine is still 0.14.0.
 - **0.1.6**: the page shows `GS1 DataBar Limited` for that format, which had its technical name.
 - **0.1.5**: engine 0.14.0.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
@@ -135,9 +138,11 @@ npm ci --ignore-scripts
 npm run build
 npm run inspect
 npm test
+node node_modules/playwright/cli.js install chromium
+npm run test:page
 ```
 
-`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.6.zip` and the update file [updates.xml](updates.xml), which holds its SHA-256. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, then uninstalls it.
+`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.7.zip` and the update file [updates.xml](updates.xml), which holds its SHA-256. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, then uninstalls it.
 
 ## Licensing
 

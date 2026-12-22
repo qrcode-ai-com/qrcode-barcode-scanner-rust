@@ -14,7 +14,7 @@ Add a QR code and barcode scanner to any WordPress page, with a block or a short
 In the WordPress Plugin Directory the plugin is called **QR Code AI – QR & Barcode Scanner**.
 
 <p align="center">
-  <img src="directory-assets/screenshot-1.png" alt="The QR code and barcode scanner block on a yellow WordPress shop page: it read the photo of a parcel label, a QR code with the link https://qrc-ai.com/76xMa and a Code 128 barcode with STOCK-4827, each with a Copy text button" width="80%">
+  <img src="directory-assets/screenshot-1.png" alt="The QR code and barcode scanner block on a yellow WordPress shop page after reading the photo of a parcel label: the photo with both codes marked, then a card for the QR code with the link https://qrc-ai.com/76xMa and one for the Code 128 barcode with STOCK-4827, each with a blue Copy text button" width="80%">
 </p>
 
 ## Install
@@ -39,14 +39,14 @@ The block settings and the shortcode choose the same three things:
 
 | Setting | Shortcode | What it does |
 | --- | --- | --- |
-| Reading mode | `profile="full"`, `"fast"` or `"frame"` | The mode offered first: thorough, fast or quickest. The visitor can change it. |
+| Reading mode | `profile="full"`, `"fast"` or `"frame"` | The mode chosen first: thorough, fast or quickest. The visitor can change it under the results. |
 | Full report | `report="yes"` | Shows the engine's complete JSON report under the results. |
 | Credit line | `credit="yes"` | Shows a sentence with links to QR Code AI. It is off unless you turn it on. |
 
 For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 
 <p align="center">
-  <img src="directory-assets/screenshot-2.png" alt="The scanner block selected in the WordPress editor, beside a parcel photo on a yellow page, with its settings: Reading mode chosen first, Show the full report and Show a credit line" width="80%">
+  <img src="directory-assets/screenshot-2.png" alt="The scanner block selected in the WordPress editor, beside the photo of a boarding pass on a blue airline page: it shows the orange Choose an image button a visitor gets, with its settings on the right: Reading mode chosen first, Show the full report and Show a credit line" width="80%">
 </p>
 
 <!-- qrcode-ai-readme-actions:v2 -->
@@ -92,10 +92,13 @@ To make your own test, create a [QR code from a link](https://qrcode-ai.com/en-U
 ## What a visitor sees
 
 - PNG, JPEG, WebP and GIF images are read. Another type is refused with a message that names the four.
-- Each code shows its format, its kind (link, text, Wi-Fi network and others) and its exact text.
+- The picture stays in view with each code marked on it, and says that it was never uploaded.
+- Each code has a card with its format, its kind (link, text, Wi-Fi network and others) and its exact text. The site of a link is in bold.
 - A link is never opened by itself. It gets an **Open link** button, with a reminder to read the address first.
-- Invisible or direction-changing characters are shown by their code point, so a disguised address stands out. **Copy text** keeps the exact text.
-- When no code is found, the page says so and suggests a sharper, closer photo.
+- A link whose text writes its site in another way than the browser, such as letters of another alphabet that look like Latin ones, names the site it really opens under the text.
+- Invisible or direction-changing characters are shown by their code point, so a disguised address stands out. An address that holds one, or a user name such as `https://bank.example@other.example/`, has no **Open link** button. **Copy text** keeps the exact text.
+- When no code is found, the page says so and suggests a sharper, closer photo, or another reading mode.
+- The buttons take the colour and the corners of the theme's own buttons, on a light or a dark page. When a text on them would be under 4.5 to 1, the scanner uses its own colours.
 
 This plugin reads images and photos, not a live camera. For a live camera, use the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). On a phone, the free app reads [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 

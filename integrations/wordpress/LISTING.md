@@ -46,8 +46,8 @@ A tag that is already published is refused. A mistake is fixed by a new version.
 | Screenshots | `directory-assets/screenshot-1.png` to `screenshot-3.png`, one per caption of `readme.txt` |
 | Live Preview button | `directory-assets/blueprints/blueprint.json`. A committer turns it on once, in the **Advanced** view of the plugin page |
 
-The screenshots are pictures of a real run, on the site of an invented citrus shop. To take them
-again:
+The screenshots are pictures of real runs, on the sites of three invented brands: a citrus shop, an
+airline and a cafe. To take them again:
 
 ```sh
 npm run build
