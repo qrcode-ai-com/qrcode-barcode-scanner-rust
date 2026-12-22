@@ -98,6 +98,7 @@ export const cards = (page) => page.evaluate(() => [...document.querySelectorAll
   copies: [...card.querySelectorAll('button.copy')].map((button) => button.textContent),
   open: [...card.querySelectorAll('a')].map((link) => ({ href: link.getAttribute('href'), target: link.target,
     rel: link.rel, label: link.firstChild.textContent })),
+  mark: card.querySelector('.card-actions > .mark[alt=""]')?.naturalWidth > 0,
 })));
 
 // The outlines, in pixels of the image, and whether their layer covers it.
@@ -381,6 +382,9 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
     const texts = [['qr_code', 'javascript:alert(document.domain)', null], ['qr_code', '<img src=x onerror="window.injected = true">', null],
       ['qr_code', 'data:text/html,<script>window.injected = true</script>', null], ['data_matrix', 'https://example.com/a b', null],
       ['aztec', ' https://example.com/', null], ['qr_code', 'https://bank.example@other.example/x', 'Open other.example'],
+      ['qr_code', 'https://qrcode-ai.com/barcode-scanner', 'Open qrcode-ai.com', true], ['qr_code', 'https://qrcode-ai.com.example/', 'Open qrcode-ai.com.example'],
+      ['qr_code', 'https://qrcode-ai.com@other.example/', 'Open other.example'], ['qr_code', 'http://qrcode-ai.com/', 'Open qrcode-ai.com'],
+      ['qr_code', 'https://qrcode-ai.com:8443/', 'Open qrcode-ai.com:8443'], ['qr_code', 'https://qrc-ai.com/76xMa', 'Open qrc-ai.com'],
       ['qr_code', 'HTTP://EXAMPLE.COM/A', 'Open example.com'], ['code128', '', null], ['future_code', long, null]];
     const { context, page, errors } = await opened({ init: [clipboard('api'), standIn(reportOf(kinds.map(([payload, text]) => ({ symbology: 'qr_code', content: { text }, payload }))))] });
     await lastScan(page, 0);
@@ -400,11 +404,13 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
     await lastScan(page, before);
     const hostile = await cards(page);
     check(hostile.length === texts.length && texts.every(([, text], index) => (hostile[index].text ?? '') === text && hostile[index].elements === 0) &&
-      await page.evaluate(() => window.injected === undefined && document.querySelectorAll('#detections img, #detections script').length === 0), 'markup and scripts in a code are shown as text');
+      await page.evaluate(() => window.injected === undefined && document.querySelectorAll('#detections img:not(.mark), #detections script').length === 0), 'markup and scripts in a code are shown as text');
     for (const [index, [, text, label]] of texts.entries()) {
       check((hostile[index].open[0]?.label ?? null) === label && hostile[index].open.length === (label === null ? 0 : 1), `${JSON.stringify(text.slice(0, 48))}: ${label ?? 'no link'}`);
     }
-    check(hostile[7].text === null && hostile[7].copies.length === 0 && hostile[8].format === 'future_code' && hostile[8].scrolls, 'a code without text has no Copy, a new format keeps its own name, a long text scrolls in its card');
+    check(texts.every(([, , , ours = false], index) => hostile[index].mark === ours), 'the logo stands beside a link to https://qrcode-ai.com, and beside no other');
+    const [bare, late] = hostile.slice(-2);
+    check(bare.text === null && bare.copies.length === 0 && late.format === 'future_code' && late.scrolls, 'a code without text has no Copy, a new format keeps its own name, a long text scrolls in its card');
     check((await outlines(page)).shapes.length === 0, 'an unusable geometry draws nothing');
     await page.evaluate(() => { window.answer = { ...window.answer, detections: [], trace: { budget_exhausted: true } }; });
     before = await scanCount(page);

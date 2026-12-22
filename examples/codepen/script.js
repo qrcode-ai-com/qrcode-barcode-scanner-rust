@@ -25,11 +25,11 @@
   const LOADER_URL = `${PACKAGE_URL}auto.js`;
   // wasm.sha256 of the package's build-info.json at 0.14.1.
   const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
-  // The pictures of the gallery, at one commit of the repository: jsDelivr serves the same bytes
-  // from it for ever, and lets a page on another site read them. index.html holds the SHA-256 of
-  // each picture, and the page scans no other bytes.
+  // The pictures of the gallery, at one commit of the repository: the bytes behind this address
+  // never change, and jsDelivr lets a page on another site read them. index.html holds the SHA-256
+  // of each picture, and the page scans no other bytes.
   const PICTURES_URL =
-    'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@0000000000000000000000000000000000000000/docs/assets/scenes/';
+    'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@5a2ea7bd652767737b4102880e01f847e4e851a0/docs/assets/scenes/';
   // 0: no time budget, so a scan always runs to its end and a report is never cut short.
   const BUDGET_MS = 0;
   const WORKER_START_MS = 60000;
@@ -584,6 +584,10 @@ function webAddress(text) {
   try { return new URL(text); } catch { return null; }
 }
 
+// The logo stands beside links to this exact origin only: not to a name that looks like it, and
+// not to the short-link host qrc-ai.com, whose links can lead anywhere.
+const HOME = 'https://qrcode-ai.com';
+
 // The list is complete when the time budget cut nothing and no capacity left a read or a content
 // out. Only then does an empty list prove that the image holds no code this profile can read.
 function isComplete(report) {
@@ -881,6 +885,11 @@ function startPage({ engine, openPicture, pictureUrl }) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer nofollow';
       link.append(element('span', 'offstage', ' in a new tab'));
+      if (address.origin === HOME) {
+        const mark = document.querySelector('.brand img').cloneNode(); // the logo of the header
+        mark.className = 'mark';
+        actions.append(mark);
+      }
       actions.append(link);
     }
     actions.append(copyButton(text, value, fields.length > 0 ? 'Copy all' : 'Copy',

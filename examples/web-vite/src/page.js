@@ -92,6 +92,10 @@ function webAddress(text) {
   try { return new URL(text); } catch { return null; }
 }
 
+// The logo stands beside links to this exact origin only: not to a name that looks like it, and
+// not to the short-link host qrc-ai.com, whose links can lead anywhere.
+const HOME = 'https://qrcode-ai.com';
+
 // The list is complete when the time budget cut nothing and no capacity left a read or a content
 // out. Only then does an empty list prove that the image holds no code this profile can read.
 function isComplete(report) {
@@ -389,6 +393,11 @@ export function startPage({ engine, openPicture, pictureUrl }) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer nofollow';
       link.append(element('span', 'offstage', ' in a new tab'));
+      if (address.origin === HOME) {
+        const mark = document.querySelector('.brand img').cloneNode(); // the logo of the header
+        mark.className = 'mark';
+        actions.append(mark);
+      }
       actions.append(link);
     }
     actions.append(copyButton(text, value, fields.length > 0 ? 'Copy all' : 'Copy',

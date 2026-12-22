@@ -210,9 +210,15 @@ html, body { overflow-x: clip; }
 /* Beside named fields, the exact text is the source they come from. */
 .fields + .value { margin-top: 0; padding-top: 0.625rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.8125rem; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.875rem; }
+.mark { align-self: center; width: 2.5rem; height: 2.5rem; }
 .card .button { min-height: 2.75rem; padding: 0.25rem 1rem; border-radius: 0.75rem; }
 .card .open { display: block; border-color: transparent; background: var(--press); color: #ffffff; overflow: hidden; line-height: 2.125; text-overflow: ellipsis; white-space: nowrap; }
 .card .open:hover { background: var(--press-over); }
+/* On a phone the logo, Open and Copy keep to one line. */
+@media (max-width: 40rem) {
+  .mark { width: 1.75rem; height: 1.75rem; }
+  .mark ~ .button { padding-inline: 0.625rem; }
+}
 .copy > span:first-child { min-width: 3.5em; text-align: center; }
 .copy[data-done="true"] { border-color: var(--linear); background: var(--linear); color: #ffffff; }
 .copy[data-done="false"] { border-color: var(--bad); color: var(--bad); }
