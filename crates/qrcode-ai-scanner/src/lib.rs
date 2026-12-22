@@ -133,7 +133,7 @@ pub mod fuzzing {
     }
 }
 
-/// Reusable QR code and barcode scanner — configure once, scan many. `Send +
+/// Reusable QR code and barcode scanner: configure once, scan many. `Send +
 /// Sync`, no interior state: share one instance across threads freely.
 ///
 /// ```
