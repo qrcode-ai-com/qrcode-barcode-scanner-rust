@@ -186,7 +186,7 @@ jobs:
           docker exec obs zypper --non-interactive install --no-recommends rpm-build rpmlint \
             cargo-packaging libxml2-tools
           docker exec obs rpmspec -P /recipe/qrcode-barcode-scanner.spec | tee expanded.spec
-          grep -qE '^Version: +0\.14\.0$' expanded.spec
+          test "$(awk '/^Version:/ {print $2}' expanded.spec)" = 0.14.1
           grep -qE '^License: +MIT AND Apache-2\.0' expanded.spec
           docker exec obs rpmlint /recipe/qrcode-barcode-scanner.spec
           docker exec obs xmllint --noout /recipe/_service
