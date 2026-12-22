@@ -116,10 +116,11 @@ image, in a new virtual environment with
 [`scripts/python-host-consumer.py`](../../scripts/python-host-consumer.py), which gives
 [`tools/run_notebook.py`](tools/run_notebook.py) as the scan command. The `tools/` folder is not
 pushed to Kaggle. What each cell prints must be what the committed notebook stores, except the lines
-that name the machine. The notebook installs the package itself, as on Kaggle; the three reports it
-saves are judged by the
-[destination acceptance](../../distribution/acceptance/README.md) contract, and after its last
-cell the package must no longer import in that environment. This workflow does not start a run on
+that name the machine. The notebook installs the package itself, as on Kaggle, and must save its three
+reports of the parcel. For that run only, one more cell scans the label of the
+[destination acceptance](../../distribution/acceptance/README.md) contract with the same installed
+package, and the contract judges those three reports. After the last cell the package must no longer
+import in that environment. This workflow does not start a run on
 Kaggle: [`LISTING.md`](LISTING.md) says how the public copy is updated and checked.
 
 ## How it works
