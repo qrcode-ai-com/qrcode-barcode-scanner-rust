@@ -483,11 +483,27 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
 
   // 8. A server that answers with something else in place of a picture.
   for (const [what, reply] of [['a web page', { contentType: 'text/html', body: '<!doctype html><title>asleep</title>' }],
-    ['other bytes', { contentType: 'image/jpeg', body: Buffer.from('not the picture') }], ['HTTP 503', { status: 503, body: '' }]]) {
-    const { context, page, errors } = await opened({ init: [standIn(TWO)], route: { pattern: '**/parcel.jpg', handler: (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, ...reply }) } });
+    ['other bytes', { contentType: 'image/jpeg', body: Buffer.from('not the picture') }], ['HTTP 404', { status: 404, body: '' }], ['nothing at all', null]]) {
+    const { context, page, errors } = await opened({ init: [standIn(TWO)], route: { pattern: '**/parcel.jpg', handler: (route) => (reply === null ? route.abort() : route.fulfill({ headers: { 'access-control-allow-origin': '*' }, ...reply })) } });
     const read = await lastScan(page, 0);
-    check(read.state === 'error' && read.report === null && read.summary.startsWith('The picture did not load') && read.summary.includes('Reload the page') && !/QRS|not an image/.test(read.summary) && errors.length === 0,
+    check(read.state === 'error' && read.report === null && read.summary.startsWith('The picture did not load') && read.summary.includes('Reload the page') && !/QRS|not an image|fetch/i.test(read.summary) && errors.length === 0,
       `${what} in place of a picture: ${read.summary}`);
+    check(await page.evaluate(() => getComputedStyle(document.getElementById('photo'), '::before').content) === '"Drop an image here"' && !await page.locator('#preview-image').isVisible(),
+      'in place of the picture, the page asks for an image');
+    // The scanner itself has loaded: an image of the visitor is still scanned.
+    const before = await scanCount(page);
+    await page.setInputFiles('#file', fixture);
+    check((await lastScan(page, before)).state === 'result' && await page.locator('#preview-image').isVisible(), 'an image of the visitor is scanned all the same');
+    await context.close();
+  }
+
+  // The gallery without its small pictures: a plain tile above each name, never a broken image.
+  {
+    const { context, page } = await opened({ init: [standIn(TWO)], route: { pattern: '**/*-thumb.webp', handler: (route) => route.fulfill({ status: 404, body: '' }) } });
+    await lastScan(page, 0);
+    await page.waitForFunction(() => [...document.querySelectorAll('.picture img')].every((image) => image.complete && image.naturalWidth === 480), null, { timeout: 10000 }).catch(() => {});
+    const tiles = await page.evaluate(() => [...document.querySelectorAll('.picture img')].map((image) => [image.naturalWidth, Math.round((image.clientWidth / image.clientHeight) * 10)]));
+    check(tiles.length === 8 && tiles.every(([width, ratio]) => width === 480 && ratio === 15), `without its small pictures the gallery shows ${tiles.length} plain tiles`);
     await context.close();
   }
 

@@ -52,14 +52,6 @@ const unfold = () => {
 wide.addEventListener('change', unfold);
 unfold();
 
-const pictureUrl = (name, small) => `${import.meta.env.BASE_URL}scenes/${name}${small ? '-thumb.webp' : '.jpg'}`;
+const pictureUrl = (name, small) => `${import.meta.env.BASE_URL}scenes/2026-12-22/${name}${small ? '-thumb.webp' : '.jpg'}`;
 
-startPage({
-  engine: loadEngine(),
-  pictureUrl,
-  async openPicture(name) {
-    const response = await fetch(pictureUrl(name, false));
-    if (!response.ok) throw new Error(`the server answered HTTP ${response.status}`);
-    return response.blob();
-  },
-});
+startPage({ engine: loadEngine(), pictureUrl });

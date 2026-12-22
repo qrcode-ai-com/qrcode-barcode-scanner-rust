@@ -102,7 +102,14 @@ html, body { overflow-x: clip; }
   overflow: hidden; border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shade);
 }
 .photo img { display: block; width: 100%; height: 100%; }
-.photo.unseen { width: 100%; aspect-ratio: 3; box-shadow: none; }
+/* Without a picture to show, its place says what it is for. */
+.photo.unseen {
+  width: 100%; aspect-ratio: 3; border: 2px dashed var(--control); background: none; box-shadow: none;
+}
+.photo.unseen::before {
+  content: "Drop an image here"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--soft); font-size: 1.125rem; font-weight: 600;
+}
 #outlines { position: absolute; inset: 0; width: 100%; height: 100%; --px: 1; }
 #outlines g { cursor: pointer; }
 #outlines g * { fill: none; stroke-linejoin: round; stroke-linecap: round; }

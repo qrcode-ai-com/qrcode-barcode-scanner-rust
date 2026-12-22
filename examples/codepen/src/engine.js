@@ -25,11 +25,11 @@
   const LOADER_URL = `${PACKAGE_URL}auto.js`;
   // wasm.sha256 of the package's build-info.json at 0.14.1.
   const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
-  // The pictures of the gallery, at one commit of the repository: the bytes behind this address
-  // never change, and jsDelivr lets a page on another site read them. index.html holds the SHA-256
-  // of each picture, and the page scans no other bytes.
+  // The pictures of the gallery, on the site of this project, which lets a page on another site read
+  // them. The folder carries its date and its files never change. index.html holds the SHA-256 of
+  // each picture, and the page scans no other bytes.
   const PICTURES_URL =
-    'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@5a2ea7bd652767737b4102880e01f847e4e851a0/docs/assets/scenes/';
+    'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/2026-12-22/';
   // 0: no time budget, so a scan always runs to its end and a report is never cut short.
   const BUDGET_MS = 0;
   const WORKER_START_MS = 60000;
@@ -183,15 +183,7 @@
   function start() {
     const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
     showPackage();
-    startPage({
-      engine: loadEngine(),
-      pictureUrl,
-      async openPicture(name) {
-        const response = await fetch(pictureUrl(name, false));
-        if (!response.ok) throw new Error(`the server answered HTTP ${response.status}`);
-        return response.blob();
-      },
-    });
+    startPage({ engine: loadEngine(), pictureUrl });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

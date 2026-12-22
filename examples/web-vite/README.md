@@ -128,9 +128,9 @@ each one starts `qrscan` and hands you its report.
 
 ## Tests
 
-[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans an image through the page with the `fast`, `frame` and `full` profiles. [`test/page.mjs`](test/page.mjs) then uses the page as a visitor does and reads it as a search engine does. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main` and repeats the three scans at its public address. [LISTING.md](LISTING.md) has the steps for each public copy.
+[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans an image through the page with the `fast`, `frame` and `full` profiles. [`test/page.mjs`](test/page.mjs) then uses the page as a visitor does and reads it as a search engine does. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main`, repeats the three scans at its public address and reads there each picture that the CodePen demo takes from it. [LISTING.md](LISTING.md) has the steps for each public copy.
 
-The page shares its script, its styles and its pictures with the [CodePen demo](../codepen/README.md). After a change here, run `python3 examples/build-demos.py` from the repository root: it copies the pictures of `docs/assets/scenes/` and writes the shared parts of both pages.
+The page shares its script, its styles and its pictures with the [CodePen demo](../codepen/README.md). After a change here, run `python3 examples/build-demos.py` from the repository root: it copies the pictures of `docs/assets/scenes/` and writes the shared parts of both pages. The public Pen loads its pictures from this site, in `public/scenes/` under the date they were published. A folder stays there and its files never change; [new pictures](../codepen/LISTING.md#change-the-pictures) go in a new one.
 
 ## Licence
 

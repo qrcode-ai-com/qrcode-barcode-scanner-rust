@@ -200,11 +200,15 @@ The page loads these addresses, a large picture only when it is scanned, and not
 | `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/qrcode-barcode-scanner.js`, imported by `auto.js` | the exact version |
 | `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/qrcode-barcode-scanner_bg.wasm` | the version and SHA-256 `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3` |
 | `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/package.json` | the exact version |
-| `https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@COMMIT/docs/assets/scenes/`, the pictures of this repository at the commit written in `src/engine.js` | the commit, and the SHA-256 of each picture that is scanned |
+| `https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/DATE/`, the pictures of the gallery on the site of the [Vite example](../web-vite/README.md), in the dated folder written in `src/engine.js` | the SHA-256 of each picture that is scanned |
 
 The two JavaScript files are pinned by their version only: a browser cannot check the digest of
 a module it imports. The WebAssembly module, which holds the engine, is checked byte for byte;
 its digest is the `wasm.sha256` that the package's `build-info.json` records.
+
+A dated folder of pictures stays on the site and its files never change, because a saved Pen keeps
+asking for them. When a picture cannot be loaded, the page says why and still scans the visitor's
+own images.
 
 The public Pen keeps the version it was saved with. A fork keeps the version it was made from.
 
@@ -219,7 +223,7 @@ through the page with the three profiles and judges the reports. `test/pen.mjs` 
   codes its [list](../../docs/assets/scenes/scenes.json) gives;
 - the three searches and their comparison;
 - a dropped file, a pasted image, an image without a code, a file that is not an image, a phone photo
-  that its EXIF tag turns and a picture address that answers with something else;
+  that its EXIF tag turns and a picture address that answers with something else, or not at all;
 - the page with motion reduced, where nothing moves;
 - a file chosen while the scanner still loads, a browser that refuses the worker and a module whose
   bytes are not the pinned ones;
@@ -227,16 +231,40 @@ through the page with the three profiles and judges the reports. `test/pen.mjs` 
 - the first screen of seven windows, from 1920 pixels wide to 320, and the wide and low preview of an
   editor.
 
+The pictures come from the checkout, so a change is checked before the site serves it.
+[`pages.yml`](../../.github/workflows/pages.yml) then reads each one at its public address.
+
 It keeps a screenshot. `test/prefill.mjs` submits both prefill forms: every request to codepen.io
 is answered on the runner, never sent, and the three files it carries must equal the files of this
 folder byte for byte.
+
+### Try it with the pictures of your checkout
+
+The site serves new pictures only after their merge to `main`. Until then the Pen says that the
+picture did not load. `--scenes` gives it the pictures of a folder in place of the site's. From the
+repository root:
+
+```sh
+python3 -m http.server 4174 --bind 127.0.0.1 --directory examples/codepen &
+image=$(python3 scripts/destination-acceptance.py stage /tmp/codepen-input)
+cd tests/wasm-browser && npm ci
+node ../../examples/codepen/test/pen.mjs http://127.0.0.1:4174/ "$image" \
+  ../../examples/codepen/style.css /tmp/codepen-captures --channel chrome \
+  --scenes ../../docs/assets/scenes
+kill %1
+```
+
+The check leaves `screenshot.png` and `screenshot-dark.png` in `/tmp/codepen-captures`. Without
+`--scenes`, it checks the pictures at their public address. To use the page by hand with the
+pictures of your checkout, run the [Vite example](../web-vite/README.md): it is the same page and
+holds a copy of them.
 
 ## Privacy
 
 The page sends nothing about your image anywhere. By itself it asks only for the addresses
 above. The address in a code is asked for only when you press **Open**, without a referrer.
-They are all on jsDelivr, which sees those requests as it sees any visitor's; CodePen hosts the page
-itself. The Pen's description, on CodePen's page around the Pen, shows pictures served by
+They are on jsDelivr and GitHub Pages, which see those requests as they see any visitor's; CodePen
+hosts the page itself. The Pen's description, on CodePen's page around the Pen, shows pictures served by
 `raw.githubusercontent.com`; the Pen itself does not load them.
 
 ## License

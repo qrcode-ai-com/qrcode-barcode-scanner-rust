@@ -4,15 +4,15 @@
 //
 // First the checks this page shares with the Vite example, listed in examples/test/page-checks.mjs.
 // Then what is particular to a Pen:
-//   1. Every request outside URL is a pinned address: the package at its version, the pictures at
-//      one commit. The module, its loader and the engine's version are the published ones.
+//   1. Every request outside URL is a pinned address: the package at its version, the pictures in
+//      one dated folder. The module, its loader and the engine's version are the published ones.
 //   2. A page that cannot start a worker scans on the page instead.
 //   3. A module whose bytes are not the pinned ones is refused: nothing is scanned.
 //   4. A file chosen while the scanner still loads waits for it, then is scanned: no error between,
 //      and the first picture does not take its place.
 // It writes screenshot.png, the picture of the README, and screenshot-dark.png to OUT_DIR. With
-// --scenes, the pictures come from that folder in place of the network: they are checked before
-// they are published. Run it from a project that installed Playwright.
+// --scenes, the pictures come from that folder in place of the site: they are checked before the
+// site serves them. Run it from a project that installed Playwright.
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -35,7 +35,7 @@ const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwri
 const scenes = local ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../docs/assets/scenes');
 
 const PACKAGE = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
-const PICTURE = /^https:\/\/cdn\.jsdelivr\.net\/gh\/qrcode-ai-com\/qrcode-barcode-scanner-rust@[0-9a-f]{40}\/docs\/assets\/scenes\/[a-z]+(-thumb\.webp|\.jpg)$/;
+const PICTURE = /^https:\/\/qrcode-ai-com\.github\.io\/qrcode-barcode-scanner-rust\/scenes\/\d{4}-\d{2}-\d{2}\/[a-z]+(-thumb\.webp|\.jpg)$/;
 const WASM = `${PACKAGE}qrcode-barcode-scanner_bg.wasm`;
 const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
 const failures = [];

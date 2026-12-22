@@ -7,8 +7,10 @@ and keeps its own license, `MIT AND Apache-2.0`, which the page and the descript
 
 ## Update the Pen
 
-A Pen does not follow this folder. After a change here is merged, sign in as the Pen's owner and
-open the address above. Copy each file from the merged commit; on a Mac, `pbcopy` puts it on the
+A Pen does not follow this folder. After a change here is merged, first wait for the green run of
+[`pages.yml`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/pages.yml)
+on that merge: the Pen takes its pictures from the site this run publishes. Then sign in as the
+Pen's owner and open the address above. Copy each file from the merged commit; on a Mac, `pbcopy` puts it on the
 clipboard:
 
 | Place in CodePen | Value | Copy it with |
@@ -68,6 +70,12 @@ merge, then update the Pen as above.
 
 ## Change the pictures
 
-The Pen loads its pictures from one commit of this repository, through jsDelivr, and checks the
-SHA-256 of each one. Merge the new pictures of `docs/assets/scenes/` first. Then write the full hash
-of that commit of `main` in `PICTURES_URL`, in `src/engine.js`, and run the two programs above.
+The Pen loads its pictures from a dated folder of the site,
+`https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/DATE/`, and checks the SHA-256 of
+each one it scans. jsDelivr is not used for them: it refuses files of a repository larger than 50 MB.
+
+Put the new pictures in `docs/assets/scenes/`, then run `python3 examples/build-demos.py`. It stops
+and prints the line to add to `SCENE_SETS`, at its head: today's date and the SHA-256 of the
+pictures. Add it after the others, then run the two programs above. They make the new folder and
+write it in both pages. The older folders stay, because saved Pens still ask for them, and the
+program refuses a change in one. Merge, wait for the site, then update the Pen.

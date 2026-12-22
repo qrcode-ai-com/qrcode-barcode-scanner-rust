@@ -10,7 +10,7 @@ One folder, three public pages. They run the same files on engine 0.14.1.
 
 ## GitHub Pages
 
-Nothing to do by hand. A merge to `main` that changes this folder starts [`pages.yml`](../../.github/workflows/pages.yml): it builds the page, publishes it, opens it at its public address and scans an image with the three profiles.
+Nothing to do by hand. A merge to `main` that changes this folder starts [`pages.yml`](../../.github/workflows/pages.yml): it builds the page, publishes it, opens it at its public address and scans an image with the three profiles. It also reads the pictures there: the CodePen demo takes them from this site, so publish here first, then [update the Pen](../codepen/LISTING.md).
 
 **Check.** The last run of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/pages.yml> is green, and **What runs here** on the page reads `0.14.1`.
 

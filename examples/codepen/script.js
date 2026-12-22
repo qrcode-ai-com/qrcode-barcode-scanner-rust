@@ -25,11 +25,11 @@
   const LOADER_URL = `${PACKAGE_URL}auto.js`;
   // wasm.sha256 of the package's build-info.json at 0.14.1.
   const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
-  // The pictures of the gallery, at one commit of the repository: the bytes behind this address
-  // never change, and jsDelivr lets a page on another site read them. index.html holds the SHA-256
-  // of each picture, and the page scans no other bytes.
+  // The pictures of the gallery, on the site of this project, which lets a page on another site read
+  // them. The folder carries its date and its files never change. index.html holds the SHA-256 of
+  // each picture, and the page scans no other bytes.
   const PICTURES_URL =
-    'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@5a2ea7bd652767737b4102880e01f847e4e851a0/docs/assets/scenes/';
+    'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/2026-12-22/';
   // 0: no time budget, so a scan always runs to its end and a report is never cut short.
   const BUDGET_MS = 0;
   const WORKER_START_MS = 60000;
@@ -529,6 +529,8 @@ const REFUSED = {
   'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
 };
 const MAX_BYTES = 32 * 1024 * 1024;
+// An empty image of the size of the small pictures.
+const NO_PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'/%3E";
 
 // One line drawing per kind of content, in a 24 pixel square.
 const ICONS = {
@@ -696,7 +698,16 @@ async function copyText(text) {
 // The bytes of a picture of the gallery, once they are known to be that picture. A preview that went
 // to sleep can answer with a web page in its place: that is a picture that did not load, never one
 // the scanner refused.
-async function checkedPicture(blob, sha256) {
+async function openPicture(address, sha256) {
+  let response;
+  let blob;
+  try {
+    response = await fetch(address);
+    blob = await response.blob();
+  } catch {
+    throw new Error('its address could not be reached');
+  }
+  if (!response.ok) throw new Error(`the server answered HTTP ${response.status}`);
   if (!blob.type.startsWith('image/')) throw new Error('the server did not send the picture');
   if (globalThis.crypto?.subtle) { // browsers offer it on https and on this computer only
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
@@ -708,9 +719,8 @@ async function checkedPicture(blob, sha256) {
 
 // engine: a promise of { scan(bytes, profile) }, which resolves to { ok: true, report, ms } or
 //   { ok: false, phase: 'load' or 'scan', error: { name, message, code, qrs } }.
-// openPicture(name): a promise of the Blob of a picture of the gallery.
-// pictureUrl(name, small): the address the page shows that picture from.
-function startPage({ engine, openPicture, pictureUrl }) {
+// pictureUrl(name, small): the address of a picture of the gallery.
+function startPage({ engine, pictureUrl }) {
   const byId = (id) => document.getElementById(id);
   const root = document.documentElement;
   const view = {
@@ -1091,8 +1101,8 @@ function startPage({ engine, openPicture, pictureUrl }) {
     light({ hue, chroma });
     chosen = {
       name: `the ${title} picture`, scene: picture, alt: button.dataset.alt,
-      open: async () => checkedPicture(await openPicture(picture), sha256),
-      unread: (error) => `Nothing was scanned, because ${error.message}. Reload the page to try again.`,
+      open: () => openPicture(pictureUrl(picture, false), sha256),
+      unread: (error) => `Nothing was scanned, because ${error.message}. Reload the page to try again, or choose an image of your own.`,
     };
     scanChosen(byHand);
   }
@@ -1166,6 +1176,8 @@ function startPage({ engine, openPicture, pictureUrl }) {
   for (const button of view.gallery.querySelectorAll('[data-picture]')) {
     const small = button.querySelector('img');
     if (!small.hasAttribute('src')) small.src = pictureUrl(button.dataset.picture, true);
+    // A small picture that did not load leaves a plain tile above its name.
+    small.decode().catch(() => { if (small.complete && small.naturalWidth === 0) small.src = NO_PICTURE; });
     button.addEventListener('click', () => choosePicture(button, true));
   }
   view.file.addEventListener('change', () => {
@@ -1234,15 +1246,7 @@ function startPage({ engine, openPicture, pictureUrl }) {
   function start() {
     const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
     showPackage();
-    startPage({
-      engine: loadEngine(),
-      pictureUrl,
-      async openPicture(name) {
-        const response = await fetch(pictureUrl(name, false));
-        if (!response.ok) throw new Error(`the server answered HTTP ${response.status}`);
-        return response.blob();
-      },
-    });
+    startPage({ engine: loadEngine(), pictureUrl });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
