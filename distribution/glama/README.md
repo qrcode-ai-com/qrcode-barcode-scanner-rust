@@ -1,4 +1,4 @@
-![QR Code & Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=210087168203)
+![QR Code & Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=2a78e7c4f1a8)
 
 # QR Code & Barcode Scanner MCP server
 
@@ -111,7 +111,7 @@ What can an AI client do with this MCP server, and how does Glama start it? This
 
 ## What it reads
 
-![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=9228370937e1)
+![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52)
 
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode

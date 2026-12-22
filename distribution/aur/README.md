@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-arch-dark.gif?v=4836acf6a379">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-arch-light.gif?v=a374de4180c7" alt="QR Code &amp; Barcode Scanner CLI for Arch Linux: the Arch Linux logo, the commands that build the AUR package, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-arch-dark.gif?v=7bcc8b4ea3b0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-arch-light.gif?v=7b6d678f975d" alt="QR Code &amp; Barcode Scanner CLI for Arch Linux: the Arch Linux logo, the commands that build the AUR package, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>

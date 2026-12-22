@@ -14,7 +14,7 @@ Two kinds of image live here, and they do not say the same thing:
 | `runtimes-light.png`, `runtimes-dark.png` | "Get started", and the Go and PHP READMEs: one engine in each runtime. |
 | `destinations-light.png`, `destinations-dark.png` | "Get started", and the distribution guide: where the scanner is published and the directories that list it. |
 | `formats-light.webp`, `formats-dark.webp` | "Supported formats": the four families of codes, each on an object. |
-| `formats-light.gif`, `formats-dark.gif` | The same picture, still, for the package READMEs and for a renderer that does not take WebP. |
+| `formats-light.gif`, `formats-dark.gif` | The same four families, animated and each on an object, for the package READMEs and for a renderer that does not take WebP. |
 | `examples-replay-light.webp`, `examples-replay-dark.webp` | "Examples": the five codes of the market scene, then the QR code of the concert scene. The first frame shows everything. |
 | `examples-gallery-light.webp`, `examples-gallery-dark.webp` | "Examples", and the examples guide: twelve codes on objects, each with its format and value. |
 | `examples-mixed-light.webp`, `examples-mixed-dark.webp` | "Examples": the QR code and the Code 128 of the parcel scene, read in one scan. |
