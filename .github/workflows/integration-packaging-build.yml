@@ -196,7 +196,7 @@ jobs:
             -v "$PWD:/repo:ro" build-host bash -euo pipefail <<'BUILD'
           mkdir -p /tmp/rpm/SOURCES
           cp /repo/sources/* /tmp/rpm/SOURCES/
-          rpmbuild -ba --define "_topdir /tmp/rpm" /repo/distribution/rpm/qrcode-barcode-scanner.spec
+          rpmbuild -ba --define "_topdir /tmp/rpm" /repo/distribution/rpm/qrcode-barcode-scanner.spec </dev/null
           rpm --install /tmp/rpm/RPMS/x86_64/*.rpm
           test "$(qrscan --version)" = "qrscan $VERSION"
           test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
@@ -335,7 +335,7 @@ jobs:
           docker run --rm -i --network none -e VERSION -e CODES -e READ_CODES -e FIXTURE \
             -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/ppa:/ppa:ro" build-host bash -euo pipefail <<'BUILD'
           su builder -c 'mkdir ~/build && cd ~/build && dpkg-source --extract /ppa/*.dsc source \
-            && cd source && dpkg-buildpackage --build=binary --unsigned-changes'
+            && cd source && dpkg-buildpackage --build=binary --unsigned-changes' </dev/null
           dpkg --install /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb
           test "$(qrscan --version)" = "qrscan $VERSION"
           ls /usr/share/doc/qrcode-barcode-scanner
