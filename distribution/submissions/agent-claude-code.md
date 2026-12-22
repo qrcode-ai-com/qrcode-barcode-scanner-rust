@@ -1,42 +1,16 @@
 # Claude Code · Anthropic's plugin directory (agent-claude-code)
 
-Prepared on 2026-11-21 for the owner to review and send. Nothing has been submitted.
+State on 2026-12-22: not sent. The directory's validation refuses the plugin until the publishing
+organization is Verified. The plugin installs today from its own marketplace:
 
-Updated on 2026-11-24: the plugin's next release, `v0.3.1`, starts the MCP server 0.3.2 on the
-MIT engine 0.12.0 and carries skill 0.2.1. The values to send below name it. Send them once
-`v0.3.1` is on the plugin repository, and replace any commit named below with the one that tag
-and `main` then carry (`git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`).
-The checks under "What exists" are dated and ran on `v0.3.0`.
+```sh
+claude plugin install qrcode-barcode-scanner --marketplace qrcode-ai-com/qrcode-barcode-scanner-plugin
+```
 
-Updated on 2026-11-25: `v0.3.1` has been on the plugin repository since 24 November 2026. The
-next release, `v0.3.2`, starts the MCP server 0.3.3, whose `scan_image` and `scan_file` default to
-the `fast` profile, and keeps skill 0.2.1 and engine 0.12.0. The values to send below now name
-`v0.3.2` and MCP 0.3.3: send them once `v0.3.2` is on the plugin repository, with the commit that
-tag then carries.
-
-Updated on 2026-11-27: `v0.3.2` has been on the plugin repository since 25 November 2026. The
-next release, `v0.3.3`, starts the MCP server 0.3.4 and carries skill 0.2.2, both on the MIT
-engine 0.12.1, whose reports carry score contract 6. The values to send below now name `v0.3.3`
-and MCP 0.3.4: send them once `v0.3.3` is on the plugin repository, with the commit that tag then
-carries.
-
-Updated on 2026-12-01: `v0.3.3` has been on the plugin repository since 27 November 2026. The
-next release, `v0.3.4`, starts the MCP server 0.3.5 and carries skill 0.2.3, both on the MIT
-engine 0.12.2, whose reports keep score contract 6. The values to send below now name `v0.3.4`
-and MCP 0.3.5: send them once `v0.3.4` is on the plugin repository, with the commit that tag then
-carries.
-
-Updated on 2026-12-03: `v0.3.4` has been on the plugin repository since 1 December 2026. The
-next release, `v0.3.5`, starts the MCP server 0.3.6 and carries skill 0.2.4, both on the MIT
-engine 0.12.3, whose reports keep score contract 6. The values to send below now name `v0.3.5`
-and MCP 0.3.6: send them once `v0.3.5` is on the plugin repository, with the commit that tag then
-carries.
-
-Updated on 2026-12-11: `v0.3.5` has been on the plugin repository since 3 December 2026. The
-next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, both MIT, on engine
-0.13.0 (`MIT AND Apache-2.0`), whose reports keep score contract 6. The values to send below now
-name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
-that tag then carries.
+The values below name plugin `v0.3.7`, commit
+`b0148de45360e0eb8f9841a3b36775c17bb6381a`: MCP server 0.4.0, skill 0.2.6, engine 0.14.0.
+For a later release, take its tag and commit from
+`git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`.
 
 ## Live route
 
@@ -45,6 +19,7 @@ that tag then carries.
 | 2026-11-21 07:21:42 | https://claude.com/docs/plugins/submit | 200 | Submit from a GitHub repository through the developer portal at claude.ai/directory/manage, as a "Plugin bundle" |
 | 2026-11-21 07:21:42 | https://claude.ai/directory | 403 | The portal refuses an unauthenticated reader |
 | 2026-11-21 07:55 | https://claude.com/docs/plugins/pre-submission-checklist | 200 | The directory's validation rules |
+| 2026-12-22 | https://claude.ai/directory/manage, signed in, Validate on `main` | n/a | 5 blocking findings and 2 that a reviewer refuses, listed below |
 
 Mechanism: the developer portal, steps Source, Listing details, Data handling, Compliance, Review
 and submit. Requirements stated there:
@@ -54,18 +29,16 @@ and submit. Requirements stated there:
 - the Anthropic Software Directory Terms and Policy, plus four acknowledgements on the Compliance
   step.
 
-## What exists
+## What the validation asks
 
-- Plugin repository `qrcode-ai-com/qrcode-barcode-scanner-plugin`, public, with
-  `.claude-plugin/plugin.json` (name `qrcode-barcode-scanner`, version 0.3.0, MIT), `.mcp.json`,
-  the skill, `LICENSE` and a README of more than 40 words.
-- `claude plugin validate` (Claude Code 2.1.328) passes on the staged tree. It suggests declaring
-  `network.hosts`.
-- Two checklist rules are expected to hold the submission for a reviewer rather than block it:
-  - "Runs a pinned npx or uvx package": `.mcp.json` starts
-    `npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.1`, an exact pin.
-  - the name `qrcode-barcode-scanner` describes a function rather than a brand, so it may be held
-    as generic or close to an existing listing.
+- **Verified organization.** A local MCP server, scripts and extra files are accepted only from an
+  organization with the Verified status. It needs a paid plan, a DNS TXT record on the
+  organization's domain and a review by Anthropic.
+- **Credential wording.** The plugin asks for no credential, but its text mentions some.
+- **Author name.** "QR Code AI" is judged close to "claude-code". The reviewer needs the reason:
+  it is the name of the product at https://qrcode-ai.com/.
+
+`claude plugin validate` accepts the plugin.
 
 ## Submission: portal values
 
@@ -73,19 +46,16 @@ and submit. Requirements stated there:
 | --- | --- | --- |
 | Source | Repository | `qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Source | Plugin path | leave empty (root) |
-| Source | Branch or tag | `main`, or the tag `v0.3.6`; a tag stays on its commit until it is moved |
+| Source | Branch or tag | `main`, or the tag `v0.3.7` |
 | Listing details | read from `plugin.json` and the README | display name, description and author come from the manifest |
 | Data handling | personal data | The plugin reads only the image files the user names and keeps nothing. |
-| Data handling | data sent elsewhere | Nothing is sent during a scan. On first start, `npx` downloads `@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7` from the npm registry. |
+| Data handling | data sent elsewhere | Nothing is sent during a scan. On first start, `npx` downloads `@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0` from the npm registry. |
 | Data handling | retention | None; npm keeps its package cache on the user's computer. |
 | Data handling | intended for people under 18 | the owner decides |
 | Compliance | contact email | the owner's address |
 
 ## The owner's next action
 
-1. Confirm that the Claude organization's plan and role can submit, and connect the GitHub account
-   that can push to the plugin repository.
-2. Open https://claude.ai/directory/manage, select Submit new, then Plugin bundle, enter the
-   values above, select Validate, and read the findings.
-3. Read the Software Directory Terms and Policy, select the four acknowledgements if they hold,
-   and submit for review.
+1. Choose the Claude organization that publishes, prove its domain with the TXT record and ask for
+   the Verified status.
+2. Once it is granted, select Validate again, read the terms, and submit.

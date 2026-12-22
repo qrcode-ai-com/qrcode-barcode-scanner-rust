@@ -1,43 +1,11 @@
 # Codex and ChatGPT · OpenAI plugin directory (agent-codex)
 
-Prepared on 2026-11-21 for the owner. Nothing has been submitted, and the route needs decisions
-before a package can be prepared.
+State on 2026-12-22: not sent; the route needs the decisions listed below.
 
-Updated on 2026-11-24: the plugin's next release, `v0.3.1`, starts the MCP server 0.3.2 on the
-MIT engine 0.12.0 and carries skill 0.2.1. The values to send below name it. Send them once
-`v0.3.1` is on the plugin repository, and replace any commit named below with the one that tag
-and `main` then carry (`git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`).
-The checks under "What exists" are dated and ran on `v0.3.0`.
-
-Updated on 2026-11-25: `v0.3.1` has been on the plugin repository since 24 November 2026. The
-next release, `v0.3.2`, starts the MCP server 0.3.3, whose `scan_image` and `scan_file` default to
-the `fast` profile, and keeps skill 0.2.1 and engine 0.12.0. The values to send below now name
-`v0.3.2` and MCP 0.3.3: send them once `v0.3.2` is on the plugin repository, with the commit that
-tag then carries.
-
-Updated on 2026-11-27: `v0.3.2` has been on the plugin repository since 25 November 2026. The
-next release, `v0.3.3`, starts the MCP server 0.3.4 and carries skill 0.2.2, both on the MIT
-engine 0.12.1, whose reports carry score contract 6. The values to send below now name `v0.3.3`
-and MCP 0.3.4: send them once `v0.3.3` is on the plugin repository, with the commit that tag then
-carries.
-
-Updated on 2026-12-01: `v0.3.3` has been on the plugin repository since 27 November 2026. The
-next release, `v0.3.4`, starts the MCP server 0.3.5 and carries skill 0.2.3, both on the MIT
-engine 0.12.2, whose reports keep score contract 6. The values to send below now name `v0.3.4`
-and MCP 0.3.5: send them once `v0.3.4` is on the plugin repository, with the commit that tag then
-carries.
-
-Updated on 2026-12-03: `v0.3.4` has been on the plugin repository since 1 December 2026. The
-next release, `v0.3.5`, starts the MCP server 0.3.6 and carries skill 0.2.4, both on the MIT
-engine 0.12.3, whose reports keep score contract 6. The values to send below now name `v0.3.5`
-and MCP 0.3.6: send them once `v0.3.5` is on the plugin repository, with the commit that tag then
-carries.
-
-Updated on 2026-12-11: `v0.3.5` has been on the plugin repository since 3 December 2026. The
-next release, `v0.3.6`, starts the MCP server 0.3.7 and carries skill 0.2.5, both MIT, on engine
-0.13.0 (`MIT AND Apache-2.0`), whose reports keep score contract 6. The values to send below now
-name `v0.3.6` and MCP 0.3.7: send them once `v0.3.6` is on the plugin repository, with the commit
-that tag then carries.
+The values below name plugin `v0.3.7`, commit
+`b0148de45360e0eb8f9841a3b36775c17bb6381a`: MCP server 0.4.0, skill 0.2.6, engine 0.14.0.
+For a later release, take its tag and commit from
+`git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`.
 
 ## Live route
 
@@ -61,7 +29,7 @@ Mechanism: a ZIP uploaded in the OpenAI Platform portal. Requirements stated the
 - The root `plugin.json` of the plugin repository carries `extensions.com.openai.interface`
   (display name, short and long descriptions, developer name QR Code AI, category, website
   https://qrcode-ai.com/, default prompt, logo). The engine CI checks it.
-- `mcp.json` starts the MCP server with `npx … @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.1`.
+- `mcp.json` starts the MCP server with `npx … @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0`.
   The server is downloaded at first start, so it is not inside the plugin.
 
 ## What blocks a ready submission
