@@ -4,7 +4,7 @@ description: Read QR codes and barcodes in image files on this computer, such as
 license: MIT
 compatibility: Needs the scan_file tool of the QR Code & Barcode Scanner MCP server, or Node.js 22 or later with npm. Without that server, the first scan downloads the scanner engine from npm.
 metadata:
-  version: "0.2.7"
+  version: "0.2.8"
   engine: "@qrcode-ai-com/qrcode-barcode-scanner@0.14.1"
 ---
 

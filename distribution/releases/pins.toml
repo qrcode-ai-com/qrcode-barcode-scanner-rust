@@ -285,7 +285,8 @@ paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
 held = "the mirrors of a public release: moved when scripts/mirror-release.py copies the next one"
-paths = ["distribution/gitlab/**", "distribution/quay/**", "distribution/sourceforge/**"]
+paths = ["distribution/ecr-public/**", "distribution/gitlab/**", "distribution/quay/**",
+         "distribution/sourceforge/**"]
 
 [[file]]
 held = "the hosted examples: examples/README.md says how to update them for a release"

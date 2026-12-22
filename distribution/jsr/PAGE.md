@@ -2,6 +2,26 @@
 
 Read QR codes and barcodes from an image in JavaScript or TypeScript. One scan returns every code of the image, of any supported format, with its text, its exact bytes and its position. The engine is a WebAssembly module written in Rust. It runs in your process: no account, no API key, and the image is never uploaded.
 
+![Five printed codes on a green market table: a barcode on a price card, a QR code on a pesto tag, a Data Matrix on a basil card, then a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+
+One scan of this photo returns its five codes:
+
+| Code | Text |
+|---|---|
+| QR Code | `https://qrcode-ai.com` |
+| Data Matrix | `CRATE-07` |
+| Aztec | `PAID 14.50` |
+| EAN-13 | `2400612002405` |
+| Code 128 | `48120612` |
+
+## Add the package
+
+```sh
+deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner
+```
+
+Deno can also import it by its full name, with nothing to add, as below. For a web page built with npm, install [the same engine from npm](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).
+
 ## Scan an image with Deno
 
 Download a label that holds a QR code and a Code 128 barcode:
@@ -46,6 +66,14 @@ A file that is not a PNG, JPEG, WebP or GIF image makes `scan` throw an `Error` 
 unsupported or corrupt image: The image format could not be determined [QRS-001]
 ```
 
+## Questions
+
+**Why does it miss a code in a photo?** The code is often too small, blurred or cut. Send the original file rather than a preview, and keep the white margin around the code.
+
+**Can it scan with a camera?** Yes, in a web page: `/camera` opens the camera and scans one frame at a time. It needs HTTPS and the visitor's consent.
+
+**Does it work in Node.js?** Use the [native npm package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), which is made and tested for it. This package is tested in Deno.
+
 ## Read fewer formats, or faster
 
 `scan` takes named options. This call looks only for QR codes and EAN-13 barcodes and stops after two seconds:
@@ -73,12 +101,14 @@ const report = scanner.scan(bytes, { formats: ['qr_code', 'ean13'], budgetMs: 20
 | `/destination` | checks the web address in a scanned code; it requests nothing by itself |
 | the root | the WebAssembly functions `scan_image` and `scan_frame` |
 
-The same engine is on npm as [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm). The WebAssembly file is the same, byte for byte, in both packages.
+The WebAssembly file is the same, byte for byte, as in the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
 
 ## Guides
 
-The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) explain every option and every field of the report. Questions and bugs go to [GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) explain every option and every field of the report. To compare a result, open the same image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or make a test code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists each version. Questions and bugs go to [GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## License
 
-`MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package holds the license texts, the GS1 `NOTICE` and the third-party notices.
+`MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. JSR can name one license only, so its page shows Apache-2.0. The package holds both license texts, the GS1 `NOTICE` and the third-party notices: keep them with any copy.
+
+Open source from [QR Code AI](https://qrcode-ai.com/en-US).

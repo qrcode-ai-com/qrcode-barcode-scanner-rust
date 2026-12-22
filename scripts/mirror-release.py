@@ -128,7 +128,12 @@ def compare_image(oras, target, version, index):
         platforms.append("{os}/{architecture}".format(**item["platform"]))
         blobs.update({blob["digest"]: blob["size"] for blob in [manifest["config"], *manifest["layers"]]})
     for digest, size in sorted(blobs.items()):
-        found = json.loads(oras.read("blob", "fetch", "--descriptor", f"{target}@{digest}"))
+        try:
+            found = json.loads(oras.read("blob", "fetch", "--descriptor", f"{target}@{digest}"))
+        except Refused:
+            # Amazon ECR Public answers 401 to a signed-out HEAD of a layer, and serves its bytes to a GET.
+            data = held(oras.read("blob", "fetch", "--output", "-", f"{target}@{digest}"), digest, "a layer")
+            found = {"digest": digest, "size": len(data)}
         if (found["digest"], found["size"]) != (digest, size):
             raise Refused(f"the mirror answers {found} for the layer {digest} of {size} bytes")
     return platforms, len(blobs)

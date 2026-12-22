@@ -1,6 +1,10 @@
-# QR code and barcode scanner
+# QR code and barcode scanner image
 
-Read every QR code and barcode in an image, on your own machine. The container needs no network, runs as an ordinary user and holds no shell.
+![QR Code & Barcode Scanner in a container: the commands that pull and run the image, beside a market table whose QR code, EAN-13, Data Matrix, Code 128 and Aztec codes are read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-container-light.gif)
+
+Read every QR code and barcode in an image file, on your own machine. The container needs no network, runs as an ordinary user and holds no shell.
+
+## Scan a first image
 
 ```sh
 curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
@@ -16,6 +20,30 @@ The sample holds a QR code and a Code 128 barcode. The command prints a JSON rep
 | `qr_code` | `https://qrc-ai.com/76xMa` |
 | `code128` | `STOCK-4827` |
 
+Podman takes the same command. Where SELinux blocks the mounted folder, add `,relabel=shared` after `readonly`.
+
+To keep the texts alone, end the command with `| jq -r '.detections[].content.text'`.
+
+## Read the answer in a script
+
+| Exit code | Meaning |
+|---|---|
+| 0 | at least one code was read |
+| 1 | the image is valid and holds no code; `detections` is an empty list |
+| 2 | the image could not be read, or an option is wrong; the reason is on the error output |
+
+A file that is not a PNG, JPEG, WebP or GIF image ends with 2 and `The image format could not be determined [QRS-001]`.
+
+## Questions
+
+**Why does it find no file?** The path in the command is the path inside the container. The command above mounts the current folder at `/input`.
+
+**Does the image leave my machine?** No. `--network none` closes every connection, and the scan still works.
+
+**How do I pin the version?** Use the digest below: `quay.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:…`. A tag of this repository is never moved to another image.
+
+## Formats
+
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family, from PNG, JPEG, WebP and GIF files. The [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker) explain each step.
 
 The image runs on Linux AMD64 and ARM64. It is the same image as `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1`, with the same digest:
@@ -30,4 +58,4 @@ To test with a value you know, make a [QR code for a link](https://qrcode-ai.com
 
 ## Source and licence
 
-Open source from [QR Code AI](https://qrcode-ai.com/en-US): [source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) on GitHub. Licence: `MIT AND Apache-2.0`; the texts are in the image, in `/usr/share/doc/qrscan/`.
+Open source from [QR Code AI](https://qrcode-ai.com/en-US): [source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) and [issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) on GitHub. Licence: `MIT AND Apache-2.0`; the texts are in the image, in `/usr/share/doc/qrscan/`.
