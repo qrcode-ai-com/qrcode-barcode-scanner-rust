@@ -446,7 +446,7 @@ AMD64 and ARM64, `MIT AND Apache-2.0`:
 `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, index
 `sha256:HTTP_0_1_7_INDEX`; a request that names
 no mode scans with `fast`. Its
-[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/HTTP_0_1_7_RUN)
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50930995565)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on
 the mixed sample in the three profiles and with no mode, scanned both for known vulnerabilities,
 then pushed the judged images. The image 0.1.6 and the MIT images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and
