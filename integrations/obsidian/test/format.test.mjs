@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MIT
 // The Markdown written into a note, and the result window, on text anyone can put in a code.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { before, test } from 'node:test';
-import { bundleSource, obsidian } from './helpers.mjs';
+import { bundleSource, HERE, obsidian } from './helpers.mjs';
 
 let format;
 let modals;
@@ -21,6 +24,24 @@ test('each format has a readable name, and an unknown one keeps its wire name', 
   assert.equal(format.formatLabel('rectangular_micro_qr_code'), 'rMQR Code');
   assert.equal(format.formatLabel('data_bar_expanded'), 'GS1 DataBar Expanded');
   assert.equal(format.formatLabel('future_format'), 'future_format');
+});
+
+test('every format the embedded engine can return has a readable name, and the README lists it', async () => {
+  const require = createRequire(join(HERE, 'package.json'));
+  const name = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
+  const engine = await import(name);
+  engine.initSync({ module: readFileSync(require.resolve(`${name}/qrcode-barcode-scanner_bg.wasm`)) });
+  const { symbologies, versions } = engine.capabilities();
+  // GS1 DataBar Limited once reached the note under its wire name.
+  for (const symbology of symbologies) assert.notEqual(format.formatLabel(symbology), symbology, symbology);
+  const readme = readFileSync(join(HERE, 'README.md'), 'utf8');
+  const list = readme.split('\n').filter((line) => /^- (?:QR codes|Matrix and stacked codes|Retail barcodes|Other barcodes): /.test(line)).join('\n');
+  const short = { micro_qr_code: 'Micro QR', rectangular_micro_qr_code: 'rMQR' };
+  for (const symbology of symbologies) assert.ok(list.includes(short[symbology] ?? format.formatLabel(symbology)), symbology);
+  assert.ok(readme.includes(`and ${symbologies.length} code formats.`), `${symbologies.length} formats`);
+  // The published page once named an engine that main.js no longer embedded.
+  assert.ok(readme.includes(`\`${name}\` ${versions.scanner}, licensed`));
+  assert.ok(readme.includes(`/tree/v${versions.scanner})`));
 });
 
 test('links, embeds and HTML in a code stay inside a code span', () => {

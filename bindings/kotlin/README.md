@@ -64,20 +64,7 @@ Published archives and separately licensed dependencies retain their original te
 
 ## Install
 
-JitPack builds the AAR from a release tag. Version 0.11.0 was installed from
-jitpack.io by a clean Android project
-([`tests/consumers/jitpack-android`](../../tests/consumers/jitpack-android/)) and
-scanned on an emulator, in a debug build and in an R8-minified build.
-
-JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0
-
-With 0.11.0, add JNA's Android AAR yourself. The module metadata published with
-that version names JNA without its AAR, so Gradle would resolve the plain jar,
-which has no Android native library, and the first scan would fail with an
-`UnsatisfiedLinkError`. The next version no longer publishes that metadata, so
-its one-line dependency is enough; a
-[check](../../.github/workflows/kotlin-publication.yml) installs it that way on
-an emulator. For 0.11.0:
+JitPack builds the AAR from a release tag. Add its repository and one dependency:
 
 ```kotlin
 // settings.gradle.kts
@@ -91,26 +78,19 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.11.0") {
-        exclude(group = "net.java.dev.jna", module = "jna")
-    }
-    implementation("net.java.dev.jna:jna:5.17.0@aar")
+    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0")
 }
 ```
 
-Use JNA 5.17.0 or later: its native library is aligned for Android devices with
-16 KB memory pages on every 64-bit ABI. JNA 5.13.0, the version the published
-POM names, is aligned to 4 KB on x86_64. The scanner's own 64-bit libraries in
-the 0.11.0 AAR are aligned to 16 KB.
+JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0
 
-For a minified build with 0.11.0, also add this line to your ProGuard rules:
+That line brings the native libraries of four ABIs, JNA's Android AAR and the rules a minified
+build needs. The 64-bit libraries are aligned for Android devices with 16 KB memory pages. A
+[clean Android project](../../tests/consumers/jitpack-android/) installs the AAR from jitpack.io
+[with that one line](../../.github/workflows/binding-consumers.yml) and scans on an emulator, in a
+debug build and in an R8-minified build.
 
-```
--dontwarn java.awt.*
-```
-
-Use the version string `0.14.0`, without a `v`. JitPack treats `v0.14.0` as
-another build of the same tag.
+Write the version without a `v`. JitPack treats `v0.14.0` as another build of the same tag.
 
 ## Maven Central
 

@@ -99,9 +99,9 @@ FIELDS = {
     # The native library holds the MIT engine and its Apache-2.0 parts, both at once. RubyGems
     # accepts one SPDX identifier per entry, not an expression: LICENSE-NOTES.md says both apply.
     "licenses": ["MIT", "Apache-2.0"],
-    "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby",
+    "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
     "metadata": {"bug_tracker_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
-                 "homepage_uri": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby",
+                 "homepage_uri": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
                  "rubygems_mfa_required": "true",
                  "source_code_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"},
     "required_ruby_version": ">= 3.3",
@@ -365,9 +365,23 @@ def identity(context):
             "publication requires the canonical repository name and immutable ID")
 
 
+def answered(url, get=fetch):
+    """The JSON at URL, or None when nothing is there (404). Any other failure is raised."""
+    try:
+        return json.loads(get(url))
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        return None
+
+
 def environment(get=fetch):
+    """Whether the protected environment exists. One that differs from the listing is refused."""
     url = f"https://api.github.com/repos/{REPOSITORY}/environments/{ENVIRONMENT}"
-    env, policies = (json.loads(get(path)) for path in (url, url + "/deployment-branch-policies"))
+    env = answered(url, get)
+    if env is None:
+        return False
+    policies = json.loads(get(url + "/deployment-branch-policies"))
     require(env.get("name") == ENVIRONMENT, f"the protected {ENVIRONMENT} environment must already exist")
     require(env.get("deployment_branch_policy") == {"protected_branches": False, "custom_branch_policies": True},
             f"{ENVIRONMENT} must use custom deployment tag policies")
@@ -380,6 +394,7 @@ def environment(get=fetch):
     require(policies.get("total_count") == 1 and
             [(row.get("name"), row.get("type")) for row in policies.get("branch_policies", [])] == [("v*", "tag")],
             f"{ENVIRONMENT} must allow v* tags only")
+    return True
 
 
 def preflight(context, get=fetch, root=ROOT):
@@ -390,8 +405,14 @@ def preflight(context, get=fetch, root=ROOT):
     require(ref == "refs/tags/v" + workspace_version(root), "tag differs from the workspace version")
     if context.get("GITHUB_EVENT_NAME") != "push":
         return False
-    environment(get)
-    return True
+    if environment(get):
+        return True
+    # The owner creates the environment for the first publication. Until then an engine tag builds
+    # and checks the gems, and publishes none: that is the expected state, not a failure.
+    require(answered(f"https://rubygems.org/api/v1/versions/{GEM}.json", get) is None,
+            f"the environment {ENVIRONMENT} is missing, and rubygems.org already serves {GEM}")
+    print(f"::notice::{GEM} is not published yet: no environment {ENVIRONMENT}, so this tag checks the gems and pushes none")
+    return False
 
 
 def pending(report, get=fetch):
@@ -399,12 +420,7 @@ def pending(report, get=fetch):
 
     A gem it holds must be the very file of the receipt: a version is never replaced. A push that
     stopped after some platforms can then be run again for the others, and only for them."""
-    try:
-        rows = json.loads(get(f"https://rubygems.org/api/v1/versions/{GEM}.json"))
-    except urllib.error.HTTPError as error:
-        if error.code != 404:
-            raise
-        rows = []
+    rows = answered(f"https://rubygems.org/api/v1/versions/{GEM}.json", get) or []
     held = {row.get("platform"): row.get("sha") for row in rows if row.get("number") == report["version"]}
     ours = {row["platform"]: row for row in report["gems"]}
     foreign = sorted(set(held) - set(ours))
@@ -583,6 +599,26 @@ def self_test():
     refused("a fork is refused", lambda: preflight(dict(context, GITHUB_REPOSITORY="someone/fork")), "canonical")
     refused("another tag is refused", lambda: preflight(dict(context, GITHUB_REF="refs/tags/v0.0.1")),
             "workspace version")
+
+    def absent(name):
+        """GitHub without the environment, and rubygems.org with or without the gem NAME."""
+        def answer(url):
+            if "rubygems.org" in url and name:
+                return json.dumps([{"number": "1.2.2", "platform": "arm64-darwin", "sha": "x"}]).encode()
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        return answer
+
+    def unavailable(url):
+        raise urllib.error.HTTPError(url, 503, "Unavailable", {}, None)
+
+    check("before the first publication, a tag without the environment inspects only",
+          preflight(context, absent(None)) is False)
+    refused("once the gem is published, a missing environment is refused",
+            lambda: preflight(context, absent(GEM)), "environment rubygems is missing")
+    try:
+        check("GitHub without an answer is never a missing environment", preflight(context, unavailable) is None)
+    except urllib.error.HTTPError as error:
+        check("GitHub without an answer is never a missing environment", error.code == 503)
     refused("a missing reviewer is refused",
             lambda: preflight(context, answers(dict(protected, protection_rules=[]), tags)), "review")
     refused("a branch policy is refused", lambda: preflight(context, answers(
