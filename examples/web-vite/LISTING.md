@@ -24,12 +24,12 @@ StackBlitz reads the folder from GitHub, so there is no account and no form. The
 | `view` | `preview` | a phone opens on the running scanner |
 | `title` | `QR code and barcode scanner` | the name of the project |
 
-The button opens the tag `demos-v0.14.1`. After the pull request that moves the examples is merged, create the tag once on its merge commit. A demo tag never moves.
+The button opens the tag `demos-v0.14.1-r2`. After the pull request that changes the examples is merged, create the tag once on its merge commit, at once: until it exists, the StackBlitz, Binder and Colab buttons open nothing. A demo tag never moves. When the examples change and the engine does not, the next tag ends with `-r3`, and so on.
 
 ```sh
 git fetch origin main
-git tag -a demos-v0.14.1 MERGE_COMMIT -m 'Examples on engine 0.14.1'
-git push origin demos-v0.14.1
+git tag -a demos-v0.14.1-r2 MERGE_COMMIT -m 'Colourful examples on engine 0.14.1'
+git push origin demos-v0.14.1-r2
 ```
 
 **Open it once yourself before visitors do.** The first time StackBlitz sees a tag, it copies the whole repository: on 22 December 2026 a revision nobody had opened was still at **Cloning repo from GitHub** after seven minutes, while the tag `demos-v0.13.0`, opened before, ran. Leave the tab open until the page shows. If StackBlitz still says **Cloning** after ten minutes, open the link again in a new tab.

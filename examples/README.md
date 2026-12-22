@@ -29,13 +29,13 @@ Barcode Scanner, at an exact version, and scans a sample image.
 
 | Example | What it shows | Run it online |
 | --- | --- | --- |
-| [`web-vite`](web-vite/) | Scan images in the browser: a Vite page that runs the WebAssembly package in a worker. | [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner) [GitHub Pages](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) |
+| [`web-vite`](web-vite/) | Scan images in the browser: a Vite page that runs the WebAssembly package in a worker. | [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner) [GitHub Pages](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) |
 | [`codepen`](codepen/) | Scan images in a Pen: three files that load the WebAssembly package from jsDelivr, check its SHA-256 and run it in a worker. | [Open the Pen](https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69) |
-| [`notebooks`](notebooks/) | Scan images in Python: a Jupyter notebook that installs the PyPI package and checks each result. | [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1?urlpath=doc/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1/examples/notebooks/scan-images.ipynb) |
+| [`notebooks`](notebooks/) | Scan images in Python: a Jupyter notebook that installs the PyPI package and checks each result. | [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1-r2/examples/notebooks/scan-images.ipynb) |
 | [`streamlit`](streamlit/) | Scan images in a web app written in Python: a Streamlit page that lists each code, outlines it on the image and gives the JSON report. | [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://qrcode-barcode-scanner.streamlit.app) |
 | [`kaggle`](kaggle/) | Scan images in a Kaggle notebook: the PyPI package installed, checked against the published wheels, run in three profiles and removed again. | Public [on Kaggle](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo). [`LISTING.md`](kaggle/LISTING.md) lists the steps of an update. |
 
-The StackBlitz, Binder and Colab links open the tag `demos-v0.14.1`, whose examples install 0.14.1,
+The StackBlitz, Binder and Colab links open the tag `demos-v0.14.1-r2`, whose examples install 0.14.1,
 so they keep running the same files while `main` changes. StackBlitz and Binder need no account;
 Colab runs the notebook for a signed-in Google account. The GitHub Pages page is the Vite example as
 [`pages.yml`](../.github/workflows/pages.yml) publishes it from `main`, judged at its public
@@ -119,11 +119,13 @@ Which of these examples fits my project, and how do I run it? This is about Exam
 ## Update the examples for a release
 
 1. Change the pinned version in each example, with its lockfile or hashes. Each example's README
-   lists the places.
-2. Merge, then cut the tag `demos-vX.Y.Z` on that commit. When the examples change and the
+   lists the places. In the same change, point the buttons of this file, of each example's README,
+   of the main README and of `distribution/publisher/pages/index.html` at the new tag.
+2. Merge, then cut the tag `demos-vX.Y.Z` on that commit at once: until it exists, the buttons
+   open nothing. When the examples change and the
    version does not, add a revision to the tag of that version: `demos-vX.Y.Z-r2`, then `-r3`.
    Never move a tag: a link that someone kept must keep opening the same files.
-3. Open each online link once before publishing it. The first time StackBlitz opens a revision
+3. Open each online link once, before a visitor does. The first time StackBlitz opens a revision
    it clones this whole repository, which took more than four minutes on 10 November 2026; later
    visits started in about half a minute. Binder builds one image per revision on each of its
    hosts, so the first visitor on a host waits for that build. Colab runs code only for a
@@ -132,8 +134,6 @@ Which of these examples fits my project, and how do I run it? This is about Exam
    [destination acceptance contract](../distribution/acceptance/README.md): the web page program
    for StackBlitz, the notebook session program for Binder. Colab has no program: read the
    three profiles and the links in the run you made by hand.
-5. Point the buttons of this file, of each example's README and of the main README at the new
-   tag.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
