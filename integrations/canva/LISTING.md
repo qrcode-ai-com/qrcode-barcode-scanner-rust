@@ -1,9 +1,10 @@
 # Canva listing kit
 
 Everything the owner needs to create, list and submit the QR Barcode Scanner app in the
-Canva Developer Portal. Version 0.1.5 is in review at Canva since 21 December 2026. Version 0.1.6
-has not been sent: it names GS1 DataBar Limited in the results, and waits for the end of that
-review. Uploading a file and submitting it are the owner's steps, in the order below.
+Canva Developer Portal. Canva reviewed version 0.1.5 on 21 December 2026 and asked for one change:
+rounded numbers in the full report. Version 0.1.7 makes it and also names GS1 DataBar Limited in the
+results. It is uploaded in the portal as version 4 and waits for the owner to submit it.
+Uploading a file and submitting it are the owner's steps, in the order below.
 
 Canva's pages behind these values, read on 21 November 2026:
 [written content](https://www.canva.dev/docs/apps/app-listing-guidelines/written-content/),
