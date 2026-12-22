@@ -9,6 +9,7 @@ on:
       - "integrations/mcp/**"
       - "skills/qrcode-barcode-scanner/**"
       - "tests/skill/**"
+      - "distribution/tessl/**"
       - ".github/workflows/ecosystem-checks.yml"
 
 permissions:

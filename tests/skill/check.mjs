@@ -16,7 +16,8 @@ import { deflateSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
-const skill = argv[0] === "--skill" ? resolve(argv.splice(0, 2)[1]) : fileURLToPath(new URL("../../skills/qrcode-barcode-scanner", import.meta.url));
+const source = fileURLToPath(new URL("../../skills/qrcode-barcode-scanner", import.meta.url));
+const skill = argv[0] === "--skill" ? resolve(argv.splice(0, 2)[1]) : source;
 assert.equal(argv.length, 6, "Supply [--skill DIRECTORY] --engine-root DIRECTORY --fixture gen_v5_q.png --mixed-fixture mixed-code128-qr.png");
 assert.equal(argv[0], "--engine-root");
 assert.equal(argv[2], "--fixture");
@@ -70,6 +71,10 @@ try {
       const named = [...page(path).matchAll(/qrcode-barcode-scanner@(\d+\.\d+\.\d+)|qrcode-barcode-scanner-rust\/(?:blob\/)?v(\d+\.\d+\.\d+)\//g)].map(([, npm, tag]) => npm ?? tag);
       assert.ok(named.length > 0 && named.every((found) => found === pinned), `${path} names the engines ${named.join(", ") || "none"}, not ${pinned}`);
     }
+  });
+  if (skill === source) record("the-tessl-package-is-this-version", () => {
+    const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../distribution/tessl/.tessl-plugin/plugin.json", import.meta.url)), "utf8"));
+    assert.equal(manifest.version, version, "distribution/tessl names another version of the skill");
   });
   record("the-agent-can-open-every-file-it-is-told-to-open", () => {
     const files = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((entry) => !entry.isDirectory())
