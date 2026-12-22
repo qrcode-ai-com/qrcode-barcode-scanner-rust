@@ -100,8 +100,8 @@ Try it online, with nothing to install. The [Vite example](https://github.com/qr
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-dark.webp?v=0e6bcc0c3972">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-light.webp?v=e7f1a65f3661" alt="A market table with limes, basil and a receipt: the scanner outlines a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode in one picture and returns the five values. Then a gig poster, where it reads the ticket link in a QR code" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-dark.webp?v=fe80a9d9b878">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-light.webp?v=3b35f30646fd" alt="A market table with limes, basil and a receipt: the scanner outlines a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode in one picture and returns the five values. Then a gig poster, where it reads the link in a QR code" width="100%">
     </picture>
   </a>
 </p>
@@ -117,8 +117,8 @@ and scan them yourself.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/readme/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=cf83948e1eb1">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-light.webp?v=be4c3aa3ebec" alt="Twelve codes on everyday objects, each with the format and the value the scanner returned: QR Code on a poster and on a museum placard, Micro QR on a circuit board, rMQR on a sample tube, Data Matrix and GS1 Data Matrix on packs, Aztec on a boarding pass, PDF417 on a train ticket, EAN-13 on a can, UPC-A on a cereal box, Code 128 on a parcel and Code 39 on a tool case" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=e7f6ac6bc77e">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-light.webp?v=5c8aba9f7706" alt="Twelve codes on everyday objects, each with the format and the value the scanner returned: QR Code on a poster and on a museum placard, Micro QR on a circuit board, rMQR on a sample tube, Data Matrix and GS1 Data Matrix on packs, Aztec on a boarding pass, PDF417 on a train ticket, EAN-13 on a can, UPC-A on a cereal box, Code 128 on a parcel and Code 39 on a tool case" width="100%">
     </picture>
   </a>
 </p>
@@ -144,13 +144,13 @@ This picture returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `ST
 comes with its four corners. This barcode comes with the two ends of the line that was read.
 When a code is printed twice, the report keeps a position for each copy.
 
-### Wi-Fi, contact, event and GS1 codes, with their fields
+### Link, Wi-Fi, contact, event and GS1 codes, with their fields
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/readme/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-dark.webp?v=4b0043971690">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-light.webp?v=33d4a7a1070a" alt="A cafe Wi-Fi card, a business card, a cinema ticket and a pack of pastilles, each beside the fields the scanner decoded: network and password, name, phone and email, the calendar text of the event, GTIN, expiry date and batch" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-dark.webp?v=86d2c52041fb">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-light.webp?v=6f0c5b81496c" alt="A gig poster, a cafe Wi-Fi card, a business card, a cinema ticket and a pack of pastilles, each beside what the scanner decoded: the link, network and password, name, phone, email and website, the calendar text of the event, GTIN, expiry date and batch" width="100%">
     </picture>
   </a>
 </p>
@@ -527,8 +527,8 @@ These are software diagnostics informed by ISO 15415, not hardware certification
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.webp?v=a165c74cffcf">
-      <source type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.webp?v=36416c4aae59">
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.webp?v=4db58017f56c">
+      <source type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.webp?v=a563b2888ec2">
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=9228370937e1">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=dab4d25f7960" alt="The barcode formats the scanner reads, in four families: QR codes on a museum placard, matrix and stacked codes such as Aztec on a boarding pass, retail barcodes such as EAN-13 on a can, and other linear barcodes such as Code 39 on a tool case" width="100%">
     </picture>

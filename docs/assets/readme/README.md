@@ -3,8 +3,8 @@
 ## Pictures of 0.14.1 scans
 
 The `examples-*` and `formats-*` pictures of the root README, in [`../brand/`](../brand/ABOUT.md), are made
-from the eight [sample scenes](../scenes/README.md) and from the eight objects below.
-[scene-results.json](scene-results.json) holds the whole report and the SHA-256 of each of the sixteen
+from the eight [sample scenes](../scenes/README.md) and from the nine objects below.
+[scene-results.json](scene-results.json) holds the whole report and the SHA-256 of each of the seventeen
 pictures. The reports come from the `qrcode-barcode-scanner` 0.14.1 package on PyPI, profile `full`,
 `budget_ms: 0`. The times in them come from a busy computer and measure nothing.
 
@@ -16,7 +16,8 @@ pictures. The reports come from the `qrcode-barcode-scanner` 0.14.1 package on P
 | [Tool case](objects/tool-case.jpg) | Code 39 | `KIT-0093` |
 | [Cereal box](objects/cereal-box.jpg) | UPC-A | `412345678903` |
 | [Pack of pastilles](objects/pastilles.jpg) | GS1 Data Matrix | `01095060001343521728063010B27A14` |
-| [Business card](objects/business-card.jpg) | QR Code, contact | `MECARD:N:Fiore,Nina;` and its phone, email and address |
+| [Business card](objects/business-card.jpg) | QR Code, contact | `MECARD:N:Fiore,Nina;` and its phone, email and website, `https://qrcode-ai.com` |
+| [Wi-Fi card](objects/wifi-card.jpg) | QR Code, Wi-Fi network | `WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;` |
 | [Cinema ticket](objects/cinema-ticket.jpg) | QR Code, event | `BEGIN:VEVENT`, title, date and place |
 
 An image model painted the settings with blank labels. The labels were then typeset and printed onto the
@@ -62,9 +63,11 @@ illustrative presentation, not object recognition or a new scanner capability.
 ### Where the root README showed them
 
 From 18 November to 22 December 2026 the root README showed these fixtures and recorded reports through the
-earlier `examples-*` GIF and PNG pictures in [`../brand/`](../brand/ABOUT.md). The READMEs of the versions
-published in between still show them. Since then it shows the pictures of the first section. The assets listed
-in the table are an earlier rendering; they stay here with their generator.
+earlier `examples-*` GIF and PNG pictures in [`../brand/`](../brand/ABOUT.md). Since then it shows the
+pictures of the first section. The README of the tags 0.12.0 to 0.14.1 names those GIF and PNG files on
+`main`: the gallery and the payloads there now hold the new pictures, and the animation is still the
+earlier one. Only the README of the tag 0.11.0 names the pictures of the table, which are an earlier
+rendering; they stay here with their generator.
 
 ### Provenance
 

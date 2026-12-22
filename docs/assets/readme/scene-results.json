@@ -173,18 +173,18 @@
           "stages": [
             {
               "detections_found": 2,
-              "ms": 491.310292,
+              "ms": 118.123041,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 1,
-              "ms": 2965.588666,
+              "ms": 892.5426659999999,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 3457.370833
+          "total_ms": 1011.206166
         },
         "versions": {
           "pipeline": 5,
@@ -195,24 +195,24 @@
     },
     {
       "path": "docs/assets/scenes/concert.jpg",
-      "sha256": "5c621a51dc0821e6a7abd4dc058a1bf1301279bcaa37ef0b7c02eeddfdf38bea",
+      "sha256": "4aa12d52e6df8b6187fe0c429b616bad75079c872679d5d04c9f303f8a724d08",
       "report": {
         "detections": [
           {
             "content": {
               "charset": "utf8",
-              "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS90aWNrZXRz",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL3FyLWNvZGUtc2Nhbm5lcg==",
               "symbology_identifier": "]Q1",
-              "text": "https://example.com/tickets"
+              "text": "https://qrcode-ai.com/qr-code-scanner"
             },
             "corners": null,
             "engines": [
               "rxing"
             ],
             "meta": {
-              "ec_level": "q",
+              "ec_level": "m",
               "inverted": null,
-              "mask": 1,
+              "mask": 2,
               "modules": 29,
               "version": 3
             },
@@ -222,20 +222,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 461.82288,
-                      "y": 581.2807
+                      "x": 461.84854,
+                      "y": 581.2017
                     },
                     {
-                      "x": 782.46234,
-                      "y": 581.4778
+                      "x": 782.57605,
+                      "y": 581.35114
                     },
                     {
-                      "x": 783.33215,
-                      "y": 901.45886
+                      "x": 782.8534,
+                      "y": 901.73425
                     },
                     {
-                      "x": 463.54416,
-                      "y": 903.7048
+                      "x": 463.7069,
+                      "y": 903.6257
                     }
                   ],
                   "reader": "rxing"
@@ -244,7 +244,7 @@
             ],
             "payload": {
               "kind": "url",
-              "url": "https://example.com/tickets"
+              "url": "https://qrcode-ai.com/qr-code-scanner"
             },
             "symbology": "qr_code"
           }
@@ -260,7 +260,7 @@
               "axis": "resolution",
               "failed_at": "179px",
               "passed": 2,
-              "refined_failed_at": "179px",
+              "refined_failed_at": "217px",
               "total": 5
             },
             {
@@ -280,7 +280,7 @@
               "axis": "perspective",
               "failed_at": "42°",
               "passed": 4,
-              "refined_failed_at": "38°",
+              "refined_failed_at": "42°",
               "total": 5
             },
             {
@@ -301,9 +301,9 @@
           "structural": null,
           "uec": {
             "grade": "a",
-            "margin": 1.0,
-            "worst_block_capacity": 18,
-            "worst_block_errors": 0
+            "margin": 0.6923077,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 4
           },
           "value": 72,
           "weights_run": 100
@@ -319,18 +319,18 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 200.225042,
+              "ms": 80.902209,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 396.58500000000004,
+              "ms": 130.209291,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 596.86275
+          "total_ms": 211.17370899999997
         },
         "versions": {
           "pipeline": 5,
@@ -462,12 +462,12 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 336.075041,
+              "ms": 207.16625,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 336.113542
+          "total_ms": 207.31725
         },
         "versions": {
           "pipeline": 5,
@@ -478,41 +478,23 @@
     },
     {
       "path": "docs/assets/scenes/cafe.jpg",
-      "sha256": "a343946ae64a8a5d1b129eb3b897e28197a2b08e0daeb61a94ecaece5819cc1e",
+      "sha256": "df9be64309780ee0909bc14e95d9be23f17b6ba1e4b05fe9b95e1f3842db01b1",
       "report": {
         "detections": [
           {
             "content": {
               "charset": "utf8",
-              "raw": "V0lGSTpUOldQQTtTOkNhZmUgR3Vlc3Q7UDpmbGF0LXdoaXRlLTI2Ozs=",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL3FyLWNvZGUtZ2VuZXJhdG9y",
               "symbology_identifier": "]Q1",
-              "text": "WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;"
+              "text": "https://qrcode-ai.com/qr-code-generator"
             },
-            "corners": [
-              {
-                "x": 284.1797,
-                "y": 328.44574
-              },
-              {
-                "x": 688.47656,
-                "y": 325.5132
-              },
-              {
-                "x": 694.33594,
-                "y": 718.4751
-              },
-              {
-                "x": 298.82812,
-                "y": 733.1378
-              }
-            ],
+            "corners": null,
             "engines": [
-              "rxing",
-              "rqrr"
+              "rxing"
             ],
             "meta": {
               "ec_level": "m",
-              "inverted": false,
+              "inverted": null,
               "mask": 2,
               "modules": 29,
               "version": 3
@@ -523,20 +505,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 282.48108,
-                      "y": 327.5754
+                      "x": 282.5233,
+                      "y": 327.67114
                     },
                     {
-                      "x": 674.90295,
-                      "y": 323.64066
+                      "x": 674.87085,
+                      "y": 323.6732
                     },
                     {
-                      "x": 689.95325,
-                      "y": 711.5153
+                      "x": 690.2843,
+                      "y": 711.8214
                     },
                     {
-                      "x": 299.04135,
-                      "y": 725.5387
+                      "x": 299.02255,
+                      "y": 725.5579
                     }
                   ],
                   "reader": "rxing"
@@ -544,11 +526,8 @@
               }
             ],
             "payload": {
-              "hidden": false,
-              "kind": "wifi",
-              "password": "flat-white-26",
-              "security": "WPA",
-              "ssid": "Cafe Guest"
+              "kind": "url",
+              "url": "https://qrcode-ai.com/qr-code-generator"
             },
             "symbology": "qr_code"
           }
@@ -560,7 +539,7 @@
               "axis": "resolution",
               "failed_at": "128px",
               "passed": 3,
-              "refined_failed_at": "128px",
+              "refined_failed_at": "153px",
               "total": 5
             },
             {
@@ -597,42 +576,13 @@
             }
           ],
           "grade": "good",
-          "iso15415": {
-            "axial_nonuniformity": {
-              "grade": "a",
-              "value": 0.0026587278
-            },
-            "fixed_pattern_damage": {
-              "grade": "a",
-              "value": 0.9591837
-            },
-            "modulation": {
-              "grade": "a",
-              "value": 0.90338165
-            },
-            "overall": "a",
-            "symbol_contrast": {
-              "grade": "a",
-              "value": 0.8117647
-            },
-            "unused_error_correction": {
-              "grade": "a",
-              "value": 1.0
-            }
-          },
-          "structural": {
-            "finder_integrity": [
-              0.97959185,
-              0.9591837,
-              0.9591837
-            ],
-            "quiet_zone_ok": true
-          },
+          "iso15415": null,
+          "structural": null,
           "uec": {
             "grade": "a",
-            "margin": 1.0,
+            "margin": 0.7692308,
             "worst_block_capacity": 26,
-            "worst_block_errors": 0
+            "worst_block_errors": 3
           },
           "value": 77,
           "weights_run": 100
@@ -647,19 +597,19 @@
           },
           "stages": [
             {
-              "detections_found": 2,
-              "ms": 59.364,
+              "detections_found": 1,
+              "ms": 67.890458,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 137.58995800000002,
+              "ms": 248.593333,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 197.198292
+          "total_ms": 316.608833
         },
         "versions": {
           "pipeline": 5,
@@ -788,12 +738,12 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 75.386333,
+              "ms": 133.235084,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 75.429334
+          "total_ms": 133.40675
         },
         "versions": {
           "pipeline": 5,
@@ -936,12 +886,12 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 275.659042,
+              "ms": 126.355042,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 275.76412500000004
+          "total_ms": 126.526125
         },
         "versions": {
           "pipeline": 5,
@@ -952,24 +902,24 @@
     },
     {
       "path": "docs/assets/scenes/museum.jpg",
-      "sha256": "1fc27d3b7f19ecd04df5eeca2f0ceaecf841fd711cf53da091f3e9ddb46b8f42",
+      "sha256": "a999b5b74dc417f84f4aa2a6e4542810edae11c7561a8a058ad4d77ff5da92c7",
       "report": {
         "detections": [
           {
             "content": {
               "charset": "utf8",
-              "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9yb29tLTQ=",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL2JhcmNvZGUtc2Nhbm5lcg==",
               "symbology_identifier": "]Q1",
-              "text": "https://example.com/room-4"
+              "text": "https://qrcode-ai.com/barcode-scanner"
             },
             "corners": null,
             "engines": [
               "rxing"
             ],
             "meta": {
-              "ec_level": "q",
+              "ec_level": "m",
               "inverted": null,
-              "mask": 3,
+              "mask": 2,
               "modules": 29,
               "version": 3
             },
@@ -979,20 +929,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 764.2394,
-                      "y": 269.44968
+                      "x": 764.24805,
+                      "y": 269.45837
                     },
                     {
-                      "x": 1204.5006,
+                      "x": 1204.5007,
                       "y": 269.45142
                     },
                     {
-                      "x": 1204.7885,
-                      "y": 710.34644
+                      "x": 1204.8522,
+                      "y": 710.4102
                     },
                     {
-                      "x": 764.3052,
-                      "y": 710.0623
+                      "x": 764.3053,
+                      "y": 710.0624
                     }
                   ],
                   "reader": "rxing"
@@ -1001,17 +951,12 @@
             ],
             "payload": {
               "kind": "url",
-              "url": "https://example.com/room-4"
+              "url": "https://qrcode-ai.com/barcode-scanner"
             },
             "symbology": "qr_code"
           }
         ],
-        "hints": [
-          {
-            "current": "q",
-            "hint": "raise_error_correction"
-          }
-        ],
+        "hints": [],
         "score": {
           "axes": [
             {
@@ -1058,10 +1003,10 @@
           "iso15415": null,
           "structural": null,
           "uec": {
-            "grade": "d",
-            "margin": 0.3333333,
-            "worst_block_capacity": 18,
-            "worst_block_errors": 6
+            "grade": "a",
+            "margin": 0.7692308,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 3
           },
           "value": 80,
           "weights_run": 100
@@ -1077,18 +1022,18 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 50.670874999999995,
+              "ms": 171.698792,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 190.1375,
+              "ms": 157.29891700000002,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 240.85925
+          "total_ms": 329.26462499999997
         },
         "versions": {
           "pipeline": 5,
@@ -1099,15 +1044,15 @@
     },
     {
       "path": "docs/assets/scenes/market.jpg",
-      "sha256": "4f1f3a97611826b321f9966fcabf09c26aeea70c0f26dcf5eb1c23a56d3d056a",
+      "sha256": "25454e8bcda64ee018c14d00f3bc64f20448bcfd85d5044c3c6774666042c5b6",
       "report": {
         "detections": [
           {
             "content": {
               "charset": "utf8",
-              "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wZXN0bw==",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29t",
               "symbology_identifier": "]Q1",
-              "text": "https://example.com/pesto"
+              "text": "https://qrcode-ai.com"
             },
             "corners": null,
             "engines": [
@@ -1116,7 +1061,7 @@
             "meta": {
               "ec_level": "m",
               "inverted": null,
-              "mask": 2,
+              "mask": 1,
               "modules": 25,
               "version": 2
             },
@@ -1126,20 +1071,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 603.4977,
-                      "y": 386.72284
+                      "x": 603.5246,
+                      "y": 386.99493
                     },
                     {
-                      "x": 886.20776,
-                      "y": 386.8129
+                      "x": 886.22375,
+                      "y": 386.75455
                     },
                     {
-                      "x": 886.67993,
-                      "y": 666.6989
+                      "x": 886.7965,
+                      "y": 666.7277
                     },
                     {
-                      "x": 603.3615,
-                      "y": 666.8808
+                      "x": 603.4026,
+                      "y": 666.8471
                     }
                   ],
                   "reader": "rxing"
@@ -1148,7 +1093,7 @@
             ],
             "payload": {
               "kind": "url",
-              "url": "https://example.com/pesto"
+              "url": "https://qrcode-ai.com"
             },
             "symbology": "qr_code"
           },
@@ -1176,20 +1121,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 286.85373,
-                      "y": 728.94617
+                      "x": 285.93515,
+                      "y": 729.298
                     },
                     {
-                      "x": 454.28796,
-                      "y": 728.6332
+                      "x": 454.28833,
+                      "y": 728.4125
                     },
                     {
                       "x": 454.14493,
-                      "y": 894.82666
+                      "y": 894.8311
                     },
                     {
-                      "x": 286.85202,
-                      "y": 896.2806
+                      "x": 285.86676,
+                      "y": 896.295
                     }
                   ],
                   "reader": "rxing"
@@ -1225,20 +1170,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 1102.0698,
-                      "y": 728.1556
+                      "x": 1102.0,
+                      "y": 728.0
                     },
                     {
-                      "x": 1267.0704,
-                      "y": 727.7391
+                      "x": 1267.0,
+                      "y": 728.0
                     },
                     {
-                      "x": 1267.0704,
-                      "y": 893.0336
+                      "x": 1267.0,
+                      "y": 893.0
                     },
                     {
-                      "x": 1102.0698,
-                      "y": 893.01154
+                      "x": 1102.0,
+                      "y": 893.0
                     }
                   ],
                   "reader": "rxing"
@@ -1329,7 +1274,7 @@
                       "y": 648.5
                     },
                     {
-                      "x": 1282.0,
+                      "x": 1281.5,
                       "y": 648.5
                     }
                   ],
@@ -1372,8 +1317,9 @@
             },
             {
               "axis": "perspective",
-              "failed_at": null,
-              "passed": 5,
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
               "total": 5
             },
             {
@@ -1393,12 +1339,12 @@
           "iso15415": null,
           "structural": null,
           "uec": {
-            "grade": "a",
-            "margin": 1.0,
+            "grade": "b",
+            "margin": 0.5,
             "worst_block_capacity": 16,
-            "worst_block_errors": 0
+            "worst_block_errors": 4
           },
-          "value": 76,
+          "value": 72,
           "weights_run": 100
         },
         "trace": {
@@ -1412,18 +1358,18 @@
           "stages": [
             {
               "detections_found": 3,
-              "ms": 76.843666,
+              "ms": 95.489666,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 4,
-              "ms": 2985.4988329999996,
+              "ms": 4292.203542,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 3062.4355
+          "total_ms": 4387.762167
         },
         "versions": {
           "pipeline": 5,
@@ -1550,18 +1496,18 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 122.911209,
+              "ms": 969.810209,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 107.993916,
+              "ms": 649.677292,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 230.94358400000002
+          "total_ms": 1619.6216670000001
         },
         "versions": {
           "pipeline": 5,
@@ -1694,30 +1640,30 @@
           "stages": [
             {
               "detections_found": 0,
-              "ms": 63.699375,
+              "ms": 143.331166,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 116.03308399999999,
+              "ms": 650.477708,
               "stage": "direct",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 1913.9022089999999,
+              "ms": 2778.713917,
               "stage": "enhance",
               "transforms_tried": 6
             },
             {
               "detections_found": 3,
-              "ms": 936.4245,
+              "ms": 719.63725,
               "stage": "deep",
               "transforms_tried": 25
             }
           ],
-          "total_ms": 3030.207958
+          "total_ms": 4292.308083
         },
         "versions": {
           "pipeline": 5,
@@ -1847,12 +1793,12 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 323.475417,
+              "ms": 68.470167,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 323.553917
+          "total_ms": 68.510625
         },
         "versions": {
           "pipeline": 5,
@@ -1974,18 +1920,18 @@
           "stages": [
             {
               "detections_found": 0,
-              "ms": 44.028541,
+              "ms": 108.527208,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 2,
-              "ms": 2006.1382499999997,
+              "ms": 1141.661458,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 2050.2267500000003
+          "total_ms": 1250.380708
         },
         "versions": {
           "pipeline": 5,
@@ -2116,12 +2062,12 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 385.986958,
+              "ms": 327.158292,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 386.016833
+          "total_ms": 327.2305
         },
         "versions": {
           "pipeline": 5,
@@ -2268,12 +2214,12 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 157.39287499999998,
+              "ms": 104.03025000000001,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 157.482542
+          "total_ms": 104.06004200000001
         },
         "versions": {
           "pipeline": 5,
@@ -2284,15 +2230,15 @@
     },
     {
       "path": "docs/assets/readme/objects/business-card.jpg",
-      "sha256": "3769374e9d895a1b6549c94794263eacee8be68a55192ff8c62b3697c297c74c",
+      "sha256": "1c23118a4223d4fe839c44f7ec42cde9779c4bf6df43c0a3ae812411e93d19af",
       "report": {
         "detections": [
           {
             "content": {
               "charset": "utf8",
-              "raw": "TUVDQVJEOk46RmlvcmUsTmluYTtURUw6KzMzNjM5OTgwMDQyO0VNQUlMOm5pbmFAZXhhbXBsZS5jb207VVJMOmh0dHBzOi8vZXhhbXBsZS5jb20vZmxvd2Vyczs7",
+              "raw": "TUVDQVJEOk46RmlvcmUsTmluYTtURUw6KzMzNjM5OTgwMDQyO0VNQUlMOm5pbmFAZXhhbXBsZS5jb207VVJMOmh0dHBzOi8vcXJjb2RlLWFpLmNvbTs7",
               "symbology_identifier": "]Q1",
-              "text": "MECARD:N:Fiore,Nina;TEL:+33639980042;EMAIL:nina@example.com;URL:https://example.com/flowers;;"
+              "text": "MECARD:N:Fiore,Nina;TEL:+33639980042;EMAIL:nina@example.com;URL:https://qrcode-ai.com;;"
             },
             "corners": null,
             "engines": [
@@ -2301,7 +2247,7 @@
             "meta": {
               "ec_level": "m",
               "inverted": null,
-              "mask": 3,
+              "mask": 2,
               "modules": 41,
               "version": 6
             },
@@ -2311,20 +2257,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 615.619,
-                      "y": 259.44263
+                      "x": 615.58044,
+                      "y": 259.86438
                     },
                     {
-                      "x": 884.05865,
-                      "y": 236.15384
+                      "x": 884.56506,
+                      "y": 235.61844
                     },
                     {
-                      "x": 910.0867,
-                      "y": 505.54422
+                      "x": 910.14624,
+                      "y": 505.50778
                     },
                     {
-                      "x": 639.8158,
-                      "y": 529.0162
+                      "x": 639.97437,
+                      "y": 528.83264
                     }
                   ],
                   "reader": "rxing"
@@ -2336,7 +2282,7 @@
               "kind": "me_card",
               "name": "Fiore,Nina",
               "tel": "+33639980042",
-              "url": "https://example.com/flowers"
+              "url": "https://qrcode-ai.com"
             },
             "symbology": "qr_code"
           }
@@ -2374,9 +2320,9 @@
             },
             {
               "axis": "perspective",
-              "failed_at": "26°",
-              "passed": 2,
-              "refined_failed_at": "26°",
+              "failed_at": "34°",
+              "passed": 3,
+              "refined_failed_at": "30°",
               "total": 5
             },
             {
@@ -2401,7 +2347,7 @@
             "worst_block_capacity": 16,
             "worst_block_errors": 0
           },
-          "value": 61,
+          "value": 65,
           "weights_run": 100
         },
         "trace": {
@@ -2415,18 +2361,18 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 188.79725,
+              "ms": 70.61066600000001,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 252.58350000000002,
+              "ms": 123.28945800000001,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 441.425917
+          "total_ms": 193.952083
         },
         "versions": {
           "pipeline": 5,
@@ -2437,7 +2383,7 @@
     },
     {
       "path": "docs/assets/readme/objects/cinema-ticket.jpg",
-      "sha256": "d2dac9cd3cb4ec50d118f0e62d0af4c7a708d8599a7082ec8f4e91d67478c3df",
+      "sha256": "63119d50e5f8f1bec5789b04680336236602189565c25bc811fc33fb61e076a1",
       "report": {
         "detections": [
           {
@@ -2464,20 +2410,20 @@
                   "kind": "quad",
                   "points": [
                     {
-                      "x": 722.4442,
-                      "y": 291.6909
+                      "x": 722.43976,
+                      "y": 291.68948
                     },
                     {
-                      "x": 954.77936,
-                      "y": 307.51465
+                      "x": 954.2802,
+                      "y": 307.72174
                     },
                     {
-                      "x": 937.52496,
-                      "y": 540.19257
+                      "x": 937.5714,
+                      "y": 540.24536
                     },
                     {
-                      "x": 705.3314,
-                      "y": 523.994
+                      "x": 705.27704,
+                      "y": 524.0654
                     }
                   ],
                   "reader": "rxing"
@@ -2526,7 +2472,7 @@
               "axis": "perspective",
               "failed_at": "42°",
               "passed": 4,
-              "refined_failed_at": "38°",
+              "refined_failed_at": "42°",
               "total": 5
             },
             {
@@ -2565,18 +2511,210 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 147.911625,
+              "ms": 83.496333,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 306.032417,
+              "ms": 105.721833,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 453.98795800000005
+          "total_ms": 189.278083
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/wifi-card.jpg",
+      "sha256": "2a97af569b25d0e9e23c64fabc5f74df2cf28b6657dc2606462ad6d914ee146d",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "V0lGSTpUOldQQTtTOkNhZmUgR3Vlc3Q7UDpmbGF0LXdoaXRlLTI2Ozs=",
+              "symbology_identifier": "]Q1",
+              "text": "WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;"
+            },
+            "corners": [
+              {
+                "x": 227.34375,
+                "y": 262.7566
+              },
+              {
+                "x": 550.78125,
+                "y": 260.41055
+              },
+              {
+                "x": 555.46875,
+                "y": 574.78
+              },
+              {
+                "x": 239.0625,
+                "y": 584.1642
+              }
+            ],
+            "engines": [
+              "rxing",
+              "rqrr"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": false,
+              "mask": 2,
+              "modules": 29,
+              "version": 3
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 226.35371,
+                      "y": 262.1862
+                    },
+                    {
+                      "x": 540.4384,
+                      "y": 258.90594
+                    },
+                    {
+                      "x": 551.86206,
+                      "y": 568.5842
+                    },
+                    {
+                      "x": 239.20062,
+                      "y": 580.0769
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "hidden": false,
+              "kind": "wifi",
+              "password": "flat-white-26",
+              "security": "WPA",
+              "ssid": "Cafe Guest"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "128px",
+              "passed": 3,
+              "refined_failed_at": "128px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 2.0",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": {
+            "axial_nonuniformity": {
+              "grade": "a",
+              "value": 0.0062159365
+            },
+            "fixed_pattern_damage": {
+              "grade": "b",
+              "value": 0.9183673
+            },
+            "modulation": {
+              "grade": "a",
+              "value": 0.7914692
+            },
+            "overall": "b",
+            "symbol_contrast": {
+              "grade": "a",
+              "value": 0.827451
+            },
+            "unused_error_correction": {
+              "grade": "a",
+              "value": 1.0
+            }
+          },
+          "structural": {
+            "finder_integrity": [
+              0.97959185,
+              0.9591837,
+              0.9183673
+            ],
+            "quiet_zone_ok": true
+          },
+          "uec": {
+            "grade": "a",
+            "margin": 1.0,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 0
+          },
+          "value": 77,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 2,
+              "ms": 52.25875,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 106.07145799999999,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 158.417167
         },
         "versions": {
           "pipeline": 5,

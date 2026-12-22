@@ -1,6 +1,6 @@
 # Brand illustrations
 
-Images for the README files of this repository, drawn in the style of the [QR Code AI](https://qrcode-ai.com/) website.
+Images for the README files of this repository, drawn in the style of the [QR Code AI](https://qrcode-ai.com/en-US) website.
 
 Two kinds of image live here, and they do not say the same thing:
 
@@ -19,8 +19,9 @@ Two kinds of image live here, and they do not say the same thing:
 | `examples-gallery-light.webp`, `examples-gallery-dark.webp` | "Examples", and the examples guide: twelve codes on objects, each with its format and value. |
 | `examples-mixed-light.webp`, `examples-mixed-dark.webp` | "Examples": the QR code and the Code 128 of the parcel scene, read in one scan. |
 | `examples-mixed-light.png`, `examples-mixed-dark.png` | The same picture, for the package READMEs and for a renderer that does not take WebP. |
-| `examples-payloads-light.webp`, `examples-payloads-dark.webp` | "Examples": Wi-Fi, contact, event and GS1 payloads with the fields returned. |
-| `examples-replay-*.gif`, `examples-gallery-*.gif`, `examples-payloads-*.png` | The earlier pictures of the 0.11 fixtures. No page of `main` shows them; the READMEs of published versions still do. |
+| `examples-payloads-light.webp`, `examples-payloads-dark.webp` | "Examples": link, Wi-Fi, contact, event and GS1 payloads with the fields returned. |
+| `examples-gallery-*.gif`, `examples-payloads-*.png` | The same two pictures, still, under the names that the README of the earlier tags shows. |
+| `examples-replay-*.gif` | The earlier animation, of the 0.11 fixtures. No page of `main` shows it; the README of the earlier tags does. |
 | `mark-*-light.png`, `mark-*-dark.png` | The small logos that open a table row: a language, the command line, an install channel or a directory that lists the scanner. |
 
 The banners that open the package READMEs (Rust, Node.js, the browser, Python, the command line, Go, PHP) and the two "how it works" animations are kept in the organization's [`.github`](https://github.com/qrcode-ai-com/.github/tree/main/profile/assets) repository, so they do not weigh on a clone of the engine. A banner quotes the first lines of its README's quick start: render it again when that code changes.
