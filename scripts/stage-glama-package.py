@@ -15,7 +15,7 @@ and writes into an empty DIR: every file of that folder byte for byte (glama.jso
 package.json, package-lock.json, README.md), LICENSE (this repository's, which covers those
 files), the sample picture that scan_file reads in Glama's inspector, and SOURCE.json, the commit
 and the sha256 of every staged file. The Dockerfile installs
-the published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.7; nothing is built from
+the published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.0; nothing is built from
 this source.
 
 `verify` stages the commit that DIR's SOURCE.json names and compares: same files, same bytes,
@@ -37,8 +37,8 @@ REQUIRED = ("glama.json", "Dockerfile", "package.json", "package-lock.json", "RE
 SAMPLE = "samples/qr-code-and-code-128.png"
 SAMPLE_SOURCE = "fixtures/symbology/mixed-code128-qr.png"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-ADAPTER_VERSION = "0.3.7"
-ADAPTER_INTEGRITY = "sha512-15z4gH86sy3wipedRX/yq/y9OK7AVPx/qxww2DJJWPws5/yicNFjIzGjR4PjJZgtoeUnKCDlT9ynLSQC9gs2Hw=="
+ADAPTER_VERSION = "0.4.0"
+ADAPTER_INTEGRITY = "sha512-Lq4aOw2BoXTtrCli9AeL3Leiq9AaXgC5ct8xRWY3tcWNizlqwkO1W0c0Kj7o6fcuNOmkRns9K/NO3TYzlZarwA=="
 
 
 class Refused(Exception):

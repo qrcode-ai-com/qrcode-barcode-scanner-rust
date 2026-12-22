@@ -19,7 +19,7 @@ that reads `mcpServers`:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.7"],
+      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"],
       "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/Users/me/Pictures/labels" }
     }
   }
@@ -27,7 +27,9 @@ that reads `mcpServers`:
 ```
 
 Replace the folder with the one that holds your pictures: the server reads files
-there and nowhere else. It needs Node.js 22.19 or later on the 22 line, or 24
+there and nowhere else. In an editor such as Cursor or Cline you can leave the
+`env` line out: the server then reads the pictures of the project you have open.
+It needs Node.js 22.19 or later on the 22 line, or 24
 and later. The first start downloads the server from npm, so it takes longer
 than the next ones.
 
@@ -62,8 +64,10 @@ values it reports.
 - **`scan_image`** reads the bytes of a picture as base64, for a program that
   holds the image in memory.
 
-Both tools only read. They answer with the format of each code, its exact text
-and bytes, its place in the picture and, for QR codes, a quality score.
+Both tools only read. The answer starts with `codes`: the format, the exact text
+and the kind of each code. `complete` is `false` when codes may be missing, and
+`note` then says what to do. The full report follows, with the bytes of each
+code, its place in the picture and, for QR codes, a quality score.
 `profile` chooses the depth: `fast` is the default, `full` searches longer, and
 `frame` is for camera pictures. An empty list is a normal answer: no code was
 read.

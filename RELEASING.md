@@ -1377,6 +1377,15 @@ launch entries of bundles and install links, and the job that proves them:
   `ADAPTER_VERSION`, then read the job's receipts before any bundle or install
   link names the new version. Update the README's dated public qualification
   statement only after that proof exists.
+- One command writes all of these pins from the tag and from what npm serves,
+  with the pins of the MCP Bundle and of the Glama package. It refuses a server
+  that npm does not serve:
+
+  ```bash
+  git fetch origin tag agents-vX.Y.Z
+  python3 scripts/agents-release.py launch X.Y.Z
+  python3 scripts/build-readme-actions.py
+  ```
 
 `npm-mcp-publish.yml` runs on a pull request affecting its inputs, a manual
 dispatch, or an `agents-v*` tag. Pull requests and the default manual `inspect`
@@ -1465,6 +1474,40 @@ This workflow publishes only the npm MCP adapter. ClawHub skills/plugins,
 Official MCP Registry admission and product-client acceptance retain their own
 publication and qualification steps.
 
+### Order of an agents release
+
+Each step reads what the step before it made public, so none can move up. Two
+commits of `main` take part: the one the tag names, and the one that pins what
+npm then serves.
+
+1. **npm.** With the engine moved and the pull request merged, tag the merge
+   commit and push the tag. Approve the job in the environment `npm-agents`:
+
+   ```bash
+   git fetch origin main
+   git tag -a agents-v<adapter> <merge-commit> -m 'MCP adapter <adapter>'
+   git push origin agents-v<adapter>
+   ```
+
+2. **Release page.** Attach the five files to `agents-v<adapter>`, as "Files
+   attached to an agents release" says.
+3. **Launch pins.** On a new branch from `main`, run the `launch` command above
+   and commit. Start the acceptance job on that branch and read its receipts
+   before the merge:
+
+   ```bash
+   gh workflow run destination-acceptance.yml --ref <branch> -f job=mcp-npx
+   ```
+
+4. **Official MCP Registry**, from `main` after that merge.
+5. **MCP Bundle**, on a tag of that same merge commit.
+6. **Agent plugin repository**, staged from `main`.
+7. **ClawHub**, the skill and then the bundle, from the tag of step 1.
+8. **Glama**, staged from `main`.
+9. **Records.** `distribution/README.md`, the agent integrations of `README.md`
+   and the dated paragraphs of this file name what is public. Write them last,
+   from what each destination serves.
+
 ### Files attached to an agents release
 
 The page of an `agents-v*` release also carries the adapter and the skill as
@@ -1493,9 +1536,9 @@ commit=$(git rev-parse 'agents-v<adapter>^{commit}')
 when=$(git show -s --format=%cI "$commit")
 TZ=UTC git archive --format=zip --mtime="$when" \
   --prefix=qrcode-barcode-scanner/ \
-  -o qrcode-barcode-scanner-skill-<skill>.zip "$commit:skills/qrcode-barcode-scanner"
+  -o qrcode-barcode-scanner-skill-<skill>.zip "${commit}:skills/qrcode-barcode-scanner"
 TZ=UTC git archive --format=tar.gz --mtime="$when" \
-  -o qrcode-barcode-scanner-skill-<skill>.tar.gz "$commit:skills/qrcode-barcode-scanner"
+  -o qrcode-barcode-scanner-skill-<skill>.tar.gz "${commit}:skills/qrcode-barcode-scanner"
 ```
 
 `TZ` matters: Git stores the date of a ZIP entry in local time, so the same
@@ -1575,6 +1618,59 @@ python3 scripts/stage-agent-plugin-satellite.py stage --out <empty-directory>
 python3 scripts/stage-agent-plugin-satellite.py verify <empty-directory>
 node integrations/agent-plugin/test/check-launch.mjs <empty-directory> <receipts> --public
 ```
+
+Replace the tree of a clean checkout with the stage, so a file the stage no
+longer holds goes away too, then push one commit, the tag and the release:
+
+```bash
+rsync -a --delete --exclude .git <empty-directory>/ <plugin-checkout>/
+git -C <plugin-checkout> add -A
+git -C <plugin-checkout> commit -m 'feat: move the plugin to mcp <adapter>, skill <skill> and engine <engine>'
+git -C <plugin-checkout> push origin main
+git -C <plugin-checkout> tag -a v<plugin> -m 'Agent plugin <plugin>'
+git -C <plugin-checkout> push origin v<plugin>
+gh release create v<plugin> --repo qrcode-ai-com/qrcode-barcode-scanner-plugin --verify-tag \
+  --title v<plugin> --notes-file <notes>
+```
+
+### ClawHub skill and bundle
+
+ClawHub serves the portable skill and the OpenClaw bundle under the publisher
+`qrcode-ai-com`. No workflow publishes them: the publisher signs in with
+`clawhub login`. The bundle's setup installs the adapter from npm, so both come
+after it. Work in a clean checkout of the tag, because the commands read files,
+not commits:
+
+```bash
+git worktree add --detach <tag-checkout> agents-v<adapter>
+cd <tag-checkout>
+commit=$(git rev-parse HEAD)
+node integrations/openclaw/scripts/build.mjs <empty-directory>
+```
+
+Add `--dry-run` first: it needs no sign-in and prints the name, the version, the
+commit and the files. Then run the same two commands without it:
+
+```bash
+clawhub skill publish skills/qrcode-barcode-scanner --owner qrcode-ai-com \
+  --slug qrcode-barcode-scanner --name 'QR Code & Barcode Scanner' --version <skill> \
+  --changelog '<one sentence>' --source-repo qrcode-ai-com/qrcode-barcode-scanner-rust \
+  --source-commit "$commit" --source-ref agents-v<adapter> \
+  --source-path skills/qrcode-barcode-scanner
+clawhub package publish <empty-directory>/qrcode-ai-com-qrcode-barcode-scanner-<bundle>.tgz \
+  --family bundle-plugin --owner qrcode-ai-com --changelog '<one sentence>' \
+  --source-repo qrcode-ai-com/qrcode-barcode-scanner-rust --source-commit "$commit" \
+  --source-ref agents-v<adapter> --source-path integrations/openclaw --wait
+```
+
+Read both back signed out, and compare the digest of the bundle with the archive:
+
+```bash
+clawhub inspect qrcode-barcode-scanner --versions
+clawhub package inspect @qrcode-ai-com/qrcode-barcode-scanner --versions
+```
+
+ClawHub shows every skill under MIT-0, whatever license its files name.
 
 ### Glama listing
 
