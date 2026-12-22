@@ -272,7 +272,7 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.14.0 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
@@ -390,7 +390,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.14.0 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
 
@@ -405,9 +405,9 @@ paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "doc
 match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
 
 [[line]]
-keep = "The dated build of the Arch recipe on both architectures: a later version needs its own run."
+keep = "The dated run that built the public Arch recipe: a later version needs its own run."
 paths = ["distribution/README.md"]
-match = '^The \d+\.\d+\.\d+ recipe adds aarch64\.'
+match = '^public \d+\.\d+\.\d+ recipe signed out at AUR commit'
 
 # What a destination with its own tag was built on: these lines name the engine release inside a
 # published adapter, bundle or image, so they wait for that destination's next publication.

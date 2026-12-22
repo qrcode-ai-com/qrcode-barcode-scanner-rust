@@ -68,13 +68,13 @@ What it costs, read on the [pricing](https://replicate.com/pricing) page on 21 D
 
    ```json
    {
-     "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png",
+     "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png",
      "profile": "full",
      "budget_ms": 0
    }
    ```
 
-   Its report must hold `qr_code` `https://qrc-ai.com/76xMa`, `code128` `STOCK-4827` and `versions.scanner` `0.14.0`.
+   Its report must hold `qr_code` `https://qrc-ai.com/76xMa`, `code128` `STOCK-4827` and `versions.scanner` `0.14.1`.
 
 ## Check that it is public
 
@@ -107,7 +107,7 @@ For the acceptance receipt, run the example with the profiles `fast`, `frame` an
 python3 scripts/destination-acceptance.py reports --kind server \
   --produced-by "Replicate prediction, version <version id>" \
   --fast fast.json --frame frame.json --full full.json \
-  --destination "Replicate model qrcode-ai-com/qrcode-barcode-scanner" --version 0.14.0 \
+  --destination "Replicate model qrcode-ai-com/qrcode-barcode-scanner" --version 0.14.1 \
   --url https://replicate.com/qrcode-ai-com/qrcode-barcode-scanner \
   --identifier "r8.im/qrcode-ai-com/qrcode-barcode-scanner:<version id>" \
   --receipt acceptance-replicate-live.json

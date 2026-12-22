@@ -14,7 +14,7 @@ the same sample, and judges its three reports.
    without them. Read [Kaggle's terms](https://www.kaggle.com/terms) and
    [community guidelines](https://www.kaggle.com/community-guidelines) before you publish it.
 2. **License.** Kaggle shows a public notebook as released under Apache 2.0. The notebook's
-   own cells are project-authored MIT source in this repository; the engine 0.14.0 it installs
+   own cells are project-authored MIT source in this repository; the engine 0.14.1 it installs
    from PyPI ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`, with
    the GS1 NOTICE), and no engine source is pasted in a cell. Publishing means
    accepting that Kaggle shows the cells under Apache 2.0 as well.
@@ -47,7 +47,7 @@ Read a QR code and a Code 128 barcode with the open-source qrcode-barcode-scanne
 Short description, for a profile post or a discussion:
 
 ```text
-Read QR codes and barcodes in Python with the open-source package qrcode-barcode-scanner 0.14.0. The notebook installs it from PyPI, reads a QR code and a Code 128 barcode from one sample image, saves the reports as JSON, and scans every image you add to your copy. The decoder runs in the Kaggle session.
+Read QR codes and barcodes in Python with the open-source package qrcode-barcode-scanner 0.14.1. The notebook installs it from PyPI, reads a QR code and a Code 128 barcode from one sample image, saves the reports as JSON, and scans every image you add to your copy. The decoder runs in the Kaggle session.
 ```
 
 ### Privacy answers
@@ -112,9 +112,9 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
      --fast /tmp/kaggle-output/scan-reports/fast.json \
      --frame /tmp/kaggle-output/scan-reports/frame.json \
      --full /tmp/kaggle-output/scan-reports/full.json \
-     --destination "Kaggle Notebooks" --identifier qrcode-barcode-scanner --version 0.14.0 \
+     --destination "Kaggle Notebooks" --identifier qrcode-barcode-scanner --version 0.14.1 \
      --url https://www.kaggle.com/code/<username>/qr-code-barcode-scanner-demo \
-     --install "%pip install qrcode-barcode-scanner==0.14.0, in the notebook" \
+     --install "%pip install qrcode-barcode-scanner==0.14.1, in the notebook" \
      --receipt /tmp/kaggle-receipt.json
    python3 scripts/destination-acceptance.py removed --not-applicable --receipt /tmp/kaggle-receipt.json
    ```
@@ -132,10 +132,9 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
 
 ## Upkeep per release
 
-Bump the pin in the install cell, the sample's tag, `VERSION` and the module table, then store the
-outputs of a new run, as for `examples/notebooks/` (the checker holds the pin to
-`binder/requirements.txt`). Then push again
-from the owner's shell. A workflow of this repository cannot push: it would need the token in
+Bump the pin in the install cell, the sample's tag, `VERSION` and the module table, and
+`requirements.txt`, which the checker compares with the pin. Store the outputs of a new run, as for
+`examples/notebooks/`. Then push again from the owner's shell. A workflow of this repository cannot push: it would need the token in
 the secrets context, which `scripts/check-publish-guards.py` forbids. Kaggle refreshes its image
 about every two weeks; the pinned original environment keeps the recorded run, and a monthly run
 of the latest environment shows a break early.

@@ -1,8 +1,8 @@
 name: Wasmer · WASI module
 
-# The qrscan command compiled for wasm32-wasip1 from the source of tag v0.14.0, packaged for the
+# The qrscan command compiled for wasm32-wasip1 from the source of tag v0.14.1, packaged for the
 # Wasmer registry by distribution/wasmer/package.py, then run under a pinned Wasmer on a fresh
-# runner: the shared truth set against the native 0.14.0 release binary, the mixed fixture in
+# runner: the shared truth set against the native 0.14.1 release binary, the mixed fixture in
 # the fast, frame and full profiles, and the removal of the package and of Wasmer's cache. The
 # module is built twice, in two directories, and must come out the same. Nothing is published:
 # the owner publishes the package folder this workflow uploads (distribution/wasmer/LISTING.md).
@@ -37,15 +37,15 @@ defaults:
 env:
   # The one toolchain (ci.yml RUST_TOOLCHAIN; RELEASING.md § Toolchain).
   RUST_TOOLCHAIN: "1.99.1"
-  # The engine source the module is built from: tag v0.14.0, never a branch.
-  ENGINE_COMMIT: 2cf442052d9c0da247a7e80f6f87db4a28c0314a
+  # The engine source the module is built from: tag v0.14.1, never a branch.
+  ENGINE_COMMIT: 9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a
   # Wasmer 7.6.0, the release of 4 December 2026: the archive's sha256 is the one GitHub records.
   WASMER_VERSION: 7.6.0
   WASMER_SHA256: 82f7efcd2af16a79498d2edde4ea1b6588440c88e7ec82560feea92f6fd5c417
-  # The native qrscan 0.14.0 of the release, for the comparison: its SHA256SUMS and its binary
-  # (distribution/releases/v0.14.0.json, release.checksums and the x86_64-unknown-linux-gnu archive).
-  NATIVE_SUMS_SHA256: 27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
-  NATIVE_QRSCAN_SHA256: aeb125a2f3b2aeae7dc1e7da71130a8165c71437b293c372e9c6c3dc28acb850
+  # The native qrscan 0.14.1 of the release, for the comparison: its SHA256SUMS and its binary
+  # (distribution/releases/v0.14.1.json, release.checksums and the x86_64-unknown-linux-gnu archive).
+  NATIVE_SUMS_SHA256: 1e76d0efa9149e7765c80a070b164c71a7f792c2adf98f0e428669812358978e
+  NATIVE_QRSCAN_SHA256: a90c4c28e6e86e93e85b7bb21814fcb4822c7dfb98e431a0b4e9d8c86ef32a69
 
 jobs:
   checks:
@@ -68,21 +68,21 @@ jobs:
       fail-fast: false
       matrix:
         # Two directories: the module must not depend on where it was built.
-        directory: [engine-0.14.0, rebuild/source]
+        directory: [engine-0.14.1, rebuild/source]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v0.14.0
+          ref: v0.14.1
           path: ${{ matrix.directory }}
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: wasm32-wasip1
-      - name: Build the command from the 0.14.0 source, with host paths remapped
+      - name: Build the command from the 0.14.1 source, with host paths remapped
         id: build
         env:
           SOURCE_DIR: ${{ matrix.directory }}
@@ -115,13 +115,13 @@ jobs:
           python3 distribution/wasmer/package.py verify "$RUNNER_TEMP/package" --module-sha256 "$MODULE_SHA256"
           { echo '```'; cat "$RUNNER_TEMP/package/SHA256SUMS"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: matrix.directory == 'engine-0.14.0'
+        if: matrix.directory == 'engine-0.14.1'
         with:
           name: qrscan-wasmer-package
           path: ${{ runner.temp }}/package/
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: matrix.directory != 'engine-0.14.0'
+        if: matrix.directory != 'engine-0.14.1'
         with:
           name: qrscan-wasmer-rebuild
           path: ${{ runner.temp }}/package/SHA256SUMS
@@ -183,14 +183,14 @@ jobs:
           set -euo pipefail
           wasmer --version
           wasmer --version | grep -c -F "wasmer $WASMER_VERSION"
-      - name: Fetch the native qrscan 0.14.0 of the release, anonymously, for the comparison
+      - name: Fetch the native qrscan 0.14.1 of the release, anonymously, for the comparison
         run: |
           set -euo pipefail
           python3 scripts/packed-cli-consumer.py fetch --repository qrcode-ai-com/qrcode-barcode-scanner-rust \
-            --tag v0.14.0 --sums-sha256 "$NATIVE_SUMS_SHA256" --target x86_64-unknown-linux-gnu --out "$RUNNER_TEMP/native"
+            --tag v0.14.1 --sums-sha256 "$NATIVE_SUMS_SHA256" --target x86_64-unknown-linux-gnu --out "$RUNNER_TEMP/native"
           mkdir "$RUNNER_TEMP/native/x"
-          tar -xzf "$RUNNER_TEMP/native/qrcode-barcode-scanner-cli-0.14.0-x86_64-unknown-linux-gnu.tar.gz" -C "$RUNNER_TEMP/native/x"
-          binary="$RUNNER_TEMP/native/x/qrcode-barcode-scanner-cli-0.14.0-x86_64-unknown-linux-gnu/qrscan"
+          tar -xzf "$RUNNER_TEMP/native/qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-gnu.tar.gz" -C "$RUNNER_TEMP/native/x"
+          binary="$RUNNER_TEMP/native/x/qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-gnu/qrscan"
           echo "$NATIVE_QRSCAN_SHA256  $binary" | sha256sum -c -
           echo "NATIVE_QRSCAN=$binary" >> "$GITHUB_ENV"
       - name: The shared truth set, compared with the native command
@@ -199,14 +199,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/receipts"
           export QRSCAN_WASMER_PACKAGE="$RUNNER_TEMP/package"
           python3 distribution/wasmer/consume.py --qrscan "$PWD/distribution/wasmer/qrscan-in-wasmer.sh" \
-            --native "$NATIVE_QRSCAN" --version 0.14.0 --receipt "$RUNNER_TEMP/receipts/truth.json"
+            --native "$NATIVE_QRSCAN" --version 0.14.1 --receipt "$RUNNER_TEMP/receipts/truth.json"
       - name: Destination acceptance, the mixed fixture in fast, frame and full
         run: |
           set -euo pipefail
           export QRSCAN_WASMER_PACKAGE="$RUNNER_TEMP/package"
           python3 scripts/destination-acceptance.py cli --qrscan "$PWD/distribution/wasmer/qrscan-in-wasmer.sh" \
             --destination "Wasmer package (local folder, before publication)" \
-            --identifier qrcode-ai-com/qrcode-barcode-scanner --version 0.14.0 \
+            --identifier qrcode-ai-com/qrcode-barcode-scanner --version 0.14.1 \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/distribution/wasmer" \
             --install "wasmer run --offline --volume DIR:/data <package folder> -- /data/IMAGE" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
@@ -225,7 +225,7 @@ jobs:
           wasmer run --quiet --offline --volume "$PWD:/data" "$RUNNER_TEMP/package" -- /data/missing.png > /dev/null 2> missing.txt || status=$?
           test "$status" -eq 2
           wasmer run --quiet --offline "$RUNNER_TEMP/package" -- --version | tee version.txt
-          grep -c -x -F "qrscan 0.14.0" version.txt
+          grep -c -x -F "qrscan 0.14.1" version.txt
       - name: The package Wasmer builds from the folder holds every notice
         run: |
           set -euo pipefail

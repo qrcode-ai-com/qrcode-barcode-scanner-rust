@@ -12,9 +12,9 @@ const MAX_BUDGET_MS = 25_000;
 const DEFAULT_BUDGET_MS = 15_000;
 
 const PROFILE_CHOICES = [
-  { value: 'fast', label: 'Fast: decode and give a reduced QR score (default)', sample: 'fast' },
-  { value: 'frame', label: 'Frame: decode without scoring', sample: 'frame' },
-  { value: 'full', label: 'Full: decode and give the full QR score', sample: 'full' },
+  { value: 'fast', label: 'Fast: for photos and uploads (default)', sample: 'fast' },
+  { value: 'frame', label: 'Frame: the quickest, without a score', sample: 'frame' },
+  { value: 'full', label: 'Full: the longest search, for artistic or damaged codes', sample: 'full' },
 ];
 
 /** One line of text, without control characters, short enough for the Zap history. */
@@ -160,7 +160,7 @@ module.exports = {
         required: false,
         default: DEFAULT_PROFILE,
         choices: PROFILE_CHOICES,
-        helpText: 'Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.',
+        helpText: 'Fast, the default, suits photos and uploads. When it misses a code you can see, choose Full, which searches longest. Fast gives a reduced QR score, Full the full one and Frame none.',
       },
       {
         key: 'budget_ms',

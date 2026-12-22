@@ -2,14 +2,16 @@
 // The images the Canva listing form asks for, written to build/listing/:
 //   icon-512.png      the app icon: 512 x 512, full bleed, opaque, no rounded corners, no text,
 //                     drawn from code (three QR finder patterns and four barcode bars)
-//   featured-1..3.png 2400 x 1800: actual app panels next to the original packing label.
+//   featured-1.png    2400 x 1800: the result of a scan beside the packing label it read
+//   featured-2.png    2400 x 1800: the same label selected, before the scan
 //
 //   node scripts/listing-assets.mjs [--shots build/screenshots] [--out build/listing]
 //
 // The featured images use the screenshots that test/canva-csp.mjs takes of the built app, so run
-// that test first. Canva's rules for these images:
+// that test first. Canva takes two featured images at most, and asks for the panel on the left in
+// its dark gray, an unaltered UI, few elements and a light tint behind them. Its rules:
 // https://www.canva.dev/docs/apps/app-listing-guidelines/app-icon/ and
-// https://www.canva.dev/docs/apps/app-listing-guidelines/featured-image/ (read 21 November 2026).
+// https://www.canva.dev/docs/apps/app-listing-guidelines/featured-image/ (read 22 December 2026).
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -73,29 +75,28 @@ export function drawIcon(size = 512) {
 
 const dataUrl = (bytes) => `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`;
 
-function featuredHtml({ fixture, panel }) {
+// The panel fills the height at the left, as in the editor; the label it reads is the focal point.
+function featuredHtml({ label, panel }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-  * { box-sizing: border-box; }
-  body { margin: 0; width: 1200px; height: 900px; padding: 36px;
-    display: grid; grid-template-columns: 390px 1fr; gap: 34px; align-items: center;
-    background: #f0f1f3; }
-  img { display: block; max-width: 100%; max-height: 828px; margin: auto; object-fit: contain;
-    box-shadow: 0 2px 12px #1622381a; background: white; }
+  body { margin: 0; width: 1200px; height: 900px; display: flex; background: #e8e4ff; }
+  .panel { flex: none; height: 900px; width: auto; }
+  .design { flex: 1; min-width: 0; padding: 0 36px; display: grid; align-items: center; }
+  .design img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 32px #24186b33; }
   </style></head><body>
-  <img src="${dataUrl(panel)}" alt="">
-  <img src="${dataUrl(fixture)}" alt="">
+  <img class="panel" src="${dataUrl(panel)}" alt="">
+  <div class="design"><img src="${dataUrl(label)}" alt=""></div>
   </body></html>`;
 }
 
 async function main() {
   mkdirSync(out, { recursive: true });
-  const fixture = readFileSync(join(HERE, 'examples', 'packing-label', 'studio-dispatch-packing-label.png'));
+  const label = readFileSync(join(HERE, 'examples', 'packing-label', 'studio-dispatch-packing-label.png'));
   const files = { 'icon-512.png': drawIcon(512) };
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
-  for (const [index, shot] of ['empty-design.png', 'selected.png', 'compared.png'].entries()) {
+  for (const [index, shot] of ['listing-result.png', 'listing-selected.png'].entries()) {
     const panel = readFileSync(join(shots, shot));
-    await page.setContent(featuredHtml({ fixture, panel }), { waitUntil: 'load' });
+    await page.setContent(featuredHtml({ label, panel }), { waitUntil: 'load' });
     await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
     const fits = await page.evaluate(() => [...document.images].every((image) => {
       const rect = image.getBoundingClientRect();
@@ -114,7 +115,7 @@ async function main() {
       sha256: createHash('sha256').update(bytes).digest('hex') };
     console.log(`${name}  ${width} x ${height}  ${bytes.length} bytes`);
   }
-  if (receipt['icon-512.png'].width !== 512 || [1, 2, 3].some((n) => {
+  if (receipt['icon-512.png'].width !== 512 || [1, 2].some((n) => {
     const item = receipt[`featured-${n}.png`];
     return item.width !== 2400 || item.height !== 1800;
   })) {

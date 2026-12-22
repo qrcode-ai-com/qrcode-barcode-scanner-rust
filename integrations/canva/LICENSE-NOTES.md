@@ -6,8 +6,8 @@ holds Canva's packages under Canva's own license. This note lists each part.
 ## The source in this folder
 
 The app's own code and documents here (`src/`, `scripts/`, `test/`, `canva-app.json`, these notes,
-the README and the listing kit) are under the MIT License, in [LICENSE](LICENSE). The two pictures
-in `media/` are screenshots of the built app in its test page, under the same license.
+the README, the changelog and the listing kit) are under the MIT License, in [LICENSE](LICENSE). The
+picture in `media/` shows the built app in its test page, under the same license.
 
 This folder holds no Canva code, no engine and no other package. `npm ci` installs them from the
 npm registry, at the exact versions of `package-lock.json`.
@@ -20,14 +20,14 @@ package, and `build/build-receipt.json` lists them with their versions.
 
 | Part | Version | License |
 | --- | --- | --- |
-| The app's own code, from `src/` | 0.1.7 | MIT |
-| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.14.0 | `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the code derived from rxing; its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` are kept in the file |
+| The app's own code, from `src/` | 0.1.8 | MIT |
+| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.14.1 | `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the code derived from rxing; its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` are kept in the file |
 | Canva's packages: `@canva/app-ui-kit`, `@canva/app-i18n-kit`, `@canva/design`, `@canva/asset`, `@canva/intents` | as pinned | Canva's license, quoted below |
 | React, React DOM, react-intl, FormatJS, MobX, Floating UI and their helpers | as pinned | MIT, BSD-3-Clause or 0BSD, each named in the file |
 
 The engine module inside the file is the one of the published npm package, byte for byte: SHA-256
-`f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`, built from revision
-`2cf442052d9c0da247a7e80f6f87db4a28c0314a` (tag `v0.14.0`) of this repository. Only its loader
+`b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`, built from revision
+`9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a` (tag `v0.14.1`) of this repository. Only its loader
 changes, so that it takes the module from the file instead of fetching it. The engine's source is
 that revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>.
 
@@ -60,7 +60,8 @@ the app and the engine, the Apache-2.0 notices of rxing, Canva's license and the
 above. App versions 0.1.2 and 0.1.3 pin engine 0.12.3, under the same MIT License and with the
 same Apache-2.0 notices.
 
-App versions 0.1.5 to 0.1.7 pin engine 0.14.0, licensed `MIT AND Apache-2.0`: MIT for the engine's
+App versions 0.1.5 to 0.1.7 pin engine 0.14.0 and version 0.1.8 pins engine 0.14.1, both licensed
+`MIT AND Apache-2.0`: MIT for the engine's
 project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and
 checks generated or rewritten from it, and its reader parts derived from rxing. Apache-2.0 asks that
 its text and the NOTICE file travel with the work, which the closing comment of `dist/app.js`
