@@ -78,6 +78,58 @@ How do I read QR codes and barcodes from an image in Rust, and what does the sca
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of an image, whatever their formats. Download the
+[market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) under the name the program above reads, and run it again:
+
+```sh
+curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+cargo run --release
+```
+
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
+
+The file is a JPEG saved as `label.png`: the scanner looks at the bytes, not at the extension.
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` returns `Ok`, `report.detections` is empty, and the report says
+whether the search was finished:
+
+```rust
+use qrcode_barcode_scanner::ScanReport;
+
+fn answer(report: &ScanReport) -> &'static str {
+    if !report.detections.is_empty() {
+        "at least one code"
+    } else if report.trace.budget_exhausted == Some(true) {
+        "the time budget stopped the search: scan again with more time"
+    } else {
+        "no code in this image"
+    }
+}
+```
+
 ## Choose the input and the profile
 
 <p align="center">
@@ -107,16 +159,40 @@ searches and how long it may take:
 ```rust,no_run
 use qrcode_barcode_scanner::{ImageInput, ScanConfig, ScanProfile, Scanner, Symbology};
 
-# fn main() -> Result<(), Box<dyn std::error::Error>> {
-let mut config: ScanConfig = ScanProfile::Fast.config();
-config.formats = vec![Symbology::Ean13, Symbology::Code128]; // look for these two only
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut config: ScanConfig = ScanProfile::Fast.config();
+    config.formats = vec![Symbology::Ean13, Symbology::Code128]; // look for these two only
 
-let scanner = Scanner::builder().profile(ScanProfile::Custom(config)).build();
-let image = std::fs::read("label.png")?;
-let report = scanner.scan(ImageInput::encoded(&image))?;
-# Ok(())
-# }
+    let scanner = Scanner::builder().profile(ScanProfile::Custom(config)).build();
+    let image = std::fs::read("label.png")?;
+    let report = scanner.scan(ImageInput::encoded(&image))?;
+
+    println!("{} codes", report.detections.len());
+    Ok(())
+}
 ```
+
+Do you already hold an image of the [`image`](https://crates.io/crates/image) crate? Pass its pixels, without encoding it again:
+
+```rust,no_run
+use qrcode_barcode_scanner::{ImageInput, Scanner};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let photo = image::open("label.png")?.to_rgba8();
+    let input = ImageInput::rgba8(&photo, photo.width(), photo.height());
+    let report = Scanner::default().scan(input)?;
+
+    println!("{} codes", report.detections.len());
+    Ok(())
+}
+```
+
+| Cargo feature | On by default | What it adds |
+|---|---|---|
+| `engine-rxing` | Yes | The reader of every format of this page |
+| `engine-rqrr` | Yes | A second reader for QR codes, and the recovery of damaged ones |
+| `parallel` | Yes | `Scanner::scan_batch` uses every processor core |
+| `serde` | Yes | `serde_json::to_string(&report)` writes the same JSON as the other packages |
 
 ## Read the report
 
@@ -217,6 +293,41 @@ both decode it in your browser. For a printed label, use a phone with the
 [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app)
 for iPhone and Android. The [QR code guide for Rust](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/rust) and the
 [barcode guide for Rust](https://qrcode-ai.com/en-US/barcode-scanner/sdk/rust) follow this crate step by step.
+
+## Common errors
+
+| What you see | Why | What to do |
+|---|---|---|
+| `unsupported or corrupt image` (`QRS-001`) | The bytes are not a PNG, JPEG, WebP or GIF: a PDF, a HEIC photo, or a web page saved as `.png` | Convert the file, or decode it yourself and pass its pixels with `ImageInput::rgba8` |
+| `image 12000x9000 exceeds limit 10000` (`QRS-002`), or the pixel count (`QRS-003`) | The image is larger than the default `Limits`: 10,000 pixels a side, 64 million in all | Make it smaller, or raise `Limits` in the builder for files you trust |
+| `buffer length … does not match expected …` (`QRS-004`) | A camera frame with padding at the end of each row, or RGB where RGBA is expected | Send exactly `width * height * 4` bytes to `rgba8`, or `width * height` to `luma8` |
+| An empty report, and `budget_exhausted` is `Some(true)` | The time budget ended first. A debug build is much slower than a release build | Run with `--release`, or give more time with `.budget_ms(Some(10_000))` |
+| `requires rustc 1.95` | Your toolchain is older than the crate supports | `rustup update stable` |
+
+## Questions
+
+**How do I read a QR code from a webcam or a video in Rust?** Take the frames with a camera or video
+crate, such as [`nokhwa`](https://crates.io/crates/nokhwa) for a webcam, and give each one to `scan` as RGBA pixels with
+`ScanProfile::Frame`. This crate reads frames; it does not open the camera.
+
+**Do I need OpenCV, ZBar or another system library?** No. `cargo add qrcode-barcode-scanner` is the
+whole installation: the readers are Rust code, compiled with your program.
+
+**When should I use rxing or rqrr instead?** [`rxing`](https://crates.io/crates/rxing) also writes codes, and
+[`rqrr`](https://crates.io/crates/rqrr) is a small reader for QR codes only: each is a good choice when that is all you need. This
+crate runs a reader derived from rxing together with rqrr, tries again on hard images, and gives one report with positions, parsed
+contents such as Wi-Fi or GS1, and a score for QR codes.
+
+**Does it work in WebAssembly?** Yes. For a web page, the
+[browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) is already built. To compile the crate
+yourself for `wasm32-unknown-unknown`, copy the dependency lines of
+[our own WebAssembly crate](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner-wasm/Cargo.toml):
+the `parallel` feature is off and the reader takes its clock from JavaScript.
+
+**Can it create a QR code?** No, it only reads. Use the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) for a code to print, and scan the result with this crate.
+
+**May I use it in a commercial product?** Yes. Keep the license texts that come with the crate.
 
 ## The same engine in other languages
 

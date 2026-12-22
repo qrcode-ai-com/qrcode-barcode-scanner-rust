@@ -5,8 +5,9 @@
 //!
 //! ## Library contract
 //!
-//! Decoding + scannability validation for artistic, AI-generated, and
-//! photo-captured QR codes — the codes that break standard scanners.
+//! The crate reads QR codes and barcodes and judges how well a QR code scans,
+//! from clean files to photographs and artistic designs. Start with [`Scanner`]:
+//! it takes an [`ImageInput`] and returns a [`ScanReport`].
 //!
 //! Contract (the normative wire format lives in the `spec/` directory):
 //!
@@ -115,8 +116,18 @@ pub mod fuzzing {
     }
 }
 
-/// Reusable QR scanner — configure once, scan many. `Send + Sync`, no
-/// interior state: share one instance across threads freely.
+/// Reusable QR code and barcode scanner — configure once, scan many. `Send +
+/// Sync`, no interior state: share one instance across threads freely.
+///
+/// ```
+/// use qrcode_barcode_scanner::{ImageInput, Scanner};
+///
+/// let scanner = Scanner::default();
+/// // a white image: a result without a code, not an error
+/// let report = scanner.scan(ImageInput::luma8(&[255; 64 * 64], 64, 64))?;
+/// assert!(report.detections.is_empty());
+/// # Ok::<(), qrcode_barcode_scanner::ScanError>(())
+/// ```
 #[derive(Debug, Clone)]
 pub struct Scanner {
     config: ScanConfig,
@@ -125,6 +136,16 @@ pub struct Scanner {
 
 impl Scanner {
     /// Start building a scanner.
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{Limits, ScanProfile, Scanner};
+    ///
+    /// let scanner = Scanner::builder()
+    ///     .profile(ScanProfile::Fast)
+    ///     .limits(Limits { max_dimension: 4_096, max_pixels: 16_000_000 })
+    ///     .build();
+    /// # let _ = scanner;
+    /// ```
     #[must_use]
     pub fn builder() -> ScannerBuilder {
         ScannerBuilder::default()
@@ -136,6 +157,27 @@ impl Scanner {
     /// Only real faults: an option outside its domain (`QRS-006`, checked
     /// before the input), invalid/oversized input (`QRS-001..004`) or
     /// cancellation (`QRS-005`) — never "nothing found".
+    ///
+    /// # Examples
+    /// ```no_run
+    /// use qrcode_barcode_scanner::{ImageInput, Scanner};
+    ///
+    /// let image = std::fs::read("label.png")?;
+    /// let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+    /// for code in &report.detections {
+    ///     println!("{} {}", code.symbology.name(), code.content.text);
+    /// }
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// Bytes that are not an image are an error with a stable code:
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{ImageInput, Scanner};
+    ///
+    /// let refused = Scanner::default().scan(ImageInput::encoded(b"not an image"));
+    /// assert_eq!(refused.map_err(|error| error.code()).err(), Some("QRS-001"));
+    /// ```
     pub fn scan(&self, input: ImageInput<'_>) -> Result<ScanReport> {
         self.scan_cancellable(input, &CancelToken::new())
     }
@@ -145,6 +187,18 @@ impl Scanner {
     ///
     /// # Errors
     /// Same contract as [`Scanner::scan`], plus `QRS-005` once `cancel` fires.
+    ///
+    /// # Examples
+    /// ```
+    /// use qrcode_barcode_scanner::{CancelToken, ImageInput, Scanner};
+    ///
+    /// let cancel = CancelToken::new();
+    /// cancel.clone().cancel(); // a clone cancels too, from another thread for example
+    ///
+    /// let input = ImageInput::luma8(&[255; 64 * 64], 64, 64);
+    /// let stopped = Scanner::default().scan_cancellable(input, &cancel);
+    /// assert_eq!(stopped.map_err(|error| error.code()).err(), Some("QRS-005"));
+    /// ```
     pub fn scan_cancellable(
         &self,
         input: ImageInput<'_>,
@@ -287,6 +341,18 @@ impl Scanner {
     /// Scan a batch — the generator best-of-N gate. Parallel under the
     /// `parallel` feature (results identical to sequential by construction).
     /// Per-input results: one `Err` does not fail the batch.
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{ImageInput, Scanner};
+    ///
+    /// let white = [255; 64 * 64];
+    /// let reports = Scanner::default().scan_batch(&[
+    ///     ImageInput::luma8(&white, 64, 64),
+    ///     ImageInput::encoded(b"not an image"),
+    /// ]);
+    /// assert!(reports[0].is_ok());
+    /// assert!(reports[1].is_err());
+    /// ```
     #[must_use]
     pub fn scan_batch(&self, inputs: &[ImageInput<'_>]) -> Vec<Result<ScanReport>> {
         #[cfg(feature = "parallel")]
@@ -324,7 +390,15 @@ impl Default for Scanner {
     }
 }
 
-/// Builder for [`Scanner`].
+/// Builder for [`Scanner`], from [`Scanner::builder`].
+///
+/// ```
+/// use qrcode_barcode_scanner::{ScanProfile, ScannerBuilder};
+///
+/// // for the frames of a camera: 80 ms at most, and no score
+/// let scanner = ScannerBuilder::default().profile(ScanProfile::Frame).build();
+/// # let _ = scanner;
+/// ```
 #[derive(Debug, Clone, Default)]
 pub struct ScannerBuilder {
     profile: ScanProfile,
@@ -344,6 +418,16 @@ enum Budget {
 
 impl ScannerBuilder {
     /// Select a scan profile (default: [`ScanProfile::Full`]).
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{ScanProfile, Scanner, Symbology};
+    ///
+    /// // a profile with one change: look for two formats only
+    /// let mut config = ScanProfile::Fast.config();
+    /// config.formats = vec![Symbology::Ean13, Symbology::Code128];
+    /// let scanner = Scanner::builder().profile(ScanProfile::Custom(config)).build();
+    /// # let _ = scanner;
+    /// ```
     #[must_use]
     pub fn profile(mut self, profile: ScanProfile) -> Self {
         self.profile = profile;
@@ -351,6 +435,16 @@ impl ScannerBuilder {
     }
 
     /// Override anti-DoS input limits.
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{ImageInput, Limits, Scanner};
+    ///
+    /// let scanner = Scanner::builder()
+    ///     .limits(Limits { max_dimension: 32, max_pixels: 1_024 })
+    ///     .build();
+    /// let refused = scanner.scan(ImageInput::luma8(&[255; 64 * 64], 64, 64));
+    /// assert_eq!(refused.map_err(|error| error.code()).err(), Some("QRS-002"));
+    /// ```
     #[must_use]
     pub fn limits(mut self, limits: Limits) -> Self {
         self.limits = limits;
@@ -384,7 +478,18 @@ impl ScannerBuilder {
         self
     }
 
-    /// Build the scanner.
+    /// Build the scanner. An option outside its domain is refused by the scan,
+    /// not here.
+    ///
+    /// ```
+    /// use qrcode_barcode_scanner::{ImageInput, Limits, Scanner};
+    ///
+    /// let scanner = Scanner::builder()
+    ///     .limits(Limits { max_dimension: 0, ..Limits::default() })
+    ///     .build();
+    /// let refused = scanner.scan(ImageInput::luma8(&[255; 64 * 64], 64, 64));
+    /// assert_eq!(refused.map_err(|error| error.code()).err(), Some("QRS-006"));
+    /// ```
     #[must_use]
     pub fn build(self) -> Scanner {
         let mut config = self.profile.config();

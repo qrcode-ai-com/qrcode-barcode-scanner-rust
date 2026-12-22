@@ -20,6 +20,10 @@ pictures. The reports come from the `qrcode-barcode-scanner` 0.14.1 package on P
 | [Wi-Fi card](objects/wifi-card.jpg) | QR Code, Wi-Fi network | `WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;` |
 | [Cinema ticket](objects/cinema-ticket.jpg) | QR Code, event | `BEGIN:VEVENT`, title, date and place |
 
+One more picture, [a flat white and a croissant](objects/coffee-without-code.jpg), holds no code: it is the right side of
+the [cafe scene](../scenes/cafe.jpg), without its menu card. `qrscan` 0.14.1 finds nothing in it and exits with 1. The
+package READMEs use it to show what a scan returns when there is nothing to read.
+
 An image model painted the settings with blank labels. The labels were then typeset and printed onto the
 paper of the picture, in its own perspective and light, with codes from a generator: no image model drew a
 code. Every brand, person, train and event is invented. The phone number is in the range the French
