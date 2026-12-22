@@ -10,8 +10,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.gif?v=bb5cf027d855">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-light.gif?v=55dba55931df" alt="Real QR, matrix-code and barcode examples: twelve fixtures, each read as the format it is labelled with" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=cf83948e1eb1">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-light.webp?v=be4c3aa3ebec" alt="Twelve QR codes and barcodes on everyday objects, each outlined where the scanner measured it, with its format and value: a poster, a parcel, a can, a boarding pass, a circuit board, a train ticket and more" width="100%">
     </picture>
   </a>
 </p>

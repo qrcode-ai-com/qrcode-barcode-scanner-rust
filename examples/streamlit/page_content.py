@@ -33,11 +33,11 @@ STEPS = Picture(
     "How the Python package works, in three steps: install the package, pass an image or a camera frame "
     "to the engine inside your process, and read the report")
 RETURNS = Picture(
-    BRAND + "examples-mixed-light.png?v=7f958679adcc", BRAND + "examples-mixed-dark.png?v=385593c1c18d",
+    BRAND + "examples-mixed-light.png?v=8f49f18f6114", BRAND + "examples-mixed-dark.png?v=f17e7cda09dd",
     "A QR code and Code 128 decoded from the same image, each outlined where the engine measured it",
     REPOSITORY + "#examples")
 FORMATS = Picture(
-    BRAND + "formats-light.gif?v=bdfe5fc5f9b3", BRAND + "formats-dark.gif?v=92fa0e8084df",
+    BRAND + "formats-light.gif?v=dab4d25f7960", BRAND + "formats-dark.gif?v=9228370937e1",
     "The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail "
     "barcodes such as EAN-13, and other linear barcodes such as Code 128", REPOSITORY + "#supported-formats")
 RUNTIMES = Picture(

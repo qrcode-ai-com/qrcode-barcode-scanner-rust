@@ -83,16 +83,16 @@ architecture, mount the image file read-only, and read the report on the host.
 
 ## What it returns
 
-[![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
+[![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
 
 The report lists each code with its format, its text, its raw bytes and its position. A QR code
 also gets a scannability score. The exit status is 0 when a code is found, 1 when none is found
-and 2 on an error. The picture is a recorded scan of one image that holds a QR code and a Code
+and 2 on an error. The picture is a recorded scan of a parcel that holds a QR code and a Code
 128 barcode: both come back in the same report.
 
 ## What it reads
 
-[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
+[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=dab4d25f7960)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A,
 UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar

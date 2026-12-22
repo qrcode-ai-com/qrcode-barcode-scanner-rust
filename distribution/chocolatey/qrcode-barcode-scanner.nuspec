@@ -32,13 +32,13 @@ For a test image, the [QR code generator](https://qrcode-ai.com/en-US/qr-code-ge
 
 ## What it returns
 
-![A QR code and a Code 128 decoded from one image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc)
+![A QR code and a Code 128 decoded from one image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114)
 
-A recorded scan of one image: each code comes back with its format, its exact text and its position.
+A recorded scan of a parcel: each code comes back with its format, its exact text and its position.
 
 ## What it reads
 
-![The code families the engine reads](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3)
+![The code families the engine reads](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=dab4d25f7960)
 
 QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen, several at once in one image.
 

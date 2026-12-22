@@ -81,6 +81,10 @@ why = "Written by scripts/readme-media.py, with the record of that run."
 paths = ["docs/assets/readme/scan-results.json", "docs/assets/readme/README.md"]
 
 [[frozen]]
+why = "The reports behind the README pictures, with the version that returned them."
+paths = ["docs/assets/readme/scene-results.json"]
+
+[[frozen]]
 why = "Its self-test builds a sample release that it names 0.11.0, whatever this source's version."
 paths = ["scripts/cli-release.py"]
 

@@ -1,6 +1,37 @@
 # README media
 
-These illustrations use versioned scanner fixtures and actual local scans from
+## Pictures of 0.14.1 scans
+
+The `examples-*` and `formats-*` pictures of the root README, in [`../brand/`](../brand/ABOUT.md), are made
+from the eight [sample scenes](../scenes/README.md) and from the eight objects below.
+[scene-results.json](scene-results.json) holds the whole report and the SHA-256 of each of the sixteen
+pictures. The reports come from the `qrcode-barcode-scanner` 0.14.1 package on PyPI, profile `full`,
+`budget_ms: 0`. The times in them come from a busy computer and measure nothing.
+
+| Object | Format | Exact text |
+| --- | --- | --- |
+| [Circuit board](objects/circuit-board.jpg) | Micro QR Code | `PCB-7Q41-R3` |
+| [Sample tube](objects/sample-tube.jpg) | rMQR | `SAMPLE-0427-B` |
+| [Train ticket](objects/train-ticket.jpg) | PDF417 | `RL 2207 SEAT 14C COACH 6 FARE FLEX` |
+| [Tool case](objects/tool-case.jpg) | Code 39 | `KIT-0093` |
+| [Cereal box](objects/cereal-box.jpg) | UPC-A | `412345678903` |
+| [Pack of pastilles](objects/pastilles.jpg) | GS1 Data Matrix | `01095060001343521728063010B27A14` |
+| [Business card](objects/business-card.jpg) | QR Code, contact | `MECARD:N:Fiore,Nina;` and its phone, email and address |
+| [Cinema ticket](objects/cinema-ticket.jpg) | QR Code, event | `BEGIN:VEVENT`, title, date and place |
+
+An image model painted the settings with blank labels. The labels were then typeset and printed onto the
+paper of the picture, in its own perspective and light, with codes from a generator: no image model drew a
+code. Every brand, person, train and event is invented. The phone number is in the range the French
+regulator keeps for films, the UPC-A is in the range GS1 keeps for use inside one company, and the GTIN is
+the GS1 example number. The objects are project-authored and under the MIT License of this repository.
+
+In the README pictures, a QR code or another matrix code is outlined on its measured corners, and a barcode
+is underlined between its two measured ends. The colours and the numbers are presentation. The animation
+replays reports: it is not a camera, and it does not measure the speed of a scan.
+
+## Earlier illustrations, 0.11
+
+The illustrations of this section use versioned scanner fixtures and actual local scans from
 the 0.11 development artifact. The animation is a **post-decode visualization
 of a static report**, not a physical-camera recording or a capture of the camera
 example's interface. It illustrates selecting occurrences from an existing
@@ -28,16 +59,14 @@ a selected measured QR quadrilateral. A barcode remains a segment, without an
 invented rectangular focus mask. Colors and selection controls are
 illustrative presentation, not object recognition or a new scanner capability.
 
-## Where the root README shows them
+### Where the root README showed them
 
-Since 18 November 2026 the root README shows these fixtures and recorded reports through the four `examples-*`
-pictures in [`../brand/`](../brand/ABOUT.md), drawn in the QR Code AI visual style. Those pictures read
-[`scan-results.json`](scan-results.json), are rendered only when each fixture matches its recorded SHA-256, and
-follow the rules stated above: a QR code is outlined on its measured quadrilateral, a Code 128 on its measured
-segment, and the selection is presentation. They show no address a fixture encodes. The assets listed in the
-table are the earlier rendering; they stay here with their generator.
+From 18 November to 22 December 2026 the root README showed these fixtures and recorded reports through the
+earlier `examples-*` GIF and PNG pictures in [`../brand/`](../brand/ABOUT.md). The READMEs of the versions
+published in between still show them. Since then it shows the pictures of the first section. The assets listed
+in the table are an earlier rendering; they stay here with their generator.
 
-## Provenance
+### Provenance
 
 - Source revision: `5767d3d262421037a1ae2c75824cac59c078a102`.
 - Engine version: `0.11.0`, development build, not a tagged/public package release.
@@ -53,7 +82,7 @@ expires. They establish these fixture observations, not universal recall or
 physical-device qualification. In particular, the centered Aztec example does
 not remove the documented off-center Aztec limitation.
 
-## Rebuild
+### Rebuild
 
 Use Python with Pillow, Node and ffmpeg. Fresh link-code generation also uses
 Python's `qrcode` package; recorded replay does not. No Rust compilation, registry install
