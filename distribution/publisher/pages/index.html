@@ -1,4 +1,4 @@
-<section class="hero" aria-labelledby="title">
+<section class="hero lemon" aria-labelledby="title">
 <div>
 <h1 id="title">Scan QR codes and barcodes from an image</h1>
 <p class="lead">Give the scanner a photo, a screenshot or a label. It lists every code it finds, with
@@ -8,7 +8,7 @@ its format and its exact text. It is open source, by QR Code AI, and the engine 
 <p class="note">Free, with no account. In the browser demo, your image stays on your device.</p>
 </div>
 <figure class="sample">
-<img src="/assets/parcel.webp" width="900" height="900" fetchpriority="high" alt="A parcel on a blue desk, with a label that holds a QR code and a Code 128 barcode, among notebooks and pencils">
+<img src="/assets/parcel.webp" width="1200" height="800" fetchpriority="high" alt="A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.">
 <figcaption>
 <p>Version 0.14.1 reads two codes in this picture:</p>
 <dl>
@@ -23,15 +23,35 @@ its format and its exact text. It is open source, by QR Code AI, and the engine 
 <h2 id="formats">QR code and barcode formats it reads</h2>
 <p>One scan can return several codes, of different formats. How well a damaged or tilted code is read
 varies from one format to another.</p>
-<dl class="formats">
-<div><dt>QR codes</dt><dd>QR Code, Micro QR Code, rMQR Code</dd></div>
-<div><dt>Matrix and stacked codes</dt><dd>Data Matrix, Aztec, PDF417, MaxiCode</dd></div>
-<div><dt>Product barcodes</dt><dd>EAN-13, EAN-8, UPC-A, UPC-E</dd></div>
-<div><dt>Other barcodes</dt><dd>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</dd></div>
-</dl>
+<ul class="formats">
+<li>
+<img src="/assets/scene-concert.webp" width="480" height="320" loading="lazy" alt="A framed gig poster on a wet violet tiled wall at night, a wave of coloured glass in front of a setting sun, with a large QR code for the tickets and pink neon reflections in the street.">
+<h3>QR codes</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">In this picture: QR Code, <code>https://qrcode-ai.com/qr-code-scanner</code></p>
+</li>
+<li>
+<img src="/assets/scene-skincare.webp" width="480" height="320" loading="lazy" alt="A tall pale pink cosmetic carton with a paper-cut peony and a dark square Data Matrix code, on a glossy pink surface beside a rose tube, an open jar of cream and a peony in bloom.">
+<h3>Matrix and stacked codes</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">In this picture: GS1 Data Matrix, <code>010950600013435210AB12</code></p>
+</li>
+<li>
+<img src="/assets/scene-drink.webp" width="720" height="480" loading="lazy" alt="A cold drink can lying on a coral red ground among cut blood oranges and ice, its label showing a laughing fox hugging half an orange next to a barcode.">
+<h3>Product barcodes</h3>
+<p>EAN-13, EAN-8, UPC-A, UPC-E</p>
+<p class="read">In this picture: EAN-13, <code>2400482700159</code></p>
+</li>
+<li>
+<img src="/assets/scene-market.webp" width="480" height="320" loading="lazy" alt="Part of a leaf green market table: limes, a tag for pesto with a QR code, and a receipt with a Code 128 barcode">
+<h3>Other barcodes</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">In this picture: Code 128, <code>48120612</code></p>
+</li>
+</ul>
 </section>
 
-<section aria-labelledby="integrations">
+<section class="tint" aria-labelledby="integrations">
 <h2 id="integrations">Add the scanner to a tool you already use</h2>
 <p>Each integration runs the same engine. The <a href="/privacy/">privacy page</a> says what each one
 reads, stores and sends.</p>
@@ -148,7 +168,7 @@ reads, stores and sends.</p>
 <li>
 <h4>Pi package</h4>
 <p>Reads the codes in a picture from the Pi coding agent.</p>
-<p class="links"><span class="soon">Not on npm yet</span> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/pi">Package source</a></p>
+<p class="links"><a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner">Pi package on npm</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/pi">Package source</a></p>
 </li>
 </ul>
 </div>
@@ -216,7 +236,7 @@ reads, stores and sends.</p>
 in the United States and/or other countries.</p>
 </section>
 
-<section aria-labelledby="packages">
+<section class="brand-ground" aria-labelledby="packages">
 <h2 id="packages">Use the scanner in your own code</h2>
 <div class="code">
 <div>
@@ -251,24 +271,10 @@ for code in report["detections"]:
 <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md">Kotlin for Android</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
 <li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Command line on macOS and Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
 <li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Command line on Windows</a><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Command line with Wasmer</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
 </ul>
 <p>On Windows, add the bucket first: <code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code>.
 Other files are on the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases">release page</a>.</p>
-</section>
-
-<section aria-labelledby="online">
-<h2 id="online">Scan or make a code online</h2>
-<p>The QR Code AI website needs no installation. It also makes the codes you can test with.</p>
-<ul class="online">
-<li>With a camera or an image: <a href="https://qrcode-ai.com/en-US/qr-code-scanner">QR code scanner online</a>
-and <a href="https://qrcode-ai.com/en-US/barcode-scanner">barcode scanner online</a></li>
-<li>On a phone: <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app">QR code scanner app</a>
-and <a href="https://qrcode-ai.com/en-US/barcode-scanner/app">barcode scanner app</a></li>
-<li>Make a QR code: <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a>
-or <a href="https://qrcode-ai.com/en-US/qr-code-generator/link">QR code for a link</a></li>
-<li>Make a barcode: <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a>
-or <a href="https://qrcode-ai.com/en-US/barcode-generator/code-128">Code 128 barcode generator</a></li>
-</ul>
 </section>
 
 <section aria-labelledby="questions">
@@ -287,6 +293,24 @@ HTTP service: the <a href="/privacy/#integrations">privacy notes</a> say which.<
 Apache-2.0. The <a href="/terms/">licences page</a> gives the details and the terms of earlier
 releases.</dd></div>
 </dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Scan or make a code online</h2>
+<p>The QR Code AI website needs no installation. It also makes the codes you can test with.</p>
+<ul>
+<li>With a camera or an image: <a href="https://qrcode-ai.com/en-US/qr-code-scanner">QR code scanner online</a>
+and <a href="https://qrcode-ai.com/en-US/barcode-scanner">barcode scanner online</a></li>
+<li>On a phone: <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app">QR code scanner app</a>
+and <a href="https://qrcode-ai.com/en-US/barcode-scanner/app">barcode scanner app</a></li>
+<li>Make a QR code: <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a>
+or <a href="https://qrcode-ai.com/en-US/qr-code-generator/link">QR code for a link</a></li>
+<li>Make a barcode: <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a>
+or <a href="https://qrcode-ai.com/en-US/barcode-generator/code-128">Code 128 barcode generator</a></li>
+</ul>
+</div>
+<img src="/assets/museum.webp" width="960" height="640" loading="lazy" alt="A white placard for Room 4 on a turquoise gallery wall, filled by a rounded blue QR code with the QR Code AI logo in its centre, beside a looping sculpture in coral, yellow and blue.">
 </section>
 
 <section aria-labelledby="skill">

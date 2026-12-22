@@ -141,7 +141,10 @@ header li a[aria-current="page"] {
 }
 
 header li a.demo {
-  color: var(--link);
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  background: var(--action);
+  color: var(--on-action);
   font-weight: 650;
 }
 
@@ -268,9 +271,82 @@ footer p {
   }
 }
 
-/* The home page. */
-.home main > section + section {
-  margin-top: clamp(2.75rem, 6vw, 4.5rem);
+/* The home page: each section spans the window, so that it can have its own ground. */
+.home header {
+  border-bottom: 0;
+}
+
+.home main {
+  max-width: none;
+  padding: 0;
+}
+
+.home main > section {
+  --gutter: clamp(1.25rem, 3.8vw, 3rem);
+  padding: clamp(2.25rem, 5vw, 4rem) max(var(--gutter), calc((100% - 74rem) / 2 + var(--gutter)));
+}
+
+.tint {
+  background: #f3f0ff;
+}
+
+/* The colours of the parcel: lemon and cobalt. */
+.lemon {
+  --text: #171a21;
+  --muted: #40371a;
+  --surface: #fff3c4;
+  --border: #d9a90f;
+  --action: #1a28b8;
+  --on-action: #ffffff;
+  background: #f3c021;
+  color: var(--text);
+}
+
+/* The gradient of the site's icon, dark enough for white text. */
+.brand-ground {
+  --text: #ffffff;
+  --muted: #e6e4ff;
+  --link: #ffffff;
+  --border: rgb(255 255 255 / 0.32);
+  --code: #14102e;
+  background: linear-gradient(115deg, #7412e8, #4a3ce6 48%, #0f7196);
+  color: var(--text);
+}
+
+/* The colour of the museum wall: turquoise. */
+.turquoise {
+  --text: #06282b;
+  --muted: #0a3a3e;
+  --link: #06282b;
+  background: #2fd0cb;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tint {
+    background: #17142b;
+  }
+
+  .lemon {
+    --text: #ffffff;
+    --muted: #d5daff;
+    --surface: #1d288f;
+    --border: #3f4cc4;
+    --action: #f3c021;
+    --on-action: #171a21;
+    background: #141d73;
+  }
+
+  .brand-ground {
+    background: linear-gradient(115deg, #400c8c, #262a94 48%, #0a465f);
+  }
+
+  .turquoise {
+    --text: #ecfffe;
+    --muted: #bfe9e7;
+    --link: #8ff0ea;
+    background: #07484b;
+  }
 }
 
 .home h2 {
@@ -309,7 +385,7 @@ footer p {
 }
 
 .action.second {
-  border-color: var(--border);
+  border-color: currentcolor;
   background: transparent;
   color: var(--text);
 }
@@ -333,9 +409,6 @@ footer p {
 
 .sample img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: 50% 45%;
 }
 
 .sample figcaption {
@@ -367,14 +440,29 @@ footer p {
 .formats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem 2rem;
+  gap: 1.75rem 1.5rem;
   margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.formats dt {
-  margin: 0;
-  padding-top: 0.75rem;
-  border-top: 2px solid var(--action);
+.formats img {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+.home .formats h3 {
+  margin: 0.9rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.formats p {
+  margin: 0.25rem 0;
+}
+
+.formats .read {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .home h3 {
@@ -503,8 +591,22 @@ pre code {
 
 .online {
   display: grid;
-  gap: 0.5rem;
-  padding-left: 1.2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 1.75rem 3rem;
+}
+
+.online ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.online img {
+  width: 100%;
+  border-radius: 1rem;
 }
 
 .questions {
@@ -518,9 +620,21 @@ pre code {
   margin: 0;
 }
 
+@media (max-width: 34rem) {
+  .formats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .formats p {
+    font-size: 0.95rem;
+  }
+}
+
 @media (max-width: 52rem) {
   .hero,
   .split,
+  .online,
   .code {
     grid-template-columns: minmax(0, 1fr);
   }
