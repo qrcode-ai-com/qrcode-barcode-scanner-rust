@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Inspect the independently versioned MCP adapter; never build the scanner."""
+"""Inspect the independently versioned MCP adapter; never build the scanner.
+
+scripts/automation-release.py uses the same environment, registry and readback checks for its
+own packages, tag and environment.
+"""
 
 from __future__ import annotations
 
@@ -143,19 +147,19 @@ def fetch(url: str, limit: int = LIMIT) -> bytes:
     return result
 
 
-def protected_environment(get=fetch) -> dict:
-    base = f"https://api.github.com/repos/{REPOSITORY}/environments/{ENVIRONMENT}"
+def protected_environment(get=fetch, name: str = ENVIRONMENT, tags: str = "agents-v*") -> dict:
+    base = f"https://api.github.com/repos/{REPOSITORY}/environments/{name}"
     environment = json.loads(get(base))
     policies = json.loads(get(base + "/deployment-branch-policies"))
-    require(environment.get("name") == ENVIRONMENT, "protected npm-agents environment does not exist")
+    require(environment.get("name") == name, f"protected {name} environment does not exist")
     require(environment.get("deployment_branch_policy") == {"protected_branches": False, "custom_branch_policies": True}, "environment must use custom tag policies")
     rules = environment.get("protection_rules", [])
     reviewers = [rule for rule in rules if rule.get("type") == "required_reviewers"]
     require(len(reviewers) == 1, "environment must require release review")
     members = reviewers[0].get("reviewers", [])
     require(len(members) == 1 and members[0].get("type") == "User" and members[0].get("reviewer", {}).get("id") == 20891897 and members[0]["reviewer"].get("login") == "ThibautMelen", "environment must retain ThibautMelen as the sole release reviewer")
-    require(policies.get("total_count") == 1 and [(item.get("name"), item.get("type")) for item in policies.get("branch_policies", [])] == [("agents-v*", "tag")], "environment must allow agents-v* tags only")
-    return {"name": ENVIRONMENT, "tagPolicy": "agents-v*", "requiredReviewer": "ThibautMelen"}
+    require(policies.get("total_count") == 1 and [(item.get("name"), item.get("type")) for item in policies.get("branch_policies", [])] == [(tags, "tag")], f"environment must allow {tags} tags only")
+    return {"name": name, "tagPolicy": tags, "requiredReviewer": "ThibautMelen"}
 
 
 def publishing_preflight(ref: str, event: str, mode: str, context: dict | None = None, get=fetch) -> bool:
@@ -240,13 +244,13 @@ class RegistryManifestPending(ValueError):
     """The exact public version still returns HTTP 404 after an accepted upload."""
 
 
-def registry_probe(archive: Path, out: Path, uploaded: bool = False, get=fetch) -> str:
+def registry_probe(archive: Path, out: Path, uploaded: bool = False, get=fetch, info=archive_info) -> str:
     if uploaded:
         require(os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL") and os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN"), "OIDC-only upload receipt requires a GitHub OIDC job")
         require(not os.environ.get("NODE_AUTH_TOKEN") and not os.environ.get("NPM_TOKEN"), "static npm credentials are not allowed")
-    measured = archive_info(archive)
-    version = measured["version"]
-    url = f"https://registry.npmjs.org/{urllib.parse.quote(PACKAGE, safe='@')}/{version}"
+    measured = info(archive)
+    package, version = measured["package"], measured["version"]
+    url = f"https://registry.npmjs.org/{urllib.parse.quote(package, safe='@')}/{version}"
     try:
         manifest = json.loads(get(url))
     except urllib.error.HTTPError as error:
@@ -254,12 +258,12 @@ def registry_probe(archive: Path, out: Path, uploaded: bool = False, get=fetch) 
         if error.code != 404:
             raise
         if uploaded:
-            raise RegistryManifestPending(f"{PACKAGE}@{version} is not served by npm yet") from error
+            raise RegistryManifestPending(f"{package}@{version} is not served by npm yet") from error
         write_json(out, {**measured, "outcome": "MISSING", "oidcUploadExercised": False})
         return "missing"
-    require(manifest.get("name") == PACKAGE and manifest.get("version") == version, "registry identity/version differs")
+    require(manifest.get("name") == package and manifest.get("version") == version, "registry identity/version differs")
     require(manifest.get("dist", {}).get("integrity") == measured["archiveIntegrity"], "existing registry version has different integrity; never overwrite it")
-    tarball = f"https://registry.npmjs.org/{PACKAGE}/-/qrcode-barcode-scanner-mcp-{version}.tgz"
+    tarball = f"https://registry.npmjs.org/{package}/-/{package.split('/')[1]}-{version}.tgz"
     require(manifest["dist"].get("tarball") == tarball, "unexpected registry tarball URL")
     require(sha(get(tarball)) == measured["archiveSha256"], "public registry tarball differs from the qualified archive")
     attestations = manifest["dist"].get("attestations")
@@ -273,14 +277,14 @@ def progress(line: str) -> None:
     print(line, file=sys.stderr, flush=True)
 
 
-def registry_after_upload(archive: Path, out: Path, *, get=fetch, clock=time.monotonic, sleep=time.sleep, say=progress) -> str:
+def registry_after_upload(archive: Path, out: Path, *, get=fetch, info=archive_info, clock=time.monotonic, sleep=time.sleep, say=progress) -> str:
     # npm processes a version it accepted before serving it (staged publishing):
     # an engine platform package answered 404 for 3.5 minutes on 22 November 2026.
     deadline = clock() + READBACK_SECONDS
     reported = None
     while clock() < deadline:
         try:
-            return registry_probe(archive, out, uploaded=True, get=get)
+            return registry_probe(archive, out, uploaded=True, get=get, info=info)
         except RegistryManifestPending as pending:
             now = clock()
             if reported is None or now - reported >= 60:
