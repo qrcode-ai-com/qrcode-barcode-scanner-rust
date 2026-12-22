@@ -145,6 +145,8 @@ def rendered(files, manifest, crates, sizes):
     if not re.search(rf"^\* .* - {re.escape(version)}-\d+$", spec, re.M):
         spec = replaced(spec, r"^%changelog\n", f"%changelog\n* {day} {month} {moment.day:02} {moment.year} {WHO} - "
                         f"{version}-1\n- Package the published {version} CLI for Fedora.\n\n", RPM)
+        # A new version starts at release 1 again, whatever the packaging fixes of the last one.
+        spec = replaced(spec, r"^Release: +\d+%\{\?dist\}$", "Release:        1%{?dist}", RPM)
     result[RPM] = spec
     result[DEB] = replaced(files[DEB], rf"^ -- {re.escape(WHO)}  [^\n]+$", f" -- {WHO}  {rfc2822}", DEB)
     result[APPDATA] = replaced(files[APPDATA], r'<release version="[^"]+" date="[^"]+">',
@@ -234,6 +236,9 @@ def self_test():
           and out[OBS].endswith(files[OBS]))
     check("the Fedora changelog gains one entry above the others",
           f"%changelog\n* Tue Nov 14 2023 {WHO} - 9.8.7-1\n- Package the published 9.8.7 CLI for Fedora.\n\n* " in out[RPM])
+    fixed = re.sub(r"(?m)^Release: +\d+", "Release:        3", files[RPM])
+    check("a new version of the Fedora package starts at release 1", "\nRelease:        1%{?dist}\n" in
+          rendered({**files, RPM: fixed}, manifest, crates, sizes)[RPM])
     check("the Debian package and the AppStream release are dated",
           f" -- {WHO}  Tue, 14 Nov 2023 22:13:20 +0000" in out[DEB]
           and '<release version="9.8.7" date="2023-11-14">' in out[APPDATA])

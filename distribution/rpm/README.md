@@ -88,8 +88,9 @@ rpmbuild -ba --define "_topdir $PWD/rpm-build" distribution/rpm/qrcode-barcode-s
 
 ## Rebuild the published files
 
-The published `0.14.1-1.fc44` RPMs come from two commands on Fedora 44. On
-aarch64, `rpmbuild -ba` writes the aarch64 RPM and the source RPM: two separate
+The published `0.14.1-1.fc44` RPMs come from the spec of the tag
+`rpm-packages-v0.14.1` and two commands on Fedora 44. The spec on `main`
+can be at a later release. On aarch64, `rpmbuild -ba` writes the aarch64 RPM and the source RPM: two separate
 runs wrote the same bytes. On x86_64, `rpmbuild --rebuild` of that source RPM
 writes the x86_64 RPM. The build host, set
 here by `_buildhost`, and the top directory of the first command, which the
@@ -99,6 +100,7 @@ differ from the published bytes. Check the three files against the SHA-256
 manifest of the release.
 
 ```sh
+git checkout rpm-packages-v0.14.1
 # aarch64, with the three engine archives in /tmp/rpm/SOURCES
 rpmbuild -ba --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
   distribution/rpm/qrcode-barcode-scanner.spec

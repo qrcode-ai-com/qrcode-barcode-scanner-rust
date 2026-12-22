@@ -1,7 +1,7 @@
 Name:           qrcode-barcode-scanner
 Version:        0.14.1
-Release:        1%{?dist}
-Summary:        Offline QR code and barcode scanner
+Release:        2%{?dist}
+Summary:        Offline QR code and barcode scanner for the command line
 # Both release archives retain the complete upstream license expressions.
 # Apache-2.0 and MIT satisfy the dual-licensed alternatives in the payload.
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND ISC AND Zlib
@@ -27,11 +27,24 @@ Requires:       glibc >= 2.28
 %global build_mtime_policy clamp_to_source_date_epoch
 
 %description
-qrscan decodes QR codes and barcodes from images and returns JSON.
-It also provides scannability diagnostics for QR codes.
+qrscan reads every QR code and barcode in an image file and prints a JSON
+report. It works offline: no account, no upload and no network access.
 
-Web tools: https://qrcode-ai.com/en-US/qr-code-scanner and
-https://qrcode-ai.com/en-US/barcode-scanner
+To print the text of each code, one per line:
+
+    qrscan label.png | jq -r '.detections[].content.text'
+
+It exits with 0 when it found a code, 1 when it found none and 2 when it
+could not read the image. It reads PNG, JPEG, WebP and GIF files.
+
+Formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode,
+EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF,
+Telepen and the GS1 DataBar family. The report keeps the exact bytes and the
+position of each code, and scores how well a QR code scans.
+
+Guides, with every option and every field of the report:
+https://qrcode-ai.com/en-US/qr-code-scanner/cli
+https://qrcode-ai.com/en-US/barcode-scanner/cli
 
 %prep
 printf '%s  %s\n' \
@@ -72,6 +85,9 @@ install -m0644 README.md build-info.json '%{buildroot}%{_docdir}/%{name}/'
 %doc %{_docdir}/%{name}
 
 %changelog
+* Tue Dec 22 2026 QR Code AI <contact@qrcode-ai.com> - 0.14.1-2
+- Describe the command, its exit codes and its formats. The program is unchanged.
+
 * Tue Dec 22 2026 QR Code AI <contact@qrcode-ai.com> - 0.14.1-1
 - Package the published 0.14.1 CLI for Fedora.
 
