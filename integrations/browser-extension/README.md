@@ -117,7 +117,7 @@ Your images and results stay in the browser. The only request the extension make
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The engine 0.14.0 inside the extension reads 20 formats. Codes of different formats in one image come back together.
+The engine 0.14.1 inside the extension reads 20 formats. Codes of different formats in one image come back together.
 
 - QR: QR Code, Micro QR Code, rMQR Code
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
@@ -179,7 +179,7 @@ The extension uses the browser package. The Rust, Node.js, browser and Python pa
 
 ## Build, test and publish
 
-This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.7.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.0 with the pinned WebAssembly module.
+This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.7.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
 
 ```sh
 npm ci --ignore-scripts
@@ -194,13 +194,13 @@ npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIR
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit
 npm run test:reproduce      # rebuild from the source package and compare every archive
-node listing/capture/store-images.mjs  # capture the store pictures from build/chrome
+npm run store-images        # capture the store pictures from build/chrome
 npm run store-forms         # the folder to upload for each store, with every field
 npm run safari              # macOS with Xcode 26 or later: the unsigned Safari app
 ```
 
 - **Browsers.** The tests read a QR code and a barcode together, each one alone, an image without a code and a file that is not an image, as a chosen file and as the image of a page. CI runs the Chrome package in Chromium and Google Chrome, the Edge package in Chromium and Microsoft Edge, both in English and the Chrome one in French too, and the Firefox package in release Firefox. The right-click itself is not simulated: the tests call the code that the menu item runs. The Safari page runs in Playwright's WebKit, and the unsigned app is built on macOS; CI cannot run it inside Safari.
-- **Same bytes everywhere.** [SHA256SUMS](SHA256SUMS) pins the archives. CI rebuilds them on Linux, macOS and Windows, with Node.js 22 and 24, and rebuilds the WebAssembly module from the Rust source at tag `v0.14.0`. After an intended change, `npm run pin` rewrites the pins. [SOURCE.md](SOURCE.md) gives the same steps to a Firefox Add-ons reviewer.
+- **Same bytes everywhere.** [SHA256SUMS](SHA256SUMS) pins the archives. CI rebuilds them on Linux, macOS and Windows, with Node.js 22 and 24, and rebuilds the WebAssembly module from the Rust source at tag `v0.14.1`. After an intended change, `npm run pin` rewrites the pins. [SOURCE.md](SOURCE.md) gives the same steps to a Firefox Add-ons reviewer.
 - **Packages.** The packages differ in the manifest and in the languages each store accepts. The policy is `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`: the packaged module can compile, and no other code can run.
 - **Stores.** The English texts are in [listing/texts.md](listing/texts.md), and the forms in [chrome-web-store.md](listing/chrome-web-store.md), [edge-add-ons.md](listing/edge-add-ons.md), [firefox-add-ons.md](listing/firefox-add-ons.md) and [safari.md](listing/safari.md).
 
@@ -208,7 +208,7 @@ The browser tests write their reports under `build/acceptance/`, where `scripts/
 
 ## License of the packages
 
-The extension's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The palm logo identifies QR Code AI and remains the publisher's brand asset. Each store package also holds the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, copied unchanged into `vendor/qrcode-barcode-scanner-wasm/`. That published engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` sit beside it. Its source is the [`v0.14.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the scanner repository. `NOTICE.md` in each package states the license of both parts and names the engine's source revision. Version 0.1.2 bundled the MIT engine 0.12.3.
+The extension's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The palm logo identifies QR Code AI and remains the publisher's brand asset. Each store package also holds the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, copied unchanged into `vendor/qrcode-barcode-scanner-wasm/`. That published engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` sit beside it. Its source is the [`v0.14.1` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) of the scanner repository. `NOTICE.md` in each package states the license of both parts and names the engine's source revision. Version 0.1.2 bundled the MIT engine 0.12.3.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

@@ -30,12 +30,13 @@ const build = resolve(option('--build', join(HERE, 'build')));
 const out = resolve(option('--out', join(HERE, 'build', 'store-forms')));
 
 const SCREENSHOTS = [
-  ['screenshot-1-scan-1280x800.png', 'The scanner tab after reading an image: a QR code and a Code '
+  ['screenshot-1-scan-1280x800.png', 'A parcel label read in the scanner tab: a QR code and a Code '
     + '128 barcode, each with its format and exact text'],
-  ['screenshot-2-popup-1280x800.png', 'The toolbar popup over a page that shows the image'],
-  ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens, naming the image\'s '
-    + 'site'],
-  ['screenshot-4-report-1280x800.png', 'The full report of a scan'],
+  ['screenshot-2-popup-1280x800.png', 'The toolbar popup over a concert page: the link in the QR '
+    + 'code of the poster, shown before it is opened'],
+  ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens: the Wi-Fi QR code of a '
+    + 'cafe card, and the site the image comes from'],
+  ['screenshot-4-report-1280x800.png', 'The full report of an EAN-13 barcode read on a drink can'],
 ];
 const SMALL_TILE = 'promo-small-440x280.png';
 const LARGE_TILE = 'promo-marquee-1400x560.png';
@@ -307,8 +308,8 @@ ${block(metadata.version.custom_license.name['en-US'])}
 ${block(metadata.version.custom_license.text['en-US'].trimEnd())}
 
 - **Icon:** \`images/icon-128.png\` if the page does not show the palm logo
-- **Screenshots:** keep the four public pictures. \`images/\` holds four captures of this version
-  (1280 × 800) if they are to be replaced:
+- **Screenshots** (1280 × 800): replace the four public pictures with these, in this order. The
+  description names the parcel label of the first one:
 
 ${screenshotList}
 `, 'firefox', 'FIELDS.md');

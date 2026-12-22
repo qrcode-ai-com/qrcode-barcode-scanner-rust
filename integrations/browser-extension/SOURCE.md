@@ -24,7 +24,7 @@ npm run build-for-amo
 ```
 
 `npm ci` installs exactly one package from `package-lock.json`:
-`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, checked against its `sha512` integrity.
+`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, checked against its `sha512` integrity.
 `--omit=dev` leaves out the test tools (Playwright and web-ext), and `--ignore-scripts` runs no
 install script. `npm run build-for-amo` runs `node scripts/build.mjs`. It writes:
 
@@ -51,21 +51,21 @@ WebAssembly module, and that no script builds code from text or loads it from th
 | `LICENSE`, `NOTICE.md`, `PROVENANCE.json` | `LICENSE`, and written by `scripts/build.mjs` |
 | `vendor/qrcode-barcode-scanner-wasm/*`, its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` included | copied unchanged from `node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/` |
 
-The build stops if the installed scanner package is not version 0.14.0 under `MIT AND Apache-2.0`,
+The build stops if the installed scanner package is not version 0.14.1 under `MIT AND Apache-2.0`,
 if it lacks its `LICENSE-APACHE-2.0` or `NOTICE`, if its lockfile entry differs, or if the
 SHA-256 of its WebAssembly module is not
-`f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`. That value is in
+`b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`. That value is in
 `package.json` (`config.wasmSha256`) and in the package's own `build-info.json`.
 
 ## The WebAssembly module
 
 `qrcode-barcode-scanner_bg.wasm` is the scanner engine. It is the file of the published npm
 package, not a file built here. The package is the official release of the engine at
-<https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0>.
+<https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1>.
 
 Its Rust source is the public repository
-<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust> at tag `v0.14.0`, revision
-`2cf442052d9c0da247a7e80f6f87db4a28c0314a`. That repository's `scripts/build-wasm.sh` is the
+<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust> at tag `v0.14.1`, revision
+`9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a`. That repository's `scripts/build-wasm.sh` is the
 recipe. `build-info.json` in the package records the revision, the SHA-256 of the compiled
 inputs, and the toolchain: rustc 1.99.1, wasm-pack 0.15.1, wasm-bindgen 0.2.130 and wasm-opt
 version 134, for `wasm32-unknown-unknown` without SIMD. `qrcode-barcode-scanner.js` and
@@ -87,8 +87,8 @@ of the package's own tests. Then:
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 cd qrcode-barcode-scanner-rust
-git checkout v0.14.0
-git rev-parse HEAD        # 2cf442052d9c0da247a7e80f6f87db4a28c0314a
+git checkout v0.14.1
+git rev-parse HEAD        # 9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a
 
 rustup toolchain install 1.99.1 --profile minimal --target wasm32-unknown-unknown
 cargo +1.99.1 install wasm-pack --version 0.15.1 --locked

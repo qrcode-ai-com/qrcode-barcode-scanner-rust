@@ -98,7 +98,7 @@ Permissions: contextMenus for the menu item; activeTab to fetch the clicked imag
 
 Languages: the menu item, the page and the listing follow the browser's language. The links to the publisher's online tools appear only when a page exists in that language and region. The choice is made inside the browser. A link opens only on a click and carries no scanned value.
 
-Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.0, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
+Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.1, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
 ```
 
 ## Firefox Add-ons texts
@@ -135,7 +135,7 @@ Make a sample with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-g
 
 Files are decoded inside Firefox. For an image on a website, the extension retrieves the image from its original host. If that host restricts access, Firefox can ask for permission for that site. The scanner sends no image or result to QR Code AI.
 
-To recreate the visitor badge in the screenshots, make a [QR code containing a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) for the visitor ID.
+To recreate the parcel label in the first screenshot, make a [QR code containing a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) for the stock number.
 
 Two guides show each step: [scan a QR code with the extension](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and [scan a barcode with the extension](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension).
 
@@ -165,7 +165,7 @@ Contact and support: contact@qrcode-ai.com
 ### Release notes
 
 ```text
-The scanner now speaks the language of Firefox, in 59 languages, and shows the QR Code AI palm in the toolbar. Links to the online tools appear only when a page exists for your language and region. Engine 0.14.0 also reads GS1 DataBar Limited.
+The scanner now speaks the language of Firefox, in 59 languages, and shows the QR Code AI palm in the toolbar. Links to the online tools appear only when a page exists for your language and region. Engine 0.14.1 also reads GS1 DataBar Limited.
 ```
 
 ## Addresses
@@ -187,4 +187,4 @@ The three publisher pages answered on 21 December 2026.
 - Logo 300 × 300, for Edge: [assets/logo-300.png](assets/logo-300.png).
 - Four screenshots, 1280 × 800, full bleed, and two promotional tiles, 440 × 280 and
   1400 × 560: [images/](images/). `npm run store-images` captures them again from the real build
-  in Playwright's Chromium; CI does so on every run.
+  in Playwright's Chromium, on the pictures of `docs/assets/scenes`.

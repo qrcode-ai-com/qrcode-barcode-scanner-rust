@@ -10,9 +10,9 @@ account, the API key, the upload and the submission are the publisher's.
 | What | Value |
 |---|---|
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.7.zip` |
-| SHA-256 | `65bd070f328334378106e709848aac4c65f4ac4417183d83e29b0ea169556a89` |
+| SHA-256 | `44021b9f529cb057a50c24873e369d2596b66681cb566dab4da9fc4fc7c290ac` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.7.zip` |
-| SHA-256 | `05baa6b351ef9fa34002f8472b272e4f986018f0c336a45516101415b3b0655f` |
+| SHA-256 | `524e564b62c15f9f5c7da7e7e9acfbebbea8f76db88b210117154788452e7ac5` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
@@ -48,10 +48,11 @@ in a file of this repository. web-ext packs `build/firefox` itself; its zip hold
 the store zip above.
 
 **Fields left as they are.** The metadata holds no homepage and no support site: the public listing
-already gives each language its own, and a field that is left out keeps its value. The add-on ID, the
-address of the page and the four public pictures stay too.
+already gives each language its own, and a field that is left out keeps its value. The add-on ID and
+the address of the page stay too. The metadata carries no picture: replace the four public ones by
+hand on the listing's edit page, because the description names the parcel label of the first one.
 
-**License.** The extension's own files are MIT, and the bundled engine 0.14.0 is `MIT AND
+**License.** The extension's own files are MIT, and the bundled engine 0.14.1 is `MIT AND
 Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
 generated or rewritten from it, and its reader parts derived from rxing. No preset of the store
 states both, so the license is custom: the MIT text, with a paragraph on the engine and its
@@ -62,7 +63,7 @@ Apache-2.0 parts.
 Signing "can take up to 24 hours", and a human review can follow "at any time after
 submission". The reviewer reads [SOURCE.md](../SOURCE.md) in the source package: it rebuilds
 every archive with `npm ci --omit=dev --ignore-scripts` and `npm run build-for-amo`, and gives
-the steps to rebuild the WebAssembly module from its Rust source at tag v0.14.0. The repository's
+the steps to rebuild the WebAssembly module from its Rust source at tag v0.14.1. The repository's
 CI runs those steps on every change (job `wasm-rebuild`) and requires the module's pinned
 SHA-256.
 
