@@ -3,10 +3,10 @@
 Read every QR code and barcode in an image, on your own machine. The container needs no network, runs as an ordinary user and holds no shell.
 
 ```sh
-curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.0 /input/label.png
+  quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/label.png
 ```
 
 The sample holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
@@ -18,9 +18,9 @@ The sample holds a QR code and a Code 128 barcode. The command prints a JSON rep
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family, from PNG, JPEG, WebP and GIF files. The [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker) explain each step.
 
-The image runs on Linux AMD64 and ARM64. It is the same image as `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.0`, with the same digest:
+The image runs on Linux AMD64 and ARM64. It is the same image as `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1`, with the same digest:
 
-`sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a`
+`sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`
 
 ## Scan or make a code without Docker
 

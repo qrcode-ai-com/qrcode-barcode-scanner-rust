@@ -1,0 +1,6 @@
+{
+  "schema": "qrscan-oci-published/1",
+  "version": "0.14.1",
+  "image": "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner",
+  "index": "sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3"
+}

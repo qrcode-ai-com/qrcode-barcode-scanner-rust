@@ -16,7 +16,7 @@ This folder holds the source of the Swift binding: it reads QR codes and barcode
 Add the published package by its repository URL, in Xcode or in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.0")
+.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")
 ```
 
 Link its library to your target with
@@ -161,16 +161,16 @@ installed `qrscan` command and hand you its report.
 The package SwiftPM reads lives in its own repository,
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
 with `Package.swift` at its root, the library product and module `QRCodeBarcodeScanner`, and
-the engine compiled for iOS devices, the iOS simulator and macOS. Version 0.14.0 is its tag
-`0.14.0`, whose `Package.swift` pins `QrcodeAiScannerFFI.xcframework.zip` of this repository's
-release [`swift-v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.0)
+the engine compiled for iOS devices, the iOS simulator and macOS. Version 0.14.1 is its tag
+`0.14.1`, whose `Package.swift` pins `QrcodeAiScannerFFI.xcframework.zip` of this repository's
+release [`swift-v0.14.1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.1)
 by its sha256. Nothing in it is edited by hand:
 [`scripts/stage-swift-package.py`](../../scripts/stage-swift-package.py) writes it from
 [`package/`](package/) and the engine tag `package/satellite.json` pins, and the workflow
 [Swift package](../../.github/workflows/swift-package.yml) builds it, compares that repository
 with its stage and installs it in a clean Swift package on macOS, where it reads both codes of
 the mixed fixture in the fast, full and frame profiles. On 22 December 2026 a clean SwiftPM
-consumer on macOS resolved the tag `0.14.0` by its URL, built it and read both codes of that
+consumer on macOS resolved the tag `0.14.1` by its URL, built it and read both codes of that
 fixture in the three profiles, with no time budget; a scan on an iOS simulator or device is not yet qualified. The package is listed on the
 [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). The release steps and the index submission are the
 owner's, in [LISTING.md](LISTING.md).
