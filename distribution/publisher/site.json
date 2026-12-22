@@ -129,9 +129,8 @@
     },
     "assets/firefox.webp": {
       "from": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
-      "region": [0.18, 0.075, 0.82],
       "size": [720, 450],
-      "made": "0c673a43cb11e35c7474f75436747821e7dd9d16b10292802a177c6c602a7a9b"
+      "made": "433068bc3fb8205fa2fa893d27af7e8cc82c4e25b9c10244928fadfc0588c960"
     },
     "assets/joomla.webp": {
       "from": "integrations/joomla/listing-assets/module-visitor.png",
@@ -140,9 +139,8 @@
     },
     "assets/wordpress.webp": {
       "from": "integrations/wordpress/directory-assets/screenshot-1.png",
-      "region": [0.148, 0.022, 0.703],
       "size": [720, 450],
-      "made": "18e52a6b076e6966354d4d36e1efa450d0ad248b38ef2399a74b7e1a4017defd"
+      "made": "39118e821d2737e2ddb523d080d6f05f7207cfe6d29623677a587a0187269fc8"
     },
     "assets/canva-panel.webp": {
       "from": "integrations/canva/examples/packing-label/read-results.jpg",
@@ -163,27 +161,27 @@
     },
     "assets/vscode.webp": {
       "from": "integrations/vscode/images/scan-result-light.png",
-      "region": [0.156, 0.0, 0.843],
+      "region": [0.0, 0.0, 1.0],
       "size": [720, 450],
-      "made": "5e16cce0c052f050f0660586f554575a23ba369d238ae1cc435a957e074bcdfc"
+      "made": "598dda3a0e4edad0c581bbacea605392f0511345f79c59eb9600d3ac75739c32"
     },
     "assets/obsidian.webp": {
       "from": "integrations/obsidian/media/scan-in-a-note.gif",
-      "region": [0.213, 0.113, 0.786],
+      "region": [0.0, 0.0, 1.0],
       "size": [720, 450],
-      "made": "33b31793bc41808d6188779f51246b8328cc2db83520430dd2c0d4f6c1976a22"
+      "made": "c497f08d97c56800fefd5f0ddfee4792216edc4a53790bcd6387d9c96a5becba"
     },
     "assets/jupyterlab.webp": {
       "from": "integrations/jupyterlab/media/scanner-panel.png",
-      "region": [0.199, 0.07, 0.625],
+      "region": [0.0, 0.0, 1.0],
       "size": [720, 450],
-      "made": "651193996c860f55a7edac64176f7fa3389a9bee222f0a8f02e0e8572837589b"
+      "made": "d14edb20067b7359a69f080aefe8a98d0163da431a5ae2d7ed6c687a88a73e17"
     },
     "assets/napari.webp": {
       "from": "integrations/napari/media/napari-window.png",
-      "region": [0.208, 0.144, 0.666],
+      "region": [0.111, 0.0, 0.888],
       "size": [720, 450],
-      "made": "5be558f31b3267fffc589f44d95d7e872b620111bff50000349fa43a8f4ab094"
+      "made": "d71877ea4b900b5321828b4e76d6b634d8ad8d1c32c72eb30ca1b96e32dcef5c"
     },
     "assets/comfyui.webp": {
       "from": "integrations/comfyui/media/check-a-qr-code.png",
