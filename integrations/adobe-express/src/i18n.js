@@ -14,6 +14,16 @@ export function resolveLocale(value) {
   }
 }
 
+/** A number as the panel's language writes it, with the digits 0 to 9 that every dictionary uses. */
+export function formatNumber(locale, value, options = {}) {
+  return new Intl.NumberFormat(resolveLocale(locale), { numberingSystem: 'latn', ...options }).format(value);
+}
+
+/** An amount with its unit, such as 32 MB, or 32 Mo in French. */
+export function formatAmount(locale, value, unit, { digits = 0, display = 'short' } = {}) {
+  return formatNumber(locale, value, { style: 'unit', unit, unitDisplay: display, maximumFractionDigits: digits });
+}
+
 export function translate(locale, key, values = {}) {
   const pattern = messages[resolveLocale(locale)][key] ?? messages.en[key];
   if (typeof pattern !== 'string') throw new Error('Missing translation ' + key);
