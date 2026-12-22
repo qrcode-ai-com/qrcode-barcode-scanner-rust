@@ -39,17 +39,19 @@ or scan reports to QR Code AI. It never opens a decoded link. The app does not u
 persistent storage or analytics. See <a href="/support/#canva">support</a> and
 <a href="/terms/#canva">source and licences</a>.</dd>
 
-<dt id="adobe-express">Adobe Express add-on</dt>
-<dd><strong>QR Code Barcode Scanner</strong> 0.1.9 loads the Adobe Express SDK from Adobe.
-When you scan a design, the add-on asks Express for page previews. A worker in your browser
+<dt id="adobe-express">Add-on for Adobe Express</dt>
+<dd><strong>QR Code Barcode Scanner</strong> 0.1.10 loads the Adobe Express SDK from Adobe.
+When you scan a design, the add-on asks Adobe Express for page previews. A worker in your browser
 reads those previews or an image file you select. The add-on does not upload images to
-a scanning service, send decoded or expected text to QR Code AI, or open decoded links.
+a scanning service or send decoded or expected text to QR Code AI.
 It sets no cookies, records no analytics and saves no scan history.
+A decoded web address opens in a new tab only when you click it. Its website then sees a normal visit.
+<strong>Copy</strong> puts a value on your clipboard. The add-on never reads the clipboard.
 The optional regional tools open qrcode-ai.com only when you select a link. The link
 contains the selected region and tool path. It contains neither your image nor the scanned
 or expected text. Close the panel when you finish checking a sensitive value.
 Adobe Express handles its own accounts and cloud documents separately.
-<a href="/support/#adobe-express">Express guide</a>.</dd>
+<a href="/support/#adobe-express">Adobe Express guide</a>.</dd>
 
 <dt id="photoshop">Photoshop plugin</dt>
 <dd><strong>QR Code Barcode Scanner</strong> 0.1.4, a development build, reads a composite of the
@@ -159,3 +161,6 @@ logged and stored for security purposes; see
 <h2 id="contact">Questions</h2>
 <p>Ask a question about privacy in the
 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues">scanner's issues</a>.</p>
+
+<p>Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
