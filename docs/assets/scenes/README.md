@@ -5,17 +5,17 @@ Eight colourful photographs to try the scanner on: a parcel, a gig poster, a can
 | Scene | Picture | Colour | Codes and exact text |
 | --- | --- | --- | --- |
 | [Parcel](parcel.jpg) | ![A yellow parcel with a blue and yellow shipping label](parcel-thumb.webp) | `#f3c021` | QR Code `https://qrc-ai.com/76xMa`<br>Code 128 `STOCK-4827` |
-| [Concert](concert.jpg) | ![A framed gig poster on a violet wall at night](concert-thumb.webp) | `#5a158f` | QR Code `https://example.com/tickets` |
+| [Concert](concert.jpg) | ![A framed gig poster on a violet wall at night](concert-thumb.webp) | `#5a158f` | QR Code `https://qrcode-ai.com/qr-code-scanner` |
 | [Drink](drink.jpg) | ![A can of blood orange soda with a laughing fox](drink-thumb.webp) | `#eb4c32` | EAN-13 `2400482700159` |
-| [Cafe](cafe.jpg) | ![An orange Wi-Fi card on a sunny cafe table](cafe-thumb.webp) | `#f07f20` | QR Code `WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;` |
+| [Cafe](cafe.jpg) | ![An orange menu card on a sunny cafe table](cafe-thumb.webp) | `#f07f20` | QR Code `https://qrcode-ai.com/qr-code-generator` |
 | [Boarding](boarding.jpg) | ![A boarding pass over a red passport cover on cobalt blue](boarding-thumb.webp) | `#073ccf` | Aztec `DEMO AIR QA042 SEAT 12A` |
 | [Skincare](skincare.jpg) | ![A pale pink carton beside a tube and a jar of cream](skincare-thumb.webp) | `#e64b88` | GS1 Data Matrix `010950600013435210AB12` |
-| [Museum](museum.jpg) | ![A placard with a blue QR code on a turquoise wall](museum-thumb.webp) | `#12c5c1` | QR Code `https://example.com/room-4` |
-| [Market](market.jpg) | ![Four printed labels among limes, basil and asparagus](market-thumb.webp) | `#90af3c` | QR Code `https://example.com/pesto`<br>EAN-13 `2400612002405`<br>Data Matrix `CRATE-07`<br>Code 128 `48120612`<br>Aztec `PAID 14.50` |
+| [Museum](museum.jpg) | ![A placard with a blue QR code on a turquoise wall](museum-thumb.webp) | `#12c5c1` | QR Code `https://qrcode-ai.com/barcode-scanner` |
+| [Market](market.jpg) | ![Four printed labels among limes, basil and asparagus](market-thumb.webp) | `#90af3c` | QR Code `https://qrcode-ai.com`<br>EAN-13 `2400612002405`<br>Data Matrix `CRATE-07`<br>Code 128 `48120612`<br>Aztec `PAID 14.50` |
 
 Each scene is a 1500 x 1000 JPEG with a 480 x 320 WebP thumbnail. [`scenes.json`](scenes.json) holds the title, alternative text, dominant colour, size, SHA-256, quality score, and the text and position of every code. The positions are in pixels of the JPEG, as the scanner reports them.
 
-Every brand, event, airline and place name is invented, and the network password opens nothing. The two EAN-13 numbers start with 24, in the range kept for use inside a shop, so they name no product on sale. The GTIN on the carton is the GS1 example number used in the [scan report specification](../../../spec/01-report.md). It is printed with brackets and read without them, because the brackets are not part of the code.
+Every QR code opens a page of QR Code AI. The brands, the event, the airline and the places are invented. The two EAN-13 numbers start with 24, in the range kept for use inside a shop, so they name no product on sale. The GTIN on the carton is the GS1 example number used in the [scan report specification](../../../spec/01-report.md). It is printed with brackets and read without them, because the brackets are not part of the code.
 
 ## Try them
 
@@ -69,7 +69,7 @@ The score is a stress test of the printed code. The seven scenes with a QR code,
 
 ## Licence
 
-The eight pictures, their thumbnails and `scenes.json` are project-authored and available under the MIT License of this repository. The QR Code AI logo inside the `museum` code identifies the project.
+The eight pictures, their thumbnails and `scenes.json` are project-authored and available under the MIT License of this repository. The QR Code AI logo inside four of the QR codes identifies the project.
 
 <!-- qrscan-source-license:v1 -->
 
