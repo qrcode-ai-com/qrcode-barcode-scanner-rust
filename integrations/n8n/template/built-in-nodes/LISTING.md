@@ -6,13 +6,13 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 |---|---|
 | [packed-order-check.json](packed-order-check.json) | `0dc3c3ff4abcb37b4dafa3ee2a5e6b2f9e338e71197402f1d2a812c71041202d` |
 
-![The canvas of the workflow in n8n](canvas.png)
+![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 
 ## Submit it
 
 1. Sign in to the [Creator portal](https://creators.n8n.io/login).
 2. Submit `packed-order-check.json`. It is the one thing the portal requires: n8n says that the portal [writes the title and the description itself](https://docs.n8n.io/contribute/create-templates), from the workflow and its notes.
-3. If the portal shows a title and a description to edit, paste the two below. Keep the links: they belong here and are not on the canvas. If it shows a field for the reviewer, paste the note. If it takes a picture, add `canvas.png`.
+3. If the portal shows a title and a description to edit, paste the two below. Keep the links: they belong here and are not on the canvas. If it shows a field for the reviewer, paste the note. If it takes a picture, add the one above, [packed-order-check.png](../../../../docs/assets/n8n/packed-order-check.png).
 4. Wait for the email. A new creator can have [one template in review at a time](https://docs.n8n.io/contribute/create-templates).
 
 ## Title
