@@ -1,7 +1,7 @@
 # Streamlit Community Cloud listing · QR Code & Barcode Scanner
 
 The app is online since 22 December 2026: <https://qrcode-barcode-scanner.streamlit.app>. It offers
-its three samples and takes no upload.
+its eight sample pictures and takes no upload.
 
 ## Two choices
 
@@ -32,10 +32,10 @@ its three samples and takes no upload.
 Title of the app, if a form asks: `QR code and barcode scanner`. Description:
 
 ```text
-Read every QR code and barcode in an image with the open-source QR Code & Barcode Scanner. Pick a sample: each code is listed with its format and exact text, and outlined on the image. The full JSON report can be downloaded.
+Read every QR code and barcode in an image with the open-source QR Code & Barcode Scanner. Pick a picture, such as a parcel, a drink can or a boarding pass: each code is listed with its format and exact text, and marked on the image. Copy the Python code, or download the full JSON report.
 ```
 
-Picture: [`media/app-sample-scan.png`](media/app-sample-scan.png).
+Picture: [`media/app-sample-scan-light.webp`](media/app-sample-scan-light.webp), and the same in dark.
 
 ## Deploy it again, click by click
 
@@ -53,8 +53,8 @@ Open <https://qrcode-barcode-scanner.streamlit.app> in a private window. If it s
 **Yes, get this app back up!**
 
 - The first screen shows `https://qrc-ai.com/76xMa` and `STOCK-4827`, and no yellow warning.
-- **Wi-Fi QR code** shows `WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;` and **Product barcode** shows
-  `9506000134352`.
+- **Café Wi-Fi** shows `WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;` with its network and password, and
+  **Market** shows five codes.
 - The note under the result names version `0.14.1`.
 - With the secret set, there is no **Upload an image**.
 - The pictures and the nine assistant badges load.
