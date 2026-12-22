@@ -53,10 +53,10 @@ Read QR codes and barcodes in Python with the open-source package qrcode-barcode
 
 ### Privacy answers
 
-The notebook sends no image anywhere: it downloads the package from PyPI and the sample image
+The package sends no image anywhere. The notebook downloads the package from PyPI and the sample image
 from the scanner's GitHub release tag, and decodes the sample inside the Kaggle session. It reads
 no Kaggle dataset, no secret and no file of the reader. A reader who forks it and adds an image
-runs the scan in their own Kaggle session.
+runs the scan in their own Kaggle session, and Kaggle stores that image as an input of the copy.
 
 Pages a form may ask for:
 
