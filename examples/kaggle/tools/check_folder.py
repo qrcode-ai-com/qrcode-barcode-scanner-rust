@@ -15,7 +15,8 @@
             code generator, the Code 128 generator and the two scanner apps, each of the ten in a
             sentence (scripts/readme_prose.py); the first cell holds the one Ask AI block, with a
             link to each of the nine assistants, that no other cell holds; a code cell reads the
-            sample from the release tag of that version and one writes scan-reports/
+            sample scene from the source repository, with the SHA-256 of this checkout's copy, so a
+            change of the scene is refused here first, and one writes scan-reports/
 
 scripts/build-readme-actions.py writes the Ask AI block, and its --check holds the block's exact
 text; this checker holds that the notebook has one.
@@ -23,6 +24,7 @@ text; this checker holds that the notebook has one.
 Stdlib only. Exit 0 when the folder passes, 1 when it does not, 2 when it cannot be read.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -46,7 +48,10 @@ WANT = {"language": "python", "kernel_type": "notebook", "is_private": False, "e
 KERNEL_ID = re.compile(r"^([A-Za-z0-9_-]+)/([a-z0-9-]+)$")
 PYPI_PAGE = "https://pypi.org/project/{package}/{version}/"
 SOURCE = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
-SAMPLE_PATH = "/fixtures/symbology/mixed-code128-qr.png"
+# The scene the notebook scans, in the repository and at its raw address: a branch, a tag or a commit.
+SAMPLE = pathlib.PurePosixPath("docs/assets/scenes/parcel.jpg")
+SAMPLE_FOLDER = re.compile(re.escape(SOURCE.replace("https://github.com/", "https://raw.githubusercontent.com/"))
+                           + r"/[\w.-]+/" + re.escape(str(SAMPLE.parent)) + "/")
 # The notebook's guides on the site: the Python package it installs.
 PAGE_KEY = "sdk/python"
 
@@ -55,6 +60,11 @@ def slug(title):
     """The slug Kaggle derives from a title (python-slugify on ASCII text): lower case, every run
     of other characters one dash."""
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def sample_digest():
+    """The SHA-256 of this checkout's copy of the scene."""
+    return hashlib.sha256((ROOT / SAMPLE).read_bytes()).hexdigest()
 
 
 def judge_source(notebook, requirements):
@@ -131,11 +141,13 @@ def judge(metadata, notebook, requirements, code_file_present=True):
     if len(pinned) == 1:
         if PYPI_PAGE.format(package=demo.PACKAGE, version=pinned[0]) not in shown:
             problems.append(f"links: the first cell has no link to the PyPI page of {pinned[0]}")
-        sample = SOURCE.replace("https://github.com/", "https://raw.githubusercontent.com/") + f"/v{pinned[0]}"
-        # Adjacent string literals are one string: "…/rust/"\n"v1.2.3/…" reads as …/rust/v1.2.3/….
-        joined = [re.sub(r'"\s*\n?\s*"', "", demo.text(cell)) for cell in code]
-        if not any(sample + SAMPLE_PATH in source for source in joined):
-            problems.append(f"sample: no code cell reads the sample from tag v{pinned[0]}")
+    # Adjacent string literals are one string: "…/rust/"\n"main/…" reads as …/rust/main/….
+    joined = [re.sub(r'"\s*\n?\s*"', "", demo.text(cell)) for cell in code]
+    reading = [source for source in joined if SAMPLE_FOLDER.search(source) and SAMPLE.name in source]
+    if not reading:
+        problems.append(f"sample: no code cell reads {SAMPLE} from the source repository")
+    elif not any(sample_digest() in source for source in reading):
+        problems.append(f"sample: the cell does not check the SHA-256 of {SAMPLE}, {sample_digest()}")
     if not any(address == SOURCE or address.startswith(SOURCE + "/") for address in shown):
         problems.append(f"links: the first cell has no link to the source repository {SOURCE}")
     problems += judge_product(cells)
@@ -157,7 +169,7 @@ def load(folder):
 def self_test():
     package = demo.PACKAGE
     requirements = f"{package}==9.9.9 \\\n    --hash=sha256:{'ab' * 32}\n"
-    sample_url = SOURCE.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/v9.9.9" + SAMPLE_PATH
+    sample_url = SOURCE.replace("https://github.com/", "https://raw.githubusercontent.com/") + f"/main/{SAMPLE}"
     six = demo.links_of(PAGE_KEY)
     sentence = (f"Try the [QR code scanner]({six[0]}) or the [barcode scanner]({six[1]}) in the browser, read "
                 f"the [QR code Python guide]({six[2]}) and the [barcode Python guide]({six[3]}), and make a "
@@ -173,7 +185,7 @@ def self_test():
     good = {"cells": [
         {"cell_type": "markdown", "source": intro},
         {"cell_type": "code", "source": f"%pip install --quiet {package}==9.9.9", "outputs": printed, "execution_count": 1},
-        {"cell_type": "code", "source": f'URL = "{sample_url}"\nout = "scan-reports"', "outputs": printed,
+        {"cell_type": "code", "source": f'URL = "{sample_url}"\nSHA256 = "{sample_digest()}"\nout = "scan-reports"', "outputs": printed,
          "execution_count": 2},
         {"cell_type": "markdown", "source": more},
     ]}
@@ -235,9 +247,12 @@ def self_test():
     case("ask-ai-in-a-later-cell", lambda m, nb: nb["cells"].append(
         {"cell_type": "markdown", "source": actions.insert_actions("# More\n\nText.\n", block)}),
          "cell 5 holds an Ask AI block")
-    case("other-tag", cell(2, source=third.replace("v9.9.9", "v9.9.8")), "reads the sample from tag v9.9.9")
-    case("split-url", cell(2, source=third.replace("/v9.9.9/", '/"\n    "v9.9.9/')), None)
-    case("no-reports", cell(2, source=f'URL = "{sample_url}"'), "scan-reports")
+    case("other-sample", cell(2, source=third.replace(SAMPLE.name, "other.jpg")), f"no code cell reads {SAMPLE}")
+    case("other-host", cell(2, source=third.replace("raw.githubusercontent.com", "example.com")), f"no code cell reads {SAMPLE}")
+    case("other-digest", cell(2, source=third.replace(sample_digest(), "0" * 64)), f"check the SHA-256 of {SAMPLE}")
+    case("tagged-url", cell(2, source=third.replace("/main/", "/v9.9.9/")), None)
+    case("split-url", cell(2, source=third.replace("/main/", '/"\n    "main/')), None)
+    case("no-reports", cell(2, source=f'URL = "{sample_url}"\nSHA256 = "{sample_digest()}"'), "scan-reports")
     unhashed = judge(meta, good, f"{package}==9.9.9\n")
     if not any("pins no --hash" in row for row in unhashed):
         failures.append(f"no-hash requirements: {unhashed}")

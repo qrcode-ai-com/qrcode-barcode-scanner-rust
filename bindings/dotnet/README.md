@@ -106,10 +106,10 @@ The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-r
 
 ## Read the report
 
-[![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
+[![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
 
-This is a recorded scan of the test label: each code comes back with its format and the place where
-the engine measured it.
+This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
+format and the place where the engine measured it.
 
 | Member | Meaning |
 | --- | --- |
@@ -138,7 +138,7 @@ The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/bl
 
 ## What it reads
 
-[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
+[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=dab4d25f7960)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
 
 | Family | Formats |
 |---|---|

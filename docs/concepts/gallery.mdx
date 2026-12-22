@@ -1,19 +1,90 @@
 ---
 title: "QR code scan examples with their reports"
 sidebarTitle: "See it in action"
-description: "A clean QR code, an artistic one, one under a logo and a retail barcode, each with the report the scanner returns: the text, the score and what lowers it."
+description: "QR codes and barcodes on everyday objects, with the report the scanner returned for each picture: value, position and scannability score."
 ---
 
 Every report below is the **actual output** of `qrscan <image> --pretty
 --budget-ms 0` on the image shown — nothing hand-typed. The scanner is
 deterministic, so an unbounded scan gives you the same numbers if you run it
-yourself (the images live in
+yourself. The images live in
+[`docs/assets/scenes/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes),
+[`docs/assets/readme/objects/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/readme/objects),
 [`fixtures/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/fixtures)
-and `docs/images/`).
+and `docs/images/`.
 
 The point of the gallery: **decoding is binary, scannability is a spectrum.**
 Two codes can both "decode" and have wildly different margins before they fail
 in the real world. That margin is the `score`.
+
+## One picture, five codes
+
+<Frame caption="market.jpg: five formats, one scan">
+  <img className="block dark:hidden" src="/images/five-codes-light.webp" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" />
+  <img className="hidden dark:block" src="/images/five-codes-dark.webp" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" />
+</Frame>
+
+| Code | `symbology` | `content.text` | `geometry` |
+|---|---|---|---|
+| Pesto tag | `qr_code` | `https://example.com/pesto` | `quad` |
+| Basil label | `data_matrix` | `CRATE-07` | `quad` |
+| Receipt, below | `aztec` | `PAID 14.50` | `quad` |
+| Limes label | `ean13` | `2400612002405` | `segment` |
+| Receipt, above | `code128` | `48120612` | `segment` |
+
+**Read it like this:** one report holds every code of the picture. A matrix code comes with its
+four corners (`quad`). These two barcodes come with the two ends of the line that was read
+(`segment`): the scanner does not invent the rectangle it did not measure.
+
+## A QR code with a logo — score 80 / 100
+
+<Frame caption="museum.jpg: a room placard with a logo in the middle of its QR code">
+  <img src="/assets/scenes/museum.jpg" alt="Museum placard on a turquoise wall, with a blue QR code that carries a logo in its centre" />
+</Frame>
+
+| Field | Value |
+|---|---|
+| `symbology` | `qr_code` (v3 · 29×29 · level Q) |
+| `payload.kind` | `url` → https://example.com/room-4 |
+| `score` | **80** (`excellent`) |
+| `uec` | margin **0.33** · grade D (worst block 6/18: six codewords corrected, and nine is the limit) |
+| `hints` | `raise_error_correction` |
+
+**Read it like this:** the code reads well when it is blurred, turned or badly lit, so the score is
+high. The logo still hides modules, and correcting them takes two thirds of the repair budget: a
+scratch on this placard can break the code. The hint says what to do. Print it again with a higher
+error correction level, or with a smaller logo.
+
+## A Wi-Fi card — score 77 / 100
+
+<Frame caption="cafe.jpg: scan to join the network">
+  <img src="/assets/scenes/cafe.jpg" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
+</Frame>
+
+```json
+{ "kind": "wifi", "ssid": "Cafe Guest", "password": "flat-white-26", "security": "WPA", "hidden": false }
+```
+
+**Read it like this:** the scanner returns the fields of the network, and joins nothing. Your app
+shows them and asks first.
+
+## A barcode on a can — score 39 / 100
+
+<Frame caption="drink.jpg: an EAN-13 printed small on a round can">
+  <img src="/assets/scenes/drink.jpg" alt="Can of blood orange soda on a red table, with an EAN-13 barcode on its side" />
+</Frame>
+
+| Field | Value |
+|---|---|
+| `symbology` | `ean13` → `2400482700159` |
+| `payload.kind` | `gs1`, `conformant: true`, `restricted_circulation: "region"` |
+| `score` | **39** (`poor`) |
+| weak axes | `resolution` 0/5 · `rotation` 0/5 · `blur` 2/5 · `perspective` 2/5 |
+| `hints` | `enlarge_modules` |
+
+**Read it like this:** the number is right, and there is little margin left. In the stress test, the
+copy reduced to 438 pixels and the copy turned by 10 degrees no longer read. Bring the camera closer,
+or print the bars larger.
 
 ## Clean QR — score 100 / 100 ✅
 
@@ -115,6 +186,8 @@ generate → scan → show the user a margin-truthful badge.
 ## Reproduce any of these
 
 ```bash
+qrscan docs/assets/scenes/market.jpg --pretty --budget-ms 0             # the five codes
+qrscan docs/assets/scenes/museum.jpg --pretty --budget-ms 0             # the QR code with a logo
 qrscan fixtures/clean/OK_68ms_100_4e875a2c.png --pretty --budget-ms 0   # the clean one above
 qrscan fixtures/degraded/logo-occluded-rescue.png --pretty --budget-ms 0 # the rescue one
 ```

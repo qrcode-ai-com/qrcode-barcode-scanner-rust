@@ -40,7 +40,7 @@ Then ask, with the path of a picture:
 For a picture with one QR code and one Code 128 barcode, the assistant gets both
 values from one scan: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
-![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d)
+![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd)
 
 For Claude Code, Codex, VS Code, Zed and other clients, follow the
 [MCP guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) or the
@@ -111,7 +111,7 @@ What can an AI client do with this MCP server, and how does Glama start it? This
 
 ## What it reads
 
-![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df)
+![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=9228370937e1)
 
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode

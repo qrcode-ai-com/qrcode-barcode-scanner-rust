@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.png">
-    <img src="media/hero-light.png" alt="An image with a QR code and a Code 128 barcode sent to POST /scan, and the JSON answer with both texts: https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.webp">
+    <img src="media/hero-light.webp" alt="A picture of a parcel sent to POST /scan with curl, its QR code and its Code 128 barcode outlined, and the JSON answer with both texts: https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
   </picture>
 </p>
 
@@ -41,7 +41,7 @@ code128  STOCK-4827
 A web form works too: `curl -F mode=full -F image=@label.png http://localhost:8080/scan`. Open `http://localhost:8080` in a browser to choose an image by hand.
 
 <p align="center">
-  <img src="media/upload-page.png" alt="The page of the service in a browser: an image file is chosen, the full mode is selected, and a Scan button sends it" width="70%">
+  <img src="media/upload-page.webp" alt="The upload page of the QR code and barcode scan service, laid over the picture it is about to scan: a gig poster with a QR code. The file is chosen, the full mode is selected, and a Scan button sends it" width="100%">
 </p>
 
 Before you deploy anything, try the same engine in your browser with the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). If you prefer a command in a container job to a running server, read the [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker).
@@ -172,8 +172,8 @@ People who read labels by hand do not need this service. The [QR code scanner ap
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=9228370937e1">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=dab4d25f7960" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
