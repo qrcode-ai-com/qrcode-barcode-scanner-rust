@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.webp">
-    <img src="media/hero-light.webp" alt="A picture of a parcel sent to POST /scan with curl, its QR code and its Code 128 barcode outlined, and the JSON answer with both texts: https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
+    <img src="media/hero-light.webp" alt="A curl command sends the picture of a parcel to POST /scan. The QR code and the Code 128 barcode are outlined one after the other as the JSON answer gives their texts: https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
   </picture>
 </p>
 

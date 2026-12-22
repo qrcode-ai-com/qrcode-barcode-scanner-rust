@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=e7f6ac6bc77e">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=1a9f5228ee10">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-light.webp?v=5c8aba9f7706" alt="Twelve QR codes and barcodes on everyday objects, each outlined where the scanner measured it, with its format and value: a poster, a parcel, a can, a boarding pass, a circuit board, a train ticket and more" width="100%">
     </picture>
   </a>

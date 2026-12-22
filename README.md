@@ -117,7 +117,7 @@ and scan them yourself.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/readme/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=e7f6ac6bc77e">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-dark.webp?v=1a9f5228ee10">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-gallery-light.webp?v=5c8aba9f7706" alt="Twelve codes on everyday objects, each with the format and the value the scanner returned: QR Code on a poster and on a museum placard, Micro QR on a circuit board, rMQR on a sample tube, Data Matrix and GS1 Data Matrix on packs, Aztec on a boarding pass, PDF417 on a train ticket, EAN-13 on a can, UPC-A on a cereal box, Code 128 on a parcel and Code 39 on a tool case" width="100%">
     </picture>
   </a>
@@ -149,8 +149,8 @@ When a code is printed twice, the report keeps a position for each copy.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/readme/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-dark.webp?v=86d2c52041fb">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-light.webp?v=6f0c5b81496c" alt="A gig poster, a cafe Wi-Fi card, a business card, a cinema ticket and a pack of pastilles, each beside what the scanner decoded: the link, network and password, name, phone, email and website, the calendar text of the event, GTIN, expiry date and batch" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-dark.webp?v=f570a74999d4">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-payloads-light.webp?v=0cad41050388" alt="A gig poster, a cafe Wi-Fi card, a business card, a cinema ticket and a pack of pastilles, each beside what the scanner decoded: the link, network and password, name, phone, email and website, the calendar text of the event, GTIN, expiry date and batch" width="100%">
     </picture>
   </a>
 </p>

@@ -5,7 +5,7 @@ Images for the README files of this repository, drawn in the style of the [QR Co
 Two kinds of image live here, and they do not say the same thing:
 
 - **Editorial illustrations** (the hero, the runtimes, the destinations). They illustrate the scanner; none of them is scan output or evidence of a result.
-- **Pictures of real scans** (`examples-*`, `formats-*`). Each one shows pictures of this repository, the [sample scenes](../scenes/README.md) and the [objects](../readme/README.md), and what the scanner returned for them: the format, the exact text, the measured outline, the decoded fields. The reports and the hash of each picture are in [`../readme/scene-results.json`](../readme/scene-results.json). The outline colours, the numbers and the animation are presentation, not a scanner capability. A QR code or another matrix code is outlined on its measured corners. A barcode is underlined between its two measured ends.
+- **Pictures of real scans** (`examples-*`, `formats-*`, `gs1-fields-*`). Each one shows pictures of this repository, the [sample scenes](../scenes/README.md) and the [objects](../readme/README.md), and what the scanner returned for them: the format, the exact text, the measured outline, the decoded fields. The reports and the hash of each picture are in [`../readme/scene-results.json`](../readme/scene-results.json). The outline colours, the numbers and the animation are presentation, not a scanner capability. A QR code or another matrix code is outlined on its measured corners. A barcode is underlined between its two measured ends.
 
 | File | Shown in |
 | --- | --- |
@@ -20,6 +20,7 @@ Two kinds of image live here, and they do not say the same thing:
 | `examples-mixed-light.webp`, `examples-mixed-dark.webp` | "Examples": the QR code and the Code 128 of the parcel scene, read in one scan. |
 | `examples-mixed-light.png`, `examples-mixed-dark.png` | The same picture, for the package READMEs and for a renderer that does not take WebP. |
 | `examples-payloads-light.webp`, `examples-payloads-dark.webp` | "Examples": link, Wi-Fi, contact, event and GS1 payloads with the fields returned. |
+| `gs1-fields-light.webp`, `gs1-fields-dark.webp` | The README of the crate `qrcode-ai-gs1`: a GS1 DataMatrix read, then its text split into the fields of the report. The first frame shows everything. |
 | `examples-gallery-*.gif`, `examples-payloads-*.png` | The same two pictures, still, under the names that the README of the earlier tags shows. |
 | `examples-replay-*.gif` | The earlier animation, of the 0.11 fixtures. No page of `main` shows it; the README of the earlier tags does. |
 | `mark-*-light.png`, `mark-*-dark.png` | The small logos that open a table row: a language, the command line, an install channel or a directory that lists the scanner. |
