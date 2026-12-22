@@ -12,7 +12,7 @@ To make a test page with a known value, use the [QR code generator](https://qrco
 
 ![Melo beverage label and matching Code 128 value in the scanner panel](listing/02-Melo.jpg)
 
-These captures show the panel of build 0.1.8 in Adobe Express. The QR code contains a sample URL. The label encodes `48270136`. Version 0.1.10 adds the parts you see below, in its test page: a Copy button and a link for each value, a description of each profile, the accepted files, and messages that close.
+These captures show version 0.1.10 in Adobe Express. The QR code contains a sample URL. The label encodes `48270136`. The picture below shows the panel alone, in its test page: here the QR code differs from the expected text and the barcode matches it.
 
 <p align="center">
   <picture>
@@ -148,7 +148,7 @@ The engine runs in a dedicated worker, so the panel stays responsive while it re
 - Cancel cannot interrupt Adobe Express while it renders a page: the panel drops that page, and the next scan waits for it.
 - A page is read as rendered by Adobe Express, at its rendition size.
 - The language menu offers 51 regional settings across 43 dictionaries. Automatic mode follows Adobe Express. Unknown languages use the English panel without tool links. The 48 locales with complete regional pages show the six fixed links. Bengali (India), Welsh (United Kingdom) and Filipino (Philippines) keep scanning without them. A language change keeps the last result.
-- The tests run in Playwright's Chromium, Firefox and WebKit with a stand-in for Adobe Express. Firefox can take much longer than the others on a busy computer. Build 0.1.8 was run in Adobe Express. Version 0.1.10 was not yet.
+- The tests run in Playwright's Chromium, Firefox and WebKit with a stand-in for Adobe Express. Firefox can take much longer than the others on a busy computer. Version 0.1.10 was run in Adobe Express on 22 December 2026, in Chrome on macOS, from a copy that differs only by its version number.
 
 ## How it works
 

@@ -64,6 +64,6 @@ See [build instructions](README.md) and [licenses](LICENSE-NOTES.md). The open-s
 
 Run `npm run listing` to export both brand images and two 1360 × 800 captures from Adobe Express. The first shows the Alta Mar poster and its sample URL. The second shows the Melo citrus label and its Code 128 value. Both images are tested against the packaged worker in Full, Fast and Frame.
 
-Both captures show the panel of build 0.1.8, which has no Copy button, link, file limits or profile description. Take them again in Adobe Express with 0.1.10 before submitting: Adobe asks for pictures of the interface as it is. Pictures from the test page do not go to the store.
+Both captures show version 0.1.10 in Adobe Express, taken on 22 December 2026. Take them again when the panel changes: Adobe asks for pictures of the interface as it is. Pictures from the test page do not go to the store.
 
 The public description is in US English. Adobe lists the supported panel languages separately. The panel withholds tool links for bn-IN, cy-GB and fil-PH until matching pages are verified.

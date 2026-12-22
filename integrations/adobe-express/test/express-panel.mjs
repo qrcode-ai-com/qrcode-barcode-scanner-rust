@@ -556,13 +556,26 @@ check('close: closing a message keeps the results and moves the focus to the nex
 await frame.fill('#expected', 'x');
 check('close: a closed message stays closed', (await state()).notices.length === 1);
 await frame.fill('#expected', '');
+/** Wait until the panel has kept the same scroll position for 15 frames. */
+const scrolled = () => frame.evaluate(() => new Promise((resolve) => {
+  let top = window.scrollY;
+  let kept = 0;
+  const look = () => {
+    kept = window.scrollY === top ? kept + 1 : 0;
+    top = window.scrollY;
+    if (kept < 15) requestAnimationFrame(look);
+    else resolve();
+  };
+  requestAnimationFrame(look);
+}));
+await scrolled();
 const place = await frame.evaluate(() => {
   const box = document.querySelector('.notice');
   box.scrollIntoView({ block: 'center', behavior: 'instant' });
   return { top: window.scrollY, height: box.offsetHeight };
 });
 await frame.click('.notice .notice-close');
-await page.waitForTimeout(300);
+await scrolled();
 const moved = Math.abs(await frame.evaluate(() => window.scrollY) - place.top);
 check('close: with the mouse, the reader keeps their place', place.top > 300 && moved <= place.height + 24, JSON.stringify({ ...place, moved }));
 check('close: after the last one the focus is on the button of the scan', (await state()).focus === 'scan-document' && (await state()).items.length === 2);
@@ -589,9 +602,11 @@ await set({ pages: ['mixed.png', 'blank.png'], noMetadata: true, renditions: [] 
 result = await click('#scan-document');
 check('document: without the page list, the whole document is asked for once', result.state === 'result' && result.items.length === 1
   && same((await host()).renditions.map(({ options }) => options.range), ['entireDocument']));
+// The panel scrolls to a new result. On a slow machine that scroll can outlast the key press below.
+await scrolled();
 await frame.focus('.notice .notice-close');
 await page.keyboard.press('Enter');
-await page.waitForTimeout(300);
+await scrolled();
 const reached = await frame.evaluate(() => {
   const { top, bottom } = document.activeElement.getBoundingClientRect();
   return { id: document.activeElement.id, visible: top >= 0 && bottom <= window.innerHeight };
