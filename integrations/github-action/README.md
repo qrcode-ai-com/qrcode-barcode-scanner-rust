@@ -201,8 +201,9 @@ Codes of different formats in one image come back in one report.
 
 Encode a text you know, commit the picture, and list the text in `expected`. The action then proves on every push that the image still says what you meant.
 
-- For a web address, use the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link). The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also covers Wi-Fi, contacts and files.
-- For a stock or shipping label, use the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128). The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) also makes EAN, UPC and other formats.
+For a web address, use the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link). The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also covers Wi-Fi, contacts and files.
+
+For a stock or shipping label, use the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128). The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) also makes EAN, UPC and other formats.
 
 To read one picture without a workflow, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in a browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
