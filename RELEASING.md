@@ -2058,7 +2058,17 @@ Linux CLI archives of an engine release without recompilation, under its own
    `image-advisories` job and `destination-acceptance.yml` at the new image, and add the
    tag to the repository in the Artifact Hub control panel.
 
-### OCI 0.14.0 — the current image
+### OCI 0.14.1 — the current image
+
+The [0.14.1 recipe](distribution/docker/v0.14.1/README.md) repackages the public
+`v0.14.1` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 21 December 2026.
+Its C library packages are `glibc` 2.44-r39. The build on `main` at
+`89b0f021fefa68b82800b62011ffc4eac76312cf` ran 52 commands and 40 profile runs per
+architecture and found no known vulnerability: run `51018343314`, AMD64 artifact
+`17530271817`, ARM64 artifact `17528039330`. The
+[record](distribution/docker/v0.14.1/release-0.14.1.json) names them.
+
+### OCI 0.14.0 — the previous MIT AND Apache-2.0 image, retained
 
 The [0.14.0 recipe](distribution/docker/v0.14.0/README.md) repackages the public
 `v0.14.0` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 19 December 2026.

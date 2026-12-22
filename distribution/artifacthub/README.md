@@ -15,9 +15,9 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barc
 
 To make a test image with a known payload, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the payload you encoded to compare it with the scan.
 
-## 0.14.0: the version tag is the listing
+## 0.14.1: the version tag is the listing
 
-The index of 0.14.0 carries the listing keys itself, as every index since 0.12.0 does. [release-0.14.0.json](../docker/v0.14.0/release-0.14.0.json) holds them as `index_annotations`. Artifact Hub reads the page of a tag once, from [LISTING.md](LISTING.md) at the commit that index names, so a correction of the page reaches Artifact Hub with the next image only.
+The index of 0.14.1 carries the listing keys itself, as every index since 0.12.0 does. [release-0.14.1.json](../docker/v0.14.1/release-0.14.1.json) holds them as `index_annotations`. Artifact Hub reads the page of a tag once, from [LISTING.md](LISTING.md) at the commit that index names, so a correction of the page reaches Artifact Hub with the next image only.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -47,6 +47,10 @@ What does the Artifact Hub page of the scanner container show, and how do I run 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## 0.14.0: the version tag is the listing
+
+The index of 0.14.0 carries the listing keys itself, as every index since 0.12.0 does. [release-0.14.0.json](../docker/v0.14.0/release-0.14.0.json) holds them as `index_annotations`. Artifact Hub reads the page of a tag once, from [LISTING.md](LISTING.md) at the commit that index names, so a correction of the page reaches Artifact Hub with the next image only.
 
 ## 0.13.0: the version tag is the listing
 
