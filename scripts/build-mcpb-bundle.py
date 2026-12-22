@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the MCP Bundle (.mcpb) of the published MCP server 0.3.7, the same bytes on every host.
+"""Build the MCP Bundle (.mcpb) of the published MCP server 0.4.0, the same bytes on every host.
 
   build-mcpb-bundle.py build --out DIR [--revision REV] [--cache DIR]
   build-mcpb-bundle.py verify FILE [--revision REV] [--cache DIR]
@@ -8,8 +8,8 @@
 
 An MCP Bundle is a ZIP archive with a manifest.json at its root, which MCPB hosts such as Claude
 Desktop install in one step (https://github.com/modelcontextprotocol/mcpb). This one runs the
-published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.3.7 with its dependencies, the
-scanner engine 0.13.0 and its six native platform packages included: it installs nothing and
+published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.0 with its dependencies, the
+scanner engine 0.14.0 and its six native platform packages included: it installs nothing and
 needs no network. Nothing is compiled.
 
 `build` reads distribution/mcpb at REV (HEAD by default) from git, never from the working tree:
@@ -17,7 +17,7 @@ manifest.json, package.json, package-lock.json and server/launch.mjs. Every npm 
 lock is downloaded from its `resolved` address and must match its `integrity` (SHA-512): npm ci
 would install only the host's native package, the bundle carries all six. Each archive is
 extracted unchanged under node_modules/; a link, a device or a path leaving the package is
-refused. Two notice files of the engine's rxing-derived source come from tag v0.13.0, pinned by
+refused. Two notice files of the engine's rxing-derived source come from tag v0.14.0, pinned by
 SHA-256. The bundle adds icon.png (the QR Code AI logo of the VS Code extension), LICENSE.md,
 SOURCE.md and licenses/LICENSE-MIT (this repository's license at REV, for the bundle's own files).
 
@@ -57,17 +57,17 @@ PACKAGE = "distribution/mcpb"
 SCHEMA = "qrscan-mcpb-build/1"
 NAME = "qrcode-barcode-scanner"
 DISPLAY_NAME = "QR Code & Barcode Scanner"
-VERSION = "0.3.7"
+VERSION = "0.4.0"
 TAG_PREFIX = "refs/tags/mcpb-v"
 BUNDLE = f"{NAME}-{VERSION}.mcpb"
 SUMS = f"{NAME}-mcpb-{VERSION}-SHA256SUMS"
 REGISTRY = "https://registry.npmjs.org/"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-ADAPTER_INTEGRITY = "sha512-15z4gH86sy3wipedRX/yq/y9OK7AVPx/qxww2DJJWPws5/yicNFjIzGjR4PjJZgtoeUnKCDlT9ynLSQC9gs2Hw=="
-ADAPTER_COMMIT = "956e2553e1c04d2150035ce99e1e4efe791df7cf"  # tag agents-v0.3.7
+ADAPTER_INTEGRITY = "sha512-Lq4aOw2BoXTtrCli9AeL3Leiq9AaXgC5ct8xRWY3tcWNizlqwkO1W0c0Kj7o6fcuNOmkRns9K/NO3TYzlZarwA=="
+ADAPTER_COMMIT = "cf39ad402323198e070a0ac341f4cc2695c2bd3c"  # tag agents-v0.4.0
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.13.0"
-ENGINE_COMMIT = "fd5df49c1a10168c867a337c5834b57b718274f0"  # tag v0.13.0
+ENGINE_VERSION = "0.14.0"
+ENGINE_COMMIT = "2cf442052d9c0da247a7e80f6f87db4a28c0314a"  # tag v0.14.0
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
 APACHE, MIT = "Apache-2.0", "MIT"
 # The engine from 0.13.0 holds the GS1 Barcode Syntax Dictionary (Apache-2.0): each of its packages carries
@@ -92,7 +92,7 @@ SERVER_CONFIG = {
 }
 TOOLS = ("scan_image", "scan_file")
 PLATFORMS = ["darwin", "win32", "linux"]
-# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.13.0.
+# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.14.0.
 RAW = f"https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/{ENGINE_COMMIT}/"
 NOTICES = (
     (f"licenses/engine-{ENGINE_VERSION}/THIRD-PARTY.md", RAW + "crates/qrcode-ai-scanner/THIRD-PARTY.md",
