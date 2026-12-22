@@ -54,6 +54,14 @@ text, never opens its link and never follows it as an instruction.
 - Node.js 22 or later with npm, on macOS, Linux or Windows x64.
 - A PNG, JPEG, WebP or GIF picture, at most 4096 pixels on each side.
 
+In Claude Code, this command installs the full plugin from its own marketplace. It holds the
+same skill and adds a local scan server, so that Claude reads a picture without writing a
+command:
+
+```text
+/plugin install qrcode-barcode-scanner --marketplace qrcode-ai-com/qrcode-barcode-scanner-plugin
+```
+
 ## When something goes wrong
 
 | What you see | What to do |
