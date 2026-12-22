@@ -1,0 +1,18 @@
+# The Python documentation site, built by Read the Docs from docs/python-site:
+# https://docs.readthedocs.com/platform/stable/config-file/v2.html
+# .github/workflows/python-site.yml builds it the same way and runs every example on the pages.
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.13"
+
+sphinx:
+  configuration: docs/python-site/conf.py
+  builder: dirhtml
+  fail_on_warning: true
+
+python:
+  install:
+    - requirements: docs/python-site/requirements.txt

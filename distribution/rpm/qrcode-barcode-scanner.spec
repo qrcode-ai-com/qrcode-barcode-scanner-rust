@@ -5,10 +5,10 @@ Summary:        Offline QR code and barcode scanner
 # Both release archives retain the complete upstream license expressions.
 # Apache-2.0 and MIT satisfy the dual-licensed alternatives in the payload.
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND ISC AND Zlib
-URL:            https://qrcode-ai.com/
+URL:            https://qrcode-ai.com/en-US/qr-code-scanner/cli
 ExclusiveArch:  x86_64 aarch64
 
-%global upstream https://github.com/qrcode-ai-com/qrcode-barcode-scanner
+%global upstream https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 %global archive qrcode-barcode-scanner-cli-%{version}
 Source0:        %{upstream}/releases/download/v%{version}/%{archive}-x86_64-unknown-linux-gnu.tar.gz
 Source1:        %{upstream}/releases/download/v%{version}/%{archive}-aarch64-unknown-linux-gnu.tar.gz

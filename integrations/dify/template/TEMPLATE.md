@@ -1,13 +1,9 @@
 # Dify Marketplace template: Uploaded Image QR and Barcode Reader
 
-Destination `expansion-26`. This folder prepares the template. The template is not submitted yet.
-
-The Marketplace accepts a template only when every plugin it uses is installed from the
-Marketplace. The plugin of this folder's parent (destination `expansion-25`) has been on the
-[Dify Marketplace](https://marketplace.dify.ai/plugins/qrcode-ai-com/qrcode-barcode-scanner) since
-22 November 2026, when [pull request 3862](https://github.com/langgenius/dify-plugins/pull/3862) of
-`langgenius/dify-plugins` was merged. [LISTING.md](LISTING.md) holds the listing fields and the
-owner's steps.
+The template is public on the [Dify Marketplace](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07). It uses the
+[QR Code & Barcode Scanner plugin](https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner),
+which Dify installs from the Marketplace. [LISTING.md](LISTING.md) holds the listing fields and the
+steps to update them.
 
 ## What the workflow holds
 

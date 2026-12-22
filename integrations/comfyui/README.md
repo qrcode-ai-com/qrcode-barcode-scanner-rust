@@ -1,17 +1,7 @@
 <p align="center">
   <a href="https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99">
-    <img src="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-workflow.gif?raw=true" width="100%" alt="Watch three ComfyUI scan examples. A blue event pass and a purple record sleeve carry QR codes. A coffee bag carries the Code 128 label STOCK-4827.">
+    <img src="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-workflow.gif?raw=true" width="100%" alt="Three ComfyUI scans: a blue event pass and a purple record sleeve that carry QR codes, and a coffee bag that carries the Code 128 label STOCK-4827">
   </a>
-</p>
-
-<p align="center">
-  <strong><a href="https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui">Verify QR art in ComfyUI</a></strong>
-  &nbsp; · &nbsp;
-  <strong><a href="https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui">Read barcode labels in ComfyUI</a></strong>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99">Watch the 16-second demo</a>
-  &nbsp; · &nbsp;
-  <a href="#scan-a-product-image">Try the template</a>
 </p>
 
 # QR Code & Barcode Scanner for ComfyUI
@@ -20,11 +10,11 @@
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20ComfyUI%20node%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20batch.%20Put%20it%20after%20a%20generation%20or%20an%20image%20edit%20to%20check%20that%20a%20code%20still%20decodes%20to%20the%20text%20you%20meant.%20The%20open-source%20engine%20runs%20inside%20ComfyUI%27s%20own%20Python%2C%20on%20your%20machine%2C%20so%20no%20image%20leaves%20it.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20ComfyUI%20node%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20batch.%20Put%20it%20after%20a%20generation%20or%20an%20image%20edit%20to%20check%20that%20a%20code%20still%20decodes%20to%20the%20text%20you%20meant.%20The%20open-source%20engine%20runs%20inside%20ComfyUI%27s%20own%20Python%2C%20on%20your%20machine%2C%20so%20no%20image%20leaves%20it.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20ComfyUI.%20Connect%20any%20image%20to%20the%20node%20Scan%20QR%20Codes%20and%20Barcodes%20and%20run%3A%20the%20node%20shows%20the%20exact%20text%20of%20every%20code.%20Give%20it%20the%20link%20or%20the%20product%20number%20you%20expect%2C%20and%20it%20says%20whether%20each%20image%20still%20holds%20it.%20The%20scan%20runs%20inside%20ComfyUI%2C%20on%20your%20own%20machine%3A%20no%20upload%2C%20no%20account%2C%20no%20model%20to%20download.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20ComfyUI.%20Connect%20any%20image%20to%20the%20node%20Scan%20QR%20Codes%20and%20Barcodes%20and%20run%3A%20the%20node%20shows%20the%20exact%20text%20of%20every%20code.%20Give%20it%20the%20link%20or%20the%20product%20number%20you%20expect%2C%20and%20it%20says%20whether%20each%20image%20still%20holds%20it.%20The%20scan%20runs%20inside%20ComfyUI%2C%20on%20your%20own%20machine%3A%20no%20upload%2C%20no%20account%2C%20no%20model%20to%20download.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20ComfyUI%20node%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20batch.%20Put%20it%20after%20a%20generation%20or%20an%20image%20edit%20to%20check%20that%20a%20code%20still%20decodes%20to%20the%20text%20you%20meant.%20The%20open-source%20engine%20runs%20inside%20ComfyUI%27s%20own%20Python%2C%20on%20your%20machine%2C%20so%20no%20image%20leaves%20it.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20ComfyUI%20node%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20batch.%20Put%20it%20after%20a%20generation%20or%20an%20image%20edit%20to%20check%20that%20a%20code%20still%20decodes%20to%20the%20text%20you%20meant.%20The%20open-source%20engine%20runs%20inside%20ComfyUI%27s%20own%20Python%2C%20on%20your%20machine%2C%20so%20no%20image%20leaves%20it.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20ComfyUI.%20Connect%20any%20image%20to%20the%20node%20Scan%20QR%20Codes%20and%20Barcodes%20and%20run%3A%20the%20node%20shows%20the%20exact%20text%20of%20every%20code.%20Give%20it%20the%20link%20or%20the%20product%20number%20you%20expect%2C%20and%20it%20says%20whether%20each%20image%20still%20holds%20it.%20The%20scan%20runs%20inside%20ComfyUI%2C%20on%20your%20own%20machine%3A%20no%20upload%2C%20no%20account%2C%20no%20model%20to%20download.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20ComfyUI%20%28integrations%2Fcomfyui%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20ComfyUI.%20Connect%20any%20image%20to%20the%20node%20Scan%20QR%20Codes%20and%20Barcodes%20and%20run%3A%20the%20node%20shows%20the%20exact%20text%20of%20every%20code.%20Give%20it%20the%20link%20or%20the%20product%20number%20you%20expect%2C%20and%20it%20says%20whether%20each%20image%20still%20holds%20it.%20The%20scan%20runs%20inside%20ComfyUI%2C%20on%20your%20own%20machine%3A%20no%20upload%2C%20no%20account%2C%20no%20model%20to%20download.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fcomfyui%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fcomfyui%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -38,75 +28,26 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner for ComfyUI (integrations/comfyui/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): A ComfyUI node that reads every QR code and barcode in an image batch. Put it after a generation or an image edit to check that a code still decodes to the text you meant. The open-source engine runs inside ComfyUI's own Python, on your machine, so no image leaves it. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/comfyui/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code & Barcode Scanner for ComfyUI (integrations/comfyui/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Scan QR codes and barcodes in ComfyUI. Connect any image to the node Scan QR Codes and Barcodes and run: the node shows the exact text of every code. Give it the link or the product number you expect, and it says whether each image still holds it. The scan runs inside ComfyUI, on your own machine: no upload, no account, no model to download. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/comfyui/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-A ComfyUI node that reads every QR code and barcode in an image batch. Put it after a generation or an image edit to check that a code still decodes to the text you meant. The open-source engine runs inside ComfyUI's own Python, on your machine, so no image leaves it.
+Scan QR codes and barcodes in ComfyUI. Connect any image to the node **Scan QR Codes and Barcodes** and run: the node shows the exact text of every code. Give it the link or the product number you expect, and it says whether each image still holds it. The scan runs inside ComfyUI, on your own machine: no upload, no account, no model to download.
 
-Use the [ComfyUI QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui) to check a URL after an image edit. For product labels, the [ComfyUI barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui) shows how to compare the exact SKU, including leading zeros.
-
-To check one image in a browser, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). To make your own test image, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) and keep the original text for `expected_text`.
-
-## Scan a product image
-
-In ComfyUI, open **Workflow → Browse Templates** and look for **verify-a-product-label**. You can also [download the workflow JSON](example_workflows/verify-a-product-label.json) and drag it onto the canvas. The template is set up for Sola. Load the PNG yourself before running it. The scanner never downloads an image.
-
-Open the [node help](web/docs/QRCodeAIScanCodes.md) for troubleshooting. For a QR example, replace the SKU with the full URL below.
-
-Choose **Download raw file** on the image page. Upload the PNG in **Load Image** and run the workflow. Each example should return one result and `matches = true` when `expected_text` matches the value below.
-
-| Test image | Format | Expected value |
-| --- | --- | --- |
-| [Forma event pass](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-forma.png) | QR code | `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui` |
-| [Sola coffee bag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-sola.png) | Code 128 | `STOCK-4827` |
-| [Echo record sleeve](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-echo.png) | QR code | `https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui` |
-
-Try a crop or a color change, then run the scanner again. If `matches` turns false, compare `texts` with the original value before exporting.
-
-## Try the sample
-
-This separate workflow checks a QR code and a barcode in the same image.
-
-1. [Install the node](#install) and save [the sample image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/fixtures/symbology/mixed-code128-qr.png) as `ComfyUI/input/mixed-code128-qr.png`.
-2. Connect **Load Image** to **Scan QR Codes and Barcodes**. Select `fast`, set `expected_text` to `STOCK-4827` and run the workflow. API users can submit the [two-node prompt](workflows/scan-mixed-fixture.json).
-3. Check the outputs. Change the expected value to `STOCK-4828` and run again. The count stays at two and `matches` becomes false.
-
-| Output | First run |
-| --- | --- |
-| `texts` | `https://qrc-ai.com/76xMa` and `STOCK-4827` on separate lines |
-| `count` | `2` |
-| `matches` | `true` |
-| `report_json` | One image report with QR and Code 128 detections |
-
-## Status
-
-The node is built and tested in the engine repository. Its own repository,
-[`qrcode-ai-com/qrcode-barcode-scanner-comfyui`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui),
-has been public since 20 November 2026, and its tests pass there. Since that day the node is on the
-[Comfy Registry](https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes) as
-`qrcode-barcode-scanner-nodes`, under the publisher QR Code AI (`qrcode-ai-com`). Version 0.1.5 adds in-app help, an example template and links to the three sample images.
-Versions 0.1.5 and 0.1.4 use engine 0.13.0, published under `MIT AND Apache-2.0`.
-Each detection in `report_json` states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0` for its
-Code 128), and a GS1 Digital Link is read by URI Syntax 1.7.0 and converted to and from its element
-string offline. Version 0.1.3, active on the registry since 4 December 2026, runs on the MIT engine
-0.12.3, version 0.1.2 on the MIT engine 0.12.1, version 0.1.1 on the MIT engine 0.12.0, and
-version 0.1.0, the first one on the registry, on engine 0.11.0.
+![ComfyUI after a run: the scan node shows the address read from the QR code on an event pass, then says that the expected text was found](media/check-a-qr-code.png)
 
 ## Install
 
-ComfyUI Manager finds the node as **QR Code & Barcode Scanner**. The Comfy command line installs
-it by its id:
+In ComfyUI Manager, search for **QR Code & Barcode Scanner** and install it. Or use the Comfy command line, then restart ComfyUI:
 
 ```sh
 comfy node install qrcode-barcode-scanner-nodes
 ```
 
-By hand, clone the node's repository into `ComfyUI/custom_nodes` and install its one dependency
-with the Python that runs ComfyUI, then restart ComfyUI:
+By hand, clone the node into `ComfyUI/custom_nodes` and install its one dependency with the Python that runs ComfyUI:
 
 ```sh
 cd ComfyUI/custom_nodes
@@ -114,105 +55,65 @@ git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui.git
 python -m pip install -r qrcode-barcode-scanner-comfyui/requirements.txt
 ```
 
-The portable Windows build has its own Python, `python_embeded\python.exe`; use it for the last
-command. The dependency is the engine wheel
-[`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/) 0.13.0. PyPI
-has prebuilt wheels for macOS on Apple silicon and Intel, Linux on x86-64 and ARM64, musl Linux on
-x86-64, and 64-bit Windows. Anywhere else pip builds it from source, which needs a Rust toolchain.
+The portable Windows build has its own Python: use `python_embeded\python.exe` in the last command. The node needs ComfyUI 0.3.75 or later. Its dependency, [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0, has ready builds for macOS, 64-bit Windows, and Linux on x86-64 and ARM64. On any other system pip builds it from source, which needs a Rust toolchain.
 
-## Use
+## Scan your first image
 
-Add **Scan QR Codes and Barcodes** from the `image/analysis` category, or search for "qr code" or
-"barcode". Connect any `IMAGE` output to it.
+Two workflows come with the node. Open the template browser and choose **qrcode-barcode-scanner-nodes** in the list on the left, under **Extensions**.
 
-- `profile`: `fast` (the default) suits uploads and gives a reduced quality score. `frame` suits
-  camera frames and gives no score. `full` searches deepest and gives the full score; artistic QR
-  codes from a generator need it.
-- `budget_ms`: a time limit per image. `0`, the default, means no limit, so the result does not
-  depend on how busy the machine is.
-- `expected_text`, optional: the exact text every image should hold.
+![The template browser of ComfyUI with the two workflows of the node: check-a-qr-code and verify-a-product-label](media/templates.png)
 
-It has four outputs:
+1. Open **verify-a-product-label**.
+2. Save the [coffee bag picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-sola.png) with **Download raw file**, then choose it in **Load Image**.
+3. Select **Run**. The scan node must show these two lines, character for character:
 
-- `texts`: every decoded text, one per line, in batch order.
-- `report_json`: a JSON array with the engine's report for each image, unchanged.
-- `matches`: with an expected text, true when every image holds a code with exactly that text.
-  Without one, true when every image holds at least one code.
-- `count`: the number of codes in the whole batch.
-
-The node also prints one line per image in the graph, such as
-`image 1: 2 found: qr_code 'https://qrc-ai.com/76xMa', code128 'STOCK-4827'`.
-
-## Limits
-
-- Each image of the batch is read as ComfyUI holds it, converted to 8-bit RGBA: values from 0 to 1
-  become 0 to 255. The node does not change the tensor it receives.
-- An image wider or taller than 10,000 pixels, or above 64 million pixels, stops the node with the
-  engine's `QRS-` code and the number of the image in the batch.
-- The scan runs on the CPU, in ComfyUI's process. The node fetches nothing and never opens what a
-  code points to.
-
-## Develop
-
-The tests run the node class on real tensors, the way ComfyUI calls it:
-
-```sh
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt -r tests/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-.venv/bin/python -m pytest
+```text
+image 1: 1 found: code128 'STOCK-4827'
+expected 'STOCK-4827': found
 ```
 
-They scan the sample in the three profiles, check that the pixels reach the engine unchanged, and
-cover batches, an image with no code, `expected_text`, every tensor type ComfyUI uses, a refused
-size and the example workflow. They also check the registry rules for `pyproject.toml`. The
-workflow `integration-python-hosts` of the engine repository runs them. They have not run inside
-a ComfyUI server.
+Change `expected_text` to `STOCK-4828` and run again. The barcode still reads, and the last line becomes `expected 'STOCK-4828': not found`.
 
-## Its own repository
+The workflow **check-a-qr-code** does the same with the [event pass picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-forma.png), whose QR code holds a web address. The [QR code guide for ComfyUI](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui) and the [barcode guide for ComfyUI](https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui) show both checks step by step.
 
-The Comfy Registry reads `pyproject.toml` at the root of a repository, so the node is served from
-a repository of its own, `qrcode-ai-com/qrcode-barcode-scanner-comfyui`. Nothing there is edited by
-hand.
-[`scripts/stage-comfyui-satellite.py`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/scripts/stage-comfyui-satellite.py)
-writes its whole tree from one commit of the engine repository: this folder, the workflows of
-[`mirror/`](mirror/), the two test images, the licence and a `SOURCE.json` that names the commit
-and the sha256 of every file. The same program checks that a tree is exactly that. Its publish
-workflow runs `comfy node publish` with a registry key kept in the repository's `comfy-registry`
-environment.
+### Two codes in one image
 
-## How it works
+[This test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png) holds a QR code and a Code 128 barcode. With `STOCK-4827` as the expected text, the node shows:
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-python-dark.gif?v=60b4945fed7e">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-python-light.gif?v=bb48f1698ce2" alt="How the Python package works, in three steps: install the package, pass an image or a camera frame to the engine inside your process, and read the report" width="100%">
-  </picture>
-</p>
+```text
+image 1: 2 found: qr_code 'https://qrc-ai.com/76xMa', code128 'STOCK-4827'
+expected 'STOCK-4827': found
+```
 
-The node turns each image of the batch into RGBA pixels and passes them to the engine, which runs in ComfyUI's Python process. Each image gives one report.
+An image without a code is a normal answer, `image 1: no code found`, not an error. A file that is not an image stops at **Load Image**, before the scan.
 
-## What it returns
+## Check a QR code after a generation or an edit
 
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
+Put the node after **VAE Decode**, or after any node that gives an `IMAGE`, and write the text the code must hold in `expected_text`. Use the `full` profile for artistic QR codes. When the text is not found, the code no longer scans as you meant: try a lighter edit, or keep the clear border around the code.
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
-Both come back in one report, each with its format, its exact text and the place where the engine
-measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+You need a code whose text you know. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contact cards and more, and the [link to QR code page](https://qrcode-ai.com/en-US/qr-code-generator/link) turns one address into a code. The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail and stock labels, and its [Code 128 page](https://qrcode-ai.com/en-US/barcode-generator/code-128) takes letters and digits such as `STOCK-4827`.
 
-The node returns the texts, the reports as JSON, `matches` and `count`. `report_json` holds one report per image of the batch, in order.
+## Inputs and outputs
 
-The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
-An empty list of detections means the image holds no code the engine could read. A refused file
-is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+Find the node by typing "qr code" or "barcode" in the node search, or in the category `image/analysis`.
+
+| Input | What it does |
+| --- | --- |
+| `image` | Any `IMAGE`. Every image of the batch is scanned. |
+| `profile` | `fast`, the default, suits most images. `full` searches longest and suits artistic QR codes. `frame` only decodes. |
+| `budget_ms` | A time limit for each image, in milliseconds. `0`, the default, means no limit. |
+| `expected_text` | Optional. The exact text every image must hold, capitals and leading zeros included. |
+
+| Output | What it holds |
+| --- | --- |
+| `texts` | Every decoded text, one per line, in the order of the batch. |
+| `report_json` | A JSON list with the full report of each image. |
+| `matches` | True when every image holds the expected text. Without an expected text, true when every image holds a code. |
+| `count` | The number of codes in the whole batch. |
+
+The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) describes each field of a report: the format, the exact text and bytes, the place in the image and, with `fast` and `full`, a score from 0 to 100 that says how well the code scans.
+
+To run the node from a program, send the [two-node prompt](api/scan-mixed-fixture.json) to the ComfyUI API.
 
 ## What it reads
 
@@ -225,18 +126,24 @@ is an error with a `QRS-` code instead, listed in the
   </a>
 </p>
 
-| Family | Formats |
-|---|---|
-| QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
-| Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
-| Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+It reads 20 formats. Codes of different formats in one image come back together.
 
-The node reads what the engine reads. Codes of different formats in one image come back in one report. The engine's
-[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
-section states the known limits.
+- QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail barcodes: EAN-13, EAN-8, UPC-A, UPC-E
+- Other barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
-## The same engine in other runtimes
+The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+
+## Limits
+
+- An image may measure up to 10,000 pixels on a side and 64 million pixels. A larger one stops the node with an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) that starts with `QRS-` and the number of the image in the batch.
+- The scan runs on the processor, not on the graphics card.
+- The node never opens the address a code holds, and it does not change the image it receives.
+
+## Without ComfyUI
+
+To check an exported picture, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera or an image in the browser, with no account. For a printed label, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline on iPhone and Android.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -247,26 +154,29 @@ section states the known limits.
   </a>
 </p>
 
-| Runtime | Package | How it scans |
-|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-rust-dark.png?v=31b5deebc32e"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-rust-light.png?v=c5207721973f" alt="" width="24" height="24" align="absmiddle"></picture> Rust | [`qrcode-barcode-scanner`](https://crates.io/crates/qrcode-barcode-scanner) on crates.io | In process |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-nodejs-dark.png?v=cf2159524fc6"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-nodejs-light.png?v=6dd098480218" alt="" width="24" height="24" align="absmiddle"></picture> Node.js | [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) on npm | In process, native |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-browser-dark.png?v=bbe2f3560a6d"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-browser-light.png?v=591e304cf9e9" alt="" width="24" height="24" align="absmiddle"></picture> Browser | [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) on npm | In the page, WebAssembly |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-python-dark.png?v=7469c3e0b4fb"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-python-light.png?v=308121255ab7" alt="" width="24" height="24" align="absmiddle"></picture> Python | [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/) on PyPI | In process |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-go-dark.png?v=b6dbac901176"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-go-light.png?v=1983a9eb7344" alt="" width="24" height="24" align="absmiddle"></picture> Go | [`qrcode-barcode-scanner-go`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | Through the installed `qrscan` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-dark.png?v=3800932934c8"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-light.png?v=7bdd6884b3a4" alt="" width="24" height="24" align="absmiddle"></picture> PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
+The same engine is a package for Rust, Node.js, the browser and Python, and a command line called `qrscan`. Every install route is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+## Test it from source
 
-<sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
+You need Python 3.10 or later and Git.
 
-## Licence
+```sh
+git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui.git
+cd qrcode-barcode-scanner-comfyui
+python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -r tests/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pytest
+```
 
-Project-authored node source is MIT; see [LICENSE](LICENSE). The node installs the engine wheel `qrcode-barcode-scanner` 0.13.0 from PyPI and does not ship it. Engine 0.13.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Version 0.1.3 of the node installed the MIT engine 0.12.3, version 0.1.2 the MIT engine 0.12.1, and version 0.1.1 the MIT engine 0.12.0. Version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+The tests call the node with real tensors: the three profiles, batches, an image without a code, every tensor type ComfyUI uses and a refused size. `tests/server_acceptance.py` installs the packed node in a real ComfyUI server, opens both workflows in the interface, runs them and reads the result on the node. It passes on ComfyUI 0.3.75 and 0.49.0, and the pictures on this page are its own.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+This node is developed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/comfyui). Please open issues and changes there. The [changelog](CHANGELOG.md) lists what each version brings.
+
+## Licensing
+
+The node's own code is MIT; see [LICENSE](LICENSE). It installs the engine from PyPI and does not ship it. Engine 0.14.0 is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Version 0.1.0 of the node installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

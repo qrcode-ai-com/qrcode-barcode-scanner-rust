@@ -5,7 +5,7 @@ plugins {
 
 // -PscannerVersion=<version>   the exact JitPack version string under test
 // -PwithScanner=false          the removal check: the app must still build without the binding
-val scannerVersion = providers.gradleProperty("scannerVersion").orElse("0.11.0")
+val scannerVersion = providers.gradleProperty("scannerVersion").orElse("0.14.0")
 // -PscannerGroup=<group>       the group of the publication under test (settings.gradle.kts)
 val scannerGroup = providers.gradleProperty("scannerGroup").orElse("com.github.qrcode-ai-com")
 val withScanner = providers.gradleProperty("withScanner").map { it.toBoolean() }.orElse(true)
@@ -50,8 +50,8 @@ android {
 dependencies {
     if (withScanner.get()) {
         implementation("${scannerGroup.get()}:qrcode-barcode-scanner:${scannerVersion.get()}") {
-            // The published module metadata of 0.11.0 names JNA without its AAR, so Gradle
-            // resolves the plain jar, which carries no Android native dispatcher.
+            // For 0.11.0 only: its module metadata names JNA without its AAR, so Gradle resolves
+            // the plain jar, which carries no Android native dispatcher.
             if (jnaAar != null) exclude(group = "net.java.dev.jna", module = "jna")
         }
         if (jnaAar != null) implementation("net.java.dev.jna:jna:$jnaAar@aar")

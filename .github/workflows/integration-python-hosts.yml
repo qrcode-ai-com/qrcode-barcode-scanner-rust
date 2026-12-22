@@ -8,8 +8,8 @@ name: Integrations · Python hosts
 # also staged as the tree of their own repository, which must verify and pass its own tests.
 # The napari plugin's built wheel runs through the Python host kit, then in a napari window on a
 # virtual display, whose picture is kept. Nothing is built from the engine's Rust source, no other
-# host application runs (ComfyUI, Dify, the Apify platform, Streamlit Community Cloud) and nothing
-# is published.
+# host application runs (Dify, the Apify platform, Streamlit Community Cloud) and nothing
+# is published. The node also runs in a real ComfyUI server, in integration-comfyui-server.
 # The kit job runs the Python host kit (scripts/python-host-consumer.py) on the published wheel.
 # The streamlit-served job starts the Streamlit app the way Community Cloud starts it, in a new
 # environment through the same kit, then scans through the app's file input with Streamlit's
@@ -106,7 +106,7 @@ jobs:
               python -m pip install -r integrations/comfyui/requirements.txt &&
               python -m pip install -r integrations/comfyui/tests/requirements.txt
               --extra-index-url https://download.pytorch.org/whl/cpu
-            identifier: qrcode-barcode-scanner-nodes@0.1.4
+            identifier: qrcode-barcode-scanner-nodes@0.1.6
             uninstall: python -m pip uninstall -y qrcode-barcode-scanner
             gone: python -c "import qrcode_barcode_scanner"
           # The Dify plugin runtime is Python 3.12.
@@ -116,7 +116,7 @@ jobs:
             install: >-
               python -m pip install -r integrations/dify/requirements.txt
               -r integrations/dify/tests/requirements.txt
-            identifier: qrcode-ai-com/qrcode-barcode-scanner@0.1.4
+            identifier: qrcode-ai-com/qrcode-barcode-scanner@0.1.5
             uninstall: python -m pip uninstall -y qrcode-barcode-scanner
             gone: python -c "import qrcode_barcode_scanner"
           # The actor's image is apify/actor-python:3.12; its main runs here without Docker.
@@ -237,7 +237,7 @@ jobs:
           mkdir -p receipt
           python scripts/python-host-consumer.py run \
             --destination "napari plugin from this checkout (not published)" \
-            --identifier napari-qrcode-barcode-scanner@0.1.4 --version "$ENGINE_VERSION" \
+            --identifier napari-qrcode-barcode-scanner@0.1.5 --version "$ENGINE_VERSION" \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/integrations/napari" \
             --install "$(ls dist/napari_qrcode_barcode_scanner-*-py3-none-any.whl)" \
             --install "-r integrations/napari/tests/requirements.txt" \

@@ -1,4 +1,4 @@
-// The panel's report logic, on reports of the published engine itself: the 0.13.0 WebAssembly
+// The panel's report logic, on reports of the published engine itself: the 0.14.0 WebAssembly
 // module the extension bundles scans the repository's mixed fixture under Node, with each profile,
 // and src/report.ts must turn each report into the exact rows and sentence the panel shows.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { base64Bytes, isComplete, isImageName, qrsCode, summarize } from '../src/report.ts';
+import { base64Bytes, formatName, isComplete, isImageName, qrsCode, summarize } from '../src/report.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -19,7 +19,7 @@ const engine = await import(join(engineDir, 'qrcode-barcode-scanner.js'));
 const buildInfo = JSON.parse(readFileSync(join(engineDir, 'build-info.json'), 'utf8'));
 const wasm = readFileSync(join(engineDir, 'qrcode-barcode-scanner_bg.wasm'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
-assert.equal(sha256(wasm), '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef');
+assert.equal(sha256(wasm), 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb');
 assert.equal(buildInfo.wasm.sha256, sha256(wasm));
 engine.initSync({ module: wasm });
 
@@ -35,7 +35,7 @@ const pairs = (rows) => rows.map(({ symbology, text }) => ({ symbology, text }))
 for (const profile of ['fast', 'frame', 'full']) {
   test(`the ${profile} profile: both codes, a complete scan, the panel's sentence and score`, () => {
     const report = engine.scan_image(fixture, profile, undefined, undefined, 0);
-    assert.equal(engine.version(), '0.13.0');
+    assert.equal(engine.version(), '0.14.0');
     assert.equal(isComplete(report), true);
     const view = summarize(report, 'mixed-code128-qr.png', profile);
     assert.equal(view.state, 'result');
@@ -76,6 +76,19 @@ test('a scan that reached a limit, or whose flags are absent, is never called co
   const view = summarize(partial, 'many.png', 'fast');
   assert.equal(view.state, 'result');
   assert.equal(view.text, '1 code found in many.png with the fast profile. More codes may be present than listed.');
+});
+
+test('every format of the report has a name people read', () => {
+  const types = readFileSync(join(engineDir, 'report-types.d.ts'), 'utf8');
+  const union = /export type Symbology =([^;]+);/.exec(types)[1];
+  const symbologies = [...union.matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+  assert.equal(symbologies.length, 20);
+  const names = symbologies.map(formatName);
+  assert.equal(new Set(names).size, 20);
+  for (const [index, name] of names.entries()) assert.notEqual(name, symbologies[index]);
+  assert.deepEqual([formatName('qr_code'), formatName('code128'), formatName('ean13')], ['QR Code', 'Code 128', 'EAN-13']);
+  assert.equal(formatName('a_later_format'), 'a_later_format');
+  assert.equal(formatName('constructor'), 'constructor');
 });
 
 test('an input the engine refuses carries its QRS code', () => {

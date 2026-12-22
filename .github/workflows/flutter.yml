@@ -2,7 +2,7 @@ name: flutter
 
 # Flutter/Dart binding (bindings/flutter), built from the in-package Rust crate
 # (bindings/flutter/rust) via flutter_rust_bridge + cargokit. The host `test` job
-# runs on every push/PR, and the Android builds on every PR too; the iOS build
+# runs on every push and on the PRs that touch it, with the Android builds; the iOS build
 # runs on tags and dispatches, and the pub.dev publish on tags only.
 #
 # pub.dev publish uses OIDC automated publishing (no token) — configure it on the
@@ -18,7 +18,22 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  # A pull request runs this when it touches the engine, this binding or what the jobs read. Any
+  # other change runs it on main, after the merge.
   pull_request:
+    paths:
+      - .github/workflows/flutter.yml
+      - Cargo.toml
+      - Cargo.lock
+      - crates/qrcode-ai-gs1/**
+      - crates/qrcode-ai-scanner/**
+      - bindings/flutter/**
+      - scripts/package-inspect.py
+      - scripts/pana-license-check/**
+      - scripts/stage-flutter-package.py
+      - fixtures/**
+      - spec/**
+      - LICENSE*
   workflow_dispatch:
 
 # A new push to a pull request replaces the run of the previous one; every other run finishes.

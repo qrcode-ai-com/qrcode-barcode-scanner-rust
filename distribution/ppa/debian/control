@@ -3,8 +3,8 @@ Section: utils
 Priority: optional
 Maintainer: QR Code AI <contact@qrcode-ai.com>
 Build-Depends: debhelper-compat (= 13),
-               cargo-1.91,
-               rustc-1.91
+               cargo-1.97,
+               rustc-1.97
 Standards-Version: 4.7.0
 Homepage: https://qrcode-ai.com/en-US/qr-code-scanner/cli
 Vcs-Browser: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust

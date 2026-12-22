@@ -1,22 +1,29 @@
-# Nixpkgs derivation for qrscan 0.11.0, for pkgs/by-name/qr/qrcode-barcode-scanner/package.nix.
-# It builds the CLI crate from the release source archive of tag v0.11.0. cargoHash is the hash
-# of the vendored crates of its Cargo.lock, as fetchCargoVendor computed it (README.md).
+# Builds qrscan 0.14.0 from the release source archive of its tag. flake.nix calls it.
+# The crates come from the Cargo.lock of that archive, each checked against the checksum the
+# lock file records, so there is one hash to move at a release: the archive's.
 {
   lib,
   rustPlatform,
   fetchurl,
+  runCommand,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "qrcode-barcode-scanner";
-  version = "0.11.0";
-
-  src = fetchurl {
-    url = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v${finalAttrs.version}/qrcode-barcode-scanner-cli-${finalAttrs.version}-source.tar.gz";
-    hash = "sha256-jl4J8OyNk65JyjVhXAW7HTJkSLbel1fO+G70jXvzqW0=";
+let
+  version = "0.14.0";
+  archive = fetchurl {
+    url = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v${version}/qrcode-barcode-scanner-cli-${version}-source.tar.gz";
+    sha256 = "d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f";
   };
+  src = runCommand "qrcode-barcode-scanner-${version}-source" { } ''
+    mkdir "$out"
+    tar -xzf ${archive} --strip-components=1 -C "$out"
+  '';
+in
+rustPlatform.buildRustPackage {
+  pname = "qrcode-barcode-scanner";
+  inherit version src;
 
-  cargoHash = "sha256-S2QS0odAxMEtgWdh8j79kRajXJ0r85rIrF+0bU5FLTI=";
+  cargoLock.lockFile = "${src}/Cargo.lock";
 
   # The archive holds the whole workspace; only the qrscan crate is built and tested. The
   # workspace release profile stays as it is (overflow checks in the rxing reader, no panic=abort).
@@ -28,6 +35,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--package"
     "qrcode-barcode-scanner-cli"
   ];
+
+  postInstall = ''
+    install -Dm644 -t "$out/share/licenses/qrcode-barcode-scanner" \
+      LICENSE LICENSING.md crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 \
+      crates/qrcode-ai-scanner/THIRD-PARTY.md crates/qrcode-ai-gs1/NOTICE
+  '';
 
   # The mixed fixture holds a QR code and a Code 128: every profile must read both.
   doInstallCheck = true;
@@ -45,11 +58,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Offline QR code and barcode scanner for the command line";
     homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/cli";
-    changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.agpl3Plus;
+    changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v${version}";
+    license = [
+      lib.licenses.mit
+      lib.licenses.asl20
+    ];
     mainProgram = "qrscan";
-    # The owner adds his entry to maintainers/maintainer-list.nix and names it here.
-    maintainers = [ ];
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
   };
-})
+}
