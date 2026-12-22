@@ -3,12 +3,46 @@
 // from the release manifest of the engine repository (distribution/releases/vX.Y.Z.json), which
 // records the published SHA256SUMS file and every archive. The staging program checks that this
 // table still equals that manifest before it writes the action's repository, so a version lists
-// every archive its release publishes: the two musl archives of 0.13.0, 0.12.3, 0.12.1 and 0.12.0
+// every archive its release publishes: the two musl archives of every version since 0.12.0
 // are pinned, although targetFor() only chooses glibc archives on Linux.
 export const REPOSITORY = 'qrcode-ai-com/qrcode-barcode-scanner-rust';
-export const DEFAULT_VERSION = '0.13.0';
+export const DEFAULT_VERSION = '0.14.0';
 
 export const RELEASES = Object.freeze({
+  '0.14.0': Object.freeze({
+    tag: 'v0.14.0',
+    sums: '27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54',
+    archives: Object.freeze({
+      'aarch64-apple-darwin': Object.freeze({
+        sha256: '702b4eb44d7eaa09fa7edb77e4b325942b0958317e47f19700b434525e09d200',
+        executable: 'cf174ed0cdbacfc4ecb11d5ebb38b916221505cd18b67a7e34f224c56b4c96ec',
+      }),
+      'aarch64-unknown-linux-gnu': Object.freeze({
+        sha256: 'e491f655847890100e7ea4f163d3051763774ad5e9221ee1894c6b2e0f64500b',
+        executable: '112a0a77167422b1deef26cba21da6813d8ac03a207586c10761e9b55b82fdce',
+      }),
+      'aarch64-unknown-linux-musl': Object.freeze({
+        sha256: '0ac1c5a1cdb7ac1ef4fa652e71bf2e3e97d624162cc176034a3584438aeae247',
+        executable: '3483d5582d2ba35f851bb5988d73ceebdb4e20eec521da18606d6a769fc52b14',
+      }),
+      'x86_64-apple-darwin': Object.freeze({
+        sha256: 'fe0f37870a83d3ecdf1ef8e2569cf009160fc2d0edea3764bef84e548a22c95c',
+        executable: '3700de5649563a71c6db6c5de76fc662f1b2f86182e73e003925559d15cc8d99',
+      }),
+      'x86_64-pc-windows-msvc': Object.freeze({
+        sha256: 'f020e2b66123eeb1ad4d83f3094c52f9ab8dab7dd29c9cb255e7374204c90b02',
+        executable: '48b24b01b42ca86cbdd6f219f82a89954f1d6d5a7019f1d3c95cebcac2598cc3',
+      }),
+      'x86_64-unknown-linux-gnu': Object.freeze({
+        sha256: '009bb8400c5bf9838794d221c139da22663a6478ad4316e6021fcea689eaaacb',
+        executable: 'aeb125a2f3b2aeae7dc1e7da71130a8165c71437b293c372e9c6c3dc28acb850',
+      }),
+      'x86_64-unknown-linux-musl': Object.freeze({
+        sha256: 'b184700cd3e5e01e22cc1b5e8fc6c331caf9cf615402f5677ee4390186c190d5',
+        executable: 'b51a3ba3b98131a6039cb3198ae427aa5cef316c17d799ced316abd76312b03f',
+      }),
+    }),
+  }),
   '0.13.0': Object.freeze({
     tag: 'v0.13.0',
     sums: 'd16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2',
