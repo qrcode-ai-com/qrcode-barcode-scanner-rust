@@ -9,17 +9,17 @@
 </p>
 <!-- /qrcode-ai-brand-header:v2 -->
 
-# QR Code & Barcode Scanner · VS Code extension 0.1.4
+# QR Code & Barcode Scanner for VS Code
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20VS%20Code%20extension%200.1.4%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20VS%20Code%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20file%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%20and%20choose%20Scan%20QR%20codes%20and%20barcodes.%20Each%20decoded%20text%2C%20its%20format%20and%20the%20engine%20report%20appear%20in%20an%20output%20channel%2C%20and%20you%20can%20copy%20each%20text.%20The%20scan%20runs%20on%20your%20machine%20with%20the%20published%20WebAssembly%20engine%200.13.0%3A%20no%20network%2C%20no%20native%20binary%2C%20one%20package%20for%20every%20platform.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20VS%20Code%20extension%200.1.4%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20VS%20Code%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20file%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%20and%20choose%20Scan%20QR%20codes%20and%20barcodes.%20Each%20decoded%20text%2C%20its%20format%20and%20the%20engine%20report%20appear%20in%20an%20output%20channel%2C%20and%20you%20can%20copy%20each%20text.%20The%20scan%20runs%20on%20your%20machine%20with%20the%20published%20WebAssembly%20engine%200.13.0%3A%20no%20network%2C%20no%20native%20binary%2C%20one%20package%20for%20every%20platform.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20VS%20Code%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20image%20files%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%2C%20choose%20Scan%20QR%20codes%20and%20barcodes%2C%20and%20copy%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20on%20your%20machine%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20no%20native%20binary.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20VS%20Code%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20image%20files%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%2C%20choose%20Scan%20QR%20codes%20and%20barcodes%2C%20and%20copy%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20on%20your%20machine%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20no%20native%20binary.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20VS%20Code%20extension%200.1.4%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20VS%20Code%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20file%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%20and%20choose%20Scan%20QR%20codes%20and%20barcodes.%20Each%20decoded%20text%2C%20its%20format%20and%20the%20engine%20report%20appear%20in%20an%20output%20channel%2C%20and%20you%20can%20copy%20each%20text.%20The%20scan%20runs%20on%20your%20machine%20with%20the%20published%20WebAssembly%20engine%200.13.0%3A%20no%20network%2C%20no%20native%20binary%2C%20one%20package%20for%20every%20platform.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20VS%20Code%20extension%200.1.4%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20VS%20Code%20extension%20reads%20the%20QR%20codes%20and%20barcodes%20in%20an%20image%20file%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%20and%20choose%20Scan%20QR%20codes%20and%20barcodes.%20Each%20decoded%20text%2C%20its%20format%20and%20the%20engine%20report%20appear%20in%20an%20output%20channel%2C%20and%20you%20can%20copy%20each%20text.%20The%20scan%20runs%20on%20your%20machine%20with%20the%20published%20WebAssembly%20engine%200.13.0%3A%20no%20network%2C%20no%20native%20binary%2C%20one%20package%20for%20every%20platform.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20VS%20Code%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20image%20files%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%2C%20choose%20Scan%20QR%20codes%20and%20barcodes%2C%20and%20copy%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20on%20your%20machine%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20no%20native%20binary.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20VS%20Code%20%28integrations%2Fvscode%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20image%20files%20of%20your%20workspace.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%2C%20GIF%20or%20BMP%20file%2C%20choose%20Scan%20QR%20codes%20and%20barcodes%2C%20and%20copy%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20on%20your%20machine%20and%20works%20offline%3A%20no%20account%2C%20no%20upload%2C%20no%20native%20binary.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fvscode%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fvscode%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -33,118 +33,65 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner · VS Code extension 0.1.4 (integrations/vscode/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): This VS Code extension reads the QR codes and barcodes in an image file of your workspace. Right-click a PNG, JPEG, WebP, GIF or BMP file and choose Scan QR codes and barcodes. Each decoded text, its format and the engine report appear in an output channel, and you can copy each text. The scan runs on your machine with the published WebAssembly engine 0.13.0: no network, no native binary, one package for every platform. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/vscode/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/vscode https://qrcode-ai.com/en-US/barcode-scanner/integrations/vscode https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code & Barcode Scanner for VS Code (integrations/vscode/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Scan QR codes and barcodes in the image files of your workspace. Right-click a PNG, JPEG, WebP, GIF or BMP file, choose Scan QR codes and barcodes, and copy the exact text of each code. The scan runs on your machine and works offline: no account, no upload, no native binary. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/vscode/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/vscode https://qrcode-ai.com/en-US/barcode-scanner/integrations/vscode https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-This VS Code extension reads the QR codes and barcodes in an image file of your workspace. Right-click a PNG, JPEG, WebP, GIF or BMP file and choose Scan QR codes and barcodes. Each decoded text, its format and the engine report appear in an output channel, and you can copy each text. The scan runs on your machine with the published WebAssembly engine 0.13.0: no network, no native binary, one package for every platform.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read the same codes in a browser. The [QR code scanner guide for VS Code](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/vscode) and the [barcode scanner guide for VS Code](https://qrcode-ai.com/en-US/barcode-scanner/integrations/vscode) describe this extension for each kind of code. If a page is not online yet, this README is the reference.
-
-To make a test image, encode a known text with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep that text next to the exported image. Then compare it with the text the extension decodes, leading zeroes included.
-
-## Install
-
-The extension needs VS Code 1.74 or later. Its identifier is `qrcode-ai-com.qrcode-barcode-scanner` on the Visual Studio Marketplace and on Open VSX.
-
-### From the Visual Studio Marketplace
-
-In VS Code, open the Extensions view, search for QR Code & Barcode Scanner and choose Install. You can also open its [page on the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), or install it from a terminal:
-
-```sh
-code --install-extension qrcode-ai-com.qrcode-barcode-scanner
-```
-
-### From Open VSX
-
-VSCodium, Cursor and other editors built on VS Code install extensions from Open VSX. Search for QR Code & Barcode Scanner in their Extensions view, or open its [page on Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner). From a terminal, use the editor's own command with the same identifier:
-
-```sh
-codium --install-extension qrcode-ai-com.qrcode-barcode-scanner
-```
-
-### From source
-
-You can also build the VSIX file from this folder and install it. You need Node.js 22 or later, npm and Git.
-
-```sh
-git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
-cd qrcode-barcode-scanner-rust/integrations/vscode
-npm ci
-npm run package
-code --install-extension out/qrcode-barcode-scanner-0.1.4.vsix
-```
-
-`npm run package` checks that the installed engine is version 0.13.0 under `MIT AND Apache-2.0` and that its WebAssembly module matches the SHA-256 of its build record. It then bundles the extension and writes `out/qrcode-barcode-scanner-0.1.4.vsix`. You can also open the Command Palette in VS Code, run Extensions: Install from VSIX... and choose that file. Editors built on VS Code, such as VSCodium or Cursor, take the same file with their own command (`codium`, `cursor`).
-
-## Use
-
-- In the Explorer, right-click an image and choose **Scan QR codes and barcodes**. Select several images first to scan them in turn.
-- With an image open in an editor tab, use the same command in the editor title bar or in the tab's context menu.
-- From the Command Palette, run **QR Code & Barcode Scanner: Scan QR codes and barcodes** and choose one or more image files.
-
-While the scan runs, a notification shows its progress, and Cancel stops it at once. The output channel named QR Code & Barcode Scanner then lists each image, the profile and budget used, each code with its format and text, the QR quality score, and the engine report as JSON. A quick pick lists each decoded text with its format: select one to copy it exactly. Its last two items copy the engine report as JSON and show the output.
-
-The extension never opens a decoded link and never runs what it reads. The output and the quick pick show hidden control and direction characters as `\u{...}` escapes. The copied text stays exactly what the code holds.
-
-## Settings
-
-- `qrcodeBarcodeScanner.profile`: `full` (the default), `fast` or `frame`.
-- `qrcodeBarcodeScanner.budgetMs`: empty (the default), or a number of milliseconds from 0 to 60000.
-
-The `full` profile runs every decode stage and the full QR quality score. The `fast` profile runs fewer stages and a reduced score. The `frame` profile only decodes, with the stages meant for camera frames, and gives no score. An empty budget keeps the profile's own: 4000 ms for `full`, 800 ms for `fast` and 80 ms for `frame`. A budget of 0 removes the limit. When the budget stops a scan, the output says so, because the result may then be incomplete.
-
-## Limits
-
-- The engine reads PNG, JPEG, WebP and GIF files. The extension decodes BMP files itself: 1, 4, 8, 16, 24 and 32 bits per pixel, uncompressed or with bit fields. It refuses compressed BMP files (RLE) with a message; save them as PNG.
-- Files up to 64 MiB, and images up to 10,000 pixels on a side and 64 million pixels.
-- The extension runs where the workspace runs and reads files through VS Code, so it is meant for local, remote and virtual workspaces. It has no web build: vscode.dev and github.dev cannot run it.
-- Its tests run the bundled extension with a recorded `vscode` module. It has not yet been run in a real editor.
-
-## How it works
+Scan QR codes and barcodes in the image files of your workspace. Right-click a PNG, JPEG, WebP, GIF or BMP file, choose **Scan QR codes and barcodes**, and copy the exact text of each code. The scan runs on your machine and works offline: no account, no upload, no native binary.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-dark.gif?v=50f76ea0d290">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076" alt="Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=28f36d6cfbca">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=b543bcb6a7a4" alt="VS Code after a scan of one image: the list shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, above the output channel with the report" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture shows the three steps of every engine package: install and initialize, pass an image or a camera frame, read the result. In this extension, VS Code reads the file you chose. A worker thread starts the engine's WebAssembly module and scans the bytes, so the editor stays responsive. The extension then writes the report to the output channel and offers the texts to copy.
+## Install
 
-## What it returns
+Search for **QR Code & Barcode Scanner** in the Extensions view, or run one command.
 
-<!-- qrcode-ai-readme-media:v1 -->
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
-<!-- /qrcode-ai-readme-media:v1 -->
+```sh
+# VS Code, from the Visual Studio Marketplace
+code --install-extension qrcode-ai-com.qrcode-barcode-scanner
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. The extension's tests scan that image, [`fixtures/symbology/mixed-code128-qr.png`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/fixtures/symbology/mixed-code128-qr.png), in the three profiles. The output channel then starts like this:
-
-```text
-mixed-code128-qr.png
-  Profile full · budget profile default · scanner 0.13.0
-  2 codes found:
-  1. QR Code: https://qrc-ai.com/76xMa
-  2. Code 128: STOCK-4827
-  QR quality score: 100 (excellent)
-  Engine report:
-  {
-    "detections": [
+# VSCodium or Cursor, from Open VSX
+codium --install-extension qrcode-ai-com.qrcode-barcode-scanner
+cursor --install-extension qrcode-ai-com.qrcode-barcode-scanner
 ```
 
-For each code, the report keeps its format, its exact text and its bytes, how often it was seen and where the engine measured it. A QR quality score of `null` means that the profile did not measure it: it is not a score of zero. An image without a code gives an empty list, which is different from a file the engine cannot read.
+The extension needs VS Code 1.74 or later. It is on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner) and on [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner), as the same file for Windows, macOS and Linux.
+
+## Scan your first image
+
+1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in your workspace. It holds one QR code and one Code 128 barcode.
+2. Right-click it in the Explorer and choose **Scan QR codes and barcodes**.
+3. A list opens with both codes. Select one to copy its text.
+
+The list must show these two texts, character for character:
+
+```text
+QR Code    https://qrc-ai.com/76xMa
+Code 128   STOCK-4827
+```
+
+To check your own artwork, make a code whose text you know. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contact cards and more, and the [link to QR code page](https://qrcode-ai.com/en-US/qr-code-generator/link) turns one address into a code. The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail and stock labels, and its [Code 128 page](https://qrcode-ai.com/en-US/barcode-generator/code-128) takes letters and digits such as `STOCK-4827`. Save the picture next to your code, scan it, and compare the text, leading zeros included.
+
+The [QR code guide for VS Code](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/vscode) and the [barcode guide for VS Code](https://qrcode-ai.com/en-US/barcode-scanner/integrations/vscode) show the same steps for each kind of code.
+
+## More ways to start a scan
+
+- Select several images in the Explorer, right-click one and scan them in turn.
+- With an image open in a tab, use the command in the editor title bar or in the tab's menu.
+- In the Command Palette, run **QR Code & Barcode Scanner: Scan QR codes and barcodes** and choose one or more files.
+
+**Cancel** in the progress notification stops a scan at once. The list also has two last items: copy the full report as JSON, or show the output.
+
+The extension never opens a decoded link and never runs what it reads. The list and the output show hidden control and direction characters as `\u{...}` escapes. The copied text stays exactly what the code holds.
 
 ## What it reads
 
@@ -159,16 +106,60 @@ For each code, the report keeps its format, its exact text and its bytes, how of
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The bundled engine 0.12.3 reads 19 formats. Codes of different formats in one image come back in one report.
+It reads 20 formats. Codes of different formats in one image come back in one scan.
 
-- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
-- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
-- Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail barcodes: EAN-13, EAN-8, UPC-A, UPC-E
+- Other barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
 The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
-## The same engine in other runtimes
+## The report
+
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+    </picture>
+  </a>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
+The output channel named **QR Code & Barcode Scanner** lists each image, its codes, the scan quality score and the engine report as JSON. For the test image it starts like this:
+
+```text
+mixed-code128-qr.png
+  Profile full · budget profile default · scanner 0.14.0
+  2 codes found:
+  1. QR Code: https://qrc-ai.com/76xMa
+  2. Code 128: STOCK-4827
+  Scan quality score: 100 (excellent)
+  Engine report:
+  {
+    "detections": [
+```
+
+For each code, the report keeps its format, its exact text and bytes, how often it was seen and where it was measured. The scan quality score goes from 0 to 100. It says how much shrinking, blur, tilt, low contrast and poor light one code of the image still survives, be it a QR code or a barcode. An image without a code gives an empty list, which is different from a file the engine cannot read.
+
+## Settings
+
+- `qrcodeBarcodeScanner.profile`: `full` (the default), `fast` or `frame`.
+- `qrcodeBarcodeScanner.budgetMs`: empty (the default), or a number of milliseconds from 0 to 60000.
+
+The `full` profile searches longest and gives the full score. The `fast` profile takes fewer steps and gives a reduced score. The `frame` profile only decodes and gives no score. An empty budget keeps the profile's own: 4000 ms for `full`, 800 ms for `fast` and 80 ms for `frame`. A budget of 0 removes the limit. When the budget stops a scan, the output says so, because the result may then be incomplete.
+
+## Limits
+
+- BMP files may use 1, 4, 8, 16, 24 or 32 bits per pixel, uncompressed or with bit fields. A compressed BMP (RLE) is refused with a message: save it as PNG.
+- A file may weigh up to 64 MiB, and an image may measure up to 10,000 pixels on a side and 64 million pixels.
+- The extension works in local, remote and virtual workspaces. It has no web build, so vscode.dev and github.dev cannot run it.
+
+## Without an editor
+
+For a picture outside your workspace, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera or an image in the browser, with no account. For a printed label, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline on iPhone and Android.
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
@@ -181,23 +172,29 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The Rust, Node.js, browser and Python packages hold the engine. This extension bundles the WebAssembly package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.13.0), the one made for browsers. The Go and PHP packages hold no decoder: each one starts `qrscan` and hands you its report. Every route is listed in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
+The same engine is a package for Rust, Node.js, the browser and Python, and a command line called `qrscan`. Every install route is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
 
-## Develop and test
+## Build it from source
+
+You need Node.js 22 or later, npm and Git.
 
 ```sh
-cd integrations/vscode
+git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
+cd qrcode-barcode-scanner-rust/integrations/vscode
 npm ci
 npm test
 npm run package
 npm run test:vsix
+code --install-extension out/qrcode-barcode-scanner-0.1.5.vsix
 ```
 
-`npm test` builds the extension into `out/stage`. It scans the repository's mixed fixture with the bundled engine in the three profiles, a GIF copy of it and BMP copies in seven layouts, and the repository's JPEG and WebP fixtures. It then loads the bundled `dist/extension.js` with a recorded `vscode` module and runs the command from the menus and the palette, the file dialog, the quick pick, the clipboard, Cancel and the error messages. No editor is started. `npm run package` writes the VSIX and `out/package-receipt.json`, which holds its size, its SHA-256 and its file list. With the same sources, engine and Node.js version, it writes the same bytes. `npm run test:vsix` checks the files and the manifest inside the VSIX, then runs the extension tests again on its unpacked copy.
+`npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output.
 
 ## Licensing
 
-The extension's own code, from `src/` and bundled in `dist/extension.js` and `dist/worker.js`, is MIT. The engine it bundles, `dist/qrcode-barcode-scanner_bg.wasm` and its JavaScript glue, is the published npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0`, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its source is the [`v0.13.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0) of the scanner repository. The manifest therefore declares `MIT AND Apache-2.0`, and the packaged `LICENSE.md` holds the license of the extension and the licenses of the engine. The `dist/engine/` folder keeps the engine's `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE`, `THIRD-PARTY.md` and build record. Version 0.1.3 bundled the engine 0.12.3, version 0.1.2 the engine 0.12.1 and version 0.1.1 the engine 0.12.0, all MIT, under a manifest that declared `MIT`. Version 0.1.0 of the extension bundled engine 0.11.0, which keeps its AGPL-3.0-or-later license in that release.
+The extension's own code is MIT. The engine it bundles is the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0) 0.14.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its source is the [`v0.14.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the scanner repository. The manifest therefore declares `MIT AND Apache-2.0`. `LICENSE.md` holds both licenses, and `dist/engine/` keeps the engine's license files, GS1 `NOTICE`, `THIRD-PARTY.md` and build record.
+
+Older versions keep the license they shipped with: versions 0.1.1 to 0.1.3 are MIT, and version 0.1.0 bundled engine 0.11.0 under AGPL-3.0-or-later. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/vscode/CHANGELOG.md) names the engine of each version.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

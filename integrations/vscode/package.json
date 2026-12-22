@@ -1,8 +1,8 @@
 {
   "name": "qrcode-barcode-scanner",
   "displayName": "QR Code & Barcode Scanner",
-  "description": "Read QR codes and barcodes in image files on your machine, with the open-source QR Code & Barcode Scanner engine. No network, no native binary.",
-  "version": "0.1.4",
+  "description": "Scan QR codes and barcodes in the image files of your workspace: right-click an image, read the exact text, copy it. Works offline, with no account.",
+  "version": "0.1.5",
   "publisher": "qrcode-ai-com",
   "license": "MIT AND Apache-2.0",
   "private": true,
@@ -12,7 +12,7 @@
     "theme": "dark"
   },
   "pricing": "Free",
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/vscode",
   "repository": {
     "type": "git",
     "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git",
@@ -25,19 +25,28 @@
     "vscode": "^1.74.0"
   },
   "categories": [
-    "Other"
+    "Other",
+    "Testing"
   ],
   "keywords": [
     "qr code",
-    "qr",
+    "qr code scanner",
+    "qr code reader",
     "barcode",
+    "barcode scanner",
+    "barcode reader",
+    "qr",
     "scanner",
     "decoder",
     "code 128",
     "ean-13",
+    "upc",
     "data matrix",
     "pdf417",
-    "wasm"
+    "aztec",
+    "gs1",
+    "image",
+    "offline"
   ],
   "main": "./dist/extension.js",
   "files": [
@@ -96,8 +105,8 @@
             "frame"
           ],
           "enumDescriptions": [
-            "Every decode stage and the full QR quality score. The engine's default.",
-            "Fewer decode stages and a reduced QR quality score.",
+            "Every decode stage and the full scan quality score. The engine's default.",
+            "Fewer decode stages and a reduced scan quality score.",
             "Decode only, the stages meant for camera frames. No quality score."
           ],
           "default": "full",
@@ -120,10 +129,11 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node --test test/readme.test.mjs test/scan-core.test.mjs test/extension.test.mjs",
     "package": "node scripts/package.mjs",
-    "test:vsix": "node --test test/vsix.test.mjs"
+    "test:vsix": "node --test test/vsix.test.mjs",
+    "test:editor": "node test/editor.mjs"
   },
   "devDependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.13.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0",
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2"
   },
