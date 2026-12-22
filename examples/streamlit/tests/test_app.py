@@ -22,7 +22,7 @@ CODE128 = "STOCK-4827"
 PROFILES = ("fast", "frame", "full")
 CUT_WARNING = "The time limit stopped the scan, so codes may be missing. Raise it in Scan options."
 # The engine version requirements.txt pins; the host kit's default follows the other Python hosts.
-ENGINE_VERSION = "0.14.0"
+ENGINE_VERSION = "0.14.1"
 PICTURES = (page.BANNER, page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)
 # The ten QR Code AI pages every scanner destination links in its sentences: the two scanners, their
 # apps, the four generator pages and the two guides of the route this app uses (Python).

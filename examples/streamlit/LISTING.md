@@ -53,7 +53,7 @@ Open <https://qrcode-barcode-scanner.streamlit.app> in a private window. If it s
 - The first screen shows `https://qrc-ai.com/76xMa` and `STOCK-4827`, and no yellow warning.
 - **Wi-Fi QR code** shows `WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;` and **Product barcode** shows
   `9506000134352`.
-- The note under the result names version `0.14.0`.
+- The note under the result names version `0.14.1`.
 - With the secret set, there is no **Upload an image**.
 - The pictures and the nine assistant badges load.
 

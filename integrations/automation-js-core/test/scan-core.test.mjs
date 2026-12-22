@@ -180,13 +180,20 @@ test('an idle worker does not keep the process alive', () => {
 	assert.equal(output.trim(), '2');
 });
 
-test('the engine is pinned in one place and resolved by literal names', () => {
+test('each copy names the engine its host pins, and the engine is resolved by literal names', () => {
 	const source = readFileSync(new URL('../src/scan-core.ts', import.meta.url), 'utf8');
 	const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 	assert.equal(manifest.devDependencies[core.ENGINE_PACKAGE], core.ENGINE_VERSION);
-	for (const host of ['n8n', 'node-red', 'activepieces', 'zapier']) {
+	const copies = {
+		n8n: 'nodes/QrcodeBarcodeScanner/scanCore.ts', 'node-red': 'nodes/scan-core.js',
+		activepieces: 'src/lib/scan-core.ts', zapier: 'lib/scan-core.js',
+	};
+	for (const [host, copy] of Object.entries(copies)) {
 		const hostManifest = JSON.parse(readFileSync(new URL(`../../${host}/package.json`, import.meta.url), 'utf8'));
-		assert.equal(hostManifest.dependencies[core.ENGINE_PACKAGE], core.ENGINE_VERSION, `${host} pins the engine`);
+		const pin = hostManifest.dependencies[core.ENGINE_PACKAGE];
+		assert.match(pin, /^\d+\.\d+\.\d+$/, `${host} pins the engine to an exact version`);
+		const named = readFileSync(new URL(`../../${host}/${copy}`, import.meta.url), 'utf8').match(/ENGINE_VERSION = '([^']+)'/)[1];
+		assert.equal(named, pin, `${host}: its copy names the engine it pins`);
 	}
 	// A bundler only keeps a dependency it can see: both names are string literals.
 	const resolved = [...source.matchAll(/require\.resolve\('([^']+)'\)/g)].map((match) => match[1]);

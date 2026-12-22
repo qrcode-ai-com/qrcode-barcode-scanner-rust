@@ -10,8 +10,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-dark.png?v=e096a59ccab2">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-light.png?v=bafc7cc21030" alt="Where the scanner is published and listed: crates.io, npm, PyPI, Go, Homebrew, Scoop, GitHub Releases, Debian, Arch Linux, Fedora, AppImage, a container image, MCP, OpenClaw, jsDelivr, UNPKG, esm.sh, docs.rs, deps.dev, Libraries.io, Lib.rs, the GitHub Marketplace, the Visual Studio Marketplace, the Obsidian community plugins, the Comfy Registry and Glama" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-dark.png?v=4e98aec48850">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-light.png?v=48bc26cd130f" alt="Where the scanner is published and listed: crates.io, npm, PyPI, Go, Homebrew, Scoop, GitHub Releases, Debian, Arch Linux, Fedora, AppImage, a container image, MCP, OpenClaw, jsDelivr, UNPKG, esm.sh, docs.rs, deps.dev, Libraries.io, Lib.rs, the GitHub Marketplace, the Visual Studio Marketplace, the Obsidian community plugins, the Comfy Registry and Glama" width="100%">
     </picture>
   </a>
 </p>
@@ -507,8 +507,8 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.14.0, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.14.0 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not
 published; publishing it on the Wasmer registry is the owner's step
 ([LISTING.md](wasmer/LISTING.md)).

@@ -35,11 +35,11 @@ stop: the next route is a WebView panel, not a listing.
 | What | Value |
 | --- | --- |
 | Folder | `integrations/photoshop-uxp/dist/`, from the `photoshop-uxp-plugin` artifact of the `integration-photoshop-uxp` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
-| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.4.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
+| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.5.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
 | Size | 3,492,926 bytes |
-| SHA-256 | `8dd7176fa845262e2b3baab08d274585b5c88d6a97d319f7d43c3ece189135e5` |
+| SHA-256 | `c8ff3c9ff53b8bc03986ffaea70fe09ff218848a874a3db5ebc40e51aea41b99` |
 | Contents | 15 files, `manifest.json` first, the palm of the panel's title and four panel icons in `icons/`; no hidden file |
-| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
+| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, module SHA-256 `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3` |
 | Permissions | `localFileSystem: "request"` for the file dialog, and `launchProcess` for `https` addresses only, for the QR Code AI links |
 | Host | Photoshop 25.0 or later, manifest version 5 |
 | License | `MIT AND Apache-2.0` as a whole: MIT for the code, Apache-2.0 for the engine's GS1 Barcode Syntax Dictionary material and rxing-derived parts, see [LICENSE-NOTES.md](LICENSE-NOTES.md) |
@@ -105,9 +105,9 @@ end-user license agreement, which the terms page is.
 > Code 128
 > https://qrcode-ai.com/en-US/barcode-generator/code-128
 
-**Version details** (version 0.1.4)
+**Version details** (version 0.1.5)
 
-> First version. Scan the document, a selection or an image file, and compare the exact text of each code with the text you expect. The panel follows Photoshop's language and themes, and offers 23 languages, Arabic and Hebrew included. The scanner uses engine 0.14.0 and reads 20 formats.
+> First version. Scan the document, a selection or an image file, and compare the exact text of each code with the text you expect. The panel follows Photoshop's language and themes, and offers 23 languages, Arabic and Hebrew included. The scanner uses engine 0.14.1 and reads 20 formats.
 
 ## Media
 
