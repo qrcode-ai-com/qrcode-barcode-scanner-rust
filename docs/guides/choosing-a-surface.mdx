@@ -10,6 +10,7 @@ your code runs:
 |---|---|---|
 | Rust app / service | [`qrcode-barcode-scanner`](/api/rust) | `cargo add qrcode-barcode-scanner@=0.14.1` |
 | Shell scripts, CI gates | [CLI `qrscan`](/api/cli) | `cargo install qrcode-barcode-scanner-cli --version 0.14.1 --locked` |
+| A machine that runs Wasmer | [`qrscan` as a WASI module](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | `wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/image.png` |
 | Node server (Nuxt/Next/worker) | [`@qrcode-ai-com/qrcode-barcode-scanner`](/api/node) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1` |
 | Browser | [`…-wasm`](/api/wasm) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1` |
 | Python | [`qrcode-barcode-scanner`](/api/python) | `python -m pip install qrcode-barcode-scanner==0.14.1` |

@@ -25,7 +25,7 @@ in the real world. That margin is the `score`.
 
 | Code | `symbology` | `content.text` | `geometry` |
 |---|---|---|---|
-| Pesto tag | `qr_code` | `https://example.com/pesto` | `quad` |
+| Pesto tag | `qr_code` | `https://qrcode-ai.com` | `quad` |
 | Basil label | `data_matrix` | `CRATE-07` | `quad` |
 | Receipt, below | `aztec` | `PAID 14.50` | `quad` |
 | Limes label | `ean13` | `2400612002405` | `segment` |
@@ -43,21 +43,21 @@ four corners (`quad`). These two barcodes come with the two ends of the line tha
 
 | Field | Value |
 |---|---|
-| `symbology` | `qr_code` (v3 · 29×29 · level Q) |
-| `payload.kind` | `url` → https://example.com/room-4 |
+| `symbology` | `qr_code` (v3 · 29×29 · level M) |
+| `payload.kind` | `url` → https://qrcode-ai.com/barcode-scanner |
 | `score` | **80** (`excellent`) |
-| `uec` | margin **0.33** · grade D (worst block 6/18: six codewords corrected, and nine is the limit) |
-| `hints` | `raise_error_correction` |
+| `uec` | margin **0.77** · grade A (worst block 3/26: three codewords corrected, and thirteen is the limit) |
+| `hints` | none |
 
 **Read it like this:** the code reads well when it is blurred, turned or badly lit, so the score is
-high. The logo still hides modules, and correcting them takes two thirds of the repair budget: a
-scratch on this placard can break the code. The hint says what to do. Print it again with a higher
-error correction level, or with a smaller logo.
+high. The logo hides a few modules, and correcting them takes three of the thirteen codewords the code
+can repair. The rest is left for a scratch or a stain. When a logo takes too much of that budget, the
+`uec` margin falls and the report adds the hint `raise_error_correction`.
 
 ## A Wi-Fi card — score 77 / 100
 
-<Frame caption="cafe.jpg: scan to join the network">
-  <img src="/assets/scenes/cafe.jpg" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
+<Frame caption="wifi-card.jpg: scan to join the network">
+  <img src="/assets/readme/objects/wifi-card.jpg" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
 </Frame>
 
 ```json
