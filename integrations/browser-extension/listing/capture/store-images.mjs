@@ -14,7 +14,8 @@
 //   promo-marquee-1400x560.png and promo-small-440x280.png, the promotional tiles
 // --language takes a folder of the package's _locales: the browser runs in that language, so the
 // extension and its name are the translated ones, and the tiles carry the name of the extension
-// with a line of tiles.json. The pages around it stay in English.
+// with a line of tiles.json. The pages around it stay in English. Chromium has no interface of its
+// own for en and en_AU: they have the words of en_US and en_GB, and take their pictures.
 //
 // Every extension page is a capture, and every code it shows is held to scenes.json. The sites
 // are invented and their addresses end in .example: Chromium resolves them to the local server.
@@ -42,7 +43,8 @@ const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')
 const fonts = option('--fonts', '');
 const only = option('--only', '1,2,3,4,tiles').split(',');
 const code = option('--language', 'en_US');
-const language = code.replace('_', '-');
+// The browser's name for Norwegian is nb.
+const language = code === 'no' ? 'nb' : code.replace('_', '-');
 const texts = Object.fromEntries(Object.entries(JSON.parse(readFileSync(
   join(extensionDir, '_locales', code, 'messages.json'), 'utf8')))
   .map(([key, { message }]) => [key, message]));
@@ -265,9 +267,18 @@ if (only.includes('3')) {
   judge(await readState(page), scene, `${scene.name}: the codes of scenes.json`);
   await drawn(page);
   // The tab opened at the size of the browser; at this width its links wait for a click.
-  await page.evaluate(() => { document.getElementById('about').open = false; });
-  const height = await page.evaluate(() => Math.ceil(
-    document.querySelector('main').getBoundingClientRect().height));
+  // A language that takes more lines is shown a little smaller, whole above the edge.
+  const height = await page.evaluate((most) => {
+    document.getElementById('about').open = false;
+    const main = document.querySelector('main');
+    for (let zoom = 100; ; zoom -= 1) {
+      document.documentElement.style.zoom = zoom / 100;
+      dispatchEvent(new Event('resize'));
+      const tall = Math.ceil(main.getBoundingClientRect().height);
+      if (tall <= most) return tall;
+      if (zoom === 80) throw new Error('no zoom from 80 % shows the whole panel');
+    }
+  }, WINDOW.height - 54 - BAR - 20);
   await page.setViewportSize({ width: 424, height });
   check(await page.textContent('#image-name') === `\u2068${host}\u2069`,
     'the menu tab names the site of the image');

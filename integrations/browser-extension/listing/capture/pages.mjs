@@ -7,7 +7,10 @@
 export const WINDOW = { width: 1024, height: 640 };
 export const BAR = 48;
 
-const TEXT = "Geist, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const SYSTEM = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const TEXT = `Geist, ${SYSTEM}`;
+// The Geist tried here drew the small omega as a small capital: Greek takes the system's letters.
+const greek = (text) => (/\p{Script=Greek}/u.test(text) ? ' class="greek"' : '');
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/"/g, '&quot;');
 
@@ -15,6 +18,7 @@ const sheet = (css, fonts) => `<!doctype html><html lang="en"><head><meta charse
 <link rel="icon" href="data:,">${fonts ? '<link rel="stylesheet" href="/fonts/fonts.css">' : ''}
 <style>* { box-sizing: border-box; margin: 0; } html, body { height: 100%; overflow: hidden; }
 body { font: 14px/1.45 ${TEXT}; -webkit-font-smoothing: antialiased; } img { display: block; }
+.greek { font-family: ${SYSTEM}; }
 ${css}</style></head><body>`;
 
 // ------------------------------------------------------------------ the invented sites
@@ -87,7 +91,7 @@ export function desktop({ windows, popup, logo }) {
   const one = (w) => `<section class="window ${w.dark ? 'dark' : ''} ${w.front ? 'front' : ''}"
 style="left:${w.x}px;top:${w.y}px;width:${w.width}px;height:${w.height}px"><div class="bar">
 <span class="dots"><i></i><i></i><i></i></span><span class="address">${w.icon
-    ? `<img src="${logo}" width="15" height="15" alt="">` : LOCK}<span dir="auto">${escape(w.address)}</span>
+    ? `<img src="${logo}" width="15" height="15" alt="">` : LOCK}<span dir="auto"${greek(w.address)}>${escape(w.address)}</span>
 </span>${w.icon ? '' : `<span class="button ${w.active ? 'active' : ''}"><img src="${logo}"
 width="20" height="20" alt=""></span>`}</div><img class="page" src="${w.image}"
 style="width:${w.width}px" alt=""></section>`;
@@ -130,10 +134,10 @@ const broken = (title) => escape(title)
   .map((word) => (word.includes('-') ? `<span style="white-space:nowrap">${word}</span>` : word))
   .join(' ');
 const headline = ({ language, dir, title, line }, most) => `<h1 data-fit lang="${language}"
-dir="${dir}" style="font-size:${most}px;${tight(title) ? ''
+dir="${dir}"${greek(title)} style="font-size:${most}px;${tight(title) ? ''
     : 'letter-spacing:0;line-height:1.22;word-break:keep-all;'}"
->${broken(title)}</h1>${line ? `<p class="line" lang="${language}" dir="${dir}">${escape(line)}</p>`
-    : ''}`;
+>${broken(title)}</h1>${line ? `<div${greek(line)}><p class="line" lang="${language}" dir="${dir}">${
+    escape(line)}</p></div>` : ''}`;
 
 /** The wide tile: the parcel, the two results the extension shows for it, and a few words. */
 export const marquee = ({ photo, results, logo, name, words }) => `${sheet(`
