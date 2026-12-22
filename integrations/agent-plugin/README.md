@@ -357,6 +357,12 @@ Step by step:
 ### Pi
 
 ```sh
+pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner
+```
+
+This npm package holds the MCP server and the skill for Pi. The plugin repository installs too:
+
+```sh
 pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
