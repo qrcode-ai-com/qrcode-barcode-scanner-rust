@@ -1880,6 +1880,55 @@ git push origin automation-vX.Y.Z
 Approve the publishing job when the jobs before it are green, then keep the
 three publication receipts of the run.
 
+### The Pi package on npm
+
+`@qrcode-ai-com/pi-qrcode-barcode-scanner` puts the MCP server and the agent skill in
+[Pi](https://pi.dev). Pi's gallery lists it from npm, by its `pi-package` keyword. It
+has its own version, its tag `pi-vX.Y.Z` and its workflow, `npm-pi-publish.yml`. Its
+files are in `integrations/pi`; `scripts/pi-release.py` adds the skill of this
+repository and pins the published MCP server, so a release of it builds nothing else.
+
+A pull request that touches the package or the skill, and a manual run in its default
+`inspect` mode, pack the archive once, compare each file with its reviewed source, and
+install it in a real Pi on Node 22 and 24. `integrations/pi/test/pi-host.mjs` runs
+`pi install npm:…` against a registry on the same machine, then one session with a
+stand-in model, without an account: the tool is declared, the skill is listed, both
+codes of `fixtures/symbology/mixed-code128-qr.png` are read and a picture outside the
+project stays unread. The run on the tag then follows the steps of the automation
+packages above, with one archive.
+
+**Owner steps, once.** The tag ruleset of distribution tags gets `pi-v*`. The
+environment `npm-pi` allows the tag pattern `pi-v*` only, with `ThibautMelen` as its
+sole required reviewer and no secret.
+
+**The first version** is uploaded by the owner, because npm binds a trusted publisher
+only to a package that exists. Push the tag and leave the approval of `npm-pi` waiting.
+When the jobs before it are green, download that run's `npm-pi-qualified`, compare the
+archive with `archiveSha256` of its `receipt.json`, and upload that file:
+
+```bash
+npm publish "$PWD/qrcode-ai-com-pi-qrcode-barcode-scanner-X.Y.Z.tgz" --access public
+```
+
+Then approve `npm-pi`: the job finds the same bytes on npm, uploads nothing, and the
+last job installs the public version in Pi. This version carries no npm provenance.
+
+**Each later version.** On the day of the tag, add the trusted publisher on the
+package's page on npmjs.com, Settings › Trusted publishing: organization
+`qrcode-ai-com`, repository `qrcode-barcode-scanner-rust`, workflow
+`npm-pi-publish.yml`, environment `npm-pi`, action `npm publish`. npm drops a publisher
+that has published nothing within two days. One commit moves the version of
+`integrations/pi/package.json`, the first entry of its `CHANGELOG.md` and, when a new
+MCP server is public, the pinned dependency and the versions its README names:
+
+```bash
+python3 scripts/test-pi-release.py
+python3 scripts/check-publish-guards.py
+python3 scripts/pi-release.py pack --out /tmp/npm-pi
+git tag -a pi-vX.Y.Z <commit> -m 'pi package X.Y.Z'
+git push origin pi-vX.Y.Z
+```
+
 ### Python plugin packages
 
 A Python plugin package lives under `integrations/` and is numbered after
