@@ -18,6 +18,14 @@ Description: offline QR code and barcode scanner
  qrscan reads every QR code and barcode in an image file and prints a JSON
  report. It works offline: no account, no upload and no network access.
  .
- It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode and
- the common linear barcodes. The report keeps the payload bytes and the
- position of each code, and gives each QR code a scannability score.
+ To print the text of each code, one per line:
+ .
+  qrscan label.png | jq -r '.detections[].content.text'
+ .
+ It exits with 0 when it found a code, 1 when it found none and 2 when it
+ could not read the image. It reads PNG, JPEG, WebP and GIF files.
+ .
+ Formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode,
+ EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF,
+ Telepen and the GS1 DataBar family. The report keeps the exact bytes and the
+ position of each code, and scores how well a QR code scans.

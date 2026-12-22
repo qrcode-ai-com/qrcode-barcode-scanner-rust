@@ -105,7 +105,7 @@ B6. After acceptance, create a Droplet from the public listing, repeat B4, destr
 | Software included | QR Code & Barcode Scanner engine 0.14.0 (MIT AND Apache-2.0), its HTTP service 0.1.7 (MIT), Node.js 22.24.0 (MIT) |
 | License link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/http/LICENSE-NOTES.md` |
 | Project and documentation | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/http` |
-| Homepage | `https://qrcode-ai.com/` |
+| Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner` |
 | Support | `https://qrcode-ai-com.github.io/support/` (live after the owner's review) and `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Privacy, terms | `https://qrcode-ai-com.github.io/privacy/`, `https://qrcode-ai-com.github.io/terms/` (live after the owner's review) |
 | Recommended size | 1 GB of memory or more (`s-1vcpu-1gb`) |
