@@ -48,7 +48,7 @@ and submit. Requirements stated there:
 | Source | Plugin path | leave empty (root) |
 | Source | Branch or tag | `main`, or the tag `v0.3.7` |
 | Listing details | read from `plugin.json` and the README | display name, description and author come from the manifest |
-| Data handling | personal data | The plugin reads only the image files the user names and keeps nothing. |
+| Data handling | personal data | The plugin reads only the pictures the agent is asked to scan, in the open project or in the folders the user names, and keeps nothing. |
 | Data handling | data sent elsewhere | Nothing is sent during a scan. On first start, `npx` downloads `@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0` from the npm registry. |
 | Data handling | retention | None; npm keeps its package cache on the user's computer. |
 | Data handling | intended for people under 18 | the owner decides |
