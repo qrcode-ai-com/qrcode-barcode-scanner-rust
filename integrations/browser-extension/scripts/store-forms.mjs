@@ -31,12 +31,13 @@ const out = resolve(option('--out', join(HERE, 'build', 'store-forms')));
 
 const SCREENSHOTS = [
   ['screenshot-1-scan-1280x800.png', 'A parcel label read in the scanner tab: a QR code and a Code '
-    + '128 barcode, each with its format and exact text'],
+    + '128 barcode, outlined on the picture, each with its format and exact text'],
   ['screenshot-2-popup-1280x800.png', 'The toolbar popup over a concert page: the link in the QR '
-    + 'code of the poster, shown before it is opened'],
-  ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens: the Wi-Fi QR code of a '
-    + 'cafe card, and the site the image comes from'],
-  ['screenshot-4-report-1280x800.png', 'The full report of an EAN-13 barcode read on a drink can'],
+    + 'code of the poster, with its site in bold, shown before it is opened'],
+  ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens: the link in the QR code '
+    + 'of a cafe menu card, and the site the image comes from'],
+  ['screenshot-4-report-1280x800.png', 'Five formats in one photo of a market stall: QR Code, Data '
+    + 'Matrix, Aztec, EAN-13 and Code 128, each outlined and listed'],
 ];
 const SMALL_TILE = 'promo-small-440x280.png';
 const LARGE_TILE = 'promo-marquee-1400x560.png';

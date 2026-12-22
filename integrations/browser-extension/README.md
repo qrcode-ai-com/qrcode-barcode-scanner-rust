@@ -11,7 +11,7 @@
 
 Read the QR codes and barcodes in any image you see in your browser. Right-click the image and choose **Scan this image**, or drop, paste or choose a file in the toolbar popup. You get the format and the exact text of each code, with a button to copy it. The image stays in your browser, and a link is never opened for you.
 
-![The QR Code & Barcode Scanner popup in dark mode over a web page: it read the QR code of a violet Ondaluna concert poster as the link https://example.com/tickets, with Copy text and Open in a new tab](listing/images/screenshot-2-popup-1280x800.png)
+![The QR Code & Barcode Scanner popup in dark mode over a web page: the violet Ondaluna concert poster with its QR code outlined, and the link it holds, https://qrcode-ai.com/qr-code-scanner, with Copy text and Open in a new tab](listing/images/screenshot-2-popup-1280x800.png)
 
 ## Install
 

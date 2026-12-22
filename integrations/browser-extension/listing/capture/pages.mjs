@@ -55,7 +55,7 @@ body::after { content: ''; position: absolute; left: 560px; top: 54px; width: 46
 `, fonts)}<header><b>Ondaluna</b><span>Line-up</span><span>Tickets</span><span>Getting there</span>
 </header><img class="photo" src="/photos/concert.jpg" alt=""></body></html>`;
 
-/** A café: the page about its tables, with the Wi-Fi card that stands on them. */
+/** A café: the page of its menu, with the card that stands on its tables. */
 const cafe = (fonts) => `${sheet(`
 body { background: #fff3e4; color: #5a1f0c; }
 header { height: 58px; display: flex; align-items: center; gap: 26px; padding: 0 28px;
@@ -65,32 +65,10 @@ header { height: 58px; display: flex; align-items: center; gap: 26px; padding: 0
 `, fonts)}<header><b>Terra</b><span>Menu</span><span>Our tables</span><span>Opening hours</span>
 </header><img class="photo" src="/photos/cafe.jpg" alt=""></body></html>`;
 
-/** A soda: the product page of one can. */
-const drink = (fonts) => `${sheet(`
-body { background: #ffeedb; color: #9c0726; }
-header { height: 56px; display: flex; align-items: center; gap: 22px; padding: 0 24px;
-  font-weight: 550; } header b { font: 400 28px/1 'Bagel Fat One', ${TEXT}; color: #d3122f;
-  margin-right: auto; } header i { font-style: normal; background: #d3122f; color: #ffeedb;
-  border-radius: 99px; padding: 4px 13px; }
-.photo { width: 100%; height: 342px; object-fit: cover; }
-.soda { padding: 22px 24px; display: grid; grid-template-columns: 1fr auto; gap: 16px; }
-h1 { font: 800 29px/1.05 'Bricolage Grotesque', ${TEXT}; letter-spacing: -.025em; }
-.soda p { margin-top: 6px; color: #7d3a38; } .add { align-self: center; background: #d3122f;
-  color: #fff6ec; border-radius: 99px; padding: 12px 22px; font-weight: 650; }
-ul { grid-column: 1 / -1; list-style: none; padding: 0; display: flex; gap: 8px; font-size: 13px;
-  font-weight: 550; color: #1d5a34; } li { border: 1.5px solid #1d5a3455; border-radius: 99px;
-  padding: 5px 13px; }
-`, fonts)}<header><b>Volpina</b><span>Sodas</span><span>Our fruit</span><i>Basket 2</i></header>
-<img class="photo" src="/photos/drink.jpg" alt="">
-<section class="soda"><div><h1>Blood orange soda</h1><p>330 ml can, sold by twelve</p></div>
-<span class="add">Add to basket</span>
-<ul><li>Real juice</li><li>Lightly sparkling</li><li>No sweetener</li></ul></section></body></html>`;
-
 export const SITES = {
   parcel: { host: 'agrumo.example', path: '/orders/4827', page: parcel },
   concert: { host: 'ondaluna.example', path: '/14-august', page: concert },
-  cafe: { host: 'terra.example', path: '/our-tables', page: cafe },
-  drink: { host: 'volpina.example', path: '/sodas/blood-orange', page: drink },
+  cafe: { host: 'terra.example', path: '/menu', page: cafe },
 };
 
 // ------------------------------------------------------------------ the window
@@ -109,7 +87,7 @@ export function desktop({ windows, popup, logo }) {
   const one = (w) => `<section class="window ${w.dark ? 'dark' : ''} ${w.front ? 'front' : ''}"
 style="left:${w.x}px;top:${w.y}px;width:${w.width}px;height:${w.height}px"><div class="bar">
 <span class="dots"><i></i><i></i><i></i></span><span class="address">${w.icon
-    ? `<img src="${logo}" width="15" height="15" alt="">` : LOCK}<span>${escape(w.address)}</span>
+    ? `<img src="${logo}" width="15" height="15" alt="">` : LOCK}<span dir="auto">${escape(w.address)}</span>
 </span>${w.icon ? '' : `<span class="button ${w.active ? 'active' : ''}"><img src="${logo}"
 width="20" height="20" alt=""></span>`}</div><img class="page" src="${w.image}"
 style="width:${w.width}px" alt=""></section>`;
@@ -141,31 +119,50 @@ style="left:${popup.x}px;height:${popup.height}px"><img src="${popup.image}" alt
 
 // ------------------------------------------------------------------ the promotional tiles
 
+// The words of a tile: the headline of the English store page, or, in another language, the name of
+// the extension with one line under it. Scripts with tall letters, or whose letters join, keep
+// their own spacing. save() makes the headline smaller until it fits. A word with a hyphen stays
+// whole; "|" marks where a long word, or a name without spaces, may break, with a hyphen between
+// Latin letters; "_" is a space where the line does not break.
+const tight = (text) => /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\P{L}]*$/u.test(text);
+const broken = (title) => escape(title)
+  .replaceAll('|', tight(title) ? '&shy;' : '&#8203;').replaceAll('_', '&nbsp;').split(' ')
+  .map((word) => (word.includes('-') ? `<span style="white-space:nowrap">${word}</span>` : word))
+  .join(' ');
+const headline = ({ language, dir, title, line }, most) => `<h1 data-fit lang="${language}"
+dir="${dir}" style="font-size:${most}px;${tight(title) ? ''
+    : 'letter-spacing:0;line-height:1.22;word-break:keep-all;'}"
+>${broken(title)}</h1>${line ? `<p class="line" lang="${language}" dir="${dir}">${escape(line)}</p>`
+    : ''}`;
+
 /** The wide tile: the parcel, the two results the extension shows for it, and a few words. */
-export const marquee = ({ photo, results, logo, name }) => `${sheet(`
+export const marquee = ({ photo, results, logo, name, words }) => `${sheet(`
 body { background: #0b2fd6; color: #fff; position: relative; }
 .photo { position: absolute; left: 0; top: 0; width: 776px; height: 448px; object-fit: cover;
   object-position: 50% 44%; }
 .words { position: absolute; left: 826px; top: 0; width: 272px; height: 448px; display: flex;
-  flex-direction: column; justify-content: center; }
+  flex-direction: column; justify-content: center; padding: 28px 0; }
 .name { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px;
   line-height: 1.2; margin-bottom: 26px; }
-h1 { font-size: 53px; line-height: .97; font-weight: 800; letter-spacing: -.05em; }
+h1 { line-height: 1; font-weight: 800; letter-spacing: -.045em; }
+.line { font-size: 20px; line-height: 1.35; margin-top: 20px; }
 .results { position: absolute; left: 526px; top: 98px; width: 274px; border-radius: 14px;
   background: #fff; padding: 9px; box-shadow: 0 24px 50px rgb(50 26 0 / 50%); }
 .results img { width: 256px; } .results img + img { margin-top: 8px; }
 `)}<img class="photo" src="${photo}" alt=""><div class="results">${results.map((image) =>
     `<img src="${image}" alt="">`).join('')}</div>
-<div class="words"><p class="name"><img src="${logo}" width="44" height="44" alt=""><span>${
-  escape(name).replace('Barcode', '<br>Barcode')}</span></p><h1>Scan QR codes and barcodes in images</h1></div>
+<div class="words"><p class="name" dir="${words.dir}"><img src="${logo}" width="44" height="44" alt="">
+<span>${escape(name).replace('Barcode', '<br>Barcode')}</span></p>${headline(words, 53)}</div>
 </body></html>`;
 
 /** The small tile, read at 440 x 280 and at half that size. */
-export const smallTile = ({ photo, logo }) => `${sheet(`
+export const smallTile = ({ photo, logo, words }) => `${sheet(`
 body { display: flex; background: #0b2fd6; color: #fff; }
-.words { width: 170px; padding: 20px 0 20px 20px; display: flex; flex-direction: column;
-  justify-content: space-between; }
-h1 { font-size: 29px; line-height: .98; font-weight: 800; letter-spacing: -.045em; }
+.words { width: 176px; padding: 20px 14px 20px 20px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 14px; }
+h1 { line-height: .98; font-weight: 800; letter-spacing: -.045em; }
 .photo { flex: 1; min-width: 0; height: 100%; background: url(${photo}) no-repeat -233px -72px / 562px; }
-`)}<div class="words"><img src="${logo}" width="52" height="52" alt="">
-<h1>Scan QR codes and barcodes</h1></div><div class="photo"></div></body></html>`;
+`)}<div class="words" style="${words.dir === 'rtl'
+    ? 'order:1;padding:20px 20px 20px 14px' : ''}"><img src="${logo}" width="52"
+height="52" alt="" style="align-self:${words.dir === 'rtl' ? 'flex-end' : 'flex-start'}">
+${headline(words, 29)}</div><div class="photo"></div></body></html>`;

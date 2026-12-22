@@ -3,14 +3,19 @@
 //
 //   node listing/capture/store-images.mjs [--extension build/chrome] [--out listing/images]
 //        [--scenes ../../docs/assets/scenes] [--fonts DIR] [--only 1,2,3,4,tiles]
+//        [--language en_US]
 //
 // Run `npm run build` first. The script loads the unpacked extension, opens the sites of
 // pages.mjs from a local server and writes, under OUT:
 //   screenshot-1-scan-1280x800.png    a shop page beside the scanner tab, which read its parcel
 //   screenshot-2-popup-1280x800.png   the toolbar popup over a concert page, dark
 //   screenshot-3-menu-1280x800.png    the tab "Scan this image" opens, over a café's page
-//   screenshot-4-report-1280x800.png  the full JSON report of a drink can, dark
+//   screenshot-4-report-1280x800.png  a wide tab with the five codes of a market stall, dark
 //   promo-marquee-1400x560.png and promo-small-440x280.png, the promotional tiles
+// --language takes a folder of the package's _locales: the browser runs in that language, so the
+// extension and its name are the translated ones, and the tiles carry the name of the extension
+// with a line of tiles.json. The pages around it stay in English.
+//
 // Every extension page is a capture, and every code it shows is held to scenes.json. The sites
 // are invented and their addresses end in .example: Chromium resolves them to the local server.
 // The text is set in Geist and in the fonts of --fonts (a folder with a fonts.css) when they are
@@ -19,12 +24,13 @@
 // This script is outside scripts/, which the source package for Firefox holds: a new picture
 // changes no pinned archive.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import {
+  existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+} from 'node:fs';
 import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
 import { basename, extname, join, resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { NAME } from '../../scripts/manifest.mjs';
 import {
   HERE, ROOT, check, finished, option, readState, ready, same,
 } from '../../test/page-contract.mjs';
@@ -35,6 +41,17 @@ const out = resolve(option('--out', join(HERE, 'listing', 'images')));
 const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')));
 const fonts = option('--fonts', '');
 const only = option('--only', '1,2,3,4,tiles').split(',');
+const code = option('--language', 'en_US');
+const language = code.replace('_', '-');
+const texts = Object.fromEntries(Object.entries(JSON.parse(readFileSync(
+  join(extensionDir, '_locales', code, 'messages.json'), 'utf8')))
+  .map(([key, { message }]) => [key, message]));
+const NAME = texts.extensionName;
+const tiles = JSON.parse(readFileSync(join(HERE, 'listing', 'capture', 'tiles.json'), 'utf8'));
+const line = tiles.lines[code];
+const title = tiles.breaks[code] ?? NAME;
+check(title.replaceAll('|', '').replaceAll('_', ' ') === NAME, `the tiles name the extension "${NAME}"`);
+const words = { language, dir: ['ar', 'fa', 'he'].includes(code) ? 'rtl' : 'ltr' };
 mkdirSync(out, { recursive: true });
 
 const SCALE = 1.25;
@@ -79,21 +96,36 @@ const server = createServer({
 await new Promise((done) => { server.listen(0, '127.0.0.1', done); });
 const { port } = server.address();
 
+// The browser's own language: an environment variable on Linux, an argument on Windows. A macOS
+// application reads its languages from "-AppleLanguages (fr)". Playwright refuses the value, which
+// does not look like an option, and Chromium takes it for the page to open: a launcher adds it in
+// place of the blank page. Every address but the invented ones leads nowhere.
+let browserFile = { channel: 'chromium' };
+if (process.platform === 'darwin') {
+  const launcher = join(work, 'chromium.sh');
+  writeFileSync(launcher, `#!/bin/sh
+for a; do shift; [ "$a" = about:blank ] || set -- "$@" "$a"; done
+exec "${chromium.executablePath()}" "$@" -AppleLanguages '(${language})'
+`, { mode: 0o755 });
+  browserFile = { executablePath: launcher };
+}
 const context = await chromium.launchPersistentContext('', {
-  channel: 'chromium',
+  ...browserFile,
   headless: true,
-  locale: 'en-US',
+  env: { ...process.env, LANGUAGE: code },
   viewport: WINDOW,
   deviceScaleFactor: SCALE,
   colorScheme: 'light',
-  args: ['--lang=en-US', '--ignore-certificate-errors',
+  args: [`--lang=${language}`, '--ignore-certificate-errors',
     `--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`,
-    `--host-resolver-rules=MAP *.example 127.0.0.1:${port}`],
+    `--host-resolver-rules=MAP *.example 127.0.0.1:${port}, MAP * ~NOTFOUND`],
 });
 context.setDefaultTimeout(180000);
 let [worker] = context.serviceWorkers();
 if (!worker) worker = await context.waitForEvent('serviceworker');
 const base = `chrome-extension://${new URL(worker.url()).host}`;
+check(await worker.evaluate(() => chrome.i18n.getMessage('uiLocale')) === code,
+  `the extension runs in ${code}`);
 
 // ------------------------------------------------------------------ captures
 
@@ -119,19 +151,10 @@ function judge(seen, scene, what) {
   check(seen.state === 'result' && same(seen.shown, scene.codes), what, seen.shown);
 }
 
-// The summary shows how long the scan took, and this machine may be busy: read the picture a few
-// more times and keep the first quick one. Each number shown is that of a real scan.
-async function calm(page, scene) {
-  for (let turn = 0; turn < 8; turn += 1) {
-    const seen = await readState(page);
-    judge(seen, scene, `${scene.name}: the codes of scenes.json (${seen.summary.split(' · ').pop()})`);
-    if (Number(/(\d+) ms$/.exec(seen.summary)?.[1]) < 1000) return;
-    for (const profile of ['fast', 'full']) {
-      const before = (await readState(page)).scan;
-      await page.selectOption('#profile', profile);
-      await finished(page, before);
-    }
-  }
+/** Wait for the outlines, and for the short fades of a new result. */
+async function drawn(page) {
+  await page.waitForFunction(() => document.querySelector('#outlines g'));
+  await page.evaluate(() => Promise.all(document.getAnimations().map((one) => one.finished)));
 }
 
 /** The scanner page after reading the scene's file. */
@@ -144,9 +167,25 @@ async function scanner(name, { width, height, view = '', dark = false }) {
   await ready(page);
   const before = (await readState(page)).scan;
   await page.setInputFiles('#file', scene.path);
-  await finished(page, before);
-  await calm(page, scene);
+  judge(await finished(page, before), scene, `${scene.name}: the codes of scenes.json`);
+  await drawn(page);
   return page;
+}
+
+/** Lower the zoom, as a browser's own does, until the window's edge cuts no line in two. */
+async function settle(page, height) {
+  for (let zoom = 100; zoom >= 80; zoom -= 1) {
+    // A folded section keeps the boxes of its lines: only the lines that show count.
+    const cut = await page.evaluate(({ value, edge }) => {
+      document.documentElement.style.zoom = value;
+      dispatchEvent(new Event('resize'));
+      return [...document.querySelectorAll('footer p, summary, nav div')]
+        .filter((row) => row.checkVisibility()).map((row) => row.getBoundingClientRect())
+        .some((box) => box.top < edge && box.bottom > edge - 4);
+    }, { value: zoom / 100, edge: height });
+    if (!cut) return;
+  }
+  throw new Error('no zoom from 80 % shows whole lines');
 }
 
 async function save(html, name, width, height) {
@@ -156,6 +195,23 @@ async function save(html, name, width, height) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((image) => image.decode()));
+    // The longest names in the largest letters that hold in their column, on four lines at most.
+    for (const title of document.querySelectorAll('[data-fit]')) {
+      const column = title.parentElement;
+      const holds = () => {
+        const edge = column.getBoundingClientRect().bottom
+          - parseFloat(getComputedStyle(column).paddingBottom);
+        const lines = title.offsetHeight / parseFloat(getComputedStyle(title).lineHeight);
+        return title.scrollWidth <= title.clientWidth && lines < 4.5
+          && column.lastElementChild.getBoundingClientRect().bottom <= edge + 0.5;
+      };
+      let size = parseFloat(title.style.fontSize);
+      while (!holds()) {
+        size -= 0.5;
+        if (size < 12) throw new Error(`"${title.textContent}" does not fit`);
+        title.style.fontSize = `${size}px`;
+      }
+    }
   });
   await page.screenshot({ path: join(out, name) });
   await page.close();
@@ -167,6 +223,7 @@ const HEIGHT = WINDOW.height - BAR;
 // 1 · a shop page, and the scanner tab in a window beside it.
 if (only.includes('1')) {
   const page = await scanner('parcel', { width: 440, height: HEIGHT });
+  await settle(page, HEIGHT);
   await picture({ windows: [
     { x: 0, y: 0, width: 584, height: WINDOW.height, ...await site('parcel', 584, HEIGHT) },
     { x: 584, y: 0, width: 440, height: WINDOW.height, image: await png(page), icon: true,
@@ -205,33 +262,31 @@ if (only.includes('3')) {
   const page = await opened;
   await page.setViewportSize({ width: 424, height: 530 });
   await page.waitForFunction(() => Number(document.getElementById('report-json').dataset.scan) > 0);
-  await calm(page, scene);
-  check(await page.textContent('#source-title') === `Image · \u2068${host}\u2069`,
+  judge(await readState(page), scene, `${scene.name}: the codes of scenes.json`);
+  await drawn(page);
+  // The tab opened at the size of the browser; at this width its links wait for a click.
+  await page.evaluate(() => { document.getElementById('about').open = false; });
+  const height = await page.evaluate(() => Math.ceil(
+    document.querySelector('main').getBoundingClientRect().height));
+  await page.setViewportSize({ width: 424, height });
+  check(await page.textContent('#image-name') === `\u2068${host}\u2069`,
     'the menu tab names the site of the image');
   await picture({ windows: [
     { x: 0, y: 0, ...WINDOW, ...behind },
-    { x: 576, y: 54, width: 424, height: 530 + BAR, front: true, icon: true, address: NAME,
+    { x: 576, y: 54, width: 424, height: height + BAR, front: true, icon: true, address: NAME,
       image: await png(page) },
   ] }, 'screenshot-3-menu-1280x800.png');
   await page.close();
   await from.close();
 }
 
-// 4 · the full report of one can, opened, in the dark theme.
+// 4 · five formats in one photo, in a tab of the whole window, dark, its links folded.
 if (only.includes('4')) {
-  const page = await scanner('drink', { width: 500, height: HEIGHT, dark: true });
-  await page.evaluate(() => {
-    document.getElementById('report').open = true;
-    const top = document.getElementById('summary').getBoundingClientRect().top + window.scrollY;
-    window.scrollTo(0, top - 10);
-  });
-  await page.waitForTimeout(300);
-  await picture({ windows: [
-    { x: 0, y: 0, width: 500, height: WINDOW.height, image: await png(page), icon: true,
-      dark: true, address: NAME },
-    { x: 500, y: 0, width: 524, height: WINDOW.height, dark: true,
-      ...await site('drink', 524, HEIGHT) },
-  ] }, 'screenshot-4-report-1280x800.png');
+  const page = await scanner('market', { width: WINDOW.width, height: HEIGHT, dark: true });
+  await page.evaluate(() => { document.getElementById('about').open = false; });
+  await settle(page, HEIGHT);
+  await picture({ windows: [{ x: 0, y: 0, ...WINDOW, image: await png(page), icon: true,
+    dark: true, address: NAME }] }, 'screenshot-4-report-1280x800.png');
   await page.close();
 }
 
@@ -242,8 +297,11 @@ if (only.includes('tiles')) {
   for (const row of await page.locator('.detection').all()) results.push(await png(row));
   await page.close();
   const photo = dataUrl(readFileSync(sceneOf('parcel').path), 'image/jpeg');
-  await save(marquee({ photo, results, logo, name: NAME }), 'promo-marquee-1400x560.png', 1400, 560);
-  await save(smallTile({ photo, logo }), 'promo-small-440x280.png', 440, 280);
+  await save(marquee({ photo, results, logo, name: line ? 'QR Code AI' : NAME, words: { ...words,
+    title: line ? title : 'Scan QR codes and barcodes in images', line } }),
+  'promo-marquee-1400x560.png', 1400, 560);
+  await save(smallTile({ photo, logo, words: { ...words,
+    title: line ? title : 'Scan QR codes and barcodes' } }), 'promo-small-440x280.png', 440, 280);
 }
 
 await context.close();

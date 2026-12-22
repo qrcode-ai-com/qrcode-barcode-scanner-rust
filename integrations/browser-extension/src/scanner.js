@@ -484,8 +484,8 @@ async function describePackage() {
 async function start() {
   fitTitle();
   addEventListener('resize', fitTitle);
-  // A tab has the room to show the links and the versions; the popup shows them on a click.
-  $('about').open = view === 'tab';
+  // A wide tab has the room to show the links and the versions; elsewhere they take a click.
+  $('about').open = view === 'tab' && matchMedia('(min-width: 860px)').matches;
   if (params.get('request') && extension) fold(true);
   void describePackage();
   startWorker();
