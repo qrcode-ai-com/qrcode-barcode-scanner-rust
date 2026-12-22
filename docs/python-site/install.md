@@ -21,7 +21,7 @@ print(qr.__version__)
 ```
 
 ```text
-0.14.0
+0.14.1
 ```
 
 ## Pin the version in a project
@@ -29,7 +29,7 @@ print(qr.__version__)
 Pin the exact version, and refuse a build from source. A prebuilt wheel needs no Rust compiler:
 
 ```sh
-python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.0
+python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.1
 ```
 
 ## Platforms with a prebuilt wheel
@@ -41,7 +41,7 @@ python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.0
 | macOS | Apple silicon, Intel |
 | Windows | x86-64 |
 
-If pip answers that it finds no matching distribution, compare your Python version and system with the [files of this release](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/#files).
+If pip answers that it finds no matching distribution, compare your Python version and system with the [files of this release](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/#files).
 
 ## Which formats does it read?
 

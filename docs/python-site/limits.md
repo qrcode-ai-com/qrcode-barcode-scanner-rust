@@ -57,7 +57,7 @@ By default an image may have 10,000 pixels on a side and 64 million pixels in al
 
 ```sh
 curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 ```
 
 ```python
@@ -77,6 +77,33 @@ image 1666x1120 exceeds limit 1000 [QRS-002]
 ## Time budgets
 
 A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. Pass `budget_ms` to choose another time, or `0` for no limit. The time starts after the file is decoded. When it runs out, `report["trace"]["budget_exhausted"]` is `True` and the report holds what was found so far.
+
+## Leave a white margin around a barcode
+
+An EAN or UPC barcode cut close to its bars is not read, at any size. It needs a white margin about 4 bars of the thinnest kind wide on each side, and 7 for UPC-E. When your images are cropped, add the margin yourself:
+
+```sh
+curl -fsSL -o ean13.png \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/ean13.png
+```
+
+```python
+from PIL import ImageOps
+
+with Image.open("ean13.png") as image:
+    cropped = image.convert("RGB").crop((17, 0, 302, 140))  # cut at the first and last bars
+
+framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
+for picture in (cropped, framed):
+    file = io.BytesIO()
+    picture.save(file, "PNG")
+    print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
+```
+
+```text
+[]
+['9506000134352']
+```
 
 ## What to expect
 

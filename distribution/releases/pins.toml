@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.14.0.json"
+manifest = "v0.14.1.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -50,6 +50,10 @@ paths = ["distribution/docker/v0.13.0/**"]
 [[frozen]]
 why = "The recipe and record of the 0.14.0 container image: its inputs, labels and receipts pin the 0.14.0 release by hash, and its release BOM pins the recipe files."
 paths = ["distribution/docker/v0.14.0/**"]
+
+[[frozen]]
+why = "The recipe and record of the 0.14.1 container image: its inputs, labels and receipts pin the 0.14.1 release by hash, and its release BOM pins the recipe files."
+paths = ["distribution/docker/v0.14.1/**"]
 
 [[frozen]]
 why = "Written by its package manager. Regenerate it with that tool."
@@ -373,7 +377,7 @@ match = 'ADAPTER_ENGINE: '
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "LICENSING.md"]
-match = '^The \[Official MCP Registry entry\]|; it runs engine \S+, whose reports|sets up MCP \S+ on engine|The earlier files stay where they|To remove either install'
+match = '^The \[Official MCP Registry entry\]|; it runs engine \S+, whose reports|^provenance\. It runs engine|^extracted helper passed its own test on engine|sets up MCP \S+ on engine|The earlier files stay where they|To remove either install'
 
 [[line]]
 held = "the container image, under its own tag"
@@ -399,6 +403,11 @@ match = 'packagist\.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v'
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "docs/guides/agents.mdx"]
 match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
+
+[[line]]
+keep = "The dated build of the Arch recipe on both architectures: a later version needs its own run."
+paths = ["distribution/README.md"]
+match = '^The \d+\.\d+\.\d+ recipe adds aarch64\.'
 
 # What a destination with its own tag was built on: these lines name the engine release inside a
 # published adapter, bundle or image, so they wait for that destination's next publication.
@@ -435,7 +444,7 @@ match = 'so it installs no engine wheel; with engine'
 [[line]]
 held = "the container image, under its own tag"
 paths = ["RELEASING.md", ".github/workflows/oci-publish.yml"]
-match = '`v0\.1[23]\.\d+` Linux CLI archives, `?MIT|\[0\.12 BOM\]|^Engine source is the commit of the `v0\.1[23]|`0\.1[23]\.\d+` is therefore its own listing tag|needs the exact `oci-v0\.1[23]|`0\.1[23]\.\d+-amd64`|add the tag `0\.1[23]\.\d+` to the repository in the Artifact Hub|the `oci-v0\.1[23]\.\d+` \[tag run\]|under the tag `0\.1[23]\.\d+`, after|preserves the immutable v0\.1[23]|^### OCI \d+\.\d+\.\d+ '
+match = '`v0\.1[2-9]\.\d+` Linux CLI archives, `?MIT|\[0\.12 BOM\]|^Engine source is the commit of the `v0\.1[2-9]|`0\.1[2-9]\.\d+` is therefore its own listing tag|needs the exact `oci-v0\.1[2-9]|`0\.1[2-9]\.\d+-amd64`|add the tag `0\.1[2-9]\.\d+` to the repository in the Artifact Hub|the `oci-v0\.1[2-9]\.\d+` \[tag run\]|under the tag `0\.1[2-9]\.\d+`(, after|\. Its first attempt)|preserves the immutable v0\.1[2-9]|^### OCI \d+\.\d+\.\d+ '
 
 [[line]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"

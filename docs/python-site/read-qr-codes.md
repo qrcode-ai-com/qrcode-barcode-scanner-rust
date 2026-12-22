@@ -11,7 +11,7 @@ Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan()`. This sample is a Wi
 ```sh
 python -m pip install qrcode-barcode-scanner
 curl -fsSL -o wifi.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/payloads/wifi.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/payloads/wifi.png
 ```
 
 ```python
@@ -49,7 +49,7 @@ Each printed copy of a code is one entry in `occurrences`, with points in the pi
 
 ```sh
 curl -fsSL -o twins.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/qr-twins-code128.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/qr-twins-code128.png
 ```
 
 ```python

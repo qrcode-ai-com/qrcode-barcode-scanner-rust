@@ -24,10 +24,10 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a known image to validate the installation route you chose, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
-Choose an installation route for scanner engine 0.14.0. These packages scan QR
+Choose an installation route for scanner engine 0.14.1. These packages scan QR
 codes and barcodes locally and return the engine's report.
 
-To try the engine locally in a browser, use the [WASM image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml).
+To try the engine locally in a browser, use the [WASM image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml).
 
 [Runtime packages](#published-runtime-packages) · [Packages that drive the CLI](#packages-that-drive-the-installed-cli)
 · [CLI and containers](#cli-and-containers)
@@ -37,19 +37,19 @@ To try the engine locally in a browser, use the [WASM image example](https://git
 
 | Runtime | Package | Version |
 | --- | --- | --- |
-| Rust | [`qrcode-barcode-scanner`](https://crates.io/crates/qrcode-barcode-scanner/0.14.0) | 0.14.0 |
-| CLI | [`qrcode-barcode-scanner-cli`](https://crates.io/crates/qrcode-barcode-scanner-cli/0.14.0) | 0.14.0 |
-| Node.js | [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.14.0) | 0.14.0 |
-| Browser WASM | [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0) | 0.14.0 |
-| Python | [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) | 0.14.0 |
+| Rust | [`qrcode-barcode-scanner`](https://crates.io/crates/qrcode-barcode-scanner/0.14.1) | 0.14.1 |
+| CLI | [`qrcode-barcode-scanner-cli`](https://crates.io/crates/qrcode-barcode-scanner-cli/0.14.1) | 0.14.1 |
+| Node.js | [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.14.1) | 0.14.1 |
+| Browser WASM | [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1) | 0.14.1 |
+| Python | [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) | 0.14.1 |
 
 See the [runtime quick starts](../README.md#get-started) for install commands
 and examples. The Node.js package selects the matching native dependency
-automatically from these six packages, all at **0.14.0**.
+automatically from these six packages, all at **0.14.1**.
 
-- macOS · [`darwin-arm64`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-darwin-arm64/v/0.14.0) · [`darwin-x64`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-darwin-x64/v/0.14.0)
-- Linux · [`linux-arm64-gnu`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-linux-arm64-gnu/v/0.14.0) · [`linux-x64-gnu`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-gnu/v/0.14.0) · [`linux-x64-musl`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-musl/v/0.14.0)
-- Windows · [`win32-x64-msvc`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-win32-x64-msvc/v/0.14.0)
+- macOS · [`darwin-arm64`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-darwin-arm64/v/0.14.1) · [`darwin-x64`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-darwin-x64/v/0.14.1)
+- Linux · [`linux-arm64-gnu`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-linux-arm64-gnu/v/0.14.1) · [`linux-x64-gnu`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-gnu/v/0.14.1) · [`linux-x64-musl`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-musl/v/0.14.1)
+- Windows · [`win32-x64-msvc`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-win32-x64-msvc/v/0.14.1)
 
 ## Packages that drive the installed CLI
 
@@ -59,8 +59,8 @@ one process.
 
 | Language | Package | Version | Works with |
 | --- | --- | --- | --- |
-| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.14.0) | 0.14.0 | `qrscan` 0.13.0 and every later 0.x release |
-| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.14.0) | 0.14.0 | `qrscan` 0.13.0 and every later 0.x release |
+| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.14.1) | 0.14.1 | `qrscan` 0.13.0 and every later 0.x release |
+| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.14.1) | 0.14.1 | `qrscan` 0.13.0 and every later 0.x release |
 
 ```sh
 go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest
@@ -115,8 +115,8 @@ Where do I download this scanner for my language or my system, and which command
 
 ## Browser CDNs and package indexes
 
-- Browser WASM **0.14.0** from npm · [jsDelivr](https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js) · [UNPKG](https://unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js) · [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto).
-- API documentation and package metadata for **0.14.0** · [docs.rs](https://docs.rs/qrcode-barcode-scanner/0.14.0/qrcode_barcode_scanner/) · [deps.dev](https://deps.dev/npm/%40qrcode-ai-com%2Fqrcode-barcode-scanner/0.14.0) · [Libraries.io](https://libraries.io/npm/@qrcode-ai-com%2Fqrcode-barcode-scanner) · [Lib.rs](https://lib.rs/crates/qrcode-barcode-scanner).
+- Browser WASM **0.14.1** from npm · [jsDelivr](https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto.js) · [UNPKG](https://unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto.js) · [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto).
+- API documentation and package metadata for **0.14.1** · [docs.rs](https://docs.rs/qrcode-barcode-scanner/0.14.1/qrcode_barcode_scanner/) · [deps.dev](https://deps.dev/npm/%40qrcode-ai-com%2Fqrcode-barcode-scanner/0.14.1) · [Libraries.io](https://libraries.io/npm/@qrcode-ai-com%2Fqrcode-barcode-scanner) · [Lib.rs](https://lib.rs/crates/qrcode-barcode-scanner).
 
 The CDNs serve the npm browser package. The indexes describe the packages
 published to npm or crates.io.
@@ -166,7 +166,7 @@ serves provenance metadata. It changes one default of 0.3.2: a `scan_image` or
 `scan_file` call that names no profile runs `fast` instead of `frame`; its
 engine, tools and report contract are unchanged. The adapters 0.3.2 to 0.4.0,
 the skills 0.2.1 to 0.2.6 and engines 0.12.0 to 0.12.3 are MIT; adapter 0.3.1 with engine 0.11.0
-keeps AGPL-3.0-or-later, and skill and bundle 0.2.0 keep MIT-0. Engine 0.14.0 is
+keeps AGPL-3.0-or-later, and skill and bundle 0.2.0 keep MIT-0. Engine 0.14.1 is
 `MIT AND Apache-2.0`. ClawHub labels every skill
 MIT-0, so its page shows skills 0.2.1 to 0.2.5 as MIT-0; their files carry the MIT License.
 The npx acceptance
@@ -405,7 +405,7 @@ extracted helper passed its own test on engine 0.14.0.
 
 | Destination | Version | Platforms |
 | --- | --- | --- |
-| [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0) | 0.14.0 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-x86_64-pc-windows-msvc.zip), and source |
+| [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) | 0.14.1 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-pc-windows-msvc.zip), and source |
 | [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.0 | macOS and GNU/Linux on ARM64/x64 |
 | [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.0 | Windows x64 |
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0) | 0.14.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
@@ -480,7 +480,7 @@ public; the Render Blueprint and the DigitalOcean routes are prepared, not submi
 
 ## Recipes prepared for other package managers
 
-These recipes package the 0.14.0 command line program, or the WebAssembly engine for JSR, for other
+These recipes package the 0.14.1 command line program, or the WebAssembly engine for JSR, for other
 systems. Each one pins the files of the public release by SHA-256 and moves with it, and this
 repository builds and tests it. The Termux User Repository serves its package. The others are not in
 their registry yet; each recipe page says how to install the scanner on that system today.

@@ -34,7 +34,7 @@ on:
         default: all
       pubdev_version:
         description: The exact qr_barcode_scanner version pubdev-package and pubdev-package-ios add from pub.dev
-        default: "0.14.0"
+        default: "0.14.1"
   pull_request:
     paths:
       - .github/workflows/destination-acceptance.yml
@@ -58,9 +58,9 @@ concurrency:
 env:
   # The public release the consumer installs, and the sha256 of its checksum list.
   RELEASE_REPOSITORY: qrcode-ai-com/qrcode-barcode-scanner
-  RELEASE_TAG: v0.14.0
-  RELEASE_VERSION: 0.14.0
-  SUMS_SHA256: 27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
+  RELEASE_TAG: v0.14.1
+  RELEASE_VERSION: 0.14.1
+  SUMS_SHA256: 1e76d0efa9149e7765c80a070b164c71a7f792c2adf98f0e428669812358978e
 
 jobs:
   self-test:
@@ -376,11 +376,11 @@ jobs:
       TARGET: ${{ matrix.target }}
       # The published module and the exact version a user gets.
       MODULE: github.com/qrcode-ai-com/qrcode-barcode-scanner-go
-      MODULE_VERSION: v0.14.0
+      MODULE_VERSION: v0.14.1
       # An engine release that version accepts, whose public CLI the consumer starts, and the
       # sha256 of its checksum list. It moves with MODULE_VERSION, after the mirror's own tag.
-      MODULE_ENGINE_TAG: v0.14.0
-      MODULE_ENGINE_SUMS: 27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
+      MODULE_ENGINE_TAG: v0.14.1
+      MODULE_ENGINE_SUMS: 1e76d0efa9149e7765c80a070b164c71a7f792c2adf98f0e428669812358978e
       # Only through the public proxy, checked by the public checksum database, with the Go of
       # the host and no C code.
       GOPROXY: https://proxy.golang.org
@@ -574,7 +574,7 @@ jobs:
     timeout-minutes: 45
     env:
       PACKAGE: qr_barcode_scanner
-      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.14.0' }}
+      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.14.1' }}
       # What the 3.50.1 template builds with, as flutter.yml's flutter-3.50 leg checks it.
       EXPECTED_FLUTTER: 3.50.1
       EXPECTED_GRADLE: 9.5.0
@@ -802,7 +802,7 @@ jobs:
     timeout-minutes: 60
     env:
       PACKAGE: qr_barcode_scanner
-      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.14.0' }}
+      PUBDEV_VERSION: ${{ inputs.pubdev_version || '0.14.1' }}
       EXPECTED_FLUTTER: 3.50.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

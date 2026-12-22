@@ -1,6 +1,6 @@
 name: integration-packaging-lint
 
-# Lints the packaging recipes of qrscan 0.14.0 (distribution/<channel>) with each host's own
+# Lints the packaging recipes of qrscan 0.14.1 (distribution/<channel>) with each host's own
 # tools, without compiling anything: no Rust build, no upload, no secret. A source package is
 # prepared where the host's tool needs one (the Launchpad source package vendors the crates of
 # Cargo.lock), but nothing is built from it here: integration-packaging-build.yml builds them.
@@ -38,8 +38,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
-  SOURCE_SHA256: d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f
+  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz
+  SOURCE_SHA256: 6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c
 
 jobs:
   recipes:
@@ -127,9 +127,9 @@ jobs:
             [ "$got" = "$2" ] || { echo "expected $1 = $2" >&2; return 1; }
           }
           expect PORTNAME qrcode-barcode-scanner
-          expect DISTVERSION 0.14.0
-          expect DISTFILES qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
-          expect MASTER_SITES https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/
+          expect DISTVERSION 0.14.1
+          expect DISTFILES qrcode-barcode-scanner-cli-0.14.1-source.tar.gz
+          expect MASTER_SITES https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/
           expect LICENSE 'APACHE20 MIT'
           expect LICENSE_COMB multi
           expect USES cargo
@@ -186,7 +186,7 @@ jobs:
           docker exec obs zypper --non-interactive install --no-recommends rpm-build rpmlint \
             cargo-packaging libxml2-tools
           docker exec obs rpmspec -P /recipe/qrcode-barcode-scanner.spec | tee expanded.spec
-          grep -qE '^Version: +0\.14\.0$' expanded.spec
+          test "$(awk '/^Version:/ {print $2}' expanded.spec)" = 0.14.1
           grep -qE '^License: +MIT AND Apache-2\.0' expanded.spec
           docker exec obs rpmlint /recipe/qrcode-barcode-scanner.spec
           docker exec obs xmllint --noout /recipe/_service
@@ -209,11 +209,11 @@ jobs:
           ls -l "$RUNNER_TEMP/ppa"
           # The clean of the source build must keep every Cargo.toml.orig that the vendored
           # checksums list, or Launchpad's offline build refuses the vendored crates.
-          expected=$(tar -tJf "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.14.0.orig-vendor.tar.xz" \
+          expected=$(tar -tJf "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.14.1.orig-vendor.tar.xz" \
             | grep -c '/Cargo.toml.orig$')
-          test "$(find "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-0.14.0/vendor" -name Cargo.toml.orig | wc -l)" \
+          test "$(find "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-0.14.1/vendor" -name Cargo.toml.orig | wc -l)" \
             -eq "$expected"
-          lintian --fail-on error --info "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.14.0-1~ppa1~ubuntu24.04.1_source.changes"
+          lintian --fail-on error --info "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_0.14.1-1~ppa1~ubuntu24.04.1_source.changes"
 
   termux:
     runs-on: ubuntu-24.04
@@ -257,7 +257,7 @@ jobs:
           cd distribution/msys2/mingw-w64-qrcode-barcode-scanner
           makepkg-mingw --printsrcinfo | tee SRCINFO.txt
           grep -qF 'license = spdx:MIT AND Apache-2.0' SRCINFO.txt
-          grep -qF 'pkgver = 0.14.0' SRCINFO.txt
+          grep -qF 'pkgver = 0.14.1' SRCINFO.txt
           # makepkg looks for the strip of the environment before it does anything else.
           pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-binutils
           MINGW_ARCH=ucrt64 makepkg-mingw --verifysource --nodeps

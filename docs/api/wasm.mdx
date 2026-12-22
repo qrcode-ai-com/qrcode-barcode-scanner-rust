@@ -4,7 +4,7 @@ description: "One portable WASM for verify flows and live camera, with checked l
 ---
 
 <Note>
-[`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0)
+[`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1)
 is public on npm. It ships one portable WASM module plus the included camera,
 overlay and optional destination modules. The old `@supernovae-st` 0.10.1
 package remains historical and does not provide those new entries. See the
@@ -18,7 +18,7 @@ and for a [barcode scanner in JavaScript](https://qrcode-ai.com/en-US/barcode-sc
 compare it with the other browser libraries.
 
 ```bash
-npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0
+npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1
 ```
 
 `wasm-pack` web target: the `.wasm` resolves via `import.meta.url`.
@@ -76,7 +76,7 @@ floors need their own acceptance evidence.
 ```html
 <script type="module">
   import { loadScanner }
-    from "https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js";
+    from "https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto.js";
 
   const scanner = await loadScanner();
   const image = await fetch("label.png");

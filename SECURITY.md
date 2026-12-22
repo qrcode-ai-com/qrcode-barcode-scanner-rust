@@ -8,7 +8,7 @@ taken seriously.
 ## Supported versions
 
 Security fixes go to the latest minor release and ship as a new patch release of it. The latest
-release is [0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0).
+release is [0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1).
 
 | Version | Security fixes |
 |---|---|

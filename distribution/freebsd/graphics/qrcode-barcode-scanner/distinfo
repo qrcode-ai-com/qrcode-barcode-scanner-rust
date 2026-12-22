@@ -1,6 +1,6 @@
-TIMESTAMP = 1797240098
-SHA256 (qrcode-barcode-scanner-cli-0.14.0-source.tar.gz) = d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f
-SIZE (qrcode-barcode-scanner-cli-0.14.0-source.tar.gz) = 37439844
+TIMESTAMP = 1797918573
+SHA256 (qrcode-barcode-scanner-cli-0.14.1-source.tar.gz) = 6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c
+SIZE (qrcode-barcode-scanner-cli-0.14.1-source.tar.gz) = 68570392
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/ahash-0.8.12.crate) = 5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75

@@ -1,7 +1,7 @@
 name: integration-snap
 
 # Packs the Snap Store recipe (distribution/snap) on each architecture and judges the installed
-# snap. The recipe repacks the published v0.14.0 Linux release archives after checking their
+# snap. The recipe repacks the published v0.14.1 Linux release archives after checking their
 # SHA-256; nothing is compiled. Nothing is uploaded and no secret is read: the owner uploads the
 # tested .snap from the artifact (distribution/snap/README.md).
 on:
@@ -46,24 +46,24 @@ jobs:
           cp -R distribution/snap "$RUNNER_TEMP/snap"
           cd "$RUNNER_TEMP/snap"
           sudo snapcraft pack --destructive-mode --platform "$ARCHITECTURE" \
-            --output "qrcode-barcode-scanner_0.14.0_$ARCHITECTURE.snap"
-          sha256sum "qrcode-barcode-scanner_0.14.0_$ARCHITECTURE.snap"
+            --output "qrcode-barcode-scanner_0.14.1_$ARCHITECTURE.snap"
+          sha256sum "qrcode-barcode-scanner_0.14.1_$ARCHITECTURE.snap"
       - name: install the snap and judge it
         env:
           ARCHITECTURE: ${{ matrix.architecture }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          snap_file="$RUNNER_TEMP/snap/qrcode-barcode-scanner_0.14.0_$ARCHITECTURE.snap"
+          snap_file="$RUNNER_TEMP/snap/qrcode-barcode-scanner_0.14.1_$ARCHITECTURE.snap"
           sudo snap install --dangerous "$snap_file"
           snap connections qrcode-barcode-scanner
           # The snap has its own /tmp; the acceptance copy of the fixture goes to the home folder.
           mkdir -p "$HOME/qrscan-acceptance"
           mkdir -p receipts
           TMPDIR="$HOME/qrscan-acceptance" python3 scripts/destination-acceptance.py cli \
-            --qrscan qrcode-barcode-scanner.qrscan --destination "Snap Store" --version 0.14.0 \
+            --qrscan qrcode-barcode-scanner.qrscan --destination "Snap Store" --version 0.14.1 \
             --url https://snapcraft.io/qrcode-barcode-scanner --identifier qrcode-barcode-scanner \
-            --install "sudo snap install --dangerous qrcode-barcode-scanner_0.14.0_$ARCHITECTURE.snap" \
+            --install "sudo snap install --dangerous qrcode-barcode-scanner_0.14.1_$ARCHITECTURE.snap" \
             --run-url "$RUN_URL" --receipt "receipts/acceptance-snap-$ARCHITECTURE.json"
           # An image outside the confinement keeps qrscan's exit status and gets the hint.
           cp fixtures/symbology/mixed-code128-qr.png /tmp/qrscan-outside.png

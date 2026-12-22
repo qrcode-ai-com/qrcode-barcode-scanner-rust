@@ -25,7 +25,7 @@ An AppImage mounts itself with FUSE. Where FUSE is missing, as in most container
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 ./qrscan.AppImage label.png | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
@@ -71,7 +71,7 @@ How do I run the qrscan AppImage on Linux and scan an image with it? This is abo
 
 ## Which systems it runs on
 
-The file holds the static musl program of the 0.14.0 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
+The file holds the static musl program of the 0.14.1 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
 
 ## Update it
 
@@ -83,8 +83,8 @@ On a Linux machine of the target architecture, with `bash`, `coreutils`, `tar`, 
 
 | File | From |
 | --- | --- |
-| `qrcode-barcode-scanner-cli-0.14.0-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0) |
-| `qrcode-barcode-scanner-cli-0.14.0-<architecture>-unknown-linux-musl.tar.gz` | the same release |
+| `qrcode-barcode-scanner-cli-0.14.1-SHA256SUMS` | the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) |
+| `qrcode-barcode-scanner-cli-0.14.1-<architecture>-unknown-linux-musl.tar.gz` | the same release |
 | `appimagetool-<architecture>.AppImage` | [appimagetool 1.9.1](https://github.com/AppImage/appimagetool/releases/tag/1.9.1) |
 | `runtime-<architecture>` | [type2-runtime 20251108](https://github.com/AppImage/type2-runtime/releases/tag/20251108) |
 
@@ -125,7 +125,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.0 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The AppImage carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source. Its AppStream description is CC0-1.0.
+qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The AppImage carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source. Its AppStream description is CC0-1.0.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

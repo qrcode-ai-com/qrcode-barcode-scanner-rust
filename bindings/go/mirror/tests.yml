@@ -21,9 +21,9 @@ defaults:
     shell: bash
 
 env:
-  RELEASE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.14.0
-  RELEASE_VERSION: 0.14.0
-  SUMS_SHA256: 27e5b2c0cc8795ea51e9cb6d0846fcb358311ec097d7fa00e0804b95410a3e54
+  RELEASE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.14.1
+  RELEASE_VERSION: 0.14.1
+  SUMS_SHA256: 1e76d0efa9149e7765c80a070b164c71a7f792c2adf98f0e428669812358978e
   # The oldest engine the package accepts (SupportedEngine). It moves with that constant only.
   OLDEST_VERSION: 0.13.0
   OLDEST_CHECKSUMS: d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2
