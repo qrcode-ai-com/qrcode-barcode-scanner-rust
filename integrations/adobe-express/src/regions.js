@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { externalLink } from './dom.js';
 import { regionalTools, choices, defaults } from './regions-data.js';
 
 // Only bare language tags have a documented default. Retain the host region
@@ -50,12 +51,7 @@ export function updateTools(raw) {
   summary.textContent = 'QR Code AI · ' + name;
   for (const [label, url] of rows) {
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.textContent = label;
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    item.append(link);
+    item.append(externalLink(url, label));
     list.append(item);
   }
   block.hidden = false;

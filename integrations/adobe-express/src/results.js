@@ -25,6 +25,7 @@ const SYMBOLOGY_NAMES = {
   itf: 'ITF',
   data_bar: 'GS1 DataBar',
   data_bar_expanded: 'GS1 DataBar Expanded',
+  data_bar_limited: 'GS1 DataBar Limited',
   telepen: 'Telepen',
 };
 
@@ -59,6 +60,22 @@ export function visibleText(text) {
 }
 
 /**
+ * The address a decoded text opens, or null when it is not one whole http or https address. No
+ * other scheme becomes a link, and neither does an address with hidden characters in it, since
+ * those can make it look like another one.
+ */
+export function webAddress(text) {
+  const value = String(text).trim();
+  if (!/^https?:\/\/\S+$/i.test(value) || visibleText(value).hidden > 0) return null;
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * One row per detection, in report order. `matches` is true when an expected text was typed
  * and the decoded text equals it exactly, false when one was typed and differs, null otherwise.
  */
@@ -78,10 +95,14 @@ export function describeDetections(report, expected = '') {
       shown,
       hidden,
       lossy: content.charset === 'unknown',
+      link: content.charset === 'unknown' ? null : webAddress(text),
       matches: wanted === '' ? null : text === wanted,
     };
   });
 }
+
+/** Whether an image holds more codes than one report lists. */
+export const hasMoreCodes = (report) => report?.trace?.saturation?.detections === true;
 
 /** The state a finished scan of one image ends in: result, empty or inconclusive. */
 export function finalState(report) {

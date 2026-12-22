@@ -1,9 +1,9 @@
 name: integration-adobe-express
 
-# The Adobe Express add-on of integrations/adobe-express, checked the way its README describes:
+# The add-on for Adobe Express of integrations/adobe-express, checked the way its README describes:
 # installed from its own lockfile, built into the package Adobe Express takes (engine inlined by
 # integrations/wasm-inline into the scanner worker), rebuilt to compare the bytes, unit tested, run
-# in Playwright's Chromium with a stand-in for the add-on panel and a fake add-on SDK, judged by the
+# in Playwright's Chromium and Firefox with a stand-in for Adobe Express and a fake SDK, judged by the
 # repository's acceptance judge, and given its listing images. It uses the published WASM package:
 # nothing is built from this repository's Rust source, and nothing is uploaded to Adobe.
 on:
@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   adobe-express:
-    name: Adobe Express add-on · build, test in a stand-in panel
+    name: Add-on for Adobe Express · build, test in a stand-in panel
     runs-on: ubuntu-24.04
     # On an Apple Silicon laptop the build, the unit tests and the browser test took under a
     # minute on 21 November 2026; the browser download with its system packages takes longer here.
@@ -100,3 +100,29 @@ jobs:
             integrations/adobe-express/build
             ${{ runner.temp }}/receipts
           if-no-files-found: error
+
+  # Adobe reviews add-ons in Firefox too, and only there did a scan take many seconds on a busy Mac.
+  firefox:
+    name: Add-on for Adobe Express · Firefox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: integrations/adobe-express
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install from the lockfile
+        run: npm ci --ignore-scripts
+      - name: Install Playwright's Firefox
+        run: node node_modules/playwright/cli.js install --with-deps firefox
+      - name: Build the package
+        run: npm run build
+      - name: The package in Playwright's Firefox, in a stand-in panel
+        run: npm run test:express -- --browser firefox

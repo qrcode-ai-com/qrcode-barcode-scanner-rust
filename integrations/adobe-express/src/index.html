@@ -10,7 +10,7 @@
 <body>
   <main>
     <header class="brand">
-      <img src="panel-palm.png" width="40" height="40" alt="">
+      <span class="palm" aria-hidden="true"></span>
       <h1 data-i18n="title">QR Code &amp; Barcode Scanner</h1>
     </header>
     <div class="language">
@@ -19,38 +19,61 @@
     </div>
     <p data-i18n="intro">Check QR codes and barcodes before export</p>
 
-    <fieldset id="profile" data-value="full">
+    <fieldset id="profile" data-value="full" aria-describedby="profile-help">
       <legend data-i18n="profile">Profile</legend>
       <div class="segments">
-        <label><input type="radio" name="profile" value="full" checked> Full</label>
-        <label><input type="radio" name="profile" value="fast"> Fast</label>
-        <label><input type="radio" name="profile" value="frame"> Frame</label>
+        <label data-profile="full"><input type="radio" name="profile" value="full" checked> Full</label>
+        <label data-profile="fast"><input type="radio" name="profile" value="fast"> Fast</label>
+        <label data-profile="frame"><input type="radio" name="profile" value="frame"> Frame</label>
       </div>
-      <p class="help" data-i18n="profileHelp">Full reads the most and also scores QR codes. Fast suits clear images. Frame is the quickest.</p>
+      <p class="help" id="profile-help"></p>
+      <details id="compare-profiles">
+        <summary data-i18n="compareProfiles">Compare the profiles</summary>
+        <dl>
+          <dt>Full</dt><dd data-i18n="profileFull"></dd>
+          <dt>Fast</dt><dd data-i18n="profileFast"></dd>
+          <dt>Frame</dt><dd data-i18n="profileFrame"></dd>
+        </dl>
+      </details>
     </fieldset>
 
-    <label class="field" for="expected" data-i18n="expected">Expected text (optional)</label>
-    <input id="expected" dir="auto" type="text" autocomplete="off" spellcheck="false">
-    <p class="help" data-i18n="compare">Each code is compared with it, character for character.</p>
-
-    <div class="actions">
-      <button id="scan-page" data-i18n="scanPage" class="primary" type="button" disabled>Scan this page</button>
-      <button id="scan-document" data-i18n="scanPages" type="button" disabled>Scan first 20 pages</button>
-      <label id="choose-file" class="button" aria-disabled="true">
-        <span data-i18n="scanFile">Scan an image file</span>
-        <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled>
-      </label>
+    <div class="field">
+      <label for="expected" data-i18n="expected">Expected text (optional)</label>
+      <input id="expected" dir="auto" type="text" autocomplete="off" spellcheck="false" aria-describedby="expected-help">
+      <p class="help" id="expected-help" data-i18n="compare">Compare each result character by character.</p>
     </div>
 
-    <section id="result" data-state="loading" data-scan="0" aria-live="polite">
-      <p id="summary">Loading the scanner…</p>
+    <div class="start">
+      <div class="actions" id="actions">
+        <button id="scan-page" data-i18n="scanPage" class="primary" type="button" disabled>Scan this page</button>
+        <button id="scan-document" data-i18n="scanPages" type="button" disabled>Scan first 20 pages</button>
+        <button id="choose-file" data-i18n="scanFile" type="button" aria-describedby="file-help" disabled>Scan an image file</button>
+        <p class="help" id="file-help"></p>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <p class="progress-text"><span id="progress-label"></span> <span id="progress-count"></span></p>
+        <div id="progress-bar" role="progressbar" aria-labelledby="progress-label"><span></span></div>
+        <button id="cancel" data-i18n="cancel" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <p id="summary" class="visually-hidden" role="status"></p>
+    <section id="result" data-state="loading" data-scan="0" aria-labelledby="result-title">
+      <p class="help" id="loading" data-i18n="loading">Loading the scanner…</p>
+      <div id="notices"></div>
+      <div class="result-head" id="result-head" hidden>
+        <h2 id="result-title"></h2>
+        <button id="clear" class="quiet" data-i18n="clear" type="button">Clear results</button>
+      </div>
       <div id="items"></div>
+      <div id="notes"></div>
     </section>
 
-    <details id="report">
+    <details id="report" hidden>
       <summary data-i18n="show">Full report</summary>
       <p class="help" id="report-image" dir="auto"></p>
-      <pre dir="ltr" id="report-json" data-scan="0" data-profile=""></pre>
+      <pre dir="ltr" id="report-json" data-scan="0" data-profile="" tabindex="0" role="region"></pre>
     </details>
 
     <details id="web-tools" hidden>
@@ -60,7 +83,7 @@
 
     <footer>
       <p id="about" data-i18n="about" data-package="" data-version="" data-wasm-sha256="" data-engine-version="">By QR Code AI. Decoding runs in this panel. The scanner keeps no scan history.</p>
-      <p><span data-i18n="source">MIT AND Apache-2.0</span> <span class="source" dir="ltr">github.com/qrcode-ai-com/qrcode-barcode-scanner-rust</span></p>
+      <p><span data-i18n="source">MIT AND Apache-2.0</span> <span id="source" dir="ltr"></span></p>
     </footer>
   </main>
 </body>
