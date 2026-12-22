@@ -26,8 +26,9 @@ inline style, the one stylesheet, the declared guide poster, canonical URL, tran
 viewport and color-scheme declarations, a title of 50 to 60 characters and a description of 140 to
 160, no two alike. The one <script> a page holds is a block of JSON-LD data, which no browser runs:
 it is written from site.json and compared with it. Each picture is a file of assets/ that a page
-shows with its true size and a text alternative, and site.json names the picture of this repository
-it was made from. Each internal link and anchor resolves in the staged tree, every page is linked
+shows with its true size and a text alternative. site.json names the picture of this repository it
+comes from: the same bytes, or a smaller copy that scripts/build-publisher-pictures.py makes again
+when that source changes. Each internal link and anchor resolves in the staged tree, every page is linked
 from another one, no page holds more than ten links to qrcode-ai.com, and each external link is a
 file of this repository at REV or appears in a file of this repository outside
 distribution/publisher and this program (or in site.json, as the skill's release or in its short list
@@ -107,23 +108,41 @@ def source_of(commit, root):
     named = {"site.json", "site.css", "REPOSITORY.md", "assets/favicon.ico", config["not_found"]["source"]}
     named.update(page["source"] for page in config["pages"])
     named.update(page["poster"][1:] for page in config["pages"] if "poster" in page)
-    named.update(config["pictures"])
+    named.update(path for path, picture in config["pictures"].items() if "size" in picture)
     for path in files:
         if path not in named and not path.startswith("mirror/"):
             raise Refused(f"{SOURCE}/{path} is neither a page of site.json nor a file the stage uses")
     for path in sorted(named - set(files)):
         raise Refused(f"{SOURCE}/{path} is missing at {commit}")
-    for path in sorted(named):
+    files.update(originals(config["pictures"], commit, root))
+    for path in sorted(named | set(config["pictures"])):
         if path.endswith((".jpg", ".png", ".webp")):
             picture_size(path, files[path])
             if len(files[path]) > HEAVIEST_PICTURE:
                 raise Refused(f"{path} weighs {len(files[path])} bytes, more than {HEAVIEST_PICTURE}")
     if not files["assets/favicon.ico"].startswith(b"\0\0\1\0"):
         raise Refused("assets/favicon.ico is not an icon file")
-    for path, original in sorted(config["pictures"].items()):
-        if not exists(commit, original, root):
-            raise Refused(f"{path} says it was made from {original}, which is not in this repository at {commit}")
     return files, config
+
+
+def originals(pictures, commit, root):
+    """The PICTURES served as they are in this repository, once the reduced ones prove up to date."""
+    files = {}
+    for path, picture in sorted(pictures.items()):
+        try:
+            original = git("show", f"{commit}:{picture['from']}", root=root)
+        except subprocess.CalledProcessError as error:
+            raise Refused(f"{path} comes from {picture['from']}, which is not in this repository at {commit}") from error
+        if "size" not in picture:
+            files[path] = original
+        elif picture.get("made") != made_from(original, picture):
+            raise Refused(f"{path} is older than {picture['from']}: run scripts/build-publisher-pictures.py")
+    return files
+
+
+def made_from(original, picture):
+    """The digest build-publisher-pictures.py records: the source's bytes, the region and the size."""
+    return sha256(original + json.dumps([picture.get("region"), picture["size"]]).encode())
 
 
 def picture_size(path, data):
@@ -916,8 +935,13 @@ def self_test(archive):
                                                              source["pages/privacy.html"].decode()).encode()}),
                 dict(config, pages=short), commit, ROOT), "a title of")
             refused("a picture that no page shows", lambda: check_pages(
-                files, dict(config, pictures=dict(config["pictures"], **{"assets/unused.webp": "README.md"})), commit, ROOT),
+                files, dict(config, pictures=dict(config["pictures"], **{"assets/unused.webp": {"from": "README.md"}})), commit, ROOT),
                 "no page shows assets/unused.webp")
+            card = config["pictures"][CARD[1:]]
+            refused("a picture older than its source", lambda: originals({CARD[1:]: dict(card, made="0" * 64)}, commit, ROOT),
+                    "is older than")
+            refused("a picture from a file that is not here", lambda: originals({"assets/x.webp": {"from": "no/such.png"}}, commit, ROOT),
+                    "which is not in this repository")
             refused("a file that is not a picture", lambda: picture_size("assets/x.webp", b"RIFF"), "not a readable WEBP")
             refused("an event handler", with_index(index.replace("<main ", '<main onclick="x()" ')), "a onclick attribute")
             refused("a second stylesheet",

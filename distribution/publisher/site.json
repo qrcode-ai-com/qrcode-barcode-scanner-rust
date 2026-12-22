@@ -83,23 +83,103 @@
     "description": "This address holds no page of the QR code and barcode scanner site."
   },
   "pictures": {
-    "assets/icon-96.png": "integrations/openclaw/assets/icon.png",
-    "assets/apple-touch-icon.png": "integrations/openclaw/assets/icon.png",
-    "assets/card.jpg": "docs/assets/canva/dispatch-parcel.webp",
-    "assets/parcel.webp": "docs/assets/canva/dispatch-parcel.webp",
-    "assets/firefox.webp": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
-    "assets/joomla.webp": "integrations/joomla/listing-assets/module-visitor.png",
-    "assets/wordpress.webp": "integrations/wordpress/directory-assets/screenshot-1.png",
-    "assets/canva-panel.webp": "integrations/canva/examples/packing-label/read-results.jpg",
-    "assets/adobe-express.webp": "integrations/adobe-express/media/screenshot-light.png",
-    "assets/photoshop.webp": "integrations/photoshop-uxp/media/screenshot-light.png",
-    "assets/vscode.webp": "integrations/vscode/images/scan-result-light.png",
-    "assets/obsidian.webp": "integrations/obsidian/media/scan-in-a-note.gif",
-    "assets/jupyterlab.webp": "integrations/jupyterlab/media/scanner-panel.png",
-    "assets/napari.webp": "integrations/napari/media/napari-window.png",
-    "assets/comfyui.webp": "integrations/comfyui/media/check-a-qr-code.png",
-    "assets/agents.webp": "integrations/agent-plugin/assets/amp/mixed.webp",
-    "assets/http.webp": "distribution/http/media/upload-page.png"
+    "assets/icon-96.png": {
+      "from": "integrations/openclaw/assets/icon.png",
+      "size": [96, 96],
+      "made": "d2cb829ef1ddd015be385af7abc30f9ad91728ca65cb58025d749bf0a84b1df6"
+    },
+    "assets/apple-touch-icon.png": {
+      "from": "integrations/openclaw/assets/icon.png",
+      "size": [180, 180],
+      "made": "617b56cf5ed12f8693add3961eec407eeb48e0cdd8eb53b4c84bdbb1ab3bb460"
+    },
+    "assets/card.jpg": {
+      "from": "docs/assets/canva/dispatch-parcel.webp",
+      "region": [0, 0.283, 1],
+      "size": [1200, 630],
+      "made": "c3be7508e1aef4b8c4a1401402da8ec92ed12ff8c63ade54c2168ba6df309524"
+    },
+    "assets/parcel.webp": {
+      "from": "docs/assets/canva/dispatch-parcel.webp",
+      "region": [0, 0.081, 1],
+      "size": [900, 900],
+      "made": "fcdd2373a3c4a801e4565cc52338e7e7775778538e87d86c9cb5ce401741d82d"
+    },
+    "assets/firefox.webp": {
+      "from": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
+      "region": [0.18, 0.075, 0.82],
+      "size": [720, 450],
+      "made": "163e7ce86b40bf635c08abee861cd8e1b55cafd45ef4cc339fd73d9d8616bedf"
+    },
+    "assets/joomla.webp": {
+      "from": "integrations/joomla/listing-assets/module-visitor.png",
+      "region": [0.0, 0.0, 1.0],
+      "size": [720, 450],
+      "made": "7d710d6563d5bf9755ed7a7a58788225b63deb5a3f93c4328107c223f107e551"
+    },
+    "assets/wordpress.webp": {
+      "from": "integrations/wordpress/directory-assets/screenshot-1.png",
+      "region": [0.148, 0.022, 0.703],
+      "size": [720, 450],
+      "made": "759268fe9e0f7b2f28d506f84d5ea0b9bc5565b1ef747583fc45269e9e55b277"
+    },
+    "assets/canva-panel.webp": {
+      "from": "integrations/canva/examples/packing-label/read-results.jpg",
+      "region": [0.0, 0.0, 1.0],
+      "size": [720, 450],
+      "made": "db76c9cb19fbc9825521bd50a33160752bf5c2db5a0bf413dc65a1ab82ded588"
+    },
+    "assets/adobe-express.webp": {
+      "from": "integrations/adobe-express/media/screenshot-light.png",
+      "size": [720, 450],
+      "made": "a012cc1ebd4ea24a8878b28e1cce38f9d9f192c1f2b967eea48a563a83aeeeb2"
+    },
+    "assets/photoshop.webp": {
+      "from": "integrations/photoshop-uxp/media/screenshot-light.png",
+      "size": [720, 450],
+      "made": "75103a288f2fac3f9fb531f7bbbb42c8b2b69d9ce1e7b0360f429b4be2481579"
+    },
+    "assets/vscode.webp": {
+      "from": "integrations/vscode/images/scan-result-light.png",
+      "region": [0.156, 0.0, 0.843],
+      "size": [720, 450],
+      "made": "992a75c95aaa5128de22e93d5ed64602c442a1489565a8ae488b0373833c3f54"
+    },
+    "assets/obsidian.webp": {
+      "from": "integrations/obsidian/media/scan-in-a-note.gif",
+      "region": [0.213, 0.113, 0.786],
+      "size": [720, 450],
+      "made": "427f1386df3a48bf45db2f1bbc1920016904247d9dcd4cda87e46df6a1793808"
+    },
+    "assets/jupyterlab.webp": {
+      "from": "integrations/jupyterlab/media/scanner-panel.png",
+      "region": [0.199, 0.07, 0.625],
+      "size": [720, 450],
+      "made": "8d870f7a7d6f2103689014eab17c90c8c7d9ac32a387e68193e983913dd0af08"
+    },
+    "assets/napari.webp": {
+      "from": "integrations/napari/media/napari-window.png",
+      "region": [0.208, 0.144, 0.666],
+      "size": [720, 450],
+      "made": "01c7dfaebc62094b330b3cb15021b86e22bc4005597a32e3e2cd2301db5a9ccd"
+    },
+    "assets/comfyui.webp": {
+      "from": "integrations/comfyui/media/check-a-qr-code.png",
+      "region": [0.301, 0.0, 0.696],
+      "size": [720, 450],
+      "made": "08c7fc778cf34951cf1a665a31fa8b171a01a820a7c042a485480189dea7706d"
+    },
+    "assets/agents.webp": {
+      "from": "integrations/agent-plugin/assets/amp/mixed.webp",
+      "size": [720, 450],
+      "made": "e7dd2a9e6a4786df33c9bce193b0959de737745afe478be01bbd866f523474e7"
+    },
+    "assets/http.webp": {
+      "from": "distribution/http/media/upload-page.png",
+      "region": [0.083, 0.0, 0.916],
+      "size": [720, 450],
+      "made": "7c6171de6d202852eba24a82c94b3bf5bec80cee48e031ffd8b4ae9af2db3e4e"
+    }
   },
   "skill": {
     "name": "qrcode-barcode-scanner",

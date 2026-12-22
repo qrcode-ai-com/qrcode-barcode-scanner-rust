@@ -27,7 +27,8 @@ Pages at <https://qrcode-ai-com.github.io/>:
 
 The site runs no scripts and has no cookies, no analytics and no external fonts. Each page holds one
 block of structured data, which a browser does not run. The pictures are smaller copies of pictures
-of the engine repository; `distribution/publisher/site.json` names the original of each one.
+of the engine repository: `distribution/publisher/site.json` names the original of each one, and
+`scripts/build-publisher-pictures.py` makes a copy again when its original changes.
 
 The store listings prepared for the scanner's [browser extension](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/browser-extension/README.md) point to the pages of this site. The engine of that extension also runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner browser extension guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and the [barcode scanner browser extension guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension) explain the extension for each use. If a page is unavailable, the extension's README remains the reference.
 
