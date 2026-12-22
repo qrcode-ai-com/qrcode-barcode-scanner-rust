@@ -3,7 +3,7 @@
 Eight colourful photographs to try the scanner on: a parcel, a gig poster, a can, a cafe card, a boarding pass, a cosmetic carton, a museum placard and a market table. Every code in them is real and reads with its exact text.
 
 <p align="center">
-  <img src="scan-tour.webp" alt="The eight scenes one after the other. In each one the scanner outlines and numbers the codes, and their formats and texts appear below: five codes on the market table, two on the parcel and one in each of the six other scenes" width="100%">
+  <img src="../brand/scenes-tour.webp" alt="The eight scenes one after the other. In each one the scanner outlines and numbers the codes, and their formats and texts appear below: five codes on the market table, two on the parcel and one in each of the six other scenes" width="100%">
 </p>
 
 | Scene | Picture | Colour | Codes and exact text |
