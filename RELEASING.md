@@ -1452,7 +1452,12 @@ npm then serves.
 8. **Glama**, staged from `main`.
 9. **Records.** `distribution/README.md`, the agent integrations of `README.md`
    and the dated paragraphs of this file name what is public. Write them last,
-   from what each destination serves.
+   from what each destination serves. In the same pull request, move the skill
+   of `distribution/publisher/site.json` (version, release, archive, sha256 and
+   revision) and the pages of that folder that name it.
+10. **Publisher site**, staged from `main` after that merge, as
+    `distribution/publisher/REPOSITORY.md` says. Its index serves the skill to
+    `npx skills add https://qrcode-ai-com.github.io`, and nothing else moves it.
 
 ### Files attached to an agents release
 
