@@ -136,6 +136,12 @@ mint registry tokens). Every privileged job must:
                Its preflight must prove the protected environment exists before
                scheduling publication. Other registry jobs keep v* and their
                existing environment/inspector rules.
+  Automation   npm-automation-publish.yml > publish uploads the n8n, Node-RED and
+               Activepieces packages on automation-v* tags, in the protected
+               environment npm-automation, under the same contract as MCP
+               (NPM_ADAPTERS holds one row for each): its own gate, inspector
+               and receipt, three archives packed once, every version npm
+               already serves compared before the first upload.
   MCP Registry  mcp-registry-publish.yml > publish is a manual main-only
                exception to list the inspected, already published npm
                adapter. It requires its separate protected environment,
@@ -340,6 +346,14 @@ MCP_PREFLIGHT_RUN = ('python3 scripts/mcp-release.py preflight --ref "$GITHUB_RE
 MCP_REINSPECT_RUN = ('python3 scripts/mcp-release.py inspect "$PWD"/npm-mcp/*.tgz --strict '
                     '--receipt "$PWD/npm-mcp/receipt.json" --expected-receipt "$MCP_RECEIPT_SHA256" '
                     '--record "$RUNNER_TEMP/npm-inspected.sha256"')
+AUTOMATION_JOB = ("npm-automation-publish.yml", "publish")
+AUTOMATION_GUARD = "startsWith(github.ref, 'refs/tags/automation-v')"
+AUTOMATION_GATE_RUN = 'python3 scripts/automation-release.py gate --ref "$GITHUB_REF" --environment npm-automation'
+AUTOMATION_PREFLIGHT_RUN = ('python3 scripts/automation-release.py preflight --ref "$GITHUB_REF" --event '
+                            '"$GITHUB_EVENT_NAME" --mode "$AUTOMATION_MODE" --github-output "$GITHUB_OUTPUT"')
+AUTOMATION_REINSPECT_RUN = ('python3 scripts/automation-release.py inspect "$PWD"/npm-automation/*.tgz --strict '
+                            '--receipt "$PWD/npm-automation/receipt.json" --expected-receipt '
+                            '"$AUTOMATION_RECEIPT_SHA256" --record "$RUNNER_TEMP/npm-inspected.sha256"')
 MCP_REGISTRY_JOB = ("mcp-registry-publish.yml", "publish")
 MCP_REGISTRY_GUARD = "github.ref == 'refs/heads/main'"
 MCP_REGISTRY_CONTEXT = (MCP_REGISTRY_GUARD + " && github.event_name == 'workflow_dispatch'"
@@ -598,6 +612,27 @@ MCP_PUBLISH_LINES = (
     'esac',
     'cat "$RUNNER_TEMP/mcp-publication.json" >> "$GITHUB_STEP_SUMMARY"',
 )
+AUTOMATION_PUBLISH_LINES = (
+    "set -euo pipefail", "shopt -s nullglob", *NPM_OPERAND_CHECK,
+    'tarballs=("$PWD"/npm-automation/*.tgz)',
+    'if [ "${#tarballs[@]}" -ne 3 ]; then exit 1; fi',
+    'for tgz in "${tarballs[@]}"; do',
+    'python3 scripts/automation-release.py registry "$tgz" --out "$RUNNER_TEMP/automation-publication"',
+    'done',
+    'for tgz in "${tarballs[@]}"; do',
+    'state=$(python3 scripts/automation-release.py registry "$tgz" --out "$RUNNER_TEMP/automation-publication")',
+    'case "$state" in',
+    'present) echo "$tgz: existing matching bytes; no OIDC upload was exercised." ;;',
+    'missing)',
+    'inspected "$tgz"',
+    'npm publish "$tgz" --access public --ignore-scripts --provenance --registry=https://registry.npmjs.org',
+    'python3 scripts/automation-release.py registry "$tgz" --out "$RUNNER_TEMP/automation-publication" --uploaded',
+    ';;',
+    '*) echo "::error::unknown registry state"; exit 1 ;;',
+    'esac',
+    'done',
+    'cat "$RUNNER_TEMP"/automation-publication/*.json >> "$GITHUB_STEP_SUMMARY"',
+)
 # How a publishing step, its re-inspection and OPERAND_PROOF spell a tarball
 # path (shell words, quotes kept): from "$PWD" (or GITHUB_WORKSPACE,
 # RUNNER_TEMP) or a literal /…, never relative, and the same in all three.
@@ -643,6 +678,31 @@ MCP_OPERAND_PROOF_RUN = "\n".join((
     '''' "$(npm root -g)/npm/node_modules/npm-package-arg" "${tarballs[@]}"''',
 ))
 
+AUTOMATION_OPERAND_PROOF_RUN = MCP_OPERAND_PROOF_RUN.replace("/npm-mcp/", "/npm-automation/").replace("-ne 1", "-ne 3")
+# The npm packages with their own version, tag family and protected environment.
+# `script` holds every command of the release, `variable` starts the names of its
+# environment variables, `folder` is where the qualified archives are downloaded.
+NPM_ADAPTERS = {
+    MCP_JOB: {
+        "code": "mcp-contract", "script": "mcp-release.py", "variable": "MCP", "folder": "npm-mcp",
+        "environment": "npm-agents", "guard": MCP_GUARD, "gate": MCP_GATE_RUN, "preflight": MCP_PREFLIGHT_RUN,
+        "reinspect": MCP_REINSPECT_RUN, "publish": MCP_PUBLISH_LINES, "proof": MCP_OPERAND_PROOF_RUN,
+    },
+    AUTOMATION_JOB: {
+        "code": "automation-contract", "script": "automation-release.py", "variable": "AUTOMATION",
+        "folder": "npm-automation", "environment": "npm-automation", "guard": AUTOMATION_GUARD,
+        "gate": AUTOMATION_GATE_RUN, "preflight": AUTOMATION_PREFLIGHT_RUN, "reinspect": AUTOMATION_REINSPECT_RUN,
+        "publish": AUTOMATION_PUBLISH_LINES, "proof": AUTOMATION_OPERAND_PROOF_RUN,
+    },
+}
+# The re-inspection that writes NPM_RECORD: the program and its command.
+PACKAGE_INSPECTOR = ("package-inspect.py", "archive")
+
+
+def npm_inspector(adapter) -> tuple:
+    return (adapter["script"], "inspect") if adapter else PACKAGE_INSPECTOR
+
+
 # Steps that can restore a cache into a job whose outputs are published: these
 # actions whatever their inputs (mlugg/setup-zig restores its Zig tarball under
 # a fixed key even with use-cache false, and a hit skips the signature check),
@@ -660,6 +720,7 @@ INSPECTION = {
     DOTNET_JOB: "pack",
     RUBY_JOB: "pack",
     MCP_JOB: "pack",
+    AUTOMATION_JOB: "pack",
     MCP_REGISTRY_JOB: "verify",
     OCI_JOB: "inspect",
     PAGES_JOB: "build",
@@ -681,6 +742,7 @@ CONSUMERS = {
     DOTNET_JOB: {"preflight", "binding", "natives", "consumer"},
     RUBY_JOB: {"preflight", "binding", "natives", "consumer"},
     MCP_JOB: {"preflight", "consume", "operand-proof"},
+    AUTOMATION_JOB: {"preflight", "consume", "operand-proof"},
     MCPB_JOB: {"consume", "offline"},
     HTTP_JOB: {"consume", "rehearse"},
     SWIFT_JOB: {"satellite", "consumer"},
@@ -1133,22 +1195,20 @@ def _operand_check_problems(lines: list) -> list:
     return problems
 
 
-def _records_operands(line: str, mcp: bool = False) -> bool:
+def _records_operands(line: str, inspector: tuple = PACKAGE_INSPECTOR) -> bool:
     """LINE re-inspects archives under --strict and writes the record the operand check reads."""
     words = _words(line)
-    inspector = r"mcp-release\.py\s+inspect\b" if mcp else r"package-inspect\.py\s+archive\b"
-    if not re.search(inspector, line) or "--strict" not in words or "--record" not in words:
+    if not re.search(r"\s+".join(map(re.escape, inspector)) + r"\b", line) or "--strict" not in words or "--record" not in words:
         return False
     return words[words.index("--record") + 1:][:1] == [NPM_RECORD]
 
 
-def _recorded_paths(line: str, mcp: bool = False) -> list:
+def _recorded_paths(line: str, inspector: tuple = PACKAGE_INSPECTOR) -> list:
     """The archives a re-inspection LINE names, as spelled (quotes kept): the
-    words after `package-inspect.py archive` up to its first option."""
+    words after INSPECTOR (`package-inspect.py archive`) up to its first option."""
     words = line.split()
     for i, word in enumerate(words[:-1]):
-        inspector, command = ("mcp-release.py", "inspect") if mcp else ("package-inspect.py", "archive")
-        if word.endswith(inspector) and words[i + 1] == command:
+        if word.endswith(inspector[0]) and words[i + 1] == inspector[1]:
             return list(itertools.takewhile(lambda w: not w.startswith("-"), words[i + 2:]))
     return []
 
@@ -1374,7 +1434,7 @@ def _artifact_lineage(wf: dict, job_id: str) -> list:
     return lineage
 
 
-def _operand_spelling_problems(steps: list, needs: list, wf: dict, mcp: bool = False) -> list:
+def _operand_spelling_problems(steps: list, needs: list, wf: dict, inspector: tuple = PACKAGE_INSPECTOR) -> list:
     """Why an npm publishing job does not spell its tarball paths absolute and
     identically where its publishing step takes them, where its re-inspection
     records them and where OPERAND_PROOF parses them, or does not need that
@@ -1389,8 +1449,8 @@ def _operand_spelling_problems(steps: list, needs: list, wf: dict, mcp: bool = F
                         "the npm that publishes it (npm reads a relative dir/file.tgz as a GitHub repository)")
     taken = sorted({path for step in steps if _runs_npm_publish({"steps": [step]})
                     for path in _tarball_paths(_code_lines(step.get("run")))})
-    recorded = sorted({path for step in steps for line in _code_lines(step.get("run")) if _records_operands(line, mcp)
-                       for path in _recorded_paths(line, mcp)})
+    recorded = sorted({path for step in steps for line in _code_lines(step.get("run")) if _records_operands(line, inspector)
+                       for path in _recorded_paths(line, inspector)})
     parsed = sorted({path for step in _steps(proof) for path in _tarball_paths(_code_lines(step.get("run")))}) \
         if isinstance(proof, dict) else []
     if not taken:
@@ -1408,9 +1468,10 @@ def _operand_spelling_problems(steps: list, needs: list, wf: dict, mcp: bool = F
     return problems
 
 
-def _operand_proof_problems(wf: dict, publishers: list, mcp: bool = False) -> list:
+def _operand_proof_problems(wf: dict, publishers: list, expected_proof: str = OPERAND_PROOF_RUN) -> list:
     """(message, step index or -1) for each way OPERAND_PROOF falls short of
-    parsing every operand of PUBLISHERS with their npm, hermetically; [] when it
+    parsing every operand of PUBLISHERS with their npm, hermetically, by
+    running exactly EXPECTED_PROOF; [] when it
     does not, or when the workflow has no such job (each publisher's `needs`
     finding names it)."""
     proof = wf["jobs"].get(OPERAND_PROOF)
@@ -1447,7 +1508,6 @@ def _operand_proof_problems(wf: dict, publishers: list, mcp: bool = False) -> li
             out.append((f"does not download {missing} as {publisher} does: the proof reads their files at their "
                         "paths", -1))
     node = max((i for i, step in enumerate(steps) if _uses(step)[0] == "actions/setup-node"), default=None)
-    expected_proof = MCP_OPERAND_PROOF_RUN if mcp else OPERAND_PROOF_RUN
     run = [i for i, step in enumerate(steps) if set(step) <= {"name", "run"} and
            _block(step.get("run")) == expected_proof]
     printed = [i for i, step in enumerate(steps) if set(step) <= {"name", "run"} and
@@ -1893,18 +1953,18 @@ def _ruby_contract_problems(wf, publisher, first_publish):
     return out
 
 
-def _mcp_contract_problems(wf: dict, publisher: dict, first_publish: int) -> list:
-    """One independent adapter publisher; no other job gains its tag or environment."""
-    out = []
+def _npm_adapter_contract_problems(wf: dict, publisher: dict, first_publish: int, row: dict) -> list:
+    """One independent npm publisher, held to its ROW of NPM_ADAPTERS; no other job gains its tag or environment."""
+    out, artifact = [], f"{row['folder']}-qualified"
 
     def fail(message, index=-1):
-        out.append(("mcp-contract", message, index))
+        out.append((row["code"], message, index))
 
     jobs, steps = wf["jobs"], _steps(publisher)
     expected_env = {
-        "MCP_RECEIPT_SHA256": "${{ needs.pack.outputs.receipt_sha256 }}",
-        "NPM_CONFIG_USERCONFIG": "${{ github.workspace }}/.mcp-empty-user.npmrc",
-        "NPM_CONFIG_GLOBALCONFIG": "${{ github.workspace }}/.mcp-empty-global.npmrc",
+        f"{row['variable']}_RECEIPT_SHA256": "${{ needs.pack.outputs.receipt_sha256 }}",
+        "NPM_CONFIG_USERCONFIG": f"${{{{ github.workspace }}}}/.{row['variable'].lower()}-empty-user.npmrc",
+        "NPM_CONFIG_GLOBALCONFIG": f"${{{{ github.workspace }}}}/.{row['variable'].lower()}-empty-global.npmrc",
     }
     if publisher.get("env") != expected_env:
         fail("bind the receipt to pack's digest and use only the empty npm credential configurations")
@@ -1923,21 +1983,21 @@ def _mcp_contract_problems(wf: dict, publisher: dict, first_publish: int) -> lis
                 fail(f"{job_name} steps may not skip or ignore release checks")
     preflight = jobs.get("preflight", {})
     if preflight.get("outputs") != {"publish_allowed": "${{ steps.preflight.outputs.publish_allowed }}"} or not any(
-            step.get("id") == "preflight" and _block(step.get("run")) == MCP_PREFLIGHT_RUN and
-            step.get("env") == {"MCP_MODE": "${{ inputs.mode || 'inspect' }}"}
+            step.get("id") == "preflight" and _block(step.get("run")) == row["preflight"] and
+            step.get("env") == {f"{row['variable']}_MODE": "${{ inputs.mode || 'inspect' }}"}
             for step in _steps(preflight)):
         fail("preflight must check the real environment before the privileged job can be scheduled")
     pack = jobs.get("pack", {})
     if pack.get("outputs") != {"receipt_sha256": "${{ steps.pack.outputs.receipt_sha256 }}"} or not any(
             step.get("id") == "pack" and _block(step.get("run")) ==
-            'python3 scripts/mcp-release.py pack --out "$RUNNER_TEMP/npm-mcp" --github-output "$GITHUB_OUTPUT"'
+            f'python3 scripts/{row["script"]} pack --out "$RUNNER_TEMP/{row["folder"]}" --github-output "$GITHUB_OUTPUT"'
             for step in _steps(pack)):
         fail("pack must emit the digest of the one inspected producer receipt")
-    if not any(set(step) <= {"name", "run"} and _block(step.get("run")) == MCP_REINSPECT_RUN
+    if not any(set(step) <= {"name", "run"} and _block(step.get("run")) == row["reinspect"]
                for step in steps[:first_publish]):
-        fail("re-inspect the seven source files and producer receipt before any npm upload")
+        fail("re-inspect the qualified files and producer receipt before any npm upload")
     upload_steps = [step for step in steps if _runs_npm_publish({"steps": [step]})]
-    if len(upload_steps) != 1 or tuple(_code_lines(upload_steps[0].get("run"))) != MCP_PUBLISH_LINES:
+    if len(upload_steps) != 1 or tuple(_code_lines(upload_steps[0].get("run"))) != row["publish"]:
         fail("publish exactly the inspected missing archive; existing bytes never claim an OIDC upload")
     empty_config = '\n'.join((
         'test "$(npm --version)" = 11.19.1',
@@ -1949,15 +2009,15 @@ def _mcp_contract_problems(wf: dict, publisher: dict, first_publish: int) -> lis
         fail("pin npm11.19.1 and refuse static credentials before publishing")
     uploads = [(name, step.get("with", {})) for name, job in jobs.items() for step in _steps(job)
                if _uses(step)[0] == "actions/upload-artifact" and
-               (step.get("with") or {}).get("name") == "npm-mcp-qualified"]
-    if uploads != [("pack", {"name": "npm-mcp-qualified", "path": "${{ runner.temp }}/npm-mcp/",
+               (step.get("with") or {}).get("name") == artifact]
+    if uploads != [("pack", {"name": artifact, "path": f"${{{{ runner.temp }}}}/{row['folder']}/",
                              "if-no-files-found": "error", "retention-days": "14"})]:
-        fail("only pack may upload the qualified MCP archive and receipt, without overwrite")
+        fail("only pack may upload the qualified archives and receipt, without overwrite")
     for name, job in jobs.items():
         for step in _steps(job):
             given = step.get("with", {})
-            if _uses(step)[0] == "actions/download-artifact" and given.get("name") == "npm-mcp-qualified" and \
-                    given != {"name": "npm-mcp-qualified", "path": "npm-mcp", "digest-mismatch": "error"}:
+            if _uses(step)[0] == "actions/download-artifact" and given.get("name") == artifact and \
+                    given != {"name": artifact, "path": row["folder"], "digest-mismatch": "error"}:
                 fail(f"{name} must download the same qualified archive with digest mismatch refused")
             if _uses(step)[0] == "actions/upload-artifact" and "overwrite" in given:
                 fail(f"{name} may not overwrite an artifact")
@@ -2316,7 +2376,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
         out.append(Finding(workflow, job_id, code, message, step))
 
     oci = (workflow, job_id) == OCI_JOB
-    mcp = (workflow, job_id) == MCP_JOB
+    adapter = NPM_ADAPTERS.get((workflow, job_id))
     dotnet = (workflow, job_id) == DOTNET_JOB
     ruby = (workflow, job_id) == RUBY_JOB
     mcp_registry = (workflow, job_id) == MCP_REGISTRY_JOB
@@ -2325,7 +2385,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     plugin = PYPI_PLUGINS.get((workflow, job_id))
     http = (workflow, job_id) == HTTP_JOB
     swift = (workflow, job_id) == SWIFT_JOB
-    guard = (MCP_REGISTRY_GUARD if mcp_registry else PAGES_GUARD if pages else MCP_GUARD if mcp
+    guard = (MCP_REGISTRY_GUARD if mcp_registry else PAGES_GUARD if pages else adapter["guard"] if adapter
              else OCI_GUARD if oci else MCPB_GUARD if mcpb else HTTP_GUARD if http
              else pypi_plugin(plugin)["guard"] if plugin else SWIFT_GUARD if swift else GUARD)
     condition_check = _conjunct(job.get("if"), {guard})
@@ -2344,7 +2404,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     env = job.get("environment")
     env_name = env.get("name") if isinstance(env, dict) else env
     allowed_environments = ({"mcp-registry"} if mcp_registry else {"github-pages"} if pages
-                            else {"npm-agents"} if mcp else {"nuget"} if dotnet else {"rubygems"} if ruby else {"container"} if oci
+                            else {adapter["environment"]} if adapter else {"nuget"} if dotnet else {"rubygems"} if ruby else {"container"} if oci
                             else {"mcpb"} if mcpb else {"container-http"} if http
                             else {plugin["environment"]} if plugin else {"swift"} if swift else ENVIRONMENTS)
     if env_name not in allowed_environments:
@@ -2458,7 +2518,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
             flag("floating-rust", f"{level} env RUST_TOOLCHAIN {value!r} is not an exact x.y.z")
     checkout = next((i for i, step in enumerate(steps) if _uses(step)[0] == "actions/checkout"), None)
     gate = steps[checkout + 1] if checkout is not None and checkout + 1 < len(steps) else {}
-    required_gate = (MCP_REGISTRY_PUBLISH_RUN if mcp_registry else MCP_GATE_RUN if mcp
+    required_gate = (MCP_REGISTRY_PUBLISH_RUN if mcp_registry else adapter["gate"] if adapter
                      else OCI_GATE_RUN if oci else MCPB_GATE_RUN if mcpb else HTTP_GATE_RUN if http
                      else plugin["gate"] if plugin else SWIFT_GATE_RUN if swift else GATE_RUN)
     # The Pages deployment checks nothing out and runs no script: its contract holds its one step.
@@ -2475,8 +2535,8 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     if ruby:
         for code, message, index in _ruby_contract_problems(wf, job, first_publish):
             flag(code, message, index)
-    if mcp:
-        for code, message, index in _mcp_contract_problems(wf, job, first_publish):
+    if adapter:
+        for code, message, index in _npm_adapter_contract_problems(wf, job, first_publish, adapter):
             flag(code, message, index)
     if mcpb:
         for code, message, index in _mcpb_contract_problems(wf, job):
@@ -2496,11 +2556,11 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
         flag("reinspect", "must run `package-inspect.py archive … --strict` on the downloaded artifact before the "
                           "first publishing step (the versions gate does not prove the bytes a sibling job built)")
     if any(_invokes(line, "npm", NPM_UPLOAD) for step in steps for line in _code_lines(step.get("run"))) and not any(
-            _records_operands(line, mcp) for step in steps[:first_publish] for line in _code_lines(step.get("run"))):
+            _records_operands(line, npm_inspector(adapter)) for step in steps[:first_publish] for line in _code_lines(step.get("run"))):
         flag("npm-operand", f"re-inspect with `package-inspect.py archive … --strict --record \"{NPM_RECORD}\"` "
                             "before the first publishing step: the operand check reads that record")
     if _runs_npm_publish(job):
-        for message in _operand_spelling_problems(steps, needs, wf, mcp):
+        for message in _operand_spelling_problems(steps, needs, wf, npm_inspector(adapter)):
             flag("npm-operand", message)
     if (workflow, job_id) == CLI_JOB:
         out += [Finding(workflow, where, code, message, index)
@@ -2574,8 +2634,10 @@ def check(workflows: pathlib.Path) -> tuple:
                 publishers.append(job_id)
             findings += check_job(name, job_id, job, wf)
         if publishers:
+            proof = next((row["proof"] for (workflow, _), row in NPM_ADAPTERS.items() if workflow == name),
+                         OPERAND_PROOF_RUN)
             findings += [Finding(name, OPERAND_PROOF, "operand-proof", message, step)
-                         for message, step in _operand_proof_problems(wf, publishers, name == MCP_JOB[0])]
+                         for message, step in _operand_proof_problems(wf, publishers, proof)]
         for job_id in privileged:
             for producer in _artifact_lineage(wf, job_id):
                 for i, step in enumerate(_steps(wf["jobs"][producer])):
@@ -3035,6 +3097,78 @@ MUTATIONS = (
     ("MCP installs while privileged", P, [(MCP_JOB[0], "      - run: " + MCP_GATE_RUN,
                                          "      - run: npm install\n      - run: " + MCP_GATE_RUN)], {}, 1,
      "npm-mcp-publish.yml › publish [unlocked-install]"),
+    # The automation packages: the same contract as MCP, with their own row of NPM_ADAPTERS.
+    ("Automation uses an engine tag", P, [(AUTOMATION_JOB[0], AUTOMATION_GUARD,
+                                           "startsWith(github.ref, 'refs/tags/v')")], {}, 1,
+     "npm-automation-publish.yml › publish [guard]"),
+    ("Automation guard under OR", P, [(AUTOMATION_JOB[0], "    if: " + AUTOMATION_GUARD,
+                                       "    if: github.event_name == 'workflow_dispatch' || " + AUTOMATION_GUARD)],
+     {}, 1, "npm-automation-publish.yml › publish [guard]"),
+    ("Automation in the MCP environment", P, [(AUTOMATION_JOB[0], "    environment: npm-automation",
+                                               "    environment: npm-agents")], {}, 1,
+     "npm-automation-publish.yml › publish [environment]"),
+    ("Automation ignores canonical repository", P, [
+        (AUTOMATION_JOB[0], " && github.repository == 'qrcode-ai-com/qrcode-barcode-scanner-rust'", "")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation ignores immutable repository ID", P, [
+        (AUTOMATION_JOB[0], " && github.repository_id == '1126991539'", "")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    *((f"Automation does not need {job}", P, [
+        (AUTOMATION_JOB[0], "[preflight, pack, consume, operand-proof]", "[" + ", ".join(
+            name for name in ("preflight", "pack", "consume", "operand-proof") if name != job) + "]")], {}, 1,
+       f"npm-automation-publish.yml › publish [needs] needs {[name for name in ('preflight', 'pack', 'consume', 'operand-proof') if name != job]}: must include {job!r}")
+      for job in ("preflight", "pack", "consume", "operand-proof")),
+    ("Automation gate omitted", P, [(AUTOMATION_JOB[0], "      - run: " + AUTOMATION_GATE_RUN + "\n", "")], {}, 1,
+     "npm-automation-publish.yml › publish [gate]"),
+    ("Automation reinspection omitted", P, [(AUTOMATION_JOB[0], "        run: " + AUTOMATION_REINSPECT_RUN,
+                                             "        run: echo skipped")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation receipt replaced", P, [
+        (AUTOMATION_JOB[0], "    env:\n      AUTOMATION_RECEIPT_SHA256: ${{ needs.pack.outputs.receipt_sha256 }}",
+         "    env:\n      AUTOMATION_RECEIPT_SHA256: arbitrary")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation preflight output faked", P, [
+        (AUTOMATION_JOB[0], "publish_allowed: ${{ steps.preflight.outputs.publish_allowed }}",
+         "publish_allowed: 'true'")], {}, 1, "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation consumer replaces the qualified archives", P, [
+        (AUTOMATION_JOB[0], "          name: npm-automation-consumer-${{ matrix.node }}\n",
+         "          name: npm-automation-qualified\n")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation uploads before comparing every version", P, [
+        (AUTOMATION_JOB[0], '          for tgz in "${tarballs[@]}"; do\n            python3 scripts/automation-release.py '
+                            'registry "$tgz" --out "$RUNNER_TEMP/automation-publication"\n          done\n', "")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation existing version claims upload", P, [
+        (AUTOMATION_JOB[0], "existing matching bytes; no OIDC upload was exercised.", "OIDC upload succeeded.")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation removes npm provenance", P, [
+        (AUTOMATION_JOB[0], "--ignore-scripts --provenance --registry=", "--ignore-scripts --registry=")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation publishes relative path", P, [
+        (AUTOMATION_JOB[0], 'npm publish "$tgz"', "npm publish npm-automation/file.tgz")], {}, 1,
+     "npm-automation-publish.yml › publish [npm-publish]"),
+    ("Automation skips operand check", P, [(AUTOMATION_JOB[0], '                inspected "$tgz"\n', "")], {}, 1,
+     "npm-automation-publish.yml › publish [npm-operand]"),
+    ("Automation proof accepts a missing archive", P, [
+        (AUTOMATION_JOB[0], 'if [ "${#tarballs[@]}" -ne 3 ]', 'if [ "${#tarballs[@]}" -eq 0 ]')], {}, 1,
+     "npm-automation-publish.yml › operand-proof [operand-proof]"),
+    ("Automation proof parses different archives", P, [
+        (AUTOMATION_JOB[0], 'tarballs=("$PWD"/npm-automation/*.tgz)', 'tarballs=("$PWD"/unqualified/*.tgz)')], {}, 1,
+     "npm-automation-publish.yml › operand-proof [operand-proof]"),
+    ("Automation public artifact digest ignored", P, [
+        (AUTOMATION_JOB[0], "          digest-mismatch: error", "          digest-mismatch: ignore")], {}, 1,
+     "npm-automation-publish.yml › publish [automation-contract]"),
+    ("Automation grants package write", P, [
+        (AUTOMATION_JOB[0], "      id-token: write\n", "      id-token: write\n      packages: write\n")], {}, 1,
+     "npm-automation-publish.yml › publish [permissions]"),
+    ("Automation reads persistent token", P, [
+        (AUTOMATION_JOB[0], "      id-token: write\n",
+         "      id-token: write\n    token: ${{ secrets.NPM_TOKEN }}\n")], {}, 1,
+     "npm-automation-publish.yml › publish [secrets]"),
+    ("Automation installs while privileged", P, [
+        (AUTOMATION_JOB[0], "      - run: " + AUTOMATION_GATE_RUN,
+         "      - run: npm install\n      - run: " + AUTOMATION_GATE_RUN)], {}, 1,
+     "npm-automation-publish.yml › publish [unlocked-install]"),
     # Official Registry is a separate manual exception, never an npm upload.
     ("Official MCP Registry permits an automatic trigger", P,
      [(MCP_REGISTRY_JOB[0], "on: workflow_dispatch", "on: push")], {}, 1,

@@ -4,11 +4,13 @@
 // with no profile named, which must give the fast report.
 //
 //   node integrations/automation-js-core/test/packed-consumers.mjs \
-//     [--n8n <tgz>] [--node-red <tgz>] [--activepieces <tgz>] [--out <receipt.json>]
+//     [--n8n <tgz>] [--node-red <tgz>] [--activepieces <tgz>] [--registry] [--out <receipt.json>]
 //
 // Each tarball's file list is checked against what its host loads, its sha256 and npm integrity
 // are recorded, and `npm install <tgz>` runs in a new temporary folder with lifecycle scripts
-// disabled. The engine comes from the npm registry at the pinned version, as on a real host.
+// disabled. With --registry the same version is installed by name from the public npm registry,
+// which must serve the tarball's own bytes. The engine comes from the npm registry at the pinned
+// version, as on a real host.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -132,12 +134,16 @@ const option = (flag) => {
   const index = args.indexOf(flag);
   return index === -1 ? null : resolve(args[index + 1]);
 };
-const receipt = { engine: `${ENGINE}@${ENGINE_VERSION}`, node: process.version, packages: [] };
+const REGISTRY = 'https://registry.npmjs.org';
+const fromRegistry = args.includes('--registry');
+const receipt = { engine: `${ENGINE}@${ENGINE_VERSION}`, node: process.version, installSource: fromRegistry ? 'registry' : 'archive', packages: [] };
 
 for (const [host, spec] of Object.entries(HOSTS)) {
   const tarball = option(`--${host}`);
   if (!tarball) continue;
   const bytes = readFileSync(tarball);
+  const integrity = `sha512-${createHash('sha512').update(bytes).digest('base64')}`;
+  const { version } = JSON.parse(execFileSync('tar', ['-xzOf', tarball, 'package/package.json'], { encoding: 'utf8' }));
   const entries = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).split('\n').filter(Boolean)
     .map((entry) => entry.replace(/^package\//, '')).filter((entry) => !entry.endsWith('/'));
   for (const file of spec.files) assert.ok(entries.includes(file), `${basename(tarball)} holds ${file}`);
@@ -145,10 +151,14 @@ for (const [host, spec] of Object.entries(HOSTS)) {
 
   const consumer = realpathSync(mkdtempSync(join(tmpdir(), `qrscan-${host}-consumer-`)));
   writeFileSync(join(consumer, 'package.json'), '{ "private": true }\n');
-  execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', tarball], { cwd: consumer, stdio: 'inherit' });
+  const wanted = fromRegistry ? `${spec.name}@${version}` : tarball;
+  execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', `--registry=${REGISTRY}`, wanted], { cwd: consumer, stdio: 'inherit' });
+  const locked = JSON.parse(readFileSync(join(consumer, 'package-lock.json'), 'utf8')).packages[`node_modules/${spec.name}`];
+  assert.equal(locked.integrity, integrity, `${host}: npm installed the bytes of ${basename(tarball)}`);
+  if (fromRegistry) assert.equal(locked.resolved, `${REGISTRY}/${spec.name}/-/${spec.name.split('/')[1]}-${version}.tgz`);
   const root = join(consumer, 'node_modules', ...spec.name.split('/'));
   const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  assert.equal(manifest.name, spec.name);
+  assert.deepEqual([manifest.name, manifest.version], [spec.name, version]);
   assert.deepEqual(manifest.dependencies, { [ENGINE]: ENGINE_VERSION });
   assert.equal(manifest.license, 'MIT');
   const engine = JSON.parse(readFileSync(join(consumer, 'node_modules', ...ENGINE.split('/'), 'package.json'), 'utf8'));
@@ -174,15 +184,15 @@ for (const [host, spec] of Object.entries(HOSTS)) {
   receipt.packages.push({
     host,
     name: spec.name,
-    version: manifest.version,
+    version,
     tarball: basename(tarball),
     bytes: bytes.length,
     sha256: createHash('sha256').update(bytes).digest('hex'),
-    integrity: `sha512-${createHash('sha512').update(bytes).digest('base64')}`,
+    integrity,
     files: entries.sort(),
     scans,
   });
-  console.log(`${host}: ${basename(tarball)} installed and scanned in ${PROFILES.join(', ')} and with no profile (${DEFAULT_PROFILE})`);
+  console.log(`${host}: ${fromRegistry ? `${wanted} from npm` : basename(tarball)} installed and scanned in ${PROFILES.join(', ')} and with no profile (${DEFAULT_PROFILE})`);
 }
 
 assert.ok(receipt.packages.length > 0, 'pass at least one of --n8n, --node-red, --activepieces');

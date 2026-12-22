@@ -561,7 +561,9 @@ the same rule; adding `mcpb-v*` to that ruleset is an owner step of
 [MCP Bundle](#mcp-bundle). So do `napari-vX.Y.Z` and `jupyterlab-vX.Y.Z`, the
 PyPI releases of the napari plugin and the JupyterLab extension: adding
 `napari-v*` and `jupyterlab-v*` is an owner step of
-[Python plugin packages](#python-plugin-packages).
+[Python plugin packages](#python-plugin-packages). The ruleset also covers
+`automation-v*`, the tag that publishes the n8n, Node-RED and Activepieces
+packages ([Automation packages on npm](#automation-packages-on-npm)).
 
 **What npm reads as the operand.** npm reads a relative path with one slash
 (`npm-wasm/<file>.tgz`) as the GitHub repository of that name, not as a
@@ -1763,6 +1765,94 @@ The bundle is not listed there. Users install it from the release file in
 Claude for macOS and Windows or another MCPB host. The manifest's tools carry
 a name and a description only, as the MCPB schema requires (`mcpb validate`
 refuses `inputSchema`, which the consumer checks).
+
+### Automation packages on npm
+
+The n8n node, the Node-RED node and the Activepieces piece share one version of
+their own, one tag, `automation-vX.Y.Z`, and one workflow,
+`npm-automation-publish.yml`. They install the published WebAssembly engine at
+the exact version they pin. A release of theirs builds and publishes no engine.
+
+| Host | npm package | Folder |
+| --- | --- | --- |
+| n8n | `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` | `integrations/n8n` |
+| Node-RED | `@qrcode-ai-com/node-red-qrcode-barcode-scanner` | `integrations/node-red` |
+| Activepieces | `@qrcode-ai-com/piece-qrcode-barcode-scanner` | `integrations/activepieces` |
+
+They are published from GitHub Actions, never from a person's npm session, so
+that each version carries npm provenance. n8n asks for it: since 1 May 2026 a
+node submitted for verification must be
+[published by a GitHub Actions workflow with a provenance statement](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes).
+The same page allows a verified node no run-time dependency, and this node has
+one, the engine: provenance alone does not make it eligible.
+
+A pull request that touches one of the packages, and a manual run in its default
+`inspect` mode, build, inspect and install the archives, then stop: no
+environment, no OIDC token, no upload. On the tag, the workflow:
+
+1. Checks the three manifests: one version, the one of the tag, one exact
+   engine, this repository, no script that runs at installation. It also checks
+   that the environment `npm-automation` exists with its protection.
+2. Builds, lints and tests each package from its lockfile
+   (`scripts/automation-release.py pack`, the command
+   `integration-automation-js.yml` runs on every change), packs it once, checks
+   each file of the archive and records the three SHA-256 values in a receipt.
+3. Installs each archive in an empty project on Node 22 and 24 and reads both
+   codes of `fixtures/symbology/mixed-code128-qr.png` through the host's own
+   entry point. A separate check proves that npm reads each path as a file.
+4. Waits for the approval of `npm-automation`, then checks the same three files
+   against the receipt again. Before the first upload it compares every version
+   npm already serves: the same bytes are skipped, other bytes stop the job.
+5. Uploads what is missing with trusted publishing and `--provenance`, and
+   reads each version back: integrity, public archive and provenance metadata.
+   A version npm does not serve yet is read again for up to 15 minutes.
+6. Installs each public version by name in an empty project on Node 22 and 24,
+   checks that npm served the recorded bytes and scans both codes again.
+
+A failed run can be started again on the same tag: a version already live with
+the recorded bytes is skipped. Within the 14 days its archives are kept, re-run
+the failed jobs only; later, re-run every job. A version on npm is immutable: a
+mistake is a new version and a new tag.
+
+**Owner steps, once.** The environment `npm-automation` allows the tag pattern
+`automation-v*` only, with `ThibautMelen` as its sole required reviewer and no
+secret. The workflow reads these settings before it publishes. Then, on
+npmjs.com, open each of the three packages: Settings › Trusted publishing ›
+Add trusted publisher › GitHub Actions, with these exact values:
+
+| Field | Value, the same for the three packages |
+| --- | --- |
+| Organization or user | `qrcode-ai-com` |
+| Repository | `qrcode-barcode-scanner-rust` |
+| Workflow filename | `npm-automation-publish.yml` |
+| Environment name | `npm-automation` |
+| Allowed actions | `npm publish`, ticked |
+
+npm does not check these values when they are saved, and it drops a publisher
+that has published nothing within two days: add the three on the day of the tag,
+before the publishing job is approved. After the first release through them, set
+Settings › Publishing access to *Require two-factor authentication and disallow
+tokens* on each package; trusted publishing keeps working. See
+[npm's trusted-publisher documentation](https://docs.npmjs.com/trusted-publishers/).
+
+**Each release.** One commit moves the version in the three `package.json` files
+and in the lockfiles of the n8n and Node-RED packages. The checks:
+
+```bash
+python3 scripts/test-automation-release.py
+python3 scripts/check-publish-guards.py
+actionlint .github/workflows/npm-automation-publish.yml
+```
+
+Once that commit is on `main` with its checks green, tag it and push the tag:
+
+```bash
+git tag -a automation-vX.Y.Z <commit> -m 'automation packages X.Y.Z'
+git push origin automation-vX.Y.Z
+```
+
+Approve the publishing job when the jobs before it are green, then keep the
+three publication receipts of the run.
 
 ### Python plugin packages
 
