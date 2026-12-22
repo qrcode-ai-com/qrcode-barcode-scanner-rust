@@ -53,7 +53,7 @@ How do I use these sample images to check a QR code and a barcode in a Canva des
 The built-in sample below uses an older short URL for comparison. Use the Orbit and Studio files above for direct QR Code AI links.
 
 
-[![The scanner reads a QR reference link and a matching Code 128 on a parcel of notebooks](canva-result.webp)](canva-result.webp)
+[![Two result cards in Canva: a QR reference link marked Differs and a Code 128 marked Matches, beside the packing label](canva-result.webp)](canva-result.webp)
 
 ## Check a label before printing
 
@@ -66,7 +66,7 @@ Download the [parcel photograph](dispatch-parcel.webp) or the [flat label](dispa
 
 The comparison checks each character, including case. Enter the URL in **Expected text** to check the QR code instead. To verify the printed layout, export the final page and scan the export. The editor reads the original image before cropping.
 
-[![Expected text filled with the stock reference beside the full label](canva-selected.webp)](canva-selected.webp)
+[![Expected text filled with the stock reference, beside the label selected in the design](canva-selected.webp)](canva-selected.webp)
 
 ### Check your own design
 

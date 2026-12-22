@@ -51,9 +51,9 @@ added the JitPack version 0.14.0 to a clean Android project and scanned in a deb
 and an R8-minified build, on an Android 14 emulator with 4 KB pages and an Android
 15 emulator with 16 KB pages. Physical devices are not qualified, and Maven
 Central does not serve the library. The Swift
-package `QRCodeBarcodeScanner` 0.14.0 is public: SwiftPM adds
+package `QRCodeBarcodeScanner` 0.14.1 is public: SwiftPM adds
 `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git` by URL, and its
-tag `0.14.0` pins the xcframework of the release `swift-v0.14.0` by its checksum
+tag `0.14.1` pins the xcframework of the release `swift-v0.14.1` by its checksum
 ([bindings/swift/LISTING.md](bindings/swift/LISTING.md)). A macOS SwiftPM consumer
 of that tag scanned a QR code; iOS simulator or device scans are not qualified. It is
 listed on the Swift Package Index (https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). JSR, agent adapters
@@ -109,7 +109,7 @@ transport the caller supplies.
 | `crates/qrcode-ai-scanner-py` | `qrcode-barcode-scanner` (PyO3, workspace-excluded), 0.14.1 published | PyPI |
 | `bindings/flutter` | `qr_barcode_scanner`, Flutter plugin (FRB + cargokit), public with signed precompiled libraries; scans qualified on an Android emulator and an iOS simulator, not on devices | pub.dev |
 | `bindings/kotlin` | `com.github.qrcode-ai-com:qrcode-barcode-scanner`, the Android AAR, built from the release tag; scans qualified on Android 14 and 15 emulators, not on devices | JitPack |
-| `bindings/swift` | `QRCodeBarcodeScanner` 0.14.0 published from `qrcode-ai-com/qrcode-barcode-scanner-swift`, staged from `bindings/swift/package`, its xcframework on the release `swift-v0.14.0`; the local source package `QrcodeAiScanner` stays for development | SwiftPM by repository URL; listed on the Swift Package Index |
+| `bindings/swift` | `QRCodeBarcodeScanner` 0.14.1 published from `qrcode-ai-com/qrcode-barcode-scanner-swift`, staged from `bindings/swift/package`, its xcframework on the release `swift-v0.14.1`; the local source package `QrcodeAiScanner` stays for development | SwiftPM by repository URL; listed on the Swift Package Index |
 
 **Downstream, this crate is "the judge"**: the generator's e2e floors,
 the qrt templates layer and the 306-template factory all score through

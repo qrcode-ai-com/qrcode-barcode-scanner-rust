@@ -10,7 +10,7 @@ thumbnail: https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/preview.p
 short_description: Read QR codes and barcodes from an image
 license: other
 license_name: mit-and-apache-2.0
-license_link: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/LICENSING.md
+license_link: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/LICENSING.md
 tags:
   - qr-code
   - barcode
@@ -39,8 +39,8 @@ To test with a value you know, make a [QR code for a link](https://qrcode-ai.com
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) show images, cameras and workers. The [source of this page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.0/examples/web-vite) is a small Vite project.
+The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) show images, cameras and workers. The [source of this page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1/examples/web-vite) is a small Vite project.
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, GS1 DataBar Limited and GS1 DataBar Expanded.
 
-The engine is version 0.14.0, licensed MIT AND Apache-2.0. Its licence texts and the GS1 notice are in this Space.
+The engine is version 0.14.1, licensed MIT AND Apache-2.0. Its licence texts and the GS1 notice are in this Space.

@@ -42,7 +42,7 @@ jobs:
       - name: Run the example with the verified release CLI
         run: |
           set -euo pipefail
-          version=0.14.0
+          version=0.14.1
           archive="qrcode-barcode-scanner-cli-$version-x86_64-unknown-linux-gnu.tar.gz"
           manifest="distribution/releases/v$version.json"
           sha=$(jq -er --arg file "$archive" '.release.assets[$file].sha256' "$manifest")
@@ -113,7 +113,7 @@ jobs:
             --frame "$RUNNER_TEMP/reports/frame.json" \
             --full "$RUNNER_TEMP/reports/full.json" \
             --destination "examples/web-vite, built and served on the runner" \
-            --identifier "@qrcode-ai-com/qrcode-barcode-scanner-wasm" --version 0.14.0 \
+            --identifier "@qrcode-ai-com/qrcode-barcode-scanner-wasm" --version 0.14.1 \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/examples/web-vite" \
             --install "npm ci" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \

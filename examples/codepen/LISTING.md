@@ -30,8 +30,8 @@ lost: open the file in a browser and press **Create the Pen on CodePen**.
 
 - The table fills three rows, `fast`, `frame` and `full`. Each one reads
   `QR Code: https://qrc-ai.com/76xMa` and `Code 128: STOCK-4827`, and **Complete** reads `yes`.
-- **Package version** and **Engine version** read `0.14.0`, and **WASM SHA-256** reads
-  `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`.
+- **Package version** and **Engine version** read `0.14.1`, and **WASM SHA-256** reads
+  `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`.
 - A photo of a QR code dropped on the box shows its text under **Result**.
 - The description shows its pictures and links.
 - The same is true in a private window, signed out.
@@ -48,8 +48,8 @@ node ../../distribution/acceptance/drivers/web-page.mjs \
   "https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69" \
   "$image" /tmp/codepen-reports --wait 300 --channel chrome
 cd ../..
-python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14.0 \
-  --wasm-sha256 f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb \
+python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14.1 \
+  --wasm-sha256 b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3 \
   --page-key sdk/javascript --in-frame --ten-links
 ```
 

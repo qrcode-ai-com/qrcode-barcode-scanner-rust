@@ -22,10 +22,9 @@ All of them come from `wasmer.toml`, so there is nothing to type:
 
 Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
 
-## Steps for the owner in person
+## Account
 
-1. **Plan.** Read `https://wasmer.io/pricing`. On 21 December 2026 it said that commercial use needs Pro, from $10 a month, in a rule about hosting apps. It did not say whether a published package needs a paid plan. Decide, or ask Wasmer, before step 2.
-2. **Account.** Create it at `https://wasmer.io/signup` and accept the terms.
+The account and the namespace are both `qrcode-ai-com`, on the free Hobby plan: `https://wasmer.io/qrcode-ai-com`. Publishing a package is free. The paid plans at `https://wasmer.io/pricing` are for hosting apps on Wasmer Edge, and this package hosts nothing.
 
 ## Steps in a signed-in session
 
@@ -39,12 +38,13 @@ Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
    ```
 
    On Linux x86-64 the archive is `wasmer-linux-amd64.tar.gz`, SHA-256 `82f7efcd2af16a79498d2edde4ea1b6588440c88e7ec82560feea92f6fd5c417`.
-4. Sign in and create the namespace:
+4. Sign in with the browser, never with a pasted token:
 
    ```sh
    wasmer login
-   wasmer namespace create qrcode-ai-com --display-name "QR Code AI"
    ```
+
+   The page asks to authorize the client, then hands the session to the tool on this computer. Chrome asks once whether `wasmer.io` may reach apps on this device: the sign-in waits until someone allows it.
 
 5. Take the package of the latest green run on `main`, from an up-to-date checkout of `main`, and check it. Do not take the run of a pull request: its record names a temporary commit. Put the module's SHA-256 in place of `MODULE_SHA256`: the summary of the run prints it twice, once for each build, on the lines that start with `qrscan.wasm from`. The two values must be the same.
 

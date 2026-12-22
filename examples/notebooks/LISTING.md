@@ -10,16 +10,16 @@ to create: both open the notebook from a tag of this repository.
 2. Cut the tag on that commit. Only the owner creates a `demos-v*` tag.
 
    ```sh
-   git fetch origin && git tag -a demos-v0.14.0 origin/main -m 'Hosted examples on engine 0.14.0'
-   git push origin demos-v0.14.0
+   git fetch origin && git tag -a demos-v0.14.1 origin/main -m 'Hosted examples on engine 0.14.1'
+   git push origin demos-v0.14.1
    ```
 
 3. Open both addresses once, then point the buttons of the READMEs at the new tag.
 
 | Host | Address |
 | --- | --- |
-| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.0/examples/notebooks/scan-images.ipynb` |
-| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb` |
+| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1/examples/notebooks/scan-images.ipynb` |
+| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1?urlpath=lab/tree/examples/notebooks/scan-images.ipynb` |
 
 ## Check that Colab is public
 
@@ -28,13 +28,13 @@ Open the Colab address in a private window. Without an account the page must sho
 lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`.
 
 Then sign in to a Google account once and choose **Runtime › Run all**, then **Run anyway**. Every
-cell must finish without an error, and step 7 must print `qrcode-barcode-scanner 0.14.0` and the
+cell must finish without an error, and step 7 must print `qrcode-barcode-scanner 0.14.1` and the
 name of a `manylinux` wheel.
 
 ## Check that Binder is public
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0'
+curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1'
 ```
 
 `200` means that the launch page opens. Then open the address in a private window, wait for
