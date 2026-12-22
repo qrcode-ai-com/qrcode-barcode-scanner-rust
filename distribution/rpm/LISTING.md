@@ -11,50 +11,81 @@ The values and the steps for a COPR project that serves `qrscan` to Fedora and E
 | Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/cli` |
 | Contact | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Internet access during builds | off |
-| Description, Instructions | the two texts below |
+| Generate AppStream metadata | off: the package is a command, not a desktop application |
+| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML |
 
 ### Description
 
-```text
-qrscan reads every QR code and barcode in an image file and prints a JSON report. It works offline: no account, no upload and no network access.
+```markdown
+Read every QR code and barcode in an image file, on your own computer. **qrscan** prints a JSON report with the text, the format and the position of each code. No account, no upload, no network.
 
-It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family, from PNG, JPEG, WebP and GIF files.
+![A yellow parcel with a label that carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
 
-The package holds the program of the GitHub release, checked by SHA-256. License: MIT AND Apache-2.0.
+One scan of this picture returns `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
-Guides: https://qrcode-ai.com/en-US/qr-code-scanner/cli and https://qrcode-ai.com/en-US/barcode-scanner/cli
+**Formats**: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family.
+
+**Files**: PNG, JPEG, WebP and GIF.
+
+**Package**: the program of the GitHub release for x86_64 and aarch64, checked by SHA-256 before it is packed. License: MIT AND Apache-2.0, with the notices of the libraries it links.
+
+- [QR code scanner on the command line](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [barcode scanner on the command line](https://qrcode-ai.com/en-US/barcode-scanner/cli)
+- [Source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md)
+- Made by [QR Code AI](https://qrcode-ai.com): [make a QR code](https://qrcode-ai.com/en-US/qr-code-generator) or [a barcode](https://qrcode-ai.com/en-US/barcode-generator)
 ```
 
 ### Instructions
 
 Put the name of the COPR account in place of `OWNER`:
 
-```text
+````markdown
+## Install
+
+```bash
 sudo dnf copr enable OWNER/qrcode-barcode-scanner
-sudo dnf install qrcode-barcode-scanner
+sudo dnf install qrcode-barcode-scanner jq
+```
 
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -r '.detections[].content.text'
+## Scan a first picture
 
-The label holds a QR code and a Code 128 barcode, and the command prints both texts:
+```bash
+curl -fL -o parcel.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan parcel.jpg | jq -r '.detections[].content.text'
+```
+
+The parcel carries a QR code and a Code 128 barcode, and the command prints both texts:
+
+```text
 https://qrc-ai.com/76xMa
 STOCK-4827
-
-qrscan exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image.
 ```
+
+## In a script
+
+`qrscan` ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. `qrscan --help` lists every option.
+
+## Remove
+
+```bash
+sudo dnf remove qrcode-barcode-scanner
+sudo dnf copr remove OWNER/qrcode-barcode-scanner
+```
+````
 
 ## Steps
 
-1. **Owner in person.** Create a Fedora account at `https://accounts.fedoraproject.org/`, accept its terms, then sign in at `https://copr.fedorainfracloud.org/`.
-2. Open `https://copr.fedorainfracloud.org/coprs/add/` and fill in the fields above.
-3. In the project, open **Builds**, **New Build**, **From URLs**, and give the address of the spec at a commit of `main`. COPR downloads the three archives the spec names, and `%prep` checks their SHA-256.
+1. **Owner in person.** A Fedora account has its own password; it offers neither GitHub nor Google. At `https://accounts.fedoraproject.org/`, **Register** asks for a user name, a first and a last name, an address and a box that says you are over 16, then sends a mail to confirm. The user name becomes the name every visitor types in place of `OWNER`. Then sign in at `https://copr.fedorainfracloud.org/`.
+2. Open `https://copr.fedorainfracloud.org/coprs/OWNER/add/`, the **New Project** button of the home page, and fill in the fields above.
+3. In the project, open **Builds**, **New Build**, **From URLs**, and give the address of the spec. COPR downloads the three archives the spec names, and `%prep` checks their SHA-256.
 
    ```text
-   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/COMMIT/distribution/rpm/qrcode-barcode-scanner.spec
+   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/distribution/rpm/qrcode-barcode-scanner.spec
    ```
 
-For the next version, repeat step 3 alone.
+For the next version, repeat step 3 alone. No token is involved. COPR keeps the newest build of the package and removes the others after 14 days.
+
+COPR accepts the package as it is: its rules ask for a license Fedora allows and do not ask for the Fedora packaging guidelines.
 
 ## Check that it is public
 
-In a new Fedora container, run the three commands of the instructions: they must print the two texts. Then give this project as the first way to install in the [package page](README.md) and in the table of [distribution/README.md](../README.md).
+In a new Fedora container, run the commands of the instructions: they must print the two texts. Then give this project as the first way to install in the [package page](README.md) and in the table of [distribution/README.md](../README.md).

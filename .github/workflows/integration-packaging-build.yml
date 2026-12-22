@@ -4,7 +4,7 @@ name: integration-packaging-build
 # from the files of the public release: the recipe builds, its own tests run, the package is
 # installed, and the installed command must read the QR code and the Code 128 of the mixed fixture.
 # The Debian and Fedora recipes wrap the published program, and their packages are kept as workflow
-# artifacts, ready for the owner's release. The JSR package compiles nothing either: it is staged,
+# artifacts, ready for the owner's release; so are the sources that openSUSE and Launchpad build. The JSR package compiles nothing either: it is staged,
 # dry-run and scanned with Deno. Nothing is published and no secret is read.
 # integration-packaging-lint.yml holds the fast checks, integration-snap.yml the snap.
 on:
@@ -265,8 +265,9 @@ jobs:
       - name: build the RPM from the spec, install it and scan
         run: |
           set -euo pipefail
+          mkdir out
           docker run --rm -i -e SOURCE_URL -e SOURCE_SHA256 -e VERSION -e CODES -e READ_CODES \
-            -v "$PWD:/repo:ro" opensuse/tumbleweed bash -euo pipefail <<'BUILD'
+            -v "$PWD:/repo:ro" -v "$PWD/out:/out" opensuse/tumbleweed bash -euo pipefail <<'BUILD'
           # A rolling distribution: move the whole image to one snapshot before installing.
           # Only the download of the repository index is tried again, for a mirror that times out.
           for attempt in 1 2 3; do
@@ -296,7 +297,16 @@ jobs:
           test "$(qrscan --version)" = "qrscan $VERSION"
           rpm --query --licensefiles qrcode-barcode-scanner | grep NOTICE
           test "$(qrscan --budget-ms 0 /repo/fixtures/symbology/mixed-code128-qr.png | jq -c "$READ_CODES")" = "$CODES"
+          # What the package of the Build Service holds, once it built and scanned.
+          cp "$sources/$archive" "$sources/vendor.tar.zst" /repo/distribution/obs/qrcode-barcode-scanner.spec \
+            /repo/distribution/obs/qrcode-barcode-scanner.changes /repo/distribution/obs/_service /out/
           BUILD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: opensuse-sources
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
 
   ppa:
     name: Ubuntu ${{ matrix.release }} source package
@@ -339,11 +349,19 @@ jobs:
             && cd source && dpkg-buildpackage --build=binary --unsigned-changes' </dev/null
           dpkg --install /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb
           test "$(qrscan --version)" = "qrscan $VERSION"
-          ls /usr/share/doc/qrcode-barcode-scanner
-          test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE || test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE.gz
+          # The Ubuntu image drops documentation files at installation, so the package itself is read.
+          dpkg-deb --contents /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb > contents.txt
+          grep -E 'share/doc/qrcode-barcode-scanner/NOTICE(\.gz)?$' contents.txt
           AUTOPKGTEST_TMP=$(mktemp -d) sh /repo/distribution/ppa/debian/tests/scan-mixed-fixture
           test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
           BUILD
+      # Not signed: the owner signs these files with his own key, then sends them (distribution/ppa).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ubuntu-source-${{ matrix.series }}
+          path: ${{ runner.temp }}/ppa/qrcode-barcode-scanner_*
+          if-no-files-found: error
+          retention-days: 14
 
   msys2:
     name: MSYS2 UCRT64

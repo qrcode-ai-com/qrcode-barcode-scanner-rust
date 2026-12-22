@@ -14,6 +14,10 @@ description: |
 
       qrcode-barcode-scanner.qrscan label.png
 
+  Print only the text of each code, with `jq`:
+
+      qrcode-barcode-scanner.qrscan label.png | jq -r '.detections[].content.text'
+
   To type `qrscan` instead, run this once:
 
       sudo snap alias qrcode-barcode-scanner.qrscan qrscan
@@ -31,6 +35,11 @@ description: |
 
   The 0.14.1 program is licensed MIT AND Apache-2.0. Its license texts, NOTICE, third-party
   notices and source reference are in $SNAP/usr/share/doc/qrcode-barcode-scanner.
+
+  Guides:
+
+  * QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner/cli
+  * Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner/cli
 icon: icon.png
 license: MIT AND Apache-2.0
 website: https://qrcode-ai.com/en-US/qr-code-scanner/cli

@@ -199,6 +199,7 @@ export async function panelChecks(page, { texts, pictures, codes }) {
     openTab: document.getElementById('open-tab').getAttribute('aria-label'),
     title: document.querySelector('h1').getClientRects().length,
     lines: document.querySelector('h1').offsetHeight,
+    wraps: document.querySelector('h1').classList.contains('wraps'),
     over: document.documentElement.scrollWidth - innerWidth,
   }));
   check(facts.drop && facts.another === texts.another && facts.count === '2'
@@ -208,8 +209,9 @@ export async function panelChecks(page, { texts, pictures, codes }) {
   check(same(facts.bold, ['qrc-ai.com']), 'the site of the link is in bold', facts.bold);
   check(/ \u00B7 \d+ ms$/.test(facts.facts) && !facts.json && !/\d ms/.test(seen.summary),
     'the time of the scan is in the full report only', facts.facts);
-  check(facts.openTab === texts.openTab && facts.lines < 30,
-    'the name holds on one line and the icon button has a name', facts);
+  // Where the fonts of the computer are wide, the page gives a long name a second line on purpose.
+  check(facts.openTab === texts.openTab && (facts.wraps ? facts.lines < 45 : facts.lines < 30),
+    'the name holds on one line, or on two where it must, and the icon button has a name', facts);
 
   // The keyboard alone: the arrows change the mode, and the same image is read again.
   await page.locator('#profile input:checked').focus();
