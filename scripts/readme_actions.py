@@ -68,6 +68,14 @@ def mcp_links(config):
             ('vscode', 'Add to VS Code', 'https://vscode.dev/redirect?' + urlencode({'url': vscode}, quote_via=quote))]
 
 
+def file_access(version):
+    """What the server of an install button reads on its own: 0.4.0 opened the project by default."""
+    if tuple(map(int, version.split('.'))) < (0, 4, 0):
+        return 'The server reads no file until you name a folder in its settings.'
+    return ('The server can read the pictures of the project open in your editor; '
+            'set `QRSCAN_MCP_FILE_ACCESS` to `off` to prevent it.')
+
+
 def strip_actions(text):
     tokens = re.findall(r'<!-- /?qrcode-ai-readme-actions:v\d+ -->', text)
     if not tokens:
@@ -103,8 +111,9 @@ def floated_badges(rows):
         for key, label, url in rows) + '\n<br clear="all">\n</div>\n<p></p>')
 
 
-def action_block(prompt, installers=(), markdown_only=False, text_links=False, floated=False, line_breaks=False):
-    """The Ask AI block. markdown_only unfolds the prompt (no HTML); text_links writes each assistant
+def action_block(prompt, installers=(), access='', markdown_only=False, text_links=False, floated=False, line_breaks=False):
+    """The Ask AI block. installers are the install buttons, and access the sentence of file_access
+    for the server they install; markdown_only unfolds the prompt (no HTML); text_links writes each assistant
     as a text link instead of a linked badge, for a page that drops the link around an image or
     shows each image as a block of its own; line_breaks keeps those links on one line, for a page
     that shows each line break of a paragraph; floated writes the badges as HTML images that float
@@ -115,13 +124,15 @@ def action_block(prompt, installers=(), markdown_only=False, text_links=False, f
         raise ValueError('Only text links are joined on one line')
     badges = lambda rows: (floated_badges(rows) if floated else
                            '\n'.join(f'[![{label}]({badge_url(key)})]({url})' for key, label, url in rows))
+    if bool(installers) != bool(access):
+        raise ValueError('An install button says what its server can read')
     texts = lambda rows, prefix='': (' · ' if line_breaks else ' ·\n').join(f'[{prefix}{label}]({url})' for _, label, url in rows)
     assistants = texts(ai_links(prompt), 'Ask ') if text_links else badges(ai_links(prompt))
     installation = ''
     if installers:
         installation = ('\n\n' + (texts(installers) if text_links else badges(installers)) + '\n\n'
                         'Open your editor to review the pinned MCP configuration before adding it. '
-                        'Node.js must already be installed; local file access remains disabled by default.')
+                        'Node.js must already be installed. ' + access)
     return (START + '\n\n### Ask AI\n\n' + assistants + '\n\n'
             'Choose an AI assistant to explain this destination using its public sources. '
             'Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require '

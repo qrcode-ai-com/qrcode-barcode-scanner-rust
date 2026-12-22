@@ -9,7 +9,7 @@ import re
 import unittest
 from urllib.parse import parse_qs, urlsplit, unquote
 from readme_prose import canonical_links, prose_links
-from readme_actions import ASSETS, action_block, ai_links, html_tags, insert_actions, mcp_links, question, strip_actions
+from readme_actions import ASSETS, END, START, action_block, ai_links, file_access, html_tags, insert_actions, mcp_links, question, strip_actions
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('builder', ROOT / 'scripts/build-readme-actions.py')
@@ -55,6 +55,23 @@ class ReadmeActions(unittest.TestCase):
             mcp_links({**config, 'env': {'ALLOWED_ROOTS': '/'}})
         with self.assertRaises(ValueError):
             mcp_links({'command': 'npx', 'args': ['--yes', '--ignore-scripts', '@qrcode-ai-com/qrcode-barcode-scanner-mcp@latest']})
+
+    def test_install_buttons_name_their_version_and_what_it_reads(self):
+        launch = builder.launches()
+        reviewed = json.loads((ROOT / 'distribution/readme-actions.json').read_text())['mcpLaunch']
+        packed = json.loads((ROOT / 'integrations/mcp/package.json').read_text())
+        self.assertEqual(launch['README.md'], reviewed)
+        self.assertEqual(launch['integrations/mcp/README.md']['args'][2], f"{packed['name']}@{packed['version']}")
+        for version in ('0.2.1', '0.3.7'):
+            self.assertIn('reads no file until you name a folder', file_access(version))
+        for version in ('0.4.0', '0.10.0', '1.0.0'):
+            self.assertIn('can read the pictures of the project open in your editor', file_access(version))
+        outputs = builder.outputs()
+        for path, config in launch.items():
+            block = outputs[path].split(START)[1].split(END)[0]
+            for _, _, url in mcp_links(config):
+                self.assertIn(url, block, path)
+            self.assertIn(file_access(config['args'][2].rsplit('@', 1)[1]), block, path)
 
     def test_generated_blocks_preserve_the_original_body_and_are_idempotent(self):
         original = '# Flutter\n\nNatural description.\n\n```dart\nscan(bytes);\n```\n'
@@ -126,8 +143,10 @@ class ReadmeActions(unittest.TestCase):
         self.assertIn('<details>', block)
         self.assertEqual(strip_actions(insert_actions('# Obsidian\n\nNatural description.\n', block)),
                          '# Obsidian\n\nNatural description.\n')
-        installers = action_block(prompt, mcp_links(json.loads((ROOT / 'distribution/readme-actions.json').read_text())['mcpLaunch']),
-                                  floated=True)
+        buttons = mcp_links(json.loads((ROOT / 'distribution/readme-actions.json').read_text())['mcpLaunch'])
+        with self.assertRaisesRegex(ValueError, 'what its server can read'):
+            action_block(prompt, buttons, floated=True)
+        installers = action_block(prompt, buttons, file_access('0.4.0'), floated=True)
         self.assertEqual(installers.count('<br clear="all">'), 2)
         self.assertNotIn('&config', installers)
         for flags in ({'markdown_only': True}, {'text_links': True}):

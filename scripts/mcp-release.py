@@ -72,6 +72,22 @@ def registry_listing(server: dict, version: str) -> None:
         require("isRequired" not in variable and "isSecret" not in variable, f"{variable['name']} is optional and public: leave isRequired and isSecret out")
 
 
+def button_versions(readme: str) -> dict:
+    """The server version each install button of a README installs, read as its editor reads it."""
+    launches = {}
+    for address in re.findall(r"\]\((https://(?:cursor\.com/install-mcp|vscode\.dev/redirect)\?[^)]+)\)", readme):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(address).query)
+        if "config" in query:
+            launches["cursor"] = base64.b64decode(query["config"][0]).decode()
+        elif "url" in query:
+            launches["vscode"] = urllib.parse.unquote(query["url"][0].partition("?")[2])
+    versions = {}
+    for editor, launch in launches.items():
+        package, _, version = json.loads(launch)["args"][-1].rpartition("@")
+        versions[editor] = version if package == PACKAGE else package
+    return versions
+
+
 def metadata(root: Path = ROOT) -> dict:
     directory = root / "integrations/mcp"
     package = json.loads((directory / "package.json").read_text())
@@ -91,6 +107,7 @@ def metadata(root: Path = ROOT) -> dict:
     require(server.get("repository") == {"url": f"https://github.com/{REPOSITORY}", "source": "github", "subfolder": "integrations/mcp"}, "registry source repository mismatch")
     registry_listing(server, version)
     require(sha((directory / "scan-report.schema.json").read_bytes()) == SCHEMA_SHA256, "schema differs from the pinned engine")
+    require(button_versions((directory / "README.md").read_text()) == {"cursor": version, "vscode": version}, "the README's install buttons do not install this version: run scripts/build-readme-actions.py")
     require((directory / "LICENSE").read_bytes() == (root / "LICENSE").read_bytes(), "license differs from engine license")
     lock = json.loads((directory / "package-lock.json").read_text())
     require(lock.get("name") == PACKAGE and lock.get("version") == version, "lock identity/version mismatch")
@@ -307,6 +324,10 @@ def consume(archive: Path, receipt: Path, expected: str, out: Path, registry: bo
     (out / "protocol-output.json").write_text(result.stdout)
     for name in ("protocol-receipt.json", "modern-wire.json", "legacy-wire.json", "package-lock.json"):
         shutil.copyfile(consumer / name, out / name)
+    # Which files are readable, and which are refused, when the operator sets nothing.
+    shutil.copyfile(ROOT / "integrations/mcp/test/workspace-consumer.mjs", consumer / "workspace-probe.mjs")
+    subprocess.run(["node", "workspace-probe.mjs"], cwd=consumer, env=environment, text=True, capture_output=True, timeout=300, check=True)
+    shutil.copyfile(consumer / "workspace-receipt.json", out / "workspace-receipt.json")
     write_json(out / "consumer.json", {"outcome": "PASS", "installSource": "registry" if registry else "qualified_archive", "sourceRevision": measured["sourceRevision"], "archiveSha256": measured["archiveSha256"], "node": subprocess.check_output(["node", "--version"], text=True).strip(), "engineVersion": ENGINE_VERSION, "adapterVersion": measured["version"], "consumerOutsideCheckout": True, "productClientAcceptance": "NOT_CLAIMED"})
 
 
