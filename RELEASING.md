@@ -1319,8 +1319,10 @@ adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
-adapter 0.4.0 and skill 0.2.6 use the one that
-`python3 scripts/agents-release.py check` prints. Publishing an
+adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`.
+`python3 scripts/agents-release.py check` prints the engine of the adapter and the
+engine of the skill in this source: the skill can move alone, as
+[A skill between two adapters](#a-skill-between-two-adapters) says. Publishing an
 adapter version does not rebuild or republish the Rust, Node, Python or WASM
 engine.
 Published versions and tags are immutable.
@@ -1564,7 +1566,8 @@ root: the install lines extract it into a folder of that name, and
 `scripts/stage-publisher-site.py` reads `SKILL.md` there.
 
 Then, in this order: extract each archive and compare it with the tag file by
-file, run its `scripts/test.mjs` against a fresh engine, attach the five files
+file, run `node tests/skill/check.mjs --skill <folder>` against a fresh engine (up to
+skill 0.2.6 the test is the skill's own `scripts/test.mjs`), attach the five files
 in one `gh release upload` without `--clobber`, download them signed out and
 compare the digests, install the adapter from its public address in empty
 Node 22 and 24 projects and run `integrations/mcp/test/protocol-consumer.mjs`
@@ -1590,6 +1593,29 @@ with Git 2.54.0. Its ZIP was cut on a machine at UTC+4, before this section
 fixed `TZ`: `TZ=Etc/GMT-4` rebuilds it byte for byte
 (`ef84d7a2e4d1c949371fc2d1aa242e101c0e79e85de88027f6a9f9656fe2884c`), while
 `TZ=UTC` gives the same five files under other entry dates.
+
+### A skill between two adapters
+
+The skill can use a newer engine than the adapter, and can be released without one.
+`python3 scripts/agents-release.py skill X.Y.Z` moves its files alone to a public
+engine. The page of the agent plugin names the version of the skill it carries, so
+its row changes in the same pull request; the plugin's own version does not.
+
+1. Merge the pull request. Hermes and a client that follows the default branch serve
+   the new skill from that moment.
+2. Tag the merge commit `skill-v<skill>` and create its release, not marked latest.
+   No workflow starts on that tag. Adding `skill-v*` to the tag ruleset of
+   distribution tags is an owner step.
+3. Attach three files, cut and checked as above from `skill-v<skill>` in place of the
+   adapter's tag: the ZIP, the tarball and their `SHA256SUMS`.
+4. Publish the skill on ClawHub with `--source-ref skill-v<skill>`. Do not publish a
+   bundle: its setup installs one engine for the adapter and the skill, and
+   `integrations/openclaw/scripts/build.mjs` refuses to build it from two.
+5. Move the skill of `distribution/publisher/site.json` and the records, then stage
+   the publisher site.
+
+The next agents release starts with `agents-release.py engine`, which brings the
+adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 
@@ -1698,9 +1724,18 @@ which names an adapter that is already on npm:
 2. Copy the stage over a clean checkout of that repository and push it to `main`.
 3. Signed in to Glama as `ThibautMelen`, open the
    [admin page](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp/admin)
-   and run Build & Release. Then call `scan_file` in the inspector with
-   `/samples/qr-code-and-code-128.png`: it returns `https://qrc-ai.com/76xMa` and
-   `STOCK-4827`.
+   and pin the commit you pushed. The build specification holds two build steps,
+   `npm ci --omit=dev --ignore-scripts` and `cp -r samples /samples`, and this
+   command, which lets the server read the samples only:
+
+   ```json
+   ["mcp-proxy", "--", "env", "QRSCAN_MCP_ALLOWED_DIRECTORIES=/samples", "node", "/app/node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp/src/cli.mjs"]
+   ```
+
+   Run Build & Release and give the release the version of the npm adapter. Then
+   call `scan_file` in the inspector with `/samples/qr-code-and-code-128.png`: it
+   returns `https://qrc-ai.com/76xMa` and `STOCK-4827`. With `/etc/passwd` it
+   returns the error `QRSMCP_PATH_DENIED`.
 
 Glama removes HTML and the link around an image, so that README holds plain
 Markdown only; `scripts/test-readme-actions.py` checks it.
@@ -1861,6 +1896,55 @@ git push origin automation-vX.Y.Z
 
 Approve the publishing job when the jobs before it are green, then keep the
 three publication receipts of the run.
+
+### The Pi package on npm
+
+`@qrcode-ai-com/pi-qrcode-barcode-scanner` puts the MCP server and the agent skill in
+[Pi](https://pi.dev). Pi's gallery lists it from npm, by its `pi-package` keyword. It
+has its own version, its tag `pi-vX.Y.Z` and its workflow, `npm-pi-publish.yml`. Its
+files are in `integrations/pi`; `scripts/pi-release.py` adds the skill of this
+repository and pins the published MCP server, so a release of it builds nothing else.
+
+A pull request that touches the package or the skill, and a manual run in its default
+`inspect` mode, pack the archive once, compare each file with its reviewed source, and
+install it in a real Pi on Node 22 and 24. `integrations/pi/test/pi-host.mjs` runs
+`pi install npm:…` against a registry on the same machine, then one session with a
+stand-in model, without an account: the tool is declared, the skill is listed, both
+codes of `fixtures/symbology/mixed-code128-qr.png` are read and a picture outside the
+project stays unread. The run on the tag then follows the steps of the automation
+packages above, with one archive.
+
+**Owner steps, once.** The tag ruleset of distribution tags gets `pi-v*`. The
+environment `npm-pi` allows the tag pattern `pi-v*` only, with `ThibautMelen` as its
+sole required reviewer and no secret.
+
+**The first version** is uploaded by the owner, because npm binds a trusted publisher
+only to a package that exists. Push the tag and leave the approval of `npm-pi` waiting.
+When the jobs before it are green, download that run's `npm-pi-qualified`, compare the
+archive with `archiveSha256` of its `receipt.json`, and upload that file:
+
+```bash
+npm publish "$PWD/qrcode-ai-com-pi-qrcode-barcode-scanner-X.Y.Z.tgz" --access public
+```
+
+Then approve `npm-pi`: the job finds the same bytes on npm, uploads nothing, and the
+last job installs the public version in Pi. This version carries no npm provenance.
+
+**Each later version.** On the day of the tag, add the trusted publisher on the
+package's page on npmjs.com, Settings › Trusted publishing: organization
+`qrcode-ai-com`, repository `qrcode-barcode-scanner-rust`, workflow
+`npm-pi-publish.yml`, environment `npm-pi`, action `npm publish`. npm drops a publisher
+that has published nothing within two days. One commit moves the version of
+`integrations/pi/package.json`, the first entry of its `CHANGELOG.md` and, when a new
+MCP server is public, the pinned dependency and the versions its README names:
+
+```bash
+python3 scripts/test-pi-release.py
+python3 scripts/check-publish-guards.py
+python3 scripts/pi-release.py pack --out /tmp/npm-pi
+git tag -a pi-vX.Y.Z <commit> -m 'pi package X.Y.Z'
+git push origin pi-vX.Y.Z
+```
 
 ### Python plugin packages
 
@@ -2077,6 +2161,14 @@ architecture and found no known vulnerability: run `51018343314`, AMD64 artifact
 `17530271817`, ARM64 artifact `17528039330`. The
 [record](distribution/docker/v0.14.1/release-0.14.1.json) names them.
 
+Published on 22 December 2026: the `oci-v0.14.1` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51034629361)
+pushed index `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`
+(AMD64 manifest `sha256:4d73e78187523a7d576ebb0fc39350085d1974b2dd6733ad9b8e71db75b0669f`, ARM64 manifest
+`sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`) under the tag `0.14.1`.
+The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
+
 ### OCI 0.14.0 — the previous MIT AND Apache-2.0 image, retained
 
 The [0.14.0 recipe](distribution/docker/v0.14.0/README.md) repackages the public
@@ -2095,8 +2187,8 @@ pushed index `sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e
 ARM64 upload with `unknown blob`, an answer of the registry; the failed job alone was run again and
 completed the set. Run a stopped publication again the same way: it verifies what is already there
 and never replaces it. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50921662604) passed on both
-native architectures. `published.json` records the index, and the weekly `image-advisories` job
-scans this image through this recipe folder.
+native architectures. `published.json` records the index. The weekly `image-advisories` job
+scanned this image until 22 December 2026, and scans the image above since.
 
 ### OCI 0.13.0 — the previous MIT AND Apache-2.0 image, retained
 

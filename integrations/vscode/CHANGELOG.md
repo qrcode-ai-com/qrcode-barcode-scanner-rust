@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.6 (22 December 2026)
+
+- The output opens on the answer, such as "2 codes found in label.png", then lists each code, the
+  scan quality score and the settings. It no longer ends with the raw report, which filled the panel
+  and hid the decoded texts.
+- The full report is still one choice away: "Copy the engine report as JSON" in the list, and now
+  also in the message for an image without a code.
+- For a file it cannot read, the message says what is wrong in sentences and gives the error code
+  once.
+- Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1 module instead of
+  0.14.0. Its SHA-256 is the one the engine's v0.14.1 release records.
+
 ## 0.1.5
 
 - Bundles the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 module instead of

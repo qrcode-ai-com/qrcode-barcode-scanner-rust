@@ -1,47 +1,67 @@
 # Tessl · skills registry (expansion-5)
 
-Prepared on 2026-11-21 for the owner. Nothing has been published.
+State on 2026-12-22: the package is ready, nothing has been published. Tessl's own validator
+accepts it. Its review score needs an account, so it was not measured.
 
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
 | --- | --- | --- | --- |
-| 2026-11-21 07:22:56 | https://tessl.io/registry | 200 | Public registry of skills and plugins; the scanner is not listed |
-| 2026-11-21 07:23:01 | https://docs.tessl.io/creating-skills-and-plugins/publish-and-update.md | 200 | `tessl skill publish` publishes to a workspace, private by default; `--public` publishes a skill publicly; public is irreversible |
+| 2026-12-22 10:44 | https://docs.tessl.io/reference/configuration.md | 200 | "The `.tessl-plugin/plugin.json` file is the configuration file for a plugin." `name` is required "in workspace/plugin-name format", with `version` and `description` |
+| 2026-12-22 09:11 | https://docs.tessl.io/creating-skills-and-plugins/publish-and-update.md | 200 | `tessl plugin publish` publishes to a workspace, private by default; public needs an approval and "is irreversible" |
+| 2026-12-22 10:43 | https://tessl.io/registry/skills/github/qrcode-ai-com/qrcode-barcode-scanner-rust | 404 | Tessl has not indexed the skill from GitHub, so there is no page to claim |
+| 2026-12-22 10:43 | https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner | 404 | The name is not in use as a public page |
 
-Mechanism: the publisher runs the `tessl` CLI. Requirements stated there:
+## The package
 
-- a Tessl account signed in to the CLI, and a workspace (`tessl workspace list`);
-- public visibility is requested first in the registry (Actions, then Make Public) and approved by
-  Tessl;
-- Tessl lints and reviews every published version automatically. Quality reviews cost 10 platform
-  credits each on Free plans; security reviews are free.
-- A public plugin cannot be made private again. Once a public plugin has 500 or more downloads, only
-  versions from the last 48 hours can be unpublished.
+- `distribution/tessl/.tessl-plugin/plugin.json` is the manifest. The skill comes from
+  `skills/qrcode-barcode-scanner`, unchanged, and the license from the repository.
+  `tests/skill/check.mjs` refuses a manifest whose version is not the skill's.
+- `private` is `true` for the first version, so its review can be read before anybody else sees it.
+- Every file has an extension the registry keeps (`.md`, `.mjs`), except `LICENSE`, which it keeps
+  at the root of the plugin. The copy of the license inside the skill folder is left out.
 
-## What exists
-
-- The skill `skills/qrcode-barcode-scanner/` (SKILL.md, README, LICENSE, `scripts/scan.mjs`,
-  `scripts/test.mjs`), in the engine repository and in the plugin repository.
-- vally 0.20.0 lints it clean in the engine CI. Tessl's own lint and review were not run here,
-  because they need an account.
-
-## What a listing needs
-
-The owner's account, workspace and acceptance of Tessl's terms, then an irreversible public
-publication. If the owner decides to publish, from a clean clone of the engine repository at the
-commit to publish:
+Lay it out in an empty folder, from a clean clone at the commit to publish:
 
 ```bash
-tessl workspace list
-tessl skill publish ./skills/qrcode-barcode-scanner --workspace <workspace>
+mkdir ../tessl-package
+git archive HEAD LICENSE skills/qrcode-barcode-scanner | tar -x -C ../tessl-package
+git archive HEAD:distribution/tessl | tar -x -C ../tessl-package
+npx tessl@0.130.0 plugin lint ../tessl-package
 ```
 
-`<workspace>` is the owner's workspace name. This first version is private, so its review score can
-be read before anything becomes public. To go public, request Make Public on the skill's registry
-page; once Tessl approves, publish the next version with `--public` added.
+On 2026-12-22 the last command printed, without an account:
 
-## The owner's next action
+```text
+✔ Plugin qrcode-ai-com/qrcode-barcode-scanner@0.2.7 is valid
+```
 
-Decide whether to create a Tessl account and workspace and accept the terms. Then publish
-privately, read the review, and only then request public visibility.
+`tessl plugin pack` also built the archive. `tessl review run`, which gives the score, stopped at
+"needs authentication". The CLI prints "By using Tessl, you agree to our Terms:
+https://tessl.io/policies/terms" when it starts, so read them before you run it.
+
+## The owner's steps
+
+1. Read the terms, create the account on https://tessl.io and a workspace named `qrcode-ai-com`.
+   If that name is refused, put the workspace's name in `name` of the manifest.
+2. Sign the CLI in with `npx tessl@0.130.0 login`, then run every check without publishing:
+
+   ```bash
+   npx tessl@0.130.0 plugin publish ../tessl-package --workspace qrcode-ai-com --dry-run
+   ```
+
+3. Run the same command without `--dry-run`. The version is private: only the workspace sees it.
+4. Open the version in the registry and read **Quality**. The automatic review of a private version
+   costs 10 platform credits on a Free plan; security reviews are free. Send the score and its
+   findings back before the next step if a finding is worth a change of the skill.
+5. Select **Actions**, then **Make Public**, and confirm. Tessl approves the request.
+6. After the approval, set `"private": false` in the manifest, publish the next version and check
+   `tessl plugin info qrcode-ai-com/qrcode-barcode-scanner`.
+
+A public plugin cannot be made private again. After 500 downloads, only versions of the last
+48 hours can be removed.
+
+## Each new skill
+
+`python3 scripts/agents-release.py` does not move this manifest: set its version to the skill's in
+the same pull request, then lay out and publish again.

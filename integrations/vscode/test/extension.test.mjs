@@ -45,7 +45,7 @@ after(() => {
   rmSync(workspace, { recursive: true, force: true });
 });
 beforeEach(() => {
-  Object.assign(state, { messages: [], dialogs: [], picks: [], progress: [], clipboard: null, config: {}, openDialogResult: undefined, choose: () => undefined, onProgress: () => {}, onRead: () => {}, reads: [] });
+  Object.assign(state, { messages: [], dialogs: [], picks: [], progress: [], clipboard: null, config: {}, openDialogResult: undefined, choose: () => undefined, press: () => undefined, onProgress: () => {}, onRead: () => {}, reads: [] });
   state.sizes.clear();
   channel().lines.length = 0;
   channel().shown.length = 0;
@@ -102,15 +102,15 @@ for (const profile of ['fast', 'frame', 'full']) {
     assert.equal(state.progress.length, 1);
     assert.equal(state.progress[0].options.cancellable, true);
 
-    const lines = channel().lines;
-    assert.ok(lines.includes('mixed.png'));
-    assert.ok(lines.includes(`  Profile ${profile} · budget none · scanner 0.14.0`));
+    // The panel follows its last line and shows about ten: the whole answer fits, and no report.
+    const lines = channel().lines.filter((line) => line !== '');
+    assert.equal(lines.length, 5, lines.join('\n'));
+    assert.equal(lines[0], '2 codes found in mixed.png');
+    assert.equal(lines.at(-1), `  Profile ${profile} · budget none · scanner 0.14.1`);
     assert.ok(lines.some((line) => /^ {2}\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)));
     assert.ok(lines.some((line) => /^ {2}\d\. Code 128: STOCK-4827$/.test(line)));
     assert.equal(lines.includes('  Scan quality score: not measured by the frame profile.'), profile === 'frame');
     if (profile === 'full') assert.ok(lines.includes('  Scan quality score: 100 (excellent)'));
-    const json = lines.slice(lines.indexOf('  Engine report:') + 1).map((line) => line.slice(2)).join('\n');
-    assert.deepEqual(JSON.parse(json), outcome.results[0].result.report);
     assert.deepEqual(channel().shown, [true], 'the output is shown without taking focus');
 
     const { items, options } = lastPick();
@@ -168,8 +168,10 @@ test('an unreadable image gives the engine error and the scan output keeps it', 
   assert.equal(outcome.results[0].code, 'QRS-001');
   assert.equal(state.messages.length, 1);
   assert.equal(state.messages[0].level, 'error');
-  assert.match(state.messages[0].text, /^Could not scan broken\.png: unsupported or corrupt image: .*\[QRS-001\]$/);
-  assert.ok(channel().lines.some((line) => /^ {2}Not scanned: unsupported or corrupt image: .*\[QRS-001\]$/.test(line)));
+  const reason = 'it is not a PNG, JPEG, WebP, GIF or BMP image, or the file is damaged. '
+    + 'The decoder says: The image format could not be determined. Error code QRS-001.';
+  assert.equal(state.messages[0].text, `Could not scan broken.png: ${reason}`);
+  assert.deepEqual(channel().lines.filter((line) => line !== ''), ['Could not scan broken.png', `  Reason: ${reason}`]);
   assert.deepEqual(state.picks, []);
 });
 
@@ -187,9 +189,35 @@ test('an image without a code says so, and opens no quick pick', async () => {
   const outcome = await run(file('white.png'));
   assert.deepEqual(outcome.options, { profile: 'full', budgetMs: undefined }, 'unset settings keep the engine defaults');
   assert.deepEqual(outcome.results[0].result.report.detections, []);
-  assert.deepEqual(state.messages, [{ level: 'info', text: 'No QR code or barcode found in white.png (profile full).', items: [] }]);
-  assert.ok(channel().lines.includes('  No QR code or barcode found.'));
+  assert.deepEqual(state.messages, [{ level: 'info', text: 'No QR code or barcode found in white.png (profile full).', items: ['Copy the engine report as JSON'] }]);
+  assert.deepEqual(channel().lines.filter((line) => line !== ''),
+    ['No QR code or barcode found in white.png', '  Profile full · budget profile default · scanner 0.14.1']);
   assert.deepEqual(state.picks, []);
+  assert.equal(state.clipboard, null, 'nothing is copied unless it is asked');
+});
+
+test('the message of an image without a code copies its report on request', async () => {
+  state.press = (_text, items) => items[0];
+  const outcome = await run(file('white.png'));
+  await new Promise((settle) => setTimeout(settle, 0));
+  assert.deepEqual(JSON.parse(state.clipboard), outcome.results[0].result.report);
+  assert.equal(state.messages.at(-1).text, 'Copied the engine report as JSON.');
+});
+
+test('the first line of a new output channel is the answer, and a blank line parts two images', async () => {
+  // A copy: Node keeps the module of the first folder, with its channel.
+  const copy = join(workspace, 'fresh');
+  cpSync(extensionDir, copy, { recursive: true });
+  const fresh = createVscode({ workspaceRoot: workspace });
+  const again = loadExtension(join(copy, 'dist', 'extension.js'), fresh.vscode);
+  again.activate({ extensionUri: fresh.vscode.Uri.file(copy), subscriptions: [] });
+  const images = [file('white.png'), file('mixed.png')];
+  await fresh.vscode.commands.executeCommand(COMMAND, images[0], images);
+  const { lines } = fresh.state.channels[0];
+  assert.equal(lines[0], 'No QR code or barcode found in white.png');
+  assert.equal(lines.filter((line) => line === '').length, 1);
+  assert.equal(lines[lines.indexOf('') + 1], '2 codes found in mixed.png');
+  again.deactivate();
 });
 
 test('several selected files are scanned in turn, and each code names its file', async () => {

@@ -85,8 +85,11 @@ export function oneLine(text: string): string {
   return text === "" ? "(empty)" : text.replace(/\r\n|\r|\n/g, " ↵ ");
 }
 
+/** What a cut scan says, with the preference that lets it search longer: Full has only its time limit left to lift. */
 function budgetNote(result: ScanResult): string {
-  return `The ${result.profile} profile ran out of time before the scan ended. Choose the full profile, or no time limit, in the preferences to search longer.`;
+  const advice =
+    result.profile === "full" ? "Set Time Limit to No Limit" : "Set Scan Profile to Full, or Time Limit to No Limit,";
+  return `The scan ran out of time, so a code may be missing. ${advice} in the preferences to search longer.`;
 }
 
 const PLACEHOLDER = "Filter the codes";
@@ -155,6 +158,13 @@ export function ScanView({ state }: { state: ScanState }) {
           icon={Icon.MagnifyingGlass}
           title="No QR code or barcode found"
           description={result.budgetExhausted ? budgetNote(result) : `qrscan found no code in ${name}.`}
+          actions={
+            result.budgetExhausted ? (
+              <ActionPanel>
+                <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
+              </ActionPanel>
+            ) : undefined
+          }
         />
       </List>
     );

@@ -272,7 +272,7 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.14.0 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
@@ -395,7 +395,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.14.0 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
 
@@ -410,9 +410,9 @@ paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "doc
 match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
 
 [[line]]
-keep = "The dated build of the Arch recipe on both architectures: a later version needs its own run."
+keep = "The dated run that built the public Arch recipe: a later version needs its own run."
 paths = ["distribution/README.md"]
-match = '^The \d+\.\d+\.\d+ recipe adds aarch64\.'
+match = '^public \d+\.\d+\.\d+ recipe signed out at AUR commit'
 
 # What a destination with its own tag was built on: these lines name the engine release inside a
 # published adapter, bundle or image, so they wait for that destination's next publication.
@@ -485,7 +485,7 @@ match = '0\.11\.0'
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx"]
-match = '`QRCodeBarcodeScanner` 0\.14\.0|swift-v0\.14\.0|qrcode-barcode-scanner-swift\.git", from: "0\.14\.0"|tag `0\.14\.0`|Swift package 0\.14\.0|SwiftPM, 0\.14\.0'
+match = '`QRCodeBarcodeScanner` 0\.14\.1|swift-v0\.14\.1|qrcode-barcode-scanner-swift\.git", from: "0\.14\.1"|tag `0\.14\.1`|Swift package 0\.14\.1|SwiftPM, 0\.14\.1'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 

@@ -65,6 +65,21 @@ export function errorCode(message) {
 }
 
 /**
+ * An error as a person reads it. For an engine refusal, "<reason> [QRS-001]", the reason becomes a
+ * sentence and the code comes once, at the end; any other message is already the extension's own.
+ */
+export function explain(message) {
+  const code = errorCode(message);
+  if (code === null) return String(message);
+  const reason = String(message).replace(/\s*\[QRS-\d{3}\]\s*$/, '').replace(/\.$/, '');
+  const invalid = /^unsupported or corrupt image: (.+)$/s.exec(reason);
+  const sentence = invalid
+    ? `it is not a PNG, JPEG, WebP, GIF or BMP image, or the file is damaged. The decoder says: ${invalid[1]}`
+    : reason;
+  return `${sentence}. Error code ${code}.`;
+}
+
+/**
  * Scan one encoded image with the WASM module's exports. PNG, JPEG, WebP and GIF go to
  * scan_image; a BMP is decoded here and its pixels go to scan_frame. Returns the engine report
  * unchanged, with the entry point that produced it.
@@ -129,31 +144,33 @@ export function summarize(report) {
   };
 }
 
-/** The lines written to the output channel for one scanned file. */
+/** "1 code found", "2 codes found" or "No QR code or barcode found". */
+export function countFound(count) {
+  if (count === 0) return 'No QR code or barcode found';
+  return `${count === 1 ? '1 code' : `${count} codes`} found`;
+}
+
+/**
+ * The lines written to the output channel for one scanned file: the answer, each code, the score,
+ * then the settings. The panel follows its last line, so the report itself is not written here: it
+ * is thousands of lines on some images, and it would push the codes out of sight.
+ */
 export function reportLines(name, result) {
   const { report, options } = result;
   const facts = summarize(report);
   const budget = options.budgetMs === undefined ? 'profile default' : options.budgetMs === 0 ? 'none' : `${options.budgetMs} ms`;
-  const lines = [`${printable(name)}`, `  Profile ${options.profile} · budget ${budget} · scanner ${facts.versions?.scanner ?? 'unknown'}`];
-  if (facts.codes.length === 0) {
-    lines.push('  No QR code or barcode found.');
-  } else {
-    lines.push(`  ${facts.codes.length === 1 ? '1 code' : `${facts.codes.length} codes`} found:`);
-    facts.codes.forEach((code, index) => {
-      const lossy = code.charset === 'unknown' ? ' (text is not exact; content.raw in the report holds the bytes)' : '';
-      lines.push(`  ${index + 1}. ${code.format}: ${printable(code.text)}${lossy}`);
-    });
-  }
+  const lines = [`${countFound(facts.codes.length)} in ${printable(name)}`];
+  facts.codes.forEach((code, index) => {
+    const lossy = code.charset === 'unknown' ? ' (text is not exact; content.raw in the report holds the bytes)' : '';
+    lines.push(`  ${index + 1}. ${code.format}: ${printable(code.text)}${lossy}`);
+  });
   if (facts.score && typeof facts.score.value === 'number') {
     lines.push(`  Scan quality score: ${facts.score.value}${facts.score.grade ? ` (${facts.score.grade})` : ''}`);
-  } else if (options.profile === 'frame') {
-    lines.push('  Scan quality score: not measured by the frame profile.');
-  } else {
-    lines.push('  Scan quality score: none published for this image (null is not zero).');
+  } else if (facts.codes.length > 0) {
+    lines.push(`  Scan quality score: ${options.profile === 'frame' ? 'not measured by the frame profile.' : 'none for this image.'}`);
   }
   if (facts.budgetExhausted) lines.push('  The time budget stopped this scan: the result may be incomplete.');
   if (facts.saturated) lines.push('  A capacity limit was reached: more codes may be present.');
-  lines.push('  Engine report:');
-  lines.push(...reportJson(report).split('\n').map((line) => `  ${line}`));
+  lines.push(`  Profile ${options.profile} · budget ${budget} · scanner ${facts.versions?.scanner ?? 'unknown'}`);
   return lines;
 }

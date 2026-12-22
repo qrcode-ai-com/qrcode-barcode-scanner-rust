@@ -35,9 +35,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCHEMA = "qrscan-wasmer-truth/1"
 TIMEOUT = 300
 ARGS = ("--profile", "full", "--budget-ms", "0")
-# The versions a qrscan 0.14.0 report states (crates/qrcode-ai-scanner/src/report.rs at v0.14.0,
+# The versions a qrscan 0.14.1 report states (crates/qrcode-ai-scanner/src/report.rs at v0.14.1,
 # Versions::current): the self-test's stand-in answers with them.
-VERSIONS = {"scanner": "0.14.0", "pipeline": 5, "score_contract": 6}
+VERSIONS = {"scanner": "0.14.1", "pipeline": 5, "score_contract": 6}
 
 
 def truth_lib():

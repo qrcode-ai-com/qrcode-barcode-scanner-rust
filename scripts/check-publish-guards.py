@@ -142,6 +142,9 @@ mint registry tokens). Every privileged job must:
                (NPM_ADAPTERS holds one row for each): its own gate, inspector
                and receipt, three archives packed once, every version npm
                already serves compared before the first upload.
+  Pi           npm-pi-publish.yml > publish uploads the Pi package on pi-v* tags,
+               in the protected environment npm-pi, under the same contract as
+               MCP, with its own row of NPM_ADAPTERS.
   MCP Registry  mcp-registry-publish.yml > publish is a manual main-only
                exception to list the inspected, already published npm
                adapter. It requires its separate protected environment,
@@ -354,6 +357,14 @@ AUTOMATION_PREFLIGHT_RUN = ('python3 scripts/automation-release.py preflight --r
 AUTOMATION_REINSPECT_RUN = ('python3 scripts/automation-release.py inspect "$PWD"/npm-automation/*.tgz --strict '
                             '--receipt "$PWD/npm-automation/receipt.json" --expected-receipt '
                             '"$AUTOMATION_RECEIPT_SHA256" --record "$RUNNER_TEMP/npm-inspected.sha256"')
+PI_JOB = ("npm-pi-publish.yml", "publish")
+PI_GUARD = "startsWith(github.ref, 'refs/tags/pi-v')"
+PI_GATE_RUN = 'python3 scripts/pi-release.py gate --ref "$GITHUB_REF" --environment npm-pi'
+PI_PREFLIGHT_RUN = ('python3 scripts/pi-release.py preflight --ref "$GITHUB_REF" --event '
+                    '"$GITHUB_EVENT_NAME" --mode "$PI_MODE" --github-output "$GITHUB_OUTPUT"')
+PI_REINSPECT_RUN = ('python3 scripts/pi-release.py inspect "$PWD"/npm-pi/*.tgz --strict '
+                    '--receipt "$PWD/npm-pi/receipt.json" --expected-receipt "$PI_RECEIPT_SHA256" '
+                    '--record "$RUNNER_TEMP/npm-inspected.sha256"')
 MCP_REGISTRY_JOB = ("mcp-registry-publish.yml", "publish")
 MCP_REGISTRY_GUARD = "github.ref == 'refs/heads/main'"
 MCP_REGISTRY_CONTEXT = (MCP_REGISTRY_GUARD + " && github.event_name == 'workflow_dispatch'"
@@ -633,6 +644,9 @@ AUTOMATION_PUBLISH_LINES = (
     'done',
     'cat "$RUNNER_TEMP"/automation-publication/*.json >> "$GITHUB_STEP_SUMMARY"',
 )
+# One archive, like the MCP server's.
+PI_PUBLISH_LINES = tuple(line.replace("mcp-release.py", "pi-release.py").replace("npm-mcp/", "npm-pi/")
+                         .replace("mcp-publication", "pi-publication") for line in MCP_PUBLISH_LINES)
 # How a publishing step, its re-inspection and OPERAND_PROOF spell a tarball
 # path (shell words, quotes kept): from "$PWD" (or GITHUB_WORKSPACE,
 # RUNNER_TEMP) or a literal /…, never relative, and the same in all three.
@@ -679,6 +693,7 @@ MCP_OPERAND_PROOF_RUN = "\n".join((
 ))
 
 AUTOMATION_OPERAND_PROOF_RUN = MCP_OPERAND_PROOF_RUN.replace("/npm-mcp/", "/npm-automation/").replace("-ne 1", "-ne 3")
+PI_OPERAND_PROOF_RUN = MCP_OPERAND_PROOF_RUN.replace("/npm-mcp/", "/npm-pi/")
 # The npm packages with their own version, tag family and protected environment.
 # `script` holds every command of the release, `variable` starts the names of its
 # environment variables, `folder` is where the qualified archives are downloaded.
@@ -693,6 +708,11 @@ NPM_ADAPTERS = {
         "folder": "npm-automation", "environment": "npm-automation", "guard": AUTOMATION_GUARD,
         "gate": AUTOMATION_GATE_RUN, "preflight": AUTOMATION_PREFLIGHT_RUN, "reinspect": AUTOMATION_REINSPECT_RUN,
         "publish": AUTOMATION_PUBLISH_LINES, "proof": AUTOMATION_OPERAND_PROOF_RUN,
+    },
+    PI_JOB: {
+        "code": "pi-contract", "script": "pi-release.py", "variable": "PI", "folder": "npm-pi",
+        "environment": "npm-pi", "guard": PI_GUARD, "gate": PI_GATE_RUN, "preflight": PI_PREFLIGHT_RUN,
+        "reinspect": PI_REINSPECT_RUN, "publish": PI_PUBLISH_LINES, "proof": PI_OPERAND_PROOF_RUN,
     },
 }
 # The re-inspection that writes NPM_RECORD: the program and its command.
@@ -721,6 +741,7 @@ INSPECTION = {
     RUBY_JOB: "pack",
     MCP_JOB: "pack",
     AUTOMATION_JOB: "pack",
+    PI_JOB: "pack",
     MCP_REGISTRY_JOB: "verify",
     OCI_JOB: "inspect",
     PAGES_JOB: "build",
@@ -743,6 +764,7 @@ CONSUMERS = {
     RUBY_JOB: {"preflight", "binding", "natives", "consumer"},
     MCP_JOB: {"preflight", "consume", "operand-proof"},
     AUTOMATION_JOB: {"preflight", "consume", "operand-proof"},
+    PI_JOB: {"preflight", "consume", "operand-proof"},
     MCPB_JOB: {"consume", "offline"},
     HTTP_JOB: {"consume", "rehearse"},
     SWIFT_JOB: {"satellite", "consumer"},
@@ -3169,6 +3191,36 @@ MUTATIONS = (
         (AUTOMATION_JOB[0], "      - run: " + AUTOMATION_GATE_RUN,
          "      - run: npm install\n      - run: " + AUTOMATION_GATE_RUN)], {}, 1,
      "npm-automation-publish.yml › publish [unlocked-install]"),
+    # The Pi package: the same contract as MCP, with its own row of NPM_ADAPTERS.
+    ("Pi uses an engine tag", P, [(PI_JOB[0], PI_GUARD, "startsWith(github.ref, 'refs/tags/v')")], {}, 1,
+     "npm-pi-publish.yml › publish [guard]"),
+    ("Pi in the MCP environment", P, [(PI_JOB[0], "    environment: npm-pi", "    environment: npm-agents")], {}, 1,
+     "npm-pi-publish.yml › publish [environment]"),
+    ("Pi ignores immutable repository ID", P, [(PI_JOB[0], " && github.repository_id == '1126991539'", "")], {}, 1,
+     "npm-pi-publish.yml › publish [pi-contract]"),
+    *((f"Pi does not need {job}", P, [
+        (PI_JOB[0], "[preflight, pack, consume, operand-proof]", "[" + ", ".join(
+            name for name in ("preflight", "pack", "consume", "operand-proof") if name != job) + "]")], {}, 1,
+       f"npm-pi-publish.yml › publish [needs] needs {[name for name in ('preflight', 'pack', 'consume', 'operand-proof') if name != job]}: must include {job!r}")
+      for job in ("preflight", "pack", "consume", "operand-proof")),
+    ("Pi gate omitted", P, [(PI_JOB[0], "      - run: " + PI_GATE_RUN + "\n", "")], {}, 1,
+     "npm-pi-publish.yml › publish [gate]"),
+    ("Pi reinspection omitted", P, [(PI_JOB[0], "        run: " + PI_REINSPECT_RUN, "        run: echo skipped")], {}, 1,
+     "npm-pi-publish.yml › publish [pi-contract]"),
+    ("Pi preflight output faked", P, [
+        (PI_JOB[0], "publish_allowed: ${{ steps.preflight.outputs.publish_allowed }}", "publish_allowed: 'true'")], {}, 1,
+     "npm-pi-publish.yml › publish [pi-contract]"),
+    ("Pi removes npm provenance", P, [
+        (PI_JOB[0], "--ignore-scripts --provenance --registry=", "--ignore-scripts --registry=")], {}, 1,
+     "npm-pi-publish.yml › publish [pi-contract]"),
+    ("Pi skips operand check", P, [(PI_JOB[0], '              inspected "$tgz"\n', "")], {}, 1,
+     "npm-pi-publish.yml › publish [npm-operand]"),
+    ("Pi proof parses a different archive", P, [
+        (PI_JOB[0], 'tarballs=("$PWD"/npm-pi/*.tgz)', 'tarballs=("$PWD"/unqualified/*.tgz)')], {}, 1,
+     "npm-pi-publish.yml › operand-proof [operand-proof]"),
+    ("Pi reads persistent token", P, [
+        (PI_JOB[0], "      id-token: write\n", "      id-token: write\n    token: ${{ secrets.NPM_TOKEN }}\n")], {}, 1,
+     "npm-pi-publish.yml › publish [secrets]"),
     # Official Registry is a separate manual exception, never an npm upload.
     ("Official MCP Registry permits an automatic trigger", P,
      [(MCP_REGISTRY_JOB[0], "on: workflow_dispatch", "on: push")], {}, 1,

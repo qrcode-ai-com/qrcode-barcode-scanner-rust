@@ -1,0 +1,27 @@
+# Changelog
+
+What each version of the JupyterLab extension `jupyterlab-qrcode-barcode-scanner` changed. The dates
+are those of the releases on PyPI; the newest entry carries the date it was prepared.
+
+## 0.1.4 (22 December 2026)
+
+- For a file it cannot read, the panel now answers in sentences and gives the error code once. Before,
+  the code came twice and the reason was a fragment.
+- Bundles the engine 0.14.1 instead of 0.14.0.
+
+## 0.1.3 (22 December 2026)
+
+- Names each format as people write it, such as `Code 128`.
+- Bundles the engine 0.14.0.
+
+## 0.1.2 (11 December 2026)
+
+- Bundles the engine 0.13.0, the first one published under `MIT AND Apache-2.0`.
+
+## 0.1.1 (5 December 2026)
+
+- Bundles the engine 0.12.3.
+
+## 0.1.0 (24 November 2026)
+
+- First version, on the engine 0.12.0, published under MIT.

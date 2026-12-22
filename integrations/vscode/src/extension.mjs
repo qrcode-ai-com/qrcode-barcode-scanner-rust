@@ -2,22 +2,26 @@
 import * as vscode from 'vscode';
 import { Worker } from 'node:worker_threads';
 import {
-  IMAGE_EXTENSIONS, MAX_FILE_BYTES, isSupportedImage, label, reportJson, reportLines, scanOptions, summarize,
+  IMAGE_EXTENSIONS, MAX_FILE_BYTES, countFound, explain, isSupportedImage, label, reportJson, reportLines, scanOptions,
+  summarize,
 } from './scan-core.mjs';
 
 export const COMMAND = 'qrcodeBarcodeScanner.scan';
 const SECTION = 'qrcodeBarcodeScanner';
 const WASM_FILE = 'qrcode-barcode-scanner_bg.wasm';
+const COPY_REPORT = 'Copy the engine report as JSON';
 const READS = 'It reads PNG, JPEG, WebP, GIF and uncompressed BMP files.';
 
 let extensionUri = null;
 let output = null;
+let written = false;
 let wasmBytes = null;
 const workers = new Set();
 
 export function activate(context) {
   extensionUri = context.extensionUri;
   output = vscode.window.createOutputChannel('QR Code & Barcode Scanner');
+  written = false;
   context.subscriptions.push(output, vscode.commands.registerCommand(COMMAND, scanCommand));
 }
 
@@ -147,16 +151,21 @@ async function scanFiles(targets, options, progress, token) {
   return { options, results, cancelled: cancelled(), failure: null };
 }
 
+async function copyReports(scanned) {
+  const reports = scanned.map((entry) => entry.result.report);
+  await vscode.env.clipboard.writeText(reportJson(reports.length > 1 ? reports : reports[0]));
+  void vscode.window.showInformationMessage(reports.length > 1 ? `Copied ${reports.length} engine reports as JSON.` : 'Copied the engine report as JSON.');
+}
+
 async function present(outcome) {
   const { results, options } = outcome;
   for (const entry of results) {
-    output.appendLine('');
-    if (entry.result) {
-      for (const line of reportLines(entry.name, entry.result)) output.appendLine(line);
-    } else {
-      output.appendLine(label(entry.name, 4096));
-      output.appendLine(`  Not scanned: ${label(entry.error, 4096)}`);
-    }
+    const lines = entry.result ? reportLines(entry.name, entry.result)
+      : [`Could not scan ${label(entry.name, 4096)}`, `  Reason: ${label(explain(entry.error), 4096)}`];
+    // A blank line between two images, and none above the first: it opens on its answer.
+    if (written) lines.unshift('');
+    for (const line of lines) output.appendLine(line);
+    written = true;
   }
   if (outcome.failure) {
     output.appendLine(`The scanner could not start: ${outcome.failure}`);
@@ -171,7 +180,7 @@ async function present(outcome) {
   const scanned = results.filter((entry) => entry.result);
   const failed = results.filter((entry) => entry.error);
   for (const entry of failed) {
-    void vscode.window.showErrorMessage(`Could not scan ${label(baseName(entry.uri))}: ${label(entry.error, 400)}`);
+    void vscode.window.showErrorMessage(`Could not scan ${label(baseName(entry.uri))}: ${label(explain(entry.error), 400)}`);
   }
   if (scanned.length === 0) return;
   output.show(true);
@@ -182,7 +191,9 @@ async function present(outcome) {
     const cut = scanned.some((entry) => summarize(entry.result.report).budgetExhausted);
     const where = several ? `${scanned.length} images` : label(baseName(scanned[0].uri));
     const hint = cut ? ' The time budget stopped the scan, so the result may be incomplete.' : '';
-    void vscode.window.showInformationMessage(`No QR code or barcode found in ${where} (profile ${options.profile}).${hint}`);
+    // Not awaited: the message can stay on screen, and the command is over.
+    void vscode.window.showInformationMessage(`${countFound(0)} in ${where} (profile ${options.profile}).${hint}`, COPY_REPORT)
+      .then((chosen) => (chosen === COPY_REPORT ? copyReports(scanned) : undefined));
     return;
   }
 
@@ -195,12 +206,12 @@ async function present(outcome) {
   }));
   items.push(
     { label: '', kind: vscode.QuickPickItemKind.Separator },
-    { label: 'Copy the engine report as JSON', action: 'json' },
+    { label: COPY_REPORT, action: 'json' },
     { label: 'Show the scan output', action: 'output' },
   );
   const where = several ? `${scanned.length} images` : label(baseName(scanned[0].uri));
   const picked = await vscode.window.showQuickPick(items, {
-    title: `${codes.length === 1 ? '1 code' : `${codes.length} codes`} found in ${where}`,
+    title: `${countFound(codes.length)} in ${where}`,
     placeHolder: 'Select a code to copy its text',
     matchOnDescription: true,
     matchOnDetail: true,
@@ -210,9 +221,7 @@ async function present(outcome) {
     await vscode.env.clipboard.writeText(picked.code.text);
     void vscode.window.showInformationMessage(`Copied the ${picked.code.format} text.`);
   } else if (picked.action === 'json') {
-    const reports = scanned.map((entry) => entry.result.report);
-    await vscode.env.clipboard.writeText(reportJson(several ? reports : reports[0]));
-    void vscode.window.showInformationMessage(several ? `Copied ${reports.length} engine reports as JSON.` : 'Copied the engine report as JSON.');
+    await copyReports(scanned);
   } else {
     output.show(false);
   }

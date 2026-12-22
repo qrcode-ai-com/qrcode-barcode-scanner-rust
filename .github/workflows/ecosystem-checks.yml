@@ -8,6 +8,8 @@ on:
     paths:
       - "integrations/mcp/**"
       - "skills/qrcode-barcode-scanner/**"
+      - "tests/skill/**"
+      - "distribution/tessl/**"
       - ".github/workflows/ecosystem-checks.yml"
 
 permissions:
@@ -41,8 +43,8 @@ jobs:
         run: |
           set -euo pipefail
           npm install --prefix "$RUNNER_TEMP/skill-engine" --ignore-scripts --no-audit --no-fund \
-            --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.0
-          node skills/qrcode-barcode-scanner/scripts/test.mjs --engine-root "$RUNNER_TEMP/skill-engine" \
+            --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
+          node tests/skill/check.mjs --engine-root "$RUNNER_TEMP/skill-engine" \
             --fixture fixtures/clean/gen_v5_q.png --mixed-fixture fixtures/symbology/mixed-code128-qr.png \
             > "$RUNNER_TEMP/ecosystem-qualified/skill.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

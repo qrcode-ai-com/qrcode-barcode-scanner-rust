@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Render/check the maintained README badges; never change frozen evidence."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -44,20 +43,6 @@ STAGED_AS_README = ('distribution/publisher/REPOSITORY.md',)
 # Notebooks a host opens as their page (Colab, Binder, Kaggle): the block goes in the first cell,
 # which shows the notebook's title. Their code cells and outputs are never touched.
 NOTEBOOKS = ('examples/notebooks/scan-images.ipynb', 'examples/kaggle/qrcode-barcode-scanner-demo.ipynb')
-
-# A page that is a file of a published version, by the SHA-256 it was published with. It stays byte
-# for byte what users installed: the skill 0.2.6 is five files, and `agents-v0.4.0` holds this one.
-# The next version of the skill changes the file, and from then on this script writes it again.
-PUBLISHED = {
-    'skills/qrcode-barcode-scanner/README.md':
-        'f83401717351bb0dec336e88ea35ad7f0a143a5d3bc0294494dfb51357533cbf',
-}
-
-
-def published(path, data=None):
-    """True while a page still holds the bytes of the version users installed."""
-    data = (ROOT / path).read_bytes() if data is None else data
-    return hashlib.sha256(data).hexdigest() == PUBLISHED.get(path)
 
 
 def maintained_readmes():
@@ -106,8 +91,6 @@ def outputs():
     launch = launches()
     result = {}
     for path in maintained_readmes():
-        if published(path):
-            continue
         text = (ROOT / path).read_text()
         config = launch.get(path)
         block = action_block(prompt_of(path, text), mcp_links(config) if config else (),

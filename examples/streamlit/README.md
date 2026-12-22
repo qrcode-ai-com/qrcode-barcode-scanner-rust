@@ -9,11 +9,15 @@
 
 # Scan images in a Streamlit app
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://qrcode-barcode-scanner.streamlit.app)
+
 A small Streamlit app that reads every QR code and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it where the engine measured it, and shows the full report. The image is read on the server that runs the app, in memory, and the app stores nothing.
 
 <p align="center">
   <img src="media/app-sample-scan.png" alt="The Streamlit app on its first screen: the sample image with its QR code and its barcode outlined, and a table with the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="600">
 </p>
+
+The [online app](https://qrcode-barcode-scanner.streamlit.app) scans three samples. Run it on your machine to scan your own images.
 
 ## Run it on your machine
 
@@ -27,7 +31,7 @@ python3 -m venv .venv
 
 Streamlit opens the app in your browser with the first sample already read: `qr_code` `https://qrc-ai.com/76xMa` and `code128` `STOCK-4827`. Pick another sample, or **Upload an image** for your own.
 
-The app uses the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0 and Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
+The app uses the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1 and Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -127,10 +131,10 @@ measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 The app shows a table of the codes with their format, text and payload kind, the image with each code outlined, and the engine's full report, which you can download as JSON.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -182,7 +186,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored example source is MIT; see [LICENSE](LICENSE). It installs the engine wheel `qrcode-barcode-scanner` 0.14.0 from PyPI. The published engine 0.14.0 ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`), with the GS1 NOTICE; read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+Project-authored example source is MIT; see [LICENSE](LICENSE). It installs the engine wheel `qrcode-barcode-scanner` 0.14.1 from PyPI. The published engine 0.14.1 ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`), with the GS1 NOTICE; read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

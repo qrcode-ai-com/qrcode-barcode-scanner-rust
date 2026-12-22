@@ -32,23 +32,30 @@ export class ImageReadError extends Error {
   constructor(kind, detail) {
     super(`${kind}${detail === undefined ? '' : `: ${detail}`}`);
     this.name = 'ImageReadError';
-    this.kind = kind; // network | http | too-large | unsupported
+    this.kind = kind; // selection | network | http | too-large | unsupported
     this.detail = detail;
   }
 }
 
+const offline = (error) => new ImageReadError('network', String(error && error.message ? error.message : error));
+
 /** Fetch the file at a temporary URL and check it is an image the engine reads. */
-export async function readImage(url, fetchImpl = fetch) {
+export async function readImage(url, fetchImpl = fetch, signal = undefined) {
   let response;
   try {
-    response = await fetchImpl(url, { mode: 'cors', credentials: 'omit', cache: 'no-store' });
+    response = await fetchImpl(url, { mode: 'cors', credentials: 'omit', cache: 'no-store', signal });
   } catch (error) {
-    throw new ImageReadError('network', String(error && error.message ? error.message : error));
+    throw offline(error);
   }
   if (!response.ok) throw new ImageReadError('http', response.status);
   const declared = Number(response.headers?.get?.('content-length'));
   if (Number.isFinite(declared) && declared > MAX_BYTES) throw new ImageReadError('too-large', declared);
-  const bytes = new Uint8Array(await response.arrayBuffer());
+  let bytes;
+  try {
+    bytes = new Uint8Array(await response.arrayBuffer());
+  } catch (error) {
+    throw offline(error); // the connection was lost during the download
+  }
   if (bytes.length > MAX_BYTES) throw new ImageReadError('too-large', bytes.length);
   const format = imageFormat(bytes);
   if (!SUPPORTED.includes(format)) throw new ImageReadError('unsupported', format);

@@ -10,8 +10,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-dark.png?v=e096a59ccab2">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-light.png?v=bafc7cc21030" alt="Where the scanner is published and listed: crates.io, npm, PyPI, Go, Homebrew, Scoop, GitHub Releases, Debian, Arch Linux, Fedora, AppImage, a container image, MCP, OpenClaw, jsDelivr, UNPKG, esm.sh, docs.rs, deps.dev, Libraries.io, Lib.rs, the GitHub Marketplace, the Visual Studio Marketplace, the Obsidian community plugins, the Comfy Registry and Glama" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-dark.png?v=4e98aec48850">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/destinations-light.png?v=48bc26cd130f" alt="Where the scanner is published and listed: crates.io, npm, PyPI, Go, Homebrew, Scoop, GitHub Releases, Debian, Arch Linux, Fedora, AppImage, a container image, MCP, OpenClaw, jsDelivr, UNPKG, esm.sh, docs.rs, deps.dev, Libraries.io, Lib.rs, the GitHub Marketplace, the Visual Studio Marketplace, the Obsidian community plugins, the Comfy Registry and Glama" width="100%">
     </picture>
   </a>
 </p>
@@ -317,11 +317,11 @@ hermes skills install qrcode-ai-com/qrcode-barcode-scanner-rust/skills/qrcode-ba
 ```
 
 Hermes follows the default branch: this form has no way to pin a commit. It
-copies `SKILL.md`, `README.md`, `LICENSE`, `scripts/scan.mjs` and
-`scripts/test.mjs` into `<HERMES_HOME>/skills/qrcode-barcode-scanner`. The
+copies `SKILL.md`, `README.md`, `LICENSE`, `references/report.md` and
+`scripts/scan.mjs` into `<HERMES_HOME>/skills/qrcode-barcode-scanner`. The
 skill does not install the engine: follow its `SKILL.md` to install the
-engine it pins into a project-local runtime directory. Skill 0.2.6 pins
-`@qrcode-ai-com/qrcode-barcode-scanner@0.14.0`.
+engine it pins into a project-local runtime directory. The default branch holds
+skill 0.2.7, which pins `@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`.
 
 After installing the engine, use the [Hermes QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes)
 to check a link in a screenshot or the [Hermes barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes)
@@ -406,13 +406,13 @@ extracted helper passed its own test on engine 0.14.0.
 | Destination | Version | Platforms |
 | --- | --- | --- |
 | [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) | 0.14.1 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-pc-windows-msvc.zip), and source |
-| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.0 | macOS and GNU/Linux on ARM64/x64 |
-| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.0 | Windows x64 |
-| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0) | 0.14.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
-| [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
-| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0) | 0.14.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
-| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0) | 0.14.0 | Linux x86_64 and aarch64, with any C library or none |
-| [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.14.0 | Linux AMD64 and ARM64 |
+| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.1 | macOS and GNU/Linux on ARM64/x64 |
+| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.1 | Windows x64 |
+| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1) | 0.14.1-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
+| [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.1-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
+| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1) | 0.14.1-1.fc44 | Fedora 44, x86_64 and aarch64 |
+| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1) | 0.14.1 | Linux x86_64 and aarch64, with any C library or none |
+| [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.14.1 | Linux AMD64 and ARM64 |
 
 Install `qrscan` through Homebrew.
 
@@ -430,36 +430,37 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 For direct downloads, follow the [CLI archive and checksum guide](cli/README.md#download-and-verify).
 
 On Debian and Ubuntu, download the `.deb` for your architecture from the
-[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0),
+[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1),
 check its SHA-256 and install it with `sudo apt install ./FILE.deb`. The
 [Debian and Ubuntu page](debian/README.md) gives the exact commands.
 
 On Arch Linux, clone the
 [`qrcode-barcode-scanner-bin` AUR recipe](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin)
 and run `makepkg -si`. The [Arch install guide](aur/README.md) covers the
-existing `qrscan` command conflict. In the [destination acceptance run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48562860918)
-of 10 December 2026, a clean Arch Linux container on an x86_64 runner cloned the
-public recipe signed out at AUR commit `315c360`, built and installed the
+existing `qrscan` command conflict. In the [destination acceptance run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51005521262)
+of 22 December 2026, a clean Arch Linux container on an x86_64 runner cloned the
+public 0.14.1 recipe signed out at AUR commit `0005948`, built and installed the
 package it describes, read both codes in all three profiles, and removed it.
-The 0.14.0 recipe adds aarch64. On 21 December 2026 it built and read both codes in
-containers of each architecture.
+The same recipe built and read both codes in an Arch Linux ARM aarch64 container.
 
 On Fedora 44, install the RPM for your architecture from the
-[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0).
+[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1).
 The [Fedora page](rpm/README.md) gives the exact command and says how to rebuild the file.
 
 On any other Linux system, the
-[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0)
+[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1)
 is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
 gives the commands, for hosts without FUSE too. The
 [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
 
-For containers, use the [public GHCR image 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
-on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.14.0/README.md#run-the-public-image)
+For containers, use the [public GHCR image 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.14.1/README.md#run-the-public-image)
 shows how to scan an image locally using the verified index digest. Both
-[native public consumers](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50921662604)
-pulled anonymously and ran the exact-content regression checks. The previous image stays
-available with an older C library ([guide](docker/v0.13.0/README.md#run-the-public-image)). The earlier MIT
+[native public consumers](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633)
+pulled anonymously and ran the exact-content regression checks. The earlier images
+[0.14.0](docker/v0.14.0/README.md#run-the-public-image) and
+[0.13.0](docker/v0.13.0/README.md#run-the-public-image) stay available, the second with an
+older C library. The earlier MIT
 images stay available; see the [0.12.3](docker/v0.12.3/README.md#run-the-public-image), [0.12.2](docker/v0.12.2/README.md#run-the-public-image), [0.12.1](docker/v0.12.1/README.md#run-the-public-image) and [0.12 container guides](docker/v0.12/README.md#run-the-public-image). The earlier AGPL
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
@@ -508,8 +509,8 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.14.0, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.14.0 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not
 published; publishing it on the Wasmer registry is the owner's step
 ([LISTING.md](wasmer/LISTING.md)).

@@ -1,4 +1,4 @@
-// The panel's report logic, on reports of the published engine itself: the 0.14.0 WebAssembly
+// The panel's report logic, on reports of the published engine itself: the 0.14.1 WebAssembly
 // module the extension bundles scans the repository's mixed fixture under Node, with each profile,
 // and src/report.ts must turn each report into the exact rows and sentence the panel shows.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { base64Bytes, formatName, isComplete, isImageName, qrsCode, summarize } from '../src/report.ts';
+import { base64Bytes, formatName, isComplete, isImageName, qrsCode, refusal, summarize } from '../src/report.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -19,7 +19,7 @@ const engine = await import(join(engineDir, 'qrcode-barcode-scanner.js'));
 const buildInfo = JSON.parse(readFileSync(join(engineDir, 'build-info.json'), 'utf8'));
 const wasm = readFileSync(join(engineDir, 'qrcode-barcode-scanner_bg.wasm'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
-assert.equal(sha256(wasm), 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb');
+assert.equal(sha256(wasm), 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3');
 assert.equal(buildInfo.wasm.sha256, sha256(wasm));
 engine.initSync({ module: wasm });
 
@@ -35,7 +35,7 @@ const pairs = (rows) => rows.map(({ symbology, text }) => ({ symbology, text }))
 for (const profile of ['fast', 'frame', 'full']) {
   test(`the ${profile} profile: both codes, a complete scan, the panel's sentence and score`, () => {
     const report = engine.scan_image(fixture, profile, undefined, undefined, 0);
-    assert.equal(engine.version(), '0.14.0');
+    assert.equal(engine.version(), '0.14.1');
     assert.equal(isComplete(report), true);
     const view = summarize(report, 'mixed-code128-qr.png', profile);
     assert.equal(view.state, 'result');
@@ -91,14 +91,29 @@ test('every format of the report has a name people read', () => {
   assert.equal(formatName('constructor'), 'constructor');
 });
 
-test('an input the engine refuses carries its QRS code', () => {
-  let message = '';
+/** The engine's own message for BYTES, which it must refuse. */
+function refused(bytes) {
   try {
-    engine.scan_image(new Uint8Array([1, 2, 3, 4]), 'fast', undefined, undefined, 0);
+    engine.scan_image(bytes, 'fast', undefined, undefined, 0);
   } catch (error) {
-    message = error instanceof Error ? error.message : String(error);
+    return error instanceof Error ? error.message : String(error);
   }
-  assert.match(qrsCode(message) ?? '', /^QRS-\d{3}$/, message);
+  throw new Error('the engine read what it should refuse');
+}
+
+test('a refused file is answered in sentences, with its QRS code once', () => {
+  const text = refused(Buffer.from('not an image at all'));
+  assert.equal(qrsCode(text), 'QRS-001', text);
+  assert.equal(refusal(text, 'not-an-image.png'), 'The scanner cannot read not-an-image.png: it is not a PNG, '
+    + 'JPEG, WebP or GIF image, or the file is damaged. The decoder says: The image format could not be '
+    + 'determined. Error code QRS-001.');
+  for (const bytes of [fixture.subarray(0, 200), fixture.subarray(0, 2000)]) {
+    const cut = refusal(refused(bytes), 'cut.png');
+    assert.match(cut, /^The scanner cannot read cut\.png: it is not a PNG, JPEG, WebP or GIF image, or the file is damaged\. The decoder says: [^[\]]+[^.]\. Error code QRS-001\.$/);
+    assert.equal(cut.match(/QRS-/g).length, 1, cut);
+  }
+  assert.equal(refusal('image 12000x9000 exceeds limit 10000 [QRS-002]', 'wide.png'),
+    'The scanner cannot read wide.png: image 12000x9000 exceeds limit 10000. Error code QRS-002.');
   assert.equal(qrsCode('no code in this sentence'), null);
 });
 
