@@ -91,7 +91,7 @@ Open your editor to review the pinned MCP configuration before adding it. Node.j
 ## Examples
 
 To read a QR code or a barcode label from an image, run the [browser image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml) or the [command-line quick start](#command-line).
-Try it online, with nothing to install. The [Vite example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite) installs the WebAssembly package 0.14.0 from npm and scans in your browser, on your device: open it on [GitHub Pages](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) or in a [Hugging Face Space](https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner). The [Pen](https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69) does the same in three files, with no build step. The [notebook](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) installs the Python package 0.14.0 from PyPI and scans in a Jupyter session, on Binder or on Google Colab. The StackBlitz, Binder and Colab buttons below open a fixed tag, `demos-v0.14.0`, whose examples install 0.14.0.
+Try it online, with nothing to install. The [Vite example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite) installs the WebAssembly package 0.14.0 from npm and scans in your browser, on your device: open it on [GitHub Pages](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) or in a [Hugging Face Space](https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner). The [Pen](https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69) does the same in three files, with no build step. The [notebook](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) installs the Python package 0.14.0 from PyPI and scans in a Jupyter session, on Binder or on Google Colab. The StackBlitz, Binder and Colab buttons below open a fixed tag, `demos-v0.14.0`, whose examples install 0.14.0.
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.0/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.0/examples/notebooks/scan-images.ipynb)
 
@@ -237,8 +237,16 @@ Dify, open **Plugins**, then **Marketplace**, and install **QR Code & Barcode Sc
 The Node-RED node is listed in the [Node-RED Flow Library](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner),
 and its [guide](integrations/node-red/README.md) gives the two ways to install it.
 
-n8n, Activepieces, Raycast, Apify, napari and the browser extension are built and tested in
-[`integrations/`](integrations/) and wait for their stores. The [distribution guide](distribution/README.md) gives the
+The scanner is also public as an [Apify actor](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner), a
+[napari plugin](https://napari-hub.org/plugins/napari-qrcode-barcode-scanner), a
+[JupyterLab extension](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/), a
+[Firefox add-on](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) and a
+[Joomla extension](https://extensions.joomla.org/extension/qr-code-barcode-scanner/). The
+[n8n node](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) and the
+[Activepieces piece](https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner) install from npm.
+
+The extensions for Raycast, WordPress, Replicate, Chrome, Edge, Safari, Zapier, Make, Canva, Adobe Express and
+Photoshop are in [`integrations/`](integrations/) and are not in their stores yet. The [distribution guide](distribution/README.md) gives the
 state of each package and recipe.
 
 <sub>Language, platform and host names and logos belong to their owners. They identify a runtime, a destination or a host and imply no endorsement.</sub>
@@ -401,7 +409,7 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
-[Python API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx)
+[Python documentation](https://qrcode-barcode-scanner.readthedocs.io/)
 
 </details>
 
@@ -542,7 +550,7 @@ languages, the position of each printed copy, or a judgment of how well a QR des
 
 ## Documentation
 
-[Choose a runtime](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/choosing-a-surface.mdx) · [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) · [Node API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx) · [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx) · [Nuxt integration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/nuxt-verify.mdx)
+[Choose a runtime](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/choosing-a-surface.mdx) · [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) · [Node API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx) · [Python documentation](https://qrcode-barcode-scanner.readthedocs.io/) · [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx) · [Nuxt integration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/nuxt-verify.mdx)
 
 [Report types](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/bindings/report-types.d.ts) · [JSON Schema](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/scan-report.schema.json) · [Specification](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0/spec/) · [Contributing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CONTRIBUTING.md) · [Release runbook](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/RELEASING.md)
 
@@ -578,7 +586,7 @@ The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/
 - For a version-pinned install of the portable skill 0.2.5, use the [GitHub route for Codex](distribution/README.md#install-the-portable-skill-from-git-in-a-codex-project). [OpenCode setup](distribution/README.md#connect-the-published-mcp-adapter-to-opencode) uses the published npm adapter 0.3.3.
 - The [Docker Hub image](https://hub.docker.com/r/thibautmelen/qrcode-ai-scanner) is a historical mirror for 0.10.0. Its pinned digest is in the [historical installation guide](distribution/README.md#docker-run-the-local-cli).
 - The Flutter package [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) is on pub.dev, under the verified publisher `qrcode-ai.com`. An app build uses a signed native library, so it needs no Rust. The [Flutter guide](docs/api/flutter.mdx) says which systems were tested.
-- The Swift package `QRCodeBarcodeScanner` 0.12.3 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.12.3`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.3) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
+- The Swift package `QRCodeBarcodeScanner` 0.14.0 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.0")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.0) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
 - The [Android package](bindings/kotlin/README.md) installs from JitPack with one Gradle line.
 
 </details>

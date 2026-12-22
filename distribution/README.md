@@ -451,8 +451,8 @@ built the image on both architectures, judged each one fresh, read-only and with
 the mixed sample in the three profiles and with no mode, scanned both for known vulnerabilities,
 then pushed the judged images. The image 0.1.6 and the MIT images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and
 0.1.1 stay published on the engines they were released with; 0.1.1 scans a request that names no
-mode with `frame`. The Railway template, the Render Blueprint and the DigitalOcean
-routes are prepared, not submitted.
+mode with `frame`. The [Railway template](https://railway.com/deploy/iefzSa) is
+public; the Render Blueprint and the DigitalOcean routes are prepared, not submitted.
 
 ## Recipes prepared for other package managers
 

@@ -95,9 +95,8 @@ and 2 on an error. The picture is a recorded scan of one image that holds a QR c
 [![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A,
-UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar
-Limited and Telepen. Codes of different
-formats in one image come back in one report.
+UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar
+Expanded and Telepen. Codes of different formats in one image come back in one report.
 
 ## The same engine in other runtimes
 

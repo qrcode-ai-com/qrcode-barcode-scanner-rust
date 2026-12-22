@@ -45,7 +45,7 @@ Homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python"
 Changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md"
 Issues = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
 Repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
-Documentation = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0/docs"
+Documentation = "https://qrcode-barcode-scanner.readthedocs.io/"
 
 [tool.maturin]
 module-name = "qrcode_barcode_scanner"

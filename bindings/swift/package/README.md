@@ -20,7 +20,7 @@ In Xcode, choose **File > Add Package Dependencies** and paste this repository's
 `Package.swift`, add:
 
 ```swift
-.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3")
+.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.0")
 ```
 
 Then link `.product(name: "QRCodeBarcodeScanner", package: "qrcode-barcode-scanner-swift")` to your

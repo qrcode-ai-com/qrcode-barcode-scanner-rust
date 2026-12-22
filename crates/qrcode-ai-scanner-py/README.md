@@ -237,6 +237,7 @@ installed `qrscan` command and hand you its report.
 
 ## Documentation and license
 
+[Documentation](https://qrcode-barcode-scanner.readthedocs.io/) ·
 [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/python.mdx) ·
 [Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) ·
 [Notebook example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) ·

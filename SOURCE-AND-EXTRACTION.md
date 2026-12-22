@@ -30,9 +30,9 @@ scans of that pub.dev archive in a new app on an Android emulator and an
 iPhone simulator, the Android and iOS builds of its tag, with and without
 Rust, and the dated runs of the earlier archives.
 Publication does not establish general device qualification. Kotlin/JitPack is
-unqualified. The Swift package `QRCodeBarcodeScanner` 0.12.3 is public from its
+unqualified. The Swift package `QRCodeBarcodeScanner` 0.14.0 is public from its
 own repository, [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
-whose tag `0.12.3` pins the xcframework of the release `swift-v0.12.3` by its
+whose tag `0.14.0` pins the xcframework of the release `swift-v0.14.0` by its
 checksum: SwiftPM adds it by repository URL. A macOS SwiftPM consumer of that tag
 scanned a QR code; a scan on an iOS simulator or device is not qualified. It is
 listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). JSR has no qualified

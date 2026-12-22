@@ -17,7 +17,7 @@ A small web page that reads every QR code and barcode in an image, in the browse
 
 ![The page after a scan: a QR code and a Code 128 barcode in one image, each outlined, and the two values read, https://qrc-ai.com/76xMa and STOCK-4827](public/preview.png)
 
-StackBlitz needs no account. The same page also runs as a [Hugging Face Space](https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner).
+StackBlitz needs no account. The same page also runs as a [Hugging Face Space](https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner).
 
 ## Run it on your machine
 

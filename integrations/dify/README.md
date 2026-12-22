@@ -15,7 +15,7 @@ Read the QR codes and barcodes in an image from a Dify workflow or agent. The pl
 
 In Dify, open **Plugins › Marketplace**, search for **QR Code & Barcode Scanner** and select **Install**. It is on the [Dify Marketplace](https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner).
 
-Dify then installs the plugin's two dependencies from PyPI: [`dify_plugin`](https://pypi.org/project/dify_plugin/0.11.1/) 0.11.1 and the scanner engine, [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0. The plugin asks for no credential.
+Dify then installs the plugin's two dependencies from PyPI: dify_plugin 0.11.1 and the scanner engine, qrcode-barcode-scanner 0.14.0. The plugin asks for no credential.
 
 ## Try it with a known result
 

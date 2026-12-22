@@ -83,7 +83,7 @@ Both sample QR codes were rendered with QR Code AI’s Rust generator and checke
 
 - **Images** · PNG, JPEG, WebP and GIF. Convert PDF pages to images first.
 - **QR and 2D** · QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417 and MaxiCode.
-- **Retail and linear** · EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen.
+- **Retail and linear** · EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen.
 - **Limits** · 8 MiB per image, up to 4,096 pixels per side and 16 million pixels in total. Downloads allow 30 seconds and up to five redirects. Set `budgetMs` from 0 to 60,000 per image. Zero disables the scan time budget.
 
 ## How much does it cost?
