@@ -19,7 +19,7 @@ Always scan the file. Do not read a code by looking at the picture: a model gues
 { "path": "photos/label.png" }
 ```
 
-Its answer starts with `codes`, one entry per value, and with `complete`. When `complete` is `false`, the scan stopped at its time limit and codes may be missing: do what `note` says. Go to step 3. Two errors are about the folder and not about the picture:
+Its answer starts with `codes`, one entry per value, and with `complete`. When `complete` is `false`, codes may be missing: do what `note` says. Go to step 3. Two errors are about the folder and not about the picture:
 
 - `QRSMCP_NO_FOLDER`: the server knows no project folder. Use step 2.
 - `QRSMCP_PATH_DENIED`: the user did not open that folder to the scanner. Ask the user to copy the picture into the project, or to allow its folder.

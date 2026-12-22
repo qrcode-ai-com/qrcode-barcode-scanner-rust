@@ -1207,7 +1207,7 @@ adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
-adapter 0.3.8 and skill 0.2.6 use the one that
+adapter 0.4.0 and skill 0.2.6 use the one that
 `python3 scripts/agents-release.py check` prints. Publishing an
 adapter version does not rebuild or republish the Rust, Node, Python or WASM
 engine.
@@ -1504,7 +1504,7 @@ adapter 0.3.2. The bundle 0.3.1 on
 and their AGPL-3.0-or-later terms. A bundle's tag is
 `mcpb-v<adapter>`; a new bundle follows a new adapter version, with its pins,
 its lockfile and the constants of the builder changed in one commit.
-The adapter reads the open project by default since 0.3.8. The bundle does not:
+The adapter reads the open project by default since 0.4.0. The bundle does not:
 its launcher turns file access off until the user chooses a folder.
 
 `.github/workflows/mcpb.yml` builds the bundle twice, once in another time

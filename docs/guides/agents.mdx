@@ -24,14 +24,17 @@ Which files `scan_file` can read:
 
 - Up to 0.3.7, only the folders of `QRSCAN_MCP_ALLOWED_DIRECTORIES`. Without that setting the tool
   does not exist.
-- From 0.3.8, the project open in the client by default. `QRSCAN_MCP_ALLOWED_DIRECTORIES` still
+- From 0.4.0, the project open in the client by default. `QRSCAN_MCP_ALLOWED_DIRECTORIES` still
   names the folders and replaces that default, and `QRSCAN_MCP_FILE_ACCESS=off` removes the tool.
+  Home folders, their hidden folders and application data, system folders and the root of a disk are
+  read only when that setting names them.
 
-From 0.3.8, an answer starts with three fields, and the report described on this page follows:
+From 0.4.0, an answer starts with three fields, and the report described on this page follows:
 
 - `codes`: one entry per decoded value, with its `symbology`, `text` and `kind`.
-- `complete`: `false` when the scan stopped at its time limit. Codes may then be missing, even when
-  others were read. It is `!trace.budget_exhausted` (invariant 5).
+- `complete`: `false` when the scan stopped at its time limit or the image holds more codes than one
+  report lists. Codes may then be missing, even when others were read. It is `true` only when
+  `trace.budget_exhausted` and every `trace.saturation` flag are `false` (invariant 5).
 - `note`: what to do next, when nothing was read or codes may be missing.
 
 ## Ground truth to load

@@ -17,7 +17,7 @@ process.env.NAPI_RS_ENFORCE_VERSION_CHECK = "1";
 const args = process.argv.slice(2);
 // A supplied local archive is for a pre-publication rehearsal of the same package.
 assert.ok(args.length === 0 || (args.length === 2 && args[0] === "--mcp-archive"), "Usage: node scripts/setup.mjs [--mcp-archive inspected-package.tgz]");
-const operand = args.length ? resolve(args[1]) : `${MCP}@0.3.8`;
+const operand = args.length ? resolve(args[1]) : `${MCP}@0.4.0`;
 const runtime = join(root, "runtime");
 mkdirSync(runtime, { recursive: true });
 const manifest = join(runtime, "package.json");
@@ -28,7 +28,7 @@ const npmCli = [join(nodeRoot, "node_modules/npm/bin/npm-cli.js"), join(nodeRoot
 assert.ok(npmCli, "Use Node with its matching npm installation");
 execFileSync(process.execPath, [npmCli, "install", "--prefix", runtime, "--ignore-scripts", "--no-audit", "--no-fund", "--save-exact", operand], { stdio: "inherit" });
 const packageFile = (name) => join(runtime, "node_modules", name, "package.json");
-assert.equal(JSON.parse(readFileSync(packageFile(MCP))).version, "0.3.8");
+assert.equal(JSON.parse(readFileSync(packageFile(MCP))).version, "0.4.0");
 const engineMetadata = JSON.parse(readFileSync(packageFile(ENGINE)));
 assert.equal(engineMetadata.version, "0.14.0");
 const engineDirectory = dirname(packageFile(ENGINE));
@@ -45,6 +45,6 @@ const nativeTail = relative(realpathSync(runtime), realpathSync(native[0]));
 assert.ok(nativeTail !== ".." && !nativeTail.startsWith("../") && !nativeTail.startsWith("..\\") && !isAbsolute(nativeTail), "The native engine belongs to this runtime");
 const lock = JSON.parse(readFileSync(join(runtime, "package-lock.json")));
 assert.ok(!Object.keys(lock.packages).some((path) => path.includes("@supernovae-st")), "No previous engine scope in the installed runtime");
-const receipt = { adapter: "0.3.8", scanner: engine.version(), node: process.version, platform: process.platform, arch: process.arch, localArchive: args.length > 0, loadedNative: { path: native[0], sha256: createHash("sha256").update(readFileSync(native[0])).digest("hex") } };
+const receipt = { adapter: "0.4.0", scanner: engine.version(), node: process.version, platform: process.platform, arch: process.arch, localArchive: args.length > 0, loadedNative: { path: native[0], sha256: createHash("sha256").update(readFileSync(native[0])).digest("hex") } };
 writeFileSync(join(runtime, "setup-receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
 console.log(JSON.stringify(receipt));

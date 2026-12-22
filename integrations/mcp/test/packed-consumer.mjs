@@ -81,7 +81,7 @@ copyFileSync(join(consumer, "workspace-receipt.json"), join(evidence, "workspace
 // The two questions the command answers without starting a server; the version loads the native engine.
 const command = (...args) => spawnSync(process.execPath, [join(installed, "src/cli.mjs"), ...args], { cwd: consumer, env: { PATH: process.env.PATH }, input: "", encoding: "utf8", timeout: 60_000 });
 const versionAnswer = command("--version");
-assert.deepEqual([versionAnswer.status, versionAnswer.stdout, versionAnswer.stderr], [0, "qrscan-mcp 0.3.8, scanner engine 0.14.0\n", ""]);
+assert.deepEqual([versionAnswer.status, versionAnswer.stdout, versionAnswer.stderr], [0, "qrscan-mcp 0.4.0, scanner engine 0.14.0\n", ""]);
 const help = command("--help");
 assert.equal(help.status, 0, help.stderr);
 for (const said of ["scan_file", "scan_image", "QRSCAN_MCP_ALLOWED_DIRECTORIES", "QRSCAN_MCP_FILE_ACCESS", "QRSCAN_MCP_MAX_INPUT_BYTES"]) assert.ok(help.stdout.includes(said), `--help names ${said}`);

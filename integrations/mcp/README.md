@@ -36,10 +36,10 @@ Help me understand QR Code & Barcode Scanner MCP (integrations/mcp/README.md) fo
 
 </details>
 
-[![Add to Cursor](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/cursor-v1.svg)](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjMuNyJdfQ%3D%3D)
-[![Add to VS Code](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/vscode-v1.svg)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522qrscan%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522--yes%2522%252C%2522--ignore-scripts%2522%252C%2522%2540qrcode-ai-com%252Fqrcode-barcode-scanner-mcp%25400.3.7%2522%255D%257D)
+[![Add to Cursor](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/cursor-v1.svg)](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjQuMCJdfQ%3D%3D)
+[![Add to VS Code](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/vscode-v1.svg)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522qrscan%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522--yes%2522%252C%2522--ignore-scripts%2522%252C%2522%2540qrcode-ai-com%252Fqrcode-barcode-scanner-mcp%25400.4.0%2522%255D%257D)
 
-Open your editor to review the pinned MCP configuration before adding it. Node.js must already be installed; local file access remains disabled by default.
+Open your editor to review the pinned MCP configuration before adding it. Node.js must already be installed. The server can read the pictures of the project open in your editor; set `QRSCAN_MCP_FILE_ACCESS` to `off` to prevent it.
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
@@ -68,7 +68,7 @@ entry to the MCP configuration of your client:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8"]
+      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"]
     }
   }
 }
@@ -108,13 +108,13 @@ of each code, its exact bytes and the quality score of the QR code.
 Claude Code:
 
 ```sh
-claude mcp add --transport stdio qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8
+claude mcp add --transport stdio qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0
 ```
 
 Codex:
 
 ```sh
-codex mcp add qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8
+codex mcp add qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0
 ```
 
 In VS Code the top key of `.vscode/mcp.json` is `servers` instead of
@@ -131,7 +131,7 @@ desktop app such as Claude Desktop has no open project, so name a folder there:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8"],
+      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"],
       "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/absolute/path/to/your/pictures" }
     }
   }
@@ -153,18 +153,18 @@ once unpacked. Some clients stop waiting after ten seconds. Run this once before
 client; it downloads everything, loads the engine and prints both versions:
 
 ```sh
-npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8 --version
+npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0 --version
 ```
 
 ```text
-qrscan-mcp 0.3.8, scanner engine 0.14.0
+qrscan-mcp 0.4.0, scanner engine 0.14.0
 ```
 
 For the shortest start, and for a computer without a connection to npm, install
 the package once and start it with Node.js:
 
 ```sh
-npm install --prefix ./qrscan-mcp-install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8
+npm install --prefix ./qrscan-mcp-install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0
 ```
 
 ```json
@@ -207,8 +207,9 @@ uses:
 - **`codes`** has one entry per value: `symbology`, `text` and `kind` (`url`,
   `text`, `gs1`, `wifi` and others). `copies` tells how many times the same value
   appears in the picture. `raw` holds the bytes as base64 when they are not text.
-- **`complete`** is `false` when the scan stopped at its time limit. Codes may
-  then be missing, even when others were read.
+- **`complete`** is `false` when the scan stopped at its time limit, or when the
+  picture holds more codes than one report lists. Codes may then be missing,
+  even when others were read.
 - **`note`** is there only when something needs your attention: nothing was
   read, the scan stopped at its time limit, or the picture holds more codes than
   one report lists. It says what to try next.
@@ -304,10 +305,19 @@ or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
    no roots and that folder is a project: it is at least two levels below your
    home folder, or it is in a Git, Mercurial, Jujutsu or Subversion repository.
 
-A home folder, a folder above it and the root of a disk are never readable by
-default. Neither are the hidden folders and the application data of your home
-folder. A project folder includes everything in it, so name a folder of
-pictures if the project also holds private images.
+Some folders are never readable by default, whether your client shares them or
+starts the server in them:
+
+- a home folder, a folder above it, and the hidden folders and application data
+  in it, such as `~/.ssh` and `~/Library`;
+- the folders of the system, such as `/etc`, and `/System` and `/Library` on
+  macOS;
+- the root of a disk, and `/Volumes` or `/mnt`, which hold the other disks. A
+  mounted disk that is itself a repository counts as a project.
+
+To read pictures there, name the folder in `QRSCAN_MCP_ALLOWED_DIRECTORIES`. A
+project folder includes everything in it, so name a folder of pictures if the
+project also holds private images.
 
 In every case the server:
 
@@ -326,7 +336,9 @@ folder while a scan runs is outside what it protects.
 
 `QRSCAN_MCP_MAX_INPUT_BYTES`, `QRSCAN_MCP_MAX_DIMENSION`,
 `QRSCAN_MCP_MAX_PIXELS` and `QRSCAN_MCP_MAX_CONCURRENT` lower these limits; none
-can raise them. An empty variable counts as not set.
+can raise them. An empty limit counts as not set. An empty
+`QRSCAN_MCP_ALLOWED_DIRECTORIES` names no folder, so the server reads no file,
+unless `QRSCAN_MCP_FILE_ACCESS` is `workspace`.
 
 The server also offers two read-only MCP resources: `qrscan://limits` gives the
 folders and limits in use, and `qrscan://scan-report-schema` gives the JSON
@@ -339,7 +351,7 @@ client for JavaScript. Install both packages in an empty folder:
 
 ```sh
 npm init --yes
-npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.3.8 @modelcontextprotocol/client@2.3.1
+npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0 @modelcontextprotocol/client@2.3.1
 curl --fail --location --output mixed-code128-qr.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
 ```
 
@@ -416,7 +428,8 @@ earlier versions that start with `initialize`. It has no HTTP address.
 | The client says that the server did not start in time. | Run the [`--version` command](#make-the-first-start-fast) once, then restart the client. |
 | `npx` is not found. | A desktop app does not always have your shell's `PATH`. Give the absolute path of `npx` or `node`. |
 | `npx` does not start on Windows. | Set `command` to `cmd` and put `/c`, `npx` first in `args`. |
-| The assistant lists `scan_image` but not `scan_file`. | `QRSCAN_MCP_FILE_ACCESS` is `off`, or the entry still starts version 0.3.7 or older. |
+| The assistant lists `scan_image` but not `scan_file`. | `QRSCAN_MCP_FILE_ACCESS` is `off`, `QRSCAN_MCP_ALLOWED_DIRECTORIES` is empty, or the entry still starts version 0.3.7 or older. |
+| `scan_file` answers that no folder is readable. | Open the folder of the picture as a project in your client, or name it in `QRSCAN_MCP_ALLOWED_DIRECTORIES`. |
 | The assistant cannot open a picture that you pasted in the chat. | Save the picture in the project folder and give its path. |
 | The engine cannot load. | Install without `--omit=optional`: the engine for your system is an optional npm package. |
 | A visible code is not read. | Ask for `profile: "full"`, or use a sharper picture cropped around the code. |
@@ -425,7 +438,9 @@ earlier versions that start with `initialize`. It has no HTTP address.
 
 **From 0.3.7.** `scan_file` now works without a setting, for the project open in
 the client. Set `QRSCAN_MCP_FILE_ACCESS` to `off` to keep a server that reads no
-file. A configuration that names its folders works as before. The answer gains
+file. A configuration that names its folders works as before. An empty
+`QRSCAN_MCP_ALLOWED_DIRECTORIES` stopped 0.3.7; now the server starts and reads
+no file. A range such as `^0.3.7` does not install 0.4.0. The answer gains
 `codes`, `complete` and `note`; every earlier field keeps its name and value. The engine
 moves from 0.13.0 to 0.14.0, see
 [what changed in 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CHANGELOG.md).
@@ -468,7 +483,7 @@ runs it on Linux x64 with Node.js 22 and 24, before and after publication.
 ## License and maintainers
 
 Created and maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**,
-a product of **SuperNovae Studio**. Adapter 0.3.8 is distributed under the
+a product of **SuperNovae Studio**. Adapter 0.4.0 is distributed under the
 **MIT License**; see [LICENSE](LICENSE). The engine it installs is
 `MIT AND Apache-2.0` and ships its own license files and the GS1 `NOTICE`.
 Adapter 0.3.1 and older keep the license they were published with,

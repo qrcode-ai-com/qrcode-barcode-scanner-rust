@@ -12,7 +12,7 @@ Tools: scan_file reads an image file of the open project; scan_image reads base6
   qrscan-mcp --help      print this text
 
 Environment variables:
-  QRSCAN_MCP_ALLOWED_DIRECTORIES  the only folders scan_file may read, absolute, separated like PATH
+  QRSCAN_MCP_ALLOWED_DIRECTORIES  the only folders scan_file may read, absolute, separated like PATH; empty: none
   QRSCAN_MCP_FILE_ACCESS          off removes scan_file; workspace, the default, reads the open project
   QRSCAN_MCP_MAX_INPUT_BYTES      lower the size limit of one image (default 8388608)
   QRSCAN_MCP_MAX_DIMENSION        lower the limit of one side, in pixels (default 4096)

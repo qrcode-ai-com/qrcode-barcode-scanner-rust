@@ -107,7 +107,7 @@ show each step.
 | Part | Version | What it does |
 | --- | --- | --- |
 | Skill `qrcode-barcode-scanner` | 0.2.6 | Tells the agent when to scan and how to report a value exactly. Its helper scans a file. |
-| MCP server `qrscan` | 0.3.8 | `scan_file` reads a picture in a folder you name. `scan_image` reads picture bytes a program already holds. |
+| MCP server `qrscan` | 0.4.0 | `scan_file` reads a picture in a folder you name. `scan_image` reads picture bytes a program already holds. |
 | Scanner engine | 0.14.0 | Decodes the picture. The skill and the server use the same copy. |
 
 The skill works as soon as the setup is done. OpenClaw starts the server in the

@@ -2,12 +2,13 @@
 // Which local files scan_file may read. Three modes, decided once at startup:
 //   operator   QRSCAN_MCP_ALLOWED_DIRECTORIES names the folders. Nothing else is readable.
 //   workspace  nothing is set. The client's MCP roots are readable; without roots, the folder the
-//              server started in, when it is a project folder. Never a home folder or a disk root.
-//   off        QRSCAN_MCP_FILE_ACCESS=off. The server takes image bytes only.
+//              server started in, when it is a project folder. Never a home folder, its hidden folders
+//              and application data, a system folder or the root of a disk.
+//   off        QRSCAN_MCP_FILE_ACCESS=off, or an empty list of folders. The server takes image bytes only.
 import { constants, existsSync, realpathSync, statSync } from "node:fs";
 import { lstat, open, realpath, stat } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
-import { delimiter, dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
+import { basename, delimiter, dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ALLOWED_DIRECTORIES = "QRSCAN_MCP_ALLOWED_DIRECTORIES";
@@ -18,6 +19,10 @@ export const MAX_PATH = 4096;
 const REPOSITORY = [".git", ".hg", ".jj", ".svn"];
 // First-level folders of a home folder that hold application data, not projects.
 const APPLICATION_DATA = ["Library", "AppData"];
+// Folders of macOS and Linux that hold the system: its settings, its devices and its applications' data.
+const SYSTEM = process.platform === "win32" ? [] : ["/System", "/Library", "/etc", "/dev", "/proc", "/sys", "/boot"];
+// Folders that hold the other disks. A folder on one of those disks can still be shared.
+const DISKS = ["/Volumes", "/mnt", "/media", "/run/media"];
 
 /**
  * The value of a setting, or undefined when it is absent or empty. A client that installs this server
@@ -38,8 +43,9 @@ function within(directory, candidate) {
 
 const isRoot = (path) => parse(path).root === path;
 const directoryAt = (path) => { try { const real = realpathSync.native(path); return statSync(real).isDirectory() ? real : null; } catch { return null; } };
-// The same folder has one device and inode, however its path is written.
-const identity = (path) => { const { dev, ino } = statSync(path, { bigint: true }); return `${dev}:${ino}`; };
+// The same folder has one device and inode, however its path is written. Undefined when it cannot be read.
+const identity = (path) => { try { const { dev, ino } = statSync(path, { bigint: true }); return `${dev}:${ino}`; } catch { return undefined; } };
+const inRepository = (path) => REPOSITORY.some((name) => existsSync(join(path, name)));
 
 /** The home folders of this account: the one HOME names and the one the system records. */
 function homeFolders() {
@@ -53,32 +59,45 @@ function homeFolders() {
   return found;
 }
 
-/** Judges folders the operator did not name: a disk root, a home folder and what holds one are too wide. */
+/**
+ * Judges folders the operator did not name, by what they are: macOS shows the user's disk a second time
+ * under /System/Volumes/Data, and a mount can show any folder again elsewhere.
+ */
 function folderJudge() {
-  const homes = homeFolders();
-  const wide = new Set();
-  for (const home of homes) {
-    for (let current = home; ; current = dirname(current)) {
-      try { wide.add(identity(current)); } catch { /* unreadable: its own path cannot be opened either */ }
-      if (isRoot(current)) break;
+  const homes = homeFolders().map((path) => ({ id: identity(path), parts: path.slice(parse(path).root.length).split(sep) })).filter(({ id }) => id !== undefined);
+  const system = SYSTEM.map(directoryAt).filter((path) => path !== null);
+  /** A disk root, a home folder, or a folder that leads to one through the last parts of its path. */
+  const tooWide = (path) => {
+    const id = identity(path);
+    return id === undefined || isRoot(path) || homes.some((home) => home.id === id
+      || home.parts.some((_, index) => home.id === identity(join(path, ...home.parts.slice(index)))));
+  };
+  /** The names that lead from the home folder to `path`, or null when it is not in one. */
+  const belowHome = (path) => {
+    const names = [];
+    for (let current = path; !isRoot(current); current = dirname(current)) {
+      const id = identity(current);
+      if (homes.some((home) => home.id === id)) return names;
+      names.unshift(basename(current));
     }
-  }
-  const tooWide = (path) => { try { return isRoot(path) || wide.has(identity(path)); } catch { return true; } };
-  /** A folder at least two levels under home, or one in a repository; never application data of a home folder. */
+    return null;
+  };
+  /** A mounted disk, or the folder of them. A project mounted on its own, as containers do, holds its repository. */
+  const isDisk = (path) => (DISKS.includes(path) || statSync(path).dev !== statSync(dirname(path)).dev) && !inRepository(path);
+  /** Never read unless the operator names it, whoever asks. */
+  const isReserved = (path, below) => tooWide(path) || (below === null
+    ? system.some((folder) => within(folder, path)) || isDisk(path)
+    : below[0].startsWith(".") || APPLICATION_DATA.includes(below[0]));
+  /** A folder at least two levels under home, or one in a repository. */
   const isProject = (path) => {
-    if (tooWide(path)) return false;
-    const home = homes.find((folder) => within(folder, path));
-    if (home !== undefined) {
-      const [first, ...deeper] = relative(home, path).split(sep);
-      if (first.startsWith(".") || APPLICATION_DATA.includes(first)) return false;
-      if (deeper.length > 0) return true;
-    }
-    for (let current = path; !tooWide(current); current = dirname(current)) {
-      if (REPOSITORY.some((name) => existsSync(join(current, name)))) return true;
-    }
+    const below = belowHome(path);
+    if (isReserved(path, below)) return false;
+    if (below !== null && below.length > 1) return true;
+    for (let current = path; !tooWide(current); current = dirname(current)) if (inRepository(current)) return true;
     return false;
   };
-  return { tooWide, isProject };
+  const isShareable = (path) => !isReserved(path, belowHome(path));
+  return { isProject, isShareable };
 }
 
 /**
@@ -109,7 +128,9 @@ export function fileAccessFromEnvironment(env = process.env, workingDirectory = 
     if (mode === "off") throw new Error(`${FILE_ACCESS} is off, so ${ALLOWED_DIRECTORIES} must not be set`);
     return Object.freeze({ mode: "operator", directories: Object.freeze(operatorDirectories(named)) });
   }
-  if (mode === "off") return Object.freeze({ mode, directories: Object.freeze([]) });
+  // An empty list names no folder. It stopped the servers up to 0.3.7, so on its own it never opens the
+  // project. The MCP Registry entry sets workspace beside the list its user leaves blank.
+  if (mode === "off" || (mode === undefined && env[ALLOWED_DIRECTORIES] === "")) return Object.freeze({ mode: "off", directories: Object.freeze([]) });
   let started = null;
   try { started = directoryAt(workingDirectory()); } catch { /* the folder was removed */ }
   return Object.freeze({ mode: "workspace", directories: Object.freeze(started !== null && folderJudge().isProject(started) ? [started] : []) });
@@ -117,7 +138,7 @@ export function fileAccessFromEnvironment(env = process.env, workingDirectory = 
 
 /** The readable folders among a client's MCP roots. The list comes from the client: every entry is judged. */
 export async function directoriesFromRoots(roots) {
-  const { tooWide } = folderJudge();
+  const { isShareable } = folderJudge();
   const directories = [];
   for (const root of roots.slice(0, 256)) {
     if (directories.length === MAX_DIRECTORIES) break;
@@ -125,7 +146,7 @@ export async function directoriesFromRoots(roots) {
       const url = new URL(root.uri);
       if (url.protocol !== "file:") continue;
       const real = await realpath(fileURLToPath(url));
-      if ((await stat(real)).isDirectory() && !tooWide(real) && !directories.includes(real)) directories.push(real);
+      if ((await stat(real)).isDirectory() && isShareable(real) && !directories.includes(real)) directories.push(real);
     } catch { /* not a local folder: nothing to read there */ }
   }
   return directories;

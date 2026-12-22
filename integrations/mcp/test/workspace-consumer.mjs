@@ -4,7 +4,7 @@
 // hand: a client that misbehaves is part of what it checks.
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { closeSync, ftruncateSync, mkdirSync, openSync, readFileSync, realpathSync, symlinkSync, writeFileSync, writeSync } from "node:fs";
+import { closeSync, existsSync, ftruncateSync, mkdirSync, openSync, readFileSync, realpathSync, statSync, symlinkSync, writeFileSync, writeSync } from "node:fs";
 import { createServer } from "node:net";
 import { userInfo } from "node:os";
 import { dirname, join, parse, relative, sep } from "node:path";
@@ -38,6 +38,8 @@ for (const folder of Object.values(folders)) {
 for (const folder of [home, dirname(home)]) writeFileSync(join(folder, "label.png"), picture);
 for (const folder of [folders.cloned, folders.repository, folders.hidden]) mkdirSync(join(folder, ".git"));
 writeFileSync(join(second, "only-here.png"), picture);
+mkdirSync(join(home, ".ssh"));
+writeFileSync(join(home, ".ssh", "label.png"), picture);
 
 // Files a scan must refuse without reading them to the end.
 const sparse = (path, size, head) => { const file = openSync(path, "w"); writeSync(file, head); ftruncateSync(file, size); closeSync(file); };
@@ -250,6 +252,27 @@ for (const era of ["2025-11-25", "2026-07-28"]) {
     session.roots = [{ uri: uri(home) }, { uri: "https://example.com/project" }, { uri: uri(project) }];
     assert.deepEqual((await session.limits()).allowedDirectories, [project], "the other roots still count");
   });
+  await check(`${era}: a private or system folder is ignored, whichever path leads to it`, { era, roots: [{ uri: uri(join(home, ".ssh")) }] }, async (session) => {
+    await none(session, "a root of ~/.ssh");
+    const refused = [join(home, ".config"), folders.hidden, join(home, "Library"), folders.library, join(root, "workspace")];
+    if (posix) refused.push("/etc", "/dev");
+    // macOS keeps the user's disk under a second path, where the home folder and its parents are too.
+    const data = "/System/Volumes/Data";
+    const twin = existsSync(data + home);
+    if (process.platform === "darwin") refused.push("/System", "/System/Volumes", data, "/Library", "/Volumes");
+    if (process.platform === "linux") refused.push(...["/mnt", "/media"].filter(existsSync));
+    if (twin) refused.push(data + home, data + dirname(home), data + join(home, ".ssh"), data + folders.library);
+    for (const folder of refused) {
+      assert.ok(existsSync(folder), folder);
+      session.roots = [{ uri: uri(folder) }];
+      await none(session, `a root of ${folder}`);
+    }
+    for (const folder of [folders.downloads, folders.elsewhere, ...(twin ? [data + project] : [])]) {
+      session.roots = [{ uri: uri(join(home, ".ssh")) }, { uri: uri(folder) }];
+      assert.deepEqual((await session.limits()).allowedDirectories, [folder], "a folder the client shares counts beside a refused one");
+      reads(await session.file("label.png"), folder);
+    }
+  });
   await check(`${era}: a client that fails to list its roots gets the working folder rule`, { era, roots: "error" }, async (session) => {
     reads(await session.file("label.png"), "the project the server started in");
   });
@@ -275,6 +298,15 @@ await check("QRSCAN_MCP_ALLOWED_DIRECTORIES replaces roots and the working folde
   refuses(await session.file("label.png"), "QRSMCP_PATH", "a relative path, as before");
   assert.equal(session.listed, 0, "the client's roots are not asked for");
 });
+// A disk that is mounted outside the home folder: Linux lists its mounts, and a runner has some that hold no repository.
+const isMount = (path) => { try { return statSync(path).isDirectory() && statSync(path).dev !== statSync(dirname(path)).dev && !existsSync(join(path, ".git")); } catch { return false; } };
+const mounted = process.platform !== "linux" ? undefined : readFileSync("/proc/mounts", "utf8").split("\n").map((line) => line.split(" ")[1] ?? "/")
+  .find((path) => path !== "/" && !/^\/(etc|dev|proc|sys|boot)(\/|$)/.test(path) && !`${root}/`.startsWith(`${path}/`) && isMount(path));
+if (mounted !== undefined) await check("the root of a mounted disk is ignored", { roots: [{ uri: uri(mounted) }] }, (session) => none(session, `a root of ${mounted}`));
+await check("the operator may name a hidden folder", { env: { QRSCAN_MCP_ALLOWED_DIRECTORIES: join(home, ".ssh") } }, async (session) => {
+  assert.deepEqual((await session.limits()).allowedDirectories, [join(home, ".ssh")]);
+  reads(await session.file(join(home, ".ssh", "label.png")), "a folder named in the setting");
+});
 if (posix) await check("a device inside an allowed folder is never opened", { env: { QRSCAN_MCP_ALLOWED_DIRECTORIES: "/dev" } }, async (session) => {
   refuses(await session.file("/dev/zero"), "QRSMCP_FILE", "/dev/zero");
 });
@@ -290,7 +322,20 @@ for (const era of ["2025-11-25", "2026-07-28"]) await check(`${era}: QRSCAN_MCP_
   reads(await session.request("tools/call", { name: "scan_image", arguments: { imageBase64: picture.toString("base64"), profile: "frame", budgetMs: 0 } }), "bytes are still scanned");
 });
 // A client that installs from the MCP Registry writes an empty string for a variable left blank.
-await check("an empty setting is no setting", { env: Object.fromEntries(["ALLOWED_DIRECTORIES", "FILE_ACCESS", "MAX_INPUT_BYTES", "MAX_DIMENSION", "MAX_PIXELS", "MAX_CONCURRENT"].map((name) => [`QRSCAN_MCP_${name}`, ""])) }, async (session) => {
+const blank = (...names) => Object.fromEntries(names.map((name) => [`QRSCAN_MCP_${name}`, ""]));
+await check("an empty limit or file access setting is no setting", { env: blank("FILE_ACCESS", "MAX_INPUT_BYTES", "MAX_DIMENSION", "MAX_PIXELS", "MAX_CONCURRENT") }, async (session) => {
+  assert.deepEqual((await session.limits()).allowedDirectories, [project]);
+  reads(await session.file("label.png"), "the project folder");
+});
+// An empty list stopped 0.3.7. It names no folder, so it does not open the project on its own.
+for (const env of [blank("ALLOWED_DIRECTORIES"), blank("ALLOWED_DIRECTORIES", "FILE_ACCESS"), { ...blank("ALLOWED_DIRECTORIES"), QRSCAN_MCP_FILE_ACCESS: "off" }]) {
+  await check(`an empty list of folders reads no file: ${JSON.stringify(env)}`, { env, roots: [{ uri: uri(project) }] }, async (session) => {
+    assert.deepEqual((await session.tools()).map(({ name }) => name), ["scan_image"]);
+    assert.equal((await session.limits()).fileAccessMode, "off");
+    assert.equal(session.listed, 0);
+  });
+}
+await check("an empty list of folders beside FILE_ACCESS=workspace, as the MCP Registry entry installs it", { env: { ...blank("ALLOWED_DIRECTORIES"), QRSCAN_MCP_FILE_ACCESS: "workspace" } }, async (session) => {
   assert.deepEqual((await session.limits()).allowedDirectories, [project]);
   reads(await session.file("label.png"), "the project folder");
 });
