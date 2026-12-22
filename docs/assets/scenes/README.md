@@ -1,0 +1,84 @@
+# Sample scenes
+
+Eight colourful photographs to try the scanner on: a parcel, a gig poster, a can, a cafe card, a boarding pass, a cosmetic carton, a museum placard and a market table. Every code in them is real and reads with its exact text.
+
+| Scene | Picture | Colour | Codes and exact text |
+| --- | --- | --- | --- |
+| [Parcel](parcel.jpg) | ![A yellow parcel with a blue and yellow shipping label](parcel-thumb.webp) | `#f3c021` | QR Code `https://qrc-ai.com/76xMa`<br>Code 128 `STOCK-4827` |
+| [Concert](concert.jpg) | ![A framed gig poster on a violet wall at night](concert-thumb.webp) | `#5a158f` | QR Code `https://example.com/tickets` |
+| [Drink](drink.jpg) | ![A can of blood orange soda with a laughing fox](drink-thumb.webp) | `#eb4c32` | EAN-13 `2400482700159` |
+| [Cafe](cafe.jpg) | ![An orange Wi-Fi card on a sunny cafe table](cafe-thumb.webp) | `#f07f20` | QR Code `WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;` |
+| [Boarding](boarding.jpg) | ![A boarding pass over a red passport cover on cobalt blue](boarding-thumb.webp) | `#073ccf` | Aztec `DEMO AIR QA042 SEAT 12A` |
+| [Skincare](skincare.jpg) | ![A pale pink carton beside a tube and a jar of cream](skincare-thumb.webp) | `#e64b88` | GS1 Data Matrix `010950600013435210AB12` |
+| [Museum](museum.jpg) | ![A placard with a blue QR code on a turquoise wall](museum-thumb.webp) | `#12c5c1` | QR Code `https://example.com/room-4` |
+| [Market](market.jpg) | ![Four printed labels among limes, basil and asparagus](market-thumb.webp) | `#90af3c` | QR Code `https://example.com/pesto`<br>EAN-13 `2400612002405`<br>Data Matrix `CRATE-07`<br>Code 128 `48120612`<br>Aztec `PAID 14.50` |
+
+Each scene is a 1500 x 1000 JPEG with a 480 x 320 WebP thumbnail. [`scenes.json`](scenes.json) holds the title, alternative text, dominant colour, size, SHA-256, quality score, and the text and position of every code. The positions are in pixels of the JPEG, as the scanner reports them.
+
+Every brand, event, airline and place name is invented, and the network password opens nothing. The two EAN-13 numbers start with 24, in the range kept for use inside a shop, so they name no product on sale. The GTIN on the carton is the GS1 example number used in the [scan report specification](../../../spec/01-report.md). It is printed with brackets and read without them, because the brackets are not part of the code.
+
+## Try them
+
+Drop a picture on the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), and use the guides for [QR codes in the SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcodes in the SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk) to read the same files from your own code. To print codes of your own, start from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
+
+<!-- qrcode-ai-readme-actions:v2 -->
+
+### Ask AI
+
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Which%20of%20these%20sample%20photographs%20should%20I%20scan%20first%2C%20and%20what%20text%20should%20each%20code%20give%3F%20This%20is%20about%20Sample%20scenes%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Eight%20colourful%20photographs%20to%20try%20the%20scanner%20on%3A%20a%20parcel%2C%20a%20gig%20poster%2C%20a%20can%2C%20a%20cafe%20card%2C%20a%20boarding%20pass%2C%20a%20cosmetic%20carton%2C%20a%20museum%20placard%20and%20a%20market%20table.%20Every%20code%20in%20them%20is%20real%20and%20reads%20with%20its%20exact%20text.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fassets%2Fscenes%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Which%20of%20these%20sample%20photographs%20should%20I%20scan%20first%2C%20and%20what%20text%20should%20each%20code%20give%3F%20This%20is%20about%20Sample%20scenes%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Eight%20colourful%20photographs%20to%20try%20the%20scanner%20on%3A%20a%20parcel%2C%20a%20gig%20poster%2C%20a%20can%2C%20a%20cafe%20card%2C%20a%20boarding%20pass%2C%20a%20cosmetic%20carton%2C%20a%20museum%20placard%20and%20a%20market%20table.%20Every%20code%20in%20them%20is%20real%20and%20reads%20with%20its%20exact%20text.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fassets%2Fscenes%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Which%20of%20these%20sample%20photographs%20should%20I%20scan%20first%2C%20and%20what%20text%20should%20each%20code%20give%3F%20This%20is%20about%20Sample%20scenes%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Eight%20colourful%20photographs%20to%20try%20the%20scanner%20on%3A%20a%20parcel%2C%20a%20gig%20poster%2C%20a%20can%2C%20a%20cafe%20card%2C%20a%20boarding%20pass%2C%20a%20cosmetic%20carton%2C%20a%20museum%20placard%20and%20a%20market%20table.%20Every%20code%20in%20them%20is%20real%20and%20reads%20with%20its%20exact%20text.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fassets%2Fscenes%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Which%20of%20these%20sample%20photographs%20should%20I%20scan%20first%2C%20and%20what%20text%20should%20each%20code%20give%3F%20This%20is%20about%20Sample%20scenes%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Eight%20colourful%20photographs%20to%20try%20the%20scanner%20on%3A%20a%20parcel%2C%20a%20gig%20poster%2C%20a%20can%2C%20a%20cafe%20card%2C%20a%20boarding%20pass%2C%20a%20cosmetic%20carton%2C%20a%20museum%20placard%20and%20a%20market%20table.%20Every%20code%20in%20them%20is%20real%20and%20reads%20with%20its%20exact%20text.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdocs%2Fassets%2Fscenes%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
+[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
+[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
+[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
+
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
+
+<details>
+<summary>Copy the plain-text prompt</summary>
+
+Use the code block's copy control, or select its complete text, then paste it into your assistant.
+
+```text
+Which of these sample photographs should I scan first, and what text should each code give? This is about Sample scenes, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): Eight colourful photographs to try the scanner on: a parcel, a gig poster, a can, a cafe card, a boarding pass, a cosmetic carton, a museum placard and a market table. Every code in them is real and reads with its exact text. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk https://qrcode-ai.com/en-US/barcode-scanner/sdk https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+```
+
+</details>
+
+<!-- /qrcode-ai-readme-actions:v2 -->
+
+## How they were made
+
+An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the glass wave on the poster. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
+
+## Check them
+
+```sh
+python3 docs/assets/scenes/check.py
+python3 docs/assets/scenes/check.py qrscan
+```
+
+The first command compares the files with `scenes.json`. The second also reads every code with the scanner you name, in the `full`, `fast` and `frame` profiles, and compares its text and position.
+
+The kit was checked with `qrscan` 0.14.1, at full size and again at 1000 pixels wide in JPEG quality 80. Those scans, like the ones in `check.py`, have no time budget. With its default budget of 80 ms, `frame` can stop before the two barcodes of `market`; `--budget-ms 300` read all five codes in our test.
+
+The score is a stress test of the printed code. The seven scenes with a QR code, a Data Matrix or an Aztec code score 72 to 80. `drink` holds only a barcode and scores 39, although all three profiles read it.
+
+## Licence
+
+The eight pictures, their thumbnails and `scenes.json` are project-authored and available under the MIT License of this repository. The QR Code AI logo inside the `museum` code identifies the project.
+
+<!-- qrscan-source-license:v1 -->
+
+## Source license
+
+Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+
+Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
+
+Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+
+<!-- /qrscan-source-license:v1 -->
