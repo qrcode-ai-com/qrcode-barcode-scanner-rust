@@ -20,6 +20,15 @@ import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
 /// The two codes of assets/mixed-code128-qr.png, as `symbology:text`.
 const mixedContents = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
 
+/// The five codes of assets/market.jpg, sorted.
+const marketContents = [
+  'aztec:PAID 14.50',
+  'code128:48120612',
+  'data_matrix:CRATE-07',
+  'ean13:2400612002405',
+  'qr_code:https://qrcode-ai.com',
+];
+
 /// `--dart-define=QRSCAN_STRICT_BUDGETS=true` makes the `fast` and `frame`
 /// default budgets a test: run it so on a physical device. Without it, as in
 /// CI, a cut `fast` or `frame` scan is recorded (`QRSCAN_BUDGET_CUT`) and must
@@ -114,6 +123,20 @@ void main() {
     expect(report.detections.first.content.text, isNotEmpty);
     expect(report.detections.first.symbology, Symbology.qrCode);
     expect(report.versions.scoreContract, 6);
+  });
+
+  testWidgets('one photo gives its five codes', (tester) async {
+    final report = await timedScan('market', await asset('market.jpg'),
+        profile: 'fast', budgetMs: 0);
+    expect(contents(report), marketContents);
+  });
+
+  testWidgets('a photo without a code is a finished, empty report',
+      (tester) async {
+    final report = await timedScan('coffee', await asset('coffee.jpg'),
+        profile: 'fast', budgetMs: 0);
+    expect(report.detections, isEmpty);
+    expect(report.trace.budgetExhausted, isFalse);
   });
 
   testWidgets('a blank RGBA frame is "no QR", not an error', (tester) async {

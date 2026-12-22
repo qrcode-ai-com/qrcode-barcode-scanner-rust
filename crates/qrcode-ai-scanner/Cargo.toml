@@ -1,8 +1,8 @@
 [package]
 name = "qrcode-barcode-scanner"
-description = "Read QR codes and barcodes (Data Matrix, PDF417, EAN, UPC, Code 128 and more) from images and camera frames, offline, with the position of each code and a score for QR designs"
+description = "QR code reader and barcode reader for images and camera frames, offline: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more, with the position of each code and a score for QR designs"
 keywords = ["qrcode", "barcode", "scanner", "datamatrix", "ean"]
-categories = ["multimedia::images", "encoding", "computer-vision"]
+categories = ["multimedia::images", "encoding", "computer-vision", "wasm"]
 readme = "README.md"
 version.workspace = true
 edition.workspace = true
@@ -10,6 +10,7 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/rust"
+documentation = "https://docs.rs/qrcode-barcode-scanner"
 authors.workspace = true
 
 [features]

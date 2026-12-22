@@ -7,7 +7,7 @@ build-backend = "maturin"
 
 [project]
 name = "qrcode-barcode-scanner"
-description = "Read QR codes and barcodes (Data Matrix, PDF417, EAN, UPC, Code 128 and more) from images in Python, offline, with no system library to install."
+description = "QR code reader and barcode reader for Python: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more from images, offline, with no system library to install."
 requires-python = ">=3.9"
 readme = "README.md"
 # The extension module holds the engine: its MIT source and its Apache-2.0
@@ -21,18 +21,27 @@ license = "MIT AND Apache-2.0"
 license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE"]
 keywords = [
   "qrcode", "qr code", "barcode", "scanner", "reader", "decoder",
-  "data matrix", "pdf417", "ean", "upc", "code128", "gs1",
+  "data matrix", "pdf417", "aztec", "ean", "upc", "code128", "gs1", "opencv", "pillow",
 ]
 classifiers = [
   "Intended Audience :: Developers",
   "Operating System :: MacOS",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Rust",
   "Topic :: Multimedia :: Graphics",
   "Topic :: Scientific/Engineering :: Image Recognition",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
 ]
 dynamic = ["version"]
 
@@ -45,7 +54,8 @@ Homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python"
 Changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md"
 Issues = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
 Repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
-Documentation = "https://qrcode-barcode-scanner.readthedocs.io/"
+Documentation = "https://qrcode-barcode-scanner.readthedocs.io/en/latest/"
+"Online scanner" = "https://qrcode-ai.com/en-US/qr-code-scanner"
 
 [tool.maturin]
 module-name = "qrcode_barcode_scanner"

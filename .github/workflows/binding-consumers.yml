@@ -83,7 +83,7 @@ jobs:
           consumer="$RUNNER_TEMP/jitpack-android"
           cp -R tests/consumers/jitpack-android "$consumer"
           mkdir -p "$consumer/app/src/main/assets"
-          cp "$FIXTURE" "$consumer/app/src/main/assets/"
+          cp "$FIXTURE" docs/assets/scenes/market.jpg docs/assets/readme/objects/coffee-without-code.jpg "$consumer/app/src/main/assets/"
           echo "CONSUMER=$consumer" >> "$GITHUB_ENV"
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:

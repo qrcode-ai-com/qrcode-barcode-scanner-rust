@@ -31,17 +31,20 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 ```sh
 curl -fsSL -o label.png \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+qrscan label.png | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 The test label holds a QR code and a Code 128 barcode, and both come out:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+["qr_code","https://qrc-ai.com/76xMa"]
+["code128","STOCK-4827"]
 ```
 
 Without `jq`, `qrscan label.png` prints the whole report. It accepts PNG, JPEG, WebP and GIF files.
+
+A stranger may have written the text of a code, and it can hold sequences that change your terminal. `jq -a` shows them
+escaped, and so does `qrscan --pretty`. Keep `jq -r`, which prints the text as it is, for a file or another program.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -80,6 +83,52 @@ How do I read every QR code and barcode in a folder of images from the command l
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+```sh
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+```
+
+```text
+["qr_code","https://qrcode-ai.com"]
+["data_matrix","CRATE-07"]
+["aztec","PAID 14.50"]
+["ean13","2400612002405"]
+["code128","48120612"]
+```
+
+The five formats need no option: one scan looks for all of them.
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `qrscan` still prints a report, with an empty list, and exits with `1`:
+
+```sh
+curl -fsSL -o coffee.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg
+qrscan coffee.jpg --budget-ms 0 | jq -c '{found: (.detections | length), cut: .trace.budget_exhausted}'
+```
+
+```text
+{"found":0,"cut":false}
+```
+
+`"cut":false` means that the search was finished, so there is no code that `qrscan` can read. With `"cut":true`, the time limit
+stopped it first.
 
 ## Commands for common jobs
 
@@ -121,6 +170,45 @@ and GS1 modes included.
 
 When the time limit cuts a scan, `trace.budget_exhausted` is `true` in the report, and an empty
 result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
+
+## Common errors
+
+| Message | Why | What to do |
+|---|---|---|
+| `command not found` | Cargo's `bin` folder is not on your `PATH` | Add `$HOME/.cargo/bin` to `PATH`, then open a new terminal |
+| `unsupported or corrupt image … [QRS-001]` | The file is a PDF, a HEIC photo, or a web page saved as `.png` | Convert it first. For a PDF: `pdftoppm -r 200 -png file.pdf page` |
+| `cannot read label.png: No such file or directory` | The path is wrong, or the download failed | Check the file with `ls -l label.png` |
+| ``unknown symbology `qrcode` … [QRS-006]`` | `--formats` takes the names a report uses | Write `qr_code`. The message lists every name |
+| Exit `1` on an image where you see a code | The time limit ended first, or the code is too small, blurred or cropped | Add `--budget-ms 0`, then try a larger or closer picture |
+
+## Questions
+
+**How do I read a QR code from a screenshot in the terminal?** On macOS,
+`screencapture -i shot.png && qrscan shot.png --pretty` lets you select the code and prints it. On Linux, save the
+selection with your screenshot tool and give the file to `qrscan`.
+
+**Can it read a QR code in a PDF?** Not directly. Turn the pages into images with `pdftoppm`, from Poppler, and scan each one:
+
+```sh
+pdftoppm -r 200 -png invoice.pdf page
+for page in page-*.png; do qrscan "$page" --pretty; done
+```
+
+**Can it read an image from a pipe?** Yes, on macOS and Linux, through `/dev/stdin`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg | qrscan /dev/stdin --pretty
+```
+
+**How does it compare with zbarimg?** [ZBar](https://github.com/mchehab/zbar) also reads a webcam, with `zbarcam`, and
+most Linux distributions package it. `qrscan` reads files only, adds Data Matrix, Aztec, PDF417 and MaxiCode, and reports positions,
+parsed contents and a quality score as JSON.
+
+**Can it create a QR code?** No, it only reads. Create one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then check the file with `qrscan --score-only`.
+
+**Does it open the links it reads, or send my images anywhere?** No. It reads the file you name, prints the result and makes no
+network request.
 
 ## What it returns
 

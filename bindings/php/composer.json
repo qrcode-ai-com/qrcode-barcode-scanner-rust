@@ -1,19 +1,31 @@
 {
     "name": "qrcode-ai-com/qrcode-barcode-scanner",
-    "description": "Read QR codes and barcodes from images in PHP, through the installed qrscan command of the QR Code & Barcode Scanner engine.",
+    "description": "QR code reader and barcode reader for PHP: decodes QR Code, Data Matrix, PDF417, EAN, UPC and Code 128 in images, through the installed qrscan command. No PHP extension to build, no online service.",
     "type": "library",
     "license": "MIT",
     "keywords": [
         "qr code",
         "barcode",
         "scanner",
+        "reader",
         "qrcode",
+        "qrcode-reader",
+        "barcode-reader",
         "decode",
         "code128",
+        "ean13",
+        "pdf417",
         "data matrix"
     ],
     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/php",
+    "authors": [
+        {
+            "name": "QR Code AI",
+            "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/php"
+        }
+    ],
     "support": {
+        "docs": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/php",
         "issues": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
         "source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/php"
     },

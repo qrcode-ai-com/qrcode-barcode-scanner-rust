@@ -34,14 +34,15 @@ import qrcode_barcode_scanner as qr
 report = qr.scan(Path("label.png").read_bytes())
 
 for code in report["detections"]:
-    print(code["symbology"], code["content"]["text"])
+    # repr: a stranger wrote this text, and it can hold terminal control sequences
+    print(code["symbology"], repr(code["content"]["text"]))
 ```
 
 `python scan.py` prints both values:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code 'https://qrc-ai.com/76xMa'
+code128 'STOCK-4827'
 ```
 
 An image without a code gives an empty `detections` list. Keep the text as a string: a product
@@ -75,6 +76,57 @@ How do I read QR codes and barcodes from an image in Python, and what does each 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of a picture, whatever their formats:
+
+```sh
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+```
+
+```python
+report = qr.scan(Path("market.jpg").read_bytes(), budget_ms=0)
+
+for code in report["detections"]:
+    print(code["symbology"], repr(code["content"]["text"]))
+```
+
+```text
+qr_code 'https://qrcode-ai.com'
+data_matrix 'CRATE-07'
+aztec 'PAID 14.50'
+ean13 '2400612002405'
+code128 '48120612'
+```
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` raises no exception: the list is empty, and `trace` says whether the search was
+finished.
+
+```python
+def read(image: bytes) -> str:
+    report = qr.scan(image)
+    if report["detections"]:
+        return report["detections"][0]["content"]["text"]
+    if report["trace"]["budget_exhausted"]:
+        return "the time limit stopped the search: try budget_ms=0"
+    return "no code in this picture"
+```
 
 ## Scan a Pillow image or a camera frame
 
@@ -186,6 +238,57 @@ a link that it decodes.
 Codes of different formats in one image come back in one report. The
 [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the repository states the known limits.
 
+## Common errors
+
+| What you see | Why | What to do |
+|---|---|---|
+| `TypeError: 'str' object is not an instance of 'bytes'` | `scan` received a path | Pass the content: `qr.scan(Path("label.png").read_bytes())` |
+| `ValueError: unsupported or corrupt image … [QRS-001]` | The bytes are a PDF, a HEIC photo, or a web page saved as `.png` | Open the file with Pillow or a PDF library and use `scan_frame` |
+| `ValueError: buffer length … does not match expected … [QRS-004]` | The pixels are RGB or BGR, not RGBA | Convert first: `image.convert("RGBA")` in Pillow, `cv2.COLOR_BGR2RGBA` in OpenCV |
+| ``ValueError: … unknown symbology `qrcode` … [QRS-006]`` | `formats` takes the names a report uses | Write `qr_code`. The message lists every name |
+| `ValueError: image … exceeds limit … [QRS-002]` | A side is longer than 10,000 pixels | Make the image smaller, or raise `max_dimension` for files you trust |
+| pip builds from source and asks for Rust | There is no wheel for your platform | See the list of wheels just below |
+
+## Questions
+
+**How do I scan a barcode with OpenCV in Python?** Convert the frame from BGR to RGBA and pass its pixels. The same lines read a
+webcam, with `cv2.VideoCapture(0)` in place of `cv2.imread`:
+
+```python
+import cv2
+import qrcode_barcode_scanner as qr
+
+frame = cv2.imread("market.jpg")
+rgba = cv2.cvtColor(frame, cv2.COLOR_BGR2RGBA)
+height, width = rgba.shape[:2]
+report = qr.scan_frame(rgba.tobytes(), width, height, profile="full")
+```
+
+For live video, leave `profile` out: a frame then takes 80 ms at most and gets no score.
+
+**How do I read a QR code from a PDF in Python?** Turn each page into an image. With
+[`pypdfium2`](https://pypi.org/project/pypdfium2/) and Pillow:
+
+```python
+import pypdfium2
+
+for page in pypdfium2.PdfDocument("invoice.pdf"):
+    image = page.render(scale=3).to_pil().convert("RGBA")
+    report = qr.scan_frame(image.tobytes(), image.width, image.height, profile="full")
+```
+
+**pyzbar says that it cannot find zbar. Is it needed here?** No. [`pyzbar`](https://pypi.org/project/pyzbar/) calls the ZBar library,
+which you install yourself on macOS and Linux. The wheel of this package holds its decoder, so `pip install` is enough.
+
+**When is another package a better choice?** [`zxing-cpp`](https://pypi.org/project/zxing-cpp/) also writes barcodes and takes NumPy arrays
+as they are. This package reads only, and adds the parsed content of a code, such as Wi-Fi or GS1 fields, and a score for QR codes.
+
+**Can I use it in Django, Flask or FastAPI?** Yes. Pass the bytes of the uploaded file to `scan`, lower `max_dimension`, and keep a time
+limit with `budget_ms`.
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and
+check the picture with `qr.scan`.
+
 ## Python versions and platforms
 
 Python 3.9 or later is required. Wheels are published for macOS (Apple Silicon and Intel), Linux
@@ -238,7 +341,7 @@ installed `qrscan` command and hand you its report.
 
 ## Documentation and license
 
-[Documentation](https://qrcode-barcode-scanner.readthedocs.io/) ·
+[Documentation](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ·
 [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/python.mdx) ·
 [Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) ·
 [Notebook example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) ·

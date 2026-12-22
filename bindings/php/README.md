@@ -61,16 +61,19 @@ $scanner = new Scanner(); // finds qrscan on PATH
 $report = $scanner->scan('label.png', Profile::Fast, 0);
 
 foreach ($report->detections() as $code) {
-    echo $code['symbology'], ' ', $code['content']['text'], "\n";
+    // json_encode: a stranger wrote this text, and it can hold terminal control sequences
+    echo $code['symbology'], ' ', json_encode($code['content']['text'], JSON_UNESCAPED_SLASHES), "\n";
 }
 ```
 
 `php scan.php` prints both values:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code "https://qrc-ai.com/76xMa"
+code128 "STOCK-4827"
 ```
+
+In a web page, print the text with `htmlspecialchars()` instead, for the same reason.
 
 An image without a code is not an error: `$report->found()` is `false` and nothing is thrown. Keep the
 text as a string: a product number can start with a zero.
@@ -103,6 +106,52 @@ How do I read QR codes and barcodes from an image in PHP or Laravel, and what mu
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of a picture, whatever their formats. Download the photo under the name the script reads, and
+run it again:
+
+```sh
+curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+php scan.php
+```
+
+```text
+qr_code "https://qrcode-ai.com"
+data_matrix "CRATE-07"
+aztec "PAID 14.50"
+ean13 "2400612002405"
+code128 "48120612"
+```
+
+The file is a JPEG saved as `label.png`: the engine looks at the bytes, not at the extension.
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read, and no exception is thrown. `isComplete()` tells a finished search from one that the time
+limit cut:
+
+```php
+echo match (true) {
+    $report->found() => 'at least one code',
+    $report->isComplete() => 'no code in this image',
+    default => 'the time limit stopped the search: scan again with a limit of 0',
+};
+```
 
 ## Choose the profile and the time limit
 
@@ -214,6 +263,41 @@ Every failure is a `QrcodeAi\BarcodeScanner\Exception\ScannerException`:
 - The command is started from a list of arguments, with no shell. A file name is never
   interpreted, whatever it holds: spaces, quotes, a leading dash or shell characters.
 - It writes nothing, fetches nothing and never opens what a code points to.
+
+## Questions
+
+**How do I scan a file uploaded through a form, in Laravel or Symfony?** The upload is already a file on the server: pass its path.
+
+```php
+$report = $scanner->scan($_FILES['photo']['tmp_name']);       // plain PHP
+$report = $scanner->scan($request->file('photo')->path());    // Laravel
+$report = $scanner->scan($request->files->get('photo')->getPathname()); // Symfony
+```
+
+**How do I scan image bytes I hold in a string?** Write them to a temporary file and remove it afterwards:
+
+```php
+$path = tempnam(sys_get_temp_dir(), 'scan');
+try {
+    file_put_contents($path, $image);
+    $texts = $scanner->scan($path)->texts();
+} finally {
+    unlink($path);
+}
+```
+
+**Is there a reader written in PHP alone?** Yes, for QR codes.
+[`chillerlan/php-qrcode`](https://packagist.org/packages/chillerlan/php-qrcode) writes and reads them, and
+[`khanamiryan/qrcode-detector-decoder`](https://packagist.org/packages/khanamiryan/qrcode-detector-decoder) reads them. Choose one of them when
+your host cannot run a command. This package also reads barcodes, Data Matrix, Aztec and PDF417, and several codes in one photo.
+
+**It works in a terminal and not on the web server. Why?** The web server often has a shorter `PATH`. Give the full path:
+`new Scanner('/opt/homebrew/bin/qrscan')`, or the answer of `command -v qrscan`.
+
+**Can it read a PDF?** Not directly. Turn each page into a PNG first, with `pdftoppm -r 200 -png file.pdf page` or Imagick.
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then scan
+the file to check it.
 
 ## Codes for your application, and for its tests
 

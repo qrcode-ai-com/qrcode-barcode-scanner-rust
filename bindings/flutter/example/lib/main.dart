@@ -14,8 +14,9 @@ Future<void> main() async {
 
 /// The bundled images, by asset path.
 const samples = {
-  'assets/mixed-code128-qr.png': 'QR + Code 128',
-  'assets/sample_qr.png': 'QR code',
+  'assets/market.jpg': 'Five codes',
+  'assets/coffee.jpg': 'No code',
+  'assets/mixed-code128-qr.png': 'Label',
 };
 
 /// Each profile's default budget in milliseconds, which an empty budget keeps.
@@ -260,7 +261,7 @@ class _Preview extends StatelessWidget {
       color: Colors.white,
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
-        height: 170,
+        height: 220,
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: Center(child: image),

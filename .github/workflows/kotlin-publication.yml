@@ -130,7 +130,7 @@ jobs:
         run: |
           echo "$FIXTURE_SHA256  $FIXTURE" | sha256sum -c -
           mkdir -p tests/consumers/jitpack-android/app/src/main/assets
-          cp "$FIXTURE" tests/consumers/jitpack-android/app/src/main/assets/
+          cp "$FIXTURE" docs/assets/scenes/market.jpg docs/assets/readme/objects/coffee-without-code.jpg tests/consumers/jitpack-android/app/src/main/assets/
       - name: Enable KVM for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
