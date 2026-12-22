@@ -2,44 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>QR Code &amp; Barcode Scanner</title>
+  <title>QR Code Barcode Scanner</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
-    <h1>Read the codes in your document</h1>
-    <p class="help">Scan the document, the selection or an image file to see which QR codes and barcodes it holds and their exact text.</p>
+    <div class="brand">
+      <img src="icons/palm.png" width="40" height="40" alt="">
+      <div class="identity">
+        <h1 data-i18n="title">QR Code Barcode Scanner</h1>
+        <p class="publisher">QR Code AI</p>
+      </div>
+    </div>
+    <label class="field" for="language" data-i18n="language">Language</label>
+    <select id="language">
+      <option value="auto" selected>Automatic</option>
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="es">Español</option>
+      <option value="zh-CN">简体中文</option>
+      <option value="pt-BR">Português (Brasil)</option>
+      <option value="it">Italiano</option>
+      <option value="ru">Русский</option>
+      <option value="cs">Čeština</option>
+      <option value="da">Dansk</option>
+      <option value="fi">Suomi</option>
+      <option value="nb">Norsk bokmål</option>
+      <option value="nl">Nederlands</option>
+      <option value="pl">Polski</option>
+      <option value="sv">Svenska</option>
+      <option value="tr">Türkçe</option>
+      <option value="uk">Українська</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="hu">Magyar</option>
+      <option value="ar">العربية</option>
+      <option value="he">עברית</option>
+    </select>
+    <p class="help" data-i18n="intro">Read QR codes and barcodes in a document, selection or image file.</p>
 
-    <label class="field" for="profile">Profile</label>
+    <label class="field" for="profile" data-i18n="profile">Profile</label>
     <select id="profile">
       <option value="full" selected>Full</option>
       <option value="fast">Fast</option>
       <option value="frame">Frame</option>
     </select>
-    <p class="help">Full reads the most and also scores QR codes. Fast suits clear images. Frame is the quickest.</p>
+    <p class="help" data-i18n="profileHelp">Full finds the most codes and scores QR codes. Fast suits clear images. Frame is the quickest.</p>
 
-    <label class="field" for="expected">Expected text (optional)</label>
-    <input id="expected" type="text" autocomplete="off" spellcheck="false">
-    <p class="help">Each code is compared with it, character for character.</p>
+    <label class="field" for="expected" data-i18n="expected">Expected text (optional)</label>
+    <input id="expected" type="text" dir="auto" autocomplete="off" spellcheck="false">
+    <p class="help" data-i18n="compare">Compare each result character by character.</p>
 
     <div class="actions">
-      <button id="scan-document" class="primary" type="button" disabled>Scan the document</button>
-      <button id="scan-selection" type="button" disabled>Scan the selection</button>
-      <button id="scan-file" type="button" disabled>Scan an image file</button>
+      <button id="scan-document" class="primary" type="button" disabled data-i18n="scanDocument">Scan the document</button>
+      <button id="scan-selection" type="button" disabled data-i18n="scanSelection">Scan the selection</button>
+      <button id="scan-file" type="button" disabled data-i18n="scanFile">Scan an image file</button>
     </div>
 
     <div id="result" data-state="loading" data-scan="0">
-      <p id="summary">Loading the scanner…</p>
+      <p id="summary" aria-live="polite" data-i18n="loading">Loading the scanner…</p>
       <p id="note" class="help"></p>
       <div id="items"></div>
     </div>
 
-    <button id="toggle-report" class="quiet" type="button" disabled>Show the full report</button>
-    <div id="report-json" class="report" data-scan="0" data-profile="" style="display: none"></div>
+    <button id="toggle-report" class="quiet" type="button" disabled data-i18n="show">Show the full report</button>
+    <div id="report-json" class="report" dir="ltr" data-scan="0" data-profile="" style="display: none"></div>
+
+    <div id="web-tools" class="tools" data-region="" style="display: none">
+      <h2>QR Code AI</h2>
+      <p class="help" data-i18n="tools">Opens qrcode-ai.com in your browser.</p>
+      <div id="tool-links"></div>
+      <p id="tool-address" class="help" dir="ltr"></p>
+    </div>
 
     <div class="footer">
-      <p id="about" data-package="" data-version="" data-wasm-sha256="" data-engine-version="">Open-source QR Code &amp; Barcode Scanner by QR Code AI. It runs in this panel: your document is not sent anywhere.</p>
-      <p>The plugin is licensed under MIT and Apache-2.0. Source code: github.com/qrcode-ai-com/qrcode-barcode-scanner-rust</p>
+      <p id="about" data-package="" data-version="" data-wasm-sha256="" data-engine-version="" data-i18n="about">QR Code AI processes images locally in this panel.</p>
+      <p data-i18n="source">Open source · MIT AND Apache-2.0</p>
+      <p class="repository" dir="ltr"><span>github.com/qrcode-ai-com/</span><span>qrcode-barcode-scanner-rust</span></p>
     </div>
   </main>
   <script src="index.js"></script>

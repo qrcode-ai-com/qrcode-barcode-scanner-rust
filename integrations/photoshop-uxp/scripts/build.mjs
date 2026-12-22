@@ -34,7 +34,7 @@ const enginePath = (...parts) => join(HERE, 'node_modules', ...PACKAGE.split('/'
 export class BuildError extends Error {}
 
 export function banner(version) {
-  return `/*! QR Code & Barcode Scanner for Photoshop ${version}, by QR Code AI: the panel script.
+  return `/*! QR Code Barcode Scanner for Photoshop ${version}, by QR Code AI: the panel script.
  * It holds this plugin's own code, under the MIT License, and the scanner engine
  * ${own().dependencies[PACKAGE]}, under MIT AND Apache-2.0. NOTICE.md beside this file lists each part
  * and its source.
@@ -67,7 +67,7 @@ export async function bundle(entry = join(HERE, 'src', 'index.js')) {
 }
 
 export function notice(version, inline) {
-  return `# QR Code & Barcode Scanner for Photoshop ${version}
+  return `# QR Code Barcode Scanner for Photoshop ${version}
 
 This plugin, by QR Code AI, is distributed under MIT AND Apache-2.0: the plugin's code and the
 engine's project-authored source under the MIT License, in LICENSE-MIT.txt and LICENSE, and the
@@ -115,6 +115,7 @@ export async function pluginFiles() {
     if (!existsSync(enginePath(file))) throw new BuildError(`the engine ${inline.version} does not ship its ${file}`);
   }
   files.set('index.js', code);
+  files.set('icons/palm.png', readFileSync(join(HERE, 'media/icons/icon-96.png')));
   for (const [name, bytes] of panelIcons()) files.set(name, bytes);
   files.set('LICENSE', readFileSync(enginePath('LICENSE')));
   files.set('LICENSE-APACHE-2.0', readFileSync(enginePath('LICENSE-APACHE-2.0')));
@@ -163,7 +164,7 @@ async function main() {
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(join(dist, 'icons'), { recursive: true });
   mkdirSync(build, { recursive: true });
-  const { files, inline } = await pluginFiles();
+  const { files, inline, manifest } = await pluginFiles();
   for (const { name, bytes } of files) writeFileSync(join(dist, name), bytes);
   const zip = writeZip(files);
   const zipName = `qrcode-barcode-scanner-photoshop-${version}.zip`;
@@ -172,6 +173,7 @@ async function main() {
     schema: 'qrscan-photoshop-uxp-build/1',
     version,
     node: process.version,
+    plugin: { id: manifest.id, name: manifest.name },
     zip: { path: `build/${zipName}`, bytes: zip.length, sha256: sha256(zip) },
     files: files.map(({ name, bytes }) => ({ name, bytes: bytes.length, sha256: sha256(bytes) })),
     host_modules: HOST_MODULES,

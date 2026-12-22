@@ -13,6 +13,7 @@ on:
     paths:
       - .github/workflows/integration-photoshop-uxp.yml
       - integrations/photoshop-uxp/**
+      - integrations/adobe-express/src/regions-data.js
       - integrations/wasm-inline/inline.mjs
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
@@ -21,6 +22,7 @@ on:
     paths:
       - .github/workflows/integration-photoshop-uxp.yml
       - integrations/photoshop-uxp/**
+      - integrations/adobe-express/src/regions-data.js
       - integrations/wasm-inline/inline.mjs
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
@@ -64,7 +66,7 @@ jobs:
       - name: Rebuild and compare the bytes
         run: |
           set -euo pipefail
-          zip=build/qrcode-barcode-scanner-photoshop-0.1.4.zip
+          zip=$(node -p "require('./build/build-receipt.json').zip.path")
           first=$(sha256sum "$zip")
           npm run build
           second=$(sha256sum "$zip")

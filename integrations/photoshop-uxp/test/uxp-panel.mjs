@@ -10,11 +10,16 @@
 // asynchronous WebAssembly calls throw, and require('photoshop') and require('uxp') answer with
 // stand-ins. The Photoshop stand-in holds test documents and gives their pixels through
 // imaging.getPixels, only inside core.executeAsModal, cropped to sourceBounds and scaled to
-// targetSize; the UXP stand-in records entrypoints.setup and answers the file picker. Photoshop
+// targetSize; the UXP stand-in records entrypoints.setup and the addresses given to openExternal,
+// and answers the file picker. Photoshop
 // itself is not part of this test; running the plugin there is the owner's step. It checks:
 //   load       the engine starts synchronously from index.js, with the plugin's polyfills
 //   document   the composite is read in fast, frame and full, as 8-bit sRGB with alpha matted
 //   expected   the expected text marks each code as matching or not
+//   language   the panel follows Photoshop's language, falls back to English, and changes language
+//              without losing the scan; Arabic and Hebrew are mirrored, and nothing overflows
+//   links      a decoded link opens nothing; a QR Code AI link opens its page of the region, once,
+//              and its address is shown when it does not open
 //   themes     the panel takes Photoshop's theme colours (screenshots written to --shots)
 //   selection  the selection's rectangle is read, and no selection says so
 //   large      a document above 4096 x 4096 is asked for at a smaller size and still read
@@ -33,6 +38,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { decodePng, encodePng } from '../scripts/png.mjs';
 import { readZip } from '../scripts/zip.mjs';
+import { direction, locales, translate } from '../src/i18n.js';
+import { webTools } from '../src/regions.js';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
@@ -98,7 +105,8 @@ const entries = readZip(readFileSync(zipPath));
 function uxpStandIn({ documents, rasterSizes }) {
   const realFetch = window.fetch.bind(window);
   const host = { setup: [], modal: [], getPixels: [], disposed: 0, inModal: false, active: 'mixed',
-    selection: null, fail: null, pickers: [], reads: [], queue: [], asyncWasm: [] };
+    selection: null, fail: null, pickers: [], reads: [], queue: [], asyncWasm: [],
+    opened: [], refuse: null };
   window.__host = host;
   for (const name of ['TextDecoder', 'TextEncoder', 'Worker', 'fetch', 'atob']) delete window[name];
   Object.defineProperty(window, 'performance', { value: undefined, configurable: true, writable: true });
@@ -155,6 +163,9 @@ function uxpStandIn({ documents, rasterSizes }) {
   };
   const uxp = {
     entrypoints: { setup(config) { host.setup.push(Object.keys(config.panels ?? {})); } },
+    host: { get uiLocale() { return window.__uiLocale ?? 'en_US'; } },
+    // UXP resolves with an empty string, or with the reason when the page was not opened.
+    shell: { async openExternal(url, text) { host.opened.push([url, text]); return host.refuse ?? ''; } },
     storage: {
       formats: { binary: 'binary', utf8: 'utf8' },
       localFileSystem: {
@@ -268,7 +279,7 @@ for (const profile of ['fast', 'frame', 'full']) {
   await page.selectOption('#profile', profile);
   const result = await click('#scan-document');
   check(`document: ${profile} finds the two codes`, result.state === 'result' && same(result.rows, EXPECTED)
-    && result.heading === `The document: ${mixed.width} x ${mixed.height} pixels`, JSON.stringify(result));
+    && result.heading === `Document · ${mixed.width} × ${mixed.height} px`, JSON.stringify(result));
   const shown = await page.evaluate(() => ({ profile: document.querySelector('#report-json').getAttribute('data-profile'),
     text: document.querySelector('#report-json').textContent }));
   const report = JSON.parse(shown.text);
@@ -282,7 +293,7 @@ check('document: each scan asked for the whole composite as 8-bit sRGB, alpha ma
   seen.getPixels.length === 3 && seen.getPixels.every((call) => same(call, { documentID: 1,
     sourceBounds: { left: 0, top: 0, right: mixed.width, bottom: mixed.height }, colorSpace: 'RGB',
     colorProfile: 'sRGB IEC61966-2.1', componentSize: 8, applyAlpha: true }))
-  && seen.modal.every((options) => options.commandName === 'Read QR codes and barcodes'), JSON.stringify(seen.getPixels[0]));
+  && seen.modal.every((options) => options.commandName === 'Scan the document'), JSON.stringify(seen.getPixels[0]));
 check('document: every image data is disposed', seen.disposed === 3, String(seen.disposed));
 check('document: the decoded link is text, not a link', (await state()).links === 0);
 await page.click('#toggle-report');
@@ -295,6 +306,124 @@ const badges = await page.evaluate(() => [...document.querySelectorAll('.detecti
   row.querySelector('.badge')?.textContent ?? '']).sort());
 check('expected: one code matches the expected text and the other differs', same(badges,
   [['code128', 'Matches'], ['qr_code', 'Differs']]), JSON.stringify(badges));
+// ------------------------------------------------------------------ language and links
+// Switch the real bundled panel in place. Never translate decoded text or the raw report.
+const beforeLanguage = await state();
+const originalReport = await page.textContent('#report-json');
+const panelTexts = () => page.evaluate(() => {
+  const sides = (selector) => {
+    const box = document.querySelector(selector).getBoundingClientRect();
+    return { left: box.left, right: document.documentElement.clientWidth - box.right };
+  };
+  return {
+    lang: document.documentElement.getAttribute('lang'),
+    title: document.querySelector('h1').textContent,
+    dirs: [...new Set([...document.querySelectorAll('[data-i18n]')].map((node) => node.dir))],
+    aligned: [...new Set(['h1', '.help', 'label.field', '.detection .text'].map((selector) => getComputedStyle(document.querySelector(selector)).textAlign))],
+    texts: [...document.querySelectorAll('.detection .text')].map((node) => node.dir),
+    palm: sides('.brand img'), badge: sides('.badge'), quiet: sides('#toggle-report'),
+    region: document.querySelector('#web-tools').getAttribute('data-region'),
+    links: [...document.querySelectorAll('#tool-links button')].map((node) => [node.textContent, node.getAttribute('data-url')]),
+  };
+});
+for (const [locale, strings] of Object.entries(locales)) {
+  await page.selectOption('#language', locale);
+  const after = await state();
+  check(`language: ${locale} has its title, actions, badges and links, and keeps the scan`,
+    await page.textContent('h1') === strings.title
+    && await page.textContent('#scan-selection') === strings.scanSelection
+    && await page.textContent('.badge.match') === strings.matches
+    && await page.textContent('.badge.differ') === strings.differs
+    && await page.textContent('#toggle-report') === strings.show
+    && after.summary === translate(locale, 'result', { count: 2 })
+    && after.scan === beforeLanguage.scan && same(after.rows, EXPECTED)
+    && await page.inputValue('#expected') === 'STOCK-4827'
+    && await page.textContent('#report-json') === originalReport);
+  const now = await panelTexts();
+  const rtl = direction(locale) === 'rtl';
+  // The palm, the badge and the report button sit against the side the language starts from.
+  const [near, far] = rtl ? ['right', 'left'] : ['left', 'right'];
+  check(`language: ${locale} is laid out from ${near} to ${far}`, now.lang === locale && same(now.dirs, [rtl ? 'rtl' : 'ltr'])
+    && (rtl ? same(now.aligned, ['right']) : !now.aligned.includes('right'))
+    && [now.palm, now.badge, now.quiet].every((box) => box[near] < 20 && box[far] > 40)
+    && now.texts.every((dir) => dir === 'ltr'), JSON.stringify(now, (key, value) => (key === 'links' ? undefined : value)));
+  const expectedTools = webTools(locale, 'en_US');
+  check(`links: ${locale} has the six pages of ${expectedTools.region}`, now.region === expectedTools.region
+    && now.links.length === 6 && same(now.links, expectedTools.links), now.region);
+  if (rtl) await page.screenshot({ path: join(shots, `panel-${locale}.png`), fullPage: true });
+}
+
+// Nothing opened so far: not by scanning a link, and not by clicking its text.
+await page.selectOption('#language', 'fr');
+await page.click('.detection[data-symbology="qr_code"] .text');
+await page.click('.detection[data-symbology="qr_code"] .format');
+seen = await host();
+check('links: a decoded link opens nothing, even when its text is clicked', seen.opened.length === 0, JSON.stringify(seen.opened));
+const [firstPage] = webTools('fr', 'en_US').links;
+await page.click('#tool-links button');
+seen = await host();
+check('links: a click opens that one page, with a sentence for the question Photoshop asks',
+  same(seen.opened, [[firstPage[1], locales.fr.tools]]) && await page.textContent('#tool-address') === '', JSON.stringify(seen.opened));
+await set({ refuse: 'the user declined' });
+await page.click('#tool-links button');
+await page.waitForFunction((url) => document.querySelector('#tool-address').textContent === url, firstPage[1]);
+check('links: a page that does not open shows its address', true);
+await set({ refuse: null });
+await page.selectOption('#language', 'auto');
+check('language: Automatic goes back to Photoshop\'s language', await page.textContent('h1') === locales.en.title
+  && await page.textContent('#language option[value="auto"]') === 'Automatic · English');
+
+for (const [uiLocale, locale, own, region] of [['fr_CA', 'fr', 'Français', 'fr-CA'], ['hu_HU', 'hu', 'Magyar', 'hu-HU'],
+  ['zh_TW', 'zh-TW', '繁體中文', 'zh-TW'], ['en_AE', 'en', 'English', ''], ['bn_IN', 'en', 'English', '']]) {
+  const other = await context.newPage();
+  other.on('pageerror', (error) => errors.push(`pageerror ${uiLocale}: ${error.message}`));
+  await other.addInitScript((value) => { window.__uiLocale = value; }, uiLocale);
+  await other.goto(`${ORIGIN}/index.html`);
+  await other.waitForSelector('#result[data-state="ready"]', { state: 'attached', timeout: 60000 });
+  const first = await other.evaluate(() => ({ choice: document.querySelector('#language').value,
+    label: document.querySelector('#language option[value="auto"]').textContent, title: document.querySelector('h1').textContent,
+    region: document.querySelector('#web-tools').getAttribute('data-region'), shown: document.querySelector('#web-tools').offsetHeight > 0 }));
+  check(`language: Photoshop in ${uiLocale} opens the panel in ${locale}, with ${region || 'no'} links`, same(first, { choice: 'auto',
+    label: `${locales[locale].auto} · ${own}`, title: locales[locale].title, region, shown: region !== '' }), JSON.stringify(first));
+  await other.close();
+}
+
+// Exercise the minimum dock width, a typical dock and a wider floating panel in both themes.
+await page.click('#toggle-report');
+for (const theme of ['light', 'dark']) {
+  await setTheme(theme);
+  for (const width of [240, 280, 360]) {
+    await page.setViewportSize({ width, height: PANEL.height });
+    const issues = await page.evaluate(async () => {
+      const language = document.querySelector('#language');
+      const logo = document.querySelector('.brand img');
+      await logo.decode();
+      const failures = [];
+      if (logo.naturalWidth !== 96 || logo.offsetWidth !== 40 || logo.offsetHeight !== 40) failures.push('palm');
+      if (document.querySelector('label[for=language]').control !== language || language.disabled) failures.push('language');
+      for (const option of language.options) {
+        language.value = option.value;
+        language.dispatchEvent(new Event('change'));
+        const root = document.documentElement;
+        if (root.scrollWidth > root.clientWidth) failures.push(option.value);
+        for (const node of document.querySelectorAll('h1,h2,button,select,label,.footer,.repository span,.help,.text,.report')) {
+          const box = node.getBoundingClientRect();
+          if (box.right > root.clientWidth + 0.5 || box.left < -0.5
+              || (node.clientWidth && node.scrollWidth > node.clientWidth + 1)
+              || (node.clientHeight && node.scrollHeight > node.clientHeight + 1)) {
+            failures.push(`${option.value} ${node.id || node.className || node.tagName}`);
+          }
+        }
+      }
+      return failures;
+    });
+    check(`layout: ${theme} at ${width} px across all panel languages`, issues.length === 0, issues.join(', '));
+  }
+}
+await page.click('#toggle-report');
+await page.selectOption('#language', 'auto');
+await page.setViewportSize(PANEL);
+await setTheme('light');
 await page.screenshot({ path: join(shots, 'panel-light.png'), fullPage: true });
 const lightBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 await setTheme('dark');
@@ -310,7 +439,7 @@ await set({ selection: { left: -20, top: 0, right: 800, bottom: mixed.height } }
 let result = await click('#scan-selection');
 seen = await host();
 check('selection: the selection\'s rectangle inside the canvas is read', same(seen.getPixels.at(-1).sourceBounds,
-  { left: 0, top: 0, right: 800, bottom: mixed.height }) && result.heading === `The selection: 800 x ${mixed.height} pixels`,
+  { left: 0, top: 0, right: 800, bottom: mixed.height }) && result.heading === `Selection · 800 × ${mixed.height} px`,
 JSON.stringify(seen.getPixels.at(-1).sourceBounds));
 check('selection: only the barcode inside it is found', result.state === 'result'
   && same(result.rows, [['code128', 'STOCK-4827']]), JSON.stringify(result.rows));
@@ -328,14 +457,14 @@ const asked = seen.getPixels.at(-1).targetSize;
 check('large: a document above 4096 x 4096 is asked for at a smaller size',
   asked && asked.width * asked.height <= 16_777_216 && asked.width < documents.large.width, JSON.stringify(asked));
 check('large: it is still read, and the panel says it was scaled', result.state === 'result'
-  && same(result.rows, EXPECTED) && result.note.includes('larger than 4096 x 4096'), JSON.stringify(result));
+  && same(result.rows, EXPECTED) && result.note.includes('reduced the preview'), JSON.stringify(result));
 await set({ active: 'mixed' });
 
 // ------------------------------------------------------------------ file
 await set({ queue: ['codes.png'] });
 result = await click('#scan-file');
 seen = await host();
-check('file: a picked image is read', result.state === 'result' && result.heading.startsWith('codes.png: PNG')
+check('file: a picked image is read', result.state === 'result' && result.heading.startsWith('codes.png · PNG')
   && same(result.rows, EXPECTED), JSON.stringify(result));
 check('file: the picker asks for image types and the file is read as binary',
   same(seen.pickers.at(-1), { types: ['png', 'jpg', 'jpeg', 'webp', 'gif'] }) && same(seen.reads.at(-1), { format: 'binary' }),
@@ -348,7 +477,7 @@ check('file: a closed picker changes nothing', result.state === shown.state && r
 await set({ queue: ['notes.png'] });
 result = await click('#scan-file');
 check('file: a file that is not an image is refused', result.state === 'error'
-  && result.summary.includes('format the scanner does not read'), result.summary);
+  && result.summary.includes('Unsupported format'), result.summary);
 
 // ------------------------------------------------------------------ states
 await set({ active: null });
@@ -360,7 +489,7 @@ check('states: a document with no code', result.state === 'empty' && result.summ
 await set({ active: 'mixed', fail: 'the document is busy' });
 result = await click('#scan-document');
 check('states: pixels Photoshop fails to give', result.state === 'error'
-  && result.summary === 'Photoshop could not give the pixels: the document is busy', result.summary);
+  && result.summary === 'Photoshop could not read the pixels. the document is busy', result.summary);
 check('states: the panel is usable again', !(await page.isDisabled('#scan-document')));
 seen = await host();
 check('states: no asynchronous WebAssembly call was made', seen.asyncWasm.length === 0, seen.asyncWasm.join(' '));

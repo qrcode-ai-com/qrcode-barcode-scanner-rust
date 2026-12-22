@@ -2,7 +2,7 @@
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-photoshop-dark.gif?v=85cfe26ec91a">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-photoshop-light.gif?v=3ebc8947b750" alt="QR Code &amp; Barcode Scanner for Photoshop: the Photoshop logo, the Plugins menu and the Scan the document, Scan the selection and Scan an image file buttons of the panel, and a QR code and a barcode being read" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-photoshop-light.gif?v=3ebc8947b750" alt="QR Code Barcode Scanner for Photoshop: the Photoshop logo, the Plugins menu and the Scan the document, Scan the selection and Scan an image file buttons of the panel, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -46,25 +46,25 @@ The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/e
 
 To make a test document with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place the code in a document, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-dark.png">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-light.png" alt="A document with a Code 128 barcode and a QR code beside the plugin's panel: the panel found two codes, STOCK-4827 marked Matches and https://qrc-ai.com/76xMa marked Differs from the expected text" width="100%">
-  </picture>
-</p>
-
-The picture is the built plugin in its test page, which stands in for a Photoshop panel, after it read the mixed test document in the full profile with `STOCK-4827` as the expected text. It is not a screenshot of Photoshop.
+Photoshop shows the plugin as **QR Code Barcode Scanner**, or that name in your language. Adobe's listing form refuses the ampersand of the scanner's own name, QR Code & Barcode Scanner. It is the same scanner.
 
 ## Use
 
-1. Open **QR Code & Barcode Scanner** from Photoshop's **Plugins** menu.
+1. Open **QR Code Barcode Scanner** from Photoshop's **Plugins** menu. The panel opens in Photoshop's language when it is one of the [23 below](#languages), and in English otherwise. Change it in **Language**; the scan on screen stays.
 2. Choose a profile. **Full** reads the most and also scores QR codes, **Fast** suits clear images and **Frame** is the quickest.
 3. Optionally type the text you expect in **Expected text**.
 4. Click **Scan the document** to read the active document, **Scan the selection** to read the rectangle around the current selection, or **Scan an image file** to read a PNG, JPEG, WebP or GIF file from your computer.
 5. Each code appears with its format (QR Code, Code 128 and so on), its kind (link, text, Wi-Fi network and others) and its exact text. Invisible characters are shown by their code point, such as `⟨U+200B⟩`.
 6. **Show the full report** shows the engine's JSON report, with where each code was measured.
+7. The links at the end of the panel open QR Code AI's own scanners and generators in your browser, in your language and region. Photoshop asks you before it opens one. Where a region has no pages, the panel shows no link.
 
 The document is read as Photoshop draws it: every visible layer merged, converted to 8-bit sRGB, with transparent areas on white. A code hidden under another layer is not read. Photoshop converts documents of other colour modes and bit depths as it gives the pixels; the document itself is not changed. A selection is read as its bounding rectangle, so a lasso around a code reads the rectangle that holds it.
+
+## Languages
+
+The panel speaks 23 languages: Arabic, Brazilian Portuguese, Czech, Danish, Dutch, English, Finnish, French, German, Hebrew, Hungarian, Italian, Japanese, Korean, Norwegian Bokmål, Polish, Russian, Simplified Chinese, Spanish, Swedish, Traditional Chinese, Turkish and Ukrainian. In Arabic and Hebrew the layout is mirrored; decoded texts keep the direction of their own script. The choice lasts until you close the panel.
+
+Profile names, format names, decoded values, technical details in error messages and the JSON report are the same in every language.
 
 ## WebAssembly in Photoshop
 
@@ -80,17 +80,22 @@ So the plugin takes the route of Adobe's sample and avoids what was reported to 
 - `src/polyfills.js` gives the engine a `TextDecoder`, a `TextEncoder` and `performance.now()` when Photoshop lacks them or its own cannot do what the engine asks of them, and leaves Photoshop's own in place otherwise.
 - The engine runs on the panel's thread, since there is no worker. Each scan stops at 20 seconds and says so; while it runs, the panel waits.
 
-If Photoshop refuses the module, the panel says "The scanner could not start in this version of Photoshop" and the buttons stay off. The closest route then is a panel that shows a WebView, which manifest version 5 allows ([WebViews](https://developer.adobe.com/photoshop/uxp/2022/guides/uxp-guide/uxp-misc/manifest-v5/#webviews)), running the browser package and receiving the pixels from the panel. That route is not built.
+If Photoshop refuses the module, the panel says "The scanner could not start in Photoshop" with the reason, and the buttons stay off. The closest route then is a panel that shows a WebView, which manifest version 5 allows ([WebViews](https://developer.adobe.com/photoshop/uxp/2022/guides/uxp-guide/uxp-misc/manifest-v5/#webviews)), running the browser package and receiving the pixels from the panel. That route is not built.
 
 ## Permissions, and why
 
-The plugin asks for one permission in [src/manifest.json](src/manifest.json): `localFileSystem: "request"`, so that **Scan an image file** can open Photoshop's file dialog and read the one file you choose. It asks for no network access, no clipboard, no launching of other programs and no access to other plugins. It has no login and no server. The source code address is shown as text, so the plugin opens no link.
+The plugin asks for two permissions in [src/manifest.json](src/manifest.json):
 
-Reading the document goes through Photoshop's Imaging API inside `executeAsModal`, under the name **Read QR codes and barcodes**; the plugin never changes the document or its history.
+- `localFileSystem: "request"`, so that **Scan an image file** can open Photoshop's file dialog and read the one file you choose.
+- `launchProcess`, for `https` addresses only and for no file type, so that a QR Code AI link of the panel can open in your browser. The panel can open only the addresses of [its region data](../adobe-express/src/regions-data.js), and only when you click one. A decoded link is text: nothing opens it.
+
+It asks for no network access, no clipboard and no access to other plugins. It has no login and no server.
+
+Reading the document goes through Photoshop's Imaging API inside `executeAsModal`, under the name of the button you clicked; the plugin never changes the document or its history.
 
 ## Privacy
 
-The plugin loads only its own files. It reads the document's pixels or the file you choose on your computer, in the panel; nothing is uploaded. It has no analytics, no cookies and no storage, and keeps nothing after you close the panel.
+The plugin loads only its own files. It reads the document's pixels or the file you choose on your computer, in the panel; nothing is uploaded. It has no analytics, no cookies and no storage, and keeps nothing after you close the panel. A QR Code AI link holds only a region and a page name, never your image, the decoded text or the expected text.
 
 ## Try it from a build
 
@@ -114,28 +119,30 @@ npm run build              # dist/, the zip and build/build-receipt.json
 npm test                   # Node unit tests, no browser
 node node_modules/playwright/cli.js install chromium
 npm run test:uxp           # the plugin in Playwright's Chromium, in a stand-in for a Photoshop panel
-npm run listing            # the icons and screenshots for the listing, in build/listing/
+npm run listing -- --icons-only  # Marketplace palm icons, independent of screenshots
+npm run listing                 # also generate test previews, unsuitable for submission
 ```
 
-- `npm run build` copies the panel from `src/`, draws its icons, bundles `src/index.js` with esbuild into one classic script with the engine inlined, and adds the license files. It refuses a hidden file, a file the manifest or the page names but the plugin lacks, a `require` of anything but `photoshop` and `uxp`, a worker, and code built from text. The zip stores the files with one fixed date, so the same lockfile gives the same bytes on any machine.
-- `npm test` checks the `TextDecoder` and `TextEncoder` stand-ins against Node's own on thousands of inputs, the pixel reading against a stand-in for Photoshop's Imaging API (bounds, the smaller size asked for above 4096 x 4096 pixels, the colour options, the modal scope, `dispose`), the manifest, the icons, the plugin checks and the zip, and that [LISTING.md](LISTING.md) keeps Adobe's character limits and names the zip just built. It then runs the built `index.js` in a plain JavaScript context with no `TextDecoder`, `TextEncoder`, `performance`, worker, `fetch` or `atob`, and asynchronous WebAssembly calls that throw, and reads the mixed test image in fast, frame and full, as pixels and as a file.
-- `npm run test:uxp` serves the files of the zip to a page made to look like UXP the same way, with stand-ins for `require('photoshop')` and `require('uxp')` that hold test documents and answer the file dialog. It reads the mixed test document in the three profiles, a selection, a document larger than 4096 x 4096 pixels and an image file, refuses a file that is not an image, and shows the empty and error states and both themes. Every request must be a file of the plugin, and nothing may be left in storage. It writes the three reports under `build/acceptance/` for `scripts/destination-acceptance.py`, and two screenshots under `build/screenshots/`.
+- `npm run build` copies the panel from `src/`, tints the [palm masks](media/icons/ARTWORK.md) for each theme, bundles `src/index.js` with esbuild into one classic script with the engine inlined, and adds the license files. It refuses a hidden file, a file the manifest or the page names but the plugin lacks, a `require` of anything but `photoshop` and `uxp`, a worker, and code built from text. The zip stores the files with one fixed date, so the same lockfile gives the same bytes on any machine.
+- `npm test` checks the `TextDecoder` and `TextEncoder` stand-ins against Node's own on thousands of inputs, the pixel reading against a stand-in for Photoshop's Imaging API (bounds, the smaller size asked for above 4096 x 4096 pixels, the colour options, the modal scope, `dispose`), the manifest, the icons, the plugin checks and the zip, that every string is in every language with its placeholders, that the panel follows Photoshop's language, that the links are those of Adobe Express for the same region, and that [LISTING.md](LISTING.md) keeps Adobe's character limits and names the zip just built. It then runs the built `index.js` in a plain JavaScript context with no `TextDecoder`, `TextEncoder`, `performance`, worker, `fetch` or `atob`, and asynchronous WebAssembly calls that throw, and reads the mixed test image in fast, frame and full, as pixels and as a file.
+- `npm run test:uxp` serves the files of the zip to a page made to look like UXP the same way, with stand-ins for `require('photoshop')` and `require('uxp')` that hold test documents and answer the file dialog. It reads the mixed test document in the three profiles, a selection, a document larger than 4096 x 4096 pixels and an image file, refuses a file that is not an image, and shows the empty and error states, both themes and the 23 languages at three panel widths, Arabic and Hebrew mirrored. It scans a link and checks that nothing opens, then clicks the links of a region. Every request must be a file of the plugin, and nothing may be left in storage. It writes the three reports under `build/acceptance/` for `scripts/destination-acceptance.py`, and two screenshots under `build/screenshots/`.
 
 Photoshop itself is not part of these tests, and no hosted runner can run it. The `integration-photoshop-uxp` workflow runs them on every change to this folder; running the plugin in Photoshop with the UXP Developer Tool is the owner's step before submission, and the first proof that WebAssembly starts there.
 
 ## What Photoshop receives
 
-The plugin is 14 files, about 3.4 MB: `manifest.json` (manifest version 5, Photoshop 25.0 or later, one panel), `index.html`, `styles.css`, four panel icons for light and dark themes, `index.js` with the engine's WebAssembly module as base64 (about 3.3 MB), and the license and notice files with `NOTICE.md`. For the Creative Cloud Marketplace, the UXP Developer Tool's **Package** action turns this folder into a `.ccx` file, with the plugin ID `23049618` that the Developer Distribution portal gave; [LISTING.md](LISTING.md) has the values, the media and the owner's steps.
+The plugin is 15 files, about 3.5 MB: `manifest.json` (manifest version 5, Photoshop 25.0 or later, one panel), `index.html`, `styles.css`, the QR Code AI palm shown beside the title, four panel icons for light and dark themes, `index.js` with the 23 languages and the engine's WebAssembly module as base64 (about 3.3 MB), and the license and notice files with `NOTICE.md`. For the Creative Cloud Marketplace, the UXP Developer Tool's **Package** action turns this folder into a `.ccx` file, with the plugin ID `23049618` that the Developer Distribution portal gave; [LISTING.md](LISTING.md) has the values, the media and the owner's steps.
 
-A document larger than 4096 x 4096 pixels is asked from Photoshop at a smaller size, so the plugin never holds more than about 64 MB of pixels, and the panel says so; a small code in a large document reads better from a selection around it.
+For regions above 16,777,216 pixels, the plugin requests a smaller preview from Photoshop. The threshold applies to total area. For example, an 8,192 × 2,048 region fits at full resolution. Select a smaller area around a code to preserve detail.
 
 ## Limits
 
-- It reads PNG, JPEG, WebP and GIF files. Other files are refused with a message, and files larger than 32 MB too.
-- The document is read as its merged visible layers, and a selection as its bounding rectangle. Areas above 4096 x 4096 pixels are read at a smaller size.
+- It reads PNG, JPEG, WebP and GIF files. Other files are refused with a message, and files larger than 32 MiB too.
+- The document is read as its merged visible layers, and a selection as its bounding rectangle. Areas above 16,777,216 pixels are read at a smaller size.
 - A scan holds the panel until it ends, at most 20 seconds.
-- The panel is in English.
-- It has been tested in Playwright's Chromium with a stand-in for Photoshop, not yet in Photoshop.
+- The panel follows the [language of Photoshop](https://developer.adobe.com/photoshop/uxp/2022/uxp-api/reference-js/modules/uxp/host-information/host) or the one you choose, for the current session. Portuguese is Brazilian, and Norwegian is Bokmål.
+- Not every translation has been reviewed by a native speaker. [Tell us](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) about a sentence that reads wrong in any language.
+- The automated checks simulate Photoshop. WebAssembly startup, theme rendering, the right-to-left layout, the question asked before a link opens and installation still need testing in Photoshop itself.
 
 ## How it works
 
@@ -209,12 +216,16 @@ The plugin follows Adobe's documentation as read on 21 November 2026:
 - [Imaging API](https://developer.adobe.com/photoshop/uxp/2022/ps-reference/media/imaging): `imaging.getPixels` with `sourceBounds`, `targetSize`, `colorSpace`, `colorProfile`, `componentSize` and `applyAlpha`, then `getData({ chunky: true })` and `dispose()`.
 - [executeAsModal](https://github.com/adobedocs/uxp-photoshop/blob/main/src/pages/ps-reference/media/executeasmodal.md): the modal scope the Imaging API needs, with a `commandName`.
 - [Selection](https://developer.adobe.com/photoshop/uxp/2022/ps-reference/classes/selection): `bounds`, empty when nothing is selected (Photoshop 25.0 and later, hence the manifest's minimum version).
+- [Shell](https://developer.adobe.com/photoshop/uxp/2022/uxp-api/reference-js/modules/uxp/shell/shell): `openExternal` with a text for the question Photoshop asks, which needs the `launchProcess` permission. Read on 22 December 2026.
+- [CSS in UXP](https://developer.adobe.com/photoshop/uxp/2022/uxp-api/reference-css/): `text-align` takes `left`, `center` and `right`, and there is no `direction` and no logical property, so `styles.css` mirrors each side for Arabic and Hebrew. Elements have [`dir`](https://developer.adobe.com/photoshop/uxp/2022/ps-reference/changelog/) since Photoshop 24.5. Read on 22 December 2026.
 - [Manifest version 5](https://developer.adobe.com/photoshop/uxp/2022/guides/uxp-guide/uxp-misc/manifest-v5/) and [plugin icons](https://github.com/adobedocs/uxp-photoshop/blob/main/src/pages/guides/uxp-guide/uxp-misc/plugin-icons/index.md): one panel entry point, `requiredPermissions`, icons per theme at 1x and 2x, entry point handlers that return within 300 ms (the engine starts after the panel shows).
 - [UXP API reference](https://developer.adobe.com/uxp/uxp-api/), its [known issues](https://developer.adobe.com/uxp/uxp-api/known-issues), and the [Photoshop changelog](https://developer.adobe.com/photoshop/uxp/2022/ps-reference/changelog/): what UXP provides to a panel script.
 - The WebAssembly sources listed in [WebAssembly in Photoshop](#webassembly-in-photoshop).
 - [Packaging](https://developer.adobe.com/uxp/guides/how-to/distribution/package/), [Developer Distribution](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/getting-started), [listing](https://developer.adobe.com/uxp/guides/how-to/distribution/listing/) and [review guidelines](https://developer.adobe.com/uxp/guides/how-to/distribution/review-guidelines/): the plugin ID, the `.ccx` and the values in [LISTING.md](LISTING.md).
 
-The stand-ins in `test/uxp-panel.mjs` and `test/unit.test.mjs` provide the parts of Photoshop the panel calls (`app.activeDocument`, `core.executeAsModal`, `imaging.getPixels`, `entrypoints.setup` and `storage.localFileSystem.getFileForOpening`); when the panel calls more of Photoshop, add it there. A stand-in proves the panel's side of the contract, not Photoshop's.
+The panel shares `regions-data.js` with the [Adobe Express add-on](../adobe-express/README.md). A change to that file changes this plugin's bytes too: rebuild it, give it a new version if this one was submitted, and update [LISTING.md](LISTING.md).
+
+The stand-ins in `test/uxp-panel.mjs` and `test/unit.test.mjs` provide the parts of Photoshop the panel calls (`app.activeDocument`, `core.executeAsModal`, `imaging.getPixels`, `entrypoints.setup`, `host.uiLocale`, `shell.openExternal` and `storage.localFileSystem.getFileForOpening`); when the panel calls more of Photoshop, add it there. A stand-in proves the panel's side of the contract, not Photoshop's.
 
 ## License of the plugin
 

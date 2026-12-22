@@ -1,0 +1,162 @@
+[
+  {
+    "code": "en",
+    "region": "en-US",
+    "language": "English",
+    "title": "QR Code Barcode Scanner",
+    "subtitle": "Check codes before printing",
+    "description": "Before sending a label to print, check where its QR code leads and whether the barcode matches the stock number. Scan the visible artwork or select one label to isolate it. The panel reads the rectangle around your selection and shows each format and its exact text.\n\nEnter the expected value to catch a missing leading zero or a hidden character. For areas above 16,777,216 pixels, Photoshop supplies a smaller preview. If a code is tiny, select it more closely.\n\nYou can also open a PNG, JPEG, WebP or GIF up to 32 MiB. This open-source plugin from QR Code AI reads images locally, leaves the document unchanged and never opens decoded links. No separate account is needed. Requires Photoshop 25.0 or later.\n\nQR code reader\nhttps://qrcode-ai.com/en-US/qr-code-scanner\n\nBarcode reader\nhttps://qrcode-ai.com/en-US/barcode-scanner\n\nQR code generator\nhttps://qrcode-ai.com/en-US/qr-code-generator\n\nBarcode generator\nhttps://qrcode-ai.com/en-US/barcode-generator\n\nQR code for a URL\nhttps://qrcode-ai.com/en-US/qr-code-generator/link\n\nCode 128\nhttps://qrcode-ai.com/en-US/barcode-generator/code-128"
+  },
+  {
+    "code": "de",
+    "region": "de-DE",
+    "language": "German",
+    "title": "Scanner für QR-Codes und Barcodes",
+    "subtitle": "Codes vor dem Druck prüfen",
+    "description": "Stimmt die Zieladresse im QR-Code? Enthält der Barcode die richtige Artikelnummer? Prüfen Sie vor dem Druck die sichtbaren Ebenen oder wählen Sie ein einzelnes Etikett aus. Das Bedienfeld liest das Rechteck um die Auswahl und zeigt für jeden Code das Format und den genauen Inhalt an.\n\nGeben Sie den Sollwert ein. So fallen fehlende führende Nullen und unsichtbare Zeichen auf. Bei mehr als 16.777.216 Pixeln liefert Photoshop eine kleinere Vorschau. Grenzen Sie die Auswahl bei kleinen Codes enger ein.\n\nAuch PNG, JPEG, WebP und GIF bis 32 MiB lassen sich öffnen. Das quelloffene Plug-in von QR Code AI arbeitet lokal, verändert das Dokument nicht und öffnet keine ausgelesenen Links. Kein zusätzliches Konto erforderlich. Ab Photoshop 25.0.\n\nQR-Code lesen\nhttps://qrcode-ai.com/de-DE/qr-code-scanner\n\nBarcode lesen\nhttps://qrcode-ai.com/de-DE/barcode-scanner\n\nQR-Code erstellen\nhttps://qrcode-ai.com/de-DE/qr-code-generator\n\nBarcode erstellen\nhttps://qrcode-ai.com/de-DE/barcode-generator\n\nQR-Code für eine URL\nhttps://qrcode-ai.com/de-DE/qr-code-generator/link\n\nCode 128\nhttps://qrcode-ai.com/de-DE/barcode-generator/code-128"
+  },
+  {
+    "code": "fr",
+    "region": "fr-FR",
+    "language": "French",
+    "title": "Lecteur de QR codes et de codes-barres",
+    "subtitle": "Vérifier avant impression",
+    "description": "Avant d’imprimer une planche d’étiquettes, vérifiez l’adresse du QR code et la référence du code-barres. Analysez les calques visibles ou sélectionnez une seule étiquette. Le panneau lit le rectangle qui entoure la sélection et affiche le format et le contenu exact de chaque code.\n\nSaisissez la valeur attendue pour repérer un zéro manquant en début de référence ou un caractère invisible. Au-delà de 16 777 216 pixels, Photoshop fournit un aperçu réduit. Pour lire un petit code, resserrez la sélection autour de lui.\n\nVous pouvez aussi ouvrir un fichier PNG, JPEG, WebP ou GIF de 32 Mio maximum. Ce module open source de QR Code AI traite les images localement, préserve le document et n’ouvre aucun lien décodé. Aucun compte supplémentaire requis. Compatible avec Photoshop 25.0 et versions ultérieures.\n\nLire un QR code\nhttps://qrcode-ai.com/fr-FR/scanner-qr-code\n\nLire un code-barres\nhttps://qrcode-ai.com/fr-FR/scanner-code-barres\n\nCréer un QR code\nhttps://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code\n\nCréer un code-barres\nhttps://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres\n\nCréer un QR code pour une URL\nhttps://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code/lien\n\nCode 128\nhttps://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128"
+  },
+  {
+    "code": "ja",
+    "region": "ja-JP",
+    "language": "Japanese",
+    "title": "QRコード・バーコードリーダー",
+    "subtitle": "印刷前にコードの内容を確認",
+    "description": "ラベルを印刷する前に、QRコードのリンク先やバーコードの商品番号を確認できます。表示中のレイヤー全体を読み取るほか、ラベルを1枚だけ選択して調べることもできます。パネルには、選択範囲を囲む長方形の中にある各コードの形式と、読み取った文字列が表示されます。\n\n照合する値を入力すると、先頭のゼロの抜けや不可視文字に気づけます。対象が16,777,216ピクセルを超えると、Photoshopは縮小プレビューを渡します。小さなコードは選択範囲を狭めてください。\n\n32 MiBまでのPNG、JPEG、WebP、GIFにも対応します。QR Code AIのオープンソースプラグインは端末内で画像を処理します。文書を変更したり、読み取ったリンクを開いたりすることはありません。追加のアカウントは不要です。Photoshop 25.0以降に対応しています。\n\nQRコードを読み取る\nhttps://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A\n\nバーコードを読み取る\nhttps://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A\n\nQRコードを作成\nhttps://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90\n\nバーコードを作成\nhttps://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90\n\nURL用のQRコード\nhttps://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90/url\n\nCode 128\nhttps://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90/code-128"
+  },
+  {
+    "code": "ko",
+    "region": "ko-KR",
+    "language": "Korean",
+    "title": "QR 코드 및 바코드 스캐너",
+    "subtitle": "인쇄 전에 코드 확인",
+    "description": "라벨을 인쇄하기 전에 QR 코드의 주소와 바코드의 상품 번호를 확인하세요. 보이는 레이어 전체를 읽거나 라벨 하나를 선택할 수 있습니다. 패널은 선택 영역을 둘러싼 직사각형 안에서 코드를 찾아 형식과 원문을 표시합니다.\n\n예상 값을 입력하면 맨 앞의 0이 빠졌거나 보이지 않는 문자가 섞인 경우를 확인할 수 있습니다. 영역이 16,777,216픽셀을 넘으면 Photoshop이 축소된 미리 보기를 제공합니다. 작은 코드는 선택 영역을 좁혀 보세요.\n\n최대 32 MiB의 PNG, JPEG, WebP, GIF 파일도 읽을 수 있습니다. QR Code AI의 오픈 소스 플러그인은 기기에서 이미지를 처리하며 문서를 변경하거나 링크를 열지 않습니다. 별도 계정 없이 Photoshop 25.0 이상에서 사용할 수 있습니다.\n\nQR 코드 읽기\nhttps://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88\n\n바코드 읽기\nhttps://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88\n\nQR 코드 만들기\nhttps://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0\n\n바코드 만들기\nhttps://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0\n\nURL용 QR 코드\nhttps://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0/url\n\nCode 128\nhttps://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0/code-128"
+  },
+  {
+    "code": "es",
+    "region": "es-ES",
+    "language": "Spanish",
+    "title": "Lector de códigos QR y de barras",
+    "subtitle": "Comprueba antes de imprimir",
+    "description": "Antes de imprimir una hoja de etiquetas, comprueba la dirección del código QR y la referencia del código de barras. Analiza las capas visibles o selecciona una sola etiqueta. El panel lee el rectángulo que rodea la selección y muestra el formato y el texto exacto de cada código.\n\nIntroduce el valor esperado para detectar si falta un cero inicial o hay caracteres invisibles. Si el área supera los 16.777.216 píxeles, Photoshop proporciona una vista previa reducida. Ajusta la selección alrededor de los códigos pequeños.\n\nTambién puedes abrir archivos PNG, JPEG, WebP o GIF de hasta 32 MiB. Este complemento de código abierto de QR Code AI procesa las imágenes en tu equipo, conserva el documento intacto y no abre los enlaces detectados. No necesitas otra cuenta. Requiere Photoshop 25.0 o posterior.\n\nLeer un código QR\nhttps://qrcode-ai.com/es-ES/lector-qr\n\nLeer un código de barras\nhttps://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras\n\nCrear un código QR\nhttps://qrcode-ai.com/es-ES/generador-qr\n\nCrear un código de barras\nhttps://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras\n\nCódigo QR para una URL\nhttps://qrcode-ai.com/es-ES/generador-qr/enlace\n\nCode 128\nhttps://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras/code-128"
+  },
+  {
+    "code": "zh-CN",
+    "region": "zh-CN",
+    "language": "Simplified Chinese",
+    "title": "QR 码与条形码扫描器",
+    "subtitle": "印刷前核对二维码和条形码",
+    "description": "印刷标签前，先核对二维码中的网址和条形码中的货号。你可以扫描所有可见图层，也可以只选中一张标签。面板会读取选区外接矩形中的代码，逐一显示格式和原始文本。\n\n输入预期值，即可发现开头缺失的零或隐藏字符。区域超过 16,777,216 像素时，Photoshop 会提供缩小的预览图。如果代码太小，请缩小选区范围。\n\n也可以打开不超过 32 MiB 的 PNG、JPEG、WebP 或 GIF 文件。QR Code AI 的这款开源插件在本地处理图像，不修改文档，也不会打开识别出的链接。无需额外账号。适用于 Photoshop 25.0 及以上版本。\n\n读取二维码\nhttps://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi\n\n读取条形码\nhttps://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi\n\n生成二维码\nhttps://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8\n\n生成条形码\nhttps://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi\n\n网址二维码\nhttps://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8/url\n\nCode 128\nhttps://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi/code-128"
+  },
+  {
+    "code": "pt-BR",
+    "region": "pt-BR",
+    "language": "Brazilian Portuguese",
+    "title": "Leitor de QR Codes e códigos de barras",
+    "subtitle": "Confira antes de imprimir",
+    "description": "Antes de imprimir as etiquetas, confira o endereço do QR Code e o número do produto no código de barras. Leia as camadas visíveis ou selecione uma única etiqueta. O painel examina o retângulo ao redor da seleção e mostra o formato e o texto exato de cada código.\n\nDigite o valor esperado para identificar um zero ausente no início ou um caractere invisível. Acima de 16.777.216 pixels, o Photoshop fornece uma prévia reduzida. Para ler um código pequeno, aproxime as bordas da seleção.\n\nTambém é possível abrir arquivos PNG, JPEG, WebP ou GIF de até 32 MiB. Este plugin de código aberto da QR Code AI processa as imagens no seu dispositivo, mantém o documento intacto e não abre os links lidos. Dispensa outra conta. Requer Photoshop 25.0 ou posterior.\n\nLer QR Code\nhttps://qrcode-ai.com/pt-BR/leitor-qr-code\n\nLer código de barras\nhttps://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras\n\nCriar QR Code\nhttps://qrcode-ai.com/pt-BR/gerador-qr-code\n\nCriar código de barras\nhttps://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras\n\nQR Code para um link\nhttps://qrcode-ai.com/pt-BR/gerador-qr-code/link\n\nCode 128\nhttps://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras/code-128"
+  },
+  {
+    "code": "it",
+    "region": "it-IT",
+    "language": "Italian",
+    "title": "Lettore di codici QR e codici a barre",
+    "subtitle": "Controlla prima della stampa",
+    "description": "Prima di stampare le etichette, verifica l’indirizzo del codice QR e il riferimento del prodotto nel codice a barre. Analizza i livelli visibili o seleziona una sola etichetta. Il pannello legge il rettangolo che racchiude la selezione e mostra il formato e il testo esatto di ogni codice.\n\nInserisci il valore previsto per individuare uno zero iniziale mancante o un carattere invisibile. Oltre 16.777.216 pixel, Photoshop fornisce un’anteprima ridotta. Per i codici piccoli, restringi la selezione.\n\nPuoi anche aprire file PNG, JPEG, WebP o GIF fino a 32 MiB. Questo plug-in open source di QR Code AI elabora le immagini in locale, lascia invariato il documento e non apre i link letti. Non serve un altro account. Richiede Photoshop 25.0 o successivo.\n\nLeggi un codice QR\nhttps://qrcode-ai.com/it-IT/lettore-qr-code\n\nLeggi un codice a barre\nhttps://qrcode-ai.com/it-IT/lettore-codice-barre\n\nCrea un codice QR\nhttps://qrcode-ai.com/it-IT/crea-qr-code\n\nCrea un codice a barre\nhttps://qrcode-ai.com/it-IT/generatore-barcode\n\nCodice QR per un URL\nhttps://qrcode-ai.com/it-IT/crea-qr-code/link\n\nCode 128\nhttps://qrcode-ai.com/it-IT/generatore-barcode/code-128"
+  },
+  {
+    "code": "ru",
+    "region": "ru-RU",
+    "language": "Russian",
+    "title": "Сканер QR-кодов и штрихкодов",
+    "subtitle": "Проверка кодов перед печатью",
+    "description": "Перед печатью этикеток проверьте адрес в QR-коде и артикул в штрихкоде. Можно прочитать коды на видимых слоях или выделить одну этикетку. Панель проверит прямоугольник вокруг выделенной области и покажет формат и точный текст каждого кода.\n\nВведите ожидаемое значение, чтобы заметить пропущенный ноль в начале или невидимый символ. Для областей свыше 16 777 216 пикселей Photoshop передаёт уменьшенную копию. Если код мелкий, сузьте выделение.\n\nМожно также открыть файл PNG, JPEG, WebP или GIF размером до 32 МиБ. Плагин QR Code AI с открытым исходным кодом обрабатывает изображения локально, не меняет документ и не открывает найденные ссылки. Отдельная учётная запись не нужна. Требуется Photoshop 25.0 или новее.\n\nСчитать QR-код\nhttps://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0\n\nСчитать штрихкод\nhttps://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2\n\nСоздать QR-код\nhttps://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4\n\nСоздать штрихкод\nhttps://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2\n\nQR-код для ссылки\nhttps://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4/%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0\n\nCode 128\nhttps://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/code-128"
+  },
+  {
+    "code": "cs",
+    "region": "cs-CZ",
+    "language": "Czech",
+    "title": "Čtečka QR kódů a čárových kódů",
+    "subtitle": "Kontrola kódů před tiskem",
+    "description": "Před tiskem štítků ověřte adresu v QR kódu a číslo výrobku v čárovém kódu. Načtěte viditelné vrstvy nebo vyberte jediný štítek. Panel prohledá obdélník kolem výběru a zobrazí formát i přesný text každého kódu.\n\nZadejte očekávanou hodnotu. Snadno tak odhalíte chybějící nulu na začátku nebo neviditelný znak. U oblastí nad 16 777 216 pixelů poskytne Photoshop zmenšený náhled. U malých kódů výběr zužte.\n\nMůžete také otevřít soubor PNG, JPEG, WebP nebo GIF do 32 MiB. Doplněk QR Code AI má otevřený zdrojový kód, zpracovává obrázky místně, nemění dokument a neotevírá načtené odkazy. Další účet nepotřebujete. Vyžaduje Photoshop 25.0 nebo novější.\n\nPřečíst QR kód\nhttps://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF\n\nPřečíst čárový kód\nhttps://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF\n\nVytvořit QR kód\nhttps://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF\n\nVytvořit čárový kód\nhttps://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF\n\nQR kód pro odkaz\nhttps://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF/url\n\nCode 128\nhttps://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/code-128"
+  },
+  {
+    "code": "da",
+    "region": "da-DK",
+    "language": "Danish",
+    "title": "Læser til QR-koder og stregkoder",
+    "subtitle": "Tjek koder før tryk",
+    "description": "Tjek webadressen i QR-koden og varenummeret i stregkoden, før du sender etiketterne til tryk. Scan de synlige lag, eller markér en enkelt etiket. Panelet læser rektanglet omkring markeringen og viser hver kodes format og nøjagtige tekst.\n\nIndtast den forventede værdi for at finde et manglende nul i starten eller et usynligt tegn. Hvis området er større end 16.777.216 pixels, leverer Photoshop en mindre forhåndsvisning. Gør markeringen tættere omkring små koder.\n\nDu kan også åbne PNG, JPEG, WebP og GIF på op til 32 MiB. Dette open source-plugin fra QR Code AI behandler billeder lokalt, ændrer ikke dokumentet og åbner ingen aflæste links. Du behøver ingen ekstra konto. Kræver Photoshop 25.0 eller nyere.\n\nLæs en QR-kode\nhttps://qrcode-ai.com/da-DK/qr-kode-scanner\n\nLæs en stregkode\nhttps://qrcode-ai.com/da-DK/stregkodescanner\n\nOpret en QR-kode\nhttps://qrcode-ai.com/da-DK/lav-qr-kode\n\nOpret en stregkode\nhttps://qrcode-ai.com/da-DK/stregkodegenerator\n\nQR-kode til et link\nhttps://qrcode-ai.com/da-DK/lav-qr-kode/link\n\nCode 128\nhttps://qrcode-ai.com/da-DK/stregkodegenerator/code-128"
+  },
+  {
+    "code": "fi",
+    "region": "fi-FI",
+    "language": "Finnish",
+    "title": "QR- ja viivakoodinlukija",
+    "subtitle": "Tarkista koodit ennen painoa",
+    "description": "Tarkista QR-koodin verkko-osoite ja viivakoodin tuotenumero ennen etikettien painamista. Voit lukea näkyvät tasot tai valita yhden etiketin. Paneeli etsii koodit valinnan ympärille rajatusta suorakulmiosta ja näyttää kunkin koodin muodon ja tarkan sisällön.\n\nSyötä odotettu arvo, niin huomaat alusta puuttuvan nollan tai näkymättömän merkin. Jos alueessa on yli 16 777 216 pikseliä, Photoshop antaa pienennetyn esikatselukuvan. Rajaa pieni koodi tiiviimmin.\n\nVoit avata myös enintään 32 MiB:n PNG-, JPEG-, WebP- tai GIF-tiedoston. QR Code AI:n avoimen lähdekoodin lisäosa käsittelee kuvat paikallisesti. Se ei muuta asiakirjaa eikä avaa luettuja linkkejä. Erillistä tiliä ei tarvita. Edellyttää Photoshopin versiota 25.0 tai uudempaa.\n\nLue QR-koodi\nhttps://qrcode-ai.com/fi-FI/qr-koodinlukija\n\nLue viivakoodi\nhttps://qrcode-ai.com/fi-FI/viivakoodinlukija\n\nLuo QR-koodi\nhttps://qrcode-ai.com/fi-FI/qr-koodi-generaattori\n\nLuo viivakoodi\nhttps://qrcode-ai.com/fi-FI/viivakoodigeneraattori\n\nQR-koodi linkille\nhttps://qrcode-ai.com/fi-FI/qr-koodi-generaattori/linkki\n\nCode 128\nhttps://qrcode-ai.com/fi-FI/viivakoodigeneraattori/code-128"
+  },
+  {
+    "code": "nb",
+    "region": "no-NO",
+    "language": "Norwegian",
+    "title": "Skanner for QR-koder og strekkoder",
+    "subtitle": "Sjekk koder før trykk",
+    "description": "Kontroller nettadressen i QR-koden og varenummeret i strekkoden før du sender etikettene til trykk. Les de synlige lagene eller marker én etikett. Panelet undersøker rektangelet rundt markeringen og viser formatet og den nøyaktige teksten for hver kode.\n\nSkriv inn forventet verdi for å oppdage en manglende null i starten eller et usynlig tegn. Hvis området er større enn 16 777 216 piksler, gir Photoshop en mindre forhåndsvisning. Avgrens markeringen tettere rundt små koder.\n\nDu kan også åpne PNG, JPEG, WebP og GIF på opptil 32 MiB. Tillegget fra QR Code AI har åpen kildekode og behandler bildene lokalt. Det endrer ikke dokumentet og åpner ingen av lenkene. Du trenger ingen ekstra konto. Krever Photoshop 25.0 eller nyere.\n\nLes en QR-kode\nhttps://qrcode-ai.com/no-NO/qr-kodeskanner\n\nLes en strekkode\nhttps://qrcode-ai.com/no-NO/strekkodeleser\n\nLag en QR-kode\nhttps://qrcode-ai.com/no-NO/lag-qr-kode\n\nLag en strekkode\nhttps://qrcode-ai.com/no-NO/strekkodegenerator\n\nQR-kode for en lenke\nhttps://qrcode-ai.com/no-NO/lag-qr-kode/link\n\nCode 128\nhttps://qrcode-ai.com/no-NO/strekkodegenerator/code-128"
+  },
+  {
+    "code": "nl",
+    "region": "nl-NL",
+    "language": "Dutch",
+    "title": "Scanner voor QR-codes en streepjescodes",
+    "subtitle": "Controle vóór het drukken",
+    "description": "Controleer het webadres in de QR-code en het artikelnummer in de streepjescode voordat je etiketten laat drukken. Scan de zichtbare lagen of selecteer één etiket. Het paneel leest de rechthoek rond de selectie en toont het formaat en de exacte tekst van elke code.\n\nVul de verwachte waarde in om een ontbrekende nul aan het begin of een onzichtbaar teken op te sporen. Bij meer dan 16.777.216 pixels levert Photoshop een verkleinde voorvertoning. Maak de selectie rond kleine codes smaller.\n\nJe kunt ook PNG-, JPEG-, WebP- en GIF-bestanden tot 32 MiB openen. Deze opensourceplug-in van QR Code AI verwerkt beelden lokaal, laat je document intact en opent geen gevonden links. Je hebt geen extra account nodig. Vereist Photoshop 25.0 of hoger.\n\nQR-code lezen\nhttps://qrcode-ai.com/nl-NL/qr-code-scanner\n\nStreepjescode lezen\nhttps://qrcode-ai.com/nl-NL/barcode-scanner\n\nQR-code maken\nhttps://qrcode-ai.com/nl-NL/qr-code-maken\n\nStreepjescode maken\nhttps://qrcode-ai.com/nl-NL/barcodegenerator\n\nQR-code voor een link\nhttps://qrcode-ai.com/nl-NL/qr-code-maken/link\n\nCode 128\nhttps://qrcode-ai.com/nl-NL/barcodegenerator/code-128"
+  },
+  {
+    "code": "pl",
+    "region": "pl-PL",
+    "language": "Polish",
+    "title": "Czytnik kodów QR i kodów kreskowych",
+    "subtitle": "Sprawdź kody przed drukiem",
+    "description": "Przed wydrukiem etykiet sprawdź adres w kodzie QR i numer produktu w kodzie kreskowym. Odczytaj widoczne warstwy lub zaznacz jedną etykietę. Panel przeszuka prostokąt wokół zaznaczenia i wyświetli format oraz dokładną treść każdego kodu.\n\nWpisz oczekiwaną wartość, aby wykryć brak zera na początku lub niewidoczny znak. Dla obszarów powyżej 16 777 216 pikseli Photoshop udostępnia pomniejszony podgląd. W przypadku drobnych kodów zawęź zaznaczenie.\n\nMożesz też otworzyć plik PNG, JPEG, WebP lub GIF do 32 MiB. Wtyczka QR Code AI ma otwarty kod źródłowy i przetwarza obrazy lokalnie. Nie zmienia dokumentu ani nie otwiera odczytanych linków. Nie wymaga osobnego konta. Działa w programie Photoshop 25.0 i nowszych.\n\nOdczytaj kod QR\nhttps://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr\n\nOdczytaj kod kreskowy\nhttps://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych\n\nUtwórz kod QR\nhttps://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr\n\nUtwórz kod kreskowy\nhttps://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych\n\nKod QR z linkiem\nhttps://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr/link\n\nCode 128\nhttps://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych/code-128"
+  },
+  {
+    "code": "sv",
+    "region": "sv-SE",
+    "language": "Swedish",
+    "title": "Läsare för QR-koder och streckkoder",
+    "subtitle": "Kontrollera koder före tryck",
+    "description": "Kontrollera webbadressen i QR-koden och artikelnumret i streckkoden innan du skickar etiketterna till tryck. Läs av de synliga lagren eller markera en enda etikett. Panelen söker i rektangeln runt markeringen och visar varje kods format och exakta text.\n\nAnge det förväntade värdet för att upptäcka en saknad inledande nolla eller ett osynligt tecken. Om området är större än 16 777 216 pixlar ger Photoshop en förminskad förhandsvisning. Markera ett mindre område kring små koder.\n\nDu kan också öppna PNG, JPEG, WebP och GIF på upp till 32 MiB. Tillägget från QR Code AI har öppen källkod och bearbetar bilder lokalt. Det ändrar inte dokumentet och öppnar inga avlästa länkar. Inget extra konto behövs. Kräver Photoshop 25.0 eller senare.\n\nLäs en QR-kod\nhttps://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare\n\nLäs en streckkod\nhttps://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare\n\nSkapa en QR-kod\nhttps://qrcode-ai.com/sv-SE/skapa-qr-kod\n\nSkapa en streckkod\nhttps://qrcode-ai.com/sv-SE/skapa-streckkod\n\nQR-kod för en länk\nhttps://qrcode-ai.com/sv-SE/skapa-qr-kod/l%C3%A4nk\n\nCode 128\nhttps://qrcode-ai.com/sv-SE/skapa-streckkod/code-128"
+  },
+  {
+    "code": "tr",
+    "region": "tr-TR",
+    "language": "Turkish",
+    "title": "QR kod ve barkod okuyucu",
+    "subtitle": "Baskıdan önce kodları denetle",
+    "description": "Etiketleri baskıya göndermeden önce QR koddaki adresi ve barkoddaki ürün numarasını kontrol edin. Görünen katmanları tarayın veya tek bir etiket seçin. Panel, seçimi çevreleyen dikdörtgendeki her kodun biçimini ve tam metnini gösterir.\n\nBaştaki eksik sıfırı veya görünmeyen bir karakteri fark etmek için beklenen değeri girin. Alan 16.777.216 pikseli aşarsa Photoshop küçültülmüş bir önizleme sağlar. Küçük kodlar için seçimi daraltın.\n\nEn fazla 32 MiB boyutundaki PNG, JPEG, WebP ve GIF dosyalarını da açabilirsiniz. QR Code AI tarafından geliştirilen açık kaynaklı eklenti görüntüleri cihazınızda işler, belgeyi değiştirmez ve okunan bağlantıları açmaz. Ek hesap gerekmez. Photoshop 25.0 ve üzeri sürümlerle çalışır.\n\nQR kod oku\nhttps://qrcode-ai.com/tr-TR/qr-kod-okuyucu\n\nBarkod oku\nhttps://qrcode-ai.com/tr-TR/barkod-okuyucu\n\nQR kod oluştur\nhttps://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma\n\nBarkod oluştur\nhttps://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma\n\nBağlantı için QR kod\nhttps://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma/link\n\nCode 128\nhttps://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma/code-128"
+  },
+  {
+    "code": "uk",
+    "region": "uk-UA",
+    "language": "Ukranian",
+    "title": "Сканер QR-кодів і штрихкодів",
+    "subtitle": "Перевірка кодів перед друком",
+    "description": "Перед друком етикеток перевірте адресу в QR-коді й артикул у штрихкоді. Зчитайте коди з видимих шарів або виділіть одну етикетку. Панель перевірить прямокутник навколо виділеної ділянки й покаже формат і точний текст кожного коду.\n\nВведіть очікуване значення, щоб помітити пропущений нуль на початку або невидимий символ. Для ділянок понад 16 777 216 пікселів Photoshop надає зменшене зображення. Щоб прочитати дрібний код, звузьте виділення.\n\nТакож можна відкрити файл PNG, JPEG, WebP або GIF розміром до 32 МіБ. Плагін QR Code AI має відкритий вихідний код і обробляє зображення локально. Він не змінює документ і не відкриває зчитані посилання. Окремий обліковий запис не потрібен. Потрібен Photoshop 25.0 або новіший.\n\nЗчитати QR-код\nhttps://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2\n\nЗчитати штрихкод\nhttps://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2\n\nСтворити QR-код\nhttps://qrcode-ai.com/uk-UA/%D1%81%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8-qr-%D0%BA%D0%BE%D0%B4\n\nСтворити штрихкод\nhttps://qrcode-ai.com/uk-UA/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2\n\nQR-код для посилання\nhttps://qrcode-ai.com/uk-UA/%D1%81%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8-qr-%D0%BA%D0%BE%D0%B4/%D0%BF%D0%BE%D1%81%D0%B8%D0%BB%D0%B0%D0%BD%D0%BD%D1%8F\n\nCode 128\nhttps://qrcode-ai.com/uk-UA/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/code-128"
+  },
+  {
+    "code": "zh-TW",
+    "region": "zh-TW",
+    "language": "Traditional Chinese",
+    "title": "QR Code 與條碼掃描器",
+    "subtitle": "送印前核對 QR Code 與條碼",
+    "description": "送印前，先核對標籤上 QR Code 的網址和條碼中的商品編號。你可以掃描所有可見圖層，也可以只選取一張標籤。面板會讀取選取範圍外接矩形內的代碼，逐一顯示格式和完整原文。\n\n輸入預期值，就能找出開頭漏掉的零或看不見的字元。範圍超過 16,777,216 像素時，Photoshop 會提供縮小的預覽圖。若代碼太小，請縮小選取範圍。\n\n你也可以開啟不超過 32 MiB 的 PNG、JPEG、WebP 或 GIF 檔案。QR Code AI 的這款開放原始碼外掛程式會在本機處理影像，不修改文件，也不會開啟讀到的連結。無須額外帳號。適用於 Photoshop 25.0 以上版本。\n\n讀取 QR Code\nhttps://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8\n\n讀取條碼\nhttps://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8\n\n產生 QR Code\nhttps://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8\n\n產生條碼\nhttps://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8\n\n網址 QR Code\nhttps://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8/%E7%B6%B2%E5%9D%80\n\nCode 128\nhttps://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8/code-128"
+  }
+]

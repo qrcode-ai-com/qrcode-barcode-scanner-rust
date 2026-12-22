@@ -14,11 +14,16 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import * as express from '../../adobe-express/src/regions.js';
+import { choices, regionalTools } from '../../adobe-express/src/regions-data.js';
 import { BuildError, HOST_MODULES, bundle, checkFiles, pluginFiles } from '../scripts/build.mjs';
+import { listingIcons } from '../scripts/icons.mjs';
 import { decodePng } from '../scripts/png.mjs';
 import { readZip, writeZip } from '../scripts/zip.mjs';
+import { direction, locales, pixelSize, resolveLocale, textDirection, translate } from '../src/i18n.js';
 import { imageFormat } from '../src/image.js';
 import { MAX_PIXELS, ReadError, SRGB, readPixels, selectionBounds, targetSize, toRgba } from '../src/photoshop.js';
+import { matchRegion, webTools } from '../src/regions.js';
 import { Utf8Decoder, Utf8Encoder, installPolyfills } from '../src/polyfills.js';
 import { describeDetections, finalState, symbologyName } from '../src/results.js';
 
@@ -146,6 +151,9 @@ function rgbOf({ width, height, rgba }) {
 
 test('the document and the selection are read as 8-bit sRGB RGBA, large ones at a smaller size', async () => {
   assert.equal(targetSize(4096, 4096), null);
+  assert.equal(targetSize(8192, 2048), null, 'the limit is area, not either dimension');
+  assert.equal(targetSize(2048, 8192), null);
+  assert.ok(targetSize(8192, 2049).width < 8192);
   assert.deepEqual(targetSize(8000, 6000), { width: 4729, height: 3547 });
   assert.ok(4729 * 3547 <= MAX_PIXELS);
   assert.deepEqual(toRgba(new Uint8Array([1, 2, 3, 4, 5, 6]), 2, 1, 3), new Uint8Array([1, 2, 3, 255, 4, 5, 6, 255]));
@@ -187,21 +195,35 @@ test('the result helpers name the codes and compare an expected text exactly', (
   assert.equal(imageFormat(new Uint8Array(fixture)), 'png');
 });
 
-test('the manifest is version 5, one panel, file pickers only, its icons in the plugin', async () => {
+test('the manifest is version 5, one panel, a file picker and https links, its icons in the plugin', async () => {
   const manifest = JSON.parse(readFileSync(join(HERE, 'src', 'manifest.json'), 'utf8'));
   const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
   assert.equal(manifest.manifestVersion, 5);
   assert.equal(manifest.version, own.version);
-  assert.equal(manifest.name, 'QR Code & Barcode Scanner');
+  assert.equal(manifest.id, '23049618');
+  assert.equal(manifest.name, 'QR Code Barcode Scanner');
+  assert.match(manifest.name, /^[A-Za-z0-9 ]+$/, 'Adobe rejects special characters in the public plugin name');
+  assert.equal(manifest.entrypoints[0].label.default, manifest.name);
   assert.deepEqual(manifest.host, { app: 'PS', minVersion: '25.0.0' });
-  assert.deepEqual(manifest.requiredPermissions, { localFileSystem: 'request' });
+  // The file picker, and https pages of the browser: no network access, no other scheme, no file.
+  assert.deepEqual(manifest.requiredPermissions,
+    { localFileSystem: 'request', launchProcess: { schemes: ['https'], extensions: [] } });
   assert.deepEqual(manifest.entrypoints.map((entry) => [entry.type, entry.id]), [['panel', 'scanner']]);
   const { files } = await pluginFiles();
   const map = new Map(files.map(({ name, bytes }) => [name, bytes]));
+  assert.deepEqual(map.get('icons/palm.png'), readFileSync(join(HERE, 'media/icons/icon-96.png')));
+  assert.match(map.get('index.html').toString(), /<img src="icons\/palm.png" width="40" height="40" alt="">/);
   for (const [name, size] of [['icons/dark.png', 23], ['icons/dark@2x.png', 46], ['icons/light.png', 23], ['icons/light@2x.png', 46]]) {
     const icon = decodePng(map.get(name));
     assert.deepEqual([icon.width, icon.height], [size, size], name);
-    assert.ok(icon.rgba.some((value, index) => index % 4 === 3 && value === 0), `${name} has a transparent ground`);
+    const mask = decodePng(readFileSync(join(HERE, 'media', 'icons', `mask-${size}.png`)));
+    const ink = name.includes('dark') ? 232 : 75;
+    assert.equal(icon.rgba[3], 0, 'transparent corner');
+    assert.ok(icon.rgba.some((value, index) => index % 4 === 3 && value === 255), 'visible mark');
+    for (let i = 0; i < icon.rgba.length; i += 4) {
+      assert.equal(icon.rgba[i + 3], mask.rgba[i + 3], `${name} preserves the palm silhouette`);
+      if (icon.rgba[i + 3]) assert.deepEqual([...icon.rgba.slice(i, i + 3)], [ink, ink, ink], name);
+    }
   }
   const planted = (name, bytes) => { const copy = new Map(map); copy.set(name, Buffer.from(bytes)); return copy; };
   assert.doesNotThrow(() => checkFiles(map, manifest));
@@ -211,8 +233,33 @@ test('the manifest is version 5, one panel, file pickers only, its icons in the 
   assert.throws(() => checkFiles(planted('index.html', '<script src="other.js"></script>'), manifest), /not in the plugin/);
   const index = map.get('index.js').toString('utf8');
   assert.deepEqual([...new Set([...index.matchAll(/__require\("([^"]+)"\)/g)].map((match) => match[1]))].sort(), HOST_MODULES);
-  assert.ok(!/https?:\/\/(?!github\.com\/qrcode-ai-com|www\.apache\.org|www\.gnu\.org|fsf\.org|opensource\.org)/.test(index.replace(/\/\*[\s\S]*?\*\//g, '')),
-    'the panel script names no network address outside its comments');
+  // Outside its comments the panel script holds the engine's licence addresses and the QR Code AI
+  // pages of the region data, as plain text for openExternal; it has no way to request one.
+  const pages = new Set(Object.values(regionalTools).flat().map(([, url]) => url));
+  const addresses = index.replace(/\/\*[\s\S]*?\*\//g, '').match(/https?:\/\/[^\s"'`<>)\\]+/g) ?? [];
+  const other = addresses.filter((url) => !pages.has(url)
+    && !/^https?:\/\/(?:github\.com\/qrcode-ai-com|www\.apache\.org|www\.gnu\.org|fsf\.org|opensource\.org)/.test(url));
+  assert.deepEqual(other, [], 'the panel script names no other address');
+  const source = readFileSync(join(HERE, 'src/index.js'), 'utf8');
+  assert.equal(source.match(/openExternal\(/g).length, 1, 'one call leaves the panel');
+  assert.equal(source.match(/openTool\(/g).length, 2, 'its definition, and the click on a region link');
+  assert.doesNotMatch(source, /location\s*=|window\.open|href/);
+});
+
+test('Marketplace uses the approved QR Code AI palm exports without re-encoding', () => {
+  const icons = listingIcons();
+  assert.deepEqual(Object.fromEntries(Object.entries(icons).map(([name, bytes]) => [name, sha256(bytes)])), {
+    'icon-48.png': 'af222abcee9b89171078b0999caadf7089d7c39ff82297d012b6cc021f999eab',
+    'icon-96.png': '3bfc3d0be8636e350221c41567d4851bd18f494e7ec745930d943c352a075b94',
+    'icon-192.png': '1ad590e9e5ad844f9d2f2c0fb874b1b81653e23d774dcadccb5c21b1521d3995',
+  });
+  for (const [name, bytes] of Object.entries(icons)) {
+    const { width, height, rgba } = decodePng(bytes);
+    assert.equal(name, `icon-${width}.png`);
+    assert.equal(height, width);
+    assert.equal(rgba[3], 0, 'transparent corner');
+    assert.equal(rgba[((height / 2) * width + width / 2) * 4 + 3], 255, 'opaque center');
+  }
 });
 
 test('the zip holds dist/ at its root with the same bytes each time', async () => {
@@ -228,6 +275,9 @@ test('the zip holds dist/ at its root with the same bytes each time', async () =
   const { files } = await pluginFiles();
   assert.equal(sha256(writeZip(files)), sha256(zip), 'the same inputs give the same zip');
   const receipt = JSON.parse(readFileSync(join(HERE, 'build', 'build-receipt.json'), 'utf8'));
+  const packed = JSON.parse(entries.get('manifest.json').toString('utf8'));
+  assert.equal(packed.id, '23049618');
+  assert.deepEqual(receipt.plugin, { id: packed.id, name: packed.name });
   assert.equal(receipt.zip.sha256, sha256(zip));
   assert.equal(receipt.engine.wasm_sha256, WASM_SHA256);
   const notice = entries.get('NOTICE.md').toString('utf8');
@@ -243,16 +293,20 @@ test('the zip holds dist/ at its root with the same bytes each time', async () =
 test('the listing kit stays within Adobe\'s limits and names the plugin that was built', () => {
   const listing = readFileSync(join(HERE, 'LISTING.md'), 'utf8');
   const field = (name) => listing.match(new RegExp(`^\\| ${name} \\|[^|]*\\| \`([^\`]+)\``, 'm'))?.[1];
-  const quotes = listing.split('\n').filter((line) => line.startsWith('> ')).map((line) => line.slice(2));
+  const quotes = listing.split('\n\n').filter((block) => block.startsWith('> ')).map(
+    (block) => block.replace(/^> ?/gm, ''),
+  );
   const manifest = JSON.parse(readFileSync(join(HERE, 'src', 'manifest.json'), 'utf8'));
   assert.equal(field('Public plugin name'), manifest.name);
   assert.ok(field('Public plugin name').length <= 45);
   assert.match(manifest.name, /^[\x20-\x7e]+$/, 'the manifest name is ASCII');
   assert.doesNotMatch(field('Public plugin name'), /adobe|photoshop/i, 'no Adobe trademark in the name');
+  assert.equal(field('Subtitle'), 'Check codes before printing');
   assert.ok(field('Subtitle').length <= 30, field('Subtitle'));
   assert.ok(field('Tags').length <= 300, field('Tags'));
   assert.equal(quotes.length, 3, 'the description, the version details and the note to reviewers');
   const [description, details, notes] = quotes;
+  assert.equal(description, JSON.parse(readFileSync(join(HERE, 'listings.json'), 'utf8'))[0].description);
   assert.ok(description.length <= 5000);
   assert.match(listing, new RegExp(`\\*\\*Description\\*\\* \\(${description.length.toLocaleString('en-US')} characters\\)`));
   assert.ok(details.length <= 1000);
@@ -294,6 +348,121 @@ test('the engine starts and reads the fixture in a context shaped like UXP', asy
     const fromFile = JSON.parse(JSON.stringify(engine.scanFile(new Uint8Array(fixture), profile, 20000)));
     assert.deepEqual(contents(fromFile), EXPECTED, `${profile} file`);
   }
+  // Use the same selection boundaries as the reviewer exercise, including both quiet zones.
+  for (const [left, right, expected] of [[0, 600, EXPECTED[0]], [600, image.width, EXPECTED[1]]]) {
+    const selection = { left, top: 0, right, bottom: image.height };
+    const { photoshop, calls } = standIn({ ...image, rgb: rgbOf(image), selection });
+    const pixels = await readPixels(photoshop, 'selection');
+    assert.equal(calls.disposed, 1);
+    for (const profile of ['fast', 'frame', 'full']) {
+      const report = JSON.parse(JSON.stringify(engine.scanPixels(pixels.rgba, pixels.width, pixels.height, profile, 20000)));
+      assert.deepEqual(contents(report), [expected], profile + ' selection ' + left);
+      assert.equal(report.trace.budget_exhausted, false);
+      const [match] = describeDetections(report, expected[1]);
+      const [mismatch] = describeDetections(report, 'STOCK-0001');
+      assert.equal(match.matches, true);
+      assert.equal(mismatch.matches, false);
+    }
+  }
   assert.throws(() => engine.scanFile(new TextEncoder().encode('not an image'), 'fast', 1000));
   assert.deepEqual(refused, [], 'no asynchronous WebAssembly call');
+});
+
+test('every string is in every panel language, with its placeholders', () => {
+  const manifest = JSON.parse(readFileSync(join(HERE, 'src/manifest.json'), 'utf8'));
+  const labels = manifest.entrypoints[0].label;
+  const html = readFileSync(join(HERE, 'src/index.html'), 'utf8');
+  const picker = html.match(/<select id="language">([\s\S]*?)<\/select>/)[1];
+  const offered = [...picker.matchAll(/value="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(offered, ['auto', ...Object.keys(locales)]);
+  assert.equal(Object.keys(locales).length, 23);
+  assert.deepEqual(readdirSync(join(HERE, 'src/locales')).sort(), Object.keys(locales).map((locale) => `${locale}.json`).sort());
+  assert.equal(labels.default, locales.en.title);
+  const vars = (text) => (text.match(/\{\w+\}/g) ?? []).sort();
+  for (const [locale, strings] of Object.entries(locales)) {
+    assert.equal(labels[locale.replace('-', '_')], strings.title, locale);
+    assert.deepEqual(Object.keys(strings).sort(), Object.keys(locales.en).sort(), locale);
+    for (const [key, text] of Object.entries(strings)) {
+      assert.equal(typeof text, 'string');
+      assert.ok(text.trim().length && text === text.trim(), `${locale}.${key}`);
+      assert.deepEqual(vars(text), vars(locales.en[key]), `${locale}.${key}`);
+      assert.doesNotMatch(text, /[<>]|Adobe Express|Canva/, `${locale}.${key}`);
+    }
+    assert.match(strings.source, / · MIT AND Apache-2\.0$/, locale);
+    assert.match(strings.tools, /qrcode-ai\.com/, locale);
+    // A sentence left in English would pass the checks above.
+    if (locale !== 'en') {
+      const kept = Object.keys(strings).filter((key) => strings[key] === locales.en[key]);
+      assert.ok(kept.every((key) => ['document', 'url', 'contact', 'sms', 'text', 'title'].includes(key)), `${locale}: ${kept}`);
+    }
+  }
+  for (const [, key, value] of html.matchAll(/data-i18n="([^"]+)">([^<]+)</g)) assert.equal(value, locales.en[key], key);
+  const code = readFileSync(join(HERE, 'src/index.js'), 'utf8');
+  for (const [, key] of code.matchAll(/\bt\('(\w+)'/g)) assert.ok(locales.en[key], key);
+});
+
+test('the panel follows the language of Photoshop, and falls back to English', () => {
+  for (const [input, expected] of [['en_US', 'en'], ['en_GB', 'en'], ['de_DE', 'de'], ['fr_FR', 'fr'], ['fr_CA', 'fr'],
+    ['fr_MA', 'fr'], ['ja_JP', 'ja'], ['ko_KR', 'ko'], ['es_ES', 'es'], ['es_MX', 'es'], ['pt_BR', 'pt-BR'], ['pt_PT', 'pt-BR'],
+    ['nb_NO', 'nb'], ['no_NO', 'nb'], ['hu_HU', 'hu'], ['uk_UA', 'uk'], ['zh_CN', 'zh-CN'], ['zh_TW', 'zh-TW'],
+    ['zh_Hant_HK', 'zh-TW'], ['zh', 'zh-CN'], ['ar_AE', 'ar'], ['he_IL', 'he'], ['en_AE', 'en'], ['en_IL', 'en'],
+    ['ro_RO', 'en'], ['xx', 'en'], ['constructor', 'en'], ['', 'en'], [null, 'en'], [undefined, 'en']]) {
+    assert.equal(resolveLocale(input), expected, String(input));
+  }
+  for (const locale of Object.keys(locales)) assert.equal(resolveLocale(locale), locale);
+  assert.equal(translate('en', 'readError', { detail: '$& {count} <text>' }),
+    'Photoshop could not read the pixels. $& {count} <text>');
+  assert.throws(() => translate('en', 'nothing'), /Unknown translation key/);
+});
+
+test('texts carry the direction of their own script, and a size keeps width before height', () => {
+  assert.deepEqual(Object.keys(locales).filter((locale) => direction(locale) === 'rtl'), ['ar', 'he']);
+  for (const locale of Object.keys(locales)) assert.equal(textDirection(locales[locale].title), direction(locale), locale);
+  for (const [text, expected] of [['https://qrc-ai.com/76xMa', 'ltr'], ['STOCK-4827', 'ltr'], ['4827', 'ltr'], ['', 'ltr'],
+    ['شحنة 4827', 'rtl'], ['4827 שלום', 'rtl'], ['ABC שלום', 'ltr'], ['日本語 שלום', 'ltr'], ['Привет', 'ltr'], ['\ufedd', 'rtl']]) {
+    assert.equal(textDirection(text), expected, text);
+  }
+  assert.equal(pixelSize('en', 800, 1120), '800 × 1120 px');
+  for (const locale of ['ar', 'he']) {
+    assert.equal(pixelSize(locale, 800, 1120), '\u200e800 × 1120 px');
+    assert.match(locales[locale].scaled, /\u200e\{width\} × \{height\}/);
+  }
+});
+
+test('the QR Code AI links are the ones of Adobe Express, in the region of the reader, or none', () => {
+  // The same rule as the Express add-on, without Intl, which UXP does not document.
+  const hosts = ['en_US', 'en_GB', 'en_IN', 'en_SG', 'en_AE', 'en_IL', 'fr_FR', 'fr_CA', 'fr_MA', 'fr_BE', 'es_ES', 'es_MX',
+    'es_AR', 'pt_PT', 'pt_BR', 'nb_NO', 'no_NO', 'zh_CN', 'zh_TW', 'zh_HK', 'zh_Hant', 'zh_Hant_HK', 'zh', 'de', 'de_AT', 'xx_XX',
+    'constructor', '', null, undefined, ...choices, ...Object.keys(locales)];
+  for (const host of hosts) assert.equal(matchRegion(host), express.matchRegion(host), String(host));
+
+  assert.deepEqual(choices.filter((region) => !regionalTools[region]), ['bn-IN', 'cy-GB', 'fil-PH'], 'withheld regions');
+  for (const region of ['bn-IN', 'cy-GB', 'fil-PH']) assert.deepEqual(webTools('auto', region).links, [], region);
+  for (const host of ['en_AE', 'fr_MA', 'xx', undefined]) assert.deepEqual(webTools('auto', host), { region: null, links: [] });
+
+  assert.equal(webTools('auto', 'fr_CA').region, 'fr-CA');
+  assert.equal(webTools('fr', 'fr_CA').region, 'fr-CA', 'the region of Photoshop is kept in its own language');
+  assert.equal(webTools('fr', 'en_US').region, 'fr-FR');
+  assert.equal(webTools('en', 'en_AE').region, 'en-US', 'a chosen language has its own region');
+  assert.equal(webTools('nb', 'en_US').region, 'no-NO');
+  for (const locale of Object.keys(locales)) {
+    const { region, links } = webTools(locale, 'xx');
+    assert.equal(links.length, 6, locale);
+    for (const [label, url] of links) {
+      assert.ok(label.trim() && url.startsWith(`https://qrcode-ai.com/${region}/`), url);
+      assert.equal(new URL(url).href, url);
+      assert.equal(new URL(url).search, '');
+    }
+  }
+});
+
+test('the store texts match the panel titles and carry the same six pages of their region', () => {
+  const listings = JSON.parse(readFileSync(join(HERE, 'listings.json'), 'utf8'));
+  assert.equal(listings.length, 20);
+  for (const { code, region, title, subtitle, description } of listings) {
+    assert.equal(title, locales[code].title);
+    assert.ok(title.length <= 45 && subtitle.length <= 30 && description.length <= 5000, code);
+    assert.deepEqual(description.match(/https:\/\/[^\s]+/g), webTools(code, region).links.map(([, url]) => url), code);
+    assert.doesNotMatch(description, /canva|figma/i, code);
+  }
 });

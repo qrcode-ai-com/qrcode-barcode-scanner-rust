@@ -15,9 +15,35 @@ main {
   padding: 12px;
 }
 
+.brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.brand img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.publisher {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
 h1 {
-  margin: 0 0 4px;
-  font-size: 14px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 19px;
   font-weight: 700;
 }
 
@@ -32,8 +58,8 @@ p {
 }
 
 .help {
-  margin: 2px 0 10px;
-  color: var(--uxp-host-text-color-secondary, #a8a8a8);
+  margin: 5px 0 10px;
+  color: var(--uxp-host-text-color, #e8e8e8);
   font-size: 11px;
   line-height: 15px;
 }
@@ -44,6 +70,8 @@ p {
 }
 
 select, input {
+  min-width: 0;
+  min-height: 30px;
   margin: 0 0 2px;
   padding: 4px 6px;
   border: 1px solid var(--uxp-host-border-color, #5a5a5a);
@@ -60,6 +88,8 @@ select, input {
 }
 
 button {
+  white-space: normal;
+  min-height: 32px;
   margin: 0 0 6px;
   padding: 6px 10px;
   border: 1px solid var(--uxp-host-border-color, #5a5a5a);
@@ -71,8 +101,8 @@ button {
 }
 
 button.primary {
-  border-color: #3b63fb;
-  background-color: #3b63fb;
+  border-color: #2955d9;
+  background-color: #2955d9;
   color: #ffffff;
 }
 
@@ -94,7 +124,8 @@ button:disabled {
 }
 
 #result[data-state="error"] #summary {
-  color: #ff7b72;
+  color: var(--uxp-host-text-color, #e8e8e8);
+  font-weight: 700;
 }
 
 .item {
@@ -102,7 +133,7 @@ button:disabled {
 }
 
 .item h2 {
-  color: var(--uxp-host-text-color-secondary, #a8a8a8);
+  color: var(--uxp-host-text-color, #e8e8e8);
 }
 
 .detection {
@@ -141,7 +172,8 @@ button:disabled {
 }
 
 .error {
-  color: #ff7b72;
+  color: var(--uxp-host-text-color, #e8e8e8);
+  font-weight: 700;
 }
 
 .report {
@@ -158,11 +190,64 @@ button:disabled {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--uxp-host-border-color, #5a5a5a);
-  color: var(--uxp-host-text-color-secondary, #a8a8a8);
+  color: var(--uxp-host-text-color, #e8e8e8);
   font-size: 11px;
   line-height: 15px;
 }
 
+.repository span {
+  display: block;
+  word-break: break-all;
+}
+
+button:focus, input:focus, select:focus {
+  outline: 2px solid var(--uxp-host-text-color, #e8e8e8);
+  outline-offset: 1px;
+}
+
 .footer p {
+  word-break: break-word;
   margin: 0 0 6px;
+}
+
+.tools {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--uxp-host-border-color, #5a5a5a);
+}
+
+#tool-links {
+  display: flex;
+  flex-direction: column;
+}
+
+#tool-links button {
+  text-align: left;
+}
+
+#tool-address {
+  word-break: break-all;
+}
+
+/* Arabic and Hebrew. UXP has neither a CSS direction nor logical properties, so each rule that has
+   a side is mirrored here; the texts carry their own dir. The JSON report stays as it is. */
+.rtl p, .rtl h1, .rtl h2, .rtl .field, .rtl .repository span, .rtl #tool-links button {
+  text-align: right;
+}
+
+.rtl .field {
+  justify-content: flex-end;
+}
+
+.rtl .brand {
+  flex-direction: row-reverse;
+}
+
+.rtl .brand img {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+.rtl .badge, .rtl button.quiet {
+  align-self: flex-end;
 }

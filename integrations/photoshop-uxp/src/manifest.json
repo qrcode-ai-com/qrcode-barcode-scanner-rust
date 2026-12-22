@@ -1,6 +1,6 @@
 {
   "id": "23049618",
-  "name": "QR Code & Barcode Scanner",
+  "name": "QR Code Barcode Scanner",
   "version": "0.1.4",
   "main": "index.html",
   "manifestVersion": 5,
@@ -9,27 +9,125 @@
     "minVersion": "25.0.0"
   },
   "requiredPermissions": {
-    "localFileSystem": "request"
+    "localFileSystem": "request",
+    "launchProcess": {
+      "schemes": [
+        "https"
+      ],
+      "extensions": []
+    }
   },
   "entrypoints": [
     {
       "type": "panel",
       "id": "scanner",
       "label": {
-        "default": "QR Code & Barcode Scanner"
+        "default": "QR Code Barcode Scanner",
+        "en": "QR Code Barcode Scanner",
+        "de": "Scanner für QR-Codes und Barcodes",
+        "fr": "Lecteur de QR codes et de codes-barres",
+        "ja": "QRコード・バーコードリーダー",
+        "ko": "QR 코드 및 바코드 스캐너",
+        "es": "Lector de códigos QR y de barras",
+        "zh_CN": "QR 码与条形码扫描器",
+        "pt_BR": "Leitor de QR Codes e códigos de barras",
+        "it": "Lettore di codici QR e codici a barre",
+        "ru": "Сканер QR-кодов и штрихкодов",
+        "cs": "Čtečka QR kódů a čárových kódů",
+        "da": "Læser til QR-koder og stregkoder",
+        "fi": "QR- ja viivakoodinlukija",
+        "nb": "Skanner for QR-koder og strekkoder",
+        "nl": "Scanner voor QR-codes en streepjescodes",
+        "pl": "Czytnik kodów QR i kodów kreskowych",
+        "sv": "Läsare för QR-koder och streckkoder",
+        "tr": "QR kod ve barkod okuyucu",
+        "uk": "Сканер QR-кодів і штрихкодів",
+        "zh_TW": "QR Code 與條碼掃描器",
+        "hu": "QR-kód- és vonalkódolvasó",
+        "ar": "قارئ رموز QR والباركود",
+        "he": "סורק קודי QR וברקודים",
+        "pt": "Leitor de QR Codes e códigos de barras",
+        "zh": "QR 码与条形码扫描器",
+        "no": "Skanner for QR-koder og strekkoder"
       },
-      "minimumSize": { "width": 240, "height": 320 },
-      "maximumSize": { "width": 2000, "height": 4000 },
-      "preferredDockedSize": { "width": 280, "height": 600 },
-      "preferredFloatingSize": { "width": 300, "height": 640 },
+      "minimumSize": {
+        "width": 240,
+        "height": 320
+      },
+      "maximumSize": {
+        "width": 2000,
+        "height": 4000
+      },
+      "preferredDockedSize": {
+        "width": 280,
+        "height": 600
+      },
+      "preferredFloatingSize": {
+        "width": 300,
+        "height": 640
+      },
       "icons": [
-        { "width": 23, "height": 23, "path": "icons/dark.png", "scale": [1, 2], "theme": ["darkest", "dark"] },
-        { "width": 23, "height": 23, "path": "icons/light.png", "scale": [1, 2], "theme": ["lightest", "light"] }
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/dark.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "darkest",
+            "dark"
+          ]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/light.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "lightest",
+            "light"
+          ]
+        }
       ]
     }
   ],
   "icons": [
-    { "width": 23, "height": 23, "path": "icons/dark.png", "scale": [1, 2], "theme": ["darkest", "dark"], "species": ["generic"] },
-    { "width": 23, "height": 23, "path": "icons/light.png", "scale": [1, 2], "theme": ["lightest", "light"], "species": ["generic"] }
+    {
+      "width": 23,
+      "height": 23,
+      "path": "icons/dark.png",
+      "scale": [
+        1,
+        2
+      ],
+      "theme": [
+        "darkest",
+        "dark"
+      ],
+      "species": [
+        "generic"
+      ]
+    },
+    {
+      "width": 23,
+      "height": 23,
+      "path": "icons/light.png",
+      "scale": [
+        1,
+        2
+      ],
+      "theme": [
+        "lightest",
+        "light"
+      ],
+      "species": [
+        "generic"
+      ]
+    }
   ]
 }

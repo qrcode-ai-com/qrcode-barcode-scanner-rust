@@ -6,8 +6,10 @@ scanner engine, under `MIT AND Apache-2.0`. This note lists each part.
 ## The source in this folder
 
 The plugin's own code and documents here (`src/`, `scripts/`, `test/`, these notes, the README and
-the listing kit) are under the MIT License, in [LICENSE](LICENSE). The two pictures in `media/` are
-made from screenshots of the built plugin in its test page, under the same license.
+the listing kit) are under the MIT License, in [LICENSE](LICENSE). The two screenshot previews in `media/` are
+made from screenshots of the built plugin in its test page, under the same license. The panel also
+takes the QR Code AI page addresses of `../adobe-express/src/regions-data.js`, under the same MIT
+License. The QR Code AI artwork in `media/icons/` identifies the publisher. Use of the software does not imply endorsement.
 
 This folder holds no Adobe code and no engine. `npm ci` installs the engine and the build tools
 from the npm registry, at the exact versions of `package-lock.json`.
@@ -20,7 +22,7 @@ plugin.
 
 | Files in the plugin | What they are | Version | License |
 | --- | --- | --- | --- |
-| `manifest.json`, `index.html`, `styles.css`, `icons/` | the plugin's panel, copied from `src/`, and its icons drawn by `scripts/icons.mjs` | 0.1.4 | MIT, in `LICENSE-MIT.txt` |
+| `manifest.json`, `index.html`, `styles.css`, `icons/` | the plugin's panel, copied from `src/`, and its icons: the QR Code AI palm of `media/icons/`, tinted for each theme by `scripts/icons.mjs` | 0.1.4 | MIT, in `LICENSE-MIT.txt` |
 | `index.js` | the plugin's code from `src/`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.4, engine 0.14.0 | MIT for the plugin's code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
 | `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.0 | |
 | `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the plugin's code, and the list of parts with the engine's source revision | 0.1.4 | |

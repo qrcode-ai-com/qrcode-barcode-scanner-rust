@@ -8,9 +8,14 @@
 // of this repository: #result carries data-state and data-scan, #summary the sentence,
 // .detection[data-symbology] .text each decoded text, and #report-json the report of the scan with
 // data-scan and data-profile. Attributes are set with setAttribute, which UXP supports.
+//
+// The panel speaks Photoshop's language until another one is chosen. UXP documents `dir` but no
+// CSS direction: each text carries its own direction, and .rtl in styles.css mirrors the layout.
+import { direction, pixelSize, resolveLocale, textDirection, translate } from './i18n.js';
 import { startEngine, scanFile, scanPixels } from './engine.js';
 import { MAX_BYTES, SUPPORTED, imageFormat } from './image.js';
 import { ReadError, readPixels } from './photoshop.js';
+import { webTools } from './regions.js';
 import { DEFAULT_PROFILE, PROFILES, describeDetections, finalState } from './results.js';
 
 // Each scan may run this long before the engine stops it and says so. The scan runs on the
@@ -23,11 +28,68 @@ const uxp = require('uxp');
 
 const $ = (selector) => document.querySelector(selector);
 
+const hostLocale = uxp.host?.uiLocale;
+let locale = resolveLocale(hostLocale);
+const t = (key, values) => translate(locale, key, values);
+
+let status = ['loading', () => t('loading'), () => ''];
 let scanNumber = 0;
 let busy = true;
 let lastItem = null;
 let lastProfile = '';
 let reportShown = false;
+
+/** Put a sentence of the panel in a node, with the direction of the panel's language. */
+function say(node, text) {
+  node.textContent = text;
+  node.dir = direction(locale);
+  return node;
+}
+
+function applyLanguage() {
+  const choice = $('#language').value || 'auto';
+  const automatic = resolveLocale(hostLocale);
+  locale = choice === 'auto' ? automatic : resolveLocale(choice);
+  document.documentElement?.setAttribute('lang', locale);
+  $('main').setAttribute('class', direction(locale));
+  $('#language option[value="auto"]').textContent = `${t('auto')} · ${$(`#language option[value="${automatic}"]`).textContent}`;
+  for (const node of document.querySelectorAll('[data-i18n]')) say(node, t(node.getAttribute('data-i18n')));
+  for (const id of ['#language', '#profile']) $(id).dir = direction(locale);
+  say($('#toggle-report'), t(reportShown ? 'hide' : 'show'));
+  render();
+  setState(...status);
+  showTools(webTools(choice, hostLocale));
+}
+
+/** The QR Code AI pages of the reader's region, or nothing when the site has none for it. */
+function showTools({ region, links }) {
+  const list = $('#tool-links');
+  while (list.firstChild) list.removeChild(list.firstChild);
+  $('#tool-address').textContent = '';
+  $('#web-tools').setAttribute('data-region', links.length ? region : '');
+  $('#web-tools').style.display = links.length ? 'block' : 'none';
+  for (const [label, url] of links) {
+    const link = element('button', { class: 'quiet', type: 'button', role: 'link', lang: region, 'data-url': url }, label);
+    link.dir = textDirection(label);
+    link.addEventListener('click', () => openTool(url));
+    list.appendChild(link);
+  }
+}
+
+/**
+ * The only call that leaves the panel. It takes an address of the region data, never a decoded
+ * text, and Photoshop asks the reader before it opens the browser. When nothing opens, the panel
+ * shows the address.
+ */
+async function openTool(url) {
+  let failure;
+  try {
+    failure = await uxp.shell.openExternal(url, t('tools'));
+  } catch (error) {
+    failure = String(error?.message ?? error);
+  }
+  $('#tool-address').textContent = failure ? url : '';
+}
 
 function profile() {
   const value = $('#profile').value;
@@ -39,32 +101,29 @@ function setBusy(value) {
   for (const id of ['#scan-document', '#scan-selection', '#scan-file']) $(id).disabled = value;
 }
 
-function setState(state, summary, note = '') {
+function setState(state, summary, note = () => '') {
+  status = [state, summary, note];
   $('#result').setAttribute('data-state', state);
   $('#result').setAttribute('data-scan', String(scanNumber));
-  $('#summary').textContent = summary;
-  $('#note').textContent = note;
+  say($('#summary'), summary());
+  say($('#note'), note());
 }
 
-const KIND_NAMES = {
-  url: 'Link', wifi: 'Wi-Fi network', email: 'Email', sms: 'Text message', tel: 'Phone number',
-  geo: 'Location', gs1: 'GS1 element string', gs1_digital_link: 'GS1 Digital Link',
-  me_card: 'Contact (MECARD)', crypto: 'Payment address', v_card: 'Contact (vCard)',
-  v_event: 'Calendar event', text: 'Text',
-};
+function kindName(kind) {
+  if (kind === 'gs1_digital_link') return 'GS1 Digital Link';
+  if (kind === 'me_card') return t('contact') + ' (MECARD)';
+  if (kind === 'v_card') return t('contact') + ' (vCard)';
+  return t(kind);
+}
 const FORMAT_NAMES = { png: 'PNG', jpeg: 'JPEG', webp: 'WebP', gif: 'GIF' };
 
 export function errorText(error) {
-  switch (error?.kind) {
-    case 'no-document': return 'Open a document first.';
-    case 'no-selection': return 'Make a selection on the canvas first, or scan the whole document.';
-    case 'unsupported':
-      return `This file is in a format the scanner does not read (${String(error.detail).toUpperCase()}). It reads PNG, JPEG, WebP and GIF.`;
-    case 'too-large': return 'This file is larger than 32 MB, which this plugin does not read.';
-    case 'engine': return `The scanner could not start in this version of Photoshop: ${error.detail}`;
-    case 'read': return `Photoshop could not give the pixels: ${error.detail}`;
-    default: return `The scanner could not read this image: ${error?.detail ?? ''}`;
-  }
+  const keys = { 'no-document': 'noDocument', 'no-selection': 'noSelection',
+    unsupported: 'unsupported', 'too-large': 'tooLarge', engine: 'engineError', read: 'readError' };
+  const detail = String(error?.detail ?? '');
+  return t(keys[error?.kind] ?? 'scanError', {
+    detail: error?.kind === 'unsupported' ? detail.toUpperCase() : detail,
+  }).trim();
 }
 
 function element(tag, attributes = {}, text = null) {
@@ -84,20 +143,21 @@ function render() {
   $('#toggle-report').disabled = !lastItem?.report;
   if (!lastItem?.report) return;
   const section = element('div', { class: 'item' });
-  section.appendChild(element('h2', {}, lastItem.heading));
+  const heading = element('h2', {}, lastItem.heading());
+  heading.dir = textDirection(lastItem.heading());
+  section.appendChild(heading);
   const rows = describeDetections(lastItem.report, $('#expected').value);
-  if (rows.length === 0) section.appendChild(element('p', { class: 'help' }, 'No code in this image.'));
   for (const row of rows) {
     const block = element('div', { class: 'detection', 'data-symbology': row.symbology });
-    block.appendChild(element('p', { class: 'format' }, `${row.format} · ${KIND_NAMES[row.kind]}`));
-    block.appendChild(element('p', { class: 'text' }, row.shown));
+    block.appendChild(say(element('p', { class: 'format' }), `${row.format} · ${kindName(row.kind)}`));
+    const text = element('p', { class: 'text' }, row.shown);
+    text.dir = textDirection(row.shown);
+    block.appendChild(text);
     if (row.matches !== null) {
-      block.appendChild(element('p', { class: `badge ${row.matches ? 'match' : 'differ'}` }, row.matches ? 'Matches' : 'Differs'));
+      block.appendChild(say(element('p', { class: `badge ${row.matches ? 'match' : 'differ'}` }), t(row.matches ? 'matches' : 'differs')));
     }
-    if (row.hidden > 0) {
-      block.appendChild(element('p', { class: 'help' }, `${row.hidden} invisible character${row.hidden === 1 ? ' is' : 's are'} shown by ${row.hidden === 1 ? 'its' : 'their'} code point.`));
-    }
-    if (row.lossy) block.appendChild(element('p', { class: 'help' }, 'Some bytes are not text in a known character set.'));
+    if (row.hidden > 0) block.appendChild(say(element('p', { class: 'help' }), t('hidden', { count: row.hidden })));
+    if (row.lossy) block.appendChild(say(element('p', { class: 'help' }), t('lossy')));
     section.appendChild(block);
   }
   items.appendChild(section);
@@ -107,9 +167,9 @@ function render() {
 
 async function readDocument(area) {
   try {
-    const pixels = await readPixels(photoshop, area);
-    const what = area === 'selection' ? 'The selection' : 'The document';
-    return { ...pixels, heading: `${what}: ${pixels.width} x ${pixels.height} pixels` };
+    const pixels = await readPixels(photoshop, area, t(area === 'selection' ? 'scanSelection' : 'scanDocument'));
+    const { width, height } = pixels;
+    return { ...pixels, heading: () => `${t(area)} · ${pixelSize(locale, width, height)}` };
   } catch (error) {
     if (error instanceof ReadError) throw error;
     throw new ReadError('read', String(error?.message ?? error));
@@ -123,25 +183,21 @@ async function readFile() {
   const format = imageFormat(bytes);
   if (!SUPPORTED.includes(format)) throw new ReadError('unsupported', format);
   if (bytes.length > MAX_BYTES) throw new ReadError('too-large', bytes.length);
-  return { bytes, heading: `${file.name}: ${FORMAT_NAMES[format]}, ${Math.ceil(bytes.length / 1024)} KB` };
+  return { bytes, heading: () => `${file.name} · ${FORMAT_NAMES[format]} · ${Math.ceil(bytes.length / 1024)} KiB` };
 }
 
 function summaryOf(state, report) {
   const count = report?.detections.length ?? 0;
-  return {
-    result: `Found ${count} code${count === 1 ? '' : 's'}.`,
-    empty: 'No QR code or barcode found.',
-    inconclusive: 'The scan stopped at its time limit before it finished. Try the fast profile.',
-  }[state];
+  return t(state, { count });
 }
 
 async function scan(source) {
   if (busy) return;
   const chosen = profile();
-  const before = [$('#result').getAttribute('data-state'), $('#summary').textContent, $('#note').textContent];
+  const before = status;
   scanNumber += 1;
   setBusy(true);
-  setState('scanning', `Reading with the ${chosen} profile…`);
+  setState('scanning', () => t('reading', { profile: chosen[0].toUpperCase() + chosen.slice(1) }));
   try {
     const item = source === 'file' ? await readFile() : await readDocument(source);
     if (!item) {
@@ -159,14 +215,12 @@ async function scan(source) {
     lastProfile = chosen;
     render();
     const state = finalState(report);
-    const note = item.scaled
-      ? `The area is larger than 4096 x 4096 pixels, so Photoshop gave it at ${item.width} x ${item.height}. A small code reads better from a selection around it.`
-      : '';
-    setState(state, summaryOf(state, report), note);
+    const { scaled, width, height } = item;
+    setState(state, () => summaryOf(state, report), () => scaled ? t('scaled', { width, height }) : '');
   } catch (error) {
     lastItem = null;
     render();
-    setState('error', errorText(error?.kind ? error : { kind: 'scan', detail: String(error?.message ?? error) }));
+    setState('error', () => errorText(error?.kind ? error : { kind: 'scan', detail: String(error?.message ?? error) }));
   } finally {
     setBusy(false);
   }
@@ -191,6 +245,8 @@ function startEngineOnce() {
 }
 
 function start() {
+  applyLanguage();
+  $('#language').addEventListener('change', applyLanguage);
   try {
     const { version, engine } = startEngineOnce();
     const about = $('#about');
@@ -199,7 +255,7 @@ function start() {
     about.setAttribute('data-wasm-sha256', engine.wasm_sha256);
     about.setAttribute('data-engine-version', version);
   } catch (error) {
-    setState('error', errorText(error));
+    setState('error', () => errorText(error));
     return;
   }
   $('#scan-document').addEventListener('click', () => scan('document'));
@@ -209,10 +265,10 @@ function start() {
   $('#toggle-report').addEventListener('click', () => {
     reportShown = !reportShown;
     $('#report-json').style.display = reportShown ? 'block' : 'none';
-    $('#toggle-report').textContent = reportShown ? 'Hide the full report' : 'Show the full report';
+    say($('#toggle-report'), t(reportShown ? 'hide' : 'show'));
   });
   setBusy(false);
-  setState('ready', '');
+  setState('ready', () => '');
 }
 
 uxp.entrypoints.setup({ panels: { scanner: { show() {} } } });

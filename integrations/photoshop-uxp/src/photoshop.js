@@ -59,7 +59,7 @@ export function selectionBounds(document) {
  * The pixels of the active document, `area` 'document' or 'selection'. Photoshop's API is passed
  * in (`require('photoshop')` in the plugin, a stand-in in the tests).
  */
-export async function readPixels(photoshop, area) {
+export async function readPixels(photoshop, area, commandName = COMMAND_NAME) {
   const { app, core, imaging } = photoshop;
   const document = app.activeDocument;
   if (!document) throw new ReadError('no-document');
@@ -82,6 +82,6 @@ export async function readPixels(photoshop, area) {
     } finally {
       imageData.dispose();
     }
-  }, { commandName: COMMAND_NAME });
+  }, { commandName });
   return { ...pixels, area, bounds, scaled: size !== null, title: document.title };
 }
