@@ -1,0 +1,39 @@
+# Changelog
+
+What each version of the napari plugin `napari-qrcode-barcode-scanner` changed. The dates are those
+of the releases on PyPI; the newest entry carries the date it was prepared.
+
+## 0.1.6 (22 December 2026)
+
+- Pressing **Run** with no image, on a stack or on another layer the plugin cannot scan now shows one
+  warning that says what to do. Before, napari opened an error box whose text looked empty.
+- The advice for a stack names the menu that napari has: right-click the layer, then **Split Stack**.
+- `scan_layer` still raises the same sentence as a `ValueError` in a script, and now names a layer
+  that is not an image, such as a points or a labels layer.
+- Installs the engine 0.14.1 instead of 0.14.0.
+
+## 0.1.5 (22 December 2026)
+
+- Labels each outline with the format as people write it and the exact text, such as
+  `Code 128: STOCK-4827`.
+- Installs the engine 0.14.0.
+
+## 0.1.4 (11 December 2026)
+
+- Installs the engine 0.13.0, the first one published under `MIT AND Apache-2.0`.
+
+## 0.1.3 (5 December 2026)
+
+- Installs the engine 0.12.3.
+
+## 0.1.2 (27 November 2026)
+
+- Installs the engine 0.12.1.
+
+## 0.1.1 (24 November 2026)
+
+- Installs the engine 0.12.0, published under MIT.
+
+## 0.1.0 (22 November 2026)
+
+- First version, on the engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later.

@@ -306,6 +306,9 @@
     "integrations/photoshop-uxp/README.md": {
       "ask": "How do I check the QR codes and barcodes of a Photoshop document before I export it?"
     },
+    "integrations/pi/README.md": {
+      "ask": "How do I make the Pi coding agent read the QR codes and barcodes in a picture?"
+    },
     "integrations/raycast/README.md": {
       "ask": "How do I scan the QR codes and barcodes of an image from Raycast on a Mac?"
     },

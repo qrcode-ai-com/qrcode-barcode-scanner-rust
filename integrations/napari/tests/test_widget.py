@@ -16,7 +16,8 @@ import pytest
 import qrcode_barcode_scanner
 from magicgui.type_map import get_widget_class
 from napari.components import ViewerModel
-from napari.layers import Image, Layer
+from napari.layers import Image, Labels, Layer, Points
+from napari.utils.notifications import NotificationSeverity, notification_manager
 from npe2 import PluginManifest
 from npe2.manifest.utils import import_python_name
 
@@ -32,6 +33,13 @@ PROFILES = ("fast", "frame", "full")
 def notes(monkeypatch):
     shown = []
     monkeypatch.setattr(_widget, "notify", shown.append)
+    return shown
+
+
+@pytest.fixture
+def warnings(monkeypatch):
+    shown = []
+    monkeypatch.setattr(_widget, "warn", shown.append)
     return shown
 
 
@@ -60,7 +68,7 @@ def test_the_mixed_sample_is_outlined_with_both_codes(mixed_rgb, notes, profile)
     assert layer.shape_type == ["polygon", "line"]
     report = layer.metadata["qrcode_barcode_scanner"]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.14.0"
+    assert report["versions"]["scanner"] == "0.14.1"
     assert (report["score"] is None) == (profile == "frame")
     # The outline is the engine's geometry in napari's (row, column) order.
     quad = report["detections"][0]["occurrences"][0]["geometry"]["points"]
@@ -124,21 +132,58 @@ def test_one_code_is_counted_as_one(mixed_rgb, notes):
     assert notes == [f"label: 1 code found. Code 128: {CODE128}"]
 
 
-def test_a_stack_is_refused_with_a_way_out(notes):
-    with pytest.raises(ValueError, match=r"has 3 dimensions.*Split Stack"):
-        plugin.scan_codes(Image(np.zeros((2, 32, 32), np.uint8), name="stack"))
-    with pytest.raises(ValueError, match="select an image layer"):
-        plugin.scan_codes(None)
+def refused():
+    """What a person can press Run on by mistake, and the exact sentence that answers it."""
+    return [
+        (None, "Open or select an image layer to scan."),
+        (Image(np.zeros((2, 32, 32), np.uint8), name="stack"),
+         "Right-click the layer, then Split Stack: the scanner reads 2D images, and 'stack' has 3 dimensions."),
+        (Points(np.zeros((3, 2)), name="spots"), "Select an image layer to scan: 'spots' is a Points layer."),
+        (Labels(np.zeros((32, 32), int), name="cells"), "Select an image layer to scan: 'cells' is a Labels layer."),
+        (Image(np.zeros((8, 10_001), np.uint8), name="strip"),
+         "Cannot scan 'strip': image 10001x8 exceeds limit 10000 [QRS-002]"),
+    ]
 
 
-def test_bad_options_and_oversized_images_are_refused(mixed_rgb, notes):
+def test_a_refused_layer_is_a_warning_and_changes_no_layer(mixed_rgb, notes, warnings):
+    viewer = ViewerModel()
+    scan_in_viewer(viewer, viewer.add_image(mixed_rgb, name="stack"))
+    before, notes[:] = list(viewer.layers), []
+    for image, sentence in refused():
+        plugin.scan_codes(image, viewer=viewer)
+        assert warnings[-1] == sentence
+        assert list(viewer.layers) == before
+    assert len(warnings) == len(refused()) and notes == []
+
+
+def test_napari_shows_the_refusal_itself(notes):
+    """Through napari's own notifications: one warning with the sentence, and no error to open."""
+    notification_manager.records.clear()
+    for image, _ in refused():
+        plugin.scan_codes(image)
+    assert [(record.severity, record.message) for record in notification_manager.records] == [
+        (NotificationSeverity.WARNING, sentence) for _, sentence in refused()]
+
+
+def test_a_script_gets_the_refusal_as_an_exception(mixed_rgb):
+    for image, sentence in refused():
+        with pytest.raises(ValueError, match=f"^{re.escape(sentence)}$"):
+            plugin.scan_layer(image)
     image = Image(mixed_rgb)
     with pytest.raises(ValueError, match="Unknown profile"):
-        plugin.scan_codes(image, profile="slow")
+        plugin.scan_layer(image, profile="slow")
     with pytest.raises(ValueError, match="budget_ms must be"):
-        plugin.scan_codes(image, budget_ms=600_001)
-    with pytest.raises(ValueError, match=r"\[QRS-\d{3}\]"):
-        plugin.scan_codes(Image(np.zeros((8, 10_001), np.uint8)))
+        plugin.scan_layer(image, budget_ms=600_001)
+
+
+def test_a_fault_that_is_not_a_refusal_is_not_hidden(mixed_rgb, notes, warnings, monkeypatch):
+    def broken(*_args, **_options):
+        raise ValueError("the engine report could not be converted")
+
+    monkeypatch.setattr(_widget.scanner, "scan_frame", broken)
+    with pytest.raises(ValueError, match="could not be converted") as caught:
+        plugin.scan_codes(Image(mixed_rgb))
+    assert caught.type is ValueError and warnings == []
 
 
 def test_every_format_of_the_engine_has_a_name_people_read():
@@ -160,7 +205,7 @@ def test_napari_discovers_the_installed_manifest():
     manifest = PluginManifest.from_distribution("napari-qrcode-barcode-scanner")
     source = PluginManifest.from_file(PLUGIN_ROOT / "src/napari_qrcode_barcode_scanner/napari.yaml")
     assert manifest.name == source.name == "napari-qrcode-barcode-scanner"
-    assert manifest.package_version == plugin.__version__ == "0.1.5"
+    assert manifest.package_version == plugin.__version__ == "0.1.6"
     [command] = manifest.contributions.commands
     assert command.python_name == "napari_qrcode_barcode_scanner._widget:scan_codes"
     assert import_python_name(command.python_name) is plugin.scan_codes
@@ -196,7 +241,7 @@ def test_the_package_metadata_follows_the_napari_hub_rules():
     assert "Operating System :: OS Independent" in project["classifiers"]
     assert project["entry-points"]["napari.manifest"] == {
         "napari-qrcode-barcode-scanner": "napari_qrcode_barcode_scanner:napari.yaml"}
-    assert "qrcode-barcode-scanner==0.14.0" in project["dependencies"]
+    assert "qrcode-barcode-scanner==0.14.1" in project["dependencies"]
     assert not any(dep.split("[")[0].startswith(("napari", "PyQt", "PySide")) for dep in project["dependencies"])
     assert project["license"] == "MIT"
     # The hub's GitHub link is read from Homepage or "Source Code", a repository root only.

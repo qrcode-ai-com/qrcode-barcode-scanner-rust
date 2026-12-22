@@ -8,10 +8,10 @@ Read every QR code and barcode in an image, on your own machine: one open-source
 ## Scan an image with Docker
 
 ```sh
-curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.0 /input/label.png
+  registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/label.png
 ```
 
 The sample holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:

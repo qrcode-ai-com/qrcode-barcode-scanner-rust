@@ -1,6 +1,6 @@
 # Quay repository
 
-The public image will be `quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.0`. The organization answered 404 on 21 December 2026.
+The public image will be `quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1`. The organization answered 404 on 21 December 2026.
 
 ## Fields
 
@@ -33,4 +33,4 @@ The script copies the index of GHCR by digest and refuses a tag that already nam
 python3 scripts/mirror-release.py image --to quay.io/qrcode-ai-com/qrcode-barcode-scanner --check
 ```
 
-It reads Quay without a login and prints `sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.
+It reads Quay without a login and prints `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.

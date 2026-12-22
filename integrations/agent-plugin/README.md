@@ -34,6 +34,15 @@ codex plugin marketplace add qrcode-ai-com/qrcode-barcode-scanner-plugin
 codex plugin add qrcode-barcode-scanner@qrcode-ai-com
 ```
 
+Only the skill, in any agent that loads skills:
+
+```sh
+npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
+```
+
+It asks which agents get the skill. The skill reads the same pictures with a small
+program and needs no server.
+
 The commands for the other clients: [Cursor](#cursor),
 [GitHub Copilot CLI](#github-copilot-cli), [Gemini CLI](#gemini-cli),
 [Kiro](#kiro), [Kimi Code](#kimi-code), [Junie](#junie),
@@ -112,8 +121,8 @@ How do I give my coding agent this QR code and barcode scanner, and which folder
 | Part | Version | What it does |
 | --- | --- | --- |
 | MCP server `qrscan` | 0.4.0 | `scan_file` reads a picture by its path. `scan_image` reads picture bytes a program already holds. |
-| Skill `qrcode-barcode-scanner` | 0.2.6 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
-| Scanner engine | 0.14.0 | Decodes the picture. The server brings its own copy from npm. |
+| Skill `qrcode-barcode-scanner` | 0.2.7 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
+| Scanner engine | 0.14.0 | Decodes the picture. The server brings its own copy from npm. The helper of the skill uses 0.14.1. |
 
 By default `scan_file` reads pictures in the project that is open in your
 client, and nothing outside it. It never reads your home folder itself, its
@@ -606,7 +615,7 @@ When a client has no MCP server, the skill scans with a small Node.js program.
 It uses an engine you install once in your project:
 
 ```sh
-npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.0
+npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
 ```
 
 The agent finds the exact commands in

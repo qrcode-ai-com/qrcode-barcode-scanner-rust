@@ -10,7 +10,9 @@ new shapes layer, each labelled with its format and text. It then writes a PNG o
 (canvas, layer list, the plugin's form and napari's notification) and prints its size and SHA-256.
 
 After the picture it opens two more files the same way: an image with no code, which must add no
-layer, and a broken PNG, which napari must refuse. It sends nothing anywhere.
+layer, and a broken PNG, which napari must refuse. Then it presses Run on what the plugin cannot
+scan: a stack, a window that holds only a points layer, and an empty window. Each must give one
+warning that says what to do, and no error. It sends nothing anywhere.
 """
 import argparse
 import hashlib
@@ -36,7 +38,7 @@ def main(argv=None) -> int:
     width, height = (int(part) for part in args.size.split("x"))
 
     import napari
-    from napari.utils.notifications import notification_manager
+    from napari.utils.notifications import NotificationSeverity, notification_manager
     from qtpy.QtCore import Qt
     from qtpy.QtTest import QTest
 
@@ -92,6 +94,30 @@ def main(argv=None) -> int:
             if [layer.name for layer in viewer.layers] != before:
                 print("capture: a broken PNG changed the layer list", file=sys.stderr)
                 return 1
+
+        def run_on_a_mistake():
+            """Press Run and give what napari recorded for that press alone."""
+            notification_manager.records.clear()
+            form.call_button.native.click()
+            QTest.qWait(500)
+            return [(record.severity, record.message) for record in notification_manager.records]
+
+        stack = viewer.add_image(np.zeros((3, 64, 64), np.uint8), name="stack")
+        form.image.value = stack
+        mistakes = {"a stack": run_on_a_mistake()}
+        viewer.layers.clear()
+        viewer.add_points(np.zeros((3, 2)), name="spots")
+        mistakes["a points layer alone"] = run_on_a_mistake()
+        viewer.layers.clear()
+        mistakes["an empty window"] = run_on_a_mistake()
+        nothing = "Open or select an image layer to scan."
+        answers = {"a stack": "Right-click the layer, then Split Stack: the scanner reads 2D images, "
+                              "and 'stack' has 3 dimensions.",
+                   "a points layer alone": nothing, "an empty window": nothing}
+        for what, answer in answers.items():
+            if mistakes[what] != [(NotificationSeverity.WARNING, answer)]:
+                print(f"capture: Run on {what} gave {mistakes[what]}, want one warning {answer!r}", file=sys.stderr)
+                return 1
     finally:
         viewer.close()
     data = args.out.read_bytes()
@@ -99,6 +125,7 @@ def main(argv=None) -> int:
         print(f"capture: {args.out} {saved.width}x{saved.height}, sha256 {hashlib.sha256(data).hexdigest()}, "
               f"napari {napari.__version__}, labelled {found}")
     print(f"capture: an image with no code added no layer; a broken PNG was refused by napari ({refused})")
+    print(f"capture: Run on {', '.join(answers)} gave one warning each and no error")
     return 0
 
 

@@ -1,0 +1,58 @@
+{
+  "name": "@qrcode-ai-com/pi-qrcode-barcode-scanner",
+  "version": "0.1.0",
+  "description": "QR code scanner and barcode reader for Pi: the agent reads the codes in a photo, screenshot, label or invoice, on your computer. No API key, no upload.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "QR Code AI",
+    "url": "https://qrcode-ai.com/"
+  },
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/pi-agent",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git",
+    "directory": "integrations/pi"
+  },
+  "bugs": {
+    "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-skill",
+    "qr-code",
+    "qr-code-scanner",
+    "qr-code-reader",
+    "barcode",
+    "barcode-scanner",
+    "barcode-reader",
+    "data-matrix",
+    "mcp",
+    "agent-skill",
+    "offline"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "files": [
+    "extension.js",
+    "skills",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extension.js"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.4.0"
+  }
+}

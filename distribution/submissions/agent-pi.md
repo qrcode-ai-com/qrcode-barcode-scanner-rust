@@ -1,50 +1,50 @@
 # Pi · package gallery (agent-pi)
 
-State on 2026-12-22: not published on npm. Pi installs the plugin from its repository.
-
-The values below name plugin `v0.3.7`, commit
-`b0148de45360e0eb8f9841a3b36775c17bb6381a`: MCP server 0.4.0, skill 0.2.6, engine 0.14.0.
-For a later release, take its tag and commit from
-`git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`.
+State on 2026-12-22: the npm package is ready for its first publication. Nothing is on npm yet, so
+the gallery does not list it. Today Pi installs the plugin from its repository.
 
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
 | --- | --- | --- | --- |
-| 2026-11-21 07:22:11 | https://pi.dev/packages | 200 | The gallery lists npm packages; the scanner is not listed |
-| 2026-11-21 07:42 | https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/packages.md | 200 | "The `pi-package` keyword makes an npm package eligible for discovery in the Pi package gallery." |
+| 2026-12-22 | https://pi.dev/packages | 200 | The gallery lists npm packages; the scanner is not listed |
+| 2026-12-22 | [packages.md of Pi 1.11.0](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) | 200 | "The `pi-package` keyword makes an npm package eligible for discovery in the Pi package gallery. Optional `pi.image` and `pi.video` fields add gallery previews." |
 
-Mechanism: no form and no pull request. The gallery indexes npm packages that carry the
-`pi-package` keyword. A git source also installs, but only an npm package is discovered.
+No form and no pull request: publishing on npm is the submission.
 
-## What exists
+## The package
 
-- The plugin repository's `package.json`: name `@qrcode-ai-com/qrcode-barcode-scanner-plugin`,
-  MIT, keywords including `pi-package`, a `pi` field naming `pi/extension.js` and
-  the skill. The engine CI packs the staged tree with `npm pack --dry-run` and checks the entry
-  points and the skill are in it.
-- `npm view @qrcode-ai-com/qrcode-barcode-scanner-plugin` returned 404 on 2026-11-21: the
-  package has never been published, so the gallery cannot find it.
-- Installable without npm through a git source: `pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin@v0.3.7`
-  (the git source form of Pi's packages documentation; not run here).
+`@qrcode-ai-com/pi-qrcode-barcode-scanner` 0.1.0, in `integrations/pi`. The name answered 404 on
+registry.npmjs.org on 2026-12-22, and the scope is ours. It puts the host first, as
+`n8n-nodes-qrcode-barcode-scanner` and `node-red-qrcode-barcode-scanner` do, and holds the words
+people search for.
 
-## What the listing needs
+- The extension registers the MCP server 0.4.0, installed with the package: a session starts
+  without `npx` and without a download.
+- `scan_file` is declared to the model. Pi keeps MCP tools behind its script tool by default.
+- The skill 0.2.7 is added when the package is packed, so it is not kept twice.
+- `pi.image` shows the two codes of the example, read in one picture.
 
-A first npm publication of `@qrcode-ai-com/qrcode-barcode-scanner-plugin` 0.3.7 by the owner.
-Publishing is outside what this preparation may do, and the scope's npm account needs the owner's
-OTP. No publish workflow exists for this package in either repository.
+It is a separate package because the plugin repository serves many clients and its npm page would
+be about all of them; Pi shows the README of the npm package.
 
-If the owner decides to publish:
+## What was checked
 
-1. From a clean clone of `qrcode-ai-com/qrcode-barcode-scanner-plugin` at tag `v0.3.7`, check the
-   file list with `npm pack --dry-run`.
-2. Run `npm publish --access public` and enter the OTP.
-3. Optionally, on npmjs.com, add a trusted publisher for a future release workflow so that later
-   versions need no token.
-
-The gallery picks the package up from the npm index; there is nothing to submit to pi.dev.
+On 2026-12-22, with Pi 1.11.0 on Node 22: `npm pack`, `pi install npm:…@0.1.0` from a registry on
+the same machine, then one Pi session. Pi declared `mcp__qrscan__scan_file`, listed the skill, read
+`https://qrc-ai.com/76xMa` and `STOCK-4827` from one picture, and refused a picture outside the
+project. The model was a stand-in that plays a fixed script, so this says nothing of how a real
+model chooses the tool; the skill itself was tried with real agents.
 
 ## The owner's next action
 
-Decide whether to publish the plugin package on npm. Until then, Pi users install it from git and
-the gallery does not list it.
+The steps are in `RELEASING.md`, "The Pi package on npm":
+
+1. Add `pi-v*` to the tag ruleset and create the environment `npm-pi` (tags `pi-v*`, one reviewer,
+   no secret).
+2. Push the tag `pi-v0.1.0` on the merge commit and leave the approval of `npm-pi` waiting.
+3. Download `npm-pi-qualified` from that run and upload its archive with
+   `npm publish <file> --access public` and the one-time code of the npm account.
+4. Approve `npm-pi`. The run installs the public version in Pi and scans again.
+5. Search `qr code` on https://pi.dev/packages. Once the package is there, the Pi section of the
+   plugin page can use `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner`.
