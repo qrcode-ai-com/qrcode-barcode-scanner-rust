@@ -3,7 +3,7 @@
 // every language of the package. test/chromium.mjs runs all of it in the installed extension;
 // test/engine-page.mjs runs the picture checks in Firefox's and Safari's engines.
 import { readFileSync } from 'node:fs';
-import { check, finished, readState, same } from './page-contract.mjs';
+import { check, finished, readState, ready, same } from './page-contract.mjs';
 
 /** The outlines on the picture, as the numbers of their paths, with the size they are drawn in. */
 const outlines = (page) => page.evaluate(() => {
@@ -116,6 +116,58 @@ export async function pictureChecks(page, pictures) {
     `EXIF orientation ${index + 1}: upright, and the outline is on the QR code`,
     { shown, placed, upright, size: now.size });
   }
+}
+
+/**
+ * What the page makes of an address written to mislead. `page` is a new one, `address` that of the
+ * scanner page. The scan is a real one; only the text of its QR code is replaced in the report.
+ */
+export async function linkChecks(page, address, pictures) {
+  await page.addInitScript(() => {
+    window.Worker = class extends window.Worker {
+      set onmessage(handler) {
+        super.onmessage = (event) => {
+          const row = event.data.report?.detections[0];
+          if (row && window.written) {
+            row.content.text = window.written;
+            row.payload = { kind: 'url', url: window.written };
+          }
+          handler({ data: event.data });
+        };
+      }
+    };
+  });
+  await page.goto(address);
+  await ready(page);
+  const show = async (text) => {
+    await page.evaluate((value) => { window.written = value; }, text);
+    await scanFile(page, pictures.qr.path);
+    return page.evaluate(() => {
+      const card = document.querySelector('.detection');
+      const line = (query) => card.querySelector(query)?.textContent ?? null;
+      return { text: line('.text'), bold: line('.text b'), site: line('.site bdi'),
+        open: card.querySelector('.open')?.href ?? null, hint: line('.hint') !== null,
+        note: line('.note') !== null };
+    });
+  };
+  const honest = 'https://bank.example/pay';
+  check(same(await show(honest), { text: honest, bold: 'bank.example', site: null, open: honest,
+    hint: true, note: false }), 'a link shows the site it opens in bold, once');
+  const alike = 'https://\u0440\u0430ypal.example/';
+  const named = await show(alike);
+  check(same(named, { text: alike, bold: null, site: 'xn--ypal-43d9g.example',
+    open: 'https://xn--ypal-43d9g.example/', hint: true, note: false }),
+  'a site in look-alike letters is not in bold, and the one that opens is named beside it', named);
+  for (const [text, shown, what] of [
+    ['https://bank.example@other.example/', 'https://bank.example@other.example/', 'a user name'],
+    ['https://bank\u2800.example/', 'https://bank\u27E8U+2800\u27E9.example/', 'a blank pattern'],
+    ['https://bank\u00AD.example/', 'https://bank\u27E8U+00AD\u27E9.example/', 'a soft hyphen'],
+  ]) {
+    const seen = await show(text);
+    check(same(seen, { text: shown, bold: null, site: null, open: null, hint: false,
+      note: shown !== text }), `an address with ${what} is shown whole and cannot be opened`, seen);
+  }
+  await page.close();
 }
 
 /** The rest of the page: `texts` is the catalog the browser reads, `codes` those of the package. */

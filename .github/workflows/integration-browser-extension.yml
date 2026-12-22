@@ -20,6 +20,7 @@ on:
     paths:
       - .github/workflows/integration-browser-extension.yml
       - integrations/browser-extension/**
+      - docs/assets/scenes/**
       - fixtures/symbology/code128-stock-4827.png
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
@@ -29,6 +30,7 @@ on:
     paths:
       - .github/workflows/integration-browser-extension.yml
       - integrations/browser-extension/**
+      - docs/assets/scenes/**
       - fixtures/symbology/code128-stock-4827.png
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
@@ -109,7 +111,7 @@ jobs:
             --package "build/qrcode-barcode-scanner-edge-$version.zip" \
             --out build/acceptance/edge-stable
       - name: The store images, captured from the Chrome build
-        run: node scripts/store-images.mjs --extension build/chrome --out build/store-images
+        run: npm run store-images -- --out build/store-images
       - name: The folder to upload for each store, with every field of its form
         run: npm run store-forms
       - name: The Firefox zip installed in the runner's Firefox

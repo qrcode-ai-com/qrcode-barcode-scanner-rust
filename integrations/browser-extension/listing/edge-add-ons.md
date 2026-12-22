@@ -8,7 +8,7 @@ store: the account, its agreement, the upload and the publish button are the pub
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-edge-0.1.7.zip` |
-| SHA-256 | `0b4f1672235461d46d410cf37dfbe8d74a22ad86809405e64bbb302e804393e6` |
+| SHA-256 | `895472965c13e3b55f6244848c8ead13c086cb75789129718562ffa8472e3a3e` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
 | Manifest | Manifest V3, version 0.1.7, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |

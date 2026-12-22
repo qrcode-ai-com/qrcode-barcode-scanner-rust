@@ -283,6 +283,11 @@ html[data-view='popup'] #preview { max-width: 116px; max-height: 96px; }
 
 .text b { font-weight: 700; }
 
+/* The site a link opens, when its text writes it otherwise. */
+.site { margin-bottom: 4px; font-size: 13px; overflow-wrap: anywhere; }
+
+.site bdi { font: 700 15px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
 .hint, .note { margin-bottom: 8px; font-size: 13px; color: var(--muted); }
 
 .note { color: var(--warn); }

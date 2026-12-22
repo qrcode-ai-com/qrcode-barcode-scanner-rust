@@ -84,7 +84,7 @@ How do I scan a QR code or a barcode I see on a web page, and what does the exte
 
 The page shows the image with each code outlined on it, and marks a barcode with the line along which it was read. Point at a result to see which code it is.
 
-Each result shows its format, its kind (link, text, Wi-Fi network and others) and its exact text. **Copy text** copies that text. Characters that are invisible or that reverse the reading order are shown by their code point, so a disguised address stands out; the copy keeps the original. When some bytes are not text, a second button copies the raw bytes in base64. A link shows the site it leads to in bold and has its own button, **Open in a new tab**. **Full report (JSON)** shows everything the engine found, positions included, and how long the scan took.
+Each result shows its format, its kind (link, text, Wi-Fi network and others) and its exact text. **Copy text** copies that text. Characters that are invisible or that reverse the reading order are shown by their code point, so a disguised address stands out; the copy keeps the original. When some bytes are not text, a second button copies the raw bytes in base64. A link shows the site it leads to in bold and has its own button, **Open in a new tab**. When the text writes that site in another way, in look-alike letters for example, nothing in it is bold and the site that opens is named under it. An address that holds an invisible character, a user name or a password has no such button. **Full report (JSON)** shows everything the engine found, positions included, and how long the scan took.
 
 A new image clears the previous result. An image without a code says so. A file that is not an image is an error and shows nothing.
 

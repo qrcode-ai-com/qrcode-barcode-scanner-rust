@@ -41,7 +41,7 @@ import {
   ENGINE, EXPECTED, HERE, check, checkCount, chosenProfile, finished, judge, option, pageFacts,
   readState, ready, same, threeProfiles,
 } from './page-contract.mjs';
-import { comfortChecks, panelChecks, pictureChecks } from './panel.mjs';
+import { comfortChecks, linkChecks, panelChecks, pictureChecks } from './panel.mjs';
 import { stagePictures } from './pictures.mjs';
 
 const packageZip = option('--package', null);
@@ -270,6 +270,7 @@ check(after.addresses.made === 5 && after.addresses.open === 0,
 await pictureChecks(popup, pictures);
 await panelChecks(popup, { texts, pictures,
   codes: localesFor('chrome', Object.keys(regions)) });
+await linkChecks(await context.newPage(), `${base}/scanner.html?view=popup`, pictures);
 
 // ------------------------------------------------------------------ drop and paste
 

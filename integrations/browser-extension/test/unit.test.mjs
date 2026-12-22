@@ -87,6 +87,71 @@ test('hidden and direction-changing characters are shown as marks, and counted',
   assert.deepEqual(zero, { shown: 'a⟨U+200B⟩b⟨U+0007⟩c', hidden: 2 });
 });
 
+const linkRow = (text, url = text) => describeDetections({ detections: [
+  detection('qr_code', text, { kind: 'url', url })] })[0];
+
+test('each character that cannot be seen is shown as a mark, and never sits in a link', () => {
+  // Soft hyphen, joiners, fillers, the blank braille pattern, variation selectors and tags, then
+  // those shown from the first version on: a control, direction marks and zero-width characters.
+  for (const point of [0x00AD, 0x034F, 0x115F, 0x1160, 0x17B4, 0x180B, 0x2065, 0x2800, 0x3164,
+    0xFE00, 0xFFA0, 0xE0001, 0xE0061, 0xE007F, 0xE0100, 0x0000, 0x007F, 0x061C, 0x200B, 0x200F,
+    0x202E, 0x2060, 0x2069, 0xFEFF]) {
+    const character = String.fromCodePoint(point);
+    const mark = `⟨U+${point.toString(16).toUpperCase().padStart(4, '0')}⟩`;
+    assert.deepEqual(visibleText(`a${character}b`), { shown: `a${mark}b`, hidden: 1 }, mark);
+    for (const text of [`https://bank${character}.example/`, `https://bank.example/${character}x`]) {
+      assert.equal(linkRow(text).url, null, `${mark} in a link`);
+      assert.equal(linkRow(text).text, text, 'the exact text is kept for copying');
+      // The scanner may give the address without the character: the text still holds it.
+      assert.equal(linkRow(text, 'https://bank.example/').url, null, `${mark} in the text only`);
+    }
+  }
+});
+
+test('ordinary text keeps its look: letters, line breaks and coloured emoji', () => {
+  for (const text of ['STOCK-4827', 'Café 東京 مرحبا 한글', 'a\tb\r\nc', 'I ❤\uFE0F QR ☀\uFE0F']) {
+    assert.deepEqual(visibleText(text), { shown: text, hidden: 0 }, text);
+  }
+  // The selector belongs after an emoji: anywhere else it is as invisible as the others.
+  assert.equal(visibleText('bank\uFE0F.example 1\uFE0F').hidden, 2);
+});
+
+test('an address with a user name or a password cannot be opened', () => {
+  for (const text of ['https://bank.example@other.example/pay',
+    'https://bank.example:443@other.example/', 'https://:secret@other.example/',
+    'https://bank.example%2Flogin@other.example/', 'https://bank.example:x@y@other.example']) {
+    const { shown, url, host } = linkRow(text);
+    assert.deepEqual([shown, url, host], [text, null, null], text);
+  }
+  // An @ after the site is part of the page's address.
+  const page = 'https://example.com/@name?to=a@example.com';
+  assert.equal(linkRow(page).url, page);
+});
+
+test('a link names the site it opens when the text writes it otherwise', () => {
+  for (const [text, host] of [
+    ['https://\u0440\u0430ypal.example/login', 'xn--ypal-43d9g.example'],
+    ['https://пример.example/', 'xn--e1afmkfd.example'],
+    ['https://\uFF42ank.example/', 'bank.example'],
+    ['https://b%61nk.example/', 'bank.example'],
+    ['https://2130706433/', '127.0.0.1'],
+    ['https:///other.example/bank.example', 'other.example'],
+    ['https://@other.example/', 'other.example'],
+  ]) {
+    const row = linkRow(text);
+    assert.equal(row.url, new URL(text).href, text);
+    assert.equal(row.host, host, text);
+  }
+  assert.equal(linkRow('shop.example', 'https://other.example/').host, 'other.example');
+  for (const text of ['https://qrc-ai.com/76xMa', 'HTTP://EXAMPLE.COM/A',
+    'https://example.com:8443/a', ' https://example.com?q=1\n', 'https://xn--ypal-43d9g.example/',
+    'http://[::1]:80/']) {
+    assert.notEqual(linkRow(text).url, null, text);
+    assert.equal(linkRow(text).host, null, text);
+  }
+  assert.equal(describeDetections(mixed)[1].host, null);
+});
+
 test('a link shows in bold the site it opens, or nothing in bold', () => {
   const parts = (shown, url = shown) => {
     const found = siteParts(shown, url);
@@ -96,10 +161,10 @@ test('a link shows in bold the site it opens, or nothing in bold', () => {
   assert.equal(parts('https://qrc-ai.com/76xMa'), 'qrc-ai.com');
   assert.equal(parts('HTTPS://Example.COM:8443/a?b=c@d.example#e'), 'Example.COM');
   assert.equal(parts('http://[::1]:8080/'), '[::1]');
-  assert.equal(parts('https://пример.example/'), 'пример.example');
-  // A user name before the @ can look like a site: the site comes after it.
-  assert.equal(parts('https://bank.example@other.example/pay'), 'other.example');
-  assert.equal(parts('https://bank.example:x@y@other.example\\@z.example'), 'other.example');
+  assert.equal(parts(' https://example.com?q=1\n'), 'example.com');
+  // Letters that only look like those of the site are not in bold: the site is named beside.
+  assert.equal(parts('https://\u0440\u0430ypal.example/'), null);
+  assert.equal(parts('https://bank.example@other.example/pay'), null);
   // The text of a code can leave the scheme out.
   assert.equal(parts('example.com/menu', 'https://example.com/menu'), 'example.com');
   // Anything the text does not show as it is gets no bold at all.

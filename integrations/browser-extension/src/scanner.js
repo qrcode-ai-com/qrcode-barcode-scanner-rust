@@ -5,7 +5,7 @@
 // #report-json (data-scan, data-profile). #profile is a group of three radio buttons here.
 import { asShown, jpegOrientation, outline, shapes } from './picture.js';
 import {
-  chooseProfile, describeDetections, finalState, fromBase64, siteParts,
+  chooseProfile, describeDetections, finalState, fromBase64,
 } from './results.js';
 import { initialize, kindLabel, messages } from './i18n.js';
 import { uiLanguage } from './region.js';
@@ -224,11 +224,10 @@ function renderDetections(report) {
     const text = document.createElement('output');
     text.className = 'text';
     text.dir = row.url ? 'ltr' : 'auto';
-    const parts = row.url ? siteParts(row.shown, row.url) : null;
-    if (parts) {
+    if (row.site) {
       const site = document.createElement('b');
-      site.textContent = parts[1];
-      text.append(parts[0], site, parts[2]);
+      site.textContent = row.site[1];
+      text.append(row.site[0], site, row.site[2]);
     } else {
       text.textContent = row.shown;
     }
@@ -237,6 +236,14 @@ function renderDetections(report) {
     item.append(meta, text);
     if (row.hidden > 0) item.append(note(`${t('hiddenChars')} (${row.hidden})`));
     if (row.lossy) item.append(note(t('lossy')));
+    if (row.host) {
+      const site = document.createElement('bdi');
+      site.dir = 'ltr';
+      site.textContent = row.host;
+      const line = note(`${t('openLink')}: `, 'site');
+      line.append(site);
+      item.append(line);
+    }
     if (row.url) item.append(note(t('checkLink'), 'hint'));
 
     const actions = document.createElement('div');

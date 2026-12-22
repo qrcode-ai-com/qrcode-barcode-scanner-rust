@@ -57,41 +57,44 @@ export function payloadName(payload) {
 
 /**
  * The address a user may choose to open, or null. Only http and https: a decoded
- * `javascript:`, `data:` or `file:` text is never turned into something clickable.
+ * `javascript:`, `data:` or `file:` text is never turned into something clickable. Neither is an
+ * address with hidden characters, or with a user name or a password, which can make it look like
+ * another one: https://bank.example@other.example/ opens other.example.
  */
 export function openableUrl(detection) {
   const payload = detection && detection.payload;
   const candidate = payload && (payload.kind === 'url' || payload.kind === 'gs1_digital_link')
     ? payload.url : null;
   if (typeof candidate !== 'string') return null;
+  if (visibleText(`${candidate}\n${detection.content?.text ?? ''}`).hidden > 0) return null;
   let parsed;
   try { parsed = new URL(candidate); } catch { return null; }
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+  if (parsed.username || parsed.password) return null;
   return parsed.href;
 }
 
 /**
- * A link's text in three parts, with the site that opening it would reach in the middle, or null
- * when that site cannot be found in the text as shown. `https://bank.example@other.example/`
- * leads to other.example: what stands before the @ is a user name.
+ * A link's text in three parts, with the site that opening it reaches in the middle, or null when
+ * the text does not write that site as the browser does: letters of another alphabet that look
+ * like Latin ones, a number, an escape.
  */
 export function siteParts(shown, url) {
   let site;
   try { site = new URL(url).hostname; } catch { return null; }
-  const [, scheme, authority] = /^((?:[a-z][a-z0-9+.-]*:)?\/\/|)([^/?#\\]*)/i.exec(shown);
-  const host = authority.slice(authority.lastIndexOf('@') + 1).replace(/:\d*$/, '');
-  try {
-    if (!host || new URL(`https://${host}`).hostname !== site) return null;
-  } catch { return null; }
-  const start = scheme.length + authority.lastIndexOf('@') + 1;
-  return [shown.slice(0, start), host, shown.slice(start + host.length)];
+  const [, start, authority] = /^(\s*(?:(?:[a-z][a-z0-9+.-]*:)?\/\/)?)([^/?#\\\s]*)/i.exec(shown);
+  const host = authority.replace(/:\d*$/, '');
+  if (host.toLowerCase() !== site) return null;
+  return [start, host, shown.slice(start.length + host.length)];
 }
 
 // Characters that change how text looks without being visible themselves: C0 and C1 controls
-// (tab and line breaks stay), direction overrides and isolates, and zero-width characters.
-// They can make a link look like another one.
-const HIDDEN = new RegExp(['[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F',
-  '\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2069\\uFEFF]'].join(''), 'gu');
+// (tab and line breaks stay), the blank braille pattern, and every character that Unicode lets a
+// font ignore: direction marks, zero-width characters, soft hyphens, fillers, variation selectors
+// and tags. They can make a link look like another one. An emoji keeps the selector that gives it
+// its colours, U+FE0F: the first group.
+const HIDDEN = new RegExp(['(\\p{Extended_Pictographic}\\uFE0F)|[\\u0000-\\u0008\\u000B\\u000C',
+  '\\u000E-\\u001F\\u007F-\\u009F\\u2800\\p{Default_Ignorable_Code_Point}]'].join(''), 'gu');
 
 /**
  * The decoded text as the page shows it: each hidden character becomes a visible
@@ -101,14 +104,19 @@ const HIDDEN = new RegExp(['[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F
 export function visibleText(text) {
   const value = String(text);
   let hidden = 0;
-  const shown = value.replace(HIDDEN, (character) => {
+  const shown = value.replace(HIDDEN, (character, emoji) => {
+    if (emoji) return emoji;
     hidden += 1;
     return `\u27E8U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}\u27E9`;
   });
   return { shown, hidden };
 }
 
-/** One row per detection, in report order, with what the page needs to show and copy. */
+/**
+ * One row per detection, in report order, with what the page needs to show and copy. `site` holds
+ * the parts of a link around the site it opens; `host` names that site when the text writes it
+ * otherwise.
+ */
 export function describeDetections(report) {
   const detections = report && Array.isArray(report.detections) ? report.detections : [];
   return detections.map((detection, index) => {
@@ -116,6 +124,8 @@ export function describeDetections(report) {
     const text = typeof content.text === 'string' ? content.text : '';
     const lossy = content.charset === 'unknown';
     const { shown, hidden } = visibleText(text);
+    const url = openableUrl(detection);
+    const site = url && siteParts(shown, url);
     const occurrences = Array.isArray(detection.occurrences) ? detection.occurrences.length : 1;
     return {
       index,
@@ -127,7 +137,9 @@ export function describeDetections(report) {
       hidden,
       lossy,
       raw: typeof content.raw === 'string' ? content.raw : '',
-      url: openableUrl(detection),
+      url,
+      site,
+      host: url && !site ? new URL(url).hostname : null,
       occurrences,
     };
   });
