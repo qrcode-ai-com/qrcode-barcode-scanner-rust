@@ -5,6 +5,7 @@
   "brand": "QR Code AI",
   "product": "QR Code & Barcode Scanner",
   "canonical_urls": true,
+  "search_console": "google1c3adbfccfc79ecd.html",
   "card_alt": "A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.",
   "demo": {
     "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",

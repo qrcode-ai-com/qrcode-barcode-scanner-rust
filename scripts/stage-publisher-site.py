@@ -13,6 +13,9 @@ at REV, read from git and never from the working tree:
     `<path>/index.html`, with site.css as `assets/site.css` and the pictures of assets/;
   - the page GitHub Pages shows for an unknown address (404.html, not indexed), the icons,
     robots.txt, and sitemap.xml with the site's pages, their translations and the demo;
+  - the file that proves the site to Google Search Console, named by `search_console` in site.json,
+    with the one line Google asks for. It is not a page: no page rule reads it, and the sitemap
+    leaves it out;
   - REPOSITORY.md as README.md, mirror/ as .github/workflows/, the engine's LICENSE, `.nojekyll`;
   - the agent skill at `.well-known/agent-skills/` (Agent Skills discovery 0.2.0: index.json and
     the archive) and at `.well-known/skills/` (the older index, file by file). The archive is the
@@ -82,6 +85,7 @@ TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ICON, TOUCH_ICON, CARD = "/assets/icon-96.png", "/assets/apple-touch-icon.png", "/assets/card.jpg"
 CARD_SIZE = (1200, 630)
 HEAVIEST_PICTURE = 100_000
+PROOF = re.compile(r"google[0-9a-f]{16}\.html")
 
 
 def sha256(data):
@@ -193,6 +197,14 @@ def check_routes(config):
                 other = routes.get(group[other_lang])
                 if not other or other.get("lang", "en") != other_lang or other.get("alternates") != group:
                     raise Refused(f"{url} has a missing or nonreciprocal {other_lang} alternate")
+
+
+def search_console(config):
+    """The proof file of Google Search Console: its name, and its one line with no line break."""
+    name = config.get("search_console")
+    if not isinstance(name, str) or not PROOF.fullmatch(name):
+        raise Refused(f"site.json names {name!r} as the proof file of Search Console")
+    return name, f"google-site-verification: {name}".encode()
 
 
 def archive_name(skill):
@@ -683,6 +695,8 @@ def staged(revision, archive, root=ROOT):
     files["favicon.ico"] = source["assets/favicon.ico"]
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n".encode()
     files["sitemap.xml"] = sitemap(config).encode()
+    proof, line = search_console(config)
+    files[proof] = line
     files["assets/site.css"] = source["site.css"]
     files["README.md"] = source["REPOSITORY.md"]
     for path, data in source.items():
@@ -869,6 +883,16 @@ def self_test(archive):
             removed = copy("removed")
             (removed / "LICENSE").unlink()
             refused("a missing file", lambda: verify(removed), "missing LICENSE")
+            proof = config["search_console"]
+            if (good / proof).read_bytes() != b"google-site-verification: " + proof.encode():
+                failures.append("the proof file of Search Console does not hold its one line")
+            unproved = copy("unproved")
+            (unproved / proof).write_bytes((good / proof).read_bytes() + b"\n")
+            refused("a changed proof file", lambda: verify(unproved), f"differs from the stage: {proof}")
+            (unproved / proof).unlink()
+            refused("a missing proof file", lambda: verify(unproved), f"missing {proof}")
+            for name in (None, "proof.html", "google1c3adbfccfc79ecd.html/../x"):
+                refused(f"{name!r} as a proof file", lambda: search_console({"search_console": name}), "as the proof file")
             swapped = copy("swapped")
             published = swapped / ".well-known/agent-skills" / archive_name(skill)
             published.write_bytes(published.read_bytes() + b"\0")
