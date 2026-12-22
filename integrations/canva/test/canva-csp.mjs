@@ -286,7 +286,7 @@ async function readReport(page) {
   const report = page.locator('#report-json');
   if (await report.isHidden()) await page.getByRole('button', { name: 'Show the full report' }).click();
   const text = await report.textContent();
-  return { profile: await report.getAttribute('data-profile'), report: JSON.parse(text) };
+  return { profile: await report.getAttribute('data-profile'), report: JSON.parse(text), text };
 }
 
 mkdirSync(out, { recursive: true });
@@ -357,10 +357,12 @@ for (const profile of ['fast', 'frame', 'full']) {
   const state = await scanOnce(page, profile);
   check(`profiles: ${profile} finds the two codes`, state.state === 'result' && same(state.rows, EXPECTED),
     JSON.stringify(state.rows));
-  const { profile: shown, report } = await readReport(page);
+  const { profile: shown, report, text } = await readReport(page);
   const decoded = report.detections.map((row) => [row.symbology, row.content.text]).sort();
   check(`profiles: ${profile} report`, shown === profile && same(decoded, EXPECTED)
     && report.trace?.budget_exhausted === false, `${report.detections.length} detections`);
+  const long = text.match(/: -?\d+\.\d{2,}(?:e[+-]?\d+)?|: -?\d+(?:\.\d+)?e[+-]?\d+/g) ?? [];
+  check(`profiles: ${profile} report shows one decimal at most`, long.length === 0, long.slice(0, 3).join(' '));
   reports[profile] = report;
   writeFileSync(join(out, `${profile}.json`), `${JSON.stringify(report, null, 2)}\n`);
 }

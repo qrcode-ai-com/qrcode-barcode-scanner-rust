@@ -20,7 +20,7 @@ package, and `build/build-receipt.json` lists them with their versions.
 
 | Part | Version | License |
 | --- | --- | --- |
-| The app's own code, from `src/` | 0.1.6 | MIT |
+| The app's own code, from `src/` | 0.1.7 | MIT |
 | The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.14.0 | `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the code derived from rxing; its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` are kept in the file |
 | Canva's packages: `@canva/app-ui-kit`, `@canva/app-i18n-kit`, `@canva/design`, `@canva/asset`, `@canva/intents` | as pinned | Canva's license, quoted below |
 | React, React DOM, react-intl, FormatJS, MobX, Floating UI and their helpers | as pinned | MIT, BSD-3-Clause or 0BSD, each named in the file |
@@ -60,7 +60,7 @@ the app and the engine, the Apache-2.0 notices of rxing, Canva's license and the
 above. App versions 0.1.2 and 0.1.3 pin engine 0.12.3, under the same MIT License and with the
 same Apache-2.0 notices.
 
-App versions 0.1.5 and 0.1.6 pin engine 0.14.0, licensed `MIT AND Apache-2.0`: MIT for the engine's
+App versions 0.1.5 to 0.1.7 pin engine 0.14.0, licensed `MIT AND Apache-2.0`: MIT for the engine's
 project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and
 checks generated or rewritten from it, and its reader parts derived from rxing. Apache-2.0 asks that
 its text and the NOTICE file travel with the work, which the closing comment of `dist/app.js`

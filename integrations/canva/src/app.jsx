@@ -16,7 +16,7 @@ import sampleLabel from '../examples/packing-label/preview.webp';
 import { MAX_IMAGES } from './controller.js';
 import { ENGINE } from './engine.js';
 import { KIND_MESSAGES, messages } from './messages.js';
-import { DEFAULT_PROFILE, describeDetections } from './results.js';
+import { DEFAULT_PROFILE, describeDetections, reportText } from './results.js';
 
 function errorText(intl, error) {
   switch (error?.kind) {
@@ -228,7 +228,7 @@ export function App({ scanner }) {
             hidden={!showReport || !first}
             style={{ margin: 0, minWidth: 0, fontSize: '12px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', userSelect: 'text' }}
           >
-            {first ? JSON.stringify(first, null, 2) : ''}
+            {first ? reportText(first) : ''}
           </pre>
         </div>
       </div>

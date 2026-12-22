@@ -84,6 +84,24 @@ export function describeDetections(report, expected = '') {
   });
 }
 
+// What the code itself says. Its numbers, such as the position in a geo: code, stay exact.
+const DECODED = new Set(['content', 'payload']);
+
+/**
+ * The report as the panel prints it: JSON whose measurements (times, coordinates and ratios) have
+ * one decimal at most, the rounding Canva asks for. Decoded values are left as they are.
+ */
+export function reportText(report) {
+  const round = (value, key) => {
+    if (DECODED.has(key)) return value;
+    if (typeof value === 'number') return Math.round(value * 10) / 10;
+    if (Array.isArray(value)) return value.map((item) => round(item));
+    if (value === null || typeof value !== 'object') return value;
+    return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, round(item, name)]));
+  };
+  return JSON.stringify(round(report), null, 2);
+}
+
 /** The state a finished scan of one image ends in: result, empty or inconclusive. */
 export function finalState(report) {
   const found = report && Array.isArray(report.detections) ? report.detections.length : 0;
