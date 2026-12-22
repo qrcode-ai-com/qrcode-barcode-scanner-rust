@@ -119,11 +119,14 @@ export function finalState(report) {
   return ranOutOfTime(report) ? 'inconclusive' : 'empty';
 }
 
-/** A file size as a person reads it: whole KB under 1 MB, then MB with one decimal at most. */
+/**
+ * A file size as a person reads it: whole kilobytes under 1 MB, then megabytes with one decimal at
+ * most. The units are the names Intl.NumberFormat takes.
+ */
 export function fileSize(bytes) {
   const kilobytes = Math.ceil(bytes / 1024);
-  return kilobytes < 1024 ? { unit: 'KB', value: kilobytes }
-    : { unit: 'MB', value: Math.round(bytes / 1024 / 1024 * 10) / 10 };
+  return kilobytes < 1024 ? { unit: 'kilobyte', value: kilobytes }
+    : { unit: 'megabyte', value: Math.round(bytes / 1024 / 1024 * 10) / 10 };
 }
 
 /** How far a scan is, in percent: an image counts for a half once its file is here. */
