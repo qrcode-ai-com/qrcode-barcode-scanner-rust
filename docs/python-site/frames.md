@@ -30,7 +30,55 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-The bytes must be exactly `width * height * 4` long. An OpenCV frame is BGR: convert it to RGBA first, with `cv2.cvtColor(frame, cv2.COLOR_BGR2RGBA)`, then pass `frame.tobytes()`.
+<img class="scan only-light-scan" src="_static/frame-light.webp" width="1280" height="720" alt="A boarding pass seen through a camera view, its Aztec code outlined, beside the call that passes the pixels, the width and the height, and the text it returns" loading="lazy">
+<img class="scan only-dark-scan" src="_static/frame-dark.webp" width="1280" height="720" alt="A boarding pass seen through a camera view, its Aztec code outlined, beside the call that passes the pixels, the width and the height, and the text it returns" loading="lazy">
+
+## Give four bytes for each pixel
+
+The bytes must be exactly `width * height * 4` long: red, green, blue and alpha. An image with three bytes for each pixel is refused, and the message gives both lengths:
+
+```python
+rgb = frame.convert("RGB")
+try:
+    qr.scan_frame(rgb.tobytes(), rgb.width, rgb.height)
+except ValueError as error:
+    print(error)
+```
+
+```text
+buffer length 5597760 does not match expected 7463680 [QRS-004]
+```
+
+With Pillow, `convert("RGBA")` is the remedy. An OpenCV frame is a NumPy array in BGR order: use `cv2.cvtColor(frame, cv2.COLOR_BGR2RGBA)`, then pass `frame.tobytes()`, with `frame.shape[1]` as the width and `frame.shape[0]` as the height.
+
+## Read a stream without repeats
+
+A camera shows the same label for many frames. Remember what you have read, by format and by bytes, and act once:
+
+```python
+empty = Image.new("RGBA", frame.size, "white")
+seen = set()
+
+for picture in (empty, frame, frame):
+    report = qr.scan_frame(picture.tobytes(), picture.width, picture.height, budget_ms=0)
+    for code in report["detections"]:
+        key = (code["symbology"], code["content"]["raw"])
+        if key not in seen:
+            seen.add(key)
+            print("new:", code["content"]["text"])
+
+print(report["score"])
+```
+
+```text
+new: https://qrc-ai.com/76xMa
+new: STOCK-4827
+None
+```
+
+The third frame prints nothing. The score is `None` because the `frame` profile, the default of `scan_frame()`, reads a code and does not judge it. Clear `seen` when the next object arrives.
+
+To save time, name the formats you expect with `formats=["qr_code"]`, or pass only the part of the image where the label stands, with `frame.crop((left, top, right, bottom))`.
 
 ## Choose a profile
 
@@ -40,4 +88,6 @@ The bytes must be exactly `width * height * 4` long. An OpenCV frame is BGR: con
 | `fast` | an upload, when time matters | 800 ms |
 | `frame` (default of `scan_frame`) | one camera frame among many, with no score | 80 ms |
 
-`budget_ms` replaces the time of the profile, and `budget_ms=0` removes the limit. The package does not open a camera: your program supplies the frames.
+`budget_ms` replaces the time of the profile, and `budget_ms=0` removes the limit, as in the examples of this page. In a live loop, keep the 80 ms of the `frame` profile: a code missed in one frame can be read in the next.
+
+The package does not open a camera: your program supplies the frames. To see how a live scan behaves before you write one, run a camera demo in your browser from the [QR code scanner examples](https://qrcode-ai.com/en-US/qr-code-scanner/examples) or the [barcode scanner examples](https://qrcode-ai.com/en-US/barcode-scanner/examples).

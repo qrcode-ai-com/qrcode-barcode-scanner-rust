@@ -33,6 +33,9 @@ clean.png https://qrcode-ai.com/c/v5q 100 excellent
 faded.png https://qrcode-ai.com/c/v5q 68 acceptable
 ```
 
+<img class="scan only-light-scan" src="_static/score-light.webp" width="1280" height="720" alt="Two copies of one QR code. The clean one scores 100, with six full bars. The faded one scores 68 and loses margin in perspective, rotation and lighting" loading="lazy">
+<img class="scan only-dark-scan" src="_static/score-dark.webp" width="1280" height="720" alt="Two copies of one QR code. The clean one scores 100, with six full bars. The faded one scores 68 and loses margin in perspective, rotation and lighting" loading="lazy">
+
 Both can be read today. The faded one has less margin, and `axes` shows where it is lost:
 
 ```python
@@ -76,4 +79,4 @@ print([hint["hint"] for hint in report["hints"]])
 ['raise_error_correction']
 ```
 
-Here the hint asks for a higher error correction level. Darker ink and a larger print also add margin. After a change, scan the new image again and compare the two scores. You can redraw a code in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and test a printed copy with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app).
+Here the hint asks for a higher error correction level. Darker ink and a larger print also add margin. After a change, scan the new image again and compare the two scores. The score matters most for a code that is not plain black squares. A logo hides part of the code, and a picture behind it lowers the contrast: score each version of a [custom QR code with a logo](https://qrcode-ai.com/en-US/custom-qr-code), or of an [artistic QR code](https://qrcode-ai.com/en-US/qr-code-art), before you print it. You can redraw a plain code in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and test a printed copy with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app).

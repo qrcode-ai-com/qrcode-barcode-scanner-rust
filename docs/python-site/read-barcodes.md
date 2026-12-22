@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Read EAN-13, UPC-A and Code 128 barcodes from an image in Python, offline. Keep leading zeros, get the GTIN of a product and check a price code.
+    description: Read EAN-13, UPC-A, Code 128, GS1-128 and ITF-14 barcodes from an image in Python. Keep leading zeros and get the GTIN, the batch and the serial.
 ---
 
 # Read a barcode from an image in Python
@@ -40,7 +40,34 @@ print(code["payload"]["gtin"])
 09506000134352
 ```
 
-Keep these values as strings. A product number can start with a zero, and `int()` would drop it.
+The barcode of a book is an EAN-13 too: its 13 digits start with 978 or 979 and are the ISBN. To test your program with a title you know, make its barcode with the [ISBN barcode generator](https://qrcode-ai.com/en-US/barcode-generator/isbn).
+
+## Keep the leading zeros
+
+<img class="scan only-light-scan" src="_static/barcode-light.webp" width="1280" height="720" alt="A cereal box with a UPC-A barcode, underlined where the scanner read it, beside the Python lines that print its format, its 12 digits and its 14-digit product number" loading="lazy">
+<img class="scan only-dark-scan" src="_static/barcode-dark.webp" width="1280" height="720" alt="A cereal box with a UPC-A barcode, underlined where the scanner read it, beside the Python lines that print its format, its 12 digits and its 14-digit product number" loading="lazy">
+
+A UPC-A, the product barcode of North America, has 12 digits. The first one is often a zero:
+
+```sh
+curl -fsSL -o upc.png \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/upca.png
+```
+
+```python
+with open("upc.png", "rb") as image:
+    code = qr.scan(image.read())["detections"][0]
+
+print(code["symbology"], code["content"]["text"], code["payload"]["gtin"])
+print(int(code["content"]["text"]))
+```
+
+```text
+upc_a 036000291452 00036000291452
+36000291452
+```
+
+The second line shows the mistake: `int()` drops the zero, and the number no longer matches your catalogue. Store the digits as text, and compare products by `gtin`, which has 14 digits for every format. For more samples, type a product number into the [UPC-A generator](https://qrcode-ai.com/en-US/barcode-generator/upc-a) or, for the rest of the world, the [EAN-13 generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13).
 
 ## Read a Code 128 label
 
@@ -65,10 +92,84 @@ code128 STOCK-4827
 
 `formats` limits the scan to the formats your labels use. Without it, every format is read.
 
+The names are the ones a report uses. Another spelling is refused, and the message lists the names you can use:
+
+```python
+try:
+    qr.scan(b"", formats=["ean-13"])
+except ValueError as error:
+    print(str(error).split(";")[0])
+```
+
+```text
+invalid option `formats`: unknown symbology `ean-13`
+```
+
+Write `ean13`. `qr.capabilities()["symbologies"]` gives the whole list.
+
+## Get the batch and the serial number of a carton
+
+A GS1-128 barcode is a Code 128 that holds several fields. Each field starts with a number that says what follows: `01` is the product, `10` the batch, `21` the serial number. The scanner separates them for you:
+
+```sh
+curl -fsSL -o carton.png \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/gs1-128-lot-then-serial.png
+```
+
+```python
+with open("carton.png", "rb") as image:
+    code = qr.scan(image.read())["detections"][0]
+
+for field in code["payload"]["elements"]:
+    print(field["ai"], field["value"])
+print(code["payload"]["conformant"])
+```
+
+```text
+01 09506000134352
+10 ABC123
+21 SER42
+True
+```
+
+`conformant` is `True` when each field follows the GS1 rules. When it is `False`, `issues` says which rule is broken.
+
+You can prepare a label like this one with the [GS1-128 generator](https://qrcode-ai.com/en-US/barcode-generator/gs1-128). A medicine or a small part often carries the same fields in a square code instead: the lines above read it too, as you can check with a code from the [Data Matrix generator](https://qrcode-ai.com/en-US/barcode-generator/data-matrix). A carton that needs only its product number uses an [ITF-14 barcode](https://qrcode-ai.com/en-US/barcode-generator/itf-14), which has the name `itf` in a report.
+
 ## When a barcode is not found
 
 - Leave white space at both ends of the bars. A cropped barcode often fails.
 - Fill the photo with the barcode. Thin bars need pixels: move closer instead of using digital zoom.
 - Scan the original photo, not a small preview of it.
 
-Open the same file in the online [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) to compare. To print a label with a known value, use the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128), or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) for EAN and UPC.
+Size is a common cause. The EAN-13 at the top of this page is 320 pixels wide. Reduced to half, it is not found:
+
+```sh
+python -m pip install pillow
+```
+
+```python
+import io
+
+from PIL import Image
+
+with Image.open("product.png") as image:
+    half = image.convert("RGB").resize((160, 70))
+
+file = io.BytesIO()
+half.save(file, "PNG")
+print(qr.scan(file.getvalue(), budget_ms=0)["detections"])
+
+file = io.BytesIO()
+half.resize((320, 140)).save(file, "PNG")
+print(qr.scan(file.getvalue(), budget_ms=0)["detections"][0]["content"]["text"])
+```
+
+```text
+[]
+9506000134352
+```
+
+The thinnest bar of the small copy is narrower than two pixels. Enlarging it to twice its size was enough here, because the copy is sharp. A blurred photo has lost its bars: take it again from closer.
+
+Not sure where the fault is? Open the file in the online [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or print a [Code 128](https://qrcode-ai.com/en-US/barcode-generator/code-128) with a value you know and scan that instead.
