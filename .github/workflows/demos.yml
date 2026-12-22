@@ -10,6 +10,8 @@ on:
       - .github/workflows/demos.yml
       - examples/**
       - binder/**
+      - docs/assets/scenes/**
+      - docs/assets/brand/mark-**
       - distribution/acceptance/**
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
@@ -76,6 +78,9 @@ jobs:
           for badge in examples/web-vite/public/actions/*.svg; do
             cmp "docs/assets/actions/$(basename "$badge")" "$badge"
           done
+      # This page and the CodePen demo share their script, their styles and their pictures.
+      - name: The two demo pages hold their shared source and the checked scenes
+        run: python3 examples/build-demos.py --check
       - name: Install the example from its lockfile and build it
         working-directory: examples/web-vite
         run: |
@@ -121,6 +126,10 @@ jobs:
           # A page installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
+          # What a visitor sees and presses, then what a search engine reads: the file's head lists it.
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/page.mjs" \
+            http://localhost:4173/ "$image" "$GITHUB_WORKSPACE/examples/web-vite/vite.config.js" \
+            "$RUNNER_TEMP/reports" --channel chrome)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
