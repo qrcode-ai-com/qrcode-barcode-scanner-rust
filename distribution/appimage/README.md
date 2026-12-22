@@ -25,20 +25,30 @@ An AppImage mounts itself with FUSE. Where FUSE is missing, as in most container
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-./qrscan.AppImage label.png | jq -c '.detections[] | [.symbology, .content.text]'
+curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+./qrscan.AppImage parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
+The parcel carries a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
 ["code128","STOCK-4827"]
 ```
 
-Without `jq`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
+The photo stays on your computer. Without `jq`, the command prints the full JSON report, with the place of each code in the picture. `./qrscan.AppImage --pretty parcel.jpg` prints a short summary for a person.
 
-![One scan of a label returns its QR code and its Code 128 barcode](screenshot.png)
+![A yellow parcel with a QR code and a Code 128 barcode, each outlined, next to a terminal where qrscan prints https://qrc-ai.com/76xMa and STOCK-4827](screenshot.png)
+
+A picture without a code returns an empty list, `"detections":[]`. A script can rely on the exit code:
+
+| Exit code | Meaning |
+|---|---|
+| 0 | At least one code was read |
+| 1 | The picture was read, and no code was found |
+| 2 | The picture could not be opened or decoded |
+
+The [command line tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line) goes further, with a script that turns a folder of photos into a CSV file.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -69,13 +79,25 @@ How do I run the qrscan AppImage on Linux and scan an image with it? This is abo
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `Permission denied` | Run `chmod +x qrscan.AppImage` first. |
+| An error that names FUSE | Set `APPIMAGE_EXTRACT_AND_RUN=1` before the command. |
+| `Exec format error` | The file is for another processor. Take the one that ends in the answer of `uname -m`. |
+| A double click opens nothing | `qrscan` is a command. Run it in a terminal with a picture. |
+| `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+
+Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
 ## Which systems it runs on
 
 The file holds the static musl program of the 0.14.1 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
 
 ## Update it
 
-The file carries update information, and its release holds a `.zsync` file. [AppImageUpdate](https://github.com/AppImage/AppImageUpdate) then downloads only the parts that changed.
+The file carries update information, and its release holds a `.zsync` file. [AppImageUpdate](https://github.com/AppImage/AppImageUpdate) then downloads only the parts that changed. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
 
 ## Build it
 
@@ -117,7 +139,7 @@ The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 
 ## Learn more, or try it in a browser
 
-The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and every field of the report.
+The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and every field of the report. The [free guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) adds step-by-step tutorials and one page for each code format, with pictures.
 
 To read one code without installing anything, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in a browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
