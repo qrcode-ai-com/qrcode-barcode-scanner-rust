@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-canva",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "description": "Canva app that reads the QR codes and barcodes of a selected image with the published WASM",
   "type": "module",

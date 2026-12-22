@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: MIT
+ *
+ * One scroll container for the whole panel: the page itself. The App UI Kit's style sheet gives
+ * html and body the height of the panel, and body a scrollbar of its own. In a page that scrolls
+ * too, that is a scroll area inside another one, which Canva asks apps to avoid:
+ * https://www.canva.dev/docs/apps/design-guidelines/layout/
+ * Here the page, its body and the app's root all grow with their content, and nothing else scrolls.
+ * !important, because the page around the app belongs to Canva and may set the same properties.
+ */
+html,
+body,
+#root {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}

@@ -16,6 +16,8 @@
 //   select    an image selection reaches the panel through selection.registerOnChange
 //   profiles  the mixed fixture is read in fast, frame and full through getTemporaryUrl and fetch
 //   spacing   24px between sections, 16px between the parts of a section, 8px or less inside one
+//   scrolling one scroll container in a short panel, a tall one and under very long results, in both
+//             themes and whatever the page around the app says about scrolling; no sideways scroll
 //   links     decoded links stay text and the panel offers no external navigation
 //   progress  a running scan shows how far it is and can be canceled, from the keyboard too
 //   several   the codes of each image stand under its name, beside an image that cannot be read
@@ -106,6 +108,8 @@ const files = {
   'broken.png': { type: 'image/png', body: readFileSync(fixturePath).subarray(0, 16) },
   'address.png': { type: 'image/png', body: readFileSync(join(ROOT, 'fixtures', 'payloads', 'crypto-bitcoin.png')) },
   'product.png': { type: 'image/png', body: readFileSync(join(ROOT, 'fixtures', 'payloads', 'gs1-digital-link.png')) },
+  'cafe.jpg': { type: 'image/jpeg', body: readFileSync(join(ROOT, 'docs', 'assets', 'scenes', 'cafe.jpg')) },
+  'drink.jpg': { type: 'image/jpeg', body: readFileSync(join(ROOT, 'docs', 'assets', 'scenes', 'drink.jpg')) },
 };
 // Canva never answers for this one, so the test can look at a running scan and cancel it.
 const HELD = 'slow.png';
@@ -206,12 +210,23 @@ function fakeHost(localized) {
   };
 }
 
-function pageHtml(nonce) {
+// Canva does not publish the page it puts around an app, so the scrolling is measured in several:
+// the page of this test, one that scrolls its html element, and one that also gives its body and
+// its root element a height and an inset of their own.
+const FRAMES = {
+  plain: '',
+  'own scrollbar': '<style>html { height: 100%; overflow: auto; }</style>',
+  'own scrollbar, heights and insets': '<style>html { height: 100%; overflow: hidden auto; }'
+    + ' body { padding: 8px 0 !important; } #root { height: 100%; overflow: auto; }</style>',
+};
+
+function pageHtml(nonce, frame) {
   return `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <title>Canva app test page</title>
+${FRAMES[frame]}
 <script nonce="${nonce}">(${fakeHost.toString()})(${JSON.stringify(messages)});</script>
 </head>
 <body style="margin: 0 0 0 16px">
@@ -226,15 +241,15 @@ function pageHtml(nonce) {
 
 const browser = await chromium.launch({ headless: !headed });
 
-async function openPanel({ wasm = true } = {}) {
-  const context = await browser.newContext({ viewport: PANEL, deviceScaleFactor: 2 });
+async function openPanel({ wasm = true, frame = 'plain', viewport = PANEL, scale = 2 } = {}) {
+  const context = await browser.newContext({ viewport, deviceScaleFactor: scale });
   const requests = { page: 0, app: 0, temporary: [], outside: [], stopped: [] };
   const nonce = `n${Math.random().toString(36).slice(2, 12)}`;
   await context.route(/.*/, async (route) => {
     const url = route.request().url();
     if (url === PAGE_URL) {
       requests.page += 1;
-      return route.fulfill({ status: 200, body: pageHtml(nonce), headers: {
+      return route.fulfill({ status: 200, body: pageHtml(nonce, frame), headers: {
         'content-type': 'text/html; charset=utf-8', 'content-security-policy': policy(nonce, { wasm }),
       } });
     }
@@ -293,6 +308,41 @@ const fitsWidth = (page) => page.evaluate(() => document.documentElement.scrollW
     const box = node.getBoundingClientRect();
     return box.left >= 0 && box.right <= innerWidth && node.scrollWidth <= node.clientWidth + 1;
   }));
+
+/**
+ * How the page scrolls. `boxes` are the elements a person could scroll by their style, besides the
+ * page itself; `moving` the ones, page included, that do move; `ends` says that scrolling the page
+ * shows the panel from its first pixel to its last one, with nothing under it.
+ */
+const scrolling = (page) => page.evaluate(() => {
+  const root = document.documentElement;
+  const name = (node) => node.localName + (node.id ? `#${node.id}` : '');
+  const style = (node) => getComputedStyle(node);
+  const scrolls = (node) => /auto|scroll/.test(`${style(node).overflowX} ${style(node).overflowY}`);
+  const all = [...document.querySelectorAll('*')];
+  const moves = (node, side) => {
+    const before = node[side];
+    node[side] = before + 1;
+    if (node[side] === before) node[side] = before - 1;
+    const moved = node[side] !== before;
+    node[side] = before;
+    return moved;
+  };
+  const candidates = all.filter((node) => node === root || scrolls(node));
+  const panel = document.querySelector('#scanner-panel');
+  const at = scrollY;
+  scrollTo(0, 0);
+  const top = panel.getBoundingClientRect().top;
+  scrollTo(0, 1e6);
+  const bottom = panel.getBoundingClientRect().bottom;
+  scrollTo(0, at);
+  return {
+    boxes: all.filter((node) => node !== root && scrolls(node)).map(name),
+    moving: candidates.filter((node) => moves(node, 'scrollTop')).map(name),
+    sideways: candidates.filter((node) => moves(node, 'scrollLeft')).map(name),
+    ends: top >= 0 && top <= 8 && bottom <= innerHeight && (panel.offsetHeight < innerHeight - 16 || bottom >= innerHeight - 8),
+  };
+});
 
 async function scanOnce(page, profile, button = 'Scan selected image') {
   const before = (await resultState(page)).scan;
@@ -537,6 +587,37 @@ const images = await page.evaluate(() => {
 check('spacing: the lines of an image stay close to its name, and the images stand apart',
   same(images, [[4, 4, 4, 4], [24, 24]]), JSON.stringify(images));
 
+// ------------------------------------------------------------------ scrolling
+// Canva reviewed 0.1.8 and found a scroll area inside another one: the App UI Kit's style sheet
+// gives body the height of the panel and a scrollbar of its own.
+const CODES = ['label.png', 'mixed.png', 'address.png', 'product.png', 'label.png'];
+for (const frame of Object.keys(FRAMES)) {
+  const scrolled = await openPanel({ frame });
+  const view = scrolled.page;
+  await view.waitForSelector('#result[data-state="ready"]', { state: 'attached', timeout: 60000 });
+  await view.locator('#sample').evaluate((image) => image.decode());
+  const measure = async (name, height, moving) => {
+    for (const theme of ['light', 'dark']) {
+      await view.evaluate((value) => window.__host.setTheme(value), theme);
+      for (const width of [320, PANEL.width]) {
+        await view.setViewportSize({ width, height });
+        const seenNow = await scrolling(view);
+        check(`scrolling: ${name} in a page with ${frame}, ${width} x ${height}, ${theme}`,
+          same(seenNow, { boxes: [], moving, sideways: [], ends: true }), JSON.stringify(seenNow));
+      }
+    }
+  };
+  await measure('a short panel', 320, ['html']);
+  await measure('a tall panel', 1600, []);
+  await view.evaluate((refs) => window.__host.select(refs), CODES);
+  await scanOnce(view, 'fast', 'Scan selected images');
+  for (const report of await view.getByRole('button', { name: /^Full report, image/ }).all()) await report.click();
+  check(`scrolling: very long results are longer than ten panels in a page with ${frame}`,
+    await view.locator('#scanner-panel').evaluate((node) => node.offsetHeight) > 10 * PANEL.height);
+  await measure('very long results', PANEL.height, ['html']);
+  await scrolled.context.close();
+}
+
 // ------------------------------------------------------------------ states
 await page.evaluate(() => window.__host.select(['blank.png']));
 state = await scanOnce(page, 'fast');
@@ -575,33 +656,37 @@ check('states: the example is available again after deselecting the image',
     && await page.getByRole('button', { name: 'Scan selected image' }).count() === 0);
 
 // ------------------------------------------------------------------ pictures for the listing
-// Canva asks for the panel in its dark theme: the label selected, then its result under the button.
-await page.evaluate(() => window.__host.setTheme('dark'));
-await page.evaluate(() => window.__host.select(['label.png']));
-await page.waitForSelector('#selection[data-count="1"]');
-await page.getByRole('radio', { name: 'Full', exact: true }).check({ force: true });
-await page.getByLabel('Expected text').fill('STOCK-4827');
-const picture = async (name, from) => {
-  const clip = await page.evaluate((selector) => {
-    const top = selector ? Math.round(document.querySelector(selector).getBoundingClientRect().top + scrollY) - 16 : 0;
-    const bottom = document.querySelector('#scanner-panel').getBoundingClientRect().bottom + scrollY;
-    return { x: 0, y: top, width: innerWidth, height: Math.ceil(bottom - top) };
-  }, from);
-  await page.screenshot({ path: join(shots, name), fullPage: true, clip });
-};
-const settled = async () => {
-  await page.evaluate(() => document.activeElement.blur());
-  await page.waitForTimeout(800); // the App UI Kit animates its colors
-};
-await settled();
-await picture('listing-selected.png', null);
-await scanOnce(page, 'full');
-await settled();
-check('listing: the dark panel shows one code that matches and one that differs',
-  same(await page.evaluate(() => [...document.querySelectorAll('.detection')].map((code) => [code.dataset.symbology,
-    /Matches|Differs/.exec(code.textContent)?.[0]]).sort()), [['code128', 'Matches'], ['qr_code', 'Differs']]));
-await picture('listing-result.png', '#expected');
-await page.evaluate(() => window.__host.setTheme('light'));
+// Canva's reviewer asks for the panel in the light theme, so it is white. One photograph for each
+// kind of code, with the text a person would expect it to hold, as the panel shows it after a scan.
+const PICTURES = [
+  ['listing-qr-code.png', 'cafe.jpg', 'qr_code', 'https://qrcode-ai.com/qr-code-generator'],
+  ['listing-barcode.png', 'drink.jpg', 'ean13', '2400482700159'],
+];
+const listing = await openPanel({ viewport: { width: 360, height: 1600 }, scale: 2.5 });
+await listing.page.waitForSelector('#result[data-state="ready"]', { state: 'attached', timeout: 60000 });
+for (const [name, scene, symbology, text] of PICTURES) {
+  const view = listing.page;
+  await view.evaluate((ref) => window.__host.select([ref]), scene);
+  await view.waitForSelector('#result[data-state="ready"]', { state: 'attached' });
+  await view.getByLabel('Expected text').fill(text);
+  state = await scanOnce(view, 'full');
+  check(`listing: the panel reads ${scene} and says the code matches`, same(state.rows, [[symbology, text]])
+    && await view.getByText('Matches', { exact: true }).isVisible(), JSON.stringify(state.rows));
+  await view.evaluate(() => document.activeElement.blur());
+  await view.mouse.move(0, 0); // off the button, which has another color under the pointer
+  await view.waitForTimeout(800); // the App UI Kit animates its colors
+  check(`listing: the panel is white in ${name}`, await view.evaluate(() => {
+    const colors = [document.documentElement, document.body, document.querySelector('#root'), document.querySelector('#scanner-panel')]
+      .map((node) => getComputedStyle(node).backgroundColor);
+    return colors.every((color) => ['rgba(0, 0, 0, 0)', 'rgb(255, 255, 255)'].includes(color));
+  }) && await view.locator('.light').count() > 0);
+  // From the choice of profile to the end of the panel: 900 x 1800 pixels.
+  const y = await view.getByText('Scan profile', { exact: true }).evaluate((label) => Math.round(label.getBoundingClientRect().top) - 16);
+  const end = await view.locator('#scanner-panel').evaluate((node) => Math.ceil(node.getBoundingClientRect().bottom));
+  check(`listing: ${name} holds the panel to its end`, end - y <= 720, `${end - y} of 720`);
+  await view.screenshot({ path: join(shots, name), clip: { x: 0, y, width: 360, height: 720 } });
+}
+await listing.context.close();
 
 // ------------------------------------------------------------------ policy
 seen = await host(page);

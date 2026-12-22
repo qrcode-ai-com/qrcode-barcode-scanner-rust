@@ -30,9 +30,10 @@ const SPOKEN = {
   position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
 };
 
+/** A file size in the reader's language: 32 MB in English, 32 Mo in French. It never wraps. */
 function sizeText(intl, bytes) {
   const { unit, value } = fileSize(bytes);
-  return intl.formatMessage(unit === 'KB' ? messages.sizeKb : messages.sizeMb, { value: intl.formatNumber(value) });
+  return intl.formatNumber(value, { style: 'unit', unit }).replace(/\s/g, '\u00A0');
 }
 
 function fileText(intl, item, message) {
@@ -58,7 +59,9 @@ function errorText(intl, error) {
 function summaryText(intl, state) {
   switch (state.phase) {
     case 'scanning':
-      return intl.formatMessage(messages.scanning, { number: state.progress.image, total: state.progress.total });
+      return intl.formatMessage(messages.scanning, {
+        number: intl.formatNumber(state.progress.image), total: state.progress.total,
+      });
     case 'canceled': return intl.formatMessage(messages.canceled);
     case 'result':
       return intl.formatMessage(messages.found, {
@@ -161,7 +164,7 @@ function Codes({ state, expected, onDismiss }) {
         {several ? (
           <Note>
             {intl.formatMessage(messages.imagesScanned, {
-              scanned: state.items.filter((item) => item.report).length, total: state.selected,
+              scanned: intl.formatNumber(state.items.filter((item) => item.report).length), total: state.selected,
             })}
           </Note>
         ) : <ImageNotes item={first} label={state.sample ? messages.sampleHeading : messages.selectedHeading} />}
@@ -172,7 +175,7 @@ function Codes({ state, expected, onDismiss }) {
             // eslint-disable-next-line react/no-array-index-key
             <Rows key={index} spacing="2u">
               <Rows spacing="0.5u">
-                <Title tagName="h3" size="xsmall">{intl.formatMessage(messages.imageHeading, { number: index + 1 })}</Title>
+                <Title tagName="h3" size="xsmall">{intl.formatMessage(messages.imageHeading, { number: intl.formatNumber(index + 1) })}</Title>
                 <ImageNotes item={item} label={messages.imageFile} />
               </Rows>
               <ImageCodes item={item} expected={expected} onDismiss={() => onDismiss(index)} />
@@ -235,7 +238,7 @@ function Reports({ state }) {
   return (
     <Accordion key={state.scan}>
       {read.map(({ item, index }, at) => (
-        <AccordionItem key={index} title={several ? intl.formatMessage(messages.reportImage, { number: index + 1 })
+        <AccordionItem key={index} title={several ? intl.formatMessage(messages.reportImage, { number: intl.formatNumber(index + 1) })
           : intl.formatMessage(messages.report)}>
           <pre
             id={at === 0 ? 'report-json' : undefined}

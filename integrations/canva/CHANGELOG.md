@@ -1,7 +1,28 @@
 # Changelog
 
 Versions of the QR Barcode Scanner app for Canva. The version Canva shows in its portal is its own
-number: version 4 there is 0.1.7, and 0.1.8 is prepared as version 5.
+number: version 4 there is 0.1.7, version 5 is 0.1.8, and 0.1.9 is prepared as version 6.
+
+## 0.1.9 · 22 December 2026
+
+Canva reviewed 0.1.8 and asked for four changes: one scroll area instead of two, plural forms for
+every count, and listing pictures that show the panel in the light theme.
+
+### Changed
+
+- Every number of things is a plural message, so each language can use all of its forms: the seconds
+  a scan can take, the images scanned, and the images of a large selection that are read.
+- The notes for translators explain every placeholder.
+- File sizes are written by the browser for the language of the reader, unit included: 32 MB in
+  English, 32 Mo in French. The two strings that held the units are gone.
+- The listing pictures show the white panel beside a cafe card and a drink can, with the QR code and
+  the barcode it read.
+
+### Fixed
+
+- The panel has one scroll area. The style sheet of Canva's App UI Kit gives `body` the height of the
+  panel and a scrollbar of its own, inside a page that scrolls too. Now the page grows with its
+  content and is the only thing that scrolls.
 
 ## 0.1.8 · 22 December 2026
 

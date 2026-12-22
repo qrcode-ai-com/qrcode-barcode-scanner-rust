@@ -2,14 +2,16 @@
 // The images the Canva listing form asks for, written to build/listing/:
 //   icon-512.png      the app icon: 512 x 512, full bleed, opaque, no rounded corners, no text,
 //                     drawn from code (three QR finder patterns and four barcode bars)
-//   featured-1.png    2400 x 1800: the result of a scan beside the packing label it read
-//   featured-2.png    2400 x 1800: the same label selected, before the scan
+//   featured-1.png    2400 x 1800: the panel beside a cafe card whose QR code it read
+//   featured-2.png    2400 x 1800: the panel beside a drink can whose barcode it read
 //
 //   node scripts/listing-assets.mjs [--shots build/screenshots] [--out build/listing]
 //
-// The featured images use the screenshots that test/canva-csp.mjs takes of the built app, so run
-// that test first. Canva takes two featured images at most, and asks for the panel on the left in
-// its dark gray, an unaltered UI, few elements and a light tint behind them. Its rules:
+// The featured images use the pictures that test/canva-csp.mjs takes of the panel, so run that test
+// first; --shots takes a folder with the same two pictures from the Canva editor instead, 900 x 1800
+// each. Canva takes two featured images at most. Its reviewer asks for the panel on the left in the
+// light theme, so it is white, and its rules for an unaltered UI, few elements, colors of one family
+// and a light tint behind them. The photographs are docs/assets/scenes of this repository. The rules:
 // https://www.canva.dev/docs/apps/app-listing-guidelines/app-icon/ and
 // https://www.canva.dev/docs/apps/app-listing-guidelines/featured-image/ (read 22 December 2026).
 import { createHash } from 'node:crypto';
@@ -73,36 +75,40 @@ export function drawIcon(size = 512) {
   return encodePng(size, size, rgba);
 }
 
-const dataUrl = (bytes) => `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`;
+const dataUrl = (bytes, type) => `data:image/${type};base64,${Buffer.from(bytes).toString('base64')}`;
 
-// The panel fills the height at the left, as in the editor; the label it reads is the focal point.
-function featuredHtml({ label, panel }) {
+// A photograph for each kind of code, with the part of it to show and the tint behind it.
+const FEATURED = [
+  { shot: 'listing-qr-code.png', scene: 'cafe.jpg', tint: '#ffe9d6', view: '80 0 1150 1000' },
+  { shot: 'listing-barcode.png', scene: 'drink.jpg', tint: '#ffe3dd', view: '80 0 1320 1000' },
+];
+
+// The panel fills the height at the left, as in the editor; the photograph is the focal point.
+function featuredHtml({ photo, panel, tint, view }) {
+  const [x, y, width, height] = view.split(' ').map(Number);
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-  body { margin: 0; width: 1200px; height: 900px; display: flex; background: #e8e4ff; }
-  .panel { flex: none; height: 900px; width: auto; }
-  .design { flex: 1; min-width: 0; padding: 0 36px; display: grid; align-items: center; }
-  .design img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 32px #24186b33; }
+  body { margin: 0; width: 1200px; height: 900px; display: flex; background: ${tint}; }
+  .panel { flex: none; width: 450px; height: 900px; box-shadow: 0 0 24px #5a1e0a26; }
+  .design { flex: 1; min-width: 0; padding: 0 30px; display: grid; align-items: center; }
+  .photo { position: relative; overflow: hidden; aspect-ratio: ${width} / ${height}; border-radius: 16px; box-shadow: 0 16px 40px #5a1e0a33; }
+  .photo img { position: absolute; width: ${1500 / width * 100}%; left: ${-x / width * 100}%; top: ${-y / height * 100}%; }
   </style></head><body>
-  <img class="panel" src="${dataUrl(panel)}" alt="">
-  <div class="design"><img src="${dataUrl(label)}" alt=""></div>
+  <img class="panel" src="${dataUrl(panel, 'png')}" alt="">
+  <div class="design"><div class="photo"><img src="${dataUrl(photo, 'jpeg')}" alt=""></div></div>
   </body></html>`;
 }
 
 async function main() {
   mkdirSync(out, { recursive: true });
-  const label = readFileSync(join(HERE, 'examples', 'packing-label', 'studio-dispatch-packing-label.png'));
   const files = { 'icon-512.png': drawIcon(512) };
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
-  for (const [index, shot] of ['listing-result.png', 'listing-selected.png'].entries()) {
+  for (const [index, { shot, scene, tint, view }] of FEATURED.entries()) {
     const panel = readFileSync(join(shots, shot));
-    await page.setContent(featuredHtml({ label, panel }), { waitUntil: 'load' });
+    if (panel.readUInt32BE(16) !== 900 || panel.readUInt32BE(20) !== 1800) throw new Error(`${shot} is not 900 x 1800`);
+    const photo = readFileSync(join(HERE, '..', '..', 'docs', 'assets', 'scenes', scene));
+    await page.setContent(featuredHtml({ photo, panel, tint, view }), { waitUntil: 'load' });
     await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
-    const fits = await page.evaluate(() => [...document.images].every((image) => {
-      const rect = image.getBoundingClientRect();
-      return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
-    }));
-    if (!fits) throw new Error('cropped image: ' + shot);
     files[`featured-${index + 1}.png`] = await page.screenshot({ type: 'png' });
   }
   await browser.close();
