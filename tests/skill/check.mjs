@@ -72,9 +72,12 @@ try {
       assert.ok(named.length > 0 && named.every((found) => found === pinned), `${path} names the engines ${named.join(", ") || "none"}, not ${pinned}`);
     }
   });
-  if (skill === source) record("the-tessl-package-is-this-version", () => {
+  // Tessl never takes a version twice, so its package may be a few patches ahead of the skill it holds.
+  if (skill === source) record("the-tessl-package-holds-this-version", () => {
     const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../distribution/tessl/.tessl-plugin/plugin.json", import.meta.url)), "utf8"));
-    assert.equal(manifest.version, version, "distribution/tessl names another version of the skill");
+    const [packaged, own] = [manifest.version, version].map((text) => text.split(".").map(Number));
+    assert.ok(packaged[0] === own[0] && packaged[1] === own[1] && packaged[2] >= own[2],
+      `distribution/tessl is at ${manifest.version}, the skill at ${version}`);
   });
   record("the-agent-can-open-every-file-it-is-told-to-open", () => {
     const files = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((entry) => !entry.isDirectory())
