@@ -145,6 +145,7 @@ paths = [
   "AGENTS.md",
   "LICENSING.md",
   "RELEASING.md",
+  "SECURITY.md",
   "SOURCE-AND-EXTRACTION.md",
   ".cursor/rules/scanner.mdc",
   ".github/ISSUE_TEMPLATE/bug_report.md",
@@ -367,7 +368,7 @@ match = 'ADAPTER_ENGINE: '
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "LICENSING.md"]
-match = '^The \[Official MCP Registry entry\]|; it runs engine \S+, whose reports|sets up MCP \S+ on engine|The earlier files stay where they|To remove either install|bundle \S+ holds the MIT server'
+match = '^The \[Official MCP Registry entry\]|; it runs engine \S+, whose reports|sets up MCP \S+ on engine|The earlier files stay where they|To remove either install'
 
 [[line]]
 held = "the container image, under its own tag"
@@ -392,24 +393,19 @@ match = 'packagist\.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v'
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "docs/guides/agents.mdx"]
-match = 'agent integrations are published|native engine\. Choose|with engine \d|^engine \S+ and returned|into a project-local runtime|among them engine|a fresh engine|on engine \S+ The MCP adapter|^\S+ See the \[distribution guide\]|reuse the published scanner'
+match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
 
 # What a destination with its own tag was built on: these lines name the engine release inside a
 # published adapter, bundle or image, so they wait for that destination's next publication.
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["distribution/README.md", "SOURCE-AND-EXTRACTION.md", "LICENSING.md", "RELEASING.md", "docs/guides/agents.mdx"]
-match = 'the MCP adapter \S+ runs `|Its helper used engine|^`@qrcode-ai-com/qrcode-barcode-scanner@\S+`\.$|^\S+ Its skill archives hold|report naming engine|run the MIT engine|on the MIT engine|hold the MIT server of their version|reuses the published MIT scanner|use the published scanner|the MIT engine \S+ and its six native'
+match = 'the MCP adapter \S+ runs `|^`@qrcode-ai-com/qrcode-barcode-scanner@\S+`\.$|use the published scanner'
 
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["distribution/README.md"]
 match = '^shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@'
-
-[[line]]
-held = "the agent integrations: they name the engine they were released on"
-paths = ["RELEASING.md", "SOURCE-AND-EXTRACTION.md", "distribution/README.md", "docs/guides/agents.mdx"]
-match = '^`\.mcpb` file with the adapter, the engine |, and the Official MCP Registry lists |, whose reports carry score contract \d+\. The earlier$|^reuses the published scanner '
 
 [[line]]
 keep = "The last engine whose foreign-language crate has no feature `bindgen`."
@@ -444,29 +440,24 @@ match = 'qrcode-barcode-scanner@\S+: `POST /scan`|The engine tag `v\S+`$|^engine
 # The package README is not held: pub.dev shows the README of each archive, so the version it
 # installs is the version of its own archive, as in the other package READMEs.
 [[line]]
-held = "The public Flutter archive and its dated consumer proof; refresh only after a separate publication."
-paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/guides/choosing-a-surface.mdx", "docs/quickstart.mdx"]
-match = 'qr_barcode_scanner.*0\.12\.3|published Flutter 0\.12\.3 facade'
-
-[[line]]
-keep = "The published Flutter 0.12.0 archive: its dated tag runs."
+keep = "The dated consumer runs of the published Flutter and Android packages: a later version needs its own run."
 paths = ["AGENTS.md"]
-match = 'qr_barcode_scanner.*0\.12\.0'
+match = '^added the (pub\.dev archive|JitPack version) 0\.14\.0 to a '
 
-# The Flutter guide names no engine release: each 0.12.3 there is the current pub.dev archive, its
-# tag or its dated consumer proof.
+# The Flutter guide installs the package without a version: each release it names is a dated
+# consumer proof, an archive hash or a limit of an earlier archive.
 [[line]]
-held = "The public Flutter archive and its dated consumer proof; refresh only after a separate publication."
+keep = "The dated consumer run of the published Flutter archive and that archive's hash: a later version needs its own run."
 paths = ["docs/api/flutter.mdx"]
-match = '0\.12\.3'
+match = '^installed the published 0\.14\.0 archive|qr_barcode_scanner:0\.14\.0'
 
 [[line]]
-keep = "The published Flutter 0.12.0 archive: its hash, its precompiled release, its licence and its dated tag runs."
+keep = "The published Flutter archives 0.12.3 and 0.12.0: their dated runs."
 paths = ["docs/api/flutter.mdx"]
-match = '0\.12\.0'
+match = '^- \*\*0\.12\.[03]\*\*: '
 
 [[line]]
-keep = "The published Flutter 0.11.0 archive: what it declares, its licence, its hash and its dated consumer run."
+keep = "The published Flutter 0.11.0 archive: its licence, its budget and its dated consumer run."
 paths = ["docs/api/flutter.mdx"]
 match = '0\.11\.0'
 
@@ -475,7 +466,7 @@ match = '0\.11\.0'
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx"]
-match = '`QRCodeBarcodeScanner` 0\.12\.3|swift-v0\.12\.3|qrcode-barcode-scanner-swift\.git", from: "0\.12\.3"|tag `0\.12\.3`|Swift package 0\.12\.3|SwiftPM, 0\.12\.3'
+match = '`QRCodeBarcodeScanner` 0\.14\.0|swift-v0\.14\.0|qrcode-barcode-scanner-swift\.git", from: "0\.14\.0"|tag `0\.14\.0`|Swift package 0\.14\.0|SwiftPM, 0\.14\.0'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 
@@ -551,8 +542,8 @@ match = '^rqrr = |verified on 0\.11\.0|0\.11\.0 still writes'
 
 [[line]]
 keep = "The version that added the entry."
-paths = ["crates/qrcode-ai-scanner-wasm/*.js", "crates/qrcode-ai-scanner-wasm/*.d.ts", "crates/qrcode-ai-scanner-wasm/README.md"]
-match = '^// \S+ · @qrcode-ai-com/|^## .*\(0\.11\.0|^## .*\(0\.12\.1\)'
+paths = ["crates/qrcode-ai-scanner-wasm/*.js", "crates/qrcode-ai-scanner-wasm/*.d.ts"]
+match = '^// \S+ · @qrcode-ai-com/'
 
 [[line]]
 keep = "Sample data of a test, whatever this source's version."
@@ -583,8 +574,8 @@ match = '^(> )?Versions 0\.12\.2 and earlier '
 
 [[line]]
 keep = "A measurement of a published 0.11.0 artifact: a later version needs its own."
-paths = ["crates/qrcode-ai-scanner-wasm/README.md", "bindings/flutter/rust/Cargo.toml"]
-match = "the 0\\.11\\.0 module's code uses|of published 0\\.11\\.0 took"
+paths = ["bindings/flutter/rust/Cargo.toml"]
+match = "of published 0\\.11\\.0 took"
 
 [[line]]
 keep = "The immutable AGPL grant of published CLI 0.11.0 archives."

@@ -226,7 +226,7 @@ def self_test():
                                                  nb["cells"].append({"cell_type": "markdown", "source": sentence})),
          "no link to https://qrcode-ai.com/en-US/barcode-generator")
     case("no-ask-ai", cell(0, source=bare), "does not hold exactly one Ask AI block")
-    case("ask-ai-twice", cell(0, source=intro.replace(block, block + block)), "Ask AI block is malformed")
+    case("ask-ai-twice", cell(0, source=intro + "\n\n" + block), "Ask AI block is malformed")
     qwen = next(line for line in block.splitlines() if line.startswith("[![Qwen]"))
     case("ask-ai-without-qwen", cell(0, source=intro.replace(qwen + "\n", "")), "no Qwen link (https://qwen.ai/)")
     chatgpt = next(line for line in block.splitlines() if line.startswith("[![ChatGPT]"))

@@ -17,19 +17,20 @@ module name `QrcodeAiScanner`.
 ## Kotlin / Android (JitPack)
 
 <Note>
-No JitPack build of this binding has been qualified yet, so there is no
-dependency line to copy: build the AAR from source as shown in the
-[Kotlin binding's README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md#build-locally),
-which also carries the coordinate of the current release.
-
-JitPack coordinate, not yet qualified: com.github.qrcode-ai-com:qrcode-barcode-scanner:&lt;tag&gt;
+JitPack builds the AAR from a release tag. Add the `https://jitpack.io`
+repository, then `com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0`; the
+[Kotlin README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md)
+gives the Gradle lines, a complete example and the commands that build the AAR
+from source. A clean project scanned with this AAR on Android 14 and 15 emulators,
+in a debug and an R8-minified build; no scan on a physical device is recorded yet.
+JitPack is the only place that serves it: it is not on Maven Central.
 </Note>
 
 ```kotlin
 import uniffi.qrcode_ai_scanner_uniffi.scan
 
 val json: String = scan(imageBytes, "full")   // "full" | "fast" | "frame"
-// parse `json` into your ScanReport model; empty detections = no QR
+// parse `json` into your ScanReport model; empty detections = no code found
 
 // the compiled readers as JSON: {"versions", "engines", "symbologies"}
 val readers: String = uniffi.qrcode_ai_scanner_uniffi.capabilities()
@@ -45,7 +46,7 @@ link its `QRCodeBarcodeScanner` library:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.12.3"),
+    .package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -55,13 +56,13 @@ targets: [
 ```
 
 <Note>
-Version 0.12.3 is the tag `0.12.3` of
+Version 0.14.0 is the tag `0.14.0` of
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
 Its `Package.swift` pins the prebuilt xcframework of the release
-[`swift-v0.12.3`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.12.3)
-by its checksum, so no Rust toolchain is needed. On 3 December 2026 a clean
+[`swift-v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.0)
+by its checksum, so no Rust toolchain is needed. On 22 December 2026 a clean
 SwiftPM consumer on macOS resolved that tag, built it and read a QR code and a
-Code 128 in the three profiles; a scan on an iOS simulator or device is not yet
+Code 128 in the three profiles, with no time budget; a scan on an iOS simulator or device is not yet
 qualified. The package is listed
 on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
 </Note>

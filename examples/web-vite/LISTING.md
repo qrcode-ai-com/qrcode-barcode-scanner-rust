@@ -6,7 +6,7 @@ One folder, three public pages. They run the same files on engine 0.14.0.
 |---|---|---|
 | GitHub Pages | `main` | <https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/> |
 | StackBlitz | a fixed tag | the button of [README.md](README.md) |
-| Hugging Face | an upload | <https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner> |
+| Hugging Face | an upload | <https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner> |
 
 ## GitHub Pages
 
@@ -38,21 +38,19 @@ git push origin demos-v0.14.0
 
 ## Hugging Face
 
-The Space is under a personal account. It moves to the publisher once, then gets the new build.
+The Space belongs to the organization [qrcode-ai-com](https://huggingface.co/qrcode-ai-com). Its former address redirects to it.
 
-1. Signed in, open <https://huggingface.co/organizations/new>. Organization username: `qrcode-ai-com`. Full name: `QR Code AI`. Website: `https://qrcode-ai.com/`. GitHub username: `qrcode-ai-com`. Organization type: company.
-2. Open <https://huggingface.co/spaces/ThibautMELEN/qrcode-barcode-scanner/settings>, section **Rename or transfer this Space**. New owner: `qrcode-ai-com`. Name: `qrcode-barcode-scanner`. The former address then redirects.
-3. Build the page and upload it with its card. `hf auth login` asks for a token with write access to the organization.
+To publish a new build, build the page and upload it with its card. `hf auth login` asks for a token with write access to the organization.
 
-   ```sh
-   cd examples/web-vite
-   npm ci
-   npm run build -- --base ./
-   cp huggingface-card.md dist/README.md
-   uvx --from huggingface_hub hf auth login
-   uvx --from huggingface_hub hf upload qrcode-ai-com/qrcode-barcode-scanner dist . \
-     --repo-type space --delete '*' --commit-message 'Engine 0.14.0'
-   ```
+```sh
+cd examples/web-vite
+npm ci
+npm run build -- --base ./
+cp huggingface-card.md dist/README.md
+uvx --from huggingface_hub hf auth login
+uvx --from huggingface_hub hf upload qrcode-ai-com/qrcode-barcode-scanner dist . \
+  --repo-type space --delete '*' --commit-message 'Engine 0.14.0'
+```
 
 The card, [huggingface-card.md](huggingface-card.md), holds every field of the Space: title, thumbnail, short description, licence and tags.
 
@@ -64,5 +62,3 @@ image=$(python3 scripts/destination-acceptance.py stage /tmp/space-input)
   https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner "$image" /tmp/space-reports --channel chrome)
 python3 scripts/check-demo-page.py /tmp/space-reports/page.json --example examples/web-vite --in-frame --ten-links
 ```
-
-After the move, change the Space address in this file, in [README.md](README.md) and in the README of the repository.

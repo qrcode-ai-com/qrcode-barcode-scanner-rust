@@ -9,5 +9,332 @@
   "installDocumentation": [
     "https://prod.cursor.com/docs/mcp/install-links",
     "https://code.visualstudio.com/api/extension-guides/ai/mcp"
-  ]
+  ],
+  "readers": {
+    "README.md": {
+      "ask": "Which package of this QR code and barcode scanner fits my project, and what does a first scan look like with it?"
+    },
+    "bench/README.md": {
+      "ask": "How do I run this benchmark on my own machine, and what do its numbers measure?"
+    },
+    "bindings/dotnet/README.md": {
+      "ask": "How do I read QR codes and barcodes from an image in C#, and which platforms does the NuGet package support?",
+      "pages": [
+        "https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/dotnet/README.md"
+      ]
+    },
+    "bindings/flutter/README.md": {
+      "ask": "How do I scan QR codes and barcodes from an image in a Flutter app, and what must I set up on Android and iOS?",
+      "pages": [
+        "https://pub.dev/packages/qr_barcode_scanner",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/flutter.mdx"
+      ]
+    },
+    "bindings/flutter/example/README.md": {
+      "ask": "How do I run this Flutter example on a device, and which code do I copy into my own app?"
+    },
+    "bindings/flutter/example/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md": {
+      "ask": "How do I change the launch image of the Flutter example on iOS?"
+    },
+    "bindings/go/README.md": {
+      "ask": "How do I read QR codes and barcodes from a Go program, and why does the package need the qrscan command?",
+      "pages": [
+        "https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/go/README.md"
+      ]
+    },
+    "bindings/kotlin/README.md": {
+      "ask": "How do I scan QR codes and barcodes from a Bitmap or a camera frame in an Android app written in Kotlin?",
+      "pages": [
+        "https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx"
+      ]
+    },
+    "bindings/php/README.md": {
+      "ask": "How do I read QR codes and barcodes from an image in PHP or Laravel, and what must be installed on the server?",
+      "pages": [
+        "https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/php/README.md"
+      ]
+    },
+    "bindings/ruby/README.md": {
+      "ask": "How do I read QR codes and barcodes from an image in Ruby or Rails, and which platforms have a prebuilt gem?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/ruby/README.md"
+      ]
+    },
+    "bindings/swift/README.md": {
+      "ask": "How do I build the Swift binding of this scanner, and when should I install the Swift package instead?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx"
+      ]
+    },
+    "bindings/swift/package/README.md": {
+      "ask": "How do I scan QR codes and barcodes from an image in an iOS or macOS app written in Swift?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx"
+      ]
+    },
+    "crates/qrcode-ai-gs1/README.md": {
+      "ask": "How do I parse a GS1 element string in Rust and turn it into a GS1 Digital Link?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/README.md"
+      ]
+    },
+    "crates/qrcode-ai-scanner-cli/README.md": {
+      "ask": "How do I read every QR code and barcode in a folder of images from the command line and get JSON?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/cli.mdx",
+        "https://crates.io/crates/qrcode-barcode-scanner-cli"
+      ]
+    },
+    "crates/qrcode-ai-scanner-node/README.md": {
+      "ask": "How do I read QR codes and barcodes from an uploaded image in Node.js without blocking the event loop?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx",
+        "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner"
+      ]
+    },
+    "crates/qrcode-ai-scanner-py/README.md": {
+      "ask": "How do I read QR codes and barcodes from an image in Python, and what does each result contain?",
+      "pages": [
+        "https://pypi.org/project/qrcode-barcode-scanner/",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx"
+      ]
+    },
+    "crates/qrcode-ai-scanner-wasm/README.md": {
+      "ask": "How do I scan QR codes and barcodes in a web page, from an uploaded image and from the camera?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/wasm.mdx",
+        "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm"
+      ]
+    },
+    "crates/qrcode-ai-scanner-wasm/examples/README.md": {
+      "ask": "Which of these browser examples should I start from, and how do I serve it on my machine?"
+    },
+    "crates/qrcode-ai-scanner/README.md": {
+      "ask": "How do I read QR codes and barcodes from an image in Rust, and what does the scan report tell me?",
+      "pages": [
+        "https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/rust.mdx"
+      ]
+    },
+    "distribution/README.md": {
+      "ask": "Where do I download this scanner for my language or my system, and which command installs it?"
+    },
+    "distribution/acceptance/README.md": {
+      "ask": "How do I check that the scanner I installed reads a QR code and a barcode exactly?"
+    },
+    "distribution/alpine/README.md": {
+      "ask": "How do I build the Alpine Linux package of the qrscan command and test it?"
+    },
+    "distribution/appimage/README.md": {
+      "ask": "How do I run the qrscan AppImage on Linux and scan an image with it?"
+    },
+    "distribution/artifacthub/LISTING.md": {
+      "ask": "How do I scan an image with this container without giving it network access?"
+    },
+    "distribution/artifacthub/README.md": {
+      "ask": "What does the Artifact Hub page of the scanner container show, and how do I run the image?"
+    },
+    "distribution/aur/README.md": {
+      "ask": "How do I install the qrscan command on Arch Linux and scan an image?"
+    },
+    "distribution/chocolatey/README.md": {
+      "ask": "How do I install the qrscan command on Windows with Chocolatey, and what does the package check?"
+    },
+    "distribution/cli/README.md": {
+      "ask": "Which prebuilt qrscan file fits my system, and how do I verify it before I run it?"
+    },
+    "distribution/conda-forge/README.md": {
+      "ask": "How is the qrscan command packaged for conda-forge, and how do I build the recipe?"
+    },
+    "distribution/debian/README.md": {
+      "ask": "How do I build and install the qrscan package on Debian or Ubuntu?"
+    },
+    "distribution/docker/README.md": {
+      "ask": "How do I scan an image with the qrscan container and keep the file on my machine?"
+    },
+    "distribution/freebsd/README.md": {
+      "ask": "How do I build the qrscan port on FreeBSD and test it?"
+    },
+    "distribution/glama/README.md": {
+      "ask": "What can an AI client do with this MCP server, and how does Glama start it?"
+    },
+    "distribution/http/README.md": {
+      "ask": "How do I host this scan service myself and send it an image over HTTP?"
+    },
+    "distribution/jsr/README.md": {
+      "ask": "How do I use the browser scanner from JSR in Deno or in a web page?"
+    },
+    "distribution/macports/README.md": {
+      "ask": "How do I build the qrscan port with MacPorts and test it?"
+    },
+    "distribution/mcpb/README.md": {
+      "ask": "How do I add this scanner to Claude Desktop as an MCP Bundle, and which folders can it read?"
+    },
+    "distribution/msys2/README.md": {
+      "ask": "How do I build the qrscan package for MSYS2 and test it?"
+    },
+    "distribution/nix/README.md": {
+      "ask": "How do I build the qrscan command with Nix and test it?"
+    },
+    "distribution/npm/README.md": {
+      "ask": "Which npm package do I install to scan QR codes and barcodes in Node.js, and what is this platform package for?",
+      "pages": [
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx",
+        "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner"
+      ]
+    },
+    "distribution/obs/README.md": {
+      "ask": "How do I build the qrscan package on the openSUSE Build Service and test it?"
+    },
+    "distribution/ppa/README.md": {
+      "ask": "How do I build the qrscan source package for an Ubuntu PPA and test it?"
+    },
+    "distribution/publisher/REPOSITORY.md": {
+      "ask": "What does this publisher site hold, and where is the source of the scanner?"
+    },
+    "distribution/releases/README.md": {
+      "ask": "How do I check that a file I downloaded belongs to a release of this scanner?"
+    },
+    "distribution/rpm/README.md": {
+      "ask": "How do I build and install the qrscan package on Fedora?"
+    },
+    "distribution/snap/README.md": {
+      "ask": "How does the qrscan snap read my images, and how do I test it?"
+    },
+    "distribution/termux/README.md": {
+      "ask": "How do I install the qrscan command in Termux and scan a photo on an Android phone?"
+    },
+    "distribution/wasmer/README.md": {
+      "ask": "How do I run the qrscan command with Wasmer and give it a folder of images?"
+    },
+    "docs/assets/canva/README.md": {
+      "ask": "How do I use these sample images to check a QR code and a barcode in a Canva design?"
+    },
+    "examples/README.md": {
+      "ask": "Which of these examples fits my project, and how do I run it?"
+    },
+    "examples/codepen/README.md": {
+      "ask": "How do I scan a QR code or a barcode in a web page without a build step?"
+    },
+    "examples/kaggle/README.md": {
+      "ask": "How do I read the QR codes and barcodes of an image dataset in a Kaggle notebook?"
+    },
+    "examples/kaggle/qrcode-barcode-scanner-demo.ipynb": {
+      "ask": "How do I run this Kaggle notebook on my own images and save the results?"
+    },
+    "examples/notebooks/README.md": {
+      "ask": "How do I scan QR codes and barcodes in a Jupyter or Colab notebook with my own images?"
+    },
+    "examples/notebooks/scan-images.ipynb": {
+      "ask": "How do I scan my own images in this notebook, and what does each step print?"
+    },
+    "examples/streamlit/README.md": {
+      "ask": "How do I run this Streamlit scanner app on my machine and change it for my own images?"
+    },
+    "examples/web-vite/README.md": {
+      "ask": "How do I add an image scanner to a Vite project and keep the page responsive?"
+    },
+    "fixtures/README.md": {
+      "ask": "What do these test images cover, and how do I add one?"
+    },
+    "integrations/activepieces/README.md": {
+      "ask": "How do I read the QR codes and barcodes of an uploaded image in an Activepieces flow?"
+    },
+    "integrations/adobe-express/README.md": {
+      "ask": "How do I check the QR codes and barcodes of an Adobe Express design before I print it?"
+    },
+    "integrations/agent-plugin/README.md": {
+      "ask": "How do I give my coding agent this QR code and barcode scanner, and which folders can it read?"
+    },
+    "integrations/apify/README.md": {
+      "ask": "How do I scan a batch of image URLs for QR codes and barcodes on Apify and export the results?"
+    },
+    "integrations/browser-extension/README.md": {
+      "ask": "How do I scan a QR code or a barcode I see on a web page, and what does the extension have access to?"
+    },
+    "integrations/canva-connect/README.md": {
+      "ask": "How do I run this server and scan a design of my own Canva account?"
+    },
+    "integrations/canva/README.md": {
+      "ask": "How do I check that the QR codes and barcodes of a Canva design still scan before I print it?"
+    },
+    "integrations/comfyui/README.md": {
+      "ask": "How do I check in ComfyUI that a generated image still holds a readable QR code or barcode?"
+    },
+    "integrations/dify/README.md": {
+      "ask": "How do I read the QR codes and barcodes of an uploaded image in a Dify workflow?"
+    },
+    "integrations/github-action/README.md": {
+      "ask": "How do I make a GitHub workflow fail when a QR code or a barcode in my images no longer scans?"
+    },
+    "integrations/joomla/README.md": {
+      "ask": "How do I add a QR code and barcode scanner to a Joomla page, and where are the images decoded?"
+    },
+    "integrations/jupyterlab/README.md": {
+      "ask": "How do I scan an image for QR codes and barcodes inside JupyterLab?"
+    },
+    "integrations/make/README.md": {
+      "ask": "How do I read the QR codes and barcodes of an image in a Make scenario, and which scan service does it need?"
+    },
+    "integrations/mcp/README.md": {
+      "ask": "How do I connect this QR code and barcode scanner to my MCP client, and how do I allow one folder of images?"
+    },
+    "integrations/n8n/README.md": {
+      "ask": "How do I read QR codes and barcodes from image files in an n8n workflow?"
+    },
+    "integrations/n8n/template/README.md": {
+      "ask": "How do I set up this n8n template to check a folder of label images against the values I expect?"
+    },
+    "integrations/napari/README.md": {
+      "ask": "How do I find the QR codes and barcodes of an image layer in napari?"
+    },
+    "integrations/node-red/README.md": {
+      "ask": "How do I read the QR codes and barcodes of a camera image in a Node-RED flow?"
+    },
+    "integrations/obsidian/README.md": {
+      "ask": "How do I turn the QR codes and barcodes of a photo into text in an Obsidian note?"
+    },
+    "integrations/openclaw/README.md": {
+      "ask": "How do I install this scanner in OpenClaw, and what must I prepare before I enable it?"
+    },
+    "integrations/photoshop-uxp/README.md": {
+      "ask": "How do I check the QR codes and barcodes of a Photoshop document before I export it?"
+    },
+    "integrations/raycast/README.md": {
+      "ask": "How do I scan the QR codes and barcodes of an image from Raycast on a Mac?"
+    },
+    "integrations/replicate/README.md": {
+      "ask": "How do I send an image to this Replicate model and read the codes it finds?"
+    },
+    "integrations/vscode/README.md": {
+      "ask": "How do I scan an image of my workspace for QR codes and barcodes in VS Code?"
+    },
+    "integrations/wasm-inline/README.md": {
+      "ask": "When do I need the scanner engine in one JavaScript file, and how do I build it?"
+    },
+    "integrations/wordpress/README.md": {
+      "ask": "How do I add a QR code and barcode scanner to a WordPress page, and where are the images decoded?"
+    },
+    "integrations/zapier/README.md": {
+      "ask": "How do I read the QR codes and barcodes of an email attachment in a Zap?"
+    },
+    "playground/README.md": {
+      "ask": "How do I start the playground and look at a scan report and at the camera?"
+    },
+    "skills/qrcode-barcode-scanner/README.md": {
+      "ask": "How do I give my AI agent this skill, and how does it read the codes of an image on my machine?"
+    },
+    "spec/README.md": {
+      "ask": "How do I read a scan report, and which fields can my program rely on?"
+    },
+    "tests/consumers/jitpack-android/README.md": {
+      "ask": "What does this Android test app prove about the published library?"
+    }
+  }
 }

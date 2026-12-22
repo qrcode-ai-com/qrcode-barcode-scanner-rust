@@ -145,11 +145,11 @@ export function reportLines(name, result) {
     });
   }
   if (facts.score && typeof facts.score.value === 'number') {
-    lines.push(`  QR quality score: ${facts.score.value}${facts.score.grade ? ` (${facts.score.grade})` : ''}`);
+    lines.push(`  Scan quality score: ${facts.score.value}${facts.score.grade ? ` (${facts.score.grade})` : ''}`);
   } else if (options.profile === 'frame') {
-    lines.push('  QR quality score: not measured by the frame profile.');
+    lines.push('  Scan quality score: not measured by the frame profile.');
   } else {
-    lines.push('  QR quality score: none published for this image (null is not zero).');
+    lines.push('  Scan quality score: none published for this image (null is not zero).');
   }
   if (facts.budgetExhausted) lines.push('  The time budget stopped this scan: the result may be incomplete.');
   if (facts.saturated) lines.push('  A capacity limit was reached: more codes may be present.');

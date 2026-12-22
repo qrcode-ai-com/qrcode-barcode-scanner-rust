@@ -1,3 +1,22 @@
+## Unreleased
+
+* The README opens with an example you can paste into an empty app, and lists
+  the formats, the build requirements and the tested systems.
+* The package description and the library documentation say what is read: QR
+  codes and barcodes.
+
+## 0.14.0
+
+* The bundled engine is 0.14.0; the
+  [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CHANGELOG.md)
+  lists its changes. Calls written for 0.13.0 compile as before.
+* An EAN or UPC symbol whose digits are a Restricted Circulation Number says
+  so, with its scope: such a number is no GTIN.
+* `ScanReport.retail` types the GS1 retail block of a report made by another
+  binding. `scan` and `scanFrame` do not ask for it, so it is null here.
+* `LICENSE` holds the MIT text, then the Apache-2.0 text, so pub.dev names
+  both licenses.
+
 ## 0.13.0
 
 * The bundled engine is 0.13.0; the

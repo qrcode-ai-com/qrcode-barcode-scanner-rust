@@ -39,7 +39,7 @@ Sources: [individual accounts](https://learn.microsoft.com/en-us/nuget/nuget-org
 Run `.github/workflows/dotnet.yml` on the exact proposed source commit. Require the binding
 checks (.NET 8 and 10), all five native-library floors, archive inspection and all five clean
 folder-feed consumers to pass. Review the archive's `package.json`, version, source commit,
-SHA-256 and native hashes. Check the package README's six links and the nuspec's public text.
+SHA-256 and native hashes. Check the package README's links and the nuspec's public text.
 A green branch rehearsal proves these steps; it does not exercise an OIDC upload or a public
 NuGet installation. The maintainer must separately authorize every tag and publication.
 

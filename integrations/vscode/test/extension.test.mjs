@@ -104,11 +104,11 @@ for (const profile of ['fast', 'frame', 'full']) {
 
     const lines = channel().lines;
     assert.ok(lines.includes('mixed.png'));
-    assert.ok(lines.includes(`  Profile ${profile} · budget none · scanner 0.13.0`));
+    assert.ok(lines.includes(`  Profile ${profile} · budget none · scanner 0.14.0`));
     assert.ok(lines.some((line) => /^ {2}\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)));
     assert.ok(lines.some((line) => /^ {2}\d\. Code 128: STOCK-4827$/.test(line)));
-    assert.equal(lines.includes('  QR quality score: not measured by the frame profile.'), profile === 'frame');
-    if (profile === 'full') assert.ok(lines.includes('  QR quality score: 100 (excellent)'));
+    assert.equal(lines.includes('  Scan quality score: not measured by the frame profile.'), profile === 'frame');
+    if (profile === 'full') assert.ok(lines.includes('  Scan quality score: 100 (excellent)'));
     const json = lines.slice(lines.indexOf('  Engine report:') + 1).map((line) => line.slice(2)).join('\n');
     assert.deepEqual(JSON.parse(json), outcome.results[0].result.report);
     assert.deepEqual(channel().shown, [true], 'the output is shown without taking focus');
