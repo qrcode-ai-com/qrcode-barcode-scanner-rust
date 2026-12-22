@@ -602,6 +602,36 @@ fn assert_line(lines: &[String], expected: &str) {
     );
 }
 
+/// Every code of an image is printed, the first with what the score judges,
+/// each other one in a block of its own after it.
+#[test]
+fn pretty_prints_every_code_of_a_mixed_image() {
+    let lines = pretty_lines(&fixture("symbology/mixed-code128-qr.png"));
+    let first = [
+        "content   https://qrc-ai.com/76xMa",
+        "symbology QrCode",
+        r#"payload   Url { url: "https://qrc-ai.com/76xMa" }"#,
+        "symbol    v2 · 25x25 modules",
+    ];
+    assert_eq!(lines[..first.len()], first, "{lines:#?}");
+    let blank = lines.iter().position(String::is_empty).unwrap();
+    assert!(
+        lines[..blank].iter().any(|l| l.starts_with("score ")),
+        "{lines:#?}"
+    );
+    let second = [
+        "content   STOCK-4827",
+        "symbology Code128",
+        "payload   Text",
+        "engines   rxing",
+        "",
+    ];
+    assert_eq!(lines[blank + 1..lines.len() - 1], second, "{lines:#?}");
+    // one code: no block to separate
+    let alone = pretty_lines(&fixture("symbology/code128-stock-4827.png"));
+    assert!(!alone.iter().any(String::is_empty), "{alone:#?}");
+}
+
 #[test]
 fn pretty_names_the_charset_and_the_declarations() {
     // ECI 3 [35 80] — the C1 control escaped, the declared reading named

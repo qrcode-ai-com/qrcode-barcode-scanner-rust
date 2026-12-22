@@ -178,7 +178,7 @@ barcode label from a saved photo.
 ```sh
 ./qrscan --version                # qrscan X.Y.Z
 ./qrscan image.png                # the JSON scan report on stdout
-./qrscan image.png --pretty       # a terminal summary of the first detection
+./qrscan image.png --pretty       # every code, in a terminal summary
 ./qrscan image.png --score-only   # only the score, from 0 to 100
 ./qrscan --capabilities           # the readers compiled into this program, as JSON
 ./qrscan --help                   # every option and its default

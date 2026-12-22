@@ -81,10 +81,19 @@ the EAN-13 it also is (`spec/02-profiles.md` § Formats).
 | Mode | Output |
 |---|---|
 | default | the full `ScanReport` JSON, pretty-printed, on stdout |
-| `--pretty` | terminal summary of the first detection, with content, payload, symbol, QR score and diagnostics when available |
+| `--pretty` | terminal summary: the first code with its content, payload, symbol, score and diagnostics when available, then each other code in a block of its own |
 | `--score-only` | the bare composite value (`87`) — for shell gates; a complete judgment, never a deflated one |
 
-Use the default JSON output to read every detection in a mixed image.
+The score judges the first code. An image that holds several codes adds one block per other code, after a blank line:
+
+```text
+content   STOCK-4827
+symbology Code128
+payload   Text
+engines   rxing
+```
+
+Use the default JSON output in a program.
 
 ## Example (`--pretty`)
 
