@@ -10,7 +10,7 @@ as a **JSON string** — parse it (`kotlinx.serialization`, `JSONDecoder`, …) 
 [`spec/scan-report.schema.json`](/api/report). `"No QR found"` is an empty
 `detections` array, not an error.
 
-<Frame caption="cafe.jpg and the report the engine 0.14.1 gives for it; both bindings return this report as a JSON string">
+<Frame caption="cafe.jpg and the report the engine gives for it; both bindings return this report as a JSON string">
   <img className="block dark:hidden" src="/images/mobile-light.webp" width="1280" height="720" alt="A cafe menu card with its QR code outlined, beside the Kotlin call and the Swift call, and the address the code holds" />
   <img className="hidden dark:block" src="/images/mobile-dark.webp" width="1280" height="720" alt="A cafe menu card with its QR code outlined, beside the Kotlin call and the Swift call, and the address the code holds" />
 </Frame>
@@ -128,7 +128,7 @@ colors throws its own case (`UnknownProfile`, `PaletteTooLarge`, …) without
 a code; an unknown `formats` name or `retail` mode is a scan fault,
 `ScanFailed` with `[QRS-006]`. The report shape is the [one contract](/api/report).
 
-Since 0.12.0 each case carries one message and nothing else:
+Each case carries one message and nothing else:
 `scan failed: … [QRS-001]`, `unknown profile: turbo`. Up to 0.11.0 a case
 also held its value as a separate unnamed field (`v1` in Kotlin), and the
 message repeated that name. Read the message, and match the case.
