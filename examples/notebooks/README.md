@@ -45,12 +45,12 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.13.0/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.13.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.0/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.0?urlpath=lab/tree/examples/notebooks/scan-images.ipynb)
 
 - **[Google Colab](https://colab.research.google.com/)** shows the notebook to everyone and runs it for a signed-in Google account: choose **Runtime › Run all**. Colab warns that Google did not write the notebook. It installs the package, downloads the sample and scans it, and reads no Drive file.
 - **[Binder](https://mybinder.org/)** runs it without an account, on a free public service. The first launch prepares the session and can take a few minutes. A session ends after about ten minutes without activity.
 
-The buttons open the fixed tag `demos-v0.13.0`, whose notebook installs 0.13.0.
+The buttons open the fixed tag `demos-v0.14.0`, whose notebook installs 0.14.0.
 
 The images are read on the machine that runs the notebook: Google's or Binder's when you use a button, yours when you run it at home. The notebook stores the results of one run, so you can read them before you run anything.
 

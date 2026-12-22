@@ -1,100 +1,61 @@
-# CodePen listing · QR Code & Barcode Scanner demo (map-40)
+# CodePen listing · QR Code & Barcode Scanner
 
-The values and steps to create the public Pen of this folder. Nothing here has been sent to
-CodePen: the Pen needs the owner's CodePen account, and the owner presses the button. The CodePen
-pages below were read on 21 November 2026; read them again before relying on a price or a limit.
+The public Pen is <https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69>. It is on the Free plan, which allows public Pens. Under CodePen's
+[licensing page](https://blog.codepen.io/documentation/licensing/) the code of a public Pen is
+MIT, which matches this folder's license. The engine is not in the Pen: it is loaded from jsDelivr
+and keeps its own license, `MIT AND Apache-2.0`, which the page and the description state.
 
-## Account, cost and terms
+## Update the Pen
 
-- **Account.** A CodePen account, created at <https://codepen.io/accounts/signup/user/free> with
-  an email address the owner controls. A username such as `qrcode-ai-com` keeps the Pen's address
-  close to the GitHub organisation; whether it is free is not checked.
-- **Cost.** The Free plan, $0 per month. It allows unlimited public Pens, three files per Pen and
-  1 MB per text file, which this Pen fits: `index.html`, `style.css` and `script.js`, about 31 KB
-  together. Nothing is uploaded to CodePen's asset hosting. A private Pen would need a paid plan
-  (<https://codepen.io/pro>, from $8 per month for Starter); this Pen is public, so none is needed.
-- **Terms.** The owner accepts CodePen's terms when signing up. Under CodePen's
-  [licensing page](https://blog.codepen.io/documentation/licensing/), the code of a public Pen is
-  MIT-licensed, which matches this folder's license. The engine the Pen loads is not in the Pen:
-  the published package 0.13.0 is loaded from jsDelivr and keeps its own license, MIT AND
-  Apache-2.0 with the GS1 NOTICE, which the Pen's footer and description state with a link to
-  its source.
+A Pen does not follow this folder. After a change here is merged, sign in as the Pen's owner and
+open the address above. Copy each file from the merged commit; on a Mac, `pbcopy` puts it on the
+clipboard:
 
-## The values the form fills
+| Place in CodePen | Value | Copy it with |
+| --- | --- | --- |
+| Title | `QR code and barcode scanner: read an image in the browser` | |
+| `index.html` | the whole file | `pbcopy < examples/codepen/index.html` |
+| `style.css` | the whole file | `pbcopy < examples/codepen/style.css` |
+| `script.js` | the whole file | `pbcopy < examples/codepen/script.js` |
+| Description | the whole file | `pbcopy < examples/codepen/DESCRIPTION.md` |
+| Tags | `qr-code`, `barcode`, `scanner`, `webassembly`, `javascript` | |
+| Visibility | Public | |
 
-[`prefill.html`](prefill.html) holds them; [`build-prefill.py`](build-prefill.py)
-writes it from the three files and the description, and the workflow fails when it differs from
-them.
+For each one: click in the panel, select everything, paste, then save. The address does not change.
 
-| Field | Value |
-| --- | --- |
-| Title | `QR Code & Barcode Scanner: browser image demo` |
-| Description | `DESCRIPTION.md`, without its final newline |
-| Visibility | public (`private` false) |
-| HTML | `index.html`, byte for byte |
-| CSS | `style.css`, byte for byte |
-| JS | `script.js`, byte for byte |
+[`prefill.html`](prefill.html) creates a new Pen from the same files, for a copy or if the Pen is
+lost: open the file in a browser and press **Create the Pen on CodePen**.
 
-The description is [`DESCRIPTION.md`](DESCRIPTION.md), in Markdown, which CodePen renders: the
-browser banner, the Ask AI links of the nine assistants with the prompt to copy, the six QR Code AI
-links in sentences, the three steps of the browser package, what the engine returns, the formats
-it reads and the same engine in the other runtimes, then the Pen's source and the engine's
-license, MIT AND Apache-2.0 for 0.13.0, with the link to its source. It holds no HTML, so a
-renderer that removes HTML still shows all of it.
+## Look at it before you leave
 
-The prefill API no longer takes tags. If the editor offers tags when saving, add these by hand:
-
-```text
-qr-code, barcode, scanner, webassembly, wasm
-```
-
-## Create the Pen
-
-1. Sign in to CodePen in the browser.
-2. Open `examples/codepen/prefill.html` from a clone of this repository at the merged commit
-   (open the file itself, or serve the folder with `python3 -m http.server`).
-3. Press **Create the Pen on CodePen**. A new tab opens CodePen's editor with the three files.
-   The second button uses the address CodePen documents for the time when its 2.0 editor is the
-   only one; use it only if the first one stops working.
-4. Check the preview before saving:
-   - the table of the sample fills its three rows, `fast`, `frame` and `full`, each with
-     `Code 128: STOCK-4827` and `QR Code: https://qrc-ai.com/76xMa`, and **Complete** reads yes;
-   - **Package version** and **Engine version** read `0.13.0`, and **WASM SHA-256** reads
-     `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef`;
-   - **Runs in** reads `a module worker`. If it reads `the page (no worker)`, the scanner still
-     works, on the page; note it for the record.
-   - choosing a photo of a QR code shows its content under **Result**.
-5. Save the Pen as public. Add the tags if the editor offers them. Then open the Pen's details:
-   the description shows its five pictures and its links. If CodePen cuts it or drops the
-   pictures, note what it kept for the record; that rendering has not been seen yet.
-6. Record the Pen's address, such as `https://codepen.io/<username>/pen/<id>`, for the
-   distribution record and for the check below.
+- The table fills three rows, `fast`, `frame` and `full`. Each one reads
+  `QR Code: https://qrc-ai.com/76xMa` and `Code 128: STOCK-4827`, and **Complete** reads `yes`.
+- **Package version** and **Engine version** read `0.14.0`, and **WASM SHA-256** reads
+  `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`.
+- A photo of a QR code dropped on the box shows its text under **Result**.
+- The description shows its pictures and links.
+- The same is true in a private window, signed out.
 
 ## Check the public Pen
 
-Run the destination acceptance contract against the public address, from a clone of this
-repository, after `npm ci` in `tests/wasm-browser`. The driver finds the page in the Pen's
-preview frame; `--in-frame` asks the judge to require it.
+CodePen answers an automated browser with a verification page, so run this in a desktop session
+where you can answer it. From the repository root, after `npm ci` in `tests/wasm-browser`:
 
 ```sh
 image=$(python3 scripts/destination-acceptance.py stage /tmp/codepen-input)
 cd tests/wasm-browser
-node ../../distribution/acceptance/drivers/web-page.mjs "https://codepen.io/<username>/pen/<id>" \
+node ../../distribution/acceptance/drivers/web-page.mjs \
+  "https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69" \
   "$image" /tmp/codepen-reports --wait 300 --channel chrome
 cd ../..
-python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.13.0 \
-  --wasm-sha256 874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef \
-  --page-key sdk/javascript --in-frame
+python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14.0 \
+  --wasm-sha256 f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb \
+  --page-key sdk/javascript --in-frame --ten-links
 ```
 
-Then record the three reports with `python3 scripts/destination-acceptance.py reports --kind page`
-and the Pen's address, as the workflow does for the served folder, and
-`destination-acceptance.py removed --not-applicable`: a Pen installs nothing.
+## Move to another engine version
 
-## After the Pen exists
-
-- Add its address to the CodePen row of [`examples/README.md`](../README.md) and to this folder's
-  README.
-- The Pen does not follow this folder. When the demo moves to another version, paste the new
-  three files into the Pen's panels, or create a new Pen from the new `prefill.html`, and run the
-  check again.
+Change the version, the tag and the two digests in `script.js`, and the version and the tag in
+`index.html`, `DESCRIPTION.md`, `README.md`, this file, `test/pen.mjs`, `test/prefill.mjs` and the
+workflow. Run `python3 examples/codepen/build-prefill.py`, take a new `screenshot.png` from the
+workflow's artifact, merge, then update the Pen as above.
