@@ -201,7 +201,7 @@
       "from": "distribution/http/media/upload-page.webp",
       "region": [0.0, 0.05, 1.0],
       "size": [720, 450],
-      "made": "cffe2cbf7081e53a4fef9fc759d700559152ef0ca839147b3140e06692f4ffba"
+      "made": "2596529f4880ec84cfadb9f7ecc867b2f37ffa7edaeaa64205ecde31de3a92a8"
     }
   },
   "skill": {
@@ -257,6 +257,9 @@
     "https://qrcode-ai.com/en-US/barcode-generator": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/qr-code-generator/link": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/barcode-generator/code-128": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
+    "https://qrcode-ai.com/en-US/barcode-generator/data-matrix": "QR Code AI tool. HTTP 200 and canonical URL checked on 22 December 2026.",
+    "https://qrcode-ai.com/en-US/barcode-generator/ean-13": "QR Code AI tool. HTTP 200 and canonical URL checked on 22 December 2026.",
+    "https://qrcode-ai.com/en-US/barcode-generator/isbn": "QR Code AI tool. HTTP 200 and canonical URL checked on 22 December 2026.",
     "https://qrcode-ai.com/fr-FR/scanner-qr-code": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/scanner-code-barres": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
