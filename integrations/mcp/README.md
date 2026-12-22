@@ -310,10 +310,11 @@ starts the server in them:
 
 - a home folder, a folder above it, and the hidden folders and application data
   in it, such as `~/.ssh` and `~/Library`;
-- the folders of the system, such as `/etc`, and `/System` and `/Library` on
-  macOS;
-- the root of a disk, and `/Volumes` or `/mnt`, which hold the other disks. A
-  mounted disk that is itself a repository counts as a project.
+- the folders of the system: `/etc`, `/dev`, `/proc`, `/sys` and `/boot`, and
+  `/System` and `/Library` on macOS;
+- the root of a disk, and the folders that hold the disks, the accounts or the
+  programs, such as `/Volumes`, `/mnt`, `/home`, `/usr` and `/var`. A folder in
+  them can be a project. So can a mounted disk that is itself a repository.
 
 To read pictures there, name the folder in `QRSCAN_MCP_ALLOWED_DIRECTORIES`. A
 project folder includes everything in it, so name a folder of pictures if the

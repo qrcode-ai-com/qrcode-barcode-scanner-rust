@@ -255,12 +255,12 @@ for (const era of ["2025-11-25", "2026-07-28"]) {
   await check(`${era}: a private or system folder is ignored, whichever path leads to it`, { era, roots: [{ uri: uri(join(home, ".ssh")) }] }, async (session) => {
     await none(session, "a root of ~/.ssh");
     const refused = [join(home, ".config"), folders.hidden, join(home, "Library"), folders.library, join(root, "workspace")];
-    if (posix) refused.push("/etc", "/dev");
+    if (posix) refused.push("/etc", "/dev", "/usr", "/var");
     // macOS keeps the user's disk under a second path, where the home folder and its parents are too.
     const data = "/System/Volumes/Data";
     const twin = existsSync(data + home);
-    if (process.platform === "darwin") refused.push("/System", "/System/Volumes", data, "/Library", "/Volumes");
-    if (process.platform === "linux") refused.push(...["/mnt", "/media"].filter(existsSync));
+    if (process.platform === "darwin") refused.push("/System", "/System/Volumes", data, "/Library", "/Volumes", "/private");
+    if (process.platform === "linux") refused.push(...["/mnt", "/media", "/home", "/run"].filter(existsSync));
     if (twin) refused.push(data + home, data + dirname(home), data + join(home, ".ssh"), data + folders.library);
     for (const folder of refused) {
       assert.ok(existsSync(folder), folder);

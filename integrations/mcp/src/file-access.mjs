@@ -21,8 +21,8 @@ const REPOSITORY = [".git", ".hg", ".jj", ".svn"];
 const APPLICATION_DATA = ["Library", "AppData"];
 // Folders of macOS and Linux that hold the system: its settings, its devices and its applications' data.
 const SYSTEM = process.platform === "win32" ? [] : ["/System", "/Library", "/etc", "/dev", "/proc", "/sys", "/boot"];
-// Folders that hold the other disks. A folder on one of those disks can still be shared.
-const DISKS = ["/Volumes", "/mnt", "/media", "/run/media"];
+// Folders that hold the other disks, the accounts or the programs. They are not a project, a folder in them can be.
+const HOLDERS = process.platform === "win32" ? [] : ["/Volumes", "/mnt", "/media", "/run", "/run/media", "/Users", "/home", "/private", "/usr", "/var"];
 
 /**
  * The value of a setting, or undefined when it is absent or empty. A client that installs this server
@@ -65,7 +65,7 @@ function homeFolders() {
  */
 function folderJudge() {
   const homes = homeFolders().map((path) => ({ id: identity(path), parts: path.slice(parse(path).root.length).split(sep) })).filter(({ id }) => id !== undefined);
-  const system = SYSTEM.map(directoryAt).filter((path) => path !== null);
+  const [system, holders] = [SYSTEM, HOLDERS].map((paths) => paths.map(directoryAt).filter((path) => path !== null));
   /** A disk root, a home folder, or a folder that leads to one through the last parts of its path. */
   const tooWide = (path) => {
     const id = identity(path);
@@ -82,11 +82,11 @@ function folderJudge() {
     }
     return null;
   };
-  /** A mounted disk, or the folder of them. A project mounted on its own, as containers do, holds its repository. */
-  const isDisk = (path) => (DISKS.includes(path) || statSync(path).dev !== statSync(dirname(path)).dev) && !inRepository(path);
+  /** A mounted disk, or a folder of disks, accounts or programs. A project mounted there by a container holds its repository. */
+  const isShared = (path) => (holders.includes(path) || statSync(path).dev !== statSync(dirname(path)).dev) && !inRepository(path);
   /** Never read unless the operator names it, whoever asks. */
   const isReserved = (path, below) => tooWide(path) || (below === null
-    ? system.some((folder) => within(folder, path)) || isDisk(path)
+    ? system.some((folder) => within(folder, path)) || isShared(path)
     : below[0].startsWith(".") || APPLICATION_DATA.includes(below[0]));
   /** A folder at least two levels under home, or one in a repository. */
   const isProject = (path) => {
