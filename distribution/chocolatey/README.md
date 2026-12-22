@@ -11,41 +11,44 @@
 
 `qrscan` reads QR codes and barcodes from image files on Windows and prints a JSON report. The [Chocolatey package](https://community.chocolatey.org/packages/qrcode-barcode-scanner) installs the official Windows x64 program of the release and puts `qrscan` on PATH.
 
-## Install
+## Install and scan an image
 
-In an elevated PowerShell:
+Open PowerShell as administrator for the first line. The others run in any PowerShell window:
 
 ```powershell
 choco install qrcode-barcode-scanner
-qrscan --version
+curl.exe -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+(qrscan parcel.jpg | ConvertFrom-Json).detections | ForEach-Object { ConvertTo-Json -Compress @($_.symbology, $_.content.text) }
 ```
 
-`choco uninstall qrcode-barcode-scanner` removes it. Chocolatey serves a new version once its moderators have approved it, so it can be behind the release for some days.
-
-## Scan an image
-
-```powershell
-curl.exe -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-(qrscan label.png | ConvertFrom-Json).detections | ForEach-Object { $_.symbology + ' ' + $_.content.text }
-```
-
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
+The parcel carries a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+["qr_code","https://qrc-ai.com/76xMa"]
+["code128","STOCK-4827"]
 ```
 
-`qrscan` exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
+The photo stays on your computer. `qrscan parcel.jpg` alone prints the full JSON report, with the place of each code in the picture. `qrscan --pretty parcel.jpg` prints a short summary for a person.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A yellow parcel with a blue QR code and a Code 128 barcode, each outlined where the scanner measured it, next to the two values it read: https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
     </picture>
   </a>
 </p>
+
+A picture without a code returns an empty list, `"detections":[]`. A script can rely on `$LASTEXITCODE`:
+
+| Exit code | Meaning |
+|---|---|
+| 0 | At least one code was read |
+| 1 | The picture was read, and no code was found |
+| 2 | The picture could not be opened or decoded |
+
+The [command line tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line) goes further, with a PowerShell script that turns a folder of photos into a CSV file.
+
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
@@ -74,6 +77,26 @@ How do I install the qrscan command on Windows with Chocolatey, and what does th
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## Update or remove it
+
+```powershell
+choco upgrade qrcode-barcode-scanner
+choco uninstall qrcode-barcode-scanner
+```
+
+Chocolatey serves a new version once its moderators have approved it, so it can be behind the [scanner release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) for some days. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| Chocolatey warns that you are not running from an elevated command shell | Close the window, open PowerShell with "Run as administrator", and install again. |
+| `QR Code & Barcode Scanner requires x64 Windows.` | The package holds an x64 program. Use a PC with an Intel or AMD 64-bit processor. |
+| `qrscan` is not recognized after the installation | Open a new PowerShell window, so that it reads the new PATH. |
+| `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+
+Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## Build and test the package
 
@@ -107,7 +130,7 @@ The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 
 ## Learn more, or try it in a browser
 
-The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and every field of the report.
+The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and every field of the report. The [free guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) adds step-by-step tutorials and one page for each code format, with pictures.
 
 To read one code without installing anything, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in a browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
