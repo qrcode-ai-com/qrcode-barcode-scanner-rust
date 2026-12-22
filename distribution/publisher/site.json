@@ -70,11 +70,11 @@
   ],
   "skill": {
     "name": "qrcode-barcode-scanner",
-    "version": "0.2.6",
-    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.0",
-    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.0/qrcode-barcode-scanner-skill-0.2.6.tar.gz",
-    "sha256": "22c72dca03a035cce4624baa9510b7be9ba31a041e274a6a203b7a29bab302e7",
-    "revision": "cf39ad402323198e070a0ac341f4cc2695c2bd3c",
+    "version": "0.2.7",
+    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/skill-v0.2.7",
+    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/skill-v0.2.7/qrcode-barcode-scanner-skill-0.2.7.tar.gz",
+    "sha256": "61876b62db037e636db6ff077de166d245a4f7cdabc9810b5f0fb8914b6c93de",
+    "revision": "22823e912c7833f02f95800fdef4de4ca61714bc",
     "path": "skills/qrcode-barcode-scanner"
   },
   "integrations": {
@@ -97,6 +97,7 @@
     "obsidian": "editors",
     "openclaw": "openclaw",
     "photoshop-uxp": "photoshop",
+    "pi": "mcp",
     "raycast": "raycast",
     "replicate": "replicate",
     "vscode": "editors",
