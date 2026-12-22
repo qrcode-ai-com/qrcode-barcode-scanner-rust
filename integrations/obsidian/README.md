@@ -13,7 +13,10 @@ Scan the QR codes and barcodes in an image of your vault, then insert their exac
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=80c11a30b70d" alt="Obsidian in three steps: the command Scan an image in this note, the window that lists the QR code https://qrc-ai.com/76xMa and the Code 128 barcode STOCK-4827, and the two texts inserted into the note" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note-light.gif?v=334f61aa3028">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=7ee5955ba04d" alt="A QR code scanner in Obsidian, in four steps: a note about a concert with the photo of its poster, the command Scan an image in this note, the window that shows the text of the poster's QR code, https://qrcode-ai.com/qr-code-scanner, and the same text inserted into the note under From the poster" width="100%">
+  </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
@@ -144,6 +147,8 @@ npm run build
 ```
 
 `npm test` builds `main.js`, loads it the way Obsidian does and drives its commands against a stand-in for the Obsidian API, with every network call refused. With Playwright's browsers installed (`npx playwright-core install chromium webkit`), it also runs `main.js` in Chromium and WebKit, the engines of Obsidian on desktop, Android, iPhone and iPad.
+
+`test/pictures.mjs` takes the pictures at the top of this page in a real Obsidian, with a new vault and a new profile in a temporary folder.
 
 To install your build, copy `main.js`, `manifest.json` and `styles.css` into `.obsidian/plugins/qrcode-barcode-scanner/` of your vault, restart Obsidian and turn the plugin on. To check a file you downloaded from a release: `gh attestation verify main.js --repo qrcode-ai-com/qrcode-barcode-scanner-obsidian`.
 

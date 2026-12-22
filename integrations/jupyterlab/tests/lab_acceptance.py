@@ -25,6 +25,7 @@ The browser drivers take Playwright from tests/wasm-browser (npm ci there first)
 installed Chrome (QRSCAN_BROWSER_CHANNEL, default chrome). Stdlib only. Exit 0 when every step
 passes, 1 otherwise.
 """
+import contextlib
 import json
 import os
 import pathlib
@@ -73,6 +74,46 @@ def white_png(width, height):
             + chunk(b"IDAT", zlib.compress((b"\0" + b"\xff" * width) * height)) + chunk(b"IEND", b""))
 
 
+@contextlib.contextmanager
+def running_lab(root, temp):
+    """JupyterLab on the folder ROOT, with its own state in TEMP: gives its address, then stops it."""
+    env = dict(os.environ)
+    for key in ("config", "data", "runtime"):
+        (temp / key).mkdir()
+        env[f"JUPYTER_{key.upper()}_DIR"] = str(temp / key)
+    port = free_port()
+    log = open(temp / "lab.log", "w")
+    server = subprocess.Popen([
+        sys.executable, "-m", "jupyterlab", "--no-browser", "--ip=127.0.0.1", f"--port={port}",
+        "--ServerApp.token=", "--ServerApp.password=", f"--ServerApp.root_dir={root}",
+        f"--LabApp.workspaces_dir={temp / 'workspaces'}", "--LabApp.news_url=None",
+        "--LabApp.check_for_updates_class=jupyterlab.NeverCheckForUpdate",
+    ], env=env, stdout=log, stderr=subprocess.STDOUT)
+    try:
+        base = f"http://127.0.0.1:{port}"
+        for _ in range(240):
+            try:
+                with urllib.request.urlopen(f"{base}/api/status", timeout=2):
+                    break
+            except OSError:
+                if server.poll() is not None:
+                    break
+                time.sleep(0.5)
+        else:
+            raise SystemExit("lab_acceptance: JupyterLab did not answer within 120 s")
+        if server.poll() is not None:
+            raise SystemExit("lab_acceptance: JupyterLab stopped:\n" + (temp / "lab.log").read_text())
+        print(f"JupyterLab answers at {base}", flush=True)
+        yield base
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            server.kill()
+        log.close()
+
+
 def main(image, out):
     image, out = pathlib.Path(image).resolve(), pathlib.Path(out).resolve()
     listed = step("labextension list", [sys.executable, "-m", "jupyter", "labextension", "list"],
@@ -88,67 +129,36 @@ def main(image, out):
         root = temp / "root"
         root.mkdir()
         shutil.copyfile(image, root / image.name)
-        env = dict(os.environ)
-        for key in ("config", "data", "runtime"):
-            (temp / key).mkdir()
-            env[f"JUPYTER_{key.upper()}_DIR"] = str(temp / key)
-        port = free_port()
-        log = open(temp / "lab.log", "w")
-        server = subprocess.Popen([
-            sys.executable, "-m", "jupyterlab", "--no-browser", "--ip=127.0.0.1", f"--port={port}",
-            "--ServerApp.token=", "--ServerApp.password=", f"--ServerApp.root_dir={root}",
-            f"--LabApp.workspaces_dir={temp / 'workspaces'}", "--LabApp.news_url=None",
-            "--LabApp.check_for_updates_class=jupyterlab.NeverCheckForUpdate",
-        ], env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
-            base = f"http://127.0.0.1:{port}"
-            for _ in range(240):
-                try:
-                    with urllib.request.urlopen(f"{base}/api/status", timeout=2):
-                        break
-                except OSError:
-                    if server.poll() is not None:
-                        break
-                    time.sleep(0.5)
-            else:
-                raise SystemExit("lab_acceptance: JupyterLab did not answer within 120 s")
-            if server.poll() is not None:
-                raise SystemExit("lab_acceptance: JupyterLab stopped:\n" + (temp / "lab.log").read_text())
-            print(f"JupyterLab answers at {base}", flush=True)
-            step("scan through the panel's file input, three profiles", [
-                "node", ROOT / "distribution" / "acceptance" / "drivers" / "web-page.mjs",
-                f"{base}/lab?qrcode-barcode-scanner", image, out, "--wait", "300", "--channel", CHANNEL,
-            ], cwd=BROWSER)
-            step("judge the panel's links, package and module", [
-                sys.executable, ROOT / "scripts" / "check-demo-page.py", out / "page.json",
-                "--example", EXTENSION,
-            ])
-            shown = {link.get("href") for link in json.loads((out / "page.json").read_text())["links"]}
-            missing = [address for address in MORE_LINKS if address not in shown]
-            if missing:
-                raise SystemExit(f"lab_acceptance: the panel has no link to {', '.join(missing)}")
-            picture = os.environ.get("QRSCAN_SCREENSHOT")
-            step("scan a file of the file browser", [
-                "node", HERE / "file-browser.mjs", f"{base}/lab", image.name, out / "file-browser.json",
-                "--channel", CHANNEL, *(["--screenshot", picture] if picture else []),
-            ], cwd=BROWSER)
-            (root / "blank.png").write_bytes(white_png(320, 240))
-            (root / "broken.png").write_bytes(image.read_bytes()[:200])
-            for name, state, summary in (
-                    ("blank.png", "empty", "No code found in blank.png with the fast profile. The scan finished"),
-                    ("broken.png", "error", "The scanner cannot read broken.png: it is not a PNG, JPEG, WebP or GIF image, "
-                     "or the file is damaged. The decoder says: ")):
-                step(f"scan {name} of the file browser: {state}", [
-                    "node", HERE / "file-browser.mjs", f"{base}/lab", name, out / f"file-browser-{state}.json",
-                    "--state", state, "--summary", summary, "--channel", CHANNEL,
+            with running_lab(root, temp) as base:
+                step("scan through the panel's file input, three profiles", [
+                    "node", ROOT / "distribution" / "acceptance" / "drivers" / "web-page.mjs",
+                    f"{base}/lab?qrcode-barcode-scanner", image, out, "--wait", "300", "--channel", CHANNEL,
                 ], cwd=BROWSER)
+                step("judge the panel's links, package and module", [
+                    sys.executable, ROOT / "scripts" / "check-demo-page.py", out / "page.json",
+                    "--example", EXTENSION,
+                ])
+                shown = {link.get("href") for link in json.loads((out / "page.json").read_text())["links"]}
+                missing = [address for address in MORE_LINKS if address not in shown]
+                if missing:
+                    raise SystemExit(f"lab_acceptance: the panel has no link to {', '.join(missing)}")
+                picture = os.environ.get("QRSCAN_SCREENSHOT")
+                step("scan a file of the file browser", [
+                    "node", HERE / "file-browser.mjs", f"{base}/lab", image.name, out / "file-browser.json",
+                    "--channel", CHANNEL, *(["--screenshot", picture] if picture else []),
+                ], cwd=BROWSER)
+                (root / "blank.png").write_bytes(white_png(320, 240))
+                (root / "broken.png").write_bytes(image.read_bytes()[:200])
+                for name, state, summary in (
+                        ("blank.png", "empty", "No code found in blank.png with the fast profile. The scan finished"),
+                        ("broken.png", "error", "The scanner cannot read broken.png: it is not a PNG, JPEG, WebP or GIF image, "
+                         "or the file is damaged. The decoder says: ")):
+                    step(f"scan {name} of the file browser: {state}", [
+                        "node", HERE / "file-browser.mjs", f"{base}/lab", name, out / f"file-browser-{state}.json",
+                        "--state", state, "--summary", summary, "--channel", CHANNEL,
+                    ], cwd=BROWSER)
         finally:
-            server.terminate()
-            try:
-                server.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                server.kill()
-            log.close()
             shutil.copyfile(temp / "lab.log", out / "jupyterlab.log")
     return 0
 

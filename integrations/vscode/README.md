@@ -16,8 +16,8 @@ Scan QR codes and barcodes in the image files of your workspace. Right-click a P
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=04266f98ac82">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=ae8a090ef3a6" alt="VS Code after a scan of one image: the list shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, above the output, which opens on the line 2 codes found in mixed-code128-qr.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=d8135b71ba9f">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=c967f1f2707a" alt="QR code scanner in VS Code: the photo of a yellow parcel of lemons is open in the editor, and the list above it shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, with the same two texts in the Output panel" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -39,9 +39,18 @@ The extension needs VS Code 1.74 or later. It is on the [Visual Studio Marketpla
 
 ## Scan your first image
 
-1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in your workspace. It holds one QR code and one Code 128 barcode.
+1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in your workspace. It holds one QR code and one Code 128 barcode. The [photo of the parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in these pictures holds the same two codes.
 2. Right-click it in the Explorer and choose **Scan QR codes and barcodes**.
 3. A list opens with both codes. Select one to copy its text.
+
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-menu-dark.png?v=341c0040b2af">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-menu-light.png?v=1e7a58b07af3" alt="The right-click menu of an image file in the VS Code Explorer, on the command Scan QR codes and barcodes, beside the photo of a parcel whose label has a QR code and a barcode" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
 
 The list must show these two texts, character for character:
 

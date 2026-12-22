@@ -1,13 +1,18 @@
-"""Open a napari window, scan the mixed sample with the plugin's dock widget and save the window.
+"""Open a napari window, scan an image with the plugin's dock widget and save the window.
 
-  python capture_window.py --out FILE.png [--image IMAGE] [--size WIDTHxHEIGHT]
+  python capture_window.py --out FILE.png [--scene NAME] [--theme dark|light] [--size WIDTHxHEIGHT]
 
 The workflow integration-python-hosts runs it under a virtual display (xvfb) with a pinned PyQt6, in
 a new environment holding the plugin's built wheel and napari. It does what a person does: opens the
 image file in napari, adds the plugin's widget the way the Plugins menu does, sets the `full`
-profile and presses Run. It fails unless the scan outlined exactly the two codes of the sample in a
-new shapes layer, each labelled with its format and text. It then writes a PNG of the whole window
+profile and presses Run. It fails unless the scan outlined exactly the codes of the image in a new
+shapes layer, each labelled with its format and text. It then writes a PNG of the whole window
 (canvas, layer list, the plugin's form and napari's notification) and prints its size and SHA-256.
+
+The image is the mixed sample, or with --scene a photo of docs/assets/scenes, whose codes
+scenes.json gives. The pictures of the README are `--scene skincare --size 1440x800` in the two
+themes. For a scene the window also shows napari's own features table on the new layer, and the
+canvas is zoomed to the photo's whole height around its codes, as a scroll and a drag do.
 
 After the picture it opens two more files the same way: an image with no code, which must add no
 layer, and a broken PNG, which napari must refuse. Then it presses Run on what the plugin cannot
@@ -16,6 +21,7 @@ warning that says what to do, and no error. It sends nothing anywhere.
 """
 import argparse
 import hashlib
+import json
 import pathlib
 import sys
 import tempfile
@@ -25,24 +31,37 @@ from PIL import Image
 
 PLUGIN = "napari-qrcode-barcode-scanner"
 WIDGET = "Scan QR codes and barcodes"
-EXPECTED = ["QR Code: https://qrc-ai.com/76xMa", "Code 128: STOCK-4827"]
-SAMPLE = pathlib.Path(__file__).resolve().parents[3] / "fixtures" / "symbology" / "mixed-code128-qr.png"
+REPOSITORY = pathlib.Path(__file__).resolve().parents[3]
+SAMPLE = REPOSITORY / "fixtures" / "symbology" / "mixed-code128-qr.png"
+SAMPLE_CODES = [("qr_code", "https://qrc-ai.com/76xMa"), ("code128", "STOCK-4827")]
+SCENES = REPOSITORY / "docs" / "assets" / "scenes"
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=pathlib.Path, required=True)
-    parser.add_argument("--image", type=pathlib.Path, default=SAMPLE)
+    parser.add_argument("--scene", help="a photo named in scenes.json, instead of the mixed sample")
+    parser.add_argument("--scenes", type=pathlib.Path, default=SCENES, help="the folder of scenes.json")
+    parser.add_argument("--theme", choices=("dark", "light"), default="dark", help="napari's theme")
     parser.add_argument("--size", default="1440x900", help="the window's size, WIDTHxHEIGHT")
     args = parser.parse_args(argv)
     width, height = (int(part) for part in args.size.split("x"))
+    source, codes_of_source = SAMPLE, SAMPLE_CODES
+    if args.scene:
+        scenes = json.loads((args.scenes / "scenes.json").read_text(encoding="utf-8"))["scenes"]
+        scene = next(entry for entry in scenes if entry["name"] == args.scene)
+        source = args.scenes / scene["image"]["file"]
+        codes_of_source = [(code["symbology"], code["text"]) for code in scene["codes"]]
 
     import napari
+    from napari_qrcode_barcode_scanner._widget import format_name
     from napari.utils.notifications import NotificationSeverity, notification_manager
     from qtpy.QtCore import Qt
     from qtpy.QtTest import QTest
 
+    expected = [f"{format_name(symbology)}: {text}" for symbology, text in codes_of_source]
     viewer = napari.Viewer(title="napari: QR Code & Barcode Scanner", show=True)
+    viewer.theme = args.theme
     try:
         viewer.window.resize(width, height)
         dock, form = viewer.window.add_plugin_dock_widget(PLUGIN, WIDGET)
@@ -60,16 +79,31 @@ def main(argv=None) -> int:
             return image, viewer.layers[name] if name in viewer.layers else None, message
 
         form.profile.value = "full"
-        image, codes, message = scan(args.image)
+        image, codes, message = scan(source)
         found = [] if codes is None else [str(label) for label in codes.text.values]
-        want = f"{image.name}: 2 codes found. " + "; ".join(EXPECTED)
-        if found != EXPECTED or len(codes.data) != len(EXPECTED) or message != want:
-            print(f"capture: the scan labelled {found} and said {message!r}, want {EXPECTED} and {want!r}",
+        count = "1 code" if len(expected) == 1 else f"{len(expected)} codes"
+        want = f"{image.name}: {count} found. " + "; ".join(expected)
+        if found != expected or len(codes.data) != len(expected) or message != want:
+            print(f"capture: the scan labelled {found} and said {message!r}, want {expected} and {want!r}",
                   file=sys.stderr)
             return 1
         viewer.layers.selection.active = image
         viewer.reset_view()
-        QTest.qWait(200)
+        if args.scene:
+            # napari's own table of the codes layer: format and text of each code.
+            viewer.layers.selection.active = codes
+            table, _ = viewer.window.add_plugin_dock_widget("napari", "Features table widget")
+            QTest.qWait(300)
+            viewer.window._qt_window.resizeDocks([dock, table], [480, 480], Qt.Orientation.Horizontal)
+            viewer.window._qt_window.resizeDocks([dock, table], [1, 1000], Qt.Orientation.Vertical)
+            QTest.qWait(600)
+            rows, columns = image.data.shape[:2]
+            view_height, view_width = viewer.window._qt_viewer.canvas.size
+            viewer.camera.zoom = view_height / rows
+            half = min(view_width / viewer.camera.zoom, columns) / 2
+            middle = float(np.mean([np.asarray(shape)[:, -1].mean() for shape in codes.data]))
+            viewer.camera.center = (rows / 2, min(max(middle, half), columns - half))
+        QTest.qWait(600)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         pixels = viewer.screenshot(canvas_only=False, flash=False)
         Image.fromarray(np.asarray(pixels)[..., :3]).save(args.out, optimize=True)
@@ -82,7 +116,7 @@ def main(argv=None) -> int:
                 print(f"capture: an image with no code gave the layer {codes} and {message!r}", file=sys.stderr)
                 return 1
             broken = pathlib.Path(folder) / "broken.png"
-            broken.write_bytes(args.image.read_bytes()[:200])
+            broken.write_bytes(source.read_bytes()[:200])
             before = [layer.name for layer in viewer.layers]
             try:
                 viewer.open(broken, plugin="napari")

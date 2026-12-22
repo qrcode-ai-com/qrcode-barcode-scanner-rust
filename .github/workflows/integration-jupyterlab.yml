@@ -95,7 +95,7 @@ jobs:
       - name: Install Playwright for the page drivers
         working-directory: tests/wasm-browser
         run: npm ci
-      # The picture of the README is this one: receipt/scanner-panel.png.
+      # The page of this scan stays in the receipt; tests/capture_notebook.py takes the README picture.
       - name: The wheel in a new environment with JupyterLab, scanned through the panel
         env:
           QRSCAN_SCREENSHOT: ${{ github.workspace }}/receipt/scanner-panel.png
