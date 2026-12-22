@@ -162,12 +162,15 @@ puts the receipt in the export.
 ## Scan again later
 
 `published.json` in this folder records the index digest of the published
-image. The weekly `deep-checks` workflow runs `scan.py --published` from this
-folder: the same pinned scanner, with the database of that day, reads both
-platforms of the published image from the registry by that digest. A finding
-makes the run fail and its receipt lists it. Until 21 December 2026 that job
-scanned the published 0.13.0 image through the
-[0.13.0 recipe](../v0.13.0/README.md#scan-again-later).
+image. `scan.py --published` reads both platforms of that image again from the
+registry by that digest, with the same pinned scanner and the database of that
+day. A finding makes it fail and its receipt lists it.
+
+The weekly `deep-checks` workflow scans the newest image. Until 21 December 2026
+that was the 0.13.0 image, through the
+[0.13.0 recipe](../v0.13.0/README.md#scan-again-later). Since 22 December 2026 it is
+the 0.14.1 image, through the
+[0.14.1 recipe](../v0.14.1/README.md#scan-again-later).
 
 ## Release boundary
 
