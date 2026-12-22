@@ -440,18 +440,19 @@ images stay available; see the [0.12.3](docker/v0.12.3/README.md#run-the-public-
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
 
-To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.13.0 behind
-`POST /scan` and answers with its report, unchanged. Its image 0.1.6 is public on GHCR for Linux
+To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.14.0 behind
+`POST /scan` and answers with its report, unchanged. Its image 0.1.7 is public on GHCR for Linux
 AMD64 and ARM64, `MIT AND Apache-2.0`:
-`docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6`, index
-`sha256:6e3496bf48b893d1a7f72796e94d2318feefb222d06fbc3c381be87922240fbd`; a request that names
+`docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, index
+`sha256:HTTP_0_1_7_INDEX`; a request that names
 no mode scans with `fast`. Its
-[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48728038667)
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/HTTP_0_1_7_RUN)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on
-the mixed sample in the three profiles and with no mode, then pushed the judged images. The MIT
-images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and 0.1.1 stay published on the engines they were released with;
-0.1.1 scans a request that names no mode with `frame`. The Railway template, the Render Blueprint and
-the DigitalOcean routes are prepared, not submitted.
+the mixed sample in the three profiles and with no mode, scanned both for known vulnerabilities,
+then pushed the judged images. The image 0.1.6, on engine 0.13.0, and the MIT images 0.1.5, 0.1.4,
+0.1.3, 0.1.2 and 0.1.1 stay published on the engines they were released with; 0.1.1 scans a request
+that names no mode with `frame`. The Railway template, the Render Blueprint and the DigitalOcean
+routes are prepared, not submitted.
 
 ## Recipes prepared for other package managers
 

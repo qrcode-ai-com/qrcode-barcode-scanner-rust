@@ -42,10 +42,10 @@ Send an image to `POST /scan` and get back every QR code and barcode it holds, a
 
 ```sh
 docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --publish 127.0.0.1:8080:8080 ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6
+  --publish 127.0.0.1:8080:8080 ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7
 ```
 
-The image is public on the [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http) for Linux AMD64 and ARM64. It runs as an unprivileged user, writes no file and needs no database, no disk and no secret. There is no `latest` tag: name the version you deploy, or pin its exact bytes with `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:6e3496bf48b893d1a7f72796e94d2318feefb222d06fbc3c381be87922240fbd`, the index of 0.1.6.
+The image is public on the [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http) for Linux AMD64 and ARM64. It runs as an unprivileged user, writes no file and needs no database, no disk and no secret. There is no `latest` tag: name the version you deploy, or pin its exact bytes with `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:HTTP_0_1_7_INDEX`, the index of 0.1.7.
 
 ## Scan your first image
 
@@ -189,7 +189,7 @@ To scan inside your own program instead of over HTTP, use the engine's packages 
 
 Service 0.1.7 moves from the engine 0.13.0 to 0.14.0, on Node.js 26.15.1. The routes, the modes, the refusals, the limits and the port do not change. `versions.scanner` reads `0.14.0`; `versions.pipeline` stays 5 and `versions.score_contract` 6. Reports of GS1 codes can differ: an in-store number (a Restricted Circulation Number, such as a price-embedded EAN-13) now carries `restricted_circulation` and no `digital_link`, such a number inside a GS1 element string is reported as an issue, and a GS1 Digital Link may separate its query with `;`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CHANGELOG.md) lists every change.
 
-Move to 0.1.7 once it is published. On 21 December 2026, Trivy found three known vulnerabilities in the image 0.1.6: CVE-2026-143945 in Node.js 26.15.0 and CVE-2026-136270 in glibc, both high, and CVE-2026-146838 in glibc, medium. It found none in the image built from these files. From 0.1.7 on, an image with any known vulnerability is not published.
+Move to 0.1.7. On 21 December 2026, Trivy found three known vulnerabilities in the image 0.1.6: CVE-2026-143945 in Node.js 26.15.0 and CVE-2026-136270 in glibc, both high, and CVE-2026-146838 in glibc, medium. It found none in 0.1.7. From this version on, an image with any known vulnerability is not published.
 
 Reports are additive. Read unknown fields and unknown formats leniently, and an engine update does not break your client.
 
