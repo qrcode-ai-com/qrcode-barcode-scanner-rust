@@ -131,19 +131,18 @@
       "from": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
       "region": [0.18, 0.075, 0.82],
       "size": [720, 450],
-      "made": "163e7ce86b40bf635c08abee861cd8e1b55cafd45ef4cc339fd73d9d8616bedf"
+      "made": "0c673a43cb11e35c7474f75436747821e7dd9d16b10292802a177c6c602a7a9b"
     },
     "assets/joomla.webp": {
       "from": "integrations/joomla/listing-assets/module-visitor.png",
-      "region": [0.0, 0.0, 1.0],
       "size": [720, 450],
-      "made": "7d710d6563d5bf9755ed7a7a58788225b63deb5a3f93c4328107c223f107e551"
+      "made": "b23d5df25ab237310fe480a60507f54d9fec7d7b917e0ed597ca6ad13cab4c2f"
     },
     "assets/wordpress.webp": {
       "from": "integrations/wordpress/directory-assets/screenshot-1.png",
       "region": [0.148, 0.022, 0.703],
       "size": [720, 450],
-      "made": "759268fe9e0f7b2f28d506f84d5ea0b9bc5565b1ef747583fc45269e9e55b277"
+      "made": "18e52a6b076e6966354d4d36e1efa450d0ad248b38ef2399a74b7e1a4017defd"
     },
     "assets/canva-panel.webp": {
       "from": "integrations/canva/examples/packing-label/read-results.jpg",
@@ -160,31 +159,31 @@
     "assets/photoshop.webp": {
       "from": "integrations/photoshop-uxp/media/screenshot-light.png",
       "size": [720, 450],
-      "made": "75103a288f2fac3f9fb531f7bbbb42c8b2b69d9ce1e7b0360f429b4be2481579"
+      "made": "c4b9d5cb1873a1ba2b324c1fd60aaaf2e562769cf3e4f4af7e97f06d4881d432"
     },
     "assets/vscode.webp": {
       "from": "integrations/vscode/images/scan-result-light.png",
       "region": [0.156, 0.0, 0.843],
       "size": [720, 450],
-      "made": "992a75c95aaa5128de22e93d5ed64602c442a1489565a8ae488b0373833c3f54"
+      "made": "5e16cce0c052f050f0660586f554575a23ba369d238ae1cc435a957e074bcdfc"
     },
     "assets/obsidian.webp": {
       "from": "integrations/obsidian/media/scan-in-a-note.gif",
       "region": [0.213, 0.113, 0.786],
       "size": [720, 450],
-      "made": "427f1386df3a48bf45db2f1bbc1920016904247d9dcd4cda87e46df6a1793808"
+      "made": "33b31793bc41808d6188779f51246b8328cc2db83520430dd2c0d4f6c1976a22"
     },
     "assets/jupyterlab.webp": {
       "from": "integrations/jupyterlab/media/scanner-panel.png",
       "region": [0.199, 0.07, 0.625],
       "size": [720, 450],
-      "made": "8d870f7a7d6f2103689014eab17c90c8c7d9ac32a387e68193e983913dd0af08"
+      "made": "651193996c860f55a7edac64176f7fa3389a9bee222f0a8f02e0e8572837589b"
     },
     "assets/napari.webp": {
       "from": "integrations/napari/media/napari-window.png",
       "region": [0.208, 0.144, 0.666],
       "size": [720, 450],
-      "made": "01c7dfaebc62094b330b3cb15021b86e22bc4005597a32e3e2cd2301db5a9ccd"
+      "made": "5be558f31b3267fffc589f44d95d7e872b620111bff50000349fa43a8f4ab094"
     },
     "assets/comfyui.webp": {
       "from": "integrations/comfyui/media/check-a-qr-code.png",
