@@ -14,6 +14,20 @@ EDGE_COLOR = "#22d3ee"
 # What a reader measured, drawn as napari draws it. "unavailable" has no point to draw.
 SHAPE_TYPES = {"quad": "polygon", "segment": "line", "partial": "path"}
 MIN_POINTS = {"polygon": 3, "line": 2, "path": 2}
+# The names people read on a package, for the values the report writes.
+FORMATS = {
+    "qr_code": "QR Code", "micro_qr_code": "Micro QR Code", "rectangular_micro_qr_code": "rMQR Code",
+    "data_matrix": "Data Matrix", "aztec": "Aztec", "pdf417": "PDF417", "maxi_code": "MaxiCode",
+    "ean13": "EAN-13", "ean8": "EAN-8", "upc_a": "UPC-A", "upc_e": "UPC-E",
+    "code128": "Code 128", "code39": "Code 39", "code93": "Code 93", "codabar": "Codabar", "itf": "ITF",
+    "data_bar": "GS1 DataBar", "data_bar_expanded": "GS1 DataBar Expanded",
+    "data_bar_limited": "GS1 DataBar Limited", "telepen": "Telepen",
+}
+
+
+def format_name(symbology: str) -> str:
+    """The name of a format; a value this version does not know is shown as the report writes it."""
+    return FORMATS.get(symbology, symbology)
 
 
 def to_rgba(image) -> tuple[bytes, int, int]:
@@ -44,8 +58,9 @@ def to_rgba(image) -> tuple[bytes, int, int]:
 
 def summary(name: str, report: dict) -> str:
     """One line for napari's notification: what was read in which layer."""
-    found = [f"{row['symbology']}: {row['content']['text']}" for row in report["detections"]]
-    line = (f"{name}: {len(found)} code(s) found. " + "; ".join(found)) if found else f"{name}: no QR code or barcode found."
+    found = [f"{format_name(row['symbology'])}: {row['content']['text']}" for row in report["detections"]]
+    count = "1 code found" if len(found) == 1 else f"{len(found)} codes found"
+    line = f"{name}: {count}. " + "; ".join(found) if found else f"{name}: no QR code or barcode found."
     if report["trace"]["budget_exhausted"]:
         line += " The time budget cut the scan, so this result is not final."
     return line
@@ -53,7 +68,7 @@ def summary(name: str, report: dict) -> str:
 
 def shapes(report: dict) -> tuple[list[np.ndarray], list[str], dict[str, list[str]]]:
     """Each measured occurrence as a napari shape in (row, column) order, with its code's text."""
-    data, types, features = [], [], {"text": [], "symbology": []}
+    data, types, features = [], [], {"text": [], "symbology": [], "format": []}
     for row in report["detections"]:
         for occurrence in row.get("occurrences") or []:
             geometry = occurrence["geometry"]
@@ -65,6 +80,7 @@ def shapes(report: dict) -> tuple[list[np.ndarray], list[str], dict[str, list[st
             types.append(kind)
             features["text"].append(row["content"]["text"])
             features["symbology"].append(row["symbology"])
+            features["format"].append(format_name(row["symbology"]))
     return data, types, features
 
 
@@ -89,7 +105,8 @@ def scan_layer(image, profile: str = "fast", budget_ms: int = 0):
         "name": f"{image.name} codes",
         "shape_type": types,
         "features": features,
-        "text": {"string": "{symbology}: {text}", "color": EDGE_COLOR, "size": 12, "anchor": "upper_left"},
+        # Under the shape: a barcode is a line across its bars, so a label above it covers them.
+        "text": {"string": "{format}: {text}", "color": EDGE_COLOR, "size": 12, "anchor": "lower_left"},
         "edge_color": EDGE_COLOR,
         "face_color": "transparent",
         "edge_width": max(2.0, round(min(width, height) / 250, 1)),

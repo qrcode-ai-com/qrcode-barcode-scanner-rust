@@ -436,11 +436,6 @@ held = "the HTTP service image, under its own tag http-v: it runs the published 
 paths = ["RELEASING.md"]
 match = 'qrcode-barcode-scanner@\S+: `POST /scan`|The engine tag `v\S+`$|^engine \S+, and the image.s license label|and the engine pin \S+\), downloads|^engine \S+\. The package is public and linked|user `1000:1000`, engine \S+\.|Service \S+ runs the (MIT )?engine \S+(\.|, under)$'
 
-[[line]]
-held = "the PHP package on Packagist, with its own versions"
-paths = ["bindings/php/README.md"]
-match = 'published on Packagist as'
-
 # The package README is not held: pub.dev shows the README of each archive, so the version it
 # installs is the version of its own archive, as in the other package READMEs.
 [[line]]

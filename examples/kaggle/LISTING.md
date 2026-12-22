@@ -6,21 +6,14 @@ phone check, the sign-in and the push are the owner's. The engine repository's w
 `demos.yml` runs the same notebook from top to bottom on every change, with the same package and
 the same sample, and judges its three reports.
 
-## Decisions for the owner
+## Before the first push
 
-1. **Terms fit. Decided on 22 November 2026: (b).** Kaggle's terms limit the services to "your
-   own internal, personal, non-commercial use, and not on behalf of or for the benefit of any
-   third party", and allow one account per person, with no shared account. Options:
-   - (a) Publish from the owner's one personal account as an open-source tutorial, the notebook
-     linking only the source repository and the PyPI page, and the QR Code AI product links
-     staying in this repository's README. This was the earlier recommendation.
-   - **(b) Chosen.** Add the QR Code AI product links to the notebook and accept the terms risk.
-     The owner chose it on 22 November 2026: the listing is worth having only with the links and
-     the pictures. The notebook holds the ten QR Code AI links, six of them in its first cell with
-     the Ask AI links, and `tools/check_folder.py` refuses a notebook without them. The terms risk stays:
-     the notebook is published from one personal account and links a commercial product.
-   - (c) Skip Kaggle. The only option with no terms risk.
-2. **Licence notice.** Kaggle shows a public notebook as released under Apache 2.0. The notebook's
+1. **What the notebook does.** It installs the open-source package from PyPI, reads one sample image
+   and every image a reader adds, and removes the package. It links the source repository, the PyPI
+   page, ten QR Code AI pages and the Ask AI links; `tools/check_folder.py` refuses a notebook
+   without them. Read [Kaggle's terms](https://www.kaggle.com/terms) and
+   [community guidelines](https://www.kaggle.com/community-guidelines) before you publish it.
+2. **License.** Kaggle shows a public notebook as released under Apache 2.0. The notebook's
    own cells are project-authored MIT source in this repository; the engine 0.14.0 it installs
    from PyPI ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`, with
    the GS1 NOTICE), and no engine source is pasted in a cell. Publishing means
@@ -64,7 +57,7 @@ from the scanner's GitHub release tag, and decodes the sample inside the Kaggle 
 no Kaggle dataset, no secret and no file of the reader. A reader who forks it and adds an image
 runs the scan in their own Kaggle session.
 
-Pages a form may ask for, planned on the organization's site and live after the owner's review:
+Pages a form may ask for:
 
 - Privacy: `https://qrcode-ai-com.github.io/privacy/`
 - Terms: `https://qrcode-ai-com.github.io/terms/`
@@ -135,8 +128,7 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
    their `href`, the Apache 2.0 notice, and the environment image
    under **Logs**.
 7. Keep the receipt with the notebook URL, the version number, the Kaggle image, the engine
-   commit, the wheel identity and the link decision in the scanner workspace, outside this
-   repository.
+   commit and the wheel identity in the scanner workspace, outside this repository.
 
 ## Upkeep per release
 
