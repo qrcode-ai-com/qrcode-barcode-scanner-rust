@@ -11,7 +11,7 @@
 
 Read the QR codes and barcodes in any image you see in your browser. Right-click the image and choose **Scan this image**, or drop, paste or choose a file in the toolbar popup. You get the format and the exact text of each code, with a button to copy it. The image stays in your browser, and a link is never opened for you.
 
-![QR Code & Barcode Scanner in the toolbar popup: a QR code read as https://qrc-ai.com/76xMa and a Code 128 barcode read as STOCK-4827, from an image on a shop page](listing/images/screenshot-2-popup-1280x800.png)
+![The QR Code & Barcode Scanner popup in dark mode over a web page: it read the QR code of a violet Ondaluna concert poster as the link https://example.com/tickets, with Copy text and Open in a new tab](listing/images/screenshot-2-popup-1280x800.png)
 
 ## Install
 
@@ -194,7 +194,7 @@ npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIR
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit
 npm run test:reproduce      # rebuild from the source package and compare every archive
-npm run store-images        # capture the store pictures from build/chrome
+node listing/capture/store-images.mjs  # capture the store pictures from build/chrome
 npm run store-forms         # the folder to upload for each store, with every field
 npm run safari              # macOS with Xcode 26 or later: the unsigned Safari app
 ```

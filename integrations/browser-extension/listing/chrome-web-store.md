@@ -34,7 +34,8 @@ and [chromium-translations.json](chromium-translations.json).
 - **Store icon.** 128 × 128, with the artwork at 96 × 96 and 16 px of transparent margin, as the
   store asks.
 - **Screenshots.** One to five, at 1280 × 800 or 640 × 400. The four here are captured from the
-  real build by `npm run store-images`; every address in them is on example.com.
+  real build by `node listing/capture/store-images.mjs`, on the pages of invented sites whose
+  names end in `.example`.
 - **Name and summary.** The store reads them from the catalogs of the package, in 55 languages:
   45 and 132 characters at most, which `npm test` checks.
 - **Languages without links.** Fifteen languages have no page on qrcode-ai.com. Their
