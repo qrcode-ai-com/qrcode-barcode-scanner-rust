@@ -97,7 +97,7 @@ The file holds the static musl program of the 0.14.1 release, which asks for no 
 
 ## Update it
 
-The file carries update information, and its release holds a `.zsync` file. [AppImageUpdate](https://github.com/AppImage/AppImageUpdate) then downloads only the parts that changed. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+The file carries update information, and its release holds a `.zsync` file. [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) then downloads only the parts that changed. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
 
 ## Build it
 
