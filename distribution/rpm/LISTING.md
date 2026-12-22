@@ -75,7 +75,7 @@ sudo dnf copr remove OWNER/qrcode-barcode-scanner
 ## Steps
 
 1. **Owner in person.** A Fedora account has its own password; it offers neither GitHub nor Google. At `https://accounts.fedoraproject.org/`, **Register** asks for a user name, a first and a last name, an address and a box that says you are over 16, then sends a mail to confirm. The user name becomes the name every visitor types in place of `OWNER`. Then sign in at `https://copr.fedorainfracloud.org/`.
-2. Open `https://copr.fedorainfracloud.org/coprs/add/` and fill in the fields above.
+2. Open `https://copr.fedorainfracloud.org/coprs/OWNER/add/`, the **New Project** button of the home page, and fill in the fields above.
 3. In the project, open **Builds**, **New Build**, **From URLs**, and give the address of the spec. COPR downloads the three archives the spec names, and `%prep` checks their SHA-256.
 
    ```text
