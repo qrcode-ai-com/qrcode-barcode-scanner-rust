@@ -51,14 +51,14 @@ app.
 
 | Flag | Effect |
 | --- | --- |
-| `-PscannerVersion=0.11.0` | The exact JitPack version string to consume. |
+| `-PscannerVersion=0.14.0` | The exact JitPack version string to consume. |
 | `-PwithScanner=false` | The removal check: the app builds without the dependency. |
-| `-PjnaAar=5.13.0` | Add JNA's Android AAR explicitly and drop the transitive JNA jar. |
+| `-PjnaAar=5.17.0` | Add JNA's Android AAR explicitly and drop the transitive JNA jar. Only the version 0.11.0 needs it. |
 | `-PscannerRepo=<directory or URL>` | Resolve the binding from that Maven repository instead of JitPack. The binding's group resolves from that one repository only. |
 | `-PscannerGroup=io.github.qrcode-ai-com` | The group of the publication under test: the Maven Central bundle's. JitPack's `com.github.qrcode-ai-com` otherwise. |
 
 To run it by hand, copy the fixture into `app/src/main/assets/`, start an emulator and run
-`gradle :app:connectedDebugAndroidTest -PjnaAar=5.17.0` with Gradle 8.9 and JDK 17. No Gradle
+`gradle :app:connectedDebugAndroidTest` with Gradle 8.9 and JDK 17. No Gradle
 wrapper is committed.
 
 Read the state of a JitPack build only through

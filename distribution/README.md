@@ -382,8 +382,8 @@ a fresh engine 0.13.0.
 | Destination | Version | Platforms |
 | --- | --- | --- |
 | [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0) | 0.14.0 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-x86_64-pc-windows-msvc.zip), and source |
-| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.12.3 | macOS and GNU/Linux on ARM64/x64 |
-| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.12.3 | Windows x64 |
+| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.0 | macOS and GNU/Linux on ARM64/x64 |
+| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.0 | Windows x64 |
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0) | 0.13.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0) | 0.13.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
@@ -403,24 +403,12 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-The [Homebrew consumer run](https://github.com/qrcode-ai-com/homebrew-tap/actions/runs/47014081380)
-installed `qrscan` 0.12.3 from the public tap on macOS and GNU/Linux, ARM64 and x64, ran
-`brew test`, read the QR code and the Code 128 `STOCK-4827` together in `fast`, `frame`
-and `full`, and uninstalled it. The
-[Scoop Windows run](https://github.com/qrcode-ai-com/scoop-bucket/actions/runs/47014093193)
-did the same from the public bucket on Windows x64.
 For direct downloads, follow the [CLI archive and checksum guide](cli/README.md#download-and-verify).
 
-For Debian or Ubuntu, download the `.deb` for your architecture from the
-[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0).
-Check the accompanying SHA-256, then run
-`sudo apt install ./qrcode-barcode-scanner_0.13.0-1_amd64.deb` or substitute
-the arm64 file. The [Debian package recipe](debian/README.md) documents the
-build and removal. On 10 December 2026, fresh installs of these public
-assets, downloaded signed out, passed the destination acceptance contract (the
-mixed scan in `fast`, `frame` and `full`, then removal) in Debian 12 and
-Ubuntu 24.04 containers with no network, for both architectures; the amd64
-containers ran under emulation.
+On Debian and Ubuntu, download the `.deb` for your architecture from the
+[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0),
+check its SHA-256 and install it with `sudo apt install ./FILE.deb`. The
+[Debian and Ubuntu page](debian/README.md) gives the exact commands.
 
 On Arch Linux, clone the
 [`qrcode-barcode-scanner-bin` AUR recipe](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin)
@@ -432,26 +420,15 @@ package it describes, read both codes in all three profiles, and removed it.
 The 0.14.0 recipe adds aarch64. On 21 December 2026 it built and read both codes in
 containers of each architecture.
 
-On Fedora 44, download the [RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0),
-verify its SHA-256, then run
-`sudo dnf install ./qrcode-barcode-scanner-0.13.0-1.fc44.x86_64.rpm` or use the
-aarch64 file. The [Fedora recipe](rpm/README.md) documents how to rebuild it.
-On 10 December 2026, fresh installs of the public downloads, signed out, passed
-the destination acceptance contract (the mixed scan in `fast`, `frame` and
-`full`, then removal) in Fedora 44 containers with no network, on both
-architectures; the x86_64 container ran under emulation. COPR follows its own
-publication process.
+On Fedora 44, install the RPM for your architecture from the
+[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0).
+The [Fedora page](rpm/README.md) gives the exact command and says how to rebuild the file.
 
-On any other GNU/Linux system, download the AppImage for your architecture from the
-[AppImage release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0):
-one file that runs `qrscan` with nothing to install. Check it against the accompanying SHA-256
-list, make it executable and run it. The [AppImage recipe](appimage/README.md) documents the
-build and the route for hosts without FUSE. The [public files](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48572652857),
-downloaded signed out, passed the mixed scan on an Ubuntu 22.04 runner and, with no network, on
-AlmaLinux 8, Ubuntu 22.04 and Fedora containers, for both architectures. The
-[AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it since
-20 November 2026; its record still describes an earlier file, which it read on
-3 December 2026, until the catalogue tests the entry again.
+On any other Linux system, the
+[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0)
+is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
+gives the commands, for hosts without FUSE too. The
+[AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
 
 For containers, use the [public GHCR image 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
 on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.14.0/README.md#run-the-public-image)
@@ -478,44 +455,39 @@ the DigitalOcean routes are prepared, not submitted.
 
 ## Recipes prepared for other package managers
 
-These recipes package the 0.11.0 CLI for other systems. Each one pins the v0.11.0 release by the
-SHA-256 of its checksum list, and its checks run in this repository. The Termux recipe builds the
-0.14.0 source archive instead, and its update function follows each later CLI release. The Glama
-container and the MCP Bundle hold the published MCP server instead, with the engine it was released on,
-each package pinned by its npm integrity. None of these destinations serves the scanner yet, except
+These recipes package the 0.14.0 command line program, or the WebAssembly engine for JSR, for other
+systems. Each one pins the files of the public release by SHA-256 and moves with it, and this
+repository builds and tests it. The Termux User Repository serves its package. The others are not in
+their registry yet; each recipe page says how to install the scanner on that system today.
+
+The Glama container and the MCP Bundle hold the published MCP server instead, with the engine it was
+released on, each package pinned by its npm integrity. Both are public:
 Glama, which lists the MCP server since 20 November 2026, the MCP Bundle, whose 0.3.7 file is on
 the release [`mcpb-v0.3.7`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.7) since 11 December 2026, its 0.3.6 file on
 the release [`mcpb-v0.3.6`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.6) since 3 December 2026, its 0.3.5 file on
 the release [`mcpb-v0.3.5`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.5) since 1 December 2026, its 0.3.4 file on
 the release [`mcpb-v0.3.4`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.4) since 27 November 2026, its 0.3.3 file on
 the release [`mcpb-v0.3.3`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.3) since 25 November 2026 and its 0.3.2 file
-on the release [`mcpb-v0.3.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.2) since 24 November 2026, and the Termux User Repository, which
-serves the CLI package since its maintainer merged the pull request on 26 November 2026. Four
-destinations received pull requests (conda-forge two, one per recipe). The two conda-forge pull
-requests wait for review by their maintainers, TUR merged its pull request, and the MacPorts and
-MSYS2 pull requests were closed unmerged. The other nine are prepared. Each recipe README says what its registry
-still needs, usually an account or a review in that registry.
+on the release [`mcpb-v0.3.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.2) since 24 November 2026.
 
 | Destination | Recipe | State | Checked here |
 | --- | --- | --- | --- |
 | Snap Store | [snap](snap/README.md) | prepared | packed, installed and judged on amd64 and arm64 |
 | Artifact Hub | [artifacthub](artifacthub/README.md) | prepared | index composed against the pinned GHCR digests |
-| JSR | [jsr](jsr/README.md) | prepared | `jsr publish --dry-run` and a Deno scan of the staged module |
+| JSR | [jsr](jsr/README.md) | prepared | staged, dry-run and scanned with Deno |
 | Glama | [glama](glama/README.md) | [listed](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp) | MCP container built and judged offline on amd64 and arm64 |
 | MCP Bundle for Claude for macOS and Windows | [mcpb](mcpb/README.md) | [released: 0.3.7](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.3.7) | `mcpb.yml` builds the MCP Bundle twice to the same bytes, runs `mcpb validate` and drives its server over MCP stdio on Linux, macOS and Windows runners and offline in glibc and musl containers |
-| conda-forge | [conda-forge](conda-forge/README.md) | submitted: [CLI](https://github.com/conda-forge/staged-recipes/pull/35745), [Python](https://github.com/conda-forge/staged-recipes/pull/35746) | recipe schema and the test script against the published wheel |
-| Nixpkgs | [nix](nix/README.md) | prepared | evaluated against nixos-unstable, with the crate hash recorded |
-| openSUSE Build Service | [obs](obs/README.md) | prepared | `rpmspec`, `rpmlint` and the service file |
-| Launchpad PPA | [ppa](ppa/README.md) | prepared | source package built with `debuild -S`, then `lintian` |
-| Alpine Linux | [alpine](alpine/README.md) | prepared | `apkbuild-lint`, `abuild sanitycheck` and `abuild fetch verify` |
+| conda-forge | [conda-forge](conda-forge/README.md) | under review: [CLI](https://github.com/conda-forge/staged-recipes/pull/35745), [Python](https://github.com/conda-forge/staged-recipes/pull/35746) | both recipes built and tested with `rattler-build` on Linux |
+| Nix | [nix](nix/README.md) | a flake of this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Linux, x86_64 and aarch64 |
+| openSUSE | [obs](obs/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Tumbleweed, `rpmlint` |
+| Ubuntu PPA | [ppa](ppa/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Ubuntu 24.04 without network, `lintian` |
+| Alpine Linux | [alpine](alpine/README.md) | under review: [merge request](https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/114396) | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on edge, x86_64 and aarch64 |
 | Termux User Repository | [termux](termux/README.md) | [merged: in TUR](https://github.com/termux-user-repository/tur/pull/3114) | the termux-packages linter |
-| MacPorts | [macports](macports/README.md) | [closed unmerged](https://github.com/macports/macports-ports/pull/36975) | Portfile tests, with the crate list equal to `Cargo.lock` |
-| FreeBSD ports | [freebsd](freebsd/README.md) | prepared | crates and distinfo equal to `Cargo.lock`, port variables read by `bmake` |
-| MSYS2 | [msys2](msys2/README.md) | [closed unmerged](https://github.com/msys2/MINGW-packages/pull/33763) | `makepkg-mingw --printsrcinfo` for three environments and `--verifysource` |
+| MacPorts | [macports](macports/README.md) | a port to install from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on macOS 15 |
+| FreeBSD | [freebsd](freebsd/README.md) | a port to install from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on FreeBSD 15 |
+| MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
-No Rust build of these recipes ran here: each registry compiles the package in its own builders.
-
-The [Wasmer package](wasmer/README.md) is compiled here instead: `wasmer.yml` builds qrscan for
+The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
 WASI (`wasm32-wasip1`) from the source of tag v0.13.0, twice to the same module, and runs it under
 Wasmer on the shared truth set beside the native 0.13.0 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not

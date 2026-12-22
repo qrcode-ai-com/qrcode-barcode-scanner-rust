@@ -1,0 +1,3 @@
+# What the examples on the pages import. check.py runs them with these versions.
+qrcode-barcode-scanner==0.14.0
+pillow==13.0.0

@@ -1,9 +1,9 @@
 #!/usr/bin/make -f
 # Builds qrscan offline from the release source archive and the vendored crates of its
-# Cargo.lock (the orig-vendor component). Ubuntu 24.04 and 26.04 ship rustc 1.91 as the
-# versioned rustc-1.91 and cargo-1.91 packages; the crate needs 1.88 or newer.
+# Cargo.lock (the orig-vendor component). Ubuntu 24.04 and 26.04 ship rustc 1.97 as the
+# versioned rustc-1.97 and cargo-1.97 packages; the crate needs 1.95 or newer.
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-export PATH := /usr/lib/rust-1.91/bin:$(PATH)
+export PATH := /usr/lib/rust-1.97/bin:$(PATH)
 export CARGO_HOME := $(CURDIR)/debian/cargo-home
 # Keep the workspace release profile: it checks integer overflow in the rxing reader, and the
 # engine catches reader panics, so panic=abort must never be set.

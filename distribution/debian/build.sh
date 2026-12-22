@@ -68,7 +68,7 @@ retain upstream third-party notices and licenses.
 
 Corresponding source for the executable and its build inputs is identified
 in SOURCE.md and build-info.json. The release source archive is available at:
-https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
+https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
 COPYRIGHT
 
 gzip -n -9 >"$docdir/changelog.Debian.gz" <<'CHANGELOG'
@@ -76,7 +76,7 @@ qrcode-barcode-scanner (0.14.0-1) stable; urgency=medium
 
   * Package the official QR Code & Barcode Scanner 0.14.0 Linux CLI.
 
- -- QR Code AI <contact@qrcode-ai.com>  Mon, 14 Dec 2026 23:21:02 +0000
+ -- QR Code AI <contact@qrcode-ai.com>  Mon, 14 Dec 2026 09:21:38 +0000
 CHANGELOG
 
 installed_size=$(find "$root/usr" -type f -printf '%s\n' \
@@ -90,7 +90,7 @@ Architecture: $architecture
 Maintainer: QR Code AI <contact@qrcode-ai.com>
 Depends: libc6 (>= 2.28)
 Installed-Size: $installed_size
-Homepage: https://qrcode-ai.com/
+Homepage: https://qrcode-ai.com/en-US/qr-code-scanner/cli
 Description: offline QR code and barcode scanner
  qrscan decodes QR codes and barcodes from images and reports results as JSON.
  It also provides scannability diagnostics for QR codes.

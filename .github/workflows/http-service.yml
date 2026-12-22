@@ -1,11 +1,12 @@
 name: HTTP service
 
 # The scanner HTTP service of distribution/http, on GitHub-hosted runners. unit runs its tests on
-# the published engine 0.13.0 and the stagers' self-tests. image stages the tree that the
+# the published engine 0.14.0 and the stagers' self-tests. image stages the tree that the
 # service's own repository holds (scripts/stage-http-satellite.py), builds the image from it on
 # each architecture and saves it. consume runs each saved image fresh, read-only, with no route
 # out of an internal network, judges it from a second container (fast, frame and full, raw and
-# multipart, exact payloads, every refusal) and removes it. rehearse publishes both images to a
+# multipart, exact payloads, every refusal), removes it, then scans it with a pinned Trivy and refuses
+# any known vulnerability. rehearse publishes both images to a
 # local registry exactly as the tag does and pulls them back. hosts checks each deploy host's file
 # against the schema the host publishes and runs the judged image as that host runs it (its PORT,
 # its variables, the memory and CPU of its plan), judged the same way. On an http-v* tag only,
@@ -130,6 +131,14 @@ jobs:
         run: |
           python3 scripts/http-service-release.py consume --images "$PWD/images" --architecture "$ARCHITECTURE" \
             --fixture fixtures/symbology/mixed-code128-qr.png --receipt "$PWD/consumed/$ARCHITECTURE.json"
+      # Any known vulnerability refuses the image: a package of the base with a fix means a newer
+      # digest of the base. publish and rehearse accept only an image with this receipt.
+      - name: Scan the same image for known vulnerabilities
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          python3 scripts/http-service-release.py scan --images "$PWD/images" --architecture "$ARCHITECTURE" \
+            --receipt "$PWD/consumed/scan-$ARCHITECTURE.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: http-consumed-${{ matrix.architecture }}

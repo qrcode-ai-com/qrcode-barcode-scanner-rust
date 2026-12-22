@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.6
+
+- The node now shows its result in the graph: one line for each image, then whether the expected text was found. In earlier versions the outputs were right, but the graph showed nothing after a run.
+- A second workflow, **check-a-qr-code**, joins **verify-a-product-label** in the template browser. Both have a picture.
+- The template browser no longer lists **scan-mixed-fixture**, a file made for the ComfyUI API that the browser could not open. It is now `api/scan-mixed-fixture.json`.
+- Engine 0.14.0, published under `MIT AND Apache-2.0`. It gives up faster on unreadable patterns, and the report says when an EAN or UPC number is reserved for use inside a company or a region, so it is not a product's GTIN.
+- Runs on ComfyUI 0.3.75 or later.
+
+## 0.1.5
+
+- In-app help for the node, an example workflow and three sample images. Engine 0.13.0.
+
+## 0.1.4
+
+- Engine 0.13.0, published under `MIT AND Apache-2.0`. Each detection in the report states its ISO/IEC 15424 symbology identifier, and GS1 DataBar Limited is read.
+
+## 0.1.3
+
+- Engine 0.12.3, MIT.
+
+## 0.1.2
+
+- Engine 0.12.1, MIT.
+
+## 0.1.1
+
+- Engine 0.12.0, MIT.
+
+## 0.1.0
+
+- First version: read every QR code and barcode of an image batch, and compare the result with an expected text. Engine 0.11.0, published under AGPL-3.0-or-later.

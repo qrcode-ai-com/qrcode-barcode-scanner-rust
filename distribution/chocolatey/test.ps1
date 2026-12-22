@@ -27,7 +27,7 @@ if ((Get-Command qrscan.exe -CommandType Application -ErrorAction SilentlyContin
 }
 
 $fixture = Join-Path $work 'mixed codes.png'
-Invoke-WebRequest 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner/2cf442052d9c0da247a7e80f6f87db4a28c0314a/fixtures/symbology/mixed-code128-qr.png' -OutFile $fixture
+Invoke-WebRequest 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/2cf442052d9c0da247a7e80f6f87db4a28c0314a/fixtures/symbology/mixed-code128-qr.png' -OutFile $fixture
 if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash -ine $fixtureSha) {
     throw 'Mixed-symbol fixture SHA-256 mismatch.'
 }

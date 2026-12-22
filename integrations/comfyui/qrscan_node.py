@@ -58,7 +58,7 @@ def batch(images):
 
 
 def summary(index, report):
-    """One line per image for the node's own display."""
+    """One line per image for the node's own display (web/scan-result.js shows it in the graph)."""
     found = report["detections"]
     if found:
         listed = ", ".join(f"{row['symbology']} {row['content']['text']!r}" for row in found)
@@ -68,6 +68,17 @@ def summary(index, report):
     if report["trace"].get("budget_exhausted"):
         line += " (the time budget cut the scan: raise budget_ms, or set it to 0)"
     return line
+
+
+def verdict(expected_text, reports):
+    """Whether every image holds the expected text, as (matches, the line that says so)."""
+    missing = [str(index + 1) for index, report in enumerate(reports)
+               if all(row["content"]["text"] != expected_text for row in report["detections"])]
+    if len(reports) == 1:
+        where = "not found" if missing else "found"
+    else:
+        where = f"missing from image {', '.join(missing)}" if missing else f"found in all {len(reports)} images"
+    return not missing, f"expected {expected_text!r}: {where}"
 
 
 class ScanCodes:
@@ -130,12 +141,12 @@ class ScanCodes:
             except ValueError as error:
                 raise ValueError(f"image {index + 1} of the batch: {error}") from error
         texts = [row["content"]["text"] for report in reports for row in report["detections"]]
+        lines = [summary(index, report) for index, report in enumerate(reports)]
         if expected_text:
-            matches = all(any(row["content"]["text"] == expected_text for row in report["detections"])
-                          for report in reports)
+            matches, line = verdict(expected_text, reports)
+            lines.append(line)
         else:
             matches = all(report["detections"] for report in reports)
-        lines = [summary(index, report) for index, report in enumerate(reports)]
         return {
             "ui": {"text": ["\n".join(lines)]},
             "result": ("\n".join(texts), json.dumps(reports, ensure_ascii=False), bool(matches and reports),
