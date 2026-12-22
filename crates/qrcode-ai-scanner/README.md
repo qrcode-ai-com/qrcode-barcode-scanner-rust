@@ -34,7 +34,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let report = Scanner::default().scan(ImageInput::encoded(&image))?;
 
     for code in &report.detections {
-        println!("{} {}", code.symbology.name(), code.content.text);
+        // Escaped: a stranger wrote this text, and it can hold terminal control sequences.
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
     }
     Ok(())
 }

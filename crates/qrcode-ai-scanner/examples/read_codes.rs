@@ -24,7 +24,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         for code in &report.detections {
             let name = code.symbology.name();
-            println!("{path}: {name} {}", code.content.text);
+            // A stranger wrote this text: escaped, it cannot send control sequences to the terminal.
+            println!("{path}: {name} {}", code.content.text.escape_debug());
             for copy in &code.occurrences {
                 let points: Vec<String> = copy
                     .geometry

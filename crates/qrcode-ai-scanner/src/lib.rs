@@ -165,7 +165,8 @@ impl Scanner {
     /// let image = std::fs::read("label.png")?;
     /// let report = Scanner::default().scan(ImageInput::encoded(&image))?;
     /// for code in &report.detections {
-    ///     println!("{} {}", code.symbology.name(), code.content.text);
+    ///     // escaped: a stranger wrote this text, and it can hold terminal control sequences
+    ///     println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
     /// }
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
