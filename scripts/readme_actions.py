@@ -46,6 +46,8 @@ def question(title, source_url, links=(), scope='scanner', status='', context=''
              'qrcodeai': f'{title}, part of QR Code AI, the connected product'}
     if scope not in about:
         raise ValueError('Unknown product scope')
+    # A first paragraph that introduces a list or an example ends with a colon, and neither follows here.
+    context = re.sub(r'\s*:\s*$', '.', context)
     sources = list(dict.fromkeys([public_url(source_url), *(public_url(url) for url in links)]))
     if len(sources) > 8:
         raise ValueError('Too many public context links')

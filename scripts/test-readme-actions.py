@@ -181,6 +181,15 @@ class ReadmeActions(unittest.TestCase):
         with self.assertRaises(ValueError):
             question('Scanner', 'https://qrcode-ai.com/', ask='Tell me about it.')
 
+    def test_a_context_that_introduces_an_example_ends_with_a_period(self):
+        prompt = question('Scanner', 'https://qrcode-ai.com/', context='Use one of these packages: import that one:')
+        self.assertIn('Use one of these packages: import that one. Read the public pages below first', prompt)
+        kept = question('Scanner', 'https://qrcode-ai.com/', context='It reads codes. Offline.')
+        self.assertIn('It reads codes. Offline. Read the public pages below first', kept)
+        for path in builder.maintained_readmes():
+            with self.subTest(path=path):
+                self.assertNotIn(': Read the public pages', builder.prompt_of(path, (ROOT / path).read_text()))
+
     def test_package_pages_carry_the_ten_targets_and_every_format(self):
         """What a registry shows of a package: each QR Code AI page in a sentence, each code family."""
         for path, page in PACKAGE_PAGES.items():
