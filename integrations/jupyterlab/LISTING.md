@@ -119,13 +119,24 @@ of a PyPI release cannot change after its upload.
 
 ## Screenshot
 
-![The QR Code & Barcode Scanner panel in JupyterLab beside the file browser: the sample image scanned with the full profile lists a QR code with https://qrc-ai.com/76xMa and a Code 128 barcode with STOCK-4827](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
+![A QR code and barcode scanner in JupyterLab: a notebook shows the photo of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
 
-`media/scanner-panel.png` is a real JupyterLab 4.7.0 in Chromium, 1360 by 860 at device scale 2, with
-this version's wheel, bundling engine 0.14.1, installed in a new environment. The workflow
-`integration-jupyterlab` takes the same picture on every pull request, in Chrome: `tests/file-browser.mjs` right-clicks the
-sample in the file browser, chooses **Scan for QR codes and barcodes**, switches the profile to
-`full`, checks that both codes are listed and saves the page.
+`media/scanner-panel.png` is a real JupyterLab 4.7.0 in Chrome with the published version 0.1.4,
+1440 by 920 at device scale 2; `media/scanner-panel-dark.png` is the same page in JupyterLab Dark,
+which the README shows to readers in a dark page. The photo is the scene `market` of
+`docs/assets/scenes`. `tests/capture_notebook.py` runs the notebook, right-clicks the photo in the
+file browser, chooses **Scan for QR codes and barcodes**, switches the profile to `full`, checks the
+five codes and moves the panel beside the notebook. To take both again, in an environment with
+JupyterLab, pandas and the extension, after `npm ci` in `tests/wasm-browser`:
+
+```sh
+python tests/capture_notebook.py out
+pngquant --quality 75-96 --speed 1 --strip --force --output media/scanner-panel.png out/scanner-panel-light.png
+pngquant --quality 75-96 --speed 1 --strip --force --output media/scanner-panel-dark.png out/scanner-panel-dark.png
+```
+
+The workflow `integration-jupyterlab` drives this version's wheel in the same way on every pull
+request, with the mixed sample (`tests/file-browser.mjs`), and keeps its page as a receipt.
 
 ## The owner's steps
 
