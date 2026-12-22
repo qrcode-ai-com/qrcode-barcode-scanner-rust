@@ -41,6 +41,7 @@ on:
       - scripts/destination-acceptance.py
       - scripts/consumer_truth.py
       - scripts/flutter-precompiled.py
+      - scripts/ios-simulator-drive.py
       - scripts/pubdev-resolution.py
       - distribution/acceptance/**
       - scripts/packed-cli-consumer.py
@@ -71,6 +72,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/destination-acceptance.py --self-test
+      - run: python3 scripts/ios-simulator-drive.py --self-test
 
   released-cli:
     name: Released CLI · ${{ matrix.target }}
@@ -974,15 +976,20 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
               env.write(f"SIMULATOR_UDID={device['udid']}\nSIMULATOR={device['name']} simulator, iOS {ios['version']}\n")
           PY
+      # `flutter drive` sometimes hangs after the build, before the app answers. The program stops it
+      # after 8 minutes (a pass takes 4 to 7), prints what the simulator says about the app, boots
+      # the simulator again and tries once more. A scan that fails is not run again.
       - name: Scan the mixed fixture on the iOS simulator through the package
         timeout-minutes: 30
         run: |
           set -euo pipefail
           . "$RUNNER_TEMP/no-rust.sh"
           cd "$APP"
-          QRSCAN_REPORTS="$RUNNER_TEMP/reports" flutter drive -d "$SIMULATOR_UDID" \
-            --driver test_driver/acceptance.dart --target integration_test/acceptance.dart 2>&1 \
-            | tee "$RUNNER_TEMP/pubdev/drive.log"
+          QRSCAN_REPORTS="$RUNNER_TEMP/reports" python3 "$GITHUB_WORKSPACE/scripts/ios-simulator-drive.py" run \
+            --udid "$SIMULATOR_UDID" --app pubdevConsumer --limit 480 \
+            --reports "$RUNNER_TEMP/reports" --logs "$RUNNER_TEMP/pubdev" -- \
+            flutter drive -d "$SIMULATOR_UDID" \
+            --driver test_driver/acceptance.dart --target integration_test/acceptance.dart
       - name: Judge the three reports
         run: |
           set -euo pipefail
