@@ -92,8 +92,9 @@ inside the session's Python process, and the one after reads the report it retur
 | Step | Result |
 | --- | --- |
 | Install | `qrcode-barcode-scanner==0.14.1`. The package has no dependency. |
-| Scan a QR code and a barcode | One sample image, downloaded from the release tag and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
+| Scan a QR code and a barcode | A picture of a parcel, downloaded from the source repository and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
 | Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
+| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
 | Scan your own image | Set a file name and run the cell. |
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes. |
 | Other outcomes | A white image gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
@@ -189,8 +190,8 @@ notebook alone, the install cell installs it.
 
 ## Update it for a release
 
-Three places hold the version: the notebook's install cell and its `VERSION`,
-`binder/requirements.txt`, and the sample's address. The notebook also lists the SHA-256 of the
+Three places hold the version: the notebook's install cell, its `VERSION`, and
+`binder/requirements.txt`. The notebook also lists the SHA-256 of the
 native module inside each published wheel: unpack each wheel of the new version and hash its
 `.so` or `.pyd` file. `binder/requirements.txt` lists the SHA-256 of each wheel, as PyPI shows it.
 

@@ -12,7 +12,7 @@
 A Kaggle notebook that reads QR codes and barcodes with the open-source Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1. It installs the package from PyPI, scans a label that holds a QR code and a Code 128 barcode, saves the reports as JSON, and reads every image you add to your copy.
 
 <p align="center">
-  <img src="media/notebook-run.png" alt="The notebook after a run: the install cell, the sample label with its QR code and its Code 128 barcode, and the two lines the scan prints, qr_code https://qrc-ai.com/76xMa and code128 STOCK-4827" width="100%">
+  <img src="media/notebook-run.webp" alt="The notebook after a run in JupyterLab: a few lines of Python scan a yellow parcel with a QR code and a Code 128 barcode, and print qr_code https://qrc-ai.com/76xMa and code128 STOCK-4827" width="100%">
 </p>
 
 [`qrcode-barcode-scanner-demo.ipynb`](qrcode-barcode-scanner-demo.ipynb) stores the results of one run, so you can read them here before you run anything. On Kaggle, the images are read in the Kaggle session, not on your computer.
@@ -28,8 +28,9 @@ To test the notebook with a value you know, make a [QR code for a link](https://
 | Step | Result |
 | --- | --- |
 | Install | `%pip install qrcode-barcode-scanner==0.14.1`. The package has no dependency. |
-| Scan a QR code and a barcode | One sample image, downloaded from the release tag `v0.14.1` and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
+| Scan a QR code and a barcode | A picture of a parcel, downloaded from the source repository and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
 | Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
+| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes, each once, with the time budget off and its flag printed as `False`. |
 | Save the reports | `scan-reports/fast.json`, `frame.json` and `full.json` in the working folder: on Kaggle, `/kaggle/working`, shown under the notebook's **Output**. |
 | Scan your own images | Every image you added to your copy as an input, up to one hundred. |
@@ -97,9 +98,9 @@ own images links the four others.
 
 ## Update it for a release
 
-Four places hold the version: the install cell, the sample's tag, the `VERSION` and module table of
-the cell that checks the wheel, and [`requirements.txt`](requirements.txt), which lists the SHA-256
-of each wheel. The first and last text cells also link the version's pages. Then store the outputs of one run with
+Three places hold the version: the install cell, the `VERSION` and module table of the cell that
+checks the wheel, and [`requirements.txt`](requirements.txt), which lists the SHA-256 of each wheel.
+When the parcel picture changes, its SHA-256 in the second code cell changes with it. The first and last text cells also link the version's pages. Then store the outputs of one run with
 `scripts/check-demo-notebook.py save`, as the README of `examples/notebooks/` shows. The owner pushes the
 notebook again from a shell that is signed in to Kaggle.
 
@@ -108,7 +109,7 @@ notebook again from a shell that is signed in to Kaggle.
 The workflow [`demos.yml`](../../.github/workflows/demos.yml) checks the committed folder with
 [`tools/check_folder.py`](tools/check_folder.py): the metadata fields and values, the slug
 against the title, a notebook that stores one complete run, the install pin equal to
-[`requirements.txt`](requirements.txt), the sample read from the matching release tag, and the first cell's
+[`requirements.txt`](requirements.txt), the sample with the SHA-256 of the repository's copy, and the first cell's
 links to PyPI and the source, its ten QR Code AI links in sentences and its one Ask AI block. It
 then runs the notebook from top to bottom on Python 3.13, the Python of Kaggle's
 image, in a new virtual environment with
@@ -143,7 +144,7 @@ The notebook passes the image's bytes to the engine, which runs in the notebook'
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
+The picture is a recorded scan of the first sample, a parcel whose label holds a QR code and a Code 128 barcode.
 Both come back in one report, each with its format, its exact text and the place where the engine
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
