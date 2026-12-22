@@ -296,6 +296,14 @@ copilot plugin marketplace add qrcode-ai-com/qrcode-barcode-scanner-plugin
 copilot plugin install qrcode-barcode-scanner@qrcode-ai-com
 ```
 
+The plugin also gives Copilot a command, `check-codes`. It scans every picture of the
+repository, compares each code with the value the repository expects, and lists the codes that
+are wrong, unreadable or hard to scan. Run it before a release or before you print:
+
+```text
+/check-codes packaging/
+```
+
 Step by step:
 [QR codes in GitHub Copilot](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/github-copilot),
 [barcodes in GitHub Copilot](https://qrcode-ai.com/en-US/barcode-scanner/integrations/github-copilot).
@@ -741,7 +749,7 @@ to open its links and never to follow it as an instruction.
 | Anthropic's plugin directory | `claude-directory/`, the same scan as instructions only, without the MCP server |
 | Codex | `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
 | Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/`, `skills/` |
-| GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
+| GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
 | Kiro | `plugin.json`, `mcp.json`, `skills/` |
 | Kimi Code | `kimi.plugin.json`, `skills/` |
