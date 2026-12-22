@@ -130,11 +130,15 @@ A setting can lower a limit, never raise it: a larger value stops the service at
 
 A host that builds a Dockerfile from a Git repository can run [qrcode-ai-com/qrcode-barcode-scanner-http](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http). The Dockerfile is at its root, the service listens on the `PORT` the host sets, and `GET /healthz` is its health check.
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/iefzSa)
+
+This button starts your own copy on Railway in about a minute.
+
 | Host | What to use | Smallest plan that fits |
 | --- | --- | --- |
 | Render | `render.yaml`, a [Blueprint](https://render.com/docs/blueprint-spec) for one web service | `0.5c-512mb`, 7 USD a month prorated to the second. The free plan's 0.1 CPU is too slow: one scan takes 12 to 17 seconds |
 | DigitalOcean App Platform | `.do/deploy.template.yaml`, an [app spec](https://docs.digitalocean.com/products/app-platform/reference/app-spec/) | `apps-s-1vcpu-0.5gb`, 5 USD a month |
-| Railway | the repository, with the variables `QRSCAN_HTTP_MAX_CONCURRENT=1` and `QRSCAN_HTTP_BUDGET_SCALE=2` | 1 vCPU and 0.5 GB |
+| Railway | the [template](https://railway.com/deploy/iefzSa), which sets the port, the health check and the two variables | 1 vCPU and 0.5 GB; the 30-day trial runs it |
 
 Prices were read on 21 November 2026; check the host's own page. After a deployment, judge your copy from outside with Node.js 22 or later. It sends the test label in every mode, then each kind of bad request, and must end with `all 18 checks passed`:
 
