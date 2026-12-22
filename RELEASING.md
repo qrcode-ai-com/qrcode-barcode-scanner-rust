@@ -1271,7 +1271,9 @@ request builds each one with its own package manager
 (`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
 `chocolatey-consumer.yml`). After the merge, start each workflow on `main`, and
 publish only what its green run built. Each step below is the owner's, with the
-owner's account.
+owner's account. The first publication on COPR, FreeBSD, JSR, Launchpad, the
+openSUSE Build Service and the Snap Store follows the `LISTING.md` of its folder
+in `distribution/`: the account, the values to type and the check.
 
 | Destination | Publication of version X.Y.Z |
 | --- | --- |
@@ -1279,6 +1281,8 @@ owner's account.
 | AppImage | See below. |
 | Chocolatey | `choco push qrcode-barcode-scanner.X.Y.Z.nupkg --source https://push.chocolatey.org/`, then wait for moderation. |
 | Homebrew, Scoop | A pull request in `homebrew-tap` and in `scoop-bucket` with the version and the hashes of the manifest. |
+| Fedora COPR | In the project, **New Build**, **From URLs**, with the raw address of `distribution/rpm/qrcode-barcode-scanner.spec` at a commit of `main`. |
+| FreeBSD | A report in FreeBSD Bugzilla with the patch of the port, in the owner's own words. |
 | JSR | `stage-jsr-package.py stage --out DIR`, then `npx deno publish` in DIR and the authorization in the browser. |
 | Snap Store | `snapcraft login`, once `snapcraft register qrcode-barcode-scanner`, then `snapcraft upload --release=stable FILE.snap` for each architecture of the run's artifacts. |
 | openSUSE Build Service | In a home project: `osc mkpac qrcode-barcode-scanner`, copy the three files of `distribution/obs`, `osc service manualrun`, `osc addremove`, `osc commit`. |
