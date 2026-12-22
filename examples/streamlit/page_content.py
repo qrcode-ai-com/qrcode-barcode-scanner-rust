@@ -25,7 +25,7 @@ class Picture(NamedTuple):
 
 
 BANNER = Picture(
-    PROFILE + "banner-streamlit-light.gif?v=d093d40c3693", PROFILE + "banner-streamlit-dark.gif?v=37c9eb844366",
+    PROFILE + "banner-streamlit-light.gif?v=6206958e7980", PROFILE + "banner-streamlit-dark.gif?v=4fe13a27d06a",
     "QR Code & Barcode Scanner in a Streamlit app: the Streamlit logo, the app's controls, "
     "and a QR code and a barcode being read", REPOSITORY)
 STEPS = Picture(
@@ -37,7 +37,7 @@ RETURNS = Picture(
     "A QR code and Code 128 decoded from the same image, each outlined where the engine measured it",
     REPOSITORY + "#examples")
 FORMATS = Picture(
-    BRAND + "formats-light.gif?v=dab4d25f7960", BRAND + "formats-dark.gif?v=9228370937e1",
+    BRAND + "formats-light.gif?v=e1461b6e7066", BRAND + "formats-dark.gif?v=5ff78a54fe52",
     "The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail "
     "barcodes such as EAN-13, and other linear barcodes such as Code 128", REPOSITORY + "#supported-formats")
 RUNTIMES = Picture(
