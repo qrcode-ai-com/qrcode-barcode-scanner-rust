@@ -14,7 +14,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeInline } from '../../wasm-inline/inline.mjs';
 import { BUDGET_MS, MAX_IMAGES, createScanner } from '../src/controller.js';
 import { ImageReadError, imageFormat, readImage } from '../src/image.js';
-import { combinedState, describeDetections, finalState, symbologyName, visibleText } from '../src/results.js';
+import {
+  combinedState, describeDetections, finalState, reportText, symbologyName, visibleText,
+} from '../src/results.js';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
@@ -138,6 +140,30 @@ test('result rows show hidden characters and compare an expected text exactly', 
   assert.equal(finalState({ detections: [], trace: { budget_exhausted: false } }), 'empty');
   assert.equal(combinedState([{ report: null }, { report }]), 'result');
   assert.equal(combinedState([{ report: null }]), 'error');
+});
+
+test('the printed report rounds measurements to one decimal and keeps decoded values', () => {
+  const report = {
+    detections: [{
+      corners: [{ x: 69.7292, y: 78 }],
+      content: { text: 'geo:48.85837,2.29448' },
+      payload: { kind: 'geo', lat: 48.85837, lon: 2.29448 },
+    }],
+    score: null,
+    trace: { stages: [{ stage: 'deep', ms: 620.8000000000001 }], total_ms: 5793.5, budget_exhausted: false },
+    versions: { scanner: '0.14.0', pipeline: 5 },
+  };
+  assert.deepEqual(JSON.parse(reportText(report)), {
+    detections: [{
+      corners: [{ x: 69.7, y: 78 }],
+      content: { text: 'geo:48.85837,2.29448' },
+      payload: { kind: 'geo', lat: 48.85837, lon: 2.29448 },
+    }],
+    score: null,
+    trace: { stages: [{ stage: 'deep', ms: 620.8 }], total_ms: 5793.5, budget_exhausted: false },
+    versions: { scanner: '0.14.0', pipeline: 5 },
+  });
+  assert.equal(report.trace.stages[0].ms, 620.8000000000001, 'the scan report itself is not changed');
 });
 
 test('the controller listens to image selections and reads the fixture in fast, frame and full', async () => {
