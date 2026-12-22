@@ -508,8 +508,8 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.14.0, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.14.0 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not
 published; publishing it on the Wasmer registry is the owner's step
 ([LISTING.md](wasmer/LISTING.md)).
