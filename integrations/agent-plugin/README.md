@@ -262,11 +262,14 @@ Step by step:
 ### Cursor
 
 Cursor's documentation now calls the editor Grok Build. Clone the plugin into its
-folder for local plugins, then reload the window:
+folder for local plugins:
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin.git ~/.cursor/plugins/local/qrcode-barcode-scanner
 ```
+
+Run **Developer: Reload Window**, then open **Customize**: the plugin shows one rule, one skill
+and the server `qrscan`.
 
 To add the server without the skill, open
 [the install link for Cursor](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjQuMCJdfQ%3D%3D).
@@ -283,8 +286,9 @@ Both links carry this configuration:
 {"command":"npx","args":["--yes","--ignore-scripts","@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"]}
 ```
 
-The plugin is also listed in the
-[Cursor Directory](https://cursor.directory/plugins/qrcode-barcode-scanner).
+The plugin is also listed in the community directory, the
+[Grok Build Directory](https://grok-build.directory/plugins/qrcode-barcode-scanner), which was the
+Cursor Directory.
 Step by step:
 [QR codes in Cursor](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/cursor),
 [barcodes in Cursor](https://qrcode-ai.com/en-US/barcode-scanner/integrations/cursor).
