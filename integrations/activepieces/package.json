@@ -9,6 +9,8 @@
     "activepieces-piece",
     "qr-code",
     "barcode",
+    "qr-code-scanner",
+    "barcode-scanner",
     "scanner",
     "decoder"
   ],
