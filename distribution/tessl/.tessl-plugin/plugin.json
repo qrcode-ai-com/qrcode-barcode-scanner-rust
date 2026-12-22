@@ -1,8 +1,8 @@
 {
   "name": "qrcode-ai-com/qrcode-barcode-scanner",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Read QR codes and barcodes in photos, screenshots, labels, invoices and tickets, and check a code before it is printed. Works offline, without an account.",
-  "private": true,
+  "private": false,
   "author": { "name": "QR Code AI", "url": "https://qrcode-ai.com" },
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/skills",
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
