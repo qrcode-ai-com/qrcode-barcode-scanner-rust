@@ -15,7 +15,7 @@ import { ASSETS, BLUEPRINT, SCREENSHOTS, assetProblems } from '../scripts/direct
 import { EXPECTED_FILES, inspectPlugin } from '../scripts/inspect.mjs';
 import { svnTree } from '../scripts/svn-tree.mjs';
 import {
-  describeDetections, finalState, format, openableUrl, sniffType, visibleText,
+  describeDetections, finalState, format, openableUrl, sniffType, symbologyName, visibleText,
 } from '../plugin/assets/scanner/results.js';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +33,15 @@ test('sniffType reads the signature, never the name', () => {
   assert.equal(sniffType(Buffer.from('BM\x46\0\0\0')), null);
   assert.equal(sniffType(Buffer.from('this is text, not an image\n')), null);
   assert.equal(sniffType(Buffer.alloc(0)), null);
+});
+
+test('every format of the shipped engine has a name a visitor can read', () => {
+  const types = readFileSync(join(HERE, 'node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/report-types.d.ts'), 'utf8');
+  const formats = [.../export type Symbology =([^;]+);/.exec(types)[1].matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+  assert.equal(formats.length, 20);
+  for (const symbology of formats) assert.notEqual(symbologyName(symbology), symbology);
+  assert.equal(symbologyName('data_bar_limited'), 'GS1 DataBar Limited');
+  assert.equal(symbologyName('a_newer_format'), 'a_newer_format');
 });
 
 test('openableUrl keeps http and https only', () => {

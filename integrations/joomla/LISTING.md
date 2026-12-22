@@ -63,7 +63,7 @@ edit the entry when one changes.
 >
 > The image never leaves the visitor's device. The scanner is a file of the module, served by your own site and run in the visitor's browser. The module calls no other server, sets no cookie, stores nothing in your database and collects no data.
 >
-> It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
+> It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
 >
 > Place the module in any position from Content > Site Modules. Its settings choose the first profile, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with a button, and is never opened by itself.
 >

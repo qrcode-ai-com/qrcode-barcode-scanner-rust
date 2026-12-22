@@ -103,7 +103,7 @@ To check one image by hand, open the [online QR code scanner](https://qrcode-ai.
 
 - QR: QR Code, Micro QR Code, rMQR Code
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
 The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
