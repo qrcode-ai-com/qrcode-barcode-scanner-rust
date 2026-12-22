@@ -7,6 +7,7 @@ ROOT = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/'
 # READMEs that a registry shows as the page of a package. Their readers have no checkout, so the
 # section speaks of the project and of the installed package.
 PACKAGED = (
+    'integrations/jupyterlab/README.md',
     'integrations/napari/README.md',
 )
 

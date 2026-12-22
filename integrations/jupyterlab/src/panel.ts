@@ -12,7 +12,7 @@ import { createScannerLoader, type LoadedScanner } from '@qrcode-ai-com/qrcode-b
 import enginePackage from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/package.json';
 import buildInfo from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/build-info.json';
 
-import { formatName, qrsCode, summarize } from './report';
+import { formatName, qrsCode, refusal, summarize } from './report';
 
 const PROFILES: [string, string][] = [
   ['fast', 'fast: made for uploads, with a reduced quality score'],
@@ -183,9 +183,8 @@ export class ScannerPanel extends Widget {
       report = scanner.scan_image(bytes, profile, undefined, undefined, BUDGET_MS);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      const code = qrsCode(message);
-      this.present('error', code
-        ? `Input error (${code}): the scanner refused ${name}. ${message}`
+      this.present('error', qrsCode(message)
+        ? refusal(message, name)
         : `Scanner fault: the scanner stopped while scanning ${name}. Reload the page before scanning again. ${message}`);
       return;
     }
