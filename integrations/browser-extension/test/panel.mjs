@@ -68,19 +68,33 @@ const turned = (page, base64) => page.evaluate(async (data) => {
   return files;
 }, base64);
 
-/** The mean difference, 0 to 255, between the picture the page shows and the upright fixture. */
+/**
+ * The mean difference, 0 to 255, between the picture the page shows and the upright fixture. Each
+ * picture is averaged over 24 x 24 squares: shrinking it in one step keeps a few pixels only, and
+ * which ones differs from one computer to another.
+ */
 const difference = (page, base64) => page.evaluate(async (data) => {
   const upright = await createImageBitmap(
     await (await fetch(`data:image/png;base64,${data}`)).blob());
-  const grey = [document.getElementById('preview'), upright].map((image) => {
+  const [cells, side] = [24, 768];
+  const means = [document.getElementById('preview'), upright].map((image) => {
     const canvas = document.createElement('canvas');
-    [canvas.width, canvas.height] = [48, 48];
-    const context = canvas.getContext('2d');
-    context.drawImage(image, 0, 0, 48, 48);
-    return context.getImageData(0, 0, 48, 48).data;
+    [canvas.width, canvas.height] = [side, side];
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(image, 0, 0, side, side);
+    const pixels = context.getImageData(0, 0, side, side).data;
+    const sums = new Float64Array(cells * cells * 3);
+    for (let at = 0; at < pixels.length; at += 4) {
+      const [x, y] = [(at / 4) % side, Math.floor(at / 4 / side)];
+      const cell = Math.floor(y * cells / side) * cells + Math.floor(x * cells / side);
+      for (let channel = 0; channel < 3; channel += 1) {
+        sums[cell * 3 + channel] += pixels[at + channel];
+      }
+    }
+    return sums.map((sum) => sum / (side / cells) ** 2);
   });
-  return grey[0].reduce((sum, value, at) => sum + Math.abs(value - grey[1][at]), 0)
-    / grey[0].length;
+  return means[0].reduce((sum, value, at) => sum + Math.abs(value - means[1][at]), 0)
+    / means[0].length;
 }, base64);
 
 /** The picture is shown, each code is outlined where it is, and a phone's photo is upright. */
