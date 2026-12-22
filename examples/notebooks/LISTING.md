@@ -26,7 +26,8 @@ to create: both open the notebook from a tag of this repository.
 
 Open the Colab address in a private window. Without an account the page must show the title
 `Scan QR codes and barcodes in Python`, the parcel under step 2, and below it the two stored
-lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`.
+lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`. Under step 4, a market stall shows a
+line around each of its five codes.
 
 Then sign in to a Google account once and choose **Runtime › Run all**, then **Run anyway**. Every
 cell must finish without an error, and step 8 must print `qrcode-barcode-scanner 0.14.1` and the
