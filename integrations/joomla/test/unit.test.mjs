@@ -18,7 +18,7 @@ import {
   MODULE_FILES, PACKAGE_FILES, inspectModule, inspectPackage, manifestFiles,
 } from '../scripts/inspect.mjs';
 import { ASSETS, SCREENSHOTS, checkIcon } from '../scripts/listing-assets.mjs';
-import { format, openableUrl, sniffType } from '../extension/mod_qrcodebarcodescanner/media/js/results.js';
+import { format, openableUrl, sniffType, symbologyName } from '../extension/mod_qrcodebarcodescanner/media/js/results.js';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
@@ -42,6 +42,14 @@ test('the scanner helpers refuse what they must', () => {
   assert.equal(openableUrl({ payload: { kind: 'url', url: 'javascript:alert(1)' } }), null);
   assert.equal(openableUrl({ payload: { kind: 'url', url: 'https://example.com' } }), 'https://example.com/');
   assert.equal(format('Reading %1$s with the %2$s profile…', 'a.png', 'fast'), 'Reading a.png with the fast profile…');
+});
+
+test('every format of the shipped engine has a name a visitor can read', () => {
+  const types = readFileSync(join(HERE, 'node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/report-types.d.ts'), 'utf8');
+  const formats = [.../export type Symbology =([^;]+);/.exec(types)[1].matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+  assert.equal(formats.length, 20);
+  for (const symbology of formats) assert.notEqual(symbologyName(symbology), symbology);
+  assert.equal(symbologyName('data_bar_limited'), 'GS1 DataBar Limited');
 });
 
 test('every text the script uses is passed by the Dispatcher and translated', () => {
