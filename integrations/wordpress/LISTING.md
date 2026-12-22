@@ -42,14 +42,16 @@ A tag that is already published is refused. A mistake is fixed by a new version.
 | Name, short description, tags, text, questions, changelog | [plugin/readme.txt](plugin/readme.txt) |
 | Lowest WordPress and PHP versions | the header of `plugin/qr-code-ai-qr-barcode-scanner.php` |
 | Icon | `directory-assets/icon-128x128.png` and `icon-256x256.png`, the QR Code AI palm |
-| Banner | `directory-assets/banner-772x250.png` and `banner-1544x500.png`, drawn by `npm run artwork` |
+| Banner | `directory-assets/banner-772x250.png` and `banner-1544x500.png`, a parcel of [docs/assets/scenes](../../docs/assets/scenes) beside the title, drawn by `npm run artwork` |
 | Screenshots | `directory-assets/screenshot-1.png` to `screenshot-3.png`, one per caption of `readme.txt` |
 | Live Preview button | `directory-assets/blueprints/blueprint.json`. A committer turns it on once, in the **Advanced** view of the plugin page |
 
-The screenshots are pictures of a real run. To take them again:
+The screenshots are pictures of a real run, on the site of an invented citrus shop. To take them
+again:
 
 ```sh
-node test/playground.mjs --screenshots build/screenshots
+npm run build
+node scripts/screenshots.mjs
 npm run assets -- --screenshots build/screenshots
 ```
 

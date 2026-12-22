@@ -14,7 +14,7 @@ Add a QR code and barcode scanner to any WordPress page, with a block or a short
 In the WordPress Plugin Directory the plugin is called **QR Code AI – QR & Barcode Scanner**.
 
 <p align="center">
-  <img src="directory-assets/screenshot-1.png" alt="A label read on a WordPress page: the QR code gives https://qrc-ai.com/76xMa and the Code 128 barcode gives STOCK-4827, each with a Copy text button" width="80%">
+  <img src="directory-assets/screenshot-1.png" alt="The QR code and barcode scanner block on a yellow WordPress shop page: it read the photo of a parcel label, a QR code with the link https://qrc-ai.com/76xMa and a Code 128 barcode with STOCK-4827, each with a Copy text button" width="80%">
 </p>
 
 ## Install
@@ -46,7 +46,7 @@ The block settings and the shortcode choose the same three things:
 For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 
 <p align="center">
-  <img src="directory-assets/screenshot-2.png" alt="The scanner block in the WordPress editor with its settings: Reading mode chosen first, Show the full report and Show a credit line" width="80%">
+  <img src="directory-assets/screenshot-2.png" alt="The scanner block selected in the WordPress editor, beside a parcel photo on a yellow page, with its settings: Reading mode chosen first, Show the full report and Show a credit line" width="80%">
 </p>
 
 <!-- qrcode-ai-readme-actions:v2 -->
