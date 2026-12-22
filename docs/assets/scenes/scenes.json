@@ -82,39 +82,39 @@
         "file": "concert.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 290630,
-        "sha256": "5c621a51dc0821e6a7abd4dc058a1bf1301279bcaa37ef0b7c02eeddfdf38bea"
+        "bytes": 286771,
+        "sha256": "4aa12d52e6df8b6187fe0c429b616bad75079c872679d5d04c9f303f8a724d08"
       },
       "thumbnail": {
         "file": "concert-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23964,
-        "sha256": "8b1d469ca43fbe3b7e8f00d5395a2c73e5f7066b15895f1d8a1f0b0a2fafdfef"
+        "bytes": 23636,
+        "sha256": "1d4a4472d6b27ca64e3ce8d6dad281433a6947c501fa7bf0787c535b44b23341"
       },
       "codes": [
         {
           "format": "QR Code",
           "symbology": "qr_code",
-          "text": "https://example.com/tickets",
+          "text": "https://qrcode-ai.com/qr-code-scanner",
           "geometry": {
             "kind": "quad",
             "points": [
               {
-                "x": 461.82288,
-                "y": 581.2807
+                "x": 461.84854,
+                "y": 581.2017
               },
               {
-                "x": 782.46234,
-                "y": 581.4778
+                "x": 782.57605,
+                "y": 581.35114
               },
               {
-                "x": 783.33215,
-                "y": 901.45886
+                "x": 782.8534,
+                "y": 901.73425
               },
               {
-                "x": 463.54416,
-                "y": 903.7048
+                "x": 463.7069,
+                "y": 903.6257
               }
             ],
             "reader": "rxing"
@@ -167,8 +167,8 @@
     },
     {
       "name": "cafe",
-      "title": "A Wi-Fi card on a cafe table",
-      "alt": "An orange tent card with a large brown QR code on a sunny cafe table, beside a flat white, a croissant and an orange ranunculus in an amber vase; the card names the network Cafe Guest.",
+      "title": "A menu card on a cafe table",
+      "alt": "An orange tent card with a large brown QR code on a sunny cafe table, beside a flat white, a croissant and an orange ranunculus in an amber vase; the card says Scan for the menu.",
       "dominant_color": "#f07f20",
       "score": 77,
       "grade": "good",
@@ -176,39 +176,39 @@
         "file": "cafe.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 224711,
-        "sha256": "a343946ae64a8a5d1b129eb3b897e28197a2b08e0daeb61a94ecaece5819cc1e"
+        "bytes": 229861,
+        "sha256": "df9be64309780ee0909bc14e95d9be23f17b6ba1e4b05fe9b95e1f3842db01b1"
       },
       "thumbnail": {
         "file": "cafe-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23556,
-        "sha256": "c8de4e1c343d920adeecf5dfa7b78c4d9a25606c5ecf6e6d2dc39297d7f711bb"
+        "bytes": 24228,
+        "sha256": "f8205f9034db472735fb82bd83860860d56689615deb5326a9c251d3ec68f363"
       },
       "codes": [
         {
           "format": "QR Code",
           "symbology": "qr_code",
-          "text": "WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;",
+          "text": "https://qrcode-ai.com/qr-code-generator",
           "geometry": {
             "kind": "quad",
             "points": [
               {
-                "x": 282.48108,
-                "y": 327.5754
+                "x": 282.5233,
+                "y": 327.67114
               },
               {
-                "x": 674.90295,
-                "y": 323.64066
+                "x": 674.87085,
+                "y": 323.6732
               },
               {
-                "x": 689.95325,
-                "y": 711.5153
+                "x": 690.2843,
+                "y": 711.8214
               },
               {
-                "x": 299.04135,
-                "y": 725.5387
+                "x": 299.02255,
+                "y": 725.5579
               }
             ],
             "reader": "rxing"
@@ -329,39 +329,39 @@
         "file": "museum.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 284034,
-        "sha256": "1fc27d3b7f19ecd04df5eeca2f0ceaecf841fd711cf53da091f3e9ddb46b8f42"
+        "bytes": 289263,
+        "sha256": "a999b5b74dc417f84f4aa2a6e4542810edae11c7561a8a058ad4d77ff5da92c7"
       },
       "thumbnail": {
         "file": "museum-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 22656,
-        "sha256": "fe0e249c1524b248fdf9870e65accc77b0277816e829e2030bdb78d0bf0c8af0"
+        "bytes": 22520,
+        "sha256": "fa06ba343cdf9cf9d71a2ff6c7a36de1e970cd4bdcdbca9e6b478f39e4a904e3"
       },
       "codes": [
         {
           "format": "QR Code",
           "symbology": "qr_code",
-          "text": "https://example.com/room-4",
+          "text": "https://qrcode-ai.com/barcode-scanner",
           "geometry": {
             "kind": "quad",
             "points": [
               {
-                "x": 764.2394,
-                "y": 269.44968
+                "x": 764.24805,
+                "y": 269.45837
               },
               {
-                "x": 1204.5006,
+                "x": 1204.5007,
                 "y": 269.45142
               },
               {
-                "x": 1204.7885,
-                "y": 710.34644
+                "x": 1204.8522,
+                "y": 710.4102
               },
               {
-                "x": 764.3052,
-                "y": 710.0623
+                "x": 764.3053,
+                "y": 710.0624
               }
             ],
             "reader": "rxing"
@@ -374,45 +374,45 @@
       "title": "Five codes on a market table",
       "alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
       "dominant_color": "#90af3c",
-      "score": 76,
+      "score": 72,
       "grade": "good",
       "image": {
         "file": "market.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 289407,
-        "sha256": "4f1f3a97611826b321f9966fcabf09c26aeea70c0f26dcf5eb1c23a56d3d056a"
+        "bytes": 291506,
+        "sha256": "25454e8bcda64ee018c14d00f3bc64f20448bcfd85d5044c3c6774666042c5b6"
       },
       "thumbnail": {
         "file": "market-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23990,
-        "sha256": "f719f81373cc2c8ddafc84b7c38899e166e7740f8a3a796a9700b2e10baa0c28"
+        "bytes": 24156,
+        "sha256": "1a69cba8c73ee37574cf3f9bda81c52700e23fef07fa8f6a9028d610e8ef63e2"
       },
       "codes": [
         {
           "format": "QR Code",
           "symbology": "qr_code",
-          "text": "https://example.com/pesto",
+          "text": "https://qrcode-ai.com",
           "geometry": {
             "kind": "quad",
             "points": [
               {
-                "x": 603.4977,
-                "y": 386.72284
+                "x": 603.5246,
+                "y": 386.99493
               },
               {
-                "x": 886.20776,
-                "y": 386.8129
+                "x": 886.22375,
+                "y": 386.75455
               },
               {
-                "x": 886.67993,
-                "y": 666.6989
+                "x": 886.7965,
+                "y": 666.7277
               },
               {
-                "x": 603.3615,
-                "y": 666.8808
+                "x": 603.4026,
+                "y": 666.8471
               }
             ],
             "reader": "rxing"
@@ -445,20 +445,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 286.85373,
-                "y": 728.94617
+                "x": 285.93515,
+                "y": 729.298
               },
               {
-                "x": 454.28796,
-                "y": 728.6332
+                "x": 454.28833,
+                "y": 728.4125
               },
               {
                 "x": 454.14493,
-                "y": 894.82666
+                "y": 894.8311
               },
               {
-                "x": 286.85202,
-                "y": 896.2806
+                "x": 285.86676,
+                "y": 896.295
               }
             ],
             "reader": "rxing"
@@ -476,7 +476,7 @@
                 "y": 648.5
               },
               {
-                "x": 1282.0,
+                "x": 1281.5,
                 "y": 648.5
               }
             ],
@@ -491,20 +491,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 1102.0698,
-                "y": 728.1556
+                "x": 1102.0,
+                "y": 728.0
               },
               {
-                "x": 1267.0704,
-                "y": 727.7391
+                "x": 1267.0,
+                "y": 728.0
               },
               {
-                "x": 1267.0704,
-                "y": 893.0336
+                "x": 1267.0,
+                "y": 893.0
               },
               {
-                "x": 1102.0698,
-                "y": 893.01154
+                "x": 1102.0,
+                "y": 893.0
               }
             ],
             "reader": "rxing"
