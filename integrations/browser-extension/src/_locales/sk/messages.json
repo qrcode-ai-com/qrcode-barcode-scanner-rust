@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Čítačka QR kódov a čiarových kódov"
+  },
+  "extensionDescription": {
+    "message": "Čítajte QR kódy a čiarové kódy z obrázkov na webe alebo v počítači priamo v prehliadači."
+  },
+  "scanMenu": {
+    "message": "Naskenovať tento obrázok"
+  },
+  "openTab": {
+    "message": "Otvoriť na karte"
+  },
+  "image": {
+    "message": "Obrázok"
+  },
+  "allow": {
+    "message": "Povoliť prístup"
+  },
+  "dropHint": {
+    "message": "Presuňte sem obrázok alebo prilepte snímku obrazovky."
+  },
+  "choose": {
+    "message": "Vybrať obrázok"
+  },
+  "mode": {
+    "message": "Režim skenovania"
+  },
+  "full": {
+    "message": "Dôkladný"
+  },
+  "fast": {
+    "message": "Rýchly"
+  },
+  "frame": {
+    "message": "Najrýchlejší"
+  },
+  "loading": {
+    "message": "Načítava sa…"
+  },
+  "report": {
+    "message": "Úplný prehľad"
+  },
+  "privacy": {
+    "message": "Kódy na obrázkoch sa čítajú v tomto prehliadači. Na server sa nič neodosiela."
+  },
+  "scanner": {
+    "message": "Čítačka"
+  },
+  "guide": {
+    "message": "Návod"
+  },
+  "generator": {
+    "message": "Generátor"
+  },
+  "barcode": {
+    "message": "Čiarový kód"
+  },
+  "copy": {
+    "message": "Kopírovať text"
+  },
+  "copied": {
+    "message": "Skopírované"
+  },
+  "copyError": {
+    "message": "Kopírovanie zlyhalo. Označte text."
+  },
+  "raw": {
+    "message": "Kopírovať pôvodné bajty"
+  },
+  "openLink": {
+    "message": "Otvoriť na novej karte"
+  },
+  "checkLink": {
+    "message": "Pred otvorením odkazu skontrolujte adresu."
+  },
+  "hiddenChars": {
+    "message": "Neviditeľné znaky sú označené. Pri kopírovaní sa zachová pôvodný text."
+  },
+  "lossy": {
+    "message": "Niektoré bajty nemožno zobraziť. Skopírujte pôvodné bajty."
+  },
+  "scanning": {
+    "message": "Prebieha skenovanie…"
+  },
+  "found": {
+    "message": "Nájdené kódy"
+  },
+  "empty": {
+    "message": "Nenašiel sa žiadny kód."
+  },
+  "inconclusive": {
+    "message": "Skenovanie sa nedokončilo. Skúste dôkladný režim."
+  },
+  "readError": {
+    "message": "Obrázok sa nedá prečítať. Uložte ho a presuňte sem."
+  },
+  "permission": {
+    "message": "Povoľte prístup k obrázkom na tomto webe alebo obrázok uložte a presuňte sem."
+  },
+  "denied": {
+    "message": "Prístup bol zamietnutý."
+  },
+  "expired": {
+    "message": "Platnosť požiadavky vypršala. Naskenujte obrázok znova."
+  },
+  "large": {
+    "message": "Obrázok je väčší ako 32 MB."
+  },
+  "loadError": {
+    "message": "Čítačku sa nepodarilo načítať. Znova otvorte rozšírenie."
+  },
+  "link": {
+    "message": "Odkaz"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefón"
+  },
+  "location": {
+    "message": "Poloha"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Platobná adresa"
+  },
+  "event": {
+    "message": "Udalosť v kalendári"
+  },
+  "uiLocale": {
+    "message": "sk"
+  }
+}

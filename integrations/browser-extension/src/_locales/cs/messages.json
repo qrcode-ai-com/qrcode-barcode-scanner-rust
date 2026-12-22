@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Čtečka QR kódů a čárových kódů"
+  },
+  "extensionDescription": {
+    "message": "Čtěte QR a čárové kódy z obrázků na webu i v počítači. Dekódování probíhá v prohlížeči."
+  },
+  "scanMenu": {
+    "message": "Naskenovat tento obrázek"
+  },
+  "openTab": {
+    "message": "Otevřít na kartě"
+  },
+  "image": {
+    "message": "Obrázek"
+  },
+  "allow": {
+    "message": "Povolit přístup"
+  },
+  "dropHint": {
+    "message": "Přetáhněte sem obrázek nebo vložte snímek obrazovky."
+  },
+  "choose": {
+    "message": "Vybrat obrázek"
+  },
+  "mode": {
+    "message": "Režim skenování"
+  },
+  "full": {
+    "message": "Důkladný"
+  },
+  "fast": {
+    "message": "Rychlý"
+  },
+  "frame": {
+    "message": "Nejrychlejší"
+  },
+  "loading": {
+    "message": "Načítání…"
+  },
+  "report": {
+    "message": "Úplný přehled"
+  },
+  "privacy": {
+    "message": "Kódy na obrázcích se čtou v tomto prohlížeči. Nic se neodesílá na server."
+  },
+  "scanner": {
+    "message": "Čtečka"
+  },
+  "guide": {
+    "message": "Návod"
+  },
+  "generator": {
+    "message": "Generátor"
+  },
+  "barcode": {
+    "message": "Čárový kód"
+  },
+  "copy": {
+    "message": "Kopírovat text"
+  },
+  "copied": {
+    "message": "Zkopírováno"
+  },
+  "copyError": {
+    "message": "Kopírování se nezdařilo. Označte text."
+  },
+  "raw": {
+    "message": "Kopírovat původní bajty"
+  },
+  "openLink": {
+    "message": "Otevřít na nové kartě"
+  },
+  "checkLink": {
+    "message": "Před otevřením odkazu zkontrolujte adresu."
+  },
+  "hiddenChars": {
+    "message": "Neviditelné znaky jsou označené. Při kopírování se zachová původní text."
+  },
+  "lossy": {
+    "message": "Některé bajty nelze zobrazit. Zkopírujte původní bajty."
+  },
+  "scanning": {
+    "message": "Skenování…"
+  },
+  "found": {
+    "message": "Nalezené kódy"
+  },
+  "empty": {
+    "message": "Žádný kód nebyl nalezen."
+  },
+  "inconclusive": {
+    "message": "Skenování nebylo dokončeno. Zkuste důkladný režim."
+  },
+  "readError": {
+    "message": "Obrázek nelze přečíst. Uložte ho a přetáhněte sem."
+  },
+  "permission": {
+    "message": "Povolte přístup k obrázkům na tomto webu nebo obrázek uložte a přetáhněte sem."
+  },
+  "denied": {
+    "message": "Přístup byl odepřen."
+  },
+  "expired": {
+    "message": "Platnost požadavku vypršela. Naskenujte obrázek znovu."
+  },
+  "large": {
+    "message": "Obrázek je větší než 32 MB."
+  },
+  "loadError": {
+    "message": "Čtečku se nepodařilo načíst. Otevřete rozšíření znovu."
+  },
+  "link": {
+    "message": "Odkaz"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Poloha"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Platební adresa"
+  },
+  "event": {
+    "message": "Událost v kalendáři"
+  },
+  "uiLocale": {
+    "message": "cs"
+  }
+}

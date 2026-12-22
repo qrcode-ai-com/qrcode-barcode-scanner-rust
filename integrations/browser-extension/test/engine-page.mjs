@@ -20,11 +20,11 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { firefox, webkit } from 'playwright';
-import { encodePng } from '../scripts/bytes.mjs';
 import {
-  ENGINE, HERE, check, checkCount, finished, option, pageFacts, readState, ready, stageFixture,
+  ENGINE, HERE, check, checkCount, finished, option, pageFacts, readState, ready, same,
   threeProfiles,
 } from './page-contract.mjs';
+import { stagePictures } from './pictures.mjs';
 
 const ENGINES = {
   firefox: { launcher: firefox, engine: 'Gecko', build: 'firefox', settings: 'gecko' },
@@ -46,12 +46,8 @@ check(settings && policy.includes("'wasm-unsafe-eval'"),
   + 'compilation only', policy);
 const withoutWasm = policy.replace(" 'wasm-unsafe-eval'", '');
 
-const stageDir = mkdtempSync(join(tmpdir(), `qrscan-${record}-`));
-const fixture = stageFixture(stageDir);
-const blankPath = join(stageDir, 'blank.png');
-writeFileSync(blankPath, encodePng(64, 64, new Uint8Array(64 * 64 * 4).fill(255)));
-const notImagePath = join(stageDir, 'notes.png');
-writeFileSync(notImagePath, 'this is text, not an image\n');
+const pictures = stagePictures(mkdtempSync(join(tmpdir(), `qrscan-${record}-`)));
+const fixture = pictures.mixed.path;
 
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -99,12 +95,18 @@ const facts = await pageFacts(page, join(out, record),
 check(facts.package.engine_version === ENGINE && facts.package.version === ENGINE,
   'the page names the package and the engine it loaded', facts.package);
 
-seen = await readState(page);
-await page.setInputFiles('#file', blankPath);
+for (const [name, what] of [['qr', 'a QR code alone'], ['code128', 'a Code 128 barcode alone']]) {
+  seen = await readState(page);
+  await page.setInputFiles('#file', pictures[name].path);
+  seen = await finished(page, seen.scan);
+  check(seen.state === 'result' && same(seen.shown, pictures[name].codes),
+    `a chosen file with ${what} gives that code and nothing else`, seen.shown);
+}
+await page.setInputFiles('#file', pictures.blank.path);
 seen = await finished(page, seen.scan);
 check(seen.state === 'empty' && seen.shown.length === 0,
   'an image without a code: empty, and the previous codes are gone', seen.summary);
-await page.setInputFiles('#file', notImagePath);
+await page.setInputFiles('#file', pictures.notImage.path);
 seen = await finished(page, seen.scan);
 check(seen.state === 'error' && seen.shown.length === 0 && seen.json === '',
   'a file that is not an image: an error, nothing shown', seen.summary);
@@ -119,7 +121,8 @@ const control = await serve(withoutWasm);
 const controlPage = await browser.newPage();
 await controlPage.goto(`${control.base}/scanner.html`);
 seen = await ready(controlPage);
-check(seen.state === 'error' && seen.summary.includes('could not load'),
+const english = JSON.parse(readFileSync(join(extensionDir, '_locales', 'en', 'messages.json')));
+check(seen.state === 'error' && seen.summary.startsWith(english.loadError.message),
   'control: without \'wasm-unsafe-eval\' the same page refuses to compile the module',
   seen.summary);
 await controlPage.close();

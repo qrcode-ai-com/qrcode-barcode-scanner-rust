@@ -13,11 +13,11 @@
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20napari%20plugin%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20layer.%20It%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%2C%20labelled%20with%20its%20format%20and%20text%2C%20and%20keeps%20the%20engine%27s%20full%20report%20with%20it.%20The%20open-source%20engine%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20layer%27s%20pixels%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20napari%20plugin%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20layer.%20It%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%2C%20labelled%20with%20its%20format%20and%20text%2C%20and%20keeps%20the%20engine%27s%20full%20report%20with%20it.%20The%20open-source%20engine%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20layer%27s%20pixels%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20napari%20image%20layer.%20The%20plugin%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%20and%20labels%20it%20with%20its%20format%20and%20exact%20text.%20The%20scan%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20pixels%20of%20your%20layer%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20napari%20image%20layer.%20The%20plugin%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%20and%20labels%20it%20with%20its%20format%20and%20exact%20text.%20The%20scan%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20pixels%20of%20your%20layer%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20napari%20plugin%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20layer.%20It%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%2C%20labelled%20with%20its%20format%20and%20text%2C%20and%20keeps%20the%20engine%27s%20full%20report%20with%20it.%20The%20open-source%20engine%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20layer%27s%20pixels%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20napari%20plugin%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image%20layer.%20It%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%2C%20labelled%20with%20its%20format%20and%20text%2C%20and%20keeps%20the%20engine%27s%20full%20report%20with%20it.%20The%20open-source%20engine%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20layer%27s%20pixels%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20napari%20image%20layer.%20The%20plugin%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%20and%20labels%20it%20with%20its%20format%20and%20exact%20text.%20The%20scan%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20pixels%20of%20your%20layer%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20napari%20%28integrations%2Fnapari%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20a%20napari%20image%20layer.%20The%20plugin%20outlines%20each%20code%20in%20a%20new%20shapes%20layer%20and%20labels%20it%20with%20its%20format%20and%20exact%20text.%20The%20scan%20runs%20inside%20napari%27s%20own%20Python%3A%20the%20image%20stays%20on%20your%20machine%2C%20and%20the%20pixels%20of%20your%20layer%20are%20not%20changed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fnapari%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fnapari%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -31,137 +31,67 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner for napari (integrations/napari/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): A napari plugin that reads every QR code and barcode in an image layer. It outlines each code in a new shapes layer, labelled with its format and text, and keeps the engine's full report with it. The open-source engine runs inside napari's own Python: the image stays on your machine, and the layer's pixels are not changed. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari https://qrcode-ai.com/en-US/barcode-scanner/integrations/napari https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code & Barcode Scanner for napari (integrations/napari/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Scan QR codes and barcodes in a napari image layer. The plugin outlines each code in a new shapes layer and labels it with its format and exact text. The scan runs inside napari's own Python: the image stays on your machine, and the pixels of your layer are not changed. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari https://qrcode-ai.com/en-US/barcode-scanner/integrations/napari https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-A napari plugin that reads every QR code and barcode in an image layer. It outlines each code in a new shapes layer, labelled with its format and text, and keeps the engine's full report with it. The open-source engine runs inside napari's own Python: the image stays on your machine, and the layer's pixels are not changed.
+Scan QR codes and barcodes in a napari image layer. The plugin outlines each code in a new shapes layer and labels it with its format and exact text. The scan runs inside napari's own Python: the image stays on your machine, and the pixels of your layer are not changed.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI's scanning pages in the browser. This plugin follows the same route as the [QR code scanner napari guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari) and the [barcode scanner napari guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/napari). If a page is not online yet, this README is the reference.
-
-To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Open the exported image in napari, scan it and compare the label of the outline with the text you encoded.
-
-## Status
-
-The plugin is on PyPI as
-[`napari-qrcode-barcode-scanner`](https://pypi.org/project/napari-qrcode-barcode-scanner/).
-Version 0.1.4 runs on the engine 0.13.0, published under `MIT AND Apache-2.0`: each detection of
-the report now states its ISO/IEC 15424 symbology identifier (`]Q1` for the sample's QR code, `]C0`
-for its Code 128), and a GS1 Digital Link is read by URI Syntax 1.7.0 and converted to and from its
-element string offline. Version 0.1.3, on PyPI since 5 December 2026, runs on the MIT engine
-0.12.3, version 0.1.2, on PyPI since 27 November 2026, on the MIT engine 0.12.1, version 0.1.1, on
-PyPI since 24 November 2026, on the MIT engine 0.12.0, and version 0.1.0, on PyPI since 22 November
-2026, on engine 0.11.0. The engine repository publishes each version from its own tag,
-`napari-v0.1.4` for this one, after the owner's review, through PyPI trusted publishing: no token is stored. The
-files on PyPI are the sdist and the wheel that the tag's run built, checked with
-`twine check --strict`, installed in a new environment and tested on the sample in the three
-profiles. The plugin has also run in a napari window, from its dock widget, as the picture below
-shows.
-
-The plugin is listed on the
-[napari hub](https://napari-hub.org/plugins/napari-qrcode-barcode-scanner) and in napari's plugin
-manager. Both read napari's plugin index, which is rebuilt once a day, so a new version can take a
-day or so to appear there after its PyPI release. What the listing shows, and where each value
-comes from, are in
-[LISTING.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LISTING.md).
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A napari window after a scan: the QR code labelled QR Code: https://qrc-ai.com/76xMa and the barcode labelled Code 128: STOCK-4827, both outlined in a new shapes layer, with the plugin's form on the right" width="100%">
+</p>
 
 ## Install
 
-Install the plugin from PyPI in the environment that runs napari:
+In napari, choose **Plugins**, **Install/Uninstall Plugins**, search for `qrcode`, install **QR Code & Barcode Scanner** and restart napari.
+
+Or use pip in the environment that runs napari:
 
 ```sh
 python -m pip install napari-qrcode-barcode-scanner
 ```
 
-Or, in napari, choose **Plugins**, **Install/Uninstall Plugins**, search for `qrcode`, install
-**QR Code & Barcode Scanner** and restart napari.
+The plugin needs Python 3.11 or later. It uses the napari and Qt you already have; to install them with it, use `python -m pip install "napari-qrcode-barcode-scanner[all]"`. The scanning engine comes as a prebuilt wheel for macOS (Apple silicon and Intel), 64-bit Windows, and Linux on x86-64 and ARM64. On other systems pip builds it from source, which needs a Rust toolchain.
 
-Its dependencies are numpy, magicgui and the engine wheel
-[`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.13.0/) 0.13.0. PyPI
-has prebuilt engine wheels for macOS on Apple silicon and Intel, Linux on x86-64 and ARM64, musl
-Linux on x86-64, and 64-bit Windows. Anywhere else pip builds the engine from source, which needs a
-Rust toolchain. As napari plugins do, it does not install napari or Qt: use the napari you have,
-or install the plugin with its `all` extra to get both:
-`python -m pip install "napari-qrcode-barcode-scanner[all]"`.
+## Scan your first image
 
-To try a change to the plugin, install the folder from a checkout of this repository instead:
-`python -m pip install ./integrations/napari`.
+1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) and open it in napari. It holds one QR code and one Code 128 barcode.
+2. Choose **Plugins**, **Scan QR codes and barcodes (QR Code & Barcode Scanner)**.
+3. Press **Run**. A layer named `mixed-code128-qr codes` appears, and a notification gives the exact texts:
 
-## Use
+```text
+mixed-code128-qr: 2 codes found. QR Code: https://qrc-ai.com/76xMa; Code 128: STOCK-4827
+```
 
-Open an image, then choose **Plugins**, **Scan QR codes and barcodes (QR Code & Barcode Scanner)**.
-Pick the image layer, a profile and a time budget, and press **Run**.
+The [QR code guide for napari](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari) and the [barcode guide for napari](https://qrcode-ai.com/en-US/barcode-scanner/integrations/napari) show the same steps for each kind of code.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A napari window: the sample image with its QR code and its Code 128 barcode outlined and labelled in a new shapes layer, the layer list, and the plugin's form with the layer, profile and budget fields" width="100%">
-</p>
+To check your own slides, samples or labels, make a code whose text you know. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers text, contact cards and more, and the [link to QR code page](https://qrcode-ai.com/en-US/qr-code-generator/link) turns the address of a dataset into a code. The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes stock and sample labels, and its [Code 128 page](https://qrcode-ai.com/en-US/barcode-generator/code-128) takes letters and digits such as `STOCK-4827`. Print it, photograph it with your sample, and compare the label in napari with the text you encoded.
 
-- `profile`: `fast` (the default) suits uploads and gives a reduced quality score. `frame` gives
-  no score. `full` searches deepest and gives the full score; artistic QR codes from a generator
-  need it.
-- `budget_ms`: a time limit in milliseconds. `0`, the default, means no limit.
+## The form
 
-The plugin adds a shapes layer named after the image, such as `sample codes`. A QR code or another
-matrix code is outlined by its four corners. A barcode is drawn as the line the reader scanned
-across it. Each shape is labelled with its format and text, and the full report is in the layer's
-metadata, under `qrcode_barcode_scanner`. A notification sums up what was read. A new scan of the
-same image replaces that layer; a scan that finds nothing removes it.
+- **image**: the image layer to scan.
+- **profile**: `fast`, the default, suits most images. `full` searches longest and gives the full quality score; artistic QR codes need it. `frame` only decodes and gives no score.
+- **budget ms**: a time limit in milliseconds. `0`, the default, means no limit. When a limit cuts a scan, the notification says that the result is not final.
 
-From a script, `scan_layer` returns the same result as napari layer data:
+A QR code or another matrix code is outlined by its corners. A barcode is drawn as the line the reader scanned across its bars. Scanning the same image again replaces its codes layer, and a scan that finds nothing removes it.
+
+## From a script or the console
+
+`scan_layer` returns the same result as napari layer data:
 
 ```python
 from napari_qrcode_barcode_scanner import scan_layer
 
-data, meta, kind = scan_layer(viewer.layers["sample"], profile="full", budget_ms=0)
-print([text for text in meta["features"]["text"]])
+data, meta, kind = scan_layer(viewer.layers["mixed-code128-qr"], profile="full")
+print(meta["features"]["text"])
 ```
 
-## Limits
-
-- It reads 2D images: grey, RGB or RGBA. A stack or a volume is refused with a way out: split the
-  stack with **Layers**, **Split Stack**, or project it first. A multiscale image is read at its
-  full resolution.
-- The pixels pass through the layer's contrast limits, as napari shows them. The layer's data is
-  only read.
-- An image wider or taller than 10,000 pixels, or above 64 million pixels, is refused with the
-  engine's `QRS-` code.
-- The scan runs while napari waits. A `full` scan of a large image can take seconds: set a budget
-  for those.
-
-## Develop
-
-The tests call the widget function on napari's own layer classes and its viewer model, the model
-behind the window:
-
-```sh
-python -m venv .venv
-.venv/bin/python -m pip install ./integrations/napari -r integrations/napari/tests/requirements.txt
-.venv/bin/python -m pytest integrations/napari/tests
+```text
+['https://qrc-ai.com/76xMa', 'STOCK-4827']
 ```
-
-They scan the sample in the three profiles, and grey, float, 16-bit, offset and RGBA layers. They
-check that the pixels reach the engine unchanged, that the image layer is untouched, that a new
-scan replaces the codes layer, and that stacks, bad options and refused sizes fail clearly. They
-also check the manifest as napari discovers it and the form magicgui builds. The workflow
-`integration-python-hosts` of the engine repository runs them on the built wheel, in a new
-environment. The same workflow opens a napari window on a virtual display, with PyQt6, adds the
-plugin's widget, runs a `full` scan of the sample and checks that both codes are outlined. It keeps
-a picture of that window: `tests/capture_window.py` takes it, and `media/napari-window.png` is the
-one above.
-
-## How it works
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-python-dark.gif?v=60b4945fed7e">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-python-light.gif?v=bb48f1698ce2" alt="How the Python package works, in three steps: install the package, pass an image or a camera frame to the engine inside your process, and read the report" width="100%">
-  </picture>
-</p>
-
-The plugin reads the layer's 2D plane, maps it through its contrast limits to RGBA pixels and passes them to the engine, which runs in napari's Python process. Each scan gives one report.
 
 ## What it returns
 
@@ -174,17 +104,9 @@ The plugin reads the layer's 2D plane, maps it through its contrast limits to RG
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
-Both come back in one report, each with its format, its exact text and the place where the engine
-measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+The codes layer has one shape for each place where the engine measured a code. Its features are the code's `text`, its `format` as people write it and its `symbology` as the report writes it. The layer takes the scale, translation, rotation and shear of the image, so the outlines sit on the codes.
 
-The plugin returns a shapes layer: one shape per place the engine measured a code, with the code's `text` and `symbology` as features. The layer has the image's scale, translation, rotation, shear and affine transform, so the outlines sit on the codes.
-
-The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
-An empty list of detections means the image holds no code the engine could read. A refused file
-is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+The full report is in the layer's metadata, under `qrcode_barcode_scanner`: exact text and bytes, position, and a scan quality score from 0 to 100. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) describes every field. An image the engine refuses gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) that starts with `QRS-`.
 
 ## What it reads
 
@@ -197,18 +119,37 @@ is an error with a `QRS-` code instead, listed in the
   </a>
 </p>
 
-| Family | Formats |
-|---|---|
-| QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
-| Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
-| Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+It reads 20 formats. Codes of different formats in one image come back in one scan.
 
-The plugin reads what the engine reads. Codes of different formats in one image come back in one report. The engine's
-[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
-section states the known limits.
+- QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail barcodes: EAN-13, EAN-8, UPC-A, UPC-E
+- Other barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
-## The same engine in other runtimes
+The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+
+## Limits
+
+- It reads 2D images: grey, RGB or RGBA. A stack or a volume is refused with a way out: split it with **Layers**, **Split Stack**, or project it first. A multiscale image is read at its full resolution.
+- The pixels are read through the contrast limits of the layer, as napari shows them.
+- Some barcodes, such as Codabar, can be read without a measured place. They are named in the notification and get no outline.
+- An image may measure up to 10,000 pixels on a side and 64 million pixels.
+- napari waits while the scan runs. A `full` scan of a large image can take seconds: set a time limit for those.
+
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-python-dark.gif?v=60b4945fed7e">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-python-light.gif?v=bb48f1698ce2" alt="How the Python package works, in three steps: install the package, pass an image or a camera frame to the engine inside your process, and read the report" width="100%">
+  </picture>
+</p>
+
+The plugin reads the 2D plane of the layer, maps it through the contrast limits to RGBA pixels and passes them to the engine in the same Python process. It opens no network connection.
+
+## Without napari
+
+To read one code quickly, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera or an image in the browser, with no account. At the bench or in a store room, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline on iPhone and Android.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -219,26 +160,27 @@ section states the known limits.
   </a>
 </p>
 
-| Runtime | Package | How it scans |
-|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-rust-dark.png?v=31b5deebc32e"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-rust-light.png?v=c5207721973f" alt="" width="24" height="24" align="absmiddle"></picture> Rust | [`qrcode-barcode-scanner`](https://crates.io/crates/qrcode-barcode-scanner) on crates.io | In process |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-nodejs-dark.png?v=cf2159524fc6"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-nodejs-light.png?v=6dd098480218" alt="" width="24" height="24" align="absmiddle"></picture> Node.js | [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) on npm | In process, native |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-browser-dark.png?v=bbe2f3560a6d"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-browser-light.png?v=591e304cf9e9" alt="" width="24" height="24" align="absmiddle"></picture> Browser | [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) on npm | In the page, WebAssembly |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-python-dark.png?v=7469c3e0b4fb"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-python-light.png?v=308121255ab7" alt="" width="24" height="24" align="absmiddle"></picture> Python | [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/) on PyPI | In process |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-go-dark.png?v=b6dbac901176"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-go-light.png?v=1983a9eb7344" alt="" width="24" height="24" align="absmiddle"></picture> Go | [`qrcode-barcode-scanner-go`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | Through the installed `qrscan` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-dark.png?v=3800932934c8"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-light.png?v=7bdd6884b3a4" alt="" width="24" height="24" align="absmiddle"></picture> PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
-
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+To scan a folder of images from Python, use the engine directly: `pip install qrcode-barcode-scanner`. Every install route is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
-## Licence
+## Build it from source
 
-Project-authored plugin source is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE). The plugin installs the engine wheel `qrcode-barcode-scanner` 0.13.0 from PyPI and does not ship it. Engine 0.13.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`. Version 0.1.3 of the plugin installed the MIT engine 0.12.3, version 0.1.2 the MIT engine 0.12.1, and version 0.1.1 the MIT engine 0.12.0. Version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+```sh
+git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
+cd qrcode-barcode-scanner-rust
+python -m venv .venv
+.venv/bin/python -m pip install ./integrations/napari -r integrations/napari/tests/requirements.txt
+.venv/bin/python -m pytest integrations/napari/tests
+```
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+The tests scan the test image in the three profiles and in grey, float, 16-bit and RGBA layers, and check that the image layer is untouched. The project's checks also install the built wheel in a new environment, open a real napari window, scan the test image from its file, and try an image with no code and a broken file. The picture above comes from that window.
+
+## Licensing
+
+The plugin's own code is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE). It installs the engine [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0 from PyPI and does not ship it. That engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it, and its reader parts derived from rxing. Its wheel carries both texts and the GS1 notice. Versions 0.1.1 to 0.1.3 of the plugin installed MIT engines, and version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part.
+
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

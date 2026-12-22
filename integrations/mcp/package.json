@@ -1,7 +1,7 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner-mcp",
-  "version": "0.3.7",
-  "description": "Local MCP server for QR code and barcode image scanning, preserved payload bytes and QR scannability reports",
+  "version": "0.4.0",
+  "description": "Local MCP server that reads QR codes and barcodes from image files, offline, for AI agents and MCP clients",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -30,21 +30,29 @@
   "keywords": [
     "mcp",
     "mcp-server",
+    "model-context-protocol",
     "qr-code",
     "qrcode",
+    "qr-code-scanner",
+    "qr-code-reader",
     "barcode",
     "barcode-scanner",
-    "scanner",
+    "barcode-reader",
+    "code-128",
+    "ean-13",
+    "data-matrix",
+    "decoder",
+    "offline",
     "local",
     "stdio",
-    "artistic-qr"
+    "ai-agent"
   ],
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",
-    "@qrcode-ai-com/qrcode-barcode-scanner": "0.13.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner": "0.14.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

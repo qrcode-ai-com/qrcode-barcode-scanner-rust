@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-debian-dark.gif?v=6a8c6397a452">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-debian-light.gif?v=674c3047311a" alt="QR Code &amp; Barcode Scanner CLI for Debian and Ubuntu: the Debian logo, the apt commands, and a QR code and a barcode being read" width="100%">
@@ -44,12 +44,12 @@ Help me understand QR Code & Barcode Scanner for Debian and Ubuntu (distribution
 
 ```sh
 arch=$(dpkg --print-architecture)
-curl -fLO "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/linux-packages-v0.13.0/qrcode-barcode-scanner_0.13.0-1_$arch.deb"
-sudo apt install jq "./qrcode-barcode-scanner_0.13.0-1_$arch.deb"
+curl -fLO "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/linux-packages-v0.14.0/qrcode-barcode-scanner_0.14.0-1_$arch.deb"
+sudo apt install jq "./qrcode-barcode-scanner_0.14.0-1_$arch.deb"
 qrscan --version
 ```
 
-The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0). `sudo apt purge qrcode-barcode-scanner` removes the package.
+The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0). `sudo apt purge qrcode-barcode-scanner` removes the package.
 
 ## Scan an image
 

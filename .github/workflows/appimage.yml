@@ -229,7 +229,10 @@ jobs:
             env -u GH_TOKEN -u GITHUB_TOKEN curl --fail --silent --show-error --location \
               --retry 3 --max-time 300 --output "$name" "$base/$name"
           done
-          grep -F "  $file" "$sums" | sha256sum --strict --check
+          # The list also names the .zsync file, so the name has to match to its last character.
+          awk -v file="$file" '$2 == file' "$sums" > expected
+          test "$(wc -l < expected)" -eq 1
+          sha256sum --strict --check expected
           {
             echo "PUBLISHED=$RUNNER_TEMP/public/$file"
             echo "PUBLISHED_URL=$base/$file"

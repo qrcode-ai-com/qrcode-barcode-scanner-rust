@@ -148,9 +148,14 @@ export async function launches(stage) {
   const link = new URL(gooseLinks[0].replace(/^goose:/, 'https:'));
   if (link.searchParams.get('id') !== SERVER) throw new Error('README.md · goose link: the id is not qrscan');
   found['README.md · goose://'] = [link.searchParams.get('cmd'), ...link.searchParams.getAll('arg')];
+  // Two npx lines: the server command, and the same command with --version, which downloads and exits.
   const lines = [...readme.matchAll(/^npx (.+)$/gm)].map((match) => ['npx', ...match[1].split(' ')]);
-  if (lines.length !== 1) throw new Error(`README.md holds ${lines.length} npx command lines, expected one`);
+  if (lines.length !== 2 || lines[1].pop() !== '--version') throw new Error(`README.md holds ${lines.length} npx command lines, expected the server command and its --version form`);
   found['README.md · server command'] = lines[0];
+  found['README.md · first download'] = lines[1];
+  const codex = [...readme.matchAll(/^codex mcp add (\S+) -- (.+)$/gm)];
+  if (codex.length !== 1 || codex[0][1] !== SERVER) throw new Error(`README.md holds ${codex.length} codex mcp add lines, expected one for ${SERVER}`);
+  found['README.md · codex mcp add'] = codex[0][2].split(' ');
   const flag = readme.match(/--with-extension "([^"]+)"/);
   if (!flag) throw new Error('README.md has no goose --with-extension command');
   found['README.md · goose --with-extension'] = flag[1].split(' ');
@@ -163,7 +168,7 @@ export async function launches(stage) {
   const { name, type, connectionTimeout, env, ...launch } = entries.continueEntry;
   if (type !== 'stdio') throw new Error(`README.md · Continue: the server type is ${type}, not stdio`);
   if (!Number.isInteger(connectionTimeout) || connectionTimeout < 60000) throw new Error('README.md · Continue: the first npx start needs a connectionTimeout of at least a minute');
-  // Without an allowed directory the server offers scan_image only, and an agent rarely holds image bytes.
+  // An editor starts the server without an open project, so the entry names the folder it may read.
   const variables = Object.keys(env ?? {});
   if (variables.length !== 1 || variables[0] !== 'QRSCAN_MCP_ALLOWED_DIRECTORIES' || typeof env.QRSCAN_MCP_ALLOWED_DIRECTORIES !== 'string') {
     throw new Error(`README.md · Continue: env sets ${JSON.stringify(variables)}, not only QRSCAN_MCP_ALLOWED_DIRECTORIES`);

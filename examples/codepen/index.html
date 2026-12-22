@@ -5,34 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Scan QR codes and barcodes in the browser with the open-source QR Code &amp; Barcode Scanner, loaded from jsDelivr. The image stays on your device.">
-<title>QR Code &amp; Barcode Scanner: browser image demo</title>
+<title>Scan a QR code or barcode from an image</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main>
-  <h1>QR Code &amp; Barcode Scanner</h1>
-  <p>Scan the QR codes and barcodes in an image, in your browser. The open-source scanner engine
-    is a WebAssembly module loaded from jsDelivr at an exact version; your image is decoded on
-    this device and never uploaded. A decoded link is shown as text and never opened.</p>
+  <h1>Scan a QR code or barcode from an image</h1>
+  <p>Free, open source, in your browser. Your image stays on this device. This sample holds a QR
+    code and a Code 128 barcode.</p>
 
-  <nav class="links" aria-label="QR Code AI">
-    <p><strong>Try the scanner live</strong>
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a> ·
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">Barcode scanner</a></p>
-    <p><strong>JavaScript guide</strong>
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">for QR codes</a> ·
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">for barcodes</a></p>
-    <p><strong>Create a code</strong>
-      <a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> ·
-      <a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">Barcode generator</a></p>
-  </nav>
-
-  <section aria-labelledby="sample-title">
-    <h2 id="sample-title">The sample, in the three profiles</h2>
+  <section aria-label="The sample">
+    <figure id="sample-figure" hidden>
+      <img id="sample-image" alt="The sample: a Code 128 barcode on the left and a QR code on the right">
+    </figure>
     <p id="sample-status" class="muted" data-state="waiting">The sample is scanned once the scanner has loaded.</p>
     <div class="table-wrap">
       <table id="sample-table">
-        <thead><tr><th scope="col">Profile</th><th scope="col">Codes read</th><th scope="col">Time</th><th scope="col">Complete</th></tr></thead>
+        <thead><tr><th scope="col">Profile</th><th scope="col">Codes read in the sample</th><th scope="col">Time</th><th scope="col">Complete</th></tr></thead>
         <tbody>
           <tr data-profile="fast"><th scope="row">fast</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
           <tr data-profile="frame"><th scope="row">frame</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
@@ -40,11 +29,6 @@
         </tbody>
       </table>
     </div>
-    <figure id="sample-figure" hidden>
-      <img id="sample-image" alt="The sample: a Code 128 barcode on the left and a QR code on the right">
-      <figcaption class="muted">The sample holds a QR code and a Code 128 barcode. It is the tagged
-        test image of the scanner repository, checked by its SHA-256 before it is scanned.</figcaption>
-    </figure>
   </section>
 
   <section aria-labelledby="input-title">
@@ -65,9 +49,9 @@
         <option value="fast">fast</option>
         <option value="frame">frame</option>
       </select>
-      <p id="profile-hint" class="muted">full runs every stage and scores how well a QR code
-        scans; fast skips the deep QR stages; frame only decodes, as for camera frames. Every
-        scan here runs to its end, without a time budget.</p>
+      <p id="profile-hint" class="muted"><strong>full</strong> searches the most and scores how well
+        a QR code scans. <strong>fast</strong> searches less. <strong>frame</strong> only reads, as
+        for camera frames.</p>
     </div>
   </section>
 
@@ -81,6 +65,23 @@
       <summary>Full report (JSON)</summary>
       <pre id="report-json" data-scan="0"></pre>
     </details>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">Scan with a camera, or make a code to test</h2>
+    <p>This Pen reads image files. To use a camera, open the
+      <a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a> or the
+      <a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">barcode scanner</a> of QR Code AI. On a phone, take the
+      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" rel="noopener" target="_blank">QR code scanner app</a> or the
+      <a href="https://qrcode-ai.com/en-US/barcode-scanner/app" rel="noopener" target="_blank">barcode scanner app</a>.</p>
+    <p>To test with a value you know, make a
+      <a href="https://qrcode-ai.com/en-US/qr-code-generator/link" rel="noopener" target="_blank">QR code for a link</a> or a
+      <a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" rel="noopener" target="_blank">Code 128 barcode</a> and drop its image here. The
+      <a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> also makes codes for Wi-Fi, contacts
+      and files, and the <a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">barcode generator</a> makes EAN and UPC.</p>
+    <p>To add the scanner to your own page, follow the
+      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">QR code scanner JavaScript guide</a> or the
+      <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">barcode scanner JavaScript guide</a>.</p>
   </section>
 
   <section aria-labelledby="package-title">
@@ -102,9 +103,9 @@
     and Nicolas Cella, SuperNovae Studio.</p>
   <p class="muted">This page's own code:
     <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen" rel="noopener" target="_blank">examples/codepen</a>.
-    The engine it loads, version 0.13.0, is licensed MIT AND Apache-2.0, with the GS1 NOTICE; its
+    The engine it loads, version 0.14.0, is licensed MIT AND Apache-2.0, with the GS1 NOTICE; its
     source is the tag
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0" rel="noopener" target="_blank">v0.13.0</a>
+    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0" rel="noopener" target="_blank">v0.14.0</a>
     of the scanner repository.</p>
 </footer>
 <script src="./script.js"></script>

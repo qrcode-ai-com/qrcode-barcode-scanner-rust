@@ -1,0 +1,51 @@
+# GitLab project and container registry
+
+One public project serves both: `https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner` for the source and `registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner` for the image. The canonical source stays on GitHub.
+
+Read signed out on 22 December 2026 (UTC 21 December): the group and the project are public, with all 97 tags of GitHub. The registry is on and holds no image.
+
+## Fields
+
+| Field | Value |
+|---|---|
+| Group | `qrcode-ai-com`, named `QR Code AI`, public |
+| Project | `qrcode-barcode-scanner`, named `QR Code and Barcode Scanner`, public |
+| Description | `Read QR codes and barcodes from images and camera frames on your own machine: one Rust engine for the command line, Rust, Node.js, browsers and Python. Mirror of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases live. Made by QR Code AI: [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).` |
+| Topics | `barcode`, `qr-code`, `rust`, `barcode-scanner`, `qr-code-scanner` |
+| Issues, merge requests | off, in **Settings › General › Visibility, project features, permissions** |
+| Container registry | on, **Everyone with access** |
+
+The project page shows the README of the repository. The group page `https://gitlab.com/qrcode-ai-com` shows [PAGE.md](PAGE.md) once the group holds a public project named `gitlab-profile` whose `README.md` is that text: **New project › Create blank project**, name `gitlab-profile`, public, with a README, then **Edit**, paste, commit.
+
+## Copy the image
+
+With a token that has the scopes `read_registry` and `write_registry`, from a checkout of `main`:
+
+```sh
+oras login registry.gitlab.com --username <gitlab user>
+python3 scripts/mirror-release.py image --to registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner
+oras logout registry.gitlab.com
+```
+
+The script copies the index of GHCR by digest and refuses a tag that already names another image.
+
+## Update the source
+
+Once per release, and whenever `main` should follow GitHub:
+
+```sh
+python3 scripts/mirror-release.py repository --to https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner.git
+```
+
+It pushes `main` and the tags without force. GitLab's own pull mirroring needs a paid plan.
+
+## Check that it is public
+
+Neither command uses a login:
+
+```sh
+python3 scripts/mirror-release.py image --to registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner --check
+python3 scripts/mirror-release.py repository --to https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner.git --check
+```
+
+The first prints `sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.

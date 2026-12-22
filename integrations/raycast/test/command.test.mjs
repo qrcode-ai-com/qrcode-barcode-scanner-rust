@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { before, beforeEach, describe, test } from 'node:test';
-import { bundleSource, CODE128, HERE, liveQrscan, mixedFixture, named, QR } from './helpers.mjs';
+import { blankImage, bundleSource, CODE128, HERE, liveQrscan, mixedFixture, named, QR } from './helpers.mjs';
 import { host } from './raycast-mock.mjs';
 
 let command;
@@ -15,7 +15,7 @@ before(async () => {
 });
 beforeEach(() => host.reset());
 
-const result = (codes, extra = {}) => ({ file: '/d/mixed.png', codes, budgetExhausted: false, profile: 'full', engine: '0.11.0', score: null, report: { detections: [] }, ...extra });
+const result = (codes, extra = {}) => ({ file: '/d/mixed.png', codes, budgetExhausted: false, profile: 'full', engine: '1.2.3', score: null, report: { detections: [] }, ...extra });
 const code = (text, symbology = 'qr_code', label = 'QR Code', complete = true) => ({ symbology, label, text, complete });
 const view = (state) => command.ScanView({ state });
 
@@ -133,7 +133,7 @@ describe('with the published qrscan', { skip: live.skip }, () => {
       const items = named(view(state), 'List.Item');
       // The engine's order: the QR code first, then the Code 128.
       assert.deepEqual(items.map((item) => [item.props.title, item.props.subtitle]), [[QR, 'QR Code'], [CODE128, 'Code 128']]);
-      assert.equal(state.result.engine, '0.11.0');
+      assert.equal(state.result.engine, live.version);
       assert.equal(state.result.budgetExhausted, false);
       // frame never scores; fast and full judge the QR code, which this fixture prints cleanly.
       if (profile === 'frame') assert.equal(state.result.score, null);
@@ -149,6 +149,15 @@ describe('with the published qrscan', { skip: live.skip }, () => {
     const state = await command.loadScan();
     assert.equal(state.kind, 'result', JSON.stringify(state));
     assert.deepEqual(state.result.codes.map((entry) => entry.text), [QR, CODE128]);
+  });
+
+  test('an image with no code gives the empty view', async () => {
+    host.finder = [{ path: blankImage() }];
+    host.preferences = { qrscanPath: live.path, timeLimit: 'none' };
+    const state = await command.loadScan();
+    assert.deepEqual([state.kind, state.result.codes, state.result.budgetExhausted], ['result', [], false]);
+    const empty = named(view(state), 'List.EmptyView')[0].props;
+    assert.deepEqual([empty.title, empty.description], ['No QR code or barcode found', 'qrscan found no code in blank.png.']);
   });
 
   test('a file that is not an image gives the unreadable view', async () => {

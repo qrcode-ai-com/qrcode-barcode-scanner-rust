@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Scanner für QR-Codes und Barcodes"
+  },
+  "extensionDescription": {
+    "message": "Lies QR-Codes und Barcodes aus Bildern auf Webseiten oder deinem Computer direkt im Browser."
+  },
+  "scanMenu": {
+    "message": "Dieses Bild scannen"
+  },
+  "openTab": {
+    "message": "In Tab öffnen"
+  },
+  "image": {
+    "message": "Bild"
+  },
+  "allow": {
+    "message": "Zugriff erlauben"
+  },
+  "dropHint": {
+    "message": "Ziehe ein Bild hierher oder füge einen Screenshot ein."
+  },
+  "choose": {
+    "message": "Bild auswählen"
+  },
+  "mode": {
+    "message": "Scanmodus"
+  },
+  "full": {
+    "message": "Gründlich"
+  },
+  "fast": {
+    "message": "Schnell"
+  },
+  "frame": {
+    "message": "Am schnellsten"
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "report": {
+    "message": "Vollständiger Bericht"
+  },
+  "privacy": {
+    "message": "Die Bilder werden in diesem Browser ausgewertet. Es wird nichts hochgeladen."
+  },
+  "scanner": {
+    "message": "Scanner"
+  },
+  "guide": {
+    "message": "Anleitung"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Barcode"
+  },
+  "copy": {
+    "message": "Text kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "copyError": {
+    "message": "Kopieren fehlgeschlagen. Markiere den Text."
+  },
+  "raw": {
+    "message": "Rohbytes kopieren"
+  },
+  "openLink": {
+    "message": "In neuem Tab öffnen"
+  },
+  "checkLink": {
+    "message": "Prüfe die Adresse, bevor du den Link öffnest."
+  },
+  "hiddenChars": {
+    "message": "Unsichtbare Zeichen sind markiert. Beim Kopieren bleibt der Originaltext erhalten."
+  },
+  "lossy": {
+    "message": "Einige Bytes lassen sich nicht anzeigen. Kopiere die Rohbytes."
+  },
+  "scanning": {
+    "message": "Scan läuft…"
+  },
+  "found": {
+    "message": "Gefundene Codes"
+  },
+  "empty": {
+    "message": "Kein Code gefunden."
+  },
+  "inconclusive": {
+    "message": "Scan unvollständig. Wähle den gründlichen Modus."
+  },
+  "readError": {
+    "message": "Das Bild lässt sich nicht lesen. Speichere es und ziehe es hierher."
+  },
+  "permission": {
+    "message": "Erlaube den Zugriff auf Bilder dieser Website oder speichere das Bild und ziehe es hierher."
+  },
+  "denied": {
+    "message": "Zugriff verweigert."
+  },
+  "expired": {
+    "message": "Anfrage abgelaufen. Scanne das Bild erneut."
+  },
+  "large": {
+    "message": "Das Bild ist größer als 32 MB."
+  },
+  "loadError": {
+    "message": "Der Scanner konnte nicht geladen werden. Öffne die Erweiterung erneut."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "email": {
+    "message": "E-Mail"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Standort"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Zahlungsadresse"
+  },
+  "event": {
+    "message": "Kalendertermin"
+  },
+  "uiLocale": {
+    "message": "de"
+  }
+}

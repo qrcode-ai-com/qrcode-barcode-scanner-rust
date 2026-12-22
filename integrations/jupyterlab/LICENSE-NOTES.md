@@ -16,22 +16,25 @@ texts.
 ## The bundled scanner engine: MIT AND Apache-2.0
 
 The labextension's `static/*.wasm` file and the JavaScript glue bundled with it are the published
-npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0`, unchanged. The module's SHA-256 is
-`874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef`; the build refuses any other.
+npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0`, unchanged. The module's SHA-256 is
+`f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb`; the build refuses any other.
 That package is distributed under `MIT AND Apache-2.0`: MIT for the engine's project-authored
 source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds and the tables and checks
 generated or rewritten from it, and for two isolated parts of its reader, which derive from rxing
 0.9.3 and keep their original Apache-2.0 copyright and license notices. Its source is the
-[`v0.13.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0) of the
-scanner repository, revision `fd5df49c1a10168c867a337c5834b57b718274f0`.
+[`v0.14.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the
+scanner repository, revision `2cf442052d9c0da247a7e80f6f87db4a28c0314a`.
 
 The build copies the package's own license files, unchanged, into `licenses/`:
-`ENGINE-0.13.0-LICENSE` (MIT), `ENGINE-0.13.0-LICENSE-APACHE-2.0`, `ENGINE-0.13.0-NOTICE` (the GS1
-notice) and `ENGINE-0.13.0-THIRD-PARTY.md`, with `ENGINE.json`, the record of the bundled module. The wheel carries them in its
+`ENGINE-0.14.0-LICENSE` (MIT), `ENGINE-0.14.0-LICENSE-APACHE-2.0`, `ENGINE-0.14.0-NOTICE` (the GS1
+notice) and `ENGINE-0.14.0-THIRD-PARTY.md`, with `ENGINE.json`, the record of the bundled module. The wheel carries them in its
 `.dist-info/licenses/` folder, and the installed labextension carries them, with this file and
 [LICENSE](LICENSE), in its own `licenses/` folder.
 
-Whoever distributes the wheel keeps those notices with it. Version 0.1.1 of the extension bundled
+Whoever distributes the wheel keeps those notices with it. Version 0.1.2 of the extension bundled
+engine 0.13.0, module SHA-256
+`874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef`, from the `v0.13.0` tag, revision
+`fd5df49c1a10168c867a337c5834b57b718274f0`, under the same `MIT AND Apache-2.0`. Version 0.1.1 of the extension bundled
 the MIT engine 0.12.3, module SHA-256
 `82f5310a063f8e0ae921d58824d4cac5dbc5450ed0dac84878a2761f68061c35`, from the `v0.12.3` tag, revision
 `0fe9f1c52ace92fc9eee086ee62adbae98a4abd3`, and declared `MIT`. Version 0.1.0 bundled the MIT

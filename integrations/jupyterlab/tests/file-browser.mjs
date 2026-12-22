@@ -3,30 +3,35 @@
 // Jupyter server's contents API) and lists both codes, first with the default profile, then full.
 //
 //   node file-browser.mjs URL FILE_NAME OUT_JSON [--screenshot PNG] [--channel NAME]
+//   node file-browser.mjs URL FILE_NAME OUT_JSON --state STATE --summary TEXT [--channel NAME]
 //
 // URL opens JupyterLab (http://127.0.0.1:PORT/lab), whose root folder holds FILE_NAME, the mixed
 // fixture. Run it from a project that installed Playwright, as distribution/acceptance/drivers/
 // web-page.mjs is. It writes what the panel showed to OUT_JSON and exits 1 unless both profiles
-// listed exactly the QR code and the Code 128 barcode of the fixture.
+// listed exactly the QR code and the Code 128 barcode of the fixture. With --state and --summary,
+// FILE_NAME is another file: one scan with the default profile, no code, the panel in STATE
+// (`empty`, `error`) and a summary that starts with TEXT.
 import { writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
-const flags = { screenshot: undefined, channel: undefined };
+const flags = { screenshot: undefined, channel: undefined, state: undefined, summary: undefined };
 const positional = [];
 for (let index = 0; index < args.length; index += 1) {
-  if (args[index] === '--screenshot') flags.screenshot = args[index += 1];
-  else if (args[index] === '--channel') flags.channel = args[index += 1];
+  const flag = args[index].startsWith('--') ? args[index].slice(2) : undefined;
+  if (flag in flags) flags[flag] = args[index += 1];
   else positional.push(args[index]);
 }
 const [url, fileName, out] = positional;
-if (!url || !fileName || !out) {
-  console.error('usage: node file-browser.mjs URL FILE_NAME OUT_JSON [--screenshot PNG] [--channel NAME]');
+if (!url || !fileName || !out || !flags.state !== !flags.summary) {
+  console.error('usage: node file-browser.mjs URL FILE_NAME OUT_JSON [--state STATE --summary TEXT] [--screenshot PNG] [--channel NAME]');
   process.exit(2);
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
-const EXPECTED = ['code128 STOCK-4827', 'qr_code https://qrc-ai.com/76xMa'];
+const EXPECTED = flags.state ? [] : ['code128 STOCK-4827', 'qr_code https://qrc-ai.com/76xMa'];
+const STATE = flags.state ?? 'result';
+const SUMMARY = flags.summary ?? '2 codes found in ';
 const FINAL = ['result', 'empty', 'inconclusive', 'error'];
 
 const browser = await chromium.launch({ headless: true, channel: flags.channel });
@@ -58,7 +63,7 @@ try {
     }
   };
   let now = await until((state) => state.scan >= 1 && FINAL.includes(state.state), 'the scan of the file');
-  for (const profile of [now.profile, 'full']) {
+  for (const profile of flags.state ? [now.profile] : [now.profile, 'full']) {
     if (profile !== now.profile) {
       const before = now.scan;
       await page.selectOption('#profile', profile);
@@ -66,10 +71,15 @@ try {
     }
     const codes = now.json ? JSON.parse(now.json).detections.map((row) => `${row.symbology} ${row.content.text}`).sort() : [];
     seen.push({ profile: now.profile, state: now.state, summary: now.summary, codes });
-    if (now.state !== 'result' || JSON.stringify(codes) !== JSON.stringify(EXPECTED)) failed = true;
-    console.log(`${now.profile}: ${now.state} · ${codes.join(' · ')} · ${now.summary}`);
+    if (now.state !== STATE || !now.summary.startsWith(SUMMARY) || JSON.stringify(codes) !== JSON.stringify(EXPECTED)) failed = true;
+    console.log(`${now.profile ?? 'no report'}: ${now.state} · ${codes.join(' · ')} · ${now.summary}`);
   }
-  if (flags.screenshot) await page.screenshot({ path: flags.screenshot });
+  if (flags.screenshot) {
+    // A new JupyterLab asks once about its news: answer No, as a person does before a picture.
+    await page.getByRole('button', { name: 'No', exact: true }).click({ timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(1000);
+    await page.screenshot({ path: flags.screenshot });
+  }
 } catch (error) {
   failed = true;
   console.error(`file-browser: ${error.message}`);

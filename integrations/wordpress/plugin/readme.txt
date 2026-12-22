@@ -41,7 +41,7 @@ Make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link)
 
 * QR Code, Micro QR Code and rMQR Code
 * Retail barcodes: EAN-13, EAN-8, UPC-A and UPC-E
-* Stock and shipping barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen
+* Stock and shipping barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen
 * Data Matrix, Aztec, PDF417 and MaxiCode
 
 An image can hold several codes of different kinds: all of them are listed.

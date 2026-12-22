@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "የQR ኮድ እና የባርኮድ አንባቢ"
+  },
+  "extensionDescription": {
+    "message": "በምስል ላይ ያሉ የQR ኮዶችን እና ባርኮዶችን በአሳሽዎ ያንብቡ። አገናኝ ከመክፈትዎ በፊት አድራሻውን ይመልከቱ።"
+  },
+  "scanMenu": {
+    "message": "ይህን ምስል ይቃኙ"
+  },
+  "openTab": {
+    "message": "በትር ክፈት"
+  },
+  "image": {
+    "message": "ምስል"
+  },
+  "allow": {
+    "message": "መዳረሻ ፍቀድ"
+  },
+  "dropHint": {
+    "message": "ምስል እዚህ ይጣሉ ወይም የማያ ገጽ ቅጂ ይለጥፉ።"
+  },
+  "choose": {
+    "message": "ምስል ይምረጡ"
+  },
+  "mode": {
+    "message": "የቅኝት ሁነታ"
+  },
+  "full": {
+    "message": "ጥልቅ"
+  },
+  "fast": {
+    "message": "ፈጣን"
+  },
+  "frame": {
+    "message": "በጣም ፈጣን"
+  },
+  "loading": {
+    "message": "በመጫን ላይ…"
+  },
+  "report": {
+    "message": "ሙሉ ሪፖርት"
+  },
+  "privacy": {
+    "message": "በምስሎቹ ውስጥ ያሉ ኮዶች በዚህ አሳሽ ውስጥ ይነበባሉ። ወደ አገልጋይ የሚላክ ውሂብ የለም።"
+  },
+  "scanner": {
+    "message": "ስካነር"
+  },
+  "guide": {
+    "message": "መመሪያ"
+  },
+  "generator": {
+    "message": "ማመንጫ"
+  },
+  "barcode": {
+    "message": "ባርኮድ"
+  },
+  "copy": {
+    "message": "ጽሑፍ ቅዳ"
+  },
+  "copied": {
+    "message": "ተቀድቷል"
+  },
+  "copyError": {
+    "message": "መቅዳት አልተቻለም። ጽሑፉን ይምረጡ።"
+  },
+  "raw": {
+    "message": "ጥሬ ባይቶችን ቅዳ"
+  },
+  "openLink": {
+    "message": "በአዲስ ትር ክፈት"
+  },
+  "checkLink": {
+    "message": "ይህን አገናኝ ከመክፈትዎ በፊት አድራሻውን ያረጋግጡ።"
+  },
+  "hiddenChars": {
+    "message": "የማይታዩ ምልክቶች ተለይተው ይታያሉ። ሲቀዱ ዋናው ጽሑፍ እንዳለ ይቀመጣል።"
+  },
+  "lossy": {
+    "message": "አንዳንድ ባይቶችን ማሳየት አይቻልም። ጥሬ ባይቶቹን ይቅዱ።"
+  },
+  "scanning": {
+    "message": "በመቃኘት ላይ…"
+  },
+  "found": {
+    "message": "የተገኙ ኮዶች"
+  },
+  "empty": {
+    "message": "ምንም ኮድ አልተገኘም።"
+  },
+  "inconclusive": {
+    "message": "ቅኝቱ አልተጠናቀቀም። ጥልቅ ቅኝት ይሞክሩ።"
+  },
+  "readError": {
+    "message": "ምስሉን ማንበብ አልተቻለም። ያስቀምጡትና እዚህ ይጣሉት።"
+  },
+  "permission": {
+    "message": "የዚህን ጣቢያ ምስሎች ለመድረስ ፍቃድ ይስጡ ወይም ምስሉን ያስቀምጡና እዚህ ይጣሉት።"
+  },
+  "denied": {
+    "message": "መዳረሻ ተከልክሏል።"
+  },
+  "expired": {
+    "message": "የጥያቄው ጊዜ አልፏል። ምስሉን እንደገና ይቃኙ።"
+  },
+  "large": {
+    "message": "የምስሉ መጠን ከ32 ሜባ ይበልጣል።"
+  },
+  "loadError": {
+    "message": "ስካነሩን መጫን አልተቻለም። ተቀጥያውን እንደገና ይክፈቱ።"
+  },
+  "link": {
+    "message": "አገናኝ"
+  },
+  "text": {
+    "message": "ጽሑፍ"
+  },
+  "email": {
+    "message": "ኢሜይል"
+  },
+  "phone": {
+    "message": "ስልክ"
+  },
+  "location": {
+    "message": "አካባቢ"
+  },
+  "contact": {
+    "message": "የእውቂያ መረጃ"
+  },
+  "payment": {
+    "message": "የክፍያ አድራሻ"
+  },
+  "event": {
+    "message": "የቀን መቁጠሪያ ክስተት"
+  },
+  "uiLocale": {
+    "message": "am"
+  }
+}

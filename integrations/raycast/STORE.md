@@ -23,6 +23,8 @@ The extension finds `qrscan` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.ca
    - **Copy All Texts** copies every text of the image, one per line.
    - **Copy Scan Report** copies the engine's JSON report: formats, exact bytes, positions and the quality score.
 
+To try it, save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.0/fixtures/symbology/mixed-code128-qr.png). The list must show `https://qrc-ai.com/76xMa`, a QR Code, and `STOCK-4827`, a Code 128. The guides show each step [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast).
+
 Several codes of different formats in one image come back together. With the Full and Fast profiles, the first code carries a score tag that says how well it scans, from 0 to 100.
 
 Decoded text comes from an image anyone can make. The extension only shows, copies and pastes it; it never opens a link it reads.
@@ -35,11 +37,13 @@ Decoded text comes from an image anyone can make. The extension only shows, copi
 
 ## Formats
 
+It reads 20 formats:
+
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
 ## License
 
-The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, which keeps the license of its own release (AGPL-3.0-or-later for `qrscan` 0.11.0). The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/).
+The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, licensed MIT and Apache-2.0. The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/).

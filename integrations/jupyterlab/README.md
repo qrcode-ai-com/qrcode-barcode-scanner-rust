@@ -13,11 +13,11 @@
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20JupyterLab%20extension%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image.%20It%20opens%20a%20scanner%20panel%20from%20the%20launcher%2C%20the%20command%20palette%20or%20the%20file%20browser%2C%20and%20lists%20each%20code%20with%20its%20format%20and%20its%20exact%20text%2C%20next%20to%20the%20engine%27s%20full%20report.%20The%20open-source%20engine%20runs%20in%20your%20browser%20tab%20as%20WebAssembly%3A%20the%20image%20is%20read%20there%20and%20is%20not%20uploaded%20anywhere%2C%20and%20no%20kernel%20is%20needed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20JupyterLab%20extension%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image.%20It%20opens%20a%20scanner%20panel%20from%20the%20launcher%2C%20the%20command%20palette%20or%20the%20file%20browser%2C%20and%20lists%20each%20code%20with%20its%20format%20and%20its%20exact%20text%2C%20next%20to%20the%20engine%27s%20full%20report.%20The%20open-source%20engine%20runs%20in%20your%20browser%20tab%20as%20WebAssembly%3A%20the%20image%20is%20read%20there%20and%20is%20not%20uploaded%20anywhere%2C%20and%20no%20kernel%20is%20needed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20images%20next%20to%20your%20notebooks.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%20or%20GIF%20file%20in%20the%20JupyterLab%20file%20browser%2C%20choose%20Scan%20for%20QR%20codes%20and%20barcodes%2C%20and%20read%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20in%20your%20browser%20tab%3A%20no%20kernel%2C%20no%20account%2C%20and%20the%20image%20is%20not%20uploaded%20anywhere.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20images%20next%20to%20your%20notebooks.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%20or%20GIF%20file%20in%20the%20JupyterLab%20file%20browser%2C%20choose%20Scan%20for%20QR%20codes%20and%20barcodes%2C%20and%20read%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20in%20your%20browser%20tab%3A%20no%20kernel%2C%20no%20account%2C%20and%20the%20image%20is%20not%20uploaded%20anywhere.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20JupyterLab%20extension%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image.%20It%20opens%20a%20scanner%20panel%20from%20the%20launcher%2C%20the%20command%20palette%20or%20the%20file%20browser%2C%20and%20lists%20each%20code%20with%20its%20format%20and%20its%20exact%20text%2C%20next%20to%20the%20engine%27s%20full%20report.%20The%20open-source%20engine%20runs%20in%20your%20browser%20tab%20as%20WebAssembly%3A%20the%20image%20is%20read%20there%20and%20is%20not%20uploaded%20anywhere%2C%20and%20no%20kernel%20is%20needed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20A%20JupyterLab%20extension%20that%20reads%20every%20QR%20code%20and%20barcode%20in%20an%20image.%20It%20opens%20a%20scanner%20panel%20from%20the%20launcher%2C%20the%20command%20palette%20or%20the%20file%20browser%2C%20and%20lists%20each%20code%20with%20its%20format%20and%20its%20exact%20text%2C%20next%20to%20the%20engine%27s%20full%20report.%20The%20open-source%20engine%20runs%20in%20your%20browser%20tab%20as%20WebAssembly%3A%20the%20image%20is%20read%20there%20and%20is%20not%20uploaded%20anywhere%2C%20and%20no%20kernel%20is%20needed.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20images%20next%20to%20your%20notebooks.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%20or%20GIF%20file%20in%20the%20JupyterLab%20file%20browser%2C%20choose%20Scan%20for%20QR%20codes%20and%20barcodes%2C%20and%20read%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20in%20your%20browser%20tab%3A%20no%20kernel%2C%20no%20account%2C%20and%20the%20image%20is%20not%20uploaded%20anywhere.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20for%20JupyterLab%20%28integrations%2Fjupyterlab%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20QR%20codes%20and%20barcodes%20in%20the%20images%20next%20to%20your%20notebooks.%20Right-click%20a%20PNG%2C%20JPEG%2C%20WebP%20or%20GIF%20file%20in%20the%20JupyterLab%20file%20browser%2C%20choose%20Scan%20for%20QR%20codes%20and%20barcodes%2C%20and%20read%20the%20exact%20text%20of%20each%20code.%20The%20scan%20runs%20in%20your%20browser%20tab%3A%20no%20kernel%2C%20no%20account%2C%20and%20the%20image%20is%20not%20uploaded%20anywhere.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fjupyterlab%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fjupyterlab%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -31,145 +31,61 @@ Choose an AI assistant to explain this destination using its public sources. Gem
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-Help me understand QR Code & Barcode Scanner for JupyterLab (integrations/jupyterlab/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): A JupyterLab extension that reads every QR code and barcode in an image. It opens a scanner panel from the launcher, the command palette or the file browser, and lists each code with its format and its exact text, next to the engine's full report. The open-source engine runs in your browser tab as WebAssembly: the image is read there and is not uploaded anywhere, and no kernel is needed. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/jupyterlab https://qrcode-ai.com/en-US/barcode-scanner/integrations/jupyterlab https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+Help me understand QR Code & Barcode Scanner for JupyterLab (integrations/jupyterlab/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): Scan QR codes and barcodes in the images next to your notebooks. Right-click a PNG, JPEG, WebP or GIF file in the JupyterLab file browser, choose Scan for QR codes and barcodes, and read the exact text of each code. The scan runs in your browser tab: no kernel, no account, and the image is not uploaded anywhere. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/integrations/jupyterlab https://qrcode-ai.com/en-US/barcode-scanner/integrations/jupyterlab https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-A JupyterLab extension that reads every QR code and barcode in an image. It opens a scanner panel from the launcher, the command palette or the file browser, and lists each code with its format and its exact text, next to the engine's full report. The open-source engine runs in your browser tab as WebAssembly: the image is read there and is not uploaded anywhere, and no kernel is needed.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI's scanning pages in the browser. This extension follows the same route as the [QR code scanner JupyterLab guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/jupyterlab) and the [barcode scanner JupyterLab guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/jupyterlab). If a page is not online yet, this README is the reference.
-
-To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Put the exported image next to your notebooks, scan it from the file browser and compare the text the panel lists with the text you encoded.
+Scan QR codes and barcodes in the images next to your notebooks. Right-click a PNG, JPEG, WebP or GIF file in the JupyterLab file browser, choose **Scan for QR codes and barcodes**, and read the exact text of each code. The scan runs in your browser tab: no kernel, no account, and the image is not uploaded anywhere.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png" alt="The QR Code &amp; Barcode Scanner panel in JupyterLab, beside the file browser: the sample image scanned with the full profile lists a QR code with https://qrc-ai.com/76xMa and a Code 128 barcode with STOCK-4827" width="100%">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png" alt="JupyterLab after a scan from the file browser: the panel lists a QR code with the text https://qrc-ai.com/76xMa and a Code 128 barcode with the text STOCK-4827" width="100%">
 </p>
-
-## Status
-
-The extension is on PyPI as
-[`jupyterlab-qrcode-barcode-scanner`](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/).
-Version 0.1.2 bundles the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0,
-under `MIT AND Apache-2.0`: each detection of the report now states its ISO/IEC 15424 symbology
-identifier (`]Q1` for the sample's QR code, `]C0` for its Code 128), and a GS1 Digital Link is read
-by URI Syntax 1.7.0 and converted to and from its element string offline. Version 0.1.1, on PyPI
-since 5 December 2026, bundles the MIT engine 0.12.3, and version 0.1.0, on PyPI since
-24 November 2026, the MIT engine 0.12.0. The engine repository publishes each version from its own
-tag, `jupyterlab-v0.1.2` for this one, after the owner's review, through PyPI trusted publishing: no
-token is stored. The files on PyPI are the sdist and the wheel that the tag's run built, checked
-with `twine check --strict`, installed with JupyterLab 4.6.6 in a new environment and scanned on
-the sample through the panel in the three profiles and from the file browser.
-
-JupyterLab's Extension Manager finds extensions with a PyPI search. In JupyterLab 4.0 to 4.6, that
-search calls PyPI's XML-RPC `browse` method, which PyPI has removed, so it fails
-([jupyterlab/jupyterlab#19932](https://github.com/jupyterlab/jupyterlab/issues/19932)). Install
-the extension with pip. What a listing reads, and where each value comes from, are in
-[LISTING.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LISTING.md).
 
 ## Install
 
-It is a prebuilt extension: one Python wheel that holds the built frontend, the way JupyterLab 4
-installs extensions with pip. JupyterLab needs no rebuild, Node.js is not needed to use it, and it
-adds no server or kernel code.
-
-Install it from PyPI with pip in the environment that runs JupyterLab 4, then reload the
-JupyterLab page:
+Install it with pip in the environment that runs JupyterLab 4, then reload the JupyterLab page:
 
 ```sh
 python -m pip install jupyterlab-qrcode-barcode-scanner
 ```
 
-JupyterLab's **Extension Manager** installs only what its PyPI search finds, so whether it offers
-this extension depends on that search; see **Status** above.
+In JupyterLab 4.7 or later you can also use the Extension Manager: type the full name `jupyterlab-qrcode-barcode-scanner` in its search box. A shorter word such as "barcode" finds nothing there. In JupyterLab 4.0 to 4.6 that search no longer works for any extension ([jupyterlab/jupyterlab#19932](https://github.com/jupyterlab/jupyterlab/issues/19932)), so use pip.
 
-To try a change to the extension, build the wheel from this folder in a checkout of this
-repository instead. That needs Node.js 22 and Python 3.9 or later:
+There is nothing to build and no Node.js to install. `jupyter labextension list` shows the extension as `@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner`.
 
-```sh
-cd integrations/jupyterlab
-npm ci
-python -m pip install jupyter-builder==1.3.0 build
-npm run build:prod
-python -m build
-python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.2-py3-none-any.whl
+## Scan your first image
+
+1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in the folder that JupyterLab shows. It holds one QR code and one Code 128 barcode.
+2. Right-click it in the file browser and choose **Scan for QR codes and barcodes**.
+3. The panel opens and lists both codes, character for character:
+
+```text
+QR Code · url      https://qrc-ai.com/76xMa
+Code 128 · text    STOCK-4827
 ```
 
-Either way, `jupyter labextension list` shows it as
-`@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner`.
+The [QR code guide for JupyterLab](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/jupyterlab) and the [barcode guide for JupyterLab](https://qrcode-ai.com/en-US/barcode-scanner/integrations/jupyterlab) show the same steps for each kind of code.
 
-## Use
+To check your own artwork or labels, make a code whose text you know. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contact cards and more, and the [link to QR code page](https://qrcode-ai.com/en-US/qr-code-generator/link) turns one address into a code. The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail and stock labels, and its [Code 128 page](https://qrcode-ai.com/en-US/barcode-generator/code-128) takes letters and digits such as `STOCK-4827`. Save the picture next to your notebook, scan it, and compare the text, leading zeros included.
+
+## More ways to open it
 
 - **Launcher**: the **QR Code & Barcode Scanner** card, under **Other**.
 - **Command palette**: **QR Code & Barcode Scanner**.
-- **File browser**: right-click a PNG, JPEG, WebP or GIF file and choose **Scan for QR codes and
-  barcodes**. The panel opens and scans that file.
 - **Address**: `/lab?qrcode-barcode-scanner` opens JupyterLab with the panel.
 
-In the panel, choose an image from your computer or use a file of the file browser, then pick a
-profile. Changing the profile scans the same image again.
+In the panel you can also choose an image from your computer. Changing the profile scans the same image again:
 
-- `fast` suits uploads and gives a reduced quality score.
-- `frame` is made for camera frames and gives no score.
-- `full` searches deepest and gives the full score; artistic QR codes from a generator need it.
+- `fast`, the default, suits most images and gives a reduced quality score.
+- `full` searches longest and gives the full score. Artistic QR codes need it.
+- `frame` only decodes and gives no score.
 
-Each code is listed with its format, the kind of payload (a URL, Wi-Fi settings, plain text) and
-its exact text. Decoded text is shown as text: the panel never opens a decoded link. The
-scannability score of the first code sits above the list, and the engine's full JSON report below
-it. The panel's **What runs here** section names the browser package, its version, the SHA-256 of
-its WebAssembly module and the engine version that loaded, so you can check what ran.
+The panel never opens a decoded link. Under the list, it shows the full report as JSON, then the exact engine that ran: its package, its version and the SHA-256 of its WebAssembly module.
 
-## Privacy
-
-The scan runs in the browser tab that shows JupyterLab. An image chosen from your computer never
-leaves it. A file of the file browser is read through the Jupyter server's contents API, which
-already serves that file to the tab; nothing else is requested. The extension sends no telemetry
-and makes no other network request.
-
-## Limits
-
-- JupyterLab 4 only. It was tested on JupyterLab 4.6.6. Jupyter Notebook 7 loads JupyterLab 4
-  extensions too, but this one has not been tried there.
-- The scan runs on the page's main thread without a time budget. A `full` scan of a large image can
-  keep the tab busy for a few seconds.
-- An image wider or taller than 10,000 pixels, or above 64 million pixels, is refused with the
-  engine's `QRS-` code, and the panel says so.
-- A content security policy that forbids WebAssembly stops the engine from loading; the panel then
-  shows a loading error and scans nothing.
-- The wheel is about 1 MB, most of it the engine's WebAssembly module.
-
-## Develop
-
-```sh
-cd integrations/jupyterlab
-npm ci
-npm test
-```
-
-The unit tests load the same WebAssembly module under Node, scan the repository's sample with the
-three profiles and check the exact codes, the sentence and the score line the panel shows, and
-how refused inputs and cut scans are reported. The workflow `integration-jupyterlab` of the engine
-repository then builds the wheel, installs it with JupyterLab 4.6.6 in a clean environment, opens
-`/lab?qrcode-barcode-scanner` in Chrome, scans the sample through the panel's own file input with
-each profile and checks every code and link, then uninstalls the wheel and checks that JupyterLab no
-longer has the extension. [LISTING.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LISTING.md) holds the publication kit.
-
-## How it works
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-dark.gif?v=32206e525b2c">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-browser-light.gif?v=248e5382e6cc" alt="How the browser package works, in three steps: install and initialize, pass an image or a camera frame to the engine in the page, and read the report" width="100%">
-  </picture>
-</p>
-
-The extension bundles the published browser package and its WebAssembly module. The panel reads the
-image's bytes in the tab, hands them to the engine with the chosen profile and shows the report it
-returns. Each scan gives one report.
-
-## What it returns
+## The report
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
@@ -180,15 +96,9 @@ returns. Each scan gives one report.
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
-Both come back in one report, each with its format, its exact text and the place where the engine
-measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+For each code, the report keeps its format, its exact text and bytes, and the place where it was measured. The scan quality score goes from 0 to 100 and says how much shrinking, blur, tilt, low contrast and poor light the first code still survives. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) describes every field.
 
-The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/report.mdx).
-An empty list of detections means the image holds no code the engine could read. A refused file
-is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.13.0/docs/api/errors.mdx).
+An image without a code gives an empty list, and the panel says that the scan finished. A file the engine cannot read gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) that starts with `QRS-` instead.
 
 ## What it reads
 
@@ -201,18 +111,26 @@ is an error with a `QRS-` code instead, listed in the
   </a>
 </p>
 
-| Family | Formats |
-|---|---|
-| QR | QR Code, Micro QR, rectangular Micro QR (rMQR) |
-| Matrix and stacked | Data Matrix, Aztec, PDF417, MaxiCode |
-| Retail | EAN-13, EAN-8, UPC-A, UPC-E |
-| Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen |
+It reads 20 formats. Codes of different formats in one image come back in one scan.
 
-The extension reads what the engine reads. Codes of different formats in one image come back in one report. The engine's
-[supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
-section states the known limits.
+- QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
+- Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
+- Retail barcodes: EAN-13, EAN-8, UPC-A, UPC-E
+- Other barcodes: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
-## The same engine in other runtimes
+The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+
+## Privacy and limits
+
+- An image from your computer never leaves the browser tab. A file of the file browser is read through your own Jupyter server, which already serves it to the tab. The extension sends no telemetry and makes no other request.
+- It needs JupyterLab 4 and is tested on JupyterLab 4.7.0. Jupyter Notebook 7 loads JupyterLab 4 extensions too, but this one has not been tried there.
+- An image may measure up to 10,000 pixels on a side and 64 million pixels.
+- A `full` scan of a large image can keep the tab busy for a few seconds.
+- A content security policy that forbids WebAssembly stops the engine from loading. The panel then shows a loading error.
+
+## Without JupyterLab
+
+For a picture outside your notebooks, the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read a camera or an image in the browser, with no account. For a printed label, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline on iPhone and Android.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -223,26 +141,30 @@ section states the known limits.
   </a>
 </p>
 
-| Runtime | Package | How it scans |
-|---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-rust-dark.png?v=31b5deebc32e"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-rust-light.png?v=c5207721973f" alt="" width="24" height="24" align="absmiddle"></picture> Rust | [`qrcode-barcode-scanner`](https://crates.io/crates/qrcode-barcode-scanner) on crates.io | In process |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-nodejs-dark.png?v=cf2159524fc6"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-nodejs-light.png?v=6dd098480218" alt="" width="24" height="24" align="absmiddle"></picture> Node.js | [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) on npm | In process, native |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-browser-dark.png?v=bbe2f3560a6d"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-browser-light.png?v=591e304cf9e9" alt="" width="24" height="24" align="absmiddle"></picture> Browser | [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) on npm | In the page, WebAssembly |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-python-dark.png?v=7469c3e0b4fb"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-python-light.png?v=308121255ab7" alt="" width="24" height="24" align="absmiddle"></picture> Python | [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/) on PyPI | In process |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-go-dark.png?v=b6dbac901176"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-go-light.png?v=1983a9eb7344" alt="" width="24" height="24" align="absmiddle"></picture> Go | [`qrcode-barcode-scanner-go`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | Through the installed `qrscan` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-dark.png?v=3800932934c8"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-lang-php-light.png?v=7bdd6884b3a4" alt="" width="24" height="24" align="absmiddle"></picture> PHP | [`qrcode-barcode-scanner-php`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php) | Through the installed `qrscan` |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
+To scan many images from a notebook cell, use the Python package of the same engine: `pip install qrcode-barcode-scanner`. Every install route is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
 
-The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no decoder:
-each one starts `qrscan` and hands you its report.
+## Build it from source
 
-<sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
+You need Node.js 22, Python 3.9 or later and Git.
 
-## Licence
+```sh
+git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
+cd qrcode-barcode-scanner-rust/integrations/jupyterlab
+npm ci
+npm test
+python -m pip install jupyter-builder==1.3.0 build
+npm run build:prod
+python -m build
+python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.3-py3-none-any.whl
+```
 
-The extension's own code, from `src/` and `style/`, is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE). The engine it bundles, the labextension's WebAssembly module and its JavaScript glue, is the published npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.13.0`, published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its source is the [`v0.13.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0) of the scanner repository. The wheel holds both, so the package declares `MIT AND Apache-2.0`, and [LICENSE-NOTES.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE-NOTES.md) says which file is which. The wheel carries the engine's MIT `LICENSE`, its Apache-2.0 text `LICENSE-APACHE-2.0`, its GS1 `NOTICE`, its third-party notices and its build record. Version 0.1.1 of the extension bundled the MIT engine 0.12.3 and version 0.1.0 the MIT engine 0.12.0, and both declare `MIT`. Engine 0.11.0 keeps its AGPL-3.0-or-later license in its own published archives; no release of this extension bundles it.
+`npm test` scans the test image with the bundled engine in the three profiles and checks the exact lines the panel shows. `npm run build:prod` refuses an engine whose WebAssembly module does not match its published SHA-256. The project's checks then install the wheel in a new JupyterLab, scan through the panel and from the file browser in Chrome, and uninstall it.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+## Licensing
+
+The extension's own code is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE). The engine it bundles is the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0) 0.14.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its source is the [`v0.14.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the scanner repository. The wheel holds both, so the package declares `MIT AND Apache-2.0`. [LICENSE-NOTES.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/LICENSE-NOTES.md) says which file is which. Versions 0.1.0 and 0.1.1 bundled MIT engines and keep the license they shipped with.
+
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

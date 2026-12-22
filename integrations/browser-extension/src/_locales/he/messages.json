@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "סורק קודי QR וברקודים"
+  },
+  "extensionDescription": {
+    "message": "סרקו קודי QR וברקודים מתמונות באינטרנט או מקבצים במחשב. הפענוח מתבצע בדפדפן."
+  },
+  "scanMenu": {
+    "message": "סריקת התמונה הזו"
+  },
+  "openTab": {
+    "message": "פתיחה בכרטיסייה"
+  },
+  "image": {
+    "message": "תמונה"
+  },
+  "allow": {
+    "message": "מתן גישה"
+  },
+  "dropHint": {
+    "message": "אפשר לגרור תמונה לכאן או להדביק צילום מסך."
+  },
+  "choose": {
+    "message": "בחירת תמונה"
+  },
+  "mode": {
+    "message": "מצב סריקה"
+  },
+  "full": {
+    "message": "יסודי"
+  },
+  "fast": {
+    "message": "מהיר"
+  },
+  "frame": {
+    "message": "המהיר ביותר"
+  },
+  "loading": {
+    "message": "בטעינה…"
+  },
+  "report": {
+    "message": "דוח מלא"
+  },
+  "privacy": {
+    "message": "פענוח התמונות מתבצע בדפדפן הזה. שום דבר לא מועלה לשרת."
+  },
+  "scanner": {
+    "message": "סורק"
+  },
+  "guide": {
+    "message": "מדריך"
+  },
+  "generator": {
+    "message": "מחולל"
+  },
+  "barcode": {
+    "message": "ברקוד"
+  },
+  "copy": {
+    "message": "העתקת טקסט"
+  },
+  "copied": {
+    "message": "הטקסט הועתק"
+  },
+  "copyError": {
+    "message": "ההעתקה נכשלה. יש לבחור את הטקסט."
+  },
+  "raw": {
+    "message": "העתקת הבתים המקוריים"
+  },
+  "openLink": {
+    "message": "פתיחה בכרטיסייה חדשה"
+  },
+  "checkLink": {
+    "message": "כדאי לבדוק את הכתובת לפני פתיחת הקישור."
+  },
+  "hiddenChars": {
+    "message": "תווים בלתי נראים מסומנים בתצוגה. בהעתקה נשמר הטקסט המקורי."
+  },
+  "lossy": {
+    "message": "אי אפשר להציג חלק מהבתים. יש להעתיק את הבתים המקוריים."
+  },
+  "scanning": {
+    "message": "בסריקה…"
+  },
+  "found": {
+    "message": "קודים שנמצאו"
+  },
+  "empty": {
+    "message": "לא נמצא קוד."
+  },
+  "inconclusive": {
+    "message": "הסריקה לא הושלמה. כדאי לנסות מצב יסודי."
+  },
+  "readError": {
+    "message": "אי אפשר לקרוא את התמונה. יש לשמור אותה ולגרור אותה לכאן."
+  },
+  "permission": {
+    "message": "יש לאפשר גישה לתמונות באתר הזה או לשמור את התמונה ולגרור אותה לכאן."
+  },
+  "denied": {
+    "message": "הגישה נדחתה."
+  },
+  "expired": {
+    "message": "תוקף הבקשה פג. יש לסרוק שוב את התמונה."
+  },
+  "large": {
+    "message": "גודל התמונה עולה על 32 מ״ב."
+  },
+  "loadError": {
+    "message": "טעינת הסורק נכשלה. יש לפתוח שוב את התוסף."
+  },
+  "link": {
+    "message": "קישור"
+  },
+  "text": {
+    "message": "טקסט"
+  },
+  "email": {
+    "message": "דוא״ל"
+  },
+  "phone": {
+    "message": "טלפון"
+  },
+  "location": {
+    "message": "מיקום"
+  },
+  "contact": {
+    "message": "איש קשר"
+  },
+  "payment": {
+    "message": "כתובת לתשלום"
+  },
+  "event": {
+    "message": "אירוע ביומן"
+  },
+  "uiLocale": {
+    "message": "he"
+  }
+}

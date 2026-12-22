@@ -45,18 +45,19 @@ RUNTIMES = Picture(
     "One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, "
     "Go, PHP, and the qrscan command line", REPOSITORY + "#get-started")
 
-# The six QR Code AI pages, in sentences: the two scanners, the two Python guides and the two generators.
+SITE = "https://qrcode-ai.com/en-US/"
+# The ten QR Code AI pages, in sentences: scanners, apps, generators and Python guides.
 LINKS = (
-    "The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the "
-    "[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read codes in your browser, on "
-    "[QR Code AI](https://qrcode-ai.com/). This app runs the same engine through its Python package: the "
-    "[QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and the "
-    "[barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) show how to add "
-    "this scan to your own code.",
-    "To make a test image with a known value, use the "
-    "[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the "
-    "[barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Upload the exported image above and "
-    "compare the text in the table with the value you encoded, leading zeroes included.",
+    f"To scan with a camera, open the online [QR code scanner]({SITE}qr-code-scanner) or "
+    f"[barcode scanner]({SITE}barcode-scanner). On a phone, take the "
+    f"[QR code scanner app]({SITE}qr-code-scanner/app) or the [barcode scanner app]({SITE}barcode-scanner/app).",
+    f"To test with a value you know, make a [QR code for a link]({SITE}qr-code-generator/link) or a "
+    f"[Code 128 barcode]({SITE}barcode-generator/code-128) and compare it with the text read here. The "
+    f"[QR code generator]({SITE}qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the "
+    f"[barcode generator]({SITE}barcode-generator) makes EAN and UPC.",
+    f"To add this scan to your own Python program, follow the "
+    f"[QR code scanner Python guide]({SITE}qr-code-scanner/sdk/python) or the "
+    f"[barcode scanner Python guide]({SITE}barcode-scanner/sdk/python).",
 )
 
 PROMPT = (

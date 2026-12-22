@@ -1,0 +1,625 @@
+{
+  "name": "Check label QR codes and barcodes against an expected value with QR Code AI",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nBefore printing, check whether each label contains an exact reference such as `STOCK-4827`. This manual workflow reads local files and sends each image to a QR Code AI scanner you run on the same host. It checks every decoded value, including spaces, case and leading zeros. A match means at least one code agrees. Decoded links stay closed.\n\n### Setup\n1. Use self-hosted n8n. Start the [QR Code AI HTTP service](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/http#run-it) version 0.1.6 or later on loopback. Check `http://127.0.0.1:8080/healthz` from the n8n worker. With containers, share its network namespace. Keep the port private and bypass proxies for loopback.\n2. Place trusted test images in a folder n8n may read. In **Settings**, enter the absolute file pattern and the expected text. Keep each image within 8 MiB, 4096 pixels per side and 16 million pixels.\n3. Run the workflow and inspect every branch. Check that the file count matches your batch. Protect execution data, which can include images and decoded values.\n\n### Customization\nConnect your own local report to the outputs. Review incomplete scans and service errors before approving any batch.",
+        "height": 810,
+        "width": 500
+      },
+      "id": "a8aa6315-fc9d-57fe-861a-a0d866f03f63",
+      "name": "How to check a batch of labels",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -600,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Choose the labels\nUse a file pattern visible to the worker. Enter the expected reference as text to keep leading zeros.",
+        "height": 370,
+        "width": 620,
+        "color": 7
+      },
+      "id": "7a078ddc-ed0b-5a76-a115-761b0adfe214",
+      "name": "Choose the label images",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Read each image locally\nThe scanner receives image bytes on loopback. Only complete reports are eligible for a match.",
+        "height": 370,
+        "width": 420,
+        "color": 7
+      },
+      "id": "06083fae-e039-58b5-ac8c-c4488cdf491c",
+      "name": "Read and check the response",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Review every file\nCheck unreadable files and retry incomplete scans. A missing or failed service must never count as a blank label.",
+        "height": 940,
+        "width": 600,
+        "color": 7
+      },
+      "id": "aebb2c0e-3ea1-5cc0-a3f2-7f645fd5b54d",
+      "name": "Review the results",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1060,
+        -420
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5dbed8f6-2db1-5491-ab66-11f494a65e84",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8425ac91-d587-5c95-abe0-120effcf877e",
+              "name": "expectedText",
+              "value": "STOCK-4827",
+              "type": "string"
+            },
+            {
+              "id": "59f75750-6021-5766-a1a3-0cb36727f697",
+              "name": "imageFiles",
+              "value": "/home/node/.n8n-files/labels/*.png",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1b258644-6fe5-53a1-8ccc-cb5ef4c82f74",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.imageFiles }}",
+        "options": {}
+      },
+      "id": "20c8ffbe-bac4-5f34-bda1-5c893302e1d3",
+      "name": "Read label images",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/scan?mode=full",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "8ae3e610-31c6-5e1b-a008-def38afe2433",
+      "name": "Scan on this host",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Check scan report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        860,
+        0
+      ],
+      "id": "8afa82c3-4a75-51ba-af99-09da65d96619",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b2d7ab50-c63d-5961-89fa-529a753a1ad1",
+              "name": "file",
+              "type": "string",
+              "value": "={{ $('Read label images').item.json.fileName }}"
+            },
+            {
+              "id": "d75037ba-e550-5b27-b9da-0a905cce9888",
+              "name": "state",
+              "type": "string",
+              "value": "={{ ($json.statusCode === 200 && typeof $json.body?.versions?.scanner === 'string' && $json.body?.trace?.budget_exhausted === false && $json.body?.trace?.engine_panics === 0 && $json.body?.trace?.saturation?.reads === false && $json.body?.trace?.saturation?.detections === false && $json.body?.trace?.saturation?.occurrences === false && Array.isArray($json.body?.detections) && $json.body.detections.every(d => typeof d?.content?.text === 'string' && ['utf8','shift_jis','latin1','gb18030','eci'].includes(d.content.charset)) && $('Settings').first().json.expectedText.length > 0) ? 'complete' : ((([413,415,422].includes($json.statusCode) && ['QRS-001','QRS-002','QRS-003','QRSHTTP_INPUT_LIMIT','QRSHTTP_MEDIA_TYPE'].includes($json.body?.error?.code)) || ($json.statusCode === 400 && $json.body?.error?.code === 'QRSHTTP_NO_IMAGE')) ? 'unreadable' : 'review') }}"
+            },
+            {
+              "id": "2b9f4c74-e935-54f8-87a4-3b5a52408766",
+              "name": "found",
+              "type": "array",
+              "value": "={{ Array.isArray($json.body?.detections) ? $json.body.detections.map(d => d?.content?.text ?? '') : [] }}"
+            },
+            {
+              "id": "dfe07315-fd0f-52a1-a6c8-19f1be9cc38f",
+              "name": "httpStatus",
+              "type": "number",
+              "value": "={{ $json.statusCode ?? 0 }}"
+            },
+            {
+              "id": "6683f1f4-bd43-5bed-ab6e-60d49051c122",
+              "name": "code",
+              "type": "string",
+              "value": "={{ $json.body?.error?.code ?? ($json.statusCode === 200 ? 'CHECK_REPORT_OR_EXPECTED_TEXT' : 'CHECK_LOCAL_SERVICE') }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c5a3da97-a8e6-59a9-81c2-2ba5d5831a26",
+                    "leftValue": "={{ $json.state === 'complete' && $json.found.includes($('Settings').first().json.expectedText) }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Expected value found"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "60d5d981-4bc4-567f-8cc6-a407d7184ff4",
+                    "leftValue": "={{ $json.state === 'complete' && $json.found.length > 0 && !$json.found.includes($('Settings').first().json.expectedText) }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Wrong value"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7123e576-54ae-5684-9008-3fc1166b6ef0",
+                    "leftValue": "={{ $json.state === 'complete' && $json.found.length === 0 }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No code found"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a208fa0e-f2eb-53b1-bc8b-6c73a6fe9f44",
+                    "leftValue": "={{ $json.state === 'unreadable' }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Unreadable image"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Review scan or service"
+        }
+      },
+      "id": "d6b9b68e-c50c-5eaf-b623-3390ae2bfe5c",
+      "name": "Compare with the expected value",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1120,
+        -60
+      ]
+    },
+    {
+      "name": "Expected value found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        -240
+      ],
+      "id": "9b0e5689-b2de-5615-9db5-c51879848ebe",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cb68216-5576-52d7-adae-fd87f1c2eb13",
+              "name": "file",
+              "type": "string",
+              "value": "={{ $json.file }}"
+            },
+            {
+              "id": "b80ea703-04e3-5496-b872-9659298fa7a7",
+              "name": "status",
+              "type": "string",
+              "value": "expected value found"
+            },
+            {
+              "id": "e85c5d99-cea2-5435-b65c-4a48f80acdc5",
+              "name": "expected",
+              "type": "string",
+              "value": "={{ $('Settings').first().json.expectedText }}"
+            },
+            {
+              "id": "ec32d358-24ba-5851-b5d3-cc7783cec70d",
+              "name": "found",
+              "type": "array",
+              "value": "={{ $json.found }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Wrong value",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        -80
+      ],
+      "id": "b75bfd7e-70a5-5a18-ae83-3ba8183b56b1",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cb68216-5576-52d7-adae-fd87f1c2eb13",
+              "name": "file",
+              "type": "string",
+              "value": "={{ $json.file }}"
+            },
+            {
+              "id": "a620c5d0-a59f-5024-90c1-6b914a55bb7f",
+              "name": "status",
+              "type": "string",
+              "value": "wrong value"
+            },
+            {
+              "id": "e85c5d99-cea2-5435-b65c-4a48f80acdc5",
+              "name": "expected",
+              "type": "string",
+              "value": "={{ $('Settings').first().json.expectedText }}"
+            },
+            {
+              "id": "ec32d358-24ba-5851-b5d3-cc7783cec70d",
+              "name": "found",
+              "type": "array",
+              "value": "={{ $json.found }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "No code found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        80
+      ],
+      "id": "2a6ff816-c3da-50cb-bcc2-e06d9267fed5",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cb68216-5576-52d7-adae-fd87f1c2eb13",
+              "name": "file",
+              "type": "string",
+              "value": "={{ $json.file }}"
+            },
+            {
+              "id": "52813396-2312-55ef-9381-4ee610db00e3",
+              "name": "status",
+              "type": "string",
+              "value": "no code"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Unreadable image",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        240
+      ],
+      "id": "a43a2f27-75c9-5ff2-a8c2-789fc7c242d7",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cb68216-5576-52d7-adae-fd87f1c2eb13",
+              "name": "file",
+              "type": "string",
+              "value": "={{ $json.file }}"
+            },
+            {
+              "id": "bc903352-ec3c-550d-9f85-e145ff63b724",
+              "name": "status",
+              "type": "string",
+              "value": "unreadable image"
+            },
+            {
+              "id": "1183fea9-f7cb-5d65-b107-9c48bd594607",
+              "name": "httpStatus",
+              "type": "number",
+              "value": "={{ $json.httpStatus }}"
+            },
+            {
+              "id": "031e4dbd-032a-5541-9517-bf5d6d5c17ef",
+              "name": "code",
+              "type": "string",
+              "value": "={{ $json.code }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Review scan or service",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        400
+      ],
+      "id": "037986c9-984d-5345-ae3d-03f60e279122",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6cb68216-5576-52d7-adae-fd87f1c2eb13",
+              "name": "file",
+              "type": "string",
+              "value": "={{ $json.file }}"
+            },
+            {
+              "id": "a3d53a0d-034d-5da1-96ed-4e344e25dd3b",
+              "name": "status",
+              "type": "string",
+              "value": "review required"
+            },
+            {
+              "id": "1183fea9-f7cb-5d65-b107-9c48bd594607",
+              "name": "httpStatus",
+              "type": "number",
+              "value": "={{ $json.httpStatus }}"
+            },
+            {
+              "id": "031e4dbd-032a-5541-9517-bf5d6d5c17ef",
+              "name": "code",
+              "type": "string",
+              "value": "={{ $json.code }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read label images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read label images": {
+      "main": [
+        [
+          {
+            "node": "Scan on this host",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan on this host": {
+      "main": [
+        [
+          {
+            "node": "Check scan report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check scan report": {
+      "main": [
+        [
+          {
+            "node": "Compare with the expected value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare with the expected value": {
+      "main": [
+        [
+          {
+            "node": "Expected value found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wrong value",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No code found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unreadable image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review scan or service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

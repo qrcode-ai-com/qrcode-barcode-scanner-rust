@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-dark.gif?v=095b1eb649ed">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-light.gif?v=9ce18305c427" alt="QR Code &amp; Barcode Scanner CLI as one Linux file: the AppImage logo, the commands that run the file, and a QR code and a barcode being read" width="100%">
@@ -44,7 +44,7 @@ This AppImage is `qrscan` in one file: it reads QR codes and barcodes from image
 
 ```sh
 curl -fL -o qrscan.AppImage \
-  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.13.0/qrcode-barcode-scanner-0.13.0-$(uname -m).AppImage"
+  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.14.0/qrcode-barcode-scanner-0.14.0-$(uname -m).AppImage"
 chmod +x qrscan.AppImage
 ./qrscan.AppImage --version
 ```
@@ -71,15 +71,11 @@ Without `jq`, the command prints the full JSON report. It exits with 0 when it f
 
 ## Which systems it runs on
 
-The recipe in this folder wraps the static musl program of the 0.14.0 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
-
-The file published as `appimage-v0.13.0` holds the GNU program instead, which needs glibc 2.28 or later.
+The file holds the static musl program of the 0.14.0 release, which asks for no C library: it runs on Alpine as on Debian, Ubuntu, Fedora and AlmaLinux 8.
 
 ## Update it
 
-A file built from this recipe carries update information and has a `.zsync` file beside it. [AppImageUpdate](https://github.com/AppImage/AppImageUpdate) then downloads only the parts that changed.
-
-The file published as `appimage-v0.13.0` has no update information: download the next one by hand.
+The file carries update information, and its release holds a `.zsync` file. [AppImageUpdate](https://github.com/AppImage/AppImageUpdate) then downloads only the parts that changed.
 
 ## Build it
 

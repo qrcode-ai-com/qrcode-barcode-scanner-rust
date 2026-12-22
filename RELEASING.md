@@ -561,7 +561,9 @@ the same rule; adding `mcpb-v*` to that ruleset is an owner step of
 [MCP Bundle](#mcp-bundle). So do `napari-vX.Y.Z` and `jupyterlab-vX.Y.Z`, the
 PyPI releases of the napari plugin and the JupyterLab extension: adding
 `napari-v*` and `jupyterlab-v*` is an owner step of
-[Python plugin packages](#python-plugin-packages).
+[Python plugin packages](#python-plugin-packages). The ruleset also covers
+`automation-v*`, the tag that publishes the n8n, Node-RED and Activepieces
+packages ([Automation packages on npm](#automation-packages-on-npm)).
 
 **What npm reads as the operand.** npm reads a relative path with one slash
 (`npm-wasm/<file>.tgz`) as the GitHub repository of that name, not as a
@@ -1230,7 +1232,7 @@ owner's account.
 | conda-forge | A commit on the branch of each open pull request; after the merge, the bot of the feedstock proposes each version. |
 | Termux | Nothing: the update job of TUR follows each `vX.Y.Z` release. A change of the build steps is a pull request to TUR. |
 | Nix | Nothing: the flake is public once the pull request is merged. |
-| Alpine | The owner updates the merge request or the aport, in his own words, then copies its file to `distribution/alpine/APKBUILD`. |
+| Alpine | The owner updates the merge request or the aport, in their own words, then copies its file to `distribution/alpine/APKBUILD`. |
 
 Alpine closes a request that relays an AI tool. Gentoo refuses content made
 with one. Nixpkgs asks for a responsible person, a disclosure, and texts that
@@ -1254,14 +1256,29 @@ and `server.json`. Adapters 0.3.2 and 0.3.3 use the published scanner `0.12.0`;
 adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
-adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`. Publishing an
+adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
+adapter 0.4.0 and skill 0.2.6 use the one that
+`python3 scripts/agents-release.py check` prints. Publishing an
 adapter version does not rebuild or republish the Rust, Node, Python or WASM
 engine.
 Published versions and tags are immutable.
 
-The adapter source on `main` may be ahead of the published version: the
-`scan_file` tool landed after 0.2.1. A new adapter version
-is one commit that changes all of these together:
+Before the tag of an adapter, one command moves the engine under the adapter,
+the skill, the plugin's page and the OpenClaw bundle, once that engine is public
+on npm:
+
+```bash
+git fetch origin tag vX.Y.Z
+python3 scripts/agents-release.py engine X.Y.Z
+python3 scripts/build-readme-actions.py
+```
+
+It rewrites every pin, copies the report schema of the tag with its digest and
+locks the integrity npm serves. It refuses an engine with one of its seven npm
+packages missing. Read the diff, then run the checks below.
+
+The adapter source on `main` may be ahead of the published version. A new
+adapter version is one commit that changes all of these together:
 
 - `version` in `integrations/mcp/package.json`, and the two root versions of
   its `package-lock.json`;
@@ -1269,7 +1286,11 @@ is one commit that changes all of these together:
 - `ADAPTER_VERSION` in `integrations/mcp/src/server.mjs`;
 - the two version checks of `integrations/mcp/test/protocol-consumer.mjs`;
 - the version table, the npm and npx install examples and the release paragraph of
-  `integrations/mcp/README.md`.
+  `integrations/mcp/README.md`;
+- the install buttons of that page, which `python3 scripts/build-readme-actions.py`
+  writes from `package.json`. `scripts/mcp-release.py` refuses an archive whose
+  buttons install another version. The buttons of the root `README.md` follow
+  `distribution/readme-actions.json`, once the version is on npm.
 
 The README is frozen inside the npm archive. Its install examples name the
 candidate before packing, with an explicit availability check for readers of
@@ -1298,12 +1319,21 @@ launch entries of bundles and install links, and the job that proves them:
 - The launch entry of bundles and install links is `npx --yes
   --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@<version>`, with
   an exact version (owner decision of 11 November 2026). The README's
-  "Start it with npx" section documents that form for its own candidate version.
+  client configurations document that form for its own candidate version.
 - The job `mcp-npx` of `destination-acceptance.yml` starts that entry in an
   empty home and scans through the protocol. After a publication, move its
   `ADAPTER_VERSION`, then read the job's receipts before any bundle or install
   link names the new version. Update the README's dated public qualification
   statement only after that proof exists.
+- One command writes all of these pins from the tag and from what npm serves,
+  with the pins of the MCP Bundle and of the Glama package. It refuses a server
+  that npm does not serve:
+
+  ```bash
+  git fetch origin tag agents-vX.Y.Z
+  python3 scripts/agents-release.py launch X.Y.Z
+  python3 scripts/build-readme-actions.py
+  ```
 
 `npm-mcp-publish.yml` runs on a pull request affecting its inputs, a manual
 dispatch, or an `agents-v*` tag. Pull requests and the default manual `inspect`
@@ -1364,7 +1394,7 @@ On the reviewed independent tag `agents-v<adapter-version>`, the workflow:
 
 1. Checks package, lock and Registry metadata identities, the exact engine pin
    and its schema; rejects an engine tag or a mismatched adapter tag.
-2. Packs once without lifecycle scripts, checks the seven allowed files and
+2. Packs once without lifecycle scripts, checks the eight allowed files and
    their modes against source, and records the tarball and producer receipt
    digests. No scanner compilation or second decoder is involved.
 3. Installs that artifact outside the checkout with an empty npm cache and no
@@ -1391,6 +1421,40 @@ On the reviewed independent tag `agents-v<adapter-version>`, the workflow:
 This workflow publishes only the npm MCP adapter. ClawHub skills/plugins,
 Official MCP Registry admission and product-client acceptance retain their own
 publication and qualification steps.
+
+### Order of an agents release
+
+Each step reads what the step before it made public, so none can move up. Two
+commits of `main` take part: the one the tag names, and the one that pins what
+npm then serves.
+
+1. **npm.** With the engine moved and the pull request merged, tag the merge
+   commit and push the tag. Approve the job in the environment `npm-agents`:
+
+   ```bash
+   git fetch origin main
+   git tag -a agents-v<adapter> <merge-commit> -m 'MCP adapter <adapter>'
+   git push origin agents-v<adapter>
+   ```
+
+2. **Release page.** Attach the five files to `agents-v<adapter>`, as "Files
+   attached to an agents release" says.
+3. **Launch pins.** On a new branch from `main`, run the `launch` command above
+   and commit. Start the acceptance job on that branch and read its receipts
+   before the merge:
+
+   ```bash
+   gh workflow run destination-acceptance.yml --ref <branch> -f job=mcp-npx
+   ```
+
+4. **Official MCP Registry**, from `main` after that merge.
+5. **MCP Bundle**, on a tag of that same merge commit.
+6. **Agent plugin repository**, staged from `main`.
+7. **ClawHub**, the skill and then the bundle, from the tag of step 1.
+8. **Glama**, staged from `main`.
+9. **Records.** `distribution/README.md`, the agent integrations of `README.md`
+   and the dated paragraphs of this file name what is public. Write them last,
+   from what each destination serves.
 
 ### Files attached to an agents release
 
@@ -1419,23 +1483,40 @@ every entry the date of that commit:
 commit=$(git rev-parse 'agents-v<adapter>^{commit}')
 when=$(git show -s --format=%cI "$commit")
 TZ=UTC git archive --format=zip --mtime="$when" \
-  -o qrcode-barcode-scanner-skill-<skill>.zip "$commit:skills/qrcode-barcode-scanner"
+  --prefix=qrcode-barcode-scanner/ \
+  -o qrcode-barcode-scanner-skill-<skill>.zip "${commit}:skills/qrcode-barcode-scanner"
 TZ=UTC git archive --format=tar.gz --mtime="$when" \
-  -o qrcode-barcode-scanner-skill-<skill>.tar.gz "$commit:skills/qrcode-barcode-scanner"
+  -o qrcode-barcode-scanner-skill-<skill>.tar.gz "${commit}:skills/qrcode-barcode-scanner"
 ```
 
 `TZ` matters: Git stores the date of a ZIP entry in local time, so the same
 command gives other bytes in another time zone. The tarball does not depend on
-it. Both archives hold the files at their root, with no top-level folder: the
-install lines extract them into a folder named `qrcode-barcode-scanner`.
+it. Since skill 0.2.6, the ZIP holds one folder, `qrcode-barcode-scanner`, because
+Claude takes an uploaded skill in that form. The tarball keeps its files at the
+root: the install lines extract it into a folder of that name, and
+`scripts/stage-publisher-site.py` reads `SKILL.md` there.
 
 Then, in this order: extract each archive and compare it with the tag file by
 file, run its `scripts/test.mjs` against a fresh engine, attach the five files
 in one `gh release upload` without `--clobber`, download them signed out and
 compare the digests, install the adapter from its public address in empty
 Node 22 and 24 projects and run `integrations/mcp/test/protocol-consumer.mjs`
-of the tag beside it. Last, list the files and their digests in the release
+and `workspace-consumer.mjs` of the tag beside it. Last, list the files and their digests in the release
 notes and in `distribution/README.md`.
+
+A visitor of the release page came for the archive, so the notes open with how to
+install it and how to check it, before any other text:
+
+```bash
+base=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v<adapter>
+curl -fLO "$base/qrcode-barcode-scanner-mcp-<adapter>.tgz"
+curl -fLO "$base/qrcode-barcode-scanner-mcp-<adapter>-SHA256SUMS"
+shasum -a 256 -c qrcode-barcode-scanner-mcp-<adapter>-SHA256SUMS
+npm install --ignore-scripts ./qrcode-barcode-scanner-mcp-<adapter>.tgz
+npx --no-install qrscan-mcp --version
+```
+
+Then come the client configuration, what changed, the links and, last, Ask AI.
 
 The files of `agents-v0.2.1` were attached this way on 11 November 2026,
 with Git 2.54.0. Its ZIP was cut on a machine at UTC+4, before this section
@@ -1472,6 +1553,91 @@ gh workflow run mcp-registry-publish.yml --ref main --repo qrcode-ai-com/qrcode-
 Review the protected deployment and verify the active public record in the
 run summary. Future adapter versions need their own reviewed pins.
 
+### Agent plugin repository
+
+`qrcode-ai-com/qrcode-barcode-scanner-plugin` is staged from a commit of `main`
+by `scripts/stage-agent-plugin-satellite.py`. Its launches name one adapter
+version, so the plugin is released after that adapter is on npm. With `--public`
+the launch check refuses an adapter that npm does not serve, instead of
+rehearsing it from the source:
+
+```bash
+python3 scripts/stage-agent-plugin-satellite.py stage --out <empty-directory>
+python3 scripts/stage-agent-plugin-satellite.py verify <empty-directory>
+node integrations/agent-plugin/test/check-launch.mjs <empty-directory> <receipts> --public
+```
+
+Replace the tree of a clean checkout with the stage, so a file the stage no
+longer holds goes away too, then push one commit, the tag and the release:
+
+```bash
+rsync -a --delete --exclude .git <empty-directory>/ <plugin-checkout>/
+git -C <plugin-checkout> add -A
+git -C <plugin-checkout> commit -m 'feat: move the plugin to mcp <adapter>, skill <skill> and engine <engine>'
+git -C <plugin-checkout> push origin main
+git -C <plugin-checkout> tag -a v<plugin> -m 'Agent plugin <plugin>'
+git -C <plugin-checkout> push origin v<plugin>
+gh release create v<plugin> --repo qrcode-ai-com/qrcode-barcode-scanner-plugin --verify-tag \
+  --title v<plugin> --notes-file <notes>
+```
+
+### ClawHub skill and bundle
+
+ClawHub serves the portable skill and the OpenClaw bundle under the publisher
+`qrcode-ai-com`. No workflow publishes them: the publisher signs in with
+`clawhub login`. The bundle's setup installs the adapter from npm, so both come
+after it. Work in a clean checkout of the tag, because the commands read files,
+not commits:
+
+```bash
+git worktree add --detach <tag-checkout> agents-v<adapter>
+cd <tag-checkout>
+commit=$(git rev-parse HEAD)
+node integrations/openclaw/scripts/build.mjs <empty-directory>
+```
+
+Add `--dry-run` first: it needs no sign-in and prints the name, the version, the
+commit and the files. Then run the same two commands without it:
+
+```bash
+clawhub skill publish skills/qrcode-barcode-scanner --owner qrcode-ai-com \
+  --slug qrcode-barcode-scanner --name 'QR Code & Barcode Scanner' --version <skill> \
+  --changelog '<one sentence>' --source-repo qrcode-ai-com/qrcode-barcode-scanner-rust \
+  --source-commit "$commit" --source-ref agents-v<adapter> \
+  --source-path skills/qrcode-barcode-scanner
+clawhub package publish <empty-directory>/qrcode-ai-com-qrcode-barcode-scanner-<bundle>.tgz \
+  --family bundle-plugin --owner qrcode-ai-com --changelog '<one sentence>' \
+  --source-repo qrcode-ai-com/qrcode-barcode-scanner-rust --source-commit "$commit" \
+  --source-ref agents-v<adapter> --source-path integrations/openclaw --wait
+```
+
+Read both back signed out, and compare the digest of the bundle with the archive:
+
+```bash
+clawhub inspect qrcode-barcode-scanner --versions
+clawhub package inspect @qrcode-ai-com/qrcode-barcode-scanner --versions
+```
+
+ClawHub shows every skill under MIT-0, whatever license its files name.
+
+### Glama listing
+
+Glama builds the Dockerfile at the root of `qrcode-ai-com/qrcode-barcode-scanner-mcp`
+and shows the README of that repository. Both come from `distribution/glama`,
+which names an adapter that is already on npm:
+
+1. Run `python3 scripts/stage-glama-package.py stage --out <empty-directory>`,
+   then `python3 scripts/stage-glama-package.py verify <empty-directory>`.
+2. Copy the stage over a clean checkout of that repository and push it to `main`.
+3. Signed in to Glama as `ThibautMelen`, open the
+   [admin page](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp/admin)
+   and run Build & Release. Then call `scan_file` in the inspector with
+   `/samples/qr-code-and-code-128.png`: it returns `https://qrc-ai.com/76xMa` and
+   `STOCK-4827`.
+
+Glama removes HTML and the link around an image, so that README holds plain
+Markdown only; `scripts/test-readme-actions.py` checks it.
+
 ### MCP Bundle
 
 `distribution/mcpb` holds the MCP Bundle of the published adapter 0.3.7: one
@@ -1488,6 +1654,8 @@ adapter 0.3.2. The bundle 0.3.1 on
 and their AGPL-3.0-or-later terms. A bundle's tag is
 `mcpb-v<adapter>`; a new bundle follows a new adapter version, with its pins,
 its lockfile and the constants of the builder changed in one commit.
+The adapter reads the open project by default since 0.4.0. The bundle does not:
+its launcher turns file access off until the user chooses a folder.
 
 `.github/workflows/mcpb.yml` builds the bundle twice, once in another time
 zone without the download cache, and requires the same bytes. Its consumers
@@ -1544,6 +1712,94 @@ Claude for macOS and Windows or another MCPB host. The manifest's tools carry
 a name and a description only, as the MCPB schema requires (`mcpb validate`
 refuses `inputSchema`, which the consumer checks).
 
+### Automation packages on npm
+
+The n8n node, the Node-RED node and the Activepieces piece share one version of
+their own, one tag, `automation-vX.Y.Z`, and one workflow,
+`npm-automation-publish.yml`. They install the published WebAssembly engine at
+the exact version they pin. A release of theirs builds and publishes no engine.
+
+| Host | npm package | Folder |
+| --- | --- | --- |
+| n8n | `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` | `integrations/n8n` |
+| Node-RED | `@qrcode-ai-com/node-red-qrcode-barcode-scanner` | `integrations/node-red` |
+| Activepieces | `@qrcode-ai-com/piece-qrcode-barcode-scanner` | `integrations/activepieces` |
+
+They are published from GitHub Actions, never from a person's npm session, so
+that each version carries npm provenance. n8n asks for it: since 1 May 2026 a
+node submitted for verification must be
+[published by a GitHub Actions workflow with a provenance statement](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes).
+The same page allows a verified node no run-time dependency, and this node has
+one, the engine: provenance alone does not make it eligible.
+
+A pull request that touches one of the packages, and a manual run in its default
+`inspect` mode, build, inspect and install the archives, then stop: no
+environment, no OIDC token, no upload. On the tag, the workflow:
+
+1. Checks the three manifests: one version, the one of the tag, one exact
+   engine, this repository, no script that runs at installation. It also checks
+   that the environment `npm-automation` exists with its protection.
+2. Builds, lints and tests each package from its lockfile
+   (`scripts/automation-release.py pack`, the command
+   `integration-automation-js.yml` runs on every change), packs it once, checks
+   each file of the archive and records the three SHA-256 values in a receipt.
+3. Installs each archive in an empty project on Node 22 and 24 and reads both
+   codes of `fixtures/symbology/mixed-code128-qr.png` through the host's own
+   entry point. A separate check proves that npm reads each path as a file.
+4. Waits for the approval of `npm-automation`, then checks the same three files
+   against the receipt again. Before the first upload it compares every version
+   npm already serves: the same bytes are skipped, other bytes stop the job.
+5. Uploads what is missing with trusted publishing and `--provenance`, and
+   reads each version back: integrity, public archive and provenance metadata.
+   A version npm does not serve yet is read again for up to 15 minutes.
+6. Installs each public version by name in an empty project on Node 22 and 24,
+   checks that npm served the recorded bytes and scans both codes again.
+
+A failed run can be started again on the same tag: a version already live with
+the recorded bytes is skipped. Within the 14 days its archives are kept, re-run
+the failed jobs only; later, re-run every job. A version on npm is immutable: a
+mistake is a new version and a new tag.
+
+**Owner steps, once.** The environment `npm-automation` allows the tag pattern
+`automation-v*` only, with `ThibautMelen` as its sole required reviewer and no
+secret. The workflow reads these settings before it publishes. Then, on
+npmjs.com, open each of the three packages: Settings › Trusted publishing ›
+Add trusted publisher › GitHub Actions, with these exact values:
+
+| Field | Value, the same for the three packages |
+| --- | --- |
+| Organization or user | `qrcode-ai-com` |
+| Repository | `qrcode-barcode-scanner-rust` |
+| Workflow filename | `npm-automation-publish.yml` |
+| Environment name | `npm-automation` |
+| Allowed actions | `npm publish`, ticked |
+
+npm does not check these values when they are saved, and it drops a publisher
+that has published nothing within two days: add the three on the day of the tag,
+before the publishing job is approved. After the first release through them, set
+Settings › Publishing access to *Require two-factor authentication and disallow
+tokens* on each package; trusted publishing keeps working. See
+[npm's trusted-publisher documentation](https://docs.npmjs.com/trusted-publishers/).
+
+**Each release.** One commit moves the version in the three `package.json` files
+and in the lockfiles of the n8n and Node-RED packages. The checks:
+
+```bash
+python3 scripts/test-automation-release.py
+python3 scripts/check-publish-guards.py
+actionlint .github/workflows/npm-automation-publish.yml
+```
+
+Once that commit is on `main` with its checks green, tag it and push the tag:
+
+```bash
+git tag -a automation-vX.Y.Z <commit> -m 'automation packages X.Y.Z'
+git push origin automation-vX.Y.Z
+```
+
+Approve the publishing job when the jobs before it are green, then keep the
+three publication receipts of the run.
+
 ### Python plugin packages
 
 A Python plugin package lives under `integrations/` and is numbered after
@@ -1555,7 +1811,7 @@ its own; its tag is `napari-vX.Y.Z`. The JupyterLab extension
 `jupyterlab-qrcode-barcode-scanner` is a prebuilt labextension: one wheel that
 holds the built frontend, which bundles the published WebAssembly module of
 `@qrcode-ai-com/qrcode-barcode-scanner-wasm` at the exact version its
-`package.json` pins, so it installs no engine wheel; with engine 0.13.0 it is
+`package.json` pins, so it installs no engine wheel; with engine 0.14.0 it is
 distributed under `MIT AND Apache-2.0` and carries the engine's
 `LICENSE-APACHE-2.0` and GS1 `NOTICE` beside its `LICENSE` (with engines 0.12.x
 it was `MIT`). Its version is the one of its `package.json` and
@@ -1617,9 +1873,9 @@ on PyPI. Tag the merged commit and push the tag
 `'JupyterLab extension 0.1.0'` the same way), approve the publishing job once
 its build job is green, then read back the project page on PyPI and the
 listing as `LISTING.md` says (the napari hub and napari's plugin manager;
-for JupyterLab, a pip install, since the search of its Extension Manager
-depends on a PyPI method that PyPI removed). A file on PyPI is immutable: a mistake is a
-new plugin version and a new tag.
+for JupyterLab, a pip install, then the Extension Manager of JupyterLab 4.7 or later, which
+finds the extension by its full name, `jupyterlab-qrcode-barcode-scanner`). A file on PyPI is
+immutable: a mistake is a new plugin version and a new tag.
 
 ## PHP package — its own repository
 
@@ -2356,6 +2612,27 @@ public, so step 4 did not apply. The satellite
 the change that records this publication, the same day, and then holds service
 0.1.6; its `SOURCE.json` names the commit of its latest stage. The deploy kits'
 owner steps are unchanged and not submitted.
+
+**Published: 0.1.7, 22 December 2026.** The annotated tag `http-v0.1.7` is on
+`a9560e675941e9790765967e74ccb6c211544dc3`, the merge of pull request #473. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50930995565)
+passed, then `publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. Its receipt
+`http-published` records the index `0.1.7`,
+`sha256:1208c5f523559258c9b5377b7345032966d3e7bd79cc6199b58fe201c37dde57`,
+with the AMD64 manifest
+`sha256:3244c2a27f71a4a51822c709b7fb1c6d1f4c04dc5f264871e3577544c684ebb5`
+(config `sha256:45e61ffa95b64276eebabbef2cce42b9c42a5f471156e65843a637f3261ef471`)
+and the ARM64 manifest
+`sha256:fdf9592a2b0440a94ec0fc1cbbdc8528963d09da12f6551ece66c79311d8307c`
+(config `sha256:cc8f744e367773c5a47f536afe6443d007e46def19039aeebca871d961ef8525`),
+version label 0.1.7, revision `a9560e67`, license label `MIT AND Apache-2.0`,
+user `1000:1000`, engine 0.14.0. A signed-out read of `0.1.7` returned that
+index digest with those two manifests, and their signed-out configs are the two
+above. It is the first image whose run refuses any known vulnerability. The
+satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged again from
+`main` after the change that records this publication; its `SOURCE.json` names
+the commit of its latest stage.
 
 ## UniFFI library — the generator stays with the bins
 

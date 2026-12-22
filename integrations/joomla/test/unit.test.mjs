@@ -35,6 +35,14 @@ test('the page judge uses Joomla credit rules even when the homepage is on GitHu
   assert.equal(options.get('--page-key'), own.repository.directory);
 });
 
+test('the README keeps the headings the public Joomla entry links to', () => {
+  const [listing, readme] = ['LISTING.md', 'README.md'].map((name) => readFileSync(join(HERE, name), 'utf8'));
+  const anchors = [...listing.matchAll(/integrations\/joomla\/README\.md#([a-z-]+)/g)].map((match) => match[1]);
+  assert.deepEqual(anchors, ['licensing', 'install']);
+  const headings = [...readme.matchAll(/^#{2,3} (.+)$/gm)].map((match) => match[1].toLowerCase().replaceAll(' ', '-'));
+  for (const anchor of anchors) assert.equal(headings.filter((heading) => heading === anchor).length, 1, anchor);
+});
+
 test('the scanner helpers refuse what they must', () => {
   assert.equal(sniffType(Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])), 'image/png');
   assert.equal(sniffType(Buffer.from('BM\x46\0\0\0')), null);

@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Trình quét mã QR và mã vạch"
+  },
+  "extensionDescription": {
+    "message": "Đọc mã QR và mã vạch từ ảnh trên web hoặc trong máy tính ngay trong trình duyệt. Kiểm tra nội dung trước khi mở liên kết."
+  },
+  "scanMenu": {
+    "message": "Quét ảnh này"
+  },
+  "openTab": {
+    "message": "Mở trong thẻ"
+  },
+  "image": {
+    "message": "Hình ảnh"
+  },
+  "allow": {
+    "message": "Cho phép truy cập"
+  },
+  "dropHint": {
+    "message": "Thả ảnh vào đây hoặc dán ảnh chụp màn hình."
+  },
+  "choose": {
+    "message": "Chọn ảnh"
+  },
+  "mode": {
+    "message": "Chế độ quét"
+  },
+  "full": {
+    "message": "Quét kỹ"
+  },
+  "fast": {
+    "message": "Nhanh"
+  },
+  "frame": {
+    "message": "Nhanh nhất"
+  },
+  "loading": {
+    "message": "Đang tải…"
+  },
+  "report": {
+    "message": "Báo cáo đầy đủ"
+  },
+  "privacy": {
+    "message": "Mã trong ảnh được giải mã ngay trong trình duyệt này. Không có dữ liệu nào được tải lên."
+  },
+  "scanner": {
+    "message": "Trình quét"
+  },
+  "guide": {
+    "message": "Hướng dẫn"
+  },
+  "generator": {
+    "message": "Trình tạo mã"
+  },
+  "barcode": {
+    "message": "Mã vạch"
+  },
+  "copy": {
+    "message": "Sao chép văn bản"
+  },
+  "copied": {
+    "message": "Đã sao chép"
+  },
+  "copyError": {
+    "message": "Không thể sao chép. Hãy chọn văn bản."
+  },
+  "raw": {
+    "message": "Sao chép các byte gốc"
+  },
+  "openLink": {
+    "message": "Mở trong thẻ mới"
+  },
+  "checkLink": {
+    "message": "Kiểm tra địa chỉ trước khi mở liên kết này."
+  },
+  "hiddenChars": {
+    "message": "Các ký tự không hiển thị được đánh dấu. Khi sao chép, văn bản gốc được giữ nguyên."
+  },
+  "lossy": {
+    "message": "Không thể hiển thị một số byte. Hãy sao chép các byte gốc."
+  },
+  "scanning": {
+    "message": "Đang quét…"
+  },
+  "found": {
+    "message": "Mã tìm thấy"
+  },
+  "empty": {
+    "message": "Không tìm thấy mã."
+  },
+  "inconclusive": {
+    "message": "Quét chưa xong. Hãy thử chế độ Quét kỹ."
+  },
+  "readError": {
+    "message": "Không đọc được ảnh. Hãy lưu ảnh rồi thả vào đây."
+  },
+  "permission": {
+    "message": "Cho phép truy cập ảnh trên trang web này hoặc lưu ảnh rồi thả vào đây."
+  },
+  "denied": {
+    "message": "Quyền truy cập bị từ chối."
+  },
+  "expired": {
+    "message": "Yêu cầu đã hết hạn. Hãy quét lại ảnh."
+  },
+  "large": {
+    "message": "Ảnh có dung lượng lớn hơn 32 MB."
+  },
+  "loadError": {
+    "message": "Không tải được trình quét. Hãy mở lại tiện ích."
+  },
+  "link": {
+    "message": "Liên kết"
+  },
+  "text": {
+    "message": "Văn bản"
+  },
+  "email": {
+    "message": "Email"
+  },
+  "phone": {
+    "message": "Điện thoại"
+  },
+  "location": {
+    "message": "Vị trí"
+  },
+  "contact": {
+    "message": "Liên hệ"
+  },
+  "payment": {
+    "message": "Địa chỉ thanh toán"
+  },
+  "event": {
+    "message": "Sự kiện trên lịch"
+  },
+  "uiLocale": {
+    "message": "vi"
+  }
+}

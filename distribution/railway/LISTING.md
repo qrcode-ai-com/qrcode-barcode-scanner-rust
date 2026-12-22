@@ -11,7 +11,9 @@ Railway workspace, so they are the owner's. This kit holds every value to type.
 
 | Item | Value |
 | --- | --- |
-| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. It is staged again after each release of the service: `SOURCE.json` and `GET /healthz` name the version it holds. These values are for service 0.1.7 with the engine 0.14.0. The template itself is not created or published |
+| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. It is staged again after each release of the service: `SOURCE.json` and `GET /healthz` name the version it holds. These values are for service 0.1.7 with the engine 0.14.0 |
+| Template | `https://railway.com/deploy/iefzSa`, created on 22 December 2026 in the workspace `QR Code AI`. Anyone with the link can deploy it, signed-out visitors see its page, and the overview below is saved in it. It is not in the marketplace yet: **Publish to marketplace** asks the owner to confirm that they will maintain it and support the people who deploy it |
+| First deployment | 22 December 2026, from that link into a new project: online in 27 seconds, then `consumer: all 18 checks passed` with revision `31cfa201275e104edf97aea0eb7379bdbbe7794b`. The deployment was removed after the test and its address answers 404 |
 | Build | the `Dockerfile` at the root ("Railway will always build with a Dockerfile if it finds one"): Node.js 26 on Chainguard's `cgr.dev/chainguard/node` (Wolfi, glibc), its multi-platform index pinned by digest, the engine `@qrcode-ai-com/qrcode-barcode-scanner@0.14.0` from the lockfile's sha512, user `1000:1000` |
 | Port | Railway injects `PORT`; the service listens on it, on every address |
 | Health check | `GET /healthz`, `200 {"status":"ok","service":"0.1.7","engine":"0.14.0"}` |
@@ -30,7 +32,8 @@ Railway workspace, so they are the owner's. This kit holds every value to type.
 | Source | GitHub repository `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http` |
 | Root directory | `/` |
 | Start command | empty: the image's own command runs `node server.mjs` |
-| Networking | Enable Public Networking, HTTP |
+| Networking | HTTP proxy on port `8080` |
+| Variable `PORT` | `8080`, description: `The port the service listens on. Keep it equal to the port of the public address.` |
 | Healthcheck path | `/healthz` |
 | Variable `QRSCAN_HTTP_MAX_CONCURRENT` | `1`, description: `Scans that run at once. 1 fits 0.5 GB of memory; the service never allows more than 2.` |
 | Variable `QRSCAN_HTTP_BUDGET_SCALE` | `2`, description: `Multiplies each scan mode's time budget, from 1 to 20. 2 leaves headroom on a shared vCPU.` |
@@ -40,11 +43,11 @@ The service reads three more variables that may only lower its limits: `QRSCAN_H
 (8388608), `QRSCAN_HTTP_MAX_DIMENSION` (4096) and `QRSCAN_HTTP_MAX_PIXELS` (16000000). Leave them
 out of the template: a value above the limit stops the service at start.
 
-**Publish form.** Category: `Other`. Overview: the Markdown below, in the structure Railway's
+**Publish form.** Category: `Automation`. Description: `Read QR codes and barcodes in images over HTTP, on your own server`. Overview: the Markdown below, in the structure Railway's
 [template best practices](https://docs.railway.com/templates/best-practices) ask for.
 
 ```markdown
-# Deploy and Host QR Code & Barcode Scanner with Railway
+# Deploy and Host QR Code & Barcode Scanner on Railway
 
 QR Code & Barcode Scanner is an open-source engine that reads QR codes and barcodes in images. This
 template runs it as a small HTTP service in your own Railway project: send an image to `POST /scan`
@@ -100,7 +103,7 @@ To check your deployment with a value you know, make a label with the
 People who scan labels by hand can use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app)
 or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on iPhone and Android.
 
-### Why Deploy QR Code & Barcode Scanner on Railway?
+## Why Deploy QR Code & Barcode Scanner on Railway?
 
 Railway builds the service from its repository, gives it an HTTPS address and runs its health
 check, so a private scan endpoint takes one deployment and no server to manage.
@@ -123,28 +126,23 @@ check, so a private scan endpoint takes one deployment and no server to manage.
 
 ## Owner steps
 
-1. Sign in to Railway and create or choose the workspace. Railway asks to use a company name for a
-   workspace only when you are authorized to represent that company. Accepting Railway's terms and
-   choosing a plan are the owner's.
-2. **Workspace settings, Templates, New Template**. Choose the GitHub repository source and type the
-   composer values above. Save.
-3. Deploy the template once from its URL into a new project. In the service's **Settings,
-   Networking**, check that Railway generated a public domain, then wait for the deployment to be
-   healthy.
-4. From a clone of the repository, with Node.js 22, run the consumer against that domain:
+The template is created, deployed once and judged. Two steps are left, both in the workspace
+`QR Code AI`:
+
+1. **Templates, QR Code & Barcode Scanner, Marketplace, Publish to marketplace**. Railway asks three
+   confirmations: the template is your own work, you have deployed and tested it, and you will
+   maintain it and support the people who deploy it. The first two are true today; the third is a
+   commitment, so it is the owner's to give, like the
+   [publishing terms](https://docs.railway.com/templates/publish-and-share).
+2. From a clean project, deploy the published template from its marketplace page. From a clone of
+   the service's repository, with Node.js 22, run
    `node test/consumer.mjs https://<domain> test/fixtures/mixed-code128-qr.png --revision <commit>`,
    where `<commit>` is `engine.revision` in `SOURCE.json`. It must end with
-   `consumer: all 18 checks passed`. Keep its output.
-5. Paste the overview, upload the icon, choose the category and press **Publish**.
-6. From a second, clean project, deploy the published template from its marketplace page, repeat
-   step 4, then delete both projects and check that the domains no longer answer.
-7. Record the template URL and code, the date and the consumer's output. Then add the button to the
-   README of `distribution/http` in the engine repository, or ask an agent to, with the template code
-   in place of `<code>`:
+   `consumer: all 18 checks passed`. Then remove the deployment and check that its address no
+   longer answers.
 
-   ```markdown
-   [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/<code>?utm_medium=integration&utm_source=button&utm_campaign=qrcode-barcode-scanner)
-   ```
+The README of `distribution/http` holds the button. It opens the template by its link, which works
+before the marketplace page exists.
 
 Railway's kickback program pays template authors a share of their users' spend. Enrolling changes
 nothing technical; it is a separate decision.

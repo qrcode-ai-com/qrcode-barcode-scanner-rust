@@ -16,6 +16,13 @@ server of its own.
 - **The decoded text.** It is shown on the scanner page and copied to the clipboard only when
   you click a copy button. A decoded link is never opened for you.
 
+## Language and links
+
+The extension reads the browser's language to choose its texts and the links to QR Code AI's online
+tools. It does this inside the browser: no request is made and the language is not sent. Such a
+link opens only when you click it. It holds the address of the tool and nothing about your image
+or its codes. The website you then open has its own privacy policy.
+
 ## What the extension stores
 
 Only the scanner profile you last chose (fast, frame or full), in the extension's local storage.
@@ -24,12 +31,12 @@ Removing the extension removes it.
 ## Permissions
 
 - `contextMenus` adds "Scan this image" to the right-click menu of images.
-- `activeTab` lets the extension fetch the image you clicked from the page's site, for that tab
-  and at that moment only.
-- Access to another site is never granted at install. When an image comes from a site that does
-  not let other sites read it, the scanner page shows an "Allow" button for that one site. The
-  browser then asks you to confirm. You can remove that access at any time in the browser's
-  extension settings.
+- `activeTab`, in Chrome, Edge and Safari, lets the extension fetch the image you clicked from the
+  page's site, for that tab and at that moment only. The Firefox version does not ask for it.
+- Access to a site is never granted at install. When an image comes from a site that does not let
+  other sites read it, the scanner page shows an "Allow access" button for that one site. In
+  Firefox, this can be the site of the page itself. The browser then asks you to confirm. You can
+  remove that access at any time in the browser's extension settings.
 
 ## Code
 
@@ -40,6 +47,7 @@ no code from the network. Its source is public:
 ## Contact
 
 QR Code AI, a product of SuperNovae Studio: <https://qrcode-ai.com/>. Questions and reports:
+<contact@qrcode-ai.com>, <https://qrcode-ai-com.github.io/support/>, or
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues>.
 
-Effective 20 November 2026, for version 0.1.3.
+Effective 21 December 2026, for version 0.1.7.

@@ -8,13 +8,15 @@
 //     [--home <new folder>] [--packages <folder>]
 //
 // Each profile, with the Time Limit preference at No Limit, must list the QR code and the Code 128,
-// in the engine's order, with their exact texts and formats, uncut, from qrscan 0.11.0. Its report is written to <dir>/<profile>.json for
+// in the engine's order, with their exact texts and formats, uncut, and name the version that
+// `qrscan --version` prints. Its report is written to <dir>/<profile>.json for
 // scripts/destination-acceptance.py. The clipboard route, a missing qrscan and a file that is not
 // an image are checked through the same build. The copy goes to --home, a folder that must not
 // exist yet, so that a workflow can remove it and prove the command gone; by default it is a new
 // temporary folder. The React given to the build is the one installed in --packages, by default
 // this integration; a workflow that checks the staged Store folder passes that folder.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -25,7 +27,6 @@ import { parseArgs } from 'node:util';
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const QR = 'https://qrc-ai.com/76xMa';
 const CODE128 = 'STOCK-4827';
-const ENGINE = '0.11.0';
 
 const { values } = parseArgs({
   options: {
@@ -43,6 +44,9 @@ for (const name of ['build', 'qrscan', 'image', 'reports']) {
     process.exit(2);
   }
 }
+
+const ENGINE = execFileSync(values.qrscan, ['--version'], { encoding: 'utf8' }).trim().replace(/^qrscan /, '');
+assert.match(ENGINE, /^\d+\.\d+\.\d+$/, 'qrscan --version');
 
 // The new folder: the build as Raycast installs it, beside the two modules the host provides.
 if (values.home && existsSync(values.home)) {

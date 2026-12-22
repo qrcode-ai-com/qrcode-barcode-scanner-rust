@@ -56,6 +56,10 @@ function walk(directory, base = directory) {
   return found.sort();
 }
 
+/**
+ * What COMMAND prints on standard output; LOG keeps both streams. Xcode's warnings are on standard
+ * error, and one about an old iOS simulator is not an iOS target of the project.
+ */
 function run(command, args, log) {
   const result = spawnSync(command, args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   const text = `${result.stdout ?? ''}${result.stderr ?? ''}`;
@@ -64,7 +68,7 @@ function run(command, args, log) {
     console.error(text.slice(-6000));
     throw new Error(`${command} ${args.join(' ')} exited with ${result.status}`);
   }
-  return text;
+  return result.stdout ?? '';
 }
 
 const plist = (path) => JSON.parse(execFileSync('plutil',

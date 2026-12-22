@@ -7,7 +7,7 @@ import re
 import subprocess
 import tomllib
 from readme_prose import canonical_links
-from readme_actions import PROVIDERS, action_block, badge_svg, brand_logo, insert_actions, mcp_links, question, strip_actions
+from readme_actions import PROVIDERS, action_block, badge_svg, brand_logo, file_access, insert_actions, mcp_links, question, strip_actions
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/'
@@ -64,13 +64,24 @@ def prompt_of(path, text):
     return question(f'{title} ({path})', REPOSITORY + path, canonical_links(path), context=context)
 
 
+def launches():
+    """The server each page with install buttons installs. The repository's page names the reviewed
+    public one. The server's own page is packed in its npm archive, so its buttons install that
+    archive's version, as its written commands do."""
+    reviewed = json.loads((ROOT / 'distribution/readme-actions.json').read_text())['mcpLaunch']
+    package = json.loads((ROOT / 'integrations/mcp/package.json').read_text())
+    own = {**reviewed, 'args': [*reviewed['args'][:2], f"{package['name']}@{package['version']}"]}
+    return {'README.md': reviewed, 'integrations/mcp/README.md': own}
+
+
 def outputs():
-    config = json.loads((ROOT / 'distribution/readme-actions.json').read_text())['mcpLaunch']
+    launch = launches()
     result = {}
     for path in maintained_readmes():
         text = (ROOT / path).read_text()
-        installers = mcp_links(config) if path in ('README.md', 'integrations/mcp/README.md') else ()
-        block = action_block(prompt_of(path, text), installers, markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,
+        config = launch.get(path)
+        block = action_block(prompt_of(path, text), mcp_links(config) if config else (),
+                             file_access(config['args'][2].rsplit('@', 1)[1]) if config else '', markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,
                              text_links=path in TEXT_LINKS | GALLERY_IMAGES, floated=path in BLOCK_IMAGES,
                              line_breaks=path in GALLERY_IMAGES)
         result[path] = insert_actions(text, block)
@@ -91,7 +102,7 @@ def outputs():
         logo = brand_logo((brand_root / mark['file']).read_text(), mark['color'], key, license_text)
         result[f'docs/assets/actions/{key}-logo-v1.svg'] = logo
         result[f'docs/assets/actions/{key}-v2.svg'] = badge_svg('Ask ' + label, logo)
-    for key, label, _ in mcp_links(config):
+    for key, label, _ in mcp_links(launch['README.md']):
         result[f'docs/assets/actions/{key}-v1.svg'] = badge_svg(label)
     return result
 

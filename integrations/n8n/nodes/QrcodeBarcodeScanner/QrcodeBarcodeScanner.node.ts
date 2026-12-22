@@ -7,7 +7,7 @@ import type {
 	INodeTypeDescription,
 } from 'n8n-workflow';
 import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
-import { ENGINE_VERSION, LIMITS, scanImage, summarize } from './scanCore';
+import { DEFAULT_BUDGET_MS, ENGINE_VERSION, LIMITS, scanImage, summarize } from './scanCore';
 
 interface ScanNodeOptions {
 	budgetMs?: number;
@@ -28,6 +28,7 @@ export class QrcodeBarcodeScanner implements INodeType {
 		},
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
+		usableAsTool: true,
 		properties: [
 			{
 				displayName: 'Input Binary Field',
@@ -47,17 +48,17 @@ export class QrcodeBarcodeScanner implements INodeType {
 					{
 						name: 'Fast',
 						value: 'fast',
-						description: 'The default. Decode every code and give a reduced QR score, within an 800 ms budget.',
+						description: 'The default. Decode every code and give a reduced QR score.',
 					},
 					{
 						name: 'Frame',
 						value: 'frame',
-						description: 'Decode without scoring, within the 80 ms budget of a camera frame',
+						description: 'Decode every code without scoring',
 					},
 					{
 						name: 'Full',
 						value: 'full',
-						description: 'Decode and give the full QR score, within a 4000 ms budget',
+						description: 'Decode every code and give the full QR score, which takes longer',
 					},
 				],
 			},
@@ -90,10 +91,10 @@ export class QrcodeBarcodeScanner implements INodeType {
 						displayName: 'Budget (Ms)',
 						name: 'budgetMs',
 						type: 'number',
-						default: 0,
+						default: DEFAULT_BUDGET_MS,
 						typeOptions: { minValue: 0, maxValue: LIMITS.budgetMs },
 						description:
-							'Replace the time budget of the profile, in milliseconds. 0 removes the budget. It is not a hard timeout.',
+							'How long one image may take, in milliseconds. Without this option it is 60000. 0 removes the limit: use it only for images you trust.',
 					},
 					{
 						displayName: 'Include Report',
@@ -122,6 +123,9 @@ export class QrcodeBarcodeScanner implements INodeType {
 				const bytes = await this.helpers.getBinaryDataBuffer(i, binaryPropertyName);
 				const report = await scanImage(bytes, { profile, budgetMs: options.budgetMs });
 				const summary = summarize(report);
+				if (summary.warning) {
+					this.addExecutionHints?.({ message: `Image ${i + 1}: ${summary.warning}`, type: 'warning', location: 'outputPane' });
+				}
 				const image: IDataObject = {
 					fileName: binary.fileName ?? null,
 					mimeType: binary.mimeType,
@@ -129,9 +133,13 @@ export class QrcodeBarcodeScanner implements INodeType {
 				};
 
 				if (output === 'code') {
+					// Without a code there is no item to carry `complete`: the image would pass for a blank one.
+					if (summary.warning && summary.count === 0) {
+						throw new NodeOperationError(this.getNode(), `${summary.warning} [QRSCAN_BUDGET_REACHED]`, { itemIndex: i });
+					}
 					summary.codes.forEach((code, index) => {
 						returnData.push({
-							json: { ...code, index, image } as IDataObject,
+							json: { ...code, index, image, complete: summary.complete, ...(summary.warning ? { warning: summary.warning } : {}) } as IDataObject,
 							pairedItem: { item: i },
 						});
 					});
@@ -142,6 +150,8 @@ export class QrcodeBarcodeScanner implements INodeType {
 					texts: summary.texts,
 					codes: summary.codes as unknown as IDataObject[],
 					count: summary.count,
+					complete: summary.complete,
+					...(summary.warning ? { warning: summary.warning } : {}),
 					profile,
 					engine: ENGINE_VERSION,
 					image,

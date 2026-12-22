@@ -18,7 +18,7 @@ from conftest import MODEL_ROOT, kit
 
 PROFILES = ("fast", "frame", "full")
 # The engine wheel requirements.txt pins; every report must name it.
-ENGINE_VERSION = "0.13.0"
+ENGINE_VERSION = "0.14.0"
 
 
 def png(width, height, value=255):
@@ -50,7 +50,7 @@ def test_the_requirements_pin_the_published_engine():
     assert qrcode_barcode_scanner.__version__ == ENGINE_VERSION
 
 
-# The engine notices of tag v0.13.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
+# The engine notices of tag v0.14.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
 # and the GS1 notice crates/qrcode-ai-gs1/NOTICE, which the engine wheel ships as NOTICE.
 ENGINE_NOTICES = {
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
@@ -94,12 +94,18 @@ def test_the_report_is_the_engine_report_unchanged_and_json(runner, mixed_path, 
     assert set(report) == set(direct)
 
 
-def test_the_profile_budget_is_kept_when_no_budget_is_given(runner, mixed_path):
-    report = runner.run(image=Path(mixed_path), profile="full", budget_ms=None)
-    assert report["versions"]["scanner"] == ENGINE_VERSION
-    assert isinstance(report["trace"]["budget_exhausted"], bool)
-    if not report["trace"]["budget_exhausted"]:
-        assert kit.found(report) == list(kit.EXPECTED)
+def test_the_default_inputs_read_both_codes_without_a_time_limit(model, mixed_path):
+    """What a visitor gets who sends an image and changes nothing, on a machine of any speed."""
+    report = model.scan_file(mixed_path)
+    assert report["trace"]["budget_exhausted"] is False
+    assert kit.found(report) == list(kit.EXPECTED)
+
+
+def test_a_time_limit_is_passed_to_the_engine(model, mixed_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(model.scanner, "scan", lambda data, profile, **options: seen.append(options) or {})
+    model.scan_file(mixed_path, "full", 250)
+    assert [options["budget_ms"] for options in seen] == [250]
 
 
 def test_an_image_without_a_code_is_an_empty_success(runner, tmp_path):
@@ -153,7 +159,7 @@ def test_the_inputs_cog_publishes(model):
     assert list(parameters) == ["self", "image", "profile", "budget_ms"]
     profile, budget = parameters["profile"].default, parameters["budget_ms"].default
     assert profile.default == "fast" and list(profile.choices) == list(PROFILES)
-    assert budget.default is None and (budget.ge, budget.le) == (0, 60_000)
+    assert budget.default == 0 and (budget.ge, budget.le) == (0, 60_000)
     assert parameters["image"].annotation is Path
     assert all(parameters[name].default.description for name in ("image", "profile", "budget_ms"))
 

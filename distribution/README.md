@@ -88,11 +88,11 @@ one process.
 
 | Language | Package | Version | Works with |
 | --- | --- | --- | --- |
-| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.13.0) | 0.13.0 | `qrscan` 0.13.x |
-| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.13.0) | 0.13.0 | `qrscan` 0.13.x |
+| Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.14.0) | 0.14.0 | `qrscan` 0.13.0 and every later 0.x release |
+| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.14.0) | 0.14.0 | `qrscan` 0.13.0 and every later 0.x release |
 
 ```sh
-go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.13.0
+go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest
 ```
 
 The Go package needs Go 1.24 or later, uses the standard library only and has no C code. Its
@@ -103,7 +103,7 @@ the public Go proxy in an empty module, on Linux, macOS and Windows, and read th
 in the three profiles.
 
 ```sh
-composer require qrcode-ai-com/qrcode-barcode-scanner:^0.13
+composer require qrcode-ai-com/qrcode-barcode-scanner
 ```
 
 The PHP package needs PHP 8.2 or later with `proc_open` enabled and the JSON extension, which
@@ -384,10 +384,10 @@ a fresh engine 0.13.0.
 | [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.0) | 0.14.0 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-x86_64-pc-windows-msvc.zip), and source |
 | [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.0 | macOS and GNU/Linux on ARM64/x64 |
 | [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.0 | Windows x64 |
-| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0) | 0.13.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
+| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0) | 0.14.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
-| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0) | 0.13.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
-| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0) | 0.13.0 | GNU/Linux x86_64 and aarch64, C library 2.28 or later |
+| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0) | 0.14.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
+| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0) | 0.14.0 | Linux x86_64 and aarch64, with any C library or none |
 | [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.14.0 | Linux AMD64 and ARM64 |
 
 Install `qrscan` through Homebrew.
@@ -406,7 +406,7 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 For direct downloads, follow the [CLI archive and checksum guide](cli/README.md#download-and-verify).
 
 On Debian and Ubuntu, download the `.deb` for your architecture from the
-[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.13.0),
+[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0),
 check its SHA-256 and install it with `sudo apt install ./FILE.deb`. The
 [Debian and Ubuntu page](debian/README.md) gives the exact commands.
 
@@ -421,11 +421,11 @@ The 0.14.0 recipe adds aarch64. On 21 December 2026 it built and read both codes
 containers of each architecture.
 
 On Fedora 44, install the RPM for your architecture from the
-[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.13.0).
+[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0).
 The [Fedora page](rpm/README.md) gives the exact command and says how to rebuild the file.
 
 On any other Linux system, the
-[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.13.0)
+[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0)
 is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
 gives the commands, for hosts without FUSE too. The
 [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
@@ -440,18 +440,19 @@ images stay available; see the [0.12.3](docker/v0.12.3/README.md#run-the-public-
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
 
-To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.13.0 behind
-`POST /scan` and answers with its report, unchanged. Its image 0.1.6 is public on GHCR for Linux
+To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.14.0 behind
+`POST /scan` and answers with its report, unchanged. Its image 0.1.7 is public on GHCR for Linux
 AMD64 and ARM64, `MIT AND Apache-2.0`:
-`docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6`, index
-`sha256:6e3496bf48b893d1a7f72796e94d2318feefb222d06fbc3c381be87922240fbd`; a request that names
+`docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, index
+`sha256:1208c5f523559258c9b5377b7345032966d3e7bd79cc6199b58fe201c37dde57`; a request that names
 no mode scans with `fast`. Its
-[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48728038667)
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50930995565)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on
-the mixed sample in the three profiles and with no mode, then pushed the judged images. The MIT
-images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and 0.1.1 stay published on the engines they were released with;
-0.1.1 scans a request that names no mode with `frame`. The Railway template, the Render Blueprint and
-the DigitalOcean routes are prepared, not submitted.
+the mixed sample in the three profiles and with no mode, scanned both for known vulnerabilities,
+then pushed the judged images. The image 0.1.6 and the MIT images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and
+0.1.1 stay published on the engines they were released with; 0.1.1 scans a request that names no
+mode with `frame`. The Railway template, the Render Blueprint and the DigitalOcean
+routes are prepared, not submitted.
 
 ## Recipes prepared for other package managers
 
@@ -488,8 +489,8 @@ on the release [`mcpb-v0.3.2`](https://github.com/qrcode-ai-com/qrcode-barcode-s
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.13.0, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.13.0 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.0, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.0 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not
 published; publishing it on the Wasmer registry is the owner's step
 ([LISTING.md](wasmer/LISTING.md)).

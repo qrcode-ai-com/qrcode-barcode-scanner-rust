@@ -5,11 +5,21 @@
 
 export const TARGETS = ['chrome', 'edge', 'firefox', 'safari'];
 
+// The product name, for the Safari app and the store texts. In the browser, the name and the
+// description come from the catalogs of src/_locales, in the browser's language.
 export const NAME = 'QR Code & Barcode Scanner';
-export const DESCRIPTION = 'Read QR codes and barcodes from images on web pages or on your '
-  + 'computer. Decoding runs in your browser and no image is uploaded.';
-export const HOMEPAGE =
-  'https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension';
+export const ICON_SIZES = [16, 32, 48, 96, 128];
+
+// Chrome and Edge accept a closed list of extension languages, which leaves out Afrikaans,
+// Icelandic, Bokmål (`no` stands for it) and Hong Kong Chinese. Firefox and Safari take all.
+const NOT_IN_CHROMIUM = ['af', 'is', 'nb', 'zh_HK'];
+
+/** The catalogs of src/_locales that go into the package of `target`. */
+export function localesFor(target, all) {
+  const chromium = target === 'chrome' || target === 'edge';
+  return all.filter((code) => !(chromium && NOT_IN_CHROMIUM.includes(code)));
+}
+
 export const GECKO_ID = 'qrcode-barcode-scanner@qrcode-ai.com';
 
 // Compiling WebAssembly needs 'wasm-unsafe-eval'. Scripts come from the package only ('self').
@@ -19,7 +29,15 @@ export const CSP = "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'";
 // the image again from the site of the page it was clicked on. Images from other sites need
 // that site's permission, asked for on a click in the scanner page only: an optional
 // permission, never granted at install.
-export const PERMISSIONS = ['contextMenus', 'activeTab'];
+// Firefox's activeTab does not open the page's site to a request of the background
+// (test/firefox-addon.mjs reads such an image after a real click), so its package does not ask for
+// it: there, the page's own site is asked for like any other.
+export const PERMISSIONS = {
+  chrome: ['contextMenus', 'activeTab'],
+  edge: ['contextMenus', 'activeTab'],
+  firefox: ['contextMenus'],
+  safari: ['contextMenus', 'activeTab'],
+};
 export const OPTIONAL_HOST_PERMISSIONS = ['https://*/*', 'http://*/*'];
 
 function icons(sizes) {
@@ -30,17 +48,17 @@ export function manifestFor(target, version) {
   if (!TARGETS.includes(target)) throw new Error(`unknown target ${target}`);
   const manifest = {
     manifest_version: 3,
-    name: NAME,
+    default_locale: 'en',
+    name: '__MSG_extensionName__',
     version,
-    description: DESCRIPTION,
-    homepage_url: HOMEPAGE,
+    description: '__MSG_extensionDescription__',
     icons: icons([16, 32, 48, 128]),
     action: {
-      default_title: 'Scan a QR code or barcode image',
+      default_title: '__MSG_extensionName__',
       default_popup: 'scanner.html?view=popup',
       default_icon: icons([16, 32]),
     },
-    permissions: PERMISSIONS,
+    permissions: PERMISSIONS[target],
     optional_host_permissions: OPTIONAL_HOST_PERMISSIONS,
     content_security_policy: { extension_pages: CSP },
   };

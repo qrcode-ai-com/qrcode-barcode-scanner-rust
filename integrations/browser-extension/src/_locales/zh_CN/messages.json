@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR 码与条形码扫描器"
+  },
+  "extensionDescription": {
+    "message": "从网页图片或电脑文件中读取二维码和条形码。解码在浏览器中完成，可在打开链接前核对内容。"
+  },
+  "scanMenu": {
+    "message": "扫描此图片"
+  },
+  "openTab": {
+    "message": "在标签页中打开"
+  },
+  "image": {
+    "message": "图片"
+  },
+  "allow": {
+    "message": "允许访问"
+  },
+  "dropHint": {
+    "message": "将图片拖到这里，或粘贴屏幕截图。"
+  },
+  "choose": {
+    "message": "选择图片"
+  },
+  "mode": {
+    "message": "扫描模式"
+  },
+  "full": {
+    "message": "精细"
+  },
+  "fast": {
+    "message": "快速"
+  },
+  "frame": {
+    "message": "极速"
+  },
+  "loading": {
+    "message": "正在加载…"
+  },
+  "report": {
+    "message": "完整报告"
+  },
+  "privacy": {
+    "message": "图片在此浏览器中解码，不会上传任何数据。"
+  },
+  "scanner": {
+    "message": "扫描器"
+  },
+  "guide": {
+    "message": "指南"
+  },
+  "generator": {
+    "message": "生成器"
+  },
+  "barcode": {
+    "message": "条形码"
+  },
+  "copy": {
+    "message": "复制文本"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "copyError": {
+    "message": "复制失败。请选中文本。"
+  },
+  "raw": {
+    "message": "复制原始字节"
+  },
+  "openLink": {
+    "message": "在新标签页中打开"
+  },
+  "checkLink": {
+    "message": "打开链接前，请先核对网址。"
+  },
+  "hiddenChars": {
+    "message": "不可见字符已标出。复制时会保留原始字符。"
+  },
+  "lossy": {
+    "message": "部分字节无法显示。请复制原始字节。"
+  },
+  "scanning": {
+    "message": "正在扫描…"
+  },
+  "found": {
+    "message": "已识别的码"
+  },
+  "empty": {
+    "message": "未识别到任何码。"
+  },
+  "inconclusive": {
+    "message": "扫描未完成。请尝试精细模式。"
+  },
+  "readError": {
+    "message": "无法读取图片。请保存图片后将其拖到这里。"
+  },
+  "permission": {
+    "message": "请允许访问此网站上的图片，或保存图片后将其拖到这里。"
+  },
+  "denied": {
+    "message": "访问被拒绝。"
+  },
+  "expired": {
+    "message": "请求已过期。请重新扫描图片。"
+  },
+  "large": {
+    "message": "图片大小超过 32 MB。"
+  },
+  "loadError": {
+    "message": "无法加载扫描器。请重新打开扩展。"
+  },
+  "link": {
+    "message": "链接"
+  },
+  "text": {
+    "message": "文本"
+  },
+  "email": {
+    "message": "电子邮件"
+  },
+  "phone": {
+    "message": "电话"
+  },
+  "location": {
+    "message": "位置"
+  },
+  "contact": {
+    "message": "联系人"
+  },
+  "payment": {
+    "message": "收款地址"
+  },
+  "event": {
+    "message": "日历日程"
+  },
+  "uiLocale": {
+    "message": "zh_CN"
+  }
+}

@@ -3,15 +3,26 @@
 import { name as packageName, version as packageVersion }
   from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/package.json';
 import { wasm } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/build-info.json';
+import { clearOutlines, drawOutlines, orientationOf } from './outlines.js';
 import './style.css';
 
 const byId = (id) => document.getElementById(id);
 const view = {
   file: byId('file'), dropZone: byId('drop-zone'), profile: byId('profile'),
-  preview: byId('preview'), previewImage: byId('preview-image'),
-  previewCaption: byId('preview-caption'), result: byId('result'), summary: byId('summary'),
+  previewImage: byId('preview-image'), previewCaption: byId('preview-caption'),
+  outlines: byId('outlines'), result: byId('result'), summary: byId('summary'),
   score: byId('score'), timing: byId('timing'), detections: byId('detections'),
   reportDetails: byId('report-details'), reportJson: byId('report-json'),
+};
+
+// The names people know the formats by. A format that is not listed shows the report's own name.
+const FORMATS = {
+  qr_code: 'QR Code', micro_qr_code: 'Micro QR', rectangular_micro_qr_code: 'rMQR',
+  data_matrix: 'Data Matrix', aztec: 'Aztec', pdf417: 'PDF417', maxi_code: 'MaxiCode',
+  ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E', code128: 'Code 128',
+  code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF', telepen: 'Telepen',
+  data_bar: 'GS1 DataBar', data_bar_limited: 'GS1 DataBar Limited',
+  data_bar_expanded: 'GS1 DataBar Expanded',
 };
 
 const worker = new Worker(new URL('./scanner.worker.js', import.meta.url), { type: 'module' });
@@ -79,45 +90,42 @@ function isComplete(report) {
 
 function renderDetection(detection, countsExact) {
   const item = document.createElement('li');
-  const facts = element('dl', '', 'facts');
-  const fact = (term, value) => {
-    const row = document.createElement('div');
-    row.append(element('dt', term), element('dd', value));
-    facts.append(row);
-  };
-  fact('Symbology', String(detection.symbology));
-  fact('Payload kind', detection.payload ? String(detection.payload.kind) : 'not reported');
-  if (Array.isArray(detection.occurrences)) {
+  const symbology = String(detection.symbology);
+  const facts = [];
+  // What the text is, when the scanner recognised more than plain text: a link, a Wi-Fi network…
+  if (detection.payload && detection.payload.kind !== 'text') facts.push(detection.payload.kind);
+  if (Array.isArray(detection.occurrences) && detection.occurrences.length !== 1) {
     const copies = detection.occurrences.length;
-    fact('Copies located', countsExact ? String(copies) : `at least ${copies}`);
+    facts.push(countsExact ? `${copies} copies` : `at least ${copies} copies`);
   }
-  item.append(facts, element('pre', detection.content?.text ?? '', 'value'));
+  const format = element('p', FORMATS[symbology] ?? symbology, 'format');
+  format.append(' ', element('span', facts.join(', '), 'muted'));
+  item.append(format, element('pre', detection.content?.text ?? '', 'value'));
   return item;
 }
 
-function showReport(report, name, profile, ms) {
+function showReport(report, name, ms) {
   const detections = Array.isArray(report.detections) ? report.detections : [];
   const complete = isComplete(report);
   const countsExact = complete && report.trace.saturation.occurrences === false;
   const options = { ms, report };
   if (detections.length === 0) {
     if (complete) {
-      show('empty', `No code found in ${name} with the ${profile} profile. The scan finished: ` +
-        'an image without a readable code is a valid result, not an error.', options);
+      show('empty', `No code found in ${name}. The scan finished: an image without a readable ` +
+        'code is a valid result, not an error.', options);
     } else {
-      show('inconclusive', `No code listed for ${name} with the ${profile} profile, and that ` +
-        'does not prove the image holds none: the scan reached a capacity, or its report does ' +
-        'not say.', options);
+      show('inconclusive', `No code listed for ${name}, but the scan stopped before its end, so ` +
+        'the image may still hold one.', options);
     }
     return;
   }
   const count = detections.length === 1 ? '1 code' : `${detections.length} codes`;
-  const list = complete ? '' : ' More codes may be present than listed.';
+  const list = complete ? '' : ' The image may hold more.';
   // The score judges the first code, and only some profiles compute one. null is not zero.
   const score = report.score
-    ? `Scannability of the first code: ${report.score.value} out of 100 (${report.score.grade}).`
+    ? `How well the first code scans: ${report.score.value} out of 100 (${report.score.grade}).`
     : null;
-  show('result', `${count} found in ${name} with the ${profile} profile.${list}`, {
+  show('result', `${count} found in ${name}.${list}`, {
     ...options, score, items: detections.map((row) => renderDetection(row, countsExact)),
   });
 }
@@ -142,12 +150,24 @@ async function scan(file) {
   scans += 1;
   const serial = scans;
   const profile = view.profile.value;
-  show('scanning', `Scanning ${file.name} with the ${profile} profile…`);
+  show('scanning', `Scanning ${file.name}…`);
+  clearOutlines(view.outlines);
   const bytes = await file.arrayBuffer();
+  const orientation = orientationOf(bytes);
   const reply = await request({ type: 'scan', bytes, profile }, [bytes]);
   if (serial !== scans) return; // a newer image or profile replaced this scan
-  if (reply.ok) showReport(reply.report, file.name, profile, reply.ms);
-  else showError(reply, file.name);
+  if (reply.ok) {
+    showReport(reply.report, file.name, reply.ms);
+    // The outlines need the size of the image. A file the browser cannot display gets none.
+    await view.previewImage.decode().catch(() => {});
+    if (serial === scans && !view.previewImage.hidden) {
+      drawOutlines(view.outlines, view.previewImage, reply.report.detections ?? [], orientation);
+    }
+  } else {
+    showError(reply, file.name);
+  }
+  // On a phone the result sits under the image: bring it into view.
+  view.result.scrollIntoView({ block: 'nearest' });
 }
 
 function choose(file) {
@@ -155,9 +175,10 @@ function choose(file) {
   previewUrl = URL.createObjectURL(file);
   view.previewImage.hidden = false;
   view.previewImage.alt = `The chosen image, ${file.name}`;
+  view.previewImage.removeAttribute('width');
+  view.previewImage.removeAttribute('height');
   view.previewImage.src = previewUrl;
-  view.previewCaption.textContent = `${file.name}: ${file.size} bytes`;
-  view.preview.hidden = false;
+  view.previewCaption.textContent = file.name;
   scan(file);
 }
 
@@ -203,7 +224,7 @@ view.profile.addEventListener('change', () => {
 });
 view.previewImage.addEventListener('error', () => {
   view.previewImage.hidden = true;
-  view.previewCaption.textContent += ' (this browser cannot display it)';
+  view.previewCaption.textContent += ': this browser cannot display it';
 });
 // A file dropped outside the box would make the browser open it in place of this page.
 window.addEventListener('dragover', (event) => event.preventDefault());
@@ -224,7 +245,7 @@ const loaded = await request({ type: 'load' });
 if (loaded.ok) {
   byId('engine-version').textContent = String(loaded.version);
   // A scan started while the scanner was loading reports for itself.
-  if (scans === 0) show('ready', 'Ready. Choose a sample or an image.');
+  if (scans === 0) show('ready', 'Ready. Scan the sample, or choose your image.');
 } else if (scans === 0) {
   showError(loaded, 'the image');
 }
