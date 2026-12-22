@@ -22,31 +22,34 @@ Node parent, not six additional SDKs. The browser package ships one portable
 WASM module. No 0.14.0 package uses a former name or an alias/wrapper package;
 `qrscan` remains the CLI command.
 
-Public Flutter package [`qr_barcode_scanner` 0.12.3](https://pub.dev/packages/qr_barcode_scanner/versions/0.12.3)
+The Flutter package [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner)
 is published under verified publisher `qrcode-ai.com`; an app build links its
 signed precompiled native library when cargokit may use one and otherwise
 compiles its Rust core. The [Flutter guide](docs/api/flutter.mdx) records the
-scans of that pub.dev archive in a new app on an Android emulator and an
-iPhone simulator, the Android and iOS builds of its tag, with and without
-Rust, and the dated runs of the earlier archives.
-Publication does not establish general device qualification. Kotlin/JitPack is
-unqualified. The Swift package `QRCodeBarcodeScanner` 0.14.0 is public from its
-own repository, [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
+scans of the pub.dev archive in a new app on an Android emulator and an iPhone
+simulator. The Android library is on JitPack as
+`com.github.qrcode-ai-com:qrcode-barcode-scanner`; the
+[Android page](bindings/kotlin/README.md) gives the Gradle lines. A clean
+Android project installed it from there and scanned on two Android emulators.
+Neither package has a recorded scan on a physical device.
+
+The Swift package `QRCodeBarcodeScanner` 0.14.0 is public from its own repository,
+[`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
 whose tag `0.14.0` pins the xcframework of the release `swift-v0.14.0` by its
 checksum: SwiftPM adds it by repository URL. A macOS SwiftPM consumer of that tag
 scanned a QR code; a scan on an iOS simulator or device is not qualified. It is
-listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). JSR has no qualified
-publication here. The public ClawHub
-skill 0.2.4 and OpenClaw bundle 0.2.6 run the MIT engine 0.12.3; the skill 0.2.5 and the
-bundle 0.2.7 are prepared for ClawHub. The MCP adapter is 0.3.7 on npm, on the engine
-0.13.0 (`MIT AND Apache-2.0`), and the Official MCP Registry lists 0.3.7. The
-skill 0.2.5 is also published as files on the release `agents-v0.3.7`, and the MCP Bundle 0.3.7
-on the release `mcpb-v0.3.7`. GHCR distributes the CLI 0.14.0, and Homebrew the CLI
-0.14.0. See the [distribution guide](distribution/README.md) for coordinates
-and platform evidence. The initial engine npm uploads were manual. The adapter
-0.3.1 to 0.3.7 and PyPI uploads have their own trusted publishing evidence.
-The agent plugin release `v0.3.6` of `qrcode-ai-com/qrcode-barcode-scanner-plugin` starts the
-adapter 0.3.7 with the skill 0.2.5.
+listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
+
+JSR has no qualified publication here. The MCP server is on npm and in the Official MCP Registry, the
+agent skill and the OpenClaw bundle on ClawHub, the MCP Bundle on the releases of
+this repository, and the plugin for coding agents in
+[`qrcode-ai-com/qrcode-barcode-scanner-plugin`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin).
+Each has its own version and runs the published npm engine. GHCR distributes the
+CLI 0.14.0, and Homebrew the CLI 0.14.0. See the
+[distribution guide](distribution/README.md) for coordinates, versions and
+platform evidence. The initial engine npm uploads were manual. The uploads of the
+MCP server since 0.3.1 and the PyPI uploads have their own trusted publishing
+evidence.
 
 These spellings stay as they were in 0.11; none of them is an install name:
 

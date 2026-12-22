@@ -13,9 +13,9 @@ your code runs:
 | Node server (Nuxt/Next/worker) | [`@qrcode-ai-com/qrcode-barcode-scanner`](/api/node) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.0` |
 | Browser | [`…-wasm`](/api/wasm) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0` |
 | Python | [`qrcode-barcode-scanner`](/api/python) | `python -m pip install qrcode-barcode-scanner==0.14.0` |
-| Native Android | [Kotlin](/api/mobile) | from source |
+| Native Android | [Kotlin](/api/mobile) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0")`, from the `https://jitpack.io` repository |
 | Native iOS / macOS | [Swift `QRCodeBarcodeScanner`](/api/mobile) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.0")` |
-| Cross-platform app | [Flutter](/api/flutter) | `flutter pub add qr_barcode_scanner:0.12.3`; signed precompiled native library, or Rust built at app-build time |
+| Cross-platform app | [Flutter](/api/flutter) | `flutter pub add qr_barcode_scanner`; signed precompiled native library, or Rust built at app-build time |
 
 <Note>
 The five runtime packages are public in 0.14.0 under these names. Node selects
@@ -24,11 +24,12 @@ contains one portable WASM plus its included camera and overlay modules.
 The [migration guide](/guides/migrate-to-qrcode-barcode-scanner) keeps old
 packages separate. Flutter is also public on pub.dev; its
 [dated native consumer evidence](/api/flutter#native-consumer-evidence) records
-Android and iOS builds with and without Rust, not yet a qualified scan on an
-emulator, simulator or device. The Swift package 0.14.0 is public by repository
+scans on an Android emulator and an iPhone simulator, not on physical devices.
+The Swift package 0.14.0 is public by repository
 URL and listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift); a macOS consumer scanned
-with it, not yet an iOS simulator or device. Kotlin retains its source-build
-limits; a binding is not a mobile application.
+with it, not yet an iOS simulator or device. The Android library installs from
+JitPack; a clean project scanned with it on Android 14 and 15 emulators, not on
+physical devices. A binding is not a mobile application.
 </Note>
 
 ## What each surface needs to *install*
@@ -39,8 +40,8 @@ limits; a binding is not a mobile application.
   No Rust toolchain is needed to consume these packages.
 - **Python** — a matching published `abi3` wheel needs no Rust toolchain;
   a source build does. See the [wheel platforms and tested interpreter](/api/python).
-- **Kotlin/Android** — source build; no qualified JitPack release is claimed.
-  Building needs Rust and the Android NDK.
+- **Kotlin/Android** — Gradle downloads the prebuilt AAR from JitPack; no Rust
+  toolchain is needed. Building it from source needs Rust and the Android NDK.
 - **Swift/iOS** — SwiftPM fetches the prebuilt `.xcframework` that the
   package's `Package.swift` pins by its checksum; no Rust toolchain is needed.
   Building the local source package in `bindings/swift` needs Rust and the

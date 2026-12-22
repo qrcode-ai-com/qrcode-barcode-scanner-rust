@@ -47,7 +47,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   stores that list the scanner and the ones that do not yet, links the Python
   documentation site, and gives the new address of the Hugging Face Space.
   The remaining format lists name GS1 DataBar Limited. PyPI's Documentation
-  link opens the documentation site.
+  link opens the documentation site. The Flutter guide records the scans of the
+  package pub.dev serves, on an Android emulator and an iPhone simulator. The
+  guides install the Android library from JitPack instead of building it from
+  source. The migration guide says where each package is now.
 - **The .NET package has an icon on nuget.org**, and its inspection requires
   it.
 - **The Flutter package's changelog names 0.14.0**, whose entry was missing;

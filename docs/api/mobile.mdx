@@ -21,7 +21,9 @@ JitPack builds the AAR from a release tag. Add the `https://jitpack.io`
 repository, then `com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0`; the
 [Kotlin README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md)
 gives the Gradle lines, a complete example and the commands that build the AAR
-from source.
+from source. A clean project scanned with this AAR on Android 14 and 15 emulators,
+in a debug and an R8-minified build; no scan on a physical device is recorded yet.
+JitPack is the only place that serves it: it is not on Maven Central.
 </Note>
 
 ```kotlin
