@@ -130,9 +130,10 @@
       "made": "db76c9cb19fbc9825521bd50a33160752bf5c2db5a0bf413dc65a1ab82ded588"
     },
     "assets/adobe-express.webp": {
-      "from": "integrations/adobe-express/media/screenshot-light.png",
+      "from": "integrations/adobe-express/listing/02-Melo.jpg",
+      "region": [0.06, 0, 0.94],
       "size": [720, 450],
-      "made": "a012cc1ebd4ea24a8878b28e1cce38f9d9f192c1f2b967eea48a563a83aeeeb2"
+      "made": "a14db4dd9c9d05522ad1cc00237fd101e0233d4abfb783b4f885d671943037e9"
     },
     "assets/photoshop.webp": {
       "from": "integrations/photoshop-uxp/media/screenshot-light.png",

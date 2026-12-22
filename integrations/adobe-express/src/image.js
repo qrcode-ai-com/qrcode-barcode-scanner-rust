@@ -4,8 +4,12 @@
 // is refused here with its name, before a scan is attempted.
 
 export const SUPPORTED = ['png', 'jpeg', 'webp', 'gif'];
-// The largest file the panel reads.
+// The largest file the panel reads. A page of the design has no such limit: only its pixels count.
 export const MAX_BYTES = 32 * 1024 * 1024;
+// The engine's own limits for an image, `Limits::default()` in the scanner's source. The panel
+// states them, and the unit tests read an image on each side of each limit.
+export const MAX_SIDE = 10000;
+export const MAX_PIXELS = 64000000;
 
 const starts = (bytes, values, at = 0) => values.every((value, index) => bytes[at + index] === value);
 const ascii = (bytes, from, to) => String.fromCharCode(...bytes.subarray(from, to));
@@ -22,6 +26,8 @@ export function imageFormat(bytes) {
     if (['heic', 'heix', 'hevc', 'mif1', 'msf1'].includes(brand)) return 'heic';
     if (brand === 'avif') return 'avif';
   }
+  if (ascii(bytes, 0, 5) === '%PDF-') return 'pdf';
+  if (ascii(bytes, 0, 2) === 'BM') return 'bmp';
   if (starts(bytes, [0x49, 0x49, 0x2A, 0x00]) || starts(bytes, [0x4D, 0x4D, 0x00, 0x2A])) return 'tiff';
   const head = ascii(bytes, 0, Math.min(bytes.length, 256)).trimStart().toLowerCase();
   if (head.startsWith('<svg') || (head.startsWith('<?xml') && head.includes('<svg'))) return 'svg';

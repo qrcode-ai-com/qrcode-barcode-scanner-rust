@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Export the actual Express screenshots. Keep test harness images out of the store.
+// Export the actual Adobe Express screenshots. Keep test harness images out of the store.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
