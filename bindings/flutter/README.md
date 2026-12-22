@@ -34,7 +34,9 @@ Future<void> main() async {
   final report = await QrcodeAiScanner.scan(label.buffer.asUint8List());
 
   for (final code in report.detections) {
-    debugPrint('${code.symbology.name} ${code.content.text}');
+    // A stranger wrote this text, and control characters can change a terminal.
+    final text = code.content.text.replaceAll(RegExp(r'\p{C}', unicode: true), '?');
+    debugPrint('${code.symbology.name} $text');
   }
 }
 ```
@@ -78,6 +80,47 @@ How do I scan QR codes and barcodes from an image in a Flutter app, and what mus
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of a picture, whatever their formats. The
+[example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example) opens on this
+[market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) and outlines each code:
+
+| `symbology` | `content.text` |
+|---|---|
+| `qrCode` | `https://qrcode-ai.com` |
+| `dataMatrix` | `CRATE-07` |
+| `aztec` | `PAID 14.50` |
+| `ean13` | `2400612002405` |
+| `code128` | `48120612` |
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` throws nothing: the list is empty, and `trace` says whether the search was finished.
+
+```dart
+String answer(ScanReport report) {
+  if (report.detections.isNotEmpty) return 'at least one code';
+  if (report.trace.budgetExhausted == true) {
+    return 'the time limit stopped the search: try budgetMs: 0';
+  }
+  return 'no code in this picture';
+}
+```
+
 ## Platforms and build
 
 | | Minimum | Processors |
@@ -113,8 +156,47 @@ Convert a frame to RGBA, four bytes per pixel, and pass it on:
 final report = await QrcodeAiScanner.scanFrame(rgba, width, height);
 ```
 
-Send one frame at a time and wait for the result before the next one. An Aztec code is read only when
-it covers the center of the frame.
+With the [`camera`](https://pub.dev/packages/camera) package, ask for `ImageFormatGroup.yuv420` on Android and on iOS. Its first plane is the
+brightness of the picture, which is all the scanner needs. Repeat it as red, green and blue:
+
+```dart
+/// The brightness plane of a camera frame, as the gray RGBA pixels scanFrame takes.
+Uint8List grayRgba(Uint8List luma, int width, int height, int bytesPerRow) {
+  final rgba = Uint8List(width * height * 4);
+  var out = 0;
+  for (var row = 0; row < height; row++) {
+    var at = row * bytesPerRow; // a row can end with padding
+    for (var column = 0; column < width; column++) {
+      final value = luma[at++];
+      rgba[out++] = value;
+      rgba[out++] = value;
+      rgba[out++] = value;
+      rgba[out++] = 255;
+    }
+  }
+  return rgba;
+}
+```
+
+```dart
+var busy = false;
+
+// controller: a CameraController made with imageFormatGroup: ImageFormatGroup.yuv420
+await controller.startImageStream((frame) async {
+  if (busy) return; // one frame at a time
+  busy = true;
+  try {
+    final luma = frame.planes.first;
+    final rgba = grayRgba(luma.bytes, frame.width, frame.height, luma.bytesPerRow);
+    final report = await QrcodeAiScanner.scanFrame(rgba, frame.width, frame.height);
+    if (report.detections.isNotEmpty) onCode(report.detections.first);
+  } finally {
+    busy = false;
+  }
+});
+```
+
+An Aztec code away from the center can be missed in a hard frame, so ask people to center it.
 
 ## Profiles and time limits
 
@@ -185,6 +267,33 @@ a software measurement for QR codes; it does not replace a hardware barcode veri
 
 Codes of different formats in one image come back in one report. The
 [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the repository states the known limits.
+
+## Common errors
+
+| What you see | Why | What to do |
+|---|---|---|
+| `flutter_rust_bridge has not been initialized` | A scan ran before the setup | Call `await QrcodeAiScanner.init();` once, after `WidgetsFlutterBinding.ensureInitialized();` |
+| A message that ends with `[QRS-001]` | The bytes are not a PNG, JPEG, WebP or GIF: a HEIC photo or a PDF, for example | Ask the image picker for a JPEG, or pass pixels to `scanFrame` |
+| A message that ends with `[QRS-004]` | The pixels are not `width * height * 4` bytes: a raw camera plane, or rows with padding | Convert the frame with `grayRgba` above |
+| `RangeError` | `budgetMs` is negative | Use `0` for no time limit |
+| Nothing is found in the emulator | A debug build on an emulator is slow, and 80 ms is short | Give `budgetMs: 1000`, then measure on a phone |
+
+## Questions
+
+**Does it open the camera for me?** No. It reads images and pixels, so you keep your own camera screen. For a ready camera widget, use
+[`mobile_scanner`](https://pub.dev/packages/mobile_scanner). It uses ML Kit on Android and Apple Vision on iOS. This package runs one
+decoder on both systems, works on images your app already holds, and adds a quality score for QR codes.
+
+**Does it work without a network, and without Google Play services?** Yes. The decoder is a native library inside your app.
+
+**How do I scan a picture from the gallery?** Take the bytes from your image picker and pass them to `scan`. With
+[`image_picker`](https://pub.dev/packages/image_picker), that is `QrcodeAiScanner.scan(await file.readAsBytes())`.
+
+**Does it run on the web or on desktop?** This package covers Android and iOS. For a web page, use the
+[browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then point
+your app at it.
 
 ## Codes to point your app at
 

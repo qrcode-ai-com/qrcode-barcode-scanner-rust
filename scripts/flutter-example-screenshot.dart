@@ -8,9 +8,9 @@
 //   flutter drive -d DEVICE --driver test_driver/screenshot_driver.dart \
 //     --target integration_test/screenshot.dart
 //
-// The app scans the mixed QR/Code 128 fixture with its defaults (the full
-// profile under its default budget); once the result list shows both codes,
-// the screenshot goes to the driver, which writes it. Both files stay outside
+// The app opens on the market photo and scans it with the full profile and no
+// time limit, so that a slow emulator cannot cut the scan; once the summary
+// counts the five codes, the screenshot goes to the driver, which writes it. Both files stay outside
 // bindings/flutter, so the pub.dev archive does not ship them, and the
 // example's own integration tests do not run this one.
 
@@ -25,11 +25,14 @@ import 'package:qrcode_ai_scanner_example/main.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('the example lists both codes of the mixed fixture', (
+  testWidgets('the example lists the five codes of the market photo', (
     tester,
   ) async {
     await QrcodeAiScanner.init();
     await tester.pumpWidget(const DemoApp());
+    await tester.enterText(find.byType(TextField), '0');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
     await tester.tap(find.byKey(const Key('scan')));
     // The scan runs on the Rust worker pool: wait for its report in real
     // time, a frame every 200 ms.
@@ -40,8 +43,8 @@ void main() {
       }
       await tester.pump(const Duration(milliseconds: 200));
     }
-    expect(find.text('STOCK-4827'), findsOneWidget);
-    expect(find.text('https://qrc-ai.com/76xMa'), findsOneWidget);
+    expect(find.text('5 detections'), findsOneWidget);
+    expect(find.text('https://qrcode-ai.com'), findsOneWidget);
     // Android renders to a surface the plugin cannot read until it is
     // converted to an image; elsewhere this is a no-op.
     await binding.convertFlutterSurfaceToImage();
