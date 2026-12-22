@@ -1,6 +1,6 @@
 # Rebuilding the QR Code & Barcode Scanner add-on from source
 
-This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.7.
+This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.8.
 It builds the Firefox add-on and the Chrome, Edge and Safari packages. These notes are written for a
 Firefox Add-ons reviewer who wants to rebuild the uploaded add-on and compare it.
 
@@ -28,9 +28,9 @@ npm run build-for-amo
 `--omit=dev` leaves out the test tools (Playwright and web-ext), and `--ignore-scripts` runs no
 install script. `npm run build-for-amo` runs `node scripts/build.mjs`. It writes:
 
-- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.7.zip`;
+- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.8.zip`;
 - the same for `chrome`, `edge` and `safari`;
-- `build/qrcode-barcode-scanner-source-0.1.7.zip`, this source package;
+- `build/qrcode-barcode-scanner-source-0.1.8.zip`, this source package;
 - `build/build-receipt.json`, with the size and SHA-256 of every archive.
 
 Compare `build/firefox/` with the files of the uploaded add-on: they are the same files, and the
@@ -143,11 +143,12 @@ page in Playwright's WebKit. Playwright's browsers come from
 ## Languages and tool links
 
 The browser picks the catalog of `_locales/` for the menu item and the page. `region.js` then
-compares that catalog with the browser's language. When qrcode-ai.com has pages in that language
-and region, the page shows links to them under "About"; otherwise it shows none. The choice is
-made in the browser, no request is made for it, and a link opens only on a click. No scanned value
-is added to an address. To see the links disappear, start Firefox in Swiss French: the page is in French,
-and the links are gone, since the pages exist for France and Canada.
+compares that catalog with the browser's language. When qrcode-ai.com has pages in that
+language, the page shows links to them under "About": those of the browser's region, or those of
+another region in the same language. Otherwise it shows none. The choice is made in the browser, no
+request is made for it, and a link opens only on a click. No scanned value is added to an address.
+To see the links disappear, start Firefox in Croatian: the page is in Croatian, and the links are
+gone, since the site has no page in that language.
 
 ## License
 

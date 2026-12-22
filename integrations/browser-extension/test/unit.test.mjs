@@ -320,7 +320,22 @@ test('the page and the code ask only for messages the catalogs hold', () => {
 test('the tool links follow the browser\'s language and region, or are hidden', () => {
   assert.equal(exactRegion('fr', 'fr'), 'fr-FR');
   assert.equal(exactRegion('fr', 'fr-CA'), 'fr-CA');
-  assert.equal(exactRegion('fr', 'fr-CH'), null);
+  // A region without pages takes those of its language, never a page in another one.
+  assert.equal(exactRegion('fr', 'fr-CH'), 'fr-FR');
+  assert.equal(exactRegion('en_AU', 'en-AU'), 'en-GB');
+  assert.equal(exactRegion('en', 'en-CA'), 'en-US');
+  assert.equal(exactRegion('es_419', 'es-419'), 'es-MX');
+  assert.equal(exactRegion('es_419', 'es-CO'), 'es-MX');
+  assert.equal(exactRegion('es', 'es-AR'), 'es-MX');
+  assert.equal(exactRegion('es', 'es-ES'), 'es-ES');
+  assert.equal(exactRegion('es', 'es'), 'es-ES');
+  assert.equal(exactRegion('sr', 'sr-Latn-RS'), null);
+  assert.equal(exactRegion('hr', 'hr-HR'), null);
+  // The store texts and the extension give a language the same pages.
+  for (const [code, entry] of Object.entries(existsSync(join(HERE, 'listing',
+    'chromium-translations.json')) ? chromiumListings(listingTexts(), 'chrome') : {})) {
+    assert.equal(entry.region ?? null, regions[code], code);
+  }
   assert.equal(exactRegion('en', 'en-US'), 'en-US');
   assert.equal(exactRegion('en_GB', 'en-GB'), 'en-GB');
   assert.equal(exactRegion('zh_TW', 'zh-TW'), 'zh-TW');

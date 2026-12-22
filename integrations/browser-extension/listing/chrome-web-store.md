@@ -1,4 +1,4 @@
-# Chrome Web Store · QR Code & Barcode Scanner 0.1.7
+# Chrome Web Store · QR Code & Barcode Scanner 0.1.8
 
 How to put this version on the Chrome Web Store. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the submit button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the submit button are the publ
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-chrome-0.1.7.zip` |
-| SHA-256 | `bac2232136be4f1288801b3f6d9baad5df3aa905a595d81a15836fd1295adacd` |
+| File | `build/qrcode-barcode-scanner-chrome-0.1.8.zip` |
+| SHA-256 | `a25ebaf21a10ede715f4a0e4c3f315d41747792ffa17f04d4de3e0453903ed19` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
-| Manifest | Manifest V3, version 0.1.7, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
+| Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`.

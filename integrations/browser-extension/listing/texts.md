@@ -1,4 +1,4 @@
-# Store listings · QR Code & Barcode Scanner 0.1.7
+# Store listings · QR Code & Barcode Scanner 0.1.8
 
 The English texts every store shows. This file is the one copy of them: the build writes
 `build/amo-metadata.json` for Firefox Add-ons from it, `npm run store-forms` writes the folder to
@@ -110,7 +110,7 @@ How to test: open the toolbar popup and choose a PNG or JPEG that holds a QR cod
 
 Permissions: contextMenus for the menu item; activeTab to fetch the clicked image from the page's own site. Host access is optional and requested for one site only, when the user clicks "Allow access" for an image of another site that refuses cross-site reads.
 
-Languages: the menu item, the page and the listing follow the browser's language. The links to the publisher's online tools appear only when a page exists in that language and region. The choice is made inside the browser. A link opens only on a click and carries no scanned value.
+Languages: the menu item, the page and the listing follow the browser's language. The links to the publisher's online tools appear only when a page exists in that language. The choice is made inside the browser. A link opens only on a click and carries no scanned value.
 
 Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.1, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
 ```
@@ -201,7 +201,7 @@ Contact and support: https://qrcode-ai-com.github.io/support/
 ```text
 The scanner shows the picture it read, with each code outlined on it, and the site of a link in bold before you open it.
 
-It speaks the language of Firefox, in 59 languages. Links to the online tools appear only when a page exists for your language and region.
+It speaks the language of Firefox, in 59 languages. Links to the online tools appear whenever a page exists in your language: Latin American Spanish and Australian English now have theirs.
 
 Engine 0.14.1 also reads GS1 DataBar Limited. The toolbar shows the QR Code AI palm.
 ```

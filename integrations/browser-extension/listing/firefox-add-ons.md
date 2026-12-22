@@ -1,4 +1,4 @@
-# Firefox Add-ons · QR Code & Barcode Scanner 0.1.7
+# Firefox Add-ons · QR Code & Barcode Scanner 0.1.8
 
 How to update the public add-on,
 <https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. On 21 December 2026 it shows
@@ -9,14 +9,14 @@ account, the API key, the upload and the submission are the publisher's.
 
 | What | Value |
 |---|---|
-| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.7.zip` |
-| SHA-256 | `58b3426cf4397438738cc91b6fcdfa0501732ae9d9b7a158da6cd800ac2e6604` |
-| Source package | `build/qrcode-barcode-scanner-source-0.1.7.zip` |
-| SHA-256 | `944b0f38d66a4f0daf6a5136ce26d6bbd53c19ab9a4b1aee8f1990ce5b050aab` |
+| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.8.zip` |
+| SHA-256 | `b32b1e1148d791f3a374c19079b672789bcefd90be6aa49ae12f8e395da2e8ec` |
+| Source package | `build/qrcode-barcode-scanner-source-0.1.8.zip` |
+| SHA-256 | `5b45b98c385c2eaef0f25dd27beaf6b67eff7c6bcb17da3588d8ef2fab4dc39e` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
-| Manifest | Manifest V3, version 0.1.7, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
+| Manifest | Manifest V3, version 0.1.8, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
@@ -39,7 +39,7 @@ reviewer notes and the texts of the 44 languages:
 ```sh
 node_modules/.bin/web-ext sign --source-dir build/firefox --channel listed \
   --amo-metadata build/amo-metadata.json \
-  --upload-source-code build/qrcode-barcode-scanner-source-0.1.7.zip \
+  --upload-source-code build/qrcode-barcode-scanner-source-0.1.8.zip \
   --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
 ```
 
