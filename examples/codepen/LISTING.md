@@ -28,11 +28,16 @@ lost: open the file in a browser and press **Create the Pen on CodePen**.
 
 ## Look at it before you leave
 
-- The table fills three rows, `fast`, `frame` and `full`. Each one reads
-  `QR Code: https://qrc-ai.com/76xMa` and `Code 128: STOCK-4827`, and **Complete** reads `yes`.
-- **Package version** and **Engine version** read `0.14.1`, and **WASM SHA-256** reads
+- The page opens on its title, one large box and two buttons, and scans nothing by itself.
+- **Scan the sample** outlines both codes and gives two cards: `QR Code` with
+  `https://qrc-ai.com/76xMa`, Copy and Open, and `Code 128` with `STOCK-4827` and Copy.
+- **Copy** puts the text on the clipboard and reads **Copied**. **Open** opens a new tab.
+- **Compare the profiles** fills three rows. Each one reads `QR Code, Code 128`, and **Complete**
+  reads `yes`.
+- Under **What runs here**, **Package version** and **Engine version** read `0.14.1`, and
+  **WASM SHA-256** reads
   `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`.
-- A photo of a QR code dropped on the box shows its text under **Result**.
+- A photo of a QR code dropped on the box shows its text in a card, with the code outlined.
 - The description shows its pictures and links.
 - The same is true in a private window, signed out.
 
@@ -58,4 +63,5 @@ python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14
 Change the version, the tag and the two digests in `script.js`, and the version and the tag in
 `index.html`, `DESCRIPTION.md`, `README.md`, this file, `test/pen.mjs`, `test/prefill.mjs` and the
 workflow. Run `python3 examples/codepen/build-prefill.py`, take a new `screenshot.png` from the
-workflow's artifact, merge, then update the Pen as above.
+workflow's artifact, reduce it to 128 colours, check that the scanner still reads both codes in it,
+merge, then update the Pen as above.

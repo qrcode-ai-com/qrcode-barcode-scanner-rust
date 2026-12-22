@@ -10,82 +10,108 @@
 </head>
 <body>
 <main>
-  <h1>Scan a QR code or barcode from an image</h1>
-  <p>Free, open source, in your browser. Your image stays on this device. This sample holds a QR
-    code and a Code 128 barcode.</p>
+  <div id="first-screen" class="first-screen">
+    <header>
+      <h1>Scan a QR code or barcode from an image</h1>
+      <p>Free, open source, in your browser. Your image stays on this device.</p>
+    </header>
+    <section id="drop-zone" class="drop-zone" aria-label="Choose what to scan">
+      <p class="drop-title with-mouse">Drop an image here</p>
+      <div class="actions">
+        <input id="file" class="offstage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="drop-hint">
+        <label for="file" class="button primary">Choose an image</label>
+        <button id="scan-sample" class="button" type="button">Scan the sample</button>
+      </div>
+      <p id="drop-hint" class="muted">PNG, JPEG, WebP or GIF</p>
+    </section>
+  </div>
 
-  <section aria-label="The sample">
-    <figure id="sample-figure" hidden>
-      <img id="sample-image" alt="The sample: a Code 128 barcode on the left and a QR code on the right">
-    </figure>
-    <p id="sample-status" class="muted" data-state="waiting">The sample is scanned once the scanner has loaded.</p>
-    <div class="table-wrap">
-      <table id="sample-table">
-        <thead><tr><th scope="col">Profile</th><th scope="col">Codes read in the sample</th><th scope="col">Time</th><th scope="col">Complete</th></tr></thead>
-        <tbody>
-          <tr data-profile="fast"><th scope="row">fast</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
-          <tr data-profile="frame"><th scope="row">frame</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
-          <tr data-profile="full"><th scope="row">full</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section aria-labelledby="input-title">
-    <h2 id="input-title">Scan your own image</h2>
-    <div id="drop-zone" class="drop-zone">
-      <label for="file">Choose an image (PNG, JPEG, WebP or GIF)</label>
-      <input id="file" type="file" accept="image/*" aria-describedby="drop-hint">
-      <p id="drop-hint" class="muted">Or drop an image file on this box.</p>
-    </div>
-    <figure id="preview" hidden>
-      <img id="preview-image" alt="">
-      <figcaption id="preview-caption" class="muted"></figcaption>
-    </figure>
-    <div class="field">
-      <label for="profile">Profile</label>
-      <select id="profile" aria-describedby="profile-hint">
-        <option value="full" selected>full</option>
-        <option value="fast">fast</option>
-        <option value="frame">frame</option>
-      </select>
-      <p id="profile-hint" class="muted"><strong>full</strong> searches the most and scores how well
-        a QR code scans. <strong>fast</strong> searches less. <strong>frame</strong> only reads, as
-        for camera frames.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="result-title">
-    <h2 id="result-title">Result</h2>
-    <div id="result" data-state="loading" data-scan="0">
-      <p id="summary" role="status" aria-live="polite">Loading the scanner…</p>
-      <ol id="detections"></ol>
+  <section id="result" data-state="loading" data-scan="0" aria-labelledby="result-title">
+    <h2 id="result-title" class="offstage">Result</h2>
+    <p id="summary" role="status" aria-live="polite">Loading the scanner…</p>
+    <div id="result-body" class="result-body" hidden>
+      <figure id="preview">
+        <div id="stage" class="stage">
+          <img id="preview-image" alt="">
+          <svg id="outlines" aria-hidden="true" focusable="false"></svg>
+          <div id="outline-tags" aria-hidden="true"></div>
+        </div>
+        <figcaption id="preview-caption" class="muted"></figcaption>
+      </figure>
+      <div class="findings">
+        <ol id="detections" class="cards"></ol>
+        <div id="profile-choice" class="profile">
+          <fieldset aria-describedby="profile-hint">
+            <legend>Profile</legend>
+            <div class="segments">
+              <label><input type="radio" name="profile-choice" value="fast"><span>Fast</span></label>
+              <label><input type="radio" name="profile-choice" value="frame"><span>Frame</span></label>
+              <label><input type="radio" name="profile-choice" value="full" checked><span>Full</span></label>
+            </div>
+          </fieldset>
+          <p id="profile-hint" class="muted">Searches the most, and scores how well a QR code scans.</p>
+        </div>
+      </div>
     </div>
     <details id="report-details" hidden>
       <summary>Full report (JSON)</summary>
-      <pre id="report-json" data-scan="0"></pre>
+      <pre id="report-json" data-scan="0" tabindex="0" aria-label="Full report"></pre>
     </details>
+    <p id="notice" class="offstage" role="status" aria-live="polite"></p>
   </section>
 
-  <section aria-labelledby="more-title">
-    <h2 id="more-title">Scan with a camera, or make a code to test</h2>
-    <p>This Pen reads image files. To use a camera, open the
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a> or the
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">barcode scanner</a> of QR Code AI. On a phone, take the
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" rel="noopener" target="_blank">QR code scanner app</a> or the
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner/app" rel="noopener" target="_blank">barcode scanner app</a>.</p>
-    <p>To test with a value you know, make a
-      <a href="https://qrcode-ai.com/en-US/qr-code-generator/link" rel="noopener" target="_blank">QR code for a link</a> or a
-      <a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" rel="noopener" target="_blank">Code 128 barcode</a> and drop its image here. The
-      <a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> also makes codes for Wi-Fi, contacts
-      and files, and the <a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">barcode generator</a> makes EAN and UPC.</p>
-    <p>To add the scanner to your own page, follow the
-      <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">QR code scanner JavaScript guide</a> or the
-      <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">barcode scanner JavaScript guide</a>.</p>
+  <!-- The selected profile as a list, kept in step with the three buttons, for the programs that
+       check this page through #profile. Visitors and screen readers use the buttons. -->
+  <select id="profile" class="offstage" tabindex="-1" aria-hidden="true">
+    <option value="full" selected>full</option>
+    <option value="fast">fast</option>
+    <option value="frame">frame</option>
+  </select>
+
+  <details id="compare">
+    <summary>Compare the profiles</summary>
+    <p id="sample-status" class="muted" data-state="waiting">The sample is scanned when you open this comparison.</p>
+    <table id="sample-table">
+      <thead><tr><th scope="col">Profile</th><th scope="col">Codes read</th><th scope="col">Time</th><th scope="col">Complete</th></tr></thead>
+      <tbody>
+        <tr data-profile="fast"><th scope="row">Fast</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
+        <tr data-profile="frame"><th scope="row">Frame</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
+        <tr data-profile="full"><th scope="row">Full</th><td class="codes">waiting</td><td class="ms"></td><td class="complete"></td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <section id="more" class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More from QR Code AI</h2>
+    <div>
+      <h3>Scan with a camera</h3>
+      <ul>
+        <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a></li>
+        <li><a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">Barcode scanner</a></li>
+        <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" rel="noopener" target="_blank">QR code scanner app</a></li>
+        <li><a href="https://qrcode-ai.com/en-US/barcode-scanner/app" rel="noopener" target="_blank">Barcode scanner app</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Make a code to test</h3>
+      <ul>
+        <li><a href="https://qrcode-ai.com/en-US/qr-code-generator/link" rel="noopener" target="_blank">QR code for a link</a></li>
+        <li><a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" rel="noopener" target="_blank">Code 128 barcode</a></li>
+        <li><a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> <span class="muted">Wi-Fi, contacts, files</span></li>
+        <li><a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">Barcode generator</a> <span class="muted">EAN, UPC</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Add it to your page</h3>
+      <ul>
+        <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">QR code scanner JavaScript guide</a></li>
+        <li><a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">Barcode scanner JavaScript guide</a></li>
+      </ul>
+    </div>
   </section>
 
-  <section aria-labelledby="package-title">
-    <h2 id="package-title">What runs here</h2>
+  <details id="runs-here">
+    <summary>What runs here</summary>
     <dl class="facts">
       <div><dt>npm package</dt><dd id="package-name" class="mono">reading</dd></div>
       <div><dt>Package version</dt><dd id="package-version" class="mono">reading</dd></div>
@@ -96,12 +122,12 @@
     <p class="muted">The package name and version come from its package.json on jsDelivr. The
       WebAssembly module is checked against its pinned SHA-256 before it runs. The engine version
       is the one the loaded module reports.</p>
-  </section>
+  </details>
 </main>
-<footer>
+<footer class="muted">
   <p>The QR Code &amp; Barcode Scanner is open source, built for QR Code AI by Thibaut Mélen
     and Nicolas Cella, SuperNovae Studio.</p>
-  <p class="muted">This page's own code:
+  <p>This page's own code:
     <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen" rel="noopener" target="_blank">examples/codepen</a>.
     The engine it loads, version 0.14.1, is licensed MIT AND Apache-2.0, with the GS1 NOTICE; its
     source is the tag

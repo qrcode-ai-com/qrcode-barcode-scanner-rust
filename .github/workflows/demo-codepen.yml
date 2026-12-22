@@ -79,9 +79,8 @@ jobs:
           # A Pen installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
-          # The sample in the three profiles, a dropped file, an image without a code, a file that
-          # is not an image, a file chosen while the scanner loads, a browser that refuses the
-          # worker, and a module whose bytes are not the pinned ones.
+          # What a visitor sees and presses: the cards, Copy, Open, the outlines, the profiles, the
+          # order on a phone, then the refusals and the hostile texts. The file's head lists them.
           (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/codepen/test/pen.mjs" \
             http://127.0.0.1:4174/ "$image" "$GITHUB_WORKSPACE/examples/codepen/style.css" \
             "$RUNNER_TEMP/reports" --channel chrome)
