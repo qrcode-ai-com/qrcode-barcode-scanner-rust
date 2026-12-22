@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "qrcode-barcode-scanner",
   "displayName": "QR Code & Barcode Scanner",
-  "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
+  "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
   "version": "0.3.7",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [

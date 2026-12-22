@@ -314,6 +314,15 @@ Step by step:
 gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+Gemini CLI shows what the plugin adds and asks before it installs it. In a session, `/mcp` lists
+`qrscan` and `/skills` lists `qrcode-barcode-scanner`. Trust the project's folder first: Gemini
+CLI starts no server in a folder that you do not trust.
+
+The plugin is in the
+[extension gallery](https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin).
+Google moved the free and Google One plans to Antigravity in June 2026: with one of these, use the
+[Antigravity](#antigravity) command.
+
 Step by step:
 [QR codes in Gemini CLI](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/gemini-cli),
 [barcodes in Gemini CLI](https://qrcode-ai.com/en-US/barcode-scanner/integrations/gemini-cli).
