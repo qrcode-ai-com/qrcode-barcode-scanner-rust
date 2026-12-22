@@ -6,7 +6,7 @@
   "metadata": {
     "description": "The QR Code & Barcode Scanner extension from QR Code AI.",
     "version": "0.3.7",
-    "homepage": "https://qrcode-ai.com/"
+    "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp"
   },
   "extensions": [
     {
@@ -21,7 +21,7 @@
       "author": {
         "name": "QR Code AI"
       },
-      "homepage": "https://qrcode-ai.com/",
+      "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
       "keywords": [
         "qr code",
         "barcode",

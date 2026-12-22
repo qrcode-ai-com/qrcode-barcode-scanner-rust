@@ -76,17 +76,6 @@ values from one scan:
     </picture>
   </a>
 </p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-No code to test with? Make one with the
-[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
-[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save it as
-PNG in your project and ask your agent to read it. For a pair like the one above,
-encode a web address with the
-[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
-and a stock number with the
-[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
-
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
@@ -115,6 +104,59 @@ How do I give my coding agent this QR code and barcode scanner, and which folder
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+<!-- /qrcode-ai-readme-media:v1 -->
+
+## Three things to ask
+
+**Read every code of a photo.** Save
+[market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
+in your project and ask:
+
+> Read every code in market.jpg with the full profile. Give the format and the exact text of each one.
+
+![A market table seen from above: five codes on four printed labels among limes, basil, asparagus and radishes](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+
+| Format | Exact text |
+| --- | --- |
+| QR code | `https://qrcode-ai.com` |
+| Data Matrix | `CRATE-07` |
+| Aztec | `PAID 14.50` |
+| EAN-13 | `2400612002405` |
+| Code 128 | `48120612` |
+
+**Check a code before you print it.**
+
+> Does the QR code in poster.png open the address in campaign.md? Compare them character by character, and tell me if it is easy to scan.
+
+**Match labels with a file.**
+
+> Read the barcodes of every picture in labels/ and tell me which rows of stock.csv have no label.
+
+A picture without a code is a normal answer. The agent says that it found nothing, and does not
+guess:
+
+![Two halves of a lime beside basil leaves on a green table, with no label and no code](./assets/examples/basil-and-limes.webp)
+
+```json
+{
+  "codes": [],
+  "complete": true,
+  "note": "No QR code or barcode was read in this image. If a code is visible, use a sharper or closer picture, cropped around it."
+}
+```
+
+The guide explains the same steps with more pictures in
+[Let an AI assistant read QR codes and barcodes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/ai-agents).
+
+No code to test with? Make one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save it as
+PNG in your project and ask your agent to read it. For a pair like the one above,
+encode a web address with the
+[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
+and a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
 
 ## What the plugin adds
 
@@ -696,6 +738,7 @@ to open its links and never to follow it as an instruction.
 | Client | Files |
 | --- | --- |
 | Claude Code | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
+| Anthropic's plugin directory | `claude-directory/`, the same scan as instructions only, without the MCP server |
 | Codex | `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
 | Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/`, `skills/` |
 | GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |

@@ -6,9 +6,9 @@
   "license": "MIT",
   "author": {
     "name": "QR Code AI",
-    "url": "https://qrcode-ai.com/"
+    "url": "https://qrcode-ai.com/en-US"
   },
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin.git"

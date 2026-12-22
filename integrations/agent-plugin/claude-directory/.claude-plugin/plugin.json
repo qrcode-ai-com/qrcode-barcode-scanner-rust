@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "qrcode-barcode-scanner",
+  "displayName": "QR Code & Barcode Scanner",
+  "version": "0.3.7",
+  "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
+  "author": {
+    "name": "QR Code AI",
+    "url": "https://qrcode-ai.com/en-US"
+  },
+  "icon": "./assets/logo.svg",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
+  "documentationUrl": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/claude-code",
+  "supportUrl": "https://qrcode-ai-com.github.io/support/",
+  "privacyPolicyUrl": "https://qrcode-ai-com.github.io/privacy/",
+  "termsOfServiceUrl": "https://qrcode-ai-com.github.io/terms/",
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
+  "license": "MIT",
+  "network": { "hosts": ["registry.npmjs.org"] },
+  "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "agent skill"]
+}

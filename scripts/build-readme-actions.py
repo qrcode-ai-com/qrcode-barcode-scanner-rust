@@ -37,6 +37,10 @@ BLOCK_IMAGES = {'integrations/obsidian/README.md'}
 # image runs in its own License section, so it gets no source-license section
 # (scripts/build-readme-licensing.py reads the READMEs only).
 LISTINGS = ('distribution/artifacthub/LISTING.md',)
+# READMEs a reviewed directory shows as the text of a listing. Anthropic's directory allows no
+# advertising in a plugin and holds a README whose pictures are HTML, so this page gets no badges,
+# no assistant links and no license block; it states its license in its last section.
+LISTING_READMES = ('integrations/agent-plugin/claude-directory/README.md',)
 # Sources that another repository publishes as its README.md: scripts/stage-publisher-site.py
 # writes REPOSITORY.md as the README of qrcode-ai-com/qrcode-ai-com.github.io.
 STAGED_AS_README = ('distribution/publisher/REPOSITORY.md',)
@@ -51,7 +55,8 @@ def maintained_readmes():
     rules = tomllib.loads((ROOT / 'distribution/releases/pins.toml').read_text())
     frozen = [pattern for rule in rules['frozen'] for pattern in rule['paths']]
     from fnmatch import fnmatch
-    return [path for path in paths if '/cargokit/' not in path and not any(fnmatch(path, pattern) for pattern in frozen)]
+    return [path for path in paths if '/cargokit/' not in path and path not in LISTING_READMES
+            and not any(fnmatch(path, pattern) for pattern in frozen)]
 
 
 def summary_of(text, limit=320):

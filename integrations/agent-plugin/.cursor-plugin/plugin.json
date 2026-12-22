@@ -5,7 +5,7 @@
   "author": {
     "name": "QR Code AI"
   },
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
   "license": "MIT",
   "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "mcp", "agent skill"],
