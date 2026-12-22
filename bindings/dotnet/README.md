@@ -1,4 +1,4 @@
-[![QR Code & Barcode Scanner for .NET: the .NET logo, the quick start in C#, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-dotnet-light.gif?v=f3081b461ba8)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
+[![QR Code & Barcode Scanner for .NET: the .NET logo, the quick start in C#, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-dotnet-light.gif?v=4185cf50f8ec)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
 
 # QR Code & Barcode Scanner for .NET
 
@@ -138,7 +138,7 @@ The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/bl
 
 ## What it reads
 
-[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=dab4d25f7960)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
+[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
 
 | Family | Formats |
 |---|---|

@@ -1,4 +1,4 @@
-[![QR Code & Barcode Scanner for the browser: the JavaScript and TypeScript logo, the quick start in the page, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=1ab06a2a50e5)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen)
+[![QR Code & Barcode Scanner for the browser: the JavaScript and TypeScript logo, the quick start in the page, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=a189da0eb57d)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen)
 
 Read every QR code and barcode in an image, in your browser. Drop your own picture on the Pen, or look at the sample: it holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`. The image stays on your device.
 
