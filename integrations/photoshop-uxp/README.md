@@ -20,11 +20,11 @@ To make a test document with a known value, use the [QR code generator](https://
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-dark.png">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-light.png" alt="A document with a Code 128 barcode and a QR code beside the plugin's panel: the panel found two codes, STOCK-4827 marked Matches and https://qrc-ai.com/76xMa marked Differs from the expected text" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-light.png" alt="The pink carton of a peony cream beside the plugin's panel for Photoshop: the panel read the GS1 Data Matrix code of the carton, 010950600013435210AB12, and marks it Matches with the expected text" width="100%">
   </picture>
 </p>
 
-The picture is the built plugin in its test page, which stands in for a Photoshop panel, after it read the mixed test document in the full profile with `STOCK-4827` as the expected text. It is not a screenshot of Photoshop.
+The picture is the built plugin in its test page, which stands in for a Photoshop panel, after it read this picture of a carton in the full profile with `010950600013435210AB12` as the expected text. It is not a screenshot of Photoshop. The brand on the carton is invented, and the picture is one of [docs/assets/scenes](../../docs/assets/scenes).
 
 Photoshop shows the plugin as **QR Code Barcode Scanner**, or that name in your language. Adobe's listing form refuses the ampersand of the scanner's own name, QR Code & Barcode Scanner. It is the same scanner.
 

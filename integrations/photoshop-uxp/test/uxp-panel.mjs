@@ -3,7 +3,7 @@
 // panel.
 //
 //   node test/uxp-panel.mjs [--zip build/...zip] [--out build/acceptance]
-//                           [--shots build/screenshots] [--headed]
+//                           [--shots build/screenshots] [--scene FILE] [--headed]
 //
 // The files are served from the zip itself. Before the plugin loads, the page is made to look
 // like UXP: TextDecoder, TextEncoder, performance, Worker, fetch and atob are removed, the
@@ -28,12 +28,14 @@
 //   states     no document, a document with no code, and pixels Photoshop fails to give
 //   network    every request is a file of the plugin, and the page reports no error
 //   remove     the panel leaves no cookie or storage behind, and the page is closed
+// With --scene, a picture of docs/assets/scenes is one more document: the panel reads it, in the
+// light and the dark theme, for the two pictures of the README (scripts/listing-assets.mjs).
 // The three reports are written to OUT/fast.json, OUT/frame.json and OUT/full.json for
 // scripts/destination-acceptance.py to judge, with OUT/run.json for the facts above.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extname, join, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { decodePng, encodePng } from '../scripts/png.mjs';
@@ -51,6 +53,7 @@ const version = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8')).ver
 const zipPath = resolve(option('--zip', join(HERE, 'build', `qrcode-barcode-scanner-photoshop-${version}.zip`)));
 const out = resolve(option('--out', join(HERE, 'build', 'acceptance')));
 const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
+const scenePath = option('--scene', '');
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
@@ -93,6 +96,7 @@ const rgbOf = ({ width, height, rgba }) => {
 const mixed = decodePng(fixture);
 // The test documents: each one a raster of RGB pixels, shown at `scale` times its raster size.
 const rasters = { mixed: rgbOf(mixed), blank: Buffer.alloc(64 * 64 * 3, 255) };
+const rasterSizes = { mixed: [mixed.width, mixed.height], blank: [64, 64] };
 const documents = {
   mixed: { id: 1, title: 'Mixed.psd', raster: 'mixed', width: mixed.width, height: mixed.height, scale: 1 },
   blank: { id: 2, title: 'Blank.psd', raster: 'blank', width: 64, height: 64, scale: 1 },
@@ -192,6 +196,29 @@ function uxpStandIn({ documents, rasterSizes }) {
 
 const browser = await chromium.launch({ headless: !headed });
 const context = await browser.newContext({ viewport: PANEL, deviceScaleFactor: 2 });
+let scene = null;
+if (scenePath) {
+  scene = JSON.parse(readFileSync(join(dirname(resolve(scenePath)), 'scenes.json'), 'utf8')).scenes
+    .find((item) => item.image.file === basename(scenePath));
+  if (!scene) throw new Error(`${scenePath} is not in the scenes.json beside it`);
+  // The browser decodes the JPEG, as Photoshop would before the plugin asks for its pixels.
+  const decoder = await browser.newPage();
+  const image = await decoder.evaluate(async (source) => {
+    const picture = new Image();
+    picture.src = source;
+    await picture.decode();
+    const canvas = Object.assign(document.createElement('canvas'),
+      { width: picture.naturalWidth, height: picture.naturalHeight });
+    const context2d = canvas.getContext('2d');
+    context2d.drawImage(picture, 0, 0);
+    return { width: canvas.width, height: canvas.height, png: canvas.toDataURL('image/png') };
+  }, `data:image/jpeg;base64,${readFileSync(scenePath).toString('base64')}`);
+  await decoder.close();
+  const pixels = decodePng(Buffer.from(image.png.split(',')[1], 'base64'));
+  rasters.scene = rgbOf(pixels);
+  rasterSizes.scene = [pixels.width, pixels.height];
+  documents.scene = { id: 4, title: `${scene.name}.psd`, raster: 'scene', width: pixels.width, height: pixels.height, scale: 1 };
+}
 const requests = { files: [], host: [], outside: [] };
 await context.route(/.*/, async (route) => {
   const url = new URL(route.request().url());
@@ -213,7 +240,7 @@ await context.route(/.*/, async (route) => {
 });
 await context.addInitScript(uxpStandIn, {
   documents,
-  rasterSizes: Object.fromEntries(Object.entries({ mixed, blank: { width: 64, height: 64 } }).map(([name, image]) => [name, [image.width, image.height]])),
+  rasterSizes,
 });
 const page = await context.newPage();
 const errors = [];
@@ -433,6 +460,24 @@ await page.screenshot({ path: join(shots, 'panel-dark.png'), fullPage: true });
 check('themes: the panel takes Photoshop\'s theme colours', lightBackground === 'rgb(240, 240, 240)'
   && darkBackground === 'rgb(50, 50, 50)', `${lightBackground} ${darkBackground}`);
 await page.fill('#expected', '');
+
+// ------------------------------------------------------------------ the pictures of the README
+if (scene) {
+  await set({ active: 'scene' });
+  await page.selectOption('#profile', 'full');
+  await page.fill('#expected', scene.codes[0].text);
+  const read = await click('#scan-document');
+  const wanted = scene.codes.map((code) => [code.symbology, code.text]).sort();
+  check(`scene: the codes of ${scene.name} are read, and the first matches`, read.state === 'result'
+    && same(read.rows, wanted) && await page.locator('.badge.match').count() === 1, JSON.stringify(read.rows));
+  for (const name of ['light', 'dark']) {
+    await setTheme(name);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.screenshot({ path: join(shots, `scene-${name}.png`), fullPage: true });
+  }
+  await page.fill('#expected', '');
+  await set({ active: 'mixed' });
+}
 
 // ------------------------------------------------------------------ selection
 await page.selectOption('#profile', 'full');
