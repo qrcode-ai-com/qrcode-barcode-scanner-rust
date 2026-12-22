@@ -424,6 +424,7 @@ await page.click('#toggle-report');
 await page.selectOption('#language', 'auto');
 await page.setViewportSize(PANEL);
 await setTheme('light');
+await page.evaluate(() => document.activeElement?.blur()); // no focus ring in the pictures
 await page.screenshot({ path: join(shots, 'panel-light.png'), fullPage: true });
 const lightBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 await setTheme('dark');

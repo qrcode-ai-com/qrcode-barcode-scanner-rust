@@ -43,7 +43,7 @@ function featuredHtml({ fixture, panel, dark }) {
   .document img { max-width: 100%; max-height: 100%; background: #fff;
     box-shadow: 0 0 0 4px #a98bff; }
   .panel { border-radius: 16px; overflow: hidden; background: ${chrome}; }
-  .panel img { width: 100%; display: block; margin-top: -100px; } /* from the profile to the codes found */
+  .panel img { width: 100%; display: block; margin-top: -184px; } /* from the profile to the codes found */
   </style></head><body>
   <div class="document"><img src="${dataUrl(fixture)}" alt=""></div>
   <div class="panel"><img src="${dataUrl(panel)}" alt=""></div>

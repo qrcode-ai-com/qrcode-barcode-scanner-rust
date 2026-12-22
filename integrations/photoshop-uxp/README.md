@@ -2,7 +2,7 @@
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-photoshop-dark.gif?v=85cfe26ec91a">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-photoshop-light.gif?v=3ebc8947b750" alt="QR Code Barcode Scanner for Photoshop: the Photoshop logo, the Plugins menu and the Scan the document, Scan the selection and Scan an image file buttons of the panel, and a QR code and a barcode being read" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-photoshop-light.gif?v=3ebc8947b750" alt="QR Code &amp; Barcode Scanner for Photoshop: the Photoshop logo, the Plugins menu and the Scan the document, Scan the selection and Scan an image file buttons of the panel, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -45,6 +45,15 @@ Version 0.1.4 is built and tested in this folder with a stand-in for Photoshop. 
 The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner Photoshop guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/photoshop) and the [barcode scanner Photoshop guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/photoshop) explain this plugin for each use. If a page is unavailable, this README and the listing kit in [LISTING.md](LISTING.md) remain the reference.
 
 To make a test document with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place the code in a document, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-dark.png">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/photoshop-uxp/media/screenshot-light.png" alt="A document with a Code 128 barcode and a QR code beside the plugin's panel: the panel found two codes, STOCK-4827 marked Matches and https://qrc-ai.com/76xMa marked Differs from the expected text" width="100%">
+  </picture>
+</p>
+
+The picture is the built plugin in its test page, which stands in for a Photoshop panel, after it read the mixed test document in the full profile with `STOCK-4827` as the expected text. It is not a screenshot of Photoshop.
 
 Photoshop shows the plugin as **QR Code Barcode Scanner**, or that name in your language. Adobe's listing form refuses the ampersand of the scanner's own name, QR Code & Barcode Scanner. It is the same scanner.
 
