@@ -79,7 +79,7 @@ dependencies {
 // jitpack.yml). `maven-publish` lets JitPack publish the AAR + POM.
 // Consumer (per uniffi plan §4.3):
 //   repositories { maven { url = uri("https://jitpack.io") } }
-//   JitPack coordinate, not yet qualified: com.github.qrcode-ai-com:qrcode-barcode-scanner:vX.Y.Z
+//   implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:X.Y.Z")
 // Gradle module metadata is not published. It has no field for the `@aar` of the JNA
 // dependency, and a Gradle consumer reads it in preference to the POM: with 0.11.0 the
 // one-line dependency resolved the plain JNA jar and the first scan failed with an

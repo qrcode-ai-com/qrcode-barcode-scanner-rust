@@ -17,13 +17,18 @@ use QrcodeAi\BarcodeScanner\Scanner;
 
 /**
  * Runs against a real installed qrscan: QRSCAN_BINARY names it and QRSCAN_FIXTURES is the
- * `fixtures` directory of the engine repository. Nothing here is simulated except the two
- * stand-in commands of the version and timeout cases.
+ * `fixtures` directory of the engine repository. The stand-in commands answer what a real qrscan
+ * of today cannot: older, newer and unreadable engines, and a command that hangs. In the engine
+ * repository, QRSCAN_REPORTS is its `spec/examples`: the reports its next release prints.
  */
 final class ScannerTest extends TestCase
 {
     private const QR = 'https://qrc-ai.com/76xMa';
     private const CODE128 = 'STOCK-4827';
+    /** A report as an engine of tomorrow may print it: every key this package reads, and new ones. */
+    private const LATER_REPORT = '{"detections":[{"symbology":"code_of_tomorrow","content":{"text":"A","raw":"QQ==","new":1},"new":{}}],'
+        . '"score":{"value":88,"new":[]},"hints":[],"trace":{"budget_exhausted":false,"new":null},"new":true,'
+        . '"versions":{"scanner":"0.99.0","pipeline":7,"score_contract":9}}';
 
     private static string $binary;
     private static string $mixed;
@@ -69,7 +74,7 @@ final class ScannerTest extends TestCase
         self::assertSame(0, $report->exitCode);
         self::assertTrue($report->found());
         self::assertTrue($report->isComplete());
-        self::assertSame('0.14.0', $report->engineVersion());
+        self::assertSame(self::installedVersion(), $report->engineVersion());
         $bySymbology = [];
         foreach ($report->detections() as $index => $row) {
             $bySymbology[$row['symbology']] = [$report->texts()[$index], $report->rawPayloads()[$index]];
@@ -95,7 +100,7 @@ final class ScannerTest extends TestCase
 
         self::assertSame(['https://qrcode-ai.com/c/v5q'], $report->texts());
         self::assertSame(100, $report->score()['value']);
-        self::assertSame(['scanner' => '0.14.0', 'pipeline' => 5, 'score_contract' => 6], $report->data['versions']);
+        self::assertSame(self::runDirectly(['--capabilities'])['versions'], $report->data['versions']);
     }
 
     public function testTheReportIsTheEnginesOwnJson(): void
@@ -224,28 +229,133 @@ final class ScannerTest extends TestCase
     {
         $scanner = new Scanner(self::$binary);
 
-        self::assertSame('0.14.0', $scanner->engineVersion());
+        self::assertSame(self::installedVersion(), $scanner->engineVersion());
         self::assertContains('qr_code', $scanner->capabilities()['symbologies']);
         self::assertContains('code128', $scanner->capabilities()['symbologies']);
     }
 
-    public function testAnotherEngineLineIsRefusedBeforeAnyScan(): void
+    /** @return array<string, array{string}> */
+    public static function acceptedVersions(): array
     {
-        $old = self::standIn('old-qrscan', 'printf \'{"versions":{"scanner":"0.9.0","pipeline":4,"score_contract":4},"engines":[],"symbologies":[]}\'');
+        $versions = [Scanner::SUPPORTED_ENGINE . '.0', '0.13.7', '0.20.3', '0.21.4-rc.1', '0.100.0'];
+        return array_combine($versions, array_map(static fn (string $version): array => [$version], $versions));
+    }
 
+    #[DataProvider('acceptedVersions')]
+    public function testEveryEngineFromTheOldestLineOfThisMajorIsAccepted(string $version): void
+    {
+        $report = (new Scanner(self::engine($version, self::LATER_REPORT)))->scan(self::$mixed);
+
+        self::assertSame(['A'], $report->texts());
+        self::assertSame(['A'], $report->rawPayloads());
+        self::assertSame(88, $report->score()['value']);
+        self::assertTrue($report->isComplete());
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function refusedVersions(): array
+    {
+        $install = 'qrscan 0.13.0 or a later 0.x release.';
+        $unknown = static fn (string $version): string => "The installed qrscan is version $version, which this package does not know. Update the package, or install $install";
+        return [
+            'an old line' => ['0.9.0', "The installed qrscan is version 0.9.0, too old for this package. Install $install"],
+            'the line before the oldest' => ['0.12.3', "The installed qrscan is version 0.12.3, too old for this package. Install $install"],
+            'the next major' => ['1.0.0', $unknown('1.0.0')],
+            'a major that starts with the line' => ['13.0.0', $unknown('13.0.0')],
+            'no version' => ['', "The installed qrscan does not say its version. Install $install"],
+            'two numbers' => ['0.14', $unknown('0.14')],
+            'a word' => ['nightly', $unknown('nightly')],
+        ];
+    }
+
+    #[DataProvider('refusedVersions')]
+    public function testAnotherEngineIsRefusedBeforeAnyScan(string $version, string $says): void
+    {
         try {
-            (new Scanner($old))->scan(self::$mixed);
-            self::fail('an engine outside the supported line must be refused');
+            (new Scanner(self::engine($version, self::LATER_REPORT)))->scan(self::$mixed);
+            self::fail('this engine must be refused');
         } catch (UnsupportedVersion $refusal) {
-            self::assertStringContainsString('0.9.0', $refusal->getMessage());
-            self::assertStringContainsString(Scanner::SUPPORTED_ENGINE, $refusal->getMessage());
+            self::assertSame($says, $refusal->getMessage());
         }
     }
 
-    public function testACommandWithoutCapabilitiesIsRefused(): void
+    /** @return array<string, array{string}> */
+    public static function strangeAnswers(): array
+    {
+        return [
+            'an unknown option' => ['echo "error: unexpected argument" >&2; exit 2'],
+            'text, not JSON' => ['echo "qrscan 0.20.3"'],
+            'another shape' => ['echo \'{"versions":"0.20.3"}\''],
+            'nothing at all' => ['exit 0'],
+            'JSON, then a fault' => ['echo \'{"versions":{"scanner":"0.20.3"}}\'; exit 2'],
+        ];
+    }
+
+    #[DataProvider('strangeAnswers')]
+    public function testACommandWithoutCapabilitiesIsRefused(string $body): void
     {
         $this->expectException(UnsupportedVersion::class);
-        (new Scanner(self::standIn('ancient-qrscan', 'echo "error: unexpected argument" >&2; exit 2')))->scan(self::$mixed);
+        $this->expectExceptionMessage('nstall qrscan 0.13.0 or a later 0.x release.');
+        (new Scanner(self::standIn('ancient-qrscan', $body)))->scan(self::$mixed);
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function unreadableReports(): array
+    {
+        return [
+            'no detections' => ['{"detections":', '{"codes":', 'detections'],
+            'no symbology' => ['"symbology":"code_of_tomorrow"', '"format":"x"', 'detections[0].symbology'],
+            'no content' => ['"content":{', '"contents":{', 'detections[0].content.text'],
+            'no text' => ['"text":"A"', '"string":"A"', 'detections[0].content.text'],
+            'no bytes' => ['"raw":"QQ=="', '"bytes":"QQ=="', 'detections[0].content.raw'],
+            'bytes that are not base64' => ['"raw":"QQ=="', '"raw":"*"', 'detections[0].content.raw'],
+            'no score key' => ['"score":{', '"judgment":{', 'score'],
+            'no score value' => ['"value":88', '"composite":88', 'score.value'],
+            'a score in words' => ['"value":88', '"value":"88"', 'score.value'],
+            'no budget flag' => ['"budget_exhausted":false', '"cut":false', 'trace.budget_exhausted'],
+            'no engine version' => ['"versions":{"scanner"', '"versions":{"engine"', 'versions.scanner'],
+            'a list' => [self::LATER_REPORT, '[]', ''],
+            'text' => [self::LATER_REPORT, 'scan done', ''],
+            'nothing' => [self::LATER_REPORT, '', ''],
+        ];
+    }
+
+    #[DataProvider('unreadableReports')]
+    public function testAReportThisPackageCannotReadIsNeverReturned(string $from, string $to, string $names): void
+    {
+        $altered = str_replace($from, $to, self::LATER_REPORT);
+        self::assertNotSame(self::LATER_REPORT, $altered);
+        try {
+            (new Scanner(self::engine('0.99.0', $altered)))->scan(self::$mixed);
+            self::fail('this report must be refused');
+        } catch (ScanFailed $failure) {
+            self::assertSame(0, $failure->exitCode);
+            self::assertStringContainsString('qrscan 0.99.0', $failure->getMessage());
+            self::assertStringContainsString($names, $failure->getMessage());
+            self::assertStringEndsWith('Update the package, or install qrscan 0.13.0.', $failure->getMessage());
+        }
+    }
+
+    /**
+     * The reports of the commit under test, before a release prints them: a change of the report
+     * that this package cannot read, and a new major version, fail here and not in a user's program.
+     */
+    public function testTheNextEngineIsReadable(): void
+    {
+        $directory = getenv('QRSCAN_REPORTS');
+        if ($directory === false || $directory === '') {
+            self::markTestSkipped('QRSCAN_REPORTS is not set: this check runs in the engine repository.');
+        }
+        $files = glob($directory . '/*.json') ?: [];
+        self::assertNotSame([], $files, "no report in $directory");
+        foreach ($files as $file) {
+            $json = (string) file_get_contents($file);
+            $printed = json_decode($json, true, 512, \JSON_THROW_ON_ERROR);
+            $report = (new Scanner(self::engine($printed['versions']['scanner'], $json)))->scan(self::$mixed);
+            self::assertSame($json, $report->json, $file);
+            self::assertCount(\count($printed['detections']), $report->texts(), $file);
+            self::assertSame($printed['versions']['scanner'], $report->engineVersion(), $file);
+        }
     }
 
     public function testACommandThatHangsIsStopped(): void
@@ -276,6 +386,30 @@ final class ScannerTest extends TestCase
                 $this->addToAssertionCount(1);
             }
         }
+    }
+
+    /** What the command says of itself, asked without this package. */
+    private static function installedVersion(): string
+    {
+        $process = proc_open([self::$binary, '--version'], [1 => ['pipe', 'w']], $pipes);
+        $line = (string) stream_get_contents($pipes[1]);
+        proc_close($process);
+        self::assertMatchesRegularExpression('/^qrscan \d+\.\d+\.\d+$/', trim($line));
+        return substr(trim($line), \strlen('qrscan '));
+    }
+
+    /** A stand-in for the qrscan of a version: it answers --capabilities, and prints $report for any scan. */
+    private static function engine(string $version, string $report): string
+    {
+        $capabilities = json_encode(
+            ['versions' => ['scanner' => $version, 'pipeline' => 7, 'score_contract' => 9], 'engines' => [], 'symbologies' => []],
+            \JSON_THROW_ON_ERROR,
+        );
+        file_put_contents(self::$work . '/report.json', $report);
+        return self::standIn(
+            'other-qrscan',
+            sprintf('if [ "$1" = --capabilities ]; then printf "%%s" %s; else cat %s; fi', escapeshellarg($capabilities), escapeshellarg(self::$work . '/report.json')),
+        );
     }
 
     /** A stand-in command for the cases a real qrscan cannot produce. POSIX shells only. */

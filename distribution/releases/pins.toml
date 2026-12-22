@@ -56,6 +56,15 @@ why = "Written by its package manager. Regenerate it with that tool."
 paths = ["Cargo.lock", "**/Cargo.lock", "**/package-lock.json", "**/pubspec.lock"]
 
 [[frozen]]
+why = "Written by scripts/sync-packaging-recipes.py from the public release, crates and dates included."
+paths = [
+  "distribution/freebsd/graphics/qrcode-barcode-scanner/Makefile.crates",
+  "distribution/freebsd/graphics/qrcode-barcode-scanner/distinfo",
+  "distribution/obs/qrcode-barcode-scanner.changes",
+  "distribution/ppa/debian/changelog",
+]
+
+[[frozen]]
 why = "The build tool vendored from cargokit: it pins its own Dart dependencies (toml 0.14.0), never a release of this engine."
 paths = ["bindings/flutter/cargokit/build_tool/pubspec.yaml"]
 
@@ -144,6 +153,7 @@ paths = [
   "docs/guides/agents.mdx",
   "docs/guides/choosing-a-surface.mdx",
   "docs/guides/nuxt-verify.mdx",
+  "docs/python-site/*",
   "distribution/README.md",
   "distribution/cli/README.md",
   "distribution/releases/README.md",
@@ -153,7 +163,20 @@ paths = [
   "distribution/debian/*",
   "distribution/rpm/*",
   "distribution/termux/**",
+  "distribution/alpine/README.md",
+  "distribution/conda-forge/**",
+  "distribution/freebsd/**",
+  "distribution/jsr/**",
+  "distribution/macports/**",
+  "distribution/msys2/**",
+  "distribution/nix/**",
+  "distribution/obs/**",
+  "distribution/ppa/**",
+  "distribution/snap/**",
   ".github/workflows/appimage.yml",
+  ".github/workflows/integration-packaging-build.yml",
+  ".github/workflows/integration-packaging-lint.yml",
+  ".github/workflows/integration-snap.yml",
   ".github/workflows/destination-acceptance.yml",
   ".github/workflows/go-adapter.yml",
   ".github/workflows/php-adapter.yml",
@@ -264,35 +287,32 @@ held = "the reviewed public MCP configuration, updated only after its own public
 paths = ["distribution/readme-actions.json"]
 
 [[file]]
-held = "the packaging recipes of each channel, checked by scripts/check-packaging-recipes.py and moved when that channel is published again"
+held = "the Alpine aport: its recipe is the file of the open merge request, and moves with a new version of that request"
+paths = ["distribution/alpine/APKBUILD"]
+
+[[file]]
+held = "the listings of the container image and of the MCP server, checked by scripts/check-packaging-recipes.py and moved when that listing is published again"
 paths = [
-  "distribution/alpine/**",
   "distribution/artifacthub/**",
-  "distribution/conda-forge/**",
-  "distribution/freebsd/**",
+  "scripts/check-packaging-recipes.py",
   "distribution/glama/Dockerfile",
   "distribution/glama/README.md",
   "distribution/glama/glama.json",
   "distribution/glama/package.json",
-  "distribution/jsr/**",
-  "distribution/macports/**",
-  "distribution/msys2/**",
-  "distribution/nix/**",
-  "distribution/obs/**",
-  "distribution/ppa/**",
-  "distribution/snap/**",
-  "scripts/check-packaging-recipes.py",
   "scripts/stage-glama-package.py",
   ".github/workflows/integration-glama.yml",
-  ".github/workflows/integration-packaging-lint.yml",
-  ".github/workflows/integration-snap.yml",
 ]
 
 # ------------------------------------------------------------------ lines held by a destination
 
 [[line]]
+keep = "the version of a crate the port builds, listed by scripts/sync-packaging-recipes.py"
+paths = ["distribution/macports/graphics/qrcode-barcode-scanner/Portfile"]
+match = '^    \S+ +\d\S* +[0-9a-f]{64}( \\)?$'
+
+[[line]]
 held = "the Debian packages, under their own tag"
-match = 'linux-packages-v|_(amd64|arm64)\.deb'
+match = 'linux-packages-v|_(amd64|arm64|\$arch)\.deb'
 
 [[line]]
 held = "the Fedora packages, under their own tag"
@@ -303,18 +323,8 @@ held = "the AppImage files, under their own tag"
 match = 'appimage-v'
 
 [[line]]
-held = "the AppImage files, under their own tag"
-paths = ["distribution/appimage/README.md"]
-match = '^chmod \+x |\./qrcode-barcode-scanner-\S+\.AppImage|^The engine release `v\S+` and its files did not change'
-
-[[line]]
 held = "the AUR package"
 match = 'aur\.archlinux\.org'
-
-[[line]]
-held = "the Termux User Repository package: TUR builds it from its own copy of the script, and serves a new version once its update job has built it"
-paths = ["distribution/termux/README.md"]
-match = '^TUR serves version '
 
 [[line]]
 held = "the Homebrew tap"
@@ -364,11 +374,6 @@ match = 'IMAGE_ENGINE: '
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
-
-[[line]]
-held = "the packaging recipes of each channel, checked by scripts/check-packaging-recipes.py and moved when that channel is published again"
-paths = ["distribution/README.md"]
-match = '^These recipes package the \S+ CLI for other systems'
 
 [[line]]
 held = "the Wasmer package, built from the source of tag v0.13.0 and published by the owner: moved when a later source is packaged"
@@ -431,11 +436,6 @@ match = '`v0\.1[23]\.\d+` Linux CLI archives, `?MIT|\[0\.12 BOM\]|^Engine source
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = ["RELEASING.md"]
 match = 'qrcode-barcode-scanner@\S+: `POST /scan`|The engine tag `v\S+`$|^engine \S+, and the image.s license label|and the engine pin \S+\), downloads|^engine \S+\. The package is public and linked|user `1000:1000`, engine \S+\.|Service \S+ runs the (MIT )?engine \S+(\.|, under)$'
-
-[[line]]
-held = "the Go module, with its own versions"
-paths = ["bindings/go/README.md"]
-match = '^go get github\.com/qrcode-ai-com/qrcode-barcode-scanner-go@v'
 
 [[line]]
 held = "the PHP package on Packagist, with its own versions"
@@ -526,9 +526,24 @@ paths = ["bindings/go/**", "bindings/php/**", "distribution/README.md"]
 match = 'The first version is 0\.11\.0|such as `?0\.11\.0|Version 0\.11\.0 was installed (through|from)|with PHP 8\.4 and the 0\.11\.0 `qrscan` release'
 
 [[line]]
-keep = "What the published 0.11.0 artifact needs, and the JitPack build that was judged."
-paths = ["bindings/kotlin/README.md", "bindings/kotlin/qrcodeaiscanner/build.gradle.kts"]
-match = 'Version 0\.11\.0 was installed|[Ww]ith 0\.11\.0|For 0\.11\.0:|implementation\("com\.github|the 0\.11\.0 AAR'
+keep = "The oldest engine the Go and PHP packages accept: it moves with SupportedEngine and SUPPORTED_ENGINE only."
+paths = [
+  ".github/workflows/go-adapter.yml",
+  ".github/workflows/php-adapter.yml",
+  "bindings/go/**",
+  "bindings/php/**",
+]
+match = 'OLDEST_(VERSION|CHECKSUMS): |`qrscan` 0\.13\.0 and every later|version 0\.13\.0 or later|older than 0\.13\.0|qrscan 0\.13\.0'
+
+[[line]]
+keep = "The engines that the stand-in commands of the Go and PHP tests claim to be."
+paths = ["bindings/go/qrscan_test.go", "bindings/php/tests/ScannerTest.php"]
+match = 'version 0\.12\.3, too old'
+
+[[line]]
+keep = "What the published 0.11.0 artifact lacked."
+paths = ["bindings/kotlin/qrcodeaiscanner/build.gradle.kts"]
+match = 'with 0\.11\.0'
 
 [[line]]
 keep = "The version of another product."
@@ -556,21 +571,6 @@ match = "scanner: '0\\.11\\.0'|\"scanner\":\"0\\.11\\.0\"|scanner@0\\.11\\.0\"\\
 keep = "The consumer-truth judges accept a report without a symbology identifier only from a scanner released at 0.12.3 or earlier, and their self-tests use a later version as sample data."
 paths = ["fixtures/consumer-truth.json", "scripts/consumer-truth.mjs", "scripts/consumer_truth.py"]
 match = 'released at 0\.12\.3 or earlier|scanner: "0\.13\.0"|"scanner": "0\.13\.0"'
-
-[[line]]
-keep = "What the Termux pull request received on its day."
-paths = ["distribution/termux/README.md"]
-match = 'The pull request received the 0\.12\.0 script'
-
-[[line]]
-keep = "What a clean install from the Termux User Repository verified on its day, on the version TUR served."
-paths = ["distribution/termux/README.md"]
-match = '^On 26 November 2026, a clean Termux container'
-
-[[line]]
-keep = "What the Termux User Repository ran on the day it merged the package."
-paths = ["distribution/termux/README.md"]
-match = '^After the merge, the \[Packages-TUR run\]'
 
 [[line]]
 keep = "An entry of the package changelog: a new version adds one above it."
@@ -615,7 +615,15 @@ facts = [
   "release > assets > qrcode-barcode-scanner-cli-{version}-x86_64-unknown-linux-gnu.tar.gz > executable > sha256",
   "release > assets > qrcode-barcode-scanner-cli-{version}-aarch64-unknown-linux-gnu.tar.gz > executable > sha256",
 ]
-paths = ["distribution/appimage/build.sh", "distribution/debian/build.sh"]
+paths = ["distribution/debian/build.sh"]
+match = 'binary_sha256=([0-9a-f]{64})'
+
+[[value]]
+facts = [
+  "release > assets > qrcode-barcode-scanner-cli-{version}-x86_64-unknown-linux-musl.tar.gz > executable > sha256",
+  "release > assets > qrcode-barcode-scanner-cli-{version}-aarch64-unknown-linux-musl.tar.gz > executable > sha256",
+]
+paths = ["distribution/appimage/build.sh"]
 match = 'binary_sha256=([0-9a-f]{64})'
 
 [[value]]
@@ -683,10 +691,88 @@ match = 'Build commit: ([0-9a-f]{40})'
 
 [[value]]
 fact = "commit"
-paths = ["distribution/chocolatey/test.ps1", "distribution/debian/README.md"]
-match = 'qrcode-barcode-scanner/([0-9a-f]{40})/fixtures/'
+paths = ["distribution/chocolatey/test.ps1"]
+match = 'qrcode-barcode-scanner-rust/([0-9a-f]{40})/fixtures/'
 
 [[value]]
 fact = "source_date_epoch"
 paths = ["distribution/appimage/build.sh"]
 match = 'source_date_epoch=([0-9]+)'
+
+# The recipes that build the release source, or repack its archives, in each package manager.
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = ["distribution/conda-forge/recipes/qrcode-barcode-scanner-cli/recipe.yaml"]
+match = '^  sha256: ([0-9a-f]{64})$'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = ["distribution/macports/graphics/qrcode-barcode-scanner/Portfile"]
+match = '^ +sha256  ([0-9a-f]{64}) \\$'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > size"
+paths = ["distribution/macports/graphics/qrcode-barcode-scanner/Portfile"]
+match = '^ +size    ([0-9]+)$'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = ["distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD"]
+match = '^sha256sums=\(\x27([0-9a-f]{64})\x27\)$'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = ["distribution/nix/package.nix"]
+match = 'sha256 = "([0-9a-f]{64})"'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = ["distribution/obs/qrcode-barcode-scanner.spec"]
+match = '^echo \x27([0-9a-f]{64})  %\{SOURCE0\}'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = ["distribution/ppa/prepare-source.sh"]
+match = '^sha256=([0-9a-f]{64})$'
+
+[[value]]
+fact = "source_date_epoch"
+paths = ["distribution/ppa/prepare-source.sh"]
+match = '--mtime=@([0-9]+)'
+
+[[value]]
+fact = "release > assets > qrcode-barcode-scanner-cli-{version}-source.tar.gz > sha256"
+paths = [".github/workflows/integration-packaging-lint.yml", ".github/workflows/integration-packaging-build.yml"]
+match = 'SOURCE_SHA256: ([0-9a-f]{64})'
+
+[[value]]
+facts = [
+  "release > assets > qrcode-barcode-scanner-cli-{version}-x86_64-unknown-linux-gnu.tar.gz > sha256",
+  "release > assets > qrcode-barcode-scanner-cli-{version}-aarch64-unknown-linux-gnu.tar.gz > sha256",
+]
+paths = ["distribution/snap/snapcraft.yaml"]
+match = 'archive_sha256=([0-9a-f]{64})'
+
+[[value]]
+facts = [
+  "release > assets > qrcode-barcode-scanner-cli-{version}-x86_64-unknown-linux-gnu.tar.gz > executable > sha256",
+  "release > assets > qrcode-barcode-scanner-cli-{version}-aarch64-unknown-linux-gnu.tar.gz > executable > sha256",
+]
+paths = ["distribution/snap/snapcraft.yaml"]
+match = 'executable_sha256=([0-9a-f]{64})'
+
+[[value]]
+fact = "pypi > qrcode-barcode-scanner > files > qrcode_barcode_scanner-{version}.tar.gz > sha256"
+paths = ["distribution/conda-forge/recipes/qrcode-barcode-scanner/recipe.yaml"]
+match = '^    sha256: (?!c636e8d5)([0-9a-f]{64})$'
+
+[[value]]
+fact = "npm > @qrcode-ai-com/qrcode-barcode-scanner-wasm > integrity"
+paths = ["distribution/jsr/stage-jsr-package.py"]
+match = '^INTEGRITY = "(sha512-[A-Za-z0-9+/]{86}==)"$'
+
+[[value]]
+fact = "npm > @qrcode-ai-com/qrcode-barcode-scanner-wasm > files > qrcode-barcode-scanner_bg.wasm > sha256"
+paths = ["distribution/jsr/stage-jsr-package.py"]
+match = '^WASM_SHA256 = "([0-9a-f]{64})"$'

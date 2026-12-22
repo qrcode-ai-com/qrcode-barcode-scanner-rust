@@ -29,8 +29,9 @@ its last number, such as "the 0.11 changelog". Read them by hand at each release
 
 `render` rewrites the tree and engine mentions and the pinned values to their sources and
 changes nothing else. `--engine FILE` first makes FILE, a manifest of distribution/releases/,
-the public release that pins.toml names. A release is then one command and one pull request
-to read, not a search through the repository.
+the public release that pins.toml names, and runs scripts/sync-packaging-recipes.py, which
+writes the crate lists and dated changelogs of the package recipes. A release is then one
+command and one pull request to read, not a search through the repository.
 
 Stdlib and git only. Exit 0 when the step passes, 1 when it fails, 2 for usage.
 """
@@ -45,6 +46,7 @@ import tomllib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RELEASES = "distribution/releases"
 PINS = f"{RELEASES}/pins.toml"
+RECIPES = "scripts/sync-packaging-recipes.py"
 SCHEMA = "qrscan-release-pins/1"
 MANIFEST_SCHEMA = "qrscan-release-manifest/1"
 MANIFEST_NAME = re.compile(r"v\d+\.\d+\.\d+\.json")
@@ -387,6 +389,10 @@ def command_render(root, engine):
     for path, text in changed.items():
         (root / path).write_text(text, encoding="utf-8")
     files.update(changed)
+    if engine:
+        synced = subprocess.run([sys.executable, str(root / RECIPES), "write"], check=False)
+        require(synced.returncode == 0, f"the mentions are written, the package recipes are not: run `{RECIPES} write`")
+        files = tracked(root)
     _, _, (again, left, _) = judge(files)
     require(not again, f"render did not settle: {sorted(again)} would change again")
     print(f"{len(changed)} file(s) rewritten, {len(problems) - len(left)} value(s)")

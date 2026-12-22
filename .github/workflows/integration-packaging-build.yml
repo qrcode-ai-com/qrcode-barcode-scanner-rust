@@ -1,0 +1,487 @@
+name: integration-packaging-build
+
+# Builds the recipes of qrscan 0.14.0 (distribution/<channel>) with each package manager itself,
+# from the files of the public release: the recipe builds, its own tests run, the package is
+# installed, and the installed command must read the QR code and the Code 128 of the mixed fixture.
+# The Debian and Fedora recipes wrap the published program, and their packages are kept as workflow
+# artifacts, ready for the owner's release. The JSR package compiles nothing either: it is staged,
+# dry-run and scanned with Deno. Nothing is published and no secret is read.
+# integration-packaging-lint.yml holds the fast checks, integration-snap.yml the snap.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "distribution/alpine/APKBUILD"
+      - "distribution/conda-forge/recipes/**"
+      - "distribution/debian/build.sh"
+      - "distribution/freebsd/graphics/**"
+      - "distribution/jsr/*.py"
+      - "distribution/jsr/*.mjs"
+      - "distribution/macports/graphics/**"
+      - "distribution/msys2/mingw-w64-qrcode-barcode-scanner/**"
+      - "distribution/nix/flake.*"
+      - "distribution/nix/package.nix"
+      - "distribution/obs/_service"
+      - "distribution/obs/qrcode-barcode-scanner.*"
+      - "distribution/ppa/debian/**"
+      - "distribution/ppa/prepare-source.sh"
+      - "distribution/rpm/qrcode-barcode-scanner.spec"
+      - ".github/workflows/integration-packaging-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-packaging-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERSION: 0.14.0
+  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0
+  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0/qrcode-barcode-scanner-cli-0.14.0-source.tar.gz
+  SOURCE_SHA256: d804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f
+  FIXTURE: fixtures/symbology/mixed-code128-qr.png
+  # What the report of the fixture must hold, sorted.
+  CODES: '[["code128","STOCK-4827"],["qr_code","https://qrc-ai.com/76xMa"]]'
+  READ_CODES: '[.detections[] | [.symbology, .content.text]] | sort'
+
+jobs:
+  debian:
+    name: Debian package · ${{ matrix.architecture }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            architecture: amd64
+          - runner: ubuntu-24.04-arm
+            architecture: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      ARCHITECTURE: ${{ matrix.architecture }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the package on Debian 12
+        run: |
+          set -euo pipefail
+          mkdir input out
+          for name in SHA256SUMS source.tar.gz x86_64-unknown-linux-gnu.tar.gz aarch64-unknown-linux-gnu.tar.gz; do
+            curl --fail --silent --show-error --location --proto '=https' --remote-name --output-dir input \
+              "$RELEASE/qrcode-barcode-scanner-cli-$VERSION-$name"
+          done
+          docker run --rm --network none -v "$PWD/distribution/debian:/recipe:ro" -v "$PWD/input:/input:ro" \
+            -v "$PWD/out:/out" debian:12 bash /recipe/build.sh "$ARCHITECTURE" /input /out
+          ls -l out
+      - name: install it on clean systems without network and scan
+        run: |
+          set -euo pipefail
+          for host in debian:12 debian:stable-slim ubuntu:24.04; do
+            docker run --rm -i --network none -e VERSION -v "$PWD/out:/out:ro" \
+              -v "$PWD/fixtures/symbology:/fixtures:ro" "$host" bash -euo pipefail <<'SCAN' >scan.json
+          dpkg --install /out/*.deb >&2
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          qrscan --budget-ms 0 /fixtures/mixed-code128-qr.png
+          dpkg --purge qrcode-barcode-scanner >&2
+          test ! -e /usr/bin/qrscan
+          SCAN
+            test "$(jq -c "$READ_CODES" scan.json)" = "$CODES"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: debian-package-${{ matrix.architecture }}
+          path: out/*.deb
+          if-no-files-found: error
+          retention-days: 14
+
+  # The published RPMs are rebuilt byte for byte from two commands: the aarch64 machine writes its
+  # RPM and the source RPM, and the x86_64 machine rebuilds that source RPM (distribution/rpm).
+  fedora-aarch64:
+    name: Fedora package · aarch64
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the RPM and the source RPM on Fedora 44, install and scan
+        run: |
+          set -euo pipefail
+          mkdir -p sources out
+          for name in source.tar.gz x86_64-unknown-linux-gnu.tar.gz aarch64-unknown-linux-gnu.tar.gz; do
+            curl --fail --silent --show-error --location --proto '=https' --remote-name --output-dir sources \
+              "$RELEASE/qrcode-barcode-scanner-cli-$VERSION-$name"
+          done
+          docker run --rm -i -e VERSION -e CODES -e READ_CODES -v "$PWD:/repo:ro" -v "$PWD/out:/out" \
+            fedora:44 bash -euo pipefail <<'BUILD'
+          dnf install -y rpm-build jq
+          mkdir -p /tmp/rpm/SOURCES
+          cp /repo/sources/* /tmp/rpm/SOURCES/
+          rpmbuild -ba --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
+            /repo/distribution/rpm/qrcode-barcode-scanner.spec
+          cp /tmp/rpm/RPMS/*/*.rpm /tmp/rpm/SRPMS/*.rpm /out/
+          dnf install -y /tmp/rpm/RPMS/aarch64/*.rpm
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          test "$(qrscan --budget-ms 0 /repo/fixtures/symbology/mixed-code128-qr.png | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fedora-package-aarch64
+          path: out/*.rpm
+          if-no-files-found: error
+          retention-days: 14
+
+  fedora-x86_64:
+    name: Fedora package · x86_64
+    needs: fedora-aarch64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fedora-package-aarch64
+          path: input
+      - name: rebuild the source RPM on Fedora 44, install and scan
+        run: |
+          set -euo pipefail
+          mkdir out
+          docker run --rm -i -e VERSION -e CODES -e READ_CODES -v "$PWD:/repo:ro" -v "$PWD/out:/out" \
+            fedora:44 bash -euo pipefail <<'BUILD'
+          dnf install -y rpm-build jq
+          rpmbuild --rebuild --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
+            /repo/input/*.src.rpm
+          cp /tmp/rpm/RPMS/x86_64/*.rpm /out/
+          dnf install -y /tmp/rpm/RPMS/x86_64/*.rpm
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          test "$(qrscan --budget-ms 0 /repo/fixtures/symbology/mixed-code128-qr.png | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fedora-package-x86_64
+          path: out/*.rpm
+          if-no-files-found: error
+          retention-days: 14
+
+  alpine:
+    name: Alpine edge · ${{ matrix.architecture }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            architecture: x86_64
+          - runner: ubuntu-24.04-arm
+            architecture: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The aport is a file under review at Alpine and keeps the version of that review.
+      - name: build the package with abuild on edge
+        run: |
+          set -euo pipefail
+          mkdir out
+          docker run --rm -i -v "$PWD/distribution/alpine:/recipe:ro" -v "$PWD/out:/out" \
+            alpine:edge sh -eu <<'BUILD'
+          apk add --no-cache alpine-sdk atools cargo rust cargo-auditable
+          adduser -D builder
+          addgroup builder abuild
+          aport=/home/builder/aports/testing/qrcode-barcode-scanner
+          mkdir -p "$aport" /home/builder/packages
+          cp /recipe/APKBUILD "$aport/"
+          chown -R builder:builder /home/builder
+          su builder -c 'abuild-keygen -n -a'
+          find /home/builder -name '*.rsa.pub' -exec cp {} /etc/apk/keys/ \; -exec cp {} /out/ \;
+          su builder -c "cd $aport && apkbuild-lint APKBUILD && abuild sanitycheck && abuild fetch verify && abuild -P /home/builder/packages -r"
+          find /home/builder/packages -name 'qrcode-barcode-scanner-[0-9]*.apk' -exec cp {} /out/package.apk \;
+          test -s /out/package.apk
+          BUILD
+      - name: install it in a clean container and scan
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^pkgver=//p' distribution/alpine/APKBUILD)
+          docker run --rm -i -e CODES -e READ_CODES -e EXPECTED="$version" -v "$PWD/out:/out:ro" \
+            -v "$PWD/fixtures/symbology:/fixtures:ro" alpine:edge sh -eu <<'SCAN'
+          cp /out/*.pub /etc/apk/keys/
+          apk add --no-cache jq /out/package.apk
+          test "$(qrscan --version)" = "qrscan $EXPECTED"
+          test -s /usr/share/licenses/qrcode-barcode-scanner/NOTICE
+          test "$(qrscan --budget-ms 0 /fixtures/mixed-code128-qr.png | jq -c "$READ_CODES")" = "$CODES"
+          apk del qrcode-barcode-scanner
+          test ! -e /usr/bin/qrscan
+          SCAN
+
+  opensuse:
+    name: openSUSE Tumbleweed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the RPM from the spec, install it and scan
+        run: |
+          set -euo pipefail
+          docker run --rm -i -e SOURCE_URL -e SOURCE_SHA256 -e VERSION -e CODES -e READ_CODES \
+            -v "$PWD:/repo:ro" opensuse/tumbleweed bash -euo pipefail <<'BUILD'
+          # A rolling distribution: move the whole image to one snapshot before installing.
+          zypper --non-interactive dup --no-recommends
+          zypper --non-interactive install --no-recommends rpm-build cargo-packaging cargo rust gcc \
+            curl gzip tar zstd jq
+          sources=$(rpm --eval '%{_sourcedir}')
+          mkdir -p "$sources"
+          archive=$(basename "$SOURCE_URL")
+          curl --fail --silent --show-error --location --proto '=https' --output "$sources/$archive" "$SOURCE_URL"
+          echo "$SOURCE_SHA256  $sources/$archive" | sha256sum --check --strict -
+          # What the cargo_vendor service of _service writes: the crates and their cargo configuration.
+          mkdir /vendor
+          tar -xzf "$sources/$archive" -C /vendor --strip-components=1
+          cd /vendor
+          cargo vendor --locked vendor >vendor-config.toml
+          mv vendor-config.toml .cargo/config.toml
+          tar --zstd -cf "$sources/vendor.tar.zst" vendor .cargo/config.toml
+          cd /
+          rpmbuild -ba /repo/distribution/obs/qrcode-barcode-scanner.spec
+          zypper --non-interactive --no-gpg-checks install --allow-unsigned-rpm \
+            "$(rpm --eval '%{_rpmdir}/%{_arch}')"/qrcode-barcode-scanner-"$VERSION"-*.rpm
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          rpm --query --licensefiles qrcode-barcode-scanner | grep NOTICE
+          test "$(qrscan --budget-ms 0 /repo/fixtures/symbology/mixed-code128-qr.png | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
+
+  ppa:
+    name: Ubuntu 24.04 source package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the source package without network, as Launchpad does
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cargo-1.97 rustc-1.97 \
+            debhelper devscripts dpkg-dev xz-utils
+          PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$RUNNER_TEMP/ppa"
+          cd "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-$VERSION"
+          sudo unshare --net sudo --user "$USER" dpkg-buildpackage --build=binary --unsigned-changes
+      - name: install the package, run its own test and scan
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_$VERSION"-*_amd64.deb
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          ls /usr/share/doc/qrcode-barcode-scanner
+          test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE || test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE.gz
+          AUTOPKGTEST_TMP=$(mktemp -d) sh distribution/ppa/debian/tests/scan-mixed-fixture
+          test "$(qrscan --budget-ms 0 "$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+
+  msys2:
+    name: MSYS2 UCRT64
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: C:\msys64\usr\bin\bash.exe --login -eo pipefail {0}
+    env:
+      MSYSTEM: UCRT64
+      CHERE_INVOKING: "1"
+      MINGW_ARCH: ucrt64
+    steps:
+      # makepkg refuses a PKGBUILD with CRLF line endings, which a Windows checkout writes by default.
+      - name: keep the line endings of the repository
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # MSYS2 is rolling: the first run updates its core and ends the shell, the second the rest.
+      - name: update the MSYS2 core
+        shell: pwsh
+        run: |
+          C:\msys64\usr\bin\bash.exe --login -c "pacman --noconfirm -Syuu"
+          exit 0
+      - name: update the other packages and add the build tools
+        run: |
+          pacman --noconfirm -Syuu
+          pacman --noconfirm -S --needed base-devel mingw-w64-ucrt-x86_64-jq
+      - name: build the package with makepkg-mingw
+        run: |
+          # dlltool opens no path over 260 characters, and Cargo writes deep ones.
+          mkdir -p /c/_
+          cp distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD /c/_/
+          cd /c/_
+          makepkg-mingw --syncdeps --noconfirm --noprogressbar
+      - name: install it and scan
+        run: |
+          pacman --noconfirm -U /c/_/*.pkg.tar.zst
+          test "$(qrscan --version | tr -d '\r')" = "qrscan $VERSION"
+          test -s /ucrt64/share/licenses/qrcode-barcode-scanner/NOTICE
+          qrscan --budget-ms 0 "$FIXTURE" >scan.json
+          test "$(jq -c "$READ_CODES" scan.json | tr -d '\r')" = "$CODES"
+
+  macports:
+    name: MacPorts
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      MACPORTS_PKG: https://github.com/macports/macports-base/releases/download/v2.12.7/MacPorts-2.12.7-15-Sequoia.pkg
+      MACPORTS_PKG_SUM: 87b2e87ed7adc4aca947b42eb7ff991614cc0edfccb486237f2bbc75f28aae63
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install MacPorts with this port in a local tree
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --output "$RUNNER_TEMP/macports.pkg" "$MACPORTS_PKG"
+          echo "$MACPORTS_PKG_SUM  $RUNNER_TEMP/macports.pkg" | shasum -a 256 --check -
+          sudo installer -pkg "$RUNNER_TEMP/macports.pkg" -target /
+          echo "/opt/local/bin" >>"$GITHUB_PATH"
+          sudo mkdir -p /opt/local-ports
+          sudo cp -R distribution/macports/graphics /opt/local-ports/
+          printf '%s\n' 'file:///opt/local-ports [nosync]' 'rsync://rsync.macports.org/macports/release/tarballs/ports.tar.gz [default]' \
+            | sudo tee /opt/local/etc/macports/sources.conf
+          sudo /opt/local/bin/port -N selfupdate
+          (cd /opt/local-ports && sudo /opt/local/bin/portindex)
+      - name: lint, test and install the port
+        run: |
+          set -euo pipefail
+          port lint --nitpick qrcode-barcode-scanner
+          sudo port -N test qrcode-barcode-scanner
+          sudo port -N install qrcode-barcode-scanner
+      - name: scan with the installed command
+        run: |
+          set -euo pipefail
+          test "$(/opt/local/bin/qrscan --version)" = "qrscan $VERSION"
+          port contents qrcode-barcode-scanner | grep NOTICE
+          test "$(/opt/local/bin/qrscan --budget-ms 0 "$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+
+  freebsd:
+    name: FreeBSD 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build, check and install the port in a FreeBSD virtual machine
+        uses: vmactions/freebsd-vm@ce0e1b31d546d0c27ad43c9ec18f10bca2487915 # v1.6.1
+        with:
+          release: "15.1"
+          usesh: true
+          sync: rsync
+          copyback: false
+          mem: 8192
+          envs: VERSION CODES READ_CODES FIXTURE
+          prepare: pkg install -y git rust jq portlint
+          run: |
+            set -eu
+            # portlint judges a port as a contributor sends it: in a whole ports tree, under Git.
+            git clone --quiet --depth 1 https://git.FreeBSD.org/ports.git /usr/ports
+            cp -R distribution/freebsd/graphics/qrcode-barcode-scanner /usr/ports/graphics/
+            git -C /usr/ports add graphics/qrcode-barcode-scanner
+            echo DEVELOPER=yes >>/etc/make.conf
+            export BATCH=yes
+            cd /usr/ports/graphics/qrcode-barcode-scanner
+            portlint -AC
+            make checksum
+            make build
+            make test
+            make stage
+            make check-plist
+            make stage-qa
+            make package
+            pkg add work/pkg/qrcode-barcode-scanner-*.pkg
+            cd -
+            test "$(qrscan --version)" = "qrscan $VERSION"
+            test -s /usr/local/share/qrcode-barcode-scanner/NOTICE
+            test "$(qrscan --budget-ms 0 "$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+
+  nix:
+    name: Nix flake · ${{ matrix.architecture }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            architecture: x86_64
+          - runner: ubuntu-24.04-arm
+            architecture: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the flake and scan with it
+        run: |
+          set -euo pipefail
+          mkdir out
+          docker run --rm -i -e VERSION -v "$PWD/distribution/nix:/flake:ro" -v "$PWD/fixtures/symbology:/fixtures:ro" \
+            -v "$PWD/out:/out" nixos/nix:2.28.4@sha256:85169a7ff4ac6928b70b15ced20c74770e07e8fbc7f97e92f64c1fca47ea9486 \
+            sh -eu <<'BUILD'
+          export NIX_CONFIG='experimental-features = nix-command flakes'
+          nix build --print-build-logs --no-write-lock-file --out-link /result path:/flake
+          test "$(/result/bin/qrscan --version)" = "qrscan $VERSION"
+          test -s /result/share/licenses/qrcode-barcode-scanner/NOTICE
+          nix run --no-write-lock-file path:/flake -- --budget-ms 0 /fixtures/mixed-code128-qr.png >/out/scan.json
+          BUILD
+          test "$(jq -c "$READ_CODES" out/scan.json)" = "$CODES"
+
+  conda:
+    name: conda recipes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build and test both recipes with rattler-build
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --output "$RUNNER_TEMP/rattler-build" \
+            https://github.com/prefix-dev/rattler-build/releases/download/v0.82.0/rattler-build-x86_64-unknown-linux-musl
+          echo "bb190b3d366f064586f18efcaac4c06bed9d1a5b34a413706972e0561f410431  $RUNNER_TEMP/rattler-build" \
+            | sha256sum --check --strict -
+          chmod +x "$RUNNER_TEMP/rattler-build"
+          # conda-forge sets these for every feedstock.
+          printf '%s\n' 'c_stdlib: [sysroot]' 'c_stdlib_version: ["2.28"]' 'python: ["3.13.* *_cp313"]' >"$RUNNER_TEMP/variants.yaml"
+          for name in qrcode-barcode-scanner-cli qrcode-barcode-scanner; do
+            "$RUNNER_TEMP/rattler-build" build --channel conda-forge --variant-config "$RUNNER_TEMP/variants.yaml" \
+              --output-dir "$RUNNER_TEMP/conda" --recipe "distribution/conda-forge/recipes/$name/recipe.yaml"
+          done
+
+  jsr:
+    name: JSR package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: stage the package, dry-run its publication and scan with Deno
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/jsr"
+          python3 distribution/jsr/stage-jsr-package.py stage --out "$stage"
+          test -s "$stage/NOTICE"
+          fixture="$PWD/$FIXTURE"
+          harness="$PWD/distribution/jsr/scan-with-deno.mjs"
+          cd "$stage"
+          npx --yes deno@2.9.9 publish --dry-run --allow-dirty
+          npx --yes deno@2.9.9 run --allow-read --allow-write="$RUNNER_TEMP/reports" "$harness" \
+            "$fixture" "$RUNNER_TEMP/reports" "file://$stage/qrcode-barcode-scanner.js" | tee "$RUNNER_TEMP/jsr.txt"
+          for profile in fast frame full; do
+            grep -qxF "$profile qr_code:https://qrc-ai.com/76xMa code128:STOCK-4827" "$RUNNER_TEMP/jsr.txt"
+          done

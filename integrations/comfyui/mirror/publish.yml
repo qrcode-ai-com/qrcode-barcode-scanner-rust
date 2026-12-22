@@ -42,4 +42,16 @@ jobs:
         run: |
           comfy --skip-prompt --no-enable-telemetry env
           comfy node validate
-          comfy node publish --token "$REGISTRY_ACCESS_TOKEN"
+          # What the registry shows for this version: its section of CHANGELOG.md.
+          python - > "$RUNNER_TEMP/changelog.txt" <<'PY'
+          import re, tomllib
+          with open("pyproject.toml", "rb") as file:
+              version = tomllib.load(file)["project"]["version"]
+          with open("CHANGELOG.md", encoding="utf-8") as file:
+              section = re.search(rf"^## {re.escape(version)}\n(.*?)(?=^## |\Z)", file.read(), re.M | re.S)
+          if not section or not section[1].strip():
+              raise SystemExit(f"CHANGELOG.md has no section for {version}")
+          print(section[1].strip())
+          PY
+          cat "$RUNNER_TEMP/changelog.txt"
+          comfy node publish --token "$REGISTRY_ACCESS_TOKEN" --changelog-file "$RUNNER_TEMP/changelog.txt"

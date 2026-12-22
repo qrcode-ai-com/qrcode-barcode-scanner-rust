@@ -28,9 +28,9 @@ Gem::Specification.new do |spec|
   # MIT AND Apache-2.0: the native library holds the MIT engine and its Apache-2.0 parts, both
   # at once (LICENSE-NOTES.md). RubyGems takes one SPDX identifier per entry, not an expression.
   spec.licenses = %w[MIT Apache-2.0]
-  spec.homepage = 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby'
+  spec.homepage = 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk'
   spec.metadata = {
-    'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby',
+    'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk',
     'source_code_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust',
     'bug_tracker_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues',
     'rubygems_mfa_required' => 'true'

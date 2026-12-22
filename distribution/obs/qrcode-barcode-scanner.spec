@@ -16,17 +16,19 @@
 #
 
 Name:           qrcode-barcode-scanner
-Version:        0.11.0
+Version:        0.14.0
 %global archive qrcode-barcode-scanner-cli-%{version}-source
 Release:        0
 Summary:        Offline QR code and barcode scanner for the command line
 # The program and the crates it links, as in the Fedora package of the same release.
-License:        AGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND ISC AND MIT AND Zlib
+License:        MIT AND Apache-2.0 AND BSD-3-Clause AND ISC AND Zlib
 Group:          Productivity/Graphics/Other
 URL:            https://qrcode-ai.com/en-US/qr-code-scanner/cli
 Source0:        https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v%{version}/%{archive}.tar.gz
 Source1:        vendor.tar.zst
 BuildRequires:  cargo-packaging
+BuildRequires:  cargo >= 1.95
+BuildRequires:  rust >= 1.95
 ExclusiveArch:  x86_64 aarch64
 
 %description
@@ -38,7 +40,7 @@ the common linear barcodes. The report keeps the payload bytes and the
 position of each code, and gives each QR code a scannability score.
 
 %prep
-echo '8e5e09f0ec8d93ae49ca35615c05bb1d326448b6de9757cef86ef48d7bf3a96d  %{SOURCE0}' | sha256sum --strict --check
+echo 'd804dac0ba7597a628984f27f150f60c7ea212a65ba6a2ff49d5e6e3232e753f  %{SOURCE0}' | sha256sum --strict --check
 %autosetup -n %{archive} -p1 -a1
 
 # The archive holds the whole workspace and its Cargo.lock; only the qrscan crate is built. The
@@ -61,7 +63,7 @@ for profile in fast frame full; do
 done
 
 %files
-%license LICENSE LICENSING.md crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 crates/qrcode-ai-scanner/THIRD-PARTY.md
+%license LICENSE LICENSING.md crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 crates/qrcode-ai-scanner/THIRD-PARTY.md crates/qrcode-ai-gs1/NOTICE
 %{_bindir}/qrscan
 
 %changelog

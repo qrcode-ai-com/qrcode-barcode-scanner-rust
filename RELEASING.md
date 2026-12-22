@@ -95,6 +95,11 @@ the dates in parentheses point at the incident.
   (`Copy` on `ScanConfig`, 0.7.0), a signature changes, wire semantics move.
 - The wire report itself is additive-only forever; semantic score changes
   bump `score_contract` inside the report, not just the crate version.
+- **Major (1.0.0)**: publish the Go and PHP packages first. They accept every
+  engine from their oldest line to the end of its major version
+  (`spec/01-report.md` promises the report's keys within a major), so users of
+  a 1.0 engine need a package that knows it. Their workflows read
+  `spec/examples` and fail on the release commit until then.
 
 ## 1 · Bump — one command, one commit
 
@@ -1190,14 +1195,57 @@ python3 scripts/release-fanout.py check --list lines
 
 `render` makes that manifest the one `distribution/releases/pins.toml` names,
 then rewrites the install lines, the links to the release, the recipes with
-their hashes and the consumer checks of the release. It leaves what a
+their hashes and the consumer checks of the release. It also writes the crate
+lists, changelog entries and dates of the package recipes, from the `Cargo.lock`
+of the release commit: fetch the tag first (`git fetch origin tag vX.Y.Z`). It leaves what a
 destination holds until its own publication, and every statement of history.
-`--list lines` prints the lines no program can rewrite, such as the engine line
-the Go and PHP packages accept: read each one. Then read the diff. The
+`--list lines` prints the lines no program can rewrite, such as a statement
+about a release line without its last number: read each one. Then read the diff. The
 workflows of the recipes and of the consumers run on that pull request against
 the public release, which qualifies each recipe before its own tag is cut
 ([`distribution/releases/README.md`](distribution/releases/README.md) lists what
 stays by hand).
+
+## Package manager recipes
+
+The recipes of `distribution/` follow the public release: `render --engine`
+moves them (see [the release
+manifest](#release-manifest--every-public-hash-in-one-file)), and that pull
+request builds each one with its own package manager
+(`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
+`chocolatey-consumer.yml`). After the merge, start each workflow on `main`, and
+publish only what its green run built. Each step below is the owner's, with the
+owner's account.
+
+| Destination | Publication of version X.Y.Z |
+| --- | --- |
+| Debian, Fedora | A release `linux-packages-vX.Y.Z` and a release `rpm-packages-vX.Y.Z`, not marked latest, with the `debian-package-*` and `fedora-package-*` artifacts of the build run and their SHA-256 list. |
+| AppImage | See below. |
+| Chocolatey | `choco push qrcode-barcode-scanner.X.Y.Z.nupkg --source https://push.chocolatey.org/`, then wait for moderation. |
+| Homebrew, Scoop | A pull request in `homebrew-tap` and in `scoop-bucket` with the version and the hashes of the manifest. |
+| JSR | `stage-jsr-package.py stage --out DIR`, then `npx deno publish` in DIR and the authorization in the browser. |
+| Snap Store | `snapcraft login`, once `snapcraft register qrcode-barcode-scanner`, then `snapcraft upload --release=stable FILE.snap` for each architecture of the run's artifacts. |
+| openSUSE Build Service | In a home project: `osc mkpac qrcode-barcode-scanner`, copy the three files of `distribution/obs`, `osc service manualrun`, `osc addremove`, `osc commit`. |
+| Launchpad PPA | `prepare-source.sh noble DIR`, `debsign` on the `_source.changes` file, `dput ppa:OWNER/qrcode-barcode-scanner` on it, then the same for `resolute`. |
+| conda-forge | A commit on the branch of each open pull request; after the merge, the bot of the feedstock proposes each version. |
+| Termux | Nothing: the update job of TUR follows each `vX.Y.Z` release. A change of the build steps is a pull request to TUR. |
+| Nix | Nothing: the flake is public once the pull request is merged. |
+| Alpine | The owner updates the merge request or the aport, in his own words, then copies its file to `distribution/alpine/APKBUILD`. |
+
+Alpine closes a request that relays an AI tool. Gentoo refuses content made
+with one. Nixpkgs asks for a responsible person, a disclosure, and texts that
+hold no model output. No agent writes to these projects.
+
+**AppImage.** Its update information names the tag `appimage-latest`, because
+the latest release of this repository is the engine, which holds no AppImage.
+
+1. Take the two `.AppImage` files and their `.zsync` files from a green run of
+   `appimage.yml` on `main`, and write the SHA-256 list of the four.
+2. Create the release `appimage-vX.Y.Z` with the five files, not marked latest.
+3. Put the same files on the release `appimage-latest`, not marked latest, and
+   delete the files of the version before. The first time, create that release.
+4. Start `appimage.yml` with `release_tag=appimage-vX.Y.Z`: it judges the public
+   files. Then move the download command of `distribution/appimage/README.md`.
 
 ## Independent MCP npm releases
 
@@ -1671,16 +1719,25 @@ every push.
 To change the package, change `bindings/php` here, merge, stage the merged
 commit and replace the mirror's tree with the result in one commit. A version
 of the package is a tag `vX.Y.Z` in the mirror. Only the owner creates it.
-The package was listed from the owner's packagist.org sign-in. Packagist is
-not connected to the mirror by a GitHub hook yet: until the owner connects it,
-a new tag is read when the owner presses Update on the package page.
+The package was listed from the owner's packagist.org sign-in. The mirror has a
+GitHub hook to Packagist since 22 November 2026, which reads each push. If a new
+tag is not on the package page a few minutes later, the owner presses Update
+there.
 
-The owner decided on 11 November 2026 that the package follows the engine it
-drives: its first version is 0.11.0, for `qrscan` 0.11.x, and its minimum PHP
-is 8.2. A package version is cut from a mirror commit whose `SOURCE.json`
-names a merged commit of this repository, after that mirror commit's workflow
-is green. `distribution/README.md` lists the package only once Packagist
-serves it and a consumer installed from Packagist has passed.
+The owner decided on 11 November 2026 that the package is numbered after the
+engine it drives: its first version is 0.11.0, and its minimum PHP is 8.2. A
+package accepts more than that engine: `Scanner::SUPPORTED_ENGINE` is the
+oldest line it accepts, and it accepts every later release of the same major
+version. An engine release therefore needs no package release, in either
+order; cut one when the package itself or its README changed. The versions
+published before this rule accept their own engine line only, so their users
+update the package once. Raise `SUPPORTED_ENGINE` only when the package starts
+to read a key that line does not print, together with `OLDEST_VERSION` and
+`OLDEST_CHECKSUMS` in `.github/workflows/php-adapter.yml` and
+`bindings/php/mirror/tests.yml`. A package version is cut from a mirror commit
+whose `SOURCE.json` names a merged commit of this repository, after that mirror
+commit's workflow is green. `distribution/README.md` lists the package only once
+Packagist serves it and a consumer installed from Packagist has passed.
 
 ## Go package — its own repository
 
@@ -1714,22 +1771,24 @@ the tag the first time someone asks for it, and pkg.go.dev lists the package
 from the proxy. A version the proxy has served cannot be replaced, so a tag
 is never moved or reused.
 
-The owner decided on 11 November 2026 that the package follows the engine it
-drives, like the PHP package: its first version is 0.11.0, for `qrscan`
-0.11.x. A package version is cut from a mirror commit whose `SOURCE.json`
-names a merged commit of this repository, after that mirror commit's workflow
-is green. `distribution/README.md` lists the package only once the proxy
-serves the tag and a consumer that ran `go get` from an empty module has
-passed.
+The owner decided on 11 November 2026 that the package is numbered after the
+engine it drives, like the PHP package: its first version is 0.11.0. It accepts
+the same engines by the same rule: `SupportedEngine` is the oldest line, and it
+moves only with `OLDEST_VERSION` and `OLDEST_CHECKSUMS` in
+`.github/workflows/go-adapter.yml` and `bindings/go/mirror/tests.yml`. A
+package version is cut from a mirror commit whose `SOURCE.json` names a merged
+commit of this repository, after that mirror commit's workflow is green.
+`distribution/README.md` lists the package only once the proxy serves the tag
+and a consumer that ran `go get` from an empty module has passed.
 
-Version 0.11.0 was tagged on 11 November 2026, on the mirror commit staged
-from `e0d5b12`. The release fan-out moves the install line of
-`bindings/go/README.md` to the version being staged, so the README frozen at
-the tag names its own version. After each new tag, move the rest in one pull
-request here: `MODULE_VERSION` of the `go-module` job of
+Version 0.11.0 was tagged on 11 November 2026, on the mirror commit staged from
+`e0d5b12`. The install lines of `bindings/go/README.md` and
+`bindings/php/README.md` name no version, so a README frozen at a tag never
+installs an older package than its own. After each new tag, move the rest in
+one pull request here: `MODULE_VERSION` of the `go-module` job of
 `.github/workflows/destination-acceptance.yml` together with
-`MODULE_ENGINE_TAG` and `MODULE_ENGINE_SUMS`, the engine release that version
-supports, and the row of `distribution/README.md`. The job then proves the new
+`MODULE_ENGINE_TAG` and `MODULE_ENGINE_SUMS`, an engine release that version
+accepts, and the row of `distribution/README.md`. The job then proves the new
 version from the proxy on three systems.
 
 ## OCI container image — unchanged public CLI inputs
@@ -1769,6 +1828,16 @@ previous image. The build on `main` at `0ed7558bcb7d27fa5812d8504e08a03e0cf6074b
 run `50913585607`, AMD64 artifact `17487575239`, ARM64 artifact
 `17484979936`. The [record](distribution/docker/v0.14.0/release-0.14.0.json) names
 them.
+
+Published on 21 December 2026: the `oci-v0.14.0` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50918915229)
+pushed index `sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a`
+(AMD64 manifest `sha256:517c573d4e36ba0f2b60b967c0d4b927ad7271c208b7fa73877ed27cb9239635`, ARM64 manifest
+`sha256:fc555952333cc26ef69671b97a0e944767414c0ba5748c15779d9f238a3620cc`) under the tag `0.14.0`. Its first attempt failed on the
+ARM64 upload with `unknown blob`, an answer of the registry; the failed job alone was run again and
+completed the set. Run a stopped publication again the same way: it verifies what is already there
+and never replaces it. The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50921662604) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
 
 ### OCI 0.13.0 — the previous MIT AND Apache-2.0 image, retained
 
@@ -2117,15 +2186,18 @@ exact artifacts are available; expiry is not authority to substitute a rebuild.
 ## HTTP service image
 
 `distribution/http` is a small HTTP service around the published npm package
-`@qrcode-ai-com/qrcode-barcode-scanner@0.13.0`: `POST /scan` answers with the
+`@qrcode-ai-com/qrcode-barcode-scanner@0.14.0`: `POST /scan` answers with the
 engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 `cgr.dev/chainguard/node` (Wolfi, glibc), whose multi-platform index is pinned
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.13.0`
-and its packages stay as published. Service 0.1.6 runs the engine 0.13.0, under
-`MIT AND Apache-2.0`, and the image's license label is `MIT AND Apache-2.0`.
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.0`
+and its packages stay as published.
+Service 0.1.7 runs the engine 0.14.0, under
+`MIT AND Apache-2.0`, which is also its image's license label.
+Service 0.1.6 runs the engine 0.13.0, under
+the same license.
 Service 0.1.5 runs the MIT engine 0.12.3.
 Service 0.1.4 runs the MIT engine 0.12.2.
 Service 0.1.3 runs the MIT engine 0.12.1.
@@ -2141,7 +2213,9 @@ Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Service 0.1.6 is built on the index
+`scripts/http-service-release.py` together. Service 0.1.7 is built on the index
+`sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094`,
+`latest` on 21 December 2026, with Node.js 26.15.1; the image 0.1.6 was built on
 `sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,
 `latest` on 11 December 2026, with Node.js 26.15.0; the image 0.1.5
 was built on `sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05`,
@@ -2163,15 +2237,20 @@ a scan, judge it from a second container with `distribution/http/test/consumer.m
 (the mixed QR code and Code 128 sample in fast, frame and full, raw and
 multipart, and with no mode, which must run fast, exact payloads, every
 refusal), check that it cannot reach the
-network, then remove it. `rehearse` pushes both judged images and their index
+network, then remove it. The same job then scans that saved image with Trivy,
+pinned by digest (`http-service-release.py scan`): one known vulnerability of
+any severity, a scan that did not see Node.js, glibc and the engine, or a
+database older than 72 hours refuses the image, and `publish` refuses an image
+without a clean scan receipt. When a base ages, the fix is a new digest of
+`latest` and a new service version. `rehearse` pushes both judged images and their index
 to a local registry and pulls them back, as the release does.
 
 On a pull request or a dispatch, nothing more runs. On a tag `http-v*`,
 `publish` runs in the protected environment `container-http`. It runs the gate
 first (`http-service-release.py gate`: the tag must be `http-v` and the service
-version, and the engine pin 0.13.0), downloads the images the consumers judged,
+version, and the engine pin 0.14.0), downloads the images the consumers judged,
 requires their sha256 and config digest to be the ones the consumers recorded,
-then pushes them as `0.1.6-amd64` and `0.1.6-arm64` and their index as `0.1.6`
+then pushes them as `0.1.7-amd64` and `0.1.7-arm64` and their index as `0.1.7`
 to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http` with the job's own
 `github.token`, and reads each back. It never rebuilds, never moves `latest`
 and holds `contents: read` and `packages: write` only.
@@ -2188,14 +2267,14 @@ Both are in place: the environment `container-http` holds these rules, and
 1. Merge the change to `main`, with `http-service.yml` green on its pull
    request.
 2. Tag the merged commit and push the tag:
-   `git tag -a http-v0.1.6 <commit> -m 'HTTP service 0.1.6'`, then
-   `git push origin http-v0.1.6`.
+   `git tag -a http-v0.1.7 <commit> -m 'HTTP service 0.1.7'`, then
+   `git push origin http-v0.1.7`.
 3. Approve `publish` in the environment once the consumers are green. Its
    artifact `http-published` records the digests it pushed.
 4. A new GitHub package starts private: in the package settings of
    `qrcode-barcode-scanner-http`, link it to this repository and make it
    public.
-5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.6`
+5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`
    and compare its index digest with the receipt. Only then may a README name
    the image as published.
 
@@ -2617,6 +2696,8 @@ runs inspect only.
 
 Tags require the existing protected `rubygems` environment (reviewer `ThibautMelen`, tags `v*`)
 and the owner's pending trusted publisher on rubygems.org for `ruby.yml` and that environment.
+Until the owner creates that environment, a tag checks the gems, skips the publishing job and stays
+green.
 The job checks the receipt, gems, natives, tag and environment before the token is requested and
 again before the push, and pushes only the gems rubygems.org does not hold; a gem it holds must
 be the same file. See [the account setup and the listing fields](bindings/ruby/LISTING.md). No
