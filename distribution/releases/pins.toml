@@ -480,7 +480,7 @@ match = '0\.11\.0'
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx"]
-match = '`QRCodeBarcodeScanner` 0\.14\.0|swift-v0\.14\.0|qrcode-barcode-scanner-swift\.git", from: "0\.14\.0"|tag `0\.14\.0`|Swift package 0\.14\.0|SwiftPM, 0\.14\.0'
+match = '`QRCodeBarcodeScanner` 0\.14\.1|swift-v0\.14\.1|qrcode-barcode-scanner-swift\.git", from: "0\.14\.1"|tag `0\.14\.1`|Swift package 0\.14\.1|SwiftPM, 0\.14\.1'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 
