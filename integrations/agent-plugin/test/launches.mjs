@@ -69,7 +69,7 @@ export function continueEntry(text) {
   return entry;
 }
 
-// The client entries the README gives as text: the Amp command and settings, the Continue block
+// The client entries the README gives as text: the Amp command, settings and skill file, the Continue block
 // and the Zed settings. Each one must appear exactly once.
 export function readmeEntries(readme) {
   const fences = [...readme.matchAll(/^```(\w*)\n([\s\S]*?)^```$/gm)].map((match) => ({ lang: match[1], body: match[2] }));
@@ -82,6 +82,7 @@ export function readmeEntries(readme) {
   if (amp.length !== 1 || amp[0][1] !== SERVER) throw new Error(`README.md holds ${amp.length} amp mcp add lines (${amp.map((line) => line[1]).join(', ')}), expected one for ${SERVER}`);
   return {
     ampCommand: amp[0][2].split(' '),
+    ampSkill: JSON.parse(one('Amp skill mcp.json', (block) => block.lang === 'json' && block.body.includes('"includeTools"'))),
     ampSettings: JSON.parse(one('Amp settings', (block) => block.lang === 'json' && block.body.includes('"amp.mcpServers"'))),
     continueEntry: continueEntry(one('Continue', (block) => block.lang === 'yaml' && block.body.includes('mcpServers:'))),
     zedSettings: JSON.parse(one('Zed settings', (block) => block.lang === 'json' && block.body.includes('"context_servers"'))),
@@ -165,6 +166,11 @@ export async function launches(stage) {
   const ampKeys = Object.keys(entries.ampSettings);
   if (ampKeys.length !== 1 || ampKeys[0] !== 'amp.mcpServers') throw new Error(`README.md · Amp settings set ${ampKeys.join(', ')}`);
   found['README.md · Amp settings'] = argv(only(entries.ampSettings['amp.mcpServers'], 'README.md · Amp settings'), 'README.md · Amp settings', ['command', 'args']);
+  // The mcp.json of a skill is the map itself. Amp shows only the tools it names, so a wrong name
+  // would hide a tool without an error: hold the list to the two tools check-launch.mjs asks for.
+  const { includeTools, ...skill } = only(entries.ampSkill, 'README.md · Amp skill mcp.json');
+  if (JSON.stringify(includeTools) !== '["scan_file","scan_image"]') throw new Error(`README.md · Amp skill mcp.json: includeTools is ${JSON.stringify(includeTools)}, not the two tools of the server`);
+  found['README.md · Amp skill mcp.json'] = argv(skill, 'README.md · Amp skill mcp.json', ['command', 'args']);
   const { name, type, connectionTimeout, env, ...launch } = entries.continueEntry;
   if (type !== 'stdio') throw new Error(`README.md · Continue: the server type is ${type}, not stdio`);
   if (!Number.isInteger(connectionTimeout) || connectionTimeout < 60000) throw new Error('README.md · Continue: the first npx start needs a connectionTimeout of at least a minute');

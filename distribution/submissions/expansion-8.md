@@ -1,6 +1,7 @@
 # VoltAgent awesome-agent-skills and officialskills.sh (expansion-8)
 
-Prepared on 2026-11-21 for the owner, and held: the list does not accept new skills yet.
+State on 2026-12-22: submitted as
+[VoltAgent/awesome-agent-skills#1816](https://github.com/VoltAgent/awesome-agent-skills/pull/1816).
 
 ## Live route
 
@@ -15,31 +16,12 @@ contributing guide states: "Skill must have real community usage. … Brand new 
 created are not accepted. Give your skill time to mature and gain users before submitting." The
 description must be 10 words or fewer.
 
-## What exists
+## What was sent
 
-- The skill, public, in the plugin repository `qrcode-ai-com/qrcode-barcode-scanner-plugin`
-  (published 2026-11-20) and in the engine repository.
-- No usage evidence yet. Sending the PR now would likely be declined under the rule quoted above.
+One line in the Productivity and Collaboration section. The guide asks for real usage: the pull
+request names the ClawHub listing, public since October 2026, and its download count on that day.
 
-## Submission, for when the skill has users
+## Next
 
-`README.md`, Community Skills, at the end of the "Specialized Domains" subcategory:
-
-```markdown
-- **[qrcode-ai-com/qrcode-barcode-scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin)** - Read QR codes and barcodes in local images
-```
-
-PR title: `Add skill: qrcode-ai-com/qrcode-barcode-scanner`
-
-PR body:
-
-```markdown
-Adds the QR Code & Barcode Scanner skill: it reads QR codes and barcodes in local images and
-returns the decoded payloads. MIT, with the skill in skills/qrcode-barcode-scanner/ of the linked
-repository.
-```
-
-## The owner's next action
-
-Wait until the skill has real users (installs, stars or issues from people outside the project).
-Then fork the list, add the line, and open the PR with the title above.
+A maintainer reads the pull request. officialskills.sh shows the same list, so it needs no second
+submission.

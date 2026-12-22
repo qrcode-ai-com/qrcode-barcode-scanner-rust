@@ -402,6 +402,9 @@ Step by step:
 
 ### Amp
 
+Read a QR code or a barcode in an Amp thread, to check the link of a poster or
+match a product label with a row of your stock file. One picture can hold both.
+
 Add the server, then copy the skill:
 
 ```sh
@@ -414,7 +417,7 @@ mkdir -p ~/.config/agents/skills
 test ! -e ~/.config/agents/skills/qrcode-barcode-scanner && cp -R qrcode-barcode-scanner-plugin/skills/qrcode-barcode-scanner ~/.config/agents/skills/
 ```
 
-`amp skill list` then shows `qrcode-barcode-scanner`. The first command writes
+`amp skills list` then shows `qrcode-barcode-scanner`. The first command writes
 this entry in `~/.config/amp/settings.json`, which you can also add by hand:
 
 ```json
@@ -428,18 +431,85 @@ this entry in `~/.config/amp/settings.json`, which you can also add by hand:
 }
 ```
 
-![Amp reads a campaign link in a QR code and a stock number in a Code 128 barcode from one label](./assets/amp/mixed.webp)
-
-A picture you attach to a thread reaches the agent, not always the disk of the
-machine that runs the server. When Amp works on a remote machine, put the
-picture in the project there and give its path.
-[Watch the parcel label being read](./assets/amp/parcel-replay.gif), or compare
-your own run with the [expected values](./assets/amp/expected.json) of the
-pictures in this repository.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/amp/mixed.webp">
+  <img src="./assets/amp/parcel-replay.gif" width="1120" alt="Amp reads a campaign link in a QR code and a stock number in a Code 128 barcode from one parcel label">
+</picture>
 
 Step by step:
 [QR codes in Amp](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/amp),
 [barcodes in Amp](https://qrcode-ai.com/en-US/barcode-scanner/integrations/amp).
+
+#### Keep the server inside the skill
+
+Amp can hide the two scan tools until it loads the skill. Skip `amp mcp add`,
+copy the skill, and save this as
+`~/.config/agents/skills/qrcode-barcode-scanner/mcp.json`:
+
+```json
+{
+  "qrscan": {
+    "command": "npx",
+    "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"],
+    "includeTools": ["scan_file", "scan_image"]
+  }
+}
+```
+
+Reload the configuration of the thread, then ask for a scan. The server starts in
+the folder of the thread, so `scan_file` reads the pictures of that project. A
+server named `qrscan` in your Amp settings takes the place of this one. Amp
+describes the file in [MCP servers in skills](https://ampcode.com/docs/customize/skills).
+
+#### Try it on a label
+
+Save [mixed-code128-qr.png](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png)
+in the open project and ask:
+
+> Read every code in mixed-code128-qr.png with the profiles fast, frame and full.
+> Give the format and the exact text of each code. Do not open the link.
+
+| Format | Text in the three profiles | What to compare |
+| --- | --- | --- |
+| QR code | `https://qrc-ai.com/76xMa` | The whole address. With a capital `A` at the end, it is another link. |
+| Code 128 | `STOCK-4827` | The text, hyphen included. |
+
+The [expected values](./assets/amp/expected.json) of the pictures on this page
+are in this repository.
+
+#### Check a link before you print it
+
+![The link read in a QR code, compared with the approved address up to its last character](./assets/amp/qr.webp)
+
+Make the code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator),
+put the exported picture in the project, and ask Amp to compare its text with the
+address you approved, character by character, with all that follows the `?`. The
+scan gives the address that is in the code. It does not say where a redirect
+ends. You can read the same picture in the online
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner).
+
+#### Match stock labels with a file
+
+![The text of a Code 128 label, compared with a row of a stock file](./assets/amp/barcode.webp)
+
+Make the labels with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator),
+then ask Amp which codes of the pictures are missing from your CSV file, which
+rows have no label, and which codes appear twice. Ask it to compare them as text,
+so that a number keeps its leading zeros, and to leave the file as it is. You can
+check one label in the online
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).
+
+#### When a scan does not work in Amp
+
+| What you see | What to do |
+| --- | --- |
+| No `qrscan` tool | Reload the configuration of the thread and ask Amp to load the skill. Then look for a second `qrscan` entry in your settings |
+| The attached picture is not found | An attachment reaches the agent, not always the disk of the machine that runs the server. Put the picture in the project and give its path, on the remote machine when the thread runs there |
+| No code is read | Use the original picture at its full size, with the white margin around the code. No code read is not the same as no tool: ask Amp which one it is |
+
+To remove a server you added with `amp mcp add`, run `amp mcp remove qrscan`. If
+it is in the skill, delete the `qrscan` entry of its `mcp.json`, or the skill
+folder, and reload the configuration.
 
 ### Continue
 
