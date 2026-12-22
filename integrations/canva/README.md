@@ -49,13 +49,10 @@ The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/e
 To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place it in a design, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/canva/media/featured-dark.png">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/canva/media/featured-light.png" alt="An image with a Code 128 barcode and a QR code beside the app's panel: the panel found two codes, STOCK-4827 marked Matches and https://qrc-ai.com/76xMa marked Differs from the expected text" width="100%">
-  </picture>
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/canva/media/panel-results.png" alt="The app's panel beside a packing label with a Code 128 barcode and a QR code: the panel found two codes, STOCK-4827 marked Matches and https://qrc-ai.com/76xMa marked Differs from the expected text" width="100%">
 </p>
 
-The picture is the built app in its test page, which stands in for Canva's side panel, after it read the mixed test image in the full profile with `STOCK-4827` as the expected text.
+The picture shows version 0.1.6 of the app, with engine 0.14.0, in its test page, which stands in for Canva's side panel. It read the [sample packing label](examples/packing-label/studio-dispatch-packing-label.png) in the full profile, with `STOCK-4827` as the expected text.
 
 Follow the [packing label walkthrough · galerie en français et en anglais](examples/packing-label/GALLERY.md) for three views from the Canva editor and a downloadable label to scan before printing.
 
