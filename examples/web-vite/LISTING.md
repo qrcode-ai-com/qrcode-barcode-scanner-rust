@@ -10,7 +10,7 @@ One folder, three public pages. They run the same files on engine 0.14.1.
 
 ## GitHub Pages
 
-Nothing to do by hand. A merge to `main` that changes this folder starts [`pages.yml`](../../.github/workflows/pages.yml): it builds the page, publishes it, opens it at its public address and scans the sample with the three profiles.
+Nothing to do by hand. A merge to `main` that changes this folder starts [`pages.yml`](../../.github/workflows/pages.yml): it builds the page, publishes it, opens it at its public address and scans an image with the three profiles.
 
 **Check.** The last run of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/pages.yml> is green, and **What runs here** on the page reads `0.14.1`.
 
@@ -32,9 +32,9 @@ git tag -a demos-v0.14.1 MERGE_COMMIT -m 'Examples on engine 0.14.1'
 git push origin demos-v0.14.1
 ```
 
-**Open it once yourself before visitors do.** The first time StackBlitz sees a tag, it copies the whole repository: on 22 December 2026 a revision nobody had opened was still at **Cloning repo from GitHub** after seven minutes, while the tag `demos-v0.13.0`, opened before, ran. Leave the tab open until the page shows.
+**Open it once yourself before visitors do.** The first time StackBlitz sees a tag, it copies the whole repository: on 22 December 2026 a revision nobody had opened was still at **Cloning repo from GitHub** after seven minutes, while the tag `demos-v0.13.0`, opened before, ran. Leave the tab open until the page shows. If StackBlitz still says **Cloning** after ten minutes, open the link again in a new tab.
 
-**Check.** Open the button in a private window. When the install is done, press **Scan the sample**: `https://qrc-ai.com/76xMa` and `STOCK-4827` appear, and **Engine version** reads `0.14.1`.
+**Check.** Open the button in a private window. When the install is done, the page scans the parcel picture by itself: `https://qrc-ai.com/76xMa` and `STOCK-4827` appear, and **Engine version** reads `0.14.1`. When the preview has been idle, StackBlitz can answer a picture with a page of its own. The scanner then says that the picture did not load: reload the page.
 
 ## Hugging Face
 
@@ -52,9 +52,11 @@ uvx --from huggingface_hub hf upload qrcode-ai-com/qrcode-barcode-scanner dist .
   --repo-type space --delete '*' --commit-message 'Engine 0.14.1'
 ```
 
+The Space keeps the script and the styles in `assets/`, as the build writes them.
+
 The card, [huggingface-card.md](huggingface-card.md), holds every field of the Space: title, thumbnail, short description, licence and tags.
 
-**Check.** In a private window, open <https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner> and press **Scan the sample**. Then, from a checkout, run the same judge as the workflow:
+**Check.** In a private window, open <https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner> and wait for the two codes of the parcel picture. Then, from a checkout, run the same judge as the workflow:
 
 ```sh
 image=$(python3 scripts/destination-acceptance.py stage /tmp/space-input)
