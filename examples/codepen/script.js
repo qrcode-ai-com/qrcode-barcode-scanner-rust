@@ -1,8 +1,8 @@
 // QR Code & Barcode Scanner, browser image demo for CodePen. MIT License.
 //
 // This file is glue only. The scanner engine is the published npm package
-// @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0, loaded from jsDelivr at that exact version
-// and licensed MIT AND Apache-2.0, with the GS1 NOTICE (source: tag v0.14.0 of
+// @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1, loaded from jsDelivr at that exact version
+// and licensed MIT AND Apache-2.0, with the GS1 NOTICE (source: tag v0.14.1 of
 // https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). Nothing of the engine is copied
 // here. The page fetches the WebAssembly module itself, refuses it unless its SHA-256 is the
 // pinned one, and hands those verified bytes to the package's own loader, in a module worker
@@ -17,22 +17,36 @@
   if (window.qrscanCodepenDemo) return;
   window.qrscanCodepenDemo = true;
 
-  var VERSION = '0.14.0';
+  var VERSION = '0.14.1';
   var PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
   var CDN = 'https://cdn.jsdelivr.net/npm/' + PACKAGE + '@' + VERSION + '/';
   var AUTO_URL = CDN + 'auto.js';
   var WASM_URL = CDN + 'qrcode-barcode-scanner_bg.wasm';
   var PACKAGE_JSON_URL = CDN + 'package.json';
-  // wasm.sha256 of the package's build-info.json at 0.14.0.
-  var WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
+  // wasm.sha256 of the package's build-info.json at 0.14.1.
+  var WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
   // The tagged sample through jsDelivr's GitHub files, which carry CORS headers and do not answer
   // HTTP 429 to busy shared addresses as raw.githubusercontent.com does.
   var SAMPLE_URL = 'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@' +
-    'v0.14.0/fixtures/symbology/mixed-code128-qr.png';
+    'v0.14.1/fixtures/symbology/mixed-code128-qr.png';
   var SAMPLE_SHA256 = 'c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8';
   var SAMPLE_CODES = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
   var PROFILES = ['fast', 'frame', 'full'];
-  var LABELS = { qr_code: 'QR Code', code128: 'Code 128' };
+  // The names people know the formats by. A format that is not listed shows the report's own name.
+  var LABELS = {
+    qr_code: 'QR Code', micro_qr_code: 'Micro QR', rectangular_micro_qr_code: 'rMQR',
+    data_matrix: 'Data Matrix', aztec: 'Aztec', pdf417: 'PDF417', maxi_code: 'MaxiCode',
+    ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E', code128: 'Code 128',
+    code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF', telepen: 'Telepen',
+    data_bar: 'GS1 DataBar', data_bar_limited: 'GS1 DataBar Limited',
+    data_bar_expanded: 'GS1 DataBar Expanded',
+  };
+  // The inputs a visitor can put right, by error code: what is wrong with the file, then what to do.
+  var REFUSED = {
+    'QRS-001': 'is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file.',
+    'QRS-002': 'is too wide or too high for the scanner. Choose a smaller image.',
+    'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
+  };
   // 0: no time budget, so a scan always runs to its end and a report is never cut short.
   var BUDGET_MS = 0;
   var MAX_BYTES = 32 * 1024 * 1024;
@@ -77,6 +91,7 @@
   var byId = function (id) { return document.getElementById(id); };
   var view = null;
   var engine = null; // { runtime, version, scan(bytes, profile) -> Promise<reply> }
+  var failed = false; // the scanner did not load, and will not before the page is reloaded
   var scans = 0;
   var chosen = null;
   var previewUrl = null;
@@ -121,6 +136,7 @@
     if (extra.error) view.result.dataset.error = extra.error; else delete view.result.dataset.error;
     if (extra.code) view.result.dataset.code = extra.code; else delete view.result.dataset.code;
     view.summary.textContent = summary;
+    view.reportDetails.hidden = view.reportJson.textContent === '';
     while (view.detections.firstChild) view.detections.removeChild(view.detections.firstChild);
     (extra.items || []).forEach(function (item) { view.detections.appendChild(item); });
   }
@@ -161,7 +177,7 @@
     var ms = Math.round(reply.ms) + ' ms';
     if (detections.length === 0) {
       show(whole ? 'empty' : 'inconclusive', whole
-        ? 'No code found in ' + name + ' (' + ms + '). The scan finished: an image without a readable code is a valid result.'
+        ? 'No code found in ' + name + ' (' + ms + '). The scan finished: an image without a readable code is a valid result. If you can see a code in it, try a sharper or closer picture.'
         : 'No code listed for ' + name + ', but the scan stopped before its end, so the image may still hold one.');
       return;
     }
@@ -176,11 +192,13 @@
     view.reportJson.dataset.scan = String(scans);
     view.reportJson.dataset.profile = profile;
     if (reply.phase === 'scan' && error.qrs) {
-      show('error', 'Input error (' + error.qrs + '): the scanner refused ' + name + '. ' + error.message,
+      show('error', 'Input error (' + error.qrs + '): ' + name + ' ' +
+        (REFUSED[error.qrs] || 'was refused by the scanner. ' + error.message),
         { error: 'input', code: error.qrs });
       return;
     }
-    show('error', 'Scanner error: ' + name + ' could not be scanned. ' + (error.message || ''),
+    show('error', 'Scanner error: ' + name + ' could not be scanned (' + (error.message || 'no details') +
+      '). Reload the page before scanning again.',
       { error: reply.phase === 'load' ? 'loading' : 'fault', code: error.code });
   }
 
@@ -201,13 +219,18 @@
     scans += 1;
     var serial = scans;
     var profile = view.profile.value;
-    show('scanning', 'Scanning ' + file.name + note + ' with the ' + profile + ' profile…');
-    if (engine === null) {
-      show('error', 'The scanner did not load, so nothing was scanned.', { error: 'loading' });
+    view.reportJson.textContent = ''; // the report of an earlier image
+    if (failed) {
+      show('error', 'Nothing was scanned: the scanner did not load. Reload the page to try again.', { error: 'loading' });
       return;
     }
+    if (engine === null) { // start() scans it as soon as the scanner has loaded
+      show('loading', 'Loading the scanner. ' + file.name + ' is scanned next…');
+      return;
+    }
+    show('scanning', 'Scanning ' + file.name + note + ' with the ' + profile + ' profile…');
     if (file.size > MAX_BYTES) {
-      show('error', 'Input error: ' + file.name + ' is larger than 32 MiB.', { error: 'input' });
+      show('error', 'Input error: ' + file.name + ' is larger than 32 MiB. Choose a smaller image.', { error: 'input' });
       return;
     }
     file.arrayBuffer().then(function (bytes) {
@@ -217,7 +240,7 @@
     }).then(function (reply) {
       if (serial !== scans) return; // a newer image or profile replaced this scan
       if (reply.ok) showReport(reply, file.name, profile);
-      else if (reply.phase === 'read') show('error', 'Input error: ' + file.name + ' could not be read.', { error: 'input' });
+      else if (reply.phase === 'read') show('error', 'Input error: ' + file.name + ' could not be read. Choose it again.', { error: 'input' });
       else showError(reply, file.name, profile);
     });
   }
@@ -350,7 +373,8 @@
       });
     }).catch(function (error) {
       view.sampleStatus.dataset.state = 'error';
-      view.sampleStatus.textContent = 'The sample could not be scanned: ' + error.message;
+      view.sampleStatus.textContent = 'The sample could not be scanned (' + error.message +
+        '). Reload the page, or scan your own image below.';
     });
   }
 
@@ -371,7 +395,7 @@
     view = {
       file: byId('file'), dropZone: byId('drop-zone'), profile: byId('profile'),
       result: byId('result'), summary: byId('summary'), detections: byId('detections'),
-      reportJson: byId('report-json'), sample: byId('sample-table'),
+      reportJson: byId('report-json'), reportDetails: byId('report-details'), sample: byId('sample-table'),
       sampleStatus: byId('sample-status'), sampleFigure: byId('sample-figure'),
       sampleImage: byId('sample-image'), preview: byId('preview'),
       previewImage: byId('preview-image'), previewCaption: byId('preview-caption'),
@@ -395,8 +419,9 @@
       else show('ready', 'Ready. Choose or drop an image.');
       scanSample();
     }).catch(function (error) {
-      show('error', 'Loading error: the scanner did not load, so nothing was scanned. ' + error.message,
-        { error: 'loading' });
+      failed = true;
+      show('error', 'Loading error: the scanner did not load, so nothing was scanned (' + error.message +
+        '). Reload the page to try again.', { error: 'loading' });
       view.engineVersion.textContent = 'not loaded';
       view.sampleStatus.dataset.state = 'error';
       view.sampleStatus.textContent = 'The sample was not scanned: the scanner did not load.';
