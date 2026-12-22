@@ -1,13 +1,14 @@
 # Pi · package gallery (agent-pi)
 
-State on 2026-12-22: version 0.1.0 is public on npm since 16:49 UTC. The gallery page did not name
-it ten minutes later.
+State on 2026-12-22: version 0.1.0 is public on npm since 16:49 UTC. Its page in the
+gallery answered at 17:05 UTC.
 
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
 | --- | --- | --- | --- |
-| 2026-12-22 | https://pi.dev/packages | 200 | The gallery lists npm packages; the scanner is not listed |
+| 2026-12-22 | https://pi.dev/packages | 200 | The gallery lists npm packages |
+| 2026-12-22 | https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner | 200 | The page of the package, with its description from npm |
 | 2026-12-22 | https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner | not read | The registry API answers with version 0.1.0, licence MIT, published at 16:49:05 UTC |
 | 2026-12-22 | [packages.md of Pi 1.11.0](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) | 200 | "The `pi-package` keyword makes an npm package eligible for discovery in the Pi package gallery. Optional `pi.image` and `pi.video` fields add gallery previews." |
 
@@ -46,5 +47,5 @@ The steps are in `RELEASING.md`, "The Pi package on npm":
 3. Download `npm-pi-qualified` from that run and upload its archive with
    `npm publish <file> --access public` and the one-time code of the npm account.
 4. Approve `npm-pi`. The run installs the public version in Pi and scans again.
-5. Search `qr code` on https://pi.dev/packages. Once the package is there, the Pi section of the
-   plugin page can use `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner`.
+5. The package is in the gallery, so the Pi section of the plugin page can use
+   `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner`.

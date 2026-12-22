@@ -7,7 +7,7 @@ Canva Developer Portal. Uploading a file and submitting it are the owner's steps
 | --- | --- | --- |
 | Version 3 | 0.1.5 | 21 December 2026: round the numbers of the full report |
 | Version 4 | 0.1.7 | 22 December 2026: separate the results with more space than within them |
-| Version 5 | 0.1.8 | Prepared, not submitted. [What changed](CHANGELOG.md) |
+| Version 5 | 0.1.8 | Submitted on 22 December 2026 at 16:50 UTC: in review. [What changed](CHANGELOG.md) |
 
 A version that Canva has answered cannot be changed: create a new one in the portal.
 
