@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `a462714b09fc730f6bafeae398d9092f8402c2d9cb0f67e4adb0d985fb0c9f0e` |
+| [packed-order-check.json](packed-order-check.json) | `0dc3c3ff4abcb37b4dafa3ee2a5e6b2f9e338e71197402f1d2a812c71041202d` |
 
 ![The canvas of the workflow in n8n](canvas.png)
 
@@ -70,6 +70,7 @@ Then replace the example with your orders in `label_check_orders`: one row per c
 
 - It checks labels, not the goods behind them.
 - A label that nobody photographs is reported as missing. The same label in two photos counts twice.
+- The photos are numbered by file name, because n8n does not keep the order in which they were chosen. The page names the file of each photo, and the email shows the picture under its number.
 - A photo can hold up to 16 different codes. When the scanner is not sure how many copies of one code a photo shows, the page asks the packer to count them by hand.
 - It reads JPEG, PNG, WebP and GIF. Photos larger than 3000 pixels are made smaller first.
 - The text of a code is only compared and shown. The workflow opens no decoded address and runs no decoded text.

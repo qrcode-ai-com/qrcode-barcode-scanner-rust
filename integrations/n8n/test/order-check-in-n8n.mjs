@@ -284,23 +284,23 @@ try {
 	const NOT_A_PHOTO = 'this file is not a photo the scanner can read.';
 
 	await check('one photo with the right code and a link', '1042', ['mixed'], {
-		page: [stop('1042'), 'Wrong code: https[:]//qrc-ai[.]com/76xMa in photo 1. No order has it.'],
+		page: [stop('1042'), 'Wrong code: https[:]//qrc-ai[.]com/76xMa in photo 1 (mixed-code128-qr.png). No order has it.'],
 		branches: ['Wrong code'], messages: 1, log: ['difference', 0, 0, 1, 1] });
 	const difference = await nextMessage();
 	assert.equal(difference.subject, stop('1042'));
-	assert.deepEqual(difference.lines, ['Wrong code: https[:]//qrc-ai[.]com/76xMa in photo 1. No order has it.', 'https[:]//qrc-ai[.]com/76xMa: ignore it or count it as an item']);
+	assert.deepEqual(difference.lines, ['Wrong code: https[:]//qrc-ai[.]com/76xMa in photo 1 (mixed-code128-qr.png). No order has it.', 'https[:]//qrc-ai[.]com/76xMa: ignore it or count it as an item']);
 	assert.deepEqual(difference.links, [`${base}/form/teach-a-code?code=https%3A%2F%2Fqrc-ai.com%2F76xMa`], 'the only link opens this n8n');
 	assert.deepEqual(difference.pictures, [pixels(readFileSync(PHOTOS.mixed))], 'the photo, which n8n encoded again at its own size');
 
 	await check('the label of another item', '1042', ['redMug'], {
-		page: [stop('1042'), 'Missing: Blue mug, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1. It is Red mug, as on order 1043.'],
+		page: [stop('1042'), 'Missing: Blue mug, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.'],
 		branches: ['Missing label', 'Wrong code'], messages: 1, log: ['difference', 1, 0, 1, 1] });
-	assert.equal((await nextMessage()).lines[1], 'Wrong code: QRCAI-0042 in photo 1. It is Red mug, as on order 1043.');
+	assert.equal((await nextMessage()).lines[1], 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.');
 	await check('the right label', '1042', ['blueMug'], right('1042'));
 	await check('two codes in one photo', '1044', ['pair'], right('1044'));
 	await check('a blank image', '1042', ['blank'], { ...again(`Photo 1 (blank.png): ${NO_CODE}`), log: ['photo again', 0, 0, 0, 1] });
 	await check('a file that is not an image', '1042', ['notes'], { ...again(`Photo 1 (notes.png): ${NOT_A_PHOTO}`), log: ['photo again', 0, 0, 0, 1] });
-	await check('good photos and bad ones', '1042', ['blueMug', 'notes', 'blank'], { ...again(`Photo 2 (notes.png): ${NOT_A_PHOTO}`, `Photo 3 (blank.png): ${NO_CODE}`), log: ['photo again', 0, 0, 0, 3] });
+	await check('good photos and bad ones', '1042', ['blueMug', 'notes', 'blank'], { ...again(`Photo 1 (blank.png): ${NO_CODE}`, `Photo 3 (notes.png): ${NOT_A_PHOTO}`), log: ['photo again', 0, 0, 0, 3] });
 	await check('one label of two', '1045', ['blueMug'], {
 		page: [stop('1045'), 'Wrong number: Blue mug, code STOCK-4827. 1 seen, 2 ordered.'],
 		branches: ['Wrong number of labels'], messages: 1, log: ['difference', 0, 1, 0, 1] });
@@ -336,7 +336,7 @@ try {
 	// The copies of a code can be unsure in a large picture. The page then says so, and never less.
 	const ran = await check('a photo of 24 megapixels', '1042', ['large'], { ...right('1042'), page: ([title, line]) =>
 		title === 'Order 1042 is right. Close the parcel.' ? line === undefined
-			: title === 'The codes of order 1042 are right. Count the labels by hand.' && line === 'Photo 1: the scanner read every code, but is not sure how many labels carry it.' });
+			: title === 'The codes of order 1042 are right. Count the labels by hand.' && line === 'In photo 1 (large.jpg), the scanner read every code, but is not sure how many labels carry it.' });
 	assert.equal(ran['Read the QR codes and barcodes'].length, 1);
 
 	// 8. A scan cut by its time budget, which a tenth of a processor cannot keep, then the scanner
@@ -354,7 +354,7 @@ try {
 	await until('the scanner ready', () => docker('inspect', '-f', '{{.State.Health.Status}}', names.scanner) === 'healthy');
 	docker('stop', '-t', '2', names.mail);
 	await check('the mail server stopped', '1042', ['redMug'], {
-		page: [stop('1042'), 'Missing: Blue mug, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1. It is Red mug, as on order 1043.', 'The message to the team could not be sent. Tell them yourself.'],
+		page: [stop('1042'), 'Missing: Blue mug, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.', 'The message to the team could not be sent. Tell them yourself.'],
 		branches: ['Missing label', 'Wrong code'], messages: 0, log: ['difference', 1, 0, 1, 1] });
 	docker('start', names.mail);
 
@@ -363,13 +363,16 @@ try {
 	const summary = await nextMessage();
 	assert.equal(summary.subject, 'Label checks today: 3 orders, 1 still open');
 	assert.deepEqual(summary.numbers, { 'Orders checked': 3, 'Orders right': 2, 'Orders still open': 1, 'Missing labels': 2, 'Wrong numbers of labels': 1, 'Wrong codes': 3, 'Photos taken again': 3, 'Checks stopped by the scanner': 2 });
-	assert.deepEqual(summary.lines, ['1042 (Ana Packer): Missing: Blue mug, code STOCK-4827. 1 to pack. | Wrong code: QRCAI-0042 in photo 1. It is Red mug, as on order 1043.']);
+	assert.deepEqual(summary.lines, ['1042 (Ana Packer): Missing: Blue mug, code STOCK-4827. 1 to pack. | Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.']);
 	assert.equal(messages(), read, 'no message was left unread');
 	writeFileSync(join(work, 'order-check.json'), JSON.stringify({ n8n: version, scanner: SCANNER, template: sha(TEMPLATE), checks: receipt, summary: summary.numbers }, null, 2));
 
 	// 10. Deleted, with nothing left behind in n8n.
 	await rest('POST', `/workflows/${flow.id}/archive`);
-	await rest('DELETE', `/workflows/${flow.id}`);
+	// n8n unpublishes in the background, and answers 409 until that is over.
+	await until('the workflow deleted', () => rest('DELETE', `/workflows/${flow.id}`).then(() => true, (error) => {
+		if (!error.message.includes('HTTP 409')) throw error;
+	}));
 	assert.deepEqual(await rest('GET', '/workflows'), []);
 	console.log(`n8n ${version}: template imported, set up, ${receipt.length} parcels checked, 5 lessons, 2 summaries, deleted`);
 } catch (error) {

@@ -151,6 +151,14 @@ test('a photo counts only when its scan is complete, whatever the version of the
 	assert.equal(spoken({ text: ' 0109506000134352\u001d21SER42\r\n' }), '0109506000134352 21SER42');
 });
 
+test('the photos are numbered by file name, whatever order n8n gives them in', () => {
+	const files = ['IMG_10.jpg', 'IMG_9.jpg', undefined, 'IMG_11.jpg'];
+	const binary = Object.fromEntries(files.map((fileName, index) => [`photos_${index}`, { id: index, fileName }]));
+	const items = run('One item per photo', [], { 'Packer sends photos': [{ json: {}, binary }] });
+	assert.deepEqual(items.map(({ json, binary: { photo: { id } } }) => [json.photo, json.file, id]), [[1, 'IMG_9.jpg', 1], [2, 'IMG_10.jpg', 0], [3, 'IMG_11.jpg', 3], [4, 'no name', 2]]);
+	assert.deepEqual(run('One item per photo', [], { 'Packer sends photos': [{ json: {} }] }), []);
+});
+
 test('the labels are counted with what the team taught, whatever their text', () => {
 	const count = (codes, taught = []) => run('Count the labels per code', taught, { 'Judge the photos': [{ codes }] }).map(({ json }) => json);
 	assert.deepEqual(count([{ code: 'A', photo: 1, copies: 2 }, { code: 'A', photo: 2, copies: 1 }, { code: 'B', photo: 2, copies: 1 }, { code: 'C', photo: 3, copies: 1 }],
@@ -166,6 +174,7 @@ test('hostile text reaches the page and the message as text', () => {
 	const write = (lines, { order = '1042', photos = 1 } = {}) => run('Write the result', lines, {
 		'Packer sends photos': [{ order_number: order, user: { firstName: 'Ana', lastName: '<b>Packer' } }],
 		'Judge the photos': [{ countByHand: [] }],
+		'One item per photo': Array.from({ length: photos }, (_, index) => ({ json: { photo: index + 1, file: `<${index + 1}>.jpg` } })),
 		'Shrink large photos': Array.from({ length: photos }, (_, index) => ({ json: {}, binary: { photo: { id: index + 1 } } })),
 	}, { resumeFormUrl: 'https://n8n.example.com/base/form-waiting/7?signature=x' })[0];
 	const wrong = (code, more = {}) => ({ kind: 'wrong code', code, seen: 1, photos: '1', item: '', otherOrder: '', ...more });
@@ -176,7 +185,7 @@ test('hostile text reaches the page and the message as text', () => {
 	assert.doesNotMatch(json.log, /</);
 	assert.ok(json.details.includes('<b>https[:]//evil[.]example/a?b=1&#38;c=&#60;script&#62;</b>'));
 	assert.ok(json.details.includes('<b>call evil[.]example now</b>'));
-	assert.ok(json.details.includes('<b>STOCK-1</b> in photo 1. It is &#60;i&#62;Mug, as on order &#60;u&#62;9.'));
+	assert.ok(json.details.includes('<b>STOCK-1</b> in photo 1 (&#60;1&#62;.jpg). It is &#60;i&#62;Mug, as on order &#60;u&#62;9.'));
 	// Every link opens the form of this n8n, with the code as data.
 	const links = [...json.message.matchAll(/href="([^"]*)"/g)].map((match) => new URL(match[1].replaceAll('&#39;', '\'')));
 	assert.deepEqual(links.map(({ origin, pathname }) => origin + pathname), Array(4).fill('https://n8n.example.com/base/form/teach-a-code'));
