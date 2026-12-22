@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Judge one AppImage of the scanner as its users meet it: run on this machine as a file that was
-# just downloaded, then on three clean hosts with no network. Every check writes a receipt of
+# just downloaded, then on five clean hosts with no network. Every check writes a receipt of
 # the destination acceptance contract.
 #
 #   judge.sh APPIMAGE VERSION DESTINATION URL RECEIPT_DIRECTORY [RUN_URL]
@@ -63,7 +63,8 @@ python3 "$driver" removed --qrscan "$downloaded" --uninstall "rm $name" \
   --receipt "$receipts/runner-$architecture.json"
 python3 "$driver" check "$receipts/runner-$architecture.json"
 
-# The oldest C library the executable supports (2.28), a long-term desktop and a recent one.
+# A musl system, Debian, an older glibc (2.28), a long-term desktop and a recent one: the static
+# program inside must run on each.
 # Each host gets its own executable copy, mounted read-only: a file that was just downloaded has
 # no executable bit, and the given file is not modified.
 mounted="$box/host/$name"
@@ -71,13 +72,13 @@ mkdir -p "$box/host"
 cp -- "$appimage" "$mounted"
 chmod 0755 "$mounted"
 export QRSCAN_APPIMAGE="$mounted"
-for host in almalinux:8 ubuntu:22.04 fedora:latest; do
+for host in alpine:latest debian:stable-slim almalinux:8 ubuntu:22.04 fedora:latest; do
   docker pull --quiet "$host"
   QRSCAN_HOST_IMAGE=$(docker image inspect --format '{{index .RepoDigests 0}}' "$host")
   export QRSCAN_HOST_IMAGE
   label=$(printf '%s' "$host" | tr ':.' '--')
   echo "== $host as $QRSCAN_HOST_IMAGE"
-  docker run --rm --network none "$QRSCAN_HOST_IMAGE" sh -c 'ldd --version | head -n 1'
+  docker run --rm --network none "$QRSCAN_HOST_IMAGE" sh -c '. /etc/os-release; echo "$PRETTY_NAME"; ldd --version 2>&1 | head -n 1'
   python3 "$driver" cli --qrscan "$engine/distribution/acceptance/drivers/appimage-in-container.sh" \
     --destination "$destination" --identifier "$name" --version "$version" --url "$url" \
     ${run_option[@]+"${run_option[@]}"} \

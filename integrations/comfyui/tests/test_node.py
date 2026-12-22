@@ -71,7 +71,7 @@ def test_the_mixed_sample_returns_both_codes_exactly_once(node_package, mixed_im
     assert report["detections"][0]["symbology"] == "qr_code"
     assert report["trace"]["budget_exhausted"] is False
     assert report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.13.0"
+    assert report["versions"]["scanner"] == "0.14.0"
     assert (report["score"] is None) == (profile == "frame")
     assert texts.split("\n") == [QR, CODE128]
     assert (matches, count) == (True, 2)
@@ -109,7 +109,7 @@ def test_an_image_with_no_code_is_an_empty_result_not_an_error(node_package):
     assert reports[0]["detections"] == [] and reports[0]["trace"]["budget_exhausted"] is False
     assert reports[0]["score"] is None
     assert (texts, matches, count) == ("", False, 0)
-    assert display == "image 1: no code found"
+    assert display == "image 1: no code found\nexpected 'x': not found"
 
 
 def test_the_expected_text_must_be_held_by_every_image(node_package, mixed_image, fixture):
@@ -120,6 +120,21 @@ def test_the_expected_text_must_be_held_by_every_image(node_package, mixed_image
     assert run(node_package, image, expected_text="stock-4827")[2] is False
     blank = torch.ones_like(image)
     assert run(node_package, torch.cat([image, blank]), expected_text=CODE128)[2] is False
+
+
+def test_the_display_says_whether_the_expected_text_was_found(node_package, mixed_image):
+    image = load_image(mixed_image)
+    blank = torch.ones_like(image)
+
+    def last_line(images, expected):
+        return run(node_package, images, expected_text=expected, profile="frame")[4].splitlines()[-1]
+
+    assert last_line(image, CODE128) == "expected 'STOCK-4827': found"
+    assert last_line(image, "STOCK-4828") == "expected 'STOCK-4828': not found"
+    assert last_line(torch.cat([image, image]), QR) == f"expected {QR!r}: found in all 2 images"
+    assert last_line(torch.cat([blank, image, blank]), QR) == f"expected {QR!r}: missing from image 1, 3"
+    # Without an expected text the display says nothing about one.
+    assert run(node_package, image, profile="frame")[4].count("\n") == 0
 
 
 def test_values_are_clamped_rounded_and_other_dtypes_are_read(node_package, mixed_image):
@@ -163,7 +178,7 @@ def test_invalid_and_oversized_input_is_refused_with_a_clear_error(node_package)
 
 def test_the_example_workflow_runs_through_the_node(node_package, mixed_image):
     """The API-format workflow: LoadImage of the sample, then this node. Executed node by node."""
-    workflow = json.loads((NODE_ROOT / "workflows/scan-mixed-fixture.json").read_text())
+    workflow = json.loads((NODE_ROOT / "api/scan-mixed-fixture.json").read_text())
     assert {node["class_type"] for node in workflow.values()} == {"LoadImage", "QRCodeAIScanCodes"}
     loader = next(key for key, node in workflow.items() if node["class_type"] == "LoadImage")
     assert workflow[loader]["inputs"]["image"] == "mixed-code128-qr.png"
@@ -176,6 +191,68 @@ def test_the_example_workflow_runs_through_the_node(node_package, mixed_image):
     assert (texts.split("\n"), matches, count) == ([QR, CODE128], True, 2)
 
 
+TEMPLATES = {
+    # The workflow, the sample image it asks for, and what that image holds.
+    "verify-a-product-label": ("comfyui-sola.png", CODE128),
+    "check-a-qr-code": ("comfyui-forma.png", "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui"),
+}
+
+
+def test_the_template_browser_lists_only_workflows_it_can_open():
+    """ComfyUI lists the .json files of every folder with one of these names, each with a .jpg."""
+    listed = [path for folder in ("example_workflows", "example", "examples", "workflow", "workflows")
+              for path in sorted((NODE_ROOT / folder).glob("*"))]
+    assert {path.name for path in listed} == {f"{name}{suffix}" for name in TEMPLATES for suffix in (".json", ".jpg")}
+    for path in listed:
+        if path.suffix == ".jpg":
+            with Image.open(path) as picture:
+                assert picture.size == (400, 400) and path.stat().st_size < 100_000
+
+
+@pytest.mark.parametrize("name", TEMPLATES)
+def test_a_template_is_wired_to_the_node_and_asks_for_the_right_text(node_package, name):
+    image, expected = TEMPLATES[name]
+    workflow = json.loads((NODE_ROOT / f"example_workflows/{name}.json").read_text(encoding="utf-8"))
+    nodes = {node["type"]: node for node in workflow["nodes"]}
+    assert set(nodes) == {"LoadImage", "QRCodeAIScanCodes", "MarkdownNote"}
+    scan = nodes["QRCodeAIScanCodes"]
+    node = node_package.NODE_CLASS_MAPPINGS["QRCodeAIScanCodes"]
+    assert [output["name"] for output in scan["outputs"]] == list(node.RETURN_NAMES)
+    assert [output["type"] for output in scan["outputs"]] == list(node.RETURN_TYPES)
+    profile, budget_ms, expected_text = scan["widgets_values"]
+    assert (profile in PROFILES, budget_ms, expected_text) == (True, 0, expected)
+    assert nodes["LoadImage"]["widgets_values"] == [image, "image"]
+    [[_, source, source_slot, target, target_slot, kind]] = workflow["links"]
+    assert (source, source_slot, target, target_slot, kind) == (
+        nodes["LoadImage"]["id"], 0, scan["id"], 0, "IMAGE")
+    project = tomllib.loads((NODE_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert (scan["properties"]["cnr_id"], scan["properties"]["ver"]) == (project["name"], project["version"])
+    assert image in nodes["MarkdownNote"]["widgets_values"][0]
+
+
+def test_the_result_box_shows_text_only_and_stays_out_of_the_saved_workflow():
+    source = (NODE_ROOT / "web/scan-result.js").read_text(encoding="utf-8")
+    assert 'const NODE = "QRCodeAIScanCodes";' in source
+    # A decoded text can hold markup: it is never written as HTML.
+    assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\b|fetch\(", source)
+    assert "serialize: false" in source and "widget.serialize = false" in source
+
+
+def test_the_help_page_is_named_after_the_node(node_package):
+    help_pages = {path.stem for path in (NODE_ROOT / "web/docs").glob("*.md")}
+    assert help_pages == set(node_package.NODE_CLASS_MAPPINGS)
+
+
+def test_the_published_version_has_a_changelog_section():
+    """The registry shows the section that mirror/publish.yml reads out of CHANGELOG.md."""
+    version = tomllib.loads((NODE_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    changelog = (NODE_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    versions = re.findall(r"^## (.+)$", changelog, re.MULTILINE)
+    assert versions[0] == version and len(set(versions)) == len(versions)
+    section = changelog.split(f"## {version}\n", 1)[1].split("\n## ", 1)[0].strip()
+    assert section.startswith("- ") and f"Engine {qrcode_barcode_scanner.__version__}" in section
+
+
 def test_the_registry_metadata_follows_the_comfy_specification():
     project = tomllib.loads((NODE_ROOT / "pyproject.toml").read_text())
     name = project["project"]["name"]
@@ -184,15 +261,18 @@ def test_the_registry_metadata_follows_the_comfy_specification():
     assert re.fullmatch(r"\d+\.\d+\.\d+", project["project"]["version"])
     assert project["project"]["license"] == {"file": "LICENSE"}
     assert project["project"]["urls"]["Repository"] == "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui"
-    assert project["project"]["dynamic"] == ["dependencies"]
-    assert project["tool"]["setuptools"]["dynamic"]["dependencies"] == {"file": ["requirements.txt"]}
+    # The registry reads the static list only; ComfyUI Manager and pip read requirements.txt.
+    assert "dynamic" not in project["project"]
     comfy = project["tool"]["comfy"]
     assert comfy["PublisherId"] == "qrcode-ai-com"
     assert comfy["DisplayName"] == "QR Code & Barcode Scanner"
-    assert comfy["Icon"].startswith("https://raw.githubusercontent.com/qrcode-ai-com/")
+    assert re.fullmatch(r">=\d+\.\d+\.\d+", comfy["requires-comfyui"])
+    # A revision that never moves, on a host that serves the file with its image type.
+    pinned = r"https://cdn\.jsdelivr\.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@(v\d+\.\d+\.\d+|[0-9a-f]{40})/\S+"
+    assert re.fullmatch(pinned, comfy["Icon"]) and re.fullmatch(pinned, comfy["Banner"])
     requirements = (NODE_ROOT / "requirements.txt").read_text().split()
     assert requirements == [f"qrcode-barcode-scanner=={qrcode_barcode_scanner.__version__}"] == [
-        "qrcode-barcode-scanner==0.13.0"]
+        "qrcode-barcode-scanner==0.14.0"] == project["project"]["dependencies"]
     # The registry standards: no install at run time, no dynamic code.
     for source in NODE_ROOT.glob("*.py"):
         text = source.read_text()

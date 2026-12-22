@@ -51,7 +51,7 @@ Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
    ```sh
    run=$(gh run list --workflow wasmer.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
    gh run download "$run" --name qrscan-wasmer-package --dir /tmp/qrscan-wasmer-package
-   python3 distribution/wasmer/package.py verify /tmp/qrscan-wasmer-package --module-sha256 MODULE_SHA256
+   python3 distribution/wasmer/package.py verify /tmp/qrscan-wasmer-package --module-sha256 9d2f5a74087a4beccb2cf63786a66e1f5f80787071c8b623ecd4b909ed58798d
    ```
 
    When `main` has no run yet, start one first: `gh workflow run wasmer.yml --ref main`.

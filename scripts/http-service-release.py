@@ -4,6 +4,7 @@
   http-service-release.py gate --ref REF
   http-service-release.py save --tag TAG --architecture ARCH --revision SHA --out DIR
   http-service-release.py consume --images DIR --architecture ARCH --fixture FILE --receipt FILE [--host FILE]
+  http-service-release.py scan --images DIR --architecture ARCH --receipt FILE
   http-service-release.py verify --images DIR --receipts DIR
   http-service-release.py rehearse --images DIR --receipts DIR --receipt FILE
   http-service-release.py publish --images DIR --receipts DIR --ref REF --receipt FILE
@@ -13,7 +14,7 @@ The image of distribution/http is built by .github/workflows/http-service.yml fr
 scripts/stage-http-satellite.py writes, once per architecture, and saved as a tar archive:
 
   gate      REF is refs/tags/http-vX.Y.Z, X.Y.Z is the version of distribution/http/package.json
-            and of server.mjs, and the service pins the engine 0.13.0.
+            and of server.mjs, and the service pins the engine 0.14.0.
   save      `docker save` of TAG into DIR/qrscan-http-ARCH.tar, with DIR/ARCH.json: the tar's
             sha256, the image config digest read from the tar, the architecture and the commit.
   consume   loads the tar after checking its sha256, checks the image (non-root, labels,
@@ -23,7 +24,13 @@ scripts/stage-http-satellite.py writes, once per architecture, and saved as a ta
             then removes the container, the network and the image and checks they are gone.
             With --host, a profile of scripts/check-http-hosts.py, the service runs as that host
             runs it: the host's PORT and variables, the memory and CPU of its plan.
-  verify    every downloaded tar has the sha256 that a passing consumer receipt names.
+  scan      reads the saved tar with Trivy, pinned by digest, on today's vulnerability database, and
+            refuses the image on any finding of any severity, fixable or not. The scanner gets no
+            Docker socket and no credential: it fetches its database with an empty cache, then reads
+            the archive with no network. A report that does not name Node.js, glibc and the engine's
+            two npm packages is refused too, since no finding from a blind scanner proves nothing.
+  verify    every downloaded tar has the sha256 that a passing consumer receipt names, and that a
+            clean scan receipt names.
   rehearse  verify, then publish to a local registry (registry 3.0.0, pinned by digest) exactly as
             the tag does, read the index back and pull it, then remove everything.
   publish   verify, then for each architecture `docker load`, push VERSION-ARCH, check that the
@@ -33,9 +40,11 @@ scripts/stage-http-satellite.py writes, once per architecture, and saved as a ta
 Exit 0 when the step passes, 1 when it fails, 2 for usage. Stdlib only, Python >= 3.11.
 """
 import argparse
+import datetime
 import hashlib
 import io
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -47,15 +56,22 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVICE = ROOT / "distribution/http"
 IMAGE = "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http"
-ENGINE = "0.13.0"
+ENGINE = "0.14.0"
 ARCHITECTURES = ("amd64", "arm64")
 TAG = re.compile(r"refs/tags/http-v(\d+\.\d+\.\d+)")
 HEX = re.compile(r"[0-9a-f]{64}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 FIXTURE_SHA256 = "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
 # The judge runs in this image, the one the service is built on, with node as its entrypoint.
-NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100"
+NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094"
 REGISTRY_IMAGE = "registry:3.0.0@sha256:6c5666b861f3505b116bb9aa9b25175e71210414bd010d92035ff64018f9457e"
+# Trivy 0.76.2, the scanner of distribution/docker, with the oldest database it may judge with.
+SCANNER_IMAGE = "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
+MAX_DATABASE_AGE_HOURS = 72
+# What a scan must have seen: the base's two packages that carry the runtime, and the engine.
+SCANNED_BASE = (re.compile(r"nodejs-\d+"), re.compile(r"glibc(-[\d.]+)?"))
+ENGINE_PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner"
+ENGINE_NATIVES = {"amd64": f"{ENGINE_PACKAGE}-linux-x64-gnu", "arm64": f"{ENGINE_PACKAGE}-linux-arm64-gnu"}
 # The image's own run is judged with four times the engine's time budgets, the scale the service
 # tests use: on a CI runner a fast scan of the sample takes 0.5 to 1 s in the engine, against fast's
 # 800 ms, so the engine's own budgets would judge the runner's speed, not the image. A host's run
@@ -278,6 +294,60 @@ def consume(images, architecture, fixture, receipt, host=None):
     return result
 
 
+def scanner(arguments, mounts, network):
+    """One run of the pinned scanner: it reads and writes exactly MOUNTS, as the calling user."""
+    volumes = [part for source, target in mounts.items() for part in ("--volume", f"{source}:{target}")]
+    return run("docker", "run", "--rm", "--read-only", "--tmpfs", "/tmp", "--cap-drop", "ALL",
+               "--security-opt", "no-new-privileges", "--user", f"{os.getuid()}:{os.getgid()}",
+               *([] if network else ["--network", "none"]), *volumes, SCANNER_IMAGE, *arguments)
+
+
+def judge_scan(report, database, architecture, now):
+    """{packages, database} of a clean report; refused on any finding, a blind scan or an old database."""
+    results = report.get("Results") or []
+    packages = {(entry.get("Name"), entry.get("Version")) for result in results for entry in result.get("Packages") or []}
+    names = {name for name, _ in packages}
+    missing = [pattern.pattern for pattern in SCANNED_BASE if not any(pattern.fullmatch(str(name)) for name in names)]
+    missing += [name for name in (ENGINE_PACKAGE, ENGINE_NATIVES[architecture]) if (name, ENGINE) not in packages]
+    if missing:
+        raise Refused(f"the scan saw no {', no '.join(missing)}: it proves nothing about this image")
+    updated = datetime.datetime.fromisoformat(str(database.get("UpdatedAt", ""))[:19] + "+00:00")
+    age = (now - updated).total_seconds() / 3600
+    if age > MAX_DATABASE_AGE_HOURS:
+        raise Refused(f"the vulnerability database is {age:.0f} hours old, at most {MAX_DATABASE_AGE_HOURS} are accepted")
+    findings = sorted({(entry.get("Severity", "UNKNOWN"), entry.get("VulnerabilityID"), entry.get("PkgName"),
+                        entry.get("InstalledVersion"), entry.get("FixedVersion") or "no fix yet")
+                       for result in results for entry in result.get("Vulnerabilities") or []})
+    if findings:
+        raise Refused(f"{len(findings)} known vulnerabilities: " + "; ".join(
+            f"{severity} {name} in {package} {installed} (fixed in {fixed})"
+            for severity, name, package, installed, fixed in findings[:20]))
+    return {"packages": len(packages), "database": updated.isoformat()}
+
+
+def scan(images, architecture, receipt):
+    record, tar_path = image_record(images, architecture)
+    with tempfile.TemporaryDirectory(prefix="qrscan-http-scan-") as temporary:
+        box = pathlib.Path(temporary).resolve()
+        cache, out = box / "cache", box / "out"
+        cache.mkdir()
+        out.mkdir()
+        scanner(["image", "--download-db-only", "--cache-dir", "/cache", "--no-progress"], {cache: "/cache"}, True)
+        scanner(["image", "--input", "/work/image.tar", "--offline-scan", "--skip-db-update", "--scanners", "vuln",
+                 "--list-all-pkgs", "--format", "json", "--output", "/out/report.json", "--cache-dir", "/cache",
+                 "--no-progress"], {tar_path.resolve(): "/work/image.tar:ro", cache: "/cache", out: "/out"}, False)
+        report = json.loads((out / "report.json").read_text())
+        database = json.loads((cache / "db/metadata.json").read_text())
+    judged = judge_scan(report, database, architecture, datetime.datetime.now(datetime.timezone.utc))
+    result = {"schema": "qrscan-http-scanned/1", "architecture": architecture, "sha256": record["sha256"],
+              "config": record["config"], "version": record["version"], "revision": record["revision"],
+              "scanner": SCANNER_IMAGE, "findings": 0, **judged}
+    pathlib.Path(receipt).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(receipt).write_text(json.dumps(result, indent=2) + "\n")
+    print(f"scanned {architecture}: {judged['packages']} packages, no known vulnerability, database of {judged['database']}")
+    return result
+
+
 def verify(images, receipts):
     judged = {}
     for architecture in ARCHITECTURES:
@@ -291,6 +361,10 @@ def verify(images, receipts):
         for key in ("sha256", "config", "version", "revision"):
             if consumed.get(key) != record[key]:
                 raise Refused(f"the {architecture} image is not the one its consumer judged ({key})")
+        scanned = json.loads((pathlib.Path(receipts) / f"scan-{architecture}.json").read_text())
+        if scanned.get("schema") != "qrscan-http-scanned/1" or scanned.get("findings") != 0 or \
+                any(scanned.get(key) != record[key] for key in ("sha256", "config", "version", "revision")):
+            raise Refused(f"the {architecture} image has no clean scan of its own")
         judged[architecture] = (record, tar_path)
     versions = {record["version"] for record, _ in judged.values()}
     revisions = {record["revision"] for record, _ in judged.values()}
@@ -390,7 +464,7 @@ def self_test():
             failures.append("the tag of this version did not gate to it")
     except Refused as error:
         failures.append(f"the tag of this version was refused: {error}")
-    refused("an engine tag", lambda: gate("refs/tags/v0.13.0"), "is not a refs/tags/http-vX.Y.Z tag")
+    refused("an engine tag", lambda: gate("refs/tags/v0.14.0"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("a branch", lambda: gate("refs/heads/main"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("another version", lambda: gate("refs/tags/http-v9.9.9"), "must be one version")
     with tempfile.TemporaryDirectory() as temporary:
@@ -418,6 +492,9 @@ def self_test():
             consumed = {"schema": "qrscan-http-consumed/1", "passed": True, "removed": True,
                         **{key: record[key] for key in ("sha256", "config", "version", "revision")}}
             (receipts / f"{architecture}.json").write_text(json.dumps(consumed))
+            (receipts / f"scan-{architecture}.json").write_text(json.dumps(
+                {"schema": "qrscan-http-scanned/1", "findings": 0,
+                 **{key: record[key] for key in ("sha256", "config", "version", "revision")}}))
         try:
             verify(images, receipts)
         except Refused as error:
@@ -432,6 +509,27 @@ def self_test():
         refused("another image judged", lambda: verify(images, receipts), "is not the one its consumer judged (config)")
         (receipts / "amd64.json").write_text(json.dumps(dict(failed, host={"host": "render"})))
         refused("a host's run", lambda: verify(images, receipts), "judged a host's run")
+        (receipts / "amd64.json").write_text(json.dumps(failed))
+        clean = json.loads((receipts / "scan-arm64.json").read_text())
+        (receipts / "scan-arm64.json").write_text(json.dumps(dict(clean, findings=1)))
+        refused("a scan with a finding", lambda: verify(images, receipts), "no clean scan of its own")
+        (receipts / "scan-arm64.json").write_text(json.dumps(dict(clean, sha256="5" * 64)))
+        refused("the scan of another image", lambda: verify(images, receipts), "no clean scan of its own")
+        now = datetime.datetime(2026, 12, 21, 12, tzinfo=datetime.timezone.utc)
+        fresh = {"UpdatedAt": "2026-12-21T06:00:00.123456789Z"}
+        seen = [{"Name": "nodejs-26", "Version": "26.15.1-r0"}, {"Name": "glibc-2.44", "Version": "2.44-r38"},
+                {"Name": ENGINE_PACKAGE, "Version": ENGINE}, {"Name": ENGINE_NATIVES["amd64"], "Version": ENGINE}]
+        found = [{"VulnerabilityID": "CVE-1", "PkgName": "glibc-2.44", "InstalledVersion": "2.44-r32",
+                  "FixedVersion": "2.44-r34", "Severity": "LOW"}]
+        if judge_scan({"Results": [{"Packages": seen}]}, fresh, "amd64", now)["packages"] != 4:
+            failures.append("a clean scan was misread")
+        refused("a finding", lambda: judge_scan({"Results": [{"Packages": seen, "Vulnerabilities": found}]}, fresh, "amd64", now),
+                "LOW CVE-1 in glibc-2.44 2.44-r32 (fixed in 2.44-r34)")
+        refused("a scan that saw no package", lambda: judge_scan({"Results": []}, fresh, "amd64", now), "it proves nothing")
+        refused("a scan of the other architecture", lambda: judge_scan({"Results": [{"Packages": seen}]}, fresh, "arm64", now),
+                "linux-arm64-gnu")
+        refused("an old database", lambda: judge_scan({"Results": [{"Packages": seen}]},
+                                                      {"UpdatedAt": "2026-12-10T06:00:00Z"}, "amd64", now), "hours old")
         good = {"schema": "qrscan-http-host/1", "host": "render", "port": 10000, "cpus": "0.1", "memory": "512m",
                 "env": {"PORT": "10000", "QRSCAN_HTTP_MAX_CONCURRENT": "1"}}
         profile = box / "profile.json"
@@ -452,7 +550,7 @@ def self_test():
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
     print(f"self-test: {'FAILED' if failures else 'ok'} "
-          "(gate, two archive layouts, verify on 4 defects, host profiles, run variables)")
+          "(gate, two archive layouts, verify on 6 defects, the scan on 4 defects, host profiles, run variables)")
     return 1 if failures else 0
 
 
@@ -473,6 +571,10 @@ def main():
     three.add_argument("--fixture", required=True)
     three.add_argument("--receipt", required=True)
     three.add_argument("--host")
+    seven = commands.add_parser("scan")
+    seven.add_argument("--images", required=True)
+    seven.add_argument("--architecture", required=True, choices=ARCHITECTURES)
+    seven.add_argument("--receipt", required=True)
     four = commands.add_parser("verify")
     four.add_argument("--images", required=True)
     four.add_argument("--receipts", required=True)
@@ -495,6 +597,8 @@ def main():
             save(args.tag, args.architecture, args.revision, args.out)
         elif args.command == "consume":
             consume(args.images, args.architecture, args.fixture, args.receipt, args.host)
+        elif args.command == "scan":
+            scan(args.images, args.architecture, args.receipt)
         elif args.command == "verify":
             verify(args.images, args.receipts)
         elif args.command == "rehearse":
