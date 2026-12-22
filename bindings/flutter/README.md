@@ -17,7 +17,7 @@ flutter pub add qr_barcode_scanner
 
 ## Scan an image
 
-Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png),
+Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png),
 which holds a QR code and a Code 128 barcode, as `assets/label.png`, and list it under
 `flutter: assets:` in your `pubspec.yaml`. Then:
 
@@ -152,7 +152,7 @@ but an emulator is still much slower than a phone, and the 80 ms of `'frame'` ca
 </p>
 
 This is a recorded scan of the test label: each code comes back with its format and the place where
-the engine measured it. [`ScanReport`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/bindings/flutter/lib/report.dart) is fully typed:
+the engine measured it. [`ScanReport`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/bindings/flutter/lib/report.dart) is fully typed:
 
 | Member | Meaning |
 |---|---|
@@ -227,10 +227,10 @@ installed `qrscan` command and hand you its report.
 
 ## Documentation and license
 
-[Flutter guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/flutter.mdx) ·
+[Flutter guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/flutter.mdx) ·
 [Example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example) ·
-[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/SECURITY.md) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);

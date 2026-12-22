@@ -21,7 +21,7 @@ Download a test label that holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 ```
 
 Save this as `scan.py`:
@@ -238,16 +238,16 @@ installed `qrscan` command and hand you its report.
 ## Documentation and license
 
 [Documentation](https://qrcode-barcode-scanner.readthedocs.io/) ·
-[Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/python.mdx) ·
-[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) ·
+[Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/python.mdx) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) ·
 [Notebook example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) ·
 [Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/SECURITY.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 Releases up to 0.9.0 were published as `qrcode-ai-scanner`. To change over, uninstall that package,
 install this one and import `qrcode_barcode_scanner`; the functions and the report keep their names.
-The [migration guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/guides/migrate-to-qrcode-barcode-scanner.mdx) has the
+The [migration guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/guides/migrate-to-qrcode-barcode-scanner.mdx) has the
 details.
 
 The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);

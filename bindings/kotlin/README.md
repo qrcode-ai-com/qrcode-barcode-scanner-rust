@@ -23,13 +23,13 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0")
+    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")
 }
 ```
 
 ## Scan an image
 
-Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png),
+Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png),
 which holds a QR code and a Code 128 barcode, as `app/src/main/assets/label.png`. Then, off the main
 thread:
 
@@ -89,9 +89,9 @@ How do I scan QR codes and barcodes from a Bitmap or a camera frame in an Androi
 
 ## Install notes
 
-JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.0
+JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1
 
-- Write the version without a `v`. JitPack treats `v0.14.0` as another build of the same tag.
+- Write the version without a `v`. JitPack treats `v0.14.1` as another build of the same tag.
 - A [clean Android project](../../tests/consumers/jitpack-android/) installs the AAR from jitpack.io
   with that one line and scans on an emulator, in a debug build and in an R8-minified build.
 - Android 5.0 (API 21) is the minimum. The AAR holds the library for `arm64-v8a`, `armeabi-v7a`,
@@ -119,7 +119,7 @@ val json = scanFrame(rgba, width.toUInt(), height.toUInt())
 | `retail` | `"mode1"`, `"mode2"` or `"mode3"` groups GS1 codes by product number, the way a checkout scanner sends them. |
 
 A refused image or option throws a `ScanBindingException`. For a fault of the scan itself, the message
-ends with a code such as `[QRS-001]`, explained in the [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
+ends with a code such as `[QRS-001]`, explained in the [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx).
 
 ## What it returns
 
@@ -144,7 +144,7 @@ other package of this scanner returns:
 
 If you decode it with `kotlinx.serialization`, use `Json { ignoreUnknownKeys = true }`: new versions
 add keys. When `content.charset` is `"unknown"`, use the bytes in `content.raw` (base64) instead of
-the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field.
+the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field.
 
 ## What it reads
 

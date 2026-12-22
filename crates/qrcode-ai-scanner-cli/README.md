@@ -30,7 +30,7 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 
 ```sh
 curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 qrscan label.png | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 
@@ -107,7 +107,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | `--retail mode1` | Groups GS1 codes by product number, the way a checkout scanner sends them. |
 | `--capabilities` | Lists the formats and readers built into this copy of `qrscan`. |
 
-The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/cli.mdx) covers every option, transparent images
+The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/cli.mdx) covers every option, transparent images
 and GS1 modes included.
 
 ## Exit codes
@@ -136,7 +136,7 @@ result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
 This is a recorded scan of the test label. `detections` holds one entry for each distinct content.
 Two printed copies of the same code are one entry with two `occurrences`, each with its measured
 position. A linear barcode can have two end points instead of four corners. The
-[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field.
+[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field.
 
 The quality score is a software measurement of a QR code. It does not replace a hardware verifier.
 `qrscan` never opens a link that it decodes.

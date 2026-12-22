@@ -30,7 +30,7 @@ for (const { symbology, content } of report.detections) {
 }
 ```
 
-With the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png), which holds a QR code and a Code 128 barcode, the console shows:
+With the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png), which holds a QR code and a Code 128 barcode, the console shows:
 
 ```text
 qr_code https://qrc-ai.com/76xMa
@@ -79,7 +79,7 @@ Save this as an HTML file, serve it from any web server, and choose an image:
 <pre id="codes"></pre>
 
 <script type="module">
-  import { loadScanner } from 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js';
+  import { loadScanner } from 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto.js';
 
   const scanner = await loadScanner();
   document.querySelector('#image').addEventListener('change', async ({ target }) => {
@@ -91,8 +91,8 @@ Save this as an HTML file, serve it from any web server, and choose an image:
 </script>
 ```
 
-The same module is on [UNPKG](https://unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto.js)
-and on [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/auto). Keep
+The same module is on [UNPKG](https://unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto.js)
+and on [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto). Keep
 the full version in the address: without it, a CDN can answer with the script of one release and
 the `.wasm` file of another, which may not load together. Keep `type="module"` too: the package
 holds ES modules only, so a classic `<script src="…">` tag stops with a syntax error.
@@ -127,7 +127,7 @@ Three more parts are in the package when you need them:
 | `/camera-overlay` | `createCameraOverlay` outlines each code over the video, lets the visitor pick one and shows its exact text, with Copy and Open buttons. |
 | `/destination` | Reports where a scanned link leads, only when your code asks. It never says that a link is safe. |
 
-The [browser guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/wasm.mdx#camera-capture-and-visual-selection) explains
+The [browser guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/wasm.mdx#camera-capture-and-visual-selection) explains
 each option, with labels, colors, keyboard use and server setup. An Aztec code is read only when it
 covers the center of the frame, so ask people to center it.
 
@@ -213,7 +213,7 @@ retryButton.addEventListener('click', async () => {
 
 If your site sends a Content Security Policy, `script-src` needs `'wasm-unsafe-eval'` and
 `connect-src` needs the origin that serves the `.wasm` file. The
-[loader reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/wasm.mdx#automatic-initialization) lists every error
+[loader reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/wasm.mdx#automatic-initialization) lists every error
 code and the WebAssembly features the module uses. It does not use SIMD.
 
 ## Try the examples of the package
@@ -225,7 +225,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory node_modules/@qrcode-ai
 Open `http://127.0.0.1:8000/examples/headless.html` to scan an image, or
 `http://127.0.0.1:8000/examples/camera.html` to scan with the camera and see the overlay. A page
 opened from a `file://` address cannot start a module worker. The
-[examples guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/crates/qrcode-ai-scanner-wasm/examples/README.md) explains the
+[examples guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/crates/qrcode-ai-scanner-wasm/examples/README.md) explains the
 worker's messages, a strict Content Security Policy and server rendering. There is also a
 [live demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/).
 
@@ -250,7 +250,7 @@ the engine measured it.
 | `hints` | What would make the QR code easier to scan. |
 | `trace.budget_exhausted` | `true` when the time limit stopped the search before its end. |
 
-The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field, and TypeScript types
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field, and TypeScript types
 are included. The score is a software measurement for QR codes; it does not replace a hardware
 barcode verifier.
 

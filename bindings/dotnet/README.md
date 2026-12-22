@@ -13,7 +13,7 @@ dotnet add package QRCodeAI.QRCodeBarcodeScanner
 Download a test label that holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 ```
 
 Put this in `Program.cs`:
@@ -102,7 +102,7 @@ var report = Scanner.Scan(image, new ScanOptions
 | `ScoreSkipAxes`, `ScoreSkipChecks`, `ScorePreset` | Which QR quality tests are left out. A preset and skipped axes cannot be given together. |
 | `AlphaBackground`, `AlphaPalette` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
 
-The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/02-profiles.md) gives the values each one takes.
+The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/02-profiles.md) gives the values each one takes.
 
 ## Read the report
 
@@ -120,7 +120,7 @@ the engine measured it.
 | `Json` | The whole report as the engine wrote it, with positions, quality hints and the trace. |
 | `EngineVersion` | The engine that wrote the report. |
 
-The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field of `Json`. The score is
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field of `Json`. The score is
 a software measurement for QR codes; it does not replace a hardware barcode verifier. A code can hold
 any text, so check a link before your application follows it.
 
@@ -134,7 +134,7 @@ Every refusal is a `ScanException`, whose message says what is wrong.
 | `UnknownAlphaBackground`, `UnknownPaletteColor`, `UnknownScorePreset`, `UnknownStressAxis`, `UnknownScoreCheck`, `PaletteTooLarge`, `ScorePresetConflict` | An option holds a value the engine does not know, or two options that cannot go together. | `null` |
 | `EngineFault` | A fault inside the engine itself, not a refusal of your input. | `null` |
 
-The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) explains each code.
+The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) explains each code.
 
 ## What it reads
 
@@ -187,7 +187,7 @@ and imply no endorsement.
 
 ## Documentation and license
 
-[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/SECURITY.md) ·
+[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
