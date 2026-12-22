@@ -198,10 +198,10 @@
       "made": "e7dd2a9e6a4786df33c9bce193b0959de737745afe478be01bbd866f523474e7"
     },
     "assets/http.webp": {
-      "from": "distribution/http/media/upload-page.png",
-      "region": [0.083, 0.0, 0.916],
+      "from": "distribution/http/media/upload-page.webp",
+      "region": [0.0, 0.05, 1.0],
       "size": [720, 450],
-      "made": "7c6171de6d202852eba24a82c94b3bf5bec80cee48e031ffd8b4ae9af2db3e4e"
+      "made": "cffe2cbf7081e53a4fef9fc759d700559152ef0ca839147b3140e06692f4ffba"
     }
   },
   "skill": {
