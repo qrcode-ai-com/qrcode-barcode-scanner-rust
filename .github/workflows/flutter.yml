@@ -155,6 +155,9 @@ jobs:
         run: |
           dart pub get --enforce-lockfile
           dart run bin/pana_license_check.dart /tmp/flutter-validation/bindings/flutter
+      # pub.dev takes 10 points from a package with one unformatted file.
+      - name: Dart files follow the Dart formatter
+        run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       - name: supply the candidate goldens outside the pub package
         working-directory: .

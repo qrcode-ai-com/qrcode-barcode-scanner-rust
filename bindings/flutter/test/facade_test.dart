@@ -74,40 +74,47 @@ void main() {
   });
 
   group('budgetMs', () {
-    test('unset keeps the profile default: no budget crosses the bridge',
-        () async {
-      await QrcodeAiScanner.scan(image);
-      await QrcodeAiScanner.scanFrame(frame, 2, 3);
-      expect(api.calls, [
-        {'call': 'scan', 'bytes': 4, 'profile': 'full', 'budgetMs': null},
-        {
-          'call': 'scanFrame',
-          'bytes': 24,
-          'width': 2,
-          'height': 3,
-          'profile': 'frame',
-          'budgetMs': null,
-        },
-      ]);
-    }, skip: skipReason);
+    test(
+      'unset keeps the profile default: no budget crosses the bridge',
+      () async {
+        await QrcodeAiScanner.scan(image);
+        await QrcodeAiScanner.scanFrame(frame, 2, 3);
+        expect(api.calls, [
+          {'call': 'scan', 'bytes': 4, 'profile': 'full', 'budgetMs': null},
+          {
+            'call': 'scanFrame',
+            'bytes': 24,
+            'width': 2,
+            'height': 3,
+            'profile': 'frame',
+            'budgetMs': null,
+          },
+        ]);
+      },
+      skip: skipReason,
+    );
 
-    test('0 (unbounded) and the largest admitted budget cross unchanged',
-        () async {
-      await QrcodeAiScanner.scan(image, profile: 'fast', budgetMs: 0);
-      await QrcodeAiScanner.scan(image, budgetMs: 4294967295);
-      await QrcodeAiScanner.scanFrame(frame, 2, 3, budgetMs: 80);
-      expect(api.calls.map((c) => c['budgetMs']).toList(), [
-        BigInt.zero,
-        BigInt.from(4294967295),
-        BigInt.from(80),
-      ]);
-      expect(api.calls.first['profile'], 'fast');
-    }, skip: skipReason);
+    test(
+      '0 (unbounded) and the largest admitted budget cross unchanged',
+      () async {
+        await QrcodeAiScanner.scan(image, profile: 'fast', budgetMs: 0);
+        await QrcodeAiScanner.scan(image, budgetMs: 4294967295);
+        await QrcodeAiScanner.scanFrame(frame, 2, 3, budgetMs: 80);
+        expect(api.calls.map((c) => c['budgetMs']).toList(), [
+          BigInt.zero,
+          BigInt.from(4294967295),
+          BigInt.from(80),
+        ]);
+        expect(api.calls.first['profile'], 'fast');
+      },
+      skip: skipReason,
+    );
 
     test('a budget above the maximum is left to the core', () async {
       // The facade does not clamp or pre-check the maximum: the value
       // reaches the core, whose QRS-006 error comes back unchanged.
-      const refusal = 'invalid option `budget_ms`: 4294967296 ms is above the '
+      const refusal =
+          'invalid option `budget_ms`: 4294967296 ms is above the '
           'maximum 4294967295 ms (no budget = unbounded) [QRS-006]';
       api.error = refusal;
       await expectLater(
@@ -120,15 +127,19 @@ void main() {
     test('a negative budget throws a RangeError before the bridge', () async {
       await expectLater(
         QrcodeAiScanner.scan(image, budgetMs: -1),
-        throwsA(isA<RangeError>()
-            .having((e) => e.name, 'name', 'budgetMs')
-            .having((e) => e.invalidValue, 'invalidValue', -1)),
+        throwsA(
+          isA<RangeError>()
+              .having((e) => e.name, 'name', 'budgetMs')
+              .having((e) => e.invalidValue, 'invalidValue', -1),
+        ),
       );
       await expectLater(
         QrcodeAiScanner.scanFrame(frame, 2, 3, budgetMs: -80),
-        throwsA(isA<RangeError>()
-            .having((e) => e.name, 'name', 'budgetMs')
-            .having((e) => e.invalidValue, 'invalidValue', -80)),
+        throwsA(
+          isA<RangeError>()
+              .having((e) => e.name, 'name', 'budgetMs')
+              .having((e) => e.invalidValue, 'invalidValue', -80),
+        ),
       );
       expect(api.calls, isEmpty);
     });

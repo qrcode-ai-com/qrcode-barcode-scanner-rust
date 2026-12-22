@@ -14,8 +14,9 @@ import 'package:qr_barcode_scanner/report.dart';
 void main() {
   final examples = Directory('../../spec/examples');
   final hasGoldens = examples.existsSync();
-  final skipReason =
-      hasGoldens ? null : 'spec/examples goldens absent (run from the repo)';
+  final skipReason = hasGoldens
+      ? null
+      : 'spec/examples goldens absent (run from the repo)';
 
   ScanReport golden(String name) =>
       ScanReport.parse(File('${examples.path}/$name').readAsStringSync());
@@ -139,84 +140,107 @@ void main() {
     test('gs1 requisites: absent key → empty, listed ones kept', () {
       String report(String payload) =>
           '{"detections":[{"symbology":"code128","content":{"text":"x","raw":"eA==","charset":"utf8","fnc1":"first"},"payload":$payload,"corners":null,"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
-      final none = ScanReport.parse(report(
-              '{"kind":"gs1","elements":[{"ai":"00","value":"106141411234567897"}],"gtin":null,"conformant":true,"issues":[]}'))
-          .detections
-          .single
-          .payload as PayloadGs1;
+      final none =
+          ScanReport.parse(
+                report(
+                  '{"kind":"gs1","elements":[{"ai":"00","value":"106141411234567897"}],"gtin":null,"conformant":true,"issues":[]}',
+                ),
+              ).detections.single.payload
+              as PayloadGs1;
       expect(none.conformant, isTrue);
       expect(none.requisites, isEmpty);
       const open =
           'AI (37) requires (00): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)';
-      final label = ScanReport.parse(report(
-              '{"kind":"gs1","elements":[{"ai":"02","value":"09506000134352"},{"ai":"37","value":"024"}],"gtin":null,"conformant":true,"issues":[],"requisites":["$open"]}'))
-          .detections
-          .single
-          .payload as PayloadGs1;
+      final label =
+          ScanReport.parse(
+                report(
+                  '{"kind":"gs1","elements":[{"ai":"02","value":"09506000134352"},{"ai":"37","value":"024"}],"gtin":null,"conformant":true,"issues":[],"requisites":["$open"]}',
+                ),
+              ).detections.single.payload
+              as PayloadGs1;
       expect(label.conformant, isTrue);
       expect(label.issues, isEmpty);
       expect(label.requisites, [open]);
     });
 
-    test('gs1 restricted circulation: absent → null, scopes read, unknown kept',
-        () {
-      String report(String payload) =>
-          '{"detections":[{"symbology":"ean13","content":{"text":"2012345000001","raw":"MjAxMjM0NTAwMDAwMQ==","charset":"utf8"},"payload":$payload,"corners":null,"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
-      PayloadGs1 gs1(String extra) => ScanReport.parse(report(
-              '{"kind":"gs1","elements":[{"ai":"01","value":"02012345000001"}],"gtin":"02012345000001"$extra,"conformant":true,"issues":[]}'))
-          .detections
-          .single
-          .payload as PayloadGs1;
-      expect(gs1('').restrictedCirculation, isNull);
-      expect(gs1(',"restricted_circulation":"region"').restrictedCirculation,
-          RestrictedCirculation.region);
-      expect(gs1(',"restricted_circulation":"company"').restrictedCirculation,
-          RestrictedCirculation.company);
-      expect(gs1(',"restricted_circulation":"elsewhere"').restrictedCirculation,
-          RestrictedCirculation.unknown);
-      final rcn = gs1(',"restricted_circulation":"region"');
-      expect(rcn.gtin, '02012345000001');
-      expect(rcn.conformant, isTrue);
-      expect(rcn.digitalLink, isNull);
-    });
+    test(
+      'gs1 restricted circulation: absent → null, scopes read, unknown kept',
+      () {
+        String report(String payload) =>
+            '{"detections":[{"symbology":"ean13","content":{"text":"2012345000001","raw":"MjAxMjM0NTAwMDAwMQ==","charset":"utf8"},"payload":$payload,"corners":null,"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
+        PayloadGs1 gs1(String extra) =>
+            ScanReport.parse(
+                  report(
+                    '{"kind":"gs1","elements":[{"ai":"01","value":"02012345000001"}],"gtin":"02012345000001"$extra,"conformant":true,"issues":[]}',
+                  ),
+                ).detections.single.payload
+                as PayloadGs1;
+        expect(gs1('').restrictedCirculation, isNull);
+        expect(
+          gs1(',"restricted_circulation":"region"').restrictedCirculation,
+          RestrictedCirculation.region,
+        );
+        expect(
+          gs1(',"restricted_circulation":"company"').restrictedCirculation,
+          RestrictedCirculation.company,
+        );
+        expect(
+          gs1(',"restricted_circulation":"elsewhere"').restrictedCirculation,
+          RestrictedCirculation.unknown,
+        );
+        final rcn = gs1(',"restricted_circulation":"region"');
+        expect(rcn.gtin, '02012345000001');
+        expect(rcn.conformant, isTrue);
+        expect(rcn.digitalLink, isNull);
+      },
+    );
 
-    test('gs1 digital link keys: absent → null or empty, present ones kept',
-        () {
+    test('gs1 digital link keys: absent → null or empty, present ones kept', () {
       String report(String payload) =>
           '{"detections":[{"symbology":"qr_code","content":{"text":"x","raw":"eA==","charset":"utf8"},"payload":$payload,"corners":null,"meta":{"version":1,"ec_level":"m","mask":0,"modules":21,"inverted":false},"engines":["rxing"]}],"score":null,"hints":[],"trace":{"stages":[],"engine_panics":0,"total_ms":0},"versions":{"scanner":"0.3.0","pipeline":1,"score_contract":3}}';
-      final gs1 = ScanReport.parse(report(
-              '{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352"}'))
-          .detections
-          .single
-          .payload as PayloadGs1;
+      final gs1 =
+          ScanReport.parse(
+                report(
+                  '{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"digital_link":"https://id.gs1.org/01/09506000134352"}',
+                ),
+              ).detections.single.payload
+              as PayloadGs1;
       expect(gs1.digitalLink, 'https://id.gs1.org/01/09506000134352');
-      final older = ScanReport.parse(report(
-              '{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[]}'))
-          .detections
-          .single
-          .payload as PayloadGs1DigitalLink;
+      final older =
+          ScanReport.parse(
+                report(
+                  '{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[]}',
+                ),
+              ).detections.single.payload
+              as PayloadGs1DigitalLink;
       expect(older.elementString, isNull);
       expect(older.canonical, isNull);
       expect(older.ignored, isEmpty);
       expect(older.compressed, isFalse);
-      final dl = ScanReport.parse(report(
-              '{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352?src=mail","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352","ignored":["src=mail"]}'))
-          .detections
-          .single
-          .payload as PayloadGs1DigitalLink;
+      final dl =
+          ScanReport.parse(
+                report(
+                  '{"kind":"gs1_digital_link","url":"https://example.com/01/09506000134352?src=mail","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":true,"issues":[],"element_string":"0109506000134352","canonical":"https://id.gs1.org/01/09506000134352","ignored":["src=mail"]}',
+                ),
+              ).detections.single.payload
+              as PayloadGs1DigitalLink;
       expect(dl.elementString, '0109506000134352');
       expect(dl.canonical, 'https://id.gs1.org/01/09506000134352');
       expect(dl.ignored, ['src=mail']);
-      final compressed = ScanReport.parse(report(
-              '{"kind":"gs1_digital_link","url":"https://example.com/exMBZFlvQMDly-mRqD?src=mail","elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}],"gtin":null,"conformant":false,"issues":["x"],"ignored":["src=mail"],"compressed":true}'))
-          .detections
-          .single
-          .payload as PayloadGs1DigitalLink;
+      final compressed =
+          ScanReport.parse(
+                report(
+                  '{"kind":"gs1_digital_link","url":"https://example.com/exMBZFlvQMDly-mRqD?src=mail","elements":[{"ai":"01","value":"09528765123457"},{"ai":"21","value":"123456789123"}],"gtin":null,"conformant":false,"issues":["x"],"ignored":["src=mail"],"compressed":true}',
+                ),
+              ).detections.single.payload
+              as PayloadGs1DigitalLink;
       expect(compressed.compressed, isTrue);
       expect(compressed.gtin, isNull);
       expect(compressed.requisites, isEmpty);
-      expect(compressed.elements.map((e) => '${e.ai}=${e.value}'),
-          ['01=09528765123457', '21=123456789123']);
+      expect(compressed.elements.map((e) => '${e.ai}=${e.value}'), [
+        '01=09528765123457',
+        '21=123456789123',
+      ]);
       expect(compressed.elementString, isNull);
       expect(compressed.canonical, isNull);
       expect(compressed.ignored, ['src=mail']);
@@ -225,8 +249,9 @@ void main() {
 
   group('budget flag (spec/02 § Budget semantics)', () {
     ScanReport withTrace(String trace) => ScanReport.parse(
-        '{"detections":[],"score":null,"hints":[],"trace":$trace,'
-        '"versions":{"scanner":"0.9.0","pipeline":3,"score_contract":5}}');
+      '{"detections":[],"score":null,"hints":[],"trace":$trace,'
+      '"versions":{"scanner":"0.9.0","pipeline":3,"score_contract":5}}',
+    );
 
     test('an older report without the flag reads as unknown, never final', () {
       final r = withTrace('{"stages":[],"engine_panics":0,"total_ms":0}');
@@ -235,24 +260,28 @@ void main() {
 
     test('a cut and a final report keep their flag', () {
       final cut = withTrace(
-          '{"stages":[],"engine_panics":0,"total_ms":0,"budget_exhausted":true}');
+        '{"stages":[],"engine_panics":0,"total_ms":0,"budget_exhausted":true}',
+      );
       expect(cut.trace.budgetExhausted, isTrue);
       final whole = withTrace(
-          '{"stages":[],"engine_panics":0,"total_ms":0,"budget_exhausted":false}');
+        '{"stages":[],"engine_panics":0,"total_ms":0,"budget_exhausted":false}',
+      );
       expect(whole.trace.budgetExhausted, isFalse);
     });
   });
 
   group('occurrences and saturation (spec/01 § Occurrences)', () {
-    const detection = '"symbology":"code128",'
+    const detection =
+        '"symbology":"code128",'
         '"content":{"text":"STOCK-4827","raw":"U1RPQ0stNDgyNw==","charset":"utf8"},'
         '"payload":{"kind":"text"},"corners":null,'
         '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
         '"engines":["rxing"]';
     const bare = '{"stages":[],"engine_panics":0,"total_ms":0}';
     ScanReport report(String occurrences, String trace) => ScanReport.parse(
-        '{"detections":[{$detection$occurrences}],"score":null,"hints":[],'
-        '"trace":$trace,"versions":{"scanner":"0.11.0","pipeline":5,"score_contract":5}}');
+      '{"detections":[{$detection$occurrences}],"score":null,"hints":[],'
+      '"trace":$trace,"versions":{"scanner":"0.11.0","pipeline":5,"score_contract":5}}',
+    );
 
     test('an older report has neither: unknown, never empty or false', () {
       final r = report('', bare);
@@ -261,14 +290,17 @@ void main() {
       expect(r.trace.formats, isNull);
     });
 
-    test('a restricted scan names its symbologies; a newer one is unknown',
-        () {
+    test('a restricted scan names its symbologies; a newer one is unknown', () {
       final r = report(
-          '',
-          '{"stages":[],"engine_panics":0,"total_ms":0,'
-              '"formats":["qr_code","code128","future_code"]}');
-      expect(r.trace.formats,
-          [Symbology.qrCode, Symbology.code128, Symbology.unknown]);
+        '',
+        '{"stages":[],"engine_panics":0,"total_ms":0,'
+            '"formats":["qr_code","code128","future_code"]}',
+      );
+      expect(r.trace.formats, [
+        Symbology.qrCode,
+        Symbology.code128,
+        Symbology.unknown,
+      ]);
     });
 
     test('DataBar Limited has its own label', () {
@@ -278,11 +310,12 @@ void main() {
 
     test('two printed copies are one detection with two occurrences', () {
       final r = report(
-          ',"occurrences":['
-          '{"geometry":{"kind":"segment","points":[{"x":64.5,"y":60.5},{"x":427.5,"y":60.5}],"reader":"rxing"}},'
-          '{"geometry":{"kind":"segment","points":[{"x":64.5,"y":240.5},{"x":427.5,"y":240.5}],"reader":"rxing"}}]',
-          '{"stages":[],"engine_panics":0,"total_ms":0,"budget_exhausted":false,'
-          '"saturation":{"reads":false,"detections":false,"occurrences":true}}');
+        ',"occurrences":['
+            '{"geometry":{"kind":"segment","points":[{"x":64.5,"y":60.5},{"x":427.5,"y":60.5}],"reader":"rxing"}},'
+            '{"geometry":{"kind":"segment","points":[{"x":64.5,"y":240.5},{"x":427.5,"y":240.5}],"reader":"rxing"}}]',
+        '{"stages":[],"engine_panics":0,"total_ms":0,"budget_exhausted":false,'
+            '"saturation":{"reads":false,"detections":false,"occurrences":true}}',
+      );
       final occurrences = r.detections.single.occurrences!;
       expect(occurrences, hasLength(2));
       final second = occurrences[1].geometry;
@@ -295,10 +328,11 @@ void main() {
 
     test('unavailable has no reader; a newer kind reads as unknown', () {
       final r = report(
-          ',"occurrences":['
-          '{"geometry":{"kind":"unavailable","points":[],"reader":null}},'
-          '{"geometry":{"kind":"future_kind","points":[{"x":1,"y":2}],"reader":"rqrr"}}]',
-          bare);
+        ',"occurrences":['
+        '{"geometry":{"kind":"unavailable","points":[],"reader":null}},'
+        '{"geometry":{"kind":"future_kind","points":[{"x":1,"y":2}],"reader":"rqrr"}}]',
+        bare,
+      );
       final occurrences = r.detections.single.occurrences!;
       expect(occurrences[0].geometry.kind, GeometryKind.unavailable);
       expect(occurrences[0].geometry.points, isEmpty);
@@ -330,72 +364,77 @@ void main() {
 
     test('eci entries, an unlocated declaration and fnc1 on the wire', () {
       DecodedContent content(String json) => ScanReport.parse(
-              '{"detections":[{"symbology":"qr_code","content":$json,'
-              '"payload":{"kind":"text"},"corners":null,'
-              '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
-              '"engines":["rxing"]}],"score":null,"hints":[],'
-              '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-              '"versions":{"scanner":"0.9.0","pipeline":3,"score_contract":5}}')
-          .detections
-          .single
-          .content;
+        '{"detections":[{"symbology":"qr_code","content":$json,'
+        '"payload":{"kind":"text"},"corners":null,'
+        '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
+        '"engines":["rxing"]}],"score":null,"hints":[],'
+        '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
+        '"versions":{"scanner":"0.9.0","pipeline":3,"score_contract":5}}',
+      ).detections.single.content;
       final declared = content(
-          '{"text":"Ą€","raw":"oeKCrA==","charset":"eci","eci":[{"designator":4,"start":0},{"designator":26,"start":1}]}');
+        '{"text":"Ą€","raw":"oeKCrA==","charset":"eci","eci":[{"designator":4,"start":0},{"designator":26,"start":1}]}',
+      );
       expect(declared.charset, Charset.eci);
       expect(declared.eci!.map((e) => [e.designator, e.start]).toList(), [
         [4, 0],
-        [26, 1]
+        [26, 1],
       ]);
       final unlocated = content(
-          '{"text":"\\ufffd","raw":"oQ==","charset":"unknown","eci":[],"fnc1":"first"}');
+        '{"text":"\\ufffd","raw":"oQ==","charset":"unknown","eci":[],"fnc1":"first"}',
+      );
       expect(unlocated.eci, isEmpty);
       expect(unlocated.charset.isLossy, isTrue);
       expect(unlocated.fnc1, Fnc1Position.first);
-      final unmarked =
-          content('{"text":"日本中文","raw":"k/qWe9bQzsQ=","charset":"unknown"}');
+      final unmarked = content(
+        '{"text":"日本中文","raw":"k/qWe9bQzsQ=","charset":"unknown"}',
+      );
       expect(unmarked.eci, isNull);
       expect(unmarked.charset, Charset.unknown);
       final aim = content(
-          '{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}');
+        '{"text":"37abc","raw":"MzdhYmM=","charset":"utf8","fnc1":"second"}',
+      );
       expect(aim.fnc1, Fnc1Position.second);
     });
 
     test('the symbology identifier reads verbatim; anything else is null', () {
       DecodedContent content(String json) => ScanReport.parse(
-              '{"detections":[{"symbology":"qr_code","content":$json,'
-              '"payload":{"kind":"text"},"corners":null,'
-              '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
-              '"engines":["rxing"]}],"score":null,"hints":[],'
-              '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-              '"versions":{"scanner":"0.14.0","pipeline":5,"score_contract":6}}')
-          .detections
-          .single
-          .content;
+        '{"detections":[{"symbology":"qr_code","content":$json,'
+        '"payload":{"kind":"text"},"corners":null,'
+        '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
+        '"engines":["rxing"]}],"score":null,"hints":[],'
+        '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
+        '"versions":{"scanner":"0.14.0","pipeline":5,"score_contract":6}}',
+      ).detections.single.content;
       final gs1 = content(
-          '{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}');
+        '{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}',
+      );
       expect(gs1.symbologyIdentifier, ']Q3');
       expect(gs1.fnc1, Fnc1Position.first);
       final notString = content(
-          '{"text":"x","raw":"eA==","charset":"utf8","symbology_identifier":3}');
+        '{"text":"x","raw":"eA==","charset":"utf8","symbology_identifier":3}',
+      );
       expect(notString.symbologyIdentifier, isNull);
     });
   });
 
   group('retail transmission (spec/01 § Retail)', () {
     ScanReport withRetail(String retail) => ScanReport.parse(
-        '{"detections":[],"score":null,"hints":[],'
-        '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-        '"versions":{"scanner":"0.14.0","pipeline":5,"score_contract":6}$retail}');
+      '{"detections":[],"score":null,"hints":[],'
+      '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
+      '"versions":{"scanner":"0.14.0","pipeline":5,"score_contract":6}$retail}',
+    );
 
     test('a report without the option has no retail block', () {
       expect(withRetail('').retail, isNull);
     });
 
     test('a pack of two symbols reads every key', () {
-      final r = withRetail(',"retail":{"mode":"mode2","gtin_conflict":false,'
-          '"packs":[{"gtin":"09506000134352","gtin_native":"9506000134352",'
-          '"members":[0,1],"source":0,"syntax":"element_string",'
-          '"data":"010950600013435210L4827\\u001d17271231"}]}');
+      final r = withRetail(
+        ',"retail":{"mode":"mode2","gtin_conflict":false,'
+        '"packs":[{"gtin":"09506000134352","gtin_native":"9506000134352",'
+        '"members":[0,1],"source":0,"syntax":"element_string",'
+        '"data":"010950600013435210L4827\\u001d17271231"}]}',
+      );
       final retail = r.retail!;
       expect(retail.mode, RetailMode.mode2);
       expect(retail.gtinConflict, isFalse);
@@ -413,33 +452,41 @@ void main() {
     });
 
     test('mode 3 reads labels, transmissions and the set-aside RCNs', () {
-      final r = withRetail(',"retail":{"mode":"mode3","gtin_conflict":false,'
-          '"packs":[{"gtin":"09506000134352","gtin_native":"9506000134352",'
-          '"members":[0,2],"source":0,"syntax":"element_string",'
-          '"data":"0109506000134352","label":"00000001","transmissions":['
-          '{"source":0,"syntax":"element_string","data":"0109506000134352"},'
-          '{"source":2,"syntax":"plain","data":"9506000134352"}]}],'
-          '"restricted_circulation":[{"source":1,"scope":"region",'
-          '"data":"2012345000001","label":"00000002"}]}');
+      final r = withRetail(
+        ',"retail":{"mode":"mode3","gtin_conflict":false,'
+        '"packs":[{"gtin":"09506000134352","gtin_native":"9506000134352",'
+        '"members":[0,2],"source":0,"syntax":"element_string",'
+        '"data":"0109506000134352","label":"00000001","transmissions":['
+        '{"source":0,"syntax":"element_string","data":"0109506000134352"},'
+        '{"source":2,"syntax":"plain","data":"9506000134352"}]}],'
+        '"restricted_circulation":[{"source":1,"scope":"region",'
+        '"data":"2012345000001","label":"00000002"}]}',
+      );
       final retail = r.retail!;
       expect(retail.mode, RetailMode.mode3);
       expect(retail.gtinConflict, isFalse);
       final pack = retail.packs.single;
       expect(pack.label, '00000001');
       expect(pack.transmissions.map((t) => t.source).toList(), [0, 2]);
-      expect(pack.transmissions.map((t) => t.syntax).toList(),
-          [TransmitSyntax.elementString, TransmitSyntax.plain]);
-      expect(pack.transmissions.map((t) => t.data).toList(),
-          ['0109506000134352', '9506000134352']);
+      expect(pack.transmissions.map((t) => t.syntax).toList(), [
+        TransmitSyntax.elementString,
+        TransmitSyntax.plain,
+      ]);
+      expect(pack.transmissions.map((t) => t.data).toList(), [
+        '0109506000134352',
+        '9506000134352',
+      ]);
       final rcn = retail.restrictedCirculation.single;
       expect(rcn.source, 1);
       expect(rcn.scope, RestrictedCirculation.region);
       expect(rcn.data, '2012345000001');
       expect(rcn.label, '00000002');
       // modes 1 and 2 write the set-aside list without labels
-      final one = withRetail(',"retail":{"mode":"mode1","gtin_conflict":false,'
-          '"packs":[],"restricted_circulation":[{"source":0,"scope":"company",'
-          '"data":"02345673"}]}');
+      final one = withRetail(
+        ',"retail":{"mode":"mode1","gtin_conflict":false,'
+        '"packs":[],"restricted_circulation":[{"source":0,"scope":"company",'
+        '"data":"02345673"}]}',
+      );
       final company = one.retail!.restrictedCirculation.single;
       expect(company.scope, RestrictedCirculation.company);
       expect(company.data, '02345673');
@@ -447,10 +494,12 @@ void main() {
     });
 
     test('a later mode or syntax reads as unknown; conflicts read as text', () {
-      final r = withRetail(',"retail":{"mode":"mode4","gtin_conflict":true,'
-          '"packs":[{"gtin":"09506000134352","members":[1],"source":1,'
-          '"syntax":"future_syntax","data":"09506000134352",'
-          '"conflicts":["AI (10) differs"]}]}');
+      final r = withRetail(
+        ',"retail":{"mode":"mode4","gtin_conflict":true,'
+        '"packs":[{"gtin":"09506000134352","members":[1],"source":1,'
+        '"syntax":"future_syntax","data":"09506000134352",'
+        '"conflicts":["AI (10) differs"]}]}',
+      );
       final retail = r.retail!;
       expect(retail.mode, RetailMode.unknown);
       expect(retail.gtinConflict, isTrue);
@@ -459,9 +508,12 @@ void main() {
       expect(pack.members, [1]);
       expect(pack.syntax, TransmitSyntax.unknown);
       expect(pack.conflicts, ['AI (10) differs']);
-      expect(
-          ['off', 'mode1', 'mode2', 'mode3'].map(RetailMode.from).toList(),
-          [RetailMode.off, RetailMode.mode1, RetailMode.mode2, RetailMode.mode3]);
+      expect(['off', 'mode1', 'mode2', 'mode3'].map(RetailMode.from).toList(), [
+        RetailMode.off,
+        RetailMode.mode1,
+        RetailMode.mode2,
+        RetailMode.mode3,
+      ]);
       expect(TransmitSyntax.from('plain'), TransmitSyntax.plain);
     });
   });

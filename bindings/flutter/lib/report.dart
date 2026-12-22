@@ -44,28 +44,28 @@ enum Symbology {
   unknown;
 
   static Symbology from(Object? v) => switch (v) {
-        'qr_code' => qrCode,
-        'micro_qr_code' => microQrCode,
-        'rectangular_micro_qr_code' => rectangularMicroQrCode,
-        'data_matrix' => dataMatrix,
-        'aztec' => aztec,
-        'pdf417' => pdf417,
-        'maxi_code' => maxiCode,
-        'ean13' => ean13,
-        'ean8' => ean8,
-        'upc_a' => upcA,
-        'upc_e' => upcE,
-        'code128' => code128,
-        'code39' => code39,
-        'code93' => code93,
-        'codabar' => codabar,
-        'itf' => itf,
-        'data_bar' => dataBar,
-        'data_bar_expanded' => dataBarExpanded,
-        'telepen' => telepen,
-        'data_bar_limited' => dataBarLimited,
-        _ => unknown,
-      };
+    'qr_code' => qrCode,
+    'micro_qr_code' => microQrCode,
+    'rectangular_micro_qr_code' => rectangularMicroQrCode,
+    'data_matrix' => dataMatrix,
+    'aztec' => aztec,
+    'pdf417' => pdf417,
+    'maxi_code' => maxiCode,
+    'ean13' => ean13,
+    'ean8' => ean8,
+    'upc_a' => upcA,
+    'upc_e' => upcE,
+    'code128' => code128,
+    'code39' => code39,
+    'code93' => code93,
+    'codabar' => codabar,
+    'itf' => itf,
+    'data_bar' => dataBar,
+    'data_bar_expanded' => dataBarExpanded,
+    'telepen' => telepen,
+    'data_bar_limited' => dataBarLimited,
+    _ => unknown,
+  };
 }
 
 enum EngineKind {
@@ -75,11 +75,11 @@ enum EngineKind {
   unknown;
 
   static EngineKind from(Object? v) => switch (v) {
-        'rxing' => rxing,
-        'rqrr' => rqrr,
-        'rescue' => rescue,
-        _ => unknown,
-      };
+    'rxing' => rxing,
+    'rqrr' => rqrr,
+    'rescue' => rescue,
+    _ => unknown,
+  };
 }
 
 enum EcLevel {
@@ -90,12 +90,12 @@ enum EcLevel {
   unknown;
 
   static EcLevel from(Object? v) => switch (v) {
-        'l' => l,
-        'm' => m,
-        'q' => q,
-        'h' => h,
-        _ => unknown,
-      };
+    'l' => l,
+    'm' => m,
+    'q' => q,
+    'h' => h,
+    _ => unknown,
+  };
 }
 
 /// How [DecodedContent.text] relates to [DecodedContent.raw] (spec/01 §
@@ -123,14 +123,14 @@ enum Charset {
   bool get isLossy => this == Charset.unknown;
 
   static Charset from(Object? v) => switch (v) {
-        'utf8' => utf8,
-        'shift_jis' => shiftJis,
-        'latin1' => latin1,
-        'gb18030' => gb18030,
-        'eci' => eci,
-        'unknown' => unknown,
-        _ => unrecognized,
-      };
+    'utf8' => utf8,
+    'shift_jis' => shiftJis,
+    'latin1' => latin1,
+    'gb18030' => gb18030,
+    'eci' => eci,
+    'unknown' => unknown,
+    _ => unrecognized,
+  };
 }
 
 /// FNC1 position: [first] GS1 mode; [second] AIM application mode (raw
@@ -141,10 +141,10 @@ enum Fnc1Position {
   unrecognized;
 
   static Fnc1Position from(Object? v) => switch (v) {
-        'first' => first,
-        'second' => second,
-        _ => unrecognized,
-      };
+    'first' => first,
+    'second' => second,
+    _ => unrecognized,
+  };
 }
 
 /// The 0–100 scannability band.
@@ -157,13 +157,13 @@ enum Grade {
   unknown;
 
   static Grade from(Object? v) => switch (v) {
-        'excellent' => excellent,
-        'good' => good,
-        'acceptable' => acceptable,
-        'fair' => fair,
-        'poor' => poor,
-        _ => unknown,
-      };
+    'excellent' => excellent,
+    'good' => good,
+    'acceptable' => acceptable,
+    'fair' => fair,
+    'poor' => poor,
+    _ => unknown,
+  };
 }
 
 /// ISO 15415 / UEC letter grade (A…F). Shared by `UecReport.grade`,
@@ -177,13 +177,13 @@ enum LetterGrade {
   unknown;
 
   static LetterGrade from(Object? v) => switch (v) {
-        'a' => a,
-        'b' => b,
-        'c' => c,
-        'd' => d,
-        'f' => f,
-        _ => unknown,
-      };
+    'a' => a,
+    'b' => b,
+    'c' => c,
+    'd' => d,
+    'f' => f,
+    _ => unknown,
+  };
 }
 
 enum StressAxis {
@@ -196,14 +196,14 @@ enum StressAxis {
   unknown;
 
   static StressAxis from(Object? v) => switch (v) {
-        'resolution' => resolution,
-        'blur' => blur,
-        'contrast' => contrast,
-        'perspective' => perspective,
-        'rotation' => rotation,
-        'lighting' => lighting,
-        _ => unknown,
-      };
+    'resolution' => resolution,
+    'blur' => blur,
+    'contrast' => contrast,
+    'perspective' => perspective,
+    'rotation' => rotation,
+    'lighting' => lighting,
+    _ => unknown,
+  };
 }
 
 // ─────────────────────────── helpers ───────────────────────────
@@ -268,8 +268,14 @@ class DecodedContent {
   /// Codabar (spec/01). Not part of the content identity. null = unknown
   /// (key absent).
   final String? symbologyIdentifier;
-  const DecodedContent(this.text, this.raw, this.charset,
-      [this.eci, this.fnc1, this.symbologyIdentifier]);
+  const DecodedContent(
+    this.text,
+    this.raw,
+    this.charset, [
+    this.eci,
+    this.fnc1,
+    this.symbologyIdentifier,
+  ]);
 
   factory DecodedContent.fromJson(Map<String, dynamic> j) {
     Uint8List raw;
@@ -282,12 +288,13 @@ class DecodedContent {
     final fnc1 = j['fnc1'];
     final identifier = j['symbology_identifier'];
     return DecodedContent(
-        _str(j['text']),
-        raw,
-        Charset.from(j['charset']),
-        eci is List ? _objList(eci).map(EciSegment.fromJson).toList() : null,
-        fnc1 == null ? null : Fnc1Position.from(fnc1),
-        identifier is String ? identifier : null);
+      _str(j['text']),
+      raw,
+      Charset.from(j['charset']),
+      eci is List ? _objList(eci).map(EciSegment.fromJson).toList() : null,
+      fnc1 == null ? null : Fnc1Position.from(fnc1),
+      identifier is String ? identifier : null,
+    );
   }
 }
 
@@ -300,15 +307,20 @@ class QrMeta {
   /// Symbol is photometrically inverted (light-on-dark); null when ungeometried.
   final bool? inverted;
   const QrMeta(
-      this.version, this.ecLevel, this.mask, this.modules, this.inverted);
+    this.version,
+    this.ecLevel,
+    this.mask,
+    this.modules,
+    this.inverted,
+  );
 
   factory QrMeta.fromJson(Map<String, dynamic> j) => QrMeta(
-        _int(j['version']),
-        j['ec_level'] == null ? null : EcLevel.from(j['ec_level']),
-        _int(j['mask']),
-        _int(j['modules']),
-        j['inverted'] as bool?,
-      );
+    _int(j['version']),
+    j['ec_level'] == null ? null : EcLevel.from(j['ec_level']),
+    _int(j['mask']),
+    _int(j['modules']),
+    j['inverted'] as bool?,
+  );
 }
 
 // ─────────────────────────── Payload (tagged union) ───────────────────────────
@@ -324,53 +336,56 @@ sealed class Payload {
     return switch (kind) {
       'url' => PayloadUrl(_str(j['url'])),
       'wifi' => PayloadWifi(
-          ssid: _str(j['ssid']),
-          security: _str(j['security']),
-          password: j['password'] as String?,
-          hidden: j['hidden'] == true,
-        ),
+        ssid: _str(j['ssid']),
+        security: _str(j['security']),
+        password: j['password'] as String?,
+        hidden: j['hidden'] == true,
+      ),
       'email' => PayloadEmail(
-          to: _str(j['to']),
-          subject: j['subject'] as String?,
-          body: j['body'] as String?,
-        ),
-      'sms' => PayloadSms(number: _str(j['number']), body: j['body'] as String?),
+        to: _str(j['to']),
+        subject: j['subject'] as String?,
+        body: j['body'] as String?,
+      ),
+      'sms' => PayloadSms(
+        number: _str(j['number']),
+        body: j['body'] as String?,
+      ),
       'tel' => PayloadTel(_str(j['number'])),
       'geo' => PayloadGeo(_double(j['lat']), _double(j['lon'])),
       'gs1' => PayloadGs1(
-          elements: _objList(j['elements']).map(Gs1Element.fromJson).toList(),
-          gtin: j['gtin'] as String?,
-          restrictedCirculation: j['restricted_circulation'] == null
-              ? null
-              : RestrictedCirculation.from(j['restricted_circulation']),
-          conformant: j['conformant'] == true,
-          issues: _strList(j['issues']),
-          requisites: _strList(j['requisites']),
-          digitalLink: j['digital_link'] as String?,
-        ),
+        elements: _objList(j['elements']).map(Gs1Element.fromJson).toList(),
+        gtin: j['gtin'] as String?,
+        restrictedCirculation: j['restricted_circulation'] == null
+            ? null
+            : RestrictedCirculation.from(j['restricted_circulation']),
+        conformant: j['conformant'] == true,
+        issues: _strList(j['issues']),
+        requisites: _strList(j['requisites']),
+        digitalLink: j['digital_link'] as String?,
+      ),
       'gs1_digital_link' => PayloadGs1DigitalLink(
-          url: _str(j['url']),
-          elements: _objList(j['elements']).map(Gs1Element.fromJson).toList(),
-          gtin: j['gtin'] as String?,
-          conformant: j['conformant'] == true,
-          issues: _strList(j['issues']),
-          requisites: _strList(j['requisites']),
-          elementString: j['element_string'] as String?,
-          canonical: j['canonical'] as String?,
-          ignored: _strList(j['ignored']),
-          compressed: j['compressed'] == true,
-        ),
+        url: _str(j['url']),
+        elements: _objList(j['elements']).map(Gs1Element.fromJson).toList(),
+        gtin: j['gtin'] as String?,
+        conformant: j['conformant'] == true,
+        issues: _strList(j['issues']),
+        requisites: _strList(j['requisites']),
+        elementString: j['element_string'] as String?,
+        canonical: j['canonical'] as String?,
+        ignored: _strList(j['ignored']),
+        compressed: j['compressed'] == true,
+      ),
       'me_card' => PayloadMeCard(
-          name: j['name'] as String?,
-          tel: j['tel'] as String?,
-          email: j['email'] as String?,
-          url: j['url'] as String?,
-        ),
+        name: j['name'] as String?,
+        tel: j['tel'] as String?,
+        email: j['email'] as String?,
+        url: j['url'] as String?,
+      ),
       'crypto' => PayloadCrypto(
-          scheme: _str(j['scheme']),
-          address: _str(j['address']),
-          amount: j['amount'] as String?,
-        ),
+        scheme: _str(j['scheme']),
+        address: _str(j['address']),
+        amount: j['amount'] as String?,
+      ),
       'v_card' => PayloadVCard(_str(j['raw'])),
       'v_event' => PayloadVEvent(_str(j['raw'])),
       'text' => const PayloadText(),
@@ -392,11 +407,12 @@ class PayloadWifi implements Payload {
   final String ssid, security;
   final String? password;
   final bool hidden;
-  const PayloadWifi(
-      {required this.ssid,
-      required this.security,
-      required this.password,
-      required this.hidden});
+  const PayloadWifi({
+    required this.ssid,
+    required this.security,
+    required this.password,
+    required this.hidden,
+  });
 }
 
 class PayloadEmail implements Payload {
@@ -404,7 +420,11 @@ class PayloadEmail implements Payload {
   String get kind => 'email';
   final String to;
   final String? subject, body;
-  const PayloadEmail({required this.to, required this.subject, required this.body});
+  const PayloadEmail({
+    required this.to,
+    required this.subject,
+    required this.body,
+  });
 }
 
 class PayloadSms implements Payload {
@@ -461,14 +481,15 @@ class PayloadGs1 implements Payload {
   /// requires (a payment slip, 415, without its reference, 8020), and for a
   /// Restricted Circulation Number.
   final String? digitalLink;
-  const PayloadGs1(
-      {required this.elements,
-      required this.gtin,
-      this.restrictedCirculation,
-      required this.conformant,
-      required this.issues,
-      this.requisites = const [],
-      this.digitalLink});
+  const PayloadGs1({
+    required this.elements,
+    required this.gtin,
+    this.restrictedCirculation,
+    required this.conformant,
+    required this.issues,
+    this.requisites = const [],
+    this.digitalLink,
+  });
 }
 
 class PayloadGs1DigitalLink implements Payload {
@@ -509,28 +530,30 @@ class PayloadGs1DigitalLink implements Payload {
   /// ([gtin], [elementString] and [canonical] are null, [requisites] is
   /// empty).
   final bool compressed;
-  const PayloadGs1DigitalLink(
-      {required this.url,
-      required this.elements,
-      required this.gtin,
-      required this.conformant,
-      required this.issues,
-      this.requisites = const [],
-      this.elementString,
-      this.canonical,
-      this.ignored = const [],
-      this.compressed = false});
+  const PayloadGs1DigitalLink({
+    required this.url,
+    required this.elements,
+    required this.gtin,
+    required this.conformant,
+    required this.issues,
+    this.requisites = const [],
+    this.elementString,
+    this.canonical,
+    this.ignored = const [],
+    this.compressed = false,
+  });
 }
 
 class PayloadMeCard implements Payload {
   @override
   String get kind => 'me_card';
   final String? name, tel, email, url;
-  const PayloadMeCard(
-      {required this.name,
-      required this.tel,
-      required this.email,
-      required this.url});
+  const PayloadMeCard({
+    required this.name,
+    required this.tel,
+    required this.email,
+    required this.url,
+  });
 }
 
 class PayloadCrypto implements Payload {
@@ -538,8 +561,11 @@ class PayloadCrypto implements Payload {
   String get kind => 'crypto';
   final String scheme, address;
   final String? amount;
-  const PayloadCrypto(
-      {required this.scheme, required this.address, required this.amount});
+  const PayloadCrypto({
+    required this.scheme,
+    required this.address,
+    required this.amount,
+  });
 }
 
 class PayloadVCard implements Payload {
@@ -586,23 +612,29 @@ class Detection {
   /// of one content are ONE detection with two occurrences. null: a report
   /// older than pipeline 5 (unknown). Independent of [corners].
   final List<Occurrence>? occurrences;
-  const Detection(this.symbology, this.content, this.payload, this.corners,
-      this.meta, this.engines,
-      [this.occurrences]);
+  const Detection(
+    this.symbology,
+    this.content,
+    this.payload,
+    this.corners,
+    this.meta,
+    this.engines, [
+    this.occurrences,
+  ]);
 
   factory Detection.fromJson(Map<String, dynamic> j) => Detection(
-        Symbology.from(j['symbology']),
-        DecodedContent.fromJson(_obj(j['content'])),
-        Payload.fromJson(_obj(j['payload'])),
-        j['corners'] is List
-            ? (j['corners'] as List).map((c) => Point.fromJson(_obj(c))).toList()
-            : null,
-        QrMeta.fromJson(_obj(j['meta'])),
-        (j['engines'] as List? ?? const []).map(EngineKind.from).toList(),
-        j['occurrences'] is List
-            ? _objList(j['occurrences']).map(Occurrence.fromJson).toList()
-            : null,
-      );
+    Symbology.from(j['symbology']),
+    DecodedContent.fromJson(_obj(j['content'])),
+    Payload.fromJson(_obj(j['payload'])),
+    j['corners'] is List
+        ? (j['corners'] as List).map((c) => Point.fromJson(_obj(c))).toList()
+        : null,
+    QrMeta.fromJson(_obj(j['meta'])),
+    (j['engines'] as List? ?? const []).map(EngineKind.from).toList(),
+    j['occurrences'] is List
+        ? _objList(j['occurrences']).map(Occurrence.fromJson).toList()
+        : null,
+  );
 }
 
 /// What an occurrence's points are (spec/01 § Occurrences). Later versions
@@ -615,12 +647,12 @@ enum GeometryKind {
   unknown;
 
   static GeometryKind from(Object? v) => switch (v) {
-        'quad' => quad,
-        'segment' => segment,
-        'partial' => partial,
-        'unavailable' => unavailable,
-        _ => unknown,
-      };
+    'quad' => quad,
+    'segment' => segment,
+    'partial' => partial,
+    'unavailable' => unavailable,
+    _ => unknown,
+  };
 }
 
 /// What a reader measured of one symbol, in stored-pixel image coordinates
@@ -637,7 +669,8 @@ class OccurrenceGeometry {
   /// rqrr's); null exactly when [kind] is unavailable.
   final EngineKind? reader;
   const OccurrenceGeometry(this.kind, this.points, this.reader);
-  factory OccurrenceGeometry.fromJson(Map<String, dynamic> j) => OccurrenceGeometry(
+  factory OccurrenceGeometry.fromJson(Map<String, dynamic> j) =>
+      OccurrenceGeometry(
         GeometryKind.from(j['kind']),
         _objList(j['points']).map(Point.fromJson).toList(),
         j['reader'] == null ? null : EngineKind.from(j['reader']),
@@ -664,13 +697,20 @@ class AxisScore {
 
   /// The bisected knee — absent when no refinement ran.
   final String? refinedFailedAt;
-  const AxisScore(this.axis, this.passed, this.total, this.failedAt, this.refinedFailedAt);
+  const AxisScore(
+    this.axis,
+    this.passed,
+    this.total,
+    this.failedAt,
+    this.refinedFailedAt,
+  );
   factory AxisScore.fromJson(Map<String, dynamic> j) => AxisScore(
-      StressAxis.from(j['axis']),
-      _int(j['passed']) ?? 0,
-      _int(j['total']) ?? 0,
-      j['failed_at'] as String?,
-      j['refined_failed_at'] as String?);
+    StressAxis.from(j['axis']),
+    _int(j['passed']) ?? 0,
+    _int(j['total']) ?? 0,
+    j['failed_at'] as String?,
+    j['refined_failed_at'] as String?,
+  );
 }
 
 class StructuralReport {
@@ -680,11 +720,9 @@ class StructuralReport {
   final bool quietZoneOk;
   const StructuralReport(this.finderIntegrity, this.quietZoneOk);
   factory StructuralReport.fromJson(Map<String, dynamic> j) => StructuralReport(
-        (j['finder_integrity'] as List? ?? const [])
-            .map(_double)
-            .toList(),
-        j['quiet_zone_ok'] == true,
-      );
+    (j['finder_integrity'] as List? ?? const []).map(_double).toList(),
+    j['quiet_zone_ok'] == true,
+  );
 }
 
 class UecReport {
@@ -696,13 +734,17 @@ class UecReport {
   // its stream: a distrust marker (typically margin 0), not errors corrected.
   final int worstBlockErrors, worstBlockCapacity;
   const UecReport(
-      this.margin, this.grade, this.worstBlockErrors, this.worstBlockCapacity);
+    this.margin,
+    this.grade,
+    this.worstBlockErrors,
+    this.worstBlockCapacity,
+  );
   factory UecReport.fromJson(Map<String, dynamic> j) => UecReport(
-        _double(j['margin']),
-        LetterGrade.from(j['grade']),
-        _int(j['worst_block_errors']) ?? 0,
-        _int(j['worst_block_capacity']) ?? 0,
-      );
+    _double(j['margin']),
+    LetterGrade.from(j['grade']),
+    _int(j['worst_block_errors']) ?? 0,
+    _int(j['worst_block_capacity']) ?? 0,
+  );
 }
 
 class IsoParameter {
@@ -728,23 +770,24 @@ class Iso15415Report {
   /// too, so a skipped check never moves it.
   final LetterGrade overall;
   const Iso15415Report(
-      this.symbolContrast,
-      this.modulation,
-      this.axialNonuniformity,
-      this.fixedPatternDamage,
-      this.unusedErrorCorrection,
-      this.overall);
+    this.symbolContrast,
+    this.modulation,
+    this.axialNonuniformity,
+    this.fixedPatternDamage,
+    this.unusedErrorCorrection,
+    this.overall,
+  );
 
   factory Iso15415Report.fromJson(Map<String, dynamic> j) => Iso15415Report(
-        IsoParameter.fromJson(_obj(j['symbol_contrast'])),
-        IsoParameter.fromJson(_obj(j['modulation'])),
-        IsoParameter.fromJson(_obj(j['axial_nonuniformity'])),
-        IsoParameter.fromJson(_obj(j['fixed_pattern_damage'])),
-        j['unused_error_correction'] == null
-            ? null
-            : IsoParameter.fromJson(_obj(j['unused_error_correction'])),
-        LetterGrade.from(j['overall']),
-      );
+    IsoParameter.fromJson(_obj(j['symbol_contrast'])),
+    IsoParameter.fromJson(_obj(j['modulation'])),
+    IsoParameter.fromJson(_obj(j['axial_nonuniformity'])),
+    IsoParameter.fromJson(_obj(j['fixed_pattern_damage'])),
+    j['unused_error_correction'] == null
+        ? null
+        : IsoParameter.fromJson(_obj(j['unused_error_correction'])),
+    LetterGrade.from(j['overall']),
+  );
 }
 
 class Score {
@@ -762,22 +805,27 @@ class Score {
   /// skipped (the measured margin still caps [value]).
   final UecReport? uec;
   final Iso15415Report? iso15415;
-  const Score(this.value, this.grade, this.weightsRun, this.axes,
-      this.structural, this.uec, this.iso15415);
+  const Score(
+    this.value,
+    this.grade,
+    this.weightsRun,
+    this.axes,
+    this.structural,
+    this.uec,
+    this.iso15415,
+  );
 
   factory Score.fromJson(Map<String, dynamic> j) => Score(
-        _int(j['value']) ?? 0,
-        Grade.from(j['grade']),
-        _int(j['weights_run']) ?? 0,
-        _objList(j['axes']).map(AxisScore.fromJson).toList(),
-        j['structural'] == null
-            ? null
-            : StructuralReport.fromJson(_obj(j['structural'])),
-        j['uec'] == null ? null : UecReport.fromJson(_obj(j['uec'])),
-        j['iso15415'] == null
-            ? null
-            : Iso15415Report.fromJson(_obj(j['iso15415'])),
-      );
+    _int(j['value']) ?? 0,
+    Grade.from(j['grade']),
+    _int(j['weights_run']) ?? 0,
+    _objList(j['axes']).map(AxisScore.fromJson).toList(),
+    j['structural'] == null
+        ? null
+        : StructuralReport.fromJson(_obj(j['structural'])),
+    j['uec'] == null ? null : UecReport.fromJson(_obj(j['uec'])),
+    j['iso15415'] == null ? null : Iso15415Report.fromJson(_obj(j['iso15415'])),
+  );
 }
 
 // ─────────────────────────── alpha handling ───────────────────────────
@@ -791,12 +839,12 @@ enum AlphaMode {
   unknown;
 
   static AlphaMode from(Object? v) => switch (v) {
-        'auto' => auto,
-        'white' => white,
-        'black' => black,
-        'custom' => custom,
-        _ => unknown,
-      };
+    'auto' => auto,
+    'white' => white,
+    'black' => black,
+    'custom' => custom,
+    _ => unknown,
+  };
 }
 
 /// Placement verdict spelled by the envelope's decoded bands.
@@ -809,13 +857,13 @@ enum AlphaPlacement {
   unknown;
 
   static AlphaPlacement from(Object? v) => switch (v) {
-        'any' => any,
-        'light_only' => lightOnly,
-        'dark_only' => darkOnly,
-        'mixed' => mixed,
-        'none' => none,
-        _ => unknown,
-      };
+    'any' => any,
+    'light_only' => lightOnly,
+    'dark_only' => darkOnly,
+    'mixed' => mixed,
+    'none' => none,
+    _ => unknown,
+  };
 }
 
 /// One neutral-background decode probe of the placement envelope.
@@ -826,10 +874,8 @@ class AlphaProbe {
   /// One of the composite's reads denotes the same content as the primary.
   final bool decoded;
   const AlphaProbe(this.backgroundLuma, this.decoded);
-  factory AlphaProbe.fromJson(Map<String, dynamic> j) => AlphaProbe(
-        _int(j['background_luma']) ?? 0,
-        j['decoded'] == true,
-      );
+  factory AlphaProbe.fromJson(Map<String, dynamic> j) =>
+      AlphaProbe(_int(j['background_luma']) ?? 0, j['decoded'] == true);
 }
 
 /// One HOST-requested palette probe (`alpha_palette` config).
@@ -839,7 +885,8 @@ class AlphaPaletteProbe {
   final int backgroundLuma;
   final bool decoded;
   const AlphaPaletteProbe(this.background, this.backgroundLuma, this.decoded);
-  factory AlphaPaletteProbe.fromJson(Map<String, dynamic> j) => AlphaPaletteProbe(
+  factory AlphaPaletteProbe.fromJson(Map<String, dynamic> j) =>
+      AlphaPaletteProbe(
         _str(j['background']),
         _int(j['background_luma']) ?? 0,
         j['decoded'] == true,
@@ -859,14 +906,15 @@ class AlphaEnvelope {
   final List<AlphaPaletteProbe> palette;
   const AlphaEnvelope(this.probes, this.safeLuma, this.placement, this.palette);
   factory AlphaEnvelope.fromJson(Map<String, dynamic> j) => AlphaEnvelope(
-        _objList(j['probes']).map(AlphaProbe.fromJson).toList(),
-        [
-          for (final band in (j['safe_luma'] is List ? j['safe_luma'] as List : const []))
-            [for (final v in (band is List ? band : const [])) _int(v) ?? 0]
-        ],
-        AlphaPlacement.from(j['placement']),
-        _objList(j['palette']).map(AlphaPaletteProbe.fromJson).toList(),
-      );
+    _objList(j['probes']).map(AlphaProbe.fromJson).toList(),
+    [
+      for (final band
+          in (j['safe_luma'] is List ? j['safe_luma'] as List : const []))
+        [for (final v in (band is List ? band : const [])) _int(v) ?? 0],
+    ],
+    AlphaPlacement.from(j['placement']),
+    _objList(j['palette']).map(AlphaPaletteProbe.fromJson).toList(),
+  );
 }
 
 /// How transparency was handled — absent for opaque inputs and under
@@ -889,16 +937,22 @@ class AlphaReport {
   /// (`trace.budgetExhausted == true`), or when no probe class reads the
   /// design.
   final AlphaEnvelope? envelope;
-  const AlphaReport(this.coverage, this.contentLuma, this.mode,
-      this.background, this.fallbackUsed, this.envelope);
+  const AlphaReport(
+    this.coverage,
+    this.contentLuma,
+    this.mode,
+    this.background,
+    this.fallbackUsed,
+    this.envelope,
+  );
   factory AlphaReport.fromJson(Map<String, dynamic> j) => AlphaReport(
-        _double(j['coverage']),
-        _int(j['content_luma']) ?? 0,
-        AlphaMode.from(j['mode']),
-        _str(j['background']),
-        j['fallback_used'] == true,
-        j['envelope'] == null ? null : AlphaEnvelope.fromJson(_obj(j['envelope'])),
-      );
+    _double(j['coverage']),
+    _int(j['content_luma']) ?? 0,
+    AlphaMode.from(j['mode']),
+    _str(j['background']),
+    j['fallback_used'] == true,
+    j['envelope'] == null ? null : AlphaEnvelope.fromJson(_obj(j['envelope'])),
+  );
 }
 
 // ─────────────────────────── retail transmission ───────────────────────────
@@ -913,12 +967,12 @@ enum RetailMode {
   unknown;
 
   static RetailMode from(Object? v) => switch (v) {
-        'off' => off,
-        'mode1' => mode1,
-        'mode2' => mode2,
-        'mode3' => mode3,
-        _ => unknown,
-      };
+    'off' => off,
+    'mode1' => mode1,
+    'mode2' => mode2,
+    'mode3' => mode3,
+    _ => unknown,
+  };
 }
 
 /// Where a Restricted Circulation Number is valid (GS1 General
@@ -932,10 +986,10 @@ enum RestrictedCirculation {
   unknown;
 
   static RestrictedCirculation from(Object? v) => switch (v) {
-        'region' => region,
-        'company' => company,
-        _ => unknown,
-      };
+    'region' => region,
+    'company' => company,
+    _ => unknown,
+  };
 }
 
 /// How [RetailPack.data] is written: plain digits, or a GS1 element string
@@ -947,10 +1001,10 @@ enum TransmitSyntax {
   unknown;
 
   static TransmitSyntax from(Object? v) => switch (v) {
-        'plain' => plain,
-        'element_string' => elementString,
-        _ => unknown,
-      };
+    'plain' => plain,
+    'element_string' => elementString,
+    _ => unknown,
+  };
 }
 
 /// One item of the image: the conformant GS1 symbols that carry one GTIN,
@@ -987,9 +1041,17 @@ class RetailPack {
   /// Each AI other than (01) that two members state with different values;
   /// empty when there is none (the wire omits the key).
   final List<String> conflicts;
-  const RetailPack(this.gtin, this.gtinNative, this.members, this.source,
-      this.syntax, this.data, this.conflicts,
-      {this.label, this.transmissions = const []});
+  const RetailPack(
+    this.gtin,
+    this.gtinNative,
+    this.members,
+    this.source,
+    this.syntax,
+    this.data,
+    this.conflicts, {
+    this.label,
+    this.transmissions = const [],
+  });
   factory RetailPack.fromJson(Map<String, dynamic> j) {
     final gtinNative = j['gtin_native'];
     final members = j['members'];
@@ -1003,8 +1065,9 @@ class RetailPack {
       _str(j['data']),
       _strList(j['conflicts']),
       label: label is String ? label : null,
-      transmissions:
-          _objList(j['transmissions']).map(RetailTransmission.fromJson).toList(),
+      transmissions: _objList(
+        j['transmissions'],
+      ).map(RetailTransmission.fromJson).toList(),
     );
   }
 }
@@ -1074,16 +1137,20 @@ class RetailReport {
   /// The EAN/UPC symbols of a Restricted Circulation Number, in detection
   /// order; empty when there is none (the wire omits the key).
   final List<RetailRestricted> restrictedCirculation;
-  const RetailReport(this.mode, this.gtinConflict, this.packs,
-      {this.restrictedCirculation = const []});
+  const RetailReport(
+    this.mode,
+    this.gtinConflict,
+    this.packs, {
+    this.restrictedCirculation = const [],
+  });
   factory RetailReport.fromJson(Map<String, dynamic> j) => RetailReport(
-        RetailMode.from(j['mode']),
-        j['gtin_conflict'] == true,
-        _objList(j['packs']).map(RetailPack.fromJson).toList(),
-        restrictedCirculation: _objList(j['restricted_circulation'])
-            .map(RetailRestricted.fromJson)
-            .toList(),
-      );
+    RetailMode.from(j['mode']),
+    j['gtin_conflict'] == true,
+    _objList(j['packs']).map(RetailPack.fromJson).toList(),
+    restrictedCirculation: _objList(
+      j['restricted_circulation'],
+    ).map(RetailRestricted.fromJson).toList(),
+  );
 }
 
 // ─────────────────────────── Hint (tagged union) ───────────────────────────
@@ -1095,16 +1162,21 @@ sealed class Hint {
   factory Hint.fromJson(Map<String, dynamic> j) {
     final h = _str(j['hint']);
     return switch (h) {
-      'raise_error_correction' => HintRaiseErrorCorrection(EcLevel.from(j['current'])),
+      'raise_error_correction' => HintRaiseErrorCorrection(
+        EcLevel.from(j['current']),
+      ),
       'increase_contrast' => const HintIncreaseContrast(),
       'enlarge_modules' => const HintEnlargeModules(),
       'fix_finder_pattern' => HintFixFinderPattern(_int(j['corner']) ?? 0),
       'restore_quiet_zone' => const HintRestoreQuietZone(),
       'reduce_art_texture' => const HintReduceArtTexture(),
       'low_correction_margin' => HintLowCorrectionMargin(
-          errors: _int(j['errors']) ?? 0, capacity: _int(j['capacity']) ?? 0),
-      'alpha_background_dependent' =>
-        HintAlphaBackgroundDependent(AlphaPlacement.from(j['placement'])),
+        errors: _int(j['errors']) ?? 0,
+        capacity: _int(j['capacity']) ?? 0,
+      ),
+      'alpha_background_dependent' => HintAlphaBackgroundDependent(
+        AlphaPlacement.from(j['placement']),
+      ),
       'add_background_plate' => HintAddBackgroundPlate(_str(j['color'])),
       _ => HintUnknown(h, j),
     };
@@ -1186,13 +1258,17 @@ class StageTrace {
   final int transformsTried, detectionsFound;
   final double ms;
   const StageTrace(
-      this.stage, this.transformsTried, this.ms, this.detectionsFound);
+    this.stage,
+    this.transformsTried,
+    this.ms,
+    this.detectionsFound,
+  );
   factory StageTrace.fromJson(Map<String, dynamic> j) => StageTrace(
-        _str(j['stage']),
-        _int(j['transforms_tried']) ?? 0,
-        _double(j['ms']),
-        _int(j['detections_found']) ?? 0,
-      );
+    _str(j['stage']),
+    _int(j['transforms_tried']) ?? 0,
+    _double(j['ms']),
+    _int(j['detections_found']) ?? 0,
+  );
 }
 
 class PipelineTrace {
@@ -1214,20 +1290,24 @@ class PipelineTrace {
   /// null: every symbology was read (an unrestricted scan, or a report
   /// older than the option).
   final List<Symbology>? formats;
-  const PipelineTrace(this.stages, this.enginePanics, this.totalMs,
-      [this.budgetExhausted, this.saturation, this.formats]);
+  const PipelineTrace(
+    this.stages,
+    this.enginePanics,
+    this.totalMs, [
+    this.budgetExhausted,
+    this.saturation,
+    this.formats,
+  ]);
   factory PipelineTrace.fromJson(Map<String, dynamic> j) => PipelineTrace(
-        _objList(j['stages']).map(StageTrace.fromJson).toList(),
-        _int(j['engine_panics']) ?? 0,
-        _double(j['total_ms']),
-        j['budget_exhausted'] as bool?,
-        j['saturation'] is Map
-            ? Saturation.fromJson(_obj(j['saturation']))
-            : null,
-        j['formats'] is List
-            ? (j['formats'] as List).map(Symbology.from).toList()
-            : null,
-      );
+    _objList(j['stages']).map(StageTrace.fromJson).toList(),
+    _int(j['engine_panics']) ?? 0,
+    _double(j['total_ms']),
+    j['budget_exhausted'] as bool?,
+    j['saturation'] is Map ? Saturation.fromJson(_obj(j['saturation'])) : null,
+    j['formats'] is List
+        ? (j['formats'] as List).map(Symbology.from).toList()
+        : null,
+  );
 }
 
 /// A true flag: what that capacity left out is unknown, not absent.
@@ -1243,10 +1323,10 @@ class Saturation {
   final bool occurrences;
   const Saturation(this.reads, this.detections, this.occurrences);
   factory Saturation.fromJson(Map<String, dynamic> j) => Saturation(
-        j['reads'] == true,
-        j['detections'] == true,
-        j['occurrences'] == true,
-      );
+    j['reads'] == true,
+    j['detections'] == true,
+    j['occurrences'] == true,
+  );
 }
 
 class Versions {
@@ -1254,10 +1334,10 @@ class Versions {
   final int pipeline, scoreContract;
   const Versions(this.scanner, this.pipeline, this.scoreContract);
   factory Versions.fromJson(Map<String, dynamic> j) => Versions(
-        _str(j['scanner']),
-        _int(j['pipeline']) ?? 0,
-        _int(j['score_contract']) ?? 0,
-      );
+    _str(j['scanner']),
+    _int(j['pipeline']) ?? 0,
+    _int(j['score_contract']) ?? 0,
+  );
 }
 
 // ─────────────────────────── ScanReport ───────────────────────────
@@ -1289,20 +1369,27 @@ class ScanReport {
   /// omits the key entirely).
   final RetailReport? retail;
 
-  const ScanReport(this.detections, this.score, this.hints, this.alpha,
-      this.trace, this.versions, this.raw,
-      [this.retail]);
+  const ScanReport(
+    this.detections,
+    this.score,
+    this.hints,
+    this.alpha,
+    this.trace,
+    this.versions,
+    this.raw, [
+    this.retail,
+  ]);
 
   factory ScanReport.fromJson(Map<String, dynamic> j) => ScanReport(
-        _objList(j['detections']).map(Detection.fromJson).toList(),
-        j['score'] == null ? null : Score.fromJson(_obj(j['score'])),
-        _objList(j['hints']).map(Hint.fromJson).toList(),
-        j['alpha'] == null ? null : AlphaReport.fromJson(_obj(j['alpha'])),
-        PipelineTrace.fromJson(_obj(j['trace'])),
-        Versions.fromJson(_obj(j['versions'])),
-        j,
-        j['retail'] == null ? null : RetailReport.fromJson(_obj(j['retail'])),
-      );
+    _objList(j['detections']).map(Detection.fromJson).toList(),
+    j['score'] == null ? null : Score.fromJson(_obj(j['score'])),
+    _objList(j['hints']).map(Hint.fromJson).toList(),
+    j['alpha'] == null ? null : AlphaReport.fromJson(_obj(j['alpha'])),
+    PipelineTrace.fromJson(_obj(j['trace'])),
+    Versions.fromJson(_obj(j['versions'])),
+    j,
+    j['retail'] == null ? null : RetailReport.fromJson(_obj(j['retail'])),
+  );
 
   /// Parse a raw JSON string (what the native bindings return).
   factory ScanReport.parse(String jsonString) =>
