@@ -8,15 +8,16 @@
             no GPU, Internet on (the install and the sample need it), the original environment
             pinned, distinct tags; its id is <username>/<slug>, the slug Kaggle derives from the
             title, and code_file is a notebook beside it
-  notebook  committed without outputs; its install cell pins the one version FILE pins with
-            hashes (scripts/check-demo-notebook.py `source`); its first cell links the PyPI page
-            of that version, the source repository and the six QR Code AI pages (the two scanner
-            pages, their two Python guides, the two generators), each of the six in a sentence
-            (scripts/readme_prose.py), and holds the one Ask AI block, with a link to each of the
-            nine assistants, that no other cell holds; a code cell reads the sample from the
-            release tag of that version and one writes scan-reports/
+  notebook  committed with the outputs of one run; its install cell pins the one version FILE pins
+            with hashes (scripts/check-demo-notebook.py `source`); its first cell links the PyPI
+            page of that version, the source repository and six QR Code AI pages (the two scanner
+            pages, their two Python guides, the two generators), and its text cells the link QR
+            code generator, the Code 128 generator and the two scanner apps, each of the ten in a
+            sentence (scripts/readme_prose.py); the first cell holds the one Ask AI block, with a
+            link to each of the nine assistants, that no other cell holds; a code cell reads the
+            sample from the release tag of that version and one writes scan-reports/
 
-The six links and the Ask AI block follow the owner's Kaggle terms decision of 22 November 2026
+The links and the Ask AI block follow the owner's Kaggle terms decision of 22 November 2026
 (examples/kaggle/LISTING.md). scripts/build-readme-actions.py writes the block, and its --check
 holds the block's exact text; this checker holds that the notebook has one.
 
@@ -63,8 +64,8 @@ def judge_source(notebook, requirements):
 
 
 def judge_product(cells):
-    """The six QR Code AI links in sentences of the first cell, and its one Ask AI block. A link
-    the first cell does not show at all is judge_source's problem."""
+    """The QR Code AI links in sentences, six of them in the first cell, and the one Ask AI block.
+    A link the notebook does not show at all is judge_source's problem."""
     problems = []
     first = demo.text(cells[0]) if cells and cells[0].get("cell_type") == "markdown" else ""
     shown = set(demo.MARKDOWN_LINK.findall(first))
@@ -76,6 +77,11 @@ def judge_product(cells):
     for address in demo.links_of(PAGE_KEY):
         if address in shown and address not in in_sentences:
             problems.append(f"links: the first cell shows {address} outside a sentence")
+    later = [demo.text(cell) for cell in cells[1:] if cell.get("cell_type") == "markdown"]
+    for address in demo.more_links():
+        holding = [cell for cell in later if address in demo.MARKDOWN_LINK.findall(cell)]
+        if holding and not any(address in prose_links(cell) for cell in holding):
+            problems.append(f"links: the notebook shows {address} outside a sentence")
     start, end = first.find(actions.START), first.find(actions.END)
     if first.count(actions.START) != 1 or first.count(actions.END) != 1 or end < start:
         problems.append("ask-ai: the first cell does not hold exactly one Ask AI block "
@@ -161,11 +167,16 @@ def self_test():
             f"from [the source]({SOURCE}/tree/main/examples/kaggle).\n\n{sentence}\n")
     block = actions.action_block("Explain the demo.")
     intro = actions.insert_actions(bare, block)
+    four = demo.more_links()
+    more = (f"Make a [link QR code]({four[0]}) or a [Code 128 barcode]({four[1]}), and scan by hand with the "
+            f"[QR code scanner app]({four[2]}) or the [barcode scanner app]({four[3]}).")
+    printed = [{"output_type": "stream", "name": "stdout", "text": "done\n"}]
     good = {"cells": [
         {"cell_type": "markdown", "source": intro},
-        {"cell_type": "code", "source": f"%pip install --quiet {package}==9.9.9", "outputs": [], "execution_count": None},
-        {"cell_type": "code", "source": f'URL = "{sample_url}"\nout = "scan-reports"', "outputs": [],
-         "execution_count": None},
+        {"cell_type": "code", "source": f"%pip install --quiet {package}==9.9.9", "outputs": printed, "execution_count": 1},
+        {"cell_type": "code", "source": f'URL = "{sample_url}"\nout = "scan-reports"', "outputs": printed,
+         "execution_count": 2},
+        {"cell_type": "markdown", "source": more},
     ]}
     meta = {"id": "someone/qr-code-barcode-scanner-demo", "title": "QR Code & Barcode Scanner demo",
             "code_file": "demo.ipynb", "language": "python", "kernel_type": "notebook", "is_private": False,
@@ -196,7 +207,10 @@ def self_test():
     case("id-no", lambda m, nb: m.update(id_no=12), "id_no would override id")
     case("tags", lambda m, nb: m.update(keywords=["image", "image"]), "distinct tags")
     case("code-file", lambda m, nb: None, "is not a notebook beside it", present=False)
-    case("output", cell(1, execution_count=1), "clean: code cell 1")
+    case("output", cell(1, outputs=[]), "saved: code cell 1 stores no output")
+    case("no-app", cell(3, source=more.replace(f"({four[3]})", "(https://example.com/)")), f"no text cell has a link to {four[3]}")
+    case("more-links-in-a-list", cell(3, source="\n".join(f"- [page]({address})" for address in four)),
+         f"the notebook shows {four[0]} outside a sentence")
     case("other-version", cell(1, source=f"%pip install {package}==9.9.8"), "the notebook installs 9.9.8")
     case("no-pypi", cell(0, source=intro.replace("pypi.org", "example.com")), "no link to the PyPI page")
     case("no-source", cell(0, source=intro.replace(f"({SOURCE}/", "(https://example.com/")),
@@ -221,7 +235,7 @@ def self_test():
          "no ChatGPT link")
     case("ask-ai-in-a-later-cell", lambda m, nb: nb["cells"].append(
         {"cell_type": "markdown", "source": actions.insert_actions("# More\n\nText.\n", block)}),
-         "cell 4 holds an Ask AI block")
+         "cell 5 holds an Ask AI block")
     case("other-tag", cell(2, source=third.replace("v9.9.9", "v9.9.8")), "reads the sample from tag v9.9.9")
     case("split-url", cell(2, source=third.replace("/v9.9.9/", '/"\n    "v9.9.9/')), None)
     case("no-reports", cell(2, source=f'URL = "{sample_url}"'), "scan-reports")

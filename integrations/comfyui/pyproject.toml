@@ -1,15 +1,16 @@
 [project]
 name = "qrcode-barcode-scanner-nodes"
-version = "0.1.5"
-description = """Scan QR codes and barcodes locally in ComfyUI with QR Code AI. Verify a URL after generating QR art or check a product label against its SKU. Connect an IMAGE batch to Scan QR Codes and Barcodes and set expected_text. Use fast for labels and full for QR art.
+version = "0.1.6"
+description = """Scan QR codes and barcodes in ComfyUI, on your own machine. Connect an image to Scan QR Codes and Barcodes and run: the node shows every decoded text. Give it the link or the product number you expect, and it says whether each image still holds it. Reads QR Code, Data Matrix, EAN-13, UPC-A, Code 128 and 15 more formats. No upload, no account, no model to download.
 
-Open the node help for both guides, or select View Repository for the video and sample images.
-• QR codes — https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui
-• Barcodes — https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui"""
+Two ready workflows are in the template browser, with a guide in the node help.
+QR code guide: https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui
+Barcode guide: https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui"""
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-dynamic = ["dependencies"]
+# Written here in full, and equal to requirements.txt: the registry reads this list only.
+dependencies = ["qrcode-barcode-scanner==0.14.0"]
 classifiers = [
   "Operating System :: MacOS",
   "Operating System :: Microsoft :: Windows",
@@ -22,15 +23,16 @@ Homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui"
 Documentation = "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui"
 "Barcode guide" = "https://qrcode-ai.com/en-US/barcode-scanner/integrations/comfyui"
 Demo = "https://github.com/user-attachments/assets/06a12f66-03ca-4de7-8494-e600f62f4c99"
-Examples = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui#scan-a-product-image"
+Examples = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui#scan-your-first-image"
+Changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
 Source = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/comfyui"
-
-[tool.setuptools.dynamic]
-dependencies = { file = ["requirements.txt"] }
 
 [tool.comfy]
 PublisherId = "qrcode-ai-com"
 DisplayName = "QR Code & Barcode Scanner"
-Icon = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/favicon.svg"
-Banner = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/comfyui-workflow.gif"
+# The oldest and the newest ComfyUI that the server test runs are 0.3.75 and 0.49.0.
+requires-comfyui = ">=0.3.75"
+# Fixed revisions on a CDN that serves an SVG as an image and answers where GitHub's raw host is blocked.
+Icon = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.0/docs/favicon.svg"
+Banner = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-workflow.gif"
