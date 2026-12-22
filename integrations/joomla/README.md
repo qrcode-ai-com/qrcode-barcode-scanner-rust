@@ -73,7 +73,7 @@ How do I add a QR code and barcode scanner to a Joomla page, and where are the i
 | **Show the full report** | Adds a section with the engine's complete JSON report. |
 | **Show a credit line** | Off by default. When on, it names the open-source engine and links once to the QR Code AI website. |
 
-The module reads PNG, JPEG, WebP and GIF images. After a scan, the picture stays in view with each code marked on it, above one card per code. A decoded link is shown as text, its site in bold, with an **Open link** button, and is never opened by itself. Hidden or direction-changing characters are shown by their code point, so a disguised address stands out.
+The module reads PNG, JPEG, WebP and GIF images. After a scan, the picture stays in view with each code marked on it, above one card per code. A decoded link is shown as text, its site in bold, with an **Open link** button, and is never opened by itself. When the text writes the site in another way than the browser, such as letters of another alphabet that look like Latin ones, the card names the site the link really opens. Hidden or direction-changing characters are shown by their code point, so a disguised address stands out, and an address that holds one, a user name or a password has no **Open link** button.
 
 The buttons take the colour and corners of your template's main button. When its text would be hard to read, under 4.5 to 1, the module uses its own colours. It follows a light or a dark page.
 
@@ -121,7 +121,7 @@ Open **System › Manage › Extensions**, search for **QR Code & Barcode Scanne
 
 ## What changed
 
-- **0.1.7**: a new look. The picture that was read stays in view with each code marked on it, each code has its own card, and the site of a link is in bold. The buttons take the colour and corners of your template when its text is readable on them. The reading mode moves under the results, with plain names, and each message says what to do next. Your settings are kept, and the engine is still 0.14.0.
+- **0.1.7**: a new look. The picture that was read stays in view with each code marked on it, each code has its own card, and the site of a link is in bold. The buttons take the colour and corners of your template when its text is readable on them. The reading mode moves under the results, with plain names, and each message says what to do next. A link in look-alike letters names the site it really opens, and an address with an invisible character, a user name or a password is no longer a link. Your settings are kept, and the engine is still 0.14.0.
 - **0.1.6**: the page shows `GS1 DataBar Limited` for that format, which had its technical name.
 - **0.1.5**: engine 0.14.0.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.

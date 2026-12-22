@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { codeShapes, imageFrame, shownPoint, shownSize } from '../plugin/assets/scanner/picture.js';
-import { describeDetections, siteParts } from '../plugin/assets/scanner/results.js';
+import { describeDetections, visibleText } from '../plugin/assets/scanner/results.js';
 import { chooseLook, contrast, mix, parseColour } from '../plugin/assets/scanner/theme.js';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,30 +39,72 @@ test('the drawing of the start area is one drawing, silent for screen readers', 
 
 // ------------------------------------------------------------------ the site of a link
 
-test('siteParts finds the site a link leads to, and only that', () => {
-  const parts = (text, url = text) => siteParts(text, url);
-  assert.deepEqual(parts('https://example.com/room-4'), ['https://', 'example.com', '/room-4']);
-  assert.deepEqual(parts('HTTP://Example.COM'), ['HTTP://', 'Example.COM', '']);
-  assert.deepEqual(parts('https://example.com:8443/a?b#c'), ['https://', 'example.com', ':8443/a?b#c']);
-  assert.deepEqual(parts('https://[2001:db8::1]/a'), ['https://', '[2001:db8::1]', '/a']);
-  // A name before @ is not the site, however much it looks like one.
-  assert.deepEqual(parts('https://bank.example@other.example/login'),
-    ['https://bank.example@', 'other.example', '/login']);
-  assert.deepEqual(parts('https://exämple.com/a'), ['https://', 'exämple.com', '/a']);
-  // The text and the address disagree, or the text is not a link: nothing is in bold.
-  assert.equal(parts('https://example.com/a', 'https://other.example/a'), null);
-  assert.equal(parts('example.com/a', 'https://example.com/a'), null);
-  assert.equal(parts('javascript:alert(1)'), null);
-  assert.equal(parts('https://example.com', null), null);
+const rowOf = (text, kind = 'url') => describeDetections({ detections: [
+  { symbology: 'qr_code', content: { text, charset: 'utf8' }, payload: kind === 'text' ? { kind } : { kind, url: text } }] })[0];
+
+test('the site of a link is cut out of its text when the text writes it as the browser does', () => {
+  for (const [text, ...parts] of [
+    ['https://example.com/room-4', 'https://', 'example.com', '/room-4'],
+    ['HTTP://Example.COM', 'HTTP://', 'Example.COM', ''],
+    ['https://example.com:8443/a?b#c', 'https://', 'example.com', ':8443/a?b#c'],
+    ['https://[2001:db8::1]:80/a', 'https://', '[2001:db8::1]', ':80/a'],
+    ['https://xn--ypal-43d9g.example/', 'https://', 'xn--ypal-43d9g.example', '/'],
+    // An @ after the site is part of the page's address.
+    ['https://example.com/@name?to=a@example.com', 'https://', 'example.com', '/@name?to=a@example.com'],
+  ]) {
+    const row = rowOf(text);
+    assert.deepEqual([row.site, row.opens, row.url], [parts, null, new URL(text).href], text);
+    assert.equal(row.site.join(''), row.shown);
+  }
+  for (const text of ['STOCK-4827', 'https://example.com']) {
+    assert.deepEqual([rowOf(text, 'text').site, rowOf(text, 'text').opens], [[], null], 'not a link: no site');
+  }
 });
 
-test('the three parts of a link are the text shown, hidden characters marked', () => {
-  const row = (text, url) => describeDetections({ detections: [
-    { symbology: 'qr_code', content: { text }, payload: { kind: 'url', url } }] })[0];
-  const link = row('https://example.com/\u202Egnp.exe', 'https://example.com/%E2%80%AEgnp.exe');
-  assert.deepEqual(link.site, ['https://', 'example.com', '/⟨U+202E⟩gnp.exe']);
-  assert.equal(link.site.join(''), link.shown);
-  assert.deepEqual(row('STOCK-4827', undefined).site, []);
+test('a link names the site it opens when its text writes it otherwise', () => {
+  for (const [text, host] of [
+    ['https://\u0440\u0430ypal.example/login', 'xn--ypal-43d9g.example'],
+    ['https://ex\u00E4mple.com/a', 'xn--exmple-cua.com'],
+    ['https://\uFF42ank.example/', 'bank.example'],
+    ['https://b%61nk.example/', 'bank.example'],
+    ['https://2130706433/', '127.0.0.1'],
+    ['https:///other.example/bank.example', 'other.example'],
+    ['https://@other.example/', 'other.example'],
+  ]) {
+    const row = rowOf(text);
+    assert.deepEqual([row.opens, row.site, row.shown], [host, [], text], 'named beside the text, and nothing in bold in it');
+    assert.equal(new URL(row.url).hostname, host);
+  }
+});
+
+test('an address with a user name or a password is shown whole and is not a link', () => {
+  for (const text of ['https://bank.example@other.example/login', 'https://bank.example:443@other.example/',
+    'https://:secret@other.example/', 'https://bank.example%2Flogin@other.example/']) {
+    const row = rowOf(text);
+    assert.deepEqual([row.url, row.opens, row.site, row.shown], [null, null, [], text], text);
+  }
+});
+
+test('each character that cannot be seen is shown by its code point, and never sits in a link', () => {
+  for (const point of [0x00AD, 0x034F, 0x115F, 0x1160, 0x17B4, 0x180B, 0x2065, 0x2800, 0x3164, 0xFE00, 0xFFA0,
+    0xE0001, 0xE0061, 0xE007F, 0xE0100,
+    // Shown already before: a control, direction marks and zero-width characters.
+    0x0000, 0x007F, 0x061C, 0x200B, 0x200F, 0x202E, 0x2060, 0x2069, 0xFEFF]) {
+    const hidden = String.fromCodePoint(point);
+    const code = `U+${point.toString(16).toUpperCase().padStart(4, '0')}`;
+    assert.deepEqual(visibleText(`a${hidden}b`), { shown: `a\u27E8${code}\u27E9b`, hidden: 1 }, code);
+    for (const text of [`https://bank${hidden}.example/`, `https://bank.example/${hidden}x`]) {
+      const row = rowOf(text);
+      assert.deepEqual([row.url, row.opens, row.site, row.hidden], [null, null, [], 1], `${code} in ${JSON.stringify(text)}`);
+    }
+  }
+});
+
+test('ordinary text keeps its look: letters, line breaks and coloured emoji', () => {
+  for (const text of ['STOCK-4827', 'Caf\u00E9 \u6771\u4EAC \u0645\u0631\u062D\u0628\u0627 \uD55C\uAE00', 'a\tb\r\nc',
+    'I \u2764\uFE0F QR \u2600\uFE0F']) assert.deepEqual(visibleText(text), { shown: text, hidden: 0 }, text);
+  // The selector is only expected after an emoji: anywhere else it is as invisible as the others.
+  assert.equal(visibleText('bank\uFE0F.example 1\uFE0F').hidden, 2);
 });
 
 // ------------------------------------------------------------------ the picture
@@ -138,7 +180,7 @@ test('shownPoint moves a stored point to where a browser shows it, for the eight
   }
 });
 
-test('codeShapes draws a quad as measured, a scan line as its two ends, and nothing without a measure', () => {
+test('codeShapes draws an outline around a quad, a scan line as its two ends, and nothing without a measure', () => {
   const frame = { width: 100, height: 100, orientation: 1 };
   const at = (kind, points) => ({ occurrences: [{ geometry: { kind, points, reader: 'rxing' } }] });
   const quad = [{ x: 10, y: 10 }, { x: 30, y: 12 }, { x: 28, y: 32 }, { x: 8, y: 30 }];
@@ -152,7 +194,9 @@ test('codeShapes draws a quad as measured, a scan line as its two ends, and noth
     { occurrences: [...at('quad', quad).occurrences, ...at('quad', quad).occurrences] },
   ] }, frame);
   assert.deepEqual(shapes.map(({ index }) => index), [0, 1, 6, 6]);
-  assert.deepEqual(shapes[0].points, [[10, 10], [30, 12], [28, 32], [8, 30]]);
+  // The outline leaves the empty margin of the code free: each corner moves out by 8 % of both sides.
+  assert.deepEqual(shapes[0].points.map((point) => point.map((value) => Number(value.toFixed(2)))),
+    [[8.56, 8.24], [31.76, 10.56], [29.44, 33.76], [6.24, 31.44]]);
   assert.deepEqual(shapes[1].points, [[20, 60], [80, 60]], 'no height is made up');
   assert.deepEqual(codeShapes(null, frame), []);
   assert.deepEqual(codeShapes({ detections: [] }, frame), []);

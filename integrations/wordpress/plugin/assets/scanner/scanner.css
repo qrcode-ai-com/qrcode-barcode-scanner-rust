@@ -281,6 +281,12 @@
   font-size: 0.875em;
 }
 
+/* The site a link opens, when its text writes another one: as strong as the text itself. */
+.qrbs__opens {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
 /* The sentence of a finished reading: not beside a file or an engine that failed. */
 .qrbs__result[data-state="error"] .qrbs__privacy {
   display: none;
@@ -334,7 +340,8 @@
   overflow-wrap: anywhere;
 }
 
-.qrbs__text strong {
+.qrbs__text strong,
+.qrbs__opens strong {
   font-weight: 700;
 }
 

@@ -92,11 +92,21 @@ export function shownPoint({ width, height, orientation }, { x, y }) {
   }
 }
 
+// How far from a code its outline stands, in shares of the code's own side. A scanner needs the
+// empty margin around a code: with a line on its edge, a phone cannot read the picture on a screen.
+const CLEAR = 0.08;
+
+/** The four corners of a code, each moved outwards along the two sides that meet there. */
+function standClear(corners) {
+  return corners.map((corner, index) => corner.map((value, axis) =>
+    value + CLEAR * (2 * value - corners[(index + 1) % 4][axis] - corners[(index + 3) % 4][axis])));
+}
+
 /**
  * The shapes to draw over the shown image: one per printed copy of each code the engine measured,
- * as { index, points }, index being the row of the code. Four points are the corners of the code.
- * Two are the ends of the scan line that crossed a linear barcode: the engine measures no height,
- * so none is drawn. A code without a measure has no shape.
+ * as { index, points }, index being the row of the code. Four points are an outline just around the
+ * code. Two are the ends of the scan line that crossed a linear barcode: the engine measures no
+ * height, so none is drawn. A code without a measure has no shape.
  */
 export function codeShapes(report, frame) {
   const shapes = [];
@@ -106,7 +116,8 @@ export function codeShapes(report, frame) {
       const points = geometry && Array.isArray(geometry.points) ? geometry.points : [];
       const size = { quad: 4, segment: 2 }[geometry?.kind];
       if (points.length !== size || !points.every(({ x, y }) => Number.isFinite(x) && Number.isFinite(y))) continue;
-      shapes.push({ index, points: points.map((point) => shownPoint(frame, point)) });
+      const shown = points.map((point) => shownPoint(frame, point));
+      shapes.push({ index, points: size === 4 ? standClear(shown) : shown });
     }
   }
   return shapes;

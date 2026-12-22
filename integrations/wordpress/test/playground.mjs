@@ -58,6 +58,20 @@ const port = Number(option('--port', '9400'));
 const screenshots = option('--screenshots', null);
 const headed = args.includes('--headed');
 
+// The text of a QR code, the site its link opens or null for no link, its picture and what is held.
+const MISLEADING = [['https://\u0440\u0430ypal.example/login', 'xn--ypal-43d9g.example',
+  'iVBORw0KGgoAAAANSUhEUgAAAIQAAACEAQAAAAB5P74KAAAAxUlEQVR42u1WQQoDQQySfiD//6U/sJrZHtpDKdjjysAM'
+  + 'OUhiTHahDxB35D0CYDSc8+ADn/glYp7Rssw+Gh7MUGP4UfIMwH/wgKms5NkjtfqkTYuyX8cAr6SKfOwiyqkIFU/sYz/C'
+  + 'Fxoek8SDPE1reIL4mVW/nEgYrtEodLbMAULX+JDrQCuNSh9XxHhnMmJlPqkqtlbp51S1C6idL1vHUDvvvtnmc9bO6oOW'
+  + 'h7szxHo/52sh1vvwGo96H6YqlHN6/xV8iTwB/qYND6oFUeEAAAAASUVORK5CYII=',
+  'a link in look-alike letters names the site it opens'], ['https://bank.example@other.example/login', null,
+  'iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAAA/UlEQVR42u1WMQ4DMQiz+gH+/0v/gNpwQ6Vb2sbjRRlQ'
+  + 'BgsbA0HfDvG8/fIGoIAubth84X6+fRNetbEEVOXwHA8CAsiaMIJn5uIew1u+ITxDNla8gH4u6nUi9R3flAlf8SlfYRmn'
+  + 'KBkD+k0NdAaZCf3sZ/mF5n2OR4NdJUFAP/etqEq9QqTfyr2mq7GQ0M+pie/iJfwsBT1aZBtWxH+1nVuZ/JyUMvOAcRuf'
+  + '81VXyM5SEC70ef/a0J874Lgenlf01ZTuyHzBKFidmKez32zoXtdk9httmY74z/tjipzRb/eR0dip/QY7cFAz+u1nZAd/'
+  + 'ZL8R8z2I9MfzJ/z/7Q3ujpFmRikQLgAAAABJRU5ErkJggg==',
+  'an address with a user name is not a link']];
+
 let checks = 0;
 function check(condition, what, detail) {
   if (!condition) {
@@ -428,6 +442,15 @@ try {
     check(seen.summary === counted, `images: ${label}: ${counted}`, seen.summary);
   }
   if (screenshots) await scannerShot(visit, join(screenshots, 'screenshot-1.png'));
+  // Two real QR codes whose address looks like another one.
+  for (const [text, opens, picture, label] of MISLEADING) {
+    const { shown } = await choose(visit, { name: 'code.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') });
+    const card = await visit.locator('[data-qrbs-root] .qrbs__detection').evaluate((row) => ({
+      opens: row.querySelector('.qrbs__opens')?.textContent ?? null, link: row.querySelector('.qrbs__open')?.href ?? null }));
+    check(same(shown, [['qr_code', text]]) && same(card, opens
+      ? { opens: `The site this link opens: ${opens}`, link: `https://${opens}/login` } : { opens: null, link: null }),
+    `images: ${label}`, { shown, card });
+  }
   const texts = await visit.evaluate(() => JSON.parse(document.querySelector('[data-qrbs-root]').dataset.qrbsTexts));
   for (const [path, state, message, label] of [
     [blankPath, 'empty', 'empty', 'an image without a code'],

@@ -272,6 +272,17 @@ function setup(root) {
     return paragraph;
   }
 
+  // The site a link opens, for a text that writes it in another way than the browser.
+  function openedSite(row) {
+    const paragraph = element('p', 'qrbs__note qrbs__opens');
+    paragraph.id = `${fileInput.id}-opens-${row.index}`;
+    const site = document.createElement('strong');
+    site.dir = 'ltr';
+    site.textContent = row.opens;
+    paragraph.append(`${text('opens')} `, site);
+    return paragraph;
+  }
+
   // Decoded text is shown as text only: text nodes, never markup. The site of a link is in bold.
   function decodedText(row) {
     const output = element('p', 'qrbs__text');
@@ -299,6 +310,8 @@ function setup(root) {
       item.append(meta, output);
       if (row.hidden > 0) item.append(note(text('hidden', row.hidden)));
       if (row.lossy) item.append(note(text('lossy')));
+      const opened = row.opens && openedSite(row);
+      if (opened) item.append(opened);
       if (row.url) item.append(note(text('linkNote')));
       const actions = element('p', 'qrbs__item-actions');
       actions.append(copyButton(row.text, output));
@@ -308,7 +321,7 @@ function setup(root) {
         open.target = '_blank';
         open.rel = 'noopener noreferrer nofollow';
         open.textContent = text('openLink');
-        open.setAttribute('aria-describedby', output.id);
+        open.setAttribute('aria-describedby', opened ? `${output.id} ${opened.id}` : output.id);
         actions.append(open);
       }
       item.append(actions);

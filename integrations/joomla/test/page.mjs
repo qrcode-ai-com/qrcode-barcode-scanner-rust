@@ -58,6 +58,24 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const template = (rules) => `<style>body{margin:16px;font:16px/1.5 system-ui,sans-serif}${rules}</style>`;
 const NAVY = '.btn{border-radius:4px;transition:all .3s}.btn-primary{background:#112855;color:#fff}';
+// Real QR codes whose address looks like another one: a host in look-alike letters, a blank braille
+// pattern in a host, and a user name that reads like a site.
+const MISLEADING = {
+  'look-alike host': { text: 'https://\u0440\u0430ypal.example/login', opens: 'xn--ypal-43d9g.example', picture: 'iVBORw0KGgoAAAANSUhEUgAAAIQAAACEAQAAAAB5P74KAAAAxUlEQVR42u1WQQoDQQySfiD//6U/sJrZHtpDKdjjysAMOUhi'
+    + 'THahDxB35D0CYDSc8+ADn/glYp7Rssw+Gh7MUGP4UfIMwH/wgKms5NkjtfqkTYuyX8cAr6SKfOwiyqkIFU/sYz/CFxoek8SD'
+    + 'PE1reIL4mVW/nEgYrtEodLbMAULX+JDrQCuNSh9XxHhnMmJlPqkqtlbp51S1C6idL1vHUDvvvtnmc9bO6oOWh7szxHo/52sh'
+    + '1vvwGo96H6YqlHN6/xV8iTwB/qYND6oFUeEAAAAASUVORK5CYII=' },
+  'blank braille pattern': { text: 'https://bank\u27E8U+2800\u27E9.example/', opens: null, picture: 'iVBORw0KGgoAAAANSUhEUgAAAIQAAACEAQAAAAB5P74KAAAAxElEQVR42u1WwQ3DQAizuoD339IbUOzrp3lUVd1nCNEhHhbB'
+    + 'mAvmYsKdec8AIIcnGD1wtW8yi7MIpBbLQYOzEBCUoMSRFuYPOD5qHDvjVX/Cl63kK/yv8US/f5eQkuBONfWI5hzGa+rRCyBw'
+    + 'Dc4ghGWoOxyuK0PU8E5XpHHHp5qf06F9Or2nDB8qdWGmVvFgxbttx8ecYUp9OWC2YrkP5+zWdv8cubPT6dHoDuKo36urr+nv'
+    + 'C/lVtzfCV26dTu/3X8GHzBMvHwAcPFAocwAAAABJRU5ErkJggg==' },
+  'user name': { text: 'https://bank.example@other.example/login', opens: null, picture: 'iVBORw0KGgoAAAANSUhEUgAAAJQAAACUAQAAAABdRz15AAAA/UlEQVR42u1WMQ4DMQiz+gH+/0v/gNpwQ6Vb2sbjRRlQBgsb'
+    + 'A0HfDvG8/fIGoIAubth84X6+fRNetbEEVOXwHA8CAsiaMIJn5uIew1u+ITxDNla8gH4u6nUi9R3flAlf8SlfYRmnKBkD+k0N'
+    + 'dAaZCf3sZ/mF5n2OR4NdJUFAP/etqEq9QqTfyr2mq7GQ0M+pie/iJfwsBT1aZBtWxH+1nVuZ/JyUMvOAcRuf81VXyM5SEC70'
+    + 'ef/a0J874Lgenlf01ZTuyHzBKFidmKez32zoXtdk9httmY74z/tjipzRb/eR0dip/QY7cFAz+u1nZAd/ZL8R8z2I9MfzJ/z/'
+    + '7Q3ujpFmRikQLgAAAABJRU5ErkJggg==' },
+};
+
 // A layout copied into a template from module 0.1.6: the reading mode above, no list role, and the
 // whole result announced.
 const older = markup().replace(/ {4}<p class="qrbs__controls" hidden>[\s\S]*?<\/p>\n/, '')
@@ -213,7 +231,8 @@ try {
     'result: the row says how many, that nothing is uploaded, and offers another image', row);
   await pictureDrawn(page);
   // Each mark in the pixels of the file, held to the black of the two codes measured in it: the
-  // QR code from (664, 118), 875 wide, and the bars from (96, 453) to (497, 666).
+  // QR code from (664, 118), 875 wide, and the bars from (96, 453) to (497, 666). The outline of the
+  // QR code stands 70 pixels away on each side, to leave its empty margin free.
   const places = await page.evaluate((json) => {
     const image = document.querySelector('[data-qrbs="preview"]');
     const box = image.getBoundingClientRect();
@@ -222,8 +241,8 @@ try {
     return Object.fromEntries(JSON.parse(json).detections.map(({ symbology }, index) => [symbology, [marks[index].x - box.x,
       marks[index].y - box.y, marks[index].width, marks[index].height].map((value) => Math.round(value * scale))]));
   }, seen.json);
-  check([664, 118, 875, 875].every((value, index) => Math.abs(places.qr_code[index] - value) <= 20),
-    'result: the outline of the QR code is its own, to 20 pixels of a picture of 1666', places);
+  check([594, 48, 1015, 1015].every((value, index) => Math.abs(places.qr_code[index] - value) <= 20),
+    'result: the outline of the QR code stands just around it, to 20 pixels of a picture of 1666', places);
   const [left, top, across, down] = places.code128;
   check(Math.abs(left - 96) <= 25 && Math.abs(left + across - 497) <= 25 && top >= 453 && top + down <= 666,
     'result: the line of the barcode goes from its first bar to its last, inside the bars', places);
@@ -373,6 +392,24 @@ try {
     'two modules: no id is used twice');
   check(await page.locator('[data-qrbs="profile"]').nth(1).inputValue() === 'fast', 'two modules: each keeps its own reading mode');
   await close(page, 'two modules');
+
+  // ---------------------------------------------------------------- addresses made to mislead
+  page = await open('/');
+  for (const [name, { picture, text, opens }] of Object.entries(MISLEADING)) {
+    await choose(page, file(`${name}.png`, 'image/png', Buffer.from(picture, 'base64')));
+    const card = await scanner(page).locator('.qrbs__detection').evaluate((row) => {
+      const link = row.querySelector('.qrbs__open');
+      return { shown: row.querySelector('.qrbs__text').textContent, bold: row.querySelector('.qrbs__text strong')?.textContent ?? null,
+        opens: row.querySelector('.qrbs__opens')?.textContent ?? null, link: link && new URL(link.href).hostname,
+        described: link && link.getAttribute('aria-describedby').split(' ').map((id) => document.getElementById(id).textContent).join(' ') };
+    });
+    const site = opens && `${TEXTS.opens} ${opens}`;
+    check(same(card, { shown: text, bold: null, opens: site, link: opens, described: opens && `${text} ${site}` }),
+      `misleading: ${name}: ${opens ? 'the card names the site the link opens' : 'the text is not a link'}`, card);
+    const faint = await faintTexts(page);
+    check(faint.length === 0, `misleading: ${name}: every text passes 4.5 to 1`, faint);
+  }
+  await close(page, 'misleading');
 
   // ---------------------------------------------------------------- a photo stored on its side
   page = await open('/');

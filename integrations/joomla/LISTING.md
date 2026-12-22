@@ -21,8 +21,8 @@ Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file m
 
 | | Value |
 | --- | --- |
-| File | `pkg_qrcodebarcodescanner-0.1.7.zip`, 1,144,830 bytes |
-| SHA-256 | `b928f4fcf068013493e5f9921134f6c8400a851afdf3d72cdfd1caad0bb74931` |
+| File | `pkg_qrcodebarcodescanner-0.1.7.zip`, 1,145,575 bytes |
+| SHA-256 | `f79f3529181e39d092abddd999680117e1cc22643750d6c2e9dae43f79b756d1` |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 (`MIT AND Apache-2.0`), module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
 | Joomla | 5.4 with PHP 8.1 or later, and 6 with PHP 8.3 or later |
 

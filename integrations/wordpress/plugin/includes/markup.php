@@ -67,6 +67,8 @@ function qrcode_barcode_scanner_texts() {
 		'copied'       => __( 'Copied', 'qr-code-ai-qr-barcode-scanner' ),
 		'copyFailed'   => __( 'Copy failed: select the text', 'qr-code-ai-qr-barcode-scanner' ),
 		'openLink'     => __( 'Open link', 'qr-code-ai-qr-barcode-scanner' ),
+		/* translators: The address of a site follows, for example: The site this link opens: example.com */
+		'opens'        => __( 'The site this link opens:', 'qr-code-ai-qr-barcode-scanner' ),
 		'linkNote'     => __( 'This link was not opened. Read the address before you open it.', 'qr-code-ai-qr-barcode-scanner' ),
 		/* translators: %d: the number of invisible characters. */
 		'hidden'       => __( 'This text holds %d invisible or direction-changing characters, shown by their code point. Copy keeps the exact text.', 'qr-code-ai-qr-barcode-scanner' ),

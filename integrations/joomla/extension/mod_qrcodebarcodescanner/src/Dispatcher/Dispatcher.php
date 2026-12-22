@@ -34,7 +34,7 @@ class Dispatcher extends AbstractModuleDispatcher
     private const TEXTS = [
         'idle', 'loading', 'scanning', 'preview', 'private', 'again', 'found', 'empty',
         'inconclusive', 'unsupported', 'unreadable', 'csp', 'loadFailed', 'scanFailed', 'copy',
-        'copied', 'copyFailed', 'openLink', 'linkNote', 'hidden', 'lossy',
+        'copied', 'copyFailed', 'openLink', 'opens', 'linkNote', 'hidden', 'lossy',
     ];
 
     /**
