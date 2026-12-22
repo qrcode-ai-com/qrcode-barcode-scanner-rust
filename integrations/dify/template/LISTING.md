@@ -1,23 +1,15 @@
 # Dify Marketplace template · submission kit
 
-What the owner submits to the Dify Template Marketplace, and the steps up to the submit button.
-Nothing here has been submitted. The rules are Dify's
+The template is public on the [Dify Marketplace](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07). This page
+holds its listing texts and the steps to submit a change. The rules are Dify's
 [Publish Apps to Marketplace](https://docs.dify.ai/en/cloud/use-dify/publish/publish-to-marketplace)
-page, read on 21 November 2026.
-
-## Before anything: the plugin must be on the Marketplace
-
-Dify requires every plugin a template uses to be **installed directly from Marketplace**. The
-plugin `qrcode-ai-com/qrcode-barcode-scanner` has been on the
-[Dify Marketplace](https://marketplace.dify.ai/plugins/qrcode-ai-com/qrcode-barcode-scanner) since
-22 November 2026, when [pull request 3862](https://github.com/langgenius/dify-plugins/pull/3862) of
-`langgenius/dify-plugins` was merged. Install it from there before you export the template.
+page. The texts name no plugin or engine version, so a plugin update needs no change here.
 
 ## The files
 
 | File | What it is | sha256 |
 |---|---|---|
-| [qr-and-barcode-reader.yml](qr-and-barcode-reader.yml) | The workflow to import, exactly as committed | `166754d425c7ced57be24fea411f0092e7804078cfa2a0dc994a806a39e63681` |
+| [qr-and-barcode-reader.yml](qr-and-barcode-reader.yml) | The workflow to import, exactly as committed | `0746f5a4121ac0152ddb07bb81e090b23829c6918a597a5f1ddab274e59ba328` |
 
 The Creator Center takes an `.ifpkg` app package of at most 10 MB, exported from Dify. The
 [Dify template job](../../../.github/workflows/integration-dify-template.yml) imports this file
@@ -55,8 +47,7 @@ All in English, the language selected for the template.
 
 ## Owner steps
 
-1. Check that **QR Code & Barcode Scanner** appears in the Dify Marketplace. It has been listed
-   there since 22 November 2026.
+1. Open the plugin on the Dify Marketplace and check the version it serves.
 2. Sign in to Dify with the account that will publish. In **Plugins**, install the plugin from the
    Marketplace.
 3. In **Studio**, choose **Import DSL file** and select `qr-and-barcode-reader.yml`. Dify warns

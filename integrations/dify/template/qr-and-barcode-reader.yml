@@ -1,7 +1,6 @@
-# The Dify Marketplace template "Uploaded Image QR and Barcode Reader" (destination expansion-26),
-# not submitted yet. It uses the tool of this plugin, qrcode-ai-com/qrcode-barcode-scanner, and no
-# model. The integration-dify-template job imports this file unchanged into Dify 1.20.0 and runs it.
-# The plugin is on the Dify Marketplace; LISTING.md holds the steps to submit this template.
+# The Dify Marketplace template "Uploaded Image QR and Barcode Reader". It uses the tool of this plugin,
+# qrcode-ai-com/qrcode-barcode-scanner, and no model. The integration-dify-template job imports this
+# file unchanged into Dify 1.20.0 and runs it. LISTING.md holds the texts of the listing.
 app:
   description: 'Upload an image and read its QR codes and barcodes with the QR Code & Barcode Scanner plugin. Three branches: codes found, no code, and a file the scanner cannot read. No model key needed.'
   icon: 🔎

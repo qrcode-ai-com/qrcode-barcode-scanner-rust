@@ -1,5 +1,5 @@
 PORTNAME=	qrcode-barcode-scanner
-DISTVERSION=	0.11.0
+DISTVERSION=	0.14.0
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v${DISTVERSION}/
 DISTNAME=	qrcode-barcode-scanner-cli-${DISTVERSION}-source
@@ -9,8 +9,10 @@ MAINTAINER=	contact@qrcode-ai.com
 COMMENT=	Offline QR code and barcode scanner for the command line
 WWW=		https://qrcode-ai.com/en-US/qr-code-scanner/cli
 
-LICENSE=	AGPLv3+
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	APACHE20 MIT
+LICENSE_COMB=	multi
+LICENSE_FILE_APACHE20=	${WRKSRC}/crates/qrcode-ai-scanner/LICENSE-APACHE-2.0
+LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
 
 USES=		cargo
 
@@ -22,6 +24,13 @@ CARGO_TEST_ARGS=	--package qrcode-barcode-scanner-cli
 CARGO_INSTALL_PATH=	crates/qrcode-ai-scanner-cli
 
 PLIST_FILES=	bin/qrscan
+PORTDATA=	LICENSING.md NOTICE THIRD-PARTY.md
+
+# The GS1 notice and the third-party notices travel with the program.
+post-install:
+	@${MKDIR} ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/LICENSING.md ${WRKSRC}/crates/qrcode-ai-gs1/NOTICE \
+		${WRKSRC}/crates/qrcode-ai-scanner/THIRD-PARTY.md ${STAGEDIR}${DATADIR}
 
 # The mixed fixture holds a QR code and a Code 128: every profile must read both.
 post-test:

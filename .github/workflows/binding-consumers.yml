@@ -8,7 +8,7 @@ on:
     inputs:
       jitpack_version:
         description: Exact JitPack version string to consume
-        default: "0.11.0"
+        default: "0.14.0"
   pull_request:
     paths:
       - .github/workflows/binding-consumers.yml
@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  JITPACK_VERSION: ${{ inputs.jitpack_version || '0.11.0' }}
+  JITPACK_VERSION: ${{ inputs.jitpack_version || '0.14.0' }}
   JITPACK_PATH: com/github/qrcode-ai-com/qrcode-barcode-scanner
   FIXTURE: fixtures/symbology/mixed-code128-qr.png
   FIXTURE_SHA256: c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8
@@ -33,10 +33,8 @@ jobs:
     name: JitPack AAR · ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    # The 16 KB leg records a limit of the published artifact; it must not hide the main result.
-    # Each leg first tries the one-line dependency and records the outcome, then runs with JNA's
-    # Android AAR added explicitly: 5.13.0 as the POM asks, 5.17.0 where 16 KB pages need it.
-    continue-on-error: ${{ matrix.experimental }}
+    # The one line of the README, and nothing else: JNA's Android AAR and the R8 rules must come
+    # from what JitPack serves.
     strategy:
       fail-fast: false
       matrix:
@@ -44,13 +42,9 @@ jobs:
           - name: Android 14, 4 KB pages
             api: 34
             target: default
-            jna: "5.13.0"
-            experimental: false
           - name: Android 15, 16 KB pages
             api: 35
             target: google_apis_ps16k
-            jna: "5.17.0"
-            experimental: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,8 +74,7 @@ jobs:
           jna=$(sed -n '/<artifactId>jna<\/artifactId>/{n;s/.*<version>\(.*\)<\/version>.*/\1/p;}' receipt/scanner.pom)
           echo "JNA version in the POM: $jna"
           curl -fsSL "https://repo1.maven.org/maven2/net/java/dev/jna/jna/$jna/jna-$jna.aar" -o receipt/jna.aar
-          # JNA's own alignment is reported, not judged: the 16 KB leg below measures its effect.
-          python3 scripts/elf-load-alignment.py receipt/jna.aar --json receipt/jna-alignment.json || true
+          python3 scripts/elf-load-alignment.py receipt/jna.aar --json receipt/jna-alignment.json
       # The consumer project is copied out of the checkout first, so Gradle can only see what an
       # outside Android project sees: its own settings, google(), mavenCentral() and jitpack.io.
       - name: Copy the consumer outside the checkout and stage the shared fixture
@@ -109,8 +102,6 @@ jobs:
       # Debug: the instrumented test. Minified: the release app judges itself and logs a verdict.
       - name: Scan on the emulator, debug and minified
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
-        env:
-          JNA_AAR: ${{ matrix.jna }}
         with:
           api-level: ${{ matrix.api }}
           target: ${{ matrix.target }}
@@ -118,10 +109,8 @@ jobs:
           disable-animations: true
           script: |
             adb shell getconf PAGE_SIZE | tee receipt/page-size.txt
-            gradle -p "$CONSUMER" :app:connectedDebugAndroidTest -PscannerVersion="$JITPACK_VERSION" > receipt/one-line-dependency.log 2>&1 && echo passed > receipt/one-line-dependency.result || echo failed > receipt/one-line-dependency.result
-            cat receipt/one-line-dependency.result
-            gradle -p "$CONSUMER" :app:connectedDebugAndroidTest -PscannerVersion="$JITPACK_VERSION" -PjnaAar="$JNA_AAR"
-            gradle -p "$CONSUMER" :app:assembleRelease -PscannerVersion="$JITPACK_VERSION" -PjnaAar="$JNA_AAR"
+            gradle -p "$CONSUMER" :app:connectedDebugAndroidTest -PscannerVersion="$JITPACK_VERSION"
+            gradle -p "$CONSUMER" :app:assembleRelease -PscannerVersion="$JITPACK_VERSION"
             adb install -r "$CONSUMER/app/build/outputs/apk/release/app-release.apk"
             adb logcat -c
             adb shell am start -W -n com.qrcodeai.consumer.jitpack/.SelfTestActivity
@@ -129,13 +118,12 @@ jobs:
             adb logcat -d -s SCANNER_SELFTEST:I | grep 'SCANNER_SELFTEST: ' | tee receipt/minified-selftest.txt
             grep -q 'SCANNER_SELFTEST: ok$' receipt/minified-selftest.txt
       - name: Build without the binding
-        if: ${{ !matrix.experimental }}
+        if: matrix.api == 34
         run: gradle -p "$CONSUMER" :app:assembleDebug -PwithScanner=false
       - name: Write the receipt
         if: always()
         env:
           LEG: ${{ matrix.name }}
-          JNA_AAR: ${{ matrix.jna }}
           JOB_STATUS: ${{ job.status }}
         run: |
           rm -f receipt/scanner.aar receipt/jna.aar
@@ -151,9 +139,7 @@ jobs:
               'leg': os.environ['LEG'],
               'job_status': os.environ['JOB_STATUS'],
               'device_page_size': read('page-size.txt'),
-              'one_line_dependency': read('one-line-dependency.result'),
               'minified_selftest': read('minified-selftest.txt'),
-              'explicit_jna_aar': os.environ['JNA_AAR'],
               'artifact_sha256': read('artifact.sha256'),
               'workflow_run': f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
               'commit': os.environ['GITHUB_SHA'],

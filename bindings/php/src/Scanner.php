@@ -23,8 +23,15 @@ use QrcodeAi\BarcodeScanner\Exception\UnsupportedVersion;
  */
 final class Scanner
 {
-    /** The engine line this package was checked against: every 0.14.x. */
-    public const SUPPORTED_ENGINE = '0.14';
+    /**
+     * The oldest engine line this package accepts.
+     *
+     * It accepts that line and every later release of the same major version: within a major
+     * version the engine adds keys to its report and never renames or removes one, so a newer
+     * qrscan needs no newer package. A report that lacks a key this package reads is refused all
+     * the same.
+     */
+    public const SUPPORTED_ENGINE = '0.13';
 
     /** @var array<string, mixed>|null what `qrscan --capabilities` answered, read once */
     private ?array $capabilities = null;
@@ -75,7 +82,7 @@ final class Scanner
         if ($exit !== 0 && $exit !== 1) {
             throw self::failure($exit, $stderr);
         }
-        return new Report(self::decode($stdout, $exit), $exit, $stdout);
+        return new Report($this->read($stdout, $exit), $exit, $stdout);
     }
 
     /**
@@ -87,13 +94,13 @@ final class Scanner
     {
         if ($this->capabilities === null) {
             [$exit, $stdout, $stderr] = $this->run(['--capabilities']);
-            if ($exit !== 0) {
-                throw new UnsupportedVersion(
-                    'The installed qrscan does not answer --capabilities. Version ' . self::SUPPORTED_ENGINE
-                    . '.x is required. ' . self::firstLine($stderr),
-                );
+            $capabilities = json_decode($stdout, true);
+            if ($exit !== 0 || !\is_array($capabilities)) {
+                throw new UnsupportedVersion(trim(
+                    'The installed command does not answer --capabilities as qrscan does. ' . self::firstLine($stderr),
+                ) . ' Install ' . self::accepted());
             }
-            $this->capabilities = self::decode($stdout, $exit);
+            $this->capabilities = $capabilities;
         }
         return $this->capabilities;
     }
@@ -101,19 +108,33 @@ final class Scanner
     /** The version of the installed engine, such as `0.11.0`. */
     public function engineVersion(): string
     {
-        return (string) ($this->capabilities()['versions']['scanner'] ?? '');
+        $version = $this->capabilities()['versions']['scanner'] ?? '';
+        return \is_string($version) ? $version : '';
     }
 
     private function requireSupportedEngine(): void
     {
         $version = $this->engineVersion();
-        if (!str_starts_with($version, self::SUPPORTED_ENGINE . '.')) {
-            throw new UnsupportedVersion(sprintf(
-                'The installed qrscan is version %s. This package supports %s.x.',
-                $version === '' ? 'unknown' : $version,
-                self::SUPPORTED_ENGINE,
-            ));
+        if ($version === '') {
+            throw new UnsupportedVersion('The installed qrscan does not say its version. Install ' . self::accepted());
         }
+        [$major, $minor] = array_map(intval(...), explode('.', self::SUPPORTED_ENGINE));
+        $known = preg_match('/^(\d{1,9})\.(\d{1,9})\.\d+(?:[-+].*)?$/D', $version, $installed) === 1;
+        $order = $known ? [(int) $installed[1], (int) $installed[2]] <=> [$major, $minor] : 0;
+        if ($order < 0) {
+            throw new UnsupportedVersion("The installed qrscan is version $version, too old for this package. Install " . self::accepted());
+        }
+        if (!$known || (int) $installed[1] !== $major) {
+            throw new UnsupportedVersion(
+                "The installed qrscan is version $version, which this package does not know. Update the package, or install " . self::accepted(),
+            );
+        }
+    }
+
+    /** The engines this package accepts, for a message that says what to install. */
+    private static function accepted(): string
+    {
+        return sprintf('qrscan %s.0 or a later %s.x release.', self::SUPPORTED_ENGINE, strtok(self::SUPPORTED_ENGINE, '.'));
     }
 
     /**
@@ -201,19 +222,56 @@ final class Scanner
     }
 
     /**
+     * The printed report, decoded. Every key this package reads must be there: a report that lacks
+     * one is an error, never a code with an empty text or a scan that looks complete.
+     *
      * @return array<string, mixed>
      */
-    private static function decode(string $stdout, int $exit): array
+    private function read(string $stdout, int $exit): array
     {
-        try {
-            $data = json_decode($stdout, true, 512, \JSON_THROW_ON_ERROR);
-        } catch (\JsonException $error) {
-            throw new ScanFailed('qrscan did not print a JSON report: ' . $error->getMessage(), $exit);
-        }
-        if (!\is_array($data) || array_is_list($data)) {
-            throw new ScanFailed('qrscan did not print a JSON report.', $exit);
+        $data = json_decode($stdout, true);
+        $problem = \is_array($data) ? self::unreadable($data) : 'not JSON: ' . json_last_error_msg();
+        if ($problem !== null) {
+            throw new ScanFailed(sprintf(
+                'The report of qrscan %s cannot be read (%s). Update the package, or install qrscan %s.0.',
+                $this->engineVersion(),
+                $problem,
+                self::SUPPORTED_ENGINE,
+            ), $exit);
         }
         return $data;
+    }
+
+    /**
+     * The first key of a report that this package reads and cannot find, or null.
+     *
+     * @param array<mixed> $data
+     */
+    private static function unreadable(array $data): ?string
+    {
+        $detections = $data['detections'] ?? null;
+        if (!\is_array($detections) || !array_is_list($detections)) {
+            return 'no detections';
+        }
+        foreach ($detections as $index => $row) {
+            foreach (['symbology' => $row['symbology'] ?? null, 'content.text' => $row['content']['text'] ?? null] as $key => $value) {
+                if (!\is_string($value)) {
+                    return "no detections[$index].$key";
+                }
+            }
+            $raw = $row['content']['raw'] ?? null;
+            if (!\is_string($raw) || base64_decode($raw, true) === false) {
+                return "no detections[$index].content.raw";
+            }
+        }
+        return match (true) {
+            // A null score is a scan without a judgment. Only the key tells it from a missing one.
+            !\array_key_exists('score', $data) => 'no score',
+            $data['score'] !== null && !\is_int($data['score']['value'] ?? null) => 'no score.value',
+            !\is_bool($data['trace']['budget_exhausted'] ?? null) => 'no trace.budget_exhausted',
+            !\is_string($data['versions']['scanner'] ?? null) => 'no versions.scanner',
+            default => null,
+        };
     }
 
     private static function failure(int $exit, string $stderr): ScanFailed
