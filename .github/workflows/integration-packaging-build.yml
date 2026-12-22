@@ -197,7 +197,8 @@ jobs:
           mkdir -p /tmp/rpm/SOURCES
           cp /repo/sources/* /tmp/rpm/SOURCES/
           rpmbuild -ba --define "_topdir /tmp/rpm" /repo/distribution/rpm/qrcode-barcode-scanner.spec </dev/null
-          rpm --install /tmp/rpm/RPMS/x86_64/*.rpm
+          # COPR signs what it serves; this file has no signature, which RPM 6 refuses by default.
+          rpm --install --nosignature /tmp/rpm/RPMS/x86_64/*.rpm
           test "$(qrscan --version)" = "qrscan $VERSION"
           test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
           BUILD
