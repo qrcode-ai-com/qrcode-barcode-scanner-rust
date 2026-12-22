@@ -4,7 +4,7 @@ myst:
     description: Limits and errors of the Python QR code and barcode scanner. Time budgets, image size, wrong input, untrusted uploads and what the scanner cannot read.
 ---
 
-# Limits and errors
+# Limits and errors of the Python scanner
 
 ## No code is not an error
 

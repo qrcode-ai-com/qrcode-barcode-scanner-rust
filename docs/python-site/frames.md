@@ -1,10 +1,10 @@
 ---
 myst:
   html_meta:
-    description: Scan a Pillow image, a NumPy array or a camera frame for QR codes and barcodes in Python, with raw RGBA pixels and no temporary file.
+    description: Scan a Pillow image, a NumPy array or a camera frame for QR codes and barcodes in Python, from raw RGBA pixels and without a temporary file.
 ---
 
-# Scan a Pillow image or a camera frame
+# Scan a Pillow image or camera frame in Python
 
 When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the image with [Pillow](https://pypi.org/project/pillow/):
 

@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Read EAN-13, UPC-A and Code 128 barcodes from an image in Python. Keep leading zeros, get the GTIN of a product and check a price code.
+    description: Read EAN-13, UPC-A and Code 128 barcodes from an image in Python, offline. Keep leading zeros, get the GTIN of a product and check a price code.
 ---
 
 # Read a barcode from an image in Python

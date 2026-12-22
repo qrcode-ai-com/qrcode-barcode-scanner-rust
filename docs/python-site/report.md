@@ -4,7 +4,7 @@ myst:
     description: Every field of the scan report in Python. Detections, exact text and raw bytes, payload, position, score, hints, trace and versions, with real values.
 ---
 
-# Report fields
+# QR code and barcode scan report in Python
 
 `scan()` and `scan_frame()` return a plain `dict` with five keys:
 

@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Read a QR code from an image in Python. Get the text, the Wi-Fi name and password as fields, and the four corners of the code in pixels.
+    description: Read a QR code from an image in Python, offline. Get the text, the Wi-Fi name and password as fields, and the four corners of the code in pixels.
 ---
 
 # Read a QR code from an image in Python

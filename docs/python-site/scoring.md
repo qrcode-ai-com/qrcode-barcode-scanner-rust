@@ -4,7 +4,7 @@ myst:
     description: Check how well a QR code will scan, in Python. A score from 0 to 100 for blur, contrast, tilt, rotation, size and light, with a real before and after.
 ---
 
-# Scannability score
+# Check how well a QR code scans in Python
 
 A QR code can be read on your screen and still fail on a poster. The score, from 0 to 100, says how much margin a code has. The scanner makes the image worse in six ways and counts how long the code can still be read.
 
