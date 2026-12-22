@@ -1,5 +1,7 @@
 # FreeBSD ports tree
 
+**Before anything is sent: the owner decides.** FreeBSD has no rule in force yet on contributions made with AI tools. Its [report of the third quarter of 2026](https://www.freebsd.org/status/report-2026-07-2026-09/) says that a working group is writing one, with its final reports expected in the fourth quarter. In the survey of 140 developers that the report cites, 84% want the use of AI disclosed. Read the rule in force on the day. The owner then decides whether to send this port, and what to say about how it was written, in their own words. No text is prepared here for that.
+
 The report and the steps to propose `graphics/qrcode-barcode-scanner` to the FreeBSD ports tree. Not sent: on 22 December 2026 the tree had no port with this name. The [port page](README.md) tells how to build it from this repository until then.
 
 A new port is a report in FreeBSD Bugzilla with a patch. A committer reviews it, asks for changes there, and adds the port under the name of its maintainer, `contact@qrcode-ai.com`.
@@ -25,8 +27,6 @@ Tested on FreeBSD 15 amd64 in a clean ports tree: portlint -AC (0 fatal errors),
 License: MIT AND Apache-2.0
 Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 ```
-
-The FreeBSD Project was still writing its rules on contributions made with AI tools in its report of the third quarter of 2026. Read the current rule before sending, and say in the report how the port was written.
 
 ## Steps
 
