@@ -20,13 +20,13 @@ in the real world. That margin is the `score`.
 ## One picture, five codes
 
 <Frame caption="market.jpg: five formats, one scan">
-  <img className="block dark:hidden" src="/images/five-codes-light.webp" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" />
-  <img className="hidden dark:block" src="/images/five-codes-dark.webp" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" />
+  <img className="block dark:hidden" src="/images/five-codes-light.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" />
+  <img className="hidden dark:block" src="/images/five-codes-dark.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" />
 </Frame>
 
 | Code | `symbology` | `content.text` | `geometry` |
 |---|---|---|---|
-| Pesto tag | `qr_code` | `https://example.com/pesto` | `quad` |
+| Pesto tag | `qr_code` | `https://qrcode-ai.com` | `quad` |
 | Basil label | `data_matrix` | `CRATE-07` | `quad` |
 | Receipt, below | `aztec` | `PAID 14.50` | `quad` |
 | Limes label | `ean13` | `2400612002405` | `segment` |
@@ -39,26 +39,27 @@ four corners (`quad`). These two barcodes come with the two ends of the line tha
 ## A QR code with a logo — score 80 / 100
 
 <Frame caption="museum.jpg: a room placard with a logo in the middle of its QR code">
-  <img src="/assets/scenes/museum.jpg" alt="Museum placard on a turquoise wall, with a blue QR code that carries a logo in its centre" />
+  <img src="/assets/scenes/museum.jpg" width="1500" height="1000" loading="lazy" alt="Museum placard on a turquoise wall, with a blue QR code that carries a logo in its centre" />
 </Frame>
 
 | Field | Value |
 |---|---|
-| `symbology` | `qr_code` (v3 · 29×29 · level Q) |
-| `payload.kind` | `url` → https://example.com/room-4 |
+| `symbology` | `qr_code` (v3 · 29×29 · level M) |
+| `payload.kind` | `url` → https://qrcode-ai.com/barcode-scanner |
 | `score` | **80** (`excellent`) |
-| `uec` | margin **0.33** · grade D (worst block 6/18: six codewords corrected, and nine is the limit) |
-| `hints` | `raise_error_correction` |
+| `uec` | margin **0.77** · grade A (worst block 3/26: three codewords corrected, and thirteen is the limit) |
+| `hints` | none |
 
 **Read it like this:** the code reads well when it is blurred, turned or badly lit, so the score is
-high. The logo still hides modules, and correcting them takes two thirds of the repair budget: a
-scratch on this placard can break the code. The hint says what to do. Print it again with a higher
-error correction level, or with a smaller logo.
+high. The logo hides a few modules, and correcting them takes three of the thirteen codewords the code
+can repair. The rest is left for a scratch or a stain. When a logo takes too much of that budget, the
+`uec` margin falls and the report adds the hint `raise_error_correction`. Check this field each time you change the
+logo of a [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code).
 
 ## A Wi-Fi card — score 77 / 100
 
-<Frame caption="cafe.jpg: scan to join the network">
-  <img src="/assets/scenes/cafe.jpg" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
+<Frame caption="wifi-card.jpg: scan to join the network">
+  <img src="/assets/readme/objects/wifi-card.jpg" width="1200" height="800" loading="lazy" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
 </Frame>
 
 ```json
@@ -66,12 +67,13 @@ error correction level, or with a smaller logo.
 ```
 
 **Read it like this:** the scanner returns the fields of the network, and joins nothing. Your app
-shows them and asks first.
+shows them and asks first. To print such a card for your own guests, use the
+[Wi-Fi QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/wifi).
 
 ## A barcode on a can — score 39 / 100
 
 <Frame caption="drink.jpg: an EAN-13 printed small on a round can">
-  <img src="/assets/scenes/drink.jpg" alt="Can of blood orange soda on a red table, with an EAN-13 barcode on its side" />
+  <img src="/assets/scenes/drink.jpg" width="1500" height="1000" loading="lazy" alt="Can of blood orange soda on a red table, with an EAN-13 barcode on its side" />
 </Frame>
 
 | Field | Value |
@@ -89,7 +91,7 @@ or print the bars larger.
 ## Clean QR — score 100 / 100 ✅
 
 <Frame caption="A clean v2 QR · qrcode-ai.com short link">
-  <img src="/images/gallery-clean.png" alt="Clean QR code" width="200" />
+  <img src="/images/gallery-clean.png" width="200" height="200" loading="lazy" alt="Clean QR code" />
 </Frame>
 
 | Field | Value |
@@ -109,7 +111,7 @@ show what the score adds when something bends.
 ## AI-art QR — score 70 / 100 🎨
 
 <Frame caption="An AI-generated artistic QR — texture over the data zone">
-  <img src="/images/gallery-artistic.png" alt="Artistic AI-generated QR code" width="200" />
+  <img src="/images/gallery-artistic.png" width="200" height="200" loading="lazy" alt="Artistic AI-generated QR code" />
 </Frame>
 
 | Field | Value |
@@ -129,7 +131,7 @@ a steep angle. Still `good`, with a clear story about where it bends. When you m
 ## Logo occlusion → the rescue stage 🛟
 
 <Frame caption="A v5-H QR with a logo disk over the center — past the engines' wall">
-  <img src="/images/gallery-rescue.png" alt="QR code with center logo occlusion" width="200" />
+  <img src="/images/gallery-rescue.png" width="200" height="200" loading="lazy" alt="QR code with center logo occlusion" />
 </Frame>
 
 | Field | Value |
@@ -151,7 +153,7 @@ succeeded; scannability did not. Both facts are reported.
 ## Retail barcode — symbology ≠ payload 🏷️
 
 <Frame caption="A plain EAN-13 retail barcode">
-  <img src="/images/gallery-ean13.png" alt="EAN-13 barcode" width="240" />
+  <img src="/images/gallery-ean13.png" width="240" height="105" loading="lazy" alt="EAN-13 barcode" />
 </Frame>
 
 | Field | Value |
@@ -172,7 +174,7 @@ and compare its GTIN.
 ## Production template — a real qrcode-ai.com output 🚀
 
 <Frame caption="A live qrcode-ai.com generated template">
-  <img src="/images/gallery-production.png" alt="qrcode-ai.com production QR" width="200" />
+  <img src="/images/gallery-production.png" width="200" height="200" loading="lazy" alt="qrcode-ai.com production QR" />
 </Frame>
 
 | Field | Value |

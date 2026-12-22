@@ -13,7 +13,8 @@
 | `gallery-*.png`, `gs1-datamatrix.png` | Gallery, scoring, pipeline, GS1 | Codes from `fixtures/`. |
 
 The photos are the [sample scenes](../assets/scenes/README.md) and the [objects](../assets/readme/README.md) of this
-repository. The outlines, texts and scores are the output of the scanner 0.14.1 on these files, with no time limit
-(`budget_ms=0`); nothing is typed in by hand. Each finished picture was scanned again, and its code still reads.
+repository. The outlines, texts and scores come from the scanner 0.14.1 on these files, with no time limit (`budget_ms=0`);
+those of the agent and Flutter pictures come from the answer and the capture they name. Each finished picture was
+scanned again, and its code still reads.
 
 The pictures of the Python site are in [`python-site/_static`](../python-site/_static), made in the same way.

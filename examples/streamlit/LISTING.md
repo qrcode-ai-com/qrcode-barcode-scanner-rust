@@ -53,8 +53,8 @@ Open <https://qrcode-barcode-scanner.streamlit.app> in a private window. If it s
 **Yes, get this app back up!**
 
 - The first screen shows `https://qrc-ai.com/76xMa` and `STOCK-4827`, and no yellow warning.
-- **Café Wi-Fi** shows `WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;` with its network and password, and
-  **Market** shows five codes.
+- **Café menu** shows `https://qrcode-ai.com/qr-code-generator`, **Skincare** its product number and batch,
+  and **Market** five codes.
 - The note under the result names version `0.14.1`.
 - With the secret set, there is no **Upload an image**.
 - The pictures and the nine assistant badges load.

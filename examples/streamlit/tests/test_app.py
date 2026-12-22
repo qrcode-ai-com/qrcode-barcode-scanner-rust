@@ -147,10 +147,17 @@ def test_each_sample_gives_the_codes_its_scene_declares(label):
 
 def test_decoded_fields_are_shown_as_plain_text():
     app = start()
-    app.button(key="sample-cafe").click().run()
-    assert [element.value for element in app.text] == ["Network: Cafe Guest\nPassword: flat-white-26\nSecurity: WPA"]
+    assert not app.text
     app.button(key="sample-skincare").click().run()
     assert [element.value for element in app.text] == ["Product number (GTIN): 09506000134352\nBatch: AB12"]
+
+
+def test_a_wifi_code_gives_its_network_and_password():
+    """No sample holds a Wi-Fi network: the card of the README pictures does."""
+    card = scan_view.SCENES.parent / "readme" / "objects" / "wifi-card.jpg"
+    [detection] = scan_view.scan(card.read_bytes(), "full", 0)["detections"]
+    assert scan_view.fields(detection) == [
+        ("Network", "Cafe Guest"), ("Password", "flat-white-26"), ("Security", "WPA")]
 
 
 def test_text_from_a_code_reaches_the_page_through_st_code_and_st_text_only():

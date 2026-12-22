@@ -1,22 +1,20 @@
 # Pi · package gallery (agent-pi)
 
-State on 2026-12-22: version 0.1.0 is public on npm since 16:49 UTC. Its page in the
-gallery answered at 17:05 UTC.
+State on 2026-12-22: published. [`@qrcode-ai-com/pi-qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner)
+0.1.0 is on npm since 16:49 UTC, and Pi's gallery has [its page](https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner).
 
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
 | --- | --- | --- | --- |
-| 2026-12-22 | https://pi.dev/packages | 200 | The gallery lists npm packages |
-| 2026-12-22 | https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner | 200 | The page of the package, with its description from npm |
-| 2026-12-22 | https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner | not read | The registry API answers with version 0.1.0, licence MIT, published at 16:49:05 UTC |
+| 2026-12-22, after publication | https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner | 200 | The page shows the README and `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | 2026-12-22 | [packages.md of Pi 1.11.0](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) | 200 | "The `pi-package` keyword makes an npm package eligible for discovery in the Pi package gallery. Optional `pi.image` and `pi.video` fields add gallery previews." |
 
 No form and no pull request: publishing on npm is the submission.
 
 ## The package
 
-`@qrcode-ai-com/pi-qrcode-barcode-scanner` 0.1.0, in `integrations/pi`. The scope is ours. It puts the host first, as
+`@qrcode-ai-com/pi-qrcode-barcode-scanner` 0.1.0, in `integrations/pi`. The name puts the host first, as
 `n8n-nodes-qrcode-barcode-scanner` and `node-red-qrcode-barcode-scanner` do, and holds the words
 people search for.
 
@@ -37,15 +35,7 @@ the same machine, then one Pi session. Pi declared `mcp__qrscan__scan_file`, lis
 project. The model was a stand-in that plays a fixed script, so this says nothing of how a real
 model chooses the tool; the skill itself was tried with real agents.
 
-## The owner's next action
+## The next version
 
-The steps are in `RELEASING.md`, "The Pi package on npm":
-
-1. Add `pi-v*` to the tag ruleset and create the environment `npm-pi` (tags `pi-v*`, one reviewer,
-   no secret).
-2. Push the tag `pi-v0.1.0` on the merge commit and leave the approval of `npm-pi` waiting.
-3. Download `npm-pi-qualified` from that run and upload its archive with
-   `npm publish <file> --access public` and the one-time code of the npm account.
-4. Approve `npm-pi`. The run installs the public version in Pi and scans again.
-5. The package is in the gallery, so the Pi section of the plugin page can use
-   `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner`.
+`RELEASING.md`, "The Pi package on npm", has the steps: the tag `pi-vX.Y.Z`, and a trusted publisher added on
+npmjs.com on the day of the tag, so that the workflow uploads the archive with npm provenance.

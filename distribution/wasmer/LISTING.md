@@ -1,6 +1,6 @@
 # Wasmer registry page
 
-The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Public since 22 December 2026, 16:47 UTC: the registry serves version 0.14.1. No run from the registry is recorded here yet; the steps are under [Check that it is public](#check-that-it-is-public).
+The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.14.1 is public since 22 December 2026, 16:47 UTC. Signed out, `wasmer run` downloads it and reads the sample.
 
 No workflow publishes, and this repository stores no Wasmer token. The package comes from a workflow run that built and tested it.
 
@@ -26,9 +26,9 @@ Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
 
 The account and the namespace are both `qrcode-ai-com`, on the free Hobby plan: `https://wasmer.io/qrcode-ai-com`. Publishing a package is free. The paid plans at `https://wasmer.io/pricing` are for hosting apps on Wasmer Edge, and this package hosts nothing.
 
-## Steps in a signed-in session
+## Publish a version, in a signed-in session
 
-3. Install Wasmer 7.6.0. On an Apple Silicon Mac:
+1. Install Wasmer 7.6.0. On an Apple Silicon Mac:
 
    ```sh
    mkdir -p ~/.local/wasmer-7.6.0 && cd ~/.local/wasmer-7.6.0
@@ -38,7 +38,7 @@ The account and the namespace are both `qrcode-ai-com`, on the free Hobby plan: 
    ```
 
    On Linux x86-64 the archive is `wasmer-linux-amd64.tar.gz`, SHA-256 `82f7efcd2af16a79498d2edde4ea1b6588440c88e7ec82560feea92f6fd5c417`.
-4. Sign in with the browser, never with a pasted token:
+2. Sign in with the browser, never with a pasted token:
 
    ```sh
    wasmer login
@@ -46,7 +46,7 @@ The account and the namespace are both `qrcode-ai-com`, on the free Hobby plan: 
 
    The page asks to authorize the client, then hands the session to the tool on this computer. Chrome asks once whether `wasmer.io` may reach apps on this device: the sign-in waits until someone allows it.
 
-5. Take the package of the latest green run on `main`, from an up-to-date checkout of `main`, and check it. Do not take the run of a pull request: its record names a temporary commit. Put the module's SHA-256 in place of `MODULE_SHA256`: the summary of the run prints it twice, once for each build, on the lines that start with `qrscan.wasm from`. The two values must be the same.
+3. Take the package of the latest green run on `main`, from an up-to-date checkout of `main`, and check it. Do not take the run of a pull request: its record names a temporary commit. Put the module's SHA-256 in place of `MODULE_SHA256`: the summary of the run prints it twice, once for each build, on the lines that start with `qrscan.wasm from`. The two values must be the same.
 
    ```sh
    run=$(gh run list --workflow wasmer.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
@@ -55,7 +55,7 @@ The account and the namespace are both `qrcode-ai-com`, on the free Hobby plan: 
    ```
 
    When `main` has no run yet, start one first: `gh workflow run wasmer.yml --ref main`.
-6. Look, then publish. A published version cannot be replaced: a fix is a new version.
+4. Look, then publish. A published version cannot be replaced: a fix is a new version. The dry run refuses a package the registry has never received, so it works from the second version on.
 
    ```sh
    wasmer publish --dry-run /tmp/qrscan-wasmer-package
@@ -86,4 +86,4 @@ QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanne
   --version 0.14.1 --receipt /tmp/wasmer-registry-truth.json
 ```
 
-On `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, read the version, the licence, the command and the ten links of the page. After that, the README of this folder gets the registry command in place of the sentence that says the package is not there yet.
+On `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, read the version, the licence, the command and the ten links of the page. Then put the new version in the registry commands of this folder's README, of the root README and of `distribution/README.md`.

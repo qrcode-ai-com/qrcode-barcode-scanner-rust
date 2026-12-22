@@ -1,12 +1,14 @@
 # Kaggle listing kit · QR Code & Barcode Scanner demo
 
-The values and steps to publish `qrcode-barcode-scanner-demo.ipynb` as a public Kaggle notebook
-(destination `round2-15`). Nothing here has been pushed to Kaggle: the account, the terms, the
-phone check, the sign-in and the push are the owner's. The engine repository's workflow
+The values and steps that publish `qrcode-barcode-scanner-demo.ipynb` as a public Kaggle notebook
+(destination `round2-15`). [The notebook](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo)
+is public since 22 December 2026. Its version 1 scans the earlier test label, which holds the same
+two codes as the parcel of this folder; the next push brings the parcel and the eight sample pictures.
+The account, the terms, the sign-in and each push are the owner's. The engine repository's workflow
 `demos.yml` runs the same notebook from top to bottom on every change, with the same package and
 the same sample, and judges its three reports.
 
-## Before the first push
+## What a push publishes
 
 1. **What the notebook does.** It installs the open-source package from PyPI, reads two sample images
    and every image a reader adds, and removes the package. It links the source repository, the PyPI
@@ -19,7 +21,7 @@ the same sample, and judges its three reports.
    the GS1 NOTICE), and no engine source is pasted in a cell. Publishing means
    accepting that Kaggle shows the cells under Apache 2.0 as well.
 3. **Kaggle username.** The account is [`qrcodeai`](https://www.kaggle.com/qrcodeai), opened on
-   22 December 2026. The notebook's address will be `https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo`.
+   22 December 2026. The notebook's address is `https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo`.
    The slug follows the title (Kaggle lowercases it and turns every other character into a
    dash), so the title below gives that slug.
 
@@ -69,7 +71,8 @@ Source and issues: `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 
 ## Publish it
 
-Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a phone number.
+Steps 1 and 2 were for the first push, and only the owner can do them: they accept Kaggle's terms and
+verify a phone number. An update starts at step 3.
 
 1. Open `https://www.kaggle.com/account/login`, sign in to the owner's one personal account or
    choose **Register**, and accept the terms.
@@ -91,7 +94,7 @@ Only the owner can do steps 1 and 2: they accept Kaggle's terms and verify a pho
    /tmp/kaggle-cli/bin/kaggle kernels push -p examples/kaggle
    ```
 
-   The first push creates the notebook and runs it from a clean state on Kaggle's CPU machine.
+   Each push makes a new version and runs it from a clean state on Kaggle's CPU machine.
    Kaggle uploads only the notebook named by `code_file` and the metadata; the README and this
    file stay here.
 5. Poll the run until it reads `complete`, then fetch what it wrote:

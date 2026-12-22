@@ -37,7 +37,7 @@ To test the model with a value you know, make a [QR code for a link](https://qrc
 
 ## Source and licence
 
-The model runs QR Code & Barcode Scanner 0.14.1, open source from [QR Code AI](https://qrcode-ai.com/):
+The model runs QR Code & Barcode Scanner 0.14.1, open source from [QR Code AI](https://qrcode-ai.com/en-US):
 
 - [the scanner engine, version 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1), also on [PyPI](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/);
 - [this version of the model](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/<commit>/integrations/replicate).

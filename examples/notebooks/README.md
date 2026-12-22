@@ -94,7 +94,7 @@ inside the session's Python process, and the one after reads the report it retur
 | Install | `qrcode-barcode-scanner==0.14.1`. The package has no dependency. |
 | Scan a QR code and a barcode | A picture of a parcel, downloaded from the source repository and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
 | Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
-| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
+| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
 | Scan your own image | Set a file name and run the cell. |
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes. |
 | Other outcomes | A white image gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
