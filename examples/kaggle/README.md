@@ -93,9 +93,7 @@ push` sends only the notebook and the metadata; this README and `LISTING.md` sta
 The notebook's first cell links the source repository, the PyPI page and six QR Code AI pages, and
 holds the Ask AI links that
 [`scripts/build-readme-actions.py`](../../scripts/build-readme-actions.py) writes. The step for your
-own images links the four others. Kaggle's terms limit its services to personal, non-commercial
-use: on 22 November 2026 the owner chose to publish the notebook with the product links and to
-accept that risk, as `LISTING.md` records.
+own images links the four others.
 
 ## Update it for a release
 

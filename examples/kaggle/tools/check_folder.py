@@ -17,9 +17,8 @@
             link to each of the nine assistants, that no other cell holds; a code cell reads the
             sample from the release tag of that version and one writes scan-reports/
 
-The links and the Ask AI block follow the owner's Kaggle terms decision of 22 November 2026
-(examples/kaggle/LISTING.md). scripts/build-readme-actions.py writes the block, and its --check
-holds the block's exact text; this checker holds that the notebook has one.
+scripts/build-readme-actions.py writes the Ask AI block, and its --check holds the block's exact
+text; this checker holds that the notebook has one.
 
 Stdlib only. Exit 0 when the folder passes, 1 when it does not, 2 when it cannot be read.
 """
