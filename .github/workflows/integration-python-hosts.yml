@@ -263,7 +263,7 @@ jobs:
   # The plugin in a napari window, as its users run it: the built wheel, napari and a pinned PyQt6 in
   # a new environment, on a virtual display. tests/capture_window.py adds the plugin's widget as the
   # Plugins menu does, runs a full scan of the mixed fixture, requires both codes outlined and saves
-  # the window; integrations/napari/media/napari-window.png is a picture this job took.
+  # the window. The pictures of the README come from the same script, on a photo (--scene).
   napari-window:
     name: napari plugin · a napari window
     runs-on: ubuntu-24.04

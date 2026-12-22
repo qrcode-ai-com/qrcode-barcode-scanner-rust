@@ -12,7 +12,10 @@
 Scan QR codes and barcodes in a napari image layer. The plugin outlines each code in a new shapes layer and labels it with its format and exact text. The scan runs inside napari's own Python: the image stays on your machine, and the pixels of your layer are not changed.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A napari window after a scan: the QR code labelled QR Code: https://qrc-ai.com/76xMa and the barcode labelled Code 128: STOCK-4827, both outlined in a new shapes layer, with the plugin's form on the right" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window-light.png">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A barcode scanner in napari: the photo of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form" width="100%">
+  </picture>
 </p>
 
 ## Install
