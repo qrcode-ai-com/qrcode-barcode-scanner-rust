@@ -11,6 +11,17 @@
 
 Read the QR codes and barcodes in the images of a repository, on every push. Name the texts you expect, and the step fails when one of them is missing, so a broken code on a label, a poster or a package page stops the build. The action needs no token, no secret and no account, and your images stay on the runner.
 
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-dark.png?v=6910ba784f99">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-light.png?v=192cf999da34" alt="Job summary of the QR code and barcode scanner GitHub Action, under the four photos it checked: a table gives each file, its format and its decoded text, from the QR code https://qrc-ai.com/76xMa to the Aztec code DEMO AIR QA042 SEAT 12A, and the four expected texts are found" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
+The action writes this summary on the page of each run. The photos above it are the files it checked; GitHub shows the text only.
+
 ## Use
 
 Save this [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png) in your repository as `labels/label.png`, and add this file as `.github/workflows/codes.yml`:
