@@ -99,7 +99,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 | Option | What it does |
 |---|---|
-| `--pretty` | Prints a summary of the first code for a person to read. Use the JSON for all codes. |
+| `--pretty` | Prints every code for a person to read. The score judges the first one. |
 | `--formats ean13,code128` | Looks for these formats only. The names are the ones a report uses. |
 | `--profile fast` | Spends less time on each image. `full` is the default; `frame` decodes without a score. |
 | `--budget-ms 0` | Removes the time limit, so that two machines give the same report. |

@@ -9,8 +9,9 @@ use std::process::ExitCode;
 
 use clap::{Parser, ValueEnum};
 use qrcode_barcode_scanner::{
-    AlphaBackground, Capabilities, Charset, DecodedContent, ImageInput, RetailMode, RetailReport,
-    ScanConfig, ScanProfile, ScanReport, Scanner, ScoreCheck, ScoreDepth, ScorePreset, StressAxis,
+    AlphaBackground, Capabilities, Charset, DecodedContent, Detection, ImageInput, RetailMode,
+    RetailReport, ScanConfig, ScanProfile, ScanReport, Scanner, ScoreCheck, ScoreDepth,
+    ScorePreset, StressAxis,
 };
 
 mod term;
@@ -124,7 +125,7 @@ struct Cli {
     #[arg(long, value_name = "MODE")]
     retail: Option<String>,
 
-    /// Human-readable summary instead of JSON.
+    /// Human-readable summary of every code found, instead of JSON.
     #[arg(long, short = 'p')]
     pretty: bool,
 
@@ -460,30 +461,52 @@ fn render_retail(retail: Option<&RetailReport>) {
     }
 }
 
+/// The pretty view's block of one detected code.
+fn detection_lines(detection: &Detection) -> Vec<String> {
+    let content = &detection.content;
+    let mut lines = vec![format!(
+        "content   {}",
+        sanitize_terminal(&content.text, content.charset)
+    )];
+    lines.extend(content_lines(content));
+    lines.push(format!("symbology {:?}", detection.symbology));
+    lines.push(format!("payload   {:?}", detection.payload));
+    if let (Some(v), Some(m)) = (detection.meta.version, detection.meta.modules) {
+        lines.push(format!("symbol    v{v} · {m}x{m} modules"));
+    }
+    lines.push(format!(
+        "engines   {}",
+        detection
+            .engines
+            .iter()
+            .map(|e| format!("{e:?}").to_lowercase())
+            .collect::<Vec<_>>()
+            .join("+")
+    ));
+    lines
+}
+
+/// The codes after the first, one block each. They follow the score, which
+/// judges the first code only.
+fn other_code_lines(report: &ScanReport) -> Vec<String> {
+    let mut lines = Vec::new();
+    for detection in report.detections.iter().skip(1) {
+        lines.push(String::new());
+        lines.extend(detection_lines(detection));
+    }
+    if !lines.is_empty() {
+        lines.push(String::new());
+    }
+    lines
+}
+
 fn render_pretty(report: &ScanReport, config: &ScanConfig) {
     let th = term::Theme::auto();
     match report.detections.first() {
         Some(d) => {
-            println!(
-                "content   {}",
-                sanitize_terminal(&d.content.text, d.content.charset)
-            );
-            for line in content_lines(&d.content) {
+            for line in detection_lines(d) {
                 println!("{line}");
             }
-            println!("symbology {:?}", d.symbology);
-            println!("payload   {:?}", d.payload);
-            if let (Some(v), Some(m)) = (d.meta.version, d.meta.modules) {
-                println!("symbol    v{v} · {m}x{m} modules");
-            }
-            println!(
-                "engines   {}",
-                d.engines
-                    .iter()
-                    .map(|e| format!("{e:?}").to_lowercase())
-                    .collect::<Vec<_>>()
-                    .join("+")
-            );
         }
         None => println!("{}", th.warn(&not_found_line(report, config))),
     }
@@ -553,6 +576,9 @@ fn render_pretty(report: &ScanReport, config: &ScanConfig) {
     render_retail(report.retail.as_ref());
     for hint in &report.hints {
         println!("hint      {hint:?}");
+    }
+    for line in other_code_lines(report) {
+        println!("{line}");
     }
     println!(
         "{}",

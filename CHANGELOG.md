@@ -36,6 +36,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **`qrscan --pretty` prints every code of the image.** It printed the first
+  one only, so a barcode next to a QR code was missing from the terminal while
+  the JSON report held both. The score still judges the first code, and each
+  other code follows in a block of its own. An image with one code prints
+  the same lines as before.
 - **The security policy names the release it supports.** `SECURITY.md` still
   said 0.12. Fixes go to the latest minor release, and the release fan-out now
   checks and moves the version the policy names.
