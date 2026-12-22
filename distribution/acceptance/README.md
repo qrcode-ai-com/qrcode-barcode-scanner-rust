@@ -307,7 +307,7 @@ The page must offer these four parts, which is the page contract:
 | --- | --- |
 | `#file` | A file input. Choosing a file scans it with the selected profile. |
 | `#profile` | A list with the values `fast`, `frame` and `full`. Changing it scans the chosen file again. |
-| `#result` | `data-scan` counts the scans started. `data-state` is `loading` until the scanner has loaded, `scanning` during a scan, then `result`, `empty`, `inconclusive` or `error`. |
+| `#result` | `data-scan` counts the scans started. `data-state` is `loading` until the scanner has loaded, `scanning` during a scan, then `result`, `empty`, `inconclusive` or `error`. A page that opens with an image of its own and cannot read it adds `data-error="input"`: its scanner has loaded. |
 | `#report-json` | The report of the last finished scan, as JSON text, with that scan's number in `data-scan` and its profile in `data-profile`. |
 
 Every scan runs with no time budget. The page may sit in a frame of the address that is opened,
