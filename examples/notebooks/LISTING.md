@@ -40,11 +40,13 @@ curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-c
 `200` means that the launch page opens. Then open the address in a private window, wait for
 JupyterLab, choose **Run › Run All Cells** and read the same lines as on Colab.
 
-On 21 December 2026 at 22:50 UTC every page of `mybinder.org` answered `403`, its home page and the
-projects of other people included: https://github.com/jupyterhub/mybinder.org-deploy/issues/4048.
-The hosts behind it worked: `https://2i2c.mybinder.org/v2/gh/...`, with the same path, answered
-`200` and started the notebook. Do not record this destination as verified while the public address
-answers `403`.
+On 22 December 2026 the tag `demos-v0.14.0` opened on `mybinder.org`. After a restart of the kernel,
+every cell ran, and the notebook read `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+
+The evening before, every page of `mybinder.org` answered `403`, its home page and the projects of
+other people included: https://github.com/jupyterhub/mybinder.org-deploy/issues/4048. The hosts
+behind it worked: `https://2i2c.mybinder.org/v2/gh/...`, with the same path, answered `200`. If the
+public address answers `403` again, do not record this destination as verified until it opens.
 
 ## How long a Binder launch takes
 
