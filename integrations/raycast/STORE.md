@@ -46,4 +46,4 @@ It reads 20 formats:
 
 ## License
 
-The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, licensed MIT and Apache-2.0. The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/).
+The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, licensed MIT and Apache-2.0. The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/en-US).

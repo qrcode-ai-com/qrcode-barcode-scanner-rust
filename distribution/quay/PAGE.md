@@ -30,4 +30,4 @@ To test with a value you know, make a [QR code for a link](https://qrcode-ai.com
 
 ## Source and licence
 
-Open source from [QR Code AI](https://qrcode-ai.com/): [source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) on GitHub. Licence: `MIT AND Apache-2.0`; the texts are in the image, in `/usr/share/doc/qrscan/`.
+Open source from [QR Code AI](https://qrcode-ai.com/en-US): [source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) on GitHub. Licence: `MIT AND Apache-2.0`; the texts are in the image, in `/usr/share/doc/qrscan/`.
