@@ -28,8 +28,8 @@ panel says the scanner could not start, stop: the next route is a WebView panel,
 | --- | --- |
 | Folder | `integrations/photoshop-uxp/dist/`, from the `photoshop-uxp-plugin` artifact of the `integration-photoshop-uxp` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
 | Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.4.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
-| Size | 3,368,862 bytes |
-| SHA-256 | `fbe5587e3fa85b17f3756ec6ebb9e539b8f9d0cf17e5b024184097933804c6cd` |
+| Size | 3,368,907 bytes |
+| SHA-256 | `8e3184f4a36e13dbbb66d4fcf8664866c3bb83ee382bd949ee58eb64e0fcaf52` |
 | Contents | 14 files, `manifest.json` first, the four panel icons in `icons/`; no hidden file |
 | Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
 | Host | Photoshop 25.0 or later, manifest version 5 |

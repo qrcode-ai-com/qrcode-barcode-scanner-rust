@@ -1,8 +1,9 @@
 # Canva listing kit
 
 Everything the owner needs to create, list and submit the QR Barcode Scanner app in the
-Canva Developer Portal. Nothing here has been sent to Canva: creating the app, accepting Canva's
-terms, uploading the file and submitting it are the owner's steps, in the order below.
+Canva Developer Portal. Version 0.1.5 is in review at Canva since 21 December 2026. Version 0.1.6
+has not been sent: it names GS1 DataBar Limited in the results, and waits for the end of that
+review. Uploading a file and submitting it are the owner's steps, in the order below.
 
 Canva's pages behind these values, read on 21 November 2026:
 [written content](https://www.canva.dev/docs/apps/app-listing-guidelines/written-content/),

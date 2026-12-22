@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeInline } from '../../wasm-inline/inline.mjs';
 import { BUDGET_MS, MAX_IMAGES, createScanner } from '../src/controller.js';
 import { ImageReadError, imageFormat, readImage } from '../src/image.js';
-import { combinedState, describeDetections, finalState, visibleText } from '../src/results.js';
+import { combinedState, describeDetections, finalState, symbologyName, visibleText } from '../src/results.js';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
@@ -72,6 +72,20 @@ const png = (size = 64) => {
   bytes.set([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
   return bytes;
 };
+
+/** Every wire name the shipped engine can report, read from its own report types. */
+function engineFormats() {
+  const types = readFileSync(join(HERE, 'node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/report-types.d.ts'), 'utf8');
+  const union = /export type Symbology =([^;]+);/.exec(types)[1];
+  return [...union.matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+}
+
+test('every format of the shipped engine has a name a person can read', () => {
+  const formats = engineFormats();
+  assert.equal(formats.length, 20);
+  for (const symbology of formats) assert.notEqual(symbologyName(symbology), symbology);
+  assert.equal(symbologyName('data_bar_limited'), 'GS1 DataBar Limited');
+});
 
 test('image formats are told apart by their first bytes', () => {
   assert.equal(imageFormat(fixture), 'png');

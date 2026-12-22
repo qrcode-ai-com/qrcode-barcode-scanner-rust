@@ -20,7 +20,7 @@ import { readZip, writeZip } from '../scripts/zip.mjs';
 import { imageFormat } from '../src/image.js';
 import { MAX_PIXELS, ReadError, SRGB, readPixels, selectionBounds, targetSize, toRgba } from '../src/photoshop.js';
 import { Utf8Decoder, Utf8Encoder, installPolyfills } from '../src/polyfills.js';
-import { describeDetections, finalState } from '../src/results.js';
+import { describeDetections, finalState, symbologyName } from '../src/results.js';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
@@ -32,6 +32,20 @@ const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acc
   mkdtempSync(join(tmpdir(), 'qrscan-photoshop-'))], { encoding: 'utf8' }).trim();
 const fixture = readFileSync(fixturePath);
 const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-photoshop-0.1.4.zip');
+
+/** Every wire name the shipped engine can report, read from its own report types. */
+function engineFormats() {
+  const types = readFileSync(join(HERE, 'node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/report-types.d.ts'), 'utf8');
+  const union = /export type Symbology =([^;]+);/.exec(types)[1];
+  return [...union.matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+}
+
+test('every format of the shipped engine has a name a person can read', () => {
+  const formats = engineFormats();
+  assert.equal(formats.length, 20);
+  for (const symbology of formats) assert.notEqual(symbologyName(symbology), symbology);
+  assert.equal(symbologyName('data_bar_limited'), 'GS1 DataBar Limited');
+});
 
 test('the UTF-8 decoder agrees with the standard one, fatal or not', () => {
   const samples = ['', 'STOCK-4827', 'https://qrc-ai.com/76xMa', 'é', '€', '𝄞 and 😀', 'a‮b', '﻿bom',
