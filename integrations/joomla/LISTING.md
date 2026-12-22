@@ -71,7 +71,7 @@ edit the entry when one changes.
 
 ### Image captions
 
-1. `module-visitor.png`: The module on a Joomla 6.2 page, after reading an image with a QR code and a Code 128 barcode.
+1. `module-visitor.png`: The module on a gallery's Joomla 6.2 site, after reading the photo of a placard: the picture with its QR code outlined, then the link with a button to copy it.
 2. `module-settings.png`: The module's settings: the reading mode chosen first, the full report and the credit line.
 
 The logo is the QR Code AI palm. `npm run assets -- --check` verifies it. The screenshots come from `node test/joomla.mjs --screenshots build/screenshots/joomla-6.2`, and `npm run assets -- --screenshots build/screenshots/joomla-6.2` copies them here.

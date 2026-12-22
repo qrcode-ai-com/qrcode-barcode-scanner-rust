@@ -22,7 +22,7 @@ You need Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
 To update later, open **System › Update › Extensions**. Your module settings are kept.
 
 <p align="center">
-  <img src="listing-assets/module-visitor.png" alt="The scanner module on a Joomla 6.2 page with the Cassiopeia template, after reading an image: a QR code with the link https://qrc-ai.com/76xMa, shown as text with Copy text and Open link, and a Code 128 barcode with the text STOCK-4827" width="80%">
+  <img src="listing-assets/module-visitor.png" alt="The scanner module on the Joomla 6.2 site of an invented gallery, with the Cassiopeia template in blue and turquoise, after reading the photo of a placard: the photo with its QR code outlined, 1 code found, then a card with the link https://qrcode-ai.com/barcode-scanner and the Copy text and Open link buttons" width="80%">
 </p>
 
 ## Try it with a known result

@@ -2,14 +2,14 @@
 //
 //   node scripts/screenshots.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.4.zip]
 //       [--scenes ../../docs/assets/scenes] [--out build/screenshots] [--wp latest] [--php 8.3]
-//       [--port 9410]
+//       [--only desktop|editor|phone] [--port 9410]
 //
 // Run `npm run build` first. The script starts WordPress Playground, installs the plugin zip, and
 // builds each site as its owner would: a title, a theme that WordPress brings with colours of its
 // own, a picture in the media library and one page with the scanner block. Then it takes, under OUT:
-//   screenshot-1.png  1280 x 800   a citrus shop: the page after a visitor chose a parcel's label
-//   screenshot-2.png  1280 x 900   an airline: its page in the editor, with the block's settings
-//   screenshot-3.png  780 x 1688   a cafe: the code of its menu card, read on a phone
+//   screenshot-1.png  2048 x 1280  a citrus shop: the page after a visitor chose a parcel's label
+//   screenshot-2.png  2048 x 1440  an airline: its page in the editor, with the block's settings
+//   screenshot-3.png  780 x 1600   a cafe: the code of its menu card, read on a phone
 // Everything on them is WordPress and the plugin. The codes read are held to scenes.json. The
 // buttons of the scanner take the colours each site gives to its own buttons.
 // `npm run assets -- --screenshots OUT` checks the pictures and copies them to directory-assets/.
@@ -30,6 +30,7 @@ const option = (name, fallback) => {
 const zip = resolve(option('--zip', join(HERE, 'build', `${SLUG}-${version}.zip`)));
 const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')));
 const out = resolve(option('--out', join(HERE, 'build', 'screenshots')));
+const only = option('--only', '');
 const port = Number(option('--port', '9410'));
 
 // The sites: the scene of each, its colours by the slugs of the theme's palette, its buttons (their
@@ -118,12 +119,12 @@ const newContext = async (options) => {
   context.setDefaultTimeout(180000);
   return context;
 };
-// A picture of 1280 x 900 that shows a window of 1024 x 720, so that its text stays readable at
-// the width of the directory page.
-const DESKTOP = { viewport: { width: 1024, height: 640 }, deviceScaleFactor: 1.25 };
+// A small window, so that its text stays readable at the width of the directory page, in enough
+// pixels for a scanner to read each code from the picture itself.
+const DESKTOP = { viewport: { width: 1024, height: 640 }, deviceScaleFactor: 2 };
 // The editor needs a little more: its canvas puts the two columns side by side from 782 px.
-const EDITOR = { viewport: { width: 1088, height: 765 }, deviceScaleFactor: 1280 / 1088 };
-const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const EDITOR = { viewport: { width: 1088, height: 765 }, deviceScaleFactor: 2048 / 1088 };
+const PHONE = { viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 mkdirSync(out, { recursive: true });
 
 /** Chooses the scene's picture as a visitor does, and holds the codes shown to scenes.json. */
@@ -176,7 +177,7 @@ try {
     await open(new URL(await theme.getAttribute('href'), page.url()).href.slice(base.length));
   }
 
-  for (const own of SITES) {
+  for (const own of SITES.filter(({ shot }) => !only || shot === only)) {
     // The site, through WordPress's own REST API.
     await open('/wp-admin/post-new.php?post_type=page');
     await page.waitForFunction(() => window.wp?.apiFetch && wp.data?.select('core')
@@ -240,6 +241,9 @@ try {
     // A visitor, without a session.
     const visitor = await newContext(own.shot === 'phone' ? PHONE : DESKTOP);
     const visit = await visitor.newPage();
+    // Twice: a font that comes late the first time is there from the start the second time.
+    await visit.goto(post.address);
+    await visit.evaluate(() => document.fonts.ready);
     await visit.goto(post.address);
     await read(visit, own);
     await shoot(visit, own.shot === 'phone' ? 'screenshot-3.png' : 'screenshot-1.png');
