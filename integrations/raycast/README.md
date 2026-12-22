@@ -45,7 +45,7 @@ npm run dev
 
 ## Scan your first image
 
-1. Save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.0/fixtures/symbology/mixed-code128-qr.png). It holds one QR code and one Code 128 barcode.
+1. Save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.1/fixtures/symbology/mixed-code128-qr.png). It holds one QR code and one Code 128 barcode.
 2. Select it in Finder, open Raycast and run **Scan Image for Codes**.
 3. The list shows both codes, character for character:
 
@@ -178,7 +178,7 @@ QRSCAN="$(command -v qrscan)" npm test
 
 ## Licensing
 
-The extension is MIT, in [LICENSE](LICENSE). It carries no engine code: it runs the `qrscan` you install as a separate program. `qrscan` 0.14.0, the version Homebrew installs, is licensed `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds and for its parts derived from rxing. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part. The icon is the QR Code AI logo.
+The extension is MIT, in [LICENSE](LICENSE). It carries no engine code: it runs the `qrscan` you install as a separate program. `qrscan` 0.14.1, the version Homebrew installs, is licensed `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds and for its parts derived from rxing. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part. The icon is the QR Code AI logo.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

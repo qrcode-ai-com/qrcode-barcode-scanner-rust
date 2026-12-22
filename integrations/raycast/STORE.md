@@ -23,7 +23,7 @@ The extension finds `qrscan` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.ca
    - **Copy All Texts** copies every text of the image, one per line.
    - **Copy Scan Report** copies the engine's JSON report: formats, exact bytes, positions and the quality score.
 
-To try it, save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.0/fixtures/symbology/mixed-code128-qr.png). The list must show `https://qrc-ai.com/76xMa`, a QR Code, and `STOCK-4827`, a Code 128. The guides show each step [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast).
+To try it, save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.1/fixtures/symbology/mixed-code128-qr.png). The list must show `https://qrc-ai.com/76xMa`, a QR Code, and `STOCK-4827`, a Code 128. The guides show each step [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast).
 
 Several codes of different formats in one image come back together. With the Full and Fast profiles, the first code carries a score tag that says how well it scans, from 0 to 100.
 
@@ -31,8 +31,8 @@ Decoded text comes from an image anyone can make. The extension only shows, copi
 
 ## Preferences
 
-- **Scan Profile**: Full, the default, searches longest, reads the most damaged codes and gives the full score. Fast stops sooner and gives a reduced score. Frame decodes only and gives no score. When Fast or Frame runs out of time, the list says so, because an empty result is then not final.
-- **Time Limit**: Profile Default stops the scan at the profile's own limit, 4 seconds for Full, 0.8 for Fast and 0.08 for Frame. No Limit lets the scan run to its end, which a large or damaged image may need.
+- **Scan Profile**: Full, the default, searches longest, reads the most damaged codes and gives the full score. Fast stops sooner and gives a reduced score. Frame decodes only and gives no score.
+- **Time Limit**: Profile Default stops the scan at the profile's own limit, 4 seconds for Full, 0.8 for Fast and 0.08 for Frame. No Limit lets the scan run to its end, which a large or damaged image may need. When a scan runs out of time, the list says so, because a code may then be missing.
 - **qrscan Path**: the full path of `qrscan`, when it is not in one of the usual places.
 
 ## Formats
