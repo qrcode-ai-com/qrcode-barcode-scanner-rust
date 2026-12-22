@@ -2,6 +2,23 @@
 // rustdoc reads it, for the rendered page and the doctests it collects: a library build never
 // opens the file, and clippy's doc lints judge the Rust docs below, not the README's prose.
 #![cfg_attr(any(doc, doctest), doc = include_str!("../README.md"))]
+#![doc(
+    html_logo_url = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/bindings/dotnet/icon.png",
+    html_favicon_url = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/bindings/dotnet/icon.png"
+)]
+//!
+//! ## Where to start in this reference
+//!
+//! | You want to | Open |
+//! |---|---|
+//! | Scan an image | [`Scanner::scan`] with [`ImageInput::encoded`] |
+//! | Scan pixels you already hold, or a camera frame | [`ImageInput::rgba8`], [`ImageInput::luma8`] and [`ScanProfile::Frame`] |
+//! | Choose the formats, the time and the limits | [`ScanConfig`], [`ScannerBuilder::budget_ms`] and [`Limits`] |
+//! | Read the answer | [`ScanReport`], then [`Detection`], [`DecodedContent`] and [`Payload`] |
+//! | Know where each code is | [`Occurrence`] and [`OccurrenceGeometry`] |
+//! | Judge a QR code before you print it | [`Score`] and [`Grade`] |
+//! | Handle an error by its code | [`ScanError::code`] |
+//! | Stop a scan, or scan many images | [`Scanner::scan_cancellable`] and [`Scanner::scan_batch`] |
 //!
 //! ## Library contract
 //!
