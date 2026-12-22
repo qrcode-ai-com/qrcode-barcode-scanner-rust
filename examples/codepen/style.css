@@ -404,8 +404,10 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .menu-button { display: none; }
   #menu, #menu:not(:popover-open) { position: static; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem clamp(1rem, 1.9vw, 1.5rem); width: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
 }
+/* The header, the title and the gallery take up to 17.75rem, depending on the fonts of the system. The picture leaves them 19.5rem, so
+   that the first screen still holds with taller fonts. */
 @media (min-width: 64rem) {
-  :root { --gutter: 1.5rem; --stage: min(max(20rem, 100svh - 16.75rem), (min(100vw, 90rem) - 26.75rem) / 1.5); }
+  :root { --gutter: 1.5rem; --stage: min(max(20rem, 100svh - 19.5rem), (min(100vw, 90rem) - 26.75rem) / 1.5); }
   .intro { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding-block: 1rem 1.25rem; }
   .intro h1 { flex: none; }
   .intro p { margin: 0; text-align: right; text-wrap: balance; }
