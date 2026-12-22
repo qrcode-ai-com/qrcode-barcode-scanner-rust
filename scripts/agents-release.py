@@ -2,17 +2,23 @@
 """Move the versions that the MCP server, the agent skill and their bundles name.
 
   agents-release.py engine X.Y.Z
+  agents-release.py skill X.Y.Z
   agents-release.py launch X.Y.Z
   agents-release.py check
   agents-release.py --self-test
 
 The MCP server (integrations/mcp), the skill (skills/qrcode-barcode-scanner), the agent plugin and
-the OpenClaw bundle pin one published engine in their code, their tests and their pages. `engine`
+the OpenClaw bundle pin a published engine in their code, their tests and their pages. `engine`
 moves all of them to a release that is public already: the seven npm packages of X.Y.Z must answer,
 and the tag vX.Y.Z must be in this checkout (git fetch origin tag vX.Y.Z). It rewrites the version,
 copies the report schema of that tag with its digest, and locks the integrity npm serves for each
 package. It changes no version of the server, the skill or a bundle, commits nothing and publishes
 nothing.
+
+`skill` moves the skill alone, for a skill that is released between two servers: its files, the job
+that runs its helper and the engine named in its row of the agent plugin's page. The server keeps
+its engine. Such a skill cannot enter the OpenClaw bundle, whose setup installs one engine for both;
+integrations/openclaw/scripts/build.mjs refuses it.
 
 `launch` comes after the MCP server X.Y.Z is on npm, and before anything that starts it is published:
 the reviewed launch of every page and install button, the job that proves that launch, the pins of
@@ -21,8 +27,8 @@ agents-vX.Y.Z, the engine that tag pins and the integrity npm serves, and refuse
 not hold. Dated records of what is public (README.md, RELEASING.md, distribution/README.md) stay
 for the person who publishes.
 
-`check` proves that every file still names the one pinned engine and that the packaged schema is
-the one of its digest. Stdlib only. Exit 0 when the step passes, 1 when it fails, 2 for usage.
+`check` proves that every file names the engine of the server, or of the skill for the skill's files,
+and that the packaged schema is the one of its digest. Stdlib only. Exit 0 when the step passes, 1 when it fails, 2 for usage.
 """
 import argparse
 import datetime
@@ -41,9 +47,9 @@ TARGETS = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "li
 SERVER = "integrations/mcp"
 SCHEMA = f"{SERVER}/scan-report.schema.json"
 LOCK = f"{SERVER}/package-lock.json"
-# Every file that names the pinned engine. In these files each mention of its version is the pin.
+SKILL = "skills/qrcode-barcode-scanner"
+# Every file that names the engine of the server. In these files each mention of its version is the pin.
 FILES = (
-    ".github/workflows/ecosystem-checks.yml",
     "integrations/agent-plugin/README.md",
     f"{SERVER}/README.md",
     f"{SERVER}/package.json",
@@ -56,11 +62,18 @@ FILES = (
     "integrations/openclaw/scripts/setup.mjs",
     "scripts/mcp-release.py",
     "scripts/test-mcp-release.py",
-    "skills/qrcode-barcode-scanner/README.md",
-    "skills/qrcode-barcode-scanner/SKILL.md",
-    "skills/qrcode-barcode-scanner/scripts/scan.mjs",
-    "skills/qrcode-barcode-scanner/scripts/test.mjs",
 )
+# Every file that names the engine of the skill. SKILL.md holds the pin, in its front matter.
+SKILL_FILES = (
+    ".github/workflows/ecosystem-checks.yml",
+    f"{SKILL}/README.md",
+    f"{SKILL}/SKILL.md",
+    f"{SKILL}/references/report.md",
+    f"{SKILL}/scripts/scan.mjs",
+)
+# The plugin's page names both engines: the server's in its table, the skill's in this command.
+PLUGIN_PAGE = "integrations/agent-plugin/README.md"
+SKILL_INSTALL = f"--save-exact {ENGINE}@%s\n"
 # The two files that also hold the digest of the packaged schema; the first names the tag's commit.
 DIGESTS = (f"{SERVER}/test/packed-consumer.mjs", "scripts/mcp-release.py")
 VERSION = re.compile(r"\d+\.\d+\.\d+")
@@ -99,6 +112,13 @@ class Refused(Exception):
 
 def pinned(root=ROOT):
     return json.loads((root / SERVER / "package.json").read_text(encoding="utf-8"))["dependencies"][ENGINE]
+
+
+def skill_pinned(root=ROOT):
+    found = re.findall(rf'^  engine: "{re.escape(ENGINE)}@([^"]+)"$', (root / SKILL / "SKILL.md").read_text(encoding="utf-8"), re.M)
+    if len(found) != 1 or not VERSION.fullmatch(found[0]):
+        raise Refused(f"{SKILL}/SKILL.md does not pin one exact engine: {found}")
+    return found[0]
 
 
 def moved(text, old, new):
@@ -149,9 +169,30 @@ def of_tag(version, *arguments):
     return done.stdout
 
 
+def skill_files(version):
+    """Write the engine VERSION in every place that names the skill's."""
+    old = skill_pinned()
+    for path in SKILL_FILES:
+        file = ROOT / path
+        file.write_text(moved(file.read_text(encoding="utf-8"), old, version), encoding="utf-8")
+    page = ROOT / PLUGIN_PAGE
+    page.write_text(page.read_text(encoding="utf-8").replace(SKILL_INSTALL % old, SKILL_INSTALL % version), encoding="utf-8")
+
+
+def move_skill(version):
+    old = skill_pinned()
+    check()
+    public(version)
+    of_tag(version, "rev-parse", f"v{version}^{{commit}}")
+    skill_files(version)
+    check()
+    return old
+
+
 def move(version):
     old = pinned()
     check()
+    behind = skill_pinned() != version
     lock = locked((ROOT / LOCK).read_text(encoding="utf-8"), version, public(version))
     schema = of_tag(version, "show", f"v{version}:spec/scan-report.schema.json")
     commit = of_tag(version, "rev-parse", f"v{version}^{{commit}}").decode()[:7]
@@ -165,6 +206,8 @@ def move(version):
         file.write_text(text, encoding="utf-8")
     (ROOT / SCHEMA).write_bytes(schema)
     (ROOT / LOCK).write_text(lock, encoding="utf-8")
+    if behind:
+        skill_files(version)
     check()
     return old
 
@@ -271,10 +314,14 @@ def check(root=ROOT):
     version = pinned(root)
     if not VERSION.fullmatch(version):
         raise Refused(f"{SERVER}/package.json pins {version!r}, not one exact version")
-    silent = [path for path in FILES if moved((root / path).read_text(encoding="utf-8"), version, "") ==
-              (root / path).read_text(encoding="utf-8")]
-    if silent:
-        raise Refused(f"no mention of engine {version} in {', '.join(silent)}")
+    skill = skill_pinned(root)
+    for engine, paths in ((version, FILES), (skill, SKILL_FILES)):
+        silent = [path for path in paths if moved((root / path).read_text(encoding="utf-8"), engine, "") ==
+                  (root / path).read_text(encoding="utf-8")]
+        if silent:
+            raise Refused(f"no mention of engine {engine} in {', '.join(silent)}")
+    if SKILL_INSTALL % skill not in (root / PLUGIN_PAGE).read_text(encoding="utf-8"):
+        raise Refused(f"{PLUGIN_PAGE} does not install the skill's engine {skill}")
     packages = json.loads((root / LOCK).read_text(encoding="utf-8"))["packages"]
     engines = {name: entry["version"] for name, entry in packages.items() if name.startswith(f"node_modules/{ENGINE}")}
     if len(engines) != 1 + len(TARGETS) or set(engines.values()) != {version}:
@@ -283,7 +330,7 @@ def check(root=ROOT):
     for path in DIGESTS:
         if digest not in (root / path).read_text(encoding="utf-8"):
             raise Refused(f"{path} does not hold the digest of {SCHEMA}, {digest}")
-    return version
+    return version, skill
 
 
 def self_test():
@@ -327,7 +374,7 @@ def self_test():
         failures.append(str(error))
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} ({len(cases)} rewrites, {len(FILES)} files on one engine)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} ({len(cases)} rewrites, {len(FILES)} files on the server's engine, {len(SKILL_FILES)} on the skill's)")
     return 1 if failures else 0
 
 
@@ -336,13 +383,14 @@ def main():
     parser.add_argument("--self-test", action="store_true")
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("engine", help="move every pin to a public engine release").add_argument("version")
+    commands.add_parser("skill", help="move the skill alone to a public engine release").add_argument("version")
     commands.add_parser("launch", help="name a server that npm serves in every launch and pin").add_argument("version")
-    commands.add_parser("check", help="prove that every file names the same engine")
+    commands.add_parser("check", help="prove that every file names its pinned engine")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
     try:
-        if args.command in ("engine", "launch") and not VERSION.fullmatch(args.version):
+        if args.command in ("engine", "skill", "launch") and not VERSION.fullmatch(args.version):
             parser.error("the version is X.Y.Z")
         if args.command == "launch":
             old, old_engine, engine, count = launch(args.version)
@@ -350,11 +398,17 @@ def main():
             print("Next: run scripts/build-readme-actions.py, read the diff, then the checks of RELEASING.md.")
         elif args.command == "engine":
             old = move(args.version)
-            print(f"moved {len(FILES)} files, the schema and the lockfile from engine {old} to {args.version}")
+            print(f"moved {len(FILES)} files, the schema and the lockfile from engine {old} to {args.version}, and the skill with them")
             print("Next: read the diff and \"From 0.3.7\" in integrations/mcp/README.md, then run"
                   " scripts/build-readme-actions.py and the checks of RELEASING.md.")
+        elif args.command == "skill":
+            old = move_skill(args.version)
+            print(f"moved the {len(SKILL_FILES)} files of the skill from engine {old} to {args.version}")
+            print("Next: raise the version in its SKILL.md and README.md, update its row in integrations/agent-plugin/README.md,"
+                  " run scripts/build-readme-actions.py and \"A skill between two adapters\" of RELEASING.md.")
         elif args.command == "check":
-            print(f"ok    {len(FILES)} files, the schema and the lockfile name engine {check()}")
+            server, skill = check()
+            print(f"ok    {len(FILES)} files, the schema and the lockfile name engine {server}; the {len(SKILL_FILES)} files of the skill name {skill}")
         else:
             parser.print_usage(sys.stderr)
             return 2

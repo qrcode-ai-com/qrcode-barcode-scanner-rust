@@ -136,7 +136,8 @@ def main(image, out):
             (root / "broken.png").write_bytes(image.read_bytes()[:200])
             for name, state, summary in (
                     ("blank.png", "empty", "No code found in blank.png with the fast profile. The scan finished"),
-                    ("broken.png", "error", "Input error (QRS-001): the scanner refused broken.png.")):
+                    ("broken.png", "error", "The scanner cannot read broken.png: it is not a PNG, JPEG, WebP or GIF image, "
+                     "or the file is damaged. The decoder says: ")):
                 step(f"scan {name} of the file browser: {state}", [
                     "node", HERE / "file-browser.mjs", f"{base}/lab", name, out / f"file-browser-{state}.json",
                     "--state", state, "--summary", summary, "--channel", CHANNEL,

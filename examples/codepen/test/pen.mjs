@@ -3,12 +3,14 @@
 //   node pen.mjs URL FIXTURE NOT_AN_IMAGE OUT_DIR [--channel NAME]
 //
 // 1. The page loads the scanner in a module worker, from the pinned jsDelivr files only, and
-//    scans the tagged sample in fast, frame and full: both codes, engine 0.14.0, no budget cut.
+//    scans the tagged sample in fast, frame and full: both codes, engine 0.14.1, no budget cut.
 //    Every request it makes outside URL is one of the pinned addresses.
 // 2. A file dropped on the drop zone is scanned.
-// 3. A file that is not an image gives an input error with its QRS code.
+// 3. An image without a code gives an empty result, and a file that is not an image gives an input
+//    error with its QRS code and what to choose instead.
 // 4. A page that cannot start a worker scans on the page instead.
 // 5. A module whose bytes are not the pinned ones is refused: nothing is scanned.
+// 6. A file chosen while the scanner still loads waits for it, then is scanned: no error between.
 // It writes a screenshot of check 1 to OUT_DIR. Run it from a project that installed Playwright.
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -24,9 +26,9 @@ if (!url || !fixture || !notImage || !out) {
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
 
-const CDN = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.0/';
-const SAMPLE = 'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.0/fixtures/symbology/mixed-code128-qr.png';
-const WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
+const CDN = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
+const SAMPLE = 'https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.1/fixtures/symbology/mixed-code128-qr.png';
+const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
 const CODES = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
 const failures = [];
 const check = (ok, what) => {
@@ -67,10 +69,10 @@ async function judgeSample(page, runtime, label) {
   check(facts.status === 'pass', `${label}: the sample passes (${facts.status}: ${facts.said})`);
   for (const row of facts.rows) {
     check(row.state === 'pass' && row.codes === JSON.stringify(CODES) && row.budget === 'false' &&
-      row.engine === '0.14.0', `${label}: ${row.profile} returns ${row.codes}, budget_exhausted ${row.budget}, engine ${row.engine}`);
+      row.engine === '0.14.1', `${label}: ${row.profile} returns ${row.codes}, budget_exhausted ${row.budget}, engine ${row.engine}`);
   }
   check(facts.rows.map((row) => row.profile).join() === 'fast,frame,full', `${label}: the three profiles`);
-  check(facts.engine === '0.14.0', `${label}: engine version ${facts.engine}`);
+  check(facts.engine === '0.14.1', `${label}: engine version ${facts.engine}`);
   check(facts.runtime === runtime, `${label}: runs in ${facts.runtime}`);
   check(facts.wasm === WASM_SHA256, `${label}: WASM SHA-256 ${facts.wasm}`);
 }
@@ -121,11 +123,26 @@ try {
     check(dropped.state === 'result' && JSON.stringify(codesOf(dropped.report)) === JSON.stringify(CODES) &&
       dropped.report.trace.budget_exhausted === false, `a dropped image: ${dropped.state}, ${dropped.report ? codesOf(dropped.report).join(' ') : dropped.summary}`);
 
-    // 3. A file that is not an image.
+    // 3. An image without a code, made in the page, then a file that is not an image.
+    const white = Buffer.from(await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 200;
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/png').split(',')[1];
+    }), 'base64');
+    const blank = await scanCount(page);
+    await page.setInputFiles('#file', { name: 'blank.png', mimeType: 'image/png', buffer: white });
+    const none = await lastScan(page, blank);
+    check(none.state === 'empty' && none.report?.detections.length === 0 && none.report.trace.budget_exhausted === false,
+      `an image without a code: ${none.state}: ${none.summary}`);
     const next = await scanCount(page);
     await page.setInputFiles('#file', notImage);
     const refused = await lastScan(page, next);
-    check(refused.state === 'error' && refused.error === 'input' && /^QRS-\d{3}$/.test(refused.code ?? ''),
+    check(refused.state === 'error' && refused.error === 'input' && /^QRS-\d{3}$/.test(refused.code ?? '') &&
+      refused.summary.includes('Choose a PNG, JPEG, WebP or GIF file') && refused.report === null,
       `a file that is not an image: ${refused.state}, ${refused.error}, ${refused.code}: ${refused.summary}`);
     await context.close();
   }
@@ -157,6 +174,30 @@ try {
     }));
     check(facts.state === 'error' && facts.error === 'loading' && facts.sample === 'error' && facts.engine === 'not loaded',
       `a changed module is refused before it runs: ${JSON.stringify(facts)}`);
+    await context.close();
+  }
+
+  // 6. A file chosen before the scanner has loaded.
+  {
+    let release;
+    const held = new Promise((resolve) => { release = resolve; });
+    const { context, page } = await opened(browser, {
+      route: { pattern: `${CDN}qrcode-barcode-scanner_bg.wasm`, handler: async (route) => {
+        await held;
+        await route.continue();
+      } },
+    });
+    await page.setInputFiles('#file', fixture);
+    const waiting = await page.evaluate(() => ({
+      state: document.getElementById('result').dataset.state,
+      summary: document.getElementById('summary').textContent,
+    }));
+    check(waiting.state === 'loading', `a file chosen while the scanner loads: ${waiting.state}: ${waiting.summary}`);
+    const early = await scanCount(page);
+    release();
+    const scanned = await lastScan(page, early);
+    check(scanned.state === 'result' && JSON.stringify(codesOf(scanned.report)) === JSON.stringify(CODES),
+      `it is scanned once the scanner has loaded: ${scanned.state}, ${scanned.report ? codesOf(scanned.report).join(' ') : scanned.summary}`);
     await context.close();
   }
 } finally {

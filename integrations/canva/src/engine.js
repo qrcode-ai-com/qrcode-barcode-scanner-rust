@@ -9,9 +9,15 @@ export const ENGINE = INLINE_MODULE;
 
 let loading = null;
 
-/** Compile the inlined module once, asynchronously, so the compile does not hold the panel's thread. */
+/**
+ * Compile the inlined module once, asynchronously, so the compile does not hold the panel's thread.
+ * After a failure the next call tries again.
+ */
 export function load() {
-  loading ??= initInline().then(() => version());
+  loading ??= initInline().then(() => version()).catch((error) => {
+    loading = null;
+    throw error;
+  });
   return loading;
 }
 

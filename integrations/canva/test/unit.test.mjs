@@ -13,15 +13,16 @@ import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writeInline } from '../../wasm-inline/inline.mjs';
 import { BUDGET_MS, MAX_IMAGES, createScanner } from '../src/controller.js';
-import { ImageReadError, imageFormat, readImage } from '../src/image.js';
+import { ImageReadError, MAX_BYTES, SUPPORTED, imageFormat, readImage } from '../src/image.js';
 import {
-  combinedState, describeDetections, finalState, reportText, symbologyName, visibleText,
+  combinedState, describeDetections, fileSize, finalState, hasLink, progressValue, ranOutOfTime, reportText,
+  symbologyName, visibleText,
 } from '../src/results.js';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
+const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const scratch = (name) => mkdtempSync(join(tmpdir(), `qrscan-canva-${name}-`));
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
@@ -110,13 +111,15 @@ test('readImage fetches with CORS and no credentials, and refuses what the engin
   });
   assert.equal(ok.format, 'png');
   assert.equal(ok.bytes.length, fixture.length);
-  assert.deepEqual(seen, [{ mode: 'cors', credentials: 'omit', cache: 'no-store' }]);
+  assert.deepEqual(seen, [{ mode: 'cors', credentials: 'omit', cache: 'no-store', signal: undefined }]);
   const refused = async (fetchImpl, kind, detail) => {
     await assert.rejects(readImage('https://a.example.com/x', fetchImpl),
       (error) => error instanceof ImageReadError && error.kind === kind && error.detail === detail);
   };
   await refused(async () => new Response(null, { status: 403 }), 'http', 403);
   await refused(async () => { throw new TypeError('Failed to fetch'); }, 'network', 'Failed to fetch');
+  await refused(async () => ({ ok: true, headers: new Headers(), arrayBuffer: async () => { throw new TypeError('network error'); } }),
+    'network', 'network error');
   await refused(async () => new Response('<svg xmlns="http://www.w3.org/2000/svg"></svg>     '),
     'unsupported', 'svg');
   await refused(async () => new Response(png(), { headers: { 'content-length': String(40 * 1024 * 1024) } }),
@@ -140,6 +143,25 @@ test('result rows show hidden characters and compare an expected text exactly', 
   assert.equal(finalState({ detections: [], trace: { budget_exhausted: false } }), 'empty');
   assert.equal(combinedState([{ report: null }, { report }]), 'result');
   assert.equal(combinedState([{ report: null }]), 'error');
+  assert.equal(ranOutOfTime({ detections: [{}], trace: { budget_exhausted: true } }), true, 'codes found, yet not all of them');
+  assert.equal(ranOutOfTime({ detections: [{}], trace: { budget_exhausted: false } }), false);
+  assert.equal(ranOutOfTime(null), false);
+  assert.equal(hasLink(report), true);
+  assert.equal(hasLink({ detections: [{ payload: { kind: 'gs1_digital_link' } }] }), true);
+  assert.equal(hasLink({ detections: report.detections.slice(1) }), false, 'no link, no advice about links');
+  assert.equal(hasLink(null), false);
+});
+
+test('file sizes and the progress of a scan are numbers a person can read', () => {
+  assert.deepEqual(fileSize(1), { unit: 'KB', value: 1 });
+  assert.deepEqual(fileSize(31_000), { unit: 'KB', value: 31 });
+  assert.deepEqual(fileSize(1024 * 1024), { unit: 'MB', value: 1 });
+  assert.deepEqual(fileSize(2_500_000), { unit: 'MB', value: 2.4 });
+  assert.deepEqual(fileSize(MAX_BYTES), { unit: 'MB', value: 32 }, 'the limit the panel states');
+  const steps = [];
+  for (const image of [1, 2, 3]) for (const step of ['start', 'download', 'read']) steps.push(progressValue({ image, total: 3, step }));
+  assert.deepEqual(steps, [3, 7, 17, 37, 40, 50, 70, 73, 83]);
+  assert.deepEqual(steps, [...steps].sort((a, b) => a - b), 'the bar never goes back');
 });
 
 test('the printed report rounds measurements to one decimal and keeps decoded values', () => {
@@ -151,7 +173,7 @@ test('the printed report rounds measurements to one decimal and keeps decoded va
     }],
     score: null,
     trace: { stages: [{ stage: 'deep', ms: 620.8000000000001 }], total_ms: 5793.5, budget_exhausted: false },
-    versions: { scanner: '0.14.0', pipeline: 5 },
+    versions: { scanner: '0.14.1', pipeline: 5 },
   };
   assert.deepEqual(JSON.parse(reportText(report)), {
     detections: [{
@@ -161,7 +183,7 @@ test('the printed report rounds measurements to one decimal and keeps decoded va
     }],
     score: null,
     trace: { stages: [{ stage: 'deep', ms: 620.8 }], total_ms: 5793.5, budget_exhausted: false },
-    versions: { scanner: '0.14.0', pipeline: 5 },
+    versions: { scanner: '0.14.1', pipeline: 5 },
   });
   assert.equal(report.trace.stages[0].ms, 620.8000000000001, 'the scan report itself is not changed');
 });
@@ -172,7 +194,7 @@ test('the controller listens to image selections and reads the fixture in fast, 
   assert.deepEqual(host.calls.registered, ['image'], 'one registration, scope image');
   assert.equal(await scanner.loaded, true);
   assert.equal(scanner.getState().phase, 'ready');
-  assert.equal(scanner.getState().engineVersion, '0.14.0');
+  assert.equal(scanner.getState().engineVersion, '0.14.1');
   await scanner.scan('full');
   assert.deepEqual(scanner.getState().error, { kind: 'no-selection' }, 'nothing selected yet');
   host.select(['img-1']);
@@ -190,7 +212,9 @@ test('the controller listens to image selections and reads the fixture in fast, 
     assert.equal(item.report.trace.engine_panics, 0);
   }
   assert.deepEqual(host.calls.urls.at(-1), { type: 'image', ref: 'img-1' });
-  assert.deepEqual(host.calls.fetched.at(-1).init, { mode: 'cors', credentials: 'omit', cache: 'no-store' });
+  const { signal, ...init } = host.calls.fetched.at(-1).init;
+  assert.deepEqual(init, { mode: 'cors', credentials: 'omit', cache: 'no-store' });
+  assert.ok(signal instanceof AbortSignal && !signal.aborted, 'the download can be stopped');
   assert.equal(scanner.getState().scan, 4);
   scanner.dispose();
   assert.equal(host.listening(), false, 'dispose stops listening to the selection');
@@ -259,6 +283,150 @@ test('an engine that cannot load leaves the panel in a stated error', async () =
   assert.equal(BUDGET_MS, 20000);
 });
 
+test('a scan after a failed start starts the engine again', async () => {
+  const host = fakeCanva({ good: fixture });
+  let starts = 0;
+  const scanner = createScanner({
+    canva: host.canva,
+    engine: { ...engine, load: async () => { starts += 1; if (starts === 1) throw new Error('out of memory'); return engine.load(); } },
+    fetchImpl: host.fetchImpl,
+  });
+  assert.equal(await scanner.loaded, false);
+  assert.equal(scanner.getState().phase, 'error');
+  host.select(['good']);
+  assert.equal(scanner.getState().phase, 'error', 'the message stays until it is closed or a scan starts');
+  await scanner.scan('fast');
+  assert.equal(starts, 2);
+  assert.equal(scanner.getState().phase, 'result');
+  assert.deepEqual(contents(scanner.getState().items[0].report), EXPECTED);
+  await scanner.scan('fast');
+  assert.equal(starts, 2, 'a started engine is kept');
+  scanner.dispose();
+});
+
+test('Cancel stops the download, keeps nothing of the scan and leaves the panel ready to scan again', async () => {
+  const host = fakeCanva({ good: fixture });
+  let slow;
+  const waiting = new Promise((resolve) => { slow = resolve; });
+  let scans = 0;
+  const scanner = createScanner({
+    canva: host.canva,
+    engine: { ...engine, scan: (...args) => { scans += 1; return engine.scan(...args); } },
+    fetchImpl: (url, init) => (url.endsWith('/slow') ? new Promise((resolve, reject) => {
+      init.signal.addEventListener('abort', () => reject(init.signal.reason));
+      slow(init.signal);
+    }) : host.fetchImpl(url, init)),
+  });
+  await scanner.loaded;
+  const seen = [];
+  scanner.subscribe(() => { const { phase, progress } = scanner.getState(); seen.push([phase, progress?.image, progress?.total, progress?.step]); });
+  host.select(['good', 'slow', 'good']);
+  const pending = scanner.scan('fast');
+  assert.equal(scanner.getState().phase, 'scanning', 'the panel answers the click at once');
+  const signal = await waiting;
+  assert.equal(scans, 1, 'the first image was read');
+  assert.equal(signal.aborted, false);
+  scanner.cancel();
+  assert.equal(signal.aborted, true, 'the download is stopped');
+  const canceled = scanner.getState();
+  assert.equal(canceled.phase, 'canceled');
+  assert.deepEqual([canceled.items, canceled.progress, canceled.error], [[], null, null]);
+  await pending;
+  assert.equal(scanner.getState(), canceled, 'nothing of the canceled scan comes back');
+  assert.equal(scans, 1, 'the third image is not read');
+  assert.deepEqual(seen, [['ready', undefined, undefined, undefined], ['scanning', 1, 3, 'start'], ['scanning', 1, 3, 'download'],
+    ['scanning', 1, 3, 'read'], ['scanning', 2, 3, 'download'], ['canceled', undefined, undefined, undefined]]);
+  scanner.cancel();
+  assert.equal(scanner.getState(), canceled, 'there is nothing left to cancel');
+  host.select(['good']);
+  await scanner.scan('fast');
+  assert.equal(scanner.getState().phase, 'result');
+  scanner.dispose();
+});
+
+for (const [name, images] of [['the only image', ['good']], ['the first of two images', ['good', 'good']]]) {
+  test(`a click on Cancel while the engine works on ${name} is honored as soon as it is done`, async () => {
+    const host = fakeCanva({ good: fixture });
+    let scans = 0;
+    const scanner = createScanner({
+      canva: host.canva,
+      engine: { ...engine, scan: (...args) => {
+        scans += 1;
+        setTimeout(() => scanner.cancel(), 0); // the browser runs the click when the engine returns
+        return engine.scan(...args);
+      } },
+      fetchImpl: host.fetchImpl,
+    });
+    await scanner.loaded;
+    host.select(images);
+    const phases = [];
+    scanner.subscribe(() => phases.push(scanner.getState().phase));
+    await scanner.scan('fast');
+    assert.equal(scanner.getState().phase, 'canceled');
+    assert.ok(!phases.includes('result'), 'the canceled result is never shown');
+    assert.deepEqual(scanner.getState().items, []);
+    assert.equal(scans, 1);
+    scanner.dispose();
+  });
+}
+
+test('every message can be closed: an error, an unfinished scan, and one image of several', async () => {
+  const cut = { detections: [], trace: { budget_exhausted: true } };
+  const files = { good: fixture, svg: new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"/>    ') };
+  const host = fakeCanva(files);
+  let report = null;
+  const scanner = createScanner({
+    canva: host.canva, engine: { ...engine, scan: (...args) => report ?? engine.scan(...args) }, fetchImpl: host.fetchImpl,
+  });
+  await scanner.loaded;
+  host.select(['svg']);
+  await scanner.scan('fast');
+  assert.equal(scanner.getState().phase, 'error');
+  scanner.dismiss();
+  assert.deepEqual([scanner.getState().phase, scanner.getState().items, scanner.getState().error], ['ready', [], null]);
+  assert.equal(scanner.getState().selected, 1, 'the selection stays');
+
+  report = cut;
+  host.select(['good']);
+  await scanner.scan('full');
+  assert.equal(scanner.getState().phase, 'inconclusive');
+  scanner.dismiss();
+  assert.equal(scanner.getState().phase, 'ready');
+
+  report = null;
+  host.select(['svg', 'good', 'gone']);
+  await scanner.scan('fast');
+  scanner.dismiss(0);
+  const state = scanner.getState();
+  assert.equal(state.phase, 'result', 'the codes stay');
+  assert.deepEqual(state.items.map((item) => item.dismissed), [true, false, false]);
+  assert.deepEqual(contents(state.items[1].report), EXPECTED);
+
+  host.select(['svg', 'gone']);
+  await scanner.scan('fast');
+  scanner.dismiss(1);
+  assert.equal(scanner.getState().phase, 'error', 'one message is still open');
+  scanner.dismiss(0);
+  assert.equal(scanner.getState().phase, 'ready');
+  scanner.dispose();
+});
+
+test('an image Canva does not hand over is reported as such, and the other images are read', async () => {
+  const host = fakeCanva({ good: fixture });
+  const { getTemporaryUrl } = host.canva;
+  host.canva.getTemporaryUrl = async (options) => {
+    if (options.ref === 'lost') throw new Error('not found');
+    return getTemporaryUrl(options);
+  };
+  const scanner = createScanner({ canva: host.canva, engine, fetchImpl: host.fetchImpl });
+  await scanner.loaded;
+  host.select(['lost', 'good']);
+  await scanner.scan('fast');
+  assert.deepEqual(scanner.getState().items[0].error, { kind: 'selection', detail: 'not found' });
+  assert.deepEqual(contents(scanner.getState().items[1].report), EXPECTED);
+  scanner.dispose();
+});
+
 test('the design editor requests read access to the selection and its private image', () => {
   const manifest = JSON.parse(readFileSync(join(HERE, 'canva-app.json'), 'utf8'));
   assert.deepEqual(manifest.runtime.permissions, [
@@ -275,8 +443,8 @@ test('dist/app.js is one file under 5 MB with the engine inside and nothing load
   assert.ok(code.length <= 5_000_000, `${code.length} bytes`);
   const { version } = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
   assert.ok(code.startsWith(`/*! QR Barcode Scanner for Canva ${version}, by QR Code AI.`));
-  assert.match(code, /the scanner engine 0\.14\.0 \(MIT AND\n \* Apache-2\.0, with its GS1 NOTICE\)/, 'the banner names the engine licenses');
-  assert.match(code, /QR Code & Barcode Scanner engine 0\.14\.0/, 'the engine license banner is kept');
+  assert.match(code, /the scanner engine 0\.14\.1 \(MIT AND\n \* Apache-2\.0, with its GS1 NOTICE\)/, 'the banner names the engine licenses');
+  assert.match(code, /QR Code & Barcode Scanner engine 0\.14\.1/, 'the engine license banner is kept');
   assert.match(code, /License of this part: MIT AND Apache-2\.0;/, 'the engine banner names its licenses');
   // Code built from text, a worker or a module loaded from elsewhere would break under Canva's
   // policy: these strings must not appear in the bundle.
@@ -307,7 +475,7 @@ test('dist/app.js ends with the license text of every package it holds', () => {
   for (const item of receipt.bundled) {
     assert.ok(footer.includes(`${item.name} ${item.version} (${item.license})`), item.name);
   }
-  assert.ok(footer.includes('==== @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.0 (MIT AND Apache-2.0)'), 'the engine is MIT AND Apache-2.0');
+  assert.ok(footer.includes('==== @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1 (MIT AND Apache-2.0)'), 'the engine is MIT AND Apache-2.0');
   assert.ok(footer.includes('GS1 Barcode Syntax Dictionary'), 'the engine NOTICE is kept');
   assert.equal(footer.includes('GNU AFFERO GENERAL PUBLIC LICENSE'), false, 'no AGPL part');
   for (const phrase of ['Copyright (c) 2026 SuperNovae Studio', 'Apache License', 'Canva Pty Ltd',
@@ -323,9 +491,18 @@ test('dist/messages_en.json holds every string with a description, under Canva\'
   assert.deepEqual(Object.keys(messages).sort(), [...new Set(ids)].sort());
   assert.equal(new Set(ids).size, ids.length, 'ids are unique');
   assert.ok(ids.length <= 500);
+  // Formats and the size limit are stated before a scan, and again in the messages about them.
+  for (const id of ['scanner.formats', 'scanner.formats.none', 'scanner.error.unsupported', 'scanner.error.unknown']) {
+    for (const format of SUPPORTED) assert.ok(messages[id].defaultMessage.includes(format.toUpperCase()), `${id} ${format}`);
+  }
+  for (const id of ['scanner.formats', 'scanner.formats.none', 'scanner.error.too_large']) {
+    assert.match(messages[id].defaultMessage, /\{size\}/, id);
+  }
   for (const [id, { defaultMessage, description }] of Object.entries(messages)) {
     assert.ok(defaultMessage.length > 0 && defaultMessage.length < 500, id);
     assert.ok(description.length > 0 && description.length < 500, id);
+    // Canva's writing guidelines: no jargon, no exclamation mark; a straight apostrophe is an ICU escape.
+    assert.doesNotMatch(defaultMessage, /['!]|status|error|failed/i, id);
   }
 });
 
@@ -403,4 +580,9 @@ test('the panel keeps the listing name, with no external action or source button
   assert.match(messages, /QR Barcode Scanner · \{version\}/);
   assert.doesNotMatch(messages, /QR Code & Barcode Scanner|Source code and licenses|Open full-size label/);
   assert.doesNotMatch(panel, /requestOpenExternalUrl|window\.open|href=|https?:\/\//);
+  const used = new Set([...panel.matchAll(/messages\.([A-Za-z0-9]+)/g)].map((match) => match[1]));
+  const profiles = ['profileFull', 'profileFast', 'profileFrame'];
+  const declared = [...messages.matchAll(/^  ([a-zA-Z0-9]+): \{/gm)].map((match) => match[1]);
+  assert.deepEqual(declared.filter((name) => !used.has(name) && !profiles.includes(name) && !name.startsWith('kind')), [],
+    'every string sent for translation is used');
 });

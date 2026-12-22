@@ -1,8 +1,8 @@
 # Checking a packing label in Canva · Vérifier une étiquette dans Canva
 
-Before printing a packing label, check that its barcode matches the item being packed. This example uses a fictional **Studio Dispatch** shipment of field notebooks. The three views show the scanner running on that label in the Canva editor.
+Before printing a packing label, check that its barcode matches the item being packed. This example uses a fictional **Studio Dispatch** shipment of field notebooks. The three views show app version 0.1.8 reading that label in the Canva editor.
 
-Avant d’imprimer une étiquette, vérifiez que son code-barres correspond à l’article à expédier. Cet exemple utilise un colis fictif de carnets **Studio Dispatch**. Les trois vues montrent le scanner en train de lire cette étiquette dans l’éditeur Canva.
+Avant d’imprimer une étiquette, vérifiez que son code-barres correspond à l’article à expédier. Cet exemple utilise un colis fictif de carnets **Studio Dispatch**. Les trois vues montrent la version 0.1.8 de l’app en train de lire cette étiquette dans l’éditeur Canva.
 
 [Download the sample label · Télécharger l’étiquette (PNG)](studio-dispatch-packing-label.png?raw=1)
 
@@ -33,7 +33,7 @@ Both codes were read. **Differs** describes the comparison with the stock refere
 
 Le scanner a lu les deux codes. **Differs** indique que le lien du QR diffère de la référence de stock. C’est le Code 128 qui identifie l’article.
 
-[![Canva shows two results, a QR link marked Differs and a Code 128 reference marked Matches. Canva affiche deux résultats, un lien QR indiqué Differs et une référence Code 128 indiquée Matches.](read-results.jpg)](read-results.jpg)
+[![Canva shows two result cards, a QR link marked Differs and a Code 128 reference marked Matches. Canva affiche deux cartes de résultat, un lien QR indiqué Differs et une référence Code 128 indiquée Matches.](read-results.jpg)](read-results.jpg)
 
 The Canva interface and Canva trademarks shown in these images belong to Canva. Third-party artwork and marks remain the property of their respective owners. [Licensing notes](../../LICENSE-NOTES.md)
 

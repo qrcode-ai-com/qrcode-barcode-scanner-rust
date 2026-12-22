@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { BMP_MAX_SIDE, BmpError, decodeBmp } from '../src/bmp.mjs';
 import {
-  IMAGE_EXTENSIONS, PROFILES, describeError, errorCode, formatName, isSupportedImage, knownFormats, label,
+  IMAGE_EXTENSIONS, PROFILES, describeError, errorCode, explain, formatName, isSupportedImage, knownFormats, label,
   printable, reportJson, reportLines, scanBytes, scanOptions, summarize,
 } from '../src/scan-core.mjs';
 import { decodePng, encodeBmp, encodeGif, patched, whitePng } from './images.mjs';
@@ -26,10 +26,10 @@ const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76x
 const payloads = (report) => report.detections.map((d) => [d.symbology, d.content.text]).sort();
 const schema = JSON.parse(readFileSync(join(repository, 'spec', 'scan-report.schema.json'), 'utf8')).$defs;
 
-test('the pinned module is the published 0.14.0 engine', () => {
-  assert.equal(scanner.version(), '0.14.0');
+test('the pinned module is the published 0.14.1 engine', () => {
+  assert.equal(scanner.version(), '0.14.1');
   const { versions } = scanner.capabilities();
-  assert.deepEqual(versions, { scanner: '0.14.0', pipeline: 5, score_contract: 6 });
+  assert.deepEqual(versions, { scanner: '0.14.1', pipeline: 5, score_contract: 6 });
 });
 
 for (const profile of PROFILES) {
@@ -39,7 +39,7 @@ for (const profile of PROFILES) {
     assert.deepEqual(options, { profile, budgetMs: 0 });
     assert.deepEqual(payloads(report), EXPECTED);
     assert.equal(report.trace.budget_exhausted, false);
-    assert.equal(report.versions.scanner, '0.14.0');
+    assert.equal(report.versions.scanner, '0.14.1');
     const qr = report.detections.find((d) => d.symbology === 'qr_code');
     assert.equal(Buffer.from(qr.content.raw, 'base64').toString('utf8'), 'https://qrc-ai.com/76xMa');
     assert.equal(report.detections.find((d) => d.symbology === 'code128').meta.version, null, 'a linear read carries no QR metadata');
@@ -192,7 +192,7 @@ test('an image without a code is a successful empty report', () => {
     const { report } = scanBytes(scanner, whitePng(repository), { profile, budgetMs: 0 });
     assert.deepEqual(report.detections, []);
     assert.deepEqual(summarize(report).codes, []);
-    assert.ok(reportLines('white.png', { report, options: { profile, budgetMs: 0 } }).includes('  No QR code or barcode found.'));
+    assert.ok(reportLines('white.png', { report, options: { profile, budgetMs: 0 } })[0] === 'No QR code or barcode found in white.png');
   }
 });
 
@@ -233,18 +233,33 @@ test('decoded text is shown without its hidden controls, and copied unchanged', 
   assert.ok(lines.every((line) => !/[\u0000-\u0008\u000a-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(line)));
 });
 
-test('the output lines name the file, the settings, each code and the report', () => {
+test('an engine refusal becomes sentences with its code once, and other messages stay', () => {
+  const refused = (bytes) => {
+    try {
+      scanBytes(scanner, bytes, { profile: 'fast' });
+    } catch (error) {
+      return describeError(error).message;
+    }
+    throw new Error('the engine read what it should refuse');
+  };
+  assert.equal(explain(refused(new TextEncoder().encode('not an image at all'))), 'it is not a PNG, JPEG, WebP, GIF or BMP '
+    + 'image, or the file is damaged. The decoder says: The image format could not be determined. Error code QRS-001.');
+  const cut = explain(refused(MIXED.slice(0, 2000)));
+  assert.match(cut, /^it is not a PNG, [^[\]]+ The decoder says: [^[\]]+[^.]\. Error code QRS-001\.$/);
+  assert.equal(explain('image 12000x9000 exceeds limit 10000 [QRS-002]'), 'image 12000x9000 exceeds limit 10000. Error code QRS-002.');
+  assert.equal(explain('the file is empty'), 'the file is empty');
+});
+
+test('the output lines open on the answer, then give each code, the score and the settings, and no report', () => {
   const result = scanBytes(scanner, MIXED, { profile: 'full', budgetMs: 0 });
   const lines = reportLines('fixtures/mixed.png', result);
-  assert.equal(lines[0], 'fixtures/mixed.png');
-  assert.equal(lines[1], '  Profile full · budget none · scanner 0.14.0');
-  assert.ok(lines.includes('  2 codes found:'));
+  assert.equal(lines[0], '2 codes found in fixtures/mixed.png');
+  assert.equal(lines.at(-1), '  Profile full · budget none · scanner 0.14.1');
+  assert.equal(lines.length, 5);
   assert.ok(lines.some((line) => /^ {2}\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)));
   assert.ok(lines.some((line) => /^ {2}\d\. Code 128: STOCK-4827$/.test(line)));
   assert.ok(lines.includes('  Scan quality score: 100 (excellent)'));
-  const json = lines.slice(lines.indexOf('  Engine report:') + 1).map((line) => line.slice(2)).join('\n');
-  assert.deepEqual(JSON.parse(json), result.report);
   const frame = reportLines('m.png', scanBytes(scanner, MIXED, { profile: 'frame' }));
-  assert.equal(frame[1], '  Profile frame · budget profile default · scanner 0.14.0');
+  assert.equal(frame.at(-1), '  Profile frame · budget profile default · scanner 0.14.1');
   assert.ok(frame.includes('  Scan quality score: not measured by the frame profile.'));
 });

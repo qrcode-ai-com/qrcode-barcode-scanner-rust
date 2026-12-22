@@ -2,7 +2,7 @@
   "name": "qrcode-barcode-scanner",
   "displayName": "QR Code & Barcode Scanner",
   "description": "Scan QR codes and barcodes in the image files of your workspace: right-click an image, read the exact text, copy it. Works offline, with no account.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "publisher": "qrcode-ai-com",
   "license": "MIT AND Apache-2.0",
   "private": true,
@@ -133,7 +133,7 @@
     "test:editor": "node test/editor.mjs"
   },
   "devDependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.1",
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2"
   },

@@ -16,8 +16,8 @@ Scan QR codes and barcodes in the image files of your workspace. Right-click a P
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=28f36d6cfbca">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=b543bcb6a7a4" alt="VS Code after a scan of one image: the list shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, above the output channel with the report" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-dark.png?v=04266f98ac82">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/vscode/images/scan-result-light.png?v=ae8a090ef3a6" alt="VS Code after a scan of one image: the list shows the QR code text https://qrc-ai.com/76xMa and the Code 128 barcode text STOCK-4827, above the output, which opens on the line 2 codes found in mixed-code128-qr.png" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -89,7 +89,7 @@ How do I scan an image of my workspace for QR codes and barcodes in VS Code? Thi
 - With an image open in a tab, use the command in the editor title bar or in the tab's menu.
 - In the Command Palette, run **QR Code & Barcode Scanner: Scan QR codes and barcodes** and choose one or more files.
 
-**Cancel** in the progress notification stops a scan at once. The list also has two last items: copy the full report as JSON, or show the output.
+**Cancel** in the progress notification stops a scan at once. The list also has two last items: copy the engine report as JSON, or show the output.
 
 The extension never opens a decoded link and never runs what it reads. The list and the output show hidden control and direction characters as `\u{...}` escapes. The copied text stays exactly what the code holds.
 
@@ -128,21 +128,17 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The output channel named **QR Code & Barcode Scanner** lists each image, its codes, the scan quality score and the engine report as JSON. For the test image it starts like this:
+The output channel named **QR Code & Barcode Scanner** gives the answer for each image: how many codes it holds, their exact texts, the scan quality score and the settings of the scan. For the test image it shows:
 
 ```text
-mixed-code128-qr.png
-  Profile full · budget profile default · scanner 0.14.0
-  2 codes found:
+2 codes found in mixed-code128-qr.png
   1. QR Code: https://qrc-ai.com/76xMa
   2. Code 128: STOCK-4827
   Scan quality score: 100 (excellent)
-  Engine report:
-  {
-    "detections": [
+  Profile full · budget profile default · scanner 0.14.1
 ```
 
-For each code, the report keeps its format, its exact text and bytes, how often it was seen and where it was measured. The scan quality score goes from 0 to 100. It says how much shrinking, blur, tilt, low contrast and poor light one code of the image still survives, be it a QR code or a barcode. An image without a code gives an empty list, which is different from a file the engine cannot read.
+To get the full report, choose **Copy the engine report as JSON** in the list, or in the message for an image without a code. For each code, the report keeps its format, its exact text and bytes, how often it was seen and where it was measured. The scan quality score goes from 0 to 100. It says how much shrinking, blur, tilt, low contrast and poor light one code of the image still survives, be it a QR code or a barcode. An image without a code gives an empty list, which is different from a file the engine cannot read.
 
 ## Settings
 
@@ -185,14 +181,14 @@ npm ci
 npm test
 npm run package
 npm run test:vsix
-code --install-extension out/qrcode-barcode-scanner-0.1.5.vsix
+code --install-extension out/qrcode-barcode-scanner-0.1.6.vsix
 ```
 
 `npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output.
 
 ## Licensing
 
-The extension's own code is MIT. The engine it bundles is the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.0) 0.14.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its source is the [`v0.14.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the scanner repository. The manifest therefore declares `MIT AND Apache-2.0`. `LICENSE.md` holds both licenses, and `dist/engine/` keeps the engine's license files, GS1 `NOTICE`, `THIRD-PARTY.md` and build record.
+The extension's own code is MIT. The engine it bundles is the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1) 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its source is the [`v0.14.1` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) of the scanner repository. The manifest therefore declares `MIT AND Apache-2.0`. `LICENSE.md` holds both licenses, and `dist/engine/` keeps the engine's license files, GS1 `NOTICE`, `THIRD-PARTY.md` and build record.
 
 Older versions keep the license they shipped with: versions 0.1.1 to 0.1.3 are MIT, and version 0.1.0 bundled engine 0.11.0 under AGPL-3.0-or-later. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/vscode/CHANGELOG.md) names the engine of each version.
 
@@ -202,10 +198,10 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product o
 
 ## Source license
 
-Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+The code and documentation written for this project are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute them in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
 
 Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
 
-Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+Published archives retain the license shipped with their version, and the engine a package installs or contains can have other terms than the package itself. Read the license files of the version you install; the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) covers the older ones.
 
 <!-- /qrscan-source-license:v1 -->

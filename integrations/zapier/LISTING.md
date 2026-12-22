@@ -77,7 +77,7 @@ npx zapier-platform push
 - `register` writes the integration's `id` and `key` next to `includeInBuild` in `.zapierapprc`.
   They are not secret; commit that change in a pull request so the next push targets the same
   integration.
-- `push` builds `build/build.zip` as CI does, runs Zapier's checks, and uploads version 0.1.0.
+- `push` builds `build/build.zip` as CI does, runs Zapier's checks, and uploads version 0.1.1.
 
 Then, in the developer site, open the integration, **Settings**: upload the logo and check the
 name, description, homepage and category against the table above.
@@ -98,8 +98,8 @@ name, description, homepage and category against the table above.
 
 ### 4. Share it privately
 
-From the terminal, `npx zapier-platform users:add <email> 0.1.0` invites one person by email to
-version 0.1.0, and `npx zapier-platform users:links` prints the links that invite anyone who opens
+From the terminal, `npx zapier-platform users:add <email> 0.1.1` invites one person by email to
+version 0.1.1, and `npx zapier-platform users:links` prints the links that invite anyone who opens
 them. The integration's sharing page in the developer site does the same.
 
 ### 5. Integration-testing account (public listing only)
@@ -113,7 +113,8 @@ if the reviewer still wants one.
 
 Only after the decision on rules 2.1, 2.2 and 7.1:
 
-1. `npx zapier-platform promote 0.1.0`, which makes 0.1.0 the version new Zaps use.
+1. `npx zapier-platform promote 0.1.1`, which makes 0.1.1 the version new Zaps use. It shows the
+   entry of that version in [CHANGELOG.md](CHANGELOG.md) and stops when there is none.
 2. In the developer site, open the integration's publishing page and start the request.
 3. Fill the form with the field values above, the test Zap links from step 3, the documentation
    link, and the note on the test account from step 5.

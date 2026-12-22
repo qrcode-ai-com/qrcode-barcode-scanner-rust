@@ -112,7 +112,8 @@ function showReport(report, name, ms) {
   if (detections.length === 0) {
     if (complete) {
       show('empty', `No code found in ${name}. The scan finished: an image without a readable ` +
-        'code is a valid result, not an error.', options);
+        'code is a valid result, not an error. If you can see a code in it, try a sharper or ' +
+        'closer picture.', options);
     } else {
       show('inconclusive', `No code listed for ${name}, but the scan stopped before its end, so ` +
         'the image may still hold one.', options);
@@ -130,15 +131,23 @@ function showReport(report, name, ms) {
   });
 }
 
+// The inputs a visitor can put right, by error code: what is wrong with the file, then what to do.
+const REFUSED = {
+  'QRS-001': 'is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file.',
+  'QRS-002': 'is too wide or too high for the scanner. Choose a smaller image.',
+  'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
+};
+
 // A loading error, an input the scanner refused and a scanner fault are told apart from each
-// other and from an empty result.
+// other and from an empty result. Each one says what to do next.
 function showError(reply, name) {
   const { error = {}, phase } = reply;
   if (phase === 'load') {
     show('error', `Loading error (${error.code ?? 'unknown'}): the scanner did not load, so ` +
-      `nothing was scanned. ${error.message} Reload the page to try again.`);
+      `nothing was scanned. Reload the page to try again. ${error.message}`);
   } else if (error.qrs) {
-    show('error', `Input error (${error.qrs}): the scanner refused ${name}. ${error.message}`);
+    show('error', `Input error (${error.qrs}): ${name} ` +
+      (REFUSED[error.qrs] ?? `was refused by the scanner. ${error.message}`));
   } else {
     show('error', `Scanner fault (${error.name}): the scanner stopped while scanning ${name}. ` +
       `Reload the page before scanning again. ${error.message}`);
@@ -211,7 +220,8 @@ for (const button of document.querySelectorAll('[data-sample]')) {
       choose(await samples[button.dataset.sample]());
     } catch (error) {
       scans += 1;
-      show('error', `Input error: the sample could not be read. ${error.message}`);
+      show('error', `The sample did not load (${error.message}). Reload the page, or choose ` +
+        'your own image.');
     }
   });
 }

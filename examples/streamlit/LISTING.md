@@ -1,25 +1,27 @@
 # Streamlit Community Cloud listing · QR Code & Barcode Scanner
 
-The app is not online yet. It needs a Streamlit account, which accepts Streamlit's terms.
+The app is online since 22 December 2026: <https://qrcode-barcode-scanner.streamlit.app>. It offers
+its three samples and takes no upload.
 
-## Two decisions first
+## Two choices
 
 1. **Samples only, or uploads too.** Streamlit's
    [terms of use](https://streamlit.io/terms-of-use) allow an app that processes personal data
    only for personal and non-commercial purposes, and forbid financial, health and other sensitive
    personal data. Codes on contact cards, tickets and boarding passes hold such data.
-   Recommended: **samples only**. The page then sends visitors with their own image to the online
-   scanners. The **Secrets** field below makes that choice; leave it empty to accept uploads.
-2. **Which GitHub account connects.** Streamlit asks for access to the repository and for the
-   right to manage its public keys. Read the scopes on GitHub's screen. If they can write to
-   `qrcode-ai-com`, deploy from a fork under an account that holds no release rights instead: the
-   app needs nothing from the main repository. Never grant private repositories.
+   So the online app is **samples only**, and sends visitors with their own image to the online
+   scanners. The **Secrets** field below makes that choice; an empty field accepts uploads.
+2. **Which GitHub account connects.** Streamlit asks for the right to write to public repositories.
+   The organization `qrcode-ai-com` blocks third-party applications, and that protection stays on.
+   The app is therefore deployed from the fork `ThibautMelen/qrcode-barcode-scanner-rust`, which has
+   its workflows turned off and publishes nothing. Never grant private repositories, and never press
+   **Grant** beside the organization.
 
 ## Values
 
 | Field | Value |
 | --- | --- |
-| Repository | `qrcode-ai-com/qrcode-barcode-scanner-rust`, or the fork |
+| Repository | `ThibautMelen/qrcode-barcode-scanner-rust`, the fork |
 | Branch | `main` |
 | Main file path | `examples/streamlit/streamlit_app.py` |
 | App URL | `qrcode-barcode-scanner` |
@@ -35,7 +37,7 @@ Read every QR code and barcode in an image with the open-source QR Code & Barcod
 
 Picture: [`media/app-sample-scan.png`](media/app-sample-scan.png).
 
-## Click by click
+## Deploy it again, click by click
 
 1. Open <https://share.streamlit.io/>, choose **Continue to sign-in**, and sign in with an emailed
    code, Google or GitHub. Read the terms, fill in the account form, then **Continue**.
@@ -53,21 +55,21 @@ Open <https://qrcode-barcode-scanner.streamlit.app> in a private window. If it s
 - The first screen shows `https://qrc-ai.com/76xMa` and `STOCK-4827`, and no yellow warning.
 - **Wi-Fi QR code** shows `WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;` and **Product barcode** shows
   `9506000134352`.
-- The note under the result names version `0.14.0`.
+- The note under the result names version `0.14.1`.
 - With the secret set, there is no **Upload an image**.
 - The pictures and the nine assistant badges load.
 
-Then add this badge under the title of [README.md](README.md), with the address the app received:
-
-```markdown
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://qrcode-barcode-scanner.streamlit.app)
-```
-
 ## Later
 
-Community Cloud follows the branch: after a new engine version is merged in `requirements.txt`, the
-app updates. A fork must be synchronized first. An app with no visitor for 12 hours sleeps until
+Community Cloud follows the branch of the fork. After a new engine version is merged in
+`requirements.txt`, synchronize the fork; the app then updates by itself:
+
+```sh
+gh repo sync ThibautMelen/qrcode-barcode-scanner-rust --branch main
+```
+
+An app with no visitor for 12 hours sleeps until
 someone wakes it. To remove it: the **⋮** menu beside the app, then **Delete**. Then revoke Streamlit
 in GitHub's settings.
 
-The terms and the deployment pages were read on 21 November 2026. Read the terms again on the day.
+The terms and the deployment pages were read on 21 November 2026.

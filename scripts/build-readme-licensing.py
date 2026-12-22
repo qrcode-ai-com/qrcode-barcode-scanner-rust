@@ -18,7 +18,7 @@ def main():
     stale = []
     for path in readmes.maintained_readmes():
         file = ROOT / path
-        expected = with_license(file.read_text())
+        expected = with_license(file.read_text(), path)
         if expected != file.read_text():
             stale.append(path)
             if not args.check:
