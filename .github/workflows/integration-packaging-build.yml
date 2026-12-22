@@ -352,7 +352,8 @@ jobs:
           # The Ubuntu image drops documentation files at installation, so the package itself is read.
           dpkg-deb --contents /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb > contents.txt
           grep -E 'share/doc/qrcode-barcode-scanner/NOTICE(\.gz)?$' contents.txt
-          AUTOPKGTEST_TMP=$(mktemp -d) sh /repo/distribution/ppa/debian/tests/scan-mixed-fixture
+          # autopkgtest starts a test from the root of the source tree, which holds the picture.
+          (cd /home/builder/build/source && AUTOPKGTEST_TMP=$(mktemp -d) sh debian/tests/scan-mixed-fixture)
           test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
           BUILD
       # Not signed: the owner signs these files with his own key, then sends them (distribution/ppa).
