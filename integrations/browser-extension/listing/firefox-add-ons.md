@@ -12,7 +12,7 @@ account, the API key, the upload and the submission are the publisher's.
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.7.zip` |
 | SHA-256 | `65bd070f328334378106e709848aac4c65f4ac4417183d83e29b0ea169556a89` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.7.zip` |
-| SHA-256 | `05baa6b351ef9fa34002f8472b272e4f986018f0c336a45516101415b3b0655f` |
+| SHA-256 | `b4012edc523da52db3f7f21d0f1baeb464fa36f5d188a0d41aab547f1bf1c9e5` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
