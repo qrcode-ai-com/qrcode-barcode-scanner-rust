@@ -1311,7 +1311,8 @@ adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
-adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`.
+adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
+skill 0.2.7, released alone, uses the published scanner `0.14.1`.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
 [A skill between two adapters](#a-skill-between-two-adapters) says. Publishing an
