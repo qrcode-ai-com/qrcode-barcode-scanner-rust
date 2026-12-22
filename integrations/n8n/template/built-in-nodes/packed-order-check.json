@@ -1,0 +1,2014 @@
+{
+  "name": "Check packed orders from photos of QR codes and barcodes",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Check packed orders from photos of QR codes and barcodes\n\n### How it works\nFor warehouses, shops and print teams that pack by hand. The packer types an order number and photographs the labels. A scanner you host reads every QR code and barcode, and the workflow compares them with the order: missing, wrong number, wrong code, or right. The packer sees what to do. The team gets the photos and the exact difference by email, and a summary each day. A code that is correct but unknown is taught once.\n\n### Setup\n1. **Scanner.** Start it on the Docker network of your n8n:\n`docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_NETWORK ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`\n2. **Tables.** Execute **Run this once**. It adds the example order 1042.\n3. **Settings.** Enter your two email addresses. Connect an SMTP credential to both **Send** nodes.\n4. **Publish.** Open the production URL of **Packer sends photos** on the phone, sign in to n8n and allow access.\n5. **Try it.** Send order 1042 with this [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png). The barcode is right and the web address is a wrong code. Follow the link in the email, choose **Ignore**, and send the photo again: the order is right.\n\n### Customization\nFill `label_check_orders` from your shop or ERP. For phones without an n8n account, change the form to Basic Auth. Swap email for Slack or Teams.\n\n### Limits\nNeeds a self-hosted n8n. JPEG, PNG, WebP or GIF, up to 16 different codes in a photo. A label nobody photographs is reported as missing. Tested on n8n 3.6.8 and 2.50.18.",
+        "height": 672,
+        "width": 656
+      },
+      "id": "3710842f-ce72-4f5e-a3e6-cce444ec1005",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1152,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Set up once\nRun this row one time. It creates three data tables and an example order. Then add your orders: one row per code, with the number of labels to pack.",
+        "height": 336,
+        "width": 1136,
+        "color": 7
+      },
+      "id": "459c53d6-6339-49ae-a74d-dc527ad6d945",
+      "name": "Section: set up once",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Receive the photos\nThe packer types the order number and takes the photos. Only people signed in to this n8n can open the form. **Settings** holds every value to change.",
+        "height": 608,
+        "width": 1360,
+        "color": 7
+      },
+      "id": "3327ddfe-2a10-4d49-a3d7-488b38b0d3df",
+      "name": "Section: receive the photos",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Read every photo\nLarge photos are made smaller, then your scanner reads them one by one. A blurred photo, a wrong file or a stopped scanner never counts as a passed check.",
+        "height": 608,
+        "width": 1360,
+        "color": 7
+      },
+      "id": "bf646a72-ec21-4ba2-ac09-f9b5dab8eaea",
+      "name": "Section: read every photo",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        944,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Compare with the order\nTaught codes are applied first. Then the labels meet the order: missing, right, wrong number, or a code that belongs elsewhere.",
+        "height": 1104,
+        "width": 1440,
+        "color": 7
+      },
+      "id": "7836d288-841d-44ef-aeca-f388122ab6da",
+      "name": "Section: compare with the order",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Tell the packer and the team\nThe packer reads what to do next. The team gets one message with the photos and the exact difference. Decoded web addresses are shown as text, never opened.",
+        "height": 608,
+        "width": 912,
+        "color": 7
+      },
+      "id": "4161582e-0272-49fb-afa5-acb35e19559e",
+      "name": "Section: tell the packer and the team",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3856,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 6. Daily summary\nOrders checked, orders still open and what went wrong, in the time zone of this n8n. It is also sent when nothing was checked.",
+        "height": 432,
+        "width": 672,
+        "color": 7
+      },
+      "id": "50beeff6-5f9a-4ef1-ac7b-14bf293d9e9f",
+      "name": "Section: daily summary",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 7. Teach a code\nA web address printed on every box is not a mistake. Say ignore it, or count it as an item, and the next check knows.",
+        "height": 432,
+        "width": 1136,
+        "color": 7
+      },
+      "id": "e008091d-022c-471a-a70d-bf994e0495f4",
+      "name": "Section: teach a code",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        944,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "content": "**Keep the scanner private.** It has no password, so publish no port. n8n reaches it by its name.",
+        "height": 288,
+        "width": 224,
+        "color": 3
+      },
+      "id": "3e514728-d5ac-4298-a957-23a6693ce599",
+      "name": "Warning: keep the scanner private",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        576
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4cd88e75-7e4e-4f7b-ae5a-6c7bb133346d",
+      "name": "Run this once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "label_check_orders",
+        "columns": {
+          "column": [
+            {
+              "name": "order_number"
+            },
+            {
+              "name": "item"
+            },
+            {
+              "name": "code"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "865d5c92-3616-4629-ab21-216582dd451a",
+      "name": "Create the order list",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "label_check_codes",
+        "columns": {
+          "column": [
+            {
+              "name": "code"
+            },
+            {
+              "name": "action"
+            },
+            {
+              "name": "counts_as"
+            },
+            {
+              "name": "taught_by"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "a363d07f-0010-43db-a77b-2825a070205b",
+      "name": "Create the list of taught codes",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        48,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "label_check_log",
+        "columns": {
+          "column": [
+            {
+              "name": "order_number"
+            },
+            {
+              "name": "checked_by"
+            },
+            {
+              "name": "result"
+            },
+            {
+              "name": "missing",
+              "type": "number"
+            },
+            {
+              "name": "wrong_number",
+              "type": "number"
+            },
+            {
+              "name": "wrong_code",
+              "type": "number"
+            },
+            {
+              "name": "photos",
+              "type": "number"
+            },
+            {
+              "name": "detail"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "0e247c42-491f-4f66-aaa7-b8f08b350daa",
+      "name": "Create the log of checks",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_orders"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "order_number",
+              "keyValue": "1042"
+            },
+            {
+              "keyName": "code",
+              "keyValue": "STOCK-4827"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "order_number": "1042",
+            "item": "Blue mug",
+            "code": "STOCK-4827",
+            "quantity": 1
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "order_number",
+              "displayName": "order_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "item",
+              "displayName": "item",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "code",
+              "displayName": "code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ebdcbd38-ca91-4fff-a659-5280b1e79439",
+      "name": "Add an example order",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        496,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "n8nUserAuth",
+        "formTitle": "Check a packed order",
+        "formDescription": "Type the order number and take a photo of every label in the parcel. Photograph each label once.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Order number",
+              "fieldName": "order_number",
+              "placeholder": "1042",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Photos of the labels",
+              "fieldType": "file",
+              "fieldName": "photos",
+              "acceptFileTypes": ".jpg, .jpeg, .png, .webp, .gif",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Check the parcel",
+          "path": "check-a-parcel"
+        }
+      },
+      "id": "ccb5b053-2b82-4839-a6fd-98b2c1cdef20",
+      "name": "Packer sends photos",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -400,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 17
+            }
+          ]
+        }
+      },
+      "id": "281b79dc-27bd-46b8-af52-f00e513f3a0d",
+      "name": "Every day at 17:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fe8a4072-f459-42df-a917-a718435a6186",
+              "name": "scannerUrl",
+              "value": "http://label-scanner:8080",
+              "type": "string"
+            },
+            {
+              "id": "8fc44818-6d0e-408f-a6fc-6fbedae0db33",
+              "name": "teamEmail",
+              "value": "team@example.com",
+              "type": "string"
+            },
+            {
+              "id": "55b08fed-1af5-4f6a-ad59-2f7a7d883a0b",
+              "name": "senderEmail",
+              "value": "label-check@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1b494e78-d7f2-45f4-a665-47e5576771fd",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -176,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "64d2eeb5-8c72-4998-ab77-89047488ed86",
+              "leftValue": "={{ $('Packer sends photos').isExecuted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b94c45cf-ed16-4ac1-a154-08ab8a7b3421",
+      "name": "Photo check or daily summary?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_orders"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "order_number",
+              "keyValue": "={{ $('Packer sends photos').first().json.order_number.trim() }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "a92c60ee-667c-4246-a816-79c4952415e6",
+      "name": "Get the order lines",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        496
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a97d9be3-ad3f-47e5-a96d-5237e89aeb73",
+              "leftValue": "={{ $input.first().json.code !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "328a54fe-89c2-4d13-a5ab-362f6a5a9482",
+      "name": "Is the order in the list?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        496
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "This order is not in the list.",
+        "completionMessage": "Check the number on the packing slip and send the photos again.",
+        "options": {}
+      },
+      "id": "3f963b00-1b5c-48fa-a03d-44abad9bc000",
+      "name": "Order not in the list",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        720,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The form keeps all the photos in one item. The next steps take them one by one.\nconst photos = Object.values($('Packer sends photos').first().binary ?? {});\nreturn photos.map((photo, index) => ({\n  json: { photo: index + 1, file: photo.fileName ?? 'no name' },\n  binary: { photo },\n}));"
+      },
+      "id": "f9c1b24f-3c52-4df8-abb0-6e159de042a2",
+      "name": "One item per photo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1008,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "dataPropertyName": "photo",
+        "width": 3000,
+        "height": 3000,
+        "resizeOption": "onlyIfLarger",
+        "options": {}
+      },
+      "id": "891c6e74-26aa-40b4-a041-13116b306133",
+      "name": "Shrink large photos",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        496
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "e2dd5ad9-d49c-4a4b-a383-9293a30e34b6",
+      "name": "One photo at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1456,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Settings').first().json.scannerUrl.replace(/\\/+$/, '') }}/scan?mode=full",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "photo",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "8bd4c7c9-7388-4c92-a2d0-f74eed73c798",
+      "name": "Read the QR codes and barcodes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        704
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 4,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "jsCode": "// One answer for the whole parcel. A photo counts only when its scan is complete.\nconst photos = $('One item per photo').all();\nconst opened = $('Shrink large photos').all();\nconst tooLarge = ['QRS-002', 'QRS-003', 'QRSHTTP_INPUT_LIMIT'];\nconst notAPhoto = ['QRS-001', 'QRSHTTP_MEDIA_TYPE', 'QRSHTTP_NO_IMAGE'];\nconst retake = [];\nconst stopped = [];\nconst countByHand = [];\nconst codes = [];\n\n$input.all().forEach(({ json: report }, index) => {\n  const { photo, file } = photos[index].json;\n  const trace = report.trace;\n  const error = report.error?.code;\n  const again = (why) => retake.push(`Photo ${photo} (${file}): ${why}`);\n\n  if (opened[index].json.error || notAPhoto.includes(error)) return again('this file is not a photo the scanner can read.');\n  if (tooLarge.includes(error)) return again('this file is too large. Send it as a JPEG photo.');\n  if (error === 'QRSHTTP_BUSY') return stopped.push('The scanner is busy with other photos.');\n  if (!Array.isArray(report.detections) || !report.versions?.scanner) return stopped.push('The scanner did not answer.');\n  if (trace?.budget_exhausted === true) return stopped.push('The scan took too long and was stopped.');\n  if (trace?.budget_exhausted !== false || trace.engine_panics !== 0 || !trace.saturation) return stopped.push('A scan stopped before its end.');\n  if (trace.saturation.reads || trace.saturation.detections) return again('too many codes in one picture. Photograph a few labels at a time.');\n  if (report.detections.length === 0) return again('no code found. Move closer, avoid glare and keep the whole label in the picture.');\n  // Every code is known, but the scanner is not sure how many copies of it the picture shows.\n  if (trace.saturation.occurrences) countByHand.push(photo);\n\n  for (const { content, occurrences } of report.detections) {\n    // Line breaks and control characters become one space. Data that is not text keeps its raw form.\n    const text = content.charset === 'unknown' ? `base64:${content.raw}` : content.text.replace(/[\\s\\x00-\\x1f\\x7f]+/g, ' ').trim();\n    // The same code printed twice in one photo counts twice.\n    codes.push({ code: text, photo, copies: Math.max(1, occurrences?.length ?? 1) });\n  }\n});\n\nconst state = stopped.length ? 'scanner problem' : retake.length ? 'take again' : 'read';\nreturn [{ json: { state, retake, stopped: [...new Set(stopped)], countByHand, codes } }];"
+      },
+      "id": "d9a8cbb9-32dd-412f-ae10-9bfff5728c94",
+      "name": "Judge the photos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "93addf65-2556-468f-a3d9-05deeae8da4b",
+                    "leftValue": "={{ $json.state === 'read' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Yes"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ccf134ea-9c6b-4a3a-aec9-97a205af054a",
+                    "leftValue": "={{ $json.state === 'take again' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Take again"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1d00fcc5-9cba-4de9-aad8-8202408af4b6",
+                    "leftValue": "={{ $json.state === 'scanner problem' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not checked"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bacd98dc-c0a8-4a2e-a83b-63edec8e18c3",
+      "name": "Could every photo be read?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2128,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One line per code. The quantities of the same code are added.\nconst lines = new Map();\nfor (const { json } of $('Get the order lines').all()) {\n  const code = String(json.code).trim();\n  const line = lines.get(code) ?? { code, item: json.item || code, quantity: 0 };\n  line.quantity += json.quantity ?? 1;\n  lines.set(code, line);\n}\nreturn [...lines.values()].map((json) => ({ json }));"
+      },
+      "id": "34705ee6-eb97-4281-a48f-ab52dd1a999b",
+      "name": "Lines of this order",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2656,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_codes"
+        },
+        "returnAll": true
+      },
+      "id": "8aadfdb1-62c9-44ce-a641-8de5bcc5445e",
+      "name": "Get the taught codes",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2432,
+        448
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// What the team taught comes first: some codes are ignored, some stand for another code.\nconst taught = new Map($input.all().map(({ json }) => [json.code, json]));\nconst counted = new Map();\nfor (const { code, photo, copies } of $('Judge the photos').first().json.codes) {\n  const lesson = taught.get(code);\n  if (lesson?.action === 'ignore') continue;\n  const name = lesson?.counts_as || code;\n  const label = counted.get(name) ?? { code: name, quantity: 0, photos: [] };\n  label.quantity += copies;\n  if (!label.photos.includes(photo)) label.photos.push(photo);\n  counted.set(name, label);\n}\nreturn [...counted.values()].map((json) => ({ json }));"
+      },
+      "id": "7e9da9cd-bab7-4189-abbc-c42fafbbec47",
+      "name": "Count the labels per code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2656,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "code",
+              "field2": "code"
+            }
+          ]
+        },
+        "options": {
+          "skipFields": "item, photos",
+          "disableDotNotation": true
+        }
+      },
+      "id": "37b939db-1938-465a-a5d1-e7d7b9b97434",
+      "name": "Compare the parcel with the order",
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        2896,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d5b48f05-b71b-46ee-ae08-2235992ed556",
+              "name": "kind",
+              "value": "missing",
+              "type": "string"
+            },
+            {
+              "id": "4a6f7044-2968-4f08-ae38-ca0cd3698b6c",
+              "name": "code",
+              "value": "={{ $json.code }}",
+              "type": "string"
+            },
+            {
+              "id": "9126cb77-22a0-443e-a822-19233f5fe050",
+              "name": "item",
+              "value": "={{ $json.item }}",
+              "type": "string"
+            },
+            {
+              "id": "986b3326-4f89-4ebd-af3d-1247b0a45b18",
+              "name": "expected",
+              "value": "={{ Number($json.quantity) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "42f296ea-491c-4741-a87a-b694e8ec2e6a",
+      "name": "Missing label",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3392,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea515b1a-d2c7-441d-a5f6-cae72b03a282",
+              "name": "kind",
+              "value": "wrong number",
+              "type": "string"
+            },
+            {
+              "id": "64b1b589-5e10-46b4-ac63-c0e8ca63f718",
+              "name": "code",
+              "value": "={{ $json.keys.code }}",
+              "type": "string"
+            },
+            {
+              "id": "959edafc-6e53-4ac0-a077-1327166d065b",
+              "name": "item",
+              "value": "={{ $json.skipped.item.inputA }}",
+              "type": "string"
+            },
+            {
+              "id": "e790d575-c3a9-44d8-a991-2f1e1c260c2b",
+              "name": "expected",
+              "value": "={{ Number($json.different.quantity.inputA) }}",
+              "type": "number"
+            },
+            {
+              "id": "81e2a9b2-b755-430f-a970-2fb9d2e865e6",
+              "name": "seen",
+              "value": "={{ Number($json.different.quantity.inputB) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d587003c-e739-4a38-acd3-788eb3324403",
+      "name": "Wrong number of labels",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3392,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_orders"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "code",
+              "keyValue": "={{ $json.code }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "94a94299-787a-441a-ab95-beacd57f33ef",
+      "name": "Find what the code is",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3168,
+        576
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// A code this order does not have. When another order has it, say what it is.\nconst known = new Map($input.all().map(({ json }) => [json.code, json]));\nreturn $('Compare the parcel with the order').all(3).map(({ json }) => ({\n  json: { kind: 'wrong code', code: json.code, seen: json.quantity, photos: json.photos.join(', '), item: known.get(json.code)?.item ?? '', otherOrder: known.get(json.code)?.order_number ?? '' },\n}));"
+      },
+      "id": "7b0623d9-35d3-4f2d-a8b4-deb197a4500a",
+      "name": "Wrong code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3392,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "id": "dd52bf0c-17d1-4d3f-aa2c-828d67da091b",
+      "name": "Every line of the parcel",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3632,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "30d88896-96b7-4672-a2b0-98635893c329",
+              "name": "kind",
+              "value": "photo again",
+              "type": "string"
+            },
+            {
+              "id": "b69a0fcb-650b-4aa5-a4a6-329d806b3878",
+              "name": "text",
+              "value": "={{ $json.retake.join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8a8fca07-bb5b-45e2-a92e-6b0216107b25",
+      "name": "Take these photos again",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3392,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d581fb07-3112-4dc5-a51a-465d95989fed",
+              "name": "kind",
+              "value": "not checked",
+              "type": "string"
+            },
+            {
+              "id": "4ff76f86-4934-472d-a787-19c58acd78ac",
+              "name": "text",
+              "value": "={{ $json.stopped.join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7606ba4c-31bd-4e89-a96b-b80259d79bc0",
+      "name": "Scanner problem",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3392,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One text for the packer, one message for the team and one row for the log.\nconst form = $('Packer sends photos').first().json;\nconst lines = $input.all().map(({ json }) => json);\nconst order = form.order_number.trim().slice(0, 60);\nconst packer = [form.user?.firstName, form.user?.lastName].filter(Boolean).join(' ') || 'the packing bench';\nconst count = (kind) => lines.filter((line) => line.kind === kind).length;\n\n// The text of a code is untrusted. It is only shown: tags are escaped, and a web address is broken so that nobody opens it by accident.\nconst escape = (text) => String(text).replace(/[&<>\"']/g, (sign) => `&#${sign.charCodeAt(0)};`);\nconst show = (text) => {\n  const web = /:\\/\\/|www\\.|\\S\\.\\p{L}{2,}(?:[/?#:\\s]|$)/iu.test(text);\n  const safe = web ? text.replace(/:\\/\\//g, '[:]//').replace(/\\./g, '[.]') : text;\n  return `<b>${escape(safe.length > 160 ? safe.slice(0, 160) + '…' : safe)}</b>`;\n};\nconst sentence = {\n  missing: (line) => `Missing: ${escape(line.item)}, code ${show(line.code)}. ${line.expected} to pack.`,\n  'wrong number': (line) => `Wrong number: ${escape(line.item)}, code ${show(line.code)}. ${line.seen} seen, ${line.expected} ordered.`,\n  'wrong code': (line) => `Wrong code: ${show(line.code)} in photo ${line.photos}. ${line.otherOrder ? `It is ${escape(line.item)}, as on order ${escape(line.otherOrder)}.` : 'No order has it.'}`,\n};\nconst early = lines.find((line) => line.text !== undefined);\nconst differences = lines.filter((line) => sentence[line.kind]);\nconst result = early?.kind ?? (differences.length ? 'difference' : 'right');\nconst countByHand = early ? [] : $('Judge the photos').first().json.countByHand;\nconst title = {\n  right: countByHand.length ? `The codes of order ${order} are right. Count the labels by hand.` : `Order ${order} is right. Close the parcel.`,\n  difference: `Stop. Order ${order} is not right yet.`,\n  'photo again': 'Take the photo again.',\n  'not checked': `Order ${order} is not checked. Check it by hand.`,\n}[result];\nconst details = early ? early.text.split('\\n').map(escape) : differences.map((line) => sentence[line.kind](line));\nfor (const photo of countByHand) details.push(`Photo ${photo}: the scanner read every code, but is not sure how many labels carry it.`);\n\n// The link of the message opens this n8n's own form, never the code. The base address comes from this run.\nconst teach = `${$execution.resumeFormUrl.split('/form-waiting/')[0]}/form/teach-a-code`;\nconst teachable = differences.filter((line) => line.kind === 'wrong code' && line.code.length <= 1500);\nconst links = teachable.map((line) => `<li>${show(line.code)}: <a href=\"${teach}?code=${escape(encodeURIComponent(line.code))}\">ignore it or count it as an item</a></li>`);\n\n// Up to six photos go in the message, already made smaller. Those of the wrong codes come first.\nconst photos = $('Shrink large photos').all();\nconst named = differences.flatMap((line) => (line.photos ?? '').split(', ').filter(Boolean).map(Number));\nconst chosen = [...new Set([...named, ...photos.map((_, index) => index + 1)])].slice(0, 6);\nconst binary = {};\nfor (const number of chosen) if (photos[number - 1].binary?.photo) binary[`photo_${number}`] = photos[number - 1].binary.photo;\nconst pictures = Object.keys(binary).map((key) => `<p>${key.replace('photo_', 'Photo ')}<br><img src=\"cid:${key}\" width=\"480\"></p>`);\n\nreturn [{\n  json: {\n    result, title, details: details.join('<br>'), order, packer,\n    tellTeam: result === 'difference' || result === 'not checked',\n    missing: count('missing'), wrongNumber: count('wrong number'), wrongCode: count('wrong code'), photos: photos.length,\n    log: details.join(' | ').replace(/<[^>]*>/g, ''),\n    message: `<h2>${escape(title)}</h2><p>Packed by ${escape(packer)}.</p><ul><li>${details.join('</li><li>')}</li></ul>${links.length ? `<p>Is one of these codes correct? Teach it once:</p><ul>${links.join('')}</ul>` : ''}${pictures.join('')}`,\n  },\n  binary,\n}];"
+      },
+      "id": "4702f720-fab7-49fb-afb6-0afd2d271012",
+      "name": "Write the result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3920,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "order_number": "={{ $json.order }}",
+            "checked_by": "={{ $json.packer }}",
+            "result": "={{ $json.result }}",
+            "missing": "={{ $json.missing }}",
+            "wrong_number": "={{ $json.wrongNumber }}",
+            "wrong_code": "={{ $json.wrongCode }}",
+            "photos": "={{ $json.photos }}",
+            "detail": "={{ $json.log }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "order_number",
+              "displayName": "order_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "checked_by",
+              "displayName": "checked_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "result",
+              "displayName": "result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "missing",
+              "displayName": "missing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "wrong_number",
+              "displayName": "wrong_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "wrong_code",
+              "displayName": "wrong_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "photos",
+              "displayName": "photos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "detail",
+              "displayName": "detail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d4c973ea-022e-4abe-aeb1-6963894cfd43",
+      "name": "Save the check",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4144,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ee206077-5bcc-4407-aae6-10a136c94daf",
+              "leftValue": "={{ $json.tellTeam }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "92fb7268-cd1c-4f29-a6d5-afc01e9ada82",
+      "name": "Does the team need to know?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4144,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Settings').first().json.senderEmail }}",
+        "toEmail": "={{ $('Settings').first().json.teamEmail }}",
+        "subject": "={{ $json.title }}",
+        "html": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false,
+          "attachments": "={{ Object.keys($binary).join(',') }}"
+        }
+      },
+      "id": "b5e61dd8-a24b-41d6-aae7-a5141dd2940d",
+      "name": "Send the difference to the team",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4368,
+        400
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "={{ $('Write the result').first().json.title }}",
+        "completionMessage": "={{ $('Write the result').first().json.details }}{{ $json.error ? '<br><br>The message to the team could not be sent. Tell them yourself.' : '' }}",
+        "options": {}
+      },
+      "id": "78d3b6da-a3ee-442c-a0de-912c71862fed",
+      "name": "Show the packer the result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4592,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_log"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "createdAt",
+              "condition": "gte",
+              "keyValue": "={{ $today.toISO() }}"
+            }
+          ]
+        },
+        "returnAll": true,
+        "orderBy": true,
+        "orderByDirection": "ASC"
+      },
+      "id": "bedf7b70-ddcd-42f6-ae5d-acbf9593f68c",
+      "name": "Get the checks of today",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        1088
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// The last check of an order decides whether it is still open.\nconst checks = $input.all().map(({ json }) => json).filter((check) => check.order_number);\nconst escape = (text) => String(text).replace(/[&<>\"']/g, (sign) => `&#${sign.charCodeAt(0)};`);\nconst last = new Map(checks.map((check) => [check.order_number, check]));\nconst open = [...last.values()].filter((check) => check.result !== 'right');\nconst sum = (column) => checks.reduce((total, check) => total + (check[column] ?? 0), 0);\nconst times = (result) => checks.filter((check) => check.result === result).length;\n\nconst rows = [\n  ['Orders checked', last.size],\n  ['Orders right', last.size - open.length],\n  ['Orders still open', open.length],\n  ['Missing labels', sum('missing')],\n  ['Wrong numbers of labels', sum('wrong_number')],\n  ['Wrong codes', sum('wrong_code')],\n  ['Photos taken again', times('photo again')],\n  ['Checks stopped by the scanner', times('not checked')],\n];\nconst table = rows.map(([label, value]) => `<tr><td>${label}</td><td><b>${value}</b></td></tr>`).join('');\nconst list = open.map((check) => `<li><b>${escape(check.order_number)}</b> (${escape(check.checked_by)}): ${check.detail}</li>`).join('');\nreturn [{\n  json: {\n    subject: checks.length ? `Label checks today: ${last.size} orders, ${open.length} still open` : 'Label checks today: none',\n    message: checks.length ? `<table cellpadding=\"4\">${table}</table>${list ? `<p>Still open:</p><ul>${list}</ul>` : ''}` : '<p>No order was checked today.</p>',\n  },\n}];"
+      },
+      "id": "08d96bbf-cd90-40f7-a2c6-0c652968f4ba",
+      "name": "Write the daily summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Settings').first().json.senderEmail }}",
+        "toEmail": "={{ $('Settings').first().json.teamEmail }}",
+        "subject": "={{ $json.subject }}",
+        "html": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "11956f74-3da7-40f8-adc2-7941cb579fb0",
+      "name": "Send the daily summary",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        1088
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "n8nUserAuth",
+        "requireExecuteAccess": true,
+        "formTitle": "Teach the label check a code",
+        "formDescription": "Use this when a code on a label is correct but the order list does not have it.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Code on the label",
+              "fieldName": "code",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What should the check do with it?",
+              "fieldType": "dropdown",
+              "fieldName": "action",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Ignore it on every parcel"
+                  },
+                  {
+                    "option": "Count it as another code"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Count it as this code of the order list",
+              "fieldName": "counts_as",
+              "placeholder": "STOCK-4827"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Save",
+          "path": "teach-a-code"
+        }
+      },
+      "id": "d32208c3-c382-4b8c-a284-dc33a3c57be3",
+      "name": "Someone teaches a code",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        1008,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_orders"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "code",
+              "keyValue": "={{ $json.code.trim() }}"
+            },
+            {
+              "keyName": "code",
+              "keyValue": "={{ ($json.counts_as || '').trim() }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "e0ca4c33-2435-4967-a669-734395f33e02",
+      "name": "Look for both codes in the order list",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        1088
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6c7e6013-232e-4fc1-a2fe-5fb87fd7c578",
+              "leftValue": "={{ !$('Look for both codes in the order list').all().map((row) => row.json.code).includes($('Someone teaches a code').first().json.code.trim()) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "be36dae1-166d-4af1-aff9-a16ac25c466a",
+              "leftValue": "={{ $('Someone teaches a code').first().json.action.startsWith('Ignore') || $('Look for both codes in the order list').all().map((row) => row.json.code).includes(($('Someone teaches a code').first().json.counts_as || '').trim()) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6cca9503-b486-4ed0-a86f-709e82deb7a8",
+      "name": "Is it safe to save?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        1088
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "label_check_codes"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "code",
+              "keyValue": "={{ $('Someone teaches a code').first().json.code.trim() }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "code": "={{ $('Someone teaches a code').first().json.code.trim() }}",
+            "action": "={{ $('Someone teaches a code').first().json.action.startsWith('Ignore') ? 'ignore' : 'count as' }}",
+            "counts_as": "={{ $('Someone teaches a code').first().json.action.startsWith('Ignore') ? '' : $('Someone teaches a code').first().json.counts_as.trim() }}",
+            "taught_by": "={{ $('Someone teaches a code').first().json.user?.email ?? 'unknown' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "code",
+              "displayName": "code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "counts_as",
+              "displayName": "counts_as",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "taught_by",
+              "displayName": "taught_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c8d7708d-e5e6-4f6d-aa44-7733c87d39fb",
+      "name": "Remember the code",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Saved.",
+        "completionMessage": "Photograph the parcel again. The next check knows this code.",
+        "options": {}
+      },
+      "id": "d5c948d5-935c-4120-a4f4-1c095ea85058",
+      "name": "Code saved",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1904,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Nothing was saved.",
+        "completionMessage": "A code of the order list cannot be ignored or replaced. To count a code as another one, type a code that the order list has.",
+        "options": {}
+      },
+      "id": "337cf581-32b7-4909-ab9e-bf403d80d94d",
+      "name": "Nothing saved",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1904,
+        1184
+      ]
+    }
+  ],
+  "connections": {
+    "Run this once": {
+      "main": [
+        [
+          {
+            "node": "Create the order list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the order list": {
+      "main": [
+        [
+          {
+            "node": "Create the list of taught codes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the list of taught codes": {
+      "main": [
+        [
+          {
+            "node": "Create the log of checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create the log of checks": {
+      "main": [
+        [
+          {
+            "node": "Add an example order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Packer sends photos": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at 17:00": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Photo check or daily summary?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo check or daily summary?": {
+      "main": [
+        [
+          {
+            "node": "Get the order lines",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get the checks of today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the order lines": {
+      "main": [
+        [
+          {
+            "node": "Is the order in the list?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the order in the list?": {
+      "main": [
+        [
+          {
+            "node": "One item per photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Order not in the list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per photo": {
+      "main": [
+        [
+          {
+            "node": "Shrink large photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shrink large photos": {
+      "main": [
+        [
+          {
+            "node": "One photo at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One photo at a time": {
+      "main": [
+        [
+          {
+            "node": "Judge the photos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read the QR codes and barcodes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the QR codes and barcodes": {
+      "main": [
+        [
+          {
+            "node": "One photo at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Judge the photos": {
+      "main": [
+        [
+          {
+            "node": "Could every photo be read?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Could every photo be read?": {
+      "main": [
+        [
+          {
+            "node": "Lines of this order",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get the taught codes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Take these photos again",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Scanner problem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the taught codes": {
+      "main": [
+        [
+          {
+            "node": "Count the labels per code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lines of this order": {
+      "main": [
+        [
+          {
+            "node": "Compare the parcel with the order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count the labels per code": {
+      "main": [
+        [
+          {
+            "node": "Compare the parcel with the order",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Compare the parcel with the order": {
+      "main": [
+        [
+          {
+            "node": "Missing label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Every line of the parcel",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Wrong number of labels",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find what the code is",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find what the code is": {
+      "main": [
+        [
+          {
+            "node": "Wrong code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Missing label": {
+      "main": [
+        [
+          {
+            "node": "Every line of the parcel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wrong number of labels": {
+      "main": [
+        [
+          {
+            "node": "Every line of the parcel",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Wrong code": {
+      "main": [
+        [
+          {
+            "node": "Every line of the parcel",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Take these photos again": {
+      "main": [
+        [
+          {
+            "node": "Write the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scanner problem": {
+      "main": [
+        [
+          {
+            "node": "Write the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every line of the parcel": {
+      "main": [
+        [
+          {
+            "node": "Write the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the result": {
+      "main": [
+        [
+          {
+            "node": "Save the check",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Does the team need to know?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Does the team need to know?": {
+      "main": [
+        [
+          {
+            "node": "Send the difference to the team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Show the packer the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send the difference to the team": {
+      "main": [
+        [
+          {
+            "node": "Show the packer the result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the checks of today": {
+      "main": [
+        [
+          {
+            "node": "Write the daily summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the daily summary": {
+      "main": [
+        [
+          {
+            "node": "Send the daily summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Someone teaches a code": {
+      "main": [
+        [
+          {
+            "node": "Look for both codes in the order list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look for both codes in the order list": {
+      "main": [
+        [
+          {
+            "node": "Is it safe to save?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it safe to save?": {
+      "main": [
+        [
+          {
+            "node": "Remember the code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nothing saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remember the code": {
+      "main": [
+        [
+          {
+            "node": "Code saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

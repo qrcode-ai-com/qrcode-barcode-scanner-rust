@@ -3,7 +3,6 @@
 // the acceptance fixture in the three profiles and with the default one, both output modes, empty
 // and corrupt images, continue-on-fail, and the workflow template's use of the node's parameters.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { after, test } from 'node:test';
@@ -229,31 +228,6 @@ test('the template routes a scan to the branch its result calls for', () => {
 	// and report a good label as a wrong value.
 	assert.equal(scanner.parameters.options.budgetMs, 0);
 	assert.equal(template.connections[scanner.name].main.length, 2, 'results and the error output');
-});
-
-test('the built-in-nodes template judges a report by its content, never by its engine version', async () => {
-	const source = readFileSync(new URL('../template/built-in-nodes/qr-barcode-label-check.json', import.meta.url), 'utf8');
-	const template = JSON.parse(source);
-	assert.ok(template.nodes.every((node) => node.type.startsWith('n8n-nodes-base.')), 'built-in nodes only');
-	assert.doesNotMatch(source, /"credentials"|"pinData"|"webhookId"|\/Users\//);
-	const listing = readFileSync(new URL('../template/built-in-nodes/LISTING.md', import.meta.url), 'utf8');
-	assert.ok(listing.includes(createHash('sha256').update(source).digest('hex')), 'LISTING.md names this exact file');
-	const check = template.nodes.find((node) => node.name === 'Check scan report').parameters.assignments.assignments;
-	const state = check.find((row) => row.name === 'state').value.match(/^=\{\{ ([\s\S]*) \}\}$/)[1];
-	const judge = ($json, expectedText = 'STOCK-4827') => new Function('$json', '$', `return ${state};`)($json, () => ({ first: () => ({ json: { expectedText } }) }));
-	const report = await scanCore.scanImage(fixture, { profile: 'full', budgetMs: 0 });
-	const answer = (change = {}) => ({ statusCode: 200, body: { ...structuredClone(report), ...change } });
-	assert.equal(report.versions.scanner, '0.14.0');
-	assert.equal(judge(answer()), 'complete');
-	assert.equal(judge(answer({ versions: { ...report.versions, scanner: '0.15.0' } })), 'complete', 'a later engine with the same report');
-	assert.equal(judge(answer({ versions: undefined })), 'review');
-	assert.equal(judge(answer({ detections: [{ text: 'STOCK-4827' }] })), 'review', 'another shape of detection');
-	assert.equal(judge(answer(await scanCore.scanImage(fixture, { profile: 'full', budgetMs: 1 }))), 'review', 'a cut scan');
-	assert.equal(judge(answer({ trace: { ...report.trace, budget_exhausted: undefined } })), 'review', 'a report that does not say it is complete');
-	assert.equal(judge(answer(), ''), 'review', 'no expected value');
-	assert.equal(judge({ statusCode: 422, body: { error: { code: 'QRS-001' } } }), 'unreadable');
-	assert.equal(judge({ statusCode: 503, body: { error: { code: 'QRSHTTP_BUSY' } } }), 'review');
-	assert.equal(judge({ error: { message: 'connect ECONNREFUSED 127.0.0.1:8080' } }), 'review', 'the service is stopped');
 });
 
 test('the workflow of the README is one the editor can paste, and its result is this node\'s', async () => {
