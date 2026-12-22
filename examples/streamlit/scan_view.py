@@ -18,18 +18,26 @@ MAX_BYTES = 8 * 1024 * 1024
 MAX_DIMENSION = 4096
 MAX_PIXELS = 16_000_000
 MAX_BUDGET_MS = 60_000
+# Bounds what one upload costs the server. The limit is wall-clock time, so a busy machine can reach it
+# on any image: the samples, whose cost is known, run without one.
+UPLOAD_BUDGET_MS = 10_000
 OUTLINE = (34, 211, 238)
-SAMPLE_NAME = "mixed-code128-qr.png"
-SAMPLE_URL = ("https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
-              f"v{scanner.__version__}/fixtures/symbology/{SAMPLE_NAME}")
-SAMPLE_PATH = pathlib.Path(__file__).resolve().parents[2] / "fixtures" / "symbology" / SAMPLE_NAME
+FIXTURES = pathlib.Path(__file__).resolve().parents[2] / "fixtures"
+FIXTURES_URL = ("https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
+                f"v{scanner.__version__}/fixtures/")
+# label: (file under fixtures/, what the picture holds)
+SAMPLES = {
+    "QR code and barcode": ("symbology/mixed-code128-qr.png", "One picture with a QR code and a Code 128 barcode."),
+    "Wi-Fi QR code": ("payloads/wifi.png", "A QR code with the name and the password of a Wi-Fi network."),
+    "Product barcode": ("symbology/ean13.png", "An EAN-13, the barcode on a retail product."),
+}
 
 
-def sample() -> bytes:
-    """The sample image: the repository's copy, else the one published with the release tag."""
-    if SAMPLE_PATH.is_file():
-        return SAMPLE_PATH.read_bytes()
-    with urllib.request.urlopen(SAMPLE_URL, timeout=20) as response:  # noqa: S310 - a fixed https address
+def sample(path: str) -> bytes:
+    """A sample image: the repository's copy, else the one published with the release tag."""
+    if (FIXTURES / path).is_file():
+        return (FIXTURES / path).read_bytes()
+    with urllib.request.urlopen(FIXTURES_URL + path, timeout=20) as response:  # noqa: S310 - a fixed https address
         return response.read(MAX_BYTES + 1)[:MAX_BYTES]
 
 
