@@ -1,6 +1,6 @@
 // The package on a new Joomla site, installed and removed the way a site administrator does it.
 //
-//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.6.zip]
+//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.7.zip]
 //       [--image joomla:6.2.0-php8.4-apache] [--db-image mariadb:11.8] [--port 8090]
 //       [--out build/acceptance] [--screenshots DIR] [--headed] [--keep]
 //
@@ -180,13 +180,16 @@ async function threeScans(page, label) {
   const reports = {};
   let seen = await scannerState(page);
   check(seen.state === 'idle' && seen.scan === 0, `${label}: the scanner waits for an image`, seen);
-  for (const [index, profile] of PROFILES.entries()) {
+  // The image is read in the profile the page starts with; the choice then shows under the results.
+  const select = page.locator('[data-qrbs-root] [data-qrbs="profile"]').first();
+  check(await select.isHidden(), `${label}: no reading mode to choose before a scan`);
+  const first = await select.inputValue();
+  for (const profile of [first, ...PROFILES.filter((name) => name !== first)]) {
     const before = seen.scan;
-    const select = page.locator('[data-qrbs-root] [data-qrbs="profile"]').first();
-    // The first profile is chosen before any image, so it starts no scan: the image does.
-    await select.selectOption(profile);
-    if (index === 0) {
+    if (profile === first) {
       await page.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
+    } else {
+      await select.selectOption(profile);
     }
     seen = await waitFinished(page, before);
     check(FINAL.includes(seen.state) && seen.profile === profile,

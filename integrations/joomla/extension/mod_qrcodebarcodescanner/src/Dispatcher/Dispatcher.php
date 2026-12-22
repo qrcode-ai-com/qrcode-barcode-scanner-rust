@@ -32,10 +32,16 @@ class Dispatcher extends AbstractModuleDispatcher
      * The texts of the script module, by the name it uses.
      */
     private const TEXTS = [
-        'idle', 'loading', 'scanning', 'found', 'empty', 'inconclusive', 'unsupported',
-        'unreadable', 'csp', 'loadFailed', 'scanFailed', 'copy', 'copied', 'copyFailed',
-        'openLink', 'linkNote', 'hidden', 'lossy',
+        'idle', 'loading', 'scanning', 'preview', 'private', 'again', 'found', 'empty',
+        'inconclusive', 'unsupported', 'unreadable', 'csp', 'loadFailed', 'scanFailed', 'copy',
+        'copied', 'copyFailed', 'openLink', 'linkNote', 'hidden', 'lossy',
     ];
+
+    /**
+     * The largest number of codes named in words, in the plural forms of the page's language. The
+     * script module uses the "found" text for a larger number.
+     */
+    private const COUNTS = 20;
 
     /**
      * Returns the layout data, with the scanner's texts, engine and settings.
@@ -50,6 +56,10 @@ class Dispatcher extends AbstractModuleDispatcher
         $texts = [];
         foreach (self::TEXTS as $name) {
             $texts[$name] = Text::_('MOD_QRCODEBARCODESCANNER_JS_' . strtoupper($name));
+        }
+        $texts['counts'] = [];
+        for ($count = 1; $count <= self::COUNTS; $count++) {
+            $texts['counts'][] = Text::plural('MOD_QRCODEBARCODESCANNER_JS_COUNT', $count);
         }
         $texts['kinds'] = [];
         foreach (self::KINDS as $kind) {

@@ -93,6 +93,20 @@ export function visibleText(text) {
   return { shown, hidden };
 }
 
+/**
+ * The decoded text of a link, cut around the site it leads to: [before, site, after]. Null when
+ * the text is not plainly that link. The site is held to the browser's own reading of the
+ * address: in `https://bank.example@other.example/`, it is other.example.
+ */
+export function siteParts(text, url) {
+  const match = /^(\s*https?:\/\/(?:[^/\\?#]*@)?)(\[[^\]]*\]|[^/\\?#@:]+)(.*)$/isu.exec(String(text));
+  if (!match || !url) return null;
+  try {
+    if (new URL(`https://${match[2]}`).hostname !== new URL(url).hostname) return null;
+  } catch { return null; }
+  return match.slice(1);
+}
+
 /** One row per detection, in report order, with what the scanner shows and copies. */
 export function describeDetections(report, kinds = {}) {
   const detections = report && Array.isArray(report.detections) ? report.detections : [];
@@ -100,6 +114,7 @@ export function describeDetections(report, kinds = {}) {
     const content = detection.content ?? {};
     const text = typeof content.text === 'string' ? content.text : '';
     const { shown, hidden } = visibleText(text);
+    const url = openableUrl(detection);
     return {
       index,
       symbology: detection.symbology,
@@ -107,9 +122,10 @@ export function describeDetections(report, kinds = {}) {
       kind: payloadName(detection.payload, kinds),
       text,
       shown,
+      site: (siteParts(text, url) ?? []).map((part) => visibleText(part).shown),
       hidden,
       lossy: content.charset === 'unknown',
-      url: openableUrl(detection),
+      url,
     };
   });
 }

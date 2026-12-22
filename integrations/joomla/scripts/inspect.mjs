@@ -33,7 +33,8 @@ export const MODULE_FILES = [
   'LICENSE-ENGINE.txt',
   `language/en-GB/${MODULE}.ini`, `language/en-GB/${MODULE}.sys.ini`,
   'media/css/scanner.css', 'media/joomla.asset.json',
-  'media/js/engine.js', 'media/js/results.js', 'media/js/view.js', 'media/js/worker.js',
+  'media/js/engine.js', 'media/js/picture.js', 'media/js/results.js', 'media/js/theme.js',
+  'media/js/view.js', 'media/js/worker.js',
   ...['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
     'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `${VENDOR}/${name}`),
