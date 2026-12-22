@@ -27,7 +27,7 @@ Mechanism: a pull request to `CognitionAI/devin-marketplace`. Requirements state
 ## What exists
 
 - The plugin repository has `.claude-plugin/plugin.json` and `.mcp.json` at
-  `b0148de45360e0eb8f9841a3b36775c17bb6381a` (`main`), which Devin reads through its fallback.
+  `b0148de45360e0eb8f9841a3b36775c17bb6381a` (tag `v0.3.7`), which Devin reads through its fallback.
 - Dry run on 2026-11-21, with plugin 0.3.0: `validate.py --fix` and `validate.py --fetch` passed on a
   local clone of `devin-marketplace`. Run both again with the commit below.
 - Not done here: `devin plugins install --local` and a session that calls a tool. Both need a

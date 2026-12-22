@@ -296,6 +296,18 @@ in `fast`, `frame`, and `full`. The earlier
 [0.2.0 skill](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/610879c31302337a2b409b21bd18324e2fece178/skills/qrcode-barcode-scanner)
 remains available at its original commit.
 
+### Install the portable skill from the publisher site
+
+The publisher site serves the current skill to any agent that the Skills CLI knows:
+
+```sh
+npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
+```
+
+On 22 December 2026, Skills CLI 1.12.1 installed skill 0.2.6 from it into an empty folder on macOS
+ARM64, for Claude Code. All five files equal the `agents-v0.4.0` release, and the helper read the QR
+payload and Code 128 `STOCK-4827` together in `fast` and `full` with engine 0.14.0.
+
 ### Install the portable skill in Hermes
 
 Hermes Agent installs the skill from its GitHub path. No account is needed:
