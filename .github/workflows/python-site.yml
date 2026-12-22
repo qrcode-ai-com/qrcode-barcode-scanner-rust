@@ -1,8 +1,9 @@
 name: Python documentation site
 
 # docs/python-site is the documentation Read the Docs publishes for the PyPI package. This job
-# builds it as .readthedocs.yaml asks, with every warning an error, then installs the public
-# package and runs every example on the pages: each must print exactly what its page shows. The
+# builds it as .readthedocs.yaml asks, with every warning an error, then gives each page a new
+# environment with only what that page tells the reader to install, and runs its examples: each
+# must print exactly what its page shows. The
 # samples are downloaded from the release tag and every link must answer. Nothing is published.
 on:
   workflow_dispatch:
@@ -51,7 +52,5 @@ jobs:
           test -f "$RUNNER_TEMP/html/read-barcodes/index.html"
       - name: Run every example with the public package
         run: |
-          python -m venv "$RUNNER_TEMP/examples"
-          "$RUNNER_TEMP/examples/bin/pip" install --only-binary=:all: -r docs/python-site/requirements-examples.txt
-          "$RUNNER_TEMP/examples/bin/python" docs/python-site/check.py --self-test
-          "$RUNNER_TEMP/examples/bin/python" docs/python-site/check.py --network
+          python docs/python-site/check.py --self-test
+          python docs/python-site/check.py --clean --network

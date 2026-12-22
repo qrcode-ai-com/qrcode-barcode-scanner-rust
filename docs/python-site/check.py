@@ -2,13 +2,16 @@
 """Run every example of the Python documentation site and compare its exact output.
 
 Each page is one session: its blocks run in order, in a new folder, and share their variables.
-  sh      `python -m pip install` of the pinned package, or `curl` of a sample of this repository;
-          the sample is copied from fixtures/, or really downloaded with --network
+  sh      `python -m pip install` of the scanner, with or without its version, and of Pillow, or
+          `curl` of a sample of this repository; the sample is copied from fixtures/, or really
+          downloaded with --network
   python  executed; the text block that follows is its exact output
   text    the output of the python block before it
 Any other block is refused, so no example can stay outside this check.
 
-    check.py                run the pages with the installed package
+    check.py --clean        give each page a new environment that holds only what the page installs,
+                            at the versions of requirements-examples.txt
+    check.py                run the pages with the packages of this environment
     check.py --network      also download each sample and request every link
     check.py --self-test    a wrong output, an unknown block and a missing link are refused
 """
@@ -20,8 +23,10 @@ import os
 import pathlib
 import re
 import shlex
+import subprocess
 import tempfile
 import urllib.request
+import venv
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -30,6 +35,8 @@ TARGETS = [SITE + path for path in (
     "qr-code-scanner", "barcode-scanner", "qr-code-generator", "barcode-generator",
     "qr-code-generator/link", "barcode-generator/code-128", "qr-code-scanner/app",
     "barcode-scanner/app", "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python")]
+PIP = ["python", "-m", "pip", "install"]
+VERSIONS = HERE / "requirements-examples.txt"
 SAMPLE = re.compile(r"https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
                     r"v(\d+\.\d+\.\d+)/(fixtures/[\w./-]+)$")
 FENCE = re.compile(r"^(`{3,})([^\n`]*)\n(.*?)^\1[ \t]*$", re.M | re.S)
@@ -49,12 +56,21 @@ def fetch(url):
         return answer.read()
 
 
+def commands(body):
+    return [shlex.split(line) for line in body.replace("\\\n", " ").strip().splitlines()]
+
+
+def blocks_of(text):
+    return [(m[2].strip(), m[3]) for m in FENCE.finditer(text) if not m[2].startswith("{")]
+
+
 def shell(name, body, folder, version, network):
-    for line in body.replace("\\\n", " ").strip().splitlines():
-        words = shlex.split(line)
-        if words[:4] == ["python", "-m", "pip", "install"]:
-            if words[-1] not in ("qrcode-barcode-scanner", f"qrcode-barcode-scanner=={version}"):
-                raise Refused(f"{name}: {line!r} does not install qrcode-barcode-scanner {version}")
+    allowed = {"--only-binary=:all:", "qrcode-barcode-scanner", f"qrcode-barcode-scanner=={version}", "pillow"}
+    for words in commands(body):
+        line = shlex.join(words)
+        if words[:4] == PIP:
+            if not words[4:] or not set(words[4:]) <= allowed:
+                raise Refused(f"{name}: {line!r} installs something else than qrcode-barcode-scanner {version}")
         elif words[:3] == ["curl", "-fsSL", "-o"] and len(words) == 5 and SAMPLE.match(words[4]):
             tag, path = SAMPLE.match(words[4]).groups()
             if tag != version:
@@ -69,7 +85,7 @@ def shell(name, body, folder, version, network):
 
 def run_page(name, text, version, network=False):
     """Run the blocks of one page. Returns how many python blocks ran."""
-    blocks = [(m[2].strip(), m[3]) for m in FENCE.finditer(text) if not m[2].startswith("{")]
+    blocks = blocks_of(text)
     count, scope, before = 0, {"__name__": "__main__"}, os.getcwd()
     with tempfile.TemporaryDirectory() as temporary:
         os.chdir(temporary)
@@ -94,6 +110,22 @@ def run_page(name, text, version, network=False):
     return count
 
 
+def run_clean(page, network):
+    """Run one page in a new environment, with only the packages its own commands install."""
+    installs = [words[4:] for kind, body in blocks_of(page.read_text()) if kind == "sh"
+                for words in commands(body) if words[:4] == PIP]
+    if not installs:
+        raise Refused(f"{page.name} does not say what to install")
+    with tempfile.TemporaryDirectory() as temporary:
+        venv.create(temporary, with_pip=True)
+        python = pathlib.Path(temporary, "Scripts/python.exe" if os.name == "nt" else "bin/python")
+        for packages in installs:
+            subprocess.run([python, "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
+                            "--only-binary=:all:", "--constraint", VERSIONS, *packages], check=True)
+        if subprocess.run([python, __file__, "--page", page.name, *(["--network"] if network else [])]).returncode:
+            raise Refused(f"{page.name} does not run with only what it installs")
+
+
 def links_of(text):
     return re.findall(r"\]\((https://[^)\s]+)\)", FENCE.sub("", text))
 
@@ -113,6 +145,7 @@ def self_test():
         "an unknown block": "```json\n{}\n```\n",
         "an unchecked command": "```sh\nrm -r x\n```\n",
         "another version": "```sh\npython -m pip install qrcode-barcode-scanner==0.0.1\n```\n",
+        "another package": "```sh\npython -m pip install qrcode-barcode-scanner other\n```\n",
     }
     for label, text in bad.items():
         try:
@@ -133,26 +166,35 @@ def self_test():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--network", action="store_true")
+    parser.add_argument("--clean", action="store_true")
+    parser.add_argument("--page", help="run one page, such as frames.md")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
-    import qrcode_barcode_scanner
-    version = qrcode_barcode_scanner.__version__
-    total = 0
+    chosen = [page for page in pages() if args.page in (None, page.name)]
+    if not chosen:
+        parser.error(f"no page {args.page}")
     try:
-        check_targets((HERE / "index.md").read_text())
-        for page in pages():
-            count = run_page(page.name, page.read_text(), version, args.network)
-            total += count
-            print(f"{page.name}: {count} examples")
-        if args.network:
-            for url in sorted({url for page in pages() for url in links_of(page.read_text())}):
-                fetch(url)
-                print("200", url)
+        if args.clean:
+            for page in chosen:
+                run_clean(page, args.network)
+        else:
+            import qrcode_barcode_scanner
+            version = qrcode_barcode_scanner.__version__
+            for page in chosen:
+                count = run_page(page.name, page.read_text(), version, args.network)
+                print(f"{page.name}: {count} examples gave their exact output with {version}", flush=True)
+        if args.page is None:
+            check_targets((HERE / "index.md").read_text())
+            if args.network:
+                for url in sorted({url for page in chosen for url in links_of(page.read_text())}):
+                    fetch(url)
+                    print("200", url)
     except Refused as error:
         raise SystemExit(f"refused: {error}")
-    print(f"{total} examples on {len(pages())} pages gave their exact output with {version}")
+    if args.page is None:
+        print(f"{len(chosen)} pages gave the exact output they show")
 
 
 if __name__ == "__main__":

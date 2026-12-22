@@ -6,9 +6,10 @@ myst:
 
 # Scan a Pillow image or a camera frame
 
-When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`:
+When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the image with [Pillow](https://pypi.org/project/pillow/):
 
 ```sh
+python -m pip install qrcode-barcode-scanner pillow
 curl -fsSL -o label.png \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
 ```

@@ -9,6 +9,7 @@ myst:
 The same `scan()` call reads linear barcodes. This sample is an EAN-13, the barcode on a retail product:
 
 ```sh
+python -m pip install qrcode-barcode-scanner
 curl -fsSL -o product.png \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/ean13.png
 ```

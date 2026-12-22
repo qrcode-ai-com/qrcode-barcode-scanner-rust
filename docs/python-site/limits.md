@@ -8,7 +8,11 @@ myst:
 
 ## No code is not an error
 
-A blank image returns an empty list and no exception:
+A blank image returns an empty list and no exception. This example draws one with [Pillow](https://pypi.org/project/pillow/):
+
+```sh
+python -m pip install qrcode-barcode-scanner pillow
+```
 
 ```python
 import io
