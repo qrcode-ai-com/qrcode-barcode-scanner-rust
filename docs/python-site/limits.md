@@ -4,7 +4,7 @@ myst:
     description: Limits and errors of the Python QR code and barcode scanner. Time budgets, image size, wrong input, untrusted uploads and what the scanner cannot read.
 ---
 
-# Limits and errors
+# Limits and errors of the Python scanner
 
 ## No code is not an error
 
@@ -80,6 +80,22 @@ A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. 
 
 ## Leave a white margin around a barcode
 
+```{image} images/margin-light.webp
+:alt: One EAN-13 barcode twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 9506000134352
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/margin-dark.webp
+:alt: One EAN-13 barcode twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 9506000134352
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
 An EAN or UPC barcode cut close to its bars is not read, at any size. It needs a white margin about 4 bars of the thinnest kind wide on each side, and 7 for UPC-E. When your images are cropped, add the margin yourself:
 
 ```sh
@@ -104,6 +120,8 @@ for picture in (cropped, framed):
 []
 ['9506000134352']
 ```
+
+The margin is easy to lose on a small pack, where the two short formats are used. To test one of them, export an [EAN-8 barcode](https://qrcode-ai.com/en-US/barcode-generator/ean-8) or a [UPC-E barcode](https://qrcode-ai.com/en-US/barcode-generator/upc-e), then scan the finished artwork and not only the barcode file.
 
 ## What to expect
 

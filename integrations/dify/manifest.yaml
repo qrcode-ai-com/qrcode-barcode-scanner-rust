@@ -6,7 +6,7 @@ name: qrcode-barcode-scanner
 label:
   en_US: QR Code & Barcode Scanner
 description:
-  en_US: Read the QR codes and barcodes of an image inside the plugin runtime, with the open-source QR Code & Barcode Scanner engine. Returns the decoded texts and the engine's JSON report.
+  en_US: Read the QR codes and barcodes in an image, in a Dify workflow or agent. You get the text of each code and a JSON report. The open-source scanner runs inside the plugin.
 icon: icon.svg
 resource:
   memory: 536870912

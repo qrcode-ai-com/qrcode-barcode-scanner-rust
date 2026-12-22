@@ -85,6 +85,10 @@ why = "The reports behind the README pictures, with the version that returned th
 paths = ["docs/assets/readme/scene-results.json"]
 
 [[frozen]]
+why = "How the documentation's pictures were made, with the versions that returned what they show."
+paths = ["docs/images/ABOUT.md"]
+
+[[frozen]]
 why = "Its self-test builds a sample release that it names 0.11.0, whatever this source's version."
 paths = ["scripts/cli-release.py"]
 

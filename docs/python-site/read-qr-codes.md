@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: Read a QR code from an image in Python. Get the text, the Wi-Fi name and password as fields, and the four corners of the code in pixels.
+    description: Read a QR code from an image in Python, offline. Get the text, the Wi-Fi name and password as fields, and the four corners of the code in pixels.
 ---
 
 # Read a QR code from an image in Python
@@ -41,9 +41,45 @@ print(wifi["kind"], "|", wifi["ssid"], "|", wifi["password"], "|", wifi["securit
 wifi | QRCodeAI Guest | sunrise2027 | WPA
 ```
 
+You can make a card like this for your own network with the [Wi-Fi QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/wifi). A contact card works the same way:
+
+```sh
+curl -fsSL -o contact.png \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/payloads/me_card.png
+```
+
+```python
+with open("contact.png", "rb") as image:
+    contact = qr.scan(image.read())["detections"][0]["payload"]
+
+print(contact["kind"], "|", contact["name"], "|", contact["tel"], "|", contact["email"])
+```
+
+```text
+me_card | Doe,Jane | +33600000000 | None
+```
+
+A field that the code does not hold is `None`, as `email` here. The longer format that phones save as a contact is a [vCard QR code](https://qrcode-ai.com/en-US/qr-code-generator/vcard): its kind is `v_card`, and `payload["raw"]` holds the whole card.
+
 The other kinds are `url`, `email`, `sms`, `tel`, `geo`, `me_card`, `v_card`, `v_event`, `crypto`, `gs1` and `gs1_digital_link`. Plain text has the kind `text`. Treat a kind you do not know as text.
 
 ## Find where the code is
+
+```{image} images/corners-light.webp
+:alt: A concert poster with its QR code outlined and its four corners numbered clockwise from the top left, beside the pixel coordinates of each corner
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/corners-dark.webp
+:alt: A concert poster with its QR code outlined and its four corners numbered clockwise from the top left, beside the pixel coordinates of each corner
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 Each printed copy of a code is one entry in `occurrences`, with points in the pixels of the original image. This sample holds two copies of one QR code and a Code 128 barcode:
 
@@ -87,6 +123,25 @@ print([code["symbology"] for code in report["detections"]])
 A QR code can hold any text, including a link to a harmful site. The scanner never opens a link. Show the address to a person, or check it, before your program does.
 :::
 
+## When a QR code is not found
+
+An image with no code gives an empty list, not an exception. Test for it before you take the first entry:
+
+```python
+def first_text(data):
+    codes = qr.scan(data, formats=["qr_code"])["detections"]
+    return codes[0]["content"]["text"] if codes else None
+
+with open("wifi.png", "rb") as image:
+    print(first_text(image.read()))
+```
+
+```text
+WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;
+```
+
+When the picture does show a code, look at three things. The empty margin around it must be in the picture. The code must be sharp at the size you send. And the scan must have finished: when `report["trace"]["budget_exhausted"]` is `True`, scan again with `budget_ms=0`.
+
 ## Make a test code
 
-Create a code with a known address in the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or a Wi-Fi or contact code in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), and compare the text you typed with the text you read. The online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) gives you a second reading of the same file.
+Create a code with a known address in the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or a phone number, a file or a calendar entry in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), and compare the text you typed with the text you read. The online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) gives you a second reading of the same file.

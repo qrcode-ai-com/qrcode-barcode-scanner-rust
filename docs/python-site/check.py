@@ -7,13 +7,15 @@ Each page is one session: its blocks run in order, in a new folder, and share th
           downloaded with --network
   python  executed; the text block that follows is its exact output
   text    the output of the python block before it
-Any other block is refused, so no example can stay outside this check.
+Any other block is refused, so no example can stay outside this check. So is an <img> tag outside
+index.md: each page is a folder of the site, where its address would lead nowhere. Use {image}.
 
     check.py --clean        give each page a new environment that holds only what the page installs,
                             at the versions of requirements-examples.txt
     check.py                run the pages with the packages of this environment
     check.py --network      also download each sample and request every link
-    check.py --self-test    a wrong output, an unknown block and a missing link are refused
+    check.py --self-test    a wrong output, an unknown block, a lost picture and a missing link
+                            are refused
 """
 import argparse
 import contextlib
@@ -85,6 +87,8 @@ def shell(name, body, folder, version, network):
 
 def run_page(name, text, version, network=False):
     """Run the blocks of one page. Returns how many python blocks ran."""
+    if name != "index.md" and "<img" in FENCE.sub("", text):
+        raise Refused(f"{name}: an <img> tag, whose picture is lost on this page: use {{image}}")
     blocks = blocks_of(text)
     count, scope, before = 0, {"__name__": "__main__"}, os.getcwd()
     with tempfile.TemporaryDirectory() as temporary:
@@ -142,6 +146,7 @@ def self_test():
     bad = {
         "a wrong output": good.replace("text\n1", "text\n2"),
         "an output that is not shown": "```python\nprint(1)\n```\n",
+        "a lost picture": '<img src="_static/a.webp">\n',
         "an unknown block": "```json\n{}\n```\n",
         "an unchecked command": "```sh\nrm -r x\n```\n",
         "another version": "```sh\npython -m pip install qrcode-barcode-scanner==0.0.1\n```\n",

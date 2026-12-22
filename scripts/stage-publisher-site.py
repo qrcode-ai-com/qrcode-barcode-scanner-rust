@@ -10,7 +10,12 @@ The site's repository is never edited by hand: `stage` writes all of it from dis
 at REV, read from git and never from the working tree:
 
   - each page of site.json, its body fragment from pages/ in the one layout below, as
-    `<path>/index.html`, with site.css as `assets/site.css` and each guide's local JPEG;
+    `<path>/index.html`, with site.css as `assets/site.css` and the pictures of assets/;
+  - the page GitHub Pages shows for an unknown address (404.html, not indexed), the icons,
+    robots.txt, and sitemap.xml with the site's pages, their translations and the demo;
+  - the file that proves the site to Google Search Console, named by `search_console` in site.json,
+    with the one line Google asks for. It is not a page: no page rule reads it, and the sitemap
+    leaves it out;
   - REPOSITORY.md as README.md, mirror/ as .github/workflows/, the engine's LICENSE, `.nojekyll`;
   - the agent skill at `.well-known/agent-skills/` (Agent Skills discovery 0.2.0: index.json and
     the archive) and at `.well-known/skills/` (the older index, file by file). The archive is the
@@ -19,12 +24,19 @@ at REV, read from git and never from the working tree:
   - SOURCE.json: the schema, this repository and REV, the skill archive, and the sha256 of every
     staged file.
 
-Before writing, the stage checks every page: no script, frame, form, remote image or inline style,
-the one stylesheet, the declared guide poster, canonical URL, translations, language, viewport
-and color-scheme declarations. Each internal link and
-anchor resolves in the staged tree, and each external link is a file of this repository at REV or
-appears in a file of this repository outside distribution/publisher and this program (or in
-site.json's short list of links read outside it). The stylesheet loads nothing.
+Before writing, the stage checks every page: nothing that runs, no frame, form, remote image or
+inline style, the one stylesheet, the declared guide poster, canonical URL, translations, language,
+viewport and color-scheme declarations, a title of 50 to 60 characters and a description of 140 to
+160, no two alike. The one <script> a page holds is a block of JSON-LD data, which no browser runs:
+it is written from site.json and compared with it. Each picture is a file of assets/ that a page
+shows with its true size and a text alternative. site.json names the picture of this repository it
+comes from: the same bytes, or a smaller copy that scripts/build-publisher-pictures.py makes again
+when that source changes. Each internal link and anchor resolves in the staged tree, every page is linked
+from another one, no page holds more than ten links to qrcode-ai.com, and each external link is a
+file of this repository at REV or appears in a file of this repository outside
+distribution/publisher and this program (or in site.json, as the skill's release or in its short list
+of links read outside this repository).
+The stylesheet loads nothing.
 
 `verify` stages the commit SOURCE.json names again, with the archive of the tree under test, and
 compares: same files, same bytes, nothing else beside `.git`. `readback` reads each page, the
@@ -62,8 +74,18 @@ FORBIDDEN_TAGS = {"script", "noscript", "iframe", "frame", "frameset", "object",
                   "style", "base", "template"}
 SERVED_TYPES = {".html": ("text/html",), ".css": ("text/css",), ".json": ("application/json",),
                 ".md": ("text/markdown", "text/plain"), ".mjs": ("text/javascript", "application/javascript"),
-                ".gz": ("application/gzip", "application/x-gzip"), ".jpg": ("image/jpeg",)}
+                ".gz": ("application/gzip", "application/x-gzip"), ".jpg": ("image/jpeg",),
+                ".png": ("image/png",), ".webp": ("image/webp",), ".xml": ("application/xml", "text/xml"),
+                ".ico": ("image/vnd.microsoft.icon", "image/x-icon"), ".txt": ("text/plain",)}
 NOT_SERVED = ("README.md", "LICENSE", "SOURCE.json", ".nojekyll")
+DATA = "application/ld+json"
+PRODUCT_SITE = "https://qrcode-ai.com"
+MOST_PRODUCT_LINKS = 10
+TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
+ICON, TOUCH_ICON, CARD = "/assets/icon-96.png", "/assets/apple-touch-icon.png", "/assets/card.jpg"
+CARD_SIZE = (1200, 630)
+HEAVIEST_PICTURE = 100_000
+PROOF = re.compile(r"google[0-9a-f]{16}\.html")
 
 
 def sha256(data):
@@ -87,17 +109,67 @@ def source_of(commit, root):
     if config.get("schema") != SOURCE_SCHEMA:
         raise Refused(f"{SOURCE}/site.json is not a {SOURCE_SCHEMA} record")
     check_routes(config)
-    named = {"site.json", "site.css", "REPOSITORY.md"} | {page["source"] for page in config["pages"]}
+    named = {"site.json", "site.css", "REPOSITORY.md", "assets/favicon.ico", config["not_found"]["source"]}
+    named.update(page["source"] for page in config["pages"])
     named.update(page["poster"][1:] for page in config["pages"] if "poster" in page)
+    named.update(path for path, picture in config["pictures"].items() if "size" in picture)
     for path in files:
         if path not in named and not path.startswith("mirror/"):
             raise Refused(f"{SOURCE}/{path} is neither a page of site.json nor a file the stage uses")
     for path in sorted(named - set(files)):
         raise Refused(f"{SOURCE}/{path} is missing at {commit}")
-    for path in named:
-        if path.endswith(".jpg") and not (files[path].startswith(b"\xff\xd8\xff") and files[path].endswith(b"\xff\xd9")):
-            raise Refused(f"{path} is not a JPEG")
+    files.update(originals(config["pictures"], commit, root))
+    for path in sorted(named | set(config["pictures"])):
+        if path.endswith((".jpg", ".png", ".webp")):
+            picture_size(path, files[path])
+            if len(files[path]) > HEAVIEST_PICTURE:
+                raise Refused(f"{path} weighs {len(files[path])} bytes, more than {HEAVIEST_PICTURE}")
+    if not files["assets/favicon.ico"].startswith(b"\0\0\1\0"):
+        raise Refused("assets/favicon.ico is not an icon file")
     return files, config
+
+
+def originals(pictures, commit, root):
+    """The PICTURES served as they are in this repository, once the reduced ones prove up to date."""
+    files = {}
+    for path, picture in sorted(pictures.items()):
+        try:
+            original = git("show", f"{commit}:{picture['from']}", root=root)
+        except subprocess.CalledProcessError as error:
+            raise Refused(f"{path} comes from {picture['from']}, which is not in this repository at {commit}") from error
+        if "size" not in picture:
+            files[path] = original
+        elif picture.get("made") != made_from(original, picture):
+            raise Refused(f"{path} is older than {picture['from']}: run scripts/build-publisher-pictures.py")
+    return files
+
+
+def made_from(original, picture):
+    """The digest build-publisher-pictures.py records: the source's bytes, the region and the size."""
+    return sha256(original + json.dumps([picture.get("region"), picture["size"]]).encode())
+
+
+def picture_size(path, data):
+    """The (width, height) of a JPEG, PNG or WebP picture, read from its own header."""
+    kind = pathlib.PurePosixPath(path).suffix
+    if kind == ".png" and data.startswith(b"\x89PNG\r\n\x1a\n") and data[12:16] == b"IHDR":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if kind == ".webp" and data[:4] == b"RIFF" and data[8:15] == b"WEBPVP8":
+        if data[15:16] == b" ":
+            return tuple(int.from_bytes(data[at:at + 2], "little") & 0x3FFF for at in (26, 28))
+        if data[15:16] == b"L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+        if data[15:16] == b"X":
+            return tuple(int.from_bytes(data[at:at + 3], "little") + 1 for at in (24, 27))
+    if kind == ".jpg" and data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"):
+        at = 2
+        while at + 9 < len(data) and data[at] == 0xFF:
+            marker, length = data[at + 1], int.from_bytes(data[at + 2:at + 4], "big")
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                return int.from_bytes(data[at + 7:at + 9], "big"), int.from_bytes(data[at + 5:at + 7], "big")
+            at += 2 + length
+    raise Refused(f"{path} is not a readable {kind[1:].upper()} picture")
 
 
 def check_routes(config):
@@ -125,6 +197,14 @@ def check_routes(config):
                 other = routes.get(group[other_lang])
                 if not other or other.get("lang", "en") != other_lang or other.get("alternates") != group:
                     raise Refused(f"{url} has a missing or nonreciprocal {other_lang} alternate")
+
+
+def search_console(config):
+    """The proof file of Google Search Console: its name, and its one line with no line break."""
+    name = config.get("search_console")
+    if not isinstance(name, str) or not PROOF.fullmatch(name):
+        raise Refused(f"site.json names {name!r} as the proof file of Search Console")
+    return name, f"google-site-verification: {name}".encode()
 
 
 def archive_name(skill):
@@ -177,32 +257,78 @@ def skill_files(archive, skill, root):
     return files, description
 
 
+def full_title(config, page):
+    return f"{page['title']} · {config['brand']}"
+
+
 def page_metadata(config, page):
-    """Metadata for the page's public URL, translations and local social preview."""
+    """The icons, and for an indexed page its public URL, its translations and its social card."""
+    tags = [("link", {"rel": "icon", "href": ICON, "type": "image/png", "sizes": "96x96"}),
+            ("link", {"rel": "apple-touch-icon", "href": TOUCH_ICON})]
+    if "url" not in page:
+        return [*tags, ("meta", {"name": "robots", "content": "noindex"})]
     address = ORIGIN + page["url"]
-    tags = []
     if config.get("canonical_urls"):
         tags.append(("link", {"rel": "canonical", "href": address}))
     for language, url in page.get("alternates", {}).items():
         tags.append(("link", {"rel": "alternate", "hreflang": language, "href": ORIGIN + url}))
-    if "poster" in page:
-        image = ORIGIN + page["poster"]
-        for key, value in {
-            "og:type": "article", "og:site_name": config["brand"], "og:title": page["title"],
-            "og:description": page["description"], "og:url": address, "og:image": image,
-            "twitter:card": "summary_large_image", "twitter:title": page["title"],
-            "twitter:description": page["description"], "twitter:image": image,
-        }.items():
-            attribute = "property" if key.startswith("og:") else "name"
-            tags.append(("meta", {attribute: key, "content": value}))
+    image = ORIGIN + page.get("poster", CARD)
+    alternative = page.get("poster_alt", config["card_alt"])
+    for key, value in {
+        "og:type": "article" if "poster" in page else "website", "og:site_name": config["brand"],
+        "og:locale": "fr_FR" if page.get("lang") == "fr" else "en_US", "og:title": page["title"],
+        "og:description": page["description"], "og:url": address, "og:image": image,
+        "og:image:alt": alternative,
+        "twitter:card": "summary_large_image", "twitter:title": page["title"],
+        "twitter:description": page["description"], "twitter:image": image, "twitter:image:alt": alternative,
+    }.items():
+        attribute = "property" if key.startswith("og:") else "name"
+        tags.append(("meta", {attribute: key, "content": value}))
     return tags
+
+
+def structured_data(config, page):
+    """The JSON-LD of an indexed page: who publishes it, what the scanner is and where the page sits.
+
+    Each value is on the page or in site.json. It holds no rating, no review and no price."""
+    address, language = ORIGIN + page["url"], page.get("lang", "en")
+    publisher = {"@type": "Organization", "@id": f"{PRODUCT_SITE}/#organization", "name": config["brand"],
+                 "url": f"{PRODUCT_SITE}/", "logo": ORIGIN + TOUCH_ICON,
+                 "sameAs": [REPOSITORY.rsplit("/", 1)[0]]}
+    site = {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "url": f"{ORIGIN}/", "name": config["product"],
+            "publisher": {"@id": publisher["@id"]}}
+    about = {"@type": "WebPage", "@id": f"{address}#page", "url": address, "name": page["title"],
+             "description": page["description"], "inLanguage": language, "isPartOf": {"@id": site["@id"]}}
+    graph = [publisher, site, about]
+    if page["url"] == "/":
+        site["description"] = page["description"]
+        about["about"] = {"@id": f"{REPOSITORY}#code"}
+        graph.append({"@type": "SoftwareSourceCode", "@id": f"{REPOSITORY}#code", "name": config["product"],
+                      "description": page["description"], "codeRepository": REPOSITORY,
+                      "programmingLanguage": "Rust", "license": f"{ORIGIN}/terms/",
+                      "image": ORIGIN + CARD, "author": {"@id": publisher["@id"]}})
+    else:
+        if "poster" in page:
+            about.update({"@type": "TechArticle", "headline": page["title"], "image": ORIGIN + page["poster"],
+                          "author": {"@id": publisher["@id"]}, "publisher": {"@id": publisher["@id"]}})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": config["product"], "item": f"{ORIGIN}/"},
+            {"@type": "ListItem", "position": 2, "name": page["title"], "item": address}]})
+    text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return text.replace("<", "\\u003c")
+
+
+def on_this_page(body):
+    """The links to the sections of a long page, from its <h2 id> headings."""
+    return "".join(f'<li><a href="#{anchor}">{name}</a></li>\n'
+                   for anchor, name in re.findall(r'<h2 id="([a-z0-9-]+)">([^<]+)</h2>', body))
 
 
 def layout(config, page, body):
     """One page of the site: the shared head, header and footer around the body fragment."""
     def nav(other):
         url = other.get("alternates", {}).get(lang, other["url"])
-        current = ' aria-current="page"' if url == page["url"] else ""
+        current = ' aria-current="page"' if url == page.get("url") else ""
         translations = {"Home": "Accueil", "Privacy": "Confidentialité", "Licences": "Licences",
                         "Support": "Assistance", "Canva guide": "Guide Canva"}
         label = translations.get(other["nav"], other["nav"]) if french else other["nav"]
@@ -210,28 +336,34 @@ def layout(config, page, body):
     lang = page.get("lang", "en")
     french = lang == "fr"
     skip = "Aller au contenu" if french else "Skip to the content"
-    guide = "poster" in page
+    kind = "guide" if "poster" in page else {"/": "home", None: "lost"}.get(page.get("url"), "reference")
     metadata = []
     for tag, attributes in page_metadata(config, page):
         rendered = " ".join(f'{key}="{html.escape(value)}"' for key, value in attributes.items())
         metadata.append(f"<{tag} {rendered}>")
+    if "url" in page:
+        metadata.append(f'<script type="{DATA}">{structured_data(config, page)}</script>')
+    demo = config["demo"]
     if french:
         footer = [
             f'<p>Le code source de {html.escape(config["product"])} est disponible dans le '
             f'<a href="{REPOSITORY}">dépôt du scanner</a>. Ce site est généré depuis son dossier '
             f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-            f'<p>{html.escape(config["brand"])} · <a href="https://qrcode-ai.com/">qrcode-ai.com</a>. '
-            "Ce site ne contient ni cookies, ni outils de mesure d’audience, ni scripts.</p>",
+            f'<p>{html.escape(config["brand"])} · <a href="{PRODUCT_SITE}/">qrcode-ai.com</a>. '
+            "Ce site ne contient ni cookies, ni outils de mesure d’audience, et n’exécute aucun script.</p>",
         ]
     else:
         footer = [
             f'<p>{html.escape(config["product"])} is open source. Its source code is in the '
             f'<a href="{REPOSITORY}">scanner\'s repository</a>, and this site is generated from its folder '
             f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-            f'<p>{html.escape(config["brand"])}: <a href="https://qrcode-ai.com/">qrcode-ai.com</a>. '
-            "This site has no cookies, no analytics and no scripts.</p>",
+            f'<p>{html.escape(config["brand"])}: <a href="{PRODUCT_SITE}/">qrcode-ai.com</a>. '
+            "This site has no cookies and no analytics, and it runs no scripts.</p>",
         ]
-    title = page["title"] if guide or page["url"] == "/" else f"{page['title']} · {config['product']}"
+    body = body.strip()
+    if kind == "reference":
+        body = "\n".join(['<nav class="contents" aria-label="On this page">', "<ul>", on_this_page(body).rstrip(),
+                          "</ul>", "</nav>", '<div class="text">', body, "</div>"])
     return "\n".join([
         "<!doctype html>",
         f'<html lang="{lang}">',
@@ -239,23 +371,25 @@ def layout(config, page, body):
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="color-scheme" content="light dark">',
-        f"<title>{html.escape(title)} · {html.escape(config['brand'])}</title>",
+        f"<title>{html.escape(full_title(config, page))}</title>",
         f'<meta name="description" content="{html.escape(page["description"])}">',
         *metadata,
         '<link rel="stylesheet" href="/assets/site.css">',
         "</head>",
-        '<body class="guide">' if guide else "<body>",
+        f'<body class="{kind}">',
         f'<a class="skip" href="#main">{skip}</a>',
         "<header>",
-        f'<p class="brand"><a href="/">{html.escape(config["brand"])}</a> <span>· {html.escape(config["product"])}</span></p>',
+        f'<p class="brand"><a href="/"><img src="{ICON}" alt="" width="96" height="96"> '
+        f'<span>{html.escape(config["product"])}</span></a></p>',
         '<nav aria-label="Site">',
         "<ul>",
         *[nav(other) for other in config["pages"] if other.get("nav")],
+        f'<li><a class="demo" href="{html.escape(demo["url"])}">{html.escape(demo["nav_fr" if french else "nav"])}</a></li>',
         "</ul>",
         "</nav>",
         "</header>",
         '<main id="main">',
-        body.strip(),
+        body,
         "</main>",
         "<footer>",
         *footer,
@@ -266,6 +400,19 @@ def layout(config, page, body):
     ])
 
 
+def sitemap(config):
+    """The indexed pages with their translations, then the demo, which its own workflow deploys."""
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for page in config["pages"]:
+        lines += ["<url>", f"<loc>{html.escape(ORIGIN + page['url'])}</loc>"]
+        lines += [f'<xhtml:link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + url)}"/>'
+                  for language, url in page.get("alternates", {}).items()]
+        lines.append("</url>")
+    lines += ["<url>", f"<loc>{html.escape(config['demo']['url'])}</loc>", "</url>", "</urlset>", ""]
+    return "\n".join(lines)
+
+
 class Page(html.parser.HTMLParser):
     """The tags, ids, links and stylesheets of one page, and what breaks the site's rules."""
 
@@ -273,15 +420,18 @@ class Page(html.parser.HTMLParser):
         super().__init__(convert_charrefs=True)
         self.problems, self.ids, self.links, self.counts = [], set(), [], {}
         self.lang = self.charset = self.viewport = self.scheme = None
-        self.title, self.in_title, self.stylesheets = "", False, []
-        self.metadata, self.images = [], []
+        self.title, self.description, self.in_title, self.stylesheets = "", "", False, []
+        self.metadata, self.images, self.data, self.in_data = [], [], [], False
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         self.counts[tag] = self.counts.get(tag, 0) + 1
         if len(attributes) != len(attrs):
             self.problems.append(f"duplicate attributes on <{tag}>")
-        if tag in FORBIDDEN_TAGS:
+        if tag == "script" and attributes == {"type": DATA}:
+            self.data.append("")
+            self.in_data = True
+        elif tag in FORBIDDEN_TAGS:
             self.problems.append(f"a <{tag}> element")
         for name, _ in attrs:
             if name.startswith("on") or name in ("style", "srcset", "formaction", "background") or (name == "src" and tag != "img"):
@@ -291,8 +441,11 @@ class Page(html.parser.HTMLParser):
         if tag == "html":
             self.lang = attributes.get("lang")
         elif tag == "meta":
-            if (attributes.get("property") or "").startswith("og:") or (attributes.get("name") or "").startswith("twitter:"):
+            name = attributes.get("name") or ""
+            if (attributes.get("property") or "").startswith("og:") or name.startswith("twitter:") or name == "robots":
                 self.metadata.append((tag, attributes))
+            if name == "description":
+                self.description = attributes.get("content") or ""
             if "charset" in attributes:
                 self.charset = (attributes["charset"] or "").lower()
             if "http-equiv" in attributes:
@@ -304,7 +457,7 @@ class Page(html.parser.HTMLParser):
         elif tag == "link":
             if attributes.get("rel") == "stylesheet":
                 self.stylesheets.append(attributes.get("href"))
-            elif attributes.get("rel") in ("canonical", "alternate"):
+            elif attributes.get("rel") in ("canonical", "alternate", "icon", "apple-touch-icon"):
                 self.metadata.append((tag, attributes))
             else:
                 self.problems.append(f"a <link rel={attributes.get('rel')!r}>")
@@ -321,10 +474,14 @@ class Page(html.parser.HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        elif tag == "script":
+            self.in_data = False
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        elif self.in_data:
+            self.data[-1] += data
 
 
 def parse(text):
@@ -398,9 +555,54 @@ def check_integrations(parsed, config, commit, root):
             raise Refused(f"privacy/index.html has no note {anchor} for integrations/{folder}")
 
 
+def check_images(page, definition, files):
+    """What breaks the picture rules on one parsed page: local files, true sizes, text alternatives."""
+    problems = []
+    if not page.images or page.images[0] != {"src": ICON, "alt": "", "width": "96", "height": "96"}:
+        problems.append("the first picture is not the site's icon")
+    images, poster = page.images[1:], definition.get("poster")
+    if poster and len(images) != 1:
+        problems.append("a <img> element besides the declared guide poster or a missing guide poster")
+    for image in images:
+        source = image.get("src") or ""
+        if poster and source != poster:
+            problems.append("an image does not name this guide's local poster")
+        if not (image.get("alt") or "").strip():
+            problems.append(f"the picture {source} without alt text")
+        if not source.startswith("/assets/") or source[1:] not in files:
+            problems.append(f"the picture {source} is not a file of assets/")
+            continue
+        size = picture_size(source, files[source[1:]])
+        if (image.get("width"), image.get("height")) != tuple(str(side) for side in size):
+            problems.append(f"the picture {source} is {size[0]} by {size[1]}, the page says otherwise")
+    return problems
+
+
+def check_site(parsed, files, config):
+    """What only the whole site shows: repeated texts, pages and pictures nothing leads to."""
+    skill = config["skill"]
+    for name, texts in (("title", [page.title for page in parsed.values()]),
+                        ("description", [page.description for page in parsed.values()])):
+        for text in sorted({text for text in texts if texts.count(text) > 1}):
+            raise Refused(f"two pages share the {name} {text!r}")
+    for definition in config["pages"]:
+        others = [page for path, page in parsed.items() if path not in (definition["path"], "404.html")]
+        if definition["url"] != "/" and not any(definition["url"] in page.links for page in others):
+            raise Refused(f"no page links {definition['url']}")
+    shown = {image.get("src") for page in parsed.values() for image in page.images} | {ICON, TOUCH_ICON, CARD}
+    for path in sorted(set(config["pictures"]) - {name[1:] for name in shown if name}):
+        raise Refused(f"no page shows {path}")
+    if picture_size(CARD, files[CARD[1:]]) != CARD_SIZE:
+        raise Refused(f"{CARD[1:]} is not {CARD_SIZE[0]} by {CARD_SIZE[1]}")
+    index = files["index.html"].decode()
+    if skill["release"] not in parsed["index.html"].links or f"skill {skill['version']}" not in index:
+        raise Refused(f"index.html does not name the skill {skill['version']} and link its release")
+
+
 def check_pages(files, config, commit, root):
     """Every rule of the site's pages, over the staged FILES."""
     pages = {page["path"]: page for page in config["pages"]}
+    pages["404.html"] = config["not_found"]
     parsed = {path: parse(files[path].decode()) for path in pages}
     external = set()
     for path, page in parsed.items():
@@ -411,24 +613,24 @@ def check_pages(files, config, commit, root):
             problems.append("wrong language on <html>")
         if page.metadata != page_metadata(config, definition):
             problems.append("canonical, alternate or social metadata differs from site.json")
-        poster = definition.get("poster")
-        if len(page.images) != (1 if poster else 0):
-            problems.append("a <img> element without its declared guide poster or a missing guide poster")
-        for image in page.images:
-            if image.get("src") != poster or not poster or poster[1:] not in files:
-                problems.append("an image does not name this guide's local poster")
-            if not (image.get("alt") or "").strip() or not all(
-                re.fullmatch(r"[1-9][0-9]*", image.get(key) or "") for key in ("width", "height")
-            ):
-                problems.append("a poster without alt text or positive width and height")
+        if page.data != ([structured_data(config, definition)] if "url" in definition else []):
+            problems.append("the structured data differs from site.json")
+        problems += check_images(page, definition, files)
+        if "url" in definition and len(page.title) not in TITLE_LENGTH:
+            problems.append(f"a title of {len(page.title)} characters")
+        if "url" in definition and len(page.description) not in DESCRIPTION_LENGTH:
+            problems.append(f"a description of {len(page.description)} characters")
+        products = sum(link == PRODUCT_SITE or link.startswith(f"{PRODUCT_SITE}/") for link in page.links)
+        if products > MOST_PRODUCT_LINKS:
+            problems.append(f"{products} links to {PRODUCT_SITE}")
         if page.charset != "utf-8":
             problems.append("no <meta charset=\"utf-8\">")
         if not page.viewport or "width=device-width" not in page.viewport:
             problems.append("no viewport declaration")
         if page.scheme != "light dark":
             problems.append("no color-scheme declaration for light and dark")
-        if not page.title.strip():
-            problems.append("an empty <title>")
+        if page.title != full_title(config, definition) or page.description != definition["description"]:
+            problems.append("the title or the description differs from site.json")
         if page.counts.get("h1") != 1:
             problems.append(f"{page.counts.get('h1', 0)} <h1> elements instead of one")
         if page.counts.get("main") != 1 or "main" not in page.ids:
@@ -452,13 +654,15 @@ def check_pages(files, config, commit, root):
                 problems.append(f"the link {link} is neither a path of this site nor an https address")
         if problems:
             raise Refused(f"{where}: {'; '.join(problems)}")
+    check_site(parsed, files, config)
     check_integrations(parsed, config, commit, root)
     allowed = config.get("links_read_outside_the_engine", {})
     for url in sorted(set(allowed) - external):
         raise Refused(f"site.json lists {url} as read outside the engine, but no page links it")
     prefix = f"{REPOSITORY}/"
-    found = engine_urls(external - set(allowed), commit, root)
-    for url in sorted(external - set(allowed)):
+    unread = external - set(allowed) - {config["skill"]["release"]}
+    found = engine_urls(unread, commit, root)
+    for url in sorted(unread):
         own = re.match(re.escape(prefix) + r"(?:blob|tree)/main/([^#?]+)$", url)
         if own:
             if not exists(commit, own[1], root):
@@ -485,6 +689,14 @@ def staged(revision, archive, root=ROOT):
         if "poster" in page:
             poster = page["poster"][1:]
             files[poster] = source[poster]
+    files.update({path: source[path] for path in config["pictures"]})
+    missing = config["not_found"]
+    files["404.html"] = layout(config, missing, source[missing["source"]].decode()).encode()
+    files["favicon.ico"] = source["assets/favicon.ico"]
+    files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n".encode()
+    files["sitemap.xml"] = sitemap(config).encode()
+    proof, line = search_console(config)
+    files[proof] = line
     files["assets/site.css"] = source["site.css"]
     files["README.md"] = source["REPOSITORY.md"]
     for path, data in source.items():
@@ -639,8 +851,19 @@ def self_test(archive):
                 failures.append("the workflow sources were not staged as .github/workflows/")
             for page in config["pages"]:
                 text = (good / page["path"]).read_text()
-                if "<script" in text or "http://" in text:
-                    failures.append(f"{page['path']} holds a script or a plain-http address")
+                if text.count("<script") != 1 or f'<script type="{DATA}">' not in text or "http://" in text:
+                    failures.append(f"{page['path']} holds more than its data block or a plain-http address")
+                data = json.loads(re.search(rf'<script type="{re.escape(DATA)}">(.*?)</script>', text, re.S)[1])
+                if {"Review", "Rating", "AggregateRating", "Offer"} & {node["@type"] for node in data["@graph"]}:
+                    failures.append(f"{page['path']} claims a review, a rating or an offer")
+            lost = (good / "404.html").read_text()
+            if '<meta name="robots" content="noindex">' not in lost or 'rel="canonical"' in lost:
+                failures.append("the page for an unknown address could be indexed")
+            listed = re.findall(r"<loc>([^<]+)</loc>", (good / "sitemap.xml").read_text())
+            if listed != [ORIGIN + page["url"] for page in config["pages"]] + [config["demo"]["url"]]:
+                failures.append("the sitemap does not list the site's pages and the demo")
+            if f"Sitemap: {ORIGIN}/sitemap.xml" not in (good / "robots.txt").read_text():
+                failures.append("robots.txt does not name the sitemap")
             refused("a second stage into the same directory", lambda: stage("HEAD", archive, good), "is not empty")
 
             def copy(name):
@@ -660,6 +883,16 @@ def self_test(archive):
             removed = copy("removed")
             (removed / "LICENSE").unlink()
             refused("a missing file", lambda: verify(removed), "missing LICENSE")
+            proof = config["search_console"]
+            if (good / proof).read_bytes() != b"google-site-verification: " + proof.encode():
+                failures.append("the proof file of Search Console does not hold its one line")
+            unproved = copy("unproved")
+            (unproved / proof).write_bytes((good / proof).read_bytes() + b"\n")
+            refused("a changed proof file", lambda: verify(unproved), f"differs from the stage: {proof}")
+            (unproved / proof).unlink()
+            refused("a missing proof file", lambda: verify(unproved), f"missing {proof}")
+            for name in (None, "proof.html", "google1c3adbfccfc79ecd.html/../x"):
+                refused(f"{name!r} as a proof file", lambda: search_console({"search_console": name}), "as the proof file")
             swapped = copy("swapped")
             published = swapped / ".well-known/agent-skills" / archive_name(skill)
             published.write_bytes(published.read_bytes() + b"\0")
@@ -688,8 +921,52 @@ def self_test(archive):
                 return lambda: check_pages(dict(files, **{"index.html": text.encode()}), config, commit, ROOT)
 
             refused("a script", with_index(index.replace("</main>", "<script>1</script></main>")), "a <script> element")
-            refused("an undeclared image", with_index(index.replace("</main>", '<img alt="" src="/x.png"></main>')),
-                    "declared guide poster")
+            refused("a script with an address",
+                    with_index(index.replace("</main>", f'<script type="{DATA}" src="/x.js"></script></main>')),
+                    "a <script> element")
+            refused("other structured data", with_index(index.replace('"programmingLanguage": "Rust"', '"programmingLanguage": "C"')),
+                    "structured data differs")
+            refused("a second data block",
+                    with_index(index.replace("</main>", f'<script type="{DATA}">{{}}</script></main>')), "structured data differs")
+            refused("a picture that is not a file of the site",
+                    with_index(index.replace("</main>", '<img alt="x" src="/x.png" width="1" height="1"></main>')),
+                    "is not a file of assets/")
+            refused("a picture with another size", with_index(index.replace('width="720"', 'width="721"', 1)), "the page says otherwise")
+            refused("a picture without a text alternative",
+                    with_index(index.replace("</main>", f'<img alt="" src="{ICON}" width="96" height="96"></main>')),
+                    "without alt text")
+            refused("a page without the icon", with_index(index.replace(f'src="{ICON}"', 'src="/assets/other.png"', 1)),
+                    "is not the site's icon")
+            more = f'<a href="{PRODUCT_SITE}/">x</a>' * (MOST_PRODUCT_LINKS + 1)
+            refused("too many links to the product's site", with_index(index.replace("</main>", more + "</main>")),
+                    f"links to {PRODUCT_SITE}")
+            refused("a page that still names another skill version",
+                    with_index(index.replace(f"skill {skill['version']}", "skill 0.0.0")), "does not name the skill")
+
+            def with_page(path, before, after):
+                changed = files[path].decode()
+                if before not in changed:
+                    failures.append(f"{path} lacks the expected {before}")
+                return lambda: check_pages(dict(files, **{path: changed.replace(before, after).encode()}), config, commit, ROOT)
+
+            refused("an indexed page for unknown addresses", with_page("404.html", 'content="noindex"', 'content="index"'),
+                    "metadata differs")
+            refused("a title that is not the one of site.json", with_page("terms/index.html", "<title>", "<title>x "),
+                    "the title or the description differs")
+            short = [dict(page, title="Privacy") if page["url"] == "/privacy/" else page for page in config["pages"]]
+            refused("a short title", lambda: check_pages(
+                dict(files, **{"privacy/index.html": layout(dict(config, pages=short), short[[p["url"] for p in short].index("/privacy/")],
+                                                             source["pages/privacy.html"].decode()).encode()}),
+                dict(config, pages=short), commit, ROOT), "a title of")
+            refused("a picture that no page shows", lambda: check_pages(
+                files, dict(config, pictures=dict(config["pictures"], **{"assets/unused.webp": {"from": "README.md"}})), commit, ROOT),
+                "no page shows assets/unused.webp")
+            card = config["pictures"][CARD[1:]]
+            refused("a picture older than its source", lambda: originals({CARD[1:]: dict(card, made="0" * 64)}, commit, ROOT),
+                    "is older than")
+            refused("a picture from a file that is not here", lambda: originals({"assets/x.webp": {"from": "no/such.png"}}, commit, ROOT),
+                    "which is not in this repository")
+            refused("a file that is not a picture", lambda: picture_size("assets/x.webp", b"RIFF"), "not a readable WEBP")
             refused("an event handler", with_index(index.replace("<main ", '<main onclick="x()" ')), "a onclick attribute")
             refused("a second stylesheet",
                     with_index(index.replace("</head>", '<link rel="stylesheet" href="https://example.com/a.css"></head>')),
@@ -720,7 +997,11 @@ def self_test(archive):
 
                 refused("another image origin", lambda: changed_guide(f'src="{poster}"', 'src="https://example.test/photo.jpg"'),
                         "does not name this guide's local poster")
-                refused("missing image description", lambda: changed_guide(" alt=", " data-removed-alt="), "without alt text")
+                described = document.index("<main")  # the first picture after it is the poster, not the site's icon
+                refused("missing image description",
+                        lambda: check_pages(dict(files, **{path: (document[:described] + document[described:].replace(
+                            " alt=", " data-removed-alt=", 1)).encode()}), config, commit, ROOT),
+                        "without alt text")
                 refused("another canonical URL", lambda: changed_guide(f'rel="canonical" href="{ORIGIN}',
                                                                        'rel="canonical" href="https://example.test'),
                         "metadata differs")

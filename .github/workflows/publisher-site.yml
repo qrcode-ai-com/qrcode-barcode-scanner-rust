@@ -11,6 +11,7 @@ on:
     paths:
       - .github/workflows/publisher-site.yml
       - distribution/publisher/**
+      - scripts/build-publisher-pictures.py
       - scripts/stage-publisher-site.py
       - scripts/satellite_stage.py
 

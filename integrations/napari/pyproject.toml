@@ -17,7 +17,7 @@ dependencies = [
     "magicgui>=0.8",
     "qrcode-barcode-scanner==0.14.1",
 ]
-keywords = ["napari", "qr-code", "barcode", "scanner", "decoder"]
+keywords = ["napari", "qr-code", "barcode", "qr-code-scanner", "barcode-scanner", "scanner", "decoder"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Framework :: napari",

@@ -40,8 +40,8 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-<img class="scan only-light-scan" src="_static/scan-light.webp" alt="Five codes on a market table, a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where the scanner measured it, beside the Python call and the five texts it returns">
-<img class="scan only-dark-scan" src="_static/scan-dark.webp" alt="Five codes on a market table, a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where the scanner measured it, beside the Python call and the five texts it returns">
+<img class="scan only-light-scan" src="_static/scan-light.webp" width="1920" height="840" alt="Five codes on a market table, a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where the scanner measured it, beside the Python call and the five texts it returns" loading="lazy">
+<img class="scan only-dark-scan" src="_static/scan-dark.webp" width="1920" height="840" alt="Five codes on a market table, a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where the scanner measured it, beside the Python call and the five texts it returns" loading="lazy">
 
 The same call reads every code of a picture: here, five formats on one market table. This picture is
 one of eight [sample scenes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes) that you can download and scan.
@@ -69,11 +69,11 @@ QR Code AI also has a short guide to the [Python QR code scanner SDK](https://qr
 ```{toctree}
 :hidden:
 
-install
-read-qr-codes
-read-barcodes
-frames
-report
-scoring
-limits
+Install <install>
+Read a QR code <read-qr-codes>
+Read a barcode <read-barcodes>
+Pillow images and camera frames <frames>
+Report fields <report>
+Scannability score <scoring>
+Limits and errors <limits>
 ```

@@ -9,6 +9,8 @@
     "jupyterlab-extension",
     "qr-code",
     "barcode",
+    "qr-code-scanner",
+    "barcode-scanner",
     "scanner",
     "webassembly"
   ],
