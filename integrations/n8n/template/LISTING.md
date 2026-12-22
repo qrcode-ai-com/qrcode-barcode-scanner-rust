@@ -3,7 +3,7 @@
 What is submitted to the [n8n template library](https://n8n.io/workflows/), and the steps up to the
 submit button. n8n reviews one template of a new creator at a time, and its
 library does not accept this community node. Submit the
-[label check with built-in nodes](built-in-nodes/LISTING.md). Keep this one for the day n8n accepts
+[packed order check, with built-in nodes](built-in-nodes/LISTING.md). Keep this one for the day n8n accepts
 the node. The rules are n8n's
 [template submission guidelines](https://docs.n8n.io/contribute/create-templates/submission-guidelines),
 [sticky note guidelines](https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines) and
