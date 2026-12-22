@@ -32,6 +32,8 @@ git tag -a demos-v0.14.0 MERGE_COMMIT -m 'Examples on engine 0.14.0'
 git push origin demos-v0.14.0
 ```
 
+**Open it once yourself before visitors do.** The first time StackBlitz sees a tag, it copies the whole repository: on 22 December 2026 a revision nobody had opened was still at **Cloning repo from GitHub** after seven minutes, while the tag `demos-v0.13.0`, opened before, ran. Leave the tab open until the page shows.
+
 **Check.** Open the button in a private window. When the install is done, press **Scan the sample**: `https://qrc-ai.com/76xMa` and `STOCK-4827` appear, and **Engine version** reads `0.14.0`.
 
 ## Hugging Face
