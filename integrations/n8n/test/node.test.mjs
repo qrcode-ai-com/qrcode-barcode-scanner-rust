@@ -124,8 +124,10 @@ test('a scan cut by its time budget never looks complete', async () => {
 	const [[item]] = await new QrcodeBarcodeScanner().execute.call(cut);
 	assert.deepEqual([item.json.complete, item.json.warning], [false, warning]);
 	assert.deepEqual(hints, [{ message: `Image 1: ${warning}`, type: 'warning', location: 'outputPane' }]);
-	// One item per code: the items that exist say so, and an image without one is an error.
-	const perCode = run([{ json: {}, binary: binary(white) }], { profile: 'full', output: 'code', options: { budgetMs: 1 } });
+	// One item per code: the items that exist say so, and an image without one is an error. This
+	// picture takes most of a second and holds no readable code; a blank one can end within 1 ms.
+	const slow = readFileSync(new URL('../../../fixtures/degraded/FAIL_1491ms_0_584c998c.png', import.meta.url));
+	const perCode = run([{ json: {}, binary: binary(slow) }], { profile: 'full', output: 'code', options: { budgetMs: 1 } });
 	await assert.rejects(perCode, (error) => error instanceof NodeOperationError && error.message === `${warning} [QRSCAN_BUDGET_REACHED]`);
 	const [codes] = await run(items, { output: 'code' });
 	assert.deepEqual(codes.map(({ json }) => [json.text, json.complete]), EXPECTED.map((text) => [text, true]));
