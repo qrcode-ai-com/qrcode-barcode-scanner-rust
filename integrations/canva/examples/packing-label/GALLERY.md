@@ -1,8 +1,8 @@
 # Checking a packing label in Canva · Vérifier une étiquette dans Canva
 
-Before printing a packing label, check that its barcode matches the item being packed. This example uses a fictional **Studio Dispatch** shipment of field notebooks. The three views show the scanner running on that label in the Canva editor.
+Before printing a packing label, check that its barcode matches the item being packed. This example uses a fictional **Studio Dispatch** shipment of field notebooks. The three views show the scanner running on that label in the Canva editor, before version 0.1.8 gave each code its own card.
 
-Avant d’imprimer une étiquette, vérifiez que son code-barres correspond à l’article à expédier. Cet exemple utilise un colis fictif de carnets **Studio Dispatch**. Les trois vues montrent le scanner en train de lire cette étiquette dans l’éditeur Canva.
+Avant d’imprimer une étiquette, vérifiez que son code-barres correspond à l’article à expédier. Cet exemple utilise un colis fictif de carnets **Studio Dispatch**. Les trois vues montrent le scanner en train de lire cette étiquette dans l’éditeur Canva, avant que la version 0.1.8 donne une carte à chaque code.
 
 [Download the sample label · Télécharger l’étiquette (PNG)](studio-dispatch-packing-label.png?raw=1)
 

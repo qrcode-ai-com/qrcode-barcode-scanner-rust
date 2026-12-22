@@ -91,7 +91,12 @@ test('no code, a cut scan, a missing qrscan and a bad file each say what happene
   assert.deepEqual([empty.title, empty.description], ['No QR code or barcode found', 'qrscan found no code in blank.png.']);
 
   const cut = named(view({ kind: 'result', name: 'blank.png', result: result([], { budgetExhausted: true, profile: 'fast' }) }), 'List.EmptyView')[0].props;
-  assert.equal(cut.description, 'The fast profile ran out of time before the scan ended. Choose the full profile, or no time limit, in the preferences to search longer.');
+  assert.equal(cut.description, 'The scan ran out of time, so a code may be missing. Set Scan Profile to Full, or Time Limit to No Limit, in the preferences to search longer.');
+  // Full is the default and the longest profile: its advice is the time limit, and the preferences are one action away.
+  const cutFull = named(view({ kind: 'result', name: 'blank.png', result: result([], { budgetExhausted: true }) }), 'List.EmptyView')[0].props;
+  assert.equal(cutFull.description, 'The scan ran out of time, so a code may be missing. Set Time Limit to No Limit in the preferences to search longer.');
+  assert.deepEqual(named(cutFull.actions, 'Action').map((action) => action.props.title), ['Open Extension Preferences']);
+  assert.equal(empty.actions, undefined);
 
   const missing = view({ kind: 'missing', looked: ['/opt/homebrew/bin/qrscan'] });
   const missingView = named(missing, 'List.EmptyView')[0].props;

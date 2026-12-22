@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.1 (22 December 2026)
+
+- First version for Zapier. The Scan Image action reads every QR code and barcode in an image file
+  and returns each decoded text, inside the Zap step.
+- The Profile field says when to use each profile: Fast for photos and uploads, Full for an artistic
+  or damaged code that Fast does not find, and Frame for the quickest scan.
+- Runs the published scanner engine 0.14.1.

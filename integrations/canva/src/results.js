@@ -102,12 +102,34 @@ export function reportText(report) {
   return JSON.stringify(round(report), null, 2);
 }
 
+/** True when a code of the report holds a web address. */
+export function hasLink(report) {
+  return (report?.detections ?? []).some(({ payload }) => ['url', 'gs1_digital_link'].includes(payload?.kind));
+}
+
+/** True when the time budget ended the scan, so codes may be missing from the report. */
+export function ranOutOfTime(report) {
+  return report?.trace?.budget_exhausted === true;
+}
+
 /** The state a finished scan of one image ends in: result, empty or inconclusive. */
 export function finalState(report) {
   const found = report && Array.isArray(report.detections) ? report.detections.length : 0;
   if (found > 0) return 'result';
-  const exhausted = Boolean(report && report.trace && report.trace.budget_exhausted === true);
-  return exhausted ? 'inconclusive' : 'empty';
+  return ranOutOfTime(report) ? 'inconclusive' : 'empty';
+}
+
+/** A file size as a person reads it: whole KB under 1 MB, then MB with one decimal at most. */
+export function fileSize(bytes) {
+  const kilobytes = Math.ceil(bytes / 1024);
+  return kilobytes < 1024 ? { unit: 'KB', value: kilobytes }
+    : { unit: 'MB', value: Math.round(bytes / 1024 / 1024 * 10) / 10 };
+}
+
+/** How far a scan is, in percent: an image counts for a half once its file is here. */
+export function progressValue({ image, total, step }) {
+  const done = { start: 0.1, download: 0.2, read: 0.5 }[step];
+  return Math.round((image - 1 + done) / total * 100);
 }
 
 /** The state of a scan of several images: the best of their states, error when all failed. */

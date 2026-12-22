@@ -3,7 +3,7 @@
 Read every QR code and barcode in an image with one command, on any computer that runs Wasmer. The image stays on your computer: the module opens no network connection.
 
 ```sh
-curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
 wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner -- /data/label.png
 ```
 
