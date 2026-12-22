@@ -1,51 +1,70 @@
 # Codex and ChatGPT · OpenAI plugin directory (agent-codex)
 
-State on 2026-12-22: not sent; the route needs the decisions listed below.
+State on 2026-12-22: not sent. The plugin installs today in Codex from its own marketplace:
 
-The values below name plugin `v0.3.7`, commit
-`b0148de45360e0eb8f9841a3b36775c17bb6381a`: MCP server 0.4.0, skill 0.2.6, engine 0.14.0.
-For a later release, take its tag and commit from
-`git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`.
+```sh
+codex plugin marketplace add qrcode-ai-com/qrcode-barcode-scanner-plugin
+codex plugin add qrcode-barcode-scanner@qrcode-ai-com
+```
+
+Checked that day with Codex 0.178.0 in an empty configuration: plugin 0.3.7 installed, server `qrscan`
+listed.
+
+## The three routes, and the choice
+
+| Route | What OpenAI asks | State |
+| --- | --- | --- |
+| Skills only | an identity check, a ZIP, automatic scans of the skill (up to 2 hours), a review | the ZIP is ready |
+| Local MCP server | the organization allowed by an OpenAI representative, and the server and its dependencies inside the ZIP | closed: "limited to approved partners" |
+| Hosted MCP server | a public HTTPS server, a domain proof, five positive and three negative cases, a video | no server exists |
+
+OpenAI does not let a published skills-only plugin receive an MCP server later. The owner makes that
+choice once.
 
 ## Live route
 
-| Read (UTC) | URL | HTTP | Finding |
-| --- | --- | --- | --- |
-| 2026-11-21 07:21:43 | https://developers.openai.com/plugins/deploy/submission.md | 200 | Upload a plugin ZIP in the portal under a verified developer identity, pass the automated checks, submit for review |
-| 2026-11-21 07:21:48 | https://platform.openai.com/plugins | 200 | The submission portal, behind sign-in |
-| 2026-11-21 07:29 | https://developers.openai.com/plugins/deploy/desktop-only.md | 200 | "Local MCP submissions are limited to approved partners." |
+| Read (UTC) | URL | Finding |
+| --- | --- | --- |
+| 2026-12-22 | https://developers.openai.com/plugins/deploy/submission | portal steps, manifest fields and limits |
+| 2026-12-22 | https://developers.openai.com/plugins/deploy/desktop-only | `requires_local_executor: true`; the listing gets the badge **Desktop only** |
+| 2026-12-22 | https://developers.openai.com/plugins/deploy/submission-errors | final limits: name and subtitle 30 characters, three prompts of 128 |
+| 2026-12-22 | https://developers.openai.com/plugins/plugin-guidelines | rules on names, advertising, privacy |
+| 2026-12-22 | https://openai.com/policies/developer-apps-terms/ | App Developer Terms, updated 28 September 2026 |
 
-Mechanism: a ZIP uploaded in the OpenAI Platform portal. Requirements stated there:
+## Submission: the skills-only package
 
-- individual or business identity verification in the organization settings;
-- for a local (stdio) MCP server, the organization is allowlisted by an OpenAI representative
-  first, and the ZIP includes the server and its dependencies;
-- a skills-only plugin that runs locally sets `requires_local_executor: true` under
-  `extensions.com.openai` in the root `plugin.json`;
-- the review details include privacy and terms URLs and policy attestations.
+Build it from the commit of the release:
 
-## What exists
+```sh
+python3 scripts/build-openai-plugin-zip.py --revision <commit> --out qrcode-barcode-scanner-openai.zip
+```
 
-- The root `plugin.json` of the plugin repository carries `extensions.com.openai.interface`
-  (display name, short and long descriptions, developer name QR Code AI, category, website
-  https://qrcode-ai.com/, default prompt, logo). The engine CI checks it.
-- `mcp.json` starts the MCP server with `npx … @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0`.
-  The server is downloaded at first start, so it is not inside the plugin.
+1. Open https://platform.openai.com/plugins with the organization that publishes, and select
+   **Upload new or existing plugin**.
+2. **Developer identity**: the verified identity. The directory shows its name, whatever the ZIP says.
+   The check itself is in https://platform.openai.com/settings/organization/general.
+3. **Upload plugin**: the ZIP.
+4. **Metadata & Skills**: wait for the checks. Every listing field comes from the ZIP: name
+   `QR Code & Barcode Scanner`, subtitle `Scan photos, labels & tickets`, category `Developer Tools`,
+   four links, three prompts, logo. A skills-only plugin needs no test case and no video.
+5. If the portal says that `requires_local_executor` is not allowed, send the organization's ID to an
+   OpenAI representative and stop.
+6. **Submit for review**, then the policy boxes. The answer comes by email. After approval, select
+   **Publish plugin**.
 
-## What blocks a ready submission
+If a reviewer finds the name too generic: "QR Code & Barcode Scanner is the name of the open-source
+scanner that QR Code AI publishes at https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust."
 
-1. Identity verification of the OpenAI organization, by the owner.
-2. For the plugin as it is (local MCP server): the allowlist, which only an OpenAI representative
-   grants, and a package that bundles the server rather than downloading it with `npx`.
-3. For a skills-only plugin without the MCP server: the owner chooses that route; then the Codex
-   manifest drops `mcpServers` and sets `requires_local_executor: true`. OpenAI states that an MCP
-   server cannot be added later to a skills-only plugin.
-4. A privacy policy URL and a terms URL. None exists among the plugin's links; the owner supplies
-   them.
+## Terms to read before the last button
+
+- The publisher defends and pays for third-party claims about the plugin, with no stated limit, while
+  OpenAI's own liability stops at 100 dollars.
+- OpenAI may refuse or remove a plugin at any time for any reason, and may show the name and logo.
+- No protected health data and no payment card data may be processed.
+- The plugin must not look made or endorsed by OpenAI.
+- The review time is not stated. A refusal is appealed by answering its email.
 
 ## The owner's next action
 
-Decide between the local MCP route (ask an OpenAI representative to allowlist the organization ID
-from https://platform.openai.com/settings/organization/general) and the skills-only route. Then
-complete identity verification and provide the privacy and terms URLs. The ZIP and manifest change
-can be prepared in the engine after that decision.
+Say yes or no to the skills-only listing. If yes, complete the identity check, read the terms and
+send the ZIP.
