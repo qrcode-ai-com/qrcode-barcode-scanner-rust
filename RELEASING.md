@@ -332,6 +332,11 @@ git push origin vX.Y.Z
 git ls-remote origin 'refs/tags/vX.Y.Z' 'refs/tags/vX.Y.Z^{}'   # the ^{} line is $SHA
 ```
 
+Before the draft is published, put the text a user needs above the generated notes and give the release a
+title in plain words: [`distribution/releases/notes-template.md`](distribution/releases/notes-template.md).
+`gh release edit vX.Y.Z --title "X.Y.Z: ..." --notes-file notes.md` changes both, before or after the
+publication; no program reads them.
+
 `--target "$SHA"` is required: without it GitHub records the default branch as
 the release's target, and both lanes refuse a release that does not target the
 tagged commit. `cli-release.py notes` prints the version's dated CHANGELOG
