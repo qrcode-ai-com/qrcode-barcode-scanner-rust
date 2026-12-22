@@ -11,7 +11,7 @@
 
 Read every QR code and barcode in an image with Wasmer. This folder builds the Wasmer package of `qrscan` 0.14.1, the scanner's command line compiled to WebAssembly (`wasm32-wasip1`). It reads an image file and prints a JSON report, on any machine that runs Wasmer, without a network connection.
 
-**The package is not in the Wasmer registry yet.** Until it is, run it from a folder: take the artifact `qrscan-wasmer-package` of the latest [Wasmer workflow run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/wasmer.yml?query=branch%3Amain+is%3Asuccess), which needs a GitHub account, and unzip it into a folder `qrscan-wasmer-package` at the root of a checkout of this repository. Or [build it](#build-and-check-it). Then, from that root:
+**The package is on the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner)**, version 0.14.1. To run it from a folder instead, take the artifact `qrscan-wasmer-package` of the latest [Wasmer workflow run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/wasmer.yml?query=branch%3Amain+is%3Asuccess), which needs a GitHub account, and unzip it into a folder `qrscan-wasmer-package` at the root of a checkout of this repository. Or [build it](#build-and-check-it). Then, from that root:
 
 ```sh
 wasmer run --offline --volume "$PWD/fixtures/symbology:/data" ./qrscan-wasmer-package -- /data/mixed-code128-qr.png

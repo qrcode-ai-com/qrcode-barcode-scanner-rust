@@ -1,21 +1,21 @@
 # Pi · package gallery (agent-pi)
 
-State on 2026-12-22: the npm package is ready for its first publication. Nothing is on npm yet, so
-the gallery does not list it. Today Pi installs the plugin from its repository.
+State on 2026-12-22: version 0.1.0 is public on npm since 16:49 UTC. The gallery page did not name
+it ten minutes later.
 
 ## Live route
 
 | Read (UTC) | URL | HTTP | Finding |
 | --- | --- | --- | --- |
 | 2026-12-22 | https://pi.dev/packages | 200 | The gallery lists npm packages; the scanner is not listed |
+| 2026-12-22 | https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner | not read | The registry API answers with version 0.1.0, licence MIT, published at 16:49:05 UTC |
 | 2026-12-22 | [packages.md of Pi 1.11.0](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md) | 200 | "The `pi-package` keyword makes an npm package eligible for discovery in the Pi package gallery. Optional `pi.image` and `pi.video` fields add gallery previews." |
 
 No form and no pull request: publishing on npm is the submission.
 
 ## The package
 
-`@qrcode-ai-com/pi-qrcode-barcode-scanner` 0.1.0, in `integrations/pi`. The name answered 404 on
-registry.npmjs.org on 2026-12-22, and the scope is ours. It puts the host first, as
+`@qrcode-ai-com/pi-qrcode-barcode-scanner` 0.1.0, in `integrations/pi`. The scope is ours. It puts the host first, as
 `n8n-nodes-qrcode-barcode-scanner` and `node-red-qrcode-barcode-scanner` do, and holds the words
 people search for.
 

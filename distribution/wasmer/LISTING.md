@@ -1,6 +1,6 @@
 # Wasmer registry page
 
-The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Not published: on 22 December 2026 the registry knew neither the namespace `qrcode-ai-com` nor the package.
+The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Public since 22 December 2026, 16:47 UTC: the registry serves version 0.14.1. No run from the registry is recorded here yet; the steps are under [Check that it is public](#check-that-it-is-public).
 
 No workflow publishes, and this repository stores no Wasmer token. The package comes from a workflow run that built and tested it.
 
