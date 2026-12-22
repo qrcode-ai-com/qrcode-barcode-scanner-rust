@@ -24,6 +24,18 @@ make a code for your assistant to read, use the
 [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
 [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
 
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/mcp/images/inspector-dark.png?v=afcc4ea0833f">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/mcp/images/inspector-light.png?v=720a2d94d62e" alt="QR code and barcode MCP server in the MCP Inspector: the scan_file tool reads boarding-pass.jpg, the photo shown above the window, and its result gives the Aztec code text DEMO AIR QA042 SEAT 12A" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
+The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) shows text
+only: the photo above its window is the file that the tool reads.
+
 ## Install
 
 You need Node.js **22.19 or later on the 22 line, or 24 and later**. Add this

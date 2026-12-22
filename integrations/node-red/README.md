@@ -11,6 +11,15 @@
 
 Read the QR codes and barcodes in an image from a Node-RED flow. The node takes image bytes or the path of an image file and sends on the text of each code, its format and the full scan report. It runs on the Node-RED machine, with no API key and no upload.
 
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-dark.png?v=4b265aca059e">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2a9e1b17128b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the photo of a red drink can, the qr &amp; barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
 ## Install
 
 In the Node-RED editor, open **Manage palette › Install**, search for `qrcode-barcode-scanner` and install it. Or run this in your Node-RED folder, usually `~/.node-red`, then restart Node-RED:

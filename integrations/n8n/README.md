@@ -11,6 +11,15 @@
 
 Read the QR codes and barcodes in the images of an n8n workflow. The node takes a photo, a scan or a label from any earlier step and returns the text of each code, its format and its exact bytes. It runs on your own n8n server, with no API key and no upload.
 
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-dark.png?v=a896b7af7073">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-light.png?v=4b1299df074f" alt="QR code scanner node in an n8n workflow: the community node reads the photo of an orange menu card, its output panel shows the QR code text https://qrcode-ai.com/qr-code-generator, and the If node sends the card to print" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
 ## Install
 
 In n8n, open **Settings › Community nodes**, select **Install**, and enter:
