@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
-// Build the Adobe Express add-on package from this folder.
+// Build the package of the add-on for Adobe Express from this folder.
 //
 //   node scripts/build.mjs
 //
 // Run `npm ci` first. Writes:
 //   dist/                         the add-on as Adobe Express loads it: manifest.json at the root,
-//                                 the panel (index.html, index.js, image.js, results.js, i18n.js, messages.js, regions.js, regions-data.js, panel-palm.png,
-//                                 styles.css), scanner-worker.js with the engine inlined by
+//                                 the panel (PANEL_FILES below and panel-palm.png),
+//                                 scanner-worker.js with the engine inlined by
 //                                 integrations/wasm-inline, and the license files
 //   build/qrcode-barcode-scanner-adobe-express-<version>.zip
 //                                 the package to upload: the files of dist/ at its root, no hidden
@@ -24,7 +24,9 @@ export const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SDK_URL = 'https://express.adobe.com/static/add-on-sdk/sdk.js';
 // Adobe's limit for an add-on package.
 export const ZIP_LIMIT = 50 * 1024 * 1024;
-const PANEL_FILES = ['index.html', 'index.js', 'image.js', 'results.js', 'i18n.js', 'messages.js', 'regions.js', 'regions-data.js', 'styles.css'];
+const PANEL_SCRIPTS = ['index.js', 'clipboard.js', 'dom.js', 'i18n.js', 'image.js', 'messages.js',
+  'regions.js', 'regions-data.js', 'results.js', 'scanner.js'];
+const PANEL_FILES = ['index.html', ...PANEL_SCRIPTS, 'styles.css'];
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -76,7 +78,7 @@ Apache-2.0, in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md
 
 | Files | What they are | License |
 | --- | --- | --- |
-| index.html, index.js, image.js, results.js, i18n.js, messages.js, regions.js, regions-data.js, panel-palm.png, styles.css, manifest.json | the add-on's panel | MIT, in LICENSE-MIT.txt |
+| ${[...PANEL_FILES, 'panel-palm.png', 'manifest.json'].join(', ')} | the add-on's panel | MIT, in LICENSE-MIT.txt |
 | scanner-worker.js | the add-on's worker code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
 
 The engine is the published npm package ${inline.package} ${inline.version}. Its WebAssembly
@@ -135,7 +137,10 @@ export function checkFiles(files) {
   for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     if (!files.has(match[1])) throw new BuildError(`index.html refers to ${match[1]}, which is not in the package`);
   }
-  for (const name of ['index.js', 'image.js', 'results.js', 'i18n.js', 'messages.js', 'regions.js', 'regions-data.js']) {
+  for (const match of files.get('styles.css').toString('utf8').matchAll(/url\(\s*["']?([^"')]+)/g)) {
+    if (!files.has(match[1])) throw new BuildError(`styles.css refers to ${match[1]}, which is not in the package`);
+  }
+  for (const name of PANEL_SCRIPTS) {
     const code = files.get(name).toString('utf8');
     for (const match of code.matchAll(/^import\b[^;]*?from '([^']+)';/gms)) {
       const target = match[1];
