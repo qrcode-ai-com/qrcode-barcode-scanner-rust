@@ -217,9 +217,12 @@ bundle 0.2.1 installs MCP 0.3.2 and bundle 0.2.0 installs MCP 0.2.0. The adapter
 bundle are versioned separately from the engine; adapter patch releases need
 not change the other integration versions.
 
-The [Official MCP Registry lists adapter 0.3.7](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/0.3.7)
+The [Official MCP Registry lists adapter 0.4.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/0.4.0)
 under `io.github.qrcode-ai-com/qrcode-barcode-scanner`, as its latest version. Its entry points to the
-npm package at 0.3.7. Its separate publication completed in
+npm package at 0.4.0. Its separate publication completed in
+[run 50963785305](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50963785305) on 22 December 2026, and on that day its exact-version and
+latest records both named npm 0.4.0 over stdio and matched the `server.json` of `agents-v0.4.0`. The
+entry for 0.3.7 was published in
 [run 48722715838](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48722715838) on 11 December 2026, and on that day its exact-version and
 latest records both named npm 0.3.7 over stdio and matched the `server.json` of `agents-v0.3.7`. The
 entries for 0.3.6, from the second attempt of [run 47016829307](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/47016829307),

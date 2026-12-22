@@ -1529,15 +1529,15 @@ fixed `TZ`: `TZ=Etc/GMT-4` rebuilds it byte for byte
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.3.7 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.0 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.3.7` (commit `956e2553`), whose commit and
+`server.json` from `agents-v0.4.0` (commit `cf39ad40`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 48722715838 listed 0.3.7 on 11 December 2026 as the
-latest version; the Registry keeps 0.3.1, 0.3.2, 0.3.3, 0.3.4, 0.3.5 and 0.3.6
+workflow for review. Run 50963785305 listed 0.4.0 on 22 December 2026 as the
+latest version, after run 48722715838 listed 0.3.7 on 11 December 2026; the Registry keeps 0.3.1, 0.3.2, 0.3.3, 0.3.4, 0.3.5 and 0.3.6
 as published beside it. Run 47016829307 listed 0.3.6 on 3 December 2026, in its
 second attempt.
 
