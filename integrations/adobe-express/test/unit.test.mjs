@@ -13,19 +13,26 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { BuildError, SDK_URL, ZIP_LIMIT, checkFiles, packageFiles } from '../scripts/build.mjs';
 import { readZip, writeZip } from '../scripts/zip.mjs';
-import { imageFormat } from '../src/image.js';
-import { combinedState, describeDetections, finalState, visibleText } from '../src/results.js';
+import { encodeBitPng } from '../scripts/png.mjs';
+import { formatAmount } from '../src/i18n.js';
+import { MAX_BYTES, MAX_PIXELS, MAX_SIDE, SUPPORTED, imageFormat } from '../src/image.js';
+import {
+  combinedState, describeDetections, finalState, hasMoreCodes, symbologyName, visibleText, webAddress,
+} from '../src/results.js';
+import { EngineError, StoppedError, scannerSource } from '../src/scanner.js';
+import { reducedPng } from './reduced.mjs';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
+const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
+const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acceptance.py'), 'stage',
   mkdtempSync(join(tmpdir(), 'qrscan-express-'))], { encoding: 'utf8' }).trim();
 const fixture = readFileSync(fixturePath);
-const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-adobe-express-0.1.9.zip');
+const zipPath = join(HERE, 'build', `qrcode-barcode-scanner-adobe-express-${own.version}.zip`);
 
 /** The built worker in its own context, as a browser runs a classic worker script. */
 function startWorker() {
@@ -62,6 +69,93 @@ test('result rows show hidden characters and compare an expected text exactly', 
   assert.equal(combinedState([{ report: null }, { report }]), 'result');
   assert.equal(imageFormat(new Uint8Array(fixture)), 'png');
   assert.equal(imageFormat(new TextEncoder().encode('<svg xmlns="x"></svg>')), 'svg');
+  assert.equal(imageFormat(new TextEncoder().encode('%PDF-1.7 and more')), 'pdf');
+  assert.equal(hasMoreCodes({ trace: { saturation: { detections: true } } }), true);
+  assert.equal(hasMoreCodes(report), false);
+});
+
+test('only a whole http or https address becomes a link', () => {
+  for (const [text, href] of [
+    ['https://qrc-ai.com/76xMa', 'https://qrc-ai.com/76xMa'],
+    ['HTTP://EXAMPLE.COM/A b'.replace(' b', ''), 'http://example.com/A'],
+    ['https://example.com/01/09506000134352?10=A%20B#x\n', 'https://example.com/01/09506000134352?10=A%20B#x'],
+    // The tooltip and the browser get the ASCII host, so a look-alike host shows.
+    ['https://раypal.example/', 'https://xn--ypal-43d9g.example/'],
+  ]) assert.equal(webAddress(text), href, text);
+  for (const text of ['STOCK-4827', 'example.com', 'javascript:alert(1)', 'data:text/html,x', 'file:///etc/hosts', 'ftp://example.com/',
+    'mailto:a@example.com', 'https://', 'https:///', 'see https://example.com', 'https://example.com and more', 'https://example.com/\u202Egnp.exe',
+    'https://example\u200B.com/', ' ', '']) assert.equal(webAddress(text), null, JSON.stringify(text));
+  const report = { detections: [{ symbology: 'qr_code', content: { text: 'https://example.com/\uFFFD', charset: 'unknown' }, payload: { kind: 'url' } }] };
+  assert.equal(describeDetections(report)[0].link, null, 'a text that lost bytes is not an address');
+});
+
+test('every format the engine names has a name in the panel', () => {
+  const types = readFileSync(join(HERE, 'node_modules', '@qrcode-ai-com', 'qrcode-barcode-scanner-wasm', 'report-types.d.ts'), 'utf8');
+  const union = types.match(/export type Symbology =([^;]+);/)[1];
+  const values = [...union.matchAll(/['"](\w+)['"]/g)].map((match) => match[1]);
+  assert.ok(values.length >= 20 && values.includes('data_bar_limited'), values.join());
+  for (const value of values) assert.notEqual(symbologyName(value), value, `${value} has no name`);
+});
+
+test('stopping a scan ends its worker, and the next call starts another one', async () => {
+  const made = [];
+  class FakeWorker {
+    constructor() { this.sent = []; this.ended = false; made.push(this); }
+    postMessage(message) { this.sent.push(message); }
+    terminate() { this.ended = true; }
+    answer(reply) { this.onmessage({ data: { id: this.sent.at(-1).id, ...reply } }); }
+  }
+  const scanners = scannerSource(() => new FakeWorker());
+  const first = scanners.engine();
+  assert.equal(scanners.engine(), first, 'one worker at a time');
+  made[0].answer({ ok: true, version: 'x' });
+  assert.equal((await first.ready).version, 'x');
+  const scan = first.call({ type: 'scan' });
+  scanners.stop();
+  await assert.rejects(scan, StoppedError);
+  assert.equal(made[0].ended, true);
+  made[0].answer({ ok: true, report: {} });
+  await assert.rejects(first.call({ type: 'scan' }), StoppedError, 'the ended worker takes no other scan');
+  const second = scanners.engine();
+  assert.notEqual(second, first);
+  assert.equal(made.length, 2);
+  made[1].onerror({ message: 'cannot load' });
+  await assert.rejects(second.ready, (error) => error instanceof EngineError && error.message === 'cannot load');
+  const third = scanners.engine();
+  assert.equal(made.length, 3, 'a worker that could not load is replaced');
+  made[2].answer({ ok: false, error: 'no engine' });
+  await assert.rejects(third.ready, EngineError);
+  assert.equal(made[2].ended, true);
+  const fourth = scanners.engine();
+  made[3].answer({ ok: true });
+  await fourth.ready;
+  const refused = fourth.call({ type: 'scan' });
+  made[3].answer({ ok: false, error: 'corrupt [QRS-001]' });
+  await assert.rejects(refused, (error) => !(error instanceof EngineError) && /QRS-001/.test(error.message));
+  assert.equal(made[3].ended, false, 'an image it cannot read does not end the worker');
+});
+
+test('the colours of the panel have enough contrast in the light and dark themes', () => {
+  const css = readFileSync(join(HERE, 'src', 'styles.css'), 'utf8');
+  assert.doesNotMatch(css, /Adobe Clean/, "Adobe's brand guide keeps this font for Adobe");
+  const block = (selector) => Object.fromEntries([...css.split(`${selector} {`)[1].split('}')[0].matchAll(/--([\w-]+): (#[0-9a-f]{6});/g)].map((match) => [match[1], match[2]]));
+  const light = block(':root');
+  const themes = { light, dark: { ...light, ...block(':root[data-theme="dark"]') } };
+  const luminance = (hex) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16) / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+  const ratio = (a, b) => { const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (high + 0.05) / (low + 0.05); };
+  for (const [name, theme] of Object.entries(themes)) {
+    for (const [front, back, least] of [
+      ['fg', 'bg', 4.5], ['fg', 'soft', 4.5], ['muted', 'bg', 4.5], ['muted', 'soft', 4.5], ['link', 'bg', 4.5],
+      ['accent-fg', 'accent-fill', 4.5], ['badge-fg', 'match', 4.5], ['badge-fg', 'differ', 4.5], ['match', 'bg', 4.5],
+      ['fg', 'field', 4.5], ['field-line', 'bg', 3], ['accent', 'bg', 3], ['accent', 'line', 3], ['accent-fill', 'bg', 3],
+      ['link', 'soft', 3], ['warning', 'soft', 3], ['differ', 'soft', 3],
+    ]) {
+      const value = ratio(theme[front], theme[back]);
+      assert.ok(value >= least, `${name}: ${front} on ${back} is ${value.toFixed(2)}, under ${least}`);
+    }
+  }
 });
 
 test('the exact public title appears in the panel and notices, independently of the optional development name', async () => {
@@ -74,13 +168,14 @@ test('the exact public title appears in the panel and notices, independently of 
   assert.match(text['NOTICE.md'], /^# QR Code & Barcode Scanner for Adobe Express/);
 });
 
-test('the manifest is version 2, one panel, preview renditions and only the sandbox permission for opening links', () => {
+test('the manifest is version 2, one panel, preview renditions, and only the permissions for opened links and copied values', () => {
   const manifest = JSON.parse(readFileSync(join(HERE, 'src', 'manifest.json'), 'utf8'));
-  const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
   assert.equal(manifest.manifestVersion, 2);
   assert.equal(manifest.version, own.version);
   assert.deepEqual(manifest.requirements, { apps: [{ name: 'Express', apiVersion: 1 }], renditionPreview: true });
-  assert.deepEqual(manifest.entryPoints, [{ type: 'panel', id: 'panel1', main: 'index.html', permissions: { sandbox: ['allow-popups'] } }]);
+  assert.deepEqual(manifest.entryPoints, [{ type: 'panel', id: 'panel1', main: 'index.html', permissions: {
+    sandbox: ['allow-popups', 'allow-popups-to-escape-sandbox'], clipboard: ['clipboard-write'],
+  } }]);
 });
 
 test('the package checks refuse hidden files, outside imports and code built from text', async () => {
@@ -93,9 +188,14 @@ test('the package checks refuse hidden files, outside imports and code built fro
   assert.throws(() => checkFiles(planted('results.js', 'eval(text);\n')), /builds code/);
   assert.throws(() => checkFiles(planted('index.html', '<script src="/abs.js"></script>')), /not in the package/);
   assert.throws(() => checkFiles(planted('scanner-worker.js', 'new URL("x_bg.wasm", import.meta.url)')), /import\.meta/);
+  assert.throws(() => checkFiles(planted('styles.css', '.x { background: url("https://cdn.example.com/x.png"); }')), /not in the package/);
   const index = map().get('index.js').toString('utf8');
-  assert.equal([...index.matchAll(/https:\/\/[^'"\s]+/g)].map((match) => match[0]).join(), SDK_URL,
-    'the panel names one remote address, the Adobe Express SDK');
+  assert.deepEqual([...index.matchAll(/https:\/\/[^'"\s]{6,}/g)].map((match) => match[0]),
+    [SDK_URL, 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust'],
+    'the panel loads one remote address, the Adobe Express SDK, and links to its source');
+  for (const [name, bytes] of map()) {
+    if (name.endsWith('.js') && !name.startsWith('scanner-')) assert.doesNotMatch(bytes.toString('utf8'), /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, name);
+  }
 });
 
 test('the zip holds dist/ at its root, under the limit, with the same bytes each time', async () => {
@@ -121,7 +221,7 @@ test('the zip holds dist/ at its root, under the limit, with the same bytes each
   assert.match(entries.get('LICENSE-APACHE-2.0').toString('utf8'), /Apache License/);
   assert.equal(entries.get('NOTICE').toString('utf8'), readFileSync(join(HERE, 'node_modules', ...'@qrcode-ai-com/qrcode-barcode-scanner-wasm'.split('/'), 'NOTICE'), 'utf8'));
   assert.doesNotMatch(notice, /AGPL/);
-  assert.match(notice, /2cf442052d9c0da247a7e80f6f87db4a28c0314a/);
+  assert.match(notice, /9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a/);
   assert.match(entries.get('LICENSE').toString('utf8'), /^MIT License\n/);
   assert.throws(() => writeZip([{ name: '../x', bytes: Buffer.from('x') }]), /relative/);
 });
@@ -146,18 +246,17 @@ test('panel and listing use the approved palm, while the publisher upload stays 
 test('the listing kit stays within Adobe\'s limits and names the zip that was built', () => {
   const listing = readFileSync(join(HERE, 'LISTING.md'), 'utf8');
   const field = (name) => listing.match(new RegExp(`^\\| ${name} \\|[^|]*\\| \`([^\`]+)\``, 'm'))?.[1];
-  const quotes = listing.split('\n').filter((line) => line.startsWith('> ')).map((line) => line.slice(2));
   assert.equal(field('Add-on name'), 'QR Code Barcode Scanner');
   assert.match(field('Add-on name'), /^[A-Za-z0-9 ]+$/);
   assert.ok(field('Add-on name').length <= 25);
   assert.ok(field('Summary').length <= 50, field('Summary'));
   assert.ok(field('Keywords').length <= 100, field('Keywords'));
-  const [notes] = quotes;
-  const description = listing.split('```text\n')[1].split('\n```')[0];
-  assert.equal(new Set(description.match(/https:\/\/qrcode-ai\.com\/en-US\/\S+/g)).size, 6);
+  const [description, notes] = listing.split('```text\n').slice(1).map((part) => part.split('\n```')[0]);
+  assert.deepEqual(description.match(/https:\/\/\S+/g), ['https://qrcode-ai.com/en-US/qr-code-generator', 'https://qrcode-ai.com/en-US/barcode-generator']);
   assert.ok(description.length <= 1000);
   assert.match(listing, new RegExp(`\\*\\*Full description\\*\\* \\(${description.length} characters\\)`));
   assert.ok(notes.length <= 1000);
+  assert.match(listing, new RegExp(`\\*\\*Release notes\\*\\* \\(${notes.length} characters\\)`));
   assert.ok(existsSync(zipPath), 'run npm run build first');
   const zip = readFileSync(zipPath);
   assert.match(listing, new RegExp(`\\| SHA-256 \\| \`${sha256(zip)}\` \\|`), 'LISTING.md names the SHA-256 of the built zip');
@@ -168,7 +267,7 @@ test('the built worker starts the engine and reads the fixture in fast, frame an
   const send = startWorker();
   const init = await send({ type: 'init' });
   assert.equal(init.ok, true);
-  assert.equal(init.version, '0.14.0');
+  assert.equal(init.version, '0.14.1');
   assert.equal(init.engine.wasm_sha256, WASM_SHA256);
   for (const profile of ['fast', 'frame', 'full']) {
     const bytes = new Uint8Array(fixture).buffer;
@@ -185,6 +284,58 @@ test('the built worker starts the engine and reads the fixture in fast, frame an
   assert.ok(broken.error.length > 0);
 });
 
+test('a reduced rendition has the size of a sharp one and loses the thin bars', async () => {
+  const reduced = reducedPng(fixture, 4);
+  assert.deepEqual([16, 20].map((at) => reduced.readUInt32BE(at)), [1666, 1120]);
+  assert.deepEqual([16, 20].map((at) => fixture.readUInt32BE(at)), [1666, 1120]);
+  const send = startWorker();
+  await send({ type: 'init' });
+  const { report } = await send({ type: 'scan', bytes: Uint8Array.from(reduced).buffer, profile: 'full', budgetMs: 600000 });
+  assert.equal(report.trace.budget_exhausted, false);
+  assert.deepEqual(contents(report), [EXPECTED[1]]);
+});
+
+test('the pictures in the profile table of the README give the codes it states', async () => {
+  const readme = readFileSync(join(HERE, 'README.md'), 'utf8');
+  const cell = String.raw`(no|\d) codes?, [\d.]+ s`;
+  const rows = [...readme.matchAll(new RegExp(String.raw`^\| \[[^\]]+\]\((\S+)\),[^|]+\| ${cell} \| ${cell} \| ${cell} \|$`, 'gm'))];
+  assert.equal(rows.length, 3);
+  const send = startWorker();
+  await send({ type: 'init' });
+  for (const [, path, ...stated] of rows) {
+    const found = [];
+    for (const profile of ['full', 'fast', 'frame']) {
+      const { report } = await send({ type: 'scan', bytes: Uint8Array.from(readFileSync(resolve(HERE, path))).buffer, profile, budgetMs: 600000 });
+      found.push(report.detections.length);
+    }
+    assert.deepEqual(found, stated.map((count) => (count === 'no' ? 0 : Number(count))), path);
+  }
+});
+
+test('the limits and formats that the panel states are the ones of the engine', async () => {
+  const send = startWorker();
+  await send({ type: 'init' });
+  const scan = (bytes) => send({ type: 'scan', bytes: Uint8Array.from(bytes).buffer, profile: 'frame', budgetMs: 20000 });
+  assert.equal(MAX_PIXELS, 8000 * 8000);
+  assert.equal((await scan(encodeBitPng(8000, 8000))).ok, true);
+  assert.match((await scan(encodeBitPng(8001, 8000))).error, /\[QRS-003\]/);
+  assert.equal((await scan(encodeBitPng(MAX_SIDE, 16))).ok, true);
+  assert.match((await scan(encodeBitPng(MAX_SIDE + 1, 16))).error, /\[QRS-002\]/);
+  assert.equal(MAX_BYTES, 33554432);
+  assert.equal(formatAmount('en', MAX_BYTES / 1024 / 1024, 'megabyte'), '32 MB');
+  const read = async (format, ...parts) => {
+    const bytes = readFileSync(join(ROOT, 'fixtures', ...parts));
+    assert.equal(imageFormat(new Uint8Array(bytes)), format);
+    assert.ok((await scan(bytes)).ok, parts.join('/'));
+    return format;
+  };
+  const gif = Buffer.from('R0lGODdhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=', 'base64');
+  assert.equal(imageFormat(new Uint8Array(gif)), 'gif');
+  assert.equal((await scan(gif)).ok, true);
+  assert.deepEqual([await read('png', 'symbology', 'mixed-code128-qr.png'), await read('jpeg', 'symbology', 'exif6-rotated-ean.jpg'),
+    await read('webp', 'artistic', 'blob-style-monkey-logo.webp'), 'gif'], SUPPORTED);
+});
+
 import { languages, resolveLocale, translate } from '../src/i18n.js';
 import { messages } from '../src/messages.js';
 
@@ -196,7 +347,8 @@ test('Adobe, region, script and malformed locale tags select a bundled dictionar
   }
   assert.equal(translate('xx', 'matches'), 'Matches');
   assert.equal(translate('fr', 'matches'), 'Identique');
-  assert.ok(translate('fr', 'scanError', { detail: '<p>$&{count}</p>' }).includes('<p>$&{count}</p>'));
+  assert.ok(translate('fr', 'unsupported', { detail: '<p>$&{count}</p>' }).includes('<p>$&{count}</p>'));
+  assert.deepEqual(['en', 'fr', 'fi', 'ru'].map((code) => formatAmount(code, 32, 'megabyte').replace(/\s/g, ' ')), ['32 MB', '32 Mo', '32 Mt', '32 МБ']);
 });
 
 test('all packaged panel strings are complete and preserve runtime placeholders', () => {
@@ -209,20 +361,28 @@ test('all packaged panel strings are complete and preserve runtime placeholders'
     const dict = messages[code];
     assert.deepEqual(Object.keys(dict).sort(), Object.keys(messages.en).sort());
     assert.ok(dict.title.length <= 25 && dict.scanPages.includes('20'));
+    // The 20 pages and the 20 seconds are MAX_PAGES and BUDGET_MS in src/index.js.
+    assert.ok(dict.tryProfile.includes('{profile}') && !dict.inconclusive.includes('{'), code);
+    assert.ok(dict.profileFull.includes('20') && !dict.profileFast.includes('20'), code);
+    assert.ok(translate(code, 'unopened', { button: dict.scanPage }).includes(dict.scanPage), code);
+    assert.ok(dict.tryFull.includes('Full') && dict.convert.includes('PNG') && dict.convert.includes('JPEG'), code);
+    assert.equal(new Set(['profileFull', 'profileFast', 'profileFrame'].map((key) => dict[key])).size, 3, code);
+    if (code !== 'en') for (const key of ['cancelled', 'fileHelp', 'convert', 'retry', 'profileFull', 'tryLarger', 'unopened']) assert.notEqual(dict[key], messages.en[key], `${code}:${key} is not translated`);
     for (const [key, value] of Object.entries(dict)) {
       assert.ok(value.trim() && !value.includes('Photoshop'), code + ':' + key);
+      assert.ok(!/MiB|Mio|\uFFFD| {2}/.test(value) && !/(?<!Adobe )Express/.test(value), code + ':' + key);
       assert.deepEqual(tokens(value), tokens(messages.en[key]), code + ':' + key);
     }
   }
 });
 
-test('the two exported Express captures decode exactly in all three profiles', async () => {
+test('the two exported Adobe Express captures decode exactly in all three profiles', async () => {
   const out = mkdtempSync(join(tmpdir(), 'qrscan-express-screens-'));
   execFileSync(process.execPath, [join(HERE, 'scripts', 'listing-assets.mjs'), '--out', out]);
   const receipt = JSON.parse(readFileSync(join(out, 'listing-assets.json'), 'utf8'));
   const send = startWorker();
   const init = await send({ type: 'init' });
-  assert.equal(init.version, '0.14.0');
+  assert.equal(init.version, '0.14.1');
   for (const [name, format, value] of [
     ['01-Alta-Mar.jpg', 'qr_code', 'https://example.com/alta'],
     ['02-Melo.jpg', 'code128', '48270136'],
