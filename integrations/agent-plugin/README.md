@@ -461,6 +461,11 @@ droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scop
 `--scope user` installs it for all your projects, and `--scope project` for the
 current one.
 
+`droid mcp list` waits a few seconds only, so on a slow computer it shows
+`connecting` for a server that works. A session waits 30 seconds. Run the `--version` command of
+[Before the first scan](#before-the-first-scan) once, so that the first session does not
+download the server.
+
 Step by step:
 [QR codes in Factory Droid](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/factory-droid),
 [barcodes in Factory Droid](https://qrcode-ai.com/en-US/barcode-scanner/integrations/factory-droid).
@@ -727,9 +732,28 @@ Claude Code, Codex and GitHub Copilot CLI keep the marketplace. Remove it with
 | `QRSMCP_NO_FOLDER` | The client shares no project with the server. [Name the folder](#choose-the-folders-it-can-read) that holds your pictures |
 | `QRSMCP_PATH_DENIED` | The picture is outside the readable folders. Copy it into the project, or name its folder |
 | `codes` is empty | Ask for the `full` profile, or use a sharper picture, cropped around the code |
+| `complete` is `false` | The scan stopped at its time limit, so a code may be missing. Ask for a new scan with the `full` profile and no time limit |
 
 Report a problem in the
 [scanner's issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
+## Questions
+
+**Can my agent read a QR code without this plugin?** A model that looks at a code guesses its value.
+With the plugin the agent runs a decoder on the file and gets the exact text.
+
+**Does it open the link?** No. The scan returns the address as text. The skill tells the agent to
+show it and not to open it.
+
+**Does it work offline?** Yes, once the server is on your computer. The first start downloads it.
+
+**Can it read a PDF?** Not directly. Export the page as a PNG or a JPEG, then scan that file.
+
+**Does it make codes?** No. Use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
+or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then ask your agent to
+check the file.
+
+**Is it free?** Yes. The plugin and the server are under the MIT license, and nothing in them is paid.
 
 ## Privacy and safety
 
