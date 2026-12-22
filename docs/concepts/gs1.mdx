@@ -109,6 +109,20 @@ another. These land in `requisites[]`, in the same form, and leave
 
 ## Seen on real symbols
 
+A pack carries a **GS1 DataMatrix** with a product number, an expiry date and a batch. The code has its
+FNC1 header, so the payload is conformant and comes with its Digital Link:
+
+<Frame caption="pastilles.jpg → gs1, three elements, conformant: true">
+  <img src="/assets/readme/objects/pastilles.jpg" alt="White and green pack of mint pastilles with a GS1 DataMatrix code beside its GTIN, lot and expiry date" />
+</Frame>
+
+```json
+{ "kind": "gs1",
+  "elements": [{ "ai": "01", "value": "09506000134352" }, { "ai": "17", "value": "280630" }, { "ai": "10", "value": "B27A14" }],
+  "gtin": "09506000134352", "conformant": true, "issues": [],
+  "digital_link": "https://id.gs1.org/01/09506000134352/10/B27A14?17=280630" }
+```
+
 A retail **EAN-13** is routed to `gs1` automatically — the symbology itself
 guarantees a GTIN, so the mod-10 check digit alone decides conformance:
 
