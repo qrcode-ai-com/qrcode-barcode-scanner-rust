@@ -104,7 +104,7 @@ function descriptions(store) {
   const rows = [['code', 'language', 'tool links', 'name', 'summary', 'description file']];
   for (const [code, entry] of Object.entries(listings)) {
     write(`${entry.description}\n`, store, 'descriptions', `${code}.txt`);
-    rows.push([code, entry.language, entry.region ?? 'none', entry.name, entry.summary,
+    rows.push([code, entry.language, entry.region ?? 'en-US (English)', entry.name, entry.summary,
       `descriptions/${code}.txt`]);
   }
   write(csv(rows), store, 'languages.csv');
@@ -113,7 +113,7 @@ function descriptions(store) {
   return `The package holds ${rows.length - 1} languages. The store reads the name and the summary of each
 one from the package; only the description is typed. Choose a language in the form, then paste
 \`descriptions/<code>.txt\`. \`languages.csv\` names each code. ${without.length} languages have no pages on
-qrcode-ai.com, so their text holds no link: ${without.map((code) => `\`${code}\``).join(', ')}.
+qrcode-ai.com, so their text gives the English page and says it is in English: ${without.map((code) => `\`${code}\``).join(', ')}.
 
 If you paste by hand, start with these ${FIRST.length}: ${FIRST.map((code) => `\`${code}\``).join(', ')}.`;
 }

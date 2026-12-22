@@ -31,7 +31,7 @@ and [chromium-translations.json](chromium-translations.json).
 - **A description and a logo in every language.** The form requires both for each language of the
   package before **Publish** turns active. The logo, the tiles and the screenshots can be copied
   to every language with **Duplicate**. Thirteen languages have no page on qrcode-ai.com: their
-  description holds no link.
+  description gives the English page, and says in their language that it is in English.
 - **Description length.** 250 to 10,000 characters; `npm test` checks each one, and that none
   names another browser.
 - **Pictures.** Logo 300 × 300; tiles 440 × 280 and 1400 × 560; at most six screenshots, at

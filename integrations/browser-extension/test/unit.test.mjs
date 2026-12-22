@@ -707,7 +707,8 @@ test('each Chrome and Edge text names its own browser and links pages in its own
       const links = siteLinks(entry.description);
       if (code === 'en' || code === 'en_US') continue;
       if (!entry.region) {
-        assert.deepEqual(links, [], label);
+        // No page in this language: the English one, in a sentence that says it is in English.
+        assert.deepEqual(links, [routes['en-US'].QR_SCAN], label);
         continue;
       }
       // The same scanner online. The store refuses what does not concern the extension.
@@ -750,12 +751,21 @@ test('the Firefox metadata holds every language and both licenses', () => {
     assert.equal(metadata.version.release_notes[language], entry.release_notes);
     const links = siteLinks(entry.description);
     if (language === 'en-US') continue;
-    assert.ok([0, 6].includes(links.length), `${language}: ${links.length} links`);
-    // A page in another language is never offered: every link shares the text's language.
+    if (['dsb', 'hsb', 'kab'].includes(language)) {
+      assert.deepEqual(links, [], language);
+      continue;
+    }
+    // Without a page in its language, a text gives the English one and says it is in English.
+    if (['fa', 'fur', 'fy-NL', 'hr', 'ia', 'ka', 'sq'].includes(language)) {
+      assert.deepEqual(links, [routes['en-US'].QR_SCAN], language);
+      continue;
+    }
+    // The others have six links, each in the text's language.
+    assert.equal(links.length, 6, language);
     for (const link of links) {
       const region = link.split('/')[3];
-      // The site publishes Norwegian Bokmål as no-NO.
-      assert.equal(region.split('-')[0], language.split('-')[0].replace('nb', 'no'), link);
+      // The site publishes Norwegian as no-NO, in Bokmål; the Nynorsk text says so.
+      assert.equal(region.split('-')[0], language.split('-')[0].replace(/^n[bn]$/, 'no'), link);
       assert.ok(Object.values(routes[region]).includes(link), link);
     }
   }
