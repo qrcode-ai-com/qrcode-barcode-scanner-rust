@@ -168,6 +168,40 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # COPR downloads the archives the spec names, then builds in each system without network.
+  copr:
+    name: COPR · ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["fedora:43", "fedora:45", "fedora:rawhide", "almalinux:9", "almalinux:10"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the package from the spec without network, install it and scan
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          mkdir sources
+          for name in source.tar.gz x86_64-unknown-linux-gnu.tar.gz aarch64-unknown-linux-gnu.tar.gz; do
+            curl --fail --silent --show-error --location --proto '=https' --remote-name --output-dir sources \
+              "$RELEASE/qrcode-barcode-scanner-cli-$VERSION-$name"
+          done
+          printf 'FROM %s\nRUN dnf install -y rpm-build jq\n' "$IMAGE" | docker build --quiet --tag build-host -
+          docker run --rm -i --network none -e VERSION -e CODES -e READ_CODES -e FIXTURE \
+            -v "$PWD:/repo:ro" build-host bash -euo pipefail <<'BUILD'
+          mkdir -p /tmp/rpm/SOURCES
+          cp /repo/sources/* /tmp/rpm/SOURCES/
+          rpmbuild -ba --define "_topdir /tmp/rpm" /repo/distribution/rpm/qrcode-barcode-scanner.spec
+          rpm --install /tmp/rpm/RPMS/x86_64/*.rpm
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
+
   alpine:
     name: Alpine edge · ${{ matrix.architecture }}
     strategy:
@@ -264,31 +298,51 @@ jobs:
           BUILD
 
   ppa:
-    name: Ubuntu 24.04 source package
+    name: Ubuntu ${{ matrix.release }} source package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - release: "24.04"
+            series: noble
+          - release: "26.04"
+            series: resolute
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      UBUNTU: ${{ matrix.release }}
+      SERIES: ${{ matrix.series }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: build the source package without network, as Launchpad does
+      # Both series are prepared on 24.04, where the owner prepares and signs the uploads.
+      - name: prepare the source package
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential cargo-1.97 rustc-1.97 \
             debhelper devscripts dpkg-dev xz-utils
-          PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$RUNNER_TEMP/ppa"
-          cd "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-$VERSION"
-          sudo unshare --net sudo --user "$USER" dpkg-buildpackage --build=binary --unsigned-changes
-      - name: install the package, run its own test and scan
+          PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh "$SERIES" "$RUNNER_TEMP/ppa"
+      - name: build it from its .dsc without network, as Launchpad does, then install it and scan
         run: |
           set -euo pipefail
-          sudo apt-get install -y "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_$VERSION"-*_amd64.deb
+          docker build --quiet --tag build-host - <<HOST
+          FROM ubuntu:$UBUNTU
+          RUN apt-get update && apt-get install -y --no-install-recommends build-essential cargo-1.97 \
+            rustc-1.97 debhelper dpkg-dev jq xz-utils && useradd --create-home builder
+          HOST
+          docker run --rm -i --network none -e VERSION -e CODES -e READ_CODES -e FIXTURE \
+            -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/ppa:/ppa:ro" build-host bash -euo pipefail <<'BUILD'
+          su builder -c 'mkdir ~/build && cd ~/build && dpkg-source --extract /ppa/*.dsc source \
+            && cd source && dpkg-buildpackage --build=binary --unsigned-changes'
+          dpkg --install /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb
           test "$(qrscan --version)" = "qrscan $VERSION"
           ls /usr/share/doc/qrcode-barcode-scanner
           test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE || test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE.gz
-          AUTOPKGTEST_TMP=$(mktemp -d) sh distribution/ppa/debian/tests/scan-mixed-fixture
-          test "$(qrscan --budget-ms 0 "$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+          AUTOPKGTEST_TMP=$(mktemp -d) sh /repo/distribution/ppa/debian/tests/scan-mixed-fixture
+          test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
 
   msys2:
     name: MSYS2 UCRT64
