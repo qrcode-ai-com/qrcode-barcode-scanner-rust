@@ -514,10 +514,7 @@ this entry in `~/.config/amp/settings.json`, which you can also add by hand:
 }
 ```
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/amp/mixed.webp">
-  <img src="./assets/amp/parcel-replay.gif" width="1120" alt="Amp reads a campaign link in a QR code and a stock number in a Code 128 barcode from one parcel label">
-</picture>
+![A yellow parcel closed with blue tape: its label holds a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
 
 Step by step:
 [QR codes in Amp](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/amp),
@@ -546,10 +543,10 @@ describes the file in [MCP servers in skills](https://ampcode.com/docs/customize
 
 #### Try it on a label
 
-Save [mixed-code128-qr.png](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png)
+Save the photo above, [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg),
 in the open project and ask:
 
-> Read every code in mixed-code128-qr.png with the profiles fast, frame and full.
+> Read every code in parcel.jpg with the profiles fast, frame and full.
 > Give the format and the exact text of each code. Do not open the link.
 
 | Format | Text in the three profiles | What to compare |
@@ -557,12 +554,11 @@ in the open project and ask:
 | QR code | `https://qrc-ai.com/76xMa` | The whole address. With a capital `A` at the end, it is another link. |
 | Code 128 | `STOCK-4827` | The text, hyphen included. |
 
-The [expected values](./assets/amp/expected.json) of the pictures on this page
-are in this repository.
-
 #### Check a link before you print it
 
-![The link read in a QR code, compared with the approved address up to its last character](./assets/amp/qr.webp)
+![A framed concert poster on a violet tiled wall at night, with a large QR code for the tickets](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/concert.jpg)
+
+The code of [this poster](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/concert.jpg) holds `https://qrcode-ai.com/qr-code-scanner`.
 
 Make the code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator),
 put the exported picture in the project, and ask Amp to compare its text with the
@@ -573,7 +569,9 @@ ends. You can read the same picture in the online
 
 #### Match stock labels with a file
 
-![The text of a Code 128 label, compared with a row of a stock file](./assets/amp/barcode.webp)
+![A cold drink can among cut blood oranges and ice, with a barcode on its label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/drink.jpg)
+
+The barcode of [this can](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/drink.jpg) is an EAN-13: `2400482700159`.
 
 Make the labels with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator),
 then ask Amp which codes of the pictures are missing from your CSV file, which
