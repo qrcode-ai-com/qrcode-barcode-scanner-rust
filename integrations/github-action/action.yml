@@ -1,5 +1,5 @@
 name: QR Code & Barcode Scanner
-description: Read QR codes and barcodes in the images of a repository, and fail when an expected payload is missing.
+description: Read the QR codes and barcodes in your images on every push, and fail the job when an expected code is missing.
 author: QR Code AI · SuperNovae Studio
 branding:
   icon: maximize
