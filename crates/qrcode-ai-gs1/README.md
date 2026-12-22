@@ -2,6 +2,13 @@
 
 Read the data inside GS1 barcodes and GS1 QR codes: the GTIN, the batch, the expiry date and the serial number. This crate parses the text a scanner returns for a GS1-128, GS1 DataMatrix, GS1 QR Code or GS1 DataBar symbol, checks each value against the GS1 rules, and converts it to and from a GS1 Digital Link web address. It makes no network request.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/gs1-fields-dark.webp?v=9f636e276e27">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/gs1-fields-light.webp?v=286ae7199f96" alt="A pack of pastilles with a GS1 DataMatrix. The scanner outlines the code and returns 01095060001343521728063010B27A14, which splits into three fields: (01) GTIN 09506000134352, (17) expiry 280630 and (10) batch B27A14, with no issue found by the GS1 rules" width="100%">
+  </picture>
+</p>
+
 ```sh
 cargo add qrcode-ai-gs1
 ```

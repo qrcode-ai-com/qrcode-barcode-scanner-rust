@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-dark.gif?v=d380ca0db156">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-light.gif?v=2c3e01b9d6b0" alt="QR Code &amp; Barcode Scanner on Replicate: the Replicate logo, Cog commands and the report fields, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-dark.gif?v=e3376f32b779">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-light.gif?v=e77986772bd7" alt="QR Code &amp; Barcode Scanner on Replicate: the Replicate logo, Cog commands and the report fields, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -31,8 +31,8 @@ The sample image holds a QR code and a Code 128 barcode. These two fields of the
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and a Code 128 barcode read from the same image, each outlined where the scanner measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and a Code 128 barcode read from the same image, each outlined where the scanner measured it" width="100%">
     </picture>
   </a>
 </p>

@@ -19,16 +19,16 @@ to create: both open the notebook from a tag of this repository.
 | Host | Address |
 | --- | --- |
 | Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1/examples/notebooks/scan-images.ipynb` |
-| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1?urlpath=lab/tree/examples/notebooks/scan-images.ipynb` |
+| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
 
 ## Check that Colab is public
 
 Open the Colab address in a private window. Without an account the page must show the title
-`Scan QR codes and barcodes in Python`, the sample label under step 2, and below it the two stored
+`Scan QR codes and barcodes in Python`, the parcel under step 2, and below it the two stored
 lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`.
 
 Then sign in to a Google account once and choose **Runtime › Run all**, then **Run anyway**. Every
-cell must finish without an error, and step 7 must print `qrcode-barcode-scanner 0.14.1` and the
+cell must finish without an error, and step 8 must print `qrcode-barcode-scanner 0.14.1` and the
 name of a `manylinux` wheel.
 
 ## Check that Binder is public

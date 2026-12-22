@@ -35,6 +35,7 @@ on:
       - scripts/consumer_truth.py
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
+      - docs/assets/scenes/**
       - fixtures/clean/gen_v5_q.png
 
 permissions:

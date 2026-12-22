@@ -47,7 +47,7 @@ no code from the network. Its source is public:
 
 ## Contact
 
-QR Code AI, a product of SuperNovae Studio: <https://qrcode-ai.com/>. Questions and reports:
+QR Code AI, a product of SuperNovae Studio: <https://qrcode-ai.com/en-US>. Questions and reports:
 <contact@qrcode-ai.com>, <https://qrcode-ai-com.github.io/support/>, or
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues>.
 
