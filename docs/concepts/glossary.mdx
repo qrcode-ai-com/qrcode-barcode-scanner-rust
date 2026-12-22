@@ -7,15 +7,33 @@ description: "The words of a scan report in plain language, one sentence for eac
 A report uses a dozen precise terms. Here's each one in plain language —
 skim it once and the rest of the docs reads faster.
 
+<Frame caption="museum.jpg: the scanner measured a version 3 code, 29 modules on a side">
+  <img className="block dark:hidden" src="/images/qr-code-parts-light.webp" width="1280" height="720" alt="The parts of a QR code, numbered on a museum placard: 1 a finder pattern in three corners, 2 the quiet zone around the code, 3 a module, 4 the logo that covers a few modules" />
+  <img className="hidden dark:block" src="/images/qr-code-parts-dark.webp" width="1280" height="720" alt="The parts of a QR code, numbered on a museum placard: 1 a finder pattern in three corners, 2 the quiet zone around the code, 3 a module, 4 the logo that covers a few modules" />
+</Frame>
+
+A scanner looks for the three squares and the empty margin first, so keep both clear. The rest can lose a little. That is why a [custom QR code with a logo](https://qrcode-ai.com/en-US/custom-qr-code) can work, as long as the
+logo stays small and the margin stays empty.
+
 ## The two layers everyone confuses
 
 | Term | In one sentence |
 |---|---|
-| **Symbology** | *What kind of code it is* physically — `qr_code`, `micro_qr_code`, `data_matrix`, `ean13`, `pdf417`… (19 values). |
+| **Symbology** | *What kind of code it is* physically — `qr_code`, `micro_qr_code`, `data_matrix`, `ean13`, `pdf417`… (20 values). |
 | **Payload** | *What the decoded content means*, classified into a `kind` — `url`, `wifi`, `gs1`, `me_card`, `tel`… (13 kinds). |
 
 Same symbol, two questions: an `ean13` **symbology** carries a `gs1` **payload**.
 A `qr_code` symbology might carry a `url`, a `wifi`, or plain `text`.
+
+<Frame caption="The 20 formats fall into four families">
+  <img className="block dark:hidden" src="/assets/brand/formats-light.webp" width="1920" height="930" alt="Four families of codes, each on an object: QR codes on a museum placard, matrix and stacked codes on a boarding pass, retail barcodes on a drink can and other barcodes on a tool case" loading="lazy" />
+  <img className="hidden dark:block" src="/assets/brand/formats-dark.webp" width="1920" height="930" alt="Four families of codes, each on an object: QR codes on a museum placard, matrix and stacked codes on a boarding pass, retail barcodes on a drink can and other barcodes on a tool case" loading="lazy" />
+</Frame>
+
+To put a name on a label you hold, look at its shape. Bars are a linear barcode, and this
+[guide to barcode types](https://qrcode-ai.com/en-US/barcode-generator/types) shows them side by side. A square with a solid
+L on two sides is a [Data Matrix code](https://qrcode-ai.com/en-US/barcode-generator/data-matrix). A target in the centre is an
+Aztec code.
 
 ## Decoding
 

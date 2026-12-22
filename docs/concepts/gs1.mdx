@@ -28,6 +28,16 @@ strings and converts them to and from Digital Link URIs without an image.
   </Card>
 </CardGroup>
 
+<Frame caption="skincare.jpg: the 22 characters of the code hold a product number and a batch, and both pass the checks">
+  <img className="block dark:hidden" src="/images/gs1-elements-light.webp" width="1280" height="720" alt="A pink cream carton with its GS1 Data Matrix outlined, beside its text split in two: AI 01 with the product number 09506000134352, AI 10 with the batch AB12, and conformant true" loading="lazy" />
+  <img className="hidden dark:block" src="/images/gs1-elements-dark.webp" width="1280" height="720" alt="A pink cream carton with its GS1 Data Matrix outlined, beside its text split in two: AI 01 with the product number 09506000134352, AI 10 with the batch AB12, and conformant true" loading="lazy" />
+</Frame>
+
+The text of a code is one run of characters. Each **Application Identifier** (AI) says what follows it: `01` is the
+product number and always takes 14 digits, `10` is the batch. The scanner does this split for you, in `elements`.
+To produce such a code for a test, use a [Data Matrix](https://qrcode-ai.com/en-US/barcode-generator/data-matrix) for a pack, or a
+[GS1-128 barcode](https://qrcode-ai.com/en-US/barcode-generator/gs1-128) for a carton or a pallet.
+
 Both come back with the same verdict shape:
 
 ```json
@@ -114,7 +124,7 @@ A pack carries a **GS1 DataMatrix** with a product number, an expiry date and a 
 FNC1 header, so the payload is conformant and comes with its Digital Link:
 
 <Frame caption="pastilles.jpg → gs1, three elements, conformant: true">
-  <img src="/assets/readme/objects/pastilles.jpg" alt="White and green pack of mint pastilles with a GS1 DataMatrix code beside its GTIN, lot and expiry date" />
+  <img src="/assets/readme/objects/pastilles.jpg" width="1200" height="800" loading="lazy" alt="White and green pack of mint pastilles with a GS1 DataMatrix code beside its GTIN, lot and expiry date" />
 </Frame>
 
 ```json
@@ -125,7 +135,9 @@ FNC1 header, so the payload is conformant and comes with its Digital Link:
 ```
 
 A retail **EAN-13** is routed to `gs1` automatically — the symbology itself
-guarantees a GTIN, so the mod-10 check digit alone decides conformance:
+guarantees a GTIN, so the mod-10 check digit alone decides conformance. An
+[EAN-13 generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13) computes that last digit from the first twelve; a number typed with
+a wrong one is not a valid product code:
 
 <Frame caption="qrscan fixtures/symbology/ean13.png → gs1, GTIN valid, conformant: true">
   <img src="/images/gallery-ean13.png" alt="EAN-13 retail barcode" width="240" />
@@ -140,7 +152,7 @@ The other GS1 linear carriers are routed the same way: a **GS1 DataBar**
 (Omnidirectional, Truncated, Stacked) and a **DataBar Limited** are their
 GTIN-14, a **DataBar Expanded** gives the element string its bracketed text
 denotes, and an **ITF** of 14 digits whose check digit validates is an
-ITF-14 GTIN. A **GS1-128** symbol keeps a GS (0x1D) after each
+[ITF-14](https://qrcode-ai.com/en-US/barcode-generator/itf-14) GTIN, the number printed on the outer carton. A **GS1-128** symbol keeps a GS (0x1D) after each
 variable-length element, so a lot or serial number ends where the standard
 says. A DataBar printed with a 2D composite component comes back with its
 GTIN: the scanner reads the linear part and not the 2D component, and the

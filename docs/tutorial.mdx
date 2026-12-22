@@ -9,6 +9,14 @@ that report — and which three knobs shape it — is the whole API. This page i
 the end-to-end walkthrough; [Quickstart](/quickstart) is the install-per-surface
 companion, and [See it in action](/concepts/gallery) shows real images scored.
 
+<Frame caption="museum.jpg, a profile full scan with no time limit: the text, its kind, the score of each stress axis and the hints">
+  <img className="block dark:hidden" src="/images/one-report-light.webp" width="1280" height="720" alt="A museum placard with a QR code. The scanner outlines the code, then fills in the report: the address it holds, its kind, a score of 80 of 100 with six bars, and no hint" />
+  <img className="hidden dark:block" src="/images/one-report-dark.webp" width="1280" height="720" alt="A museum placard with a QR code. The scanner outlines the code, then fills in the report: the address it holds, its kind, a score of 80 of 100 with six bars, and no hint" />
+</Frame>
+
+This code carries a logo and still scores 80: the error correction repairs the part the logo hides, with
+margin left. The rest of this page follows the same four steps.
+
 ## The report at a glance
 
 <CardGroup cols={3}>
@@ -54,7 +62,7 @@ Every surface (Rust, CLI, Node, WASM) is the same three steps:
 Two ideas do all the work:
 
 1. **`symbology` ≠ `payload.kind`.** One is the *physical code* (QR, EAN,
-   DataMatrix — 19 types); the other is what the decoded content *means* (url,
+   DataMatrix — 20 types); the other is what the decoded content *means* (url,
    wifi, gs1 — 13 kinds). A report tells you both.
 2. **Decoding is binary; scannability is a spectrum.** `detections` answers
    "did it decode"; `score` answers "how much margin before it fails in the
@@ -128,6 +136,9 @@ beside a detection means "not judged", never 0. `budget_ms: 0` (CLI
     // NOT_JUDGED: the budget ran out first — re-scan on idle with budget 0
     ```
 
+    The meter earns its place when people change the look of the code: each colour, shape or logo of a
+    [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code) moves the score, and they see it move.
+
     The [Nuxt verify](/guides/nuxt-verify) guide walks through this
     pattern for the qrcode-ai.com editor.
   </Accordion>
@@ -161,7 +172,9 @@ beside a detection means "not judged", never 0. `budget_ms: 0` (CLI
     if (report.detections.length) onHit(report.detections[0].content.text);
     ```
 
-    Run it in a Worker so the UI thread stays free.
+    Run it in a Worker so the UI thread stays free. The
+    [QR code scanner examples](https://qrcode-ai.com/en-US/qr-code-scanner/examples) include a live camera you can try first,
+    and the [barcode examples](https://qrcode-ai.com/en-US/barcode-scanner/examples) do the same for product codes.
   </Accordion>
 
   <Accordion title="AI / agent regenerate loop" icon="robot">
@@ -187,6 +200,10 @@ beside a detection means "not judged", never 0. `budget_ms: 0` (CLI
     if (p?.kind === "gs1_digital_link" && p.conformant) showBadge("Retail-ready ✓");
     else if (p?.kind === "gs1" && !p.conformant)        showIssues(p.issues); // each cites its GS1 rule
     ```
+
+    Test both branches. An [EAN-13 barcode](https://qrcode-ai.com/en-US/barcode-generator/ean-13) gives `gs1` with a GTIN and
+    nothing else; a GS1 [Data Matrix code](https://qrcode-ai.com/en-US/barcode-generator/data-matrix) can add the batch and the
+    expiry date.
 
     See [GS1](/concepts/gs1) for the conformance verdict shape.
   </Accordion>

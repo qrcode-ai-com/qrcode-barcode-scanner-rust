@@ -31,6 +31,15 @@ looked for, or the unsupported platform. That is a load failure, before
 any scan, with no WASI fallback; scan rejections carry `[QRS-xxx]` codes
 instead.
 
+<Frame caption="drink.jpg, read with the package 0.14.1: the 13 digits of the label, and the 14-digit product number">
+  <img className="block dark:hidden" src="/images/node-light.webp" width="1280" height="720" alt="A can of blood orange soda with its EAN-13 barcode underlined, beside the Node.js lines that print its format, its digits and its product number" loading="lazy" />
+  <img className="hidden dark:block" src="/images/node-dark.webp" width="1280" height="720" alt="A can of blood orange soda with its EAN-13 barcode underlined, beside the Node.js lines that print its format, its digits and its product number" loading="lazy" />
+</Frame>
+
+`content.text` is what the barcode says, and `payload.gtin` is the product number with its leading zero, the
+same length for every format. Compare products by `gtin`. For a test label with your own number, use the
+[EAN-13 generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13).
+
 ## API
 
 ```ts
@@ -147,4 +156,4 @@ The report shape is the [one contract](/api/report).
 | --- | --- | --- |
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **Node.js guide** | [QR code scanner for Node.js](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/nodejs) | [Barcode scanner for Node.js](https://qrcode-ai.com/en-US/barcode-scanner/sdk/nodejs) |
-| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [UPC-A barcode generator](https://qrcode-ai.com/en-US/barcode-generator/upc-a) |

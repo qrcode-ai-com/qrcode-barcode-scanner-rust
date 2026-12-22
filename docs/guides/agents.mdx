@@ -15,7 +15,17 @@ workflows, CI bots) consuming the scanner.
 | A coding agent (Claude Code, Codex, Cursor, Gemini CLI and others) | The [agent plugin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin): the server and the skill together |
 | Claude for macOS or Windows, without a terminal | The [MCP Bundle](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/mcpb/README.md), one file to open |
 | An agent that reads skills | The [skill](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/skills/qrcode-barcode-scanner) |
+| Pi | The [Pi package](https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner): `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | OpenClaw | The [OpenClaw bundle](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) |
+
+<Frame caption="boarding.jpg, read by the MCP server 0.4.0: the call and the first fields of its answer">
+  <img className="block dark:hidden" src="/images/agent-light.webp" width="1280" height="720" alt="A boarding pass with its Aztec code outlined, beside a scan_file call and its answer: the format aztec, the text DEMO AIR QA042 SEAT 12A and complete true" loading="lazy" />
+  <img className="hidden dark:block" src="/images/agent-dark.webp" width="1280" height="720" alt="A boarding pass with its Aztec code outlined, beside a scan_file call and its answer: the format aztec, the text DEMO AIR QA042 SEAT 12A and complete true" loading="lazy" />
+</Frame>
+
+A language model that looks at a picture can only guess the text of a code. The scanner decodes it and returns the
+exact text. Setup for each client is in the guides for the [QR code scanner MCP server](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) and
+the [barcode scanner MCP server](https://qrcode-ai.com/en-US/barcode-scanner/mcp).
 
 The server has two tools. `scan_file` reads a picture by its path. `scan_image` takes the bytes as
 base64, for a program that holds the image in memory. Since 0.3.3, a call that names no `profile`
@@ -37,6 +47,27 @@ From 0.4.0, an answer starts with three fields, and the report described on this
   report lists. Codes may then be missing, even when others were read. It is `true` only when
   `trace.budget_exhausted` and every `trace.saturation` flag are `false` (invariant 5).
 - `note`: what to do next, when nothing was read or codes may be missing.
+
+Here is the case an agent must not miss. The [market scene](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
+holds five codes. On a busy computer, the default `fast` scan read all five and still ran out of time, so the answer
+said that others could be missing:
+
+```json
+{
+  "codes": [
+    { "symbology": "qr_code", "text": "https://qrcode-ai.com", "kind": "url" },
+    { "symbology": "data_matrix", "text": "CRATE-07", "kind": "text" },
+    { "symbology": "aztec", "text": "PAID 14.50", "kind": "text" },
+    { "symbology": "ean13", "text": "2400612002405", "kind": "gs1" },
+    { "symbology": "code128", "text": "48120612", "kind": "text" }
+  ],
+  "complete": false,
+  "note": "The scan stopped at its time limit, so codes may be missing: scan again with profile \"full\" and without budgetMs."
+}
+```
+
+The remedy is in the note: call the tool again with `"profile": "full"`. An agent that counts labels or approves a
+page must do so whenever `complete` is `false`.
 
 ## Ground truth to load
 

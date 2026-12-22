@@ -143,6 +143,11 @@ npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.11.0
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 ```
 
+<Frame caption="The Node.js package under its new name: change the install and the import lines">
+  <img className="block dark:hidden" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-node-light.gif?v=485d52a0dbd3" width="1280" height="480" alt="A Node.js program that imports scan from the renamed package and reads the QR code of a poster and the EAN-13 of a can" loading="lazy" />
+  <img className="hidden dark:block" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-node-dark.gif?v=5a34775f0683" width="1280" height="480" alt="A Node.js program that imports scan from the renamed package and reads the QR code of a poster and the EAN-13 of a can" loading="lazy" />
+</Frame>
+
 The
 package has no WebAssembly or WASI fallback: on a host without its addon,
 loading throws `Cannot find native binding`. Remove the previous package, so

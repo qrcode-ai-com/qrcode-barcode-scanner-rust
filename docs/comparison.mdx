@@ -12,17 +12,24 @@ features; they do not establish a higher detection rate or lower latency than
 another library.
 
 **Reviewed on 13 November 2026.** Our row describes the published **0.11.0**
-contract. The alternatives are pinned source snapshots, linked below; their
+contract; the current release is **0.14.1**. The alternatives are pinned source snapshots, linked below; their
 branches can differ from registry releases. This is a documentation comparison.
 No common-corpus performance comparison was run for this page, and none of the
-alternatives was installed or device-qualified by this review. Engine **0.12
-remains unreleased**.
+alternatives was installed or device-qualified by this review.
+
+The best comparison uses your own pictures. Before you install anything, open a few difficult ones in the online
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), which decode in your
+browser, and note what each candidate reads.
 
 ## Source-license amendment · 14 November 2026
 
-Current project-authored scanner source is now MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner/blob/main/LICENSE). The comparison below retains the published 0.11.0 baseline and its original AGPL license. This source change is not a new package publication or performance measurement.
+Current project-authored scanner source is now MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner/blob/main/LICENSE). The comparison below retains the published 0.11.0 baseline and its original AGPL license. The packages of 0.14.1 are published under `MIT AND Apache-2.0`. This is a license change, not a performance measurement.
 
 ## Match the interface to the job
+
+Start from the codes you must read. A till needs EAN and UPC, a warehouse Code 128 and ITF-14, a hospital Data
+Matrix; a library that reads QR codes only is enough for tickets and links. This
+[comparison of barcode types](https://qrcode-ai.com/en-US/barcode-generator/types) helps you name the ones in front of you.
 
 These projects cover different layers. A camera integration and a decoder library
 can be alternatives for an application without exposing the same API. Documented
@@ -48,6 +55,12 @@ separately from the decoding engine; see the [licensing guide][our-license].
 measured physical occurrences separately. An application can show two copies of
 the same QR payload without inventing two decoded values. Geometry is evidence
 from the scan; not every detection has a measured quadrilateral.
+
+<Frame caption="parcel.jpg: a QR code comes back with its four corners, a barcode with the two ends of the line that was read">
+  <img className="block dark:hidden" src="/assets/brand/examples-mixed-light.webp" width="1600" height="750" alt="A yellow parcel. Its QR code is outlined on four corners and its Code 128 barcode is underlined between two points, beside the text and the pixel coordinates of each" loading="lazy" />
+  <img className="hidden dark:block" src="/assets/brand/examples-mixed-dark.webp" width="1600" height="750" alt="A yellow parcel. Its QR code is outlined on four corners and its Code 128 barcode is underlined between two points, beside the text and the pixel coordinates of each" loading="lazy" />
+</Frame>
+
 
 **You inspect QR designs as well as reading their values.** The
 [score contract][our-score] defines stress axes, correction-margin diagnostics

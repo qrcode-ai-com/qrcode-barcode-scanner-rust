@@ -14,8 +14,8 @@ and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in a browser
 before adding native scanning to an app. The [QR code scanner Flutter guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter)
 and [barcode scanner Flutter guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter)
 connect the two development journeys. Prepare test images with the
-[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or
-[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), keep the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or, for a grocery app, the
+[UPC-A generator](https://qrcode-ai.com/en-US/barcode-generator/upc-a), keep the
 original payload, and compare that exact value with each decoded result.
 If a product guide is unavailable, use the API and build instructions here.
 
@@ -28,6 +28,14 @@ In an existing Flutter project:
 ```bash
 flutter pub add qr_barcode_scanner
 ```
+
+<Frame caption="A real capture of the package's example app, taken on an Android emulator with version 0.12.0">
+  <img className="block dark:hidden" src="/images/flutter-light.webp" width="1280" height="720" alt="The example app on an Android emulator beside the command that installs the package. Its scan found a QR code that scores 100 of 100 and the Code 128 STOCK-4827" loading="lazy" />
+  <img className="hidden dark:block" src="/images/flutter-dark.webp" width="1280" height="720" alt="The example app on an Android emulator beside the command that installs the package. Its scan found a QR code that scores 100 of 100 and the Code 128 STOCK-4827" loading="lazy" />
+</Frame>
+
+The example shows what your app receives: one entry for each code, the score of the first one, and whether the
+scan finished in its time.
 
 It needs Dart 3.9.2 or later and Flutter 3.35.3 or later, and it runs on Android
 and iOS. To build a source checkout instead, follow the

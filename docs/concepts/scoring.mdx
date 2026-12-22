@@ -60,6 +60,11 @@ unjudged → NOT_JUDGED (never LOW) — the pattern of the
   <img src="/images/gallery-artistic.png" alt="AI-generated artistic QR code scored 70 of 100" width="200" />
 </Frame>
 
+The axes tell you what to change. The museum placard below, with its rounded shapes and its logo, passes 3 of the 5
+steps of `resolution` and at least 4 of every other axis: to gain margin, print it larger. When you design a [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code) or turn one into
+[QR code art](https://qrcode-ai.com/en-US/qr-code-art), score each version at the size you will print, and keep the one whose
+weakest axis is highest.
+
 ## The synthetic UEC (`score.uec`)
 
 > **In plain words:** how much of the QR's built-in error-repair budget is still
@@ -79,8 +84,8 @@ is a distrust marker (typically margin 0), not the errors it corrected.
 Skipping the `uec` check withholds the section and its two hints, never
 the cap: the value does not move.
 
-<Frame caption="A logo spends this budget. The code of this placard scores 80 (excellent), with a margin of 0.33: its worst block already corrects six codewords of the nine it can, and the report hints raise_error_correction.">
-  <img src="/assets/scenes/museum.jpg" alt="Museum placard with a blue QR code that carries a logo in its centre" />
+<Frame caption="A logo spends this budget. The code of this placard scores 80 (excellent), with a margin of 0.77 (grade a): its worst block corrects 3 codewords of the 13 it can, so the report gives no hint.">
+  <img src="/assets/scenes/museum.jpg" width="1500" height="1000" loading="lazy" alt="Museum placard with a blue QR code that carries a logo in its centre" />
 </Frame>
 
 From score contract 6 the scanner also samples a QR Code itself, where it

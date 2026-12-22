@@ -4,8 +4,7 @@ sidebarTitle: "Nuxt verify flow"
 description: "A pattern for a Nuxt editor that scans each QR code a person designs, at its full size, and shows how well it will be read."
 ---
 
-This pattern comes from the qrcode-ai.com editor's integration
-([PR #11](https://github.com/supernovae-studio/qrcode-ai_landing/pull/11)):
+This pattern comes from the qrcode-ai.com editor's integration:
 one native-resolution scan replaces a 3-level canvas filter loop, and the
 quality meter maps from a real margin score. It is a reference, not a
 description of the live site: what the site runs depends on the package
@@ -20,6 +19,15 @@ Use the same package name for imports and dependency pre-bundling exclusions.
 The [migration guide](/guides/migrate-to-qrcode-barcode-scanner) documents the
 separate historical package.
 </Note>
+
+<Frame caption="The package the editor loads: it scans the picture on the device of the person who draws the code">
+  <img className="block dark:hidden" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=a189da0eb57d" width="1280" height="480" alt="A JavaScript file that loads the browser package, beside the photos of a placard and a cream carton whose codes are scanned" loading="lazy" />
+  <img className="hidden dark:block" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-dark.gif?v=839960ad32d4" width="1280" height="480" alt="A JavaScript file that loads the browser package, beside the photos of a placard and a cream carton whose codes are scanned" loading="lazy" />
+</Frame>
+
+The people who use this editor want their own colours and shapes. The page about
+[custom QR codes](https://qrcode-ai.com/en-US/custom-qr-code) shows what they change, and each of these choices can
+lower the score that this handler returns.
 
 ## The verify handler
 
@@ -163,4 +171,4 @@ the name of the package you installed.
 | --- | --- | --- |
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **JavaScript guide** | [QR code scanner for JavaScript](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) | [Barcode scanner for JavaScript](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) |
-| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+| **Create a code** | [QR code generator for text](https://qrcode-ai.com/en-US/qr-code-generator/text) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
