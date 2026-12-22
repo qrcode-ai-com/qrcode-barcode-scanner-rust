@@ -1,6 +1,6 @@
 # QR Code & Barcode Scanner
 
-Version 0.1.10 replaces 0.1.9, which Adobe reviewed on 22 December 2026 and returned with seven requests. It is not submitted yet, and no version is public. This folder holds its exact source: the build gives the ZIP to submit, byte for byte. Once it is submitted, do not change that ZIP or submit another one before Adobe answers.
+Version 0.1.10 replaces 0.1.9, which Adobe reviewed on 22 December 2026 and returned with seven requests. It was submitted on 22 December 2026 and is in review; no version is public. This folder holds its exact source: the build gives the submitted ZIP, byte for byte. Do not change that ZIP or submit another one before Adobe answers.
 
 QR Code AI is the publisher. Adobe does not accept an ampersand in the title. Use the accepted 23-character title in the listing and keep the full name in the panel. The [manifest reference](https://developer.adobe.com/express/add-ons/docs/references/manifest/) defines the optional name as a development label. This package omits it.
 

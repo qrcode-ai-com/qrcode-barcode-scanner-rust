@@ -2,7 +2,7 @@
 
 An add-on for Adobe Express that reads the QR codes and barcodes on a page of your design. Click Scan this page, Scan first 20 pages or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.1 runs inside the add-on's panel, in your browser: the page is not sent to any other service, and a decoded web address opens only when you click it.
 
-Version 0.1.10, with scanner 0.14.1, answers Adobe's review of version 0.1.9 and is not submitted yet. The add-on is not public, so you cannot find it among the add-ons of Adobe Express. Until Adobe lists it, you can run it from a build of this folder with a private link of your own, as shown below. Check the [guide for Adobe Express](https://qrcode-ai-com.github.io/support/#adobe-express) for panel instructions.
+Version 0.1.10, with scanner 0.14.1, answers Adobe's review of version 0.1.9. It was submitted on 22 December 2026 and is in review. The add-on is still not public, so you cannot find it among the add-ons of Adobe Express. Until Adobe lists it, you can run it from a build of this folder with a private link of your own, as shown below. Check the [guide for Adobe Express](https://qrcode-ai-com.github.io/support/#adobe-express) for panel instructions.
 
 For exported images, try the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). See the Adobe Express guides for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/adobe-express) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/adobe-express). Use the [URL QR example](https://qrcode-ai.com/en-US/qr-code-generator/link) or [Code 128 example](https://qrcode-ai.com/en-US/barcode-generator/code-128) to prepare a test label.
 
@@ -12,12 +12,12 @@ To make a test page with a known value, use the [QR code generator](https://qrco
 
 ![Melo beverage label and matching Code 128 value in the scanner panel](listing/02-Melo.jpg)
 
-These captures show version 0.1.10 in Adobe Express. The QR code contains a sample URL. The label encodes `48270136`. The picture below shows the panel alone, in its test page: here the QR code differs from the expected text and the barcode matches it.
+These captures show version 0.1.10 in Adobe Express. The QR code contains a sample URL. The label encodes `48270136`. The picture below shows the panel in its test page, beside the picture that it read: the QR code of a gallery placard, which matches the expected text.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/screenshot-dark.png">
-    <img src="media/screenshot-light.png" alt="The panel of version 0.1.10 after a scan: the Full profile and its description, the expected text STOCK-4827, the three Scan buttons, the accepted file formats and size, then a QR code whose link differs and a Code 128 barcode that matches" width="320">
+    <img src="media/screenshot-light.png" alt="A blue and white gallery placard with a large QR code on a turquoise wall, beside the panel of version 0.1.10 after a scan: the Full profile, the expected text https://qrcode-ai.com/barcode-scanner, the three Scan buttons, then the QR code found, whose link matches the expected text">
   </picture>
 </p>
 

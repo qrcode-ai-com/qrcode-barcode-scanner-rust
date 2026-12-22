@@ -3,7 +3,12 @@
 //
 //   node test/express-panel.mjs [--zip build/...zip] [--out build/acceptance]
 //                               [--shots build/screenshots] [--browser chromium|firefox|webkit]
-//                               [--headed]
+//                               [--scene FILE] [--headed]
+//
+// With --scene, a picture of docs/assets/scenes is the page of the design: the panel reads it, and
+// the two pictures of the README are taken with the picture beside the live panel. Compress them
+// with `pngquant --quality 85-98 --speed 1` and save them as media/screenshot-light.png and
+// media/screenshot-dark.png.
 //
 // The stand-in has a canvas where text can be pasted, and an iframe for the panel. The iframe has
 // the sandbox and permissions policy that Adobe Express derives from the manifest, and its files
@@ -37,7 +42,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extname, join, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as playwright from 'playwright';
 import { encodeBitPng, encodePng, noisePng } from '../scripts/png.mjs';
@@ -58,6 +63,7 @@ const zipPath = resolve(option('--zip', join(HERE, 'build', `qrcode-barcode-scan
 const out = resolve(option('--out', join(HERE, 'build', 'acceptance')));
 const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const engineName = option('--browser', 'chromium');
+const scenePath = option('--scene', '');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
 const ADDRESS = 'https://qrc-ai.com/76xMa';
@@ -171,6 +177,26 @@ export default { ready: Promise.resolve(), app, constants };
 const browser = await playwright[engineName].launch({ headless: !process.argv.includes('--headed') });
 const requests = { files: [], sdk: 0, outside: [], opened: [] };
 const errors = [];
+
+let scene = null;
+if (scenePath) {
+  scene = JSON.parse(readFileSync(join(dirname(resolve(scenePath)), 'scenes.json'), 'utf8')).scenes
+    .find((item) => item.image.file === basename(scenePath));
+  if (!scene) throw new Error(`${scenePath} is not in the scenes.json beside it`);
+  // Adobe Express gives the panel a PNG of the page.
+  const decoder = await browser.newPage();
+  const png = await decoder.evaluate(async (source) => {
+    const picture = new Image();
+    picture.src = source;
+    await picture.decode();
+    const canvas = Object.assign(document.createElement('canvas'),
+      { width: picture.naturalWidth, height: picture.naturalHeight });
+    canvas.getContext('2d').drawImage(picture, 0, 0);
+    return canvas.toDataURL('image/png');
+  }, `data:image/jpeg;base64,${readFileSync(scenePath).toString('base64')}`);
+  await decoder.close();
+  pages['scene.png'] = Buffer.from(png.split(',')[1], 'base64');
+}
 
 async function open({ locale = 'en-US', theme = 'light', blockWorker = false, timedOut = false, ...options } = {}) {
   const context = await browser.newContext({ viewport: { width: 760, height: PANEL.height }, deviceScaleFactor: 2, ...options });
@@ -808,6 +834,38 @@ offline.network.blockWorker = false;
 result = await offline.click('#scan-page');
 check('states: back online, the next scan works without reopening the panel', result.state === 'result' && same(result.items[0].rows, EXPECTED), result.state);
 await offline.context.close();
+
+// ------------------------------------------------------------------ the pictures of the README
+if (scene) {
+  const shown = await open({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1.25 });
+  await ready(shown);
+  await shown.set({ pages: ['scene.png'] });
+  await shown.frame.fill('#expected', scene.codes[0].text);
+  const read = await shown.click('#scan-page');
+  const wanted = scene.codes.map((code) => [code.symbology, code.text]).sort();
+  check(`scene: the codes of ${scene.name} are read, and the first matches`, read.state === 'result'
+    && same(read.items[0].rows, wanted) && await shown.frame.locator('.badge.match').count() === 1, JSON.stringify(read.items));
+  // The page of the design in the space that the panel leaves, and the panel at its own width for
+  // the whole height: the code that was read is whole.
+  await shown.page.evaluate(({ picture, panel }) => {
+    const design = document.createElement('div');
+    Object.assign(design.style, { position: 'absolute', inset: `0 ${panel}px 0 0`,
+      background: `url(${picture}) 34% center / auto 100%` });
+    document.querySelector('#canvas').replaceWith(design);
+    Object.assign(document.body.style, { height: '100vh', display: 'block', overflow: 'hidden' });
+    Object.assign(document.querySelector('#panel').style, { position: 'absolute', top: '0', right: '0',
+      width: `${panel}px`, height: '100vh', boxShadow: '0 0 36px rgb(0 0 0 / 35%)' });
+  }, { picture: `data:image/jpeg;base64,${readFileSync(scenePath).toString('base64')}`, panel: PANEL.width });
+  for (const name of ['light', 'dark']) {
+    await shown.frame.evaluate((value) => {
+      window.__host.setTheme(value);
+      document.activeElement?.blur();
+      scrollTo(0, 0);
+    }, name);
+    await shown.page.screenshot({ path: join(shots, `scene-${name}.png`), animations: 'disabled' });
+  }
+  await shown.context.close();
+}
 
 // ------------------------------------------------------------------ network and remove
 check('network: every request is a file of the package or the SDK', requests.outside.length === 0
