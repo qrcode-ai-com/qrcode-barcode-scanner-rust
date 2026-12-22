@@ -174,7 +174,18 @@ const PICK = '.quick-input-widget .monaco-list-row';
 
 async function scan(editor, name) {
   await editor.click(`${name} in the Explorer`, ROW, name, 'right');
-  await editor.click(`the menu item ${MENU}`, '.monaco-menu .action-item', MENU);
+  // The editor ignores a press that comes too soon after its menu opened, and the menu stays open:
+  // press again until it is gone.
+  const item = () => editor.find('.monaco-menu .action-item', MENU);
+  await until(`the menu item ${MENU}`, item);
+  await until(`the menu to close on ${MENU}`, async () => {
+    const place = await item();
+    if (!place) return true;
+    await sleep(300);
+    await editor.mouse(place);
+    await sleep(300);
+    return !(await item());
+  });
 }
 
 /** Rows of the open list: [text, format]. */
@@ -202,12 +213,13 @@ try {
     assert.deepEqual(codes, [['STOCK-4827', 'Code 128'], ['https://qrc-ai.com/76xMa', 'QR Code']]);
     // The output follows its last line; the wheel shows its first lines and keeps the list open.
     // The event goes to the lines themselves: a wheel sent to a point of the window reached the
-    // panel of VS Code 1.151 and not the one of 1.74. The pointer waits over the panel, away from
-    // the tabs, so that no tip covers the screenshot.
+    // panel of VS Code 1.151 and not the one of 1.74. The editor scrolls by wheelDeltaY, which a
+    // made event leaves at 0 unless it is given. The pointer waits over the panel, away from the
+    // tabs, so that no tip covers the screenshot.
     const LINES = "all('.output-view .view-lines, .panel .view-lines').filter(box)";
     const pane = await until('the output channel', () => editor.evaluate(`${LINES}.map((lines) => box(lines.closest('.monaco-editor'))).find(Boolean) ?? null`));
     await editor.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...pane });
-    const wheel = (deltaY) => editor.evaluate(`${LINES}.map((lines) => lines.dispatchEvent(new WheelEvent('wheel', { deltaY: ${deltaY}, bubbles: true, cancelable: true }))).length`);
+    const wheel = (deltaY) => editor.evaluate(`${LINES}.map((lines) => lines.dispatchEvent(new WheelEvent('wheel', { deltaY: ${deltaY}, wheelDeltaY: ${-deltaY}, bubbles: true, cancelable: true }))).length`);
     const shown = () => editor.evaluate("all('.output-view .view-line, .panel .view-line').map((line) => [line.getBoundingClientRect().top, text(line)]).sort((a, b) => a[0] - b[0]).map((line) => line[1])");
     const lines = await until('the first lines of the output', async () => {
       await wheel(-20_000);
