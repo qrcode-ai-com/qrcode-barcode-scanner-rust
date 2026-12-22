@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "قارئ رموز QR والرموز الشريطية"
+  },
+  "extensionDescription": {
+    "message": "اقرأ رموز QR والرموز الشريطية من الصور داخل المتصفح، وتحقق من محتوى الروابط قبل فتحها."
+  },
+  "scanMenu": {
+    "message": "مسح هذه الصورة"
+  },
+  "openTab": {
+    "message": "فتح في علامة تبويب"
+  },
+  "image": {
+    "message": "صورة"
+  },
+  "allow": {
+    "message": "السماح بالوصول"
+  },
+  "dropHint": {
+    "message": "أفلت صورة هنا أو الصق لقطة شاشة."
+  },
+  "choose": {
+    "message": "اختيار صورة"
+  },
+  "mode": {
+    "message": "وضع المسح"
+  },
+  "full": {
+    "message": "دقيق"
+  },
+  "fast": {
+    "message": "سريع"
+  },
+  "frame": {
+    "message": "الأسرع"
+  },
+  "loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "report": {
+    "message": "التقرير الكامل"
+  },
+  "privacy": {
+    "message": "تُفك رموز الصور داخل هذا المتصفح. لا تُرفع أي بيانات."
+  },
+  "scanner": {
+    "message": "الماسح"
+  },
+  "guide": {
+    "message": "الدليل"
+  },
+  "generator": {
+    "message": "المولّد"
+  },
+  "barcode": {
+    "message": "رمز شريطي"
+  },
+  "copy": {
+    "message": "نسخ النص"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "copyError": {
+    "message": "تعذّر النسخ. حدّد النص."
+  },
+  "raw": {
+    "message": "نسخ البايتات الأصلية"
+  },
+  "openLink": {
+    "message": "فتح في علامة تبويب جديدة"
+  },
+  "checkLink": {
+    "message": "تحقّق من العنوان قبل فتح هذا الرابط."
+  },
+  "hiddenChars": {
+    "message": "تظهر علامات مكان المحارف غير المرئية. يحافظ النسخ على النص الأصلي."
+  },
+  "lossy": {
+    "message": "يتعذّر عرض بعض البايتات. انسخ البايتات الأصلية."
+  },
+  "scanning": {
+    "message": "جارٍ المسح…"
+  },
+  "found": {
+    "message": "الرموز المكتشفة"
+  },
+  "empty": {
+    "message": "لم يُعثر على أي رمز."
+  },
+  "inconclusive": {
+    "message": "لم يكتمل المسح. جرّب الوضع الدقيق."
+  },
+  "readError": {
+    "message": "تعذّرت قراءة الصورة. احفظها ثم أفلتها هنا."
+  },
+  "permission": {
+    "message": "اسمح بالوصول إلى صور هذا الموقع أو احفظ الصورة ثم أفلتها هنا."
+  },
+  "denied": {
+    "message": "رُفض الوصول."
+  },
+  "expired": {
+    "message": "انتهت صلاحية الطلب. امسح الصورة مجددًا."
+  },
+  "large": {
+    "message": "حجم الصورة يتجاوز 32 ميغابايت."
+  },
+  "loadError": {
+    "message": "تعذّر تحميل الماسح. أعد فتح الإضافة."
+  },
+  "link": {
+    "message": "رابط"
+  },
+  "text": {
+    "message": "نص"
+  },
+  "email": {
+    "message": "بريد إلكتروني"
+  },
+  "phone": {
+    "message": "هاتف"
+  },
+  "location": {
+    "message": "موقع"
+  },
+  "contact": {
+    "message": "جهة اتصال"
+  },
+  "payment": {
+    "message": "عنوان الدفع"
+  },
+  "event": {
+    "message": "حدث في التقويم"
+  },
+  "uiLocale": {
+    "message": "ar"
+  }
+}

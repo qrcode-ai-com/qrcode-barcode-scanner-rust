@@ -189,7 +189,7 @@ await check('one name, version and repository in every manifest', async () => {
 await check('the paths the manifests name exist', async () => {
   const plugin = await json('plugin.json');
   const openai = plugin.extensions['com.openai'].interface;
-  const paths = [openai.composerIcon, openai.logo, (await json('.antigravity-plugin/plugin.json')).logo,
+  const paths = [openai.composerIcon, openai.logo, (await json('.claude-plugin/plugin.json')).icon, (await json('.antigravity-plugin/plugin.json')).logo,
     (await json('.cursor-plugin/plugin.json')).logo, `${(await json('kimi.plugin.json')).skills}${NAME}/SKILL.md`];
   const pkg = await json('package.json');
   paths.push(pkg.exports['./server'], ...pkg.pi.extensions, ...pkg.pi.skills.map((folder) => `${folder}/${NAME}/SKILL.md`));
@@ -197,14 +197,43 @@ await check('the paths the manifests name exist', async () => {
   return `${paths.length} paths`;
 });
 
-// The skill: the copy every client reads and the Junie copy are the same skill 0.2.5, the source
-// skill of this commit (the stage copies it byte for byte).
-await check('the skill copies are skill 0.2.5 and equal', async () => {
+// What a directory shows beside the name: the description of a listing (Antigravity asks for 120
+// to 160 characters), and the documentation, support, privacy and terms pages. OpenAI and
+// Anthropic each read their own keys; both lists must name the same pages.
+await check('the listing fields are complete and the same everywhere', async () => {
+  const { description } = await json('package.json');
+  expect(description.length >= 120 && description.length <= 160, `the description has ${description.length} characters`);
+  const described = ['plugin.json', '.claude-plugin/plugin.json', '.antigravity-plugin/plugin.json', '.cursor-plugin/plugin.json',
+    'gemini-extension.json', 'kimi.plugin.json', `junie/${NAME}/extension.json`];
+  for (const path of described) expect((await json(path)).description === description, `${path} has another description`);
+  expect((await json('.claude-plugin/marketplace.json')).plugins[0].description === description, 'the Claude marketplace has another description');
+  expect((await json('.junie-extension/marketplace.json')).extensions[0].description === description, 'the Junie marketplace has another description');
+  const claude = await json('.claude-plugin/plugin.json');
+  const openai = (await json('plugin.json')).extensions['com.openai'].interface;
+  const titles = [claude.displayName, openai.displayName, (await json('.antigravity-plugin/plugin.json')).displayName,
+    (await json('kimi.plugin.json')).interface.displayName,
+    (await json('.claude-plugin/marketplace.json')).plugins[0].displayName];
+  for (const title of titles) expect(title === 'QR Code & Barcode Scanner', `a manifest is titled ${title}`);
+  for (const key of ['documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) {
+    expect(/^https:\/\/\S+$/.test(claude[key]), `.claude-plugin/plugin.json ${key} is ${claude[key]}`);
+  }
+  const pages = { websiteURL: HOMEPAGE, supportURL: claude.supportUrl, privacyPolicyURL: claude.privacyPolicyUrl, termsOfServiceURL: claude.termsOfServiceUrl };
+  for (const [key, url] of Object.entries(pages)) expect(openai[key] === url, `plugin.json ${key} is ${openai[key]}, not ${url}`);
+  return `${description.length} characters`;
+});
+
+// The skill: the copy every client reads and the Junie copy are the source skill of this commit
+// (the stage copies it byte for byte), and the README names its version and its engine.
+await check('the skill copies are equal and the README names their version', async () => {
   const root = await read(`skills/${NAME}/SKILL.md`);
   const front = /^---\n([\s\S]*?)\n---\n/.exec(root)?.[1] ?? '';
   expect(/^name: qrcode-barcode-scanner$/m.test(front), 'SKILL.md is not named qrcode-barcode-scanner');
-  expect(/^ {2}version: "0\.2\.5"$/m.test(front), 'SKILL.md is not version 0.2.5');
-  expect(/^ {2}engine: "@qrcode-ai-com\/qrcode-barcode-scanner@0\.13\.0"$/m.test(front), 'SKILL.md does not pin engine 0.13.0');
+  const version = /^ {2}version: "(\d+\.\d+\.\d+)"$/m.exec(front)?.[1];
+  const engine = /^ {2}engine: "@qrcode-ai-com\/qrcode-barcode-scanner@(\d+\.\d+\.\d+)"$/m.exec(front)?.[1];
+  expect(version && engine, 'SKILL.md names no exact version or engine');
+  const readme = await read('README.md');
+  expect(readme.includes(`| Skill \`${NAME}\` | ${version} |`), `README.md does not name skill ${version}`);
+  expect(readme.includes(`--save-exact @qrcode-ai-com/qrcode-barcode-scanner@${engine}\n`), `README.md does not install engine ${engine}`);
   const list = async (folder) => (await readdir(folder, { recursive: true }))
     .filter((file) => statSync(join(folder, file)).isFile()).sort();
   const files = await list(join(stage, 'skills', NAME));
@@ -213,35 +242,37 @@ await check('the skill copies are skill 0.2.5 and equal', async () => {
   for (const file of files) {
     expect((await readFile(join(stage, 'skills', NAME, file))).equals(await readFile(join(stage, junie, file))), `${junie}/${file} differs`);
   }
-  return `${files.length} files, twice`;
+  return `skill ${version} on engine ${engine}, ${files.length} files, twice`;
 });
 
-// Every client configuration and install link starts the reviewed launch and nothing else. That
-// launch names a published adapter and moves only after a publication (RELEASING.md), so the
-// adapter source may be ahead of it, never behind.
-await check('every launch is the reviewed pinned launch', async () => {
+// Every client configuration and install link starts the same launch and nothing else: one exact
+// version of the adapter, either the published one (distribution/readme-actions.json) or the source
+// of this commit, which check-launch.mjs rehearses until npm has it.
+let pin;
+await check('every launch is the same pinned launch', async () => {
   const reviewed = JSON.parse(await readFile(join(ENGINE, 'distribution/readme-actions.json'), 'utf8')).mcpLaunch;
   const adapter = JSON.parse(await readFile(join(ENGINE, 'integrations/mcp/package.json'), 'utf8'));
-  const want = [reviewed.command, ...reviewed.args];
-  const pinned = /^(.+)@(\d+)\.(\d+)\.(\d+)$/.exec(want.at(-1));
-  expect(pinned?.[1] === adapter.name, `the reviewed launch pins ${want.at(-1)}, not an exact version of ${adapter.name}`);
-  const source = adapter.version.split('.').map(Number);
-  const order = pinned.slice(2).map(Number).map((part, index) => Math.sign(part - source[index])).find((sign) => sign !== 0) ?? 0;
-  expect(order <= 0, `the reviewed launch pins ${want.at(-1)}, ahead of the adapter source ${adapter.version}`);
+  const allowed = [reviewed.args.at(-1), `${adapter.name}@${adapter.version}`];
   const found = await launches(stage);
+  const want = [reviewed.command, ...reviewed.args.slice(0, -1), found['mcp.json'].at(-1)];
+  expect(allowed.includes(want.at(-1)), `mcp.json pins ${want.at(-1)}, not ${[...new Set(allowed)].join(' or ')}`);
   for (const [where, got] of Object.entries(found)) expect(same(got, want), `${where} starts ${JSON.stringify(got)}`);
+  pin = want.at(-1).slice(want.at(-1).lastIndexOf('@'));
   return `${Object.keys(found).length} configurations start ${want.join(' ')}`;
 });
 
-// No text file of the plugin itself names the adapter without its exact version.
-await check('no unpinned adapter reference', async () => {
+// No text file of the plugin itself names the adapter without that exact version.
+await check('no other adapter reference', async () => {
   const own = ['README.md', 'plugin.json', 'mcp.json', '.mcp.json', 'mcp_config.json', 'gemini-extension.json', 'kimi.plugin.json',
     `junie/${NAME}/mcp/.mcp.json`, 'goose/qrscan-extension.yaml', 'opencode/plugin.mjs', 'pi/extension.js', 'package.json'];
   for (const path of own) {
-    for (const match of (await read(path)).matchAll(/@qrcode-ai-com\/qrcode-barcode-scanner-mcp(@\d+\.\d+\.\d+(?:-[\w.]+)?|@[A-Za-z][\w.-]*)?/g)) {
-      expect(match[1] === '@0.3.7', `${path} names ${match[0]}`);
+    // The block between these marks is generated from distribution/readme-actions.json, which names
+    // the published adapter; its own check holds it to that file.
+    const text = (await read(path)).replace(/<!-- qrcode-ai-readme-actions:v2 -->[\s\S]*?<!-- \/qrcode-ai-readme-actions:v2 -->/g, '');
+    for (const match of text.matchAll(/@qrcode-ai-com\/qrcode-barcode-scanner-mcp(@\d+\.\d+\.\d+(?:-[\w.]+)?|@[A-Za-z][\w.-]*)?/g)) {
+      expect(match[1] === pin, `${path} names ${match[0]}`);
     }
-    expect(!(await read(path)).includes('@latest'), `${path} names @latest`);
+    expect(!text.includes('@latest'), `${path} names @latest`);
   }
   return `${own.length} files`;
 });

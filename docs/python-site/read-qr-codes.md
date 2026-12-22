@@ -9,6 +9,7 @@ myst:
 Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan()`. This sample is a Wi-Fi QR code:
 
 ```sh
+python -m pip install qrcode-barcode-scanner
 curl -fsSL -o wifi.png \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/payloads/wifi.png
 ```

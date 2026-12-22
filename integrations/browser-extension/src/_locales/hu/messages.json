@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR-kód- és vonalkódolvasó"
+  },
+  "extensionDescription": {
+    "message": "Olvasson be QR-kódokat és vonalkódokat webes képekről vagy helyi fájlokból közvetlenül a böngészőben."
+  },
+  "scanMenu": {
+    "message": "Kép beolvasása"
+  },
+  "openTab": {
+    "message": "Megnyitás lapon"
+  },
+  "image": {
+    "message": "Kép"
+  },
+  "allow": {
+    "message": "Hozzáférés engedélyezése"
+  },
+  "dropHint": {
+    "message": "Húzzon ide egy képet, vagy illesszen be egy képernyőképet."
+  },
+  "choose": {
+    "message": "Kép kiválasztása"
+  },
+  "mode": {
+    "message": "Beolvasási mód"
+  },
+  "full": {
+    "message": "Alapos"
+  },
+  "fast": {
+    "message": "Gyors"
+  },
+  "frame": {
+    "message": "Leggyorsabb"
+  },
+  "loading": {
+    "message": "Betöltés…"
+  },
+  "report": {
+    "message": "Teljes jelentés"
+  },
+  "privacy": {
+    "message": "A képeken lévő kódokat ez a böngésző olvassa be. Semmi sem kerül feltöltésre."
+  },
+  "scanner": {
+    "message": "Olvasó"
+  },
+  "guide": {
+    "message": "Útmutató"
+  },
+  "generator": {
+    "message": "Generátor"
+  },
+  "barcode": {
+    "message": "Vonalkód"
+  },
+  "copy": {
+    "message": "Szöveg másolása"
+  },
+  "copied": {
+    "message": "Másolva"
+  },
+  "copyError": {
+    "message": "A másolás nem sikerült. Jelölje ki a szöveget."
+  },
+  "raw": {
+    "message": "Nyers bájtok másolása"
+  },
+  "openLink": {
+    "message": "Megnyitás új lapon"
+  },
+  "checkLink": {
+    "message": "A hivatkozás megnyitása előtt ellenőrizze a címet."
+  },
+  "hiddenChars": {
+    "message": "A láthatatlan karaktereket megjelöltük. Másoláskor az eredeti szöveg marad meg."
+  },
+  "lossy": {
+    "message": "Egyes bájtok nem jeleníthetők meg. Másolja ki a nyers bájtokat."
+  },
+  "scanning": {
+    "message": "Beolvasás…"
+  },
+  "found": {
+    "message": "Talált kódok"
+  },
+  "empty": {
+    "message": "Nem található kód."
+  },
+  "inconclusive": {
+    "message": "A beolvasás félbeszakadt. Próbálja ki az alapos módot."
+  },
+  "readError": {
+    "message": "A kép nem olvasható be. Mentse el, majd húzza ide."
+  },
+  "permission": {
+    "message": "Engedélyezze a hozzáférést a webhely képeihez, vagy mentse el a képet, és húzza ide."
+  },
+  "denied": {
+    "message": "Hozzáférés megtagadva."
+  },
+  "expired": {
+    "message": "A kérés lejárt. Olvassa be újra a képet."
+  },
+  "large": {
+    "message": "A kép mérete meghaladja a 32 MB-ot."
+  },
+  "loadError": {
+    "message": "Az olvasó nem töltődött be. Nyissa meg újra a bővítményt."
+  },
+  "link": {
+    "message": "Hivatkozás"
+  },
+  "text": {
+    "message": "Szöveg"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Hely"
+  },
+  "contact": {
+    "message": "Névjegy"
+  },
+  "payment": {
+    "message": "Fizetési cím"
+  },
+  "event": {
+    "message": "Naptáresemény"
+  },
+  "uiLocale": {
+    "message": "hu"
+  }
+}

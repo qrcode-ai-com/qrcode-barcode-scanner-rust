@@ -1,3 +1,4 @@
-# What the examples on the pages import. check.py runs them with these versions.
+# The versions check.py --clean runs the examples with. It installs from this file only the packages
+# that the commands of a page name.
 qrcode-barcode-scanner==0.14.0
 pillow==13.0.0

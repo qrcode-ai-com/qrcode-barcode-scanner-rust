@@ -2,6 +2,7 @@
 // How the extension finds qrscan, runs it and reads its report: with a stand-in process for
 // every exit qrscan has, then with the published qrscan on the mixed fixture.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { before, describe, test } from 'node:test';
@@ -13,7 +14,7 @@ before(async () => {
 });
 
 const REPORT_OBJECT = {
-  versions: { scanner: '0.11.0' },
+  versions: { scanner: '1.2.3' },
   detections: [
     { symbology: 'qr_code', content: { text: QR, charset: 'utf8' } },
     { symbology: 'code128', content: { text: CODE128, charset: 'iso8859_1' } },
@@ -40,6 +41,13 @@ test('formats have readable names, and an unknown one keeps its wire name', () =
   assert.equal(q.formatLabel('qr_code'), 'QR Code');
   assert.equal(q.formatLabel('ean13'), 'EAN-13');
   assert.equal(q.formatLabel('future_format'), 'future_format');
+});
+
+test('every format of the report has a readable name', () => {
+  const types = readFileSync(join(HERE, '../../bindings/report-types.d.ts'), 'utf8');
+  const symbologies = [.../export type Symbology =([^;]+);/.exec(types)[1].matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+  assert.equal(symbologies.length, 20);
+  for (const symbology of symbologies) assert.notEqual(q.formatLabel(symbology), symbology, symbology);
 });
 
 test('only PNG, JPEG, WebP and GIF files are offered to qrscan', () => {
@@ -79,7 +87,7 @@ test('a report becomes codes; the file and the profile are the only arguments', 
     { symbology: 'code128', label: 'Code 128', text: CODE128, complete: true },
     { symbology: 'future_format', label: 'future_format', text: 'caf?', complete: false },
   ]);
-  assert.equal(result.engine, '0.11.0');
+  assert.equal(result.engine, '1.2.3');
   assert.equal(result.budgetExhausted, false);
   assert.equal(q.allTexts(result.codes), `${QR}\n${CODE128}\ncaf?`);
   assert.deepEqual(result.score, { value: 93, grade: 'excellent' });
@@ -152,8 +160,10 @@ describe('the published qrscan', { skip: live.skip }, () => {
       const unbounded = await q.scanFile(live.path, mixedFixture(), profile, { limit: 'none' });
       // Within the profile's budget a slow machine may cut the scan; without a limit it never is.
       assert.deepEqual([unbounded.codes.map((code) => code.text), unbounded.budgetExhausted], [[QR, CODE128], false]);
-      assert.deepEqual(new Set(result.codes.map((code) => code.text)), new Set([QR, CODE128]));
-      assert.deepEqual(new Set(result.codes.map((code) => code.label)), new Set(['QR Code', 'Code 128']));
+      const read = result.codes.map((code) => `${code.label}: ${code.text}`);
+      const both = [`QR Code: ${QR}`, `Code 128: ${CODE128}`];
+      if (result.budgetExhausted) assert.ok(read.every((entry) => both.includes(entry)), JSON.stringify(read));
+      else assert.deepEqual(read, both);
       assert.ok(result.codes.every((code) => code.complete));
       assert.match(result.engine, /^\d+\.\d+\.\d+$/);
       t.diagnostic(`${profile}: engine ${result.engine}, budget exhausted ${result.budgetExhausted}`);

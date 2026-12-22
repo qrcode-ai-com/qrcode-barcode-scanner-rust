@@ -176,6 +176,12 @@ jobs:
           # Tumbleweed is rolling: the image is older than the repository. Installing into it alone
           # mixes two snapshots (an old librpm on Lua 5.4 with a new librpmbuild on Lua 5.5, and
           # rpmspec aborts), so the whole system moves to one snapshot first.
+          # Only the download of the repository index is tried again, for a mirror that times out.
+          for attempt in 1 2 3; do
+            if docker exec obs zypper --non-interactive refresh; then break; fi
+            echo "::warning::the openSUSE mirror did not answer (attempt $attempt of 3)"
+            sleep 30
+          done
           docker exec obs zypper --non-interactive dup --no-recommends
           docker exec obs zypper --non-interactive install --no-recommends rpm-build rpmlint \
             cargo-packaging libxml2-tools

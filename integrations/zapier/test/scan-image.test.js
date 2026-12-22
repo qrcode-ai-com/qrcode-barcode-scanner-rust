@@ -115,25 +115,28 @@ for (const profile of scanCore.PROFILES) {
   });
 }
 
-// A scan that names no profile runs fast: frame's 80 ms camera budget could cut a single image's
-// scan before the stage that reads its barcode.
 test('the default profile is fast, and an empty optional field keeps it', TIMEOUT, async () => {
   const field = App.creates.scan_image.operation.inputFields.find((input) => input.key === 'profile');
   assert.equal(field.default, 'fast');
   assert.deepEqual(field.choices.map((choice) => choice.value), ['fast', 'frame', 'full']);
   assert.equal(scanCore.DEFAULT_PROFILE, 'fast');
   const fast = JSON.parse((await run({ image: `${base}/label.png`, profile: 'fast', budget_ms: 0 })).report_json);
-  // With the profile's own budget, a loaded machine can cut the score: only the codes are judged.
   for (const inputData of [{ image: `${base}/label.png` }, { image: ` ${base}/label.png `, profile: '', budget_ms: '' }]) {
     const result = await run(inputData);
     assert.equal(result.profile, 'fast');
-    assert.equal(result.count, 2);
+    assert.deepEqual([result.count, result.budget_exhausted, result.warning], [2, false, '']);
   }
   // Unbounded, so the score is the engine's: the default scores, which frame never does.
   const unbounded = JSON.parse((await run({ image: `${base}/label.png`, budget_ms: 0 })).report_json);
   assert.equal(typeof unbounded.score.value, 'number');
   const untimed = ({ trace, ...report }) => ({ ...report, trace: { ...trace, total_ms: 0, stages: trace.stages.map((stage) => ({ ...stage, ms: 0 })) } });
   assert.deepEqual(untimed(unbounded), untimed(fast), 'no profile named runs the fast profile');
+});
+
+test('a scan cut by its time budget never looks complete', TIMEOUT, async () => {
+  const result = await run({ image: `${base}/label.png`, profile: 'full', budget_ms: 1 });
+  assert.equal(result.budget_exhausted, true);
+  assert.equal(result.warning, 'The time budget ended this scan early, so a code may be missing. Scan a smaller image, or give the scan more time.');
 });
 
 test('an image without a code is a result with no code, not an error', TIMEOUT, async () => {
@@ -156,6 +159,27 @@ test('a corrupt image or a file that is not an image is refused by the engine', 
     assert.equal(refused.status, 422, path);
     assert.match(refused.message, /^unsupported or corrupt image: .+ \[QRS-001\]$/, path);
   }
+});
+
+test('a scan that had to be stopped is an error of the step', async () => {
+  // The shared core's own tests end a stuck engine. Here, its error reaches the Zap history.
+  const path = require.resolve('../creates/scan-image');
+  const { scanImage } = scanCore;
+  const loaded = require.cache[path];
+  let stuck;
+  try {
+    scanCore.scanImage = () => Promise.reject(new scanCore.ScanError('QRSCAN_TIMEOUT', 'The scan was ended'));
+    delete require.cache[path];
+    stuck = require(path);
+  } finally {
+    scanCore.scanImage = scanImage;
+    require.cache[path] = loaded;
+  }
+  const step = zapier.createAppTester({ ...App, creates: { scan_image: stuck } });
+  await assert.rejects(step(stuck.operation.perform, { inputData: { image: `${base}/white.png` } }), (error) => {
+    assert.deepEqual(JSON.parse(error.message), { message: 'The scan was ended [QRSCAN_TIMEOUT]', code: 'ScanTimeout', status: 422 });
+    return true;
+  });
 });
 
 test('an image over 8 MiB is refused, whether or not its length is declared', TIMEOUT, async () => {

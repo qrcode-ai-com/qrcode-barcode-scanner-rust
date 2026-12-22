@@ -193,6 +193,7 @@ paths = [
   "integrations/**",
   ".github/workflows/integration-apify.yml",
   "skills/**",
+  "scripts/agents-release.py",
   "scripts/mcp-release.py",
   "scripts/test-mcp-release.py",
   ".github/workflows/ecosystem-checks.yml",
@@ -261,8 +262,12 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.13.0 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.0 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
+
+[[file]]
+held = "the mirrors of a public release: moved when scripts/mirror-release.py copies the next one"
+paths = ["distribution/gitlab/**", "distribution/quay/**", "distribution/sourceforge/**"]
 
 [[file]]
 held = "the hosted examples: examples/README.md says how to update them for a release"
@@ -375,7 +380,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.13.0 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.0 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
 
@@ -435,11 +440,6 @@ match = '`v0\.1[23]\.\d+` Linux CLI archives, `?MIT|\[0\.12 BOM\]|^Engine source
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = ["RELEASING.md"]
 match = 'qrcode-barcode-scanner@\S+: `POST /scan`|The engine tag `v\S+`$|^engine \S+, and the image.s license label|and the engine pin \S+\), downloads|^engine \S+\. The package is public and linked|user `1000:1000`, engine \S+\.|Service \S+ runs the (MIT )?engine \S+(\.|, under)$'
-
-[[line]]
-held = "the PHP package on Packagist, with its own versions"
-paths = ["bindings/php/README.md"]
-match = 'published on Packagist as'
 
 # The package README is not held: pub.dev shows the README of each archive, so the version it
 # installs is the version of its own archive, as in the other package READMEs.

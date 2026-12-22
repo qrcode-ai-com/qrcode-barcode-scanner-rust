@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "QR kodu un svītrkodu lasītājs"
+  },
+  "extensionDescription": {
+    "message": "Nolasiet QR kodus un svītrkodus no attēliem pārlūkā. Pirms saites atvēršanas pārbaudiet adresi."
+  },
+  "scanMenu": {
+    "message": "Skenēt šo attēlu"
+  },
+  "openTab": {
+    "message": "Atvērt cilnē"
+  },
+  "image": {
+    "message": "Attēls"
+  },
+  "allow": {
+    "message": "Atļaut piekļuvi"
+  },
+  "dropHint": {
+    "message": "Ievelciet šeit attēlu vai ielīmējiet ekrānuzņēmumu."
+  },
+  "choose": {
+    "message": "Izvēlēties attēlu"
+  },
+  "mode": {
+    "message": "Skenēšanas režīms"
+  },
+  "full": {
+    "message": "Rūpīgs"
+  },
+  "fast": {
+    "message": "Ātrs"
+  },
+  "frame": {
+    "message": "Visātrākais"
+  },
+  "loading": {
+    "message": "Notiek ielāde…"
+  },
+  "report": {
+    "message": "Pilns pārskats"
+  },
+  "privacy": {
+    "message": "Attēlos redzamie kodi tiek nolasīti šajā pārlūkprogrammā. Nekas netiek augšupielādēts."
+  },
+  "scanner": {
+    "message": "Skeneris"
+  },
+  "guide": {
+    "message": "Pamācība"
+  },
+  "generator": {
+    "message": "Ģenerators"
+  },
+  "barcode": {
+    "message": "Svītrkods"
+  },
+  "copy": {
+    "message": "Kopēt tekstu"
+  },
+  "copied": {
+    "message": "Nokopēts"
+  },
+  "copyError": {
+    "message": "Neizdevās nokopēt. Atlasiet tekstu."
+  },
+  "raw": {
+    "message": "Kopēt sākotnējos baitus"
+  },
+  "openLink": {
+    "message": "Atvērt jaunā cilnē"
+  },
+  "checkLink": {
+    "message": "Pirms saites atvēršanas pārbaudiet adresi."
+  },
+  "hiddenChars": {
+    "message": "Neredzamās rakstzīmes ir atzīmētas. Kopējot tiek saglabāts sākotnējais teksts."
+  },
+  "lossy": {
+    "message": "Dažus baitus nevar parādīt. Nokopējiet sākotnējos baitus."
+  },
+  "scanning": {
+    "message": "Notiek skenēšana…"
+  },
+  "found": {
+    "message": "Atrastie kodi"
+  },
+  "empty": {
+    "message": "Neviens kods nav atrasts."
+  },
+  "inconclusive": {
+    "message": "Skenēšana nav pabeigta. Izmēģiniet rūpīgo režīmu."
+  },
+  "readError": {
+    "message": "Attēlu nevar nolasīt. Saglabājiet to un ievelciet šeit."
+  },
+  "permission": {
+    "message": "Atļaujiet piekļuvi šīs vietnes attēliem vai saglabājiet attēlu un ievelciet to šeit."
+  },
+  "denied": {
+    "message": "Piekļuve liegta."
+  },
+  "expired": {
+    "message": "Pieprasījuma termiņš ir beidzies. Skenējiet attēlu vēlreiz."
+  },
+  "large": {
+    "message": "Attēls pārsniedz 32 MB."
+  },
+  "loadError": {
+    "message": "Neizdevās ielādēt skeneri. Vēlreiz atveriet paplašinājumu."
+  },
+  "link": {
+    "message": "Saite"
+  },
+  "text": {
+    "message": "Teksts"
+  },
+  "email": {
+    "message": "E-pasts"
+  },
+  "phone": {
+    "message": "Tālrunis"
+  },
+  "location": {
+    "message": "Atrašanās vieta"
+  },
+  "contact": {
+    "message": "Kontaktpersona"
+  },
+  "payment": {
+    "message": "Maksājuma adrese"
+  },
+  "event": {
+    "message": "Kalendāra notikums"
+  },
+  "uiLocale": {
+    "message": "lv"
+  }
+}

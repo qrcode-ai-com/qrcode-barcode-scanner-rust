@@ -2,7 +2,7 @@
 """Check what a demo page says about itself, from the page.json the page driver wrote.
 
   check-demo-page.py PAGE_JSON [--example DIR] [--version X.Y.Z] [--wasm-sha256 HEX]
-      [--page-key KEY] [--in-frame]
+      [--page-key KEY] [--in-frame] [--ten-links]
   check-demo-page.py --self-test
 
 distribution/acceptance/drivers/web-page.mjs opens a page, scans through it and writes page.json:
@@ -12,7 +12,8 @@ judged by scripts/destination-acceptance.py. This script judges the rest:
   links     the page shows the six QR Code AI links, each with its exact address: the two scanner
             pages, the two guides of this example (its page KEY on the site, such as
             sdk/javascript) and the two generator pages. The Joomla module instead shows one optional publisher link
-            to comply with Joomla Extensions Directory checklist C2.3.6.
+            to comply with Joomla Extensions Directory checklist C2.3.6. --ten-links also asks for
+            the two app pages, the QR code for a link and the Code 128 barcode.
   package   the page names the browser package, at the expected version
   engine    the loaded engine reports that same version
   module    the page names the SHA-256 of the WebAssembly module of that package
@@ -50,11 +51,19 @@ def links_of(page_key):
     )
 
 
-def judge(page, version, wasm_sha256, page_key, in_frame=False):
+MORE_LINKS = (
+    f"{SITE}/qr-code-scanner/app",
+    f"{SITE}/barcode-scanner/app",
+    f"{SITE}/qr-code-generator/link",
+    f"{SITE}/barcode-generator/code-128",
+)
+
+
+def judge(page, version, wasm_sha256, page_key, in_frame=False, ten_links=False):
     """The problems of one page.json, as text; none when the page passes."""
     problems = []
     shown = [link.get("href") for link in page.get("links", []) if isinstance(link, dict)]
-    for address in links_of(page_key):
+    for address in links_of(page_key) + (MORE_LINKS if ten_links else ()):
         if address not in shown:
             problems.append(f"links: no link to {address}")
     if page_key == "integrations/joomla":
@@ -119,6 +128,10 @@ def self_test():
            "no link to https://qrcode-ai.com/en-US/barcode-generator")
     expect("homepage-only", lambda page: page.update(links=[{"href": "https://qrcode-ai.com/"}]),
            "no link to https://qrcode-ai.com/en-US/qr-code-scanner")
+    for ten, extra, valid in ((True, MORE_LINKS, True), (True, MORE_LINKS[1:], False), (False, (), True)):
+        page = dict(good, links=good["links"] + [{"href": address} for address in extra])
+        if valid == bool(judge(page, "9.9.9", "ab" * 32, "sdk/test", ten_links=ten)):
+            failures.append(f"ten-links {ten} {len(extra)}")
     expect("other-package", lambda page: page["package"].update(name="other"), "package: the page names 'other'")
     expect("other-version", lambda page: page["package"].update(version="9.9.8"), "names version '9.9.8'")
     expect("other-engine", lambda page: page["package"].update(engine_version="9.9.8"), "engine reports '9.9.8'")
@@ -135,7 +148,7 @@ def self_test():
             failures.append(f"Joomla {label}: {issues}")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (17 pages)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (20 pages)")
     return 1 if failures else 0
 
 
@@ -147,6 +160,8 @@ def main(argv=None):
     parser.add_argument("--wasm-sha256", help="the expected SHA-256 of the WebAssembly module")
     parser.add_argument("--page-key", help="the example's guide on the site, such as sdk/javascript")
     parser.add_argument("--in-frame", action="store_true", help="the page must sit in a frame of the opened address")
+    parser.add_argument("--ten-links", action="store_true",
+                        help="also require the two app pages, the QR code for a link and the Code 128 barcode")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
     if args.self_test:
@@ -163,7 +178,7 @@ def main(argv=None):
     if not isinstance(page, dict):
         print("check-demo-page: the file does not hold one JSON object", file=sys.stderr)
         return 2
-    problems = judge(page, version, digest, page_key, args.in_frame)
+    problems = judge(page, version, digest, page_key, args.in_frame, args.ten_links)
     for problem in problems:
         print(f"FAILED · {problem}", file=sys.stderr)
     print(f"{'FAILED' if problems else 'ok'}    {page.get('frame')} · {PACKAGE} {version}")

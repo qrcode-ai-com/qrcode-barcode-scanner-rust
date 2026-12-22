@@ -20,18 +20,32 @@ import { readZip, writeZip } from '../scripts/zip.mjs';
 import { imageFormat } from '../src/image.js';
 import { MAX_PIXELS, ReadError, SRGB, readPixels, selectionBounds, targetSize, toRgba } from '../src/photoshop.js';
 import { Utf8Decoder, Utf8Encoder, installPolyfills } from '../src/polyfills.js';
-import { describeDetections, finalState } from '../src/results.js';
+import { describeDetections, finalState, symbologyName } from '../src/results.js';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef';
+const WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acceptance.py'), 'stage',
   mkdtempSync(join(tmpdir(), 'qrscan-photoshop-'))], { encoding: 'utf8' }).trim();
 const fixture = readFileSync(fixturePath);
-const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-photoshop-0.1.3.zip');
+const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-photoshop-0.1.4.zip');
+
+/** Every wire name the shipped engine can report, read from its own report types. */
+function engineFormats() {
+  const types = readFileSync(join(HERE, 'node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/report-types.d.ts'), 'utf8');
+  const union = /export type Symbology =([^;]+);/.exec(types)[1];
+  return [...union.matchAll(/"([a-z0-9_]+)"/g)].map((match) => match[1]);
+}
+
+test('every format of the shipped engine has a name a person can read', () => {
+  const formats = engineFormats();
+  assert.equal(formats.length, 20);
+  for (const symbology of formats) assert.notEqual(symbologyName(symbology), symbology);
+  assert.equal(symbologyName('data_bar_limited'), 'GS1 DataBar Limited');
+});
 
 test('the UTF-8 decoder agrees with the standard one, fatal or not', () => {
   const samples = ['', 'STOCK-4827', 'https://qrc-ai.com/76xMa', 'é', '€', '𝄞 and 😀', 'a‮b', '﻿bom',
@@ -220,7 +234,7 @@ test('the zip holds dist/ at its root with the same bytes each time', async () =
   assert.match(notice, /distributed under MIT AND Apache-2\.0/);
   assert.match(notice, /GS1 Barcode Syntax Dictionary/);
   assert.doesNotMatch(notice, /AGPL/);
-  assert.match(notice, /fd5df49c1a10168c867a337c5834b57b718274f0/);
+  assert.match(notice, /2cf442052d9c0da247a7e80f6f87db4a28c0314a/);
   assert.match(entries.get('LICENSE').toString('utf8'), /^MIT License\n/);
   assert.match(entries.get('LICENSE-APACHE-2.0').toString('utf8'), /Apache License/);
   assert.equal(entries.get('NOTICE').toString('utf8'), readFileSync(join(HERE, 'node_modules', ...'@qrcode-ai-com/qrcode-barcode-scanner-wasm'.split('/'), 'NOTICE'), 'utf8'));
@@ -268,7 +282,7 @@ test('the engine starts and reads the fixture in a context shaped like UXP', asy
   vm.runInContext(code.toString('utf8'), context, { filename: 'engine-entry.js' });
   const engine = context.engine;
   const started = engine.startEngine();
-  assert.equal(started.version, '0.13.0');
+  assert.equal(started.version, '0.14.0');
   assert.equal(started.engine.wasm_sha256, WASM_SHA256);
   assert.deepEqual([...started.polyfills], ['TextDecoder', 'TextEncoder', 'performance']);
   const image = decodePng(fixture);

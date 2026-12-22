@@ -33,8 +33,9 @@ does:
   of raycast/extensions at commit `1aef446889476810eebd08301d03f2ff8ae74c0b`, verified by sha256).
   It passes with no screenshot and checks every screenshot added to `metadata/`.
 - The built extension, copied into a new folder, scans the mixed QR and Code 128 fixture with
-  the published `qrscan` 0.11.0 in the fast, frame and full profiles, with Time Limit at No Limit
-  as the acceptance contract asks (an unbounded scan never depends on the machine). The acceptance
+  the published `qrscan`, installed with Homebrew as the page says, in the fast, frame and full
+  profiles, with Time Limit at No Limit as the acceptance contract asks (an unbounded scan never
+  depends on the machine). Each report must name the version that `qrscan --version` prints. The acceptance
   receipt records the exact texts, then the folder is removed and the receipt closed.
 
 The job keeps `kit/` as the artifact `raycast-store-kit`: the staged folder as
@@ -78,9 +79,9 @@ The body follows its template. Fill in the screencast, and tick each box only af
 
 QR Code & Barcode Scanner reads every QR code and barcode in an image on the Mac. Select an image in Finder, or copy an image file, and run **Scan Image for Codes**. Each code is one list item with its text and format; the actions copy or paste the text, copy every text of the image, or copy the full JSON scan report (formats, exact bytes, positions and the quality score). With the Full and Fast profiles, the first code carries a score tag that says how well it scans.
 
-It reads 19 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN-13, UPC-A, Code 128 and GS1 DataBar, and several codes of different formats in one image come back together, with the scan report and the score.
+It reads 20 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN-13, UPC-A, Code 128 and GS1 DataBar, and several codes of different formats in one image come back together, with the scan report and the score.
 
-The scan runs `qrscan`, the command line of the open-source QR Code & Barcode Scanner engine (https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), on the Mac. The image is sent nowhere and the extension makes no network request. The user installs `qrscan` once with Homebrew (`brew install qrcode-ai-com/tap/qrscan`, a formula pinned by sha256). The extension does not download or bundle a binary: `qrscan` is AGPL-3.0-or-later and stays a separate program, so the extension itself is MIT. When `qrscan` is missing, the command says where it looked and offers to copy the install command.
+The scan runs `qrscan`, the command line of the open-source QR Code & Barcode Scanner engine (https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), on the Mac. The image is sent nowhere and the extension makes no network request. The user installs `qrscan` once with Homebrew (`brew install qrcode-ai-com/tap/qrscan`, a formula pinned by sha256). The extension does not download or bundle a binary. The extension is MIT; `qrscan` is a separate program under MIT and Apache-2.0. When `qrscan` is missing, the command says where it looked and offers to copy the install command.
 
 ## Screencast
 
@@ -104,13 +105,20 @@ written, the Description is the place.
    its username (the `raycast.com/<username>` part). The Store page shows it as the author.
 2. **Install `qrscan` and run the extension.** `brew install qrcode-ai-com/tap/qrscan`, then in
    `integrations/raycast`: `npm ci` and `npm run dev`.
-3. **Screenshots, 3 to 6.** In Raycast, give **Capture Window** a hotkey. Open
-   **Scan Image for Codes** on an image with several codes (the fixture
-   `fixtures/symbology/mixed-code128-qr.png` is one), press the hotkey, tick **Save to Metadata**
-   and capture. Use one wallpaper for all of them, and show no private data. Good subjects: the
-   list with its score tag, the actions panel, the missing-`qrscan` screen. Capture Window writes
-   2000 × 1250 PNG files into `integrations/raycast/metadata/`; commit them there in a pull request
-   of this repository, whose CI runs Raycast's checker on them.
+3. **Screenshots, 3 to 6.** They can only be taken inside Raycast, with its own **Window Capture**:
+   give it a hotkey in Raycast's settings, open the view, press the hotkey, tick **Save to
+   Metadata** and capture. Keep one wallpaper and one appearance for all of them, and show no
+   private data. The command reads the image selected in Finder, so each picture starts there:
+
+   | Picture | Select in Finder | What the window must show |
+   |---|---|---|
+   | 1. Two codes at once | `fixtures/symbology/mixed-code128-qr.png` | `https://qrc-ai.com/76xMa`, QR Code, with the tag **Score 100 · excellent**, and `STOCK-4827`, Code 128 |
+   | 2. The actions | the same image, then ⌘K on the first code | **Copy Text**, **Paste Text**, **Copy All Texts**, **Copy Scan Report** |
+   | 3. A code in a photo | `docs/assets/brand/comfyui-forma.png` | the address on the event pass, QR Code, with the tag **Score 71 · good** |
+   | 4. First use | any image, with **qrscan Path** set to `/nowhere/qrscan` in the preferences | **qrscan is not installed** and the install command. Clear the preference afterwards |
+
+   Window Capture writes 2000 × 1250 PNG files into `integrations/raycast/metadata/`. Commit them
+   there in a pull request of this repository, whose CI runs Raycast's own checker on them.
 4. **Distribution build.** Run `npm run build` in `integrations/raycast` and open the extension
    in Raycast once more, as the checklist asks.
 5. **Fork and branch.** Fork raycast/extensions on GitHub and clone the fork. Then, from this
@@ -137,8 +145,10 @@ written, the Description is the place.
 - **Similar extensions.** Raycast refuses an extension that gives "very similar value" to one
   already in the Store, and several QR code extensions are there. Search the Store for `qr` and
   `barcode` before opening the pull request. The Description names what this one does: image
-  files, 19 formats in one pass, the scan report and the score.
-- **An extra install.** Raycast prefers extensions that need no separate download. `qrscan` stays
-  a separate program because of its license, and it comes from a Homebrew formula pinned by
-  sha256, the route Raycast lists as acceptable. If the reviewers ask for an automatic download,
-  that is a change of this extension, to decide before the next round.
+  files, 20 formats in one pass, the scan report and the score. The closest ones do another job:
+  **QR Code Scanner** reads a code shown on the screen, **Camera Barcode Scanner** reads with the
+  camera, and **ScreenOCR** reads text on the screen and finds codes in it.
+- **An extra install.** Raycast prefers extensions that need no separate download. `qrscan` comes
+  from a Homebrew formula pinned by sha256, the route Raycast lists as acceptable. If the reviewers
+  refuse it, the engine's npm package for browsers, under the same MIT and Apache-2.0 licenses, can
+  run inside the extension: that is a change of this extension, to decide before the next round.

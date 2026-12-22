@@ -27,19 +27,17 @@ panel says the scanner could not start, stop: the next route is a WebView panel,
 | What | Value |
 | --- | --- |
 | Folder | `integrations/photoshop-uxp/dist/`, from the `photoshop-uxp-plugin` artifact of the `integration-photoshop-uxp` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
-| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.3.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
-| Size | 3,344,184 bytes |
-| SHA-256 | `a5bb94b9d3e3bd260a6c58f92c0c7340e1cc71abc22d7cc2f73062618de668bc` |
+| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.4.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
+| Size | 3,368,907 bytes |
+| SHA-256 | `8e3184f4a36e13dbbb66d4fcf8664866c3bb83ee382bd949ee58eb64e0fcaf52` |
 | Contents | 14 files, `manifest.json` first, the four panel icons in `icons/`; no hidden file |
-| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, module SHA-256 `874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef` |
+| Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
 | Host | Photoshop 25.0 or later, manifest version 5 |
 | License | `MIT AND Apache-2.0` as a whole: MIT for the code, Apache-2.0 for the engine's GS1 Barcode Syntax Dictionary material and rxing-derived parts, see [LICENSE-NOTES.md](LICENSE-NOTES.md) |
 
-The ID in `src/manifest.json`, `qrcode-barcode-scanner`, is a placeholder for development. The
-Marketplace takes a plugin only under the ID its Developer Distribution portal generates for the
-listing. Put that ID in `src/manifest.json` in a pull request: the workflow then builds `dist/` with
-it, and this table's size and SHA-256 change (the unit tests say so until they are updated). The
-UXP Developer Tool's **Package** action makes the `.ccx` from that `dist/`.
+The ID in `src/manifest.json`, `23049618`, is the one Adobe's Developer Distribution portal
+generated for the listing. The Marketplace takes the plugin only under that ID, so keep it from one
+version to the next. The UXP Developer Tool's **Package** action makes the `.ccx` from `dist/`.
 
 ## Listing details
 
@@ -51,17 +49,17 @@ UXP Developer Tool's **Package** action makes the `.ccx` from that `dist/`.
 | Categories | required | `Tools & Automation` |
 | Tags | 300 | `QR code, barcode, scanner, QR code reader, barcode reader, Code 128, EAN-13, Data Matrix, packaging, print` |
 | Support email | required | `contact@qrcode-ai.com`, the maintainer address of the repository's package recipes, if the owner confirms it |
-| Help URL | | `https://qrcode-ai-com.github.io/support/` (live after the owner's review) |
-| Privacy Policy URL | | `https://qrcode-ai-com.github.io/privacy/` (live after the owner's review) |
-| Terms of Service URL | | `https://qrcode-ai-com.github.io/terms/` (live after the owner's review) |
+| Help URL | | `https://qrcode-ai-com.github.io/support/` |
+| Privacy Policy URL | | `https://qrcode-ai-com.github.io/privacy/` |
+| Terms of Service URL | | `https://qrcode-ai-com.github.io/terms/` |
 | Purchase method | | Free |
 | Version details | 1000, required | the text below |
 | Supported languages | required | English |
 | Note to Adobe reviewers | 1000, required | the text below |
 
-The three pages on `qrcode-ai-com.github.io` returned 404 on 21 November 2026. Adobe's review
+The three pages on `qrcode-ai-com.github.io` answered 200 on 22 December 2026. Adobe's review
 guidelines ask for privacy and terms URLs that open, and website and support links that open and
-hold valid contact details, so publish them before submitting. The guidelines also ask that the
+hold valid contact details. The guidelines also ask that the
 listing and its materials name no competing product: keep the support page, and any page it links
 to for this plugin, free of other design tools' names. Adobe's Developer Terms of Use ask for an
 end-user license agreement, which the terms page is.
@@ -70,9 +68,9 @@ end-user license agreement, which the terms page is.
 
 > Read every QR code and barcode in your Photoshop document, in a selection, or in an image file from your computer. The panel lists each code with its format, such as QR Code, Code 128, EAN-13 or Data Matrix, and its exact text. Invisible characters are shown by their code point, so you can see them. Type the text you expect, and each code shows whether it matches, character for character, before you send a file to print or publish it. The document is read as you see it, with every visible layer merged, and is never changed. Choose Full to read the most, Fast for clear images or Frame for the quickest scan. The open-source QR Code & Barcode Scanner engine by QR Code AI runs inside the panel, on your computer: your documents and files are not sent anywhere, no link is opened for you, and nothing is kept after you close the panel. The plugin asks for no network access; it only opens the file you choose. It reads 19 formats, among them QR Code, Micro QR Code, Data Matrix, Aztec, PDF417, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39 and ITF. Large documents are read at up to 4096 x 4096 pixels; select an area to read a small code at full size.
 
-**Version details** (version 0.1.3):
+**Version details** (version 0.1.4):
 
-> First version. Scan the document, Scan the selection and Scan an image file read the QR codes and barcodes with the scanner engine 0.13.0, in the plugin's panel. Each code shows its format and exact text, and can be compared with the text you expect. Follows Photoshop's light and dark themes.
+> First version. Scan the document, Scan the selection and Scan an image file read the QR codes and barcodes with the scanner engine 0.14.0, in the plugin's panel. Each code shows its format and exact text, and can be compared with the text you expect. Follows Photoshop's light and dark themes.
 
 ## Media
 
@@ -106,14 +104,13 @@ Paste into **Note to Adobe reviewers**:
    desktop app.
 2. Run the plugin in Photoshop as described in [First, run it in Photoshop](#first-run-it-in-photoshop),
    and take the 1360 x 800 screenshots there.
-3. Publish the help, privacy and terms pages listed above, and confirm the support address.
+3. Open the help, privacy and terms pages listed above once more, and confirm the support address.
 4. In the [Developer Distribution](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/getting-started)
    portal, create the publisher profile on a first submission: the name QR Code AI, the 250 x 250
    logo, the website `https://qrcode-ai.com/`, and, to be listed in the European Union, the trader
    information Adobe asks for.
-5. Create a new Photoshop plugin listing named as above. Copy the plugin ID it generates into
-   `src/manifest.json` in a pull request, and wait for the `integration-photoshop-uxp` workflow to
-   pass on `main`.
+5. Open the draft listing of the plugin ID `23049618`, named as above. Do not create a second one.
+   The `integration-photoshop-uxp` workflow must have passed on `main` for the version you package.
 6. Download `dist/` from that run's `photoshop-uxp-plugin` artifact, check its zip against the
    run's `build/build-receipt.json`, add the folder in the UXP Developer Tool, load it once in
    Photoshop, then choose **Package** to write the `.ccx`.

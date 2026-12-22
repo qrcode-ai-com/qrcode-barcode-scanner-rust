@@ -4,8 +4,9 @@ name: Integration · Raycast
 #
 # `extension` checks the source the way it is developed (type check, ESLint and Prettier with the
 # Raycast config, `ray build` for distribution), then runs its tests with the published qrscan,
-# downloaded and checked by the GitHub Action's installer, on the mixed fixture in the three
-# profiles.
+# installed with Homebrew as the README says, on the mixed fixture in the three profiles, an image
+# with no code and a broken file. No version is written here: each report must name the version
+# that the installed `qrscan --version` prints.
 #
 # `store` writes the folder a pull request to raycast/extensions would carry, with
 # integrations/raycast/scripts/stage-store.py, and checks it the way that repository's CI does: `npm ci`,
@@ -22,7 +23,6 @@ on:
     paths:
       - .github/workflows/integration-raycast.yml
       - integrations/raycast/**
-      - integrations/github-action/src/**
       - scripts/destination-acceptance.py
       - scripts/consumer_truth.py
       - fixtures/consumer-truth.json
@@ -38,9 +38,6 @@ concurrency:
 defaults:
   run:
     shell: bash
-
-env:
-  ENGINE_VERSION: 0.11.0
 
 jobs:
   extension:
@@ -65,9 +62,13 @@ jobs:
       - name: Build for distribution
         working-directory: integrations/raycast
         run: npx ray build --non-interactive --environment dist --output "$RUNNER_TEMP/raycast-build"
-      - name: Install the published qrscan
+      - name: Install the published qrscan as the README says
         id: qrscan
-        run: echo "path=$(node integrations/github-action/src/install-cli.mjs "$RUNNER_TEMP/qrscan" "$ENGINE_VERSION")" >> "$GITHUB_OUTPUT"
+        run: |
+          brew install qrcode-ai-com/tap/qrscan
+          path="$(brew --prefix)/bin/qrscan"
+          "$path" --version
+          echo "path=$path" >> "$GITHUB_OUTPUT"
       - name: Tests, with the published qrscan on the mixed fixture
         working-directory: integrations/raycast
         env:
@@ -136,12 +137,15 @@ jobs:
             "$IMAGE_CHECKER_SHA256" "$scripts/check_raycast_images.py" | shasum -a 256 -c
           python -m pip install --disable-pip-version-check numpy==2.4.6 pillow==13.0.0
           python "$scripts/check_metadata_images.py" "$STORE_DIR"
-      - name: Install the published qrscan
+      - name: Install the published qrscan as the README says
         id: qrscan
         run: |
-          path=$(node integrations/github-action/src/install-cli.mjs "$RUNNER_TEMP/qrscan" "$ENGINE_VERSION")
-          "$path" --version | grep -F "$ENGINE_VERSION"
+          brew install qrcode-ai-com/tap/qrscan
+          path="$(brew --prefix)/bin/qrscan"
+          version=$("$path" --version | sed -n 's/^qrscan \([0-9][0-9.]*\)$/\1/p')
+          test -n "$version"
           echo "path=$path" >> "$GITHUB_OUTPUT"
+          echo "ENGINE_VERSION=$version" >> "$GITHUB_ENV"
       # The build is copied into a new folder, as Raycast installs an extension, and scans the
       # staged copy of the checked fixture in the three profiles.
       - name: Run the built extension on the mixed fixture

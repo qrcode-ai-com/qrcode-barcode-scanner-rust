@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the inspected MCP 0.3.7 adapter in the Official MCP Registry."""
+"""List the inspected MCP 0.4.0 adapter in the Official MCP Registry."""
 
 import argparse
 import base64
@@ -22,10 +22,10 @@ REGISTRY = "https://registry.modelcontextprotocol.io"
 NPM = "https://registry.npmjs.org"
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 SERVER = "io.github.qrcode-ai-com/qrcode-barcode-scanner"
-VERSION = "0.3.7"
-SOURCE_COMMIT = "956e2553e1c04d2150035ce99e1e4efe791df7cf"  # agents-v0.3.7
-SERVER_SHA256 = "a0dca085f18a69d8e1a0c4b524852e709c2afb7fab63692014f84c20661cf966"
-NPM_INTEGRITY = "sha512-15z4gH86sy3wipedRX/yq/y9OK7AVPx/qxww2DJJWPws5/yicNFjIzGjR4PjJZgtoeUnKCDlT9ynLSQC9gs2Hw=="
+VERSION = "0.4.0"
+SOURCE_COMMIT = "cf39ad402323198e070a0ac341f4cc2695c2bd3c"  # agents-v0.4.0
+SERVER_SHA256 = "b95e26b4844d2d7f164996a890947d1ff7a6cd65406150cd97ca09edc013e2c9"
+NPM_INTEGRITY = "sha512-Lq4aOw2BoXTtrCli9AeL3Leiq9AaXgC5ct8xRWY3tcWNizlqwkO1W0c0Kj7o6fcuNOmkRns9K/NO3TYzlZarwA=="
 PUBLISHER_URL = (
     "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.7/"
     "mcp-publisher_linux_amd64.tar.gz"
@@ -104,7 +104,10 @@ def package_metadata():
     source = fetch(raw_url)[1]
     require(hashlib.sha256(source).hexdigest() == SERVER_SHA256, f"server.json digest differs from agents-v{VERSION}")
     manifest = json.loads(source)
-    require(manifest["name"] == SERVER and manifest["version"] == VERSION and manifest["packages"] == [{
+    # mcp-release.py checks the declared settings (environmentVariables) before the npm release.
+    packages = [{key: value for key, value in package.items() if key != "environmentVariables"}
+                for package in manifest["packages"]]
+    require(manifest["name"] == SERVER and manifest["version"] == VERSION and packages == [{
         "registryType": "npm", "registryBaseUrl": NPM, "identifier": PACKAGE,
         "version": VERSION, "transport": {"type": "stdio"},
     }], "server.json does not describe the pinned stdio adapter")

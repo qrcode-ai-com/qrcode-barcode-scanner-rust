@@ -8,7 +8,6 @@
 //   chrome/ edge/ firefox/ safari/               the unpacked extensions
 //   qrcode-barcode-scanner-<target>-<version>.zip  one per store
 //   qrcode-barcode-scanner-source-<version>.zip    the source package for Firefox review
-//   store-assets/                                the icon and logo the store forms ask for
 //   amo-metadata.json                            the Firefox Add-ons listing, for web-ext sign
 //   build-receipt.json                           sizes and SHA-256 of every archive
 //   SHA256SUMS                                   the same hashes, for sha256sum --check
@@ -26,9 +25,8 @@ import {
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeZip } from './bytes.mjs';
-import { ICON_SIZES, drawIcon } from './icons.mjs';
-import { amoMetadata, listingTexts } from './listing.mjs';
-import { HOMEPAGE, TARGETS, manifestFor } from './manifest.mjs';
+import { amoMetadata, firefoxListings, listingTexts } from './listing.mjs';
+import { ICON_SIZES, TARGETS, localesFor, manifestFor } from './manifest.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
@@ -47,7 +45,8 @@ const VENDOR_FILES = [
   'THIRD-PARTY.md',
 ];
 const SOURCE_FILES = [
-  'background.js', 'results.js', 'scanner-worker.js', 'scanner.css', 'scanner.html', 'scanner.js',
+  'background.js', 'i18n.js', 'region.js', 'resources.js', 'results.js', 'scanner-worker.js',
+  'scanner.css', 'scanner.html', 'scanner.js',
 ];
 // The source package holds what a reviewer needs to rebuild and test the store packages. It
 // leaves out SHA256SUMS and the store kits, which quote the hashes of the archives, so that it
@@ -55,7 +54,8 @@ const SOURCE_FILES = [
 // generators rewrite: SOURCE.md is the reviewer's guide.
 const SOURCE_PACKAGE_ROOTS = [
   '.gitattributes', '.gitignore', 'LICENSE', 'SOURCE.md', 'package.json', 'package-lock.json',
-  'listing/PRIVACY.md', 'listing/texts.md', 'scripts', 'src', 'test',
+  'listing/PRIVACY.md', 'listing/assets', 'listing/firefox-translations.json', 'listing/texts.md',
+  'scripts', 'src', 'test',
 ];
 const PINS = 'SHA256SUMS';
 
@@ -133,9 +133,10 @@ QR Code & Barcode Scanner browser extension ${version}.
 The extension is available under the MIT License, and the scanner engine it bundles under
 MIT AND Apache-2.0.
 
-- The extension's own files (\`manifest.json\`, \`background.js\`, \`scanner.*\`, \`results.js\`,
-  \`scanner-worker.js\`, \`icons/\`) are project-authored source under the MIT License in
-  \`LICENSE\`.
+- The extension's own files (\`manifest.json\`, the scripts, the style sheet and the page beside
+  it, and the message catalogs of \`_locales/\`) are project-authored source under the MIT
+  License in \`LICENSE\`.
+- The palm logo in \`icons/\` identifies QR Code AI and remains the publisher's brand asset.
 - \`vendor/qrcode-barcode-scanner-wasm/\` holds files copied unchanged from the published npm
   package ${scanner.name} ${scanner.version}, licensed ${scanner.license}
   (\`vendor/qrcode-barcode-scanner-wasm/LICENSE\` for MIT, \`LICENSE-APACHE-2.0\` for
@@ -156,7 +157,13 @@ export function packageFiles(target, scanner, version, root = HERE) {
   const files = new Map();
   files.set('manifest.json', Buffer.from(json(manifestFor(target, version))));
   for (const name of SOURCE_FILES) files.set(name, readFileSync(join(root, 'src', name)));
-  for (const size of ICON_SIZES) files.set(`icons/icon-${size}.png`, drawIcon(size));
+  for (const size of ICON_SIZES) {
+    files.set(`icons/icon-${size}.png`, readFileSync(join(root, 'src', 'icons', `icon-${size}.png`)));
+  }
+  for (const code of localesFor(target, readdirSync(join(root, 'src', '_locales')).sort())) {
+    const name = `_locales/${code}/messages.json`;
+    files.set(name, readFileSync(join(root, 'src', name)));
+  }
   for (const name of VENDOR_FILES) {
     const bytes = readFileSync(join(scanner.directory, name));
     files.set(`vendor/qrcode-barcode-scanner-wasm/${name}`, bytes);
@@ -228,14 +235,17 @@ export const pinsText = (archives) => [...archives]
  * hash of the same archive. texts.md quotes no hash.
  */
 function writePins(archives, root = HERE) {
-  const old = readPins(join(root, PINS)) ?? new Map();
+  // Without the version: a new version replaces the hash of the one before it.
+  const kind = (path) => path.replace(/-\d+\.\d+\.\d+\.zip$/, '');
+  const old = new Map([...readPins(join(root, PINS)) ?? []]
+    .map(([path, hash]) => [kind(path), hash]));
   writeFileSync(join(root, PINS), pinsText(archives));
   const kits = readdirSync(join(root, 'listing')).filter((name) => name.endsWith('.md'));
   for (const name of kits) {
     const path = join(root, 'listing', name);
     let text = readFileSync(path, 'utf8');
     for (const archive of archives) {
-      const before = old.get(archive.path);
+      const before = old.get(kind(archive.path));
       if (before && before !== archive.sha256) text = text.split(before).join(archive.sha256);
     }
     writeFileSync(path, text);
@@ -276,15 +286,10 @@ function main() {
     archives.push({ target, path: relative(out, path), bytes: zip.length, sha256: sha256(zip),
       files: files.size });
   }
-  // The store forms take their own images: the Chrome Web Store a 128 px icon whose art is 96 px
-  // with 16 px of transparent margin, Edge a 300 px logo.
-  const assets = join(out, 'store-assets');
-  mkdirSync(assets, { recursive: true });
-  writeFileSync(join(assets, 'icon-128.png'), drawIcon(128, 16));
-  writeFileSync(join(assets, 'logo-300.png'), drawIcon(300));
   const license = readFileSync(join(HERE, 'LICENSE'), 'utf8');
+  const texts = listingTexts();
   writeFileSync(join(out, 'amo-metadata.json'),
-    json(amoMetadata(listingTexts(), { license, scanner, homepage: HOMEPAGE })));
+    json(amoMetadata(texts, firefoxListings(texts), { license, scanner })));
   const source = writeZip(sourceFiles(own.version));
   const sourcePath = join(out, `qrcode-barcode-scanner-source-${own.version}.zip`);
   writeFileSync(sourcePath, source);

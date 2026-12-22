@@ -1,23 +1,26 @@
 // SPDX-License-Identifier: MIT
 // Start what a staged plugin tree tells each client to start, and scan the mixed test image.
 //
-//   node check-launch.mjs STAGE OUT [--version 0.13.0]
+//   node check-launch.mjs STAGE OUT [--public]
 //
-// --version is the engine the reviewed MCP launch (distribution/readme-actions.json) brings with
-// it. That launch names the published adapter and moves only after a publication, so the adapter
-// source in integrations/mcp may already be ahead of it. The skill helper runs on the engine its
+// The launches of the stage name one exact version of the MCP server. When npm has that version,
+// npx downloads it from npm, as a user's first start does. When npm does not have it yet, the
+// launches run against rehearsal-registry.mjs, which serves the packed source of integrations/mcp
+// under that version and sends every other request to npm; the receipts then say "rehearsal".
+// --public refuses the rehearsal: run it that way before the plugin repository is released. The
+// expected engine is the one that version depends on. The skill helper runs on the engine its
 // staged SKILL.md pins, which can be another version.
 //
 // For every client configuration (launches.mjs) it starts the server with that exact command,
 // through distribution/acceptance/drivers/mcp-server.mjs, and lets the destination-acceptance
-// contract judge the three profiles. The pinned server also runs once with an allowed directory,
-// through `scan_file`. The skill's helper runs from both of its copies against the engine installed
-// the way SKILL.md says. Last, the npx copy and the engine runtime are removed and every receipt
-// must close as PASS. HOME is a new, empty folder under OUT, so the first start downloads from npm
-// as a user's first start does. Receipts land in OUT/receipts. Exit 0 when all pass, 1 otherwise.
-import { spawnSync } from 'node:child_process';
+// contract judge the three profiles. The server also runs through `scan_file` twice: in an open
+// project with no setting, and with an allowed directory. The skill's helper runs from both of its
+// copies against the engine installed the way SKILL.md says. Last, the npx copy and the engine
+// runtime are removed and every receipt must close as PASS. HOME is a new, empty folder under OUT.
+// Receipts land in OUT/receipts. Exit 0 when all pass, 1 otherwise.
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launches } from './launches.mjs';
@@ -28,10 +31,10 @@ const ACCEPTANCE = join(ENGINE, 'scripts/destination-acceptance.py');
 const NAME = 'qrcode-barcode-scanner';
 
 const args = process.argv.slice(2);
-const at = args.indexOf('--version');
-const version = at === -1 ? '0.13.0' : args.splice(at, 2)[1];
+const at = args.indexOf('--public');
+const publicOnly = at !== -1 && args.splice(at, 1).length === 1;
 if (args.length !== 2) {
-  console.error('usage: node check-launch.mjs STAGE OUT [--version X.Y.Z]');
+  console.error('usage: node check-launch.mjs STAGE OUT [--public]');
   process.exit(2);
 }
 const stage = resolve(args[0]);
@@ -45,7 +48,7 @@ const work = join(out, 'work');
 const receipts = join(out, 'receipts');
 for (const folder of [home, work, receipts]) await mkdir(folder, { recursive: true });
 const env = { ...process.env, HOME: home, npm_config_cache: join(home, '.npm') };
-delete env.QRSCAN_MCP_ALLOWED_DIRECTORIES;
+for (const key of Object.keys(env)) if (key.startsWith('QRSCAN_MCP_')) delete env[key];
 
 function run(command, argv, options = {}) {
   const result = spawnSync(command, argv, { cwd: work, env, encoding: 'utf8', maxBuffer: 64 << 20, ...options });
@@ -57,9 +60,43 @@ const shell = (argv) => argv.map((part) => (/^[\w@%+=:,./-]+$/.test(part) ? part
 
 const image = run('python3', [ACCEPTANCE, 'stage', join(out, 'input')]).stdout.trim();
 if (!existsSync(image)) throw new Error(`the fixture was not staged: ${image}`);
-// The adapter every client configuration starts is the reviewed public launch, not the source.
-const pinned = JSON.parse(await readFile(join(ENGINE, 'distribution/readme-actions.json'), 'utf8')).mcpLaunch.args.at(-1);
+// The adapter the client configurations start (check-manifests.mjs holds them all to one launch).
+const found = await launches(stage);
+const pinned = found['mcp.json'].at(-1);
 const adapter = { name: pinned.slice(0, pinned.lastIndexOf('@')), version: pinned.slice(pinned.lastIndexOf('@') + 1) };
+const released = await onNpm(adapter);
+if (publicOnly && !released) throw new Error(`${pinned} is not on npm: publish the adapter before the plugin`);
+const source = JSON.parse(await readFile(join(ENGINE, 'integrations/mcp/package.json'), 'utf8'));
+if (!released && (source.name !== adapter.name || source.version !== adapter.version)) {
+  throw new Error(`${pinned} is neither on npm nor the source ${source.name}@${source.version}`);
+}
+const version = (released ?? source).dependencies['@qrcode-ai-com/qrcode-barcode-scanner'];
+const registry = released ? undefined : await rehearse();
+if (registry) env.npm_config_registry = registry.url;
+const suffix = released ? '' : ' · rehearsal, not on npm yet';
+console.log(`${pinned} on engine ${version}, ${released ? 'from npm' : 'rehearsed from integrations/mcp'}`);
+
+// The published manifest of one version, or undefined when npm answers 404.
+async function onNpm({ name, version }) {
+  for (let attempt = 1; ; attempt += 1) {
+    const answer = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2f')}/${version}`, { signal: AbortSignal.timeout(30000) }).catch((error) => error);
+    if (answer.status === 200) return answer.json();
+    if (answer.status === 404) return undefined;
+    if (attempt === 3) throw new Error(`npm did not say whether ${name}@${version} exists: ${answer.status ?? answer.message}`);
+    await new Promise((done) => setTimeout(done, 2000 * attempt));
+  }
+}
+async function rehearse() {
+  const child = spawn('node', [join(ENGINE, 'integrations/agent-plugin/test/rehearsal-registry.mjs'), join(ENGINE, 'integrations/mcp'), join(out, 'registry')],
+    { stdio: ['ignore', 'pipe', 'inherit'] });
+  process.once('exit', () => child.kill());
+  const url = await new Promise((done, fail) => {
+    child.stdout.once('data', (chunk) => done(String(chunk).trim()));
+    child.once('exit', (code) => fail(new Error(`the rehearsal registry ended with ${code}`)));
+  });
+  child.unref();
+  return { child, url };
+}
 // The skill helper's own version and engine, from the copy the stage holds.
 const front = /^---\n([\s\S]*?)\n---\n/.exec(await readFile(join(stage, 'skills', NAME, 'SKILL.md'), 'utf8'))?.[1] ?? '';
 const skillVersion = /^ {2}version: "(\d+\.\d+\.\d+)"$/m.exec(front)?.[1];
@@ -71,24 +108,24 @@ async function judge(id, kind, producedBy, reports, extra, engineVersion = versi
   const receipt = join(receipts, `${slug(id)}.json`);
   const judged = run('python3', [ACCEPTANCE, 'reports', '--kind', kind, '--produced-by', producedBy,
     '--fast', join(reports, 'fast.json'), '--frame', join(reports, 'frame.json'), '--full', join(reports, 'full.json'),
-    '--destination', `Agent plugin · ${id}`, '--version', engineVersion, ...extra, '--receipt', receipt]);
+    '--destination', `Agent plugin · ${id}${kind === 'server' ? suffix : ''}`, '--version', engineVersion, ...extra, '--receipt', receipt]);
   results.push({ id, receipt, judged: judged.status === 0, note: judged.stderr.trim() || judged.stdout.trim() });
 }
 
 // 1. Every client configuration, with the command it holds, through scan_image.
-const found = await launches(stage);
-const names = [...Object.keys(found), 'scan-file', 'skill helper', 'skill helper · Junie copy'].map(slug);
+const names = [...Object.keys(found), 'scan-file-project', 'scan-file-folder', 'skill helper', 'skill helper · Junie copy'].map(slug);
 if (new Set(names).size !== names.length) throw new Error(`two routes would share a receipt name: ${names.join(', ')}`);
 for (const [id, argv] of Object.entries(found)) {
   const reports = join(out, 'reports', slug(id));
+  const began = Date.now();
   const started = run('node', [DRIVER, image, reports, '--', ...argv]);
-  process.stdout.write(`${id}\n${started.stdout}`);
+  process.stdout.write(`${id} · ${((Date.now() - began) / 1000).toFixed(1)} s with three scans\n${started.stdout}`);
   if (started.status !== 0) {
     results.push({ id, judged: false, note: started.stderr.trim().split('\n').slice(0, 6).join(' | ') });
     continue;
   }
   const server = JSON.parse(await readFile(join(reports, 'server.json'), 'utf8'));
-  if (server.serverInfo?.version !== adapter.version || !server.tools.includes('scan_image') || server.tools.includes('scan_file')) {
+  if (server.serverInfo?.version !== adapter.version || !server.tools.includes('scan_image') || !server.tools.includes('scan_file')) {
     results.push({ id, judged: false, note: `server ${JSON.stringify(server.serverInfo)} listed ${server.tools.join(', ')}` });
     continue;
   }
@@ -97,15 +134,23 @@ for (const [id, argv] of Object.entries(found)) {
     ['--identifier', pinned, '--url', `https://www.npmjs.com/package/${adapter.name}/v/${adapter.version}`, '--install', shell(argv)]);
 }
 
-// 2. The same server with one allowed directory, through scan_file.
-{
-  const id = 'mcp.json · scan_file in an allowed directory';
-  const reports = join(out, 'reports', 'scan-file');
-  const started = run('node', [DRIVER, image, reports, '--tool', 'scan_file', '--', ...found['mcp.json']],
-    { env: { ...env, QRSCAN_MCP_ALLOWED_DIRECTORIES: dirname(image) } });
+// 2. The same server through scan_file: in an open project with no setting, then in a folder that
+//    is no project, with that folder allowed.
+const project = join(work, 'project');
+await mkdir(join(project, '.git'), { recursive: true });
+const inside = join(project, 'mixed-code128-qr.png');
+await copyFile(image, inside);
+const fileRoutes = {
+  'scan-file-project': { id: 'mcp.json · scan_file in the open project', file: inside, cwd: project, setting: {} },
+  'scan-file-folder': { id: 'mcp.json · scan_file in an allowed directory', file: image, cwd: work, setting: { QRSCAN_MCP_ALLOWED_DIRECTORIES: dirname(image) } },
+};
+for (const [folder, { id, file, cwd, setting }] of Object.entries(fileRoutes)) {
+  const reports = join(out, 'reports', folder);
+  const started = run('node', [DRIVER, file, reports, '--tool', 'scan_file', '--', ...found['mcp.json']], { cwd, env: { ...env, ...setting } });
   process.stdout.write(`${id}\n${started.stdout}`);
   if (started.status === 0) {
-    await judge(id, 'server', `QRSCAN_MCP_ALLOWED_DIRECTORIES=${dirname(image)} node mcp-server.mjs --tool scan_file -- ${shell(found['mcp.json'])}`,
+    const words = Object.entries(setting).map(([key, value]) => `${key}=${value} `).join('');
+    await judge(id, 'server', `${words}node mcp-server.mjs --tool scan_file -- ${shell(found['mcp.json'])}`,
       reports, ['--identifier', pinned, '--url', `https://www.npmjs.com/package/${adapter.name}/v/${adapter.version}`, '--install', shell(found['mcp.json'])]);
   } else {
     results.push({ id, judged: false, note: started.stderr.trim().split('\n').slice(0, 6).join(' | ') });
@@ -157,4 +202,5 @@ for (const result of results) {
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${result.id}${result.note ? ` · ${result.note}` : ''}`);
 }
 console.log(`${results.length - failures}/${results.length} routes pass; receipts in ${receipts}`);
+registry?.child.kill();
 process.exit(failures ? 1 : 0);

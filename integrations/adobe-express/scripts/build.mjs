@@ -5,7 +5,7 @@
 //
 // Run `npm ci` first. Writes:
 //   dist/                         the add-on as Adobe Express loads it: manifest.json at the root,
-//                                 the panel (index.html, index.js, image.js, results.js,
+//                                 the panel (index.html, index.js, image.js, results.js, i18n.js, messages.js, regions.js, regions-data.js, panel-palm.png,
 //                                 styles.css), scanner-worker.js with the engine inlined by
 //                                 integrations/wasm-inline, and the license files
 //   build/qrcode-barcode-scanner-adobe-express-<version>.zip
@@ -24,7 +24,7 @@ export const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SDK_URL = 'https://express.adobe.com/static/add-on-sdk/sdk.js';
 // Adobe's limit for an add-on package.
 export const ZIP_LIMIT = 50 * 1024 * 1024;
-const PANEL_FILES = ['index.html', 'index.js', 'image.js', 'results.js', 'styles.css'];
+const PANEL_FILES = ['index.html', 'index.js', 'image.js', 'results.js', 'i18n.js', 'messages.js', 'regions.js', 'regions-data.js', 'styles.css'];
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -76,7 +76,7 @@ Apache-2.0, in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md
 
 | Files | What they are | License |
 | --- | --- | --- |
-| index.html, index.js, image.js, results.js, styles.css, manifest.json | the add-on's panel | MIT, in LICENSE-MIT.txt |
+| index.html, index.js, image.js, results.js, i18n.js, messages.js, regions.js, regions-data.js, panel-palm.png, styles.css, manifest.json | the add-on's panel | MIT, in LICENSE-MIT.txt |
 | scanner-worker.js | the add-on's worker code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
 
 The engine is the published npm package ${inline.package} ${inline.version}. Its WebAssembly
@@ -98,9 +98,11 @@ export async function packageFiles() {
   const version = own().version;
   const manifestText = readFileSync(join(HERE, 'src', 'manifest.json'), 'utf8');
   const manifest = JSON.parse(manifestText);
+  if ('name' in manifest) throw new BuildError('Keep the public name in the listing and the panel. Omit the optional development name.');
   if (manifest.version !== version) throw new BuildError(`manifest.json is ${manifest.version}, package.json ${version}`);
   if (manifest.manifestVersion !== 2) throw new BuildError('manifest.json must use manifestVersion 2');
   const files = new Map([['manifest.json', Buffer.from(manifestText)]]);
+  files.set('panel-palm.png', readFileSync(join(HERE, 'listing', 'icon-144.png')));
   for (const name of PANEL_FILES) files.set(name, readFileSync(join(HERE, 'src', name)));
   const { code, inline } = await bundleWorker();
   if (inline.license !== 'MIT AND Apache-2.0') {
@@ -133,7 +135,7 @@ export function checkFiles(files) {
   for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     if (!files.has(match[1])) throw new BuildError(`index.html refers to ${match[1]}, which is not in the package`);
   }
-  for (const name of ['index.js', 'image.js', 'results.js']) {
+  for (const name of ['index.js', 'image.js', 'results.js', 'i18n.js', 'messages.js', 'regions.js', 'regions-data.js']) {
     const code = files.get(name).toString('utf8');
     for (const match of code.matchAll(/^import\b[^;]*?from '([^']+)';/gms)) {
       const target = match[1];

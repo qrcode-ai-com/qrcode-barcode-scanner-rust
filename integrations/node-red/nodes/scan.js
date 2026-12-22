@@ -59,11 +59,16 @@ module.exports = function register(RED) {
         msg.payload = report;
         msg.texts = summary.texts;
         msg.codes = summary.codes;
-        node.status({
-          fill: 'green',
-          shape: 'dot',
-          text: summary.count === 0 ? 'no code' : `${summary.count} code${summary.count === 1 ? '' : 's'}`,
-        });
+        const found = summary.count === 0 ? 'no code' : `${summary.count} code${summary.count === 1 ? '' : 's'}`;
+        // A scan the time budget ended early can miss a code: the status, the log and the message say
+        // so. msg.complete belongs to the join node.
+        if (summary.warning) {
+          msg.scanWarning = summary.warning;
+          node.warn(summary.warning, msg);
+        } else delete msg.scanWarning;
+        node.status(summary.complete
+          ? { fill: 'green', shape: 'dot', text: found }
+          : { fill: 'yellow', shape: 'dot', text: `${found}, time budget reached` });
         send(msg);
         done();
       } catch (error) {

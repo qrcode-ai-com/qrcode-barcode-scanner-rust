@@ -7,11 +7,11 @@ The module is public in the [Joomla Extensions Directory](https://extensions.joo
 Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so the package is released first and merged second.
 
 1. In the pull request of the new version, wait for a green [integration-joomla](../../.github/workflows/integration-joomla.yml) run and download its package artifact. Its SHA-256 must be the one in the pull request's `updates.xml`.
-2. Create the GitHub release `joomla-v0.1.5` on the pull request's head commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
+2. Create the GitHub release `joomla-v0.1.6` on the pull request's head commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
 3. Check the public file. This must print the SHA-256 of `updates.xml`:
 
    ```sh
-   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.5/pkg_qrcodebarcodescanner-0.1.5.zip | shasum -a 256
+   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.6/pkg_qrcodebarcodescanner-0.1.6.zip | shasum -a 256
    ```
 
 4. Merge the pull request. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
@@ -21,8 +21,8 @@ Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file m
 
 | | Value |
 | --- | --- |
-| File | `pkg_qrcodebarcodescanner-0.1.5.zip`, 1,134,435 bytes |
-| SHA-256 | `904c6e26716ff565716864cf5cf836032a02876c820273a5a01b2aae614c80c5` |
+| File | `pkg_qrcodebarcodescanner-0.1.6.zip`, 1,134,448 bytes |
+| SHA-256 | `2de1669c061c1fae6de52d546d6e5c2e998bbb3a0327bf3ec30120b7b6a2f464` |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 (`MIT AND Apache-2.0`), module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
 | Joomla | 5.4 with PHP 8.1 or later, and 6 with PHP 8.3 or later |
 
@@ -35,18 +35,23 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Extension name | `QR Code & Barcode Scanner` |
 | Category | Mobile › QR Code |
 | Includes | Module (site), in a package |
-| Version | `0.1.5` |
+| Version | `0.1.6` |
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
 | Licence | GPLv3 or later, as the package's manifests and PHP files say |
+| Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
+| Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/` |
-| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.5/pkg_qrcodebarcodescanner-0.1.5.zip` |
+| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.6/pkg_qrcodebarcodescanner-0.1.6.zip` |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Demo link | none |
 | Developer backlink | One optional link to the developer, off by default, removable in the module settings |
 | Upload | the verified ZIP |
 | Logo and images | [icon-256x256.png](listing-assets/icon-256x256.png), [module-visitor.png](listing-assets/module-visitor.png), [module-settings.png](listing-assets/module-settings.png) |
+
+The public entry links to the `Install` and `Licensing` headings of the README. Keep both headings, or
+edit the entry when one changes.
 
 ### Short description
 
@@ -58,7 +63,7 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 >
 > The image never leaves the visitor's device. The scanner is a file of the module, served by your own site and run in the visitor's browser. The module calls no other server, sets no cookie, stores nothing in your database and collects no data.
 >
-> It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
+> It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
 >
 > Place the module in any position from Content > Site Modules. Its settings choose the first profile, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with a button, and is never opened by itself.
 >

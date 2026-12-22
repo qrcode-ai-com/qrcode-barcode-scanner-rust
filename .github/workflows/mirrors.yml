@@ -1,0 +1,96 @@
+name: Release mirrors
+
+# scripts/mirror-release.py on the real public release: the container image copied from GHCR into a
+# registry of this job, the release files downloaded and compared, the repository pushed into a
+# bare one. Each difference it must refuse is then made on purpose. No login, no secret, and
+# nothing leaves the runner: a person runs the script for GitLab, Quay and SourceForge
+# (distribution/{gitlab,quay,sourceforge}/LISTING.md).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/mirrors.yml
+      - scripts/mirror-release.py
+      - distribution/gitlab/**
+      - distribution/quay/**
+      - distribution/sourceforge/**
+      - distribution/docker/*/published.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirrors-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # registry:3 (distribution/distribution), its multi-platform index.
+  REGISTRY_IMAGE: docker.io/library/registry@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
+  ORAS_VERSION: 1.4.0
+  ORAS_SHA256: d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
+
+jobs:
+  copy:
+    name: Copy the public release and refuse a difference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/mirror-release.py --self-test
+      - name: Install oras from its release archive, checked by sha256
+        run: |
+          set -euo pipefail
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/oras.tar.gz" \
+            "https://github.com/oras-project/oras/releases/download/v$ORAS_VERSION/oras_${ORAS_VERSION}_linux_amd64.tar.gz"
+          echo "$ORAS_SHA256  $RUNNER_TEMP/oras.tar.gz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/oras"
+          tar -xzf "$RUNNER_TEMP/oras.tar.gz" -C "$RUNNER_TEMP/oras" oras
+          echo "$RUNNER_TEMP/oras" >> "$GITHUB_PATH"
+      - name: The container image, into a registry of this job
+        run: |
+          set -euo pipefail
+          docker run --detach --rm --name mirror --publish 127.0.0.1:5055:5000 "$REGISTRY_IMAGE"
+          for _ in $(seq 30); do curl -fsS http://127.0.0.1:5055/v2/ > /dev/null && break; sleep 1; done
+          mirror=127.0.0.1:5055/qrcode-ai-com/qrcode-barcode-scanner
+          python3 scripts/mirror-release.py image --to "$mirror"
+          # A second copy finds the image in place and compares it again.
+          python3 scripts/mirror-release.py image --to "$mirror"
+          # The version tag on one platform's manifest: another image under the same tag.
+          version=$(oras repo tags --plain-http "$mirror")
+          single=$(oras manifest fetch --plain-http "$mirror:$version" | python3 -c 'import json, sys; print(json.load(sys.stdin)["manifests"][0]["digest"])')
+          oras cp --no-tty --from-plain-http --to-plain-http "$mirror@$single" "127.0.0.1:5055/moved:$version"
+          status=0
+          python3 scripts/mirror-release.py image --to 127.0.0.1:5055/moved 2> refused.txt || status=$?
+          cat refused.txt
+          test "$status" -eq 1
+          grep -F 'a published tag is never moved' refused.txt
+          docker stop mirror
+      - name: The release files, compared again from a folder
+        run: |
+          set -euo pipefail
+          python3 scripts/mirror-release.py files --out "$RUNNER_TEMP/files"
+          (cd "$RUNNER_TEMP/files" && sha256sum --check --strict ./*-SHA256SUMS)
+          python3 scripts/mirror-release.py files --check "file://$RUNNER_TEMP/files"
+          for archive in "$RUNNER_TEMP"/files/*-x86_64-unknown-linux-gnu.tar.gz; do printf 'x' >> "$archive"; done
+          status=0
+          python3 scripts/mirror-release.py files --check "file://$RUNNER_TEMP/files" 2> refused.txt || status=$?
+          cat refused.txt
+          test "$status" -eq 1
+          grep -F 'x86_64-unknown-linux-gnu.tar.gz is' refused.txt
+      - name: The repository, into a bare one
+        run: |
+          set -euo pipefail
+          git init --quiet --bare "$RUNNER_TEMP/mirror.git"
+          python3 scripts/mirror-release.py repository --to "$RUNNER_TEMP/mirror.git"
+          git -C "$RUNNER_TEMP/mirror.git" update-ref refs/heads/own refs/heads/main
+          status=0
+          python3 scripts/mirror-release.py repository --to "$RUNNER_TEMP/mirror.git" --check 2> refused.txt || status=$?
+          cat refused.txt
+          test "$status" -eq 1
+          grep -F 'refs/heads/own is not a ref this script sends' refused.txt

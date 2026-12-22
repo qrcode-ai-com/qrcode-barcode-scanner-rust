@@ -1,6 +1,6 @@
 # Zapier listing
 
-State on 21 November 2026: built and tested from this folder, **not pushed to Zapier**. No Zapier
+State on 21 December 2026: built and tested from this folder, **not pushed to Zapier**. No Zapier
 account, integration or version exists for it yet. Every step below is the owner's: an account,
 a sign-in, a push to Zapier and a form sent to Zapier are not done by automation.
 
@@ -20,7 +20,7 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | 3.1 | You own or may use every API the integration calls. | It calls no API: it downloads the image the user maps, then scans it inside the step. Met. |
 | 3.2 | You own or may use every mark. | QR Code AI is the owner's brand. No Zapier mark in the name. Met. |
 | 4.2 | HTTPS for every endpoint. | No endpoint of its own. An image URL the user maps may be `http`; the action accepts it, as a file field does. Met, to confirm with the reviewer. |
-| 5.1 | The app is publicly launched, not beta. | qrcode-ai.com is live. The scanner pages it would link to (`/en-US/qr-code-scanner/integrations/zapier` and the barcode one) answered 404 on 21 November 2026. **Wait for those pages.** |
+| 5.1 | The app is publicly launched, not beta. | qrcode-ai.com is live. So are the [QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/zapier) and the [barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/zapier). Met. |
 | 5.2 | The app's API is documented, with links in the submission. | No API. The documentation is this folder's README and the engine repository. Reviewer's call. |
 | 5.3 | Every action tested in a Zap that is on, with a successful run kept in the history. | The owner's test Zaps, below. |
 | 5.7, 5.8 | English, platform naming conventions. | Action **Scan Image**, noun Image, description in the present tense. `zapier-platform validate --fail-for-publishing` reports 28 checks passed, no publishing task and no warning. Met. |
@@ -42,13 +42,12 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | Audience | `private` first; `global` only after the decision above |
 | Role | `employee` (the integration's owner works for QR Code AI) |
 | Action | Scan Image (`scan_image`), noun Image |
-| Privacy policy | `https://qrcode-ai-com.github.io/privacy/` (live after the owner's review) |
-| Terms of service | `https://qrcode-ai-com.github.io/terms/` (live after the owner's review) |
-| Support | `https://qrcode-ai-com.github.io/support/` (live after the owner's review) |
+| Privacy policy | `https://qrcode-ai-com.github.io/privacy/` |
+| Terms of service | `https://qrcode-ai-com.github.io/terms/` |
+| Support | `https://qrcode-ai-com.github.io/support/` |
 | Documentation | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/zapier` |
 
-The three `qrcode-ai-com.github.io` addresses answered 404 on 21 November 2026. Give them only
-where a form asks for them, and only once they are live.
+Give the three `qrcode-ai-com.github.io` addresses only where a form asks for them.
 
 ## Owner's steps
 
@@ -112,8 +111,7 @@ if the reviewer still wants one.
 
 ### 6. Publishing form (public listing only)
 
-Only after the decision on rules 2.1, 2.2 and 7.1, and once the scanner pages of qrcode-ai.com and
-the three `qrcode-ai-com.github.io` pages are live:
+Only after the decision on rules 2.1, 2.2 and 7.1:
 
 1. `npx zapier-platform promote 0.1.0`, which makes 0.1.0 the version new Zaps use.
 2. In the developer site, open the integration's publishing page and start the request.

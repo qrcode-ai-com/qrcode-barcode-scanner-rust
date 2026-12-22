@@ -398,7 +398,7 @@ def self_test():
         return change
 
     refused("an organisation owner", broken(manifest_with(owner="qrcode-ai")), "owner")
-    refused("an AGPL engine dependency",
+    refused("an engine dependency",
             broken(manifest_with(dependencies={"@raycast/api": "2.13.1", "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.11.0"})),
             "bundles no engine package")
     refused("a range instead of a pin", broken(manifest_with(dependencies={"@raycast/api": "^2.13.1"})), "exact version")

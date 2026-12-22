@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Læser til QR-koder og stregkoder"
+  },
+  "extensionDescription": {
+    "message": "Læs QR-koder og stregkoder i billeder direkte i browseren. Se adressen, før du åbner et link."
+  },
+  "scanMenu": {
+    "message": "Scan dette billede"
+  },
+  "openTab": {
+    "message": "Åbn i en fane"
+  },
+  "image": {
+    "message": "Billede"
+  },
+  "allow": {
+    "message": "Tillad adgang"
+  },
+  "dropHint": {
+    "message": "Træk et billede hertil, eller indsæt et skærmbillede."
+  },
+  "choose": {
+    "message": "Vælg et billede"
+  },
+  "mode": {
+    "message": "Scanningstilstand"
+  },
+  "full": {
+    "message": "Grundig"
+  },
+  "fast": {
+    "message": "Hurtig"
+  },
+  "frame": {
+    "message": "Hurtigst"
+  },
+  "loading": {
+    "message": "Indlæser…"
+  },
+  "report": {
+    "message": "Fuld rapport"
+  },
+  "privacy": {
+    "message": "Koderne i billederne aflæses i denne browser. Intet uploades."
+  },
+  "scanner": {
+    "message": "Scanner"
+  },
+  "guide": {
+    "message": "Vejledning"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Stregkode"
+  },
+  "copy": {
+    "message": "Kopiér tekst"
+  },
+  "copied": {
+    "message": "Kopieret"
+  },
+  "copyError": {
+    "message": "Kopiering mislykkedes. Markér teksten."
+  },
+  "raw": {
+    "message": "Kopiér rå bytes"
+  },
+  "openLink": {
+    "message": "Åbn i en ny fane"
+  },
+  "checkLink": {
+    "message": "Tjek adressen, før du åbner linket."
+  },
+  "hiddenChars": {
+    "message": "Usynlige tegn er markeret. Når du kopierer, får du den oprindelige tekst."
+  },
+  "lossy": {
+    "message": "Nogle bytes kan ikke vises. Kopiér de rå bytes."
+  },
+  "scanning": {
+    "message": "Scanner…"
+  },
+  "found": {
+    "message": "Fundne koder"
+  },
+  "empty": {
+    "message": "Ingen kode fundet."
+  },
+  "inconclusive": {
+    "message": "Scanningen blev ikke fuldført. Prøv en grundig scanning."
+  },
+  "readError": {
+    "message": "Billedet kan ikke læses. Gem det, og træk det hertil."
+  },
+  "permission": {
+    "message": "Tillad adgang til billeder på dette websted, eller gem billedet, og træk det hertil."
+  },
+  "denied": {
+    "message": "Adgang nægtet."
+  },
+  "expired": {
+    "message": "Anmodningen er udløbet. Scan billedet igen."
+  },
+  "large": {
+    "message": "Billedet er større end 32 MB."
+  },
+  "loadError": {
+    "message": "Scanneren kunne ikke indlæses. Åbn udvidelsen igen."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Tekst"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Placering"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Betalingsadresse"
+  },
+  "event": {
+    "message": "Kalenderbegivenhed"
+  },
+  "uiLocale": {
+    "message": "da"
+  }
+}

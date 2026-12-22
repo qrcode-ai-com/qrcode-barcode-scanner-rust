@@ -44,7 +44,7 @@ Add a QR code and barcode scanner to a Joomla page. A visitor chooses an image o
 
 You need Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
 
-1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.5/pkg_qrcodebarcodescanner-0.1.5.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
+1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.6/pkg_qrcodebarcodescanner-0.1.6.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
 2. In the Joomla administrator, open **System › Install › Extensions** and drop the zip under **Upload Package File**.
 3. Open **Content › Site Modules** and open **QR Code & Barcode Scanner**. Choose a **Position** (for the Cassiopeia template, `main-top` is above the article), set **Status** to **Published**, choose the pages under **Menu Assignment**, then **Save & Close**.
 
@@ -108,7 +108,7 @@ To check one image without a site, open the [online QR code scanner](https://qrc
 
 - QR: QR Code, Micro QR Code, rMQR Code
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
-- Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, Telepen
+- Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
 The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
@@ -119,6 +119,7 @@ Open **System › Manage › Extensions**, search for **QR Code & Barcode Scanne
 
 ## What changed
 
+- **0.1.6**: the page shows `GS1 DataBar Limited` for that format, which had its technical name.
 - **0.1.5**: engine 0.14.0.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: the optional credit line has a single link.
@@ -136,7 +137,7 @@ npm run inspect
 npm test
 ```
 
-`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.5.zip` and the update file [updates.xml](updates.xml), which holds its SHA-256. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, then uninstalls it.
+`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.6.zip` and the update file [updates.xml](updates.xml), which holds its SHA-256. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, then uninstalls it.
 
 ## Licensing
 

@@ -2,8 +2,8 @@
 
 The Wasmer package `qrcode-ai-com/qrcode-barcode-scanner` holds one WebAssembly module,
 `qrscan.wasm`: the `qrscan` command of the QR Code & Barcode Scanner, compiled for the
-`wasm32-wasip1` target from the source of engine tag `v0.13.0`, commit
-`fd5df49c1a10168c867a337c5834b57b718274f0` of
+`wasm32-wasip1` target from the source of engine tag `v0.14.0`, commit
+`2cf442052d9c0da247a7e80f6f87db4a28c0314a` of
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>.
 
 ## The module
@@ -12,26 +12,26 @@ That source is licensed under **`MIT AND Apache-2.0`**, both at once, and so are
 the package: the MIT License for the project-authored source, and the Apache License 2.0 for the
 GS1 Barcode Syntax Dictionary the engine holds, the tables and checks generated or rewritten
 from it, and two parts of its reader that derive from rxing, a Rust port of ZXing. The package
-carries the same license and notice texts as the qrscan 0.13.0 release archives, byte for byte:
+carries the same license and notice texts as the qrscan 0.14.0 release archives, byte for byte:
 
 - `LICENSE`, at the root of the package: the MIT text. It is the package's license file.
 - `notices/LICENSE-APACHE-2.0`: the Apache-2.0 text.
 - `notices/NOTICE`: the GS1 notice, which names the GS1 material and how it was modified.
 - `notices/THIRD-PARTY.md`: the notices of the reader code derived from rxing.
-- `notices/LICENSING.md`: the licensing guide of the 0.13.0 source, which explains how the two
+- `notices/LICENSING.md`: the licensing guide of the 0.14.0 source, which explains how the two
   licenses apply. Its link to `LICENSE` points to the file at the root of the package.
 
 The corresponding source is the tag above:
 
-<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.13.0>
+<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0>
 
 `notices/SOURCE.json` records that revision, the target, the Rust release that compiled the
 module and the sha256 of every file of the package. The build command is in the README of
 `distribution/wasmer` in that repository, and the workflow `.github/workflows/wasmer.yml` runs it.
 
 The module is a new build of that source for a new target. It is not one of the files published
-for 0.13.0, which keep their own bytes. Earlier engine releases keep their own licenses: 0.12.0 to
-0.12.3 were MIT, and releases through 0.11.0 were AGPL-3.0-or-later.
+for 0.14.0, which keep their own bytes. Earlier engine releases keep the
+licenses they shipped with.
 
 ## Code the module contains
 

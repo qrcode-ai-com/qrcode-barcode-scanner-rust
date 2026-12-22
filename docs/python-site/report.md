@@ -9,6 +9,7 @@ myst:
 `scan()` and `scan_frame()` return a plain `dict` with five keys:
 
 ```sh
+python -m pip install qrcode-barcode-scanner
 curl -fsSL -o label.png \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
 ```

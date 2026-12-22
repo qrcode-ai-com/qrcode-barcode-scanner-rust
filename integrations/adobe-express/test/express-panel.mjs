@@ -45,7 +45,7 @@ const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = '874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef';
+const WASM_SHA256 = 'f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb';
 const SDK_URL = 'https://express.adobe.com/static/add-on-sdk/sdk.js';
 const ORIGIN = 'https://addon.example.com';
 const PANEL = { width: 320, height: 640 };
@@ -77,7 +77,7 @@ function sdkModule() {
   const files = Object.fromEntries(Object.entries(pages).map(([name, bytes]) => [name, bytes.toString('base64')]));
   return `const files = ${JSON.stringify(files)};
 const bytes = (name) => Uint8Array.from(atob(files[name]), (c) => c.charCodeAt(0));
-const host = { renditions: [], events: [], theme: [], pages: ['mixed.png'], current: 0, fail: null };
+const host = { renditions: [], events: [], theme: [], locale: [], pages: ['mixed.png'], current: 0, fail: null };
 window.__host = host;
 const constants = {
   Range: { currentPage: 'currentPage', entireDocument: 'entireDocument', specificPages: 'specificPages' },
@@ -86,7 +86,7 @@ const constants = {
 };
 const app = {
   ui: { theme: 'light', locale: 'en-US' },
-  on(name, listener) { host.events.push(name); if (name === 'themechange') host.theme.push(listener); },
+  on(name, listener) { host.events.push(name); if (name === 'themechange') host.theme.push(listener); if (name === 'localechange') host.locale.push(listener); },
   document: {
     async createRenditions(options, intent) {
       host.renditions.push({ options: { ...options }, intent });
@@ -98,13 +98,14 @@ const app = {
   },
 };
 host.setTheme = (theme) => { app.ui.theme = theme; for (const listener of host.theme) listener({ theme }); };
+host.setLocale = (locale) => { app.ui.locale = locale; for (const listener of host.locale) listener({ locale }); };
 export default { ready: Promise.resolve(), app, constants };
 `;
 }
 
 // ------------------------------------------------------------------ the page
 
-const browser = await chromium.launch({ headless: !headed });
+const browser = await chromium.launch({ headless: !headed, channel: option('--channel', undefined) });
 const context = await browser.newContext({ viewport: PANEL, deviceScaleFactor: 2 });
 const requests = { files: [], sdk: 0, outside: [] };
 await context.route(/.*/, async (route) => {
@@ -176,10 +177,10 @@ mkdirSync(out, { recursive: true });
 mkdirSync(shots, { recursive: true });
 
 // ------------------------------------------------------------------ load
-await page.waitForSelector('#about[data-engine-version="0.13.0"]', { state: 'attached', timeout: 60000 });
+await page.waitForSelector('#about[data-engine-version="0.14.0"]', { state: 'attached', timeout: 60000 });
 await page.waitForSelector('#result[data-state="ready"]', { state: 'attached' });
 const about = await page.evaluate(() => ({ ...document.querySelector('#about').dataset }));
-check('load: the worker starts the engine from the package', about.engineVersion === '0.13.0'
+check('load: the worker starts the engine from the package', about.engineVersion === '0.14.0'
   && about.wasmSha256 === WASM_SHA256, JSON.stringify(about));
 check('load: the buttons are enabled once the engine is ready', !(await page.isDisabled('#scan-page'))
   && !(await page.isDisabled('#scan-document')) && !(await page.isDisabled('#file')));
@@ -212,6 +213,14 @@ const badges = await page.evaluate(() => [...document.querySelectorAll('.detecti
   row.querySelector('.badge')?.textContent ?? '']).sort());
 check('expected: one code matches the expected text and the other differs', same(badges,
   [['code128', 'Matches'], ['qr_code', 'Differs']]), JSON.stringify(badges));
+await page.evaluate(() => window.__host.setLocale('fr-CA'));
+check('locale: switching the host language retains the comparison', await page.locator('.match').textContent() === 'Identique'
+  && await page.locator('#expected').inputValue() === 'STOCK-4827');
+await page.selectOption('#language', 'ar-AE');
+await page.evaluate(() => window.__host.setLocale('en-US'));
+check('locale: a manual override persists and changes direction', await page.locator('html').getAttribute('dir') === 'rtl');
+await page.selectOption('#language', '');
+check('locale: automatic mode returns to the host language', await page.locator('html').getAttribute('lang') === 'en');
 await page.screenshot({ path: join(shots, 'panel-light.png'), fullPage: true });
 await page.evaluate(() => window.__host.setTheme('dark'));
 const theme = await page.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);

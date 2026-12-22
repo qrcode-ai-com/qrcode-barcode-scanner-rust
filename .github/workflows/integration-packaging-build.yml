@@ -232,6 +232,12 @@ jobs:
           docker run --rm -i -e SOURCE_URL -e SOURCE_SHA256 -e VERSION -e CODES -e READ_CODES \
             -v "$PWD:/repo:ro" opensuse/tumbleweed bash -euo pipefail <<'BUILD'
           # A rolling distribution: move the whole image to one snapshot before installing.
+          # Only the download of the repository index is tried again, for a mirror that times out.
+          for attempt in 1 2 3; do
+            if zypper --non-interactive refresh; then break; fi
+            echo "::warning::the openSUSE mirror did not answer (attempt $attempt of 3)"
+            sleep 30
+          done
           zypper --non-interactive dup --no-recommends
           zypper --non-interactive install --no-recommends rpm-build cargo-packaging cargo rust gcc \
             curl gzip tar zstd jq

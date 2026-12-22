@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// A PNG writer for the test images and the listing icon: 8-bit RGBA, one IDAT, no filter.
+// A PNG writer for the test images: 8-bit RGBA, one IDAT, no filter.
 import { crc32, deflateSync } from 'node:zlib';
 
 function chunk(type, data) {

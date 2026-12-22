@@ -6,33 +6,36 @@ description: "Machine-first integration: the schema, the goldens, the loop."
 This page is written for LLM agents and automated pipelines (Nika
 workflows, CI bots) consuming the scanner.
 
-## Published agent integrations
+## Give an agent the scanner
 
-The [MCP stdio adapter 0.3.7](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.3.7)
-reuses the published scanner 0.13.0, licensed `MIT AND Apache-2.0`, whose reports carry score
-contract 6. Since 0.3.3, a `scan_image` or
-`scan_file` call that names no `profile` runs `fast`; up to 0.3.2 it ran
-`frame`, so pass `profile` when your pipeline depends on one. The
-[ClawHub skill 0.2.4](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner)
-and [OpenClaw bundle 0.2.6](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner)
-reuse the published scanner 0.12.3, under MIT; the skill 0.2.5, on scanner 0.13.0, is published as
-files on the [agents-v0.3.7 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.3.7), and it and the
-bundle 0.2.7 are prepared for ClawHub.
-See the
-[distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/README.md)
-for installation and exact qualification scope. Adapter 0.3.7 was installed
-from npm and tested on Linux x64 with Node.js 22/24 in its release run. The skill and bundle 0.2.0
-were installed and exercised through OpenClaw 2026.11.1 on macOS ARM64; that
-bundle pins MCP 0.2.0, bundle 0.2.1 sets up MCP 0.3.2, and bundles 0.2.2 and 0.2.3 set up MCP 0.3.3.
-Bundles 0.2.4, 0.2.5 and 0.2.6 set up MCP 0.3.4, 0.3.5 and 0.3.6; each was installed from
-ClawHub and its MCP server exercised through OpenClaw 2026.11.10 on macOS ARM64. The
-[Official MCP Registry entry for 0.3.7](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/0.3.7)
-points to the npm adapter at that version, its latest listing; the entries for
-0.3.6, 0.3.5, 0.3.4, 0.3.3, 0.3.2 and 0.3.1 stay listed. The agent plugin release
-[`v0.3.6`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin/releases/tag/v0.3.6)
-starts adapter 0.3.7 with the skill 0.2.5 in coding agents such as Claude Code, Codex
-and Cursor.
-Verify tool discovery and a fixture call in each additional product client.
+| You use | Install |
+|---|---|
+| A client that speaks MCP (Claude Desktop, VS Code, Zed and others) | The [MCP server](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md), [`@qrcode-ai-com/qrcode-barcode-scanner-mcp`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp) on npm |
+| A coding agent (Claude Code, Codex, Cursor, Gemini CLI and others) | The [agent plugin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin): the server and the skill together |
+| Claude for macOS or Windows, without a terminal | The [MCP Bundle](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/mcpb/README.md), one file to open |
+| An agent that reads skills | The [skill](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/skills/qrcode-barcode-scanner) |
+| OpenClaw | The [OpenClaw bundle](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) |
+
+The server has two tools. `scan_file` reads a picture by its path. `scan_image` takes the bytes as
+base64, for a program that holds the image in memory. Since 0.3.3, a call that names no `profile`
+runs `fast`; before, it ran `frame`. Pass `profile` when your pipeline depends on one.
+
+Which files `scan_file` can read:
+
+- Up to 0.3.7, only the folders of `QRSCAN_MCP_ALLOWED_DIRECTORIES`. Without that setting the tool
+  does not exist.
+- From 0.4.0, the project open in the client by default. `QRSCAN_MCP_ALLOWED_DIRECTORIES` still
+  names the folders and replaces that default, and `QRSCAN_MCP_FILE_ACCESS=off` removes the tool.
+  Home folders, their hidden folders and application data, system folders and the root of a disk are
+  read only when that setting names them.
+
+From 0.4.0, an answer starts with three fields, and the report described on this page follows:
+
+- `codes`: one entry per decoded value, with its `symbology`, `text` and `kind`.
+- `complete`: `false` when the scan stopped at its time limit or the image holds more codes than one
+  report lists. Codes may then be missing, even when others were read. It is `true` only when
+  `trace.budget_exhausted` and every `trace.saturation` flag are `false` (invariant 5).
+- `note`: what to do next, when nothing was read or codes may be missing.
 
 ## Ground truth to load
 

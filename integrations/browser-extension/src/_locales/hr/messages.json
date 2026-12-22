@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Čitač QR kodova i crtičnih kodova"
+  },
+  "extensionDescription": {
+    "message": "Čitajte QR kodove i crtične kodove sa slika na webu ili računalu izravno u pregledniku."
+  },
+  "scanMenu": {
+    "message": "Skeniraj ovu sliku"
+  },
+  "openTab": {
+    "message": "Otvori na kartici"
+  },
+  "image": {
+    "message": "Slika"
+  },
+  "allow": {
+    "message": "Dopusti pristup"
+  },
+  "dropHint": {
+    "message": "Povucite sliku ovamo ili zalijepite snimku zaslona."
+  },
+  "choose": {
+    "message": "Odaberi sliku"
+  },
+  "mode": {
+    "message": "Način skeniranja"
+  },
+  "full": {
+    "message": "Temeljit"
+  },
+  "fast": {
+    "message": "Brz"
+  },
+  "frame": {
+    "message": "Najbrži"
+  },
+  "loading": {
+    "message": "Učitavanje…"
+  },
+  "report": {
+    "message": "Cijelo izvješće"
+  },
+  "privacy": {
+    "message": "Kodovi na slikama očitavaju se u ovom pregledniku. Ništa se ne šalje na poslužitelj."
+  },
+  "scanner": {
+    "message": "Čitač"
+  },
+  "guide": {
+    "message": "Vodič"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Crtični kod"
+  },
+  "copy": {
+    "message": "Kopiraj tekst"
+  },
+  "copied": {
+    "message": "Kopirano"
+  },
+  "copyError": {
+    "message": "Kopiranje nije uspjelo. Označite tekst."
+  },
+  "raw": {
+    "message": "Kopiraj izvorne bajtove"
+  },
+  "openLink": {
+    "message": "Otvori na novoj kartici"
+  },
+  "checkLink": {
+    "message": "Provjerite adresu prije otvaranja poveznice."
+  },
+  "hiddenChars": {
+    "message": "Nevidljivi znakovi su označeni. Kopiranjem se čuva izvorni tekst."
+  },
+  "lossy": {
+    "message": "Neki se bajtovi ne mogu prikazati. Kopirajte izvorne bajtove."
+  },
+  "scanning": {
+    "message": "Skeniranje…"
+  },
+  "found": {
+    "message": "Pronađeni kodovi"
+  },
+  "empty": {
+    "message": "Nije pronađen nijedan kod."
+  },
+  "inconclusive": {
+    "message": "Skeniranje nije dovršeno. Pokušajte s temeljitim skeniranjem."
+  },
+  "readError": {
+    "message": "Slika se ne može očitati. Spremite je i povucite ovamo."
+  },
+  "permission": {
+    "message": "Dopustite pristup slikama na ovoj web-lokaciji ili spremite sliku i povucite je ovamo."
+  },
+  "denied": {
+    "message": "Pristup je odbijen."
+  },
+  "expired": {
+    "message": "Zahtjev je istekao. Ponovno skenirajte sliku."
+  },
+  "large": {
+    "message": "Slika je veća od 32 MB."
+  },
+  "loadError": {
+    "message": "Učitavanje čitača nije uspjelo. Ponovno otvorite proširenje."
+  },
+  "link": {
+    "message": "Poveznica"
+  },
+  "text": {
+    "message": "Tekst"
+  },
+  "email": {
+    "message": "E-pošta"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Lokacija"
+  },
+  "contact": {
+    "message": "Kontakt"
+  },
+  "payment": {
+    "message": "Adresa za plaćanje"
+  },
+  "event": {
+    "message": "Događaj u kalendaru"
+  },
+  "uiLocale": {
+    "message": "hr"
+  }
+}

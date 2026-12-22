@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Pambasa ng QR code at barcode"
+  },
+  "extensionDescription": {
+    "message": "Basahin ang mga QR code at barcode sa larawan gamit ang browser. Tingnan muna ang address bago magbukas ng link."
+  },
+  "scanMenu": {
+    "message": "I-scan ang larawang ito"
+  },
+  "openTab": {
+    "message": "Buksan sa tab"
+  },
+  "image": {
+    "message": "Larawan"
+  },
+  "allow": {
+    "message": "Payagan ang pag-access"
+  },
+  "dropHint": {
+    "message": "Mag-drop ng larawan dito o mag-paste ng screenshot."
+  },
+  "choose": {
+    "message": "Pumili ng larawan"
+  },
+  "mode": {
+    "message": "Paraan ng pag-scan"
+  },
+  "full": {
+    "message": "Masusi"
+  },
+  "fast": {
+    "message": "Mabilis"
+  },
+  "frame": {
+    "message": "Pinakamabilis"
+  },
+  "loading": {
+    "message": "Naglo-load…"
+  },
+  "report": {
+    "message": "Buong ulat"
+  },
+  "privacy": {
+    "message": "Dito sa browser binabasa ang mga code sa larawan. Walang ina-upload."
+  },
+  "scanner": {
+    "message": "Scanner"
+  },
+  "guide": {
+    "message": "Gabay"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Barcode"
+  },
+  "copy": {
+    "message": "Kopyahin ang teksto"
+  },
+  "copied": {
+    "message": "Nakopya na"
+  },
+  "copyError": {
+    "message": "Hindi nakopya. Piliin ang teksto."
+  },
+  "raw": {
+    "message": "Kopyahin ang mga raw byte"
+  },
+  "openLink": {
+    "message": "Buksan sa bagong tab"
+  },
+  "checkLink": {
+    "message": "Suriin ang address bago buksan ang link na ito."
+  },
+  "hiddenChars": {
+    "message": "May marka ang mga character na hindi nakikita. Kapag kinopya, mananatili ang orihinal na teksto."
+  },
+  "lossy": {
+    "message": "May mga byte na hindi maipakita. Kopyahin ang mga raw byte."
+  },
+  "scanning": {
+    "message": "Nag-i-scan…"
+  },
+  "found": {
+    "message": "Mga nakitang code"
+  },
+  "empty": {
+    "message": "Walang nakitang code."
+  },
+  "inconclusive": {
+    "message": "Hindi natapos ang pag-scan. Subukan ang masusing pag-scan."
+  },
+  "readError": {
+    "message": "Hindi mabasa ang larawan. I-save ito at i-drop dito."
+  },
+  "permission": {
+    "message": "Payagan ang pag-access sa mga larawan sa site na ito o i-save ang larawan at i-drop dito."
+  },
+  "denied": {
+    "message": "Tinanggihan ang pag-access."
+  },
+  "expired": {
+    "message": "Nag-expire na ang kahilingan. I-scan muli ang larawan."
+  },
+  "large": {
+    "message": "Lampas sa 32 MB ang larawan."
+  },
+  "loadError": {
+    "message": "Hindi ma-load ang scanner. Buksan muli ang extension."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Teksto"
+  },
+  "email": {
+    "message": "Email"
+  },
+  "phone": {
+    "message": "Telepono"
+  },
+  "location": {
+    "message": "Lokasyon"
+  },
+  "contact": {
+    "message": "Contact"
+  },
+  "payment": {
+    "message": "Address ng pagbabayad"
+  },
+  "event": {
+    "message": "Kaganapan sa kalendaryo"
+  },
+  "uiLocale": {
+    "message": "fil"
+  }
+}

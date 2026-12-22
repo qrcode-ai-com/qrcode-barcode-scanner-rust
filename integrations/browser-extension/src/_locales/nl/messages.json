@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Scanner voor QR-codes en streepjescodes"
+  },
+  "extensionDescription": {
+    "message": "Lees QR-codes en barcodes uit afbeeldingen op het web of op je computer. Controleer de tekst voordat je een link opent."
+  },
+  "scanMenu": {
+    "message": "Deze afbeelding scannen"
+  },
+  "openTab": {
+    "message": "Openen in een tabblad"
+  },
+  "image": {
+    "message": "Afbeelding"
+  },
+  "allow": {
+    "message": "Toegang toestaan"
+  },
+  "dropHint": {
+    "message": "Sleep een afbeelding hierheen of plak een schermafbeelding."
+  },
+  "choose": {
+    "message": "Afbeelding kiezen"
+  },
+  "mode": {
+    "message": "Scanmodus"
+  },
+  "full": {
+    "message": "Grondig"
+  },
+  "fast": {
+    "message": "Snel"
+  },
+  "frame": {
+    "message": "Snelst"
+  },
+  "loading": {
+    "message": "Laden…"
+  },
+  "report": {
+    "message": "Volledig rapport"
+  },
+  "privacy": {
+    "message": "Deze browser leest de codes in je afbeeldingen. Er wordt niets geüpload."
+  },
+  "scanner": {
+    "message": "Scanner"
+  },
+  "guide": {
+    "message": "Handleiding"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Streepjescode"
+  },
+  "copy": {
+    "message": "Tekst kopiëren"
+  },
+  "copied": {
+    "message": "Gekopieerd"
+  },
+  "copyError": {
+    "message": "Kopiëren mislukt. Selecteer de tekst."
+  },
+  "raw": {
+    "message": "Ruwe bytes kopiëren"
+  },
+  "openLink": {
+    "message": "Openen in een nieuw tabblad"
+  },
+  "checkLink": {
+    "message": "Controleer het adres voordat je deze link opent."
+  },
+  "hiddenChars": {
+    "message": "Onzichtbare tekens zijn gemarkeerd. Bij het kopiëren blijft de originele tekst behouden."
+  },
+  "lossy": {
+    "message": "Sommige bytes kunnen niet worden weergegeven. Kopieer de ruwe bytes."
+  },
+  "scanning": {
+    "message": "Scannen…"
+  },
+  "found": {
+    "message": "Gevonden codes"
+  },
+  "empty": {
+    "message": "Geen code gevonden."
+  },
+  "inconclusive": {
+    "message": "Scan onvolledig. Probeer de grondige modus."
+  },
+  "readError": {
+    "message": "Kan de afbeelding niet lezen. Sla de afbeelding op en sleep deze hierheen."
+  },
+  "permission": {
+    "message": "Sta toegang tot afbeeldingen op deze site toe of sla de afbeelding op en sleep deze hierheen."
+  },
+  "denied": {
+    "message": "Toegang geweigerd."
+  },
+  "expired": {
+    "message": "Verzoek verlopen. Scan de afbeelding opnieuw."
+  },
+  "large": {
+    "message": "De afbeelding is groter dan 32 MB."
+  },
+  "loadError": {
+    "message": "Kan de scanner niet laden. Open de extensie opnieuw."
+  },
+  "link": {
+    "message": "Link"
+  },
+  "text": {
+    "message": "Tekst"
+  },
+  "email": {
+    "message": "E-mail"
+  },
+  "phone": {
+    "message": "Telefoon"
+  },
+  "location": {
+    "message": "Locatie"
+  },
+  "contact": {
+    "message": "Contactpersoon"
+  },
+  "payment": {
+    "message": "Betaaladres"
+  },
+  "event": {
+    "message": "Agenda-afspraak"
+  },
+  "uiLocale": {
+    "message": "nl"
+  }
+}

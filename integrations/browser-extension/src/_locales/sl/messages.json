@@ -1,0 +1,140 @@
+{
+  "extensionName": {
+    "message": "Bralnik kod QR in črtnih kod"
+  },
+  "extensionDescription": {
+    "message": "Preberite kode QR in črtne kode s slik na spletu ali v računalniku neposredno v brskalniku."
+  },
+  "scanMenu": {
+    "message": "Preglej to sliko"
+  },
+  "openTab": {
+    "message": "Odpri na zavihku"
+  },
+  "image": {
+    "message": "Slika"
+  },
+  "allow": {
+    "message": "Dovoli dostop"
+  },
+  "dropHint": {
+    "message": "Sem povlecite sliko ali prilepite posnetek zaslona."
+  },
+  "choose": {
+    "message": "Izberi sliko"
+  },
+  "mode": {
+    "message": "Način pregleda"
+  },
+  "full": {
+    "message": "Temeljit"
+  },
+  "fast": {
+    "message": "Hiter"
+  },
+  "frame": {
+    "message": "Najhitrejši"
+  },
+  "loading": {
+    "message": "Nalaganje…"
+  },
+  "report": {
+    "message": "Celotno poročilo"
+  },
+  "privacy": {
+    "message": "Branje kod s slik poteka v tem brskalniku. V strežnik se nič ne pošlje."
+  },
+  "scanner": {
+    "message": "Bralnik"
+  },
+  "guide": {
+    "message": "Vodnik"
+  },
+  "generator": {
+    "message": "Generator"
+  },
+  "barcode": {
+    "message": "Črtna koda"
+  },
+  "copy": {
+    "message": "Kopiraj besedilo"
+  },
+  "copied": {
+    "message": "Kopirano"
+  },
+  "copyError": {
+    "message": "Kopiranje ni uspelo. Označite besedilo."
+  },
+  "raw": {
+    "message": "Kopiraj izvirne bajte"
+  },
+  "openLink": {
+    "message": "Odpri na novem zavihku"
+  },
+  "checkLink": {
+    "message": "Preden odprete povezavo, preverite naslov."
+  },
+  "hiddenChars": {
+    "message": "Nevidljivi znaki so označeni. Pri kopiranju se ohrani izvirno besedilo."
+  },
+  "lossy": {
+    "message": "Nekaterih bajtov ni mogoče prikazati. Kopirajte izvirne bajte."
+  },
+  "scanning": {
+    "message": "Pregledovanje…"
+  },
+  "found": {
+    "message": "Najdene kode"
+  },
+  "empty": {
+    "message": "Najdena ni bila nobena koda."
+  },
+  "inconclusive": {
+    "message": "Pregled ni končan. Poskusite s temeljitim pregledom."
+  },
+  "readError": {
+    "message": "Slike ni mogoče prebrati. Shranite jo in povlecite sem."
+  },
+  "permission": {
+    "message": "Dovolite dostop do slik na tem spletnem mestu ali shranite sliko in jo povlecite sem."
+  },
+  "denied": {
+    "message": "Dostop je zavrnjen."
+  },
+  "expired": {
+    "message": "Zahteva je potekla. Znova preglejte sliko."
+  },
+  "large": {
+    "message": "Slika je večja od 32 MB."
+  },
+  "loadError": {
+    "message": "Bralnika ni bilo mogoče naložiti. Znova odprite razširitev."
+  },
+  "link": {
+    "message": "Povezava"
+  },
+  "text": {
+    "message": "Besedilo"
+  },
+  "email": {
+    "message": "E-pošta"
+  },
+  "phone": {
+    "message": "Telefon"
+  },
+  "location": {
+    "message": "Lokacija"
+  },
+  "contact": {
+    "message": "Stik"
+  },
+  "payment": {
+    "message": "Naslov za plačilo"
+  },
+  "event": {
+    "message": "Dogodek v koledarju"
+  },
+  "uiLocale": {
+    "message": "sl"
+  }
+}
