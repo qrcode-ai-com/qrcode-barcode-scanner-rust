@@ -13,7 +13,7 @@
 // image with data-scan and data-profile.
 import addOnUISdk from 'https://express.adobe.com/static/add-on-sdk/sdk.js';
 import { copyText, guardInterface } from './clipboard.js';
-import { element, externalLink, noticeBox } from './dom.js';
+import { decodedText, element, externalLink, noticeBox } from './dom.js';
 import { formatAmount, formatNumber, resolveLocale, translate } from './i18n.js';
 import { MAX_BYTES, MAX_PIXELS, MAX_SIDE, SUPPORTED, imageFormat } from './image.js';
 import { matchRegion, populateChoices, updateTools } from './regions.js';
@@ -220,10 +220,7 @@ function detectionRow(row, key) {
   const li = element('li', { class: 'detection', 'data-symbology': row.symbology });
   li.append(element('div', { class: 'detection-head' },
     element('p', { class: 'format' }, `${row.format} · ${kindName(row.kind)}`), copyButton(row.text, row.shown)));
-  const text = element('p', { class: 'text', dir: 'auto' });
-  // The address stays whole. The tooltip gives the one the browser opens, its host in ASCII.
-  text.append(row.link ? externalLink(row.link, row.shown, { title: `${t('newTab')}: ${row.link}` }) : row.shown);
-  li.append(text);
+  li.append(...decodedText(row, t('newTab')));
   if (row.matches !== null) {
     li.append(element('p', { class: `badge ${row.matches ? 'match' : 'differ'}` }, t(row.matches ? 'matches' : 'differs')));
   }

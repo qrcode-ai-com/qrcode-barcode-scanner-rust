@@ -1,5 +1,14 @@
 # Changelog
 
+## Next version
+
+- A web address with a user name or a password, such as `https://bank.example@other.example/`, is
+  shown as text and is not a link: it opens the site after the `@`.
+- When a link opens a host that the decoded text writes otherwise, such as letters of another
+  alphabet that look like Latin ones, the panel names that host under the link.
+- More invisible characters are shown by their code point, and an address that holds one is not a
+  link: soft hyphens, fillers, blank braille patterns, variation selectors and tag characters.
+
 ## 0.1.10
 
 Answers Adobe's review of version 0.1.9.
