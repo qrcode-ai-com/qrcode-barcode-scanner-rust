@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-fedora-dark.gif?v=32ff0d34d3da">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-fedora-light.gif?v=48020cbb3369" alt="QR Code &amp; Barcode Scanner CLI for Fedora: the Fedora logo, the dnf commands, and a QR code and a barcode being read" width="100%">
@@ -17,11 +17,11 @@ On Fedora 44:
 
 ```sh
 sudo dnf install jq \
-  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/rpm-packages-v0.14.0/qrcode-barcode-scanner-0.14.0-1.fc44.$(uname -m).rpm"
+  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/rpm-packages-v0.14.1/qrcode-barcode-scanner-0.14.1-1.fc44.$(uname -m).rpm"
 qrscan --version
 ```
 
-The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0). `sudo dnf remove qrcode-barcode-scanner` removes the package.
+The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1). `sudo dnf remove qrcode-barcode-scanner` removes the package.
 
 ## Scan an image
 
@@ -88,7 +88,7 @@ rpmbuild -ba --define "_topdir $PWD/rpm-build" distribution/rpm/qrcode-barcode-s
 
 ## Rebuild the published files
 
-The published `0.14.0-1.fc44` RPMs come from two commands on Fedora 44. On
+The published `0.14.1-1.fc44` RPMs come from two commands on Fedora 44. On
 aarch64, `rpmbuild -ba` writes the aarch64 RPM and the source RPM: two separate
 runs wrote the same bytes. On x86_64, `rpmbuild --rebuild` of that source RPM
 writes the x86_64 RPM. The build host, set
@@ -104,8 +104,8 @@ rpmbuild -ba --define "_topdir /tmp/rpm" --define "_buildhost reproducible.inval
   distribution/rpm/qrcode-barcode-scanner.spec
 # x86_64, with the source RPM written above or the one of the release
 rpmbuild --rebuild --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
-  qrcode-barcode-scanner-0.14.0-1.fc44.src.rpm
-sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.14.0-1.fc44-SHA256SUMS
+  qrcode-barcode-scanner-0.14.1-1.fc44.src.rpm
+sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.14.1-1.fc44-SHA256SUMS
 ```
 
 ## What it reads
