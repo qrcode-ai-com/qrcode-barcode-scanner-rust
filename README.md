@@ -100,8 +100,8 @@ Try it online, with nothing to install. The [Vite example](https://github.com/qr
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-dark.webp?v=e14a0e1e4a36">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-light.webp?v=970bf9a2fe21" alt="A market table with limes, basil and a receipt: the scanner outlines a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode in one picture and returns the five values. Then a gig poster, where it reads the ticket link in a QR code" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-dark.webp?v=0e6bcc0c3972">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-replay-light.webp?v=e7f1a65f3661" alt="A market table with limes, basil and a receipt: the scanner outlines a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode in one picture and returns the five values. Then a gig poster, where it reads the ticket link in a QR code" width="100%">
     </picture>
   </a>
 </p>
