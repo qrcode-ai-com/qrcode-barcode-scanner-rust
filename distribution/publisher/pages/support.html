@@ -1,5 +1,5 @@
 <h1>Scanner guides and support</h1>
-<p class="lead">Get help with <a href="#canva">QR Barcode Scanner for Canva</a>, the <a href="#adobe-express">Adobe Express add-on</a> or the
+<p class="lead">Get help with <a href="#canva">QR Barcode Scanner for Canva</a>, the <a href="#adobe-express">add-on for Adobe Express</a> or the
 <a href="#photoshop">Photoshop plugin</a>, <a href="#issues">report a problem</a> with any
 integration, or <a href="#security">report a security issue privately</a>.</p>
 
@@ -19,20 +19,35 @@ Keep private images, temporary URLs and decoded values out of public reports.</p
 
 <h2 id="adobe-express">Check QR codes and barcodes in Adobe Express</h2>
 <p>In Adobe Express, open a design and choose <strong>Add-ons</strong>. If you have access,
-look for <strong>QR Code Barcode Scanner</strong> by QR Code AI. In version 0.1.9, the panel
-heading reads <strong>QR Code &amp; Barcode Scanner</strong>. The panel follows your Express
-language when available. Use <strong>Language</strong> to change the language and region
+look for <strong>QR Code Barcode Scanner</strong> by QR Code AI. In version 0.1.10, the panel
+heading reads <strong>QR Code &amp; Barcode Scanner</strong>. The panel follows the language
+of Adobe Express when available. Use <strong>Language</strong> to change the language and region
 for the current session.</p>
 <ol>
 <li>To check a label or a link, enter its exact value in <strong>Expected text</strong>.
 Leave it empty to see the decoded values without a comparison.</li>
 <li>Choose <strong>Scan this page</strong> for one page or <strong>Scan first 20 pages</strong>
-for a batch. For page 21 and beyond, open each page and scan it individually.</li>
-<li>Check the format and decoded value under each page. Expand <strong>Full report</strong>
-for the first available scan report.</li>
+for a batch. For page 21 and beyond, open each page and scan it individually.
+<strong>Cancel</strong> or the Escape key stops a scan and keeps the pages already read.</li>
+<li>Check the format and decoded value under each page. <strong>Copy</strong> copies the exact
+value. A web address is a link: it opens in a new tab when you click it.</li>
+<li>Close a message with its × button, or choose <strong>Clear results</strong> to start again.
+Expand <strong>Full report</strong> for the first available scan report.</li>
 </ol>
+<h3 id="express-profiles">Full, Fast or Frame</h3>
+<ul>
+<li><strong>Full</strong> looks the longest and finds the most. Use it for a final check and for
+artistic, small or damaged codes.</li>
+<li><strong>Fast</strong> skips the deep search. Use it for clear codes or many pages. It can miss
+artistic, very small or damaged codes.</li>
+<li><strong>Frame</strong> makes one quick pass. Use it for large, sharp codes. It can miss small,
+stylized or low-contrast codes.</li>
+</ul>
+<p>Each result names its profile and its time. To compare them, scan the same page with each one.
+If Fast or Frame finds nothing, scan again with Full.</p>
 <p>The scanner sees the rendered design. If the code is tiny or another element covers it,
-try <strong>Scan an image file</strong> with the original PNG, JPEG, WebP or GIF up to 32 MiB.</p>
+try <strong>Scan an image file</strong> with the original PNG, JPG, JPEG, WebP or GIF file. The largest
+file is 32 MB, and the largest image is 10,000 pixels per side and 64 megapixels.</p>
 <p>Where available, expand <strong>QR Code AI</strong> below the report to open one of six
 tools for your region. These links are independent of the scanned content.
 You can also <a href="#regional-tools">find readers, generators and examples by region</a>.</p>
@@ -50,7 +65,7 @@ contrast and clear margin before trying again.</li>
 the scan. A match confirms the encoded text. Test the link separately and scan a physical proof
 at the intended print size before a print run.</p>
 <p><a href="#scan-tips">File formats and scan tips</a> ·
-<a href="/privacy/#adobe-express">Express privacy</a> · <a href="/terms/#adobe">Licences</a></p>
+<a href="/privacy/#adobe-express">Privacy in the add-on for Adobe Express</a> · <a href="/terms/#adobe">Licences</a></p>
 
 <h2 id="photoshop">Check a label or selection in Photoshop</h2>
 <p>The plugin requires Photoshop 25.0 or later. In the 0.1.4 development build, open
@@ -556,3 +571,6 @@ describes.</p>
 <h2 id="releases">Releases</h2>
 <p>Every release, with its files and checksums, is on the
 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases">releases page</a>.</p>
+
+<p>Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
