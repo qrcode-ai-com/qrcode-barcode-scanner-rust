@@ -609,7 +609,8 @@ await page.keyboard.press('Enter');
 await scrolled();
 const reached = await frame.evaluate(() => {
   const { top, bottom } = document.activeElement.getBoundingClientRect();
-  return { id: document.activeElement.id, visible: top >= 0 && bottom <= window.innerHeight };
+  // A browser scrolls by whole pixels, while a line of text can end between two of them.
+  return { id: document.activeElement.id, visible: top > -1 && bottom < window.innerHeight + 1, top, bottom, panel: window.innerHeight };
 });
 check('close: with the keyboard, the control that gets the focus is in view', reached.id === 'scan-document' && reached.visible, JSON.stringify(reached));
 await set({ noMetadata: false });
