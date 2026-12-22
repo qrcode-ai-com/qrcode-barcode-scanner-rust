@@ -22,6 +22,11 @@ for (const file of ["setup.mjs", "runtime-license.mjs"]) copyFileSync(join(here,
 // repository's MIT license; setup compares that notice with the installed engine's LICENSE, and
 // requires its LICENSE-APACHE-2.0 and GS1 NOTICE, before loading native code.
 copyFileSync(join(source, "LICENSE"), join(stage, "ENGINE-LICENSE"));
+// Setup installs one engine for the server and for the skill, and the skill's helper refuses another
+// version than its own. A skill released between two servers therefore stays out of the bundle.
+const skillEngine = /^ {2}engine: "@qrcode-ai-com\/qrcode-barcode-scanner@([\d.]+)"$/m.exec(readFileSync(join(source, "skills/qrcode-barcode-scanner/SKILL.md"), "utf8"))?.[1];
+const serverEngine = JSON.parse(readFileSync(join(source, "integrations/mcp/package.json"), "utf8")).dependencies["@qrcode-ai-com/qrcode-barcode-scanner"];
+assert.equal(skillEngine, serverEngine, `The skill uses engine ${skillEngine} and the server ${serverEngine}: build the bundle from the agents-v tag of the server, or release a server on ${skillEngine} first`);
 cpSync(join(source, "skills/qrcode-barcode-scanner"), join(stage, "skills/qrcode-barcode-scanner"), { recursive: true });
 assert.ok(!existsSync(join(stage, "openclaw.plugin.json")), "Keep the portable bundle family");
 const manifest = JSON.parse(readFileSync(join(stage, ".codex-plugin/plugin.json")));

@@ -1,21 +1,30 @@
 // SPDX-License-Identifier: MIT
+// Check the agent skill: its files agree with each other, and its helper reads the reference
+// pictures and refuses what it must refuse.
+//
+//   node tests/skill/check.mjs [--skill DIR] --engine-root DIR --fixture gen_v5_q.png --mixed-fixture mixed-code128-qr.png
+//
+// --skill names another copy of the skill than the source, such as an extracted release archive.
+// --engine-root is a folder where npm installed the engine the skill pins. The skill does not ship
+// this program: an agent never runs it.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, truncateSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { deflateSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
-assert.equal(argv.length, 6, "Supply --engine-root DIRECTORY --fixture external-gen_v5_q.png --mixed-fixture external-mixed-code128-qr.png");
+const skill = argv[0] === "--skill" ? resolve(argv.splice(0, 2)[1]) : fileURLToPath(new URL("../../skills/qrcode-barcode-scanner", import.meta.url));
+assert.equal(argv.length, 6, "Supply [--skill DIRECTORY] --engine-root DIRECTORY --fixture gen_v5_q.png --mixed-fixture mixed-code128-qr.png");
 assert.equal(argv[0], "--engine-root");
 assert.equal(argv[2], "--fixture");
 assert.equal(argv[4], "--mixed-fixture");
 const runtime = resolve(argv[1]);
 const fixture = resolve(argv[3]);
 const mixedFixture = resolve(argv[5]);
-const helper = fileURLToPath(new URL("scan.mjs", import.meta.url));
+const helper = join(skill, "scripts/scan.mjs");
 const scratch = mkdtempSync(join(tmpdir(), "qrcode-barcode-scanner-test-"));
 const checks = [];
 const run = (image, args = [], engine = runtime, env = {}) => spawnSync(process.execPath,
@@ -27,6 +36,10 @@ const parse = (result, status) => {
   return JSON.parse(status === 2 ? result.stderr : result.stdout);
 };
 const record = (name, fn) => { fn(); checks.push(name); };
+const page = (path) => readFileSync(join(skill, path), "utf8");
+const instructions = page("SKILL.md");
+const version = /^ {2}version: "(\d+\.\d+\.\d+)"$/m.exec(instructions)?.[1];
+const pinned = /^ {2}engine: "@qrcode-ai-com\/qrcode-barcode-scanner@(\d+\.\d+\.\d+)"$/m.exec(instructions)?.[1];
 function crc32(bytes) {
   let crc = 0xffffffff;
   for (const byte of bytes) {
@@ -49,9 +62,32 @@ function whitePng(width = 64, height = 64) {
   return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]), chunk("IHDR", header), chunk("IDAT", deflateSync(rows)), chunk("IEND", Buffer.alloc(0))]);
 }
 try {
+  record("one-version-and-one-engine", () => {
+    assert.ok(version && pinned, "SKILL.md names no exact version or engine");
+    assert.match(page("scripts/scan.mjs"), new RegExp(`^const VERSION = "${pinned.replaceAll(".", "\\.")}";$`, "m"));
+    assert.ok(page("README.md").includes(`The skill ${version} is under`), "README.md names another version of the skill");
+    for (const path of ["SKILL.md", "README.md", "references/report.md"]) {
+      const named = [...page(path).matchAll(/qrcode-barcode-scanner@(\d+\.\d+\.\d+)|qrcode-barcode-scanner-rust\/(?:blob\/)?v(\d+\.\d+\.\d+)\//g)].map(([, npm, tag]) => npm ?? tag);
+      assert.ok(named.length > 0 && named.every((found) => found === pinned), `${path} names the engines ${named.join(", ") || "none"}, not ${pinned}`);
+    }
+  });
+  record("the-agent-can-open-every-file-it-is-told-to-open", () => {
+    const files = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((entry) => !entry.isDirectory())
+      .map((entry) => relative(skill, join(entry.parentPath, entry.name)).replaceAll("\\", "/")).sort();
+    assert.deepEqual(files, ["LICENSE", "README.md", "SKILL.md", "references/report.md", "scripts/scan.mjs"]);
+    for (const path of files.filter((file) => file.startsWith("references/"))) assert.ok(instructions.includes(`](${path})`), `SKILL.md does not link ${path}`);
+  });
+  record("instructions-first-and-short", () => {
+    const body = instructions.split("\n---\n")[1];
+    assert.ok(body.split(/\s+/).length < 600, "SKILL.md is loaded whole each time: move what is not needed for every scan to references/");
+    const links = [...new Set(body.match(/https:\/\/qrcode-ai\.com\/en-US\/[\w/-]+/g))].map((url) => url.slice("https://qrcode-ai.com/en-US/".length)).sort();
+    assert.deepEqual(links, ["qr-code", "barcode"].flatMap((kind) => [`${kind}-scanner`, `${kind}-scanner/app`, `${kind}-scanner/skills`, `${kind}-generator`,
+      `${kind}-generator/${kind === "barcode" ? "code-128" : "link"}`]).sort());
+    assert.ok(body.indexOf("https://qrcode-ai.com/") > body.indexOf("## 3."), "the steps come before the pages");
+  });
   record("full-exact-report", () => {
     const report = parse(run(fixture), 0);
-    assert.deepEqual(report.versions, { scanner: "0.14.0", pipeline: 5, score_contract: 6 });
+    assert.deepEqual(report.versions, { scanner: pinned, pipeline: 5, score_contract: 6 });
     assert.equal(report.trace.budget_exhausted, false);
     assert.equal(report.detections.length, 1);
     assert.equal(report.detections[0].symbology, "qr_code");
@@ -68,7 +104,7 @@ try {
   });
   for (const profile of ["fast", "frame", "full"]) record(`mixed-qr-code128-${profile}`, () => {
     const report = parse(run(mixedFixture, ["--profile", profile]), 0);
-    assert.deepEqual(report.versions, { scanner: "0.14.0", pipeline: 5, score_contract: 6 });
+    assert.deepEqual(report.versions, { scanner: pinned, pipeline: 5, score_contract: 6 });
     assert.equal(report.trace.budget_exhausted, false);
     assert.deepEqual(report.detections.map(({ symbology, content }) => ({ symbology, text: content.text, raw: content.raw })).sort((a, b) => a.symbology.localeCompare(b.symbology)), [
       { symbology: "code128", text: "STOCK-4827", raw: Buffer.from("STOCK-4827").toString("base64") },
@@ -167,5 +203,5 @@ try {
     assert.equal(existsSync(join(scratch, "injected")), false);
     assert.equal(existsSync(join(scratch, "injected2")), false);
   });
-  console.log(JSON.stringify({ helper: "qrcode-barcode-scanner", version: "0.2.6", engine: "0.14.0", node: process.version, checks }));
+  console.log(JSON.stringify({ helper: "qrcode-barcode-scanner", version, engine: pinned, node: process.version, checks }));
 } finally { rmSync(scratch, { recursive: true, force: true }); }

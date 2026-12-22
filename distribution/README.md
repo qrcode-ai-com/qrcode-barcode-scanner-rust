@@ -317,11 +317,11 @@ hermes skills install qrcode-ai-com/qrcode-barcode-scanner-rust/skills/qrcode-ba
 ```
 
 Hermes follows the default branch: this form has no way to pin a commit. It
-copies `SKILL.md`, `README.md`, `LICENSE`, `scripts/scan.mjs` and
-`scripts/test.mjs` into `<HERMES_HOME>/skills/qrcode-barcode-scanner`. The
+copies `SKILL.md`, `README.md`, `LICENSE`, `references/report.md` and
+`scripts/scan.mjs` into `<HERMES_HOME>/skills/qrcode-barcode-scanner`. The
 skill does not install the engine: follow its `SKILL.md` to install the
-engine it pins into a project-local runtime directory. Skill 0.2.6 pins
-`@qrcode-ai-com/qrcode-barcode-scanner@0.14.0`.
+engine it pins into a project-local runtime directory. The default branch holds
+skill 0.2.7, which pins `@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`.
 
 After installing the engine, use the [Hermes QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes)
 to check a link in a screenshot or the [Hermes barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes)

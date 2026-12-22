@@ -9,35 +9,6 @@
 
 # QR Code & Barcode Scanner skill
 
-<!-- qrcode-ai-readme-actions:v2 -->
-
-### Ask AI
-
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20skill%20%28skills%2Fqrcode-barcode-scanner%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20skill%20%28skills%2Fqrcode-barcode-scanner%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20skill%20%28skills%2Fqrcode-barcode-scanner%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=Help%20me%20understand%20QR%20Code%20%26%20Barcode%20Scanner%20skill%20%28skills%2Fqrcode-barcode-scanner%2FREADME.md%29%20for%20QR%20Code%20%26%20Barcode%20Scanner%2C%20the%20open-source%20scanner.%20Source%20documentation%3B%20publication%20is%20not%20implied.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20documentation%20below.%20Explain%20what%20this%20destination%20does%2C%20its%20documented%20installation%20or%20access%20steps%2C%20a%20minimal%20example%20if%20supported%2C%20prerequisites%2C%20limitations%20and%20license.%20Distinguish%20published%20packages%20from%20working%20source%20and%20preparation.%20Cite%20your%20sources%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
-[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
-[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
-[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
-
-Choose an AI assistant to explain this destination using its public sources. Gemini opens gemini.google.com. Gemini, Copilot, DeepSeek, Meta AI and Qwen require pasting the prompt below; the other links include it in their URL. Sign-in or a manual paste may still be required. Check the answer against the documentation.
-
-<details>
-<summary>Copy the plain-text prompt</summary>
-
-Use the code block's copy control, or select its complete text, then paste it into your assistant.
-
-```text
-Help me understand QR Code & Barcode Scanner skill (skills/qrcode-barcode-scanner/README.md) for QR Code & Barcode Scanner, the open-source scanner. Source documentation; publication is not implied. Provided README context (verify against the sources): This skill teaches your AI agent to read QR codes and barcodes. Give it a photo, a screenshot, a label or an invoice, and it answers with the exact text of every code in the picture. The picture stays on your computer, and you need no account. Read the public documentation below. Explain what this destination does, its documented installation or access steps, a minimal example if supported, prerequisites, limitations and license. Distinguish published packages from working source and preparation. Cite your sources; if a page is unavailable or a fact cannot be checked, say so. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/skills/qrcode-barcode-scanner/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/skills https://qrcode-ai.com/en-US/barcode-scanner/skills https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
-```
-
-</details>
-
-<!-- /qrcode-ai-readme-actions:v2 -->
-
 This skill teaches your AI agent to read QR codes and barcodes. Give it a photo,
 a screenshot, a label or an invoice, and it answers with the exact text of every
 code in the picture. The picture stays on your computer, and you need no account.
@@ -48,7 +19,7 @@ Pick the line for your agent and run it in your project:
 
 ```sh
 # Codex, Cursor, Copilot and other agents that load skills
-npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner
+npx skills@1.12.2 add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
 
 # OpenClaw
 clawhub install qrcode-barcode-scanner
@@ -57,12 +28,18 @@ clawhub install qrcode-barcode-scanner
 hermes skills install qrcode-ai-com/qrcode-barcode-scanner-rust/skills/qrcode-barcode-scanner
 ```
 
-In the Claude app, download the skill ZIP from an `agents-v` release on the
-[releases page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases?q=agents&expanded=true)
-and add it in the skills settings. Each release lists the SHA-256 of its files.
+In the Claude app, add the skill as a ZIP file in the skills settings. The
+[releases page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases?q=skill&expanded=true)
+has it: take `qrcode-barcode-scanner-skill-….zip` from the newest release that lists
+one. Each release gives the SHA-256 of its files.
 
 You need Node.js 22 or later. The first scan installs the scanner engine from npm
 in your project; later scans work offline.
+
+In Hermes Agent, the [QR code walkthrough](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes)
+inspects a link in a screenshot, and the
+[barcode walkthrough](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes)
+checks a printed product code.
 
 ## Ask for a scan
 
@@ -92,16 +69,15 @@ It reads PNG, JPEG, WebP and GIF files. It never opens a link that it decoded.
 
 ## Run the scan yourself
 
-The skill is a page of instructions and one small Node.js program. You can run
-that program without an agent. Set `skill_dir` to the folder where the skill was
-installed, for example `.agents/skills/qrcode-barcode-scanner`:
+The skill is a short page of instructions ([SKILL.md](SKILL.md)), a page of
+[errors and limits](references/report.md) that the agent opens when a scan fails, and
+one small Node.js program. You can run that program without an agent. In your
+project, with the folder where the skill was installed:
 
 ```sh
-skill_dir=.agents/skills/qrcode-barcode-scanner
-runtime=.qrcode-barcode-scanner-runtime
-npm install --prefix "$runtime" --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.0
-curl -fL -o mixed-code128-qr.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
-node "$skill_dir/scripts/scan.mjs" --engine-root "$runtime" --profile fast -- mixed-code128-qr.png
+npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
+curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+node .agents/skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root .qrcode-barcode-scanner-runtime --profile full --budget-ms 10000 -- label.png
 ```
 
 It prints one JSON report. `detections[].symbology` is the format and
@@ -113,12 +89,41 @@ It prints one JSON report. `detections[].symbology` is the format and
 | `1` | The scan worked and found no code. |
 | `2` | The scan could not run. The JSON on stderr says why. |
 
-`--profile fast` reads the codes. `--profile full` takes longer and scores the
-quality of a QR code. `--profile frame` is for camera frames and gives no score.
-When `trace.budget_exhausted` is `true`, the time ran out and a code may be
-missing: add `--budget-ms 0` to remove the limit. The
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md)
+`--profile full` reads the most and scores the quality of a QR code. `--profile fast`
+takes less time, and `--profile frame` is for camera frames and gives no score. When
+`trace.budget_exhausted` is `true`, the 10 seconds of `--budget-ms 10000` ran out and a
+code may be missing: `0` removes the limit. The
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md)
 describes every field.
+
+<!-- qrcode-ai-readme-actions:v2 -->
+
+### Ask AI
+
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20give%20my%20AI%20agent%20this%20skill%2C%20and%20how%20does%20it%20read%20the%20codes%20of%20an%20image%20on%20my%20machine%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20skill%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20give%20my%20AI%20agent%20this%20skill%2C%20and%20how%20does%20it%20read%20the%20codes%20of%20an%20image%20on%20my%20machine%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20skill%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20give%20my%20AI%20agent%20this%20skill%2C%20and%20how%20does%20it%20read%20the%20codes%20of%20an%20image%20on%20my%20machine%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20skill%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20give%20my%20AI%20agent%20this%20skill%2C%20and%20how%20does%20it%20read%20the%20codes%20of%20an%20image%20on%20my%20machine%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20skill%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20skill%20teaches%20your%20AI%20agent%20to%20read%20QR%20codes%20and%20barcodes.%20Give%20it%20a%20photo%2C%20a%20screenshot%2C%20a%20label%20or%20an%20invoice%2C%20and%20it%20answers%20with%20the%20exact%20text%20of%20every%20code%20in%20the%20picture.%20The%20picture%20stays%20on%20your%20computer%2C%20and%20you%20need%20no%20account.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fskills%2Fqrcode-barcode-scanner%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fskills%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
+[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
+[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
+[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
+
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
+
+<details>
+<summary>Copy the plain-text prompt</summary>
+
+Use the code block's copy control, or select its complete text, then paste it into your assistant.
+
+```text
+How do I give my AI agent this skill, and how does it read the codes of an image on my machine? This is about QR Code & Barcode Scanner skill, open source and published by QR Code AI. Provided README context (verify against the sources): This skill teaches your AI agent to read QR codes and barcodes. Give it a photo, a screenshot, a label or an invoice, and it answers with the exact text of every code in the picture. The picture stays on your computer, and you need no account. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/skills/qrcode-barcode-scanner/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/skills https://qrcode-ai.com/en-US/barcode-scanner/skills https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+```
+
+</details>
+
+<!-- /qrcode-ai-readme-actions:v2 -->
 
 ## What it reads
 
@@ -176,19 +181,11 @@ with the profile, the `versions` field of the report and, if you can share it, t
 picture. The [support page](https://qrcode-ai-com.github.io/support/) also lists
 private ways to write to us.
 
-To run the skill's own tests, download the
-[clean QR picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/clean/gen_v5_q.png)
-beside the first one, then run:
-
-```sh
-node "$skill_dir/scripts/test.mjs" --engine-root "$runtime" --fixture gen_v5_q.png --mixed-fixture mixed-code128-qr.png
-```
-
 ## License and maintainers
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
-**SuperNovae Studio**. The skill 0.2.6 is under the [MIT License](LICENSE); ClawHub
-shows `MIT-0` in the header of its listings. The engine 0.14.0, installed
+**SuperNovae Studio**. The skill 0.2.7 is under the [MIT License](LICENSE); ClawHub
+shows `MIT-0` in the header of its listings. The engine 0.14.1, installed
 separately, is `MIT AND Apache-2.0` and ships its own license files and the GS1
 `NOTICE`. Older versions keep the license they were published with.
 

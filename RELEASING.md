@@ -1311,8 +1311,10 @@ adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
-adapter 0.4.0 and skill 0.2.6 use the one that
-`python3 scripts/agents-release.py check` prints. Publishing an
+adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`.
+`python3 scripts/agents-release.py check` prints the engine of the adapter and the
+engine of the skill in this source: the skill can move alone, as
+[A skill between two adapters](#a-skill-between-two-adapters) says. Publishing an
 adapter version does not rebuild or republish the Rust, Node, Python or WASM
 engine.
 Published versions and tags are immutable.
@@ -1556,7 +1558,8 @@ root: the install lines extract it into a folder of that name, and
 `scripts/stage-publisher-site.py` reads `SKILL.md` there.
 
 Then, in this order: extract each archive and compare it with the tag file by
-file, run its `scripts/test.mjs` against a fresh engine, attach the five files
+file, run `node tests/skill/check.mjs --skill <folder>` against a fresh engine (up to
+skill 0.2.6 the test is the skill's own `scripts/test.mjs`), attach the five files
 in one `gh release upload` without `--clobber`, download them signed out and
 compare the digests, install the adapter from its public address in empty
 Node 22 and 24 projects and run `integrations/mcp/test/protocol-consumer.mjs`
@@ -1582,6 +1585,29 @@ with Git 2.54.0. Its ZIP was cut on a machine at UTC+4, before this section
 fixed `TZ`: `TZ=Etc/GMT-4` rebuilds it byte for byte
 (`ef84d7a2e4d1c949371fc2d1aa242e101c0e79e85de88027f6a9f9656fe2884c`), while
 `TZ=UTC` gives the same five files under other entry dates.
+
+### A skill between two adapters
+
+The skill can use a newer engine than the adapter, and can be released without one.
+`python3 scripts/agents-release.py skill X.Y.Z` moves its files alone to a public
+engine. The page of the agent plugin names the version of the skill it carries, so
+its row changes in the same pull request; the plugin's own version does not.
+
+1. Merge the pull request. Hermes and a client that follows the default branch serve
+   the new skill from that moment.
+2. Tag the merge commit `skill-v<skill>` and create its release, not marked latest.
+   No workflow starts on that tag. Adding `skill-v*` to the tag ruleset of
+   distribution tags is an owner step.
+3. Attach three files, cut and checked as above from `skill-v<skill>` in place of the
+   adapter's tag: the ZIP, the tarball and their `SHA256SUMS`.
+4. Publish the skill on ClawHub with `--source-ref skill-v<skill>`. Do not publish a
+   bundle: its setup installs one engine for the adapter and the skill, and
+   `integrations/openclaw/scripts/build.mjs` refuses to build it from two.
+5. Move the skill of `distribution/publisher/site.json` and the records, then stage
+   the publisher site.
+
+The next agents release starts with `agents-release.py engine`, which brings the
+adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 

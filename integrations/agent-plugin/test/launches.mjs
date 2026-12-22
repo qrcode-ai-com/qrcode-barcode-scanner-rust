@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const SERVER = 'qrscan';
+const SKILL_INSTALL = 'npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner';
 
 const json = async (stage, path) => JSON.parse(await readFile(join(stage, path), 'utf8'));
 
@@ -149,9 +150,12 @@ export async function launches(stage) {
   const link = new URL(gooseLinks[0].replace(/^goose:/, 'https:'));
   if (link.searchParams.get('id') !== SERVER) throw new Error('README.md · goose link: the id is not qrscan');
   found['README.md · goose://'] = [link.searchParams.get('cmd'), ...link.searchParams.getAll('arg')];
-  // Two npx lines: the server command, and the same command with --version, which downloads and exits.
-  const lines = [...readme.matchAll(/^npx (.+)$/gm)].map((match) => ['npx', ...match[1].split(' ')]);
-  if (lines.length !== 2 || lines[1].pop() !== '--version') throw new Error(`README.md holds ${lines.length} npx command lines, expected the server command and its --version form`);
+  // One npx line installs the skill alone, from the publisher's site. The two others are the server
+  // command, and the same command with --version, which downloads and exits.
+  const npx = [...readme.matchAll(/^npx .+$/gm)].map((match) => match[0]);
+  if (npx.filter((line) => line === SKILL_INSTALL).length !== 1) throw new Error(`README.md does not show once: ${SKILL_INSTALL}`);
+  const lines = npx.filter((line) => line !== SKILL_INSTALL).map((line) => line.split(' '));
+  if (lines.length !== 2 || lines[1].pop() !== '--version') throw new Error(`README.md holds ${lines.length} npx command lines for the server, expected its command and its --version form`);
   found['README.md · server command'] = lines[0];
   found['README.md · first download'] = lines[1];
   const codex = [...readme.matchAll(/^codex mcp add (\S+) -- (.+)$/gm)];

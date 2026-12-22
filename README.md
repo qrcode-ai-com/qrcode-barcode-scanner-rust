@@ -52,7 +52,7 @@ flutter pub add qr_barcode_scanner                       # Flutter
 **0.14.1 is released** for Rust, CLI, Node.js, browser WASM and Python.
 [Release and CLI downloads](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1)
 · [Changelog](CHANGELOG.md)
-· [Install the agent skill and scan a sample label](skills/qrcode-barcode-scanner/README.md#choose-how-to-start).
+· [Install the agent skill and scan a sample label](skills/qrcode-barcode-scanner/README.md#install).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
