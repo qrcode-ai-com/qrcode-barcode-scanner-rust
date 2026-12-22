@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Wrap the verified 0.14.0 CLI in an AppImage: one file that runs on a GNU/Linux desktop or
-# server with no installation. The executable inside stays byte-identical to the published
+# Wrap the verified 0.14.0 CLI in an AppImage: one file that runs on a Linux desktop or server
+# with no installation. The program is the static musl build of the release, so it needs no C
+# library from the host: glibc and musl systems both run it. The executable inside stays byte-identical to the published
 # qrscan; nothing is compiled here.
 #
 #   build.sh x86_64|aarch64 INPUT_DIRECTORY OUTPUT_DIRECTORY
@@ -11,7 +12,12 @@
 #   appimagetool-<machine>.AppImage                      appimagetool 1.9.1, for this machine
 #   runtime-<architecture>                               type2-runtime 20251108, for the AppImage
 #
-# It writes OUTPUT_DIRECTORY/qrcode-barcode-scanner-0.14.0-<architecture>.AppImage.
+# It writes OUTPUT_DIRECTORY/qrcode-barcode-scanner-0.14.0-<architecture>.AppImage and the same
+# name with .zsync, the block list that AppImageUpdate downloads first. It needs zsyncmake (the
+# package zsync) on the machine that builds.
+#
+# The update information names the release `appimage-latest`: a fixed tag that always carries the
+# newest AppImage files. GitHub's own "latest" is the engine release, which holds none.
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -22,13 +28,13 @@ fi
 architecture=$1
 case "$architecture" in
   x86_64)
-    target=x86_64-unknown-linux-gnu
-    binary_sha256=aeb125a2f3b2aeae7dc1e7da71130a8165c71437b293c372e9c6c3dc28acb850
+    target=x86_64-unknown-linux-musl
+    binary_sha256=b51a3ba3b98131a6039cb3198ae427aa5cef316c17d799ced316abd76312b03f
     runtime_sha256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
     ;;
   aarch64)
-    target=aarch64-unknown-linux-gnu
-    binary_sha256=112a0a77167422b1deef26cba21da6813d8ac03a207586c10761e9b55b82fdce
+    target=aarch64-unknown-linux-musl
+    binary_sha256=3483d5582d2ba35f851bb5988d73ceebdb4e20eec521da18606d6a769fc52b14
     runtime_sha256=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
     ;;
   *)
@@ -61,6 +67,11 @@ output_dir=$(cd -- "$3" && pwd)
 tool="appimagetool-$machine.AppImage"
 runtime="runtime-$architecture"
 filename="$package-$version-$architecture.AppImage"
+update_information="gh-releases-zsync|qrcode-ai-com|qrcode-barcode-scanner-rust|appimage-latest|$package-*-$architecture.AppImage.zsync"
+command -v zsyncmake >/dev/null || {
+  echo "zsyncmake is missing: install the package zsync" >&2
+  exit 2
+}
 
 (
   cd -- "$input_dir"
@@ -105,7 +116,11 @@ chmod 0755 "$input_dir/$tool"
 # appimagetool is an AppImage itself: unpack and run it, so the build needs no FUSE.
 ARCH=$architecture SOURCE_DATE_EPOCH=$source_date_epoch APPIMAGE_EXTRACT_AND_RUN=1 \
   "$input_dir/$tool" --no-appstream --runtime-file "$input_dir/$runtime" \
-  "$appdir" "$stage/$filename"
+  --updateinformation "$update_information" "$appdir" "$stage/$filename"
 chmod 0755 "$stage/$filename"
+touch --date="@$source_date_epoch" "$stage/$filename"
+# The block list names the AppImage by its file name: both files sit in the same release.
+(cd -- "$stage" && zsyncmake -u "$filename" -o "$stage/$filename.zsync" "$filename")
 mv -f "$stage/$filename" "$output_dir/$filename"
-(cd -- "$output_dir" && sha256sum "$filename")
+mv -f "$stage/$filename.zsync" "$output_dir/$filename.zsync"
+(cd -- "$output_dir" && sha256sum "$filename" "$filename.zsync")

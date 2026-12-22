@@ -3,8 +3,9 @@ name: AppImage
 # The AppImage recipe of distribution/appimage/, built and judged on each change. The build wraps
 # the public 0.14.0 CLI archive: nothing is compiled from this repository's Rust source. The file
 # is then inspected, run as a user who just downloaded it, and judged with the destination
-# acceptance contract on this runner and on three clean hosts without network. The result is a
-# workflow artifact. Nothing is attached to a release and nothing is published.
+# acceptance contract on this runner and on five clean hosts without network, Alpine and Debian
+# among them. The result is a workflow artifact. Nothing is attached to a release and nothing is
+# published.
 #
 # Started by hand with a release tag, a second job downloads the published files signed out,
 # checks them against the release's checksum list and judges them the same way.
@@ -34,7 +35,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.14.0
+  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.0
   VERSION: 0.14.0
   APPIMAGETOOL: https://github.com/AppImage/appimagetool/releases/download/1.9.1
   RUNTIME: https://github.com/AppImage/type2-runtime/releases/download/20251108
@@ -48,10 +49,10 @@ jobs:
         include:
           - runner: ubuntu-22.04
             architecture: x86_64
-            target: x86_64-unknown-linux-gnu
+            target: x86_64-unknown-linux-musl
           - runner: ubuntu-22.04-arm
             architecture: aarch64
-            target: aarch64-unknown-linux-gnu
+            target: aarch64-unknown-linux-musl
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
@@ -79,6 +80,8 @@ jobs:
       - name: Build the AppImage
         run: |
           set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends zsync
           bash distribution/appimage/build.sh "$ARCHITECTURE" "$RUNNER_TEMP/inputs" "$RUNNER_TEMP/out"
           echo "APPIMAGE=$RUNNER_TEMP/out/qrcode-barcode-scanner-$VERSION-$ARCHITECTURE.AppImage" >> "$GITHUB_ENV"
       - name: A second build gives the same file
@@ -93,7 +96,6 @@ jobs:
       - name: Validate the desktop entry and the AppStream description
         run: |
           set -euo pipefail
-          sudo apt-get update
           sudo apt-get install --yes --no-install-recommends desktop-file-utils
           desktop-file-validate distribution/appimage/qrcode-barcode-scanner.desktop
           # The description uses the developer element of AppStream 1.0: validate it with a
@@ -143,12 +145,30 @@ jobs:
             "qrcode-barcode-scanner-cli-$VERSION-$TARGET/qrscan" > "$RUNNER_TEMP/qrscan.published"
           cmp "$tree/usr/bin/qrscan" "$RUNNER_TEMP/qrscan.published"
           cmp "$tree/AppRun" "$RUNNER_TEMP/qrscan.published"
+          # It is static: no interpreter, so no C library is asked of the host.
+          readelf --program-headers "$tree/usr/bin/qrscan" > headers.txt
+          if grep -q INTERP headers.txt; then
+            echo "qrscan asks for a dynamic loader" >&2
+            exit 1
+          fi
+          # The update information, and a block list that names this file and its SHA-1.
+          "$APPIMAGE" --appimage-updateinformation | tee update.txt
+          grep -qF "|appimage-latest|qrcode-barcode-scanner-*-$ARCHITECTURE.AppImage.zsync" update.txt
+          grep -aqxF "URL: $(basename "$APPIMAGE")" "$APPIMAGE.zsync"
+          grep -aqxF "SHA-1: $(sha1sum "$APPIMAGE" | cut -d' ' -f1)" "$APPIMAGE.zsync"
           # The licence, the notices and the pointer to the source are inside.
           for file in LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTICE SOURCE.md THIRD-PARTY.md \
               THIRD-PARTY-LICENSES.txt build-info.json; do
             test -s "$tree/usr/share/doc/qrcode-barcode-scanner/$file"
           done
           find "$tree" -depth -delete
+      # The catalogue shows this picture. It must still hold both codes after its compression.
+      - name: Read the QR code and the barcode back from the AppStream screenshot
+        run: |
+          set -euo pipefail
+          APPIMAGE_EXTRACT_AND_RUN=1 "$APPIMAGE" --budget-ms 0 distribution/appimage/screenshot.png \
+            | jq -c '[.detections[] | [.symbology, .content.text]] | sort' | tee screenshot.json
+          test "$(cat screenshot.json)" = '[["code128","STOCK-4827"],["qr_code","https://qrc-ai.com/76xMa"]]'
       - name: Judge it as a downloaded file, on this runner and on clean hosts without network
         run: |
           set -euo pipefail
@@ -159,7 +179,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifact
-          cp "$APPIMAGE" artifact/
+          cp "$APPIMAGE" "$APPIMAGE.zsync" artifact/
           (cd artifact && sha256sum "$(basename "$APPIMAGE")" | tee "$(basename "$APPIMAGE").sha256")
           cp -R receipts artifact/receipts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -195,7 +215,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(uname -m)" = "$ARCHITECTURE"
-          if ! printf '%s' "$RELEASE_TAG" | grep -Eq '^appimage-v[0-9]+\.[0-9]+\.[0-9]+$'; then
+          if ! grep -Eqx 'appimage-v[0-9]+\.[0-9]+\.[0-9]+' <<<"$RELEASE_TAG"; then
             echo "not an AppImage release tag: $RELEASE_TAG" >&2
             exit 2
           fi

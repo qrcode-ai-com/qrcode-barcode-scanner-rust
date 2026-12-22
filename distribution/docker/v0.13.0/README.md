@@ -166,6 +166,13 @@ makes the run fail and its receipt lists it. Until 10 December 2026 that job
 scanned the published 0.12.3 image through the
 [0.12.3 recipe](../v0.12.3/README.md#scan-again-later).
 
+From 22 December 2026 the weekly job scans the 0.14.0 image instead, through the
+[0.14.0 recipe](../v0.14.0/README.md#scan-again-later). A finding moved it: on
+21 December 2026 the job found CVE-2026-136270 and CVE-2026-146838 in the C
+library of this image. This image is not edited; the 0.14.0 image holds the
+corrected library. `scan.py --published` in this folder still scans this image
+on demand.
+
 ## Release boundary
 
 Run the native two-architecture producer on `main` first, record its official

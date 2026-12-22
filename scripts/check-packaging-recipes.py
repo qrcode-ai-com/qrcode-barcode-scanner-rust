@@ -1,34 +1,34 @@
 #!/usr/bin/env python3
-"""Check the packaging recipes of qrscan 0.11.0 against the release manifest, without building.
+"""Check the packaging recipes of qrscan against the public release, without building.
 
   check-packaging-recipes.py [--archive FILE] [--conda-schema FILE]
   check-packaging-recipes.py --self-test
 
 The recipes under distribution/ (snap, alpine, msys2, macports, freebsd, nix, obs, ppa,
-conda-forge, artifacthub, glama, jsr) repack or rebuild the published v0.11.0 release. This check
-reads them as text and refuses:
+conda-forge, jsr) repack or rebuild the public release that distribution/releases/pins.toml
+names. This check reads them as text and refuses:
 
-  - a version other than 0.11.0, or a release URL that is not an asset of tag v0.11.0 of
+  - another version, or a release URL that is not an asset of that tag of
     qrcode-ai-com/qrcode-barcode-scanner-rust;
-  - a SHA-256 that the manifest (distribution/releases/v0.11.0.json) does not hold for that file;
-  - a license field other than the channel's spelling of AGPL-3.0-or-later, and MIT as a license
-    field of any recipe: the 0.11.0 archives are AGPL-3.0-or-later;
+  - a SHA-256 that the manifest of the release does not hold for that file;
+  - a license field other than the channel's spelling of MIT AND Apache-2.0, any license field
+    that names the AGPL, and a source build that leaves the GS1 NOTICE out;
   - panic=abort, a source build of more than the qrscan crate, or a source build that does not
     read the mixed fixture's QR code and Code 128 in the fast, frame and full profiles;
   - a glama.json or an artifacthub-repo.yml with a key its host does not define.
 
-The Termux recipe follows the engine release instead, as distribution/releases/pins.toml says:
-release-fanout.py checks its version and hash, and test-licensing.py its license. This check
-only refuses panic=abort in it and a build of more than the qrscan crate.
+The Alpine recipe is a file under review at Alpine: it is judged against the release it names
+itself. The Termux recipe is only read for panic=abort and for a build of more than the qrscan
+crate: test-licensing.py checks its license, release-fanout.py its version and hash. The listings
+of the 0.11.0 container image (artifacthub) and of the MCP server (glama) have their own versions.
 
-With --archive (the downloaded qrcode-barcode-scanner-cli-0.11.0-source.tar.gz) it also checks the
-archive's SHA-256, size, SHA-512 (Alpine) and RIPEMD-160 (MacPorts), that the files the recipes
-install and test exist in it, that its workspace keeps the decoder's overflow checks (the rxing
-package up to 0.12.x, its qrcode-ai-rxing fork after), and that the MacPorts and FreeBSD crate
-lists equal its Cargo.lock. YAML files are parsed when PyYAML is
-installed, and the conda recipes are validated when --conda-schema names the recipe JSON schema
-and jsonschema is installed; otherwise the check says what it skipped. Exit 0 when every check
-passes, 1 when one fails, 2 for usage.
+With --archive (the downloaded release source archive) it also checks the archive's SHA-256, size
+and SHA-512 (Alpine), that the files the recipes install and test exist in it, that its workspace
+keeps the decoder's overflow checks (the rxing package up to 0.12.x, its qrcode-ai-rxing fork
+after), and that the MacPorts and FreeBSD crate lists equal its Cargo.lock. YAML files are parsed
+when PyYAML is installed, and the conda recipes are validated when --conda-schema names the recipe
+JSON schema and jsonschema is installed; otherwise the check says what it skipped. Exit 0 when
+every check passes, 1 when one fails, 2 for usage.
 """
 import argparse
 import hashlib
@@ -40,15 +40,14 @@ import shutil
 import sys
 import tarfile
 import tempfile
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MANIFEST = "distribution/releases/v0.11.0.json"
-VERSION = "0.11.0"
-DOWNLOAD = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.11.0/"
-SOURCE = "qrcode-barcode-scanner-cli-0.11.0-source.tar.gz"
-SHA512 = "b84de0d7c2a8081a76dce13386d1890d3c97602675ad6b9b6efed197ed176ce18dfa58b8917706a50d932d7f2b44b95dba59382d8f10842ed1ea88cb18035716"
-RMD160 = "67ec12678057ea58ef2e870d1f6477386c8c4c5e"
-SRI = "sha256-jl4J8OyNk65JyjVhXAW7HTJkSLbel1fO+G70jXvzqW0="
+PINS = "distribution/releases/pins.toml"
+VERSION = tomllib.loads((ROOT / PINS).read_text(encoding="utf-8"))["engine"]["manifest"][1:-len(".json")]
+MANIFEST = f"distribution/releases/v{VERSION}.json"
+DOWNLOADS = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/"
+LICENSE = "MIT AND Apache-2.0"
 FIXTURE = "fixtures/symbology/mixed-code128-qr.png"
 FIXTURE_SHA256 = "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
 PAYLOADS = ("https://qrc-ai.com/76xMa", "STOCK-4827")
@@ -56,10 +55,8 @@ PAYLOADS = ("https://qrc-ai.com/76xMa", "STOCK-4827")
 TEXT_FIELD = re.compile(r'\\?"text\\?": \\?"')
 # Digests that are not release assets, each named where it is pinned.
 OTHER_DIGESTS = {
-    FIXTURE_SHA256: "the mixed fixture of tag v0.11.0",
-    "1ca488eaa04eec33022cf7211221c888b2ea8b00d3889e68b2ae8e5e066d1f03": "the PyPI sdist of 0.11.0",
+    FIXTURE_SHA256: "the mixed fixture",
     "d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05": "the cgr.dev/chainguard/node:latest index",
-    "a5d684cec3863e210bbb7f473267dcf07a8321ff57bf17a321af58f5d261ab68": "the WASM of the npm package 0.11.0",
     # The published container image 0.11.0 (distribution/artifacthub/compose-index.py checks them).
     "fd0433f29b0dabd469ce6a8fdcfc7bf6554960301b5bc57b5fca97928fd7cb96": "the image index of tag 0.11.0",
     "4dfcdfb66730e191176be72df398e0dadec15ed6dab25227149375fb3931f42c": "the amd64 image manifest",
@@ -68,62 +65,62 @@ OTHER_DIGESTS = {
     "2c1e8d30e960ecf1d32c88200b32dd3df38e80a379637ce2ac91c32d1cceea58": "the arm64 image configuration",
     "6963624a7b4f173e533e61f893cc67d3144bccd5be99ef5a93b5abcdfffeb366": "the listing index of tag 0.11.0-r1",
 }
-ARCHIVE = "qrcode-barcode-scanner-cli-0.11.0-source"
 LICENSE_INSTALLED = ("LICENSE", "LICENSING.md", "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
-                     "crates/qrcode-ai-scanner/THIRD-PARTY.md")
+                     "crates/qrcode-ai-scanner/THIRD-PARTY.md", "crates/qrcode-ai-gs1/NOTICE")
+NOTICE = "crates/qrcode-ai-gs1/NOTICE"
 
-# Each recipe: its file, how it writes the version, its license line, whether it is a source
-# build (then -p and the three-profile smoke are required) and where its smoke lives.
+# Each recipe: its file, how it writes the version ({v}), its license line, whether it is a source
+# build (then -p and the three-profile smoke are required) and where its smoke lives. The NOTICE is
+# installed by the file itself unless `notice` names another one.
 RECIPES = {
-    "snap": {"file": "distribution/snap/snapcraft.yaml", "version": r"^version: '0\.11\.0'$",
-             "license": r"^license: AGPL-3\.0-or-later$", "source_build": False},
-    "alpine": {"file": "distribution/alpine/APKBUILD", "version": r"^pkgver=0\.11\.0$",
-               "license": r'^license="AGPL-3\.0-or-later"$', "source_build": True},
+    "snap": {"file": "distribution/snap/snapcraft.yaml", "version": r"^version: '{v}'$",
+             "license": r"^license: MIT AND Apache-2\.0$", "source_build": False, "notice": None},
+    "alpine": {"file": "distribution/alpine/APKBUILD", "version": r"^pkgver={v}$",
+               "license": r'^license="MIT AND Apache-2\.0"$', "source_build": True},
     "msys2": {"file": "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD",
-              "version": r"^pkgver=0\.11\.0$", "license": r"^license=\('spdx:AGPL-3\.0-or-later'\)$",
+              "version": r"^pkgver={v}$", "license": r"^license=\('spdx:MIT AND Apache-2\.0'\)$",
               "source_build": True},
     "termux": {"file": "distribution/termux/qrcode-barcode-scanner/build.sh", "version": None,
-               "license": None, "source_build": True, "smoke": None},
+               "license": None, "source_build": True, "smoke": None, "notice": None},
     "macports": {"file": "distribution/macports/graphics/qrcode-barcode-scanner/Portfile",
-                 "version": r"^version\s+0\.11\.0$", "license": r"^license\s+AGPL-3\+$",
+                 "version": r"^version\s+{v}$", "license": r"^license\s+MIT Apache-2$",
                  "source_build": True},
     "freebsd": {"file": "distribution/freebsd/graphics/qrcode-barcode-scanner/Makefile",
-                "version": r"^DISTVERSION=\t0\.11\.0$", "license": r"^LICENSE=\tAGPLv3\+$",
+                "version": r"^DISTVERSION=\t{v}$", "license": r"^LICENSE=\tAPACHE20 MIT\nLICENSE_COMB=\tmulti$",
                 "source_build": True},
-    "nix": {"file": "distribution/nix/package.nix", "version": r'^  version = "0\.11\.0";$',
-            "license": r"^    license = lib\.licenses\.agpl3Plus;$", "source_build": True},
-    "obs": {"file": "distribution/obs/qrcode-barcode-scanner.spec", "version": r"^Version:\s+0\.11\.0$",
-            "license": r"^License:\s+AGPL-3\.0-or-later( AND [A-Za-z0-9.-]+)*$", "source_build": True},
-    "ppa": {"file": "distribution/ppa/debian/rules", "version": None, "license": None,
+    "nix": {"file": "distribution/nix/package.nix", "version": r'^  version = "{v}";$',
+            "license": r"^    license = \[\n      lib\.licenses\.mit\n      lib\.licenses\.asl20\n    \];$",
             "source_build": True},
+    "obs": {"file": "distribution/obs/qrcode-barcode-scanner.spec", "version": r"^Version:\s+{v}$",
+            "license": r"^License:\s+MIT AND Apache-2\.0( AND [A-Za-z0-9.-]+)*$", "source_build": True},
+    "ppa": {"file": "distribution/ppa/debian/rules", "version": None, "license": None,
+            "source_build": True, "notice": "distribution/ppa/debian/docs"},
     "conda-cli": {"file": "distribution/conda-forge/recipes/qrcode-barcode-scanner-cli/recipe.yaml",
-                  "version": r'^  version: "0\.11\.0"$', "license": r"^  license: AGPL-3\.0-or-later$",
+                  "version": r'^  version: "{v}"$', "license": r"^  license: MIT AND Apache-2\.0$",
                   "source_build": True,
                   "smoke": "distribution/conda-forge/recipes/qrcode-barcode-scanner-cli/test-scan.sh"},
     "conda-python": {"file": "distribution/conda-forge/recipes/qrcode-barcode-scanner/recipe.yaml",
-                     "version": r'^  version: "0\.11\.0"$', "license": r"^  license: AGPL-3\.0-or-later$",
-                     "source_build": False},
+                     "version": r'^  version: "{v}"$', "license": r"^  license: MIT AND Apache-2\.0$",
+                     "source_build": False, "notice": None},
 }
-# Channels whose recipe follows the engine release (distribution/releases/pins.toml): their files
-# are only read for panic=abort here, not against the v0.11.0 manifest.
-FOLLOWS_ENGINE = {"termux"}
+# The folders of the recipes that rebuild or repack the release, and the listings beside them.
+RELEASE_CHANNELS = {"snap", "alpine", "msys2", "macports", "freebsd", "nix", "obs", "ppa", "conda-forge", "jsr"}
+OTHER_CHANNELS = {"termux", "artifacthub", "glama"}
 EXTRA_LICENSE_LINES = {
-    "distribution/ppa/debian/copyright": r"^Files: \*\nCopyright: .+\nLicense: AGPL-3\.0-or-later$",
-    "distribution/ppa/debian/changelog": r"^qrcode-barcode-scanner \(0\.11\.0-1~ppa1~ubuntu24\.04\.1\) noble;",
+    "distribution/ppa/debian/copyright": r"^Files: \*\nCopyright: .+\nLicense: MIT and Apache-2\.0$",
+    "distribution/ppa/debian/changelog": r"^qrcode-barcode-scanner \({v}-1~ppa1~ubuntu24\.04\.1\) noble;",
     "distribution/artifacthub/compose-index.py": r'"io\.artifacthub\.package\.license": "AGPL-3\.0-or-later"',
-    "distribution/jsr/stage-jsr-package.py": r'^LICENSE = "AGPL-3\.0-or-later"$',
+    "distribution/jsr/stage-jsr-package.py": r'^LICENSE = "MIT AND Apache-2\.0"$',
 }
-MIT_FIELD = re.compile(r"""(?im)^\s*(?:license|licenses?|LICENSE)\s*[=:(]\s*['"(]*\s*(?:spdx:)?MIT\b"""
-                       r"""|lib\.licenses\.mit\b|"license":\s*"MIT\"""")
+# The releases up to 0.12 were under the AGPL. No recipe of a later release may say so.
+AGPL_FIELD = re.compile(r"""(?im)^\s*(?:license|licenses?)\s*[=:(]?\s*['"(]*\s*(?:spdx:)?AGPL"""
+                        r"""|lib\.licenses\.agpl|"license":\s*"AGPL""")
 PANIC = re.compile(r"(?i)panic\s*=\s*['\"]?abort|PANIC=abort|-C\s*panic=abort")
 HEX64 = re.compile(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])")
 URL = re.compile(r"https://github\.com/qrcode-ai-com/qrcode-barcode-scanner(?:-rust)?/releases/download/[^\s\"')]+")
 VERSION_SPELLINGS = ("${{ version }}", "${finalAttrs.version}", "${DISTVERSION}",
                      "${pkgver}", "$pkgver", "%{version}", "${version}", "$version")
 ARCHIVE_SPELLINGS = ("${_archive}", "%{archive}", "${archive}", "$archive", "${distname}")
-# Files whose license words are not a package license: DEP-5 copyright paragraphs name the licenses
-# of the vendored crates, and the staging scripts carry refusal cases in their self-tests.
-MIT_EXEMPT = ("distribution/ppa/debian/copyright",)
 COMMENT = re.compile(r"^\s*(?:#|//|rem\s|;)")
 
 
@@ -139,6 +136,10 @@ def read(root, path):
     return (root / path).read_text(encoding="utf-8")
 
 
+def spelled(pattern, version):
+    return pattern.replace("{v}", re.escape(version))
+
+
 def release_names(manifest):
     names = dict(manifest["release"]["assets"])
     names[manifest["release"]["checksums"]["name"]] = manifest["release"]["checksums"]
@@ -151,6 +152,10 @@ def manifest_digests(manifest):
         digests[asset["sha256"]] = name
         if "executable" in asset:
             digests[asset["executable"]["sha256"]] = f"{name}:{asset['executable']['path']}"
+    for name, package in manifest["pypi"].items():
+        digests |= {file["sha256"]: f"{name}:{path}" for path, file in package["files"].items()}
+    wasm = manifest["npm"]["@qrcode-ai-com/qrcode-barcode-scanner-wasm"]
+    digests |= {file["sha256"]: f"the npm WASM package:{path}" for path, file in wasm["files"].items()}
     return digests
 
 
@@ -168,17 +173,23 @@ def check_recipes(root, archive=None, conda_schema=None):
     report = Report()
     manifest = json.loads(read(root, MANIFEST))
     assets = release_names(manifest)
-    digests = manifest_digests(manifest)
-    report.check(manifest["version"] == VERSION and manifest["tag"] == "v0.11.0",
-                 "the manifest is v0.11.0", f"{MANIFEST} is {manifest.get('tag')}, not v0.11.0")
+    report.check(manifest["version"] == VERSION and manifest["tag"] == f"v{VERSION}",
+                 f"the manifest is v{VERSION}", f"{MANIFEST} is {manifest.get('tag')}, not v{VERSION}")
+    aport = re.search(r"^pkgver=(\S+)$", read(root, "distribution/alpine/APKBUILD"), re.M)
+    aport = aport[1] if aport else VERSION
+    versions = {"alpine": aport}
+    alpine_manifest = root / f"distribution/releases/v{aport}.json"
+    report.check(alpine_manifest.is_file(), f"alpine: names the public release {aport}",
+                 f"alpine: distribution/releases has no manifest of {aport}")
+    releases = {VERSION: manifest}
+    if alpine_manifest.is_file():
+        releases[aport] = json.loads(alpine_manifest.read_text(encoding="utf-8"))
 
     files = sorted(path for path in (root / "distribution").rglob("*") if path.is_file()
-                   and path.relative_to(root).parts[1] in {"snap", "alpine", "msys2", "termux", "macports",
-                                                           "freebsd", "nix", "obs", "ppa", "conda-forge",
-                                                           "artifacthub", "glama", "jsr"})
-    crate_lists = {}
+                   and path.relative_to(root).parts[1] in RELEASE_CHANNELS | OTHER_CHANNELS)
     for path in files:
         relative = path.relative_to(root).as_posix()
+        channel = path.relative_to(root).parts[1]
         if path.suffix in (".png", ".wasm") or relative.endswith("package-lock.json"):
             continue
         text = path.read_text(encoding="utf-8")
@@ -186,34 +197,37 @@ def check_recipes(root, archive=None, conda_schema=None):
             # A README says in prose that panic=abort is never set; only recipe lines can set it.
             if path.suffix != ".md" and PANIC.search(line) and not COMMENT.match(line):
                 report.failures.append(f"{relative}:{number} sets panic=abort")
-        if path.relative_to(root).parts[1] in FOLLOWS_ENGINE:
+        if channel in OTHER_CHANNELS:
             continue
-        if relative not in MIT_EXEMPT and path.suffix != ".py" and MIT_FIELD.search(text):
-            report.failures.append(f"{relative} has MIT as a license field; the 0.11.0 archives are AGPL-3.0-or-later")
+        # The staging script of JSR carries an AGPL package as a refusal case of its self-test.
+        if path.suffix != ".py" and AGPL_FIELD.search(text):
+            report.failures.append(f"{relative} names the AGPL in a license field; the release is {LICENSE}")
+        version = VERSION if path.suffix == ".md" else versions.get(channel, VERSION)
+        release = releases.get(version, manifest)
+        names, digests = release_names(release), manifest_digests(release)
+        download = f"{DOWNLOADS}v{version}/"
         resolved = text
         for spelling in VERSION_SPELLINGS:
-            resolved = resolved.replace(spelling, VERSION)
+            resolved = resolved.replace(spelling, version)
         for spelling in ARCHIVE_SPELLINGS:
-            resolved = resolved.replace(spelling, ARCHIVE)
+            resolved = resolved.replace(spelling, f"qrcode-barcode-scanner-cli-{version}-source")
         for match in URL.finditer(resolved):
             url = match[0]
-            if url in (DOWNLOAD, DOWNLOAD.rstrip("/")):
+            if url in (download, download.rstrip("/")):
                 continue  # a base (master_sites, MASTER_SITES) the recipe appends an asset name to
-            if not url.startswith(DOWNLOAD):
-                report.failures.append(f"{relative}: {url} is not a download of tag v0.11.0 of the -rust repository")
+            if not url.startswith(download):
+                report.failures.append(f"{relative}: {url} is not a download of tag v{version} of the -rust repository")
                 continue
-            name = url[len(DOWNLOAD):]
-            if name not in assets and "$" not in name:
-                report.failures.append(f"{relative}: {name} is not an asset of v0.11.0")
-        if relative.endswith(("Portfile", "distinfo")):
-            crate_lists[relative] = text
+            name = url[len(download):]
+            if name not in names and "$" not in name:
+                report.failures.append(f"{relative}: {name} is not an asset of v{version}")
         for match in HEX64.finditer(text):
             value = match[0]
             if value in digests or value in OTHER_DIGESTS:
                 continue
             if relative.endswith(("Portfile", "distinfo")):
                 continue  # crate checksums, checked against Cargo.lock below
-            report.failures.append(f"{relative}: {value[:16]}… is not a digest of the v0.11.0 manifest")
+            report.failures.append(f"{relative}: {value[:16]}… is not a digest of the v{version} manifest")
 
     for channel, recipe in RECIPES.items():
         path = root / recipe["file"]
@@ -221,12 +235,17 @@ def check_recipes(root, archive=None, conda_schema=None):
             report.failures.append(f"{channel}: {recipe['file']} is missing")
             continue
         text = path.read_text(encoding="utf-8")
+        version = versions.get(channel, VERSION)
         if recipe["version"]:
-            report.check(re.search(recipe["version"], text, re.M), f"{channel}: version 0.11.0",
-                         f"{channel}: {recipe['file']} does not state version 0.11.0 as expected")
+            report.check(re.search(spelled(recipe["version"], version), text, re.M), f"{channel}: version {version}",
+                         f"{channel}: {recipe['file']} does not state version {version} as expected")
         if recipe["license"]:
-            report.check(re.search(recipe["license"], text, re.M), f"{channel}: license AGPL-3.0-or-later",
-                         f"{channel}: {recipe['file']} does not state AGPL-3.0-or-later in its license field")
+            report.check(re.search(recipe["license"], text, re.M), f"{channel}: license {LICENSE}",
+                         f"{channel}: {recipe['file']} does not state {LICENSE} in its license field")
+        holder = recipe.get("notice", recipe["file"])
+        if holder:
+            report.check(NOTICE in read(root, holder), f"{channel}: installs the GS1 NOTICE",
+                         f"{channel}: {holder} leaves {NOTICE} out")
         if recipe["source_build"]:
             narrow = re.search(r"-p qrcode-barcode-scanner-cli|--package[ =\"\n\t]+\"?qrcode-barcode-scanner-cli"
                                r"|--path crates/qrcode-ai-scanner-cli", text)
@@ -242,33 +261,32 @@ def check_recipes(root, archive=None, conda_schema=None):
             else:
                 report.skipped.append(f"{channel}: no smoke in the recipe (cross-compiled; run on the device)")
     for relative, pattern in EXTRA_LICENSE_LINES.items():
-        report.check(re.search(pattern, read(root, relative), re.M), f"{relative}: AGPL-3.0-or-later",
+        pattern = spelled(pattern, VERSION)
+        report.check(re.search(pattern, read(root, relative), re.M), f"{relative}: its license line or entry",
                      f"{relative} does not state what it must ({pattern})")
 
     snap = read(root, "distribution/snap/snapcraft.yaml")
-    for asset in ("qrcode-barcode-scanner-cli-0.11.0-x86_64-unknown-linux-gnu.tar.gz",
-                  "qrcode-barcode-scanner-cli-0.11.0-aarch64-unknown-linux-gnu.tar.gz"):
+    for target in ("x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"):
+        asset = f"qrcode-barcode-scanner-cli-{VERSION}-{target}.tar.gz"
         data = assets[asset]
         report.check(data["sha256"] in snap and data["executable"]["sha256"] in snap,
                      f"snap: pins {asset} and its qrscan", f"snap: does not pin {asset} and its executable")
-    nix = read(root, "distribution/nix/package.nix")
-    report.check(SRI in nix, "nix: SRI hash of the source archive", "nix: the source hash is not the archive's")
-    report.check(SHA512 in read(root, "distribution/alpine/APKBUILD"), "alpine: sha512 of the archive",
-                 "alpine: sha512sums does not hold the archive's SHA-512")
+    source = f"qrcode-barcode-scanner-cli-{VERSION}-source.tar.gz"
     portfile = read(root, "distribution/macports/graphics/qrcode-barcode-scanner/Portfile")
-    report.check(RMD160 in portfile and str(assets[SOURCE]["size"]) in portfile, "macports: rmd160 and size",
-                 "macports: checksums-append does not hold the archive's rmd160 and size")
+    report.check(re.search(rf"^ +size +{assets[source]['size']}$", portfile, re.M), "macports: size of the archive",
+                 "macports: checksums-append does not hold the archive's size")
     report.check(re.search(r"^conflicts\s+qrscan$", portfile, re.M), "macports: conflicts with the port qrscan",
                  "macports: the port qrscan also installs bin/qrscan; declare the conflict")
     distinfo = read(root, "distribution/freebsd/graphics/qrcode-barcode-scanner/distinfo")
-    report.check(f"SIZE ({SOURCE}) = {assets[SOURCE]['size']}" in distinfo, "freebsd: size of the archive",
+    report.check(f"SIZE ({source}) = {assets[source]['size']}" in distinfo, "freebsd: size of the archive",
                  "freebsd: distinfo does not hold the archive's size")
 
     check_hosts(root, report)
     check_yaml(root, report, conda_schema)
     if archive:
-        check_archive(pathlib.Path(archive), assets, portfile, distinfo,
-                      read(root, "distribution/freebsd/graphics/qrcode-barcode-scanner/Makefile.crates"), report)
+        sha512 = read(root, "distribution/alpine/APKBUILD") if versions["alpine"] == VERSION else None
+        check_archive(pathlib.Path(archive), assets[source], portfile, distinfo,
+                      read(root, "distribution/freebsd/graphics/qrcode-barcode-scanner/Makefile.crates"), sha512, report)
     else:
         report.skipped.append("archive: no --archive, so hashes, files and crate lists were not compared with it")
     return report
@@ -302,7 +320,7 @@ def check_yaml(root, report, conda_schema):
         return
     snap = yaml.safe_load(read(root, "distribution/snap/snapcraft.yaml"))
     wanted = {"name": "qrcode-barcode-scanner", "base": "core24", "confinement": "strict", "grade": "stable",
-              "license": "AGPL-3.0-or-later", "version": VERSION}
+              "license": LICENSE, "version": VERSION}
     report.check(all(snap.get(key) == value for key, value in wanted.items()), "snap: core24, strict, stable",
                  f"snap: {', '.join(f'{k}={snap.get(k)!r}' for k in wanted if snap.get(k) != wanted[k])}")
     report.check(set(snap.get("platforms", {})) == {"amd64", "arm64"}, "snap: platforms amd64 and arm64",
@@ -319,7 +337,7 @@ def check_yaml(root, report, conda_schema):
     recipes = {}
     for name in ("qrcode-barcode-scanner-cli", "qrcode-barcode-scanner"):
         recipes[name] = yaml.safe_load(read(root, f"distribution/conda-forge/recipes/{name}/recipe.yaml"))
-        report.check(recipes[name]["package"]["name"] == name and recipes[name]["about"]["license"] == "AGPL-3.0-or-later",
+        report.check(recipes[name]["package"]["name"] == name and recipes[name]["about"]["license"] == LICENSE,
                      f"conda {name}: name and license", f"conda {name}: name or license differ")
     repo = yaml.safe_load(read(root, "distribution/artifacthub/artifacthub-repo.yml"))
     owners = repo.get("owners", [])
@@ -341,18 +359,16 @@ def check_yaml(root, report, conda_schema):
                      f"conda {name}: {'; '.join(error.message[:120] for error in errors[:3])}")
 
 
-def check_archive(archive, assets, portfile, distinfo, freebsd_crates, report):
+def check_archive(archive, asset, portfile, distinfo, freebsd_crates, apkbuild, report):
     data = archive.read_bytes()
-    asset = assets[SOURCE]
     report.check(hashlib.sha256(data).hexdigest() == asset["sha256"] and len(data) == asset["size"],
                  "archive: SHA-256 and size of the manifest", "archive: not the published source archive")
-    report.check(hashlib.sha512(data).hexdigest() == SHA512, "archive: SHA-512 (Alpine)", "archive: SHA-512 differs")
-    try:
-        report.check(hashlib.new("ripemd160", data).hexdigest() == RMD160, "archive: RIPEMD-160 (MacPorts)",
-                     "archive: RIPEMD-160 differs")
-    except ValueError:
-        report.skipped.append("archive: this Python has no RIPEMD-160, the MacPorts rmd160 was not recomputed")
-    top = "qrcode-barcode-scanner-cli-0.11.0-source/"
+    if apkbuild:
+        report.check(hashlib.sha512(data).hexdigest() in apkbuild, "archive: SHA-512 (Alpine)",
+                     "alpine: sha512sums does not hold the archive's SHA-512")
+    else:
+        report.skipped.append("alpine: its aport names another release, so its SHA-512 was not compared")
+    top = f"qrcode-barcode-scanner-cli-{VERSION}-source/"
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
         names = set(tar.getnames())
 
@@ -399,11 +415,17 @@ def print_report(report):
 def self_test():
     """Copy the recipes, break each rule once and expect the check to say so."""
     problems = []
+    digest = json.loads(read(ROOT, MANIFEST))["release"]["assets"][f"qrcode-barcode-scanner-cli-{VERSION}-source.tar.gz"]["sha256"]
+    altered = digest[:-1] + ("0" if digest[-1] != "0" else "1")
     cases = [
-        ("an MIT license field", "distribution/alpine/APKBUILD", 'license="AGPL-3.0-or-later"', 'license="MIT"',
-         "MIT as a license field"),
+        ("an AGPL license field", "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD",
+         "license=('spdx:MIT AND Apache-2.0')", "license=('spdx:AGPL-3.0-or-later')", "names the AGPL in a license field"),
+        ("half of the license", "distribution/snap/snapcraft.yaml", "license: MIT AND Apache-2.0", "license: MIT",
+         "does not state MIT AND Apache-2.0"),
+        ("a build without the NOTICE", "distribution/obs/qrcode-barcode-scanner.spec",
+         " crates/qrcode-ai-gs1/NOTICE", "", "leaves crates/qrcode-ai-gs1/NOTICE out"),
         ("another archive digest", "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD",
-         "8e5e09f0ec8d93ae", "8e5e09f0ec8d93af", "not a digest of the v0.11.0 manifest"),
+         digest, altered, f"not a digest of the v{VERSION} manifest"),
         ("panic=abort", "distribution/obs/qrcode-barcode-scanner.spec", "%build\n",
          "%build\nexport CARGO_PROFILE_RELEASE_PANIC=abort\n", "sets panic=abort"),
         ("a whole-workspace build", "distribution/freebsd/graphics/qrcode-barcode-scanner/Makefile",
@@ -411,10 +433,12 @@ def self_test():
          "", "does not limit the build"),
         ("a smoke without the Code 128", "distribution/nix/package.nix", "STOCK-4827", "STOCK-0000",
          "does not check both payloads"),
-        ("another release tag", "distribution/snap/snapcraft.yaml", "releases/download/v0.11.0",
-         "releases/download/v0.10.0", "is not a download of tag v0.11.0"),
-        ("another version", "distribution/alpine/APKBUILD", "pkgver=0.11.0\n", "pkgver=0.11.1\n",
-         "does not state version 0.11.0"),
+        ("another release tag", "distribution/snap/snapcraft.yaml", f"releases/download/v{VERSION}",
+         "releases/download/v0.10.0", f"is not a download of tag v{VERSION}"),
+        ("another version", "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD", f"pkgver={VERSION}\n",
+         "pkgver=0.0.1\n", f"does not state version {VERSION}"),
+        ("an aport of a release that does not exist", "distribution/alpine/APKBUILD", "pkgver=", "pkgver=9",
+         "has no manifest of 9"),
         ("panic=abort in the Termux recipe", "distribution/termux/qrcode-barcode-scanner/build.sh",
          "termux_step_make() {\n", "termux_step_make() {\n\texport CARGO_PROFILE_RELEASE_PANIC=abort\n",
          "sets panic=abort"),
@@ -450,7 +474,7 @@ def self_test():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--archive", help="the downloaded qrcode-barcode-scanner-cli-0.11.0-source.tar.gz")
+    parser.add_argument("--archive", help="the downloaded source archive of the release")
     parser.add_argument("--conda-schema", help="the JSON schema of the conda recipe format")
     args = parser.parse_args()
     if args.self_test:

@@ -9,14 +9,14 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "config": {
-    "wasmSha256": "874e1d933e6dd4a857984f8ba8dd83311a8261160bf6fc63ba63c032ca2dd1ef"
+    "wasmSha256": "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb"
   },
   "scripts": {
     "inline": "node inline.mjs --out build/qrcode-barcode-scanner.inline.js --receipt build/inline-receipt.json",
     "test": "node --test test/inline.test.mjs test/bundlers.test.mjs"
   },
   "devDependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.13.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0",
     "esbuild": "0.28.2",
     "webpack": "5.113.0"
   }

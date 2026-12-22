@@ -40,9 +40,9 @@ Help me understand QR Code & Barcode Scanner · Make app 0.1.0 (integrations/mak
 
 This Make custom app adds one module to your scenarios, Scan an Image, under the QR Code AI name. It sends an image file from an earlier module to a scan service that you run, and returns every QR code and barcode the open-source scanner engine reads in it: the number of codes, each code's format, its text and its exact bytes. The connection holds the base URL of your service. Version 0.1.0 is source in this folder, checked and tested on each change. It is not in Make's app directory, and no hosted scan service exists for it: a scenario can use it only in a Make organization where its owner has deployed it, with a scan service of their own.
 
-You can try the same engine in a browser first. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads a QR code image, and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) reads a barcode label. The [QR code scanner guide for Make](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/make) and the [barcode scanner guide for Make](https://qrcode-ai.com/en-US/barcode-scanner/integrations/make) explain this module for each kind of code.
+You can try the same engine in a browser first. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads a QR code image, and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) reads a barcode label. The [QR code scanner guide for Make](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/make) and the [barcode scanner guide for Make](https://qrcode-ai.com/en-US/barcode-scanner/integrations/make) explain this module for each kind of code. To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-To make test images, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) for a QR code and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) for a barcode. Keep the text you encoded next to the image, then compare it with the module's **Codes**, leading zeroes included.
+To make test images, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), for example for a [link](https://qrcode-ai.com/en-US/qr-code-generator/link), and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), for example for a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). Keep the text you encoded next to the image, then compare it with the module's **Codes**, leading zeroes included.
 
 ## What you can build with it
 
@@ -145,7 +145,7 @@ The same engine also runs inside an [n8n community node](../n8n/README.md), a [N
 
 ## Licensing
 
-The app's own files are MIT, in [LICENSE](LICENSE). The app holds no engine code: the scan service runs the engine, under the license of the engine version it ships. The tests use the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.13.0, under its license `MIT AND Apache-2.0`, and download Make's JSON schemas from the Apps Editor repository, under its own license; neither is part of the app. [LISTING.md](LISTING.md) holds the values and the steps for deploying the app to Make.
+The app's own files are MIT, in [LICENSE](LICENSE). The app holds no engine code: the scan service runs the engine, under the license of the engine version it ships. The tests use the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, under its license `MIT AND Apache-2.0`, and download Make's JSON schemas from the Apps Editor repository, under its own license; neither is part of the app. [LISTING.md](LISTING.md) holds the values and the steps for deploying the app to Make.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
