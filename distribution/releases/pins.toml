@@ -118,7 +118,10 @@ paths = [
   "bindings/kotlin/qrcodeaiscanner/build.gradle.kts",
   "bindings/kotlin/README.md",
   "bindings/dotnet/README.md",
+  ".github/workflows/cli-archives.yml",
   ".github/workflows/dotnet.yml",
+  ".github/workflows/npm-publish.yml",
+  ".github/workflows/ruby.yml",
   "bindings/ruby/README.md",
   "bindings/flutter/README.md",
   "crates/qrcode-ai-scanner/README.md",
@@ -131,11 +134,13 @@ paths = [
   "crates/qrcode-ai-scanner-wasm/*.mjs",
   "crates/qrcode-ai-scanner-wasm/replay/generate.mjs",
   "crates/qrcode-ai-scanner/src/**",
+  "crates/qrcode-ai-scanner/tests/rqrr_upgrade.rs",
   "spec/01-report.md",
   "xtask/src/**",
   "fixtures/consumer-truth.json",
   "scripts/consumer-truth.mjs",
   "scripts/consumer_truth.py",
+  "scripts/native-floor.py",
 ]
 
 [[file]]
@@ -481,6 +486,16 @@ match = '"a second tag line"'
 keep = "The uniffi-bindgen-cs generator release the .NET workflow installs: a version of that tool, not of the engine."
 paths = [".github/workflows/dotnet.yml"]
 match = '^  BINDGEN_TAG: v\d+\.\d+\.\d+\+v\d+\.\d+\.\d+$'
+
+# Two tools share their number with the engine 0.14.1. Without these rules a release rewrites them.
+[[line]]
+keep = "The Zig compiler of the GNU and musl builds: a version of that tool, not of the engine."
+match = '(?i)\bzig(-x86_64-linux-|/| )0\.14\.1\b|\bziglang\.org/download/0\.14\.1/'
+
+[[line]]
+keep = "The qrcode crate, which draws the codes of the tests: a version of that crate, not of the engine."
+paths = ["crates/qrcode-ai-scanner/tests/rqrr_upgrade.rs"]
+match = '\bqrcode 0\.14\.1 supplies'
 
 [[line]]
 keep = "What a version brought or ended."
