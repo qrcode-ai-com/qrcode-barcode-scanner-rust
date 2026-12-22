@@ -226,6 +226,11 @@ then sit beside the fixture. The .NET, PHP and Android programs scan both and wr
 and `not-an-image.json`, each the report or `{"refused": "the message"}`. Give those two files to
 `reports` with `--blank` and `--not-an-image`.
 
+The two Android jobs read Maven Central from the mirror Google hosts
+([`central-mirror.init.gradle`](drivers/central-mirror.init.gradle)), because Maven Central answers
+`429 Too Many Requests` to the shared addresses of hosted machines. The files are the same, and the
+package under test still comes from pub.dev or JitPack.
+
 ## What the workflow runs
 
 The workflow [`destination-acceptance.yml`](../../.github/workflows/destination-acceptance.yml)

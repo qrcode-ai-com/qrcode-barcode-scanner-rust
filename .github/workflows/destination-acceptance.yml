@@ -661,6 +661,11 @@ jobs:
         run: |
           python3 scripts/pubdev-resolution.py --app "$APP" --package "$PACKAGE" --version "$PUBDEV_VERSION" \
             --record receipt/pubdev-resolution.json
+      - name: Read Maven Central from its mirror
+        run: |
+          init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+          mkdir -p "$init"
+          cp distribution/acceptance/drivers/central-mirror.init.gradle "$init/"
       # Maven Central can answer a burst of hosted runners with 429 Too Many Requests. Only that
       # answer is retried, at most three attempts a minute apart; any other failure fails at once.
       - name: Build the APK of the new app
@@ -1108,6 +1113,11 @@ jobs:
           gradle-version: "8.9"
           # A cold cache: the library must come from jitpack.io in this run.
           cache-disabled: true
+      - name: Read Maven Central from its mirror
+        run: |
+          init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+          mkdir -p "$init"
+          cp distribution/acceptance/drivers/central-mirror.init.gradle "$init/"
       - name: Copy the app outside the checkout, with the scan program and the three inputs
         run: |
           app="$RUNNER_TEMP/consumer"
