@@ -48,4 +48,4 @@ python3 scripts/mirror-release.py image --to registry.gitlab.com/qrcode-ai-com/q
 python3 scripts/mirror-release.py repository --to https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner.git --check
 ```
 
-The first prints `sha256:0fc631bf9cd73b3867538fad3a3a4370d794e91f6c7a663574a85a1b71e0762a`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.
+The first prints `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.
