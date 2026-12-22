@@ -12,7 +12,10 @@
 Scan QR codes and barcodes in the images next to your notebooks. Right-click a PNG, JPEG, WebP or GIF file in the JupyterLab file browser, choose **Scan for QR codes and barcodes**, and read the exact text of each code. The scan runs in your browser tab: no kernel, no account, and the image is not uploaded anywhere.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png" alt="JupyterLab after a scan from the file browser: the panel lists a QR code with the text https://qrc-ai.com/76xMa and a Code 128 barcode with the text STOCK-4827" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel-dark.png">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png" alt="A QR code and barcode scanner in JupyterLab: a notebook shows the photo of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up" width="100%">
+  </picture>
 </p>
 
 ## Install

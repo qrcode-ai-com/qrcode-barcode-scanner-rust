@@ -120,14 +120,25 @@ of a PyPI release cannot change after its upload.
 
 ## Screenshot
 
-![A napari window: the sample image with its QR code and its Code 128 barcode outlined and labelled in a new shapes layer, the layer list, and the plugin's form](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png)
+![A barcode scanner in napari: the photo of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png)
 
-`media/napari-window.png` is the window of a real napari 0.10.0, 1440 by 900 pixels, with PyQt6
-6.12.1 on a virtual display (xvfb, 1600 by 1000). The job `napari-window` of
-`integration-python-hosts` takes it on every pull request with this version's wheel, installed with
-engine 0.14.1 in a new environment (`tests/capture_window.py`). It opens the mixed sample from its
-file, adds the widget as the Plugins menu does, runs a `full` scan and checks both labels and the
-notification before it saves the window. It then opens an image with no code, which adds no layer,
+`media/napari-window.png` is the window of a real napari 0.10.0 with the published version 0.1.6,
+1440 by 800 points at two pixels a point, in napari's dark theme; `media/napari-window-light.png` is
+the same window in the light theme, which the README shows to readers in a light page. The photo is
+the scene `skincare` of `docs/assets/scenes`. To take them again, in an environment with the plugin,
+napari and PyQt6, on a screen with two pixels a point:
+
+```sh
+python tests/capture_window.py --scene skincare --size 1440x800 --out media/napari-window.png
+python tests/capture_window.py --scene skincare --size 1440x800 --theme light --out media/napari-window-light.png
+pngquant --quality 75-96 --speed 1 --strip --force --ext .png media/napari-window*.png
+```
+
+The job `napari-window` of `integration-python-hosts` runs the same script on every pull request,
+on a virtual display (xvfb, 1600 by 1000) with PyQt6 6.12.1 and with this version's wheel, installed
+with engine 0.14.1 in a new environment. There it opens the mixed sample from its file, adds the
+widget as the Plugins menu does, runs a `full` scan and checks both labels and the notification
+before it saves the window. It then opens an image with no code, which adds no layer,
 and a broken PNG, which napari refuses. Last, it presses **Run** on a stack, on a window that holds
 only a points layer and on an empty window: each gives one warning that says what to do, and no
 error box.
