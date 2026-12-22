@@ -406,12 +406,12 @@ extracted helper passed its own test on engine 0.14.0.
 | Destination | Version | Platforms |
 | --- | --- | --- |
 | [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) | 0.14.1 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-x86_64-pc-windows-msvc.zip), and source |
-| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.0 | macOS and GNU/Linux on ARM64/x64 |
-| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.0 | Windows x64 |
-| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0) | 0.14.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
-| [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
-| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0) | 0.14.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
-| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0) | 0.14.0 | Linux x86_64 and aarch64, with any C library or none |
+| [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.14.1 | macOS and GNU/Linux on ARM64/x64 |
+| [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.1 | Windows x64 |
+| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1) | 0.14.1-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
+| [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.1-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
+| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1) | 0.14.1-1.fc44 | Fedora 44, x86_64 and aarch64 |
+| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1) | 0.14.1 | Linux x86_64 and aarch64, with any C library or none |
 | [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.14.0 | Linux AMD64 and ARM64 |
 
 Install `qrscan` through Homebrew.
@@ -430,26 +430,25 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 For direct downloads, follow the [CLI archive and checksum guide](cli/README.md#download-and-verify).
 
 On Debian and Ubuntu, download the `.deb` for your architecture from the
-[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.0),
+[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1),
 check its SHA-256 and install it with `sudo apt install ./FILE.deb`. The
 [Debian and Ubuntu page](debian/README.md) gives the exact commands.
 
 On Arch Linux, clone the
 [`qrcode-barcode-scanner-bin` AUR recipe](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin)
 and run `makepkg -si`. The [Arch install guide](aur/README.md) covers the
-existing `qrscan` command conflict. In the [destination acceptance run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48562860918)
-of 10 December 2026, a clean Arch Linux container on an x86_64 runner cloned the
-public recipe signed out at AUR commit `315c360`, built and installed the
+existing `qrscan` command conflict. In the [destination acceptance run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51005521262)
+of 22 December 2026, a clean Arch Linux container on an x86_64 runner cloned the
+public 0.14.1 recipe signed out at AUR commit `0005948`, built and installed the
 package it describes, read both codes in all three profiles, and removed it.
-The 0.14.0 recipe adds aarch64. On 21 December 2026 it built and read both codes in
-containers of each architecture.
+The same recipe built and read both codes in an Arch Linux ARM aarch64 container.
 
 On Fedora 44, install the RPM for your architecture from the
-[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.0).
+[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1).
 The [Fedora page](rpm/README.md) gives the exact command and says how to rebuild the file.
 
 On any other Linux system, the
-[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.0)
+[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1)
 is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
 gives the commands, for hosts without FUSE too. The
 [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
