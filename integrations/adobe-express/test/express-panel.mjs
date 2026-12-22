@@ -20,6 +20,8 @@
 //   cancel    a scan stops at once, from the button or with Escape, during the scan and during a
 //             rendition; its worker is ended and the next scan is right
 //   progress  an indicator runs during each scan, and counts the pages of a document
+//   unopened  after a scan of several pages, the panel says how to read a page again when a code
+//             is missing, as on a page that Adobe Express gives blurred until it is opened
 //   links     a decoded address opens in a new tab, on a click only
 //   close     each message has a close button, and closing keeps the results and the focus
 //   file      the formats and the size are stated; files at and above each limit
@@ -43,6 +45,7 @@ import { readZip } from '../scripts/zip.mjs';
 import { languages } from '../src/i18n.js';
 import { MAX_BYTES } from '../src/image.js';
 import { messages } from '../src/messages.js';
+import { reducedPng } from './reduced.mjs';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
@@ -58,6 +61,7 @@ const engineName = option('--browser', 'chromium');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
 const ADDRESS = 'https://qrc-ai.com/76xMa';
+const ADVICE = messages.en.unopened.replace('{button}', messages.en.scanPage);
 const ENGINE = own.dependencies['@qrcode-ai-com/qrcode-barcode-scanner-wasm'];
 const SDK_URL = 'https://express.adobe.com/static/add-on-sdk/sdk.js';
 const ORIGIN = 'https://addon.example.com';
@@ -108,6 +112,7 @@ const pages = {
   'blank.png': encodePng(64, 64, new Uint8Array(64 * 64 * 4).fill(255)),
   'noise.png': noisePng(3000, 3000),
 };
+pages['mixed-reduced.png'] = reducedPng(pages['mixed.png'], 4);
 const entries = readZip(readFileSync(zipPath));
 const manifest = JSON.parse(entries.get('manifest.json').toString('utf8'));
 const { sandbox = [], clipboard = [] } = manifest.entryPoints[0].permissions;
@@ -123,7 +128,7 @@ function sdkModule(locale, theme) {
   const files = Object.fromEntries(Object.entries(pages).map(([name, bytes]) => [name, bytes.toString('base64')]));
   return `const files = ${JSON.stringify(files)};
 const bytes = (name) => Uint8Array.from(atob(files[name]), (c) => c.charCodeAt(0));
-const host = { renditions: [], events: [], theme: [], locale: [], pages: ['mixed.png'], current: 0,
+const host = { renditions: [], events: [], theme: [], locale: [], pages: ['mixed.png'], current: 0, unopened: [],
   fail: null, failPage: null, noMetadata: false, hold: null, running: 0, most: 0 };
 window.__host = host;
 const constants = {
@@ -150,7 +155,7 @@ const app = {
           : options.range === constants.Range.specificPages ? options.pageIds.map((id) => Number(id.slice(5))) : [host.current];
         if (chosen.includes(host.failPage) && chosen.length === 1) throw new Error('page refused');
         return chosen.map((index) => ({ type: 'page', title: 'Page ' + (index + 1),
-          blob: new Blob([bytes(host.pages[index])], { type: 'image/png' }) }));
+          blob: new Blob([bytes(host.unopened.includes(index) ? host.pages[index].replace('.png', '-reduced.png') : host.pages[index])], { type: 'image/png' }) }));
       } finally { host.running -= 1; }
     },
   },
@@ -237,6 +242,7 @@ async function open({ locale = 'en-US', theme = 'light', blockWorker = false, ti
           key: notice.dataset.notice, lines: [...notice.querySelectorAll('p')].map((line) => line.textContent),
           closable: notice.querySelector('button.notice-close') !== null,
         })),
+        help: document.querySelector('#unopened').checkVisibility() ? text(document.querySelector('#unopened')) : '',
         focus: document.activeElement?.id || document.activeElement?.className || document.activeElement?.tagName,
       };
     }),
@@ -537,6 +543,11 @@ check('document: every page is read, one rendition at a time', result.state === 
   && seen.most === 1, JSON.stringify(result.items));
 check('document: a page without a code and a page that failed are named', same(result.notices.map(({ key, lines }) => [key, lines[0], lines.at(-1)]),
   [['error:rendition:', messages.en.rendition, 'Page 4'], ['empty', messages.en.empty, 'Page 2']]) && result.notices[1].lines.length === 2, JSON.stringify(result.notices));
+check('unopened: the advice for a missing code is a line of help text under the results', result.help === ADVICE && result.summary.endsWith(ADVICE)
+  && await frame.evaluate(() => {
+    const node = document.querySelector('#unopened');
+    return node.matches('p.help') && node.closest('.notice') === null && node.parentElement.lastElementChild === node && node.childElementCount === 0;
+  }), result.help);
 await main.picture('panel-document-light.png');
 await frame.click('.notice .notice-close');
 result = await state();
@@ -545,8 +556,17 @@ check('close: closing a message keeps the results and moves the focus to the nex
 await frame.fill('#expected', 'x');
 check('close: a closed message stays closed', (await state()).notices.length === 1);
 await frame.fill('#expected', '');
+const place = await frame.evaluate(() => {
+  const box = document.querySelector('.notice');
+  box.scrollIntoView({ block: 'center', behavior: 'instant' });
+  return { top: window.scrollY, height: box.offsetHeight };
+});
 await frame.click('.notice .notice-close');
+await page.waitForTimeout(300);
+const moved = Math.abs(await frame.evaluate(() => window.scrollY) - place.top);
+check('close: with the mouse, the reader keeps their place', place.top > 300 && moved <= place.height + 24, JSON.stringify({ ...place, moved }));
 check('close: after the last one the focus is on the button of the scan', (await state()).focus === 'scan-document' && (await state()).items.length === 2);
+check('unopened: the advice stays with the results when the messages are closed', (await state()).help === ADVICE);
 
 await set({ pages: ['mixed.png', 'noise.png', 'mixed.png'], failPage: null });
 const beforePages = (await state()).scan;
@@ -558,15 +578,41 @@ await main.picture('panel-pages-light.png', PANEL.height);
 await frame.click('#cancel');
 result = await main.finished(beforePages);
 check('cancel: the pages already read are kept', result.state === 'canceled' && result.items.length === 1 && same(result.items[0].rows, EXPECTED)
-  && result.summary === 'Codes found (2) Scan canceled.', JSON.stringify(result.summary));
+  && result.summary === `Codes found (2) Scan canceled. ${ADVICE}` && result.help === ADVICE, JSON.stringify(result.summary));
 await set({ pages: Array(23).fill('blank.png'), renditions: [] });
 result = await click('#scan-document');
 check('document: 20 pages at most, and no other is rendered', result.state === 'empty' && (await host()).renditions.length === 20, String((await host()).renditions.length));
+check('unopened: the advice is there too when no page has a code', result.help === ADVICE, result.help);
+await frame.click('.notice .notice-close');
+check('unopened: it goes with the last message', (await state()).help === '' && (await state()).state === 'ready', JSON.stringify(await state()));
 await set({ pages: ['mixed.png', 'blank.png'], noMetadata: true, renditions: [] });
 result = await click('#scan-document');
 check('document: without the page list, the whole document is asked for once', result.state === 'result' && result.items.length === 1
   && same((await host()).renditions.map(({ options }) => options.range), ['entireDocument']));
-await set({ noMetadata: false, pages: ['mixed.png'] });
+await frame.focus('.notice .notice-close');
+await page.keyboard.press('Enter');
+await page.waitForTimeout(300);
+const reached = await frame.evaluate(() => {
+  const { top, bottom } = document.activeElement.getBoundingClientRect();
+  return { id: document.activeElement.id, visible: top >= 0 && bottom <= window.innerHeight };
+});
+check('close: with the keyboard, the control that gets the focus is in view', reached.id === 'scan-document' && reached.visible, JSON.stringify(reached));
+await set({ noMetadata: false });
+
+// ------------------------------------------------------------------ unopened
+// The second page was not opened: its rendition is blurred, at the size of a sharp one.
+await set({ pages: ['mixed.png', 'mixed.png'], current: 0, unopened: [1] });
+result = await click('#scan-document');
+check('unopened: a page that was not opened loses its barcode, and the advice says what to do', same(result.items.map((item) => item.rows), [EXPECTED, [EXPECTED[1]]])
+  && result.notices.length === 0 && result.help === ADVICE, JSON.stringify(result));
+await main.picture('panel-unopened-light.png');
+await set({ current: 1, unopened: [] });
+result = await click('#scan-page');
+check('unopened: open the page, scan it, and both codes are there', result.items.length === 1 && same(result.items[0].rows, EXPECTED), JSON.stringify(result.items));
+check('unopened: no such advice after Scan this page', result.help === '' && !result.summary.includes(ADVICE), result.help);
+await set({ pages: ['mixed.png'], current: 0 });
+result = await click('#scan-document');
+check('unopened: nor for a document of one page', result.state === 'result' && result.help === '', result.help);
 
 // ------------------------------------------------------------------ file
 check('file: the formats and the size are stated under the button, and tied to it',
@@ -577,7 +623,7 @@ check('file: the button opens the file dialog', !chooser.isMultiple());
 await set({ renditions: [] });
 result = await chooseFile('codes.png', pages['mixed.png']);
 check('file: a chosen image is read', result.state === 'result' && result.items[0].heading.startsWith('codes.png · PNG')
-  && same(result.items[0].rows, EXPECTED), JSON.stringify(result.items));
+  && same(result.items[0].rows, EXPECTED) && result.help === '', JSON.stringify(result.items));
 for (const [name, bytes] of [['photo.jpg', fixture('symbology', 'exif6-rotated-ean.jpg')], ['photo.jpeg', fixture('degraded', 'exif6-rotated-qr.jpg')],
   ['style.webp', fixture('artistic', 'blob-style-monkey-logo.webp')]]) {
   result = await chooseFile(name, bytes);
@@ -662,7 +708,8 @@ if (engineName === 'chromium') {
   await ready(wide);
   await wide.set({ pages: ['mixed.png', 'blank.png'] });
   await wide.frame.fill('#expected', 'STOCK-4827');
-  await wide.click('#scan-document');
+  const { help } = await wide.click('#scan-document');
+  check('languages: the advice for unopened pages is measured with the rest', help === ADVICE, help);
   await wide.frame.click('#compare-profiles summary');
   const cut = [];
   for (const width of [280, 320, 400]) {

@@ -55,8 +55,8 @@ Barcode generator: https://qrcode-ai.com/en-US/barcode-generator
 | Field | Value |
 | --- | --- |
 | File | `build/qrcode-barcode-scanner-adobe-express-0.1.10.zip` |
-| Size | 3,600,209 bytes |
-| SHA-256 | `5f0ed21fbe00a26d18bfe85d024ec52563d10ee531ee62c5d565e02634b70b3f` |
+| Size | 3,609,431 bytes |
+| SHA-256 | `a3cbe7e1f25d02b44c0b743e045e4c8c62c9c7317b64fd97b13e1151dbd88a4e` |
 
 See [build instructions](README.md) and [licenses](LICENSE-NOTES.md). The open-source scanner uses engine 0.14.1, reads preview renditions and requires no separate account. It uses no generative AI.
 

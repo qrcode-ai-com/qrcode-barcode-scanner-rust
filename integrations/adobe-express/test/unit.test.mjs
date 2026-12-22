@@ -20,6 +20,7 @@ import {
   combinedState, describeDetections, finalState, hasMoreCodes, symbologyName, visibleText, webAddress,
 } from '../src/results.js';
 import { EngineError, StoppedError, scannerSource } from '../src/scanner.js';
+import { reducedPng } from './reduced.mjs';
 
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
@@ -283,6 +284,34 @@ test('the built worker starts the engine and reads the fixture in fast, frame an
   assert.ok(broken.error.length > 0);
 });
 
+test('a reduced rendition has the size of a sharp one and loses the thin bars', async () => {
+  const reduced = reducedPng(fixture, 4);
+  assert.deepEqual([16, 20].map((at) => reduced.readUInt32BE(at)), [1666, 1120]);
+  assert.deepEqual([16, 20].map((at) => fixture.readUInt32BE(at)), [1666, 1120]);
+  const send = startWorker();
+  await send({ type: 'init' });
+  const { report } = await send({ type: 'scan', bytes: Uint8Array.from(reduced).buffer, profile: 'full', budgetMs: 600000 });
+  assert.equal(report.trace.budget_exhausted, false);
+  assert.deepEqual(contents(report), [EXPECTED[1]]);
+});
+
+test('the pictures in the profile table of the README give the codes it states', async () => {
+  const readme = readFileSync(join(HERE, 'README.md'), 'utf8');
+  const cell = String.raw`(no|\d) codes?, [\d.]+ s`;
+  const rows = [...readme.matchAll(new RegExp(String.raw`^\| \[[^\]]+\]\((\S+)\),[^|]+\| ${cell} \| ${cell} \| ${cell} \|$`, 'gm'))];
+  assert.equal(rows.length, 3);
+  const send = startWorker();
+  await send({ type: 'init' });
+  for (const [, path, ...stated] of rows) {
+    const found = [];
+    for (const profile of ['full', 'fast', 'frame']) {
+      const { report } = await send({ type: 'scan', bytes: Uint8Array.from(readFileSync(resolve(HERE, path))).buffer, profile, budgetMs: 600000 });
+      found.push(report.detections.length);
+    }
+    assert.deepEqual(found, stated.map((count) => (count === 'no' ? 0 : Number(count))), path);
+  }
+});
+
 test('the limits and formats that the panel states are the ones of the engine', async () => {
   const send = startWorker();
   await send({ type: 'init' });
@@ -335,9 +364,10 @@ test('all packaged panel strings are complete and preserve runtime placeholders'
     // The 20 pages and the 20 seconds are MAX_PAGES and BUDGET_MS in src/index.js.
     assert.ok(dict.tryProfile.includes('{profile}') && !dict.inconclusive.includes('{'), code);
     assert.ok(dict.profileFull.includes('20') && !dict.profileFast.includes('20'), code);
+    assert.ok(translate(code, 'unopened', { button: dict.scanPage }).includes(dict.scanPage), code);
     assert.ok(dict.tryFull.includes('Full') && dict.convert.includes('PNG') && dict.convert.includes('JPEG'), code);
     assert.equal(new Set(['profileFull', 'profileFast', 'profileFrame'].map((key) => dict[key])).size, 3, code);
-    if (code !== 'en') for (const key of ['cancelled', 'fileHelp', 'convert', 'retry', 'profileFull', 'tryLarger']) assert.notEqual(dict[key], messages.en[key], `${code}:${key} is not translated`);
+    if (code !== 'en') for (const key of ['cancelled', 'fileHelp', 'convert', 'retry', 'profileFull', 'tryLarger', 'unopened']) assert.notEqual(dict[key], messages.en[key], `${code}:${key} is not translated`);
     for (const [key, value] of Object.entries(dict)) {
       assert.ok(value.trim() && !value.includes('Photoshop'), code + ':' + key);
       assert.ok(!/MiB|Mio|\uFFFD| {2}/.test(value) && !/(?<!Adobe )Express/.test(value), code + ':' + key);

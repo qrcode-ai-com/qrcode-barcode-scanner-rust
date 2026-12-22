@@ -41,7 +41,7 @@ let scanNumber = 0;
 // The scan in progress, or null.
 let run = null;
 // What the last scan ended with, and the messages of it that were closed.
-let outcome = { state: 'loading', profile: '', items: [], failure: null, canceled: false, trigger: null };
+let outcome = { state: 'loading', profile: '', items: [], pages: 0, failure: null, canceled: false, trigger: null };
 let dismissed = new Set();
 
 function profile() {
@@ -154,21 +154,33 @@ function headingOf(item) {
   return parts.join(' · ');
 }
 
+/**
+ * What to do when a code is missing after a scan of several pages. For a page that was not opened
+ * since the document was loaded, Adobe Express draws the rendition from reduced copies of its
+ * images, and thin bars blur. The rendition has its full width and height, so nothing tells which
+ * pages are concerned: the advice is the same for all.
+ */
+function pagesHelp({ items, pages }) {
+  if (pages < 2 || !items.some((item) => item.report)) return '';
+  return t('unopened', { button: t('scanPage') });
+}
+
 const say = (text) => { $('#summary').textContent = text; };
 
-function closeMessage(key, box) {
+/** Closing with a key brings the next control into view. With a pointer, the reader keeps their place. */
+function closeMessage(key, box, pointer) {
   dismissed.add(key);
   const boxes = [...document.querySelectorAll('#result .notice')];
   const following = boxes[boxes.indexOf(box) + 1] ?? null;
   box.remove();
   const left = messagesOf(outcome).length > 0 || outcome.items.some((item) => item.report?.detections.length > 0);
   if (!left && !run) return clear();
-  (following?.querySelector('.notice-close') ?? outcome.trigger ?? $('#scan-page')).focus();
+  (following?.querySelector('.notice-close') ?? outcome.trigger ?? $('#scan-page')).focus({ preventScroll: pointer });
   return undefined;
 }
 
 const messageBox = (message) => noticeBox({
-  ...message, closeLabel: t('close'), onClose: (box) => closeMessage(message.key, box),
+  ...message, closeLabel: t('close'), onClose: (box, pointer) => closeMessage(message.key, box, pointer),
 });
 
 // ------------------------------------------------------------------ results
@@ -228,6 +240,8 @@ function render() {
   const messages = messagesOf(outcome);
   $('#notices').replaceChildren(...messages.filter(({ last }) => !last).map(messageBox));
   $('#notes').replaceChildren(...messages.filter(({ last }) => last).map(messageBox));
+  $('#unopened').textContent = pagesHelp(outcome);
+  $('#unopened').hidden = $('#unopened').textContent === '';
 
   const found = items.reduce((sum, item) => sum + (item.report?.detections.length ?? 0), 0);
   $('#result-head').hidden = found === 0;
@@ -264,7 +278,7 @@ function clear() {
   const { trigger } = outcome;
   dismissed = new Set();
   $('#report').open = false;
-  setOutcome({ state: 'ready', items: [], failure: null, canceled: false });
+  setOutcome({ state: 'ready', items: [], pages: 0, failure: null, canceled: false });
   say('');
   (trigger ?? $('#scan-page')).focus();
 }
@@ -415,7 +429,7 @@ async function scan(source, trigger) {
   const orStop = (promise) => Promise.race([promise, stopped]);
   run = current;
   const items = [];
-  setOutcome({ state: 'scanning', profile: current.profile, items, failure: null, canceled: false, trigger });
+  setOutcome({ state: 'scanning', profile: current.profile, items, pages: 0, failure: null, canceled: false, trigger });
   showProgress();
   $('#cancel').focus({ preventScroll: true });
   say(t('reading', { profile: PROFILE_NAMES[current.profile] }));
@@ -446,11 +460,11 @@ async function scan(source, trigger) {
   if (canceled) scanners.engine();
   const state = canceled ? 'canceled' : failure ? 'error' : items.length === 0 ? 'empty' : combinedState(items);
   if (state === 'empty' && items.length === 0) failure = { kind: 'rendition', detail: 'no page' };
-  setOutcome({ state: failure ? 'error' : state, items, failure, canceled });
+  setOutcome({ state: failure ? 'error' : state, items, pages: current.total, failure, canceled });
   showProgress();
   const lines = messagesOf(outcome).flatMap((message) => message.lines);
   if (!$('#result-head').hidden) lines.unshift($('#result-title').textContent);
-  say(lines.join(' '));
+  say([...lines, pagesHelp(outcome)].filter(Boolean).join(' '));
   // Cancel is gone: give the focus back, unless the user moved it elsewhere meanwhile.
   if ([null, document.body, $('#cancel')].includes(document.activeElement)) trigger.focus({ preventScroll: true });
   reveal();

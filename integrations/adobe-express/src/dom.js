@@ -36,7 +36,10 @@ export function externalLink(href, text, attributes = {}) {
   return element('a', { href, target: '_blank', rel: 'noopener noreferrer', draggable: 'false', ...attributes }, text, icon('external'));
 }
 
-/** A message with its close button. `lines` are its sentences, the first one being the message. */
+/**
+ * A message with its close button. `lines` are its sentences, the first one being the message.
+ * `onClose` gets the box, and whether a pointer closed it: a key press is a click of detail 0.
+ */
 export function noticeBox({ key, tone = 'info', lines, detail = '', closeLabel, onClose }) {
   const [message, ...advice] = lines;
   const text = element('div', { class: 'notice-text' }, element('p', { class: 'notice-message' }, message));
@@ -44,6 +47,6 @@ export function noticeBox({ key, tone = 'info', lines, detail = '', closeLabel, 
   if (detail) text.append(element('p', { class: 'help', dir: 'auto' }, detail));
   const close = element('button', { type: 'button', class: 'icon-button notice-close', 'aria-label': closeLabel, title: closeLabel }, icon('close'));
   const box = element('div', { class: `notice ${tone}`, 'data-notice': key }, icon(tone === 'info' ? 'info' : 'alert'), text, close);
-  close.addEventListener('click', () => onClose(box));
+  close.addEventListener('click', (event) => onClose(box, event.detail > 0));
   return box;
 }

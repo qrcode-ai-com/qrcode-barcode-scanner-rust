@@ -33,6 +33,8 @@ These captures show the panel of build 0.1.8 in Adobe Express. The QR code conta
 
 A page is read as Adobe Express draws it: crops, layers and effects are applied, so a code hidden under another element is not read, and a code made of several elements is read as one picture. The page is read at the size Adobe Express renders it; a code that is very small on a large page can be too small to read, and scanning its image file reads it at full size.
 
+Open a page before you rely on its result. For a page that you have not opened since the document was loaded, Adobe Express draws the images from reduced copies, and thin bars blur. In a test in Adobe Express, **Scan first 20 pages** found the QR code of such a page and missed its Code 128 barcode; once the page had been opened, it found both. The picture has the same size in both cases, so the panel cannot tell which pages are concerned. After each scan of several pages it says what to do: if a code is missing, open its page and choose **Scan this page**.
+
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
@@ -72,13 +74,13 @@ The three profiles read the same 20 formats. They differ in how long they look f
 | **Fast** | clear codes, or many pages | the same without the deep search, with a shorter score | artistic, very small or damaged codes |
 | **Frame** | large and sharp codes | one quick pass: the image as it is, small and at full size, without the contrast step and without a score | small, stylized, inverted or low-contrast codes |
 
-Each result names the profile and the time it took, so you can scan the same page with each one and compare. These are three images of this repository, read by the engine of the package:
+Each result names the profile and the time it took, so you can scan the same image file with each one and compare. These are three images of this repository, read by the engine of the package:
 
 | Image | Full | Fast | Frame |
 | --- | --- | --- | --- |
-| [`mixed-code128-qr.png`](../../fixtures/symbology/mixed-code128-qr.png), a clear label | 2 codes, 0.8 s | 2 codes, 0.8 s | 2 codes, 0.7 s |
-| [`builder-template-hearts-web-1024.png`](../../fixtures/artistic/builder-template-hearts-web-1024.png), a styled QR code | 1 code, 0.7 s | 1 code, 0.7 s | no code, 0.15 s |
-| [`blob-style-monkey-logo.webp`](../../fixtures/artistic/blob-style-monkey-logo.webp), an artistic QR code | 1 code, 1.2 s | no code, 0.8 s | no code, 0.15 s |
+| [`mixed-code128-qr.png`](../../fixtures/symbology/mixed-code128-qr.png), a clear label | 2 codes, 0.7 s | 2 codes, 0.6 s | 2 codes, 0.6 s |
+| [`builder-template-hearts-web-1024.png`](../../fixtures/artistic/builder-template-hearts-web-1024.png), a styled QR code | 1 code, 0.6 s | 1 code, 0.6 s | no code, 0.1 s |
+| [`OK_1069ms_85_8b6a54b3.png`](../../fixtures/artistic/OK_1069ms_85_8b6a54b3.png), an artistic QR code | 1 code, 1.1 s | no code, 0.7 s | no code, 0.2 s |
 
 The times are processor time in Node.js 22 on an Apple M3 Pro, the lowest of nine runs, rounded. Yours depend on your computer and browser, and are longer for a large image or an image without a code.
 
@@ -112,6 +114,8 @@ The build checks that the installed scanner package is version 0.14.1 under MIT 
 
 From the Adobe Express home page, open **Add-ons** in the left-hand navigation, create a listing, and in its **Private link** tab upload the zip, as Adobe's [private link guide](https://developer.adobe.com/express/add-ons/docs/guides/build/distribute/private-dist) describes. Adobe checks the package and gives a link that opens the add-on for you and anyone you share it with. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you share it.
 
+Adobe accepts a version number once, for the private link and the public listing together. If you mean to submit a version to the public listing, never upload that zip to the **Private link** tab: upload a copy whose `manifest.json` has another `version`, such as 0.0.10, with every other file unchanged.
+
 ## Build and test
 
 ```sh
@@ -124,8 +128,8 @@ npm run listing            # the icon and screenshots for the listing, in build/
 ```
 
 - `npm run build` copies the panel from `src/`, bundles `src/worker.js` with esbuild into one classic worker script with the engine inlined by [integrations/wasm-inline](../wasm-inline/README.md), adds the license files, and writes the zip with `manifest.json` at its root. It refuses a hidden file, a path that is not relative, a reference to a file outside the package, a remote import other than the SDK, and code built from text. Entries are stored with one fixed date, so the same lockfile gives the same bytes on any machine.
-- `npm test` checks the result helpers, which texts become links, how a scan is stopped, the contrast of the colors, the limits that the panel states against the engine, the 43 dictionaries, the manifest, the package checks, the zip, and that [LISTING.md](LISTING.md) names the size and SHA-256 of the zip just built and keeps Adobe's character limits, then runs the built `scanner-worker.js` in a plain JavaScript context with the real engine: it reads the mixed test image in fast, frame and full and states an image it cannot read.
-- `npm run test:express` opens a page with a canvas and the panel in an iframe that has the permissions of the manifest. The files come from the zip, at an HTTPS origin of their own, as in Adobe Express, and the SDK address answers with a fake SDK that renders test pages as PNG and switches themes and languages. It reads the mixed test page in the three profiles; tries to copy, select and drag the interface onto the canvas; cancels a long scan and scans again; opens a decoded link; closes each kind of message; reads files at and above each limit; and checks the document, empty, error and offline states, the keyboard, both themes, forced colors, and that all 43 languages fit. Every request must be a file of the package or the SDK address, and nothing may be left in storage. It writes the three reports under `build/acceptance/` for `scripts/destination-acceptance.py`, and the screenshots under `build/screenshots/`. With `-- --browser firefox` or `-- --browser webkit` it runs in that browser.
+- `npm test` checks the result helpers, which texts become links, how a scan is stopped, the contrast of the colors, the limits that the panel states against the engine, the codes that the [Profiles](#profiles) table states for its three pictures, the 43 dictionaries, the manifest, the package checks, the zip, and that [LISTING.md](LISTING.md) names the size and SHA-256 of the zip just built and keeps Adobe's character limits, then runs the built `scanner-worker.js` in a plain JavaScript context with the real engine: it reads the mixed test image in fast, frame and full and states an image it cannot read.
+- `npm run test:express` opens a page with a canvas and the panel in an iframe that has the permissions of the manifest. The files come from the zip, at an HTTPS origin of their own, as in Adobe Express, and the SDK address answers with a fake SDK that renders test pages as PNG and switches themes and languages. It reads the mixed test page in the three profiles; tries to copy, select and drag the interface onto the canvas; cancels a long scan and scans again; opens a decoded link; closes each kind of message; reads files at and above each limit; reads a page that comes blurred until it is opened; and checks the document, empty, error and offline states, the keyboard, both themes, forced colors, and that all 43 languages fit. Every request must be a file of the package or the SDK address, and nothing may be left in storage. It writes the three reports under `build/acceptance/` for `scripts/destination-acceptance.py`, and the screenshots under `build/screenshots/`. With `-- --browser firefox` or `-- --browser webkit` it runs in that browser.
 
 Adobe Express itself is not part of these tests. The `integration-adobe-express` workflow runs them on every change to this folder; running the package in Adobe Express through a private link is the owner's step before submission.
 
@@ -139,7 +143,7 @@ The engine runs in a dedicated worker, so the panel stays responsive while it re
 
 - It reads PNG, JPEG, WebP and GIF files. SVG, HEIC, AVIF, TIFF, BMP and PDF files are refused with a message.
 - A file can have up to 32 MB, counted as 33,554,432 bytes. An image can have up to 10,000 pixels per side and 64 megapixels in total.
-- Scan first 20 pages reads the first 20 pages, one after another. One image lists up to 16 codes, and the panel says when there are more.
+- Scan first 20 pages reads the first 20 pages, one after another. It can miss a small barcode on a page that you have not opened, as explained in [Use](#use). One image lists up to 16 codes, and the panel says when there are more.
 - Copies of one code in an image are one row. When an image holds several barcodes, the engine can miss some of them: scan each one, or a closer image, to be sure.
 - Cancel cannot interrupt Adobe Express while it renders a page: the panel drops that page, and the next scan waits for it.
 - A page is read as rendered by Adobe Express, at its rendition size.

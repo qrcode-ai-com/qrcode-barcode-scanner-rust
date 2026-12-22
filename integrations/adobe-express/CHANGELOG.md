@@ -10,12 +10,15 @@ Answers Adobe's review of version 0.1.9.
 - A progress bar runs during each scan. For several pages it counts them.
 - A decoded `http` or `https` address is a link that opens in a new tab, on a click only. Its full
   address stays visible.
-- Each message, warning and error has a close button. Clear results empties the list.
+- Each message, warning and error has a close button. Clear results empties the list. Closing a
+  message with the mouse leaves the panel where it is.
 - Scan an image file states the formats and the largest file: PNG, JPG, JPEG, WebP or GIF, 32 MB.
 - Each profile is described under the control and in its tooltip, and Compare the profiles shows the
   three together. Each result names its profile and the time it took.
 - Scan first 20 pages renders one page at a time, so it can be canceled and no other page is
   rendered. One page that fails does not stop the others.
+- After a scan of several pages, the panel says what to do when a code is missing: open its page and
+  choose Scan this page. Adobe Express can draw a page that was not opened from reduced images.
 - If the scanner cannot load, the panel says so and the next scan tries again, without reopening it.
 - Messages say what to do next, and no longer show the engine's technical text. A scan that times
   out in Frame, the quickest profile, no longer advises Frame.
