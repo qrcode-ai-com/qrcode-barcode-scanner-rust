@@ -444,7 +444,7 @@ To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm pack
 `POST /scan` and answers with its report, unchanged. Its image 0.1.7 is public on GHCR for Linux
 AMD64 and ARM64, `MIT AND Apache-2.0`:
 `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, index
-`sha256:HTTP_0_1_7_INDEX`; a request that names
+`sha256:1208c5f523559258c9b5377b7345032966d3e7bd79cc6199b58fe201c37dde57`; a request that names
 no mode scans with `fast`. Its
 [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50930995565)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on

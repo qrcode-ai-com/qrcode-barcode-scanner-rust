@@ -2357,6 +2357,27 @@ the change that records this publication, the same day, and then holds service
 0.1.6; its `SOURCE.json` names the commit of its latest stage. The deploy kits'
 owner steps are unchanged and not submitted.
 
+**Published: 0.1.7, 22 December 2026.** The annotated tag `http-v0.1.7` is on
+`a9560e675941e9790765967e74ccb6c211544dc3`, the merge of pull request #473. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50930995565)
+passed, then `publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. Its receipt
+`http-published` records the index `0.1.7`,
+`sha256:1208c5f523559258c9b5377b7345032966d3e7bd79cc6199b58fe201c37dde57`,
+with the AMD64 manifest
+`sha256:3244c2a27f71a4a51822c709b7fb1c6d1f4c04dc5f264871e3577544c684ebb5`
+(config `sha256:45e61ffa95b64276eebabbef2cce42b9c42a5f471156e65843a637f3261ef471`)
+and the ARM64 manifest
+`sha256:fdf9592a2b0440a94ec0fc1cbbdc8528963d09da12f6551ece66c79311d8307c`
+(config `sha256:cc8f744e367773c5a47f536afe6443d007e46def19039aeebca871d961ef8525`),
+version label 0.1.7, revision `a9560e67`, license label `MIT AND Apache-2.0`,
+user `1000:1000`, engine 0.14.0. A signed-out read of `0.1.7` returned that
+index digest with those two manifests, and their signed-out configs are the two
+above. It is the first image whose run refuses any known vulnerability. The
+satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged again from
+`main` after the change that records this publication; its `SOURCE.json` names
+the commit of its latest stage.
+
 ## UniFFI library — the generator stays with the bins
 
 `crates/qrcode-ai-scanner-uniffi` builds the library that the Swift, Kotlin,
