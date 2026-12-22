@@ -49,12 +49,12 @@ const NOTES = {
 
 ![[${PHOTO}|600]]
 
-## Tickets
+## From the poster
 
-- [ ] Four seats, side by side
+- [ ] Book four seats, side by side
 `,
   'Concerts/Summer nights.md': `- [[${NOTE}]]\n`,
-  'Kitchen/Pesto for six.md': 'Basil, limes, pine nuts, oil.\n',
+  'Kitchen/Green soup.md': 'Peas, lettuce, limes, basil.\n',
   'Kitchen/Market list.md': '- [ ] Basil\n- [ ] Limes\n',
   'Trips/Ferry times.md': 'The last boat back leaves at 23:40.\n',
   'Welcome.md': 'Notes for the summer.\n',

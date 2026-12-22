@@ -14,8 +14,8 @@ Scan the QR codes and barcodes in an image of your vault, then insert their exac
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note-light.gif?v=47a8fd008160">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=1bf8396ddebd" alt="A QR code scanner in Obsidian, in four steps: a note about a concert with the photo of its poster, the command Scan an image in this note, the window that shows the QR code text https://example.com/tickets, and the same text inserted into the note under Tickets" width="100%">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note-light.gif?v=334f61aa3028">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=7ee5955ba04d" alt="A QR code scanner in Obsidian, in four steps: a note about a concert with the photo of its poster, the command Scan an image in this note, the window that shows the text of the poster's QR code, https://qrcode-ai.com/qr-code-scanner, and the same text inserted into the note under From the poster" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
