@@ -285,6 +285,10 @@ paths = ["examples/**", "binder/requirements.txt", ".github/workflows/demos.yml"
          ".github/workflows/demo-codepen.yml"]
 
 [[file]]
+held = "the sample scenes: the scanner that measured their scores and positions, moved when they are scanned again"
+paths = ["docs/assets/scenes/**"]
+
+[[file]]
 held = "the JitPack build of a tag, judged by its consumer"
 paths = [".github/workflows/binding-consumers.yml", "tests/consumers/jitpack-android/**"]
 
