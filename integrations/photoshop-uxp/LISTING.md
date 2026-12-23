@@ -35,9 +35,9 @@ stop: the next route is a WebView panel, not a listing.
 | What | Value |
 | --- | --- |
 | Folder | `integrations/photoshop-uxp/dist/`, from the `photoshop-uxp-plugin` artifact of the `integration-photoshop-uxp` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
-| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.5.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
-| Size | 3,492,926 bytes |
-| SHA-256 | `c8ff3c9ff53b8bc03986ffaea70fe09ff218848a874a3db5ebc40e51aea41b99` |
+| Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.6.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
+| Size | 3,497,008 bytes |
+| SHA-256 | `b182e3dd85408829355c62be5214a1cf83fb97bbdca50bc813ac28f3fa056fbe` |
 | Contents | 15 files, `manifest.json` first, the palm of the panel's title and four panel icons in `icons/`; no hidden file |
 | Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, module SHA-256 `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3` |
 | Permissions | `localFileSystem: "request"` for the file dialog, and `launchProcess` for `https` addresses only, for the QR Code AI links |
@@ -79,11 +79,13 @@ listing and its materials name no competing product: keep the support page, and 
 to for this plugin, free of other design tools' names. Adobe's Developer Terms of Use ask for an
 end-user license agreement, which the terms page is.
 
-**Description** (1,094 characters)
+**Description** (1,189 characters)
 
 > Before sending a label to print, check where its QR code leads and whether the barcode matches the stock number. Scan the visible artwork or select one label to isolate it. The panel reads the rectangle around your selection and shows each format and its exact text.
 >
 > Enter the expected value to catch a missing leading zero or a hidden character. For areas above 16,777,216 pixels, Photoshop supplies a smaller preview. If a code is tiny, select it more closely.
+>
+> It reads 20 code formats, including QR Code, Data Matrix, PDF417, Code 128, EAN-13 and UPC-A.
 >
 > You can also open a PNG, JPEG, WebP or GIF up to 32 MiB. This open-source plugin from QR Code AI reads images locally, leaves the document unchanged and never opens decoded links. No separate account is needed. Requires Photoshop 25.0 or later.
 >
@@ -105,7 +107,7 @@ end-user license agreement, which the terms page is.
 > Code 128
 > https://qrcode-ai.com/en-US/barcode-generator/code-128
 
-**Version details** (version 0.1.5)
+**Version details** (version 0.1.6)
 
 > First version. Scan the document, a selection or an image file, and compare the exact text of each code with the text you expect. The panel follows Photoshop's language and themes, and offers 23 languages, Arabic and Hebrew included. The scanner uses engine 0.14.1 and reads 20 formats.
 
@@ -148,7 +150,7 @@ Paste into **Note to Adobe reviewers** (888 characters):
 3. Open the help, privacy and terms pages listed above once more, and confirm the support address.
 4. In the [Developer Distribution](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/getting-started)
    portal, check the publisher profile: the name QR Code AI, the 250 x 250 logo, the website
-   `https://qrcode-ai.com/`, and, to be listed in the European Union, the trader information Adobe
+   `https://qrcode-ai.com/en-US`, and, to be listed in the European Union, the trader information Adobe
    asks for.
 5. Open the draft listing of the plugin ID `23049618`, named as above. Do not create a second one.
    The `integration-photoshop-uxp` workflow must have passed on `main` for the version you package.

@@ -63,8 +63,32 @@ export function resolveLocale(input) {
   return Object.prototype.hasOwnProperty.call(locales, language) ? language : 'en';
 }
 
+/** The plural form of a whole number from 1 in one of the panel's languages, without Intl. */
+export function pluralForm(locale, count) {
+  const ten = count % 10;
+  const hundred = count % 100;
+  switch (locale) {
+    case 'ja': case 'ko': case 'zh-CN': case 'zh-TW': return 'other';
+    case 'ru': case 'uk':
+      if (ten === 1 && hundred !== 11) return 'one';
+      return ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14) ? 'few' : 'many';
+    case 'pl':
+      if (count === 1) return 'one';
+      return ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14) ? 'few' : 'many';
+    case 'cs': return count === 1 ? 'one' : count >= 2 && count <= 4 ? 'few' : 'other';
+    case 'he': return count === 1 ? 'one' : count === 2 ? 'two' : 'other';
+    case 'ar':
+      if (count === 1) return 'one';
+      if (count === 2) return 'two';
+      if (hundred >= 3 && hundred <= 10) return 'few';
+      return hundred >= 11 ? 'many' : 'other';
+    default: return count === 1 ? 'one' : 'other';
+  }
+}
+
 export function translate(locale, key, values = {}) {
-  const template = locales[locale]?.[key] ?? en[key];
+  const entry = locales[locale]?.[key] ?? en[key];
+  const template = entry && typeof entry === 'object' ? entry[pluralForm(locale, values.count)] : entry;
   if (typeof template !== 'string') throw new Error('Unknown translation key ' + key);
   // A callback preserves literal dollar signs and braces in error details.
   return template.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));

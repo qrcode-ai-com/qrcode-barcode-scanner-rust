@@ -22,10 +22,10 @@ plugin.
 
 | Files in the plugin | What they are | Version | License |
 | --- | --- | --- | --- |
-| `manifest.json`, `index.html`, `styles.css`, `icons/` | the plugin's panel, copied from `src/`, and its icons: the QR Code AI palm of `media/icons/`, tinted for each theme by `scripts/icons.mjs` | 0.1.5 | MIT, in `LICENSE-MIT.txt` |
-| `index.js` | the plugin's code from `src/`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.5, engine 0.14.1 | MIT for the plugin's code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
+| `manifest.json`, `index.html`, `styles.css`, `icons/` | the plugin's panel, copied from `src/`, and its icons: the QR Code AI palm of `media/icons/`, tinted for each theme by `scripts/icons.mjs` | 0.1.6 | MIT, in `LICENSE-MIT.txt` |
+| `index.js` | the plugin's code from `src/`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.6, engine 0.14.1 | MIT for the plugin's code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
 | `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.1 | |
-| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the plugin's code, and the list of parts with the engine's source revision | 0.1.5 | |
+| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the plugin's code, and the list of parts with the engine's source revision | 0.1.6 | |
 
 The plugin as a whole is distributed under `MIT AND Apache-2.0`: the plugin's code and the engine's
 project-authored source are MIT, and Apache-2.0 covers the GS1 Barcode Syntax Dictionary the engine
