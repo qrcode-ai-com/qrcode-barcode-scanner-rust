@@ -32,6 +32,13 @@ const CLEARLY: f64 = 0.5;
 /// number read and nothing else is asked.
 const SETTLED: f64 = 0.01;
 
+/// Over this share of its variation left unexplained, a row holds no EAN-8.
+/// The middle of a longer symbol, an EAN-13 or a UPC-A crossed at a slant,
+/// can give eight digits with a right check digit: a reader forgives each
+/// width a third of a module, and the widths of eight digits read there lie
+/// that far from any drawn ones.
+const FOREIGN: f64 = 0.6;
+
 /// The light and dark modules of the digits 0 to 9 left of the middle guard,
 /// odd parity (set A), the first module on the high bit. Set C is their
 /// complement, set B the mirror of set C.
@@ -395,11 +402,11 @@ fn nearest(
         .collect()
 }
 
-/// Whether the light of the row that read `number` clearly says another one
-/// (module doc). `row` holds the pixels of the row in the direction it was
-/// read, `start` and `end` the middles of its two guards. `false` for a
-/// number of no known layout, or a symbol under half a pixel a module: the
-/// row then says nothing of it.
+/// Whether the light of the row that read `number` clearly says another one,
+/// or, for an EAN-8, none (module doc, [`FOREIGN`]). `row` holds the pixels
+/// of the row in the direction it was read, `start` and `end` the middles of
+/// its two guards. `false` for a number of no known layout, or a symbol
+/// under half a pixel a module: the row then says nothing of it.
 pub(crate) fn says_another_number(number: &[u8], row: &[u8], start: f32, end: f32) -> bool {
     let Some((layout, own)) = drawn_digits(number) else {
         return false;
@@ -434,6 +441,9 @@ pub(crate) fn says_another_number(number: &[u8], row: &[u8], start: f32, end: f3
     if left <= SETTLED * varies {
         return false;
     }
+    if own.len() == 8 && left > FOREIGN * varies {
+        return true;
+    }
     // where the modules lie is found from the whole number read, then from
     // the digits that have no twin: a number wrong on several digits draws
     // the modules toward what it says
@@ -464,4 +474,99 @@ pub(crate) fn says_another_number(number: &[u8], row: &[u8], start: f32, end: f3
             is_a_number(&digits) && left_by_other < CLEARLY * left
         })
     })
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use super::*;
+
+    /// Two numbers with a right check digit that differ by three digits, a 2
+    /// and two 1s of the first an 8 and two 7s of the second.
+    const TWINS: (&str, &str) = ("3982597919071", "3988597979077");
+
+    /// The pixels of a row across the symbol that carries `number`, 2.5 px a
+    /// module between ten quiet ones, and where the middles of its guards
+    /// lie: bars grown by `grown` modules on each side, light 220 on dark 40.
+    fn row(number: &[u8], grown: f64) -> (Vec<u8>, f32, f32) {
+        let (layout, own) = drawn_digits(number).expect("a number");
+        let modules = layout.drawn(&own);
+        let count = u32::try_from(modules.len()).expect("few modules");
+        let dark = |at: f64| {
+            let near = |by: f64| {
+                (0..count)
+                    .find(|k| (f64::from(*k)..f64::from(k + 1)).contains(&(at + by)))
+                    .is_some_and(|k| modules[k as usize])
+            };
+            // a thinner bar is a wider space
+            if grown < 0.0 {
+                near(grown) && near(-grown)
+            } else {
+                near(grown) || near(-grown)
+            }
+        };
+        let width = (f64::from(count) + 20.0) * 2.5;
+        let mut pixels = Vec::new();
+        let mut x = 0.0;
+        while x < width {
+            let ink: f64 = (0..10u32)
+                .map(|i| (x + f64::from(i) / 10.0 + 0.05) / 2.5 - 10.0)
+                .map(|at| f64::from(u8::from(dark(at))))
+                .sum();
+            #[expect(
+                clippy::cast_possible_truncation,
+                clippy::cast_sign_loss,
+                reason = "from 40 to 220"
+            )]
+            pixels.push((220.0 - 18.0 * ink).round() as u8);
+            x += 1.0;
+        }
+        #[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
+        let end = (count as f32 + 8.5) * 2.5;
+        (pixels, 11.5 * 2.5, end)
+    }
+
+    #[test]
+    fn grown_bars_say_the_number_drawn_and_not_its_twin() {
+        // three digits 1 and 2 of the first number read as 7 and 8 when bars
+        // are printed wide: both numbers have a right check digit
+        let (drawn, twin) = (TWINS.0.as_bytes(), TWINS.1.as_bytes());
+        for grown in [0.0, 0.1, 0.2, 0.25] {
+            let (pixels, start, end) = row(drawn, grown);
+            assert!(!says_another_number(drawn, &pixels, start, end), "{grown}");
+            assert!(says_another_number(twin, &pixels, start, end), "{grown}");
+        }
+        // and the other way about for thin ones
+        for grown in [0.0, -0.1, -0.2, -0.25] {
+            let (pixels, start, end) = row(twin, grown);
+            assert!(!says_another_number(twin, &pixels, start, end), "{grown}");
+            assert!(says_another_number(drawn, &pixels, start, end), "{grown}");
+        }
+    }
+
+    #[test]
+    fn a_row_with_no_ean8_says_so() {
+        // eight digits with a right check digit claimed over the middle of
+        // an EAN-13, and over its own bars
+        let (pixels, _, _) = row(b"4006381333931", 0.0);
+        assert!(says_another_number(b"96385074", &pixels, 60.0, 220.0));
+        let (pixels, start, end) = row(b"96385074", 0.0);
+        assert!(!says_another_number(b"96385074", &pixels, start, end));
+    }
+
+    #[test]
+    fn a_row_says_nothing_of_what_it_cannot_measure() {
+        let (pixels, start, end) = row(b"4006381333931", 0.0);
+        // no number of these symbologies
+        assert!(!says_another_number(b"400638133393", &[], start, end));
+        assert!(!says_another_number(b"40063", &pixels, start, end));
+        assert!(!says_another_number(b"400638133393X", &pixels, start, end));
+        // no length, or under half a pixel a module
+        assert!(!says_another_number(b"4006381333931", &pixels, end, start));
+        assert!(!says_another_number(b"4006381333931", &pixels, 30.0, 70.0));
+        // one light all along
+        let flat = vec![128; pixels.len()];
+        assert!(!says_another_number(b"4006381333931", &flat, start, end));
+    }
 }

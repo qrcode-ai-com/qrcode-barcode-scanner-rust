@@ -238,6 +238,7 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
             }),
             footprint: rqrr_footprint(bounds, grid.grid.size(), UNIT_PIXEL),
             line: None,
+            second_lines: None,
             locate,
             needs_confirmation: false,
             linked_composite: false,

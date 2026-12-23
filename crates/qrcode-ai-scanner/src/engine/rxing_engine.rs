@@ -40,6 +40,7 @@ use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::identifier::{self as symbology_identifier, Stated};
 use super::locate::{Frame, LocateHint};
 use super::occurrence::{Footprint, Kind};
+use super::scan_line::SecondLines;
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::{Margin, bitstream};
@@ -145,28 +146,27 @@ fn formats_for(only: Symbology) -> std::collections::HashSet<rxing::BarcodeForma
     std::collections::HashSet::from([format])
 }
 
-pub(super) fn decode(luma: &LumaImage, filter: super::FormatFilter) -> Vec<RawDetection> {
-    decode_until(luma, filter, true, &|_| false, &|read| keeps(luma, read))
-}
-
-/// Whether the rows of a pass over `luma` stop at `read`: one the walk will
-/// not collect (`scan_line::keeps`) gives way to a better one of another
-/// row. The walk asks again of what the pass returns, cancellation and
-/// panics counted there.
-fn keeps(luma: &LumaImage, read: &RawDetection) -> bool {
-    super::scan_line::keeps(luma, read, &|| false, &mut 0)
-}
-
-/// [`decode`] without the `DataBar` Expanded reader's own pass over the
-/// image (07-pipeline property 8): the readers of the filter's general pass,
-/// rMQR's where the filter reads it alone, and nothing else. That pass reads
-/// `DataBar` Expanded alone, so what this leaves out is never a QR-family
-/// read.
-pub(super) fn decode_without_expanded(
+/// One rxing pass under `filter`, then the decoder panics caught on the
+/// second lines of its linear reads. The rows of a linear reader go on past
+/// a read the walk will not collect (`scan_line::Judge`): it gives way to a
+/// better one of another row. The reads carry what was answered of them.
+///
+/// `expanded_pass`: with the `DataBar` Expanded reader's own pass over the
+/// image, or without it (07-pipeline property 8): the readers of the
+/// filter's general pass, rMQR's where the filter reads it alone, and
+/// nothing else. That pass reads `DataBar` Expanded alone, so what this
+/// leaves out is never a QR-family read.
+pub(super) fn decode(
     luma: &LumaImage,
     filter: super::FormatFilter,
-) -> Vec<RawDetection> {
-    decode_until(luma, filter, false, &|_| false, &|read| keeps(luma, read))
+    expanded_pass: bool,
+) -> (Vec<RawDetection>, u8) {
+    let judge = super::scan_line::Judge::of(luma);
+    let reads = decode_until(luma, filter, expanded_pass, &|_| false, &|read| {
+        judge.keeps(read)
+    });
+    let reads = reads.into_iter().map(|read| judge.sealed(read)).collect();
+    (reads, judge.panics())
 }
 
 /// Whether a pass restricted to `symbology` makes a read `admits` accepts.
@@ -190,10 +190,56 @@ pub(super) fn probe(
     .any(admits)
 }
 
+/// Rows of a band [`rows_read`] asks.
+const ROWS_OF_A_BAND: usize = 32;
+
+/// What at most [`ROWS_OF_A_BAND`] rows of `band`, spread over it, read as
+/// symbols of `symbology`, from their end toward their start when `backward`,
+/// asked until one reads `raw`. The rows are read as the walk's linear pass
+/// reads them, under the same hints, and nothing else of the pass runs.
+pub(super) fn rows_read(
+    band: &LumaImage,
+    symbology: Symbology,
+    backward: bool,
+    raw: &[u8],
+) -> SecondLines {
+    use rxing::oned::OneDReader as _;
+    let hints = rxing::DecodeHints {
+        AssumeGs1: Some(true),
+        TryHarder: Some(true),
+        PossibleFormats: Some(formats_for(symbology)),
+        ..Default::default()
+    };
+    let mut said = SecondLines::Nothing;
+    let Ok(image) = bitmap(band) else {
+        return said;
+    };
+    let mut reader = rxing::oned::MultiFormatOneDReader::new(&hints);
+    let height = image.get_height();
+    let asked = height.min(ROWS_OF_A_BAND);
+    for i in 0..asked {
+        let number = (2 * i + 1) * height / (2 * asked);
+        let Ok(mut row) = image.get_black_row(number) else {
+            continue;
+        };
+        if backward {
+            row.to_mut().reverse();
+        }
+        let number = u32::try_from(number).unwrap_or(u32::MAX);
+        let read = reader.decode_row(number, &row, &hints);
+        match read.ok().and_then(|result| observe(&result)) {
+            Some(read) if read.raw == raw => return SecondLines::Same,
+            Some(_) => said = SecondLines::Another,
+            None => {}
+        }
+    }
+    said
+}
+
 /// One rxing pass under `filter`, ended at the first read whose observation
 /// `stop` accepts: that read is then the only one returned. `expanded_pass`:
 /// the `DataBar` Expanded reader's own pass runs where the filter reads that
-/// symbology ([`decode_without_expanded`]). A linear reader goes on past a
+/// symbology ([`decode`]). A linear reader goes on past a
 /// row whose read `keep` refuses (`linear_rows`).
 fn decode_until(
     luma: &LumaImage,
@@ -457,6 +503,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         matrix_region: None,
         footprint: Footprint::unavailable(),
         line: None,
+        second_lines: None,
         locate: None,
         needs_confirmation: false,
         linked_composite: false,
@@ -1353,15 +1400,26 @@ fn locate_hint(
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
-    use super::{
-        MetaKey, MetaValue, Reader, decode, decode_without_expanded, location, observe, reader,
-    };
+    use super::{MetaKey, MetaValue, Reader, location, observe, reader};
     use crate::engine::FormatFilter;
     use crate::engine::content::{EciEvidence, EciMark, Fnc1, Segments};
     use crate::engine::identifier::Stated;
     use crate::input::LumaImage;
     use crate::report::{EcLevel, EngineKind, Symbology};
     use crate::rescue::test_symbols;
+
+    /// The reads of a whole pass.
+    fn decode(luma: &LumaImage, filter: FormatFilter) -> Vec<crate::engine::RawDetection> {
+        super::decode(luma, filter, true).0
+    }
+
+    /// The reads of a pass without the `DataBar` Expanded reader's own.
+    fn decode_without_expanded(
+        luma: &LumaImage,
+        filter: FormatFilter,
+    ) -> Vec<crate::engine::RawDetection> {
+        super::decode(luma, filter, false).0
+    }
 
     /// Render a QR to a luma plane (default 4-module quiet zone, 6px modules).
     fn render(content: &[u8], ec: qrcode::EcLevel) -> LumaImage {

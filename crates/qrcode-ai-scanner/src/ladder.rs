@@ -1396,8 +1396,8 @@ impl Run<'_> {
     }
 
     /// The second line of each read that needs one (07-pipeline
-    /// § Acceptance, rule 3): a read of `outcome` whose bytes no second line
-    /// reads again ([`reads_on_a_second_line`]) leaves the outcome before
+    /// § Acceptance, rule 3): a read of `outcome` that the rule does not
+    /// keep ([`engine::scan_line::keeps`]) leaves the outcome before
     /// anything caches, collects or confirms it. Returns how many left:
     /// reads the adapters delivered, which the trace still counts. Decoder
     /// panics caught on the second lines join those of the pass. Once the
@@ -1407,9 +1407,11 @@ impl Run<'_> {
         let mut panics = 0u8;
         let delivered = outcome.detections.len();
         let cancelled = || self.cancel.is_cancelled();
+        let side = |img: &LumaImage| img.width().max(img.height());
+        let own_size = self.plane.is_none_or(|plane| side(img) >= side(plane));
         outcome
             .detections
-            .retain(|hit| engine::scan_line::keeps(img, hit, &cancelled, &mut panics));
+            .retain(|hit| engine::scan_line::keeps(img, hit, own_size, &cancelled, &mut panics));
         outcome.panics = outcome.panics.saturating_add(panics);
         u32::try_from(delivered - outcome.detections.len()).unwrap_or(u32::MAX)
     }
@@ -5047,10 +5049,20 @@ mod second_line {
 
     use super::*;
     use crate::engine::scan_line::{
-        EAN8, EAN13, SECOND_LINE_TURN, ScanLine, UPCE, bars, needs_second_line,
-        reads_on_a_second_line,
+        EAN8, EAN13, SECOND_LINE_TURN, ScanLine, SecondLines, UPCE, ask_the_second_lines, bars,
+        needs_second_line,
     };
     use pretty_assertions::assert_eq;
+
+    /// Whether one of the second lines of `hit` reads its bytes again.
+    fn reads_on_a_second_line(
+        img: &LumaImage,
+        hit: &RawDetection,
+        cancelled: &dyn Fn() -> bool,
+        panics: &mut u8,
+    ) -> bool {
+        ask_the_second_lines(img, hit, cancelled, panics) == SecondLines::Same
+    }
 
     /// A plane whose every pixel says where it is: `x + 16 * y`, modulo 251.
     fn addressed(width: u32, height: u32) -> LumaImage {
@@ -5369,7 +5381,7 @@ mod second_line {
                 .find(|(s, _)| *s == symbology)
                 .map(|(_, b)| *b);
             let held = own.is_some() || of_any_length.contains(&symbology);
-            assert_eq!(needs_second_line(symbology), held, "{symbology:?}");
+            assert_eq!(needs_second_line(symbology, b"0"), held, "{symbology:?}");
             if let Some(own) = own {
                 // the same whatever it carries
                 assert_eq!(bars(symbology, b"0"), Some(own), "{symbology:?}");

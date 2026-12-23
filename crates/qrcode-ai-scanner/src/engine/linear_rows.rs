@@ -11,11 +11,10 @@
 //!    then stood for the image, and hid the symbol the next row reads. Here
 //!    `keep` is asked about each read, in the frame upstream would return it
 //!    in: the loop goes on past a read it refuses, on the same row without
-//!    that read's format, then on the next rows. A format refused
-//!    [`MAX_REFUSED`] times is left out of the rows that remain, so the
-//!    questions asked are bounded whatever the image holds. When no row gives
-//!    a better read, the first one refused comes back, as upstream would
-//!    have returned it: the caller decides what it is worth. A `keep` that
+//!    that read's format, then on the next rows. What the questions cost is
+//!    the caller's to bound (`scan_line::Judge`). When no row gives a better
+//!    read, the first one refused comes back, as upstream would have
+//!    returned it: the caller decides what it is worth. A `keep` that
 //!    refuses nothing is upstream's loop.
 //! 2. **Codabar and Telepen say where they lie.** Upstream counts their
 //!    points from the row's first light pixel, and past the stop character
@@ -46,10 +45,6 @@ use rxing::oned::{MultiFormatOneDReader, OneDReader};
 use rxing::{BarcodeFormat, Binarizer, BinaryBitmap, DecodeHints, Exceptions, RXingResult, point};
 
 use super::multi_reader::{LINEAR, with_points};
-
-/// Reads of one format the loop goes on past, over the rows of an image and
-/// again over those of its quarter turn.
-const MAX_REFUSED: usize = 8;
 
 /// The first read of `image` that `keep` accepts, or the first one made when
 /// it accepts none (module doc).
@@ -106,10 +101,7 @@ fn rows<B: Binarizer>(
     let try_harder = matches!(hints.TryHarder, Some(true));
     let step = (height >> if try_harder { 8 } else { 5 }).max(1);
     let lines = if try_harder { height } else { 15 };
-    // what the rows are read with: the formats refused too often left out
-    let mut hints = hints.clone();
-    let mut reader = MultiFormatOneDReader::new(&hints);
-    let mut refusals: Vec<(BarcodeFormat, usize)> = Vec::new();
+    let mut reader = MultiFormatOneDReader::new(hints);
     for x in 0..lines {
         let away = step * x.div_ceil(2);
         let number = if x % 2 == 0 {
@@ -131,8 +123,8 @@ fn rows<B: Binarizer>(
             loop {
                 let line = u32::try_from(number).unwrap_or(u32::MAX);
                 let result = if hidden.is_empty() {
-                    reader.decode_row(line, &row, &hints)
-                } else if let Some(hints) = without(&hints, &hidden) {
+                    reader.decode_row(line, &row, hints)
+                } else if let Some(hints) = without(hints, &hidden) {
                     MultiFormatOneDReader::new(&hints).decode_row(line, &row, &hints)
                 } else {
                     break;
@@ -159,21 +151,8 @@ fn rows<B: Binarizer>(
                     return Some(result);
                 }
                 let format = *result.getBarcodeFormat();
-                refused.get_or_insert(result);
                 hidden.push(format);
-                let index = refusals
-                    .iter()
-                    .position(|(own, _)| *own == format)
-                    .unwrap_or_else(|| {
-                        refusals.push((format, 0));
-                        refusals.len() - 1
-                    });
-                refusals[index].1 += 1;
-                if refusals[index].1 == MAX_REFUSED {
-                    // no format left: nothing more to read here
-                    hints = without(&hints, &[format])?;
-                    reader = MultiFormatOneDReader::new(&hints);
-                }
+                refused.get_or_insert(result);
             }
         }
     }
@@ -262,4 +241,94 @@ fn after_runs(row: &BitArray, from: usize, runs: usize) -> Option<usize> {
             }
         })
     })
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use super::*;
+    use rxing::Luma8LuminanceSource;
+    use rxing::common::HybridBinarizer;
+
+    /// The EAN-8 symbols `96385074` and `01234565`.
+    const FIRST: &str = "1010001011010111101111010110111010101001110111001010001001011100101";
+    const SECOND: &str = "1010001101001100100100110111101010101011100100111010100001001110101";
+
+    /// An image 100 rows tall, 3 px a module: [`FIRST`] on its middle row
+    /// alone, [`SECOND`] on the rows 5 to 44.
+    fn image() -> BinaryBitmap<HybridBinarizer<Luma8LuminanceSource>> {
+        let width = 67 * 3 + 80usize;
+        let data = (0..100usize)
+            .flat_map(|y| (0..width).map(move |x| (x, y)))
+            .map(|(x, y)| {
+                let modules = match y {
+                    50 => FIRST,
+                    5..=44 => SECOND,
+                    _ => "",
+                };
+                let module = x.checked_sub(40).map(|inside| inside / 3);
+                let bar = module.and_then(|i| modules.as_bytes().get(i)) == Some(&b'1');
+                if bar { 0u8 } else { 255 }
+            })
+            .collect();
+        let (width, height) = (u32::try_from(width).expect("few pixels"), 100);
+        let source = Luma8LuminanceSource::new(data, width, height).expect("an image");
+        BinaryBitmap::new(HybridBinarizer::new(source))
+    }
+
+    fn hints() -> DecodeHints {
+        DecodeHints {
+            TryHarder: Some(true),
+            PossibleFormats: Some([F::EAN_8].into_iter().collect()),
+            ..DecodeHints::default()
+        }
+    }
+
+    #[test]
+    fn a_refused_read_gives_way_to_the_next_row_that_is_kept() {
+        let text = |keep: &dyn Fn(&RXingResult) -> bool| {
+            read(&mut image(), &hints(), keep).map(|result| result.getText().to_owned())
+        };
+        // upstream's answer: the first row that reads
+        assert_eq!(text(&|_| true).as_deref(), Ok("96385074"));
+        assert_eq!(
+            text(&|result| result.getText() != "96385074").as_deref(),
+            Ok("01234565")
+        );
+        // none kept: the first read made comes back, for the caller to judge
+        assert_eq!(text(&|_| false).as_deref(), Ok("96385074"));
+    }
+
+    #[test]
+    fn a_codabar_says_where_its_bars_start_and_end() {
+        // `A12B` between 20 light pixels, narrow elements 2 px, wide ones 4
+        let characters = ["1011001001", "101011001", "101001011", "1001001011"];
+        let row = characters.join("0");
+        let width = row.len() * 2 + 40;
+        let data = (0..20usize)
+            .flat_map(|_| {
+                let row = row.as_bytes();
+                (0..width).map(move |x| {
+                    let module = x.checked_sub(20).map(|inside| inside / 2);
+                    let bar = module.and_then(|i| row.get(i)) == Some(&b'1');
+                    if bar { 0u8 } else { 255 }
+                })
+            })
+            .collect();
+        let side = u32::try_from(width).expect("few pixels");
+        let source = Luma8LuminanceSource::new(data, side, 20).expect("an image");
+        let mut image = BinaryBitmap::new(HybridBinarizer::new(source));
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            PossibleFormats: Some([F::CODABAR].into_iter().collect()),
+            ..DecodeHints::default()
+        };
+        let result = read(&mut image, &hints, &|_| true).expect("a Codabar");
+        assert_eq!(result.getText(), "12");
+        let along: Vec<f32> = result.getPoints().iter().map(|p| p.x).collect();
+        #[expect(clippy::cast_precision_loss, reason = "a short row")]
+        let end = (width - 20) as f32;
+        assert_eq!(along, [20.0, end]);
+    }
 }

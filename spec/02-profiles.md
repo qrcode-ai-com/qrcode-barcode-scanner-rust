@@ -82,9 +82,10 @@ reading "NO" on valid product output is the documented trap.
   1 and 2 only, at most 12 format probes) — 07-pipeline.md property 6 —
   the confirmation decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, 07-pipeline.md
-  § Acceptance), and the second lines of a UPC-E, EAN-8, EAN-13 or UPC-A
-  read (at most four decodes of its symbology alone per read, each over a
-  strip of the attempt's image and ended at its first matching read,
+  § Acceptance), and the second lines of a linear read (at most six
+  decodes of its symbology alone per read, each over a strip of at most 32
+  rows of the attempt's image and ended at its first matching read; in one
+  pass over an image, of at most eight refused contents of a symbology,
   07-pipeline.md § Acceptance rule 3). The end-of-walk pass may run after the deadline (at most
   4 error corrections, no sampling) so that a refusal stays a refusal;
   cancellation is checked before it, before every confirmation decode and

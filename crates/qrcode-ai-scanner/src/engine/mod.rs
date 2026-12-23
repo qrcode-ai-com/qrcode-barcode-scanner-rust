@@ -31,6 +31,7 @@ use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::bitstream::PortRead;
 use content::{ContentKey, EciEvidence, EngineReading, Fnc1, Segments};
 use locate::{LocateHint, Located};
+use scan_line::SecondLines;
 
 /// Still-masked codeword bitstream as the engine sampled it (rqrr only) —
 /// feeds the synthetic UEC.
@@ -149,6 +150,9 @@ pub(crate) struct RawDetection {
     /// holds it to a second line (`scan_line`). The footprint of these two
     /// says nothing of it (spec/01 § occurrences). `None` elsewhere.
     pub line: Option<[Point; 2]>,
+    /// What the pass that made the read was told by its second lines
+    /// (`scan_line::Judge`); `None` when nothing asked them.
+    pub second_lines: Option<SecondLines>,
     /// What the re-read needs, when it may run for this read: a port read
     /// whose modifier leaves its declarations unverified, an rqrr read whose
     /// grid decided nothing. Attempt space.
@@ -282,6 +286,7 @@ impl RawDetection {
             matrix_region: None,
             footprint: occurrence::Footprint::unavailable(),
             line: None,
+            second_lines: None,
             locate: None,
             needs_confirmation: false,
             linked_composite: false,
@@ -466,7 +471,7 @@ pub(crate) fn decode_narrowed(
 
     #[cfg(feature = "engine-rxing")]
     if let Some(pass) = rxing(&outcome)
-        && let Some(found) = run_engine(&mut outcome.panics, || {
+        && let Some((found, panics)) = run_engine(&mut outcome.panics, || {
             #[cfg(test)]
             RXING_PASSES.with(|passes| {
                 if let Some(passes) = passes.borrow_mut().as_mut() {
@@ -477,14 +482,13 @@ pub(crate) fn decode_narrowed(
                 RxingPass::Whole(filter) => {
                     #[cfg(test)]
                     inject_probe_panic(filter);
-                    rxing_engine::decode(luma, filter)
+                    rxing_engine::decode(luma, filter, true)
                 }
-                RxingPass::WithoutExpanded(filter) => {
-                    rxing_engine::decode_without_expanded(luma, filter)
-                }
+                RxingPass::WithoutExpanded(filter) => rxing_engine::decode(luma, filter, false),
             }
         })
     {
+        outcome.panics = outcome.panics.saturating_add(panics);
         outcome.detections.splice(0..0, found);
     }
     #[cfg(not(feature = "engine-rxing"))]
@@ -548,6 +552,36 @@ pub(crate) fn probe(
     Probe {
         accepted: accepted == Some(true),
         panics,
+    }
+}
+
+/// What the rows of `band` read as symbols of `symbology`, a linear one,
+/// beside a read that carries `raw`: from their end toward their start when
+/// `backward`. A decoder panic is caught and added to `panics`, and the band
+/// reads nothing; so does every band in a build without rxing, whose linear
+/// readers are the scanner's only ones.
+pub(crate) fn rows_read(
+    band: &LumaImage,
+    symbology: Symbology,
+    backward: bool,
+    raw: &[u8],
+    panics: &mut u8,
+) -> SecondLines {
+    #[cfg(feature = "engine-rxing")]
+    {
+        let mut caught = 0u8;
+        let read = run_engine(&mut caught, || {
+            #[cfg(test)]
+            inject_probe_panic(FormatFilter::Only(symbology));
+            rxing_engine::rows_read(band, symbology, backward, raw)
+        });
+        *panics = panics.saturating_add(caught);
+        read.unwrap_or(SecondLines::Nothing)
+    }
+    #[cfg(not(feature = "engine-rxing"))]
+    {
+        let _ = (band, symbology, backward, raw, panics);
+        SecondLines::Nothing
     }
 }
 

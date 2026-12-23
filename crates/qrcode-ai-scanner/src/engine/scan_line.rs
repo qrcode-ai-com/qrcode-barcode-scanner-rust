@@ -3,7 +3,9 @@
 //! are many rows tall. A read whose bytes no second line gives again, or
 //! whose own row says other digits ([`super::light`]), is not collected.
 
-use super::{EngineKind, RawDetection, light};
+use std::cell::{Cell, RefCell};
+
+use super::{RawDetection, light};
 use crate::input::LumaImage;
 use crate::report::{Point, Symbology};
 
@@ -16,8 +18,27 @@ use crate::report::{Point, Symbology};
 /// leaves the bars of a turned symbol by their edge. It reads most of them
 /// at every scale of the image: a read at an independent scale confirms
 /// them, and a check digit, where there is one, is one chance in ten.
-pub(crate) fn needs_second_line(symbology: Symbology) -> bool {
-    bars(symbology, b"").is_some()
+///
+/// A Code 39 or a Code 93 that is not [`short`] is collected as it is read:
+/// each character is one pattern out of few, between a start and a stop
+/// character of their own, so neither the grain of a page nor a part of a
+/// symbol reads as one.
+pub(crate) fn needs_second_line(symbology: Symbology, raw: &[u8]) -> bool {
+    bars(symbology, raw).is_some()
+        && (!matches!(symbology, Symbology::Code39 | Symbology::Code93) || short(symbology, raw))
+}
+
+/// Whether a read of `symbology` that carries `raw` is short enough to come
+/// out of the grain of a page: what one row says, another one some way off
+/// then says too by chance. A Code 93 carries two check characters, a
+/// Code 128 one, a Code 39 or a Codabar none.
+fn short(symbology: Symbology, raw: &[u8]) -> bool {
+    let up_to = match symbology {
+        Symbology::Code93 | Symbology::Code128 => 1,
+        Symbology::Code39 => 2,
+        _ => 3,
+    };
+    raw.len() <= up_to
 }
 
 /// What the second line of a read knows of its symbol's bars.
@@ -120,30 +141,247 @@ const ANY_LENGTH_REACH: f32 = 24.0;
 const SECOND_LINE_NEAR: f32 = 3.0;
 const SECOND_LINE_FAR: f32 = 8.0;
 pub(crate) const SECOND_LINE_TURN: f32 = 0.105;
+/// Pixels along per pixel across: the turn of the bars two lines are held to
+/// cross together, about twenty-seven degrees, more than a reader of rows
+/// follows.
+const MOST_TURN: f32 = 0.5;
 
-/// The second lines of a read, in the order they are tried: the two bands
+/// The turns the lines of a band are laid with before their mean is taken
+/// ([`ScanLine::mean_beside`]): so many steps of [`SLANT`] pixels along per
+/// pixel across, either way, about eighteen degrees.
+const SLANTS: i32 = 8;
+const SLANT: f32 = 0.04;
+
+/// Quiet zone held to be alike past each point, in modules
+/// ([`ScanLine::mean_beside`]).
+const ALIKE_QUIET: f32 = 10.0;
+
+/// Pixels a module under which the bars of a read are small: one row out of
+/// many reads by the luck of where its pixels fall, so the mean of the rows
+/// beside it is asked too ([`ask_the_second_lines`]).
+const SMALL_MODULE: f32 = 3.0;
+
+/// What the second lines of a read say of it ([`ask_the_second_lines`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum SecondLines {
+    /// One of them reads its bytes again.
+    Same,
+    /// None does, and one reads other bytes in its symbology.
+    Another,
+    /// None reads anything in its symbology, and the light beside the line
+    /// is its own ([`alike_enough`]).
+    Alike,
+    /// Nothing at all.
+    Nothing,
+}
+
+/// The second lines of a read, in the order they are asked: the two bands
 /// beside its scan line, then the line turned either way.
-const SECOND_LINES: [fn(&ScanLine, &LumaImage) -> Option<LumaImage>; 4] = [
-    |line, img| line.beside(img, true),
-    |line, img| line.beside(img, false),
-    |line, img| line.turned(img, SECOND_LINE_TURN),
-    |line, img| line.turned(img, -SECOND_LINE_TURN),
-];
+fn second_lines(line: ScanLine, img: &LumaImage) -> impl Iterator<Item = LumaImage> + '_ {
+    let beside = [true, false]
+        .into_iter()
+        .filter_map(move |after| line.beside(img, after));
+    let turned = [SECOND_LINE_TURN, -SECOND_LINE_TURN]
+        .into_iter()
+        .filter_map(move |turn| line.turned(img, turn));
+    beside.chain(turned)
+}
 
-/// Whether `hit`, a read of `img`, is one its symbol owes (07-pipeline
-/// § Acceptance, rule 3): a read of a symbology held to a second line
-/// ([`needs_second_line`]) is kept when the light of its row does not say
-/// another number ([`light::says_another_number`]) and a second line reads
-/// its bytes again ([`reads_on_a_second_line`]); any other read is kept.
+/// How alike the light beside the line of a read of `symbology` that carries
+/// `raw` must be to its own ([`ScanLine::mean_beside`]) for the read to be
+/// kept where nothing reads beside it, as their correlation; `None` for a
+/// kind the light is not asked about.
+///
+/// Not asked about: a kind whose false reads are true bars read wrong, which
+/// lie beside the line as those of a true read do (an ITF cut short where
+/// the line leaves its bars, a UPC/EAN symbol whose digits have twins), a
+/// Telepen, and a Codabar of three characters or fewer, whose few bars the
+/// grain of a page draws.
+///
+/// Measured on 9,000 synthetic pages at their own size, over the reads
+/// nothing reads beside: 61 of the 66 true ones of more than a few
+/// characters lie over 0.85, with two false ones; of the [`short`] ones, 23
+/// of 26 lie over 0.9 and the grain of a page under it.
+fn alike_enough(symbology: Symbology, raw: &[u8]) -> Option<f32> {
+    match symbology {
+        Symbology::Codabar if short(symbology, raw) => None,
+        Symbology::Codabar | Symbology::Code39 | Symbology::Code93 | Symbology::Code128 => {
+            Some(if short(symbology, raw) { 0.9 } else { 0.85 })
+        }
+        _ => None,
+    }
+}
+
+/// Whether `hit`, a read of `img`, is collected (07-pipeline § Acceptance,
+/// rule 3), after what the pass that made it was told of its second lines
+/// ([`RawDetection::second_lines`]), or what they say now.
+///
+/// `own_size`: `img` is no reduction of the image the walk reads. There a
+/// read whose light lies on beside it is kept where nothing reads beside it
+/// ([`SecondLines::Alike`]). In a reduced image it waits for the full one,
+/// where the same bars are read better: most whole misreads of a Code 128
+/// are made on reduced images.
 pub(crate) fn keeps(
     img: &LumaImage,
     hit: &RawDetection,
+    own_size: bool,
     cancelled: &dyn Fn() -> bool,
     panics: &mut u8,
 ) -> bool {
-    !needs_second_line(hit.symbology)
-        || !its_row_says_another_number(img, hit)
-            && reads_on_a_second_line(img, hit, cancelled, panics)
+    if !needs_second_line(hit.symbology, &hit.raw) {
+        return true;
+    }
+    let said = match hit.second_lines {
+        Some(said) => said,
+        None if its_row_says_another_number(img, hit) => SecondLines::Another,
+        None => ask_the_second_lines(img, hit, cancelled, panics),
+    };
+    if cancelled() {
+        return false;
+    }
+    match said {
+        SecondLines::Same => true,
+        SecondLines::Alike => own_size,
+        SecondLines::Another | SecondLines::Nothing => false,
+    }
+}
+
+/// The rule above asked of the reads of one pass over one image, each
+/// question once: the row loop asks it of a read to know whether to go on,
+/// the walk asks it again of the reads the pass returns
+/// ([`RawDetection::second_lines`]).
+///
+/// A pass goes on past a read it refuses, so it meets the same symbol again
+/// on its other rows. Those rows are second lines themselves: a read of the
+/// content of a refused one is kept when its line lies at least
+/// [`SECOND_LINE_NEAR`] modules from that one's, along the same bars, and
+/// refused without another question when it does not. A [`short`] content is
+/// refused either way.
+///
+/// The lines looked for are bounded whatever the image holds: past
+/// [`MOST_ASKED`] refused contents of a symbology, its rows alone answer.
+pub(crate) struct Judge<'i> {
+    img: &'i LumaImage,
+    asked: RefCell<Vec<Asked>>,
+    panics: Cell<u8>,
+}
+
+/// Refused contents of one symbology a [`Judge`] looks for second lines of.
+const MOST_ASKED: usize = 8;
+
+/// A read a [`Judge`] was asked about.
+struct Asked {
+    symbology: Symbology,
+    raw: Vec<u8>,
+    line: ScanLine,
+    said: SecondLines,
+}
+
+impl Asked {
+    fn kept(&self) -> bool {
+        self.said == SecondLines::Same
+    }
+
+    fn of_the_content_of(&self, hit: &RawDetection) -> bool {
+        self.symbology == hit.symbology && self.raw == hit.raw
+    }
+}
+
+impl<'i> Judge<'i> {
+    pub(crate) fn of(img: &'i LumaImage) -> Self {
+        Self {
+            img,
+            asked: RefCell::new(Vec::new()),
+            panics: Cell::new(0),
+        }
+    }
+
+    /// Whether the rule keeps `hit`, a read of the image.
+    pub(crate) fn keeps(&self, hit: &RawDetection) -> bool {
+        if !needs_second_line(hit.symbology, &hit.raw) {
+            return true;
+        }
+        let Some(line) = ScanLine::of(hit) else {
+            return false;
+        };
+        if let Some(said) = self.answered(hit, &line) {
+            return said == SecondLines::Same;
+        }
+        if its_row_says_another_number(self.img, hit) {
+            // this row's light, and no other row's
+            return false;
+        }
+        // the line first refused along these bars
+        let first = self.read_along(hit, &line, false);
+        let said = if let Some(first) = first {
+            if short(hit.symbology, &hit.raw) || first.modules_to(&line) < SECOND_LINE_NEAR {
+                // it says nothing the first did not
+                return false;
+            }
+            SecondLines::Same
+        } else if self.refused(hit.symbology) >= MOST_ASKED {
+            SecondLines::Nothing
+        } else {
+            let mut panics = self.panics.get();
+            let said = ask_the_second_lines(self.img, hit, &|| false, &mut panics);
+            self.panics.set(panics);
+            said
+        };
+        self.remember(hit, line, said);
+        said == SecondLines::Same
+    }
+
+    /// Refused contents of `symbology`.
+    fn refused(&self, symbology: Symbology) -> usize {
+        let asked = self.asked.borrow();
+        asked
+            .iter()
+            .filter(|asked| !asked.kept() && asked.symbology == symbology)
+            .count()
+    }
+
+    fn remember(&self, hit: &RawDetection, line: ScanLine, said: SecondLines) {
+        self.asked.borrow_mut().push(Asked {
+            symbology: hit.symbology,
+            raw: hit.raw.clone(),
+            line,
+            said,
+        });
+    }
+
+    /// What was said of `hit`, read along `line`: [`SecondLines::Same`] when
+    /// it was of a line that crosses the same bars, since two lines agree
+    /// there, whichever of them read it first.
+    fn answered(&self, hit: &RawDetection, line: &ScanLine) -> Option<SecondLines> {
+        if self.read_along(hit, line, true).is_some() {
+            return Some(SecondLines::Same);
+        }
+        let asked = self.asked.borrow();
+        let same = |asked: &&Asked| asked.of_the_content_of(hit) && asked.line == *line;
+        asked.iter().find(same).map(|asked| asked.said)
+    }
+
+    /// The first line, kept or refused as asked, that read the content of
+    /// `hit` along the bars `line` crosses.
+    fn read_along(&self, hit: &RawDetection, line: &ScanLine, kept: bool) -> Option<ScanLine> {
+        self.asked
+            .borrow()
+            .iter()
+            .filter(|asked| asked.kept() == kept && asked.of_the_content_of(hit))
+            .map(|asked| asked.line)
+            .find(|other| other.crosses_the_bars_of(line))
+    }
+
+    /// `hit` with what the pass was told of it, for the walk.
+    pub(crate) fn sealed(&self, mut hit: RawDetection) -> RawDetection {
+        hit.second_lines = ScanLine::of(&hit).and_then(|line| self.answered(&hit, &line));
+        hit
+    }
+
+    /// Decoder panics caught on the second lines.
+    pub(crate) fn panics(&self) -> u8 {
+        self.panics.get()
+    }
 }
 
 /// Whether the light of the row that read `hit`, an EAN-13, a UPC-A or an
@@ -155,19 +393,10 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
     ) {
         return false;
     }
-    let ([a, b, ..], Some(bars)) = (
-        hit.footprint.points.as_slice(),
-        bars(hit.symbology, &hit.raw),
-    ) else {
-        return false;
-    };
-    ScanLine::through(*a, *b, bars).is_some_and(|line| {
+    ScanLine::of(hit).is_some_and(|line| {
         let mut pixels = line.pixels(img);
         let (mut start, mut end) = (line.first, line.last);
-        // the first point is the start guard's: a symbol upside down is read
-        // from the other end of the row
-        let backward = if line.row { a.x > b.x } else { a.y > b.y };
-        if backward {
+        if line.backward {
             pixels.reverse();
             #[expect(
                 clippy::cast_precision_loss,
@@ -180,47 +409,70 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
     })
 }
 
-/// Whether `hit` reads again on a second line ([`SECOND_LINES`]): a pass of
-/// its symbology alone over one of them, ended at the first read that
-/// carries its bytes. The bars of a linear symbol are many modules tall, so
-/// every line across them reads the same digits; digits read out of the
-/// modules of a matrix symbol hold on one line, or on two that cross the
-/// same modules. The scan line is the read's first two points: those of a
-/// five-digit add-on, when rxing reads one after the symbol, follow them on
-/// the same line; for a Codabar or a Telepen, whose points are not
-/// published, the line the row reader measured ([`RawDetection::line`]). A
-/// read with fewer points, or whose line is no row and no column of the
-/// image, has no second line and is not kept. Each line is cut out of `img`
-/// when its turn comes, and none once `cancelled` answers yes. Decoder
-/// panics caught on the lines are added to `panics`.
-pub(crate) fn reads_on_a_second_line(
+/// What the second lines of `hit` read, in its symbology alone and the way
+/// it was read; asked in their order, until one reads its bytes. The bars of
+/// a linear symbol are many modules tall, so every line across them reads
+/// the same digits; digits read out of the modules of a matrix symbol hold
+/// on one line, or on two that cross the same modules. When none reads
+/// anything and the bars are small ([`SMALL_MODULE`]), the mean of each
+/// band's rows is asked, which shows what noise and the grid of the pixels
+/// hide on every one of them ([`ScanLine::mean_beside`]).
+///
+/// The scan line is the read's first two points: those of a five-digit
+/// add-on, when rxing reads one after the symbol, follow them on the same
+/// line; for a Codabar or a Telepen, whose points are not published, the
+/// line the row reader measured ([`RawDetection::line`]). A read with fewer
+/// points, or whose line is no row and no column of the image, has no second
+/// line: nothing is read. Each line is cut out of `img` when its turn comes,
+/// and none once `cancelled` answers yes. Decoder panics caught on the lines
+/// are added to `panics`.
+pub(crate) fn ask_the_second_lines(
     img: &LumaImage,
     hit: &RawDetection,
     cancelled: &dyn Fn() -> bool,
     panics: &mut u8,
-) -> bool {
-    let points = match &hit.line {
-        Some(line) => &line[..],
-        None => hit.footprint.points.as_slice(),
+) -> SecondLines {
+    let Some(line) = ScanLine::of(hit) else {
+        return SecondLines::Nothing;
     };
-    let ([a, b, ..], Some(bars)) = (points, bars(hit.symbology, &hit.raw)) else {
-        return false;
-    };
-    let Some(line) = ScanLine::through(*a, *b, bars) else {
-        return false;
-    };
-    SECOND_LINES.iter().any(|second| {
+    let mut ask =
+        |rows: &LumaImage| super::rows_read(rows, hit.symbology, line.backward, &hit.raw, panics);
+    let mut said = SecondLines::Nothing;
+    for second in second_lines(line, img) {
         if cancelled() {
-            return false;
+            return SecondLines::Nothing;
         }
-        second(&line, img).is_some_and(|band| {
-            let probe = super::probe(&band, hit.symbology, EngineKind::Rxing, &|read| {
-                read.raw == hit.raw
-            });
-            *panics = panics.saturating_add(probe.panics);
-            probe.accepted
-        })
-    })
+        // the lines of a column lie as rows
+        let second = if line.row {
+            second
+        } else {
+            transposed(&second)
+        };
+        match ask(&second) {
+            SecondLines::Same => return SecondLines::Same,
+            SecondLines::Another => said = SecondLines::Another,
+            SecondLines::Alike | SecondLines::Nothing => {}
+        }
+    }
+    if said == SecondLines::Another || line.module >= SMALL_MODULE {
+        return said;
+    }
+    let enough = alike_enough(hit.symbology, &hit.raw);
+    for after in [true, false] {
+        let Some((alike, mean)) = line.mean_beside(img, after) else {
+            continue;
+        };
+        match ask(&mean) {
+            SecondLines::Same => return SecondLines::Same,
+            SecondLines::Another => return SecondLines::Another,
+            SecondLines::Alike | SecondLines::Nothing => {
+                if enough.is_some_and(|enough| alike >= enough) {
+                    said = SecondLines::Alike;
+                }
+            }
+        }
+    }
+    said
 }
 
 /// The scan line of a read in its image: a row or a column, where its two
@@ -240,9 +492,41 @@ pub(crate) struct ScanLine {
     pub(crate) module: f32,
     /// Modules looked at past each point ([`Bars::reach`]).
     reach: f32,
+    /// The first point of the read lies after the second along the line: a
+    /// symbol upside down, read from the other end of the row.
+    backward: bool,
 }
 
 impl ScanLine {
+    /// The line that read `hit`: its first two points, or the line the row
+    /// loop measured where the report states no place. `None` for a read
+    /// with neither, or of a symbology with no such line ([`bars`]).
+    fn of(hit: &RawDetection) -> Option<Self> {
+        let points = match &hit.line {
+            Some(line) => &line[..],
+            None => hit.footprint.points.as_slice(),
+        };
+        let [a, b, ..] = points else {
+            return None;
+        };
+        Self::through(*a, *b, bars(hit.symbology, &hit.raw)?)
+    }
+
+    /// Modules of this read from this line to `other`, across them.
+    fn modules_to(&self, other: &Self) -> f32 {
+        (self.line - other.line).abs() / self.module
+    }
+
+    /// Whether `other`, a line that read the same content, can cross the
+    /// bars this one does: the same way, its ends no further along than a
+    /// symbol turned by [`MOST_TURN`] slides them, and a module more.
+    fn crosses_the_bars_of(&self, other: &Self) -> bool {
+        let slide = (self.line - other.line).abs() * MOST_TURN + 2.0 * self.module;
+        self.row == other.row
+            && (self.first - other.first).abs() <= slide
+            && (self.last - other.last).abs() <= slide
+    }
+
     /// The line through `a` and `b`, the points of a read of a symbol with
     /// these `bars`, when it is a row or a column of the image: rxing's
     /// linear readers read the rows of an image and of its quarter turn, and
@@ -268,6 +552,7 @@ impl ScanLine {
             line: line.floor(),
             module: ((last - first) / bars.span).max(1.0),
             reach: bars.reach,
+            backward: if row { a.x > b.x } else { a.y > b.y },
         })
     }
 
@@ -317,14 +602,7 @@ impl ScanLine {
     /// holds none of it.
     pub(crate) fn beside(&self, img: &LumaImage, after: bool) -> Option<LumaImage> {
         let (start, end, across) = self.extent(img);
-        let near = (SECOND_LINE_NEAR * self.module).ceil();
-        let far = (SECOND_LINE_FAR * self.module).ceil();
-        let (from, to) = if after {
-            (self.line + near, self.line + far)
-        } else {
-            (self.line - far + 1.0, self.line - near + 1.0)
-        };
-        let (from, to) = (within(from, across), within(to, across));
+        let (from, to) = self.band(across, after);
         (start < end && from < to).then(|| {
             if self.row {
                 cropped(img, (start, from), (end, to))
@@ -332,6 +610,77 @@ impl ScanLine {
                 cropped(img, (from, start), (to, end))
             }
         })
+    }
+
+    /// The first and last lines of the band [`ScanLine::beside`] cuts, the
+    /// latter excluded, in an image of `across` lines.
+    fn band(&self, across: u32, after: bool) -> (u32, u32) {
+        let near = (SECOND_LINE_NEAR * self.module).ceil();
+        let far = (SECOND_LINE_FAR * self.module).ceil();
+        let (from, to) = if after {
+            (self.line + near, self.line + far)
+        } else {
+            (self.line - far + 1.0, self.line - near + 1.0)
+        };
+        (within(from, across), within(to, across))
+    }
+
+    /// The mean of the lines of one of the bands beside this one
+    /// ([`ScanLine::beside`]), as a row, laid with the turn that makes it the
+    /// most alike to this line's own light; and how alike, as their
+    /// correlation from [`ALIKE_QUIET`] modules before the first point to as
+    /// many past the second. The mean shows bars where no single line of the
+    /// band does, and the grain of a page fades from it. `None` when the
+    /// image holds fewer than two lines of the band.
+    #[expect(
+        clippy::cast_precision_loss,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "pixel positions clamped to the engine-capped image"
+    )]
+    fn mean_beside(&self, img: &LumaImage, after: bool) -> Option<(f32, LumaImage)> {
+        let (start, end, across) = self.extent(img);
+        let (from, to) = self.band(across, after);
+        if start >= end || to < from + 2 {
+            return None;
+        }
+        let stride = img.width() as usize;
+        let pixel = |along: usize, line: u32| {
+            let line = line as usize;
+            f32::from(if self.row {
+                img.data()[line * stride + along]
+            } else {
+                img.data()[along * stride + line]
+            })
+        };
+        let limit = if self.row { img.width() } else { img.height() };
+        let quiet = ALIKE_QUIET * self.module;
+        let held = |x: f32| within(x, limit).clamp(start, end);
+        let (first, last) = (held(self.first - quiet), held(self.last + quiet));
+        let line = within(self.line, across - 1);
+        let own: Vec<f32> = (first..last).map(|x| pixel(x as usize, line)).collect();
+        (-SLANTS..=SLANTS)
+            .map(|slant| {
+                let slant = slant as f32 * SLANT;
+                let mut mean = vec![0.0f32; (end - start) as usize];
+                for y in from..to {
+                    let shift = slant * (y as f32 - self.line);
+                    for (x, sum) in (start..end).zip(&mut mean) {
+                        let at = (x as f32 + shift).clamp(0.0, (limit - 1) as f32);
+                        let (whole, share) = (at as usize, at.fract());
+                        let next = (whole + 1).min(limit as usize - 1);
+                        *sum += pixel(whole, y) * (1.0 - share) + pixel(next, y) * share;
+                    }
+                }
+                let beside = &mean[(first - start) as usize..(last - start) as usize];
+                (correlation(&own, beside), mean)
+            })
+            .max_by(|(a, _), (b, _)| a.total_cmp(b))
+            .map(|(alike, mean)| {
+                let lines = (to - from) as f32;
+                let mean = mean.iter().map(|sum| (sum / lines).round() as u8).collect();
+                (alike, LumaImage::new(mean, end - start, 1))
+            })
     }
 
     /// The line turned about the middle of its points, `turn` pixels
@@ -396,6 +745,38 @@ fn within(v: f32, limit: u32) -> u32 {
     v.clamp(0.0, limit as f32) as u32
 }
 
+/// The correlation of `a` and `b`; 0 when one of them does not vary.
+fn correlation(a: &[f32], b: &[f32]) -> f32 {
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "a side of the engine-capped image"
+    )]
+    let mean = |v: &[f32]| v.iter().sum::<f32>() / v.len().max(1) as f32;
+    let (of_a, of_b) = (mean(a), mean(b));
+    let (mut aa, mut bb, mut ab) = (0.0f32, 0.0f32, 0.0f32);
+    for (a, b) in a.iter().zip(b) {
+        let (a, b) = (a - of_a, b - of_b);
+        aa += a * a;
+        bb += b * b;
+        ab += a * b;
+    }
+    if aa * bb > 0.0 {
+        ab / (aa * bb).sqrt()
+    } else {
+        0.0
+    }
+}
+
+/// `img` with its columns as rows.
+fn transposed(img: &LumaImage) -> LumaImage {
+    let (width, height) = (img.width() as usize, img.height() as usize);
+    let data = (0..width)
+        .flat_map(|x| img.data().iter().skip(x).step_by(width).copied())
+        .collect::<Vec<_>>();
+    debug_assert_eq!(data.len(), width * height);
+    LumaImage::new(data, img.height(), img.width())
+}
+
 /// The pixels of `img` from `(left, top)` to `(right, bottom)`, the latter
 /// excluded, both inside the image.
 fn cropped(img: &LumaImage, (left, top): (u32, u32), (right, bottom): (u32, u32)) -> LumaImage {
@@ -407,4 +788,197 @@ fn cropped(img: &LumaImage, (left, top): (u32, u32), (right, bottom): (u32, u32)
         );
     }
     LumaImage::new(data, right - left, bottom - top)
+}
+
+#[cfg(all(test, feature = "engine-rxing"))]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+
+    use super::*;
+    use crate::engine::{FormatFilter, decode_filtered};
+
+    /// The EAN-13 symbol `4006381333931`.
+    const EAN13_MODULES: &str = "10100011010100111010111101111010001001011001101010100001010000101000010111010010000101100110101";
+
+    /// A plane `height` rows tall holding [`EAN13_MODULES`] on the rows
+    /// `bars`, 4 px a module, each row moved `turn` pixels from the last.
+    fn plane(height: u32, bars: std::ops::Range<u32>, turn: f64) -> LumaImage {
+        let width = 95 * 4 + 200;
+        let data = (0..height)
+            .flat_map(|y| (0..width).map(move |x| (x, y)))
+            .map(|(x, y)| {
+                let at = (f64::from(x) + 0.5 - 100.0 - turn * f64::from(y)) / 4.0;
+                let bar = (0..95u32).zip(EAN13_MODULES.bytes()).any(|(i, module)| {
+                    module == b'1' && (f64::from(i)..f64::from(i + 1)).contains(&at)
+                });
+                if bar && bars.contains(&y) { 0 } else { 255 }
+            })
+            .collect();
+        LumaImage::new(data, width, height)
+    }
+
+    /// The one read of `plane`.
+    fn read(plane: &LumaImage) -> RawDetection {
+        let reads = decode_filtered(plane, FormatFilter::Only(Symbology::Ean13)).detections;
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].raw, b"4006381333931");
+        reads.into_iter().next().expect("one read")
+    }
+
+    /// `hit` as the row `rows` further down reads it.
+    fn moved(hit: &RawDetection, rows: f32) -> RawDetection {
+        let mut hit = hit.clone();
+        for point in &mut hit.footprint.points {
+            point.y += rows;
+        }
+        hit
+    }
+
+    #[test]
+    fn a_line_that_was_kept_answers_for_the_lines_of_its_bars() {
+        let plane = plane(100, 20..80, 0.0);
+        let hit = read(&plane);
+        let judge = Judge::of(&plane);
+        assert!(judge.keeps(&hit));
+        assert_eq!(judge.asked.borrow().len(), 1);
+        // the last row of the bars, whose own bands hold too little, is not
+        // asked again
+        let last = moved(&hit, 29.0);
+        assert!(judge.keeps(&last));
+        assert_eq!(judge.asked.borrow().len(), 1);
+        assert_eq!(judge.sealed(last).second_lines, Some(SecondLines::Same));
+        // a line of the same digits elsewhere is another symbol's
+        let mut elsewhere = hit.clone();
+        for point in &mut elsewhere.footprint.points {
+            point.x += 40.0;
+        }
+        assert_eq!(judge.sealed(elsewhere).second_lines, None);
+    }
+
+    #[test]
+    fn two_rows_read_beside_each_other_agree_only_from_three_modules_apart() {
+        // one row of bars: nothing reads beside it
+        let plane = plane(100, 50..51, 0.0);
+        let hit = read(&plane);
+        let judge = Judge::of(&plane);
+        assert!(!judge.keeps(&hit));
+        // 4 px a module: eleven rows further is under three modules, and the
+        // line the rows are held to is the first refused
+        for rows in [4.0, 8.0, 11.0] {
+            assert!(!judge.keeps(&moved(&hit, rows)), "{rows} rows");
+        }
+        assert!(judge.keeps(&moved(&hit, 13.0)));
+        // from then on two lines agree there, the first among them
+        assert!(judge.keeps(&hit));
+    }
+
+    #[test]
+    fn a_short_content_is_never_kept_on_the_word_of_another_row() {
+        let plane = plane(100, 50..51, 0.0);
+        let mut hit = read(&plane);
+        hit.symbology = Symbology::Codabar;
+        hit.raw = b"127".to_vec();
+        hit.line = Some([Point { x: 100.0, y: 50.0 }, Point { x: 340.0, y: 50.0 }]);
+        let further = |hit: &RawDetection| {
+            let mut hit = hit.clone();
+            hit.line = hit.line.map(|line| line.map(|p| Point { x: p.x, y: 80.0 }));
+            hit
+        };
+        let judge = Judge::of(&plane);
+        assert!(!judge.keeps(&hit));
+        assert!(!judge.keeps(&further(&hit)));
+        // one more character, and the two rows agree
+        hit.raw = b"1274".to_vec();
+        assert!(!judge.keeps(&hit));
+        assert!(judge.keeps(&further(&hit)));
+    }
+
+    #[test]
+    fn past_eight_refused_contents_no_second_line_is_looked_for() {
+        let plane = plane(100, 20..80, 0.0);
+        let hit = read(&plane);
+        let judge = Judge::of(&plane);
+        for other in 0..MOST_ASKED {
+            // no number of the symbology: the light of the row says nothing
+            let mut wrong = hit.clone();
+            wrong.raw = format!("4006{other}").into_bytes();
+            assert!(!judge.keeps(&wrong));
+        }
+        assert_eq!(judge.refused(Symbology::Ean13), MOST_ASKED);
+        // the read its bands would keep
+        assert!(!judge.keeps(&hit));
+        assert_eq!(
+            judge.sealed(hit.clone()).second_lines,
+            Some(SecondLines::Nothing)
+        );
+        // the rows alone answer from here
+        assert!(judge.keeps(&moved(&hit, 20.0)));
+    }
+
+    #[test]
+    fn the_mean_beside_a_line_is_laid_with_the_turn_of_the_bars() {
+        for turn in [0.0, 0.12, -0.2] {
+            let plane = plane(100, 0..100, turn);
+            let line = ScanLine::of(&read(&plane)).expect("a line");
+            for after in [true, false] {
+                let (alike, mean) = line.mean_beside(&plane, after).expect("a band");
+                assert!(alike > 0.98, "turned {turn}: {alike}");
+                assert_eq!(mean.height(), 1);
+            }
+        }
+        // bars on one side of the line alone
+        let plane = plane(100, 50..100, 0.0);
+        let line = ScanLine::through(
+            Point { x: 106.0, y: 50.0 },
+            Point { x: 474.0, y: 50.0 },
+            EAN13,
+        )
+        .expect("a row");
+        let below = line.mean_beside(&plane, true).expect("a band");
+        let above = line.mean_beside(&plane, false).expect("a band");
+        assert!(below.0 > 0.99);
+        assert_eq!(above.0, 0.0, "a band of one light is like nothing");
+        // no band left in the image
+        let edge = ScanLine { line: 99.0, ..line };
+        assert!(edge.mean_beside(&plane, true).is_none());
+    }
+
+    #[test]
+    fn the_light_beside_a_line_is_asked_about_some_kinds_alone() {
+        let asked = |symbology, raw: &[u8]| alike_enough(symbology, raw);
+        assert_eq!(asked(Symbology::Code128, b"AB12"), Some(0.85));
+        assert_eq!(asked(Symbology::Codabar, b"1234"), Some(0.85));
+        // few bars are more often alike by chance
+        assert_eq!(asked(Symbology::Code39, b"AB"), Some(0.9));
+        assert_eq!(asked(Symbology::Code93, b"A"), Some(0.9));
+        assert_eq!(asked(Symbology::Codabar, b"123"), None);
+        for symbology in [
+            Symbology::Itf,
+            Symbology::Ean13,
+            Symbology::UpcA,
+            Symbology::Ean8,
+            Symbology::UpcE,
+            Symbology::Telepen,
+        ] {
+            assert_eq!(asked(symbology, b"12345678"), None, "{symbology:?}");
+        }
+    }
+
+    #[test]
+    fn a_read_nothing_reads_beside_is_kept_by_its_light_at_the_images_own_size() {
+        let plane = plane(100, 20..80, 0.0);
+        let mut hit = read(&plane);
+        let kept = |hit: &RawDetection, own_size| keeps(&plane, hit, own_size, &|| false, &mut 0);
+        hit.second_lines = Some(SecondLines::Alike);
+        assert!(kept(&hit, true));
+        assert!(!kept(&hit, false));
+        assert!(!keeps(&plane, &hit, true, &|| true, &mut 0));
+        for said in [SecondLines::Another, SecondLines::Nothing] {
+            hit.second_lines = Some(said);
+            assert!(!kept(&hit, true), "{said:?}");
+        }
+        // not asked by the pass: asked here
+        hit.second_lines = None;
+        assert!(kept(&hit, false));
+    }
 }
