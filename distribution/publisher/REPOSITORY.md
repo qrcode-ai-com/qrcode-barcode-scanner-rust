@@ -23,6 +23,7 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/404.html` | The page shown for an unknown address; search engines are asked not to index it |
 | `/robots.txt`, `/sitemap.xml` | The site's pages, their translations and the browser demo, for search engines |
 | `/google1c3adbfccfc79ecd.html` | The proof of ownership Google Search Console reads. It is public by design and is not a page |
+| `/9e1780671ff8d6c8f8c7a1bb6d5a2ca5.txt` | The key of IndexNow, with which the site tells search engines that a page changed. It is public by design and is not a page |
 | `/.well-known/agent-skills/index.json` | The scanner's agent skill, in the Agent Skills discovery index 0.2.0 |
 | `/.well-known/skills/index.json` | The same skill in the older index layout, file by file |
 
