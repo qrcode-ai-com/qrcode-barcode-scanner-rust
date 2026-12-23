@@ -5,14 +5,10 @@
 <p align="center">
   <a href="https://qrcode-ai.com/fr-FR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <source type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59">
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.gif?v=a6b9a289d503">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.gif?v=de341a6800f4" alt="Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-dark.webp?v=ddaaee31dd6f">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-light.webp?v=28be6258a19a" alt="Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande" width="100%">
     </picture>
   </a>
-  <br>
-  <sub>Sous le titre anglais « Des QR codes. Des codes-barres. Un seul moteur en Rust. », trois photos et ce que le scanner y a lu.</sub>
 </p>
 
 # Scanner QR code et code-barres, open source
@@ -67,9 +63,9 @@ Rien à installer pour essayer : cette [page de démonstration](https://qrcode-
       <p>QR code : <code>https://qrcode-ai.com</code><br>EAN-13 : <code>2400612002405</code><br>Data Matrix : <code>CRATE-07</code><br>Code 128 : <code>48120612</code><br>Aztec : <code>PAID 14.50</code>, « payé 14,50 »</p>
     </td>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/concert.jpg"><img src="../assets/scenes/concert.jpg" alt="Une affiche de concert violette et orange, éclairée la nuit sur un mur carrelé, avec un QR code à points ronds et un logo en son centre" width="100%"></a>
-      <p><b>Un code en partie caché</b><br>Une affiche de concert, la nuit. Un logo couvre le centre du QR code et ses points sont ronds : la correction d’erreurs retrouve ce qui manque.</p>
-      <p>QR code : <code>https://qrcode-ai.com/qr-code-scanner</code></p>
+      <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Une affiche pâlie sur un mur violet : le QR code n’est plus que mauve clair sur crème" width="100%"></a>
+      <p><b>Un code usé</b><br>Une affiche restée des mois au soleil. L’encre a pâli, le QR code se lit encore, et sa note est tombée à 55 sur 100. <a href="../assets/samples/poster-clear.jpg">Neuve</a>, l’affiche obtenait 92.</p>
+      <p>QR code : <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
   <tr>
@@ -95,15 +91,6 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 Les huit [photos d’essai](../assets/scenes/README.md) et le texte exact de leurs codes sont dans le dépôt (en anglais).
 
 ## Installation
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="Les logos de Rust, Node.js, du navigateur, de Python, Go, PHP et de la commande qrscan" width="100%">
-  </picture>
-  <br>
-  <sub>Un seul moteur, dans le langage que vous écrivez.</sub>
-</p>
 
 Le même moteur est derrière chaque paquet, et le rapport a partout la même forme. La version publiée est la 0.14.1.
 
@@ -209,8 +196,10 @@ Go et PHP pilotent la commande `qrscan`, à installer d’abord. Pour Android, a
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), et [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) pour les éditeurs voisins | Clic droit sur une image du projet : le texte de chaque code s’affiche<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/fr/firefox/addon/qr-code-barcode-scanner/) | Lire un QR code ou un code-barres vu dans une page, une capture d’écran ou un fichier |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Insérer dans une note le texte des codes d’une image du coffre |
+| [WordPress](https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Ajouter un scanner à une page du site, avec un bloc ou un code court |
+| [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Ajouter un module scanner aux pages du site |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Arrêter une publication quand un code attendu manque dans une image du dépôt |
-| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Lire les images d’un workflow, sur votre propre serveur. À installer depuis les nœuds communautaires :<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
+| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Lire les images d’un workflow, sur votre propre serveur. À installer depuis les nœuds communautaires :<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | Lire les images qui passent dans un flux<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
 | [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Clic droit sur une image, à côté de vos notebooks<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
 | [Assistants de code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | Laisser un agent lire les codes d’une image du projet, avec un serveur MCP<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
@@ -282,7 +271,7 @@ Un code Aztec décentré, ou un Aztec ou un PDF417 très incliné, peut échappe
 
 **Peut-on lire plusieurs codes sur une seule photo ?**<br>Oui. Une lecture cherche tous les formats et renvoie chaque code avec sa position. Si vous n’attendez que certains formats, nommez-les : `--formats ean13,code128`.
 
-**Et un QR code abîmé ou couvert par un logo ?**<br>Souvent oui, grâce à la correction d’erreurs. Quand une trop grande partie est cachée, aucun lecteur ne peut retrouver le texte.
+**Et un QR code abîmé ou couvert par un logo ?**<br>Souvent oui : la correction d’erreurs retrouve ce qui manque. Quand une trop grande partie est cachée, aucun lecteur ne peut retrouver le texte.
 
 **Mes images partent-elles sur Internet ?**<br>Non. Le scanner tourne dans votre programme, n’ouvre aucune connexion et n’envoie aucune image. Seule l’installation a besoin du réseau.
 

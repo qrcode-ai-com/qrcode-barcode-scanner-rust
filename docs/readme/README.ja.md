@@ -5,14 +5,10 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ja-JP">
     <picture>
-      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <source type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59">
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.gif?v=a6b9a289d503">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.gif?v=de341a6800f4" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-dark.webp?v=e58f64bf2fca">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-light.webp?v=9fc481e88277" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
     </picture>
   </a>
-  <br>
-  <sub>英語の見出しは「QRコードも、バーコードも、Rustのエンジンひとつで」という意味です。下の3枚は、実際に読み取った写真とその結果です。</sub>
 </p>
 
 # QRコード読み取り・バーコードリーダー（オープンソース）
@@ -67,9 +63,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
       <p>QRコード：<code>https://qrcode-ai.com</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>CRATE-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>PAID 14.50</code>（14.50 支払い済み）</p>
     </td>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/concert.jpg"><img src="../assets/scenes/concert.jpg" alt="夜のタイル壁で照明に照らされた、紫とオレンジのコンサートのポスター。丸い点で描かれたQRコードの中央にロゴがある" width="100%"></a>
-      <p><b>一部が隠れたコード</b><br>夜に撮ったコンサートのポスターです。点は丸く、中央はロゴで隠れていますが、誤り訂正のおかげで欠けた部分を復元できます。</p>
-      <p>QRコード：<code>https://qrcode-ai.com/qr-code-scanner</code></p>
+      <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="紫の壁に貼られた、色あせたポスター。QRコードはクリーム色の地に薄い藤色でかろうじて見える" width="100%"></a>
+      <p><b>色あせたコード</b><br>何か月も日に当たって、インクが薄くなったポスターです。QRコードはまだ読み取れますが、点数は100点満点の55点まで下がりました。<a href="../assets/samples/poster-clear.jpg">貼ったばかりのとき</a>は92点でした。</p>
+      <p>QRコード：<code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
   <tr>
@@ -95,15 +91,6 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 [テスト用の写真](../assets/scenes/README.md)は全部で8枚あり、それぞれのコードの正確な文字列と一緒にリポジトリに入っています（英語）。
 
 ## インストール
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="Rust、Node.js、ブラウザ、Python、Go、PHP、qrscanコマンドのロゴ" width="100%">
-  </picture>
-  <br>
-  <sub>普段お使いの言語から、同じエンジンを呼び出せます。</sub>
-</p>
 
 どのパッケージも中身は同じエンジンで、レポートの形も共通です。公開中のバージョンは0.14.1です。
 
@@ -209,6 +196,8 @@ GoとPHPのパッケージは`qrscan`コマンドを呼び出すため、先に�
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)、互換エディタ用の[Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | プロジェクト内の画像を右クリックして、コードの文字列を表示する<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/) | ウェブページ、スクリーンショット、ファイルのQRコードやバーコードを読み取る |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 保管庫にある画像のコードを読み取り、文字列をノートに挿入する |
+| [WordPress](https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | ブロックかショートコードで、サイトのページにスキャナーを置く |
+| [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | サイトのページにスキャナーのモジュールを置く |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | あるはずのコードがリポジトリの画像から読み取れないとき、公開を止める |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | 自分のサーバーで動くワークフローの画像を読み取る。コミュニティノードの画面からインストール：<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | フローに流れてくる画像を読み取る<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
