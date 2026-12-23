@@ -18,14 +18,6 @@
 
 # Examples
 
-Choose the browser example for a worker-based page or the Python notebook for a session-based image workflow. Both use exact published package versions rather than silently consuming the current source tree. The StackBlitz, Binder and Colab links remain tied to their recorded tag, so future README improvements do not alter the bytes of those demonstrations.
-
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
-
-To prepare an additional input while keeping the examples’ expected fixtures unchanged, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-To compare your result with a finished scanner, use the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) for a link, a menu or a Wi-Fi code, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) for a product or a parcel.
-
 Small projects you can run as they are. Each one installs a published package of the QR Code &
 Barcode Scanner, at an exact version, and scans a sample image.
 
@@ -42,6 +34,20 @@ so they keep running the same files while `main` changes. StackBlitz and Binder 
 Colab runs the notebook for a signed-in Google account. The GitHub Pages page is the Vite example as
 [`pages.yml`](../.github/workflows/pages.yml) publishes it from `main`, judged at its public
 address after each deployment.
+
+## Try your own codes
+
+- **Read one now.** Open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the
+  [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in your browser, or keep the
+  [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the
+  [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on your phone, and compare
+  their answer with the one of your program.
+- **Make one to test with.** The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
+  and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) export an image. Note
+  the text you put in it: it is what your program must print.
+- **Go further.** The guides to the [QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk)
+  and the [barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk) help you choose a
+  package, and [QR Code AI](https://qrcode-ai.com/en-US) holds the rest.
 
 Other examples live with the package they belong to:
 
