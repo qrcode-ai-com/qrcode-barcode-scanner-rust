@@ -11,20 +11,25 @@
 
 Read every QR code and barcode in an image with Wasmer. This folder builds the Wasmer package of `qrscan` 0.14.1, the scanner's command line compiled to WebAssembly (`wasm32-wasip1`). It reads an image file and prints a JSON report, on any machine that runs Wasmer, without a network connection.
 
-The package is public in the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner). From the root of a checkout of this repository, run it on the sample image:
+The package is public in the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner). From the root of a checkout of this repository, run it on the [photo of a market table](../../docs/assets/scenes/market.jpg):
 
 ```sh
-wasmer run --volume "$PWD/fixtures/symbology:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/mixed-code128-qr.png
+wasmer run --volume "$PWD/docs/assets/scenes:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/market.jpg
 ```
 
 Wasmer downloads the package the first time.
 
-The sample holds a QR code and a Code 128 barcode. The report's `detections` list has both:
+The photo holds five codes. The report's `detections` list has them all:
 
 | `symbology` | `content.text` |
 |---|---|
-| `qr_code` | `https://qrc-ai.com/76xMa` |
-| `code128` | `STOCK-4827` |
+| `qr_code` | `https://qrcode-ai.com` |
+| `data_matrix` | `CRATE-07` |
+| `aztec` | `PAID 14.50` |
+| `ean13` | `2400612002405` |
+| `code128` | `48120612` |
+
+Add `--pretty` for a summary that people can read.
 
 No Wasmer? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) install the native command and explain its options and report.
 

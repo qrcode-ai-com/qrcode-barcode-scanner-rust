@@ -15,12 +15,16 @@ All of them come from `wasmer.toml`, so there is nothing to type:
 | Description | `Read QR codes and barcodes in images from the command line. Open source, runs on your computer, prints a JSON report.` |
 | License | `MIT AND Apache-2.0`, file `LICENSE`; the other texts and notices are in `notices/` |
 | Readme | [PAGE.md](PAGE.md), packed as `README.md` |
-| Homepage | `https://qrcode-ai.com/` |
+| Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/cli` |
 | Repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust` |
 | Module | `qrscan.wasm`, built from tag v0.14.1, commit `9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a` |
 | Command | `qrscan`, also the entrypoint |
 
 Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
+
+## Icon
+
+A package without an icon shows an orange letter. The icon does not come from `wasmer.toml`: in the settings of the package on `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, signed in, upload `distribution/snap/icon.png` (512 by 512). It needs no new version. The registry has no field to fill for keywords or categories.
 
 ## Account
 
@@ -86,4 +90,4 @@ QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanne
   --version 0.14.1 --receipt /tmp/wasmer-registry-truth.json
 ```
 
-On `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, read the version, the licence, the command and the ten links of the page. Then put the new version in the registry commands of this folder's README, of the root README and of `distribution/README.md`.
+On `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, read the version, the licence, the command, the two photos and every link of the page. Then put the new version in the registry commands of this folder's README, of the root README and of `distribution/README.md`.
