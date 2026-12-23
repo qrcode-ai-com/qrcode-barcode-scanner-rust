@@ -19,10 +19,10 @@ from these parts. Its `NOTICE.md` lists them again inside the package.
 
 | Files in the package | What they are | Version | License |
 | --- | --- | --- | --- |
-| `manifest.json`, `index.html`, `index.js`, `clipboard.js`, `dom.js`, `i18n.js`, `image.js`, `messages.js`, `regions.js`, `regions-data.js`, `results.js`, `scanner.js`, `panel-palm.png`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.10 | MIT, in `LICENSE-MIT.txt` |
-| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.10, engine 0.14.1 | MIT for the worker code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
+| `manifest.json`, `index.html`, `index.js`, `clipboard.js`, `dom.js`, `i18n.js`, `image.js`, `messages.js`, `regions.js`, `regions-data.js`, `results.js`, `scanner.js`, `panel-palm.png`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.11 | MIT, in `LICENSE-MIT.txt` |
+| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.11, engine 0.14.1 | MIT for the worker code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
 | `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.1 | |
-| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.10 | |
+| `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.11 | |
 
 The package as a whole is distributed under `MIT AND Apache-2.0`: the add-on's code and the
 engine's project-authored source are MIT, and Apache-2.0 covers the GS1 Barcode Syntax Dictionary

@@ -260,9 +260,9 @@ await popup.setInputFiles('#file', pictures.notImage.path);
 seen = await finished(popup, seen.scan);
 check(seen.state === 'error' && seen.shown.length === 0 && seen.json === '',
   'a file that is not an image: an error, nothing shown', seen.summary);
-// The scanner can refuse the file before the browser has given up decoding it: the address is
-// released by the second one, so the check waits for it.
-await popup.waitForFunction(() => window.addresses.open === 0, null, { timeout: 10000 })
+// The page releases an address once the browser has decoded the picture or refused it, which can
+// come after the scanner's answer: wait for it, and an address that is never released still fails.
+await popup.waitForFunction(() => window.addresses.open === 0, undefined, { timeout: 10_000 })
   .catch(() => {});
 const after = await popup.evaluate(() => ({
   picture: document.getElementById('frame').hidden

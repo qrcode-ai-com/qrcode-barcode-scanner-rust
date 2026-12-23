@@ -1,4 +1,4 @@
-# Chrome Web Store · QR Code & Barcode Scanner 0.1.7
+# Chrome Web Store · QR Code & Barcode Scanner 0.1.8
 
 How to put this version on the Chrome Web Store. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the submit button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the submit button are the publ
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-chrome-0.1.7.zip` |
-| SHA-256 | `bac2232136be4f1288801b3f6d9baad5df3aa905a595d81a15836fd1295adacd` |
+| File | `build/qrcode-barcode-scanner-chrome-0.1.8.zip` |
+| SHA-256 | `2b19c9c86f9625b368114ce2bff2348599af3d73d4cd8244e57abc6f49ef50f6` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
-| Manifest | Manifest V3, version 0.1.7, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
+| Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`.
@@ -38,8 +38,8 @@ and [chromium-translations.json](chromium-translations.json).
   `.example`.
 - **Name and summary.** The store reads them from the catalogs of the package, in 55 languages:
   45 and 132 characters at most, which `npm test` checks.
-- **Languages without links.** Fifteen languages have no page on qrcode-ai.com. Their
-  description holds no link, rather than a link to a page in another language.
+- **Languages without a page.** Thirteen languages have no page on qrcode-ai.com. Their
+  description gives the English page, and says in their language that it is in English.
 - **Links: the scanner and its guides.** The store's
   [spam FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) says "Don't
   provide information that is not directly relevant to the extension", and its

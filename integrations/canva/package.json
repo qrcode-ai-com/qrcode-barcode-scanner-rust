@@ -5,7 +5,7 @@
   "description": "Canva app that reads the QR codes and barcodes of a selected image with the published WASM",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/canva",
   "repository": {
     "type": "git",
     "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git",

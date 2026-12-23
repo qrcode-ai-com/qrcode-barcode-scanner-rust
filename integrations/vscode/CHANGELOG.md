@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7 (not published yet)
+
+- The page shows the extension on a photo of a parcel: the right-click menu, then the two codes of
+  the label and their exact texts.
+- The page and the short description say that it is a QR code reader and a barcode reader.
+- The commands, menus, settings and engine 0.14.1 are unchanged.
+
 ## 0.1.6 (22 December 2026)
 
 - The output opens on the answer, such as "2 codes found in label.png", then lists each code, the

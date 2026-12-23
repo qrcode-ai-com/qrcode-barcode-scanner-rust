@@ -16,7 +16,8 @@ Read the QR codes and barcodes in any image you see in your browser. Right-click
 ## Install
 
 - **Firefox.** Install [QR Code & Barcode Scanner from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/). It needs Firefox 142 or later, on a computer.
-- **Chrome, Edge and Safari.** The stores do not list it yet. Build it and load the folder, as below.
+- **Chrome and Edge.** The stores do not list it yet. Build it and load the folder, as below.
+- **Safari.** It is not on the App Store, and no date is set: Apple asks for a paid developer membership, which this project does not have. You can build it and load it for a day at most, as below.
 
 You need Node.js 22.19 or later on the 22 line, or Node.js 24 or later:
 
@@ -181,7 +182,7 @@ The extension uses the browser package. The Rust, Node.js, browser and Python pa
 
 ## Build, test and publish
 
-This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.7.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
+This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.8.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
 
 ```sh
 npm ci --ignore-scripts
@@ -191,7 +192,7 @@ npm test                    # unit tests, no browser
 npm run inspect             # opens each package as a store reviewer would
 npm run lint:firefox        # Mozilla's add-on linter
 node node_modules/playwright/cli.js install chromium firefox webkit
-npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.7.zip
+npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.8.zip
 npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIREFOX=/path/to/firefox)
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit

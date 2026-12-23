@@ -320,7 +320,22 @@ test('the page and the code ask only for messages the catalogs hold', () => {
 test('the tool links follow the browser\'s language and region, or are hidden', () => {
   assert.equal(exactRegion('fr', 'fr'), 'fr-FR');
   assert.equal(exactRegion('fr', 'fr-CA'), 'fr-CA');
-  assert.equal(exactRegion('fr', 'fr-CH'), null);
+  // A region without pages takes those of its language, never a page in another one.
+  assert.equal(exactRegion('fr', 'fr-CH'), 'fr-FR');
+  assert.equal(exactRegion('en_AU', 'en-AU'), 'en-GB');
+  assert.equal(exactRegion('en', 'en-CA'), 'en-US');
+  assert.equal(exactRegion('es_419', 'es-419'), 'es-MX');
+  assert.equal(exactRegion('es_419', 'es-CO'), 'es-MX');
+  assert.equal(exactRegion('es', 'es-AR'), 'es-MX');
+  assert.equal(exactRegion('es', 'es-ES'), 'es-ES');
+  assert.equal(exactRegion('es', 'es'), 'es-ES');
+  assert.equal(exactRegion('sr', 'sr-Latn-RS'), null);
+  assert.equal(exactRegion('hr', 'hr-HR'), null);
+  // The store texts and the extension give a language the same pages.
+  for (const [code, entry] of Object.entries(existsSync(join(HERE, 'listing',
+    'chromium-translations.json')) ? chromiumListings(listingTexts(), 'chrome') : {})) {
+    assert.equal(entry.region ?? null, regions[code], code);
+  }
   assert.equal(exactRegion('en', 'en-US'), 'en-US');
   assert.equal(exactRegion('en_GB', 'en-GB'), 'en-GB');
   assert.equal(exactRegion('zh_TW', 'zh-TW'), 'zh-TW');
@@ -707,7 +722,8 @@ test('each Chrome and Edge text names its own browser and links pages in its own
       const links = siteLinks(entry.description);
       if (code === 'en' || code === 'en_US') continue;
       if (!entry.region) {
-        assert.deepEqual(links, [], label);
+        // No page in this language: the English one, in a sentence that says it is in English.
+        assert.deepEqual(links, [routes['en-US'].QR_SCAN], label);
         continue;
       }
       // The same scanner online. The store refuses what does not concern the extension.
@@ -715,6 +731,17 @@ test('each Chrome and Edge text names its own browser and links pages in its own
     }
   }
   assert.throws(() => chromiumListings(texts, 'firefox'), /no Chromium store/);
+});
+
+test('each Firefox language has a caption for each screenshot', repositoryOnly, () => {
+  const captions = JSON.parse(readFileSync(join(HERE, 'listing', 'firefox-captions.json'), 'utf8'));
+  assert.deepEqual(Object.keys(captions), Object.keys(firefoxListings(listingTexts())));
+  for (const [language, lines] of Object.entries(captions)) {
+    assert.equal(lines.length, 4, language);
+    // The store takes 280 characters. The third caption names the menu item as the add-on shows it.
+    for (const line of lines) assert.ok(line.length > 0 && line.length <= 280, language);
+    assert.deepEqual(quoted(lines[2]), [catalogs[catalogOf(language)].scanMenu.message], language);
+  }
 });
 
 test('the Firefox metadata holds every language and both licenses', () => {
@@ -731,17 +758,29 @@ test('the Firefox metadata holds every language and both licenses', () => {
     assert.ok(entry.summary.length <= LIMITS.summary, `${language} summary`);
     for (const key of ['name', 'summary', 'description', 'developer_comments', 'privacy_policy']) {
       assert.ok(entry[key], `${language} ${key}`);
+      // The store turns an e-mail address in these fields into a link to its own home page.
+      assert.doesNotMatch(entry[key], /@/, `${language} ${key} has no e-mail address`);
       assert.equal(metadata[key][language], entry[key]);
       assert.doesNotMatch(entry[key], /\u2014|chrome/i, `${language} ${key}`);
     }
     assert.equal(metadata.version.release_notes[language], entry.release_notes);
     const links = siteLinks(entry.description);
     if (language === 'en-US') continue;
-    assert.ok([0, 6].includes(links.length), `${language}: ${links.length} links`);
-    // A page in another language is never offered: every link shares the text's language.
+    if (['dsb', 'hsb', 'kab'].includes(language)) {
+      assert.deepEqual(links, [], language);
+      continue;
+    }
+    // Without a page in its language, a text gives the English one and says it is in English.
+    if (['fa', 'fur', 'fy-NL', 'hr', 'ia', 'ka', 'sq'].includes(language)) {
+      assert.deepEqual(links, [routes['en-US'].QR_SCAN], language);
+      continue;
+    }
+    // The others have six links, each in the text's language.
+    assert.equal(links.length, 6, language);
     for (const link of links) {
       const region = link.split('/')[3];
-      assert.equal(region.split('-')[0], language.split('-')[0], link);
+      // The site publishes Norwegian as no-NO, in Bokmål; the Nynorsk text says so.
+      assert.equal(region.split('-')[0], language.split('-')[0].replace(/^n[bn]$/, 'no'), link);
       assert.ok(Object.values(routes[region]).includes(link), link);
     }
   }

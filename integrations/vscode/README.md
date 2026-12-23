@@ -115,7 +115,7 @@ The extension never opens a decoded link and never runs what it reads. The list 
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-It reads 20 formats. Codes of different formats in one image come back in one scan.
+The extension is a QR code reader and a barcode reader in one. It reads 20 formats. Codes of different formats in one image come back in one scan.
 
 - QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
@@ -190,7 +190,7 @@ npm ci
 npm test
 npm run package
 npm run test:vsix
-code --install-extension out/qrcode-barcode-scanner-0.1.6.vsix
+code --install-extension out/qrcode-barcode-scanner-0.1.7.vsix
 ```
 
 `npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output.

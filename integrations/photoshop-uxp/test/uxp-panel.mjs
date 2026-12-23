@@ -401,7 +401,7 @@ check('language: Automatic goes back to Photoshop\'s language', await page.textC
   && await page.textContent('#language option[value="auto"]') === 'Automatic · English');
 
 for (const [uiLocale, locale, own, region] of [['fr_CA', 'fr', 'Français', 'fr-CA'], ['hu_HU', 'hu', 'Magyar', 'hu-HU'],
-  ['zh_TW', 'zh-TW', '繁體中文', 'zh-TW'], ['en_AE', 'en', 'English', ''], ['bn_IN', 'en', 'English', '']]) {
+  ['zh_TW', 'zh-TW', '繁體中文', 'zh-TW'], ['es_AR', 'es', 'Español', 'es-MX'], ['en_AE', 'en', 'English', 'en-US'], ['bn_IN', 'en', 'English', 'en-US']]) {
   const other = await context.newPage();
   other.on('pageerror', (error) => errors.push(`pageerror ${uiLocale}: ${error.message}`));
   await other.addInitScript((value) => { window.__uiLocale = value; }, uiLocale);
