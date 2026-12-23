@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.8 (not published yet)
+## 0.1.8 (23 December 2026)
 
 - The extension follows the display language of the editor, in the 13 languages of Microsoft's
   language packs: the commands, the settings, the messages, the list and the output.
