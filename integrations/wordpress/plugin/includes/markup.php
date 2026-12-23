@@ -92,32 +92,32 @@ function qrcode_barcode_scanner_texts() {
 }
 
 /**
- * The credit line, shown only when the site owner turns it on.
+ * The credit line, shown only when the site owner turns it on. Its links open the pages of QR Code AI
+ * in the language of the text.
  *
  * @return string
  */
 function qrcode_barcode_scanner_credit() {
 	$links = array(
-		'qr_scanner'  => array( 'https://qrcode-ai.com/en-US/qr-code-scanner', __( 'QR code scanner', 'qr-code-ai-qr-barcode-scanner' ) ),
-		'bar_scanner' => array( 'https://qrcode-ai.com/en-US/barcode-scanner', __( 'barcode scanner', 'qr-code-ai-qr-barcode-scanner' ) ),
-		'qr_guide'    => array( 'https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress', __( 'QR code guide', 'qr-code-ai-qr-barcode-scanner' ) ),
-		'bar_guide'   => array( 'https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress', __( 'barcode guide', 'qr-code-ai-qr-barcode-scanner' ) ),
-		'qr_maker'    => array( 'https://qrcode-ai.com/en-US/qr-code-generator', __( 'QR code generator', 'qr-code-ai-qr-barcode-scanner' ) ),
-		'bar_maker'   => array( 'https://qrcode-ai.com/en-US/barcode-generator', __( 'barcode generator', 'qr-code-ai-qr-barcode-scanner' ) ),
+		'home'       => 'QR Code AI',
+		'qr_scanner' => __( 'QR code scanner', 'qr-code-ai-qr-barcode-scanner' ),
+		'bc_scanner' => __( 'barcode scanner', 'qr-code-ai-qr-barcode-scanner' ),
+		'qr_app'     => __( 'QR codes', 'qr-code-ai-qr-barcode-scanner' ),
+		'bc_app'     => __( 'barcodes', 'qr-code-ai-qr-barcode-scanner' ),
+		'qr_create'  => __( 'QR code generator', 'qr-code-ai-qr-barcode-scanner' ),
+		'bc_create'  => __( 'barcode generator', 'qr-code-ai-qr-barcode-scanner' ),
+		'qr_guides'  => __( 'QR code guide', 'qr-code-ai-qr-barcode-scanner' ),
+		'bc_guides'  => __( 'barcode guide', 'qr-code-ai-qr-barcode-scanner' ),
 	);
-	$html = array();
-	foreach ( $links as $key => $link ) {
-		$html[ $key ] = sprintf( '<a href="%1$s" rel="noopener">%2$s</a>', esc_url( $link[0] ), esc_html( $link[1] ) );
+	$pages = qrcode_barcode_scanner_pages( determine_locale() );
+	$html  = array();
+	foreach ( $links as $page => $text ) {
+		$html[] = sprintf( '<a href="%1$s" rel="noopener">%2$s</a>', esc_url( $pages[ $page ] ), esc_html( $text ) );
 	}
-	return sprintf(
-		/* translators: 1: QR code scanner link, 2: barcode scanner link, 3: QR code guide link, 4: barcode guide link, 5: QR code generator link, 6: barcode generator link. */
-		esc_html__( 'Read by the open-source QR Code & Barcode Scanner engine of QR Code AI, also on the web as a %1$s and a %2$s. The %3$s and %4$s explain this plugin, and the %5$s and %6$s make test images.', 'qr-code-ai-qr-barcode-scanner' ),
-		$html['qr_scanner'],
-		$html['bar_scanner'],
-		$html['qr_guide'],
-		$html['bar_guide'],
-		$html['qr_maker'],
-		$html['bar_maker']
+	return vsprintf(
+		/* translators: 1: QR Code AI, 2: QR code scanner, 3: barcode scanner, 4: QR codes, 5: barcodes, 6: QR code generator, 7: barcode generator, 8: QR code guide, 9: barcode guide. Each one is a link. */
+		esc_html__( 'Open-source scanner by %1$s, also online as a %2$s and a %3$s, with a free app for %4$s and %5$s. Make codes with the %6$s and the %7$s, and learn more in the %8$s and the %9$s.', 'qr-code-ai-qr-barcode-scanner' ),
+		$html
 	);
 }
 

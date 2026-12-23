@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 // The part of the `vscode` module this extension calls, recording every call. It is a test double:
 // it proves the extension's own logic and its packaged files, not the behaviour of an editor.
+import { readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { Module } from 'node:module';
-import { posix } from 'node:path';
+import { join, posix } from 'node:path';
 
 class Uri {
   constructor(scheme, path) {
@@ -32,7 +33,10 @@ class Uri {
   }
 }
 
-export function createVscode({ workspaceRoot }) {
+/** A window on WORKSPACEROOT, in LANGUAGE with the texts that EXTENSIONDIR has for it. */
+export function createVscode({ workspaceRoot, language = 'en', extensionDir = null }) {
+  // As VS Code does: l10n/bundle.l10n.<language>.json by the English text, and nothing for English.
+  const texts = language === 'en' ? {} : JSON.parse(readFileSync(join(extensionDir, 'l10n', `bundle.l10n.${language}.json`), 'utf8'));
   const state = {
     commands: new Map(),
     channels: [],
@@ -141,7 +145,11 @@ export function createVscode({ workspaceRoot }) {
         },
       },
     },
+    l10n: {
+      t: (message, ...args) => (texts[message] ?? message).replace(/\{(\d+)\}/g, (whole, index) => (index in args ? String(args[index]) : whole)),
+    },
     env: {
+      language,
       clipboard: {
         async writeText(text) {
           state.clipboard = text;

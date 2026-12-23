@@ -3,6 +3,7 @@
 // engine bundled into this file, shows them, and writes them into a note only when asked.
 import { Editor, MarkdownView, Notice, Plugin, TFile, type MarkdownFileInfo } from 'obsidian';
 import { imagesOfNote, isImage } from './images';
+import { t } from './language';
 import { ImageSuggestModal, ResultModal, type InsertTarget } from './modals';
 import { EngineError, scanBytes, UnreadableImageError, type ScanResult } from './scanner';
 import { readSettings, ScannerSettingTab, type ScannerSettings } from './settings';
@@ -16,7 +17,7 @@ export default class QrBarcodeScannerPlugin extends Plugin {
 
     this.addCommand({
       id: 'scan-image-in-note',
-      name: 'Scan an image in this note',
+      name: t('scanNote'),
       editorCallback: (editor: Editor, context: MarkdownView | MarkdownFileInfo) => {
         const note = context.file;
         if (note) void this.scanNote(note, editor);
@@ -25,7 +26,7 @@ export default class QrBarcodeScannerPlugin extends Plugin {
 
     this.addCommand({
       id: 'scan-open-image',
-      name: 'Scan the open image',
+      name: t('scanOpen'),
       checkCallback: (checking: boolean) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || !isImage(file)) return false;
@@ -37,7 +38,7 @@ export default class QrBarcodeScannerPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on('file-menu', (menu, file) => {
       if (!(file instanceof TFile) || !isImage(file)) return;
       menu.addItem((item) => item
-        .setTitle('Scan for QR codes and barcodes')
+        .setTitle(t('scanMenu'))
         .setIcon('qr-code')
         .onClick(() => { void this.scanAndShow(file, this.activeNoteTarget()); }));
     }));
@@ -59,7 +60,7 @@ export default class QrBarcodeScannerPlugin extends Plugin {
     const { images, missing } = imagesOfNote(this.app, note, editor.getCursor().line);
     const target: InsertTarget = { name: note.basename, insert: (markdown) => insertAtCursor(editor, markdown) };
     if (images.length === 0) {
-      new Notice(missing.length ? `The image ${missing[0]} is not in this vault.` : 'This note has no embedded or linked image.');
+      new Notice(missing.length ? t('notInVault', missing[0]) : t('noImage'));
       return;
     }
     if (images.length === 1) {
@@ -79,19 +80,19 @@ export default class QrBarcodeScannerPlugin extends Plugin {
   async scanFile(file: TFile): Promise<ScanResult | null> {
     const current = this.app.vault.getAbstractFileByPath(file.path);
     if (!(current instanceof TFile)) {
-      new Notice(`The image ${file.path} is no longer in this vault.`);
+      new Notice(t('noLongerInVault', file.path));
       return null;
     }
-    const progress = new Notice(`Scanning ${file.name}…`, 0);
+    const progress = new Notice(t('scanning', file.name), 0);
     try {
       const bytes = await this.app.vault.readBinary(current);
       // Let the notice show before the scan holds the thread.
       await new Promise((resolve) => window.setTimeout(resolve, 20));
       return await scanBytes(bytes, this.settings.profile);
     } catch (error) {
-      if (error instanceof UnreadableImageError) new Notice(`${file.name} could not be read as an image: ${error.message}`);
-      else if (error instanceof EngineError) new Notice(`The scanner could not start: ${error.message}`);
-      else new Notice(`${file.name} could not be read: ${error instanceof Error ? error.message : String(error)}`);
+      if (error instanceof UnreadableImageError) new Notice(t('notAnImage', file.name, error.message || t('refused')));
+      else if (error instanceof EngineError) new Notice(t('noStart', error.message));
+      else new Notice(t('unreadable', file.name, error instanceof Error ? error.message : String(error)));
       return null;
     } finally {
       progress.hide();

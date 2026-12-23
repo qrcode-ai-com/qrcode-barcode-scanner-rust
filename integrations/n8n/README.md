@@ -207,6 +207,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.6**: the same node and the same engine as 0.1.5. The packages for n8n, Node-RED and Activepieces share one version number; nothing changes in this one.
 - **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` field says whether the scan had the time to finish. An AI Agent can use the node as a tool, with an expression that gives the image. The nodes panel shows the action **Read QR codes and barcodes in an image**, and also finds the node when you search for a format such as EAN, UPC or Data Matrix.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.

@@ -24,7 +24,8 @@ Two kinds of image live here, and they do not say the same thing:
 | `gs1-fields-light.webp`, `gs1-fields-dark.webp` | The README of the crate `qrcode-ai-gs1`: a GS1 DataMatrix read, then its text split into the fields of the report. The first frame shows everything. |
 | `scenes-tour.webp` | The README of the [sample scenes](../scenes/README.md): the eight photographs, each with its codes outlined and their texts. One file for both themes. |
 | `examples-gallery-*.gif`, `examples-payloads-*.png` | The same two pictures, still, under the names that the README of the earlier tags shows. |
-| `examples-replay-*.gif` | The earlier animation, of the 0.11 fixtures. No page of `main` shows it; the README of the earlier tags does. |
+| `examples-replay-*.gif` | The animation of `examples-replay-*.webp`, 960 pixels wide, under the name that the README of the earlier tags shows. |
+| `assistant-parcel.webp` | The publisher site, "With an AI agent": the parcel scene beside a question to an assistant and the two values that `scan_image` returns. A composed picture, not a capture of one assistant. |
 | `mark-*-light.png`, `mark-*-dark.png` | The small logos that open a table row: a language, the command line, an install channel or a directory that lists the scanner. |
 
 The banners that open the package READMEs (Rust, Node.js, the browser, Python, the command line, Go, PHP) and the two "how it works" animations are kept in the organization's [`.github`](https://github.com/qrcode-ai-com/.github/tree/main/profile/assets) repository, so they do not weigh on a clone of the engine. A banner quotes the first lines of its README's quick start: render it again when that code changes.

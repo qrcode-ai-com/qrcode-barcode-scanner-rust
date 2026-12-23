@@ -7,6 +7,13 @@ export const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'];
 /** Larger files are refused before they are read: a scan holds the whole file in memory. */
 export const MAX_FILE_BYTES = 64 * 1024 * 1024;
 
+/**
+ * A text in English, with its arguments in place of {0}, {1}…: what `vscode.l10n.t` gives without a
+ * translation. The functions below take the editor's own `t` to speak its display language. Every
+ * text is the whole argument of a call to `t`, so that test/languages.test.mjs can list them.
+ */
+export const english = (message, ...args) => message.replace(/\{(\d+)\}/g, (_, index) => String(args[index]));
+
 /** Wire names of spec/scan-report.schema.json `Symbology`, as people write them. */
 const FORMAT_NAMES = {
   qr_code: 'QR Code',
@@ -66,17 +73,20 @@ export function errorCode(message) {
 
 /**
  * An error as a person reads it. For an engine refusal, "<reason> [QRS-001]", the reason becomes a
- * sentence and the code comes once, at the end; any other message is already the extension's own.
+ * sentence and the code comes once, at the end; a refused BMP says how to save it; any other
+ * message is already the extension's own. The words of the decoder stay in English.
  */
-export function explain(message) {
+export function explain(message, kind = 'engine', t = english) {
+  if (kind === 'bmp') {
+    return t('the BMP file is damaged, or of a kind this scanner does not read. Save it as an uncompressed BMP or a PNG. The decoder says: {0}.', message);
+  }
   const code = errorCode(message);
   if (code === null) return String(message);
   const reason = String(message).replace(/\s*\[QRS-\d{3}\]\s*$/, '').replace(/\.$/, '');
   const invalid = /^unsupported or corrupt image: (.+)$/s.exec(reason);
-  const sentence = invalid
-    ? `it is not a PNG, JPEG, WebP, GIF or BMP image, or the file is damaged. The decoder says: ${invalid[1]}`
-    : reason;
-  return `${sentence}. Error code ${code}.`;
+  return invalid
+    ? t('it is not a PNG, JPEG, WebP, GIF or BMP image, or the file is damaged. The decoder says: {0}. Error code {1}.', invalid[1], code)
+    : t('{0}. Error code {1}.', reason, code);
 }
 
 /**
@@ -144,10 +154,16 @@ export function summarize(report) {
   };
 }
 
-/** "1 code found", "2 codes found" or "No QR code or barcode found". */
-export function countFound(count) {
-  if (count === 0) return 'No QR code or barcode found';
-  return `${count === 1 ? '1 code' : `${count} codes`} found`;
+/** "No QR code or barcode found in label.png", "1 code found in label.png" or "2 codes found in label.png". */
+export function foundIn(count, name, t = english) {
+  if (count === 0) return t('No QR code or barcode found in {0}', name);
+  return count === 1 ? t('1 code found in {0}', name) : t('{0} codes found in {1}', count, name);
+}
+
+/** The word of a quality grade of the report; an unknown future grade is shown as sent. */
+function gradeName(grade, t) {
+  const names = { excellent: t('excellent'), good: t('good'), acceptable: t('acceptable'), fair: t('fair'), poor: t('poor') };
+  return Object.hasOwn(names, grade) ? names[grade] : grade;
 }
 
 /**
@@ -155,22 +171,24 @@ export function countFound(count) {
  * then the settings. The panel follows its last line, so the report itself is not written here: it
  * is thousands of lines on some images, and it would push the codes out of sight.
  */
-export function reportLines(name, result) {
+export function reportLines(name, result, t = english) {
   const { report, options } = result;
   const facts = summarize(report);
-  const budget = options.budgetMs === undefined ? 'profile default' : options.budgetMs === 0 ? 'none' : `${options.budgetMs} ms`;
-  const lines = [`${countFound(facts.codes.length)} in ${printable(name)}`];
+  const budget = options.budgetMs === undefined ? t('budget profile default')
+    : options.budgetMs === 0 ? t('budget none') : t('budget {0} ms', options.budgetMs);
+  const lines = [foundIn(facts.codes.length, printable(name), t)];
   facts.codes.forEach((code, index) => {
-    const lossy = code.charset === 'unknown' ? ' (text is not exact; content.raw in the report holds the bytes)' : '';
+    const lossy = code.charset === 'unknown' ? ` ${t('(text is not exact; content.raw in the report holds the bytes)')}` : '';
     lines.push(`  ${index + 1}. ${code.format}: ${printable(code.text)}${lossy}`);
   });
   if (facts.score && typeof facts.score.value === 'number') {
-    lines.push(`  Scan quality score: ${facts.score.value}${facts.score.grade ? ` (${facts.score.grade})` : ''}`);
+    const { value, grade } = facts.score;
+    lines.push(`  ${grade ? t('Scan quality score: {0} ({1})', value, gradeName(grade, t)) : t('Scan quality score: {0}', value)}`);
   } else if (facts.codes.length > 0) {
-    lines.push(`  Scan quality score: ${options.profile === 'frame' ? 'not measured by the frame profile.' : 'none for this image.'}`);
+    lines.push(`  ${options.profile === 'frame' ? t('Scan quality score: not measured by the frame profile.') : t('Scan quality score: none for this image.')}`);
   }
-  if (facts.budgetExhausted) lines.push('  The time budget stopped this scan: the result may be incomplete.');
-  if (facts.saturated) lines.push('  A capacity limit was reached: more codes may be present.');
-  lines.push(`  Profile ${options.profile} · budget ${budget} · scanner ${facts.versions?.scanner ?? 'unknown'}`);
+  if (facts.budgetExhausted) lines.push(`  ${t('The time budget stopped this scan: the result may be incomplete.')}`);
+  if (facts.saturated) lines.push(`  ${t('A capacity limit was reached: more codes may be present.')}`);
+  lines.push(`  ${t('Profile {0} · {1} · scanner {2}', options.profile, budget, facts.versions?.scanner ?? t('unknown'))}`);
   return lines;
 }

@@ -1,0 +1,10 @@
+{
+  "displayName": "QR 코드 및 바코드 스캐너",
+  "description": "작업 영역의 이미지 파일에서 QR 코드와 바코드를 읽습니다. 이미지를 마우스 오른쪽 단추로 클릭하면 정확한 텍스트를 확인하고 복사할 수 있습니다. 오프라인에서 작동하며 계정이 필요 없습니다.",
+  "command.scan.title": "QR 코드 및 바코드 스캔",
+  "setting.profile.description": "스캔할 때 사용하는 엔진 프로필입니다.",
+  "setting.profile.full": "모든 디코딩 단계를 실행하고 스캔 품질을 전체 항목으로 평가합니다. 엔진의 기본값입니다.",
+  "setting.profile.fast": "디코딩 단계를 줄이고 스캔 품질을 간단히 평가합니다.",
+  "setting.profile.frame": "카메라 프레임용 단계로 디코딩만 합니다. 품질은 평가하지 않습니다.",
+  "setting.budgetMs.description": "스캔 한 번의 제한 시간(밀리초)입니다. 비워 두면 프로필의 제한 시간(`full` 4000, `fast` 800, `frame` 80)이 적용됩니다. `0`으로 설정하면 제한 시간 없이 스캔합니다."
+}

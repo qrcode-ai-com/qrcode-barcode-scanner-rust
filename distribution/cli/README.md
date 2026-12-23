@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a known image to check after extracting an archive, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+When the code is printed in front of you and not saved in a file, a phone is quicker: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) shows the whole address before it opens a link, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) checks the check digit of a product number.
+
 `qrscan` is the command-line program of the QR Code & Barcode Scanner engine.
 It reads a local PNG, JPEG, WebP or GIF image, decodes the QR codes, barcodes
 and other 2D codes in it, and prints a JSON scan report that includes a
@@ -331,7 +333,7 @@ Releases and their notes are listed at
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases>, and the
 changes of each version in `CHANGELOG.md` of the source.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

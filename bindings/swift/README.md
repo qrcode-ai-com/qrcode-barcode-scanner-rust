@@ -36,7 +36,7 @@ import QRCodeBarcodeScanner  // the local source package: import QrcodeAiScanner
 let json = try scan(image: imageData, profile: "full")
 ```
 
-For the [test label](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png), the report lists a
+For the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), the report lists a
 `qr_code` with the text `https://qrc-ai.com/76xMa` and a `code128` with `STOCK-4827`. An image without
 a code gives an empty `detections` array, not an error.
 
@@ -235,7 +235,7 @@ impossible: **Guard A** rejects a tag whose `Package.swift` is still in dev
 checksum ≠ the pin. So a tagged release either resolves cleanly for consumers or
 never ships.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 ## License
 
@@ -244,7 +244,7 @@ derived from rxing and the GS1 Barcode Syntax Dictionary, both under Apache-2.0,
 `MIT AND Apache-2.0`; it carries `LICENSE` and `LICENSING.md` inside its bundle. The
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

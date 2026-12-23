@@ -1,0 +1,10 @@
+{
+  "displayName": "Scanner QR code et code-barres",
+  "description": "Lecteur de QR codes et de codes-barres pour les images de votre espace de travail : clic droit sur une image, puis lisez et copiez le texte exact. Fonctionne hors ligne et sans compte.",
+  "command.scan.title": "Scanner les QR codes et les codes-barres",
+  "setting.profile.description": "Profil du moteur utilisé pour chaque scan.",
+  "setting.profile.full": "Toutes les étapes de décodage et le score complet de qualité de lecture. Choix par défaut du moteur.",
+  "setting.profile.fast": "Moins d’étapes de décodage et un score de qualité de lecture réduit.",
+  "setting.profile.frame": "Décodage seul, avec les étapes prévues pour les images d’une caméra. Sans score de qualité.",
+  "setting.budgetMs.description": "Temps accordé à un scan, en millisecondes. Laissez vide pour garder celui du profil (4000 pour `full`, 800 pour `fast`, 80 pour `frame`). Avec `0`, le scan n’a pas de limite de temps."
+}

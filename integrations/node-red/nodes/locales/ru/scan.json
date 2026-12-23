@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "сканер qr и штрихкодов",
+    "label": {
+      "image": "Изображение",
+      "profile": "Профиль",
+      "budget": "Лимит (мс)"
+    },
+    "profile": {
+      "fast": "fast: сокращённая оценка QR (по умолчанию)",
+      "frame": "frame: без оценки",
+      "full": "full: полная оценка QR"
+    }
+  }
+}

@@ -1,9 +1,13 @@
 // The drawn pictures of the plugin's directory page, rendered with Playwright's Chromium:
 //
 //   node scripts/artwork.mjs [--scenes ../../docs/assets/scenes] [--only banner|label]
+//       [--locale en_US] [--out directory-assets]
 //
 //   directory-assets/banner-772x250.png and banner-1544x500.png, the page's header;
 //   test/shelf-label.png, the label the Playground test reads for the screenshots.
+//
+// With another LOCALE it writes the banner alone, under OUT, with the words of scripts/sites.json and
+// the name the directory shows to the readers of that language (banner-772x250-fr.png).
 //
 // The banner shows the parcel of docs/assets/scenes. The QR code and the Code 128 barcode of the
 // label are cut from fixtures/symbology/mixed-code128-qr.png. Both hold the same two codes, and
@@ -11,8 +15,8 @@
 // exact values. The palm is the icon of directory-assets/. The text is set in Geist when it is
 // installed, and in the system font otherwise: compare the pictures by eye after rendering them
 // on another machine.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -24,8 +28,17 @@ const option = (name, fallback) => {
   const index = process.argv.indexOf(name);
   return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : fallback;
 };
-const PARCEL = `data:image/jpeg;base64,${readFileSync(join(resolve(option('--scenes',
-  join(HERE, '../../docs/assets/scenes'))), 'parcel.jpg')).toString('base64')}`;
+const scenes = resolve(option('--scenes', join(HERE, '../../docs/assets/scenes')));
+const { image: parcel } = JSON.parse(readFileSync(join(scenes, 'scenes.json'), 'utf8')).scenes
+  .find(({ name }) => name === 'parcel');
+const PARCEL = `data:image/jpeg;base64,${readFileSync(join(scenes, parcel.file)).toString('base64')}`;
+const locale = option('--locale', 'en_US');
+const words = JSON.parse(readFileSync(join(HERE, 'scripts', 'sites.json'), 'utf8'))[locale];
+if (!words) throw new Error(`scripts/sites.json has no ${locale}`);
+const translated = locale !== 'en_US';
+if (translated && !process.argv.includes('--out')) throw new Error(`the banner of ${locale} needs --out`);
+const out = resolve(option('--out', join(HERE, 'directory-assets')));
+const suffix = words.suffix && `-${words.suffix}`;
 const only = option('--only', '');
 const BARCODE_TEXT = 'STOCK-4827';
 
@@ -45,12 +58,13 @@ const STYLE = `
 
 const banner = `<style>${STYLE}
   body { width: 772px; height: 250px; display: flex; overflow: hidden; background: #fff4d2; color: #0a1a5c; }
-  .words { width: 300px; flex: none; padding: 0 0 0 30px; display: flex; flex-direction: column; justify-content: center; }
+  .words { width: 300px; flex: none; padding: 0 14px 0 30px; display: flex; flex-direction: column; justify-content: center; }
   .words img { width: 50px; height: 50px; display: block; }
   h1 { margin-top: 16px; font-size: 32px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; }
+  :lang(ja) h1 { margin-top: 12px; font: 800 28px/1.18 'Noto Sans JP', 'Hiragino Sans', sans-serif; letter-spacing: 0; }
   .photo { flex: 1; background: url(${PARCEL}) no-repeat -30px -18px / 502px; }
 </style>
-<div class="words"><img src="${PALM}" alt=""><h1>QR code and barcode scanner for your site</h1></div>
+<div class="words"><img src="${PALM}" alt=""><h1>${words.banner}</h1></div>
 <div class="photo"></div>`;
 
 const label = `<style>${STYLE}
@@ -64,18 +78,26 @@ const label = `<style>${STYLE}
 <div class="tag"><h1>Canvas tote bag</h1><p>Scan the QR code for the product page.</p>
   <div class="codes">${code('qr', 440)}${code('barcode', 440)}<code>${BARCODE_TEXT}</code></div></div>`;
 
+mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chromium' });
 try {
   for (const [html, width, height, scale, path] of [
-    [banner, 772, 250, 1, 'directory-assets/banner-772x250.png'],
-    [banner, 772, 250, 2, 'directory-assets/banner-1544x500.png'],
-    [label, 900, 1100, 1, 'test/shelf-label.png'],
+    [banner, 772, 250, 1, join(out, `banner-772x250${suffix}.png`)],
+    [banner, 772, 250, 2, join(out, `banner-1544x500${suffix}.png`)],
+    ...(translated ? [] : [[label, 900, 1100, 1, join(HERE, 'test', 'shelf-label.png')]]),
   ]) {
-    if (only && !path.includes(only)) continue;
+    if (only && !basename(path).includes(only)) continue;
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
-    await page.setContent(html);
+    await page.setContent(`<!DOCTYPE html><html lang="${locale.split('_')[0]}">${html}`);
     await page.evaluate(() => document.fonts.ready);
-    writeFileSync(join(HERE, path), await page.screenshot());
+    // A longer title is set a little smaller, on three lines clear of the photograph.
+    if (html === banner && locale !== 'ja') {
+      await page.evaluate(() => {
+        const title = document.querySelector('h1');
+        for (let size = 32; title.offsetHeight > 3 * size && size > 26; size -= 1) title.style.fontSize = `${size - 1}px`;
+      });
+    }
+    writeFileSync(path, await page.screenshot());
     await page.close();
     console.log(path);
   }

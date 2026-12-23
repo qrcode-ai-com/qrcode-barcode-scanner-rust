@@ -1,0 +1,16 @@
+{
+  "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "QR Code AI のオープンソースエンジンで、画像内のQRコードとバーコードを自分のワーカー上で読み取ります。",
+  "Scan Image": "画像をスキャン",
+  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "画像ファイル内のすべてのQRコードとバーコードを、ネットワーク通信なしでワーカー上で読み取ります。",
+  "Image": "画像",
+  "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "PNG、JPEG、WebP、GIF ファイル。上限は 8 MiB、各辺 4096 ピクセルです。",
+  "Profile": "プロファイル",
+  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "どのプロファイルもすべてのコードを読み取ります。既定の「高速」は簡易QR品質スコアも出します。「精密」は完全なQR品質スコアを出し、時間がかかります。「最速」はスコアを出しません。",
+  "Fast: decode and give a reduced QR score (default)": "高速: 読み取りと簡易QR品質スコア（既定）",
+  "Frame: decode without scoring": "最速: 読み取りのみ（スコアなし）",
+  "Full: decode and give the full QR score": "精密: 読み取りと完全なQR品質スコア",
+  "Budget (ms)": "制限時間 (ms)",
+  "How long the scan may take, from 0 to 60000. Empty means 60000. 0 removes the limit: use it only for images you trust.": "スキャンにかけられる時間です（0～60000）。空欄の場合は 60000 になります。0 にすると制限がなくなるため、信頼できる画像にのみ使用してください。",
+  "Include the full report": "完全なレポートを含める",
+  "Adds the complete engine report: positions, scores, hints, trace and versions.": "エンジンの完全なレポート（位置、スコア、ヒント、処理の記録、バージョン）を追加します。"
+}

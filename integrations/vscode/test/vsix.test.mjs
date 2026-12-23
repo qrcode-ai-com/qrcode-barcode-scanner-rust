@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { LANGUAGES, languageFiles } from '../scripts/languages.mjs';
 import { zipEntries, zipRead } from '../scripts/zip.mjs';
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,9 +48,12 @@ test('the VSIX holds exactly the extension files, and stays small', () => {
     'extension/dist/qrcode-barcode-scanner_bg.wasm',
     'extension/dist/worker.js',
     'extension/images/icon.png',
+    ...LANGUAGES.map((code) => `extension/l10n/bundle.l10n.${code}.json`),
     'extension/package.json',
+    'extension/package.nls.json',
+    ...LANGUAGES.map((code) => `extension/package.nls.${code}.json`),
     'extension/readme.md',
-  ]);
+  ].sort());
   // About 1 MB today; node_modules, sources or source maps would push it well past this bound.
   assert.ok(vsix.length < 1_500_000, `${vsix.length} bytes`);
   for (const entry of entries) assert.ok(entry.size < 3_000_000, `${entry.name}: ${entry.size} bytes`);
@@ -88,6 +92,13 @@ test('the manifest names one universal extension of the proposed publisher', () 
   assert.match(xml, /<Icon>extension\/images\/icon\.png<\/Icon>/);
   assert.match(xml, /<Categories>Other,Testing<\/Categories>/);
   assert.deepEqual(JSON.parse(text('extension/package.json')), manifest, 'the packaged manifest is the source manifest');
+  // The listings show the English texts, not their keys.
+  const nls = JSON.parse(text('extension/package.nls.json'));
+  const decoded = xml.replace(/&amp;/g, '&');
+  assert.ok(decoded.includes(`<DisplayName>${nls.displayName}</DisplayName>`), 'the name in English');
+  assert.ok(decoded.includes(nls.description.slice(0, 60)), 'the description in English');
+  assert.ok(!/%[\w.]+%/.test(xml), 'no key is shown');
+  for (const name of languageFiles(here)) assert.deepEqual(JSON.parse(text(`extension/${name}`)), JSON.parse(readFileSync(join(here, name), 'utf8')), name);
   assert.deepEqual([...read('extension/images/icon.png').subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 });
 
@@ -125,7 +136,7 @@ test('the README holds no SVG image, only absolute links, and the ten QR Code AI
     'qr-code-generator', 'barcode-generator', 'qr-code-generator/link', 'barcode-generator/code-128', 'qr-code-scanner/app', 'barcode-scanner/app'];
   const prose = readme.split('\n\n').filter((paragraph) => /^[A-Z]/.test(paragraph) && paragraph.split(/\s+/).length >= 8);
   for (const path of pages) assert.ok(prose.some((paragraph) => paragraph.includes(`](${root}${path})`)), path);
-  assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \*\*QR Code AI\*\*, a product of \*\*SuperNovae Studio\*\*\./);
+  assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \[QR Code AI\]\(https:\/\/qrcode-ai\.com\/en-US\), a product of \*\*SuperNovae Studio\*\*\./);
   assert.ok(readme.includes('[Ask ChatGPT](https://chatgpt.com/?q='), 'the Ask AI badges become text links');
   assert.ok(readme.includes('<!-- qrcode-ai-readme-actions:v2 -->'));
   const ask = [...readme.matchAll(/\[Ask ([^\]]+)\]\(https:\/\/[^)\s]+\)/g)].map((match) => match[1]);
@@ -154,7 +165,7 @@ test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 eng
   assert.equal(manifest.license, 'MIT AND Apache-2.0');
 });
 
-test('the unpacked VSIX passes the extension tests', () => {
+test('the unpacked VSIX passes the extension tests, in English and in the other languages', () => {
   for (const entry of entries.filter((candidate) => candidate.name.startsWith('extension/'))) {
     const target = join(unpacked, ...entry.name.slice('extension/'.length).split('/'));
     mkdirSync(dirname(target), { recursive: true });
@@ -162,13 +173,13 @@ test('the unpacked VSIX passes the extension tests', () => {
   }
   // A nested runner that inherits NODE_TEST_CONTEXT reports to its parent instead of printing TAP.
   const { NODE_TEST_CONTEXT: _parent, ...env } = process.env;
-  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', join(here, 'test', 'extension.test.mjs')], {
+  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', join(here, 'test', 'extension.test.mjs'), join(here, 'test', 'languages.test.mjs')], {
     env: { ...env, QRSCAN_VSCODE_EXTENSION_DIR: unpacked },
     encoding: 'utf8',
     timeout: 300_000,
   });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const passed = Number(/^# pass (\d+)$/m.exec(result.stdout)?.[1]);
-  assert.ok(passed >= 19, `${passed} extension tests passed on the unpacked VSIX`);
+  assert.ok(passed >= 25, `${passed} extension tests passed on the unpacked VSIX`);
   assert.match(result.stdout, /^# fail 0$/m);
 });

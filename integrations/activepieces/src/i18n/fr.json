@@ -1,0 +1,16 @@
+{
+  "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "Lisez les QR codes et les codes-barres de vos images avec le moteur open source de QR Code AI, sur votre propre worker.",
+  "Scan Image": "Scanner une image",
+  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "Lit tous les QR codes et codes-barres d’un fichier image, sur le worker, sans appel réseau.",
+  "Image": "Image",
+  "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "Un fichier PNG, JPEG, WebP ou GIF de 8 Mio et 4096 pixels par côté au maximum.",
+  "Profile": "Profil",
+  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "Tous les profils lisent tous les codes. Rapide, le choix par défaut, donne aussi un score QR réduit. Approfondi donne le score QR complet et prend plus de temps. Express ne donne pas de score.",
+  "Fast: decode and give a reduced QR score (default)": "Rapide : lecture et score QR réduit (par défaut)",
+  "Frame: decode without scoring": "Express : lecture sans score",
+  "Full: decode and give the full QR score": "Approfondi : lecture et score QR complet",
+  "Budget (ms)": "Limite de temps (ms)",
+  "How long the scan may take, from 0 to 60000. Empty means 60000. 0 removes the limit: use it only for images you trust.": "Durée maximale du scan, de 0 à 60000. Vide équivaut à 60000. 0 supprime la limite : réservez cette valeur aux images de confiance.",
+  "Include the full report": "Inclure le rapport complet",
+  "Adds the complete engine report: positions, scores, hints, trace and versions.": "Ajoute le rapport complet du moteur : positions, scores, conseils, trace et versions."
+}

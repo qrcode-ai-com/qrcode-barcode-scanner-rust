@@ -29,7 +29,7 @@ receipt and a `SHA256SUMS` file covering them.
 
 ## What the template depends on
 
-- The community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.5, on the engine
+- The community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.6, on the engine
   `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 (`MIT AND Apache-2.0`). npm must serve it
   before the template is submitted (owner step 1). The overview note names the package and its
   version, links n8n's
@@ -43,17 +43,17 @@ receipt and a `SHA256SUMS` file covering them.
 ## Owner steps
 
 1. Check that npm still serves the version the overview note names:
-   `npm view @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner version` must print `0.1.5`. If a
+   `npm view @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner version` must print `0.1.6`. If a
    later version is out, update the note, this file and the template README first.
 2. In a clean self-hosted n8n 2.48.7, open **Settings**, **Community nodes**, select **Install**,
    enter `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner`, accept the risk notice and install.
 3. Open **Workflows**, choose **Import from File** and select `qr-barcode-label-check.json`. Put the
-   mixed fixture (`fixtures/symbology/mixed-code128-qr.png`), an image without a code and a file
-   that is not an image in `~/.n8n-files/labels`, set `imageFiles` to
-   `/home/node/.n8n-files/labels/*.png` and `expectedText` to `STOCK-4827`, then select
-   **Execute workflow**. The mixed image must reach **Expected value found**, the blank image
-   **No code found** and the corrupt file **Unreadable image**. This repeats the CI run, which installs the
-   node packed from the checkout, with the package from npm.
+   [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+   an image without a code and a file that is not an image in `~/.n8n-files/labels`, set
+   `imageFiles` to `/home/node/.n8n-files/labels/*` and `expectedText` to `STOCK-4827`, then select
+   **Execute workflow**. The photo must reach **Expected value found**, the blank image
+   **No code found** and the corrupt file **Unreadable image**. The CI run takes the same three
+   branches with its own images and the node packed from the checkout; here the package comes from npm.
 4. Download the artifact `n8n-template-in-n8n-2.48.7` of the latest green run of the n8n template
    job on `main`, and check `n8n-canvas.png` against its `SHA256SUMS`. That
    is the image of the workflow n8n asks for when a template uses a community node.
@@ -70,5 +70,5 @@ result, so read the workflow and its notes before submitting. If the portal asks
 reviewer, this text states the dependency:
 
 ```text
-The scan step is the community node @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner 0.1.5 (unverified, self-hosted n8n only). It decodes QR codes and barcodes on the n8n instance with an open-source engine; no image is uploaded and no credential is needed. Tested on self-hosted n8n 2.48.7 with an image holding a QR code and a Code 128, an image without a code and a corrupt file.
+The scan step is the community node @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner 0.1.6 (unverified, self-hosted n8n only). It decodes QR codes and barcodes on the n8n instance with an open-source engine; no image is uploaded and no credential is needed. Tested on self-hosted n8n 2.48.7 with an image holding a QR code and a Code 128, an image without a code and a corrupt file.
 ```

@@ -17,11 +17,11 @@ pip install qrcode-barcode-scanner
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Save this as `scan.py`:
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import qrcode_barcode_scanner as qr
 
-report = qr.scan(Path("label.png").read_bytes())
+report = qr.scan(Path("label.jpg").read_bytes())
 
 for code in report["detections"]:
     # repr: a stranger wrote this text, and it can hold terminal control sequences
@@ -136,7 +136,7 @@ image already open in Pillow needs no second encoding:
 ```python
 from PIL import Image
 
-image = Image.open("label.png").convert("RGBA")
+image = Image.open("label.jpg").convert("RGBA")
 report = qr.scan_frame(image.tobytes(), image.width, image.height, profile="full")
 ```
 
@@ -242,7 +242,7 @@ Codes of different formats in one image come back in one report. The
 
 | What you see | Why | What to do |
 |---|---|---|
-| `TypeError: 'str' object is not an instance of 'bytes'` | `scan` received a path | Pass the content: `qr.scan(Path("label.png").read_bytes())` |
+| `TypeError: 'str' object is not an instance of 'bytes'` | `scan` received a path | Pass the content: `qr.scan(Path("label.jpg").read_bytes())` |
 | `ValueError: unsupported or corrupt image … [QRS-001]` | The bytes are a PDF, a HEIC photo, or a web page saved as `.png` | Open the file with Pillow or a PDF library and use `scan_frame` |
 | `ValueError: buffer length … does not match expected … [QRS-004]` | The pixels are RGB or BGR, not RGBA | Convert first: `image.convert("RGBA")` in Pillow, `cv2.COLOR_BGR2RGBA` in OpenCV |
 | ``ValueError: … unknown symbology `qrcode` … [QRS-006]`` | `formats` takes the names a report uses | Write `qr_code`. The message lists every name |
@@ -342,16 +342,16 @@ installed `qrscan` command and hand you its report.
 ## Documentation and license
 
 [Documentation](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ·
-[Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/python.mdx) ·
-[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) ·
+[Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/python.mdx) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) ·
 [Notebook example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) ·
 [Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 Releases up to 0.9.0 were published as `qrcode-ai-scanner`. To change over, uninstall that package,
 install this one and import `qrcode_barcode_scanner`; the functions and the report keep their names.
-The [migration guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/guides/migrate-to-qrcode-barcode-scanner.mdx) has the
+The [migration guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/guides/migrate-to-qrcode-barcode-scanner.mdx) has the
 details.
 
 The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
@@ -359,7 +359,7 @@ the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are und
 wheel carries both texts and the GS1 notice, and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
 lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

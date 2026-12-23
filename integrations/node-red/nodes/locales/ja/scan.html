@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>画像に含まれるQRコードとバーコードを、QR Code &amp; Barcode Scanner エンジンでこのマシン上で読み取ります。</p>
+
+  <h3>入力</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">バッファ | 文字列</span></dt>
+    <dd>エンコードされた画像のバイト列（PNG、JPEG、WebP、GIF）、または画像ファイルのパス。相対パスはNode-REDの作業ディレクトリを起点とします。最大8 MiB、縦横それぞれ4096ピクセルまでです。</dd>
+    <dt class="optional">profile <span class="property-type">文字列</span></dt>
+    <dd>設定したプロファイルを上書きします。<code>fast</code>、<code>frame</code>、<code>full</code>のいずれかです。</dd>
+    <dt class="optional">budgetMs <span class="property-type">数値</span></dt>
+    <dd>この画像の処理にかけてよい時間を、0から60000ミリ秒で指定します。既定は60000です。0にすると制限がなくなるため、信頼できる画像にだけ使用してください。</dd>
+  </dl>
+
+  <h3>出力</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">オブジェクト</span></dt>
+    <dd>スキャナーの完全なレポートをそのまま出力します。検出結果、スコア、ヒント、トレース、バージョンを含みます。</dd>
+    <dt>texts <span class="property-type">配列</span></dt>
+    <dd>読み取ったテキストを、レポートの順にコードごとに1件ずつ格納します。コードがない画像では空の配列になります。</dd>
+    <dt>codes <span class="property-type">配列</span></dt>
+    <dd>コードごとに1つのオブジェクト。<code>symbology</code>、<code>text</code>、正確なバイト列をbase64で表した<code>raw</code>、<code>charset</code>、解析済みの<code>payload</code>を持ちます。</dd>
+    <dt class="optional">scanWarning <span class="property-type">文字列</span></dt>
+    <dd>制限時間により読み取りが途中で終わったときだけ設定されます。コードが見落とされている可能性があるため、画像を小さくするか、時間を延ばしてください。このときステータスは黄色になります。</dd>
+  </dl>
+
+  <h3>詳細</h3>
+  <p>エンジンはワーカースレッドで動作するため、時間のかかる読み取りがほかのフローを止めることはありません。読み取った内容は信頼できないデータとして扱い、ノードがリンクを開くことはありません。壊れた画像、存在しないファイル、上限を超える入力はエラーになり、<code>QRS-001</code>や<code>QRSCAN_INPUT_LIMIT</code>などのコードとともにCatchノードで受け取れます。制限時間を10秒以上過ぎても終わらない画像は<code>QRSCAN_TIMEOUT</code>で中止され、次の画像は通常どおり読み取られます。</p>
+  <p>既定の<code>fast</code>プロファイルは、読み取りと簡易QR品質スコアの計算を行います。<code>frame</code>プロファイルはスコアを計算せず、<code>payload.score</code>はnullになります。QRコードの読み取りやすさを測るには<code>full</code>を使用してください。バージョン0.1.2より前に保存したノードは、フローに記録されたプロファイルを引き続き使用します。</p>
+
+  <h3>参考</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">READMEとサンプルフロー（英語）</a></li>
+    <li><a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">QRコードスキャナーのガイド</a></li>
+    <li><a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">バーコードスキャナーのガイド</a></li>
+  </ul>
+  <p>内容がわかっている値でフローを試すには、<a href="https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">QRコード作成ツール</a>または<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">バーコード作成ツール</a>で画像を作成してください。ノードがコードを見つけられない場合は、同じ画像をオンラインの<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">QRコードスキャナー</a>または<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">バーコードスキャナー</a>で開くか、印刷物を<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">QRコードスキャナーアプリ</a>または<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">バーコードスキャナーアプリ</a>で読み取ってください。このノードとこれらのツールは<a href="https://qrcode-ai.com/ja-JP">QR Code AI</a>が制作しています。</p>
+</script>

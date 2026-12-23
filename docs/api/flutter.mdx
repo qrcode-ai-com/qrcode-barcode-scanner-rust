@@ -29,13 +29,14 @@ In an existing Flutter project:
 flutter pub add qr_barcode_scanner
 ```
 
-<Frame caption="A real capture of the package's example app, taken on an Android emulator in November 2026">
-  <img className="block dark:hidden" src="/images/flutter-light.webp" width="1280" height="720" alt="The example app on an Android emulator beside the command that installs the package. Its scan found a QR code that scores 100 of 100 and the Code 128 STOCK-4827" loading="lazy" />
-  <img className="hidden dark:block" src="/images/flutter-dark.webp" width="1280" height="720" alt="The example app on an Android emulator beside the command that installs the package. Its scan found a QR code that scores 100 of 100 and the Code 128 STOCK-4827" loading="lazy" />
+<Frame caption="The photo that opens the example app, and the five codes the scanner finds in it">
+  <img className="block dark:hidden" src="/images/five-codes-light.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" loading="lazy" />
+  <img className="hidden dark:block" src="/images/five-codes-dark.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" loading="lazy" />
 </Frame>
 
-The example shows what your app receives: one entry for each code, the score of the first one, and whether the
-scan finished in its time.
+The [example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example)
+shows what your app receives: one entry for each code, the score of the first one, and whether the scan finished in
+its time.
 
 It needs Dart 3.9.2 or later and Flutter 3.35.3 or later, and it runs on Android
 and iOS. To build a source checkout instead, follow the

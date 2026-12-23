@@ -1,0 +1,16 @@
+{
+  "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "Lees QR-codes en streepjescodes in afbeeldingen met de opensource-engine van QR Code AI, op uw eigen worker.",
+  "Scan Image": "Afbeelding scannen",
+  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "Leest alle QR-codes en streepjescodes in een afbeeldingsbestand, op de worker, zonder netwerkverkeer.",
+  "Image": "Afbeelding",
+  "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "Een PNG-, JPEG-, WebP- of GIF-bestand van maximaal 8 MiB en 4096 pixels per zijde.",
+  "Profile": "Profiel",
+  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "Elk profiel leest alle codes. Snel, de standaard, geeft ook een beperkte QR-score. Grondig geeft de volledige QR-score en duurt langer. Snelst geeft geen score.",
+  "Fast: decode and give a reduced QR score (default)": "Snel: lezen met een beperkte QR-score (standaard)",
+  "Frame: decode without scoring": "Snelst: lezen zonder score",
+  "Full: decode and give the full QR score": "Grondig: lezen met de volledige QR-score",
+  "Budget (ms)": "Tijdslimiet (ms)",
+  "How long the scan may take, from 0 to 60000. Empty means 60000. 0 removes the limit: use it only for images you trust.": "Hoelang de scan mag duren, van 0 tot 60000. Leeg betekent 60000. 0 heft de limiet op: gebruik dit alleen voor afbeeldingen die u vertrouwt.",
+  "Include the full report": "Volledig rapport toevoegen",
+  "Adds the complete engine report: positions, scores, hints, trace and versions.": "Voegt het volledige rapport van de engine toe: posities, scores, tips, verloop en versies."
+}

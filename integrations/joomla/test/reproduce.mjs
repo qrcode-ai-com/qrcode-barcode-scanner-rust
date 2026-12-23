@@ -1,5 +1,5 @@
 // Rebuild the package twice, in two time zones, and compare it byte for byte with the package in
-// build/ and with the SHA-256 that the committed updates.xml names.
+// build/ and with the SHA-256 that the committed update file names.
 //
 //   node test/reproduce.mjs [--build build]
 //
@@ -11,6 +11,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updatesPath } from '../scripts/build.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
@@ -20,7 +21,7 @@ const name = `pkg_qrcodebarcodescanner-${own.version}.zip`;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 const original = readFileSync(join(build, name));
-const committed = /<sha256>([0-9a-f]{64})<\/sha256>/.exec(readFileSync(join(HERE, 'updates.xml'), 'utf8'))?.[1];
+const committed = /<sha256>([0-9a-f]{64})<\/sha256>/.exec(readFileSync(updatesPath(own.version), 'utf8'))?.[1];
 let failed = committed !== sha256(original);
 for (const zone of ['UTC', 'Pacific/Kiritimati']) {
   const out = mkdtempSync(join(tmpdir(), 'qrbs-joomla-reproduce-'));
@@ -31,5 +32,5 @@ for (const zone of ['UTC', 'Pacific/Kiritimati']) {
   console.log(`${same ? 'same' : 'DIFFERENT'}  TZ=${zone}  ${again.length} bytes  sha256 ${sha256(again)}`);
   if (!same) failed = true;
 }
-console.log(`build/${name}  ${original.length} bytes  sha256 ${sha256(original)}  (updates.xml: ${committed})`);
+console.log(`build/${name}  ${original.length} bytes  sha256 ${sha256(original)}  (update file: ${committed})`);
 process.exit(failed ? 1 : 0);

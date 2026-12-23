@@ -16,7 +16,9 @@ page. The texts below name no plugin or engine version, so a plugin update needs
 
 The public English template installs plugin 0.1.3, the version it was exported with, and its first
 setup step names that version. It works, so it stays as it is until a change is worth a new
-listing. The English steps below are the ones to use then.
+listing. The English steps below are the ones to use then. The Chinese and Japanese
+templates were submitted before their steps named the online scanners, the phone apps and the home
+page: use the texts below at their next submission.
 
 ## The files
 
@@ -59,9 +61,9 @@ For the three languages:
   1. In Dify, open Plugins, search the Marketplace for "QR Code & Barcode Scanner" and install it.
   2. Click Open in Dify to copy this template into your workspace, then open the app.
   3. Click Test Run and upload one PNG, JPEG, WebP or GIF as Image. Use a photo of any product barcode, or make a test image with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
-  4. Read texts on the Codes node: one line per code, in the order the scanner found them. count gives their number, and report gives the format and position of each one.
+  4. Read texts on the Codes node: one line per code, in the order the scanner found them. count gives their number, and report gives the format and position of each one. To check a value, open the same image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan the print with the phone app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) or for [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
   5. An image without a code ends in No code found, and a file that is not an image ends in File not readable. Connect your own next steps to these three branches.
-  6. Optional: open the Scan QR codes and barcodes node and set Profile to full for artistic or damaged QR codes. The guides to [scan QR codes in Dify](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/dify) and to [scan barcodes in Dify](https://qrcode-ai.com/en-US/barcode-scanner/integrations/dify) show more examples.
+  6. Optional: open the Scan QR codes and barcodes node and set Profile to full for artistic or damaged QR codes. The guides to [scan QR codes in Dify](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/dify) and to [scan barcodes in Dify](https://qrcode-ai.com/en-US/barcode-scanner/integrations/dify) show more examples. The plugin is made by [QR Code AI](https://qrcode-ai.com/en-US).
   ```
 
 ### Chinese
@@ -80,9 +82,9 @@ For the three languages:
   1. 在 Dify 中打开“插件”，在 Marketplace 搜索“QR Code & Barcode Scanner”并安装。
   2. 点击“在 Dify 中打开”，把这个模板复制到你的工作空间，然后打开应用。
   3. 点击“测试运行”，在“图片”中上传一张 PNG、JPEG、WebP 或 GIF。可以拍一个商品条形码，也可以用[二维码生成器](https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8)或[条形码生成器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi)做一张测试图片。
-  4. 在“识别结果”节点查看 texts，每个码对应一条文本。count 是码的数量，report 包含每个码的格式和位置。
+  4. 在“识别结果”节点查看 texts，每个码对应一条文本。count 是码的数量，report 包含每个码的格式和位置。想核对结果，可以在[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)中打开同一张图片，也可以用手机上的[二维码扫描器 App](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app)或[条形码扫描器 App](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app)扫描印刷品。
   5. 没有码的图片会进入“没有找到码”，不是图片的文件会进入“文件无法读取”。你可以在这三个分支后面接上自己的步骤。
-  6. 可选：打开“扫描二维码和条形码”节点，把“扫描模式”改为 full，用于艺术二维码或破损的二维码。更多示例见[在 Dify 中识别二维码](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/dify)和[在 Dify 中识别条形码](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations/dify)。
+  6. 可选：打开“扫描二维码和条形码”节点，把“扫描模式”改为 full，用于艺术二维码或破损的二维码。更多示例见[在 Dify 中识别二维码](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/dify)和[在 Dify 中识别条形码](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations/dify)。插件由 [QR Code AI](https://qrcode-ai.com/zh-CN) 制作。
   ```
 
 ### Japanese
@@ -101,9 +103,9 @@ For the three languages:
   1. Dify の「プラグイン」を開き、Marketplace で「QR Code & Barcode Scanner」を検索してインストールします。
   2. 「Dify で開く」をクリックしてテンプレートをワークスペースにコピーし、アプリを開きます。
   3. 「テスト実行」をクリックし、「画像」に PNG、JPEG、WebP、GIF のいずれかを 1 枚アップロードします。商品のバーコードの写真でも、[QR コード作成ツール](https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)や[バーコード作成ツール](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)で作った画像でも試せます。
-  4. 「読み取り結果」ノードの texts に、コードごとのテキストが入ります。count はコードの数、report は各コードの形式と位置です。
+  4. 「読み取り結果」ノードの texts に、コードごとのテキストが入ります。count はコードの数、report は各コードの形式と位置です。結果を確かめるには、同じ画像を[オンライン QR コードリーダー](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)や[オンラインバーコードリーダー](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)で開くか、印刷物をスマートフォンの[QR コード読み取りアプリ](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)や[バーコードリーダーアプリ](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)で読み取ります。
   5. コードのない画像は「コードが見つからない」に、画像ではないファイルは「ファイルを読み取れない」に進みます。3 つの分岐の先に自分の処理をつなげてください。
-  6. 任意：「QRコードとバーコードを読み取る」ノードを開き、「読み取りモード」を full にすると、デザイン QR コードや傷んだ QR コードに向いています。例は[Dify で QR コードを読み取る](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/dify)と[Dify でバーコードを読み取る](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/dify)にあります。
+  6. 任意：「QRコードとバーコードを読み取る」ノードを開き、「読み取りモード」を full にすると、デザイン QR コードや傷んだ QR コードに向いています。例は[Dify で QR コードを読み取る](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/dify)と[Dify でバーコードを読み取る](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/dify)にあります。プラグインは [QR Code AI](https://qrcode-ai.com/ja-JP) が作っています。
   ```
 
 ## Owner steps

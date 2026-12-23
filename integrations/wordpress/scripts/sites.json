@@ -1,0 +1,242 @@
+{
+  "en_US": {
+    "suffix": "",
+    "banner": "QR code and barcode scanner for your site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Citrus from our orchard",
+      "page": "Check a parcel",
+      "heading": "Check your parcel",
+      "lead": "Choose a photo of the label. This page reads its codes for you.",
+      "hint": "The QR code opens the page of your order. The barcode is our stock number."
+    },
+    "editor": {
+      "scene": "boarding",
+      "title": "Demo Air",
+      "tagline": "From Sun to Sea",
+      "page": "Check in",
+      "heading": "Is your pass ready?",
+      "lead": "Choose a photo of your boarding pass and see what its code says.",
+      "hint": "The code holds your flight and your seat. Nothing leaves your phone."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "The corner cafe",
+      "tagline": "Good coffee, good mornings",
+      "page": "Menu",
+      "heading": "See our menu",
+      "lead": "Take a photo of the card on your table."
+    }
+  },
+  "fr_FR": {
+    "suffix": "fr",
+    "banner": "Scanner QR code et code-barres pour votre site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Les agrumes de notre verger",
+      "page": "Vérifier un colis",
+      "heading": "Vérifiez votre colis",
+      "lead": "Choisissez une photo de l’étiquette. Cette page lit ses codes pour vous.",
+      "hint": "Le QR code contient un lien, le code-barres notre référence de stock."
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Nuits d’été sur le port",
+      "page": "Billets",
+      "heading": "Que dit cette affiche ?",
+      "lead": "Prenez l’affiche en photo et voyez où mène son QR code.",
+      "hint": "Vous voyez l’adresse avant d’ouvrir le lien."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Matinelle",
+      "tagline": "Bon café, bonne journée",
+      "page": "La carte",
+      "heading": "Voir la carte",
+      "lead": "Prenez en photo le QR code de votre table."
+    }
+  },
+  "de_DE": {
+    "suffix": "de",
+    "banner": "QR-Code- und Barcode-Scanner für deine Website",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Zitrusfrüchte aus unserem Hain",
+      "page": "Paket prüfen",
+      "heading": "Prüfe dein Paket",
+      "lead": "Wähle ein Foto vom Etikett aus. Diese Seite liest seine Codes für dich.",
+      "hint": "Im QR-Code steht ein Link, im Barcode unsere Lagernummer."
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Sommernächte am Hafen",
+      "page": "Tickets",
+      "heading": "Was steht im QR-Code?",
+      "lead": "Fotografiere das Plakat und prüfe seinen QR-Code.",
+      "hint": "Du siehst die Adresse vor dem Öffnen."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Frühgold",
+      "tagline": "Guter Kaffee, guter Morgen",
+      "page": "Speisekarte",
+      "heading": "Zur Speisekarte",
+      "lead": "Fotografiere den QR-Code auf deinem Tisch."
+    }
+  },
+  "es_ES": {
+    "suffix": "es_ES",
+    "banner": "Lector de QR y códigos de barras para tu web",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Cítricos de nuestro huerto",
+      "page": "Revisar un paquete",
+      "heading": "Revisa tu paquete",
+      "lead": "Elige una foto de la etiqueta. Esta página lee sus códigos por ti.",
+      "hint": "El código QR lleva un enlace y el de barras, nuestra referencia de almacén."
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Noches de verano en el puerto",
+      "page": "Entradas",
+      "heading": "¿Qué dice este cartel?",
+      "lead": "Haz una foto del cartel y mira adónde lleva su código QR.",
+      "hint": "Ves la dirección antes de abrir el enlace."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Almagre",
+      "tagline": "Buen café, buenos días",
+      "page": "La carta",
+      "heading": "Mira la carta",
+      "lead": "Haz una foto del código QR de tu mesa."
+    }
+  },
+  "es_MX": {
+    "suffix": "es",
+    "banner": "Lector de QR y códigos de barras para tu sitio",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Cítricos de nuestro huerto",
+      "page": "Revisar un paquete",
+      "heading": "Revisa tu paquete",
+      "lead": "Elige una foto de la etiqueta. Esta página lee sus códigos por ti.",
+      "hint": "El código QR lleva un enlace y el de barras, nuestra referencia de almacén."
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Noches de verano en el puerto",
+      "page": "Entradas",
+      "heading": "¿Qué dice este cartel?",
+      "lead": "Toma una foto del cartel y mira a dónde lleva su código QR.",
+      "hint": "Ves la dirección antes de abrir el enlace."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Almagre",
+      "tagline": "Buen café, buenos días",
+      "page": "La carta",
+      "heading": "Mira la carta",
+      "lead": "Toma una foto del código QR de tu mesa."
+    }
+  },
+  "pt_BR": {
+    "suffix": "pt_BR",
+    "banner": "Leitor de QR Code e código de barras para seu site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Frutas cítricas do nosso pomar",
+      "page": "Conferir um pacote",
+      "heading": "Confira seu pacote",
+      "lead": "Escolha uma foto da etiqueta. Esta página lê os códigos para você.",
+      "hint": "O QR Code traz um link e o código de barras, nossa referência de estoque."
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Noites de verão no porto",
+      "page": "Ingressos",
+      "heading": "O que diz este cartaz?",
+      "lead": "Tire uma foto do cartaz e veja para onde leva o QR Code.",
+      "hint": "Você vê o endereço antes de abrir o link."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Manhãzinha",
+      "tagline": "Bom café, bom dia",
+      "page": "Cardápio",
+      "heading": "Veja o cardápio",
+      "lead": "Tire uma foto do QR Code da sua mesa."
+    }
+  },
+  "it_IT": {
+    "suffix": "it",
+    "banner": "Lettore di QR code e codici a barre per il tuo sito",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "Agrumi del nostro limoneto",
+      "page": "Controlla un pacco",
+      "heading": "Controlla il tuo pacco",
+      "lead": "Scegli una foto dell’etichetta. Questa pagina ne legge i codici per te.",
+      "hint": "Il QR code contiene un link, il codice a barre il nostro riferimento di magazzino."
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Notti d’estate sul porto",
+      "page": "Biglietti",
+      "heading": "Cosa dice la locandina?",
+      "lead": "Fotografa la locandina e scopri dove porta il QR code.",
+      "hint": "Vedi l’indirizzo prima di aprire il link."
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Terra",
+      "tagline": "Buon caffè, buongiorno",
+      "page": "Menù",
+      "heading": "Guarda il menù",
+      "lead": "Fotografa il QR code sul tuo tavolo."
+    }
+  },
+  "ja": {
+    "suffix": "ja",
+    "banner": "サイトに置ける<br>QRコード・<br>バーコード<br>スキャナー",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Agrumo",
+      "tagline": "自社農園の柑橘",
+      "page": "荷物を確認",
+      "heading": "ラベルを確認",
+      "lead": "ラベルの写真を選ぶと、このページがコードを読み取ります。",
+      "hint": "QRコードはリンク、バーコードは在庫番号です。"
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "港の夏の夜",
+      "page": "チケット",
+      "heading": "QRコードの<br>行き先は？",
+      "lead": "ポスターを撮ると、<br>リンク先がわかります。",
+      "hint": "開く前にアドレスを確認できます。"
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "朝いろ珈琲",
+      "tagline": "朝の一杯を、ごゆっくり",
+      "page": "メニュー",
+      "heading": "メニューを見る",
+      "lead": "テーブルのQRコードを<br>撮影してください。"
+    }
+  }
+}

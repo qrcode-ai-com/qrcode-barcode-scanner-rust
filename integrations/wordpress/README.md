@@ -41,7 +41,7 @@ The block settings and the shortcode choose the same three things:
 | --- | --- | --- |
 | Reading mode | `profile="full"`, `"fast"` or `"frame"` | The mode chosen first: thorough, fast or quickest. The visitor can change it under the results. |
 | Full report | `report="yes"` | Shows the engine's complete JSON report under the results. |
-| Credit line | `credit="yes"` | Shows a sentence with links to QR Code AI. It is off unless you turn it on. |
+| Credit line | `credit="yes"` | Shows two sentences with links to the pages of QR Code AI in the language of the site. It is off unless you turn it on. |
 
 For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 
@@ -77,6 +77,24 @@ How do I add a QR code and barcode scanner to a WordPress page, and where are th
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## The language of your site
+
+The scanner, its messages and the block settings follow the language of the WordPress site:
+
+| Site | Texts |
+| --- | --- |
+| English | English |
+| French, of France, Canada and Belgium | French |
+| German | German with du, or with Sie on a formal or a Swiss site |
+| Spanish of Spain | Spanish of Spain |
+| Spanish of Latin America | Spanish of Mexico |
+| Brazilian Portuguese, Italian, Japanese | the same language |
+| Another language | English, until its translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/qr-code-ai-qr-barcode-scanner/) is complete |
+
+A translation from translate.wordpress.org, or your own in `wp-content/languages/plugins`, always comes before the one of the plugin.
+
+Each language is one file of [languages](languages), named by its WordPress locale. To add one, copy a file, translate it and build the zip: no code changes. The build stops when a text is missing or has lost a placeholder. The addresses of [QR Code AI](https://qrcode-ai.com/en-US) in 48 languages and regions are in [site-pages.json](site-pages.json).
 
 ## Try it with two known codes
 
@@ -122,7 +140,7 @@ The step by step guides cover [QR codes in WordPress](https://qrcode-ai.com/en-U
 - Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
-The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
+The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
 
 ## Privacy and speed
 
@@ -143,7 +161,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-This writes `build/qr-code-ai-qr-barcode-scanner-0.1.4.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
+This writes `build/qr-code-ai-qr-barcode-scanner-0.1.5.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
 
 To run the tests, on a new WordPress site that starts on your computer:
 
@@ -153,6 +171,8 @@ npm test
 node node_modules/playwright/cli.js install chromium
 npm run test:playground
 ```
+
+With Docker, `npm run test:wordpress` does the same on WordPress with Apache and MariaDB, in French and in Japanese. `node test/wordpress.mjs --locales de_DE,es_MX` takes other languages.
 
 [LISTING.md](LISTING.md) explains how a version reaches the WordPress Plugin Directory.
 

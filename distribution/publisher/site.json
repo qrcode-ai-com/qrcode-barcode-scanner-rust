@@ -335,9 +335,9 @@
       "made": "08c7fc778cf34951cf1a665a31fa8b171a01a820a7c042a485480189dea7706d"
     },
     "assets/agents.webp": {
-      "from": "integrations/agent-plugin/assets/amp/parcel-replay.gif",
+      "from": "docs/assets/brand/assistant-parcel.webp",
       "size": [720, 450],
-      "made": "84cfd920b3e9cb5ab1f3154acf9fb3587bbb6d405ca62d951367b715e7bfd07b"
+      "made": "7288e6cac01176cc9ca988702ece001ac8ee301a8bc88a5c04d6cf4dea8944e6"
     },
     "assets/http.webp": {
       "from": "distribution/http/media/upload-page.webp",

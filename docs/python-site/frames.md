@@ -6,19 +6,28 @@ myst:
 
 # Scan a Pillow image or camera frame in Python
 
-When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the image with [Pillow](https://pypi.org/project/pillow/):
+When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the photo of a parcel with [Pillow](https://pypi.org/project/pillow/).
+
+```{image} _static/parcel.webp
+:alt: A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons
+:class: photo
+:width: 1280
+:height: 854
+```
+
+Install both packages and download the photo:
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 ```python
 import qrcode_barcode_scanner as qr
 from PIL import Image
 
-frame = Image.open("label.png").convert("RGBA")
+frame = Image.open("parcel.jpg").convert("RGBA")
 report = qr.scan_frame(frame.tobytes(), frame.width, frame.height, profile="fast", budget_ms=0)
 
 for code in report["detections"]:
@@ -59,7 +68,7 @@ except ValueError as error:
 ```
 
 ```text
-buffer length 5597760 does not match expected 7463680 [QRS-004]
+buffer length 4500000 does not match expected 6000000 [QRS-004]
 ```
 
 With Pillow, `convert("RGBA")` is the remedy. An OpenCV frame is a NumPy array in BGR order: use `cv2.cvtColor(frame, cv2.COLOR_BGR2RGBA)`, then pass `frame.tobytes()`, with `frame.shape[1]` as the width and `frame.shape[0]` as the height.

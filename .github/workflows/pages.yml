@@ -41,9 +41,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      # A hosted editor imports the example's folder alone, so the sample lives in it as a copy.
-      - name: The example's sample is the checked fixture
-        run: cmp fixtures/symbology/mixed-code128-qr.png examples/web-vite/public/samples/mixed-code128-qr.png
+      # A hosted editor imports the example's folder alone, so the pictures live in it as copies.
+      - name: The example's pictures are the checked scenes
+        run: python3 examples/build-demos.py --check
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       # The page is built for the address the README gives. With a custom domain Pages would serve

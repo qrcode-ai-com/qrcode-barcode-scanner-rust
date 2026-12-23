@@ -24,9 +24,9 @@ CUT_WARNING = "The time limit stopped the scan, so codes may be missing. Raise i
 # The engine version requirements.txt pins; the host kit's default follows the other Python hosts.
 ENGINE_VERSION = "0.14.1"
 PICTURES = (page.BANNER, page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)
-# The ten QR Code AI pages every scanner destination links in its sentences: the two scanners, their
-# apps, the four generator pages and the two guides of the route this app uses (Python).
-TEN = {"https://qrcode-ai.com/en-US/" + path for path in (
+# The QR Code AI pages every scanner destination links in its sentences: the home page, the two
+# scanners, their apps, the four generator pages and the two guides of the route this app uses (Python).
+PAGES = {"https://qrcode-ai.com/en-US"} | {"https://qrcode-ai.com/en-US/" + path for path in (
     "qr-code-scanner", "barcode-scanner", "qr-code-scanner/app", "barcode-scanner/app",
     "qr-code-generator", "barcode-generator", "qr-code-generator/link", "barcode-generator/code-128",
     "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python")}
@@ -90,14 +90,14 @@ def scan_images(app):
 
 
 def assert_about_section(app):
-    """Below the scanner, on every view: the ten links in sentences, Ask AI and the pictures."""
+    """Below the scanner, on every view: the links in sentences, Ask AI and the pictures."""
     assert [header.value for header in app.subheader] == [
         "Scan with a camera, or make a code to test", "Ask AI", "How it works", "What it returns", "What it reads",
         "The same engine in other runtimes"]
     sentences = [element.value for element in app.markdown if element.value in page.LINKS]
     assert sentences == list(page.LINKS)
     linked = re.findall(r"\]\((https://qrcode-ai\.com/[^)]+)\)", " ".join(sentences))
-    assert sorted(linked) == sorted(TEN) and all(sentence.endswith(".") for sentence in sentences)
+    assert sorted(linked) == sorted(PAGES) and all(sentence.endswith(".") for sentence in sentences)
     assert [element.value for element in app.markdown].count(page.ask_ai_markdown()) == 1
     assert app.code[-1].value == page.PROMPT
     # The banner, then the four pictures, all after the scan; light variants as the theme is unknown.

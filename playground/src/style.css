@@ -204,6 +204,7 @@ section.readout { padding: clamp(16px, 2vw, 26px); }
   display: grid; place-items: center;
 }
 .preview-frame img, .preview-frame video { display: block; max-width: 100%; max-height: 280px; height: auto; }
+.preview-frame [hidden] { display: none; } /* display: block above would show it */
 .corners { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .corners polygon { fill: rgba(249, 115, 22, 0.12); stroke: var(--accent-br); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .corners circle { fill: var(--accent-br); }
