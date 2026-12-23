@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "発送を待つレモンの箱",
+      "alt": "黄色い机の上の黄色い箱を真上から見た写真。コバルトブルーのテープで封をし、送り状には黄色地に青のQRコードと横長のバーコード。隣にはふたの開いたレモンの箱。",
+      "dominant_color": "#f3c021",
+      "score": 73,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 248145,
+        "sha256": "918be09d8e3d6e74544b0b701fd07c07b65a63b8b3e1173bccbbe945f8502903"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23838,
+        "sha256": "35dfbc48bac838eceb5e0fa07e8d2605b005f35a414130c872ecbab66e51534b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 684.7895,
+                "y": 286.55972
+              },
+              {
+                "x": 961.54877,
+                "y": 303.99146
+              },
+              {
+                "x": 947.2077,
+                "y": 577.29175
+              },
+              {
+                "x": 668.2104,
+                "y": 560.41486
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 301.0,
+                "y": 673.5
+              },
+              {
+                "x": 782.5,
+                "y": 673.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "港の夜のライブポスター",
+      "alt": "雨に濡れた紫のタイル壁に掛かる、額入りのライブポスター。沈む夕日の前に色ガラスの波、チケット用の大きなQRコード。通りにはピンクのネオンが映る夜の風景。",
+      "dominant_color": "#551691",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 285387,
+        "sha256": "562d6a455bc3090968cb0a3123e677d0b1d36e65bf250c19f4f3e8f55495d46f"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24352,
+        "sha256": "02a2a08f4f2f6aa6023e9ab0d38930b9f45a0bbdc6225ba0b99b4d123593dad9"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 461.7438,
+                "y": 581.145
+              },
+              {
+                "x": 782.6313,
+                "y": 581.3326
+              },
+              {
+                "x": 781.98505,
+                "y": 900.52515
+              },
+              {
+                "x": 463.97952,
+                "y": 903.0796
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "カフェのテーブルに立つメニューカード",
+      "alt": "日の差すカフェのテーブルに、大きな茶色のQRコードが付いたオレンジ色の卓上カード。カフェラテ、クロワッサン、琥珀色の花瓶に挿したオレンジのラナンキュラスが並ぶ。カードには「メニューはこちら」。",
+      "dominant_color": "#ef7e20",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 224742,
+        "sha256": "dd4ee3d65185a6f27754ec0544816400e220f8f75939d0248bf727421a302113"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23068,
+        "sha256": "a7ff41ae9154bafcc23c12d371dc8fc88774d7e502deb9c8a8b3db954fe23ac2"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 282.48093,
+                "y": 327.6311
+              },
+              {
+                "x": 674.8408,
+                "y": 323.6449
+              },
+              {
+                "x": 690.09576,
+                "y": 711.63745
+              },
+              {
+                "x": 299.02576,
+                "y": 725.56305
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "市場の台に並ぶ5つのコード",
+      "alt": "若葉色の市場の台を真上から見た写真。ライム、バジル、アスパラガス、レタス、ラディッシュの間に5つのコード。ライムの値札のバーコード、パスタの札のQRコード、赤いバジルの札のData Matrix、レシートのバーコードとAztecコード。",
+      "dominant_color": "#90af3d",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293954,
+        "sha256": "5516bc4c58463cd6b50927163005100a4a952c1d970c212d975f7555956f9f13"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24244,
+        "sha256": "bb43b74d26a38a71b3ffdc054916f947085511637f8d77c13bee99615c30b699"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 600.95416,
+                "y": 382.54483
+              },
+              {
+                "x": 889.53253,
+                "y": 382.6386
+              },
+              {
+                "x": 889.5879,
+                "y": 670.0537
+              },
+              {
+                "x": 599.909,
+                "y": 670.61255
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 327.0,
+                "y": 233.5
+              },
+              {
+                "x": 571.0,
+                "y": 233.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "HAKO-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 285.8543,
+                "y": 729.2654
+              },
+              {
+                "x": 454.28827,
+                "y": 728.50226
+              },
+              {
+                "x": 454.14496,
+                "y": 894.8179
+              },
+              {
+                "x": 286.05606,
+                "y": 896.24805
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1081.0,
+                "y": 568.5
+              },
+              {
+                "x": 1281.5,
+                "y": 568.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "JPY 1930",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1102.0173,
+                "y": 892.96265
+              },
+              {
+                "x": 1102.0056,
+                "y": 727.9624
+              },
+              {
+                "x": 1267.0842,
+                "y": 727.9624
+              },
+              {
+                "x": 1266.862,
+                "y": 892.96265
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

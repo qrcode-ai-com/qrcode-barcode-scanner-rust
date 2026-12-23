@@ -411,6 +411,10 @@ The workflow [`demos.yml`](../../.github/workflows/demos.yml) runs this on
 [`pages.yml`](../../.github/workflows/pages.yml) runs it on the page it publishes on GitHub Pages,
 after each deployment.
 
+That page exists in seven languages. Both workflows also run
+[`test/languages.mjs`](../../examples/web-vite/test/languages.mjs), which opens each one and writes
+`languages.json`, and `scripts/check-demo-page.py --languages` judges that file.
+
 ## Run it in a notebook session
 
 A notebook host such as Binder starts a session from a public repository, with the package

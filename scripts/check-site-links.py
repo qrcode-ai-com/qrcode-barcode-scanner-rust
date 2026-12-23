@@ -164,6 +164,9 @@ NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml"
            "**/package-lock.json", "**/CHANGELOG.md",
            # Written by a script from pages that are checked.
            "examples/codepen/prefill.html",
+           # What the photos of the browser demo hold, written by examples/build-demos.py from docs/assets/scenes.
+           # scripts/check-demo-page.py --languages checks that each one opens the site in its language.
+           "examples/web-vite/pictures.json",
            # The recipe of the first image, kept as its record.
            "distribution/docker/Dockerfile",
            # The record of the published Joomla package. Its address of the publisher takes its language

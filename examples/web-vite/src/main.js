@@ -54,8 +54,8 @@ const unfold = () => {
 wide.addEventListener('change', unfold);
 unfold();
 
-// The large pictures lie beside the small ones of the gallery, wherever the page is served.
-const small = document.querySelector('[data-picture] img').src;
-const pictureUrl = (name, isSmall) => new URL(`${name}${isSmall ? '-thumb.webp' : '.jpg'}`, small).href;
+// Each large picture lies beside its small one, wherever the page is served.
+const small = new Map([...document.querySelectorAll('[data-picture]')].map((button) => [button.dataset.picture, button.querySelector('img').src]));
+const pictureUrl = (name, isSmall) => (isSmall ? small.get(name) : small.get(name).replace(/-thumb\.webp$/, '.jpg'));
 
 startPage({ engine: loadEngine(), pictureUrl, words, language: document.documentElement.lang });

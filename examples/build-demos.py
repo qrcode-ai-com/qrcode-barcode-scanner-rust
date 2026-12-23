@@ -15,6 +15,11 @@ place of a text, {{pictures.parcel.alt}}, and the CodePen demo gets the English 
     -> the gallery of examples/web-vite/index.html, with the hue each picture gives the page
     -> what each picture holds, with the exact text of its codes
     -> its formats section: one code of the pictures per family, with the text it holds
+    -> examples/web-vite/pictures.json: the addresses, the hue and the codes of each picture, which
+       index.html names as {{photos.parcel.small}}
+  docs/assets/scenes/fr         the pictures that exist in French, and so on for each language
+    -> examples/web-vite/public/scenes/fr, a copy, and `fr` in pictures.json. The page in French
+       shows them in place of the English ones
   docs/assets/readme/objects    the picture without a code, the last of the gallery
     -> the same folder and the same gallery, under the name coffee
   docs/assets/brand/mark-*.png  the logos of the languages
@@ -117,6 +122,45 @@ def scenes_of(folder):
     return sorted(scenes, key=lambda scene: scene["name"] != "parcel")
 
 
+def folders_of_languages():
+    """The folder of each language of the site but English, by its tag."""
+    named = [json.loads(path.read_text(encoding="utf-8"))["language"] for path in sorted((SITE / "texts").glob("*.json"))]
+    return {one["tag"]: one["folder"] for one in named if one["folder"]}
+
+
+def translated(folder, scenes):
+    """The pictures whose words are in the language of folder. Each holds the same formats as its
+    English one, in the same order, so that one page can show both."""
+    source = SCENES / folder
+    english = {scene["name"]: [code["symbology"] for code in scene["codes"]] for scene in scenes}
+    found = scenes_of(source)
+    for scene in found:
+        if scene["name"] not in english or [code["symbology"] for code in scene["codes"]] != english[scene["name"]]:
+            raise SystemExit(f"{source.relative_to(ROOT)}: {scene['name']} must hold the formats of the English picture, in their order")
+        for role in ("image", "thumbnail"):
+            if hashlib.sha256((source / scene[role]["file"]).read_bytes()).hexdigest() != scene[role]["sha256"]:
+                raise SystemExit(f"{source.relative_to(ROOT)}/{scene[role]['file']} is not the file its scenes.json describes")
+    return found
+
+
+def photos(scenes, folder, found):
+    """What the page says of each picture: its addresses, how it is known, its hue and its codes. A code
+    of the formats section also has the picture that is cut around it."""
+    said = {}
+    for scene in scenes:
+        name = scene["name"]
+        said[name] = {"large": f"/scenes/{folder}/{name}.jpg", "small": f"/scenes/{folder}/{name}-thumb.webp",
+                      "sha256": scene["image"]["sha256"], "hue": scene["hue"], "chroma": scene["chroma"],
+                      "codes": [code["text"] for code in scene["codes"]]}
+        cut = {shown[1]: f"/found/{found}{crop_name(shown)}" for _, shown in FAMILIES if shown[0] == name}
+        if cut:
+            said[name]["cut"] = cut
+        host = next((re.match(r"https?://([^/]+)", code["text"]) for code in scene["codes"] if code["text"].startswith("http")), None)
+        if host:
+            said[name]["host"] = host.group(1)
+    return said
+
+
 def without_code():
     """The picture that holds no code, as scenes_of gives the others, and its two files."""
     scene = dict(WITHOUT_CODE)
@@ -133,9 +177,9 @@ def gallery(scenes):
         name = scene["name"]
         rows.append(
             f'      <button type="button" class="picture" data-picture="{name}" data-name="{{{{pictures.{name}.name}}}}"\n'
-            f'        data-hue="{scene["hue"]}" data-chroma="{scene["chroma"]}" data-alt="{{{{pictures.{name}.alt}}}}"\n'
-            f'        data-sha256="{scene["image"]["sha256"]}" aria-pressed="false">\n'
-            f'        <img src="/scenes/{CURRENT}/{name}-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{{{pictures.{name}.label}}}}</span></button>')
+            f'        data-hue="{{{{photos.{name}.hue}}}}" data-chroma="{{{{photos.{name}.chroma}}}}" data-alt="{{{{pictures.{name}.alt}}}}"\n'
+            f'        data-sha256="{{{{photos.{name}.sha256}}}}" aria-pressed="false">\n'
+            f'        <img src="{{{{photos.{name}.small}}}}" alt="" width="480" height="320" decoding="async"><span>{{{{pictures.{name}.label}}}}</span></button>')
     return "\n".join(rows)
 
 
@@ -144,11 +188,11 @@ def samples(scenes):
     rows = []
     for scene in scenes:
         name = scene["name"]
-        held = "".join(f'<li><span>{{{{script.formats.{code["symbology"]}}}}}</span> <code>{html.escape(code["text"], quote=False)}</code></li>'
-                       for code in scene["codes"]) or "<li><span>{{script.none}}</span></li>"
+        held = "".join(f'<li><span>{{{{script.formats.{code["symbology"]}}}}}</span> <code>{{{{photos.{name}.codes.{at}}}}}</code></li>'
+                       for at, code in enumerate(scene["codes"])) or "<li><span>{{script.none}}</span></li>"
         rows.append(
             f'      <li><button type="button" class="again" data-scan-picture="{name}" aria-label="{{{{script.next.scan name=pictures.{name}.name}}}}">'
-            f'<img src="/scenes/{CURRENT}/{name}-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>\n'
+            f'<img src="{{{{photos.{name}.small}}}}" alt="" width="480" height="320" loading="lazy"></button>\n'
             f'        <div><h3>{{{{pictures.{name}.label}}}}</h3><p>{{{{pictures.{name}.about}}}}</p>'
             f'<ul>{held}</ul></div></li>')
     return "\n".join(rows)
@@ -160,22 +204,23 @@ def crop_name(shown):
 
 def families(scenes):
     """The formats section. The text under each picture is the one scenes.json says the code holds."""
-    held = {(scene["name"], code["symbology"]): code["text"] for scene in scenes for code in scene["codes"]}
+    held = {(scene["name"], code["symbology"]): at for scene in scenes for at, code in enumerate(scene["codes"])}
     rows = []
     for family, shown in FAMILIES:
         scene, symbology, _ = shown
-        text = html.escape(held[scene, symbology], quote=False)
         rows.append(
             f'      <li>\n        <figure data-scene="{scene}" data-symbology="{symbology}">'
-            f'<img src="/found/{crop_name(shown)}" alt="{{{{families.{family}.alt}}}}" width="{CROP[0]}" height="{CROP[1]}" loading="lazy">\n'
-            f'          <figcaption>{{{{script.formats.{symbology}}}}} <code>{text}</code></figcaption></figure>\n'
+            f'<img src="{{{{photos.{scene}.cut.{symbology}}}}}" alt="{{{{families.{family}.alt}}}}" width="{CROP[0]}" height="{CROP[1]}" loading="lazy">\n'
+            f'          <figcaption>{{{{script.formats.{symbology}}}}} <code>{{{{photos.{scene}.codes.{held[scene, symbology]}}}}}</code></figcaption></figure>\n'
             f'        <h3>{{{{families.{family}.name}}}}</h3><p>{{{{families.{family}.formats}}}}</p></li>')
     return "\n".join(rows)
 
 
-def cut_crops(folder):
+def cut_crops(folder, target_folder, names):
     for *_, shown in FAMILIES:
-        target = SITE / "public/found" / crop_name(shown)
+        if shown[0] not in names:
+            continue
+        target = target_folder / crop_name(shown)
         target.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["magick", str(folder / f"{shown[0]}.jpg"), "-crop", shown[2], "+repage",
                         "-resize", f"{CROP[0]}x{CROP[1]}!", "-strip", "-quality", "82", str(target)], check=True)
@@ -195,12 +240,11 @@ def site_page(scenes):
     first = scenes[0]["name"]
     every = [*scenes, without_code()[0]]
     text = between(text, "first-picture",
-                   f'        <img id="preview-image" src="/scenes/{CURRENT}/{first}.jpg" width="1500" height="1000" '
+                   f'        <img id="preview-image" src="{{{{photos.{first}.large}}}}" width="1500" height="1000" '
                    f'fetchpriority="high" alt="{{{{pictures.{first}.alt}}}}">', "examples/web-vite/index.html")
     text = between(text, "gallery", gallery(every), "examples/web-vite/index.html")
     text = between(text, "samples", samples(every), "examples/web-vite/index.html")
-    text = between(text, "families", families(scenes), "examples/web-vite/index.html")
-    return dated(text, "examples/web-vite/index.html")
+    return between(text, "families", families(scenes), "examples/web-vite/index.html")
 
 
 def style_sheet(scenes):
@@ -212,26 +256,26 @@ def style_sheet(scenes):
     return text
 
 
-def english(scenes):
-    """The English texts of the page. The description of each picture is the one of scenes.json."""
-    texts = json.loads((SITE / "texts/en.json").read_text(encoding="utf-8"))
+def described(tag, scenes):
+    """The texts of the page in one language. The description of each picture is the one of its scenes.json."""
+    texts = json.loads((SITE / f"texts/{tag}.json").read_text(encoding="utf-8"))
     for scene in scenes:
         if texts["pictures"].get(scene["name"], {}).get("alt") != scene["alt"]:
-            raise SystemExit(f"examples/web-vite/texts/en.json must describe the {scene['name']} picture as its source does: {scene['alt']}")
+            raise SystemExit(f"examples/web-vite/texts/{tag}.json must describe the {scene['name']} picture as its source does: {scene['alt']}")
     return texts
 
 
-def in_english(text, texts):
-    """The part of the page that the Pen shares, with its English texts, as examples/web-vite/pages.js
-    fills it in: [label](key) is a link of the texts or of addresses.json."""
+def in_english(text, texts, pictures):
+    """The part of the page that the Pen shares, with its English texts and pictures, as
+    examples/web-vite/pages.js fills it in: [label](key) is a link of the texts or of addresses.json."""
     links = {**json.loads((SITE / "addresses.json").read_text(encoding="utf-8")), **texts["links"]}
 
     def said(found):
-        value = texts
+        value = {**texts, "photos": pictures}
         for key in found.group(1).split("."):
             value = value[int(key)] if isinstance(value, list) else value[key]
         return re.sub(r"\[([^\]]+)\]\((\w+)\)", lambda link: f'<a href="{links[link.group(2)]}" rel="noopener" target="_blank">{link.group(1)}</a>',
-                      html.escape(value, quote=False).replace('"', "&quot;"))
+                      html.escape(str(value), quote=False).replace('"', "&quot;"))
 
     text = re.sub(r"\{\{([\w.]+)\}\}", said, text)
     if "{{" in text:
@@ -239,13 +283,13 @@ def in_english(text, texts):
     return text
 
 
-def pen_page(site, texts):
+def pen_page(site, texts, pictures):
     """The Pen's page: its own text around the shared header and scanner, in English. A Pen has no
     folder for pictures, so script.js gives each one its address, and the logo travels in the page."""
     shared = re.search(r"<!-- shared:.*?-->\n(.*?)<!-- /shared -->", site, re.S).group(1)
     # The Pen has no page in another language to lead to.
     shared = re.sub(r"[ \t]*<!-- languages -->.*?<!-- /languages -->\n", "", shared, flags=re.S)
-    shared = in_english(shared, texts)
+    shared = in_english(shared, texts, pictures)
     logo = base64.b64encode((SITE / "public/logo.png").read_bytes()).decode("ascii")
     shared = shared.replace('src="/logo.png"', f'src="data:image/png;base64,{logo}"')
     shared = re.sub(r'<img (id="preview-image" )?src="/scenes/[^"]+"', lambda found: f'<img {found.group(1) or ""}crossorigin="anonymous"', shared)
@@ -276,7 +320,7 @@ def pen_script(engine, texts):
 
 def outputs():
     scenes = scenes_of(SCENES)
-    texts = english([*scenes, without_code()[0]])
+    texts = described("en", [*scenes, without_code()[0]])
     pictures = {name: (SCENES / name).read_bytes() for scene in scenes
                 for name in (f"{scene['name']}.jpg", f"{scene['name']}-thumb.webp")}
     pictures.update(without_code()[1])
@@ -287,6 +331,18 @@ def outputs():
     for mark in MARKS:
         for theme in ("light", "dark"):
             files[SITE / f"public/marks/{mark}-{theme}.png"] = (ROOT / f"docs/assets/brand/{mark}-{theme}.png").read_bytes()
+    shown = {"en": photos([*scenes, without_code()[0]], CURRENT, "")}
+    for tag, folder in folders_of_languages().items():
+        own = translated(folder, scenes)
+        described(tag, own)
+        shown[tag] = photos(own, folder, f"{folder}/")
+        files.update({SITE / "public/scenes" / folder / scene[role]["file"]: (SCENES / folder / scene[role]["file"]).read_bytes()
+                      for scene in own for role in ("image", "thumbnail")})
+    files[SITE / "pictures.json"] = (json.dumps(shown, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    missing = [path for one in shown.values() for scene in one.values() for path in scene.get("cut", {}).values()
+               if not (SITE / f"public{path}").exists()]
+    if missing:
+        raise SystemExit(f"examples/web-vite/public has no {missing[0]}: run python3 examples/build-demos.py --crops")
     site = site_page(scenes)
     files[SITE / "index.html"] = site.encode("utf-8")
     files[SITE / "src/style.css"] = files[PEN / "style.css"] = style_sheet(scenes).encode("utf-8")
@@ -295,7 +351,7 @@ def outputs():
         raise SystemExit(f"examples/codepen/src/engine.js must take its pictures from {PUBLISHED}")
     files[PEN / "src/engine.js"] = engine.encode("utf-8")
     files[PEN / "script.js"] = pen_script(engine, texts).encode("utf-8")
-    files[PEN / "index.html"] = pen_page(site, texts).encode("utf-8")
+    files[PEN / "index.html"] = pen_page(site, texts, shown["en"]).encode("utf-8")
     return files
 
 
@@ -305,7 +361,9 @@ def main():
     parser.add_argument("--crops", action="store_true")
     args = parser.parse_args()
     if args.crops:
-        cut_crops(SCENES)
+        cut_crops(SCENES, SITE / "public/found", [shown[0] for _, shown in FAMILIES])
+        for folder in folders_of_languages().values():
+            cut_crops(SCENES / folder, SITE / "public/found" / folder, [scene["name"] for scene in scenes_of(SCENES / folder)])
     files = outputs()
     frozen = frozen_problems()
     stale = [path for path, content in files.items() if not path.exists() or path.read_bytes() != content]

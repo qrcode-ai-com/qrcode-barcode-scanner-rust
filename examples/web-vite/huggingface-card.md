@@ -21,7 +21,7 @@ tags:
 
 # Scan a QR code or barcode from an image
 
-The page scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. Every QR code and barcode is outlined on the image, with a card for its format and its exact text. The image stays on your device: a WebAssembly module reads it in your browser.
+The page scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. Every QR code and barcode is outlined on the image, with a card for its format and its exact text. The image stays on your device: a WebAssembly module reads it in your browser. The button at the top of the page changes its language: English, French, German, Spanish, Brazilian Portuguese, Italian or Japanese.
 
 The parcel picture holds a QR code, `https://qrc-ai.com/76xMa`, and a Code 128 barcode, `STOCK-4827`.
 

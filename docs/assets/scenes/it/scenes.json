@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Una cassetta di limoni pronta da spedire",
+      "alt": "Un pacco giallo visto dall’alto su un tavolo giallo, chiuso con nastro blu cobalto; l’etichetta di spedizione porta un QR code blu su giallo e un largo codice a barre, accanto a una cassetta di limoni aperta.",
+      "dominant_color": "#f3c021",
+      "score": 73,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 251844,
+        "sha256": "6119df7a0f63e4390f05c48688f9aee24a9c7e6543d01a835c6b708b005f8641"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24242,
+        "sha256": "ee60882bb6cb7b42072c4dba665ad1e4fbb1c72fe334ea9020555122c2715a77"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 684.6963,
+                "y": 286.47284
+              },
+              {
+                "x": 962.1552,
+                "y": 303.67252
+              },
+              {
+                "x": 947.0697,
+                "y": 577.03815
+              },
+              {
+                "x": 668.31433,
+                "y": 560.3908
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 301.0,
+                "y": 673.5
+              },
+              {
+                "x": 782.5,
+                "y": 673.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "La locandina di una sera al porto",
+      "alt": "La locandina incorniciata di un concerto su una parete di piastrelle viola bagnata, di notte: un’onda di vetro colorato davanti a un sole al tramonto, un grande QR code per i biglietti e riflessi rosa al neon sulla strada.",
+      "dominant_color": "#541591",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 286285,
+        "sha256": "f1c05774c400f80824950d7b4312c80162b0886afcb4cd1f8e5c821cbfa64006"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23624,
+        "sha256": "0510c89681f53716f1df0e44a03440dd67d7eda9232e7660e84f01ee20ed9ba8"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 461.96365,
+                "y": 581.22217
+              },
+              {
+                "x": 782.76917,
+                "y": 581.19885
+              },
+              {
+                "x": 782.4899,
+                "y": 902.0531
+              },
+              {
+                "x": 464.11783,
+                "y": 902.89856
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Il cartoncino del menù sul tavolino di un bar",
+      "alt": "Un cartoncino da tavolo arancione con un grande QR code marrone sul tavolino soleggiato di un bar, accanto a un cappuccino, un cornetto e un ranuncolo arancione in un vaso ambrato; sul cartoncino si legge «Scopri il menù».",
+      "dominant_color": "#f07f20",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 225921,
+        "sha256": "bebf9c06e6f411d90a264e13e0991fbd69fb48aa4c41dbee0eb91c93247c65a4"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23286,
+        "sha256": "32d265ffa613d3fcd484a0a4fc35a16506f66454a90d79b9cf1cefa86bc39579"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT/crea-qr-code",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 282.63263,
+                "y": 327.72275
+              },
+              {
+                "x": 674.8346,
+                "y": 323.6516
+              },
+              {
+                "x": 690.1495,
+                "y": 711.7033
+              },
+              {
+                "x": 299.01917,
+                "y": 725.57
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinque codici su un banco del mercato",
+      "alt": "Un banco del mercato verde foglia visto dall’alto, con lime, basilico, asparagi, una lattuga e un ravanello attorno a cinque codici: un codice a barre sull’etichetta dei lime, un QR code sul cartellino del pesto, un Data Matrix sul cartoncino rosso del basilico, e un secondo codice a barre e un codice Aztec sullo scontrino.",
+      "dominant_color": "#90af3d",
+      "score": 69,
+      "grade": "acceptable",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288401,
+        "sha256": "761a930f02ae91927f9014483d5f239d7c798d213c7da1e89c5906e1f09456b7"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24028,
+        "sha256": "b8d278ca72876ef2908884eea3e831906f9d444e4fac25ab7c0233272848ba5b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 600.97845,
+                "y": 382.5196
+              },
+              {
+                "x": 889.11957,
+                "y": 383.05133
+              },
+              {
+                "x": 889.5798,
+                "y": 670.06
+              },
+              {
+                "x": 599.84546,
+                "y": 670.6754
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 326.0,
+                "y": 210.5
+              },
+              {
+                "x": 571.0,
+                "y": 210.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CASSETTA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 285.9005,
+                "y": 729.3289
+              },
+              {
+                "x": 454.25943,
+                "y": 728.381
+              },
+              {
+                "x": 454.1261,
+                "y": 894.8448
+              },
+              {
+                "x": 285.8296,
+                "y": 896.3294
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1081.0,
+                "y": 568.5
+              },
+              {
+                "x": 1281.5,
+                "y": 568.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "PAGATO 14,50",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1102.0173,
+                "y": 892.96265
+              },
+              {
+                "x": 1102.0056,
+                "y": 727.9624
+              },
+              {
+                "x": 1267.0842,
+                "y": 727.9624
+              },
+              {
+                "x": 1266.862,
+                "y": 892.96265
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

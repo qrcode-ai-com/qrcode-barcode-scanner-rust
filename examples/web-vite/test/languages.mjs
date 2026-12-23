@@ -3,9 +3,10 @@
 //   node languages.mjs URL OUT_DIR [--channel NAME] [--social]
 //
 // The languages are the files of ../texts. Each page is opened by a browser that asks for another
-// language, scans the parcel by itself, is given the picture without a code and a file that is no
+// language, scans the parcel by itself, then every picture of its gallery, is given a file that is no
 // image, and copies a text. OUT_DIR/languages.json then holds, for each page, its head, its links,
-// its texts, what it said at each step and what did not fit at 1280, 390 and 320 pixels. It judges
+// its texts, the codes of each picture next to those it announces, the pictures it fetched, what it
+// said at each step and what did not fit at 1280, 390 and 320 pixels. It judges
 // nothing: scripts/check-demo-page.py --languages does. --social also writes the picture that a
 // shared link shows, one for each language but English. Run it from a project that installed
 // Playwright.
@@ -88,6 +89,8 @@ try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: tag === 'en' ? 'fr-FR' : 'en-US', reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.addInitScript(clipboard());
+    const fetched = new Set();
+    page.on('request', (request) => { if (/\.(jpg|webp|png|svg)$/.test(new URL(request.url()).pathname)) fetched.add(request.url().replace(new URL('./', url).href, '')); });
     const answer = await page.goto(opened);
     const row = { tag, opened, status: answer.status() };
     const raw = await answer.text();
@@ -102,10 +105,16 @@ try {
     row.copied = await page.textContent('#notice');
 
     const count = () => page.evaluate(() => Number(document.getElementById('result').dataset.scan));
-    let before = await count();
-    await page.click('.gallery [data-picture="coffee"]');
-    const none = await lastScan(page, before);
-    row.none = { state: none.state, summary: none.summary, next: await page.evaluate(() => document.getElementById('result').innerText) };
+    let before;
+    row.pictures = {};
+    for (const name of await page.evaluate(() => [...document.querySelectorAll('.gallery [data-picture]')].map((node) => node.dataset.picture))) {
+      before = await count();
+      await page.click(`.gallery [data-picture="${name}"]`);
+      const one = await lastScan(page, before);
+      row.pictures[name] = { codes: one.report ? codesOf(one.report) : [], alt: await page.getAttribute('#preview-image', 'alt'),
+        announced: await page.$$eval(`[data-scan-picture="${name}"] + div code`, (nodes) => nodes.map((node) => node.textContent)) };
+      if (name === 'coffee') row.none = { state: one.state, summary: one.summary };
+    }
     before = await count();
     await page.setInputFiles('#file', { name: 'notes.png', mimeType: 'image/png', buffer: Buffer.from('no image here') });
     const refused = await lastScan(page, before);
@@ -119,6 +128,14 @@ try {
     row.menu = await page.evaluate(() => ({ reached: document.activeElement.closest('#languages') !== null,
       links: [...document.querySelectorAll('#languages a')].map((node) => ({ text: node.textContent.trim(), lang: node.lang, href: node.href, current: node.getAttribute('aria-current') })) }));
     await page.keyboard.press('Escape');
+
+    // The pictures further down are fetched when they come near the window.
+    await page.evaluate(async () => {
+      for (const picture of document.images) { picture.scrollIntoView(); await picture.decode().catch(() => {}); }
+      window.scrollTo(0, 0);
+    });
+    row.undrawn = await page.$$eval('img', (nodes) => nodes.filter((node) => !node.hidden && node.naturalWidth === 0).map((node) => node.src));
+    row.fetched = [...fetched].sort();
 
     row.misfits = {};
     for (const width of [1280, 390, 320]) {

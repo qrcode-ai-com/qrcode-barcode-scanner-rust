@@ -71,14 +71,14 @@
     "parcel": {
       "label": "Colis",
       "name": "la photo du colis",
-      "alt": "Un colis jaune vu de dessus sur un bureau jaune, fermé par un ruban adhésif bleu cobalt. Son étiquette porte un QR code bleu sur fond jaune et un large code-barres, à côté d’une boîte de citrons ouverte.",
-      "about": "L’étiquette d’un colis de citrons d’hiver, imprimée en anglais. Le QR code est un lien court vers QR Code AI, le code-barres une référence de stock."
+      "alt": "Un colis jaune vu de dessus sur un bureau jaune, fermé par un ruban adhésif bleu cobalt ; son étiquette porte un QR code bleu sur fond jaune et un large code-barres, à côté d’une cagette de citrons ouverte.",
+      "about": "L’étiquette d’un colis de citrons d’hiver. Le QR code ouvre le site QR Code AI, le code-barres contient la référence de stock."
     },
     "concert": {
       "label": "Concert",
       "name": "la photo de l’affiche",
-      "alt": "Une affiche de concert encadrée sur un mur de carreaux violets, la nuit, sous la pluie : une vague de verre coloré devant un soleil couchant, un grand QR code pour les billets, et les reflets roses des néons dans la rue.",
-      "about": "Une affiche de concert dans la rue. À côté des mots « Tickets here » (les billets, c’est ici), le QR code ouvre le scanner QR code."
+      "alt": "Une affiche de concert encadrée sur un mur violet carrelé et mouillé, la nuit : une vague de verre coloré devant un soleil couchant, un grand QR code pour les billets et des reflets de néon rose dans la rue.",
+      "about": "Une affiche de concert dans la rue. À côté de « Réservez ici », un grand QR code ouvre le site QR Code AI."
     },
     "drink": {
       "label": "Canette",
@@ -89,8 +89,8 @@
     "cafe": {
       "label": "Café",
       "name": "la photo du café",
-      "alt": "Un chevalet orange avec un grand QR code brun sur une table de café au soleil, près d’un café au lait, d’un croissant et d’une renoncule orange dans un vase ambré. On y lit en anglais « Scan for the menu ».",
-      "about": "Un chevalet de table qui dit « Scan for the menu » (scannez pour voir la carte). Son QR code ouvre le générateur de QR code."
+      "alt": "Un chevalet orange avec un grand QR code brun sur une table de café au soleil, à côté d’un café crème, d’un croissant et d’une renoncule orange dans un vase ambré ; on y lit « Scannez pour voir la carte ».",
+      "about": "Un chevalet de table qui dit « Scannez pour voir la carte ». Son QR code ouvre le site QR Code AI."
     },
     "boarding": {
       "label": "Avion",
@@ -113,7 +113,7 @@
     "market": {
       "label": "Marché",
       "name": "la photo du marché",
-      "alt": "Une table de marché vert tendre vue de dessus, avec des citrons verts, du basilic, des asperges, une laitue et un radis autour de cinq codes : un code-barres sur une étiquette de citrons verts, un QR code sur une étiquette de pesto, un Data Matrix sur une fiche rouge de basilic, puis un second code-barres et un code Aztec sur un ticket de caisse.",
+      "alt": "Une table de marché vert tendre vue de dessus, avec des citrons verts, du basilic, des asperges, une sucrine et un radis autour de cinq codes : un code-barres sur une étiquette de citrons verts, un QR code sur une étiquette de pesto, un Data Matrix sur une carte rouge de basilic, un second code-barres et un code Aztec sur un ticket.",
       "about": "Cinq codes sur une seule photo : deux étiquettes, une fiche de cagette et un ticket de caisse."
     },
     "coffee": {

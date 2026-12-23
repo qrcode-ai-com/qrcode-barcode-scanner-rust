@@ -5,6 +5,8 @@
 //   texts/fr.json    the texts of one language, its links to QR Code AI and its folder. `script`
 //                    holds what src/page.js says while it runs.
 //   addresses.json   the other links, the same in every language.
+//   pictures.json    the pictures of each language, as {{photos.parcel.small}}, written by
+//                    ../build-demos.py. A picture that a language does not have is the English one.
 //
 // English is served at the address of the site, every other language in a folder of its own: fr/,
 // de/. Each page is whole in its HTML, before any script runs. In a text, [label](key) is a link of
@@ -16,7 +18,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LANGUAGES = ['en', 'fr', 'ja'];
+const LANGUAGES = ['en', 'fr', 'de', 'es', 'pt-BR', 'it', 'ja'];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.
 const NINE = ['home', 'qr_scanner', 'bc_scanner', 'qr_app', 'bc_app', 'qr_create', 'bc_create', 'qr_guides', 'bc_guides'];
@@ -103,17 +105,18 @@ function readAll(root) {
 
 // The page in one language. relative: the build does not know its address, so a link names the file
 // of the other page and not its folder, which some hosts do not open.
-function pageIn(template, texts, all, addresses, relative) {
+function pageIn(template, texts, all, addresses, pictures, relative) {
   const { language, links } = texts;
+  const shown = { ...texts, photos: { ...pictures.en, ...pictures[language.tag] } };
   const root = language.folder === '' ? '' : '../';
   const used = new Set();
   const addressOf = ({ folder }) => `${SITE}${folder === '' ? '' : `${folder}/`}`;
   const cardOf = ({ folder }) => `${SITE}social-card${folder === '' ? '' : `-${folder}`}.jpg`;
   const text = (path) => {
-    const value = path.split('.').reduce((part, key) => part?.[key], texts);
-    if (typeof value !== 'string') throw new Error(`texts/${language.tag}.json holds no ${path}, and the page shows it`);
+    const value = path.split('.').reduce((part, key) => part?.[key], shown);
+    if (value === undefined || isObject(value)) throw new Error(`${path.startsWith('photos.') ? 'pictures.json' : `texts/${language.tag}.json`} holds no ${path}, and the page shows it`);
     used.add(path);
-    return value;
+    return String(value);
   };
   const link = (key, label) => {
     if (key.startsWith('#')) return `<a href="${key}">${label}</a>`;
@@ -188,10 +191,9 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
   const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language) };
   const filled = template
     .replace(/\{\{> ([\w-]+)\}\}/g, (_, name) => blocks[name]())
-    // {{next.scan name=pictures.parcel.name}} puts another text of the language in place of {name},
-    // and {{script.open host='qrc-ai.com'}} what stands between the quotes.
-    .replace(/\{\{([\w.-]+)(?: (\w+)=(?:'([^']*)'|([\w.-]+)))?\}\}/g, (_, path, name, said, other) => computed[path]
-      ?? (name ? html(path).replace(`{${name}}`, () => (said === undefined ? html(other) : escaped(said))) : html(path)));
+    // {{next.scan name=pictures.parcel.name}} puts another text in place of {name}.
+    .replace(/\{\{([\w.-]+)(?: (\w+)=([\w.-]+))?\}\}/g, (_, path, name, other) => computed[path]
+      ?? (name ? html(path).replace(`{${name}}`, () => html(other)) : html(path)));
   if (filled.includes('{{')) throw new Error(`index.html holds a place that pages.js does not know: ${filled.slice(filled.indexOf('{{')).slice(0, 60)}`);
 
   const given = new Set(['language.tag', 'language.folder', 'language.site', 'language.og', 'language.name', 'language.label']);
@@ -222,8 +224,8 @@ export function languagePages() {
   const template = () => readFileSync(join(root, 'index.html'), 'utf8');
   const pages = () => {
     const all = readAll(root);
-    const addresses = JSON.parse(readFileSync(join(root, 'addresses.json'), 'utf8'));
-    return new Map(all.map((texts) => [texts.language.folder, (html) => pageIn(html, texts, all, addresses, base === '' || base === './')]));
+    const [addresses, pictures] = ['addresses.json', 'pictures.json'].map((name) => JSON.parse(readFileSync(join(root, name), 'utf8')));
+    return new Map(all.map((texts) => [texts.language.folder, (html) => pageIn(html, texts, all, addresses, pictures, base === '' || base === './')]));
   };
   const folders = readAll(root).map(({ language }) => language.folder);
   const files = new Map(folders.filter((folder) => folder !== '').map((folder) => {
@@ -256,7 +258,7 @@ export function languagePages() {
       });
     },
     handleHotUpdate({ file, server }) {
-      if (file.startsWith(join(root, 'texts')) || file === join(root, 'addresses.json')) server.ws.send({ type: 'full-reload' });
+      if (file.startsWith(join(root, 'texts')) || ['addresses.json', 'pictures.json'].some((name) => file === join(root, name))) server.ws.send({ type: 'full-reload' });
     },
   };
 }

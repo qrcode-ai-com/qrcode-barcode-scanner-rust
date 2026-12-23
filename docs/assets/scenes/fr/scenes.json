@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Une boîte de citrons prête à partir",
+      "alt": "Un colis jaune vu de dessus sur un bureau jaune, fermé par un ruban adhésif bleu cobalt ; son étiquette porte un QR code bleu sur fond jaune et un large code-barres, à côté d’une cagette de citrons ouverte.",
+      "dominant_color": "#f3c021",
+      "score": 73,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 249804,
+        "sha256": "b85977bcc65dee19ee0dd55e654bb0d0c0533abb0d9422fd20233a07526c07cb"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23988,
+        "sha256": "3434972f81cc718b5800ca67a73d7c461e2b41b54e194998c59be0109234c676"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 684.7644,
+                "y": 286.5502
+              },
+              {
+                "x": 961.56726,
+                "y": 303.9241
+              },
+              {
+                "x": 947.2028,
+                "y": 577.46515
+              },
+              {
+                "x": 668.2944,
+                "y": 560.4114
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 301.0,
+                "y": 673.5
+              },
+              {
+                "x": 782.5,
+                "y": 673.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "L’affiche d’un soir sur le port",
+      "alt": "Une affiche de concert encadrée sur un mur violet carrelé et mouillé, la nuit : une vague de verre coloré devant un soleil couchant, un grand QR code pour les billets et des reflets de néon rose dans la rue.",
+      "dominant_color": "#541590",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 285674,
+        "sha256": "73d4f9602fcba152507998e2bfb60d30a821b648d24c54ae7a4c4d8f978a9709"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23592,
+        "sha256": "78326e5b6af275aaedbdfac4152a489137c1b8d712c43d459294122117ecbfc6"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 461.7438,
+                "y": 581.145
+              },
+              {
+                "x": 782.6027,
+                "y": 581.3613
+              },
+              {
+                "x": 781.9852,
+                "y": 900.52515
+              },
+              {
+                "x": 463.9756,
+                "y": 903.08356
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Un chevalet de menu sur une table de café",
+      "alt": "Un chevalet orange avec un grand QR code brun sur une table de café au soleil, à côté d’un café crème, d’un croissant et d’une renoncule orange dans un vase ambré ; on y lit « Scannez pour voir la carte ».",
+      "dominant_color": "#f07f20",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 228228,
+        "sha256": "767bfe330a3d886c01a5961f5396616e904da050b4317a4e1ed3538633aef7e5"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23860,
+        "sha256": "b6bee932cba23637d91de8e602d6d3b3e88f084bd35f3910de5a6d749f5116af"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 282.50458,
+                "y": 327.65442
+              },
+              {
+                "x": 674.841,
+                "y": 323.64478
+              },
+              {
+                "x": 690.1025,
+                "y": 711.64355
+              },
+              {
+                "x": 299.02588,
+                "y": 725.5628
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinq codes sur une table de marché",
+      "alt": "Une table de marché vert tendre vue de dessus, avec des citrons verts, du basilic, des asperges, une sucrine et un radis autour de cinq codes : un code-barres sur une étiquette de citrons verts, un QR code sur une étiquette de pesto, un Data Matrix sur une carte rouge de basilic, un second code-barres et un code Aztec sur un ticket.",
+      "dominant_color": "#90af3d",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288462,
+        "sha256": "6efdb62cb01ab0662e361f7cb646470af7d4256c8772c4dcab2525caf17832b6"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24364,
+        "sha256": "d0723e93af03598a7fb9a4c28440fa8d12108ec91a07279f6f1aa22e8a60fbf8"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 600.9721,
+                "y": 382.5267
+              },
+              {
+                "x": 889.5106,
+                "y": 382.66064
+              },
+              {
+                "x": 889.62964,
+                "y": 670.01154
+              },
+              {
+                "x": 599.8866,
+                "y": 670.6348
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 326.0,
+                "y": 210.5
+              },
+              {
+                "x": 571.0,
+                "y": 210.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CAGETTE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 285.89474,
+                "y": 729.4086
+              },
+              {
+                "x": 454.28848,
+                "y": 728.2808
+              },
+              {
+                "x": 454.1449,
+                "y": 894.8294
+              },
+              {
+                "x": 286.07593,
+                "y": 896.2964
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1081.0,
+                "y": 568.5
+              },
+              {
+                "x": 1281.5,
+                "y": 568.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "PAYE 14,50",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1102.0173,
+                "y": 892.96265
+              },
+              {
+                "x": 1102.0056,
+                "y": 727.9624
+              },
+              {
+                "x": 1267.0842,
+                "y": 727.9624
+              },
+              {
+                "x": 1266.862,
+                "y": 892.96265
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

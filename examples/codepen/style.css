@@ -391,7 +391,7 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   h1 { font-size: min(1.875rem, 8.2vw); }
   :lang(ja) h1 { font-size: min(1.75rem, 7vw); }
   .segments { max-width: 100%; }
-  .segments span { padding-inline: clamp(0.5rem, 3.4vw, 0.9375rem); }
+  .segments span { padding-inline: clamp(0.5rem, 3.4vw, 0.9375rem); font-size: clamp(0.8125rem, 4vw, 0.9375rem); }
   .brand strong { font-size: 0.9375rem; line-height: 1.2; }
   .site { gap: 0.5rem; padding-block: 0.625rem; }
   /* A phone has room for the globe alone: its name stays for a screen reader. */
