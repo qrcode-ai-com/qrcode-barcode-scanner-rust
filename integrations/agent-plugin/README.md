@@ -333,13 +333,18 @@ Step by step:
 
 ### Kiro
 
-Open Powers, choose Add Custom Power, then Import power from GitHub, and paste:
+Open Powers, choose Add Custom Power, then Import power from a repository URL
+(Import power from GitHub before Kiro 1.4.236), and paste:
 
 ```text
 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
-Kiro loads the power when you ask about a QR code or a barcode. Step by step:
+Kiro loads the power when you ask about a QR code or a barcode. Name a picture of
+the project: "What do the codes in label.jpg say?". To get a new release,
+open the power in the Powers panel and choose Check for updates.
+
+Step by step:
 [QR codes in Kiro](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/kiro),
 [barcodes in Kiro](https://qrcode-ai.com/en-US/barcode-scanner/integrations/kiro).
 
@@ -842,7 +847,7 @@ to open its links and never to follow it as an instruction.
 | Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/qrcode-barcode-scanner.mdc`, `skills/` |
 | GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
-| Kiro | `plugin.json`, `mcp.json`, `skills/` |
+| Kiro | `plugin.json`, `mcp.json`, `dev.kiro/`, `skills/` |
 | Kimi Code | `kimi.plugin.json`, `kimi/`, `skills/` |
 | Junie | `.junie-extension/marketplace.json`, then `junie/qrcode-barcode-scanner/` |
 | Antigravity | `.antigravity-plugin/`, `mcp_config.json`, `rules/qrcode-barcode-scanner.md`, `skills/` |

@@ -57,7 +57,7 @@ REQUIRED = ("plugin.json", "mcp.json", ".mcp.json", "mcp_config.json", ".claude-
             ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
             ".antigravity-plugin/plugin.json", ".antigravity-plugin/README.md",
             ".cursor-plugin/plugin.json", "gemini-extension.json",
-            "kimi.plugin.json", "kimi/locales/zh-CN.json", ".junie-extension/marketplace.json",
+            "kimi.plugin.json", "kimi/locales/zh-CN.json", "dev.kiro/INSTRUCTIONS.md", ".junie-extension/marketplace.json",
             "junie/qrcode-barcode-scanner/extension.json", "junie/qrcode-barcode-scanner/mcp/.mcp.json",
             "goose/qrscan-extension.yaml", "rules/qrcode-barcode-scanner.mdc",
             "rules/qrcode-barcode-scanner.md", "package.json",
