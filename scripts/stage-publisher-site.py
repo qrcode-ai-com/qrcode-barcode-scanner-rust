@@ -15,6 +15,8 @@ at REV, read from git and never from the working tree:
     robots.txt, and sitemap.xml with the site's pages, their translations and the demo,
     and the pages of site.json's `beside`, which other repositories serve under this origin;
   - the file that proves the site to Google Search Console, named by `search_console` in site.json,
+  - the public key of IndexNow, `index_now` in site.json: scripts/index-now.py names it when it tells
+    the search engines which pages changed,
     with the one line Google asks for. It is not a page: no page rule reads it, and the sitemap
     leaves it out;
   - REPOSITORY.md as README.md, mirror/ as .github/workflows/, the engine's LICENSE, `.nojekyll`;
@@ -88,6 +90,7 @@ CARD_SIZE = (1200, 630)
 HEAVIEST_PICTURE = 100_000
 HEAVIEST_CARD = 130_000  # the social preview: apps fetch it, a reader of the site never does
 PROOF = re.compile(r"google[0-9a-f]{16}\.html")
+INDEX_NOW = re.compile(r"[0-9a-f]{32}")
 
 
 def sha256(data):
@@ -208,6 +211,14 @@ def search_console(config):
     if not isinstance(name, str) or not PROOF.fullmatch(name):
         raise Refused(f"site.json names {name!r} as the proof file of Search Console")
     return name, f"google-site-verification: {name}".encode()
+
+
+def index_now(config):
+    """The key file of IndexNow: its name, and the key. The protocol makes the key public."""
+    key = config.get("index_now")
+    if not isinstance(key, str) or not INDEX_NOW.fullmatch(key):
+        raise Refused(f"site.json names {key!r} as the key of IndexNow")
+    return f"{key}.txt", key.encode()
 
 
 def archive_name(skill):
@@ -705,6 +716,8 @@ def staged(revision, archive, root=ROOT):
     files["sitemap.xml"] = sitemap(config).encode()
     proof, line = search_console(config)
     files[proof] = line
+    key_file, key = index_now(config)
+    files[key_file] = key
     files["assets/site.css"] = source["site.css"]
     files["README.md"] = source["REPOSITORY.md"]
     for path, data in source.items():
@@ -901,6 +914,10 @@ def self_test(archive):
             refused("a missing proof file", lambda: verify(unproved), f"missing {proof}")
             for name in (None, "proof.html", "google1c3adbfccfc79ecd.html/../x"):
                 refused(f"{name!r} as a proof file", lambda: search_console({"search_console": name}), "as the proof file")
+            if (good / f"{config['index_now']}.txt").read_text() != config["index_now"]:
+                failures.append("the key file of IndexNow does not hold the key")
+            for key in (None, "", "../x", config["index_now"] + "\n"):
+                refused(f"{key!r} as the key of IndexNow", lambda: index_now({"index_now": key}), "as the key of IndexNow")
             swapped = copy("swapped")
             published = swapped / ".well-known/agent-skills" / archive_name(skill)
             published.write_bytes(published.read_bytes() + b"\0")

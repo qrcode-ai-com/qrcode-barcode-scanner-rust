@@ -6,6 +6,7 @@
   "product": "QR Code & Barcode Scanner",
   "canonical_urls": true,
   "search_console": "google1c3adbfccfc79ecd.html",
+  "index_now": "9e1780671ff8d6c8f8c7a1bb6d5a2ca5",
   "card_alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
   "demo": {
     "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
