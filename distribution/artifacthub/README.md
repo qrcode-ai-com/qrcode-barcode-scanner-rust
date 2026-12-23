@@ -9,7 +9,7 @@
 
 # Artifact Hub listing
 
-This folder prepares the Artifact Hub listing of the container image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`, versions 0.11.0, 0.12.0, 0.12.1, 0.12.2, 0.12.3, 0.13.0, 0.14.0 and 0.14.1. Artifact Hub reads a container listing from the annotations of an image index, and from a small metadata file stored in the same registry repository. Nothing here rebuilds an image: each listing names the two published platform manifests of its version by digest. The 0.11.0 listing is live on [Artifact Hub](https://artifacthub.io/packages/container/qrcode-barcode-scanner/qrcode-barcode-scanner).
+This folder prepares the Artifact Hub listing of the container image `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`, versions 0.11.0, 0.12.0, 0.12.1, 0.12.2, 0.12.3, 0.13.0, 0.14.0 and 0.14.1. Artifact Hub reads a container listing from the annotations of an image index, and from a small metadata file stored in the same registry repository. Nothing here rebuilds an image: each listing names the two published platform manifests of its version by digest. The listing is live on [Artifact Hub](https://artifacthub.io/packages/container/qrcode-barcode-scanner/qrcode-barcode-scanner).
 
 The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) let you try the engine in a browser first. To run the image with a mounted file, read the [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker).
 
@@ -136,13 +136,13 @@ The picture shows the three steps of the container route: choose the version and
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
-The picture is a recorded scan of a parcel that holds a QR code and a Code 128 barcode. Both come back in the same report, each with its format, its exact text and the place where the engine measured it.
+The picture is one recorded scan of a market table. The five codes come back in the same report, each with its format, its exact text and the place where the engine measured it.
 
 ## What it reads
 

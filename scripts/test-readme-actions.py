@@ -363,7 +363,7 @@ class ReadmeActions(unittest.TestCase):
         pictures = [url for url in pictures if '/docs/assets/actions/' not in url]
         readme = (ROOT / 'distribution/artifacthub/README.md').read_text()
         self.assertEqual([url.split('/')[-1].split('?')[0] for url in pictures],
-                         ['banner-container-light.gif', 'journey-containers-light.gif', 'examples-mixed-light.png',
+                         ['banner-container-light.gif', 'five-codes-light.jpg', 'journey-containers-light.gif',
                           'formats-light.gif', 'runtimes-light.png'])
         for url in pictures:
             # The same address and hash as the light variant of the folder README.
