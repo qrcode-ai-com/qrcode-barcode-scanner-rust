@@ -77,8 +77,8 @@ why = "Written from the built command by scripts/prepare-release.py."
 paths = ["spec/examples/*.json"]
 
 [[frozen]]
-why = "Written by scripts/readme-media.py, with the record of that run."
-paths = ["docs/assets/readme/scan-results.json", "docs/assets/readme/README.md"]
+why = "Names the version that read each object and the tags whose README shows a picture."
+paths = ["docs/assets/readme/README.md"]
 
 [[frozen]]
 why = "The reports behind the README pictures, with the version that returned them."
