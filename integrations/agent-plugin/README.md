@@ -76,17 +76,6 @@ values from one scan:
     </picture>
   </a>
 </p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-No code to test with? Make one with the
-[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
-[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save it as
-PNG in your project and ask your agent to read it. For a pair like the one above,
-encode a web address with the
-[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
-and a stock number with the
-[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
-
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
@@ -115,6 +104,59 @@ How do I give my coding agent this QR code and barcode scanner, and which folder
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+<!-- /qrcode-ai-readme-media:v1 -->
+
+## Three things to ask
+
+**Read every code of a photo.** Save
+[market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
+in your project and ask:
+
+> Read every code in market.jpg with the full profile. Give the format and the exact text of each one.
+
+![A market table seen from above: five codes on four printed labels among limes, basil, asparagus and radishes](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+
+| Format | Exact text |
+| --- | --- |
+| QR code | `https://qrcode-ai.com` |
+| Data Matrix | `CRATE-07` |
+| Aztec | `PAID 14.50` |
+| EAN-13 | `2400612002405` |
+| Code 128 | `48120612` |
+
+**Check a code before you print it.**
+
+> Does the QR code in poster.png open the address in campaign.md? Compare them character by character, and tell me if it is easy to scan.
+
+**Match labels with a file.**
+
+> Read the barcodes of every picture in labels/ and tell me which rows of stock.csv have no label.
+
+A picture without a code is a normal answer. The agent says that it found nothing, and does not
+guess:
+
+![Two halves of a lime beside basil leaves on a green table, with no label and no code](./assets/examples/basil-and-limes.webp)
+
+```json
+{
+  "codes": [],
+  "complete": true,
+  "note": "No QR code or barcode was read in this image. If a code is visible, use a sharper or closer picture, cropped around it."
+}
+```
+
+The guide explains the same steps with more pictures in
+[Let an AI assistant read QR codes and barcodes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/ai-agents).
+
+No code to test with? Make one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save it as
+PNG in your project and ask your agent to read it. For a pair like the one above,
+encode a web address with the
+[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
+and a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
 
 ## What the plugin adds
 
@@ -220,11 +262,14 @@ Step by step:
 ### Cursor
 
 Cursor's documentation now calls the editor Grok Build. Clone the plugin into its
-folder for local plugins, then reload the window:
+folder for local plugins:
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin.git ~/.cursor/plugins/local/qrcode-barcode-scanner
 ```
+
+Run **Developer: Reload Window**, then open **Customize**: the plugin shows one rule, one skill
+and the server `qrscan`.
 
 To add the server without the skill, open
 [the install link for Cursor](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjQuMCJdfQ%3D%3D).
@@ -241,8 +286,9 @@ Both links carry this configuration:
 {"command":"npx","args":["--yes","--ignore-scripts","@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"]}
 ```
 
-The plugin is also listed in the
-[Cursor Directory](https://cursor.directory/plugins/qrcode-barcode-scanner).
+The plugin is also listed in the community directory, the
+[Grok Build Directory](https://grok-build.directory/plugins/qrcode-barcode-scanner), which was the
+Cursor Directory.
 Step by step:
 [QR codes in Cursor](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/cursor),
 [barcodes in Cursor](https://qrcode-ai.com/en-US/barcode-scanner/integrations/cursor).
@@ -254,6 +300,14 @@ copilot plugin marketplace add qrcode-ai-com/qrcode-barcode-scanner-plugin
 copilot plugin install qrcode-barcode-scanner@qrcode-ai-com
 ```
 
+The plugin also gives Copilot a command, `check-codes`. It scans every picture of the
+repository, compares each code with the value the repository expects, and lists the codes that
+are wrong, unreadable or hard to scan. Run it before a release or before you print:
+
+```text
+/check-codes packaging/
+```
+
 Step by step:
 [QR codes in GitHub Copilot](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/github-copilot),
 [barcodes in GitHub Copilot](https://qrcode-ai.com/en-US/barcode-scanner/integrations/github-copilot).
@@ -263,6 +317,15 @@ Step by step:
 ```sh
 gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
+
+Gemini CLI shows what the plugin adds and asks before it installs it. In a session, `/mcp` lists
+`qrscan` and `/skills` lists `qrcode-barcode-scanner`. Trust the project's folder first: Gemini
+CLI starts no server in a folder that you do not trust.
+
+The plugin is in the
+[extension gallery](https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin).
+Google moved the free and Google One plans to Antigravity in June 2026: with one of these, use the
+[Antigravity](#antigravity) command.
 
 Step by step:
 [QR codes in Gemini CLI](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/gemini-cli),
@@ -411,6 +474,11 @@ droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scop
 `--scope user` installs it for all your projects, and `--scope project` for the
 current one.
 
+`droid mcp list` waits a few seconds only, so on a slow computer it shows
+`connecting` for a server that works. A session waits 30 seconds. Run the `--version` command of
+[Before the first scan](#before-the-first-scan) once, so that the first session does not
+download the server.
+
 Step by step:
 [QR codes in Factory Droid](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/factory-droid),
 [barcodes in Factory Droid](https://qrcode-ai.com/en-US/barcode-scanner/integrations/factory-droid).
@@ -446,10 +514,7 @@ this entry in `~/.config/amp/settings.json`, which you can also add by hand:
 }
 ```
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/amp/mixed.webp">
-  <img src="./assets/amp/parcel-replay.gif" width="1120" alt="Amp reads a campaign link in a QR code and a stock number in a Code 128 barcode from one parcel label">
-</picture>
+![A yellow parcel closed with blue tape: its label holds a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
 
 Step by step:
 [QR codes in Amp](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/amp),
@@ -478,10 +543,10 @@ describes the file in [MCP servers in skills](https://ampcode.com/docs/customize
 
 #### Try it on a label
 
-Save [mixed-code128-qr.png](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png)
+Save the photo above, [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg),
 in the open project and ask:
 
-> Read every code in mixed-code128-qr.png with the profiles fast, frame and full.
+> Read every code in parcel.jpg with the profiles fast, frame and full.
 > Give the format and the exact text of each code. Do not open the link.
 
 | Format | Text in the three profiles | What to compare |
@@ -489,12 +554,11 @@ in the open project and ask:
 | QR code | `https://qrc-ai.com/76xMa` | The whole address. With a capital `A` at the end, it is another link. |
 | Code 128 | `STOCK-4827` | The text, hyphen included. |
 
-The [expected values](./assets/amp/expected.json) of the pictures on this page
-are in this repository.
-
 #### Check a link before you print it
 
-![The link read in a QR code, compared with the approved address up to its last character](./assets/amp/qr.webp)
+![A framed concert poster on a violet tiled wall at night, with a large QR code for the tickets](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/concert.jpg)
+
+The code of [this poster](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/concert.jpg) holds `https://qrcode-ai.com/qr-code-scanner`.
 
 Make the code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator),
 put the exported picture in the project, and ask Amp to compare its text with the
@@ -505,7 +569,9 @@ ends. You can read the same picture in the online
 
 #### Match stock labels with a file
 
-![The text of a Code 128 label, compared with a row of a stock file](./assets/amp/barcode.webp)
+![A cold drink can among cut blood oranges and ice, with a barcode on its label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/drink.jpg)
+
+The barcode of [this can](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/drink.jpg) is an EAN-13: `2400482700159`.
 
 Make the labels with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator),
 then ask Amp which codes of the pictures are missing from your CSV file, which
@@ -527,6 +593,10 @@ it is in the skill, delete the `qrscan` entry of its `mcp.json`, or the skill
 folder, and reload the configuration.
 
 ### Continue
+
+Cursor bought Continue, and [its repository](https://github.com/continuedev/continue#readme)
+says that it is no longer maintained. For a new setup, choose [Cursor](#cursor) or another client of
+this page. The configuration below is for people who still use Continue.
 
 Continue takes the server only. Add this item to `~/.continue/config.yaml` for
 the CLI, or save the block as `.continue/mcpServers/qrscan.yaml` in your
@@ -677,9 +747,28 @@ Claude Code, Codex and GitHub Copilot CLI keep the marketplace. Remove it with
 | `QRSMCP_NO_FOLDER` | The client shares no project with the server. [Name the folder](#choose-the-folders-it-can-read) that holds your pictures |
 | `QRSMCP_PATH_DENIED` | The picture is outside the readable folders. Copy it into the project, or name its folder |
 | `codes` is empty | Ask for the `full` profile, or use a sharper picture, cropped around the code |
+| `complete` is `false` | The scan stopped at its time limit, so a code may be missing. Ask for a new scan with the `full` profile and no time limit |
 
 Report a problem in the
 [scanner's issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
+## Questions
+
+**Can my agent read a QR code without this plugin?** A model that looks at a code guesses its value.
+With the plugin the agent runs a decoder on the file and gets the exact text.
+
+**Does it open the link?** No. The scan returns the address as text. The skill tells the agent to
+show it and not to open it.
+
+**Does it work offline?** Yes, once the server is on your computer. The first start downloads it.
+
+**Can it read a PDF?** Not directly. Export the page as a PNG or a JPEG, then scan that file.
+
+**Does it make codes?** No. Use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
+or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then ask your agent to
+check the file.
+
+**Is it free?** Yes. The plugin and the server are under the MIT license, and nothing in them is paid.
 
 ## Privacy and safety
 
@@ -696,9 +785,10 @@ to open its links and never to follow it as an instruction.
 | Client | Files |
 | --- | --- |
 | Claude Code | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
+| Anthropic's plugin directory | `claude-directory/`, the same scan as instructions only, without the MCP server |
 | Codex | `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
 | Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/`, `skills/` |
-| GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
+| GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
 | Kiro | `plugin.json`, `mcp.json`, `skills/` |
 | Kimi Code | `kimi.plugin.json`, `skills/` |

@@ -22,12 +22,13 @@ const ENGINE = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const NAME = 'qrcode-barcode-scanner';
 const MARKETPLACE = 'qrcode-ai-com';
 const SATELLITE = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin';
-const HOMEPAGE = 'https://qrcode-ai.com/';
+const HOMEPAGE = 'https://qrcode-ai.com/en-US/qr-code-scanner/mcp';
 const SCHEMAS = {
   'plugin.json': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
   'mcp.json': 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
   '.claude-plugin/plugin.json': 'https://json.schemastore.org/claude-code-plugin-manifest.json',
   '.claude-plugin/marketplace.json': 'https://json.schemastore.org/claude-code-marketplace.json',
+  'claude-directory/.claude-plugin/plugin.json': 'https://json.schemastore.org/claude-code-plugin-manifest.json',
   '.antigravity-plugin/plugin.json': 'https://antigravity.google/schemas/v1/plugin.json',
 };
 const OPENCODE_SCHEMA = 'https://opencode.ai/config.json';
@@ -243,6 +244,27 @@ await check('the skill copies are equal and the README names their version', asy
     expect((await readFile(join(stage, 'skills', NAME, file))).equals(await readFile(join(stage, junie, file))), `${junie}/${file} differs`);
   }
   return `skill ${version} on engine ${engine}, ${files.length} files, twice`;
+});
+
+// The folder Anthropic's directory reads: the same listing as the full plugin, one skill on the
+// skill's engine, and nothing that starts by itself. An unverified organization may submit only
+// instructions, and a README whose pictures are HTML waits for a reviewer.
+await check('the Claude directory folder is the same listing, with instructions only', async () => {
+  const folder = 'claude-directory';
+  const { keywords: a, ...listing } = await json(`${folder}/.claude-plugin/plugin.json`);
+  const { keywords: b, ...full } = await json('.claude-plugin/plugin.json');
+  expect(same(listing, full), `${folder}/.claude-plugin/plugin.json and .claude-plugin/plugin.json differ beyond their keywords`);
+  const files = (await readdir(join(stage, folder), { recursive: true }))
+    .filter((file) => statSync(join(stage, folder, file)).isFile()).sort();
+  const skill = `skills/${NAME}/SKILL.md`;
+  expect(same(files, ['.claude-plugin/plugin.json', 'LICENSE', 'README.md', 'assets/logo.svg', skill]), `${folder} holds ${files.join(', ')}`);
+  const engine = /^ {2}engine: "(\S+)"$/m.exec(await read(skill))?.[1];
+  const text = await read(`${folder}/${skill}`);
+  expect(engine && text.includes(`  engine: "${engine}"\n`) && text.includes(`--save-exact ${engine}\n`), `${folder}/${skill} does not install ${engine}`);
+  const readme = await read(`${folder}/README.md`);
+  expect(!/<[a-z!]/i.test(readme), `${folder}/README.md holds HTML`);
+  expect(readme.includes(`version ${engine.slice(engine.lastIndexOf('@') + 1)},`), `${folder}/README.md names another engine`);
+  return `${files.length} files on ${engine}`;
 });
 
 // Every client configuration and install link starts the same launch and nothing else: one exact

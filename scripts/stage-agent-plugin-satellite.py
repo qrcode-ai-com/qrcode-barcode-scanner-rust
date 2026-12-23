@@ -19,6 +19,8 @@ empty DIR:
     (read by every client) and inside the Junie extension folder, which carries its own copy;
   - `assets/logo.svg`, the square mark of `docs/favicon.svg` with an explicit size and a
     transparent margin, which Antigravity and the OpenAI listing ask for;
+  - the same logo and the LICENSE inside `claude-directory`, the small plugin that Anthropic's
+    directory reads on its own: its folder is the whole bundle there, so it holds both files;
   - `SOURCE.json`: the commit and the sha256 of every staged file.
 
 `verify` stages the commit that DIR's `SOURCE.json` names and compares: same files, same bytes,
@@ -39,6 +41,7 @@ SATELLITE = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin"
 BUNDLE = "integrations/agent-plugin"
 SKILL = "skills/qrcode-barcode-scanner"
 SKILL_TARGETS = ("skills/qrcode-barcode-scanner", "junie/qrcode-barcode-scanner/skills/qrcode-barcode-scanner")
+CLAUDE_LISTING = "claude-directory"
 MARK = "docs/favicon.svg"
 SCHEMA = "qrscan-agent-plugin-stage/1"
 # The tests judge the staged tree from the engine; a client that installs the plugin never runs them.
@@ -54,7 +57,9 @@ REQUIRED = ("plugin.json", "mcp.json", ".mcp.json", "mcp_config.json", ".claude-
             "junie/qrcode-barcode-scanner/extension.json", "junie/qrcode-barcode-scanner/mcp/.mcp.json",
             "goose/qrscan-extension.yaml", "rules/qrcode-barcode-scanner.mdc", "package.json",
             "opencode/plugin.mjs", "pi/extension.js", "README.md", "LICENSE",
-            "skills/qrcode-barcode-scanner/SKILL.md", "assets/logo.svg")
+            "skills/qrcode-barcode-scanner/SKILL.md", "assets/logo.svg",
+            f"{CLAUDE_LISTING}/.claude-plugin/plugin.json", f"{CLAUDE_LISTING}/README.md",
+            f"{CLAUDE_LISTING}/skills/qrcode-barcode-scanner/SKILL.md")
 
 
 class Refused(Exception):
@@ -108,6 +113,10 @@ def staged(revision, root=ROOT):
         raise Refused("README.md links outside the bundle: in its own repository that link is broken")
     if files.get("LICENSE") != git("show", f"{commit}:LICENSE", root=root):
         raise Refused(f"{BUNDLE}/LICENSE is not the engine's LICENSE")
+    for path in ("assets/logo.svg", "LICENSE"):
+        if f"{CLAUDE_LISTING}/{path}" in files:
+            raise Refused(f"{BUNDLE}/{CLAUDE_LISTING}/{path} would hide the copied file")
+        files[f"{CLAUDE_LISTING}/{path}"] = files[path]
     for required in REQUIRED:
         if required not in files:
             raise Refused(f"{required} is missing at {commit}")
