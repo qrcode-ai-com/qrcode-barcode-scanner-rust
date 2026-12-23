@@ -524,14 +524,14 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 ### Package it for your system
 
 Your distribution does not have the scanner yet? You may package it without asking us: the licenses
-are MIT and Apache-2.0. Void Linux, Debian and Nixpkgs prefer a package that comes from a user, not
-from the author of the program. This is what a packager needs:
+are MIT and Apache-2.0. Void Linux and Nixpkgs prefer a package that comes from a user, not from the
+author of the program. This is what a packager needs:
 
 | Question | Answer |
 | --- | --- |
 | Source | The [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), with its `Cargo.lock`, and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-SHA256SUMS) |
 | Build | `cargo build --release --locked -p qrcode-barcode-scanner-cli`, with Rust 1.95 or later |
-| Result | One program, `qrscan`. It needs the C library of the system, no other library and no network |
+| Result | One program, `qrscan`. It needs no image or barcode library of the system, and no network |
 | Do not change | The release profile: the scanner catches reader panics, so never set `panic=abort` |
 | Test | `qrscan --budget-ms 0 fixtures/symbology/mixed-code128-qr.png` reads a QR code and a Code 128, and exits with 0 |
 | License files | `LICENSE`, `crates/qrcode-ai-scanner/LICENSE-APACHE-2.0`, `crates/qrcode-ai-scanner/THIRD-PARTY.md` and `crates/qrcode-ai-gs1/NOTICE` |
