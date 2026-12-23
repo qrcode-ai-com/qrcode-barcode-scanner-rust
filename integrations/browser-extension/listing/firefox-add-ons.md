@@ -1,9 +1,10 @@
 # Firefox Add-ons · QR Code & Barcode Scanner 0.1.8
 
 How to update the public add-on,
-<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. On 21 December 2026 it shows
-version 0.1.2 in 44 languages. No workflow in this repository uploads to Firefox Add-ons: the
-account, the API key, the upload and the submission are the publisher's.
+<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 23 December 2026 it shows
+version 0.1.8 in 44 languages, with the texts and the pictures of this folder. No workflow in this
+repository uploads to Firefox Add-ons: the account, the API key, the upload and the submission are
+the publisher's.
 
 ## The packages
 
@@ -52,8 +53,10 @@ already gives each language its own, and a field that is left out keeps its valu
 the address of the page stay too. The metadata carries no picture:
 with the same key, `node listing/firefox-pictures.mjs --send` puts the four new ones in place of the
 public ones, with the captions of [firefox-captions.json](firefox-captions.json) in 44 languages.
-Without `--send` it only says what it would do. By hand, use the listing's edit page. Do it with the
-update: the description names the parcel label of the first picture.
+Without `--send` it only says what it would do. By hand, use the listing's edit page: each form holds
+one field per language, `summary_pt-br` for example, so one save sends the 44 languages. Do it once
+the new version is public: the texts describe it, and the description names the parcel label of the
+first picture.
 
 **License.** The extension's own files are MIT, and the bundled engine 0.14.1 is `MIT AND
 Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
