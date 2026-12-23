@@ -152,6 +152,7 @@ def test_the_page_in_a_language(code):
     folder = scan_view.ASSETS / "scenes" / code
     scenes = {scene["name"]: scene for scene in json.loads((folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]}
     assert set(scenes) == {name for name, item in scan_view.SAMPLES.items() if item.translated}
+    assert texts["samples"]["museum"]["alt"] == scenes["museum"]["alt"]
     assert app.title[0].value == texts["title"] and app.selectbox(key="language").value == code
     assert [button.label for button in app.button] == [
         *(words["label"] for words in texts["samples"].values()), texts["upload"]]

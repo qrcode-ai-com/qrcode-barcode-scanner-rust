@@ -36,7 +36,7 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 
 Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.
 
-Each language has its own parcel, concert poster, menu card and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The five other pictures are the same everywhere, and the page says in its language what each one is.
+Each language has its own parcel, concert poster, menu card, museum panel and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The four other pictures are the same everywhere, and the page says in its language what each one is.
 
 ## Run it on your machine
 
@@ -109,7 +109,7 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | [`page_content.py`](page_content.py) | The list of languages, the pictures under the scanner and the assistants of Ask AI |
 | [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 
-To change a sentence, edit it in each file of `texts/`. To add a language, copy `texts/en.json` under the name of the language, such as `nl.json`, translate it, then add its name to `LANGUAGES` and its banner to `BANNERS` in `page_content.py`. Its four translated pictures go in `docs/assets/scenes/nl/`. The tests name each text that is missing, unused or still in English, and each link that leads to another language.
+To change a sentence, edit it in each file of `texts/`. To add a language, copy `texts/en.json` under the name of the language, such as `nl.json`, translate it, then add its name to `LANGUAGES` and its banner to `BANNERS` in `page_content.py`. Its five translated pictures go in `docs/assets/scenes/nl/`. The tests name each text that is missing, unused or still in English, and each link that leads to another language.
 
 The tests drive the page as a visitor would, in every language:
 

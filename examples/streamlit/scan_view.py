@@ -48,7 +48,7 @@ class Sample(NamedTuple):
 # code, so a visitor also sees that answer.
 SAMPLES = {item.name: item for item in (
     Sample("parcel", translated=True), Sample("concert", translated=True), Sample("drink"),
-    Sample("cafe", translated=True), Sample("boarding"), Sample("skincare"), Sample("museum"),
+    Sample("cafe", translated=True), Sample("boarding"), Sample("skincare"), Sample("museum", translated=True),
     Sample("market", translated=True), Sample("coffee-without-code", "readme/objects"))}
 
 # The names that every language writes the same way. The file of a language names the others.

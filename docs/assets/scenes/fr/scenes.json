@@ -174,6 +174,57 @@
       ]
     },
     {
+      "name": "museum",
+      "title": "Un panneau dans une galerie turquoise",
+      "alt": "Un panneau blanc de la salle 4 sur le mur turquoise d’une galerie, occupé par un QR code bleu aux formes arrondies avec le logo de QR Code AI au centre, à côté d’une sculpture en boucles corail, jaune et bleue.",
+      "dominant_color": "#11c5c1",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295055,
+        "sha256": "b2bf0ed6eb29a9ae7f534a5b073858b6ea931aea3c36cd95a5d861d1c989fc51"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23530,
+        "sha256": "a1bc9269cbd64776c360981937261cae806fee92b800ae15ee1c6e2ba1ac7ee2"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR/scanner-code-barres",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.4734,
+                "y": 266.03284
+              },
+              {
+                "x": 1208.2891,
+                "y": 265.91708
+              },
+              {
+                "x": 1206.2335,
+                "y": 711.8924
+              },
+              {
+                "x": 761.5726,
+                "y": 713.70294
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
       "name": "market",
       "title": "Cinq codes sur une table de marché",
       "alt": "Une table de marché vert tendre vue de dessus, avec des citrons verts, du basilic, des asperges, une sucrine et un radis autour de cinq codes : un code-barres sur une étiquette de citrons verts, un QR code sur une étiquette de pesto, un Data Matrix sur une carte rouge de basilic, un second code-barres et un code Aztec sur un ticket.",

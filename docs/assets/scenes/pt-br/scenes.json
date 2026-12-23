@@ -174,6 +174,57 @@
       ]
     },
     {
+      "name": "museum",
+      "title": "Uma placa em uma galeria turquesa",
+      "alt": "Uma placa branca da sala 4 na parede turquesa de uma galeria, com um grande QR Code azul de formas arredondadas e o logo da QR Code AI no centro, ao lado de uma escultura em laços coral, amarelos e azuis.",
+      "dominant_color": "#11c5c1",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294736,
+        "sha256": "899747c43d7a8908a40e10a6cad07df6d9517264cfc3f7264f0f4bfa1e5aa2ae"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23324,
+        "sha256": "8aa3742febce1c79c5959197593b94d9e5951481bd78ac9db8a99c6177a722da"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.4142,
+                "y": 266.00742
+              },
+              {
+                "x": 1208.4558,
+                "y": 266.453
+              },
+              {
+                "x": 1206.1138,
+                "y": 711.76447
+              },
+              {
+                "x": 761.2364,
+                "y": 713.69196
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
       "name": "market",
       "title": "Cinco códigos em uma banca de feira",
       "alt": "Uma mesa de feira verde-folha vista de cima, com limões, manjericão, aspargos, uma alface e um rabanete em volta de cinco códigos: um código de barras na etiqueta do limão, um QR Code na etiqueta do pesto, um Data Matrix no cartão vermelho do manjericão, e um segundo código de barras e um código Aztec no cupom.",

@@ -38,7 +38,7 @@
     },
     "museum": {
       "label": "Museo",
-      "alt": "La targhetta di una sala di museo, con un QR code che ha un logo al centro",
+      "alt": "Un pannello bianco della sala 4 sulla parete turchese di una galleria, con un grande QR code blu dalle forme arrotondate e il logo di QR Code AI al centro, accanto a una scultura ad anelli color corallo, giallo e blu.",
       "holds": "La targhetta di un’opera. Un logo copre il centro del QR code e la correzione degli errori recupera quella parte."
     },
     "market": {
