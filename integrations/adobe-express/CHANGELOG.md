@@ -1,6 +1,8 @@
 # Changelog
 
-## Next version
+## 0.1.11
+
+Prepared while Adobe reviews 0.1.10, not submitted.
 
 - A web address with a user name or a password, such as `https://bank.example@other.example/`, is
   shown as text and is not a link: it opens the site after the `@`.
@@ -8,6 +10,11 @@
   alphabet that look like Latin ones, the panel names that host under the link.
 - More invisible characters are shown by their code point, and an address that holds one is not a
   link: soft hyphens, fillers, blank braille patterns, variation selectors and tag characters.
+- Each sentence with a count has the plural forms of its language: 1 code found, 2 codes found.
+- Only the panel scrolls. A long decoded text and the full report take the height they need.
+- The QR Code AI pages at the end of the panel open for every reader. A region without pages gets
+  the ones of the same language, such as Mexico for Argentina, and a language without pages gets the
+  English ones. The heading names their language.
 
 ## 0.1.10
 

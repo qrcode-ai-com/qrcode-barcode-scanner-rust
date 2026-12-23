@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { languages, translate } from '../src/i18n.js';
 import { messages } from '../src/messages.js';
+import { choices, pagesRegion, regionalTools } from '../src/regions-data.js';
 
 // What each placeholder of the sentences stands for. A new one has to be added here, so a number
 // cannot reach the panel without a decision about its plural.
@@ -82,4 +83,22 @@ test('nothing in the panel scrolls but its page', () => {
   const found = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , rules]) => /overflow[\w-]*:[^;]*(?:auto|scroll)|max-(?:block-size|height):/.test(rules));
   assert.deepEqual(found.map(([, selector]) => selector.trim()), []);
   assert.doesNotMatch(read('index.html'), /style=|<textarea|<iframe/);
+});
+
+test('every reader gets six pages: of the region, else of the language, else in English', () => {
+  for (const [input, expected] of [['fr-FR', 'fr-FR'], ['fr_CA', 'fr-CA'], ['fr-CH', 'fr-FR'], ['fr', 'fr-FR'],
+    ['es-ES', 'es-ES'], ['es', 'es-ES'], ['es-AR', 'es-MX'], ['es-419', 'es-MX'], ['es-CL', 'es-MX'],
+    ['en-US', 'en-US'], ['en-CA', 'en-US'], ['en-AU', 'en-GB'], ['en-AE', 'en-US'], ['de-AT', 'de-DE'], ['ar-EG', 'ar-AE'],
+    ['pt-PT', 'pt-PT'], ['pt-AO', 'pt-BR'], ['nb-NO', 'no-NO'], ['nn-NO', 'no-NO'], ['iw-IL', 'he-IL'],
+    ['zh-Hant-HK', 'zh-TW'], ['zh-HK', 'zh-TW'], ['zh-Hans-CN', 'zh-CN'], ['zh-SG', 'zh-CN'], ['zh', 'zh-CN'],
+    ['cy-GB', 'en-US'], ['bn-IN', 'en-US'], ['fil-PH', 'en-US'], ['et-EE', 'en-US'], ['constructor', 'en-US'], ['', 'en-US'], [undefined, 'en-US']]) {
+    assert.equal(pagesRegion(input), expected, String(input));
+  }
+  // The panel's language and the language of the pages differ only where the site has none.
+  const spoken = (tag) => tag.split('-')[0].replace(/^n[bn]$/, 'no');
+  assert.deepEqual([...choices, ...languages].filter((tag) => spoken(pagesRegion(tag)) !== spoken(tag)), ['bn-IN', 'cy-GB', 'fil-PH', 'bn', 'cy', 'fil']);
+  for (const [region, links] of Object.entries(regionalTools)) {
+    assert.equal(links.length, 6, region);
+    for (const [label, url] of links) assert.ok(label.trim() && url.startsWith(`https://qrcode-ai.com/${region}/`), url);
+  }
 });

@@ -72,7 +72,7 @@ function describeProfile() {
 function applyLocale() {
   const selection = $('#language').value || hostLocale;
   locale = resolveLocale(selection);
-  updateTools(selection);
+  updateTools(selection, locale);
   document.documentElement.lang = locale;
   document.documentElement.dir = ['ar', 'he'].includes(locale) ? 'rtl' : 'ltr';
   document.title = t('title');

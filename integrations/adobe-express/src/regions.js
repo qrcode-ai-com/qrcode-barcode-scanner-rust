@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { externalLink } from './dom.js';
-import { regionalTools, choices, defaults } from './regions-data.js';
+import { choices, defaults, pagesRegion, regionalTools } from './regions-data.js';
 
 // Only bare language tags have a documented default. Retain the host region
 // independently of the shorter language code used for translating the UI.
@@ -32,27 +32,19 @@ export function populateChoices(selector) {
   }
 }
 
-export function updateTools(raw) {
+/** The six pages for a reader. The summary says, in the panel's language, which language they are in. */
+export function updateTools(raw, locale) {
   const block = document.getElementById('web-tools');
   const list = block.querySelector('ul');
   const summary = block.querySelector('summary');
-  const region = matchRegion(raw);
-  block.hidden = true;
-  list.replaceChildren();
-  summary.textContent = '';
-  block.removeAttribute('lang');
-  const rows = region && regionalTools[region];
-  if (!rows) {
-    block.open = false;
-    return;
-  }
-  block.lang = region;
-  const name = new Intl.DisplayNames([region], { type: 'language', languageDisplay: 'standard' }).of(region);
+  const region = pagesRegion(raw);
+  const name = new Intl.DisplayNames([locale], { type: 'language', languageDisplay: 'standard' }).of(region);
   summary.textContent = 'QR Code AI · ' + name;
-  for (const [label, url] of rows) {
+  list.lang = region;
+  list.replaceChildren(...regionalTools[region].map(([label, url]) => {
     const item = document.createElement('li');
     item.append(externalLink(url, label));
-    list.append(item);
-  }
+    return item;
+  }));
   block.hidden = false;
 }
