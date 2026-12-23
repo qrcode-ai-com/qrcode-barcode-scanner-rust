@@ -147,9 +147,10 @@ BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/bro
 # A folder where the name of each file is its language.
 BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json",)
 # A folder where each language has its own folder.
-BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
+BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
+             "docs/python-site/*/*.md")
 # Codes that name a language the site has under another code.
-SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
+SAME = {"pt-br": "pt-BR", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
 # ------------------------------------------------------------------ which files hold public links
 

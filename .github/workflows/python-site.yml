@@ -1,9 +1,11 @@
 name: Python documentation site
 
 # docs/python-site is the documentation Read the Docs publishes for the PyPI package. This job
-# builds it as .readthedocs.yaml asks, with every warning an error, then gives each page a new
-# environment with only what that page tells the reader to install, and runs its examples: each
-# must print exactly what its page shows. The sample pictures are downloaded from the commit under
+# builds each language as .readthedocs.yaml asks, with every warning an error, and compares them: a
+# page, a heading, an example or a link that one language lacks stops here, and so does a translation
+# left behind by its English page. It then gives each page a new environment with only what that page
+# tells the reader to install, and runs its examples: each must print exactly what its page shows, and
+# again with the photos of the other languages. The sample pictures are downloaded from the commit under
 # test, so a changed picture runs this job too, and every link must answer. Nothing is published.
 on:
   workflow_dispatch:
@@ -48,14 +50,18 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-      - name: Build the site as Read the Docs does
+      - name: Build each language as Read the Docs does
         run: |
           python -m venv "$RUNNER_TEMP/site"
           "$RUNNER_TEMP/site/bin/pip" install --require-hashes --only-binary=:all: -r docs/python-site/requirements.txt
           cd docs/python-site
-          "$RUNNER_TEMP/site/bin/python" -m sphinx -T -W --keep-going -b dirhtml . "$RUNNER_TEMP/html"
-          test -f "$RUNNER_TEMP/html/index.html"
-          test -f "$RUNNER_TEMP/html/read-barcodes/index.html"
+          languages=$(python -c 'import tomllib; print(*tomllib.load(open("languages.toml", "rb")))')
+          for language in $languages; do
+            locale=${language/pt-br/pt_BR}
+            READTHEDOCS_LANGUAGE=$language "$RUNNER_TEMP/site/bin/python" -m sphinx -T -W --keep-going -b dirhtml \
+              -d "$RUNNER_TEMP/doctrees/$language" -D "language=$locale" . "$RUNNER_TEMP/html/$language/latest"
+          done
+          python check.py --built "$RUNNER_TEMP/html"
       - name: Run every example with the public package
         run: |
           python docs/python-site/check.py --self-test

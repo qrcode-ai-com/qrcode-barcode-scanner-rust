@@ -86,11 +86,17 @@ class Language(unittest.TestCase):
         self.assertEqual(len(problems("README_ja_JP.md", f"{nine(JA)}\n[x]({EN['qr_scanner']}/cli)")), 1)
 
     def test_the_language_of_a_code(self):
-        for code, served in {"de": {"de-DE"}, "pt_BR": {"pt-BR"}, "zh_Hans": {"zh-CN"}, "nb-NO": {"no-NO"},
+        for code, served in {"de": {"de-DE"}, "pt_BR": {"pt-BR"}, "pt-br": {"pt-BR"}, "zh_Hans": {"zh-CN"}, "nb-NO": {"no-NO"},
                              "nn-NO": {"no-NO"}, "es-419": {"es-ES", "es-MX"}, "fr-FR": {"fr-FR"},
                              "am": {"en-US"}, "en_AU": {"en-GB", "en-IN", "en-SG", "en-US"}}.items():
             with self.subTest(code):
                 self.assertEqual(SITE.serve(code), served)
+
+    def test_the_folder_of_a_translated_documentation(self):
+        self.assertEqual(problems("docs/python-site/limits.md", nine(EN)), [])
+        self.assertEqual(problems("docs/python-site/fr/limits.md", nine(FR)), [])
+        found = problems("docs/python-site/fr/limits.md", f"{nine(FR)}\n[x]({EN['qr_app']})")
+        self.assertEqual(found, [f"language: {EN['qr_app']} is in en-US, the text is for fr-CA or fr-FR"])
 
     def test_the_keys_of_a_translations_file(self):
         def entry(addresses):
