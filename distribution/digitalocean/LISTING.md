@@ -106,8 +106,8 @@ B6. After acceptance, create a Droplet from the public listing, repeat B4, destr
 | License link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/http/LICENSE-NOTES.md` |
 | Project and documentation | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/http` |
 | Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner` |
-| Support | `https://qrcode-ai-com.github.io/support/` (live after the owner's review) and `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
-| Privacy, terms | `https://qrcode-ai-com.github.io/privacy/`, `https://qrcode-ai-com.github.io/terms/` (live after the owner's review) |
+| Support | `https://qrcode-ai-com.github.io/support/` and `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
+| Privacy, terms | `https://qrcode-ai-com.github.io/privacy/`, `https://qrcode-ai-com.github.io/terms/` |
 | Recommended size | 1 GB of memory or more (`s-1vcpu-1gb`) |
 
 **Summary.** A self-hosted HTTP service that reads QR codes and barcodes in images, built on the
