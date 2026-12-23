@@ -54,6 +54,6 @@ Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAI
 
 ## 更多
 
-中文教程：[在 Dify 中识别二维码](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/dify)和[在 Dify 中识别条形码](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations/dify)。只想查看一张图片时，可以直接使用[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)。
+中文教程：[在 Dify 中识别二维码](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/dify)和[在 Dify 中识别条形码](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations/dify)。只想查看一张图片时，可以直接使用[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)。印刷品上的码可以用手机读取：[二维码扫描器 App](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app)和[条形码扫描器 App](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app)免费，离线也能用。
 
-插件和扫描器都是开源项目，插件代码采用 MIT 许可证。[源代码](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)和[问题反馈](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)在 GitHub。
+插件和扫描器都是 [QR Code AI](https://qrcode-ai.com/zh-CN) 的开源项目，插件代码采用 MIT 许可证。[源代码](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)和[问题反馈](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)在 GitHub。

@@ -20,9 +20,9 @@ const read = (path) => readFileSync(join(BUILT, path), 'utf8');
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 
-/** The strings of the shipped en-GB language file, by key. */
-export function language() {
-  return new Map([...read(`language/en-GB/${MODULE}.ini`).matchAll(/^([A-Z0-9_]+)="(.*)"$/gm)]
+/** The strings a site in the language `tag` shows, by key. */
+export function language(tag = 'en-GB') {
+  return new Map([...read(`language/${tag}/${MODULE}.ini`).matchAll(/^([A-Z0-9_]+)="(.*)"$/gm)]
     .map((match) => [match[1], match[2]]));
 }
 
@@ -38,15 +38,16 @@ export function scriptTexts(strings = language()) {
   const last = Number(/const COUNTS = (\d+);/.exec(dispatcher)[1]);
   return {
     ...Object.fromEntries(names('TEXTS').map((name) => [name, string(`${KEY}JS_${name.toUpperCase()}`)])),
-    counts: Array.from({ length: last }, (_, index) => string(`${KEY}JS_COUNT${index ? '' : '_1'}`)
-      .replace('%d', index + 1)),
+    // As Joomla's Text::plural does: the text of that number when the language has one, else the general one.
+    counts: Array.from({ length: last }, (_, index) => (strings.get(`${KEY}JS_COUNT_${index + 1}`)
+      ?? string(`${KEY}JS_COUNT`)).replace('%d', index + 1)),
     kinds: Object.fromEntries(names('KINDS').map((name) => [name, string(`${KEY}KIND_${name.toUpperCase()}`)])),
   };
 }
 
 /** The markup of one module. `texts` replaces what the script module says. */
-export function markup({ id = 7, profile = 'full', showReport = false, showCredit = false, texts = {} } = {}) {
-  const strings = language();
+export function markup({ id = 7, profile = 'full', showReport = false, showCredit = false, texts = {}, tag = 'en-GB' } = {}) {
+  const strings = language(tag);
   const info = JSON.parse(read('media/vendor/qrcode-barcode-scanner-wasm/build-info.json'));
   const scanner = { profile, texts: { ...scriptTexts(strings), ...texts },
     engine: { package: info.package, version: info.version, wasm_sha256: info.wasm.sha256 } };
@@ -60,8 +61,8 @@ export function markup({ id = 7, profile = 'full', showReport = false, showCredi
       .replace('<?php echo $e($label); ?>', escape(strings.get(`${KEY}PROFILE_${value.toUpperCase()}`)))).join(''));
   replace(/<\?php if \(\$scanner\['showCredit'\]\) : \?>([\s\S]*?)<\?php endif; \?>/,
     (_, credit) => (showCredit ? credit : ''));
-  replace(/<\?php echo Text::sprintf\(\s*'([A-Z_]+)',\s*'([^']*)'\s*\); \?>/,
-    (_, key, link) => strings.get(key).replace('%s', link));
+  replace(/<\?php echo Text::sprintf\(\s*'([A-Z_]+)',\s*'([^']*)' \. \$e\(Text::_\('([A-Z_]+)'\)\) \. '([^']*)'\s*\); \?>/,
+    (_, key, before, url, after) => strings.get(key).replace('%s', before + escape(strings.get(url)) + after));
   replace("<?php echo $scanner['showReport'] ? '' : ' hidden'; ?>", showReport ? '' : ' hidden');
   replace(/<\?php echo \$e\(json_encode\(\$scanner\['texts'\][^)]*\)\); \?>/, () => escape(JSON.stringify(scanner.texts)));
   replace(/<\?php echo \$e\(Text::_\('([A-Z_]+)'\)\); \?>/g, (whole, key) => (strings.has(key) ? escape(strings.get(key)) : whole));

@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a controlled image for local browser inspection, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+On a phone, the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) replace this page: they read the camera or a saved photo, offline.
+
 A local, browser playground that exercises **every feature** of
 `@qrcode-ai-com/qrcode-barcode-scanner-wasm` in a real **Vite** bundler context —
 the same bundler Nuxt uses, so it de-risks the landing integration without
@@ -41,7 +43,9 @@ npm run dev        # → http://localhost:5173
 ```
 
 Drop / browse / **paste** (⌘V) a QR or barcode image, pick a profile, read the
-report. Sample images live in `public/samples/`. "Live camera" runs `scan_frame`.
+report. The sample buttons load checked photographs of [`docs/assets`](../docs/assets/samples/ABOUT.md): the
+playground holds no copy of them. The rescue sample runs with no time limit, because that step comes last.
+"Live camera" runs `scan_frame`.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -87,7 +91,7 @@ writes screenshots to `/tmp/pg-*.png`.
 > `./scripts/build-wasm.sh`). Consumers integrating the published npm package
 > use the same API; only the dependency line differs.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -223,7 +223,7 @@ MIT for project-authored example source. The pinned published engine retains its
 packaged license. See
 [Licensing](../../LICENSING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

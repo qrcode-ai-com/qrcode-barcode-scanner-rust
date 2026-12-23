@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "qr & barcode scan",
+    "label": {
+      "image": "Image",
+      "profile": "Profile",
+      "budget": "Budget (ms)"
+    },
+    "profile": {
+      "fast": "fast: decode and give a reduced QR score (default)",
+      "frame": "frame: decode without scoring",
+      "full": "full: decode and give the full QR score"
+    }
+  }
+}

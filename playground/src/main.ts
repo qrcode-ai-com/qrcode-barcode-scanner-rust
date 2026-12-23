@@ -104,7 +104,7 @@ async function boot() {
 }
 
 /* ---------- scan an encoded image ---------- */
-function scanBytes(bytes: Uint8Array, label: string) {
+function scanBytes(bytes: Uint8Array, label: string, limit = budget()) {
   if (!ready) return;
   lastBytes = bytes;
   lastDetection = null; // clear before scan so a throw can't leave stale corners
@@ -115,12 +115,13 @@ function scanBytes(bytes: Uint8Array, label: string) {
   previewImg.onload = () => placeCorners(lastDetection);
   previewImg.src = blobUrl;
   previewFig.hidden = false;
-  previewCap.textContent = `${label} · ${bytes.length.toLocaleString()} bytes · profile ${profile()}`;
+  previewCap.textContent =
+    `${label} · ${bytes.length.toLocaleString()} bytes · profile ${profile()}${limit ? '' : ' · no time limit'}`;
 
   try {
     const t0 = performance.now();
     const report = scan_image(
-      bytes, profile(), undefined, undefined, budget(), undefined, undefined, alphaMode(),
+      bytes, profile(), undefined, undefined, limit, undefined, undefined, alphaMode(),
       alphaPalette(),
     ) as ScanReport;
     const wall = performance.now() - t0;
@@ -385,14 +386,11 @@ function hintsModule(hints: Hint[]): HTMLElement {
   return mod;
 }
 
-// The rescue sample is a test image and its address is no page, so it is shown without a link.
-const NO_PAGE = 'https://qrcode-ai.com/rescue-pin';
-
 function payloadModule(p: Payload, content: DecodedContent): HTMLElement {
   const dl = h('dl', { class: 'kv' });
   const row = (k: string, v: Kid) => { dl.append(h('dt', {}, k), v instanceof Node ? h('dd', {}, v) : h('dd', {}, String(v))); };
   const link = (url: string): Kid =>
-    /^https?:\/\//i.test(url) && url !== NO_PAGE
+    /^https?:\/\//i.test(url)
       ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, url)
       : document.createTextNode(url);
   const ok = (b: boolean) => h('span', { class: b ? 'pill-ok' : 'pill-no' }, b ? '✓ conformant' : '✕ not conformant');
@@ -499,14 +497,25 @@ window.addEventListener('paste', (e) => {
   for (const it of items) if (it.type.startsWith('image/')) { fromFile(it.getAsFile()); break; }
 });
 
+// The checked pictures of docs/assets, loaded from there: the playground holds no copy of them.
+const SAMPLES: Record<string, string> = {
+  clean: new URL('../../docs/assets/samples/poster-clear.jpg', import.meta.url).href,
+  picture: new URL('../../docs/assets/samples/picture-code.jpg', import.meta.url).href,
+  rescue: new URL('../../docs/assets/samples/logo-too-large.jpg', import.meta.url).href,
+  transparent: new URL('../../docs/assets/samples/sticker.png', import.meta.url).href,
+  ean13: new URL('../../docs/assets/scenes/drink.jpg', import.meta.url).href,
+  gs1: new URL('../../docs/assets/samples/carton.jpg', import.meta.url).href,
+};
+
 document.querySelectorAll<HTMLButtonElement>('[data-sample]').forEach((btn) =>
   btn.addEventListener('click', async () => {
     stopCamera();
     const name = btn.dataset.sample!;
     try {
-      const res = await fetch(`/samples/${name}.png`);
+      const res = await fetch(SAMPLES[name]);
       if (!res.ok) throw new Error(`sample ${name} not found (${res.status})`);
-      scanBytes(new Uint8Array(await res.arrayBuffer()), `sample: ${name}`);
+      // The rescue step comes last: a time limit would stop the scan before it, or before the score.
+      scanBytes(new Uint8Array(await res.arrayBuffer()), `sample: ${name}`, name === 'rescue' ? 0 : budget());
     } catch (err) { showError(String(err)); }
   }));
 

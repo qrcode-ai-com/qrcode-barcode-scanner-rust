@@ -48,3 +48,9 @@ test('an SVG image left anywhere else stops the build', () => {
   assert.throws(() => marketplaceReadme('<img src="https://example.com/logo.svg" alt="">\n'), /still shows an SVG image/);
   assert.equal(marketplaceReadme('[a link to an SVG file](https://example.com/logo.svg)\n'), '[a link to an SVG file](https://example.com/logo.svg)\n');
 });
+
+test('no page of the extension shows or links a test image: a reader scans the photo of the parcel', () => {
+  for (const name of ['README.md', 'CHANGELOG.md', 'distribution/lane.md']) {
+    assert.doesNotMatch(readFileSync(join(here, name), 'utf8'), /fixtures\/|mixed-code128/, name);
+  }
+});

@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/piece-qrcode-barcode-scanner",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "QR code scanner and barcode reader for Activepieces: a flow reads the codes in image files on your own worker, with the open-source QR Code AI engine.",
   "license": "MIT",
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/activepieces",

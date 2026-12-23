@@ -136,7 +136,7 @@ The page shares its script, its styles and its pictures with the [CodePen demo](
 
 The files of this example are MIT. The engine they install, version 0.14.1, is licensed MIT AND Apache-2.0 and carries a GS1 notice. The built page contains the engine, so `vite.config.js` puts the three licence files next to it and the page links them. Keep them when you publish your own copy. See [Licensing](../../LICENSING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

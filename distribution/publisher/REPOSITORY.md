@@ -35,7 +35,9 @@ of the engine repository: `distribution/publisher/site.json` names the original 
 
 The store listings prepared for the scanner's [browser extension](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/browser-extension/README.md) point to the pages of this site. The engine of that extension also runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner browser extension guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and the [barcode scanner browser extension guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension) explain the extension for each use. If a page is unavailable, the extension's README remains the reference.
 
-To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), keep the text you encoded, and compare it with the text the scanner decodes, character for character.
+To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) of [QR Code AI](https://qrcode-ai.com/en-US), keep the text you encoded, and compare it with the text the scanner decodes, character for character.
+
+On a phone, use the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). Both decode on the device and ask for no account.
 
 ## Nothing here is edited by hand
 

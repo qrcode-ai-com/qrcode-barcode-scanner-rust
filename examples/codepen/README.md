@@ -277,7 +277,7 @@ NOTICE the package carries, and the reader code derived from rxing; its source i
 the tag [`v0.14.1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1)
 of this repository. See [Licensing](../../LICENSING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

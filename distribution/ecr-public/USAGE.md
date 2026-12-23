@@ -124,6 +124,10 @@ In a separate folder, create a [QR code for a URL](https://qrcode-ai.com/en-US/q
 
 Save the finished label as `parcel.png`. In that folder, repeat step 4 with the same Docker image. Set the two expected strings in the assertion from your approved records before comparing them with the report. Copying them from the scan would let a misprint pass.
 
+Before the full print run, read one printed copy with a phone. The free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) shows the address, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) shows the stock ID. A colleague without Docker can drop the same PNG on the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). For a Wi-Fi code or an EAN-13, start from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) of [QR Code AI](https://qrcode-ai.com/en-US).
+
+The guides for [QR codes in Docker](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and [barcodes in Docker](https://qrcode-ai.com/en-US/barcode-scanner/docker) take you through the container step by step.
+
 ## How to act on a failed check
 
 | Observation | What to inspect first |

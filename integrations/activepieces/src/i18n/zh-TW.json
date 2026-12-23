@@ -1,0 +1,16 @@
+{
+  "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "使用 QR Code AI 的開放原始碼引擎，在您自己的 worker 上讀取圖片中的 QR Code 與條碼。",
+  "Scan Image": "掃描圖片",
+  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "在 worker 上讀取圖片檔案中的所有 QR Code 與條碼，不發出網路請求。",
+  "Image": "圖片",
+  "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "PNG、JPEG、WebP 或 GIF 檔案，最大 8 MiB，每邊最多 4096 像素。",
+  "Profile": "掃描模式",
+  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "每種模式都會讀取所有的碼。預設的「快速」也會給出簡化的 QR 評分。「精細」給出完整的 QR 評分，需要較長時間。「極速」不評分。",
+  "Fast: decode and give a reduced QR score (default)": "快速：讀取並給出簡化的 QR 評分（預設）",
+  "Frame: decode without scoring": "極速：只讀取，不評分",
+  "Full: decode and give the full QR score": "精細：讀取並給出完整的 QR 評分",
+  "Budget (ms)": "時限（毫秒）",
+  "How long the scan may take, from 0 to 60000. Empty means 60000. 0 removes the limit: use it only for images you trust.": "掃描可用的最長時間，範圍為 0 到 60000。留空表示 60000。0 表示不限時：僅用於您信任的圖片。",
+  "Include the full report": "包含完整報告",
+  "Adds the complete engine report: positions, scores, hints, trace and versions.": "附上引擎的完整報告：位置、評分、提示、處理記錄與版本。"
+}

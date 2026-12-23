@@ -304,7 +304,7 @@ The 0.11.0 archives, which `version: 0.11.0` still installs, keep the license th
 
 The tests of this action and the way its repository is written are in [MAINTAINING.md](MAINTAINING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

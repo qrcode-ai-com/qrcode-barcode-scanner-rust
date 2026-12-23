@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { App, Plugin, PluginSettingTab, Setting, type SettingDefinition } from 'obsidian';
 import type { InsertFormat } from './format';
+import { t } from './language';
 import { PROFILES, type Profile } from './scanner';
 
 export interface ScannerSettings {
@@ -32,18 +33,18 @@ interface Dropdown {
 }
 
 // The one list both renderings read, so a setting cannot differ between Obsidian versions.
-const DROPDOWNS: Dropdown[] = [
+const dropdowns = (): Dropdown[] => [
   {
     key: 'profile',
-    name: 'Scan profile',
-    desc: 'Full searches longest and reads the most damaged codes. Fast and frame stop sooner.',
-    options: { full: 'Full', fast: 'Fast', frame: 'Frame' },
+    name: t('profile'),
+    desc: t('profileHelp', t('full'), t('fast'), t('frame')),
+    options: { full: t('full'), fast: t('fast'), frame: t('frame') },
   },
   {
     key: 'format',
-    name: 'Inserted text',
-    desc: 'How the decoded codes are written into the note.',
-    options: { list: 'List', callout: 'Callout' },
+    name: t('inserted'),
+    desc: t('insertedHelp'),
+    options: { list: t('list'), callout: t('callout') },
   },
 ];
 
@@ -55,7 +56,7 @@ export class ScannerSettingTab extends PluginSettingTab {
   // Obsidian 1.13 and later render these definitions, index them for the settings search and no
   // longer call display(). Older versions, down to the manifest's minAppVersion, call display().
   getSettingDefinitions(): SettingDefinition[] {
-    return DROPDOWNS.map(({ key, name, desc, options }): SettingDefinition => ({
+    return dropdowns().map(({ key, name, desc, options }): SettingDefinition => ({
       name,
       desc,
       control: { type: 'dropdown', key, options, defaultValue: DEFAULT_SETTINGS[key] },
@@ -75,7 +76,7 @@ export class ScannerSettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    for (const { key, name, desc, options } of DROPDOWNS) {
+    for (const { key, name, desc, options } of dropdowns()) {
       new Setting(containerEl)
         .setName(name)
         .setDesc(desc)

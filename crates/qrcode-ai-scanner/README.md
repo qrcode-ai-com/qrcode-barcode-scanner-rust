@@ -17,11 +17,11 @@ cargo add qrcode-barcode-scanner
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Put this in `src/main.rs`:
@@ -30,7 +30,7 @@ Put this in `src/main.rs`:
 use qrcode_barcode_scanner::{ImageInput, Scanner};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let image = std::fs::read("label.png")?;
+    let image = std::fs::read("label.jpg")?;
     let report = Scanner::default().scan(ImageInput::encoded(&image))?;
 
     for code in &report.detections {
@@ -94,7 +94,7 @@ One call reads every code of an image, whatever their formats. Download the
 [market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) under the name the program above reads, and run it again:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 cargo run --release
 ```
 
@@ -105,8 +105,6 @@ aztec PAID 14.50
 ean13 2400612002405
 code128 48120612
 ```
-
-The file is a JPEG saved as `label.png`: the scanner looks at the bytes, not at the extension.
 
 ## When the photo holds no code
 
@@ -165,7 +163,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     config.formats = vec![Symbology::Ean13, Symbology::Code128]; // look for these two only
 
     let scanner = Scanner::builder().profile(ScanProfile::Custom(config)).build();
-    let image = std::fs::read("label.png")?;
+    let image = std::fs::read("label.jpg")?;
     let report = scanner.scan(ImageInput::encoded(&image))?;
 
     println!("{} codes", report.detections.len());
@@ -179,7 +177,7 @@ Do you already hold an image of the [`image`](https://crates.io/crates/image) cr
 use qrcode_barcode_scanner::{ImageInput, Scanner};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let photo = image::open("label.png")?.to_rgba8();
+    let photo = image::open("label.jpg")?.to_rgba8();
     let input = ImageInput::rgba8(&photo, photo.width(), photo.height());
     let report = Scanner::default().scan(input)?;
 
@@ -251,7 +249,7 @@ with `FNC1_MISSING_HEADER`, which the carrier's criterion follows, and a GS1 Dat
 whose 2D component was not read is exactly `LINKED_COMPOSITE_NOT_READ`.
 
 The decoder combines two readers, rxing and rqrr. The
-[scoring guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/SCORING.md) explains what each QR quality
+[scoring guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/SCORING.md) explains what each QR quality
 measurement covers and when it is absent.
 
 </details>
@@ -286,7 +284,7 @@ pick another content type, such as Wi-Fi or a contact card, in the
 [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator). For a stock label, the
 [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128) accepts letters and digits such as `STOCK-4827`;
 the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) also makes EAN, UPC and Data Matrix codes. Save the
-PNG as `label.png`, run the program again and compare the output with the text you typed.
+image in place of `label.jpg`, run the program again and compare the output with the text you typed.
 
 To check an image before you write any code, open it in the
 [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner):
@@ -362,12 +360,12 @@ installed `qrscan` command and hand you its report. Packages also exist for
 
 ## Documentation and license
 
-[Rust guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/rust.mdx) ·
-[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) ·
-[Error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) ·
-[Architecture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/ARCHITECTURE.md) ·
+[Rust guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/rust.mdx) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) ·
+[Error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) ·
+[Architecture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/ARCHITECTURE.md) ·
 [Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 The minimum supported Rust version is 1.95. Releases up to 0.10.1 were published as `qrcode-ai-scanner`.
@@ -376,7 +374,7 @@ The crate is `MIT AND Apache-2.0`. Our source is under the [MIT License](https:/
 reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. The
 package carries both texts, and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

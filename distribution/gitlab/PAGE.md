@@ -10,13 +10,13 @@ Read every QR code and barcode in an image, on your own machine: one open-source
 ## Scan an image with Docker
 
 ```sh
-curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl --fail --location --output label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/label.png
+  registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/label.jpg
 ```
 
-The sample holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
+The photo shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
 
 | `symbology` | `content.text` |
 |---|---|
@@ -37,7 +37,7 @@ check-label:
     - echo "80bdc8f0c713c3f77ab3516289cd4a06d5563cef2a72f0855cae8e95e627a686  $ARCHIVE.tar.gz" | sha256sum -c
     - tar -xzf "$ARCHIVE.tar.gz"
   script:
-    - '"$ARCHIVE/qrscan" label.png'
+    - '"$ARCHIVE/qrscan" label.jpg'
 ```
 
 ## Formats
@@ -48,4 +48,4 @@ It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, 
 
 Open an image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
-To test with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128), then compare the report with the value you encoded. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
+To test with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128), then compare the report with the value you encoded. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC. All of them are made by [QR Code AI](https://qrcode-ai.com/en-US).

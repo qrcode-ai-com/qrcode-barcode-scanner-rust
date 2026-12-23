@@ -43,11 +43,11 @@ Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Save this as `main.go`:
@@ -66,7 +66,7 @@ import (
 func main() {
 	scanner := qrscan.New("") // finds qrscan on PATH
 
-	report, err := scanner.Scan(context.Background(), "label.png", qrscan.Fast, qrscan.Unbounded)
+	report, err := scanner.Scan(context.Background(), "label.jpg", qrscan.Fast, qrscan.Unbounded)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -131,7 +131,7 @@ One call reads every code of a picture, whatever their formats. Download the pho
 run it again:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 go run .
 ```
 
@@ -142,8 +142,6 @@ aztec "PAID 14.50"
 ean13 "2400612002405"
 code128 "48120612"
 ```
-
-The file is a JPEG saved as `label.png`: the engine looks at the bytes, not at the extension.
 
 ## When the photo holds no code
 
@@ -375,7 +373,7 @@ The package is written in the
 The package is under the [MIT License](../../LICENSE). The `qrscan` command you install has
 the license of its own version.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

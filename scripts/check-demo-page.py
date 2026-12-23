@@ -12,7 +12,8 @@ judged by scripts/destination-acceptance.py. This script judges the rest:
   links     the page shows the six QR Code AI links, each with its exact address: the two scanner
             pages, the two guides of this example (its page KEY on the site, such as
             sdk/javascript) and the two generator pages. The Joomla module instead shows one optional publisher link
-            to comply with Joomla Extensions Directory checklist C2.3.6. --ten-links also asks for
+            to comply with Joomla Extensions Directory checklist C2.3.6: the home page in the
+            language of the site (scripts/site-pages.json). --ten-links also asks for
             the two app pages, the QR code for a link and the Code 128 barcode.
   package   the page names the browser package, at the expected version
   engine    the loaded engine reports that same version
@@ -34,13 +35,14 @@ import sys
 
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
 SITE = "https://qrcode-ai.com/en-US"
+SITE_PAGES = pathlib.Path(__file__).resolve().with_name("site-pages.json")
 GUIDE = f"{SITE}/qr-code-scanner/"
 
 
 def links_of(page_key):
     """Required publisher links when credits are visible."""
     if page_key == "integrations/joomla":
-        return ("https://qrcode-ai.com/",)
+        return ()  # judged below: one home page, in the language of the site
     return (
         f"{SITE}/qr-code-scanner",
         f"{SITE}/barcode-scanner",
@@ -67,7 +69,11 @@ def judge(page, version, wasm_sha256, page_key, in_frame=False, ten_links=False)
         if address not in shown:
             problems.append(f"links: no link to {address}")
     if page_key == "integrations/joomla":
-        publisher = [href for href in shown if isinstance(href, str) and href.startswith("https://qrcode-ai.com/")]
+        languages = json.loads(SITE_PAGES.read_text(encoding="utf-8"))["languages"]
+        homes = {pages["home"] for pages in languages.values()}
+        publisher = [href for href in shown if isinstance(href, str) and href.startswith("https://qrcode-ai.com")]
+        if not homes.intersection(publisher):
+            problems.append("links: no link to the home page of QR Code AI in one of its languages")
         if len(publisher) > 1:
             problems.append("links: Joomla permits only one publisher link")
     package = page.get("package") if isinstance(page.get("package"), dict) else {}
@@ -140,15 +146,16 @@ def self_test():
     expect("other-module", lambda page: page["package"].update(wasm_sha256="cd" * 32), "module: the page names")
     expect("no-package", lambda page: page.pop("package"), "package: the page names None")
     expect("not-in-frame", lambda page: page.update(in_frame=False), "frame: the page was not found", in_frame=True)
-    joomla = dict(good, links=[{"href": "https://qrcode-ai.com/"}, {"href": "https://qrc-ai.com/76xMa"}])
+    joomla = dict(good, links=[{"href": "https://qrcode-ai.com/fr-FR"}, {"href": "https://qrc-ai.com/76xMa"}])
     for label, links, valid in (("one", joomla["links"], True), ("missing", [], False),
+                                ("no-language", [{"href": "https://qrcode-ai.com/"}], False),
                                 ("extra", joomla["links"] + good["links"], False)):
         issues = judge(dict(joomla, links=links), "9.9.9", "ab" * 32, "integrations/joomla")
         if valid == bool(issues):
             failures.append(f"Joomla {label}: {issues}")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (20 pages)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (21 pages)")
     return 1 if failures else 0
 
 

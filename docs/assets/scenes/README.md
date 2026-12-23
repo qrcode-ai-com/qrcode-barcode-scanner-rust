@@ -23,7 +23,9 @@ Every QR code opens a page of QR Code AI. The brands, the event, the airline and
 
 ## Try them
 
-Drop a picture on the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), and use the guides for [QR codes in the SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcodes in the SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk) to read the same files from your own code. To print codes of your own, start from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
+Drop a picture on the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), and use the guides for [QR codes in the SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcodes in the SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk) to read the same files from your own code. To print codes of your own, start from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) of [QR Code AI](https://qrcode-ai.com/en-US).
+
+You can also point a phone at a picture on your screen: the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) reads the codes of the concert, the cafe and the museum, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) the product numbers and the parcel references.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

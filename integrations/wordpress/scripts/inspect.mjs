@@ -3,7 +3,7 @@
 //   node scripts/inspect.mjs [BUILD_DIR]
 //
 // The entries are exactly the expected files, all in the qr-code-ai-qr-barcode-scanner/ folder, each
-// equal to the unpacked build; the WebAssembly module and its build-info.json are the pinned
+// equal to the unpacked build, with one translation for every file in languages/; the WebAssembly module and its build-info.json are the pinned
 // ones; the header, the readme and block.json agree; every PHP file stops when it is opened
 // directly; no script or PHP file calls another server, builds code from text or loads code from
 // the network; the zip is under the directory's 10 MB limit. Prints the zip's size and SHA-256
@@ -14,6 +14,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readZip } from './bytes.mjs';
 import { headers } from './build.mjs';
+import { locales } from './languages.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SLUG = 'qr-code-ai-qr-barcode-scanner';
@@ -33,7 +34,8 @@ export const EXPECTED_FILES = [
     .map((name) => `${VENDOR}/${name}`),
   'build/scanner/block.json', 'build/scanner/index.asset.php', 'build/scanner/index.js',
   'build/scanner/render.php',
-  'includes/engine.php', 'includes/markup.php',
+  'includes/engine.php', 'includes/languages.php', 'includes/markup.php', 'includes/site-languages.php',
+  ...locales().map((locale) => `languages/${SLUG}-${locale}.l10n.php`),
   'qr-code-ai-qr-barcode-scanner.php', 'readme.txt',
   'src/scanner/block.json', 'src/scanner/index.js', 'src/scanner/render.php',
 ].map((name) => `${SLUG}/${name}`).sort();
@@ -109,6 +111,7 @@ export function inspectPlugin(files, unpacked = null) {
     problem(`versions differ: header ${header.Version}, readme ${readme['Stable tag']}, block ${block.version}`);
   }
   if (header['Text Domain'] !== SLUG || block.textdomain !== SLUG) problem('the text domain is not the slug');
+  if (header['Domain Path'] !== '/languages') problem('the header does not name the languages folder');
   for (const field of ['Requires at least', 'Requires PHP', 'License']) {
     if (header[field] !== readme[field]) problem(`${field} differs between the header and readme.txt`);
   }
@@ -118,6 +121,13 @@ export function inspectPlugin(files, unpacked = null) {
   const short = text('readme.txt').split('\n').find((line, index, lines) => index > 0
     && lines.slice(0, index).some((before) => before.startsWith('License URI')) && line.trim());
   if (!short || short.length > 150) problem('the short description is missing or longer than 150 characters');
+  const listing = text('readme.txt');
+  if (Buffer.byteLength(listing) > 10 * 1024) problem('readme.txt is over 10 KB');
+  // The directory shows a paragraph that starts with a code span as a block of code: its links stay
+  // raw Markdown on the page.
+  for (const line of listing.match(/^[ \t]*`.*$/gm) ?? []) {
+    problem(`readme.txt has a line that starts with a code span: ${line.slice(0, 60)}`);
+  }
 
   for (const [name, bytes] of files) {
     const source = bytes.toString('utf8');

@@ -28,11 +28,11 @@ sudo snap alias qrcode-barcode-scanner.qrscan qrscan
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
+The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
@@ -119,7 +119,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The snap carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

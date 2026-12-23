@@ -44,6 +44,12 @@ It reads 20 formats:
 - Retail: EAN-13, EAN-8, UPC-A, UPC-E
 - Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 
+## A code that is not in a file
+
+For a code on paper, use a phone: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free and read without a connection. On a Mac without Raycast, open the picture in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).
+
+To check the extension against a text you chose, make an image with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then compare it with what **Scan Image for Codes** returns.
+
 ## License
 
 The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, licensed MIT and Apache-2.0. The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/en-US).

@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barc
 
 To make a test image with a known payload, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the payload you encoded to compare it with the scan.
 
+A label on a shelf needs no cluster: read it by phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app), which decode on the device.
+
 ## 0.14.1: the version tag is the listing
 
 The index of 0.14.1 carries the listing keys itself, as every index since 0.12.0 does. [release-0.14.1.json](../docker/v0.14.1/release-0.14.1.json) holds them as `index_annotations`. Artifact Hub reads the page of a tag once, from [LISTING.md](LISTING.md) at the commit that index names, so a correction of the page reaches Artifact Hub with the next image only.
@@ -181,7 +183,7 @@ The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP p
 
 The tag `0.13.0` runs qrscan 0.13.0, licensed `MIT AND Apache-2.0`: MIT for the project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material of its engine and two isolated parts of its rxing adapter. The tags `0.12.3`, `0.12.2`, `0.12.1` and `0.12.0` run qrscan 0.12.3, 0.12.2, 0.12.1 and 0.12.0, all licensed MIT. The tags `0.11.0`, `0.11.0-r1` and `0.11.0-r2` run qrscan 0.11.0, whose program and release archives are licensed AGPL-3.0-or-later. Each image keeps the license files and notices of its program. The files in this folder are project source, available under the MIT License described below. They do not change the license of the image they describe.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

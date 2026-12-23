@@ -22,8 +22,8 @@ sudo apt install qrcode-barcode-scanner
 
 Try it on a label that holds a QR code and a Code 128 barcode:
 sudo apt install curl jq
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -r '.detections[].content.text'
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -r '.detections[].content.text'
 
 It prints:
 https://qrc-ai.com/76xMa
@@ -33,8 +33,23 @@ It ends with 0 when it found a code, 1 when it found none and 2 when it could no
 
 Formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family.
 
-QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner/cli
-Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner/cli
+The command, step by step:
+https://qrcode-ai.com/en-US/qr-code-scanner/cli
+https://qrcode-ai.com/en-US/barcode-scanner/cli
+
+Try the same engine in a browser, without a terminal:
+https://qrcode-ai.com/en-US/qr-code-scanner
+https://qrcode-ai.com/en-US/barcode-scanner
+
+Scan a printed label with a phone, offline, with the free app for iPhone and Android:
+https://qrcode-ai.com/en-US/qr-code-scanner/app
+https://qrcode-ai.com/en-US/barcode-scanner/app
+
+Make a code to test with:
+https://qrcode-ai.com/en-US/qr-code-generator
+https://qrcode-ai.com/en-US/barcode-generator
+
+Made by QR Code AI: https://qrcode-ai.com/en-US
 Source and questions: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 License: MIT AND Apache-2.0
 ```

@@ -30,7 +30,15 @@ It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, 
 
 The files here are the qrscan command line for Windows, macOS and Linux, copied from the GitHub releases. The same engine is a package for Rust, Node.js, browsers and Python.
 
-Open source from QR Code AI, licensed MIT AND Apache-2.0. To scan without installing anything, use the online QR code scanner at https://qrcode-ai.com/en-US/qr-code-scanner or the barcode scanner at https://qrcode-ai.com/en-US/barcode-scanner
+To scan without installing anything, use the online QR code scanner at https://qrcode-ai.com/en-US/qr-code-scanner or the barcode scanner at https://qrcode-ai.com/en-US/barcode-scanner
+
+On a phone, the free app reads codes offline: https://qrcode-ai.com/en-US/qr-code-scanner/app for QR codes and https://qrcode-ai.com/en-US/barcode-scanner/app for barcodes
+
+To make a code whose text you know, open https://qrcode-ai.com/en-US/qr-code-generator or https://qrcode-ai.com/en-US/barcode-generator
+
+The guides show the command step by step: https://qrcode-ai.com/en-US/qr-code-scanner/cli and https://qrcode-ai.com/en-US/barcode-scanner/cli
+
+Open source from QR Code AI, licensed MIT AND Apache-2.0: https://qrcode-ai.com/en-US
 ```
 
 ### Features

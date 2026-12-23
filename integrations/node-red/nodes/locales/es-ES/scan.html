@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>Lee códigos QR y códigos de barras en una imagen, en este equipo, con el motor QR Code &amp; Barcode Scanner.</p>
+
+  <h3>Entradas</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">buffer | texto</span></dt>
+    <dd>Los bytes de la imagen codificada (PNG, JPEG, WebP o GIF) o la ruta de un archivo de imagen. Una ruta relativa
+      parte del directorio de trabajo de Node-RED. Como máximo, 8 MiB y 4096 píxeles por lado.</dd>
+    <dt class="optional">profile <span class="property-type">texto</span></dt>
+    <dd>Sustituye el perfil configurado: <code>fast</code>, <code>frame</code> o <code>full</code>.</dd>
+    <dt class="optional">budgetMs <span class="property-type">número</span></dt>
+    <dd>El tiempo que puede durar esta imagen, de 0 a 60000 milisegundos. 60000 de forma predeterminada. 0 quita el
+      límite: úsalo solo con imágenes de confianza.</dd>
+  </dl>
+
+  <h3>Salidas</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">objeto</span></dt>
+    <dd>El informe completo del lector, sin cambios: detecciones, puntuaciones, sugerencias, traza y versiones.</dd>
+    <dt>texts <span class="property-type">matriz</span></dt>
+    <dd>Los textos leídos, uno por código, en el orden del informe. Una imagen sin códigos da una matriz vacía.</dd>
+    <dt>codes <span class="property-type">matriz</span></dt>
+    <dd>Un objeto por código: <code>symbology</code>, <code>text</code>, los bytes exactos en base64 en
+      <code>raw</code>, <code>charset</code> y el <code>payload</code> interpretado.</dd>
+    <dt class="optional">scanWarning <span class="property-type">texto</span></dt>
+    <dd>Presente solo cuando el límite de tiempo detuvo la lectura antes del final: puede faltar un código. Escanea
+      una imagen más pequeña o da más tiempo a la lectura. El estado del nodo es entonces amarillo.</dd>
+  </dl>
+
+  <h3>Detalles</h3>
+  <p>El motor se ejecuta en un hilo aparte, así que una lectura larga no bloquea los demás flujos. El contenido leído
+    no es de confianza: el nodo nunca abre un enlace leído. Una imagen dañada, un archivo que no existe o una entrada
+    que supera los límites produce un error que recibe un nodo Catch, con un código como <code>QRS-001</code> o
+    <code>QRSCAN_INPUT_LIMIT</code>. Una imagen que ocupa el lector más de 10 segundos después de su límite se detiene
+    con <code>QRSCAN_TIMEOUT</code>, y la siguiente se lee con normalidad.</p>
+  <p>El perfil <code>fast</code>, el predeterminado, lee los códigos y da una puntuación QR reducida. El perfil
+    <code>frame</code> los lee sin puntuarlos y deja <code>payload.score</code> en null. Usa <code>full</code> para
+    medir la legibilidad de un código QR. Un nodo guardado antes de la versión 0.1.2 conserva el perfil que indica su
+    flujo.</p>
+
+  <h3>Referencias</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README y flujo de ejemplo (en inglés)</a></li>
+    <li><a href="https://qrcode-ai.com/es-ES/lector-qr/integrations">Guías del lector de códigos QR</a></li>
+    <li><a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/integrations">Guías del lector de códigos de barras</a></li>
+  </ul>
+  <p>Para probar un flujo con un valor conocido, crea una imagen con el
+    <a href="https://qrcode-ai.com/es-ES/generador-qr">generador de códigos QR</a> o el
+    <a href="https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras">generador de códigos de barras</a>. Si el nodo
+    no encuentra ningún código, abre la misma imagen en el <a href="https://qrcode-ai.com/es-ES/lector-qr">lector de
+    códigos QR</a> o el <a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras">lector de códigos de
+    barras</a> en línea, o lee la impresión con la <a href="https://qrcode-ai.com/es-ES/lector-qr/app">aplicación para
+    leer códigos QR</a> o la <a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app">aplicación para leer
+    códigos de barras</a>. El nodo y estas herramientas son obra de <a href="https://qrcode-ai.com/es-ES">QR Code
+    AI</a>.</p>
+</script>

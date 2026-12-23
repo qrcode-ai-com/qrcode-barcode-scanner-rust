@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>QR Code &amp; Barcode Scanner 엔진으로 이 컴퓨터에서 이미지 속 QR 코드와 바코드를 읽습니다.</p>
+
+  <h3>입력</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">버퍼 | 문자열</span></dt>
+    <dd>인코딩된 이미지의 바이트(PNG, JPEG, WebP 또는 GIF)나 이미지 파일의 경로입니다. 상대 경로는 Node-RED 작업 디렉터리에서 시작합니다. 최대 8MiB, 한 변에
+      4096픽셀까지입니다.</dd>
+    <dt class="optional">profile <span class="property-type">문자열</span></dt>
+    <dd>설정된 프로필 대신 사용합니다. <code>fast</code>, <code>frame</code> 또는 <code>full</code>입니다.</dd>
+    <dt class="optional">budgetMs <span class="property-type">숫자</span></dt>
+    <dd>이 이미지를 처리할 수 있는 시간으로, 0에서 60000밀리초까지입니다. 기본값은 60000입니다. 0은 제한을 없애므로 신뢰할 수 있는 이미지에만 사용하세요.</dd>
+  </dl>
+
+  <h3>출력</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">오브젝트</span></dt>
+    <dd>스캐너의 전체 보고서를 그대로 출력합니다. 검출 결과, 점수, 힌트, 추적 정보, 버전이 들어 있습니다.</dd>
+    <dt>texts <span class="property-type">배열</span></dt>
+    <dd>읽은 텍스트를 보고서 순서대로 코드마다 하나씩 담습니다. 코드가 없는 이미지는 빈 배열이 됩니다.</dd>
+    <dt>codes <span class="property-type">배열</span></dt>
+    <dd>코드마다 하나의 오브젝트입니다. <code>symbology</code>, <code>text</code>, 정확한 바이트를 base64로 담은 <code>raw</code>,
+      <code>charset</code>, 분석된 <code>payload</code>가 있습니다.</dd>
+    <dt class="optional">scanWarning <span class="property-type">문자열</span></dt>
+    <dd>제한 시간 때문에 스캔이 일찍 끝났을 때만 있습니다. 빠진 코드가 있을 수 있으니 더 작은 이미지를 스캔하거나 시간을 늘리세요. 이때 상태는 노란색입니다.</dd>
+  </dl>
+
+  <h3>상세</h3>
+  <p>엔진은 워커 스레드에서 실행되므로 스캔이 오래 걸려도 다른 플로우를 막지 않습니다. 읽은 내용은 신뢰할 수 없는 데이터이므로 노드는 읽은 링크를 절대 열지 않습니다. 손상된 이미지, 없는 파일 또는
+    한도를 넘는 입력은 에러가 되어 <code>QRS-001</code>이나 <code>QRSCAN_INPUT_LIMIT</code> 같은 코드와 함께 Catch 노드가 받습니다. 제한 시간을 10초 넘게
+    초과한 이미지는 <code>QRSCAN_TIMEOUT</code>으로 중지되고, 다음 이미지는 평소처럼 읽습니다.</p>
+  <p>기본값인 <code>fast</code> 프로필은 코드를 읽고 간단한 QR 점수를 제공합니다. <code>frame</code> 프로필은 점수를 계산하지 않으며
+    <code>payload.score</code>는 null입니다. QR 코드가 얼마나 잘 읽히는지 측정하려면 <code>full</code>을 사용하세요. 0.1.2 이전 버전에서 저장한 노드는 플로우에
+    지정된 프로필을 유지합니다.</p>
+
+  <h3>참고</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README와 예제 플로우(영어)</a></li>
+    <li><a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">QR 코드 스캐너 가이드</a></li>
+    <li><a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">바코드 스캐너 가이드</a></li>
+  </ul>
+  <p>알고 있는 값으로 플로우를 테스트하려면 <a href="https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0">QR
+    코드 생성기</a>나 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0">바코드
+    생성기</a>로 이미지를 만드세요. 노드가 코드를 찾지 못하면 같은 이미지를 온라인
+    <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">QR 코드 스캐너</a>나
+    <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">바코드 스캐너</a>에서 열거나,
+    인쇄물을 <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">QR 코드 스캐너 앱</a>이나
+    <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">바코드 스캐너 앱</a>으로
+    읽어 보세요. 이 노드와 도구는 <a href="https://qrcode-ai.com/ko-KR">QR Code AI</a>에서 만듭니다.</p>
+</script>

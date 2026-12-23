@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a sample for later consumer checks, without replacing frozen release evidence, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+These files describe packages for developers. People who only scan can take the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app), free on iPhone and Android.
+
 One file per public engine release: `vX.Y.Z.json`. It holds the tag, its commit and the hash of
 every public file of that release, read from the public addresses.
 
@@ -136,7 +138,7 @@ The program's self-test rehearses the next release of this repository in memory:
 workspace version and a stand-in manifest, renders, and checks that every `tree` and `engine`
 mention moved and that no `held`, `keep` or frozen one did.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

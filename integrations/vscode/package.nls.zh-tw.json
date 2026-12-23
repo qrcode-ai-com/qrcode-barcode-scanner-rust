@@ -1,0 +1,10 @@
+{
+  "displayName": "QR Code 與條碼掃描器",
+  "description": "讀取工作區圖片中的 QR Code 和條碼：在圖片上按一下滑鼠右鍵，即可查看並複製正確的文字。可離線使用，不需要帳戶。",
+  "command.scan.title": "掃描 QR Code 和條碼",
+  "setting.profile.description": "每次掃描使用的引擎設定檔。",
+  "setting.profile.full": "執行所有解碼步驟，並提供完整的掃描品質評分。這是引擎的預設值。",
+  "setting.profile.fast": "減少解碼步驟，並提供簡化的掃描品質評分。",
+  "setting.profile.frame": "僅解碼，使用針對相機畫面的步驟。不評估品質。",
+  "setting.budgetMs.description": "單次掃描的時間限制（毫秒）。留空則使用設定檔本身的限制（`full` 為 4000，`fast` 為 800，`frame` 為 80）。設為 `0` 時，掃描不受時間限制。"
+}

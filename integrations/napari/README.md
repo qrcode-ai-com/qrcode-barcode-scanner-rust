@@ -186,7 +186,7 @@ The tests scan the test image in the three profiles and in grey, float, 16-bit a
 
 The plugin's own code is MIT; see [LICENSE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/LICENSE). It installs the engine [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1 from PyPI and does not ship it. That engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it, and its reader parts derived from rxing. Its wheel carries both texts and the GS1 notice. Versions 0.1.1 to 0.1.3 of the plugin installed MIT engines, and version 0.1.0 installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part, and the [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/CHANGELOG.md) says what each version of the plugin changed.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

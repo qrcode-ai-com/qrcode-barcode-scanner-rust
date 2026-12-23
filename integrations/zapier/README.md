@@ -167,7 +167,7 @@ The same engine also runs as an [n8n community node](../n8n/README.md), a [Node-
 
 The integration's own source is MIT, in [LICENSE](LICENSE). The bundle Zapier runs is not only this source: it holds the published engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, under its license `MIT AND Apache-2.0`, and Zapier's own `zapier-platform-core`, under the Zapier Platform Agreement. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part of the bundle with its license and names the engine's corresponding source.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -88,7 +88,7 @@ test('the default profile is fast', TIMEOUT, async () => {
   assert.equal(scanCore.DEFAULT_PROFILE, 'fast');
   const editor = readFileSync(join(__dirname, '../nodes/scan.html'), 'utf8');
   assert.match(editor, /profile: \{ value: 'fast', required: true \}/, 'the editor gives a new node the fast profile');
-  assert.deepEqual([...editor.matchAll(/<option value="(\w+)">/g)].map((match) => match[1]), ['fast', 'frame', 'full']);
+  assert.deepEqual([...editor.matchAll(/<option value="(\w+)"/g)].map((match) => match[1]), ['fast', 'frame', 'full']);
   const fast = await exchange({ payload: fixture, profile: 'fast', budgetMs: 0 });
   for (const profile of [undefined, '']) {
     const { msg } = await exchange({ payload: fixture, budgetMs: 0 }, { profile });

@@ -1,0 +1,10 @@
+{
+  "displayName": "QR kod ve barkod okuyucu",
+  "description": "Çalışma alanınızdaki görseller için QR kod ve barkod okuyucu: görsele sağ tıklayın, tam metni okuyun ve kopyalayın. Çevrimdışı ve hesap açmadan çalışır.",
+  "command.scan.title": "QR kodlarını ve barkodları tara",
+  "setting.profile.description": "Her taramada kullanılan motor profili.",
+  "setting.profile.full": "Tüm kod çözme aşamaları ve tam tarama kalitesi puanı. Motorun varsayılan ayarıdır.",
+  "setting.profile.fast": "Daha az kod çözme aşaması ve kısaltılmış bir tarama kalitesi puanı.",
+  "setting.profile.frame": "Yalnızca kod çözme, kamera kareleri için tasarlanan aşamalarla. Kalite puanı verilmez.",
+  "setting.budgetMs.description": "Bir taramanın milisaniye cinsinden süre sınırı. Profilin kendi sınırını kullanmak için boş bırakın (`full` için 4000, `fast` için 800, `frame` için 80). `0` değeri taramayı süre sınırı olmadan çalıştırır."
+}

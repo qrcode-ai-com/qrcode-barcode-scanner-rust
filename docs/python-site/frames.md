@@ -6,19 +6,28 @@ myst:
 
 # Scan a Pillow image or camera frame in Python
 
-When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the image with [Pillow](https://pypi.org/project/pillow/):
+When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the photo of a parcel with [Pillow](https://pypi.org/project/pillow/).
+
+```{image} _static/parcel.webp
+:alt: A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons
+:class: photo
+:width: 1280
+:height: 854
+```
+
+Install both packages and download the photo:
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 ```python
 import qrcode_barcode_scanner as qr
 from PIL import Image
 
-frame = Image.open("label.png").convert("RGBA")
+frame = Image.open("parcel.jpg").convert("RGBA")
 report = qr.scan_frame(frame.tobytes(), frame.width, frame.height, profile="fast", budget_ms=0)
 
 for code in report["detections"]:
@@ -59,7 +68,7 @@ except ValueError as error:
 ```
 
 ```text
-buffer length 5597760 does not match expected 7463680 [QRS-004]
+buffer length 4500000 does not match expected 6000000 [QRS-004]
 ```
 
 With Pillow, `convert("RGBA")` is the remedy. An OpenCV frame is a NumPy array in BGR order: use `cv2.cvtColor(frame, cv2.COLOR_BGR2RGBA)`, then pass `frame.tobytes()`, with `frame.shape[1]` as the width and `frame.shape[0]` as the height.
@@ -104,3 +113,7 @@ To save time, name the formats you expect with `formats=["qr_code"]`, or pass on
 `budget_ms` replaces the time of the profile, and `budget_ms=0` removes the limit, as in the examples of this page. In a live loop, keep the 80 ms of the `frame` profile: a code missed in one frame can be read in the next.
 
 The package does not open a camera: your program supplies the frames. To see how a live scan behaves before you write one, run a camera demo in your browser from the [QR code scanner examples](https://qrcode-ai.com/en-US/qr-code-scanner/examples) or the [barcode scanner examples](https://qrcode-ai.com/en-US/barcode-scanner/examples).
+
+A finished camera scanner is a useful reference while you tune yours. On a phone, the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) put a tag on each code of the view, up to 16 at once. In a browser, the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) open the camera of the computer.
+
+To film a code whose text you know, make it with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). [QR Code AI](https://qrcode-ai.com/en-US) also explains the package in two short guides, [QR codes in Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [barcodes in Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).

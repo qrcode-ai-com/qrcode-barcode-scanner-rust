@@ -252,7 +252,8 @@ test('the listing kit stays within Adobe\'s limits and names the zip that was bu
   assert.ok(field('Summary').length <= 50, field('Summary'));
   assert.ok(field('Keywords').length <= 100, field('Keywords'));
   const [description, notes] = listing.split('```text\n').slice(1).map((part) => part.split('\n```')[0]);
-  assert.deepEqual(description.match(/https:\/\/\S+/g), ['https://qrcode-ai.com/en-US/qr-code-generator', 'https://qrcode-ai.com/en-US/barcode-generator']);
+  assert.deepEqual(description.match(/https:\/\/\S+/g), ['qr-code-scanner/app', 'barcode-scanner/app', 'qr-code-scanner',
+    'barcode-scanner', 'qr-code-generator', 'barcode-generator'].map((page) => `https://qrcode-ai.com/en-US/${page}`));
   assert.ok(description.length <= 1000);
   assert.match(listing, new RegExp(`\\*\\*Full description\\*\\* \\(${description.length} characters\\)`));
   assert.ok(notes.length <= 1000);
@@ -295,20 +296,25 @@ test('a reduced rendition has the size of a sharp one and loses the thin bars', 
   assert.deepEqual(contents(report), [EXPECTED[1]]);
 });
 
-test('the pictures in the profile table of the README give the codes it states', async () => {
+test('the profile table of the README states the codes that its three images give', async () => {
+  const images = new Map([
+    ['A clear label with a QR code and a barcode', 'symbology/mixed-code128-qr.png'],
+    ['A styled QR code', 'artistic/builder-template-hearts-web-1024.png'],
+    ['An artistic QR code', 'artistic/OK_1069ms_85_8b6a54b3.png'],
+  ]);
   const readme = readFileSync(join(HERE, 'README.md'), 'utf8');
   const cell = String.raw`(no|\d) codes?, [\d.]+ s`;
-  const rows = [...readme.matchAll(new RegExp(String.raw`^\| \[[^\]]+\]\((\S+)\),[^|]+\| ${cell} \| ${cell} \| ${cell} \|$`, 'gm'))];
-  assert.equal(rows.length, 3);
+  const rows = [...readme.matchAll(new RegExp(String.raw`^\| ([^|]+) \| ${cell} \| ${cell} \| ${cell} \|$`, 'gm'))];
+  assert.deepEqual(rows.map(([, name]) => name), [...images.keys()]);
   const send = startWorker();
   await send({ type: 'init' });
-  for (const [, path, ...stated] of rows) {
+  for (const [, name, ...stated] of rows) {
     const found = [];
     for (const profile of ['full', 'fast', 'frame']) {
-      const { report } = await send({ type: 'scan', bytes: Uint8Array.from(readFileSync(resolve(HERE, path))).buffer, profile, budgetMs: 600000 });
+      const { report } = await send({ type: 'scan', bytes: Uint8Array.from(readFileSync(join(ROOT, 'fixtures', images.get(name)))).buffer, profile, budgetMs: 600000 });
       found.push(report.detections.length);
     }
-    assert.deepEqual(found, stated.map((count) => (count === 'no' ? 0 : Number(count))), path);
+    assert.deepEqual(found, stated.map((count) => (count === 'no' ? 0 : Number(count))), name);
   }
 });
 

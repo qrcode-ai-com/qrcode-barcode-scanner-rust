@@ -36,7 +36,7 @@ To remove the extension, use Remove on the browser's extensions page.
 
 ## Your first scan
 
-1. Right-click [this picture of a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) and choose **Scan this image**.
+1. Right-click [this photo of a parcel with a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) and choose **Scan this image**.
 2. A scanner tab opens next to the page and lists two codes:
 
 | Format | Text |

@@ -69,7 +69,7 @@ $profiles = [
     <?php if ($scanner['showCredit']) : ?>
         <p class="qrbs__credit"><?php echo Text::sprintf(
             'MOD_QRCODEBARCODESCANNER_CREDIT',
-            '<a href="https://qrcode-ai.com/" rel="noopener">QR Code AI</a>'
+            '<a href="' . $e(Text::_('MOD_QRCODEBARCODESCANNER_CREDIT_URL')) . '" rel="noopener">QR Code AI</a>'
         ); ?></p>
     <?php endif; ?>
 </div>

@@ -3,18 +3,18 @@
   <div>
     <h1 id="guide-title">Scan a QR code and a barcode in Canva</h1>
     <p class="lead">Does the barcode on your product label match the stock number? Select the image in Canva and read both codes in one scan.</p>
-    <a class="guide-action" href="https://canva.link/zswciazpfk0k7ly">Watch the 21-second tutorial</a>
+    <a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk">Watch the 24-second film</a>
   </div>
-  <a class="guide-poster" href="https://canva.link/zswciazpfk0k7ly" aria-label="Play the English tutorial on Canva">
-    <img src="/assets/canva-guide-en.jpg" width="1200" height="675" alt="Scan two codes in Canva, with a QR code and barcode under a scanner.">
+  <a class="guide-poster" href="https://canva.link/hrpkf9vctfhyusk" aria-label="Play the English film on Canva">
+    <img src="/assets/canva-guide-en.jpg" width="1200" height="675" alt="The Canva editor with a photo of a parcel on a blue desk: the panel reads the QR code of the label and the Code 128 barcode STOCK-4827.">
   </a>
 </section>
 <div class="guide-content">
   <section aria-labelledby="steps">
     <h2 id="steps">Scan the sample image</h2>
-    <p>The tutorial was recorded in the Canva developer preview of <strong>QR Barcode Scanner</strong>. The video and sample image are public. The app is in review at Canva. Until it is public, you need preview access to follow along in the editor.</p>
+    <p>The capture above comes from the Canva developer preview of <strong>QR Barcode Scanner</strong>. The film and the sample image are public. The app is in review at Canva. Until it is public, you need preview access to follow along in the editor.</p>
     <ol class="guide-steps">
-      <li><strong>Select the image.</strong> Download the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png">sample PNG from GitHub</a>. Add it to a Canva design and click the image on the page.</li>
+      <li><strong>Select the image.</strong> Download the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/Studio-Parcel.webp">photo of a parcel from GitHub</a>. Add it to a Canva design and click the image on the page.</li>
       <li><strong>Set the comparison.</strong> Open <strong>QR Barcode Scanner</strong> in the editor, choose the <strong>Full</strong> profile and type <code>STOCK-4827</code> in <strong>Expected text</strong>.</li>
       <li><strong>Read both codes.</strong> Click <strong>Scan selected image</strong>. The panel shows each code’s format and decoded text, then compares it character for character with your entry.</li>
     </ol>
@@ -26,7 +26,7 @@
       <dt>Code 128</dt>
       <dd><code>STOCK-4827</code><span class="guide-match">Matches</span></dd>
       <dt>QR code</dt>
-      <dd><code>https://qrc-ai.com/76xMa</code><span class="guide-differs">Differs</span></dd>
+      <dd><code>https://qrcode-ai.com/</code><span class="guide-differs">Differs</span></dd>
     </dl>
     <p>The QR code contains a URL, so its text differs from the stock number. The panel displays the address without opening it.</p>
   </section>
@@ -34,16 +34,15 @@
 <section class="guide-note" aria-labelledby="original">
   <h2 id="original">Which image does Canva scan?</h2>
   <p>The scanner reads the original file at full resolution. A code cropped out on the page can still appear in the results. Filters and objects layered over the image are separate from that file.</p>
-  <p><a href="https://canva.link/h1cagfqpk2z8n8g">Explore the public Canva showcase</a></p>
 </section>
 <section class="guide-note" aria-labelledby="print">
-  <h2 id="print">Check a parcel before printing</h2>
-  <p>Add the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/dispatch-parcel.webp">parcel photograph</a> or <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/dispatch-label.webp">flat label</a> to your design.
+  <h2 id="print">Check a print before you order it</h2>
+  <p>Add the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/Orbit-Solar.webp">art print with its two codes</a> or the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/Studio-Label.webp">flat label</a> to your design.
     Select the image and scan it.
-    To check the QR code, replace the stock number with <code>https://qrc-ai.com/76xMa</code> in <strong>Expected text</strong>.
+    To check the QR code of the label, replace the stock number with <code>https://qrcode-ai.com/</code> in <strong>Expected text</strong>.
     The QR code now shows <strong>Matches</strong>.</p>
   <p>To check how cropping, shadows or overlapping elements affect the codes, export the finished page and scan that file.</p>
-  <p><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/canva-result.webp">See the result in the panel</a></p>
+  <p><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/canva/Canva-Orbit-Solar.webp">See the result in the panel</a></p>
   <h2 id="tools">QR code and barcode tools</h2>
   <ul>
     <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner" hreflang="en-US">Scan a QR code</a></li>
@@ -53,5 +52,6 @@
     <li><a href="https://qrcode-ai.com/en-US/qr-code-generator/link" hreflang="en-US">Encode a link</a></li>
     <li><a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" hreflang="en-US">Create a Code 128</a></li>
   </ul>
+  <p>Once the label is printed, read it again with a phone: the <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" hreflang="en-US">QR code scanner app</a> shows where the link leads, and the <a href="https://qrcode-ai.com/en-US/barcode-scanner/app" hreflang="en-US">barcode scanner app</a> shows the reference.</p>
   <p>Follow the Canva setup guides for <a href="https://qrcode-ai.com/en-US/qr-code-scanner/integrations/canva">QR codes</a> or <a href="https://qrcode-ai.com/en-US/barcode-scanner/integrations/canva">barcodes</a>.</p>
 </section>

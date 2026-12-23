@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "qr 码和条形码扫描",
+    "label": {
+      "image": "图片",
+      "profile": "配置",
+      "budget": "时限 (毫秒)"
+    },
+    "profile": {
+      "fast": "fast：读取并给出简化的二维码评分（默认）",
+      "frame": "frame：只读取，不评分",
+      "full": "full：读取并给出完整的二维码评分"
+    }
+  }
+}

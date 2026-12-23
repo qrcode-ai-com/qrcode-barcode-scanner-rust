@@ -29,7 +29,7 @@ You can also start from its [page in the Obsidian directory](https://community.o
 
 ## Scan your first image
 
-1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in your vault and embed it in a note. It holds one QR code and one Code 128 barcode.
+1. Save [this photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in your vault and embed it in a note. Its label holds one QR code and one Code 128 barcode.
 2. Open the command palette and run **Scan an image in this note**.
 3. Read the codes in the window that opens, then choose **Insert into** the note, or **Copy**. Nothing is written before you choose.
 
@@ -88,12 +88,18 @@ How do I turn the QR codes and barcodes of a photo into text in an Obsidian note
 **Inserted text** writes a list, as above, or a callout:
 
 ```markdown
-> [!info] Codes in mixed-code128-qr.png
+> [!info] Codes in parcel.jpg
 > - QR Code: `https://qrc-ai.com/76xMa`
 > - Code 128: `STOCK-4827`
 ```
 
 **Scan profile** sets how long the plugin searches. Full, the default, searches longest and reads the most damaged codes. Fast and Frame stop sooner. When they run out of time, the window says so, because an empty result is then not final.
+
+## Languages
+
+The plugin speaks the language of your Obsidian: Arabic, Bulgarian, Catalan, Chinese (Simplified and Traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hebrew, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Serbian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. In any other language it speaks English.
+
+The names of the formats and the decoded texts are the same in every language, so a list reads the same in every vault. The title of a callout, and the words that mark an empty or an incomplete text, are in the language of the app.
 
 ## What it reads
 
@@ -156,7 +162,7 @@ To install your build, copy `main.js`, `manifest.json` and `styles.css` into `.o
 
 The plugin source is MIT, in [LICENSE](LICENSE). `main.js` also embeds the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. The texts the engine package ships close `main.js` and sit beside it as [ENGINE-LICENSE](../../LICENSE), [ENGINE-LICENSE-APACHE-2.0](../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), [ENGINE-NOTICE](../../crates/qrcode-ai-gs1/NOTICE) and [ENGINE-THIRD-PARTY.md](ENGINE-THIRD-PARTY.md). The source of that engine version is the tag [`v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) of the engine repository. Releases up to 1.0.2 embed engine 0.11.0, which keeps its AGPL-3.0-or-later license in those releases.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -82,7 +82,7 @@ export function decodeBmp(bytes) {
   }
 
   if (COMPRESSION_NAMES[compression]) {
-    throw new BmpError(`compressed BMP (${COMPRESSION_NAMES[compression]}) is not supported; save it as an uncompressed BMP or a PNG`);
+    throw new BmpError(`compressed BMP (${COMPRESSION_NAMES[compression]}) is not supported`);
   }
   if (![BI_RGB, BI_BITFIELDS, BI_ALPHABITFIELDS].includes(compression)) {
     throw new BmpError(`BMP compression ${compression} is not supported`);

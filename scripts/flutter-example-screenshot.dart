@@ -48,6 +48,8 @@ void main() {
     // Android renders to a surface the plugin cannot read until it is
     // converted to an image; elsewhere this is a no-op.
     await binding.convertFlutterSurfaceToImage();
+    // A phone shows the photo and the five codes together once the page is at its end.
+    await tester.drag(find.byType(ListView), const Offset(0, -1000));
     await tester.pumpAndSettle();
     await binding.takeScreenshot('example-${Platform.operatingSystem}');
   });

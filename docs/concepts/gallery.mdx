@@ -5,13 +5,12 @@ description: "QR codes and barcodes on everyday objects, with the report the sca
 ---
 
 Every report below is the **actual output** of `qrscan <image> --pretty
---budget-ms 0` on the image shown — nothing hand-typed. The scanner is
+--budget-ms 0` on the image shown, nothing hand-typed. The scanner is
 deterministic, so an unbounded scan gives you the same numbers if you run it
 yourself. The images live in
 [`docs/assets/scenes/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes),
-[`docs/assets/readme/objects/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/readme/objects),
-[`fixtures/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/fixtures)
-and `docs/images/`.
+[`docs/assets/readme/objects/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/readme/objects)
+and [`docs/assets/samples/`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/samples).
 
 The point of the gallery: **decoding is binary, scannability is a spectrum.**
 Two codes can both "decode" and have wildly different margins before they fail
@@ -36,7 +35,7 @@ in the real world. That margin is the `score`.
 four corners (`quad`). These two barcodes come with the two ends of the line that was read
 (`segment`): the scanner does not invent the rectangle it did not measure.
 
-## A QR code with a logo — score 80 / 100
+## A QR code with a logo: score 80 / 100
 
 <Frame caption="museum.jpg: a room placard with a logo in the middle of its QR code">
   <img src="/assets/scenes/museum.jpg" width="1500" height="1000" loading="lazy" alt="Museum placard on a turquoise wall, with a blue QR code that carries a logo in its centre" />
@@ -45,7 +44,7 @@ four corners (`quad`). These two barcodes come with the two ends of the line tha
 | Field | Value |
 |---|---|
 | `symbology` | `qr_code` (v3 · 29×29 · level M) |
-| `payload.kind` | `url` → https://qrcode-ai.com/barcode-scanner |
+| `payload.kind` | `url` → `https://qrcode-ai.com/barcode-scanner` |
 | `score` | **80** (`excellent`) |
 | `uec` | margin **0.77** · grade A (worst block 3/26: three codewords corrected, and thirteen is the limit) |
 | `hints` | none |
@@ -56,7 +55,7 @@ can repair. The rest is left for a scratch or a stain. When a logo takes too muc
 `uec` margin falls and the report adds the hint `raise_error_correction`. Check this field each time you change the
 logo of a [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code).
 
-## A Wi-Fi card — score 77 / 100
+## A Wi-Fi card: score 77 / 100
 
 <Frame caption="wifi-card.jpg: scan to join the network">
   <img src="/assets/readme/objects/wifi-card.jpg" width="1200" height="800" loading="lazy" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
@@ -70,7 +69,7 @@ logo of a [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code).
 shows them and asks first. To print such a card for your own guests, use the
 [Wi-Fi QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/wifi).
 
-## A barcode on a can — score 39 / 100
+## A barcode on a can: score 39 / 100
 
 <Frame caption="drink.jpg: an EAN-13 printed small on a round can">
   <img src="/assets/scenes/drink.jpg" width="1500" height="1000" loading="lazy" alt="Can of blood orange soda on a red table, with an EAN-13 barcode on its side" />
@@ -88,113 +87,133 @@ shows them and asks first. To print such a card for your own guests, use the
 copy reduced to 438 pixels and the copy turned by 10 degrees no longer read. Bring the camera closer,
 or print the bars larger.
 
-## Clean QR — score 100 / 100 ✅
+## A clean poster: score 92 / 100
 
-<Frame caption="A clean v2 QR · qrcode-ai.com short link">
-  <img src="/images/gallery-clean.png" width="200" height="200" loading="lazy" alt="Clean QR code" />
+<Frame caption="poster-clear.jpg: a new poster, dark modules on pale paper">
+  <img src="/assets/samples/poster-clear.jpg" width="1500" height="1000" loading="lazy" alt="Poster on a violet wall with a large dark blue QR code on pale yellow paper" />
 </Frame>
 
 | Field | Value |
 |---|---|
-| `symbology` | `qr_code` (v2 · 25×25) |
-| `payload.kind` | `url` → https://qrc-ai.com/76xMa |
-| `score` | **100** (`excellent`) |
-| `engines` | `rxing` + `rqrr` (both read it — one content) |
-| `uec` | margin 1.00 · grade A (0 of 16 EC codewords used) |
-| weak axis | none — every stress cell survives |
+| `symbology` | `qr_code` (v2 · 25×25 · level M) |
+| `payload.kind` | `url` → `https://qrcode-ai.com` |
+| `score` | **92** (`excellent`) |
+| `uec` | margin **1.00** · grade A (0 of 16 EC codewords used) |
+| axes | `resolution` 4/5 · `lighting` 4/5 · the four others 5/5 |
+| `hints` | none |
 
-**Read it like this:** both engines agree, error-correction is untouched
-(margin 1.00), every stress axis is maxed — this is what a margin with nothing
-to fix looks like. A naive scanner would just say "decoded"; the codes below
-show what the score adds when something bends.
+**Read it like this:** no error-correction codeword is spent, and the code holds until the copy is
+only 90 pixels wide or a glare covers it. There is nothing to fix. A naive scanner would just say
+"decoded"; the codes below show what the score adds when something bends.
 
-## AI-art QR — score 70 / 100 🎨
+## The same poster, faded: score 55 / 100
 
-<Frame caption="An AI-generated artistic QR — texture over the data zone">
-  <img src="/images/gallery-artistic.png" width="200" height="200" loading="lazy" alt="Artistic AI-generated QR code" />
+<Frame caption="poster-faded.jpg: the same poster after months in the sun">
+  <img src="/assets/samples/poster-faded.jpg" width="1500" height="1000" loading="lazy" alt="The same poster with pale grey modules on washed-out paper" />
 </Frame>
 
 | Field | Value |
 |---|---|
-| `symbology` | `qr_code` |
-| `payload.kind` | `url` → https://qrc-ai.com/K1Ng2 |
-| `score` | **70** (`good`) |
-| `engines` | `rxing` (took ~686 ms — the deep ladder earned this one) |
-| weak axes | `lighting` 1/5 · `perspective` 2/5 · `rotation` 2/5 |
+| `payload.kind` | `url` → `https://qrcode-ai.com` |
+| `score` | **55** (`fair`) |
+| `uec` | margin **1.00** · grade A |
+| weak axes | `contrast` 0/5 · `resolution` 3/5 · `blur` 3/5 · `perspective` 3/5 · `lighting` 3/5 |
+| `hints` | `increase_contrast` · `raise_error_correction` |
 
-**Read it like this:** the art doesn't stop the decode, but it erodes the
-*grid-estimation* margin first — exactly the documented blind spot of naive
-scorers. It scans on a good phone in good light; it gets fragile under glare or
-a steep angle. Still `good`, with a clear story about where it bends. When you make
+**Read it like this:** the text is the same and every module is still right, so the `uec` margin
+stays full. The ink is what is missing: the first step of the contrast test is enough to lose the
+code. A phone reads it today, and may not in a dim corridor. The first hint gives the remedy: print
+it again with darker ink.
+
+## A photograph inside the code: score 57 / 100
+
+<Frame caption="picture-code.jpg: a coffee under the dots of a QR code">
+  <img src="/assets/samples/picture-code.jpg" width="1500" height="1000" loading="lazy" alt="Poster on a blue wall: the dots and the round markers of a QR code over a photograph of a coffee with a heart in the foam" />
+</Frame>
+
+| Field | Value |
+|---|---|
+| `symbology` | `qr_code` (v3 · 29×29 · level M) |
+| `payload.kind` | `url` → `https://qrcode-ai.com/qr-code-art` |
+| `score` | **57** (`fair`) |
+| `uec` | margin **1.00** · grade A (0 of 26 EC codewords used) |
+| weak axes | `perspective` 0/5 · `resolution` 3/5 · `blur` 3/5 · `rotation` 3/5 |
+| `hints` | `raise_error_correction` |
+
+**Read it like this:** the picture does not stop the decode, and every dot has the right colour. It
+is the *grid* that gets hard to follow: small dots on a busy photograph leave little to line up when
+the phone is not held straight. The axis that fails first, `perspective`, says it. When you make
 [QR code art](https://qrcode-ai.com/en-US/qr-code-art), score a few variants and print the one with the widest margin.
 
-## Logo occlusion → the rescue stage 🛟
+## A logo that hides too much: the rescue stage
 
-<Frame caption="A v5-H QR with a logo disk over the center — past the engines' wall">
-  <img src="/images/gallery-rescue.png" width="200" height="200" loading="lazy" alt="QR code with center logo occlusion" />
+<Frame caption="logo-too-large.jpg: a v5-H QR code whose centre is lost under the logo">
+  <img src="/assets/samples/logo-too-large.jpg" width="1500" height="1000" loading="lazy" alt="Poster on a green tiled wall whose QR code is covered in the centre by a large drawing of a fox" />
 </Frame>
 
 | Field | Value |
 |---|---|
-| `symbology` | `qr_code` (v5 · 37×37) |
-| `payload.kind` | `url` → https://qrcode-ai.com/rescue-pin |
+| `symbology` | `qr_code` (v5 · 37×37 · level H) |
+| `payload.kind` | `url` → `https://qrcode-ai.com/qr-code-scanner` |
 | `score` | **0** (`poor`) |
-| `engines` | **`rescue`** (rxing + rqrr both gave up) |
-| `uec` | margin **0.00** · grade F · worst block 11/22 — the rescued stream's errors-only count, a distrust marker, not errors corrected |
+| `engines` | **`rescue`** (rxing and rqrr both gave up) |
+| `uec` | margin **0.00** · grade F · worst block 11/22: the rescued stream's errors-only count, a distrust marker, not errors corrected |
 | `hints` | `increase_contrast` · `enlarge_modules` · `reduce_art_texture` · `low_correction_margin` |
 
-**Read it like this — the honesty showcase.** The two standard engines die on
-the occluded center. The errors-and-erasures **rescue** stage re-decodes the
-sampled bitstream and recovers the *exact* URL. But the scanner refuses to
-pretend it's healthy: score 0, grade F, and a `low_correction_margin` hint that
-says **"decoded, but unreliable — treat as unverified, regenerate."** Decoding
-succeeded; scannability did not. Both facts are reported.
+**Read it like this:** the two standard engines fail on the hidden centre. The errors-and-erasures
+**rescue** stage re-decodes the sampled bitstream and recovers the *exact* URL. But the scanner
+refuses to pretend it is healthy: score 0, grade F, and a `low_correction_margin` hint that says
+**"decoded, but unreliable: treat as unverified, regenerate."** Decoding succeeded; scannability did
+not. Both facts are reported.
 
-## Retail barcode — symbology ≠ payload 🏷️
+## A gift card: symbology and payload are two answers
 
-<Frame caption="A plain EAN-13 retail barcode">
-  <img src="/images/gallery-ean13.png" width="240" height="105" loading="lazy" alt="EAN-13 barcode" />
+<Frame caption="gift-card.jpg: a UPC-A barcode on a card">
+  <img src="/assets/samples/gift-card.jpg" width="1500" height="1000" loading="lazy" alt="Gift card for ten coffees with a UPC-A barcode, beside a cup of coffee on a dark blue table" />
 </Frame>
 
 | Field | Value |
 |---|---|
-| `symbology` | `ean13` |
-| `payload.kind` | `gs1` — AI `01` = GTIN `09506000134352`, `conformant: true` |
-| `score` | **70** (`good`) |
-| weak axes | `resolution` 2/5 → hint `enlarge_modules` · `rotation` 2/5 · `blur` 3/5 |
+| `symbology` | `upc_a` → `012345678905` |
+| `payload.kind` | `gs1`: AI `01` = GTIN `00012345678905`, `conformant: true` |
+| `score` | **65** (`acceptable`) |
+| weak axes | `resolution` 1/5 · `blur` 2/5 · `rotation` 2/5 |
+| `hints` | `enlarge_modules` |
 
-**Read it like this:** the *shape* is a 1D barcode (`symbology: ean13`), but the
-*meaning* is a retail product identifier — so the scanner routes it to a `gs1`
-payload, zero-pads the 13 digits to a GTIN-14, and validates the mod-10 check
-digit (`conformant: true`). `symbology` answers "what kind of code", `payload`
-answers "what does it mean" — two different layers of the report. You can repeat this section with
-your own product number: make the barcode with an [EAN-13 generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13)
+**Read it like this:** the *shape* is a 1D barcode (`symbology: upc_a`), but the *meaning* is a
+product number, so the scanner routes it to a `gs1` payload, completes the 12 digits to a GTIN-14, and
+validates the mod-10 check digit (`conformant: true`). `symbology` answers "what kind of code",
+`payload` answers "what does it mean": two different layers of the report. You can repeat this section
+with your own product number: make the barcode with an [EAN-13 generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13)
 and compare its GTIN.
 
-## Production template — a real qrcode-ai.com output 🚀
+## A gig poster: score 72 / 100
 
-<Frame caption="A live qrcode-ai.com generated template">
-  <img src="/images/gallery-production.png" width="200" height="200" loading="lazy" alt="qrcode-ai.com production QR" />
+<Frame caption="concert.jpg: a code from QR Code AI, framed on a wall">
+  <img src="/assets/scenes/concert.jpg" width="1500" height="1000" loading="lazy" alt="Framed gig poster on a violet wall at night, with a QR code that carries a logo" />
 </Frame>
 
 | Field | Value |
 |---|---|
-| `symbology` | `qr_code` |
-| `payload.kind` | `url` → https://qrc-ai.com/black |
-| `score` | **94** (`excellent`) |
-| weak axis | `lighting` 3/5 |
+| `symbology` | `qr_code` (v3 · 29×29 · level M) |
+| `payload.kind` | `url` → `https://qrcode-ai.com/qr-code-scanner` |
+| `score` | **72** (`good`) |
+| `uec` | margin **0.69** · grade A (worst block 4/26) |
+| weak axes | `resolution` 2/5 · `blur` 3/5 |
+| `hints` | `enlarge_modules` |
 
-**Read it like this:** an actual product output, scored `excellent` — the verify
-meter on the editor would light up HIGH. This is the loop in production:
-generate → scan → show the user a margin-truthful badge.
+**Read it like this:** a styled code with a logo, small in a wide picture. The logo costs four codewords
+of the thirteen that can be repaired, and the two weak axes say the same thing: from the other side of
+the street, the modules are too small. This is the loop an editor runs: generate, scan, then show the
+user a badge that tells the truth about the margin.
 
 ## Reproduce any of these
 
 ```bash
-qrscan docs/assets/scenes/market.jpg --pretty --budget-ms 0             # the five codes
-qrscan docs/assets/scenes/museum.jpg --pretty --budget-ms 0             # the QR code with a logo
-qrscan fixtures/clean/OK_68ms_100_4e875a2c.png --pretty --budget-ms 0   # the clean one above
-qrscan fixtures/degraded/logo-occluded-rescue.png --pretty --budget-ms 0 # the rescue one
+qrscan docs/assets/scenes/market.jpg --pretty --budget-ms 0          # the five codes
+qrscan docs/assets/scenes/museum.jpg --pretty --budget-ms 0          # the QR code with a logo
+qrscan docs/assets/samples/poster-clear.jpg --pretty --budget-ms 0   # the clean poster
+qrscan docs/assets/samples/logo-too-large.jpg --pretty --budget-ms 0 # the rescue one
 ```
 
 Same input, configuration and scanner build on the same platform → same
@@ -202,3 +221,19 @@ report, whenever the scan is unbounded or says the budget cut nothing
 (`trace.budget_exhausted: false`). See
 [Scoring](/concepts/scoring) for what each axis and grade means, and
 [The report](/api/report) for the full JSON contract.
+
+## QR Code AI
+
+Try the same pictures without a terminal: drop one on the online [QR code
+scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner), or point the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) at your screen. To make a logo code like
+the one of the museum, start from the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator); for a price label, from the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator).
+
+[QR Code AI](https://qrcode-ai.com/en-US) publishes the scanner, the generators and the apps.
+Its guides start with the command used here, [for QR
+codes](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [for
+barcodes](https://qrcode-ai.com/en-US/barcode-scanner/cli).

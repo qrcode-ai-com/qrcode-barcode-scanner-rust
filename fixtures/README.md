@@ -6,6 +6,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare an additional labelled example with its original payload recorded, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+A picture on your screen can also be read with a phone. The free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) show the decoded text, which you can compare with the expected value of the file.
+
 Ground truth of the corpus lives in [`../corpus.toml`](../corpus.toml) —
 every corpus image has an entry (path · category · expected text, negative,
 or unlabelled frontier). An absent `expected` with `expect = "fail"` is
@@ -48,7 +50,7 @@ Both judges refuse each departure in their `--self-test`.
 `cargo run -p xtask -- corpus-report` runs the scanner over the corpus and
 fails on any regression; `--write` refreshes the README results block.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

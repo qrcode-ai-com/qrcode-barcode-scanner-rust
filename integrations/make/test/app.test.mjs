@@ -102,10 +102,14 @@ test('the review rules a file can show hold', () => {
   assert.equal(apiCall.label, 'Make an API call');
   assert.equal(apiCall.description, 'Performs an arbitrary authorized API call.');
   assert.equal(read(apiCall.codeFiles.communication).url, '/{{parameters.url}}');
-  // The base URL is the user's own service: no address of a hosted service anywhere in the app.
+  // The base URL is the user's own service: no address of a hosted service anywhere in the app. Only
+  // its text page links the web pages of QR Code AI.
   for (const { path } of files) {
     const urls = readFileSync(join(app, path), 'utf8').match(/https?:\/\/[^\s"'`)]+/g) ?? [];
-    for (const url of urls) assert.match(url, /^https:\/\/((scan\.)?example\.com|github\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust)/, `${path}: ${url}`);
+    for (const url of urls) {
+      if (path === 'general/readme.md' && /^https:\/\/qrcode-ai\.com\/en-US(\/|$)/.test(url)) continue;
+      assert.match(url, /^https:\/\/((scan\.)?example\.com|github\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust)/, `${path}: ${url}`);
+    }
   }
   // Every module has a group, a label and a description.
   const grouped = read(manifest.generalCodeFiles.groups).flatMap((group) => group.modules).sort();

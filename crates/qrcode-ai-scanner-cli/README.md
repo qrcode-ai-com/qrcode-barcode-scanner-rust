@@ -29,19 +29,19 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 ## Scan an image
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -ac '.detections[] | [.symbology, .content.text]'
+curl -fsSL -o label.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-The test label holds a QR code and a Code 128 barcode, and both come out:
+The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and both come out:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
 ["code128","STOCK-4827"]
 ```
 
-Without `jq`, `qrscan label.png` prints the whole report. It accepts PNG, JPEG, WebP and GIF files.
+Without `jq`, `qrscan label.jpg` prints the whole report. It accepts PNG, JPEG, WebP and GIF files.
 
 A stranger may have written the text of a code, and it can hold sequences that change your terminal. `jq -a` shows them
 escaped, and so does `qrscan --pretty`. Keep `jq -r`, which prints the text as it is, for a file or another program.
@@ -156,7 +156,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | `--retail mode1` | Groups GS1 codes by product number, the way a checkout scanner sends them. |
 | `--capabilities` | Lists the formats and readers built into this copy of `qrscan`. |
 
-The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/cli.mdx) covers every option, transparent images
+The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/cli.mdx) covers every option, transparent images
 and GS1 modes included.
 
 ## Exit codes
@@ -177,7 +177,7 @@ result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
 |---|---|---|
 | `command not found` | Cargo's `bin` folder is not on your `PATH` | Add `$HOME/.cargo/bin` to `PATH`, then open a new terminal |
 | `unsupported or corrupt image … [QRS-001]` | The file is a PDF, a HEIC photo, or a web page saved as `.png` | Convert it first. For a PDF: `pdftoppm -r 200 -png file.pdf page` |
-| `cannot read label.png: No such file or directory` | The path is wrong, or the download failed | Check the file with `ls -l label.png` |
+| `cannot read label.jpg: No such file or directory` | The path is wrong, or the download failed | Check the file with `ls -l label.jpg` |
 | ``unknown symbology `qrcode` … [QRS-006]`` | `--formats` takes the names a report uses | Write `qr_code`. The message lists every name |
 | Exit `1` on an image where you see a code | The time limit ended first, or the code is too small, blurred or cropped | Add `--budget-ms 0`, then try a larger or closer picture |
 
@@ -224,7 +224,7 @@ network request.
 This is a recorded scan of a parcel that holds the same two codes. `detections` holds one entry for
 each distinct content. Two printed copies of the same code are one entry with two `occurrences`,
 each with its measured position. A linear barcode can have two end points instead of four corners. The
-[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field.
+[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field.
 
 The quality score is a software measurement of a QR code. It does not replace a hardware verifier.
 `qrscan` never opens a link that it decodes.
@@ -307,7 +307,7 @@ Releases up to 0.10.1 were published as `qrcode-ai-scanner-cli`; both install `q
 reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the
 crate carries both texts. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -149,6 +149,7 @@ To check your deployment with a value you know, make a label with the
 [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also covers Wi-Fi, contacts and files.
 People who scan labels by hand can use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app)
 or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on iPhone and Android.
+The scanners, the generators and the app are made by [QR Code AI](https://qrcode-ai.com/en-US).
 
 ## Upkeep
 

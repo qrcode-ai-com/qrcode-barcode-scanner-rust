@@ -70,30 +70,36 @@ Two ideas do all the work:
 
 ## Read a real report field by field
 
-This is the actual `qrscan --pretty --budget-ms 0` output for the clean QR in
-the gallery (`fixtures/clean/OK_68ms_100_4e875a2c.png`):
+This is the actual `qrscan --pretty --budget-ms 0` output for the
+[Wi-Fi card](/concepts/gallery) of the gallery (`docs/assets/readme/objects/wifi-card.jpg`):
+
+<Frame caption="wifi-card.jpg">
+  <img src="/assets/readme/objects/wifi-card.jpg" width="1200" height="800" loading="lazy" alt="Orange Wi-Fi card with a QR code on a sunny cafe table" />
+</Frame>
 
 ```text
-content   https://qrc-ai.com/76xMa          ← decoded text (raw: in the JSON report, run without --pretty)
+content   WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;   ← decoded text (raw: in the JSON report, run without --pretty)
 symbology QrCode                             ← physical code type
-payload   Url { url: "https://qrc-ai.com/76xMa" }   ← classified meaning
-symbol    v2 · 25x25 modules                 ← QR version 2, 25×25 grid
-engines   rxing+rqrr                          ← both engines read it: one content
-score     100/100 (Excellent)                ← the margin, not "it decoded"
-  resolution   5/5   ← survives every downscale rung
-  blur         5/5   ← survives focus/motion blur
-  contrast     5/5   ← survives contrast crush
-  perspective  5/5   ← survives tilt
-  rotation     5/5   ← survives every rotation rung
-  lighting     5/5   ← survives every lighting defect
-  uec margin 1.00 (grade A · worst block 0/16 ec)   ← 0 of 16 error-correction codewords spent
-iso15415  overall A (informed, not certified)
-took      10ms
+payload   Wifi { ssid: "Cafe Guest", security: "WPA", password: Some("flat-white-26"), hidden: false }   ← classified meaning
+symbol    v3 · 29x29 modules                 ← QR version 3, 29×29 grid
+engines   rxing+rqrr                         ← both engines read it: one content
+score     77/100 (Good)                      ← the margin, not "it decoded"
+  resolution   3/5 · dies at 128px           ← lost when the copy is 128 pixels wide
+  blur         3/5 · dies at blur 2.0        ← lost with a strong focus or motion blur
+  contrast     5/5                           ← survives contrast crush
+  perspective  4/5 · dies at 42°             ← lost only with a very steep tilt
+  rotation     5/5                           ← survives every rotation rung
+  lighting     4/5 · failed glare            ← one lighting defect of five defeats it
+  uec margin 1.00 (grade A · worst block 0/26 ec)   ← 0 of 26 error-correction codewords spent
+iso15415  overall B (informed, not certified)
+  contrast 0.83/A · modulation 0.79/A · axial 0.006/A · fixed-pattern 0.92/B
+took      198ms
 ```
 
-A pristine render keeps its whole margin: every stress cell survives and no
-error-correction codeword is spent. On a styled or damaged code, the axis that
-fails first is the actionable line — `rotation 1/5` would mean the code is
+The print is healthy: no error-correction codeword is spent, and four axes keep almost all
+their margin. The two axes at 3/5, `resolution` and `blur`, say the same thing: the code is small in this
+wide picture, so a phone has to come closer. On a styled or damaged code, the axis that
+fails first is the actionable line: `rotation 1/5` would mean the code is
 healthy everywhere except a steeply rotated scan. See
 [Scoring](/concepts/scoring) for what each axis, the UEC margin, and the ISO
 card mean.
@@ -242,3 +248,18 @@ beside a detection means "not judged", never 0. `budget_ms: 0` (CLI
     Every field of the ScanReport contract.
   </Card>
 </CardGroup>
+
+## QR Code AI
+
+You can repeat this tutorial with your own code. Make one with the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator), print it, and read it with the [QR
+code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app). Then open the same file in the online [QR
+code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the three answers.
+
+To put the scan in a program, follow the SDK guides of [QR Code
+AI](https://qrcode-ai.com/en-US), [for QR
+codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) or [for
+barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk).

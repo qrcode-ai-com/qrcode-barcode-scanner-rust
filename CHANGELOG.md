@@ -4,6 +4,35 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## 0.14.2 — 2026-12-23
+
+### Changed
+
+- **Every package page scans a photograph** (23 December 2026). The page of each
+  package on crates.io, npm, PyPI, NuGet, pub.dev, Packagist, pkg.go.dev, JitPack,
+  RubyGems, JSR, Wasmer and the Swift Package Index scans one of two pictures of
+  `docs/assets/scenes/`: a parcel, whose label holds a QR code and the barcode
+  `STOCK-4827`, or a market table with five codes. The black test code they
+  linked before stays in `fixtures/`, for the tests alone.
+- **Each page leads to the tool a reader needs next**: the online QR code and
+  barcode scanners, the generators, the phone apps, the guides for that package and
+  the home page of QR Code AI. A check compares every address with the pages the
+  site has, and refuses a link to another language than the one of the text.
+- **The crate documentation runs.** The front page of docs.rs and each function of
+  `options` hold an example that the tests compile and run.
+- **The guides, the gallery and the tutorial show everyday objects**: a faded
+  poster, a carton, a gift card, a badge, a sticker, a logo too large for its code.
+  Each picture stands beside the report the scanner returns for it.
+- **The front page of the repository reads in six more languages**: French, German,
+  Spanish, Brazilian Portuguese, Italian and Japanese, each with its own banner and the
+  pages of QR Code AI in that language.
+- **The pages of earlier versions change too.** They load their pictures from `main`,
+  where every one of those names now holds a photograph.
+- **The Flutter example opens on the market photo** and lists its five codes on one
+  card, with the outline of each code drawn on the picture.
+
+The decoder, its reports and its scores are those of 0.14.1.
+
 ## 0.14.1 — 2026-12-22
 
 ### Changed

@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>Lê QR Codes e códigos de barras em uma imagem, nesta máquina, com o mecanismo QR Code &amp; Barcode Scanner.</p>
+
+  <h3>Entradas</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">buffer | cadeia de caracteres</span></dt>
+    <dd>Os bytes da imagem codificada (PNG, JPEG, WebP ou GIF) ou o caminho de um arquivo de imagem. Um caminho
+      relativo parte do diretório de trabalho do Node-RED. No máximo 8 MiB e 4096 pixels por lado.</dd>
+    <dt class="optional">profile <span class="property-type">cadeia de caracteres</span></dt>
+    <dd>Substitui o perfil configurado: <code>fast</code>, <code>frame</code> ou <code>full</code>.</dd>
+    <dt class="optional">budgetMs <span class="property-type">número</span></dt>
+    <dd>O tempo que esta imagem pode levar, de 0 a 60000 milissegundos. O padrão é 60000. 0 remove o limite: use
+      apenas com imagens confiáveis.</dd>
+  </dl>
+
+  <h3>Saídas</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">objeto</span></dt>
+    <dd>O relatório completo do leitor, sem alterações: detecções, pontuações, dicas, rastreamento e versões.</dd>
+    <dt>texts <span class="property-type">matriz</span></dt>
+    <dd>Os textos lidos, um por código, na ordem do relatório. Uma imagem sem código resulta em uma matriz vazia.</dd>
+    <dt>codes <span class="property-type">matriz</span></dt>
+    <dd>Um objeto por código: <code>symbology</code>, <code>text</code>, os bytes exatos em base64 em
+      <code>raw</code>, <code>charset</code> e o <code>payload</code> interpretado.</dd>
+    <dt class="optional">scanWarning <span class="property-type">cadeia de caracteres</span></dt>
+    <dd>Presente somente quando o limite de tempo encerrou a leitura antes do fim: pode faltar um código. Escaneie uma
+      imagem menor ou dê mais tempo à leitura. O status do nó fica amarelo.</dd>
+  </dl>
+
+  <h3>Detalhes</h3>
+  <p>O mecanismo roda em uma thread separada, por isso uma leitura longa não bloqueia os outros fluxos. O conteúdo
+    lido não é confiável: o nó nunca abre um link lido. Uma imagem corrompida, um arquivo ausente ou uma entrada acima
+    dos limites gera um erro que um nó Catch recebe, com um código como <code>QRS-001</code> ou
+    <code>QRSCAN_INPUT_LIMIT</code>. Uma imagem que ocupa o leitor por mais de 10 segundos além do limite é
+    interrompida com <code>QRSCAN_TIMEOUT</code>, e a próxima imagem é lida normalmente.</p>
+  <p>O perfil <code>fast</code>, o padrão, lê os códigos e dá uma pontuação QR reduzida. O perfil <code>frame</code>
+    lê sem pontuação e deixa <code>payload.score</code> como null. Use <code>full</code> para medir a legibilidade de
+    um QR Code. Um nó salvo antes da versão 0.1.2 mantém o perfil indicado no fluxo.</p>
+
+  <h3>Referências</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README e fluxo de exemplo (em inglês)</a></li>
+    <li><a href="https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations">Guias do leitor de QR Code</a></li>
+    <li><a href="https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations">Guias do leitor de código de barras</a></li>
+  </ul>
+  <p>Para testar um fluxo com um valor conhecido, crie uma imagem com o
+    <a href="https://qrcode-ai.com/pt-BR/gerador-qr-code">gerador de QR Code</a> ou o
+    <a href="https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras">gerador de código de barras</a>. Se o nó não
+    encontrar nenhum código, abra a mesma imagem no <a href="https://qrcode-ai.com/pt-BR/leitor-qr-code">leitor de QR
+    Code</a> ou no <a href="https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras">leitor de código de barras</a>
+    on-line, ou leia o impresso com o <a href="https://qrcode-ai.com/pt-BR/leitor-qr-code/app">aplicativo leitor de QR
+    Code</a> ou o <a href="https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app">aplicativo leitor de código de
+    barras</a>. O nó e essas ferramentas são feitos pela <a href="https://qrcode-ai.com/pt-BR">QR Code AI</a>.</p>
+</script>

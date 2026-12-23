@@ -20,7 +20,7 @@ Download a photo of a parcel, whose label holds a QR code and a Code 128 barcode
 
 ```sh
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 <img class="photo" src="_static/parcel.webp" width="1280" height="854" alt="A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons" loading="lazy">
@@ -68,7 +68,7 @@ Not sure that a photo can be read at all? Open it in the online [QR code scanner
 
 You can also make test images with a value you know. The [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link) turns a web address into a code, and the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contacts and files. For stock numbers, use the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128); for EAN and UPC, use the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
 
-QR Code AI also has a short guide to the [Python QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and one to the [Python barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
+[QR Code AI](https://qrcode-ai.com/en-US) also has a short guide to the [Python QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and one to the [Python barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

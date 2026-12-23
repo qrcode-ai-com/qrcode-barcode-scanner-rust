@@ -46,7 +46,7 @@ env:
   N8N_3_VERSION: 3.6.8
   PLAYWRIGHT_VERSION: 1.65.1
   PACKAGE: "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner"
-  NODE_VERSION: 0.1.5
+  NODE_VERSION: 0.1.6
   ENGINE_VERSION: 0.14.0
 
 jobs:

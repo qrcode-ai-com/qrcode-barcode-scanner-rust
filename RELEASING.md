@@ -3159,6 +3159,16 @@ removes a maintained README adds or removes its path in
 what the generator finds, so two pull requests adding two READMEs change two lines
 instead of racing on one shared count.
 
+## Links to QR Code AI
+
+Every page that a visitor of a store, a registry or a site reads links nine pages of
+QR Code AI, in the language of its text: the home page, the two scanners, the two phone
+app pages, the two generators, and one guide for QR codes and one for barcodes.
+`python3 scripts/check-site-links.py` refuses a missing one, an address without a
+language, an address that is not in `scripts/site-pages.json`, and a link to a page of
+another language. A page that holds fewer links, because of a platform's limit, has its
+entry and its reason in the lists at the top of that program.
+
 Before freezing any package or archive, review each maintained README separately.
 Its introduction must explain that directory's actual role, prerequisites and
 publication boundaries in natural English paragraphs. Integrate all six canonical

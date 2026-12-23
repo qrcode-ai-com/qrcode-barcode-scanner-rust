@@ -72,10 +72,9 @@ jobs:
         run: |
           python3 scripts/destination-acceptance.py --self-test
           python3 scripts/check-demo-page.py --self-test
-      # A hosted editor imports the example's folder alone, so the sample lives in it as a copy.
-      - name: The example's sample and badges are the checked files
+      # A hosted editor imports the example's folder alone, so the badges live in it as copies.
+      - name: The example's badges are the checked files
         run: |
-          cmp fixtures/symbology/mixed-code128-qr.png examples/web-vite/public/samples/mixed-code128-qr.png
           for badge in examples/web-vite/public/actions/*.svg; do
             cmp "docs/assets/actions/$(basename "$badge")" "$badge"
           done
