@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `0dc3c3ff4abcb37b4dafa3ee2a5e6b2f9e338e71197402f1d2a812c71041202d` |
+| [packed-order-check.json](packed-order-check.json) | `bfa868f18a2072d9078cd2870573c75bc38f4e87d50611ad0cd41eacf4c90916` |
 
 ![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 
@@ -47,14 +47,14 @@ You need a self-hosted n8n and a mailbox that n8n can send from.
 ```sh
 docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_NETWORK \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:1208c5f523559258c9b5377b7345032966d3e7bd79cc6199b58fe201c37dde57
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:b80f08d016109bb1e975034e85c441824d342752eface6d2f1e9d0f3c0764228
 ```
 
-   This image is version 0.1.7. `docker network ls` shows the name of your network. With Docker Compose, add the image as a service named `label-scanner` in the file that runs n8n. A scan has 4 seconds. If the page says that a scan took too long, your machine is slow: add `-e QRSCAN_HTTP_BUDGET_SCALE=4` to give it 16.
+   This image is version 0.1.8. `docker network ls` shows the name of your network. With Docker Compose, add the image as a service named `label-scanner` in the file that runs n8n. A scan has 4 seconds. If the page says that a scan took too long, your machine is slow: add `-e QRSCAN_HTTP_BUDGET_SCALE=4` to give it 16.
 2. **Create the tables.** Execute **Run this once**. It creates three data tables and the example order 1042.
 3. **Fill in Settings** with the address of your team and the sender. Connect an SMTP credential to **Send the difference to the team** and **Send the daily summary**.
 4. **Publish**, open the production URL of **Packer sends photos** on the phone, sign in to n8n and allow access.
-5. **Try it.** Send order 1042 with this [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png). Its barcode is right. Its QR code holds a web address, which is reported as a wrong code. Follow the link in the email, choose **Ignore it on every parcel**, and send the photo again: the order is right.
+5. **Try it.** Send order 1042 with this [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg). Its barcode is right. Its QR code holds a web address, which is reported as a wrong code. Follow the link in the email, choose **Ignore it on every parcel**, and send the photo again: the order is right.
 
 Then replace the example with your orders in `label_check_orders`: one row per code, with the number of labels to pack.
 
@@ -82,7 +82,7 @@ Then replace the example with your orders in `label_check_orders`: one row per c
 - Barcode scanner: [online](https://qrcode-ai.com/en-US/barcode-scanner), [in n8n](https://qrcode-ai.com/en-US/barcode-scanner/integrations/n8n), [app](https://qrcode-ai.com/en-US/barcode-scanner/app)
 - Make the codes to print: [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link), [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128)
 
-The scanner is [open source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), published by QR Code AI.
+The scanner is [open source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), published by [QR Code AI](https://qrcode-ai.com/en-US).
 
 ## Note for the reviewer
 

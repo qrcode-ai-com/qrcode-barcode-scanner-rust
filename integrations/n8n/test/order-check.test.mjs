@@ -74,15 +74,15 @@ test('the notes follow the guidelines of the template library', () => {
 	assert.doesNotMatch(listing, /[\u2013\u2014]/);
 });
 
-test('the listing names this exact file, one scanner image and the ten pages', () => {
+test('the listing names this exact file, one scanner image and the eleven pages', () => {
 	assert.ok(listing.includes(createHash('sha256').update(source).digest('hex')), 'LISTING.md names this exact file');
 	assert.ok(listing.includes(`## Title\n\n${template.name}\n`), 'the title is the name of the workflow');
 	assert.equal(new Set(listing.match(/qrcode-barcode-scanner-http@sha256:[0-9a-f]{64}/g)).size, 1);
 	const [, version] = /qrcode-barcode-scanner-http:(\d+\.\d+\.\d+)`/.exec(node('Overview').parameters.content);
 	assert.ok(listing.includes(`This image is version ${version}.`));
 	const pages = [...listing.matchAll(/\]\((https:\/\/qrcode-ai\.com\/[^)]+)\)/g)].map((match) => match[1]);
-	assert.equal(new Set(pages).size, 10);
-	assert.equal(pages.length, 10);
+	assert.equal(new Set(pages).size, 11);
+	assert.equal(pages.length, 11);
 	assert.doesNotMatch(source, /qrcode-ai\.com\/en-US/, 'no such link on the canvas');
 });
 

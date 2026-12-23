@@ -42,6 +42,7 @@ chmodSync(mailbox, 0o777); // the image runs as the user node, the runner's user
 copyFileSync(new URL('mail-sink.mjs', here), join(work, 'mail-sink.mjs'));
 const PHOTOS = {
 	mixed: label('mixed-code128-qr.png'), // a QR code with a link, and the Code 128 STOCK-4827
+	parcel: fileURLToPath(new URL('../../../docs/assets/scenes/parcel.jpg', here)), // the photo of the setup note, with the same two codes
 	blueMug: label('code128-stock-4827.png'),
 	redMug: label('code128.png'), // QRCAI-0042
 	pair: label('ean13-addon5-code128.png'), // the EAN 5901234123457 and STOCK-4827
@@ -330,6 +331,7 @@ try {
 		{ code: 'https://qrcode-ai.com/pdf417', action: 'count as', counts_as: 'STOCK-4827', taught_by: 'owner@example.com' },
 	]);
 	await check('the first photo again, its link taught', '1042', ['mixed'], right('1042'));
+	await check('the photo of a parcel of the setup note', '1042', ['parcel'], right('1042'));
 	await check('a code that stands for another', '1042', ['pdf417'], right('1042'));
 	assert.equal(consents, 2, 'n8n asked once for each form');
 
