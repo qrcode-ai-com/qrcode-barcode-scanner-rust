@@ -105,6 +105,7 @@ def main():
             continue
         old.append(name)
         if not options.check:
+            (SITE / name).parent.mkdir(parents=True, exist_ok=True)
             (SITE / name).write_bytes(encoded(reduced(source, recipe, name.endswith(".png")), name))
             recipe["made"] = made
     if options.check:
