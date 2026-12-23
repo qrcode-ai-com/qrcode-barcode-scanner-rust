@@ -38,42 +38,44 @@ Activepieces waits until every package of a piece is three days old. If the inst
 ## Try it with a known result
 
 1. Create a flow with any trigger, then add **QR Code & Barcode Scanner › Scan Image**.
-2. Paste the address of this test image as **Image**:
+2. Paste the address of the photo above as **Image**:
 
    ```text
-   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
+   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
    ```
 
 3. Turn off **Include the full report** and test the step.
 
-The image holds a QR code and a Code 128 barcode. The action returns:
+The photo shows a market table with a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128. The action returns all five. Here is its answer, with the last three entries of `codes` left out:
 
 ```json
 {
-  "texts": ["https://qrc-ai.com/76xMa", "STOCK-4827"],
+  "texts": ["https://qrcode-ai.com", "CRATE-07", "PAID 14.50", "2400612002405", "48120612"],
   "codes": [
     {
       "symbology": "qr_code",
-      "text": "https://qrc-ai.com/76xMa",
-      "raw": "aHR0cHM6Ly9xcmMtYWkuY29tLzc2eE1h",
+      "text": "https://qrcode-ai.com",
+      "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29t",
       "charset": "utf8",
-      "payload": { "kind": "url", "url": "https://qrc-ai.com/76xMa" }
+      "payload": { "kind": "url", "url": "https://qrcode-ai.com" }
     },
     {
-      "symbology": "code128",
-      "text": "STOCK-4827",
-      "raw": "U1RPQ0stNDgyNw==",
+      "symbology": "data_matrix",
+      "text": "CRATE-07",
+      "raw": "Q1JBVEUtMDc=",
       "charset": "utf8",
       "payload": { "kind": "text" }
     }
   ],
-  "count": 2,
+  "count": 5,
   "complete": true,
   "profile": "fast",
   "engine": "0.14.0",
-  "file": { "name": "mixed-code128-qr.png", "extension": "png" }
+  "file": { "name": "market.jpg", "extension": "jpg" }
 }
 ```
+
+In a later step, `texts` is the list of values, for example for **Loop on Items**, and `codes` gives each value with its format.
 
 To test with your own value, make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare the text the action returns with the text you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 
@@ -126,6 +128,16 @@ How do I read the QR codes and barcodes of an uploaded image in an Activepieces 
 The step by step guides cover [QR codes in Activepieces](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/activepieces) and [barcodes in Activepieces](https://qrcode-ai.com/en-US/barcode-scanner/integrations/activepieces).
 
 To check one image by hand, open the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
+## Questions
+
+**Does the picture leave my server?** No. The worker reads the file itself and sends nothing to QR Code AI. When you give a web address, the worker downloads that picture first.
+
+**Can one step read several codes?** Yes. One scan returns every code it finds, of any format in the list below, in one answer.
+
+**Why is `count` 0?** The picture holds no code, or the code is too small, blurred or cut. Send the original file instead of a thumbnail, and check that `complete` is true.
+
+**Can it also make a QR code?** No, this piece only reads. The separate QR Code piece of Activepieces makes an image from a text or a link.
 
 ## Codes it reads
 
