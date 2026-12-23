@@ -869,6 +869,8 @@ const measureScrolling = async (what, height, moving) => {
     await long.frame.evaluate((given) => { window.__host.setTheme(given.theme); window.__host.setLocale(given.locale); }, { theme, locale });
     for (const width of [280, PANEL.width]) {
       await long.page.evaluate((size) => Object.assign(document.querySelector('#panel').style, { width: `${size.width}px`, height: `${size.height}px` }), { width, height });
+      // Firefox gives the frame its new size a moment later: a measure taken at once sees the old one.
+      await long.frame.waitForFunction((size) => window.innerWidth === size.width && window.innerHeight === size.height, { width, height });
       const measured = await scrolling(long.frame);
       check(`scrolling: ${what}, ${width} x ${height}, ${theme}, ${locale}`, same(measured, { boxes: [], moving, sideways: [], ends: true }), JSON.stringify(measured));
     }
