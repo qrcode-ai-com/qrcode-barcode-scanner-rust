@@ -57,9 +57,9 @@
         "button": "Essayer la démo"
       },
       "python_docs": {
-        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
-        "lang": "en",
-        "name": "Read the Docs (en anglais)"
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/fr/latest/",
+        "lang": "fr",
+        "name": "Read the Docs"
       },
       "words": {
         "skip": "Aller au contenu",
@@ -90,9 +90,9 @@
         "button": "Demo testen"
       },
       "python_docs": {
-        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
-        "lang": "en",
-        "name": "Read the Docs (auf Englisch)"
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/de/latest/",
+        "lang": "de",
+        "name": "Read the Docs"
       },
       "words": {
         "skip": "Zum Inhalt springen",
@@ -123,9 +123,9 @@
         "button": "Probar la demo"
       },
       "python_docs": {
-        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
-        "lang": "en",
-        "name": "Read the Docs (en inglés)"
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/es/latest/",
+        "lang": "es",
+        "name": "Read the Docs"
       },
       "words": {
         "skip": "Ir al contenido",
@@ -156,9 +156,9 @@
         "button": "Testar a demo"
       },
       "python_docs": {
-        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
-        "lang": "en",
-        "name": "Read the Docs (em inglês)"
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/pt-br/latest/",
+        "lang": "pt-BR",
+        "name": "Read the Docs"
       },
       "words": {
         "skip": "Ir para o conteúdo",
@@ -188,9 +188,9 @@
         "button": "Prova la demo"
       },
       "python_docs": {
-        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
-        "lang": "en",
-        "name": "Read the Docs (in inglese)"
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/it/latest/",
+        "lang": "it",
+        "name": "Read the Docs"
       },
       "words": {
         "skip": "Vai al contenuto",
@@ -221,9 +221,9 @@
         "button": "デモを試す"
       },
       "python_docs": {
-        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
-        "lang": "en",
-        "name": "Read the Docs（英語）"
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/ja/latest/",
+        "lang": "ja",
+        "name": "Read the Docs"
       },
       "words": {
         "skip": "本文へ移動",
