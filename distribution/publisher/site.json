@@ -7,76 +7,210 @@
   "canonical_urls": true,
   "search_console": "google1c3adbfccfc79ecd.html",
   "index_now": "9e1780671ff8d6c8f8c7a1bb6d5a2ca5",
-  "card_alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
   "demo": {
-    "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-    "nav": "Try the demo",
-    "nav_fr": "Essayer la démo"
+    "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"
   },
   "beside": [
     "https://qrcode-ai-com.github.io/templates/"
   ],
+  "kept_in_english": {
+    "Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe in the United States and/or other countries.": "the trademark notice of Adobe: a legal text, kept in its own words"
+  },
+  "languages": {
+    "en": {
+      "name": "English",
+      "locale": "en_US",
+      "regions": [
+        "en-US"
+      ],
+      "product": "QR Code & Barcode Scanner",
+      "card": "/assets/card.jpg",
+      "card_alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
+      "words": {
+        "skip": "Skip to the content",
+        "site": "Site",
+        "contents": "On this page",
+        "language": "Language",
+        "demo": "Try the demo",
+        "footer": [
+          "{product} is open source. Its source code is in the <a href=\"{repository}\">scanner's repository</a>, and this site is generated from its folder <a href=\"{folder}\">{source}</a>.",
+          "<a href=\"/terms/\">Licences</a> · <a href=\"/privacy/\">Privacy</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. This site has no cookies and no analytics, and it runs no scripts."
+        ]
+      }
+    },
+    "fr": {
+      "name": "Français",
+      "locale": "fr_FR",
+      "regions": [
+        "fr-FR"
+      ],
+      "product": "Scanner QR code et code-barres",
+      "card": "/assets/card-fr.jpg",
+      "card_alt": "Un colis jaune sur un bureau jaune, fermé par un ruban adhésif bleu : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827, à côté d’une cagette de citrons.",
+      "words": {
+        "skip": "Aller au contenu",
+        "site": "Site",
+        "contents": "Sur cette page",
+        "language": "Langue",
+        "demo": "Démo en anglais",
+        "footer": [
+          "{product} est un projet open source. Son code est dans le <a href=\"{repository}\" hreflang=\"en\">dépôt GitHub du scanner</a>, et ce site est généré à partir du dossier <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
+          "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’a ni cookies ni mesure d’audience, et il n’exécute aucun script."
+        ]
+      }
+    },
+    "ja": {
+      "name": "日本語",
+      "locale": "ja_JP",
+      "regions": [
+        "ja-JP"
+      ],
+      "product": "QRコード読み取り・バーコードリーダー",
+      "card": "/assets/card-ja.jpg",
+      "card_alt": "黄色い机の上の黄色い箱を真上から見た写真。日本語の送り状に青いQRコードとSTOCK-4827のバーコードがあり、隣にレモンの箱が並ぶ。",
+      "words": {
+        "skip": "本文へ移動",
+        "site": "サイト",
+        "contents": "このページの内容",
+        "language": "言語",
+        "demo": "デモ（英語）",
+        "footer": [
+          "{product}はオープンソースです。ソースコードは<a href=\"{repository}\" hreflang=\"en\">GitHubのリポジトリ</a>（英語）で公開しています。このサイトは、その中の<a href=\"{folder}\" hreflang=\"en\">{source}</a>から生成しています。",
+          "法的な文書は英語のみです：<a href=\"/terms/\" hreflang=\"en\">ライセンス</a> · <a href=\"/privacy/\" hreflang=\"en\">プライバシー</a>",
+          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。このサイトは、Cookieもアクセス解析も使わず、スクリプトも実行しません。"
+        ]
+      }
+    }
+  },
   "pages": [
     {
       "source": "pages/index.html",
       "path": "index.html",
       "url": "/",
+      "group": "home",
       "nav": "Home",
       "title": "Open-source QR code and barcode scanner",
       "description": "Read QR codes and barcodes from a photo, a screenshot or a label. Try the open-source scanner in your browser, or add it to your app, editor or website."
     },
     {
+      "source": "pages/fr/home.html",
+      "path": "fr/index.html",
+      "url": "/fr/",
+      "group": "home",
+      "lang": "fr",
+      "nav": "Accueil",
+      "title": "Scanner QR code et code-barres open source",
+      "description": "Un scanner QR code et code-barres gratuit et open source, à installer dans votre navigateur, votre éditeur ou votre application. Il lit une simple photo."
+    },
+    {
+      "source": "pages/ja/home.html",
+      "path": "ja/index.html",
+      "url": "/ja/",
+      "group": "home",
+      "lang": "ja",
+      "nav": "ホーム",
+      "title": "QRコード読み取り・バーコード｜オープンソース",
+      "description": "画像からのQRコード読み取りとバーコードに対応した、無料のオープンソーススキャナー。ブラウザー、エディター、自分のアプリに追加して、オフラインでも使えます。"
+    },
+    {
       "source": "pages/install.html",
       "path": "install/index.html",
       "url": "/install/",
+      "group": "install",
       "nav": "Installation",
       "title": "Install the QR code and barcode scanner",
       "description": "Install the open-source QR code and barcode scanner with one command: Homebrew, Scoop, Nix, Docker, pip, npm, Cargo and more, then check it with a photo."
     },
     {
+      "source": "pages/fr/install.html",
+      "path": "fr/installer-lecteur-qr-code/index.html",
+      "url": "/fr/installer-lecteur-qr-code/",
+      "group": "install",
+      "lang": "fr",
+      "nav": "Installation",
+      "title": "Installer un lecteur QR code et code-barres",
+      "description": "Installez ce lecteur QR code et code-barres open source en une commande : Homebrew, Scoop, Docker, pip, npm ou Cargo, puis testez-le sur une photo de colis."
+    },
+    {
+      "source": "pages/ja/install.html",
+      "path": "ja/インストール/index.html",
+      "url": "/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/",
+      "group": "install",
+      "lang": "ja",
+      "nav": "インストール",
+      "title": "バーコードリーダーのインストール方法（QR対応）",
+      "description": "無料のバーコードリーダーをコマンド1行でインストール。Homebrew、Scoop、Docker、pip、npm、Cargoに対応し、荷物の写真でQRコードも一緒に動作を確認できます。"
+    },
+    {
       "source": "pages/canva-guide-en.html",
       "path": "canva-qr-barcode-scanner/index.html",
       "url": "/canva-qr-barcode-scanner/",
+      "group": "canva",
       "nav": "Canva guide",
-      "lang": "en",
       "title": "How to scan QR codes and barcodes in Canva",
       "description": "Watch a 24-second Canva film, then scan the photo of a parcel to compare a Code 128 barcode and a QR code with the expected product number STOCK-4827.",
-      "alternates": {
-        "en": "/canva-qr-barcode-scanner/",
-        "fr": "/fr/scanner-qr-code-canva/",
-        "x-default": "/canva-qr-barcode-scanner/"
-      },
       "poster": "/assets/canva-guide-en.jpg",
       "poster_alt": "The Canva editor with a photo of a parcel on a blue desk: the panel reads the QR code of the label and the Code 128 barcode STOCK-4827."
     },
     {
-      "source": "pages/canva-guide-fr.html",
+      "source": "pages/fr/canva.html",
       "path": "fr/scanner-qr-code-canva/index.html",
       "url": "/fr/scanner-qr-code-canva/",
+      "group": "canva",
       "lang": "fr",
+      "nav": "Guide Canva",
       "title": "Scanner un QR code et un code-barres dans Canva",
-      "description": "Découvrez en 24 secondes comment lire deux codes dans une image sur Canva et comparer le texte du QR code et du code-barres à la référence produit STOCK-4827.",
-      "alternates": {
-        "en": "/canva-qr-barcode-scanner/",
-        "fr": "/fr/scanner-qr-code-canva/",
-        "x-default": "/canva-qr-barcode-scanner/"
-      },
+      "description": "Scannez un QR code et un code-barres dans une image de votre design Canva, puis comparez leur texte à la référence attendue, avec un exemple à télécharger.",
       "poster": "/assets/canva-guide-fr.jpg",
-      "poster_alt": "L’éditeur Canva avec la photo d’un colis sur un bureau bleu : le panneau lit le QR code de l’étiquette et le code-barres Code 128 STOCK-4827."
+      "poster_alt": "Un colis jaune fermé par un ruban adhésif bleu, à côté d’une cagette de citrons : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827."
+    },
+    {
+      "source": "pages/ja/canva.html",
+      "path": "ja/canva-読み取り/index.html",
+      "url": "/ja/canva-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/",
+      "group": "canva",
+      "lang": "ja",
+      "nav": "Canvaガイド",
+      "title": "CanvaでQRコードとバーコードを読み取る方法",
+      "description": "Canvaのデザイン内の画像からQRコードとバーコードを読み取り、入れたかった文字列と一致するかを確認する手順です。練習用の荷物の写真も用意しています。",
+      "poster": "/assets/canva-guide-ja.jpg",
+      "poster_alt": "青いテープで封をした黄色い箱と、レモンの箱。日本語の送り状に、青いQRコードとSTOCK-4827のバーコードが印刷されている。"
     },
     {
       "source": "pages/support.html",
       "path": "support/index.html",
       "url": "/support/",
+      "group": "support",
       "nav": "Support",
       "title": "QR code and barcode scanner help and support",
       "description": "Help with the QR code and barcode scanner: steps for Canva, Adobe Express and Photoshop, image formats and sizes, codes that do not scan, bug reports."
     },
     {
+      "source": "pages/fr/support.html",
+      "path": "fr/aide-lire-qr-code/index.html",
+      "url": "/fr/aide-lire-qr-code/",
+      "group": "support",
+      "lang": "fr",
+      "nav": "Aide",
+      "title": "Lire un QR code ou un code-barres : aide",
+      "description": "Un QR code ne se lit pas ? Formats et taille des images, plusieurs codes sur une photo, aucun code trouvé, messages d’erreur et où signaler un problème."
+    },
+    {
+      "source": "pages/ja/support.html",
+      "path": "ja/使い方/index.html",
+      "url": "/ja/%E4%BD%BF%E3%81%84%E6%96%B9/",
+      "group": "support",
+      "lang": "ja",
+      "nav": "ヘルプ",
+      "title": "QRコードリーダーの使い方と困ったときの対処",
+      "description": "QRコードリーダーで読み取れないときの対処をまとめました。画像の形式とサイズ、1枚に複数のコードがある場合、エラーメッセージの意味、問い合わせ先を説明します。"
+    },
+    {
       "source": "pages/terms.html",
       "path": "terms/index.html",
       "url": "/terms/",
-      "nav": "Licences",
       "title": "Licences of the QR code and barcode scanner",
       "description": "The licences of the QR Code AI scanner: MIT source code, Apache-2.0 parts, the notices of its Adobe panels, and the terms each earlier release keeps."
     },
@@ -84,7 +218,6 @@
       "source": "pages/privacy.html",
       "path": "privacy/index.html",
       "url": "/privacy/",
-      "nav": "Privacy",
       "title": "Privacy of the QR code and barcode scanner",
       "description": "See what the QR Code AI scanner reads, stores and sends in each integration: browser extension, Canva, Adobe Express, Photoshop, VS Code and more."
     }
@@ -202,15 +335,135 @@
       "made": "08c7fc778cf34951cf1a665a31fa8b171a01a820a7c042a485480189dea7706d"
     },
     "assets/agents.webp": {
-      "from": "integrations/agent-plugin/assets/amp/mixed.webp",
+      "from": "integrations/agent-plugin/assets/amp/parcel-replay.gif",
       "size": [720, 450],
-      "made": "e7dd2a9e6a4786df33c9bce193b0959de737745afe478be01bbd866f523474e7"
+      "made": "84cfd920b3e9cb5ab1f3154acf9fb3587bbb6d405ca62d951367b715e7bfd07b"
     },
     "assets/http.webp": {
       "from": "distribution/http/media/upload-page.webp",
       "region": [0.0, 0.05, 1.0],
       "size": [720, 450],
       "made": "2596529f4880ec84cfadb9f7ecc867b2f37ffa7edaeaa64205ecde31de3a92a8"
+    },
+    "assets/card-fr.jpg": {
+      "from": "docs/assets/scenes/fr/parcel.jpg",
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
+      "made": "3e336498e27bf72272e97182469477837b0dac04a5d32098b86b017dad30f4a7"
+    },
+    "assets/canva-guide-fr.jpg": {
+      "from": "docs/assets/scenes/fr/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "7814da011945ffaa4bed88a43acaa3634173cdfcc41813325f27e199eb924906"
+    },
+    "assets/fr/market.webp": {
+      "from": "docs/assets/scenes/fr/market.jpg",
+      "size": [1080, 720],
+      "made": "0fb0c3bf7a2bb3aee618e6bf073bc2686c323ead60bf0661db7bf5a77f794395"
+    },
+    "assets/fr/qr.webp": {
+      "from": "docs/assets/scenes/fr/concert.jpg",
+      "size": [480, 320],
+      "made": "59e64923a262c17f8d9a26843fa43bd4f9814b34d2d47bff8a8fd30f36455f99"
+    },
+    "assets/fr/matrix.webp": {
+      "from": "docs/assets/scenes/fr/market.jpg",
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
+      "made": "3309b4efd83eeb939edc91ba4a02a7e8ddc02970bec4856ff5986b5aa091c097"
+    },
+    "assets/fr/product.webp": {
+      "from": "docs/assets/scenes/fr/market.jpg",
+      "region": [0.12, 0.01, 0.34],
+      "size": [480, 320],
+      "made": "3ff2650f45ce0aebbff57315f20cb7c1a2636ca19f6dca90dee5060c19697716"
+    },
+    "assets/fr/label.webp": {
+      "from": "docs/assets/scenes/fr/parcel.jpg",
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
+      "made": "72c8a3d2d151faa0789b6c2302beb90243cd0f029dcf443cd26b73c66409a3e6"
+    },
+    "assets/fr/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/fr/screenshot-2-popup-1280x800.png",
+      "size": [1080, 675],
+      "made": "35e08758b6be3427ee1315d15c20ba425b67dff86d77350126f7a110d26ccc20"
+    },
+    "assets/fr/parcel.webp": {
+      "from": "docs/assets/scenes/fr/parcel.jpg",
+      "size": [960, 640],
+      "made": "ccb67ea78bd8853f7d7660cef232462228838e6af4d27db48bb41dc1ef95f67e"
+    },
+    "assets/fr/cafe.webp": {
+      "from": "docs/assets/scenes/fr/cafe.jpg",
+      "size": [960, 640],
+      "made": "7ee8a8d553560ede9063e7abc51444b313bc56fe4ac79830b29afdb1785d1f2e"
+    },
+    "assets/fr/report.webp": {
+      "from": "integrations/browser-extension/listing/images/fr/screenshot-4-report-1280x800.png",
+      "size": [1080, 675],
+      "made": "c49dc17dde94414a7cb33e48ca7172521fe3189f9a42835616efbf634936e156"
+    },
+    "assets/card-ja.jpg": {
+      "from": "docs/assets/scenes/ja/parcel.jpg",
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
+      "made": "8c76ab153f3657ed1153a3258727c69dd62c67efa1b803854564c2437b5dc047"
+    },
+    "assets/canva-guide-ja.jpg": {
+      "from": "docs/assets/scenes/ja/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "4f22e796fdb0789837d9b3c88730c43bf089424593c9fbb7e0fa4b349586fd77"
+    },
+    "assets/ja/market.webp": {
+      "from": "docs/assets/scenes/ja/market.jpg",
+      "size": [1080, 720],
+      "made": "92f7727e58ff01ec6c1e8d005e5c848d524ad973c97126a583740abefe72dc89"
+    },
+    "assets/ja/qr.webp": {
+      "from": "docs/assets/scenes/ja/concert.jpg",
+      "size": [480, 320],
+      "made": "a0dddca84b25bd083bbc488d648280be5ffb1cafdfe291528d2afc4b0e52a753"
+    },
+    "assets/ja/matrix.webp": {
+      "from": "docs/assets/scenes/ja/market.jpg",
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
+      "made": "6f7ecc38083d7667d2e73a9a4cdb3b4b90403fcce36f9455f065d6befe3ed11b"
+    },
+    "assets/ja/product.webp": {
+      "from": "docs/assets/scenes/ja/market.jpg",
+      "region": [0.12, 0.01, 0.34],
+      "size": [480, 320],
+      "made": "86de8ff69311b42bec0a001746f73d5538b1c605a85314bf57a0ca9f31727641"
+    },
+    "assets/ja/label.webp": {
+      "from": "docs/assets/scenes/ja/parcel.jpg",
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
+      "made": "8149ed98506216db6a10b0001fd7eade4a9b69768ff7a074a2d7bb49f77de139"
+    },
+    "assets/ja/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/ja/screenshot-2-popup-1280x800.png",
+      "size": [1080, 675],
+      "made": "967dc81925eff76fda8172606e301f2c22ee4653acd09ddd8e69a1236620260f"
+    },
+    "assets/ja/parcel.webp": {
+      "from": "docs/assets/scenes/ja/parcel.jpg",
+      "size": [960, 640],
+      "made": "8c9c8a2cb63df48554190b76f760cef5d5c6280a6d1a282db979f7e4cb022f95"
+    },
+    "assets/ja/cafe.webp": {
+      "from": "docs/assets/scenes/ja/cafe.jpg",
+      "size": [960, 640],
+      "made": "1c455524012b8cee73708072d69fa228f308ff967dd2c62235c00c61dece67a0"
+    },
+    "assets/ja/report.webp": {
+      "from": "integrations/browser-extension/listing/images/ja/screenshot-4-report-1280x800.png",
+      "size": [1080, 675],
+      "made": "9e31a5e51049dd4b877ee49d3cfb310500cc5ab0447f0350c8f77c1df5b0e485"
     }
   },
   "skill": {
@@ -277,8 +530,6 @@
     "https://qrcode-ai.com/fr-FR/scanner-code-barres": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
-    "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code/lien": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
-    "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/scanner-qr-code/app": "QR Code AI phone app page. HTTP 200 and canonical URL checked on 23 December 2026.",
     "https://qrcode-ai.com/fr-FR/scanner-code-barres/app": "QR Code AI phone app page. HTTP 200 and canonical URL checked on 23 December 2026.",
     "https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations": "Index of the QR code guides. HTTP 200 and canonical URL checked on 23 December 2026.",
@@ -293,6 +544,27 @@
     "https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html": "The page of the napari plugin. HTTP 200, read on 23 December 2026",
     "https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite": "The web demo of the tag demos-v0.14.1-r2, opened without signing in on 23 December 2026",
     "https://dev.to/qrcode-ai-com/how-to-test-a-qr-code-and-a-code-128-barcode-in-one-image-with-python-4pgn": "The Python guide of QR Code AI on DEV. HTTP 200, read on 23 December 2026",
-    "https://devhunt.org/tool/qr-code-barcode-scanner": "The page of the scanner on DevHunt. HTTP 200, read on 23 December 2026"
+    "https://devhunt.org/tool/qr-code-barcode-scanner": "The page of the scanner on DevHunt. HTTP 200, read on 23 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-code-barres/cli": "QR Code AI guide in French. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-qr-code/cli": "QR Code AI guide in French. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/fr-FR/scanner-qr-code/docker": "QR Code AI guide in French. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP": "QR Code AI home page in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90": "QR Code AI barcode generator in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A": "QR Code AI barcode scanner in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app": "QR Code AI barcode phone app page in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/cli": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations": "QR Code AI index of the barcode guides in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90": "QR Code AI QR code generator in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A": "QR Code AI QR code scanner in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app": "QR Code AI QR code phone app page in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/cli": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/docker": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations": "QR Code AI index of the QR code guides in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://addons.mozilla.org/fr/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin. HTTP 200, read on 23 December 2026"
   }
 }

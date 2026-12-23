@@ -1,0 +1,52 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div>
+    <h1 id="guide-title">CanvaでQRコードとバーコードを読み取る</h1>
+    <p class="lead">CanvaでQRコードとバーコードを読み取るには、デザインの中の画像を選ぶだけです。2つのコードを一度にスキャンし、予定していた商品番号と照合できます。</p>
+    <a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">24秒の動画を見る（英語）</a>
+  </div>
+  <figure class="guide-poster">
+    <img src="/assets/canva-guide-ja.jpg" width="1200" height="675" alt="青いテープで封をした黄色い箱と、レモンの箱。日本語の送り状に、青いQRコードとSTOCK-4827のバーコードが印刷されている。">
+    <figcaption>例に使う荷物に、日本語の送り状を付けたもの。</figcaption>
+  </figure>
+</section>
+<div class="guide-content">
+  <section aria-labelledby="steps">
+    <h2 id="steps">見本の画像をスキャンする</h2>
+    <p>アプリ<strong lang="en">QR Barcode Scanner</strong>は、現在Canvaの審査中です。公開されるまでは、プレビューの利用権がある方だけがエディターで試せます。ボタンの表示は、今のところ英語です。</p>
+    <ol class="guide-steps">
+      <li><strong>画像を置きます。</strong><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg" hreflang="en">荷物の写真をGitHubからダウンロード</a>し（ページとラベルは英語）、Canvaのデザインに追加して、ページ上でクリックします。</li>
+      <li><strong>照合する文字列を入力します。</strong><strong lang="en">QR Barcode Scanner</strong>を開き、プロファイルは<strong lang="en">Full</strong>を選びます。<strong lang="en">Expected text</strong>（照合するテキスト）に<code>STOCK-4827</code>と入力します。</li>
+      <li><strong>2つのコードを読み取ります。</strong><strong lang="en">Scan selected image</strong>（選択した画像をスキャン）をクリックします。コードごとに形式と文字列が表示され、入力した内容と1文字ずつ照合されます。</li>
+    </ol>
+  </section>
+  <section class="guide-results" aria-labelledby="results">
+    <h2 id="results">スキャンの結果</h2>
+    <p>照合するテキスト：<code>STOCK-4827</code></p>
+    <dl>
+      <dt>Code 128</dt>
+      <dd><code>STOCK-4827</code><span class="guide-match">一致（<span lang="en">Matches</span>）</span></dd>
+      <dt>QRコード</dt>
+      <dd><code>https://qrc-ai.com/76xMa</code><span class="guide-differs">不一致（<span lang="en">Differs</span>）</span></dd>
+    </dl>
+    <p>バーコードは商品番号と一致しています。QRコードの中身はリンクなので、不一致と出るのが正しい結果です。パネルはアドレスを表示するだけで、開きません。</p>
+  </section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+  <h2 id="original">読み取るのは、元の画像です</h2>
+  <p>スキャナーは、元のファイルをそのままの解像度で読み取ります。トリミングで見えなくしたコードも、結果に出ることがあります。フィルターや、画像の上に重ねた要素は含まれません。</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+  <h2 id="print">印刷を注文する前に確認する</h2>
+  <p>QRコードのほうを確かめるときは、入れたかったアドレスを<strong lang="en">Expected text</strong>に貼り付けて、もう一度スキャンします。1文字でも違えば、結果は<strong lang="en">Differs</strong>になります。</p>
+  <p>トリミング、影、重なった要素の影響は、完成したページで確認します。ページを書き出し、そのファイルをスキャンしてください。最後に、実際の大きさで試し刷りしたものをスマートフォンで読み取ると安心です。</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+  <h2 id="tools">コードを作る、読み直す</h2>
+  <ul>
+    <li>デザインに使う<a href="https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">QRコードを作成</a>、または<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">バーコードを作成</a></li>
+    <li>ブラウザーで<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">QRコードを読み取る</a>、または<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">バーコードを読み取る</a></li>
+    <li>印刷したラベルをスマートフォンで確認：<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">QRコード読み取りアプリ</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">バーコード読み取りアプリ</a></li>
+    <li>ほかのツールの手順：<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">QRコードのガイド</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">バーコードのガイド</a></li>
+  </ul>
+  <p>困ったときは<a href="/ja/%E4%BD%BF%E3%81%84%E6%96%B9/">ヘルプ</a>をご覧ください。Adobe ExpressとPhotoshopの使い方もあります。Canvaを使わない場合は、ブラウザーや自分のアプリに<a href="/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/">スキャナーをインストール</a>できます。</p>
+</section>

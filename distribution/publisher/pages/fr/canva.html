@@ -1,0 +1,52 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+  <div>
+    <h1 id="guide-title">Scanner un QR code et un code-barres dans Canva</h1>
+    <p class="lead">Pour scanner un QR code dans Canva, sélectionnez l’image dans votre design : l’application lit aussi le code-barres de l’étiquette et le compare à votre référence.</p>
+    <a class="guide-action" href="https://canva.link/51wfy182aocbd8v">Voir le film de 24 secondes</a>
+  </div>
+  <figure class="guide-poster">
+    <img src="/assets/canva-guide-fr.jpg" width="1200" height="675" alt="Un colis jaune fermé par un ruban adhésif bleu, à côté d’une cagette de citrons : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827.">
+    <figcaption>Le colis de l’exemple, avec une étiquette en français.</figcaption>
+  </figure>
+</section>
+<div class="guide-content">
+  <section aria-labelledby="steps">
+    <h2 id="steps">Scanner l’image d’exemple</h2>
+    <p>L’application <strong lang="en">QR Barcode Scanner</strong> est en cours d’examen chez Canva. Tant qu’elle n’est pas publique, il faut avoir accès à son aperçu pour suivre ces étapes dans l’éditeur. Ses boutons sont en anglais pour l’instant.</p>
+    <ol class="guide-steps">
+      <li><strong>Placez l’image.</strong> Téléchargez la <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg" hreflang="en">photo du colis sur GitHub</a> (page et étiquette en anglais). Ajoutez-la à un design Canva, puis cliquez dessus dans la page.</li>
+      <li><strong>Indiquez la référence attendue.</strong> Ouvrez <strong lang="en">QR Barcode Scanner</strong>, choisissez le profil <strong lang="en">Full</strong> et saisissez <code>STOCK-4827</code> dans le champ <strong lang="en">Expected text</strong> (texte attendu).</li>
+      <li><strong>Lisez les deux codes.</strong> Cliquez sur <strong lang="en">Scan selected image</strong> (scanner l’image sélectionnée). Le panneau donne le format et le texte de chaque code, puis le compare à votre saisie, caractère par caractère.</li>
+    </ol>
+  </section>
+  <section class="guide-results" aria-labelledby="results">
+    <h2 id="results">Résultat du scan</h2>
+    <p>Texte attendu : <code>STOCK-4827</code></p>
+    <dl>
+      <dt>Code 128</dt>
+      <dd><code>STOCK-4827</code><span class="guide-match">Identique (<span lang="en">Matches</span>)</span></dd>
+      <dt>QR code</dt>
+      <dd><code>https://qrc-ai.com/76xMa</code><span class="guide-differs">Différent (<span lang="en">Differs</span>)</span></dd>
+    </dl>
+    <p>Le code-barres correspond à la référence. Le QR code contient un lien, il est donc normal qu’il diffère. Le panneau affiche l’adresse sans l’ouvrir.</p>
+  </section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+  <h2 id="original">Quelle image est lue ?</h2>
+  <p>Le scanner lit le fichier d’origine, en pleine résolution. Un code que vous avez masqué par un recadrage peut donc apparaître dans les résultats. Les filtres et les éléments posés sur l’image ne sont pas pris en compte.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+  <h2 id="print">Contrôler un visuel avant l’impression</h2>
+  <p>Pour vérifier le QR code plutôt que la référence, collez dans <strong lang="en">Expected text</strong> l’adresse exacte que vous vouliez y mettre, puis relancez le scan. Une différence d’une seule lettre suffit pour que le résultat devienne <strong lang="en">Differs</strong>.</p>
+  <p>Un recadrage, une ombre ou un élément posé sur le code se contrôle sur la page finie : exportez-la, puis scannez le fichier obtenu. Faites un dernier essai avec un téléphone sur une épreuve imprimée à la bonne taille.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+  <h2 id="tools">Créer et relire vos codes en français</h2>
+  <ul>
+    <li><a href="https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code">Créer un QR code</a> pour votre design, ou <a href="https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres">générer un code-barres</a></li>
+    <li><a href="https://qrcode-ai.com/fr-FR/scanner-qr-code">Scanner un QR code en ligne</a>, ou <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres">lire un code-barres en ligne</a></li>
+    <li>Relire l’étiquette imprimée avec un téléphone : <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/app">application pour QR codes</a> et <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/app">application pour codes-barres</a></li>
+    <li>Suivre un autre guide : <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations">QR codes dans vos outils</a> et <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations">codes-barres dans vos outils</a></li>
+  </ul>
+  <p>Une question sur ces étapes ? La <a href="/fr/aide-lire-qr-code/">page d’aide</a> traite aussi d’Adobe Express et de Photoshop. Sans Canva, <a href="/fr/installer-lecteur-qr-code/">installez le scanner</a> dans votre navigateur ou votre application.</p>
+</section>
