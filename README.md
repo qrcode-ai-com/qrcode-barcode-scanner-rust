@@ -666,7 +666,7 @@ The following agent integrations are published: the MCP server 0.4.1 and the Cla
 | [OpenClaw plugin bundle](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | 0.2.8 | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.8` |
 | [Pi package](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | 0.1.0 | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
-- The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/latest) points clients to the same npm package.
+- The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner) points clients to the same npm package.
 - The MCP server 0.4.1 has signed npm provenance and passed fresh installs on Linux x64 with Node 22 and 24 in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51252947869). Its `scan_file` reads the project open in the client without a setting, and each answer says when codes may be missing.
 - The [0.4.1 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.1) carries the server and the skill 0.2.9 as files with their checksums.
 - The [MCP Bundle 0.4.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.0) holds the server and its engine as one `.mcpb` file for Claude on macOS and Windows.
