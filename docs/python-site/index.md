@@ -2,6 +2,8 @@
 myst:
   html_meta:
     description: Read QR codes and barcodes from an image in Python. Install one wheel, call scan(), and get the text, format and position of each code. No system library.
+    # Read by Google Search Console to prove who owns the site. Public by design.
+    google-site-verification: PLy4GVxylS-7HdahQ8Pd1M2RR6CGSSBtNgb-30pD7vk
 ---
 
 # Python QR Code Scanner and Barcode Reader
@@ -20,6 +22,8 @@ Download a photo of a parcel, whose label holds a QR code and a Code 128 barcode
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/parcel.jpg
 ```
+
+<img class="photo" src="_static/parcel.webp" width="1280" height="854" alt="A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons" loading="lazy">
 
 Then scan it:
 
@@ -65,6 +69,31 @@ Not sure that a photo can be read at all? Open it in the online [QR code scanner
 You can also make test images with a value you know. The [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link) turns a web address into a code, and the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contacts and files. For stock numbers, use the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128); for EAN and UPC, use the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
 
 QR Code AI also has a short guide to the [Python QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and one to the [Python barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
+
+<!-- qrcode-ai-readme-actions:v2 -->
+
+### Ask AI
+
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20read%20a%20QR%20code%20and%20a%20barcode%20from%20an%20image%20in%20Python%3F%20This%20is%20about%20the%20Python%20package%20of%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20One%20call%20reads%20every%20QR%20code%20and%20barcode%20of%20an%20image%20and%20returns%20a%20dict%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-barcode-scanner.readthedocs.io%2F%20https%3A%2F%2Fpypi.org%2Fproject%2Fqrcode-barcode-scanner%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fcrates%2Fqrcode-ai-scanner-py%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20read%20a%20QR%20code%20and%20a%20barcode%20from%20an%20image%20in%20Python%3F%20This%20is%20about%20the%20Python%20package%20of%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20One%20call%20reads%20every%20QR%20code%20and%20barcode%20of%20an%20image%20and%20returns%20a%20dict%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-barcode-scanner.readthedocs.io%2F%20https%3A%2F%2Fpypi.org%2Fproject%2Fqrcode-barcode-scanner%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fcrates%2Fqrcode-ai-scanner-py%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython)
+[![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20read%20a%20QR%20code%20and%20a%20barcode%20from%20an%20image%20in%20Python%3F%20This%20is%20about%20the%20Python%20package%20of%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20One%20call%20reads%20every%20QR%20code%20and%20barcode%20of%20an%20image%20and%20returns%20a%20dict%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-barcode-scanner.readthedocs.io%2F%20https%3A%2F%2Fpypi.org%2Fproject%2Fqrcode-barcode-scanner%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fcrates%2Fqrcode-ai-scanner-py%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20read%20a%20QR%20code%20and%20a%20barcode%20from%20an%20image%20in%20Python%3F%20This%20is%20about%20the%20Python%20package%20of%20QR%20Code%20%26%20Barcode%20Scanner%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20One%20call%20reads%20every%20QR%20code%20and%20barcode%20of%20an%20image%20and%20returns%20a%20dict%20with%20the%20text%2C%20the%20format%20and%20the%20position%20of%20each%20code.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-barcode-scanner.readthedocs.io%2F%20https%3A%2F%2Fpypi.org%2Fproject%2Fqrcode-barcode-scanner%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fcrates%2Fqrcode-ai-scanner-py%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fpython%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fpython)
+[![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
+[![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
+[![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
+[![Qwen](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/qwen-v2.svg)](https://qwen.ai/)
+
+ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.
+
+<details>
+<summary>Copy the plain-text prompt</summary>
+
+> How do I read a QR code and a barcode from an image in Python? This is about the Python package of QR Code & Barcode Scanner, open source and published by QR Code AI. Provided README context (verify against the sources): One call reads every QR code and barcode of an image and returns a dict with the text, the format and the position of each code. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://qrcode-barcode-scanner.readthedocs.io/ https://pypi.org/project/qrcode-barcode-scanner/ https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/crates/qrcode-ai-scanner-py https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python
+
+</details>
+
+<!-- /qrcode-ai-readme-actions:v2 -->
 
 ```{toctree}
 :hidden:

@@ -26,6 +26,7 @@ import pathlib
 import re
 import shlex
 import subprocess
+import sys
 import tempfile
 import urllib.request
 import venv
@@ -142,6 +143,18 @@ def check_targets(text):
         raise Refused("index.md does not link " + ", ".join(missing))
 
 
+def assistants():
+    """The nine addresses of the Ask AI block. They turn away every automatic reader, so they are
+    compared with the source of the block instead of being requested."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from readme_actions import PROVIDERS
+    return {base for _, _, base, _ in PROVIDERS}
+
+
+def requested(links, bases):
+    return sorted({url for url in links if url.split("?")[0] not in bases})
+
+
 def self_test():
     good = "```python\nprint(1)\n```\n\n```text\n1\n```\n"
     assert run_page("good", good, "0.0.0") == 1
@@ -164,6 +177,12 @@ def self_test():
         raise SystemExit(f"self-test: {label} was accepted")
     index = (HERE / "index.md").read_text()
     check_targets(index)
+    bases = assistants()
+    if {url.split("?")[0] for url in links_of(index)} & bases != bases:
+        raise SystemExit("self-test: index.md does not link the nine assistants")
+    other = "https://chatgpt.com.example.org/?q=a"
+    if requested([*bases, next(iter(bases)) + "?q=a", other, SITE], bases) != sorted([other, SITE]):
+        raise SystemExit("self-test: a link that is not an assistant was not requested")
     try:
         check_targets(index.replace(TARGETS[4] + ")", SITE + ")"))
     except Refused:
@@ -197,7 +216,7 @@ def main():
         if args.page is None:
             check_targets((HERE / "index.md").read_text())
             if args.network:
-                for url in sorted({url for page in chosen for url in links_of(page.read_text())}):
+                for url in requested([url for page in chosen for url in links_of(page.read_text())], assistants()):
                     fetch(url)
                     print("200", url)
     except Refused as error:

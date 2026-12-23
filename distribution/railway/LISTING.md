@@ -109,6 +109,13 @@ code128 48120612
 `QRSCAN_HTTP_MAX_CONCURRENT` sets how many scans run at once, and `QRSCAN_HTTP_BUDGET_SCALE`
 multiplies each mode's time budget.
 
+### Codes It Reads
+
+QR codes and Micro QR codes, matrix and stacked codes such as Data Matrix, Aztec and PDF417, retail
+barcodes such as EAN-13 and UPC-A, and other linear barcodes such as Code 128 and Code 39.
+
+![The codes the scanner reads, in four families: QR codes on a museum placard, matrix and stacked codes such as Aztec on a boarding pass, retail barcodes such as EAN-13 on a can, and other linear barcodes such as Code 39 on a tool case](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif)
+
 ### Test Your Deployment
 
 Try the engine in a browser first with the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner)
@@ -123,6 +130,14 @@ To check your deployment with a value you know, make a label with the
 [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also covers Wi-Fi, contacts and files.
 People who scan labels by hand can use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app)
 or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on iPhone and Android.
+
+### Ask AI
+
+Open an assistant and paste this question: [ChatGPT](https://chatgpt.com/) · [Claude](https://claude.ai/new) · [Gemini](https://gemini.google.com/) · [Grok](https://grok.com/) · [Perplexity](https://www.perplexity.ai/) · [Copilot](https://copilot.com/) · [DeepSeek](https://chat.deepseek.com/) · [Meta AI](https://www.meta.ai/) · [Qwen](https://qwen.ai/)
+
+```text
+How do I deploy this scan server on Railway and send it a first image? This is about the scan server template of QR Code & Barcode Scanner on Railway, open source and published by QR Code AI. Provided README context (verify against the sources): The template runs an HTTP server that reads QR codes and barcodes. POST /scan takes one image and answers with a JSON report. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/en-US/qr-code-scanner/docker https://qrcode-ai.com/en-US/barcode-scanner/docker
+```
 
 ## Why Deploy QR Code & Barcode Scanner on Railway?
 
@@ -168,6 +183,9 @@ Railway's kickback program pays template authors a share of their users' spend. 
 nothing technical; it is a separate decision.
 
 ## Upkeep
+
+Railway accepts at most 10,000 characters in the overview. Its Ask AI section therefore gives the
+nine assistants as plain links, with one prompt to paste, instead of the generated block.
 
 Railway sends a GitHub-sourced template's changes to deployers when they reach the root branch of
 its repository. A change to `distribution/http` reaches that branch when an agent stages it again
