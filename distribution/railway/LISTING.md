@@ -109,6 +109,13 @@ code128 48120612
 `QRSCAN_HTTP_MAX_CONCURRENT` sets how many scans run at once, and `QRSCAN_HTTP_BUDGET_SCALE`
 multiplies each mode's time budget.
 
+### Codes It Reads
+
+QR codes and Micro QR codes, matrix and stacked codes such as Data Matrix, Aztec and PDF417, retail
+barcodes such as EAN-13 and UPC-A, and other linear barcodes such as Code 128 and Code 39.
+
+![The codes the scanner reads, in four families: QR codes on a museum placard, matrix and stacked codes such as Aztec on a boarding pass, retail barcodes such as EAN-13 on a can, and other linear barcodes such as Code 39 on a tool case](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif)
+
 ### Test Your Deployment
 
 Try the engine in a browser first with the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner)

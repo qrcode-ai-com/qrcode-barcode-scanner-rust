@@ -37,6 +37,12 @@ code128 48120612
 
 The [container README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker) lists every published version with its digest.
 
+## Codes it reads
+
+QR codes and Micro QR codes, matrix and stacked codes such as Data Matrix, Aztec and PDF417, retail barcodes such as EAN-13 and UPC-A, and other linear barcodes such as Code 128 and Code 39. The [full list of formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) is in the README of the source.
+
+![The codes the scanner reads, in four families: QR codes on a museum placard, matrix and stacked codes such as Aztec on a boarding pass, retail barcodes such as EAN-13 on a can, and other linear barcodes such as Code 39 on a tool case](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif)
+
 ## Guides and tools
 
 | | QR codes | Barcodes |
