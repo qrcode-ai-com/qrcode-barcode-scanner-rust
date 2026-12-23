@@ -1,0 +1,456 @@
+{
+  "language": {
+    "tag": "zh-CN",
+    "folder": "zh-cn",
+    "name": "简体中文",
+    "site": "zh-CN",
+    "og": "zh_CN",
+    "label": "语言"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/zh-CN",
+    "qr_scanner": "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi",
+    "bc_scanner": "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi",
+    "qr_app": "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app",
+    "bc_app": "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app",
+    "qr_create": "https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8",
+    "bc_create": "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi",
+    "qr_guides": "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations",
+    "bc_guides": "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations"
+  },
+  "meta": {
+    "title": "从图片扫描二维码和条形码 | QR Code AI",
+    "description": "从照片或屏幕截图中扫描二维码和条形码，全部在浏览器中完成。免费的开源演示，图片始终留在你的设备上。",
+    "share": "从照片或屏幕截图中扫描二维码和条形码，全部在浏览器中完成。免费、开源，无需上传图片。",
+    "image": "扫描后的页面：包裹标签上的二维码和条形码都已框出，每个码都有一张显示文本的卡片",
+    "app": "开源演示，可在浏览器中读取图片里的所有二维码和条形码。图片始终留在设备上。",
+    "features": [
+      "从图片扫描二维码",
+      "从图片扫描条形码",
+      "一次读取图片中的多个码",
+      "在浏览器中运行，无需上传图片"
+    ]
+  },
+  "header": {
+    "by": "由 QR Code AI 提供",
+    "button": "菜单",
+    "label": "扫描器页面",
+    "menu": [
+      "[二维码扫描器](qr_scanner)",
+      "[条形码扫描器](bc_scanner)",
+      "[集成](qr_guides)",
+      "[软件包](#packages)",
+      "[源代码（英文）](repository)"
+    ]
+  },
+  "intro": {
+    "title": "从图片扫描二维码和条形码",
+    "text": "这个开源演示在浏览器中扫描二维码和条形码。图片始终留在你的设备上。"
+  },
+  "scanner": {
+    "label": "扫描器",
+    "empty": "将图片拖到这里",
+    "drop": "松开即可扫描",
+    "choose": "选择图片",
+    "paste": "粘贴",
+    "hint": "支持 PNG、JPEG、WebP 和 GIF。你也可以把图片拖到页面的任何位置。",
+    "gallery": "可以试试的照片",
+    "result": "结果",
+    "search": "模式",
+    "frame": "极速",
+    "fast": "快速",
+    "full": "精细",
+    "report": "完整报告（JSON）",
+    "reportLabel": "完整报告",
+    "compare": "用这张图片比较三种模式",
+    "compareHint": "展开这一部分时，图片会被扫描三次。",
+    "codes": "读取到的码",
+    "time": "时间"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "包裹",
+      "name": "包裹照片",
+      "alt": "俯拍的黄色包裹，放在黄色桌面上，用钴蓝色胶带封好。标签上有黄底蓝色的二维码和一条长条形码，旁边是一箱打开的柠檬。",
+      "about": "一箱柠檬的包裹标签。二维码里是通往 QR Code AI 的短链接，条形码里是库存编号。"
+    },
+    "concert": {
+      "label": "演唱会",
+      "name": "演唱会海报照片",
+      "alt": "夜晚，潮湿的紫色瓷砖墙上挂着一张装框的演唱会海报：落日前有一道彩色玻璃波浪，还有购票用的大二维码，粉色霓虹灯光映在街面上。",
+      "about": "街头的演唱会海报。“Tickets here”（在此购票）旁边的二维码会打开二维码扫描器。"
+    },
+    "drink": {
+      "label": "饮料",
+      "name": "饮料罐照片",
+      "alt": "珊瑚红的台面上放着一罐冰镇饮料，周围是切开的血橙和冰块。标签上有一只大笑的狐狸抱着半个血橙，旁边是条形码。",
+      "about": "一罐血橙汽水。条形码是 EAN-13，共十三位数字，和商店里的商品一样。"
+    },
+    "cafe": {
+      "label": "咖啡馆",
+      "name": "咖啡馆照片",
+      "alt": "阳光下的咖啡馆桌上立着一张橙色桌牌，上面有一个大的棕色二维码，旁边是拿铁、可颂和插在琥珀色花瓶里的橙色花毛茛。桌牌上写着“Scan for the menu”。",
+      "about": "咖啡馆桌上的桌牌写着“Scan for the menu”（扫码看菜单）。上面的二维码会打开二维码生成器。"
+    },
+    "boarding": {
+      "label": "航班",
+      "name": "登机牌照片",
+      "alt": "Demo Air 从 SUN 飞往 SEA 的白橙色登机牌，黄色票根上有一个 Aztec 码。登机牌放在钴蓝色台面的红色护照夹上，旁边是琥珀色镜片的太阳镜和天蓝色围巾。",
+      "about": "一张虚构航空公司的登机牌。Aztec 码里有航班号和座位号。"
+    },
+    "skincare": {
+      "label": "面霜",
+      "name": "面霜照片",
+      "alt": "浅粉色的长方形护肤品纸盒，上面有一朵剪纸牡丹和一个深色的方形 Data Matrix 码，放在光亮的粉色台面上，旁边是粉色软管、打开的面霜罐和盛开的牡丹。",
+      "about": "牡丹面霜的包装盒。这个小小的方形码里有商品编号和批次号。"
+    },
+    "museum": {
+      "label": "美术馆",
+      "name": "美术馆照片",
+      "alt": "青绿色展厅墙上的白色标牌写着“Room 4”，上面有一个造型圆润的蓝色二维码，中间是 QR Code AI 标志，旁边是由珊瑚色、黄色和蓝色圆环组成的雕塑。",
+      "about": "美术馆墙上的 4 号展厅标牌。中间带标志的二维码会打开条形码扫描器。"
+    },
+    "market": {
+      "label": "集市",
+      "name": "集市照片",
+      "alt": "俯拍的绿色集市桌面，青柠、罗勒、芦笋、生菜和樱桃萝卜围着五个码：青柠贴纸上的条形码、青酱吊牌上的二维码、红色罗勒卡片上的 Data Matrix，以及小票上的另一个条形码和 Aztec 码。",
+      "about": "一张照片里有五个码：价格贴纸、吊牌、货箱卡片和小票。"
+    },
+    "coffee": {
+      "label": "没有码",
+      "name": "咖啡照片",
+      "alt": "阳光下的咖啡馆桌上放着拿铁和可颂，照片里没有任何码。",
+      "about": "一杯咖啡、一个可颂，没有可以读取的内容。扫描器会回答未识别到任何码。"
+    }
+  },
+  "samples": {
+    "title": "示例照片里有什么",
+    "text": "点按一张照片，即可在页面上方扫描。每张照片旁边都列出了扫描器读到的完整文本。"
+  },
+  "how": {
+    "title": "如何扫描图片中的二维码",
+    "giveTitle": "添加图片",
+    "give": "选择照片或屏幕截图，用 Ctrl+V 粘贴，或拖到页面的任何位置。",
+    "seeTitle": "查看找到的码",
+    "see": "图片上的每个二维码和条形码都会被框出，并有一张卡片显示格式和完整文本。",
+    "useTitle": "使用文本",
+    "use": "复制文本，或打开网址。前往之前，卡片会先告诉你网站名称，而且不会自动打开任何内容。"
+  },
+  "families": {
+    "title": "可以读取的二维码和条形码",
+    "qr": {
+      "name": "QR",
+      "formats": "二维码（QR Code）、Micro QR、矩形 Micro QR（rMQR）",
+      "alt": "包裹标签上的二维码"
+    },
+    "matrix": {
+      "name": "矩阵式和堆叠式",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "面霜盒上的 Data Matrix"
+    },
+    "retail": {
+      "name": "零售",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "饮料罐上的条形码"
+    },
+    "other": {
+      "name": "其他条形码",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "包裹标签上的条形码"
+    },
+    "text": "同一张图片中不同格式的码会列在同一份报告里。[支持的格式列表](supported)（英文）说明了每种格式的已知限制。"
+  },
+  "privacy": {
+    "title": "图片只留在你的设备上",
+    "uploadTitle": "无需上传",
+    "upload": "浏览器会随页面下载扫描器，它是一个 WebAssembly 模块。图片在你的设备上读取。",
+    "trackerTitle": "无需账号，没有跟踪",
+    "tracker": "你不用注册。这个页面不使用统计工具，也不加载其他网站的脚本或字体。",
+    "openTitle": "不会自动打开",
+    "open": "码里的所有内容都以文本显示。页面不会替你打开、预览或查询任何网址。"
+  },
+  "add": {
+    "title": "把扫描器加入你的网页",
+    "text": "这个页面在 worker 中运行 npm 包 [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm)。安装之后，只需四行代码就能读取文件。",
+    "guides": "[二维码扫描器集成](qr_guides)和[条形码扫描器集成](bc_guides)介绍了可以在哪里使用。[浏览器教程](tutorial)（英文）带你一步一步做出扫描页面，[这个页面的源代码](page_source)（英文）则是可以直接复制的小型 Vite 项目。",
+    "fold": "显示代码",
+    "terminal": "终端",
+    "logs": "使用包裹照片时，控制台会显示："
+  },
+  "packages": {
+    "title": "同一个扫描器，多种编程语言",
+    "fold": "显示软件包",
+    "node": "npm 上的 [`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node)（英文）",
+    "python": "PyPI 上的 [`qrcode-barcode-scanner`](pypi)（英文）",
+    "rust": "crates.io 上的 [`qrcode-barcode-scanner`](crates)（英文）",
+    "go": "[`qrcode-barcode-scanner-go`](go)（英文），通过已安装的 qrscan 命令运行",
+    "php": "[`qrcode-barcode-scanner-php`](php)（英文），通过已安装的 qrscan 命令运行",
+    "commandTitle": "命令行",
+    "command": "[`qrscan`](command_line)（英文），支持 macOS、Linux 和 Windows"
+  },
+  "more": {
+    "title": "用相机扫描，或制作测试用的码",
+    "cards": [
+      {
+        "title": "用相机扫描",
+        "rows": [
+          "[在线扫描二维码](qr_scanner)",
+          "[在线扫描条形码](bc_scanner)",
+          "[二维码扫描应用](qr_app)",
+          "[条形码扫描应用](bc_app)"
+        ]
+      },
+      {
+        "title": "制作码",
+        "rows": [
+          "[二维码生成器](qr_create)：链接、Wi-Fi 或联系人",
+          "[条形码生成器](bc_create)：EAN、UPC 和 Code 128"
+        ]
+      },
+      {
+        "title": "了解更多",
+        "rows": [
+          "[集成二维码扫描器](qr_guides)",
+          "[集成条形码扫描器](bc_guides)",
+          "[QR Code AI](home) 首页和全部工具"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "常见问题",
+    "list": [
+      {
+        "question": "我的图片会上传吗？",
+        "answer": "不会。扫描器是在这个页面中运行的 WebAssembly 模块，浏览器在自己的内存中读取图片。页面不会发送任何与图片或其中的码有关的信息。"
+      },
+      {
+        "question": "可以扫描屏幕截图或照片里的二维码吗？",
+        "answer": "可以。选择文件，用 Ctrl+V 粘贴，或拖到页面上。支持 32 MiB 以内的 PNG、JPEG、WebP 和 GIF 图片，手机保存时方向不正的照片也没问题。"
+      },
+      {
+        "question": "一张图片可以读取多个码吗？",
+        "answer": "可以。不同格式的二维码和条形码会一次读取，每个码都有自己的卡片，并标出在图片上的位置。"
+      },
+      {
+        "question": "未识别到任何码时该怎么办？",
+        "answer": "请使用搜索最仔细的精细模式。然后试试更清晰或更近的照片，并保留[码四周的空白边距](quiet_zone)（英文页面）。"
+      },
+      {
+        "question": "打开扫描到的链接安全吗？",
+        "answer": "页面会显示完整网址，并说明它通往哪个网站。只有在你点按打开时，链接才会打开。页面不会检查网址背后的内容，所以请先看清网址。"
+      },
+      {
+        "question": "可以在商业产品中使用这个扫描器吗？",
+        "answer": "可以。扫描器是开源软件。这个页面上的 npm 包采用 MIT 和 Apache-2.0 许可证，只要保留许可声明，两者都允许商业使用。"
+      }
+    ]
+  },
+  "ask": {
+    "fold": "询问 AI，并查看运行中的版本",
+    "title": "询问 AI",
+    "text": "ChatGPT、Claude、Grok 和 Perplexity 打开时会带上关于这个页面的问题。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 时，请粘贴下面的文本。可能需要登录。请对照文档核实回答。",
+    "copy": "以纯文本复制问题",
+    "select": "选中全部文本，再粘贴到你的 AI 助手。",
+    "prompt": "我怎样才能把这个在浏览器中运行的二维码和条形码扫描器加入自己的网页？这个问题针对 QR Code & Barcode Scanner 的演示页面，它是由 QR Code AI 发布的开源软件。已提供的背景信息（请对照来源核实）：页面在浏览器中扫描图片里的二维码或条形码。图片由 WebAssembly 模块在设备上解码，绝不上传。解码出的链接以文本显示，绝不自动打开。请先阅读下面的公开页面并注明出处；如果有页面无法访问，或有事实无法核实，请直接说明。请给出最短的可运行示例和我应该看到的输出，然后说明限制和许可证。不要编造安装命令、测试数据或对比。请用简体中文回答。公开来源："
+  },
+  "runs": {
+    "title": "运行中的版本",
+    "name": "npm 包",
+    "version": "包版本",
+    "module": "WASM SHA-256",
+    "engine": "引擎版本",
+    "waiting": "尚未加载",
+    "text": "名称、版本和 SHA-256 来自已安装的包。引擎版本来自在这个页面中运行的模块。"
+  },
+  "footer": {
+    "license": "扫描器的引擎是 npm 包 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`，采用 MIT 和 Apache-2.0 许可证。这个页面附有英文版的 [MIT 许可证](license_mit)、[Apache 许可证 2.0](license_apache) 和 [GS1 声明](license_notice)。",
+    "makers": "QR Code & Barcode Scanner 是开源软件，由 SuperNovae Studio 的 Thibaut Mélen 和 Nicolas Cella 为 [QR Code AI](home) 制作。",
+    "marks": "编程语言和产品名称属于各自的所有者，并不表示他们为这个页面背书。",
+    "languages": "其他语言版本"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "二维码",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": "、",
+    "ms": "{value}\u00a0毫秒",
+    "seconds": "{value}\u00a0秒",
+    "loading": "正在加载扫描器…",
+    "waiting": "接下来：{name}。",
+    "ready": "可以开始扫描",
+    "readyHint": "点按一张照片，或选择自己的图片。",
+    "scanning": "正在扫描…",
+    "searching": {
+      "frame": "极速模式，{name}。",
+      "fast": "快速模式，{name}。",
+      "full": "精细模式，{name}。"
+    },
+    "searches": {
+      "frame": "最轻量的搜索，专为相机画面设计。",
+      "fast": "比极速模式找得更仔细，并为第一个码评分。",
+      "full": "搜索最仔细，并为第一个码评分。"
+    },
+    "found": {
+      "other": "找到 {count} 个码"
+    },
+    "none": "未识别到任何码",
+    "unlisted": "没有可列出的码",
+    "where": "{name}，{time}。",
+    "whereSized": "{name}，{width} × {height} 像素，{time}。",
+    "stopped": "{name}。扫描在完成前停止，图片中可能还有码。",
+    "maybeMore": "图片中可能还有其他码。",
+    "next": {
+      "title": "接下来可以这样做",
+      "frame": "极速模式不会尝试所有方法。",
+      "fast": "快速模式不会尝试所有方法。",
+      "thorough": "使用精细模式",
+      "closer": "请靠近一些，从正面拍摄并避免反光，码的四周要留出空白边距。",
+      "another": "选择其他图片",
+      "guide": "阅读图解指南：",
+      "guideName": "二维码或条形码为什么扫不出来",
+      "guideEnd": "（英文）。",
+      "sample": "看看含有两个码的照片扫描后的结果。",
+      "scan": "扫描{name}"
+    },
+    "kinds": {
+      "url": "网址",
+      "wifi": "Wi-Fi 网络",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "内部使用编号",
+      "product": "商品编号",
+      "gs1": "GS1 数据",
+      "contact": "联系人",
+      "event": "日历日程",
+      "email": "电子邮件",
+      "sms": "短信",
+      "tel": "电话号码",
+      "geo": "位置",
+      "payment": "收款地址",
+      "text": "文本",
+      "none": "没有文本"
+    },
+    "fields": {
+      "network": "网络",
+      "password": "密码",
+      "security": "安全性",
+      "hidden": "隐藏的网络",
+      "yes": "是",
+      "gtin": "GTIN",
+      "check": "检查",
+      "name": "名称",
+      "phone": "电话",
+      "email": "电子邮件",
+      "address": "地址",
+      "to": "收件人",
+      "subject": "主题",
+      "message": "消息",
+      "number": "号码",
+      "latitude": "纬度",
+      "longitude": "经度",
+      "scheme": "类型",
+      "amount": "金额"
+    },
+    "elements": {
+      "10": "批次号",
+      "11": "生产日期（年月日）",
+      "15": "最佳食用期（年月日）",
+      "17": "有效期至（年月日）",
+      "21": "序列号"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "这个编号只在单个地区内唯一。",
+      "company": "这个编号只在单个公司内唯一。"
+    },
+    "places": {
+      "other": "出现在图片中的 {count} 个位置。"
+    },
+    "noText": "这个码不含文本。",
+    "line": "图片上的线是扫描器读过条形码的位置。",
+    "dots": "图片上的点是扫描器测量到的点。无法确认这个码的边缘。",
+    "tag": "码 {code}：前往卡片",
+    "open": "打开 {host}",
+    "newTab": "（新标签页）",
+    "quality": "扫描质量 {value}/100，{grade}",
+    "grades": {
+      "excellent": "优秀",
+      "good": "良好",
+      "acceptable": "合格",
+      "fair": "一般",
+      "poor": "较差"
+    },
+    "copy": "复制",
+    "copyAll": "全部复制",
+    "copied": "已复制",
+    "notCopied": "未复制",
+    "copyRefused": "浏览器不允许复制。文本已选中，请用键盘复制。",
+    "copies": {
+      "text": "文本",
+      "code": "码 {number} 的文本",
+      "network": "网络名称",
+      "password": "密码",
+      "install": "安装命令",
+      "snippet": "示例代码"
+    },
+    "saidCopied": {
+      "text": "已复制文本。",
+      "code": "已复制码 {number} 的文本。",
+      "network": "已复制网络名称。",
+      "password": "已复制密码。",
+      "install": "已复制安装命令。",
+      "snippet": "已复制示例代码。"
+    },
+    "chosenAlt": "你选择的图片：{name}",
+    "pasted": "粘贴的图片",
+    "clipboardEmpty": "剪贴板中没有图片。请先复制图片，再粘贴到这里。",
+    "clipboardRefused": "浏览器不允许访问剪贴板。请按 Ctrl+V，Mac 上请按 ⌘V。",
+    "tooLarge": "这张图片太大",
+    "tooLargeHint": "{name} 超过 32 MiB。请选择较小的图片。",
+    "fileUnread": "无法读取文件",
+    "fileUnreadHint": "无法读取 {name}。请重新选择文件。",
+    "pictureUnread": "照片未加载",
+    "pictureUnreadHint": "没有进行扫描，因为{cause}。请重新加载页面再试一次，或选择自己的图片。",
+    "causes": {
+      "unreachable": "照片的地址无法访问",
+      "status": "服务器返回了 HTTP {status}",
+      "type": "服务器没有发送照片",
+      "changed": "服务器发送了其他文件"
+    },
+    "notLoaded": "扫描器未加载",
+    "notLoadedHint": "没有进行扫描。请重新加载页面再试一次。",
+    "noWorker": "扫描器的 worker 没有启动。",
+    "refused": "无法扫描这个文件",
+    "refusals": {
+      "QRS-001": "{name} 不是扫描器可以读取的图片。请选择 PNG、JPEG、WebP 或 GIF 文件。（{code}）",
+      "QRS-002": "{name} 的宽度或高度超过扫描器的上限。请选择较小的图片。（{code}）",
+      "QRS-003": "{name} 的像素数超过扫描器的上限。请选择较小的图片。（{code}）"
+    },
+    "refusedOther": "无法处理 {name}：{message}（{code}）",
+    "fault": "扫描器已停止",
+    "faultHint": "扫描 {name} 时，扫描器停止了。再次扫描前请重新加载页面。（{message}）",
+    "comparing": "正在用每种模式扫描：{name}…",
+    "compareNone": "无",
+    "compared": "读取到的码，以及每次扫描在这台设备上所用的时间：{name}。",
+    "compareStopped": "比较已停止：{message}"
+  }
+}
