@@ -1,5 +1,5 @@
 <p align="center">
-  <b>English</b> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.ja.md">日本語</a>
+  <b>English</b> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.id.md">Bahasa&nbsp;Indonesia</a> · <a href="docs/readme/README.vi.md">Tiếng&nbsp;Việt</a> · <a href="docs/readme/README.ja.md">日本語</a>
 </p>
 
 <p align="center">

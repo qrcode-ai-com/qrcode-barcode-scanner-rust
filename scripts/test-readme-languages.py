@@ -35,6 +35,7 @@ SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
 # code, name in the language, language of the site. The order is the order of the first line.
 LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
+             ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'),
              ('ja', '日本語', 'ja-JP'))
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
