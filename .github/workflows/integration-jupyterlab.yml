@@ -41,6 +41,8 @@ env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   # The JupyterLab the clean consumer installs, and the builder of the labextension.
   JUPYTERLAB_VERSION: 4.7.0
+  # The Notebook built on that JupyterLab: the panel opens over its file list.
+  NOTEBOOK_VERSION: 7.7.0
   JUPYTER_BUILDER_VERSION: 1.3.0
   FOLDER: integrations/jupyterlab
 
@@ -106,7 +108,7 @@ jobs:
             --destination "JupyterLab extension, the wheel of this run in JupyterLab $JUPYTERLAB_VERSION (not published)" \
             --identifier jupyterlab-qrcode-barcode-scanner --version "$ENGINE_VERSION" \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/$FOLDER" \
-            --install "jupyterlab==$JUPYTERLAB_VERSION $wheel" \
+            --install "jupyterlab==$JUPYTERLAB_VERSION notebook==$NOTEBOOK_VERSION $wheel" \
             --scan "{python} $FOLDER/tests/lab_acceptance.py {image} {out}" \
             --kind page \
             --uninstall "jupyterlab-qrcode-barcode-scanner" \
