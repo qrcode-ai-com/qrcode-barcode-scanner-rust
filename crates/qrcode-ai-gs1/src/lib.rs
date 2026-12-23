@@ -355,7 +355,7 @@ pub fn parse_digital_link(url: &str, legacy: bool) -> Option<DigitalLink> {
 /// `None` exactly when it reads `url` as a GS1 Digital Link URI. A caller can then tell an
 /// ordinary web address from one that names a GS1 key it cannot read: an AI that is no
 /// Digital Link primary key, a primary key whose value fails a check (with that check's
-/// issue), or a form URI Syntax 1.3.0 removed. What [`parse_digital_link`] returns does not
+/// issue) or is four digits and nothing after them, or a form URI Syntax 1.3.0 removed. What [`parse_digital_link`] returns does not
 /// change.
 ///
 /// ```
@@ -367,6 +367,9 @@ pub fn parse_digital_link(url: &str, legacy: bool) -> Option<DigitalLink> {
 ///     reason,
 ///     Some(DigitalLinkRefusal::NotAPrimaryKey { ai: "02".to_owned() })
 /// );
+/// // a page of the year 2024, not an asset (8004)
+/// let reason = digital_link_refusal("https://example.com/8004/2024", false);
+/// assert!(matches!(reason, Some(DigitalLinkRefusal::KeyValueRefused { ai, .. }) if ai == "8004"));
 /// // a Digital Link URI is read, so nothing refused it
 /// assert_eq!(
 ///     digital_link_refusal("https://example.com/01/09520123456788", false),
@@ -380,8 +383,9 @@ pub fn digital_link_refusal(url: &str, legacy: bool) -> Option<DigitalLinkRefusa
 
 /// The Digital Link URI of an element string's elements on the canonical resolver
 /// (`https://id.gs1.org`): `None` without a primary key, when an AI outside the path is not
-/// permitted as a data attribute, or when the key lacks a qualifier its path requires (a
-/// payment slip, 415, without its reference, 8020: no Digital Link URI states it).
+/// permitted as a data attribute, when the key lacks a qualifier its path requires (a
+/// payment slip, 415, without its reference, 8020: no Digital Link URI states it), or when the
+/// key is four digits and nothing after them, which [`parse_digital_link`] reads as a plain URL.
 #[must_use]
 pub fn digital_link_of(elements: &[Gs1Element]) -> Option<String> {
     digital_link::generate(elements, digital_link::CANONICAL_STEM)

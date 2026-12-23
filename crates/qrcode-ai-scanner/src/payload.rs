@@ -108,9 +108,10 @@ pub enum Payload {
         /// qualifiers the element string holds in the path, every other AI
         /// in the query string, in the lexical order of the AIs. Key absent
         /// when the element string has an issue, no primary key, an AI that
-        /// a Digital Link does not carry as a data attribute, or a key
+        /// a Digital Link does not carry as a data attribute, a key
         /// without the qualifier its path requires (a payment slip, 415,
-        /// without its reference, 8020), and for a Restricted Circulation
+        /// without its reference, 8020), or a key of four digits and nothing
+        /// after them (§6.1.1), and for a Restricted Circulation
         /// Number, which no AI, so no Digital Link, may carry.
         #[cfg_attr(
             feature = "serde",

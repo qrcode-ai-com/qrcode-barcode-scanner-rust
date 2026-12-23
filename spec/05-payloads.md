@@ -183,9 +183,16 @@ per GS1 Digital Link URI Syntax 1.7.0:
   `8006` → `[22] [10] [21]`; …); a payment slip (`415`) requires its
   payment reference (`8020`) in the path. Another sequence is an issue.
   The free-text keys (`401`, `8004`, `8010`) take any value of their
-  character set whose first four characters are digits, so a path that
+  character set that starts with four digits and goes on, so a path that
   only looks like one (`/reports/8004/2024-q3`) is a conformant Digital
-  Link: nothing in the URI tells the two apart.
+  Link: nothing in the URI tells the two apart. Four digits and nothing
+  after them are no key of a path (URI Syntax 1.7.0 §6.1.1: a URI that
+  its RE1 does not match is no uncompressed Digital Link URI), so
+  `/reports/8004/2024` is a plain `url`, whatever query string follows.
+  This rule is the scanner's reading of the URI Syntax, not of the
+  dictionary: the reference GS1 Syntax Engine reads such a path. In an
+  element string or a data attribute the same four digits are read as the
+  dictionary reads them.
 - **Query string.** Parameters are separated by `&` or `;`, the two
   delimiters of the URI grammar (URI Syntax 1.7.0 §4.11,
   `queryStringDelim`), where the reference GS1 Syntax Engine splits on
@@ -220,8 +227,9 @@ per GS1 Digital Link URI Syntax 1.7.0:
   the lexical order of the AIs, as in `canonical` (the reference engine
   writes the predefined-length ones first); absent without a primary key,
   when an AI is no data attribute, or when the key lacks a qualifier its
-  path requires: no Digital Link URI states a payment slip (`415`) without
-  its payment reference (`8020`).
+  path requires (no Digital Link URI states a payment slip (`415`) without
+  its payment reference (`8020`)), or when the key is four digits and
+  nothing after them.
 - **Compressed URIs.** A final path segment of `eh` and 24 lower-case
   hexadecimal digits, or `ex` and 16 base64url characters, can carry a
   96-bit EPC binary string (GS1 Digital Link compression of EPC binary

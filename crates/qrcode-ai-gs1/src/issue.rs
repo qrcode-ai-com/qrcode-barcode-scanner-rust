@@ -68,6 +68,9 @@ pub(crate) enum IssueCode {
     DlUnknownQueryAi,
     /// Percent-decoding a Digital Link value gives a NUL character.
     DlDecodedNul,
+    /// The value of a Digital Link path's primary key is four digits and nothing after them:
+    /// the URI is a plain URL, so this is only ever the reason it is refused.
+    DlKeyTooShort,
     /// The key qualifiers of a Digital Link path are not a sequence its key allows.
     DlKeyQualifiers,
     /// The same AI appears more than once in a Digital Link URI.
@@ -187,6 +190,7 @@ fn citation(code: IssueCode) -> &'static str {
         IssueCode::SerialNotPresent => "GenSpecs 2.6.16, 3.9.19",
         IssueCode::RestrictedCirculationNumber => "GenSpecs 1.2.2.2.1",
         IssueCode::DlIllegalCharacter | IssueCode::DlDecodedNul => "DL URI Syntax 1.7.0 §4.2",
+        IssueCode::DlKeyTooShort => "DL URI Syntax 1.7.0 §6.1.1",
         IssueCode::DlInvalidEscape => "DL URI Syntax 1.7.0 §4.2; RFC 3986 §2.1",
         IssueCode::DlIllegalDomain | IssueCode::DlTrailingSlash => "DL URI Syntax 1.7.0 §4.11",
         IssueCode::DlLegacyAlpha => "DL URI Syntax 1.7.0 §4.1",

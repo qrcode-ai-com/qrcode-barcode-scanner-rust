@@ -68,9 +68,10 @@ export type Payload =
    * `digital_link`: the GS1 Digital Link URI of the element string on
    * https://id.gs1.org (DL URI Syntax 1.7.0 §4.12), absent when the element
    * string has an issue, no primary key, an AI a Digital Link does not
-   * carry as a data attribute, or a key without the qualifier its path
-   * requires (a payment slip, 415, without its reference, 8020), and for a
-   * Restricted Circulation Number.
+   * carry as a data attribute, a key without the qualifier its path
+   * requires (a payment slip, 415, without its reference, 8020), or a key
+   * of four digits and nothing after them (§6.1.1), and for a Restricted
+   * Circulation Number.
    * `restricted_circulation`: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose
    * digits are a Restricted Circulation Number, not a GTIN (GenSpecs
    * 1.2.2.2.1): the scope it is valid in. Only these four symbols may carry

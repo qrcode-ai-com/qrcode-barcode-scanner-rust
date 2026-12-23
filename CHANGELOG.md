@@ -15,6 +15,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   4-5); the GS1 Barcode Syntax Dictionary 2026-01-27 states the (01) of (392n)
   alone. The symbol stays conformant: another symbol on the item may carry
   the GTIN.
+- **A web address that ends in a year is a web address.**
+  `https://example.com/401/2024`, `/8004/2024` and `/8010/2024` were read as
+  GS1 Digital Links of a consignment, an asset and a component. GS1 Digital
+  Link URI Syntax 1.7.0 asks the key of a path for four digits and at least
+  one more character (§6.1.1), so they are now a plain `url`, and
+  `digital_link_refusal` says why. `/401/20245` and `/8004/2024-q3` are read
+  as before. A `gs1` element string whose first key is four digits, such as
+  `(8010)0200`, no longer gets a `digital_link` that would read back as a
+  plain address.
 
 ## 0.14.1 — 2026-12-22
 
