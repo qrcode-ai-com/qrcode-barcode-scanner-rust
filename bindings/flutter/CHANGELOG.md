@@ -1,3 +1,11 @@
+## Unreleased
+
+* The example app opens on the photo of a parcel, whose label holds a QR code
+  and a barcode, and the README shows what it reads.
+* The README links the online scanners, the generators, the phone apps and the
+  guides of QR Code AI.
+* The bundled engine is 0.14.2, which reads and scores as 0.14.1 does.
+
 ## 0.14.1
 
 * The README opens with an example you can paste into an empty app, and lists
