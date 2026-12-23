@@ -4,16 +4,16 @@ The module is public in the [Joomla Extensions Directory](https://extensions.joo
 
 ## Order of a release
 
-Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so it keeps the published version while the next one is prepared. The build writes the update file of the next version in [updates-next.xml](updates-next.xml), which no site reads.
+Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so it keeps the published version while the next one is prepared. The build writes the update file of the next version in `updates-next.xml`, which no site reads.
 
-Version 0.1.8 is prepared and not published yet. The values of this page are those of 0.1.7, the published one, until step 4.
+The values of this page are those of 0.1.8, the published version. The steps name `X.Y.Z`, the version to release.
 
 1. Wait for a green [integration-joomla](../../.github/workflows/integration-joomla.yml) run on the commit to release and download its package artifact. Its SHA-256 must be the one in `updates-next.xml`.
-2. Create the GitHub release `joomla-v0.1.8` on that commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
+2. Create the GitHub release `joomla-vX.Y.Z` on that commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
 3. Check the public file. This must print the SHA-256 of `updates-next.xml`:
 
    ```sh
-   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.8/pkg_qrcodebarcodescanner-0.1.8.zip | shasum -a 256
+   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-vX.Y.Z/pkg_qrcodebarcodescanner-X.Y.Z.zip | shasum -a 256
    ```
 
 4. In a pull request, rename `updates-next.xml` to `updates.xml`, over the old one, and put the new version, size and SHA-256 on this page and in the download link of the README. Merge it. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
@@ -23,8 +23,8 @@ Version 0.1.8 is prepared and not published yet. The values of this page are tho
 
 | | Value |
 | --- | --- |
-| File | `pkg_qrcodebarcodescanner-0.1.7.zip`, 1,145,575 bytes |
-| SHA-256 | `f79f3529181e39d092abddd999680117e1cc22643750d6c2e9dae43f79b756d1` |
+| File | `pkg_qrcodebarcodescanner-0.1.8.zip`, 1,252,859 bytes |
+| SHA-256 | `55b9ab7120e1fc1229187ac5323e7fc7c78db7251421e9d2440d172e5f9e09e8` |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 (`MIT AND Apache-2.0`), module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
 | Joomla | 5.4 with PHP 8.1 or later, and 6 with PHP 8.3 or later |
 
@@ -37,14 +37,14 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Extension name | `QR Code & Barcode Scanner` |
 | Category | Mobile › QR Code |
 | Includes | Module (site), in a package |
-| Version | `0.1.7` |
+| Version | `0.1.8` |
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
 | Licence | GPLv3 or later, as the package's manifests and PHP files say. The form offers only `GPLv2 or later`, `AGPL` and `LGPL`, so the public card shows `GPLv2 or later` |
 | Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
 | Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/en-US` |
-| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip` |
+| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.8/pkg_qrcodebarcodescanner-0.1.8.zip` |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Demo link | none |
@@ -61,7 +61,9 @@ edit the entry when one changes.
 
 ### Description
 
-The public entry has this text in eleven languages, each with links to the pages of its own language. Change only the English tab with the text below, and keep the ten others: pasting over the whole field would delete them. The sentence on the language of the interface is true from version 0.1.8: until then, the entry says that the interface is in English. The Joomla guides exist in English only, so only the English text links them.
+The entry holds one text per language, in the language tabs of its form. The English one is below. The others are in [listing/](listing), one file per language, each with links to the pages of its own language: paste what stands inside `<body>` in the source view of the tab. The Joomla guides exist in English only, so the other texts link the list of guides of their language.
+
+A text says what the published package does. When a version changes that, change every file of the folder with it.
 
 > Add a QR code and barcode scanner to any page of your Joomla site. A visitor chooses an image or takes a photo with a phone, and the module shows the picture with each code marked on it, then one card per code: its format, its exact text and a button to copy it.
 >
