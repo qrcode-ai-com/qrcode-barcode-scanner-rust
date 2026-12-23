@@ -103,7 +103,7 @@ shows more pictures and what to ask.
 
 | Part | Version | What it does |
 | --- | --- | --- |
-| Skill `qrcode-barcode-scanner` | 0.2.8 | Tells the agent when to scan and how to report a value exactly. Its helper scans a file. |
+| Skill `qrcode-barcode-scanner` | 0.2.9 | Tells the agent when to scan and how to report a value exactly. Its helper scans a file. |
 | MCP server `qrscan` | 0.4.1 | `scan_file` reads a picture in a folder you name. `scan_image` reads picture bytes a program already holds. |
 | Scanner engine | 0.14.1 | Decodes the picture. The skill and the server use the same copy. |
 

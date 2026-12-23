@@ -163,7 +163,7 @@ and a stock number with the
 | Part | Version | What it does |
 | --- | --- | --- |
 | MCP server `qrscan` | 0.4.0 | `scan_file` reads a picture by its path. `scan_image` reads picture bytes a program already holds. |
-| Skill `qrcode-barcode-scanner` | 0.2.8 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
+| Skill `qrcode-barcode-scanner` | 0.2.9 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
 | Scanner engine | 0.14.1 | Decodes the picture. The server brings its own copy from npm. The helper of the skill uses 0.14.1. |
 
 By default `scan_file` reads pictures in the project that is open in your
