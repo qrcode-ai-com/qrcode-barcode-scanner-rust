@@ -13,7 +13,7 @@ the publisher's.
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.8.zip` |
 | SHA-256 | `90207ba78ec7aedb5f5f51b36e7acd527fe7a53d1b55b70a3d06fb648412e320` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.8.zip` |
-| SHA-256 | `6fa986aeba8a37d014cbec1d62310c0fd0049e263afb0ef9914f21d2a5cd0496` |
+| SHA-256 | `08ccb266e2aceecc2a8ec2266a7f1788202881d64d672ae6fc4773766bd6e975` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
@@ -21,6 +21,11 @@ the publisher's.
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
+
+The source package holds the texts of the listing, so its hash changes with them. Mozilla holds the
+one of commit `512f6bd2`, sent with version 0.1.8; the four store packages are the same bytes since.
+The descriptions became complete in every main language on 23 December 2026: three steps, six points,
+the privacy paragraph and links to the pages of that language.
 
 **Minimum version.** Desktop Firefox reads `data_collection_permissions` from 140 and Firefox
 for Android from 142; with 142 the linter reports nothing. The current releases are Firefox 160

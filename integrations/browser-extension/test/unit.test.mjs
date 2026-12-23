@@ -775,14 +775,22 @@ test('the Firefox metadata holds every language and both licenses', () => {
       assert.deepEqual(links, [routes['en-US'].QR_SCAN], language);
       continue;
     }
-    // The others have six links, each in the text's language.
-    assert.equal(links.length, 6, language);
+    // The others have eight links, each in the text's language: the two scanners, their phone
+    // apps, the two generators and the two codes of the first picture. The two guides exist in
+    // English only, so only the English texts add them.
+    const english = language.startsWith('en-');
+    assert.equal(new Set(links).size, english ? 10 : 8, language);
+    assert.equal(links.length, english ? 10 : 8, language);
     for (const link of links) {
+      if (english && OWN_LINKS.includes(link)) continue;
       const region = link.split('/')[3];
       // The site publishes Norwegian as no-NO, in Bokmål; the Nynorsk text says so.
       assert.equal(region.split('-')[0], language.split('-')[0].replace(/^n[bn]$/, 'no'), link);
-      assert.ok(Object.values(routes[region]).includes(link), link);
+      assert.ok(Object.values(routes[region]).includes(link.replace(/\/app$/, '')), link);
     }
+    // Every text says how to scan in three steps and what the reader gets in six points.
+    assert.equal(entry.description.match(/^\d\. /gm)?.length, 3, language);
+    assert.equal(entry.description.match(/^- /gm)?.length, 6, language);
   }
   // The public listing holds a homepage and a support page for each language: they stay.
   assert.equal(metadata.homepage, undefined);
