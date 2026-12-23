@@ -84,6 +84,7 @@ NOT_A_PAGE = {
         ".github/**", "AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "RELEASING.md", "SECURITY.md",
         "**/PUBLISHING.md", "**/MAINTAINING.md", "integrations/vscode/distribution/lane.md",
         "integrations/browser-extension/SOURCE.md", "docs/ask-ai-providers.md", "docs/assets/brand/ABOUT.md",
+        "docs/assets/readme/heroes/ABOUT.md",
         "docs/assets/samples/ABOUT.md",
         "integrations/photoshop-uxp/media/icons/ARTWORK.md", "integrations/dify/template/TEMPLATE.md",
         "fixtures/**/*-FIXTURES.md"),
@@ -323,9 +324,12 @@ def parts(site, path, text, declared):
             yield language, {language}, prose(path, text)
         return
     name = re.search(r"_([a-z]{2})_([A-Z][a-zA-Z]+)\.md$", path)
+    readme = re.search(r"/README\.([a-z]{2}(?:-[A-Z]{2})?)\.md$", path)
     lang = re.search(r"<html[^>]*\blang=\"([\w-]+)\"", text) if path.endswith(".html") else None
     if name:
         code = f"{name[1]}-{name[2]}"
+    elif readme:
+        code = readme[1]
     elif matches(path, BY_NAME):
         code = pathlib.PurePosixPath(path).stem
     elif matches(path, BY_FOLDER):
