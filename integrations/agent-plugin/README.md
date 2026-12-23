@@ -37,7 +37,7 @@ codex plugin add qrcode-barcode-scanner@qrcode-ai-com
 Only the skill, in any agent that loads skills:
 
 ```sh
-npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
+npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner
 ```
 
 It asks which agents get the skill. The skill reads the same pictures with a small

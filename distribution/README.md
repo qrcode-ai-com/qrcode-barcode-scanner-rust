@@ -352,15 +352,20 @@ in `fast`, `frame`, and `full`. The earlier
 [0.2.0 skill](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/610879c31302337a2b409b21bd18324e2fece178/skills/qrcode-barcode-scanner)
 remains available at its original commit.
 
-### Install the portable skill from the publisher site
+### Install the portable skill with the Skills CLI
 
-The publisher site serves the current skill to any agent that the Skills CLI knows:
+The plugin repository serves the current skill to any agent that the Skills CLI knows:
 
 ```sh
-npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
+npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner
 ```
 
-On 23 December 2026, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
+On 23 December 2026, Skills CLI 1.12.2 installed skill 0.2.9 from it into an empty folder on macOS
+ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release.
+
+The [publisher site](https://qrcode-ai-com.github.io/) serves the same skill, for agents that look
+for one on a site: `npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner`.
+The same day, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
 ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release, and the helper read the
 five codes of the [market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes)
 in `full` with engine 0.14.1.

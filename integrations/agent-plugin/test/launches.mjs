@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const SERVER = 'qrscan';
-const SKILL_INSTALL = 'npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner';
+const SKILL_INSTALL = 'npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner';
 
 const json = async (stage, path) => JSON.parse(await readFile(join(stage, path), 'utf8'));
 
@@ -155,7 +155,7 @@ export async function launches(stage) {
   const link = new URL(gooseLinks[0].replace(/^goose:/, 'https:'));
   if (link.searchParams.get('id') !== SERVER) throw new Error('README.md · goose link: the id is not qrscan');
   found['README.md · goose://'] = [link.searchParams.get('cmd'), ...link.searchParams.getAll('arg')];
-  // One npx line installs the skill alone, from the publisher's site. The two others are the server
+  // One npx line installs the skill alone, from this plugin's repository. The two others are the server
   // command, and the same command with --version, which downloads and exits.
   const npx = [...readme.matchAll(/^npx .+$/gm)].map((match) => match[0]);
   if (npx.filter((line) => line === SKILL_INSTALL).length !== 1) throw new Error(`README.md does not show once: ${SKILL_INSTALL}`);

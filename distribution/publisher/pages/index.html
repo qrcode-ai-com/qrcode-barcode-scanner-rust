@@ -329,10 +329,12 @@ to print or to open in AFFiNE</li>
 </section>
 
 <section aria-labelledby="skill">
-<h2 id="skill">Install the agent skill from this site</h2>
+<h2 id="skill">Install the agent skill</h2>
 <p>Run this in the folder of your project. It adds the skill for your coding agent:</p>
-<pre tabindex="0" aria-label="Command that installs the skill"><code>npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner</code></pre>
-<p>This site serves the skill in the
+<pre tabindex="0" aria-label="Command that installs the skill"><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></pre>
+<p>The command takes the skill from the
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">plugin repository</a>. This site serves
+the same skill in the
 <a href="/.well-known/agent-skills/index.json">Agent Skills discovery index</a> and in the
 <a href="/.well-known/skills/index.json">older index layout</a>. The archive is the skill 0.2.9 file
 of the <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.1">agents-v0.4.1 release</a>, byte for byte, under the MIT
