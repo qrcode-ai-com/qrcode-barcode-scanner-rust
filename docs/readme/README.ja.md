@@ -1,0 +1,307 @@
+<p align="center">
+  <a href="../../README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.it.md">Italiano</a> · <b>日本語</b>
+</p>
+
+<p align="center">
+  <a href="https://qrcode-ai.com/ja-JP">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
+      <source type="image/webp" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.gif?v=a6b9a289d503">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.gif?v=de341a6800f4" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
+    </picture>
+  </a>
+  <br>
+  <sub>英語の見出しは「QRコードも、バーコードも、Rustのエンジンひとつで」という意味です。下の3枚は、実際に読み取った写真とその結果です。</sub>
+</p>
+
+# QRコード読み取り・バーコードリーダー（オープンソース）
+
+QRコード読み取りを、お使いのパソコンや自作のプログラムですぐに使えるようにするオープンソースのソフトウェアです。写真、スクリーンショット、カメラの映像を渡すと、写っているすべてのQRコードとバーコードについて、文字列、種類、位置を返します。`qrscan`コマンドのほか、JavaScript、Python、Rust、.NET、Go、PHP、Swift、Kotlin、Flutter用のライブラリがあります。読み取りはお使いの端末の中で行われ、画像が外部に送信されることはありません。
+
+[![バージョン](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MITライセンス](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9)](../../LICENSING.md)
+
+[クイックスタート](#クイックスタート) · [写真で見る読み取り例](#写真で見る読み取り例) · [インストール](#インストール) · [カメラ](#カメラで読み取る) · [対応する種類](#対応するコードの種類) · [エラー](#よくあるエラー) · [質問](#よくある質問)
+
+## こんなときに使えます
+
+- **荷物と在庫の管理**：ラベルの写真から、荷物の番号や商品の管理番号を取り出せます。手で入力し直す必要はありません。
+- **店頭の商品**：JANコード（EAN-13、EAN-8）の数字を読み取れます。GS1 DataBar ExpandedやGS1 DataMatrixに入っているGTIN、ロット番号、有効期限も取り出せます。
+- **チケットと搭乗券**：QRコード、Aztec、PDF417の文字列を読み取ります。チケットが有効かどうかは、お使いのシステムで判定してください。
+- **ポスター、メニュー、パッケージ**：ロゴや色を入れたQRコードがきちんと読み取れるか、印刷する前に確かめられます。
+- **スクリーンショット**：画面に表示されたQRコードのリンクを、スマートフォンを使わずに取り出せます。
+
+## クイックスタート
+
+<p align="center">
+  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="青いリボンを巻いた黄色い小包。ラベルには、黄色の地に紺色で印刷されたQRコードと、その下に横長のバーコードがある" width="100%"></a>
+</p>
+
+レモンが入ったこの小包のラベルには、QRコードとバーコードがひとつずつ付いています。macOSまたはLinuxでは、Homebrewで`qrscan`をインストールして、写真を読み取ります（[Windowsなどほかの環境はこちら](#コマンドライン)）。
+
+```sh
+brew install qrcode-ai-com/tap/qrscan
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+```
+
+一度の読み取りで、QRコードのリンクとバーコードの管理番号の両方が返ってきます。
+
+```text
+["qr_code","https://qrc-ai.com/76xMa"]
+["code128","STOCK-4827"]
+```
+
+ここでは[`jq`](https://jqlang.org)を使って、レポートから2つの項目だけを取り出しています。`qrscan parcel.jpg`だけで実行すると、写真の中での位置も含むレポート全体をJSONで出力します。`qrscan parcel.jpg --pretty`なら、読みやすい要約になります。
+
+インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)（英語）では、同じエンジンがブラウザの中で画像を読み取ります。
+
+## 写真で見る読み取り例
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="真上から撮った市場のテーブル。ライム、バジル、アスパラガスのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
+      <p><b>複数のコードを一度に</b><br>札が3枚、レシートが1枚。種類の違う5つのコードをまとめて読み取ります。</p>
+      <p>QRコード：<code>https://qrcode-ai.com</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>CRATE-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>PAID 14.50</code>（14.50 支払い済み）</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="../assets/scenes/concert.jpg"><img src="../assets/scenes/concert.jpg" alt="夜のタイル壁で照明に照らされた、紫とオレンジのコンサートのポスター。丸い点で描かれたQRコードの中央にロゴがある" width="100%"></a>
+      <p><b>一部が隠れたコード</b><br>夜に撮ったコンサートのポスターです。点は丸く、中央はロゴで隠れていますが、誤り訂正のおかげで欠けた部分を復元できます。</p>
+      <p>QRコード：<code>https://qrcode-ai.com/qr-code-scanner</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="../assets/scenes/drink.jpg"><img src="../assets/scenes/drink.jpg" alt="キツネの絵が描かれたブラッドオレンジソーダの缶。側面にくっきりしたバーコードが印刷されている" width="100%"></a>
+      <p><b>くっきりしたバーコード</b><br>ブラッドオレンジソーダの缶です。レジと同じように、13桁の数字を読み取ります。</p>
+      <p>EAN-13：<code>2400482700159</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="../assets/readme/objects/coffee-without-code.jpg"><img src="../assets/readme/objects/coffee-without-code.jpg" alt="日の当たるカフェのテーブルに置かれたコーヒーとクロワッサン。コードはどこにもない" width="100%"></a>
+      <p><b>コードがない写真</b><br>写っているのはコーヒーとクロワッサンだけです。<code>detections</code>は空になり、<code>qrscan</code>は終了コード<code>1</code>を返します。これは故障ではなく、「見つからなかった」という結果です。</p>
+    </td>
+  </tr>
+</table>
+
+市場の写真は、`--budget-ms 0`で時間制限を外すと、お手元でも同じ結果になります。
+
+```sh
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+```
+
+[テスト用の写真](../assets/scenes/README.md)は全部で8枚あり、それぞれのコードの正確な文字列と一緒にリポジトリに入っています（英語）。
+
+## インストール
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-dark.png?v=57c63428574b">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba" alt="Rust、Node.js、ブラウザ、Python、Go、PHP、qrscanコマンドのロゴ" width="100%">
+  </picture>
+  <br>
+  <sub>普段お使いの言語から、同じエンジンを呼び出せます。</sub>
+</p>
+
+どのパッケージも中身は同じエンジンで、レポートの形も共通です。公開中のバージョンは0.14.1です。
+
+### コマンドライン
+
+macOSとLinuxでは、[Homebrewのリポジトリ](https://github.com/qrcode-ai-com/homebrew-tap)から`brew install qrcode-ai-com/tap/qrscan`でインストールします。Windowsでは、[Scoopのリポジトリ](https://github.com/qrcode-ai-com/scoop-bucket)を使います。
+
+```powershell
+scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
+scoop install qrcode-ai/qrcode-barcode-scanner
+```
+
+Debian、Ubuntu、Fedora、Arch Linux、Nix、Termux用のパッケージもあります。それぞれのコマンドは[インストールのページ](https://qrcode-ai-com.github.io/install/)（英語）をご覧ください。
+
+### JavaScript
+
+[Node.js用](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner)と、WebAssemblyで動く[ブラウザ用](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm)の2つのパッケージがあります。
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # ブラウザ
+```
+
+Node.jsで小包の写真を読み取る例です。
+
+```js
+import { readFile } from "node:fs/promises";
+import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
+
+const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
+for (const detection of report.detections) {
+  console.log(detection.symbology, detection.content.text);
+}
+```
+
+ウェブページでは、`file`が利用者の選んだファイルです。ファイルはブラウザの外に出ません。
+
+```js
+import { loadScanner } from "@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto";
+
+const scanner = await loadScanner();
+const report = scanner.scan(await file.arrayBuffer());
+```
+
+### Python
+
+[PyPIのパッケージ](https://pypi.org/project/qrcode-barcode-scanner/)を`pip`でインストールします。
+
+```sh
+pip install qrcode-barcode-scanner
+```
+
+```python
+from pathlib import Path
+import qrcode_barcode_scanner as qr
+
+report = qr.scan(Path("parcel.jpg").read_bytes(), "fast")
+for detection in report["detections"]:
+    print(detection["symbology"], detection["content"]["text"])
+```
+
+### Rust
+
+エンジン本体は[crates.ioで公開しているライブラリ](https://crates.io/crates/qrcode-barcode-scanner)です。
+
+```sh
+cargo add qrcode-barcode-scanner
+```
+
+```rust
+use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+
+let scanner = Scanner::builder().profile(ScanProfile::Full).build();
+let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+```
+
+### Dockerコンテナ
+
+[公開イメージ](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)は、ネットワークを使わずに現在のフォルダーの写真を読み取ります。LinuxのAMD64とARM64に対応しています。
+
+```sh
+docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+```
+
+### モバイルアプリとその他の言語
+
+| 用途 | インストール |
+|---|---|
+| Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
+| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| iOS、macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
+| C#、.NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
+| Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
+| PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+
+GoとPHPのパッケージは`qrscan`コマンドを呼び出すため、先にコマンドをインストールしてください。Androidでは、Gradleのリポジトリに`https://jitpack.io`を追加します。Flutter、Android、iOSの動作を確認した環境は、[パッケージの選び方](../guides/choosing-a-surface.mdx)（英語）にまとめています。
+
+### エディタ、ブラウザ、自動化ツール
+
+| 使う場所 | できること |
+|---|---|
+| [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)、互換エディタ用の[Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | プロジェクト内の画像を右クリックして、コードの文字列を表示する<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
+| [Firefox](https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/) | ウェブページ、スクリーンショット、ファイルのQRコードやバーコードを読み取る |
+| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 保管庫にある画像のコードを読み取り、文字列をノートに挿入する |
+| [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | あるはずのコードがリポジトリの画像から読み取れないとき、公開を止める |
+| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | 自分のサーバーで動くワークフローの画像を読み取る。コミュニティノードの画面からインストール：<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
+| [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | フローに流れてくる画像を読み取る<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
+| [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | ノートブックのそばにある画像を右クリックして読み取る<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
+| [コーディングエージェント](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | MCPサーバーを通じて、プロジェクト内の画像のコードをAIに読み取らせる<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
+
+すべてのパッケージと拡張機能の公開状況は、[配布先の一覧](../../distribution/README.md)（英語）で確認できます。
+
+## カメラで読み取る
+
+ウェブページでは、WebAssembly版のパッケージがカメラを開き、スマートフォンなら背面カメラを選んで、映像を1コマずつ読み取ります。
+
+```js
+import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
+import { createCameraScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/camera';
+
+const scanner = await loadScanner();
+const camera = createCameraScanner({
+  video: document.querySelector('video'),
+  scanFrame: (rgba, width, height) => scanner.scan_frame(rgba, width, height),
+  onResult: (report) => showCodes(report.detections),
+  onError: (error) => showMessage(error.code),
+});
+
+startButton.addEventListener('click', () => camera.start());
+stopButton.addEventListener('click', () => camera.stop());
+```
+
+`showCodes`と`showMessage`は、ご自分で用意する関数です。ブラウザがカメラを開くのは、HTTPSのページか`localhost`で、利用者が許可したときだけです。読み取ったリンクが自動で開くことはありません。映像の中のコードを枠で囲む方法などは、[ブラウザ用パッケージの説明](../../crates/qrcode-ai-scanner-wasm/README.md#scan-with-the-camera)（英語）にあります。
+
+## QRコードの読み取りやすさを調べる
+
+画面では読み取れたQRコードが、小さく印刷すると読み取れないことがあります。`full`プロファイルは、大きさ、ぼけ、コントラスト、傾き、回転、明るさ、余白、誤り訂正の余力を調べ、0から100の点数と改善のヒントを返します。次の1行は、ポスターが70点以上のときだけ成功するので、スクリプトでの確認に使えます。
+
+```sh
+score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
+```
+
+| プロファイル | 使いどころ |
+|---|---|
+| `full` | 標準の設定。時間をかけて探し、点数も付ける |
+| `fast` | はっきりした画像を短い時間で読み取る |
+| `frame` | カメラの映像用。点数は付けない |
+
+調べる項目はISO 15415を参考にしていますが、規格の認証に代わるものではありません。[点数の計算方法](../SCORING.md)は英語で説明しています。
+
+## 対応するコードの種類
+
+| 分類 | 種類 |
+|---|---|
+| QRコード | QRコード、マイクロQRコード、rMQRコード |
+| そのほかの二次元コード | Data Matrix、Aztec、PDF417、MaxiCode |
+| 商品のバーコード | EAN-13（JAN）、EAN-8（JAN短縮）、UPC-A、UPC-E |
+| そのほかのバーコード | Code 128、Code 39、Code 93、Codabar（NW-7）、ITF、GS1 DataBar、GS1 DataBar Limited、GS1 DataBar Expanded、Telepen |
+
+画像の中心から外れたAztecや、大きく傾いたAztecとPDF417は、読み取れないことがあります。コードの名前がわからないときは、[実物の写真で見る種類の一覧](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)（英語）が役に立ちます。
+
+## よくあるエラー
+
+| 表示 | 原因 | 対処 |
+|---|---|---|
+| `unsupported or corrupt image`<br>`QRS-001` | PDF、HEICの写真、`.png`という名前で保存したウェブページなどを渡した | PNG、JPEG、WebP、GIFに変換する |
+| `exceeds limit`<br>`QRS-002`、`QRS-003` | 一辺が10,000ピクセル、または全体で6,400万ピクセルを超えている | 画像を小さくする。信頼できるファイルなら上限を上げる |
+| `buffer length … does not match expected …`<br>`QRS-004` | カメラの画像がRGBA形式ではない | RGBAの順で、ちょうど`width * height * 4`バイトを渡す |
+| ``unknown symbology `qrcode` ``<br>`QRS-006` | コードの種類は、レポートと同じ名前で指定する | `qr_code`と書く。使える名前はメッセージに表示される |
+| 一部のコードが足りず、`trace.budget_exhausted`が`true` | 時間制限で読み取りが途中で終わった | 制限を外す：`--budget-ms 0`、JavaScriptは`budgetMs: 0`、Pythonは`budget_ms=0` |
+
+## よくある質問
+
+**コードが写っているのに、見つからないのはなぜですか？**<br>多くの場合、コードが小さすぎる、ぼけている、端が切れている、まわりの余白がない、のどれかです。正面から近づいて撮り直し、`--budget-ms 0`を付けてもう一度お試しください。[読み取れないコードの直し方](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英語）でも詳しく説明しています。
+
+**1枚の写真から複数のコードを読み取れますか？**<br>はい。すべての種類を一度に探し、それぞれのコードを位置と一緒に返します。必要な種類が決まっていれば、`--formats ean13,code128`のように指定できます。
+
+**汚れたQRコードや、ロゴが重なったQRコードも読み取れますか？**<br>誤り訂正のおかげで、読み取れることがよくあります。ただし、隠れた部分が大きすぎると、どのリーダーでも復元できません。
+
+**画像はインターネットに送信されますか？**<br>いいえ。スキャナーはお使いのプログラムの中で動き、通信をせず、画像も送信しません。ネットワークが必要なのはインストールのときだけです。
+
+**PDFの中のQRコードを読み取るには？**<br>まず`pdftoppm -r 200 -png file.pdf page`などで各ページを画像に変換してから、その画像を読み取ってください。
+
+**無料ですか？商用の製品にも使えますか？**<br>はい、どちらも無料です。パッケージに付いているライセンス文を残してお使いください。
+
+## QR Code AI
+
+このエンジンは、QR Code AIのために開発したものです。すぐに読み取りたいときは、[オンラインのQRコード読み取り](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)や[オンラインのバーコードリーダー](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)をご利用ください。カメラ、ファイル、貼り付けた画像に対応し、アカウントは不要です。iPhoneとAndroidには、広告なしの無料アプリ、[QRコード読み取りアプリ](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)と[バーコードリーダーアプリ](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)があり、オフラインでも使えます。
+
+このプロジェクトは読み取り専用で、コードを作る機能はありません。作るときは、ロゴや色を入れられる[QRコード作成](https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)のページや、EAN-13、UPC-A、Code 128、Data Matrixに対応した[バーコード作成](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)のページが便利です。普段のツールに組み込む手順は、日本語の[QRコード読み取りの連携ガイド](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)と[バーコード読み取りの連携ガイド](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)で紹介しています。サービス全体のご案内は[qrcode-ai.com](https://qrcode-ai.com/ja-JP)をご覧ください。
+
+## ドキュメント、サポート、ライセンス
+
+詳しいドキュメントは英語です：[ガイドとチュートリアル](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan`コマンド](../api/cli.mdx)、[Node.js](../api/node.mdx)、[ブラウザ](../api/wasm.mdx)、[Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/)、[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)、[レポートの全項目](../api/report.mdx)、[ほかのリーダーとの比較](../comparison.mdx)。
+
+うまく読み取れないコードがあれば、写真とお使いのバージョンを添えて[Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)でお知らせください。脆弱性の報告は、[セキュリティポリシー](../../SECURITY.md)（英語）の手順でお願いします。
+
+プロジェクトのコードは[MITライセンス](../../LICENSE)、エンジンを含むパッケージは`MIT AND Apache-2.0`です。ライセンス文を残せば、有料の製品も含めて、自由に利用、変更、再配布できます。パッケージごとの詳細は[ライセンスの説明](../../LICENSING.md)（英語）にあります。
+
+<sub>言語やツールの名称とロゴは、それぞれの権利者に帰属します。ツールを示すために使っているもので、提携を意味するものではありません。写真に写っているブランド、催し、価格は架空のものです。</sub>
