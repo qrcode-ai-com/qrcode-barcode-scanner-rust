@@ -1,0 +1,177 @@
+{
+  "en": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/orders/4827",
+      "brand": "Agrumo",
+      "links": ["Boxes", "Orchard"],
+      "basket": "Basket 1",
+      "title": "Winter lemons, 4 kg",
+      "order": "Order 4827, packed today",
+      "follow": "Follow my parcel",
+      "steps": ["Packed", "On its way", "At your door"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Line-up", "Tickets", "Getting there"]
+    },
+    "cafe": {
+      "host": "terra.example",
+      "path": "/menu",
+      "brand": "Terra",
+      "links": ["Menu", "Our tables", "Opening hours"]
+    }
+  },
+  "fr": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/commandes/4827",
+      "brand": "Agrumo",
+      "links": ["Cagettes", "Le verger"],
+      "basket": "Panier 1",
+      "title": "Citrons d’hiver, 4 kg",
+      "order": "Commande 4827, emballée ce matin",
+      "follow": "Suivre mon colis",
+      "steps": ["Emballé", "En chemin", "Livré"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-aout",
+      "brand": "Ondaluna",
+      "links": ["Programme", "Billetterie", "Venir"]
+    },
+    "cafe": {
+      "host": "matinelle.example",
+      "path": "/carte",
+      "brand": "Matinelle",
+      "links": ["La carte", "Réserver", "Horaires"]
+    }
+  },
+  "de": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/bestellungen/4827",
+      "brand": "Agrumo",
+      "links": ["Kisten", "Zitronenhain"],
+      "basket": "Warenkorb 1",
+      "title": "Winterzitronen, 4 kg",
+      "order": "Bestellung 4827, heute gepackt",
+      "follow": "Paket verfolgen",
+      "steps": ["Verpackt", "Unterwegs", "Zugestellt"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Programm", "Tickets", "Anfahrt"]
+    },
+    "cafe": {
+      "host": "fruehgold.example",
+      "path": "/speisekarte",
+      "brand": "Frühgold",
+      "links": ["Speisekarte", "Reservieren", "Öffnungszeiten"]
+    }
+  },
+  "es": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/pedidos/4827",
+      "brand": "Agrumo",
+      "links": ["Cajas", "El huerto"],
+      "basket": "Cesta 1",
+      "title": "Limones de invierno, 4 kg",
+      "order": "Pedido 4827, preparado hoy",
+      "follow": "Seguir mi pedido",
+      "steps": ["Preparado", "En camino", "Entregado"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agosto",
+      "brand": "Ondaluna",
+      "links": ["Cartel", "Entradas", "Cómo llegar"]
+    },
+    "cafe": {
+      "host": "almagre.example",
+      "path": "/carta",
+      "brand": "Almagre",
+      "links": ["La carta", "Reservas", "Horario"]
+    }
+  },
+  "pt_BR": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/pedidos/4827",
+      "brand": "Agrumo",
+      "links": ["Caixas", "O pomar"],
+      "basket": "Carrinho 1",
+      "title": "Limão-siciliano, 4 kg",
+      "order": "Pedido 4827, embalado hoje",
+      "follow": "Rastrear pedido",
+      "steps": ["Embalado", "A caminho", "Entregue"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/16-janeiro",
+      "brand": "Ondaluna",
+      "links": ["Atrações", "Ingressos", "Como chegar"]
+    },
+    "cafe": {
+      "host": "manhazinha.example",
+      "path": "/cardapio",
+      "brand": "Manhãzinha",
+      "links": ["Cardápio", "Reservas", "Horários"]
+    }
+  },
+  "it": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/ordini/4827",
+      "brand": "Agrumo",
+      "links": ["Cassette", "Il limoneto"],
+      "basket": "Carrello 1",
+      "title": "Limoni Primofiore, 4 kg",
+      "order": "Ordine 4827, confezionato oggi",
+      "follow": "Segui il pacco",
+      "steps": ["Confezionato", "In viaggio", "Consegnato"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agosto",
+      "brand": "Ondaluna",
+      "links": ["Programma", "Biglietti", "Come arrivare"]
+    },
+    "cafe": {
+      "host": "terra.example",
+      "path": "/menu",
+      "brand": "Terra",
+      "links": ["Menù", "Prenota", "Orari"]
+    }
+  },
+  "ja": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/注文/4827",
+      "brand": "Agrumo",
+      "links": ["レモン箱", "農園だより"],
+      "basket": "カート 1",
+      "title": "冬のレモン 4 kg",
+      "order": "ご注文番号 4827、本日箱詰め",
+      "follow": "配送状況を見る",
+      "steps": ["箱詰め済み", "配送中", "お届け済み"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/8月14日",
+      "brand": "Ondaluna",
+      "links": ["出演者", "チケット", "アクセス"]
+    },
+    "cafe": {
+      "host": "asairo.example",
+      "path": "/メニュー",
+      "brand": "朝いろ珈琲",
+      "links": ["メニュー", "ご予約", "営業時間"]
+    }
+  }
+}
