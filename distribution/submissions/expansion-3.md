@@ -12,8 +12,8 @@ Read on 2026-12-23. Two ways bring the scanner into [Hermes Agent](https://githu
 The catalog takes an entry by pull request: one file, `plugin-catalog/<name>.yaml`, that pins a
 repository, a full commit and a folder. A maintainer reads the pinned files. The rules are in
 [plugin-catalog/README.md](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md).
-The marketplace held 3,330 plugins on that day; two make QR codes (`chartquery`, `qrblox`) and none
-reads a code from a picture.
+The marketplace held 3,330 plugins on that day. Two make QR codes (`chartquery`, `qrblox`) and one
+looks up a food product from a photo of its barcode (`edamam`). None is a general reader.
 
 Hermes starts the server of a plugin in the folder of the plugin, and names no other folder to it. The
 tool `scan_file` could read no picture there. The entry therefore pins the folder `hermes` of the
