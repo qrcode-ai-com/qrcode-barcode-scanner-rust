@@ -65,7 +65,7 @@ img {
 
 .skip {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -4rem;
   z-index: 1;
   padding: 0.5rem 0.75rem;
@@ -150,7 +150,7 @@ header {
 
 /* The menu of languages opens with a click, a tap or the keyboard: <details> needs no script. */
 .site {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .languages {
@@ -175,7 +175,8 @@ header {
 .languages summary::after {
   width: 0.45rem;
   height: 0.45rem;
-  margin: -0.2rem 0 0 0.15rem;
+  margin-block: -0.2rem 0;
+  margin-inline: 0.15rem 0;
   border: solid currentcolor;
   border-width: 0 1.5px 1.5px 0;
   content: "";
@@ -205,9 +206,14 @@ header {
 .languages ul {
   position: absolute;
   top: calc(100% + 0.4rem);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 2;
-  min-width: 13rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: max-content;
+  max-width: calc(100vw - 2.5rem);
+  max-height: min(38rem, 78vh);
+  overflow-y: auto;
   margin: 0;
   padding: 0.4rem;
   border: 1px solid var(--border);
@@ -217,9 +223,12 @@ header {
   list-style: none;
 }
 
+/* Each name reads in its own direction and starts on the side where this page starts. */
 .languages li a {
   display: block;
   padding: 0.5rem 0.7rem;
+  text-align: left;
+  unicode-bidi: plaintext;
   border-radius: 0.45rem;
   color: var(--text);
   text-decoration: none;
@@ -238,7 +247,7 @@ header {
 /* Narrower than this, the pages of the site take the line under its name and the languages. */
 @media (max-width: 68rem) {
   .languages {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .site {
@@ -248,8 +257,19 @@ header {
   }
 }
 
-/* On a phone, the name of the site shares its line with the menu of languages. */
+/* On a phone, the name of the site shares its line with the menu of languages, whose list has two
+   columns of names, each as tall as a finger. */
 @media (max-width: 34rem) {
+  .languages ul {
+    grid-template-columns: repeat(2, 1fr);
+    width: calc(100vw - 2.5rem);
+    max-width: 24rem;
+  }
+
+  .languages li a {
+    padding-block: 0.6rem;
+  }
+
   header {
     gap: 0.5rem 0.75rem;
   }
@@ -856,11 +876,16 @@ pre code {
   display: grid;
   gap: 0.85rem;
   margin: 0;
-  padding-left: 1.55rem;
+  padding-inline-start: 1.55rem;
 }
 
 .guide-steps li {
-  padding-left: 0.25rem;
+  padding-inline-start: 0.25rem;
+}
+
+/* The value to type is read in one piece. */
+.guide-steps code {
+  white-space: nowrap;
 }
 
 .guide-steps li::marker {
@@ -963,4 +988,104 @@ body:lang(ja) {
 .packages li:lang(ja) > a + code,
 .packages li:lang(ja) > br + code {
   margin-inline: 0;
+}
+
+/* The Chinese and the Thai letters fill their line more than the Latin ones, and no title in them, in
+   Korean or in Arabic is set tight. Each language names the fonts of the systems its readers use. */
+body:lang(zh-CN) {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(zh-TW) {
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(ko) {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body:lang(th) {
+  font-family: system-ui, "Sukhumvit Set", Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(ar) {
+  font-family: system-ui, "Geeza Pro", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+  line-height: 1.85;
+}
+
+:is(h1, h2, h3, h4):is(:lang(zh), :lang(ko), :lang(th), :lang(ar)) {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+:is(.hero, .guide) h1:is(:lang(zh), :lang(ko), :lang(th), :lang(ar)) {
+  font-size: clamp(1.95rem, 4.2vw, 3.2rem);
+  line-height: 1.35;
+}
+
+/* Two signs above one letter, as in Vietnamese, need more room between the lines of a title. */
+:is(h1, h2, h3, h4):lang(vi) {
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+:is(.hero, .guide) h1:lang(vi) {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+/* The long words of these languages: a title a little smaller keeps them whole on a phone. */
+:is(.hero, .guide) h1:is(:lang(id), :lang(nl), :lang(pl), :lang(ru), :lang(sv), :lang(tr)) {
+  font-size: clamp(2.05rem, 4.4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+:is(p, li, dt, strong):is(:lang(zh), :lang(th)) > code {
+  margin-inline: 0.2em;
+}
+
+.packages li:is(:lang(zh), :lang(th)) > a + code,
+.packages li:is(:lang(zh), :lang(th)) > br + code {
+  margin-inline: 0;
+}
+
+/* A page that reads from right to left. Code, addresses and numbers keep their own direction. */
+[dir="rtl"] :is(code, pre) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Latin names and numbers that follow each other are read from right to left like the words around them. */
+[dir="rtl"] :is(a, strong) {
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] pre {
+  text-align: left;
+}
+
+[dir="rtl"] .packages code {
+  display: inline-block;
+  text-align: left;
+}
+
+[dir="rtl"] .languages li a {
+  text-align: right;
+}
+
+[dir="rtl"] [lang="en"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] p[lang="en"] {
+  text-align: left;
 }

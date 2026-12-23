@@ -1,0 +1,337 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">قارئ الباركود ورمز <bdi>QR</bdi>، مجاني ومفتوح المصدر</h1>
+<p class="lead">قارئ الباركود هذا يقرأ رموز QR أيضًا، من صورة أو لقطة شاشة أو ملصق، ويعرض لك نوع كل رمز ونصه
+الدقيق. مجاني، ويعمل في متصفحك وداخل تطبيقك.</p>
+<p class="actions"><a class="action" href="/ar/install-barcode-scanner/">ثبّت القارئ</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">من دون حساب. يعمل محرك القراءة دون اتصال بالإنترنت، والصورة التي تفتحها في النسخة التجريبية
+تبقى على جهازك.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>يقرأ الإصدار 0.14.1 خمسة رموز في هذه الصورة:</p>
+<dl>
+<dt>رمز QR</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">ما أنواع الباركود ورموز QR التي يقرؤها؟</h2>
+<p>قد تعطيك عملية مسح واحدة عدة رموز من أنواع مختلفة. أما سهولة قراءة الرمز التالف أو المائل فتختلف من نوع إلى
+آخر.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>رموز QR</h3>
+<p><bdi>QR Code</bdi>، <bdi>Micro QR Code</bdi>، <bdi>rMQR Code</bdi></p>
+<p class="read">في هذه الصورة: رمز QR، <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>الرموز المصفوفية والمكدسة</h3>
+<p><bdi>Data Matrix</bdi>، <bdi>Aztec</bdi>، <bdi>PDF417</bdi>، <bdi>MaxiCode</bdi></p>
+<p class="read">في هذه الصورة: {{matrix.data_matrix.format}}، <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>باركود المنتجات</h3>
+<p><bdi><span class="whole">EAN-13</span></bdi>، <bdi><span class="whole">EAN-8</span></bdi>، <bdi><span class="whole">UPC-A</span></bdi>، <bdi><span class="whole">UPC-E</span></bdi></p>
+<p class="read">في هذه الصورة: <span class="whole">{{product.ean13.format}}</span>، <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>أنواع أخرى من الباركود</h3>
+<p><bdi>Code 128</bdi>، <bdi>Code 39</bdi>، <bdi>Code 93</bdi>، <bdi>Codabar</bdi>، <bdi>ITF</bdi>، <bdi>Telepen</bdi>، <bdi>GS1 DataBar</bdi>، <bdi>DataBar Limited</bdi>، <bdi>DataBar Expanded</bdi></p>
+<p class="read">في هذه الصورة: {{label.code128.format}}، <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">أضف القارئ إلى الأدوات التي تستخدمها</h2>
+<p>تستخدم كل هذه الأدوات محرك القراءة نفسه. توضح صفحة <a href="/privacy/" hreflang="en">الخصوصية</a>
+(بالإنجليزية) ما تقرؤه كل أداة وما تحفظه وما ترسله.</p>
+
+<h3 id="browser">في المتصفح وعلى موقعك</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>إضافة المتصفح</h4>
+<p>انقر بزر الفأرة الأيمن على صورة واختر «مسح هذه الصورة». سترى نص كل رمز قبل أن تفتح أي رابط. الإضافة منشورة
+لمتصفح <bdi>Firefox</bdi>، أما نسختا Chrome وEdge فليستا في المتجرين بعد.</p>
+<p class="links"><a href="https://addons.mozilla.org/ar/firefox/addon/qr-code-barcode-scanner/">أضفها إلى
+Firefox</a> <span>صفحة المتجر بالإنجليزية</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>إضافة WordPress</h4>
+<p>ضع القارئ في إحدى صفحاتك باستخدام مكوّن أو كود قصير. يختار الزائر صورة أو يلتقط صورة جديدة.</p>
+<p class="links"><a href="https://ar.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>الوصف بالإنجليزية</span></p>
+</li>
+<li>
+<h4>وحدة Joomla</h4>
+<p>القارئ نفسه، في أحد مواضع الوحدات في قالب Joomla لديك.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">في برنامج التصميم، قبل الطباعة</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner لبرنامج Canva</h4>
+<p>اختر صورة ملصق في تصميمك، وقارن رموزها بالقيمة الصحيحة.</p>
+<p class="links"><span class="soon">قيد المراجعة لدى Canva</span> <a href="/ar/canva-barcode-scanner/">دليل
+خطوة بخطوة</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>إضافة Adobe Express</h4>
+<p>اقرأ الرموز في صفحة واحدة من تصميمك، أو في أول 20 صفحة منه.</p>
+<p class="links"><span class="soon">قيد المراجعة لدى Adobe</span>
+<a href="/ar/scan-barcode-help/#adobe-express">طريقة الاستخدام</a></p>
+</li>
+<li>
+<h4>إضافة Photoshop</h4>
+<p>افحص كل الرموز في المستند، أو رموز المنطقة التي تحددها فقط.</p>
+<p class="links"><span class="soon">قيد التطوير</span> <a href="/ar/scan-barcode-help/#photoshop">طريقة
+الاستخدام</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">في محرر الشيفرة أو دفتر الملاحظات البرمجي</h3>
+<ul class="rows">
+<li>
+<h4>إضافة VS Code</h4>
+<p>انقر بالزر الأيمن على صورة في مشروعك لتقرأ رموزها وتنسخ نصها.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>إضافة Obsidian</h4>
+<p>تقرأ الرموز من صورة في خزنتك وتضيف نصها إلى ملاحظتك.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>إضافة JupyterLab</h4>
+<p>انقر بالزر الأيمن على صورة في قائمة الملفات. تتم المعالجة كلها داخل علامة التبويب.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>إضافة napari</h4>
+<p>تحيط كل رمز بإطار على طبقة الصورة وتعرض نصه.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>عُقد ComfyUI</h4>
+<p>تتحقق من أن الصورة المولَّدة ما زالت تحمل الرابط أو الرقم الصحيح.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">مع وكيل ذكاء اصطناعي</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>خادم MCP</h4>
+<p>يقرأ مساعد الذكاء الاصطناعي رموز صورة محفوظة على حاسوبك.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>مهارة لوكلاء البرمجة</h4>
+<p>تعلّم الوكيل أن يمسح الصورة قبل أن يستخدم الرمز.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">إضافة Claude Code
+وCodex</a></p>
+</li>
+<li>
+<h4>إضافة OpenClaw</h4>
+<p>تقرأ الرموز من صورة أو لقطة شاشة أو إيصال يصل في محادثة.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw على
+ClawHub</a></p>
+</li>
+<li>
+<h4>إضافة Dify</h4>
+<p>أداة لمسارات العمل والوكلاء في Dify: أدخل صورة، واحصل على نص الرموز.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>حزمة Pi</h4>
+<p>تقرأ رموز صورة من داخل وكيل البرمجة Pi.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi على npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">معرض Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">في الأتمتة</h3>
+<ul class="rows">
+<li>
+<h4>خدمة HTTP على خادمك</h4>
+<p>خادم صغير: ترسل إليه صورة، فيرد بتقرير JSON.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">صورة
+الحاوية</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>يقرأ الصور في المستودع، ويفشل إذا غاب نص يجب أن يكون موجودًا.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>عقدة n8n</h4>
+<p>تقرأ رموز الصور في مسار عمل، على خادم n8n الخاص بك.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n على
+npm</a></p>
+</li>
+<li>
+<h4>عقدة Node-RED</h4>
+<p>تقرأ ملف صورة أو بياناته الثنائية على الجهاز الذي يعمل عليه Node-RED.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>مكوّن Activepieces</h4>
+<p>يضيف إلى مساراتك خطوة لقراءة صورة.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+على npm</a></p>
+</li>
+<li>
+<h4>Actor على Apify</h4>
+<p>يمسح مجموعة من عناوين الصور أو ملفاتها، ويعطي نتيجة لكل صورة.</p>
+<p class="links"><span>بالإنجليزية:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">عمليات الربط مع Raycast وZapier وMake وReplicate ليست في متاجرها بعد.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">شيفرتها
+المصدرية</a> متاحة للجميع مع شرح بالإنجليزية.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">أضف قارئ الباركود إلى برنامجك</h2>
+<div class="code">
+<div>
+<p>تحتوي الحزم على محرك القراءة نفسه، فيقرأ تطبيقك الصور من دون الاتصال بأي خادم.</p>
+<p>المثال مكتوب بلغة Python. احفظ <a href="{{parcel.original}}">صورة الطرد هذه</a> بجانب ملف البرنامج. على
+الملصق رمز QR وباركود من نوع <bdi>Code 128</bdi>، ويطبع المثال سطرًا لكل منهما.</p>
+<p>توثيق Python على <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. وهناك صفحتان أخريان
+بالإنجليزية:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust على
+docs.rs</a> و<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">أول برنامج بكل
+لغة</a>.</p>
+</div>
+<pre tabindex="0" aria-label="مثال بلغة Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript في المتصفح</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">سطر الأوامر على macOS وLinux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">سطر الأوامر على Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>ستجد <bdi>Flutter</bdi>، <bdi>Swift</bdi>، <bdi>Kotlin</bdi>، <bdi>.NET</bdi>، <bdi>Go</bdi>،
+<bdi>PHP</bdi>، <bdi>Docker</bdi> وحزم Linux في <a href="/ar/install-barcode-scanner/">صفحة التثبيت</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">أسئلة شائعة</h2>
+<dl class="questions">
+<div><dt>كيف أمسح رمز QR من صورة؟</dt>
+<dd>في <bdi>Firefox</bdi>، انقر بالزر الأيمن على الصورة واختر «مسح هذه الصورة». وفي الطرفية، اكتب <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>هل تُرسل صورتي إلى مكان ما؟</dt>
+<dd>محرك القراءة لا يرسل شيئًا. بعض عمليات الربط تعمل على خادم تختاره أنت، مثل Apify أو خدمة HTTP الخاصة بك.
+تذكر <a href="/privacy/#integrations" hreflang="en">ملاحظات الخصوصية</a> (بالإنجليزية) أيها يفعل
+ذلك.</dd></div>
+<div><dt>هل يفتح القارئ الرابط الموجود في رمز QR؟</dt>
+<dd>لا. يظهر لك العنوان كنص، ولا يُفتح الرابط إلا إذا فتحته بنفسك.</dd></div>
+<div><dt>ما الصور التي يمكنه قراءتها؟</dt>
+<dd>صور PNG وJPEG وWebP وGIF. إذا لم يُعثر على أحد الرموز، فاتبع
+<a href="/ar/scan-barcode-help/#scan-tips">نصائح المسح</a>.</dd></div>
+<div><dt>هل أحتاج إلى اتصال بالإنترنت؟</dt>
+<dd>ليس لقراءة الرمز. المحرك موجود داخل الحزمة المثبتة ويعمل دون اتصال.</dd></div>
+<div><dt>هل يمكنني استخدامه في منتج تجاري؟</dt>
+<dd>نعم، بشرط أن تُبقي على إشعارات الترخيص. الشيفرة المصدرية بترخيص <bdi>MIT</bdi>، وبعض أجزائها بترخيص
+Apache-2.0. التفاصيل في <a href="/terms/" hreflang="en">صفحة التراخيص</a> بالإنجليزية.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">لديك صورة واحدة فقط؟ امسحها عبر الإنترنت</h2>
+<p>يقرأ موقع QR Code AI الرمز بالكاميرا أو من صورة من دون تثبيت، ويمكنك أيضًا أن تنشئ فيه رموزًا للاختبار.</p>
+<ul>
+<li>لقراءة رمز: <a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr">مسح رمز
+QR أونلاين</a> أو
+<a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF">قارئ
+الباركود أونلاين</a></li>
+<li>على الهاتف: <a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app">تطبيق
+قراءة رمز QR</a>
+و<a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app">تطبيق
+قارئ الباركود</a></li>
+<li>لإنشاء رمز:
+<a href="https://qrcode-ai.com/ar-AE/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF">إنشاء
+رمز QR</a> أو
+<a href="https://qrcode-ai.com/ar-AE/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA">إنشاء
+باركود</a></li>
+<li>أدلة مصورة:
+<a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations">رموز QR في
+أدواتك</a>
+و<a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations">الباركود
+في أدواتك</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

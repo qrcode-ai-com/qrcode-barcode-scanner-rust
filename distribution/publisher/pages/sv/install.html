@@ -1,0 +1,156 @@
+<h1>Installera QR-kodsläsare och streckkodsläsare</h1>
+<p class="lead">Den här streckkodsläsaren med öppen källkod läser också QR-koder. Den installeras med ett enda
+kommando och är gratis. Välj raden för din dator, ditt programspråk eller ditt verktyg. Motorn är densamma
+överallt och bilderna stannar på din dator om inget annat anges. Har du bara en kod och inte vill installera
+något kan du öppna <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare">QR-kodsläsaren online</a> eller
+<a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare">streckkodsläsaren online</a>.</p>
+
+<h2 id="command-line">Kommandoraden: macOS, Linux och Windows</h2>
+<p>De här paketen installerar kommandot <code>qrscan</code>. Det läser en bild och skriver ut en JSON-rapport
+med varje kods format och text. Sidorna som länkas är på engelska.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew på macOS och Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop på Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey på Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix och NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, från AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Paket för Debian och Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, från COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, för alla nyare Linux-versioner</a>Gör filen körbar med <code>chmod +x</code> och starta den sedan</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux på Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, från källkoden</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, som WebAssembly-modul</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Arkiven för varje system och deras kontrollsummor finns på
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">sidan med
+versioner</a> (på engelska).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (på
+engelska) visar vilken version några av de här förråden har just nu. Två guider på svenska förklarar
+alternativen: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/cli">läsa QR-koder från kommandoraden</a>
+och <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/cli">läsa streckkoder från
+kommandoraden</a>.</p>
+
+<h3 id="first-scan">Testa installationen med ett foto</h3>
+<p>Fotot som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <code>jq</code>
+för att bara behålla varje kods format och text.</p>
+<pre tabindex="0" aria-label="Kommandona som skannar fotot av paketet, och resultatet"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Fotot som det första kommandot hämtar.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Containeravbilder</h2>
+<p>Avbilden kör <code>qrscan</code> på Linux AMD64 och ARM64 utan att något mer behöver installeras. De tre
+registren har samma avbild, så välj det som dina servrar redan använder. Sidorna är på engelska.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Behöver du en tjänst som tar emot bilder via HTTP använder du
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP-avbilden</a>
+(sidan är på engelska). <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/docker">Docker-guiden på
+svenska</a> visar hur du monterar en mapp och läser rapporten.</p>
+
+<h2 id="libraries">Bibliotek för din kod</h2>
+<p>Varje bibliotek innehåller motorn eller anropar den på samma dator, så din app läser bilder utan att anropa
+någon server. Paketsidorna är på engelska.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript i webbläsaren</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, från JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift för iOS och macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin för Android, från JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# och .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Paketen för Go och PHP anropar kommandot <code>qrscan</code>, så installera det först. En webbsida kan
+ladda webbläsarpaketet utan byggsteg från
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+eller
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a> (på
+engelska).</p>
+
+<h2 id="agents">AI-agenter</h2>
+<p>Med en MCP-server eller en färdighet kan en AI-assistent läsa koderna i en bild som finns på din dator.
+Sidorna som länkas är på engelska.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP-server</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Färdighet för alla kodagenter</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Färdighet, från Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Tillägg för Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Appar, redigerare och automatiseringar</h2>
+<p>De här versionerna installerar du från verktygets egen butik. <a href="/sv/#integrations">Startsidan</a>
+beskriver var och en och talar om vilka som fortfarande granskas.</p>
+<ul>
+<li>Webbläsare:
+<a href="https://addons.mozilla.org/sv-SE/firefox/addon/qr-code-barcode-scanner/">Firefox-tillägget</a></li>
+<li>Webbplats:
+<a href="https://sv.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress-tillägget</a> (beskrivning
+på engelska) och
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla-modulen</a></li>
+<li>Redigerare eller notebook, på engelska:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> och
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Automatisering, på engelska:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>AI-bilder, på engelska:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">ComfyUI-noderna</a></li>
+</ul>
+
+<h2 id="try">Prova innan du installerar</h2>
+<ul>
+<li>I webbläsaren: <a {{demo}}>demon av läsmotorn</a>{{demo.note}} och dess källkod öppen i
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(på engelska)</li>
+<li>I en notebook:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> eller
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(på engelska)</li>
+<li>På en färdig sida:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>
+eller <a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (på engelska)</li>
+</ul>
+<p>Behöver du en kod att testa med kan du <a href="https://qrcode-ai.com/sv-SE/skapa-qr-kod">göra en
+QR-kod</a> eller <a href="https://qrcode-ai.com/sv-SE/skapa-streckkod">göra en streckkod</a>, spara texten du
+skrev och jämföra den med resultatet. För en kod som redan är tryckt finns gratisappar för iPhone och Android:
+<a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app">för QR-koder</a> och
+<a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app">för streckkoder</a>. Andra guider visar
+läsaren i dina verktyg, för <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations">QR-koder</a>
+och för <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/integrations">streckkoder</a>.</p>
+
+<h2 id="problems">Om installationen inte fungerar</h2>
+<ul>
+<li><strong>Kommandot hittas inte:</strong> öppna en ny terminal så att PATH läses in på nytt.</li>
+<li><strong>macOS blockerar arkivet du hämtat:</strong> jämför dess <span class="whole">SHA-256</span> med
+värdet på sidan med versioner och kör sedan <code>xattr -d com.apple.quarantine qrscan</code> i mappen. Med
+Homebrew behövs inte det här steget.</li>
+<li><strong>Termux hittar inte paketet:</strong> kör först <code>pkg install tur-repo</code>.</li>
+<li><strong>Go eller PHP hittar inte <code>qrscan</code>:</strong> installera ett av
+<a href="#command-line">paketen för kommandoraden</a>.</li>
+<li><strong>Ingen kod hittas:</strong> prova fotot av paketet ovan och läs sedan
+<a href="/sv/hjalp-skanna-qr-kod/#scan-tips">skanningstipsen</a>.</li>
+</ul>
+<p>För allt annat kan du <a href="/sv/hjalp-skanna-qr-kod/#issues">ställa en fråga eller rapportera ett
+problem</a>.</p>

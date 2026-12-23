@@ -20,7 +20,7 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/privacy/` | What the scanner and each integration read, store and send |
 | `/terms/` | The licences of the source and of each published release |
 | `/support/` | Where to ask a question or report a problem or a vulnerability |
-| [`/fr/`](https://qrcode-ai-com.github.io/fr/), [`/de/`](https://qrcode-ai-com.github.io/de/), [`/es/`](https://qrcode-ai-com.github.io/es/), [`/pt-br/`](https://qrcode-ai-com.github.io/pt-br/), [`/it/`](https://qrcode-ai-com.github.io/it/), [`/ja/`](https://qrcode-ai-com.github.io/ja/) | The home, install, Canva and help pages in French, German, Spanish, Brazilian Portuguese, Italian and Japanese, written for their readers |
+| [`/fr/`](https://qrcode-ai-com.github.io/fr/), [`/de/`](https://qrcode-ai-com.github.io/de/), [`/es/`](https://qrcode-ai-com.github.io/es/), [`/pt-br/`](https://qrcode-ai-com.github.io/pt-br/), [`/it/`](https://qrcode-ai-com.github.io/it/), [`/ja/`](https://qrcode-ai-com.github.io/ja/), [`/id/`](https://qrcode-ai-com.github.io/id/), [`/tr/`](https://qrcode-ai-com.github.io/tr/), [`/vi/`](https://qrcode-ai-com.github.io/vi/), [`/th/`](https://qrcode-ai-com.github.io/th/), [`/ko/`](https://qrcode-ai-com.github.io/ko/), [`/pl/`](https://qrcode-ai-com.github.io/pl/), [`/nl/`](https://qrcode-ai-com.github.io/nl/), [`/ar/`](https://qrcode-ai-com.github.io/ar/), [`/zh-tw/`](https://qrcode-ai-com.github.io/zh-tw/), [`/sv/`](https://qrcode-ai-com.github.io/sv/), [`/ru/`](https://qrcode-ai-com.github.io/ru/), [`/zh-cn/`](https://qrcode-ai-com.github.io/zh-cn/) | The home, install, Canva and help pages in French, German, Spanish, Brazilian Portuguese, Italian, Japanese, Indonesian, Turkish, Vietnamese, Thai, Korean, Polish, Dutch, Arabic, Traditional Chinese, Swedish, Russian and Simplified Chinese, written for their readers |
 | `/404.html` | The page shown for an unknown address; search engines are asked not to index it |
 | `/robots.txt`, `/sitemap.xml` | The site's pages, their translations and the browser demo, for search engines |
 | `/google1c3adbfccfc79ecd.html` | The proof of ownership Google Search Console reads. It is public by design and is not a page |
@@ -37,9 +37,13 @@ The privacy notes and the licences are in English only: they are legal texts, an
 says so beside their links. `site.json` holds the languages of the site and groups each page with its
 translations. The address and the words of two links are in one entry per language: the online demo in
 `languages.<code>.demo` and the Python documentation in `languages.<code>.python_docs`. Change that
-entry when the page exists in the language. The stage program refuses a page without one of its
-translations, a translation that is not named back, a link to a page of qrcode-ai.com in another
-language and a sentence left in English.
+entry when the page exists in the language. A language read from right to left has `"dir": "rtl"`: its
+pages are laid out in the mirror, apart from code and addresses. French, German, Spanish, Brazilian
+Portuguese, Italian and Japanese have photographs of their own, and the other languages share one set.
+The stage program refuses a page without one of its translations, a translation that is not named back,
+a link to a page of qrcode-ai.com in another language and a sentence left in English. Every language
+needs the home, install and help pages. Another page may wait for a translation when `not_translated`
+in `site.json` says so.
 
 The store listings prepared for the scanner's [browser extension](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/browser-extension/README.md) point to the pages of this site. The engine of that extension also runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner browser extension guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and the [barcode scanner browser extension guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension) explain the extension for each use. If a page is unavailable, the extension's README remains the reference.
 

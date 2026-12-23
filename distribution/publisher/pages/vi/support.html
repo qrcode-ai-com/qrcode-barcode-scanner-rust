@@ -1,0 +1,119 @@
+<h1>Trợ giúp quét mã QR và mã vạch từ ảnh</h1>
+<p class="lead">Để quét mã QR từ ảnh, mã cần rõ nét, đầy đủ và có khoảng trống xung quanh. Trang này cho biết
+phải làm gì khi có mã không đọc được hoặc khi hiện thông báo lỗi, và nơi <a href="#issues">gửi câu
+hỏi</a>.</p>
+
+<h2 id="image-files">Định dạng và dung lượng ảnh</h2>
+<p>Trình quét đọc các tệp PNG, JPEG, WebP và GIF. Mỗi công cụ có giới hạn riêng:</p>
+<ul>
+<li><strong>Tiện ích trình duyệt:</strong> 32 MB mỗi ảnh.</li>
+<li><strong>Adobe Express:</strong> 32 MB mỗi tệp, 10.000 pixel mỗi cạnh và 64 megapixel.</li>
+<li><strong>Photoshop:</strong> 32 MiB mỗi tệp. Khi vượt quá 16.777.216 pixel, plugin đọc bản xem trước đã thu
+nhỏ của tài liệu hoặc vùng chọn.</li>
+<li><strong>Canva:</strong> ứng dụng đọc tệp gốc, trước khi cắt và thêm bộ lọc.</li>
+</ul>
+<p>Nếu tệp quá nặng, hãy xuất từng nhãn một.</p>
+
+<h2 id="several-codes">Nhiều mã trong cùng một ảnh</h2>
+<p>Trình quét hiển thị mọi mã tìm thấy, mỗi mã có định dạng và nội dung riêng. Bạn không cần chỉnh gì.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Tiện ích trình duyệt đọc được năm mã trong ảnh bàn hàng chợ: một mã QR, một
+<span class="whole">EAN-13</span>, một Data Matrix, một Code 128 và một mã Aztec.</p>
+</figcaption>
+</figure>
+<p>Nếu chỉ cần một mã, hãy cắt ảnh quanh mã đó trước khi quét. Trong Photoshop, chỉ cần tạo vùng chọn.</p>
+
+<h2 id="scan-tips">Không tìm thấy mã nào</h2>
+<ol>
+<li><strong>Dùng ảnh rõ nét hơn.</strong> Mã quá nhỏ, bị mờ hoặc nén quá nhiều sẽ mất chi tiết. Hãy dùng tệp
+gốc thay vì ảnh chụp màn hình.</li>
+<li><strong>Chừa khoảng trống.</strong> Để một khoảng trống sáng quanh mã, không có chữ hay đường viền.</li>
+<li><strong>Chọn chế độ đọc kỹ nhất:</strong> “Quét kỹ” trong tiện ích, <strong lang="en">Full</strong> trong
+bảng điều khiển của Canva, Adobe Express và Photoshop. “Nhanh” (<strong lang="en">Fast</strong>) hợp với ảnh
+rõ nét, “Nhanh nhất” (<strong lang="en">Frame</strong>) hợp với mã lớn, dễ thấy.</li>
+<li><strong>Thử với tệp đã xuất.</strong> Ánh phản chiếu, bóng đổ hoặc một chi tiết che lên mã có thể khiến mã
+không đọc được.</li>
+<li><strong>So với một ví dụ chắc chắn đọc được:</strong> <a href="/vi/cai-dat-quet-ma-qr/#first-scan">ảnh gói
+hàng</a> có hai mã đã biết nội dung.</li>
+</ol>
+
+<h2 id="text">Nội dung đọc được không như mong đợi</h2>
+<p>Phép so sánh tính cả chữ hoa, khoảng trắng và ký tự ẩn: <code>STOCK-4827</code> khác với
+<code>stock-4827</code>. Địa chỉ web hiện dưới dạng văn bản, hãy đọc kỹ trước khi mở. Không bảng điều khiển
+nào tự mở liên kết.</p>
+
+<h2 id="errors">Thông báo lỗi</h2>
+<dl>
+<dt>“Không tìm thấy mã.”</dt>
+<dd>Ảnh đã được đọc nhưng không có mã nào được tìm thấy. Hãy làm theo <a href="#scan-tips">các mẹo ở
+trên</a>.</dd>
+<dt>“Quét chưa xong. Hãy thử chế độ Quét kỹ.”</dt>
+<dd>Đã hết thời gian dành cho chế độ này. Chọn “Quét kỹ” hoặc cắt ảnh còn vùng có mã.</dd>
+<dt>“Ảnh có dung lượng lớn hơn 32 MB.”</dt>
+<dd>Xuất ảnh nhẹ hơn, hoặc chỉ xuất phần có mã.</dd>
+<dt>“Cho phép truy cập ảnh trên trang web này hoặc lưu ảnh rồi thả vào đây.”</dt>
+<dd>Trang web không cho tiện ích lấy ảnh. Hãy lưu ảnh rồi thả vào cửa sổ của tiện ích.</dd>
+<dt><code>qrscan</code> kết thúc với mã thoát 1 hoặc 2</dt>
+<dd>0: tìm thấy ít nhất một mã. 1: không có mã nào trong ảnh. 2: không tìm thấy tệp, tệp bị hỏng hoặc không
+phải loại ảnh được hỗ trợ. Thông báo bằng tiếng Anh trong terminal cho biết lý do.</dd>
+</dl>
+
+<h2 id="canva">Trong Canva</h2>
+<p>Nếu không thấy nút quét, hãy chọn duy nhất một ảnh PNG hoặc JPEG. Ứng dụng đang được Canva xét duyệt, và
+các nút hiện còn bằng tiếng Anh. <a href="/vi/quet-ma-qr-canva/">Hướng dẫn cho Canva</a> trình bày từng
+bước.</p>
+
+<h2 id="adobe-express">Trong Adobe Express</h2>
+<p>Tiện ích bổ sung đang được Adobe xét duyệt. Nếu bạn đã có quyền dùng, hãy mở một thiết kế, vào mục tiện ích
+bổ sung rồi chọn <strong lang="en">QR Code Barcode Scanner</strong>. Bảng điều khiển hiển thị theo ngôn ngữ
+của Adobe Express nếu có ngôn ngữ đó.</p>
+<ol>
+<li>Để kiểm tra nhãn hoặc liên kết, nhập giá trị chính xác vào “Văn bản mong đợi”.</li>
+<li>Chọn “Quét trang này” hoặc “Quét 20 trang đầu”. Từ trang 21 trở đi, hãy mở và quét từng trang một.</li>
+<li>Đọc định dạng và nội dung bên dưới mỗi trang. Nếu thiếu mã sau khi quét nhiều trang, hãy mở trang đó và
+quét riêng: Adobe Express có thể trả về ảnh kém nét của trang chưa từng được mở.</li>
+</ol>
+<p>Trình quét thấy thiết kế đúng như đang hiển thị. Với mã rất nhỏ hoặc bị che, hãy dùng “Chọn ảnh” với tệp
+gốc.</p>
+
+<h2 id="photoshop">Trong Photoshop</h2>
+<p>Plugin đang được phát triển, bảng điều khiển bằng tiếng Anh và cần Photoshop 25.0 trở lên.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> đọc cùng lúc các lớp đang hiển thị mà không thay đổi tài
+liệu.</li>
+<li><strong lang="en">Scan the selection</strong> chỉ đọc vùng đã chọn. Với vùng chọn tự do, plugin đọc hình
+chữ nhật bao quanh vùng đó.</li>
+<li>So sánh từng kết quả với <strong lang="en">Expected text</strong>. Với bìa sách, hãy nhập ISBN không có
+dấu gạch nối: mã vạch chỉ chứa 13 chữ số.</li>
+</ol>
+
+<h2 id="online">Đọc hoặc tạo mã online</h2>
+<p>Các trang này của QR Code AI bằng tiếng Việt và không cần cài đặt.</p>
+<ul>
+<li>Đọc mã bằng camera hoặc từ ảnh: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr">quét mã QR</a> và
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach">quét mã vạch</a></li>
+<li>Đọc mã bằng điện thoại: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/app">ứng dụng cho mã QR</a> và
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/app">ứng dụng cho mã vạch</a></li>
+<li>Tạo mã thử: <a href="https://qrcode-ai.com/vi-VN/tao-ma-qr">công cụ tạo mã QR</a> và
+<a href="https://qrcode-ai.com/vi-VN/tao-ma-vach">công cụ tạo mã vạch</a></li>
+<li>Xem hướng dẫn có hình: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations">tích hợp mã QR</a> và
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations">tích hợp mã vạch</a></li>
+</ul>
+
+<h2 id="issues">Đặt câu hỏi hoặc báo lỗi</h2>
+<p>Hãy tìm xem chủ đề đã có chưa, rồi mở một phiếu tại
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">trang câu hỏi của
+trình quét</a> trên GitHub (tiếng Anh). Ghi rõ công cụ hoặc gói và phiên bản, hệ điều hành, kết quả bạn mong
+đợi và điều đã xảy ra.</p>
+<p>Các phiếu đều công khai. Hãy đính kèm một ảnh thử với dữ liệu tự đặt ra, và xóa thông tin riêng tư khỏi ảnh
+chụp màn hình, tên tệp và báo cáo quét.</p>
+
+<h2 id="security">Báo lỗ hổng bảo mật</h2>
+<p>Đừng viết về lỗ hổng trong phiếu công khai. Hãy làm theo
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">chính
+sách bảo mật</a> (tiếng Anh), trong đó có cách gửi riêng cho chúng tôi.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
