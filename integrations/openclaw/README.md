@@ -103,9 +103,9 @@ shows more pictures and what to ask.
 
 | Part | Version | What it does |
 | --- | --- | --- |
-| Skill `qrcode-barcode-scanner` | 0.2.6 | Tells the agent when to scan and how to report a value exactly. Its helper scans a file. |
-| MCP server `qrscan` | 0.4.0 | `scan_file` reads a picture in a folder you name. `scan_image` reads picture bytes a program already holds. |
-| Scanner engine | 0.14.0 | Decodes the picture. The skill and the server use the same copy. |
+| Skill `qrcode-barcode-scanner` | 0.2.8 | Tells the agent when to scan and how to report a value exactly. Its helper scans a file. |
+| MCP server `qrscan` | 0.4.1 | `scan_file` reads a picture in a folder you name. `scan_image` reads picture bytes a program already holds. |
+| Scanner engine | 0.14.1 | Decodes the picture. The skill and the server use the same copy. |
 
 The skill works as soon as the setup is done. OpenClaw starts the server in the
 folder of the plugin, so `scan_file` has no project to read there. To use it, add
@@ -174,7 +174,7 @@ How do I install this scanner in OpenClaw, and what must I prepare before I enab
 
 | What you see | What to do |
 | --- | --- |
-| `Install @qrcode-ai-com/qrcode-barcode-scanner@0.14.0 in the explicit engine runtime directory` | The setup has not run. Run `node scripts/setup.mjs` in the folder of the plugin. |
+| `Install @qrcode-ai-com/qrcode-barcode-scanner@0.14.1 in the explicit engine runtime directory` | The setup has not run. Run `node scripts/setup.mjs` in the folder of the plugin. |
 | `Refusing an unrelated existing runtime directory` | A folder named `runtime` was there before the plugin. Move it away and run the setup again. |
 | `Cannot read local image` | The path is wrong, or the program cannot read the file. Give the absolute path of the picture. |
 | `detections` is empty, but you can see a code | Use the original picture at its full size, or a closer one, with the empty margin around the code. |

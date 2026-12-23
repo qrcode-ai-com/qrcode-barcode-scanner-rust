@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "displayName": "QR Code & Barcode Scanner",
   "private": true,
   "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
