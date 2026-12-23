@@ -1,11 +1,13 @@
-// The entry of the page: the published WebAssembly package in a module worker, and the pictures of
-// this folder. src/page.js does the rest, and never hears where either comes from.
+// The entry of the page: the published WebAssembly package in a module worker, the pictures of this
+// folder and the texts that pages.js wrote in the page, in its language. src/page.js does the rest,
+// and never hears where any of them comes from.
 import { name as packageName, version as packageVersion }
   from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/package.json';
 import { wasm } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/build-info.json';
 import { startPage } from './page.js';
 
 const byId = (id) => document.getElementById(id);
+const words = JSON.parse(byId('texts').textContent);
 const worker = new Worker(new URL('./scanner.worker.js', import.meta.url), { type: 'module' });
 const pending = new Map(); // request id -> resolve
 let lastRequest = 0;
@@ -19,7 +21,7 @@ worker.onmessage = ({ data }) => {
 worker.onerror = (event) => {
   event.preventDefault();
   const reply = { ok: false, phase: 'load', error: { name: 'WorkerError', code: 'worker_failed',
-    message: event.message || 'The scanner worker did not start.', qrs: null } };
+    message: event.message || words.noWorker, qrs: null } };
   for (const resolve of pending.values()) resolve(reply);
   pending.clear();
 };
@@ -52,6 +54,8 @@ const unfold = () => {
 wide.addEventListener('change', unfold);
 unfold();
 
-const pictureUrl = (name, small) => `${import.meta.env.BASE_URL}scenes/2026-12-22/${name}${small ? '-thumb.webp' : '.jpg'}`;
+// The large pictures lie beside the small ones of the gallery, wherever the page is served.
+const small = document.querySelector('[data-picture] img').src;
+const pictureUrl = (name, isSmall) => new URL(`${name}${isSmall ? '-thumb.webp' : '.jpg'}`, small).href;
 
-startPage({ engine: loadEngine(), pictureUrl });
+startPage({ engine: loadEngine(), pictureUrl, words, language: document.documentElement.lang });

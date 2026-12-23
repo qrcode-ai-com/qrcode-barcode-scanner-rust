@@ -1,0 +1,18 @@
+{
+  "packages": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started",
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line",
+  "page_source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite",
+  "npm_wasm": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm",
+  "npm_node": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner",
+  "pypi": "https://pypi.org/project/qrcode-barcode-scanner/",
+  "crates": "https://crates.io/crates/qrcode-barcode-scanner",
+  "go": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go",
+  "php": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php",
+  "tutorial": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/browser",
+  "quiet_zone": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/quiet-zone",
+  "license_mit": "LICENSE.txt",
+  "license_apache": "LICENSE-APACHE-2.0.txt",
+  "license_notice": "NOTICE.txt"
+}

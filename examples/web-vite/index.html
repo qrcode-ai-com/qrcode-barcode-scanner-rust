@@ -1,221 +1,136 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{language.tag}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Scan a QR code or barcode from an image | QR Code AI</title>
-<meta name="description" content="Read every QR code and barcode in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device. EAN, UPC, Code 128 and more.">
-<link rel="canonical" href="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/">
+<title>{{meta.title}}</title>
+<meta name="description" content="{{meta.description}}">
+<link rel="canonical" href="{{page.address}}">
+{{> alternates}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QR Code AI">
-<meta property="og:title" content="Scan a QR code or barcode from an image">
-<meta property="og:description" content="Read every QR code and barcode in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device.">
-<meta property="og:url" content="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/">
-<meta property="og:image" content="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/social-card.jpg">
+<meta property="og:locale" content="{{language.og}}">
+<meta property="og:title" content="{{intro.title}}">
+<meta property="og:description" content="{{meta.share}}">
+<meta property="og:url" content="{{page.address}}">
+<meta property="og:image" content="{{page.card}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The page after a scan: a parcel label with its QR code and its Code 128 barcode outlined, and a card for each with the text it holds">
+<meta property="og:image:alt" content="{{meta.image}}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scan a QR code or barcode from an image">
-<meta name="twitter:description" content="Read every QR code and barcode in a photo or a screenshot, in your browser. The image stays on your device.">
-<meta name="twitter:image" content="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/social-card.jpg">
+<meta name="twitter:title" content="{{intro.title}}">
+<meta name="twitter:description" content="{{meta.share}}">
+<meta name="twitter:image" content="{{page.card}}">
 <link rel="icon" href="/logo.png" type="image/png">
 <link rel="stylesheet" href="/src/style.css">
 <script type="module" src="/src/main.js"></script>
 <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "WebApplication",
-   "@id": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/#app",
-   "name": "QR Code & Barcode Scanner",
-   "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-   "description": "Read every QR code and barcode in an image, in the browser. The image stays on the device.",
-   "image": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/social-card.jpg",
-   "applicationCategory": "UtilitiesApplication",
-   "operatingSystem": "Any",
-   "browserRequirements": "Requires JavaScript and WebAssembly",
-   "inLanguage": "en",
-   "isAccessibleForFree": true,
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
-   "featureList": [
-    "Scan a QR code from an image",
-    "Scan a barcode from an image",
-    "Read several codes in one image",
-    "Works in the browser, without an upload"
-   ],
-   "sameAs": [
-    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm"
-   ],
-   "publisher": {
-    "@type": "Organization",
-    "name": "QR Code AI",
-    "url": "https://qrcode-ai.com/en-US"
-   }
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/#questions",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Is my image uploaded?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. The scanner is a WebAssembly module that runs in this page, and your browser reads the image in its own memory. The page sends nothing about your image or its codes anywhere."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can I scan a QR code from a screenshot or a photo?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Choose the file, paste it with Ctrl+V or drop it on the page. PNG, JPEG, WebP and GIF images up to 32 MiB work, and a photo that a phone stored on its side is read too."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can it read several codes in one image?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. QR codes and barcodes of different formats come back together, each with its own card and its place on the image."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What can I do when no code is found?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Run the thorough search, which tries the most. Then try a sharper or closer picture that keeps the plain margin around the code."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is it safe to open a scanned link?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The page shows the whole address as text and names the site it leads to. It opens only when you press Open. The page does not check what is behind the address, so read it first."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can I use the scanner in a commercial product?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. The scanner is open source. The npm package this page runs is licensed MIT AND Apache-2.0, and both licenses allow commercial use when you keep their notices."
-     }
-    }
-   ]
-  }
- ]
-}
+{{> data}}
 </script>
+<script type="application/json" id="texts">{{> texts}}</script>
 </head>
 <body>
 <!-- shared: the header and the scanner, which build-demos.py copies into the CodePen demo -->
 <div class="lit-by-picture">
 <header class="site">
-  <a class="brand" href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">
+  <a class="brand" href="{{links.qr_scanner}}" rel="noopener" target="_blank">
     <img src="/logo.png" alt="" width="40" height="40">
-    <span><strong>QR Code &amp; Barcode Scanner</strong> <span>by QR Code AI</span></span>
+    <span><strong>QR Code &amp; Barcode Scanner</strong> <span>{{header.by}}</span></span>
   </a>
-  <button type="button" class="menu-button" popovertarget="menu">Menu</button>
-  <nav id="menu" popover aria-label="Scanner pages">
-    <a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a>
-    <a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">Barcode scanner</a>
-    <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">JavaScript guide</a>
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started" rel="noopener" target="_blank">Packages</a>
-    <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust" rel="noopener" target="_blank">Source code</a>
+  <button type="button" class="menu-button" popovertarget="menu">{{header.button}}</button>
+  <nav id="menu" popover aria-label="{{header.label}}">
+    {{header.menu.0}}
+    {{header.menu.1}}
+    {{header.menu.2}}
+    {{header.menu.3}}
+    {{header.menu.4}}
   </nav>
+  <!-- languages -->
+  {{> languages}}
+  <!-- /languages -->
 </header>
 <main id="top">
   <div class="intro">
-    <h1>Scan a QR code or barcode from an image</h1>
-    <p>Free and open source. Your image stays on this device.</p>
+    <h1>{{intro.title}}</h1>
+    <p>{{intro.text}}</p>
   </div>
 
-  <section id="scanner" class="scanner" data-state="loading" aria-label="Scanner">
+  <section id="scanner" class="scanner" data-state="loading" aria-label="{{scanner.label}}">
     <div id="drop-zone" class="stage">
-      <div id="photo" class="photo" style="--w:1500;--h:1000">
+      <div id="photo" class="photo" style="--w:1500;--h:1000;--empty:&quot;{{scanner.empty}}&quot;">
         <!-- first-picture -->
-        <img id="preview-image" src="/scenes/2026-12-22/parcel.jpg" width="1500" height="1000" fetchpriority="high" alt="A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.">
+        <img id="preview-image" src="/scenes/2026-12-22/parcel.jpg" width="1500" height="1000" fetchpriority="high" alt="{{pictures.parcel.alt}}">
 <!-- /first-picture -->
         <svg id="outlines" aria-hidden="true" focusable="false"></svg>
         <div class="beam" aria-hidden="true"></div>
         <div id="outline-tags"></div>
       </div>
-      <p class="drop-cue" aria-hidden="true">Drop it to scan it</p>
+      <p class="drop-cue" aria-hidden="true">{{scanner.drop}}</p>
     </div>
 
     <div class="choose">
       <input id="file" class="offstage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="hint">
-      <label for="file" class="button primary">Choose an image</label>
-      <button id="paste" type="button" class="button" hidden>Paste</button>
-      <p id="hint" class="muted" role="status">PNG, JPEG, WebP or GIF, or drop one anywhere on the page.</p>
+      <label for="file" class="button primary">{{scanner.choose}}</label>
+      <button id="paste" type="button" class="button" hidden>{{scanner.paste}}</button>
+      <p id="hint" class="muted" role="status">{{scanner.hint}}</p>
     </div>
 
-    <div id="gallery" class="gallery" role="group" aria-label="Pictures to try">
+    <div id="gallery" class="gallery" role="group" aria-label="{{scanner.gallery}}">
       <!-- gallery -->
-      <button type="button" class="picture" data-picture="parcel" data-title="parcel"
-        data-hue="88" data-chroma="0.163" data-alt="A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons."
+      <button type="button" class="picture" data-picture="parcel" data-name="{{pictures.parcel.name}}"
+        data-hue="88" data-chroma="0.163" data-alt="{{pictures.parcel.alt}}"
         data-sha256="a249b539957cd94385bb4e6d8ad1213590dc89d7964a4047801fe5ee90e59072" aria-pressed="false">
-        <img src="/scenes/2026-12-22/parcel-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Parcel</span></button>
-      <button type="button" class="picture" data-picture="concert" data-title="concert"
-        data-hue="304" data-chroma="0.181" data-alt="A framed gig poster on a wet violet tiled wall at night, a wave of coloured glass in front of a setting sun, with a large QR code for the tickets and pink neon reflections in the street."
+        <img src="/scenes/2026-12-22/parcel-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.parcel.label}}</span></button>
+      <button type="button" class="picture" data-picture="concert" data-name="{{pictures.concert.name}}"
+        data-hue="304" data-chroma="0.181" data-alt="{{pictures.concert.alt}}"
         data-sha256="4aa12d52e6df8b6187fe0c429b616bad75079c872679d5d04c9f303f8a724d08" aria-pressed="false">
-        <img src="/scenes/2026-12-22/concert-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Concert</span></button>
-      <button type="button" class="picture" data-picture="drink" data-title="drink"
-        data-hue="32" data-chroma="0.2" data-alt="A cold drink can lying on a coral red ground among cut blood oranges and ice, its label showing a laughing fox hugging half an orange next to a barcode."
+        <img src="/scenes/2026-12-22/concert-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.concert.label}}</span></button>
+      <button type="button" class="picture" data-picture="drink" data-name="{{pictures.drink.name}}"
+        data-hue="32" data-chroma="0.2" data-alt="{{pictures.drink.alt}}"
         data-sha256="53af48159ef2a58bbc13a5fe5f3dab94fead4d6a5b08ccc11ce3747095458a1a" aria-pressed="false">
-        <img src="/scenes/2026-12-22/drink-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Drink</span></button>
-      <button type="button" class="picture" data-picture="cafe" data-title="café"
-        data-hue="54" data-chroma="0.169" data-alt="An orange tent card with a large brown QR code on a sunny cafe table, beside a flat white, a croissant and an orange ranunculus in an amber vase; the card says Scan for the menu."
+        <img src="/scenes/2026-12-22/drink-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.drink.label}}</span></button>
+      <button type="button" class="picture" data-picture="cafe" data-name="{{pictures.cafe.name}}"
+        data-hue="54" data-chroma="0.169" data-alt="{{pictures.cafe.alt}}"
         data-sha256="df9be64309780ee0909bc14e95d9be23f17b6ba1e4b05fe9b95e1f3842db01b1" aria-pressed="false">
-        <img src="/scenes/2026-12-22/cafe-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Café</span></button>
-      <button type="button" class="picture" data-picture="boarding" data-title="boarding pass"
-        data-hue="264" data-chroma="0.2" data-alt="A white and orange Demo Air boarding pass from SUN to SEA with an Aztec code on its yellow stub, lying over a red passport cover on a cobalt blue ground with amber sunglasses and a sky blue scarf."
+        <img src="/scenes/2026-12-22/cafe-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.cafe.label}}</span></button>
+      <button type="button" class="picture" data-picture="boarding" data-name="{{pictures.boarding.name}}"
+        data-hue="264" data-chroma="0.2" data-alt="{{pictures.boarding.alt}}"
         data-sha256="4f9ae1843ed9e579f2dd93e89dec507698f0d75c97e91affa1d6d4e48f6cb8fb" aria-pressed="false">
-        <img src="/scenes/2026-12-22/boarding-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Boarding</span></button>
-      <button type="button" class="picture" data-picture="skincare" data-title="skincare"
-        data-hue="0" data-chroma="0.197" data-alt="A tall pale pink cosmetic carton with a paper-cut peony and a dark square Data Matrix code, on a glossy pink surface beside a rose tube, an open jar of cream and a peony in bloom."
+        <img src="/scenes/2026-12-22/boarding-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.boarding.label}}</span></button>
+      <button type="button" class="picture" data-picture="skincare" data-name="{{pictures.skincare.name}}"
+        data-hue="0" data-chroma="0.197" data-alt="{{pictures.skincare.alt}}"
         data-sha256="b1eb22ef18740971a2a7af64301ac5060e143ce4d1a80d030b8868355cab2439" aria-pressed="false">
-        <img src="/scenes/2026-12-22/skincare-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Skincare</span></button>
-      <button type="button" class="picture" data-picture="museum" data-title="museum"
-        data-hue="192" data-chroma="0.126" data-alt="A white placard for Room 4 on a turquoise gallery wall, filled by a rounded blue QR code with the QR Code AI logo in its centre, beside a looping sculpture in coral, yellow and blue."
+        <img src="/scenes/2026-12-22/skincare-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.skincare.label}}</span></button>
+      <button type="button" class="picture" data-picture="museum" data-name="{{pictures.museum.name}}"
+        data-hue="192" data-chroma="0.126" data-alt="{{pictures.museum.alt}}"
         data-sha256="a999b5b74dc417f84f4aa2a6e4542810edae11c7561a8a058ad4d77ff5da92c7" aria-pressed="false">
-        <img src="/scenes/2026-12-22/museum-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Museum</span></button>
-      <button type="button" class="picture" data-picture="market" data-title="market"
-        data-hue="123" data-chroma="0.145" data-alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt."
+        <img src="/scenes/2026-12-22/museum-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.museum.label}}</span></button>
+      <button type="button" class="picture" data-picture="market" data-name="{{pictures.market.name}}"
+        data-hue="123" data-chroma="0.145" data-alt="{{pictures.market.alt}}"
         data-sha256="25454e8bcda64ee018c14d00f3bc64f20448bcfd85d5044c3c6774666042c5b6" aria-pressed="false">
-        <img src="/scenes/2026-12-22/market-thumb.webp" alt="" width="480" height="320" decoding="async"><span>Market</span></button>
-      <button type="button" class="picture" data-picture="coffee" data-title="coffee"
-        data-hue="52" data-chroma="0.144" data-alt="A flat white and a croissant on a sunny cafe table, with no code in the picture."
+        <img src="/scenes/2026-12-22/market-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.market.label}}</span></button>
+      <button type="button" class="picture" data-picture="coffee" data-name="{{pictures.coffee.name}}"
+        data-hue="52" data-chroma="0.144" data-alt="{{pictures.coffee.alt}}"
         data-sha256="3f8d2d4cf293173eed86a88da587870cb99ed0f0ab2140e052edcfecbc20f3cf" aria-pressed="false">
-        <img src="/scenes/2026-12-22/coffee-thumb.webp" alt="" width="480" height="320" decoding="async"><span>No code</span></button>
+        <img src="/scenes/2026-12-22/coffee-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{pictures.coffee.label}}</span></button>
 <!-- /gallery -->
     </div>
 
-    <section id="result" data-state="loading" data-scan="0" aria-label="Result">
-      <p id="summary" role="status"><strong id="headline">Loading the scanner…</strong><span id="detail"></span></p>
+    <section id="result" data-state="loading" data-scan="0" aria-label="{{scanner.result}}">
+      <p id="summary" role="status"><strong id="headline">{{script.loading}}</strong><span id="detail"></span></p>
       <ol id="detections" class="cards"><li class="card empty" aria-hidden="true"></li><li class="card empty" aria-hidden="true"></li></ol>
       <div id="next" class="card next" hidden></div>
       <div id="profile-choice" class="profile">
         <fieldset aria-describedby="profile-hint">
-          <legend>Search</legend>
+          <legend>{{scanner.search}}</legend>
           <div class="segments">
-            <label><input type="radio" name="profile-choice" value="frame"><span>Quick <small>frame</small></span></label>
-            <label><input type="radio" name="profile-choice" value="fast"><span>Normal <small>fast</small></span></label>
-            <label><input type="radio" name="profile-choice" value="full" checked><span>Thorough <small>full</small></span></label>
+            <label><input type="radio" name="profile-choice" value="frame"><span>{{scanner.frame}} <small>frame</small></span></label>
+            <label><input type="radio" name="profile-choice" value="fast"><span>{{scanner.fast}} <small>fast</small></span></label>
+            <label><input type="radio" name="profile-choice" value="full" checked><span>{{scanner.full}} <small>full</small></span></label>
           </div>
         </fieldset>
-        <p id="profile-hint" class="muted">Searches the most and scores the first code.</p>
+        <p id="profile-hint" class="muted">{{script.searches.full}}</p>
       </div>
       <p id="notice" class="offstage" role="status"></p>
     </section>
@@ -230,18 +145,18 @@
 
     <div class="more-of-the-scan">
       <details id="report-details" hidden>
-        <summary>Full report (JSON)</summary>
-        <pre id="report-json" data-scan="0" tabindex="0" aria-label="Full report"></pre>
+        <summary>{{scanner.report}}</summary>
+        <pre id="report-json" data-scan="0" tabindex="0" aria-label="{{scanner.reportLabel}}"></pre>
       </details>
       <details id="compare">
-        <summary>Compare the three searches on this picture</summary>
-        <p id="compare-status" class="muted">The picture is scanned three times when you open this.</p>
+        <summary>{{scanner.compare}}</summary>
+        <p id="compare-status" class="muted">{{scanner.compareHint}}</p>
         <table id="compare-table">
-          <thead><tr><th scope="col">Search</th><th scope="col">Codes read</th><th scope="col">Time</th></tr></thead>
+          <thead><tr><th scope="col">{{scanner.search}}</th><th scope="col">{{scanner.codes}}</th><th scope="col">{{scanner.time}}</th></tr></thead>
           <tbody>
-            <tr data-profile="frame"><th scope="row">Quick</th><td></td><td></td></tr>
-            <tr data-profile="fast"><th scope="row">Normal</th><td></td><td></td></tr>
-            <tr data-profile="full"><th scope="row">Thorough</th><td></td><td></td></tr>
+            <tr data-profile="frame"><th scope="row">{{scanner.frame}}</th><td></td><td></td></tr>
+            <tr data-profile="fast"><th scope="row">{{scanner.fast}}</th><td></td><td></td></tr>
+            <tr data-profile="full"><th scope="row">{{scanner.full}}</th><td></td><td></td></tr>
           </tbody>
         </table>
       </details>
@@ -253,208 +168,183 @@
 
 <div class="reading">
   <section aria-labelledby="how-title">
-    <h2 id="how-title">How to scan a code from an image</h2>
+    <h2 id="how-title">{{how.title}}</h2>
     <ol class="steps">
       <li>
         <div class="scene fan" aria-hidden="true"><img src="/scenes/2026-12-22/museum-thumb.webp" alt="" width="480" height="320" loading="lazy"><img src="/scenes/2026-12-22/drink-thumb.webp" alt="" width="480" height="320" loading="lazy"><img src="/scenes/2026-12-22/concert-thumb.webp" alt="" width="480" height="320" loading="lazy"></div>
-        <h3>Give it a picture</h3><p>Choose a photo or a screenshot, paste it with Ctrl+V, or drop it anywhere on the page.</p></li>
+        <h3>{{how.giveTitle}}</h3><p>{{how.give}}</p></li>
       <li>
         <div class="scene found" aria-hidden="true"><img src="/scenes/2026-12-22/parcel-thumb.webp" alt="" width="480" height="320" loading="lazy"><svg viewBox="0 0 1500 1000" preserveAspectRatio="xMidYMid slice"><path class="halo" d="M661 260L988 280L971 604L642 584ZM238 591L862 627L857 714L231 678Z"/><path class="edge qr" d="M661 260L988 280L971 604L642 584Z"/><path class="edge" d="M238 591L862 627L857 714L231 678Z"/></svg></div>
-        <h3>See what it found</h3><p>Each QR code and barcode is outlined on the picture, with a card for its format and its exact text.</p></li>
+        <h3>{{how.seeTitle}}</h3><p>{{how.see}}</p></li>
       <li>
-        <div class="scene ticket" aria-hidden="true"><span><b>Web address</b><code>https://qrc-ai.com/76xMa</code><em>Open qrc-ai.com</em></span></div>
-        <h3>Use the text</h3><p>Copy it, or open a web address. The card names the site before you go there, and nothing opens by itself.</p></li>
+        <div class="scene ticket" aria-hidden="true"><span><b>{{script.kinds.url}}</b><code>https://qrc-ai.com/76xMa</code><em>{{script.open host='qrc-ai.com'}}</em></span></div>
+        <h3>{{how.useTitle}}</h3><p>{{how.use}}</p></li>
     </ol>
   </section>
 
+  <section class="samples" aria-labelledby="samples-title">
+    <h2 id="samples-title">{{samples.title}}</h2>
+    <p>{{samples.text}}</p>
+    <ul>
+      <!-- samples -->
+      <li><button type="button" class="again" data-scan-picture="parcel" aria-label="{{script.next.scan name=pictures.parcel.name}}"><img src="/scenes/2026-12-22/parcel-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.parcel.label}}</h3><p>{{pictures.parcel.about}}</p><ul><li><span>{{script.formats.qr_code}}</span> <code>https://qrc-ai.com/76xMa</code></li><li><span>{{script.formats.code128}}</span> <code>STOCK-4827</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="concert" aria-label="{{script.next.scan name=pictures.concert.name}}"><img src="/scenes/2026-12-22/concert-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.concert.label}}</h3><p>{{pictures.concert.about}}</p><ul><li><span>{{script.formats.qr_code}}</span> <code>https://qrcode-ai.com/qr-code-scanner</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="drink" aria-label="{{script.next.scan name=pictures.drink.name}}"><img src="/scenes/2026-12-22/drink-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.drink.label}}</h3><p>{{pictures.drink.about}}</p><ul><li><span>{{script.formats.ean13}}</span> <code>2400482700159</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="cafe" aria-label="{{script.next.scan name=pictures.cafe.name}}"><img src="/scenes/2026-12-22/cafe-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.cafe.label}}</h3><p>{{pictures.cafe.about}}</p><ul><li><span>{{script.formats.qr_code}}</span> <code>https://qrcode-ai.com/qr-code-generator</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="boarding" aria-label="{{script.next.scan name=pictures.boarding.name}}"><img src="/scenes/2026-12-22/boarding-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.boarding.label}}</h3><p>{{pictures.boarding.about}}</p><ul><li><span>{{script.formats.aztec}}</span> <code>DEMO AIR QA042 SEAT 12A</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="skincare" aria-label="{{script.next.scan name=pictures.skincare.name}}"><img src="/scenes/2026-12-22/skincare-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.skincare.label}}</h3><p>{{pictures.skincare.about}}</p><ul><li><span>{{script.formats.data_matrix}}</span> <code>010950600013435210AB12</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="museum" aria-label="{{script.next.scan name=pictures.museum.name}}"><img src="/scenes/2026-12-22/museum-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.museum.label}}</h3><p>{{pictures.museum.about}}</p><ul><li><span>{{script.formats.qr_code}}</span> <code>https://qrcode-ai.com/barcode-scanner</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="market" aria-label="{{script.next.scan name=pictures.market.name}}"><img src="/scenes/2026-12-22/market-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.market.label}}</h3><p>{{pictures.market.about}}</p><ul><li><span>{{script.formats.qr_code}}</span> <code>https://qrcode-ai.com</code></li><li><span>{{script.formats.ean13}}</span> <code>2400612002405</code></li><li><span>{{script.formats.data_matrix}}</span> <code>CRATE-07</code></li><li><span>{{script.formats.code128}}</span> <code>48120612</code></li><li><span>{{script.formats.aztec}}</span> <code>PAID 14.50</code></li></ul></div></li>
+      <li><button type="button" class="again" data-scan-picture="coffee" aria-label="{{script.next.scan name=pictures.coffee.name}}"><img src="/scenes/2026-12-22/coffee-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>
+        <div><h3>{{pictures.coffee.label}}</h3><p>{{pictures.coffee.about}}</p><ul><li><span>{{script.none}}</span></li></ul></div></li>
+<!-- /samples -->
+    </ul>
+  </section>
+
   <section aria-labelledby="formats-title">
-    <h2 id="formats-title">QR codes and barcodes it reads</h2>
+    <h2 id="formats-title">{{families.title}}</h2>
     <ul class="families">
       <!-- families -->
       <li>
-        <figure data-scene="parcel" data-symbology="qr_code"><img src="/found/parcel-qr-code.webp" alt="The QR code of the parcel label" width="640" height="480" loading="lazy">
-          <figcaption>QR Code <code>https://qrc-ai.com/76xMa</code></figcaption></figure>
-        <h3>QR</h3><p>QR Code, Micro QR, rectangular Micro QR (rMQR)</p></li>
+        <figure data-scene="parcel" data-symbology="qr_code"><img src="/found/parcel-qr-code.webp" alt="{{families.qr.alt}}" width="640" height="480" loading="lazy">
+          <figcaption>{{script.formats.qr_code}} <code>https://qrc-ai.com/76xMa</code></figcaption></figure>
+        <h3>{{families.qr.name}}</h3><p>{{families.qr.formats}}</p></li>
       <li>
-        <figure data-scene="skincare" data-symbology="data_matrix"><img src="/found/skincare-data-matrix.webp" alt="The Data Matrix of a cream carton" width="640" height="480" loading="lazy">
-          <figcaption>Data Matrix <code>010950600013435210AB12</code></figcaption></figure>
-        <h3>Matrix and stacked</h3><p>Data Matrix, Aztec, PDF417, MaxiCode</p></li>
+        <figure data-scene="skincare" data-symbology="data_matrix"><img src="/found/skincare-data-matrix.webp" alt="{{families.matrix.alt}}" width="640" height="480" loading="lazy">
+          <figcaption>{{script.formats.data_matrix}} <code>010950600013435210AB12</code></figcaption></figure>
+        <h3>{{families.matrix.name}}</h3><p>{{families.matrix.formats}}</p></li>
       <li>
-        <figure data-scene="drink" data-symbology="ean13"><img src="/found/drink-ean13.webp" alt="The barcode of a drink can" width="640" height="480" loading="lazy">
-          <figcaption>EAN-13 <code>2400482700159</code></figcaption></figure>
-        <h3>Retail</h3><p>EAN-13, EAN-8, UPC-A, UPC-E</p></li>
+        <figure data-scene="drink" data-symbology="ean13"><img src="/found/drink-ean13.webp" alt="{{families.retail.alt}}" width="640" height="480" loading="lazy">
+          <figcaption>{{script.formats.ean13}} <code>2400482700159</code></figcaption></figure>
+        <h3>{{families.retail.name}}</h3><p>{{families.retail.formats}}</p></li>
       <li>
-        <figure data-scene="parcel" data-symbology="code128"><img src="/found/parcel-code128.webp" alt="The barcode of the parcel label" width="640" height="480" loading="lazy">
-          <figcaption>Code 128 <code>STOCK-4827</code></figcaption></figure>
-        <h3>Other barcodes</h3><p>Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen</p></li>
+        <figure data-scene="parcel" data-symbology="code128"><img src="/found/parcel-code128.webp" alt="{{families.other.alt}}" width="640" height="480" loading="lazy">
+          <figcaption>{{script.formats.code128}} <code>STOCK-4827</code></figcaption></figure>
+        <h3>{{families.other.name}}</h3><p>{{families.other.formats}}</p></li>
 <!-- /families -->
     </ul>
-    <p>Codes of different formats in one image come back in one report. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats" rel="noopener" target="_blank">list of supported formats</a> states the known limits of each one.</p>
+    <p>{{families.text}}</p>
   </section>
 
   <section class="band private" aria-labelledby="private-title">
-    <h2 id="private-title">Your image stays private</h2>
+    <h2 id="private-title">{{privacy.title}}</h2>
     <ul class="facts-of-privacy">
-      <li><h3>No upload</h3><p>Your browser downloads the scanner, a WebAssembly module, with the page. It reads the image on your device.</p></li>
-      <li><h3>No account, no tracker</h3><p>There is nothing to sign up for, and the page loads no analytics and no script or font from another site.</p></li>
-      <li><h3>Nothing opens by itself</h3><p>Everything a code holds is shown as text. A web address is never opened, previewed or looked up for you.</p></li>
+      <li><h3>{{privacy.uploadTitle}}</h3><p>{{privacy.upload}}</p></li>
+      <li><h3>{{privacy.trackerTitle}}</h3><p>{{privacy.tracker}}</p></li>
+      <li><h3>{{privacy.openTitle}}</h3><p>{{privacy.open}}</p></li>
     </ul>
   </section>
 
   <section class="add" aria-labelledby="code-title">
     <div>
-      <h2 id="code-title">Add the scanner to your page</h2>
-      <p>This page runs the npm package <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm" rel="noopener" target="_blank"><code>@qrcode-ai-com/qrcode-barcode-scanner-wasm</code></a> in a worker. Install it, then read a file in four lines.</p>
-      <p>The <a href="https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript" rel="noopener" target="_blank">QR code scanner JavaScript guide</a> and the <a href="https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript" rel="noopener" target="_blank">barcode scanner JavaScript guide</a> cover the camera, workers and bundlers. The <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/browser" rel="noopener" target="_blank">browser tutorial</a> builds a scanner page step by step. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite" rel="noopener" target="_blank">source of this page</a> is a small Vite project you can copy.</p>
+      <h2 id="code-title">{{add.title}}</h2>
+      <p>{{add.text}}</p>
+      <p>{{add.guides}}</p>
     </div>
     <details class="fold" open>
-      <summary>Show the code</summary>
-      <div class="code"><p><span>Terminal</span><button type="button" class="button copy" data-copy="install" data-what="the install command">Copy</button></p><pre id="install"><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></pre></div>
-      <div class="code"><p><span>JavaScript</span><button type="button" class="button copy" data-copy="snippet" data-what="the example">Copy</button></p><pre id="snippet"><code><i>import</i> { createScannerLoader } <i>from</i> <b>'@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto'</b>;
+      <summary>{{add.fold}}</summary>
+      <div class="code"><p><span>{{add.terminal}}</span><button type="button" class="button copy" data-copy="install">{{script.copy}}</button></p><pre id="install"><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></pre></div>
+      <div class="code"><p><span>JavaScript</span><button type="button" class="button copy" data-copy="snippet">{{script.copy}}</button></p><pre id="snippet"><code><i>import</i> { createScannerLoader } <i>from</i> <b>'@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto'</b>;
 <i>const</i> scanner = <i>await</i> createScannerLoader()();
 <i>const</i> { detections } = scanner.scan_image(<i>new</i> Uint8Array(<i>await</i> file.arrayBuffer()), <b>'full'</b>);
 <i>for</i> (<i>const</i> { symbology, content } <i>of</i> detections) console.log(symbology, content.text);</code></pre></div>
-      <p class="muted">With the parcel picture, it logs:</p>
+      <p class="muted">{{add.logs}}</p>
       <pre class="logged"><code>qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827</code></pre>
     </details>
   </section>
 
   <section id="packages" class="band languages" aria-labelledby="runtimes-title">
-    <h2 id="runtimes-title">The same scanner in your language</h2>
+    <h2 id="runtimes-title">{{packages.title}}</h2>
     <details class="fold" open>
-    <summary>Show the packages</summary>
+    <summary>{{packages.fold}}</summary>
     <ul class="runtimes">
       <li>
         <picture><source media="(prefers-color-scheme: dark)" srcset="/marks/mark-lang-nodejs-dark.png"><img src="/marks/mark-lang-nodejs-light.png" alt="" width="40" height="40" loading="lazy"></picture>
-        <div><h3>Node.js</h3><p><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner" rel="noopener" target="_blank"><code>@qrcode-ai-com/qrcode-barcode-scanner</code></a> on npm</p></div>
+        <div><h3>Node.js</h3><p>{{packages.node}}</p></div>
       </li>
       <li>
         <picture><source media="(prefers-color-scheme: dark)" srcset="/marks/mark-lang-python-dark.png"><img src="/marks/mark-lang-python-light.png" alt="" width="40" height="40" loading="lazy"></picture>
-        <div><h3>Python</h3><p><a href="https://pypi.org/project/qrcode-barcode-scanner/" rel="noopener" target="_blank"><code>qrcode-barcode-scanner</code></a> on PyPI</p></div>
+        <div><h3>Python</h3><p>{{packages.python}}</p></div>
       </li>
       <li>
         <picture><source media="(prefers-color-scheme: dark)" srcset="/marks/mark-lang-rust-dark.png"><img src="/marks/mark-lang-rust-light.png" alt="" width="40" height="40" loading="lazy"></picture>
-        <div><h3>Rust</h3><p><a href="https://crates.io/crates/qrcode-barcode-scanner" rel="noopener" target="_blank"><code>qrcode-barcode-scanner</code></a> on crates.io</p></div>
+        <div><h3>Rust</h3><p>{{packages.rust}}</p></div>
       </li>
       <li>
         <picture><source media="(prefers-color-scheme: dark)" srcset="/marks/mark-lang-go-dark.png"><img src="/marks/mark-lang-go-light.png" alt="" width="40" height="40" loading="lazy"></picture>
-        <div><h3>Go</h3><p><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go" rel="noopener" target="_blank"><code>qrcode-barcode-scanner-go</code></a>, through the installed qrscan command</p></div>
+        <div><h3>Go</h3><p>{{packages.go}}</p></div>
       </li>
       <li>
         <picture><source media="(prefers-color-scheme: dark)" srcset="/marks/mark-lang-php-dark.png"><img src="/marks/mark-lang-php-light.png" alt="" width="40" height="40" loading="lazy"></picture>
-        <div><h3>PHP</h3><p><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php" rel="noopener" target="_blank"><code>qrcode-barcode-scanner-php</code></a>, through the installed qrscan command</p></div>
+        <div><h3>PHP</h3><p>{{packages.php}}</p></div>
       </li>
       <li>
         <picture><source media="(prefers-color-scheme: dark)" srcset="/marks/mark-terminal-dark.png"><img src="/marks/mark-terminal-light.png" alt="" width="40" height="40" loading="lazy"></picture>
-        <div><h3>Command line</h3><p><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line" rel="noopener" target="_blank"><code>qrscan</code></a> for macOS, Linux and Windows</p></div>
+        <div><h3>{{packages.commandTitle}}</h3><p>{{packages.command}}</p></div>
       </li>
     </ul>
     </details>
   </section>
 
   <section aria-labelledby="more-title">
-    <h2 id="more-title">Use a camera, or make a code to test</h2>
-    <div class="links">
-      <div class="camera">
-        <h3>Scan with a camera</h3>
-        <ul>
-          <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner" rel="noopener" target="_blank">QR code scanner</a></li>
-          <li><a href="https://qrcode-ai.com/en-US/barcode-scanner" rel="noopener" target="_blank">Barcode scanner</a></li>
-          <li><a href="https://qrcode-ai.com/en-US/qr-code-scanner/app" rel="noopener" target="_blank">QR code scanner app</a></li>
-          <li><a href="https://qrcode-ai.com/en-US/barcode-scanner/app" rel="noopener" target="_blank">Barcode scanner app</a></li>
-        </ul>
-      </div>
-      <div class="maker">
-        <h3>Make a code</h3>
-        <ul>
-          <li><a href="https://qrcode-ai.com/en-US/qr-code-generator/link" rel="noopener" target="_blank">QR code for a link</a></li>
-          <li><a href="https://qrcode-ai.com/en-US/barcode-generator/code-128" rel="noopener" target="_blank">Code 128 barcode</a></li>
-          <li><a href="https://qrcode-ai.com/en-US/qr-code-generator" rel="noopener" target="_blank">QR code generator</a> for Wi-Fi, contacts and files</li>
-          <li><a href="https://qrcode-ai.com/en-US/barcode-generator" rel="noopener" target="_blank">Barcode generator</a> for EAN and UPC</li>
-        </ul>
-      </div>
-    </div>
+    <h2 id="more-title">{{more.title}}</h2>
+    {{> cards}}
   </section>
 
   <div class="last">
   <section id="questions" aria-labelledby="questions-title">
-    <h2 id="questions-title">Questions</h2>
+    <h2 id="questions-title">{{questions.title}}</h2>
     <div class="questions">
-      <details open>
-        <summary>Is my image uploaded?</summary>
-        <p>No. The scanner is a WebAssembly module that runs in this page, and your browser reads the image in its own memory. The page sends nothing about your image or its codes anywhere.</p>
-      </details>
-      <details>
-        <summary>Can I scan a QR code from a screenshot or a photo?</summary>
-        <p>Yes. Choose the file, paste it with Ctrl+V or drop it on the page. PNG, JPEG, WebP and GIF images up to 32 MiB work, and a photo that a phone stored on its side is read too.</p>
-      </details>
-      <details>
-        <summary>Can it read several codes in one image?</summary>
-        <p>Yes. QR codes and barcodes of different formats come back together, each with its own card and its place on the image.</p>
-      </details>
-      <details>
-        <summary>What can I do when no code is found?</summary>
-        <p>Run the thorough search, which tries the most. Then try a sharper or closer picture that keeps the <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/quiet-zone" rel="noopener" target="_blank">plain margin around the code</a>.</p>
-      </details>
-      <details>
-        <summary>Is it safe to open a scanned link?</summary>
-        <p>The page shows the whole address as text and names the site it leads to. It opens only when you press Open. The page does not check what is behind the address, so read it first.</p>
-      </details>
-      <details>
-        <summary>Can I use the scanner in a commercial product?</summary>
-        <p>Yes. The scanner is open source. The npm package this page runs is licensed MIT AND Apache-2.0, and both licenses allow commercial use when you keep their notices.</p>
-      </details>
+{{> questions}}
     </div>
   </section>
 
   <details class="fold side" open>
-  <summary>Ask AI, and what runs here</summary>
-  <!-- qrcode-ai-readme-actions:v2 -->
+  <summary>{{ask.fold}}</summary>
   <section class="ask-ai" aria-labelledby="ask-ai-title">
-    <h2 id="ask-ai-title">Ask AI</h2>
+    <h2 id="ask-ai-title">{{ask.title}}</h2>
     <p class="ask-ai-links">
-      <a href="https://chatgpt.com/?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/chatgpt-v2.svg" alt="Ask ChatGPT" width="148" height="36" loading="lazy"></a>
-      <a href="https://claude.ai/new?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/claude-v2.svg" alt="Ask Claude" width="140" height="36" loading="lazy"></a>
-      <a href="https://gemini.google.com/"><img src="/actions/gemini-v2.svg" alt="Ask Gemini" width="140" height="36" loading="lazy"></a>
-      <a href="https://grok.com/?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/grok-v2.svg" alt="Ask Grok" width="124" height="36" loading="lazy"></a>
-      <a href="https://www.perplexity.ai/?q=How%20do%20I%20put%20this%20in-browser%20scanner%20for%20QR%20codes%20and%20barcodes%20in%20my%20own%20web%20page%3F%20This%20is%20about%20the%20QR%20Code%20%26%20Barcode%20Scanner%20demo%20page%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Scan%20a%20QR%20code%20or%20a%20barcode%20from%20an%20image%2C%20in%20your%20browser.%20The%20image%20is%20decoded%20on%20this%20device%20by%20a%20WebAssembly%20module%3A%20it%20is%20never%20uploaded.%20Decoded%20links%20are%20shown%20as%20text%20and%20never%20opened.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fqrcode-ai-com.github.io%2Fqrcode-barcode-scanner-rust%2F%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Ftree%2Fmain%2Fexamples%2Fweb-vite%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fsdk%2Fjavascript%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator"><img src="/actions/perplexity-v2.svg" alt="Ask Perplexity" width="172" height="36" loading="lazy"></a>
-      <a href="https://copilot.com/"><img src="/actions/copilot-v2.svg" alt="Ask Copilot" width="148" height="36" loading="lazy"></a>
-      <a href="https://chat.deepseek.com/"><img src="/actions/deepseek-v2.svg" alt="Ask DeepSeek" width="156" height="36" loading="lazy"></a>
-      <a href="https://www.meta.ai/"><img src="/actions/meta-ai-v2.svg" alt="Ask Meta AI" width="148" height="36" loading="lazy"></a>
-      <a href="https://qwen.ai/"><img src="/actions/qwen-v2.svg" alt="Ask Qwen" width="124" height="36" loading="lazy"></a>
+{{> assistants}}
     </p>
-    <p class="muted">ChatGPT, Claude, Grok and Perplexity open with a question about this page. For
-      Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required.
-      Check the answer against the documentation.</p>
+    <p class="muted">{{ask.text}}</p>
     <details>
-      <summary>Copy the plain-text prompt</summary>
-      <p class="muted">Select the complete text, then paste it into your assistant.</p>
-      <pre class="prompt">How do I put this in-browser scanner for QR codes and barcodes in my own web page? This is about the QR Code &amp; Barcode Scanner demo page, open source and published by QR Code AI. Provided README context (verify against the sources): Scan a QR code or a barcode from an image, in your browser. The image is decoded on this device by a WebAssembly module: it is never uploaded. Decoded links are shown as text and never opened. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator</pre>
+      <summary>{{ask.copy}}</summary>
+      <p class="muted">{{ask.select}}</p>
+      <pre class="prompt">{{> prompt}}</pre>
     </details>
   </section>
-  <!-- /qrcode-ai-readme-actions:v2 -->
 
   <section aria-labelledby="package-title">
-    <h2 id="package-title">What runs here</h2>
+    <h2 id="package-title">{{runs.title}}</h2>
     <div>
       <dl class="facts">
-        <div><dt>npm package</dt><dd id="package-name" class="mono"></dd></div>
-        <div><dt>Package version</dt><dd id="package-version" class="mono"></dd></div>
-        <div><dt>WASM SHA-256</dt><dd id="wasm-sha256" class="mono"></dd></div>
-        <div><dt>Engine version</dt><dd id="engine-version" class="mono">not loaded yet</dd></div>
+        <div><dt>{{runs.name}}</dt><dd id="package-name" class="mono"></dd></div>
+        <div><dt>{{runs.version}}</dt><dd id="package-version" class="mono"></dd></div>
+        <div><dt>{{runs.module}}</dt><dd id="wasm-sha256" class="mono"></dd></div>
+        <div><dt>{{runs.engine}}</dt><dd id="engine-version" class="mono">{{runs.waiting}}</dd></div>
       </dl>
-      <p class="muted">The name, the version and the SHA-256 come from the installed package. The engine version comes from the module that runs in this page.</p>
+      <p class="muted">{{runs.text}}</p>
     </div>
   </section>
   </details>
   </div>
 </div>
 <footer>
-  <p>The scanner engine, the npm package <code>@qrcode-ai-com/qrcode-barcode-scanner-wasm</code>, is licensed MIT AND Apache-2.0. Its
-    <a href="LICENSE.txt">MIT License</a>, the <a href="LICENSE-APACHE-2.0.txt">Apache License 2.0</a> and the <a href="NOTICE.txt">GS1 NOTICE</a> are served with this page.</p>
-  <p>The QR Code &amp; Barcode Scanner is open source, built for <a href="https://qrcode-ai.com/en-US" rel="noopener" target="_blank">QR Code AI</a> by Thibaut Mélen and Nicolas Cella, SuperNovae Studio.</p>
-  <p>Language and product names belong to their owners and imply no endorsement.</p>
+  <p>{{footer.license}}</p>
+  <p>{{footer.makers}}</p>
+  <p>{{footer.marks}}</p>
+  <nav class="language-list" aria-label="{{footer.languages}}">
+    {{> language-list}}
+  </nav>
 </footer>
 </body>
 </html>

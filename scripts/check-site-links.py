@@ -70,6 +70,7 @@ OTHER_PAGES = (
     "integrations/browser-extension/listing/chromium-translations.json",
     "integrations/browser-extension/listing/firefox-translations.json",
     "integrations/wordpress/plugin/readme.txt",
+    "examples/web-vite/texts/*.json",            # the browser demo, one file for each language
 )
 # distribution/releases/pins.toml freezes the folder of each container image. The newest one still
 # holds the page of the public image, and is checked.
@@ -98,6 +99,7 @@ NOT_A_PAGE = {
         "integrations/adobe-express/src/**", "integrations/photoshop-uxp/src/**",
         "integrations/browser-extension/src/**", "docs/python-site/_templates/**"),
     "written by a script from pages that are checked": ("examples/codepen/prefill.html",),
+    "a page without its words, which are checked in one file for each language": ("examples/web-vite/index.html",),
     "copied from another project": ("bindings/flutter/cargokit/**",),
     # An owner's sheet: the fields of a form and the steps to publish. The text a visitor reads is
     # another file, a README or a PAGE.md, which is checked.
@@ -144,7 +146,7 @@ SEVERAL = {
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
-BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json",)
+BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json")
 # A folder where each language has its own folder.
 BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
 # Codes that name a language the site has under another code.
@@ -365,7 +367,7 @@ def check(site, files, read, frozen=()):
         kept = path == newest
         if matches(path, frozen) and not kept:
             continue
-        page = kept or path in OTHER_PAGES or matches(path, PAGE_NAMES) and not matches(path, set_aside)
+        page = kept or matches(path, OTHER_PAGES) or matches(path, PAGE_NAMES) and not matches(path, set_aside)
         if not page and path not in BY_REGION and (not matches(path, LINKING) or matches(path, NO_LINK)):
             continue
         try:

@@ -1,0 +1,137 @@
+// Opens the page in each of its languages, in a real browser, and writes down what it finds:
+//
+//   node languages.mjs URL OUT_DIR [--channel NAME] [--social]
+//
+// The languages are the files of ../texts. Each page is opened by a browser that asks for another
+// language, scans the parcel by itself, is given the picture without a code and a file that is no
+// image, and copies a text. OUT_DIR/languages.json then holds, for each page, its head, its links,
+// its texts, what it said at each step and what did not fit at 1280, 390 and 320 pixels. It judges
+// nothing: scripts/check-demo-page.py --languages does. --social also writes the picture that a
+// shared link shows, one for each language but English. Run it from a project that installed
+// Playwright.
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { clipboard, codesOf, lastScan } from '../../test/page-checks.mjs';
+import { socialCard } from './social.mjs';
+
+const args = process.argv.slice(2);
+const social = args.includes('--social');
+if (social) args.splice(args.indexOf('--social'), 1);
+const at = args.indexOf('--channel');
+const channel = at >= 0 ? args.splice(at, 2)[1] : undefined;
+const [url, out] = args;
+if (!url || !out) {
+  console.error('usage: node languages.mjs URL OUT_DIR [--channel NAME] [--social]');
+  process.exit(2);
+}
+const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
+const here = dirname(fileURLToPath(import.meta.url));
+const texts = join(here, '../texts');
+const languages = await Promise.all((await readdir(texts)).filter((name) => name.endsWith('.json')).sort()
+  .map(async (name) => JSON.parse(await readFile(join(texts, name), 'utf8')).language));
+
+// What the page says of itself: its head, its links and every text a visitor reads or hears.
+const facts = () => {
+  const all = (selector, read) => [...document.querySelectorAll(selector)].map(read);
+  const meta = (name) => document.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.content ?? null;
+  const lines = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const text = node.data.replace(/\s+/g, ' ').trim();
+    if (/\p{L}/u.test(text) && !node.parentElement.closest('script, style, code, pre, textarea, .mono, .search-key')) lines.push(text);
+  }
+  for (const name of ['alt', 'aria-label', 'title', 'placeholder']) lines.push(...all(`[${name}]`, (node) => node.getAttribute(name).trim()).filter((text) => text !== ''));
+  return {
+    lang: document.documentElement.lang, title: document.title, h1: all('h1', (node) => node.textContent.trim()),
+    description: meta('description'), social: { title: meta('og:title'), description: meta('og:description'), locale: meta('og:locale'), url: meta('og:url'), image: meta('og:image'), alt: meta('og:image:alt') },
+    data: all('script[type="application/ld+json"]', (node) => JSON.parse(node.textContent)),
+    canonical: all('link[rel="canonical"]', (node) => node.href),
+    alternates: all('link[rel="alternate"][hreflang]', (node) => [node.hreflang, node.href]),
+    links: all('a[href]', (node) => ({ text: node.textContent.trim(), href: node.href, hreflang: node.getAttribute('hreflang') })),
+    lines: [...new Set(lines)],
+  };
+};
+// What does not fit: the page itself when it scrolls sideways, each text that leaves the window and
+// each box that is narrower than what it holds. A row to swipe may be longer than the window, and a
+// decoded value on a small card ends in dots.
+const misfits = () => {
+  const found = document.documentElement.scrollWidth > window.innerWidth ? [`the page is ${document.documentElement.scrollWidth} px wide`] : [];
+  const apart = '.offstage, .language-button, pre, .steps, [popover]:not(:popover-open), svg, figcaption code';
+  const swiped = (node) => node.closest(apart) !== null || (window.innerWidth < 768 && node.closest('.gallery') !== null);
+  const start = (node) => node.textContent.replace(/\s+/g, ' ').trim().slice(0, 40);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.data.trim() === '' || swiped(node.parentElement)) continue;
+    range.selectNodeContents(node);
+    const { left, right, width } = range.getBoundingClientRect();
+    if (width > 0 && (left < 8 || right > window.innerWidth - 8)) found.push(`text beyond the edge: ${start(node)}`);
+  }
+  for (const node of document.querySelectorAll('header *, main *:not(section), footer *')) {
+    if (swiped(node) || node.querySelector('.gallery, .steps') || getComputedStyle(node).display === 'inline') continue;
+    if (node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 6) found.push(`${node.tagName.toLowerCase()} is too narrow: ${start(node)}`);
+  }
+  return found;
+};
+
+const browser = await chromium.launch({ channel });
+const pages = [];
+try {
+  await mkdir(out, { recursive: true });
+  for (const { tag, folder } of languages) {
+    const opened = new URL(folder === '' ? './' : `${folder}/`, url).href;
+    // A visitor whose browser asks for another language stays on the page that was opened.
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: tag === 'en' ? 'fr-FR' : 'en-US', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.addInitScript(clipboard());
+    const answer = await page.goto(opened);
+    const row = { tag, opened, status: answer.status() };
+    const raw = await answer.text();
+    const scan = await lastScan(page, 0);
+    row.scan = { state: scan.state, summary: scan.summary, codes: scan.report ? codesOf(scan.report) : [] };
+    row.landed = page.url();
+    Object.assign(row, await page.evaluate(facts));
+    row.in_html = [row.title, ...row.h1].every((text) => raw.includes(text.replaceAll('&', '&amp;')));
+
+    await page.click('#detections .card .button:not(a)');
+    await page.waitForFunction(() => document.getElementById('notice').textContent !== '');
+    row.copied = await page.textContent('#notice');
+
+    const count = () => page.evaluate(() => Number(document.getElementById('result').dataset.scan));
+    let before = await count();
+    await page.click('.gallery [data-picture="coffee"]');
+    const none = await lastScan(page, before);
+    row.none = { state: none.state, summary: none.summary, next: await page.evaluate(() => document.getElementById('result').innerText) };
+    before = await count();
+    await page.setInputFiles('#file', { name: 'notes.png', mimeType: 'image/png', buffer: Buffer.from('no image here') });
+    const refused = await lastScan(page, before);
+    row.refused = { state: refused.state, summary: refused.summary };
+
+    // The menu of languages, from the keyboard alone.
+    await page.focus('.language-button');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.getElementById('languages').matches(':popover-open'), null, { timeout: 5000 });
+    await page.keyboard.press('Tab');
+    row.menu = await page.evaluate(() => ({ reached: document.activeElement.closest('#languages') !== null,
+      links: [...document.querySelectorAll('#languages a')].map((node) => ({ text: node.textContent.trim(), lang: node.lang, href: node.href, current: node.getAttribute('aria-current') })) }));
+    await page.keyboard.press('Escape');
+
+    row.misfits = {};
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(150);
+      row.misfits[width] = await page.evaluate(misfits);
+    }
+    await context.close();
+    pages.push(row);
+    console.log(`${tag}  ${row.scan.summary} | ${row.none.summary} | ${row.copied}`);
+    if (social && folder !== '') await socialCard(browser, opened, join(out, `social-card-${folder}.jpg`));
+  }
+  await writeFile(join(out, 'languages.json'), `${JSON.stringify({ site: url, pages }, null, 1)}\n`);
+} finally {
+  await browser.close();
+}

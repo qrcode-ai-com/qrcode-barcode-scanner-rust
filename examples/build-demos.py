@@ -6,11 +6,14 @@
   build-demos.py --crops   cut the pictures of the formats section again (needs ImageMagick)
 
 examples/web-vite is a folder a hosted editor imports alone, and the CodePen demo is three files
-without a build step. Both show the same page, so one source feeds both:
+without a build step. Both show the same page, so one source feeds both. The site has it in several
+languages, whose texts are in examples/web-vite/texts: what is written here in its index.html is the
+place of a text, {{pictures.parcel.alt}}, and the CodePen demo gets the English texts.
 
   docs/assets/scenes            the pictures and scenes.json, which says what each one is
     -> examples/web-vite/public/scenes/DATE, a copy, and that folder in the addresses of both pages
     -> the gallery of examples/web-vite/index.html, with the hue each picture gives the page
+    -> what each picture holds, with the exact text of its codes
     -> its formats section: one code of the pictures per family, with the text it holds
   docs/assets/readme/objects    the picture without a code, the last of the gallery
     -> the same folder and the same gallery, under the name coffee
@@ -18,8 +21,8 @@ without a build step. Both show the same page, so one source feeds both:
     -> examples/web-vite/public/marks, a copy
   examples/web-vite             the shared page
     -> examples/codepen/style.css: src/style.css
-    -> examples/codepen/script.js: src/outlines.js, src/colour.js and src/page.js, joined to the
-       loader of examples/codepen/src/engine.js
+    -> examples/codepen/script.js: src/outlines.js, src/colour.js, src/page.js and the English texts
+       they say, joined to the loader of examples/codepen/src/engine.js
     -> examples/codepen/index.html: the header and the scanner between the two `shared` comments
 
 The site of examples/web-vite serves the pictures to the CodePen demo too, and a Pen keeps the
@@ -52,28 +55,19 @@ SCENE_SETS = {
 *FROZEN, CURRENT = SCENE_SETS
 MARKS = ("mark-lang-go", "mark-lang-nodejs", "mark-lang-php", "mark-lang-python", "mark-lang-rust", "mark-terminal")
 
-# One family of formats per row: its name, its formats, and the code that shows it. The code is
-# (picture, format in the report, name of the format, crop as WIDTHxHEIGHT+X+Y, what the crop shows).
+# One family of formats per row: its key in the texts, and the code that shows it as
+# (picture, format in the report, crop as WIDTHxHEIGHT+X+Y).
 FAMILIES = (
-    ("QR", "QR Code, Micro QR, rectangular Micro QR (rMQR)",
-     ("parcel", "qr_code", "QR Code", "480x360+610+225", "The QR code of the parcel label")),
-    ("Matrix and stacked", "Data Matrix, Aztec, PDF417, MaxiCode",
-     ("skincare", "data_matrix", "Data Matrix", "320x240+168+636", "The Data Matrix of a cream carton")),
-    ("Retail", "EAN-13, EAN-8, UPC-A, UPC-E",
-     ("drink", "ean13", "EAN-13", "500x375+760+380", "The barcode of a drink can")),
-    ("Other barcodes", "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, "
-     "GS1 DataBar Expanded, Telepen",
-     ("parcel", "code128", "Code 128", "620x465+250+420", "The barcode of the parcel label")),
+    ("qr", ("parcel", "qr_code", "480x360+610+225")),
+    ("matrix", ("skincare", "data_matrix", "320x240+168+636")),
+    ("retail", ("drink", "ean13", "500x375+760+380")),
+    ("other", ("parcel", "code128", "620x465+250+420")),
 )
 CROP = (640, 480)
-# The word under a picture of the gallery, where the name of its file is not that word.
-LABELS = {"cafe": "Café"}
-# How a sentence names it, where its label is too short for that: "in the boarding pass picture".
-WORDS = {"boarding": "boarding pass"}
 # The last picture of the gallery holds no code, so that a visitor sees that answer too. It is not one
 # of docs/assets/scenes, where every picture holds one.
 OBJECTS = ROOT / "docs/assets/readme/objects"
-WITHOUT_CODE = {"name": "coffee", "label": "No code", "word": "coffee", "dominant_color": "#c96a24",
+WITHOUT_CODE = {"name": "coffee", "dominant_color": "#c96a24",
                 "source": "coffee-without-code", "codes": [],
                 "alt": "A flat white and a croissant on a sunny cafe table, with no code in the picture."}
 
@@ -119,8 +113,6 @@ def scenes_of(folder):
     scenes = data["scenes"] if isinstance(data, dict) else data
     for scene in scenes:
         scene["hue"], scene["chroma"] = oklch(scene["dominant_color"])
-        scene["label"] = LABELS.get(scene["name"], scene["name"].capitalize())
-        scene["word"] = WORDS.get(scene["name"], scene["label"].lower())
     # The picture the acceptance driver's two values are on is the one the page opens with.
     return sorted(scenes, key=lambda scene: scene["name"] != "parcel")
 
@@ -138,12 +130,27 @@ def without_code():
 def gallery(scenes):
     rows = []
     for scene in scenes:
-        said = {key: html.escape(str(scene[key]), quote=True) for key in ("name", "label", "word", "alt")}
+        name = scene["name"]
         rows.append(
-            f'      <button type="button" class="picture" data-picture="{said["name"]}" data-title="{said["word"]}"\n'
-            f'        data-hue="{scene["hue"]}" data-chroma="{scene["chroma"]}" data-alt="{said["alt"]}"\n'
+            f'      <button type="button" class="picture" data-picture="{name}" data-name="{{{{pictures.{name}.name}}}}"\n'
+            f'        data-hue="{scene["hue"]}" data-chroma="{scene["chroma"]}" data-alt="{{{{pictures.{name}.alt}}}}"\n'
             f'        data-sha256="{scene["image"]["sha256"]}" aria-pressed="false">\n'
-            f'        <img src="/scenes/{CURRENT}/{said["name"]}-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{said["label"]}</span></button>')
+            f'        <img src="/scenes/{CURRENT}/{name}-thumb.webp" alt="" width="480" height="320" decoding="async"><span>{{{{pictures.{name}.label}}}}</span></button>')
+    return "\n".join(rows)
+
+
+def samples(scenes):
+    """What each picture holds: what it shows, then the format and the exact text of each code."""
+    rows = []
+    for scene in scenes:
+        name = scene["name"]
+        held = "".join(f'<li><span>{{{{script.formats.{code["symbology"]}}}}}</span> <code>{html.escape(code["text"], quote=False)}</code></li>'
+                       for code in scene["codes"]) or "<li><span>{{script.none}}</span></li>"
+        rows.append(
+            f'      <li><button type="button" class="again" data-scan-picture="{name}" aria-label="{{{{script.next.scan name=pictures.{name}.name}}}}">'
+            f'<img src="/scenes/{CURRENT}/{name}-thumb.webp" alt="" width="480" height="320" loading="lazy"></button>\n'
+            f'        <div><h3>{{{{pictures.{name}.label}}}}</h3><p>{{{{pictures.{name}.about}}}}</p>'
+            f'<ul>{held}</ul></div></li>')
     return "\n".join(rows)
 
 
@@ -155,14 +162,14 @@ def families(scenes):
     """The formats section. The text under each picture is the one scenes.json says the code holds."""
     held = {(scene["name"], code["symbology"]): code["text"] for scene in scenes for code in scene["codes"]}
     rows = []
-    for family, formats, shown in FAMILIES:
-        scene, symbology, name, _, alt = shown
+    for family, shown in FAMILIES:
+        scene, symbology, _ = shown
         text = html.escape(held[scene, symbology], quote=False)
         rows.append(
             f'      <li>\n        <figure data-scene="{scene}" data-symbology="{symbology}">'
-            f'<img src="/found/{crop_name(shown)}" alt="{html.escape(alt, quote=True)}" width="{CROP[0]}" height="{CROP[1]}" loading="lazy">\n'
-            f'          <figcaption>{name} <code>{text}</code></figcaption></figure>\n'
-            f'        <h3>{family}</h3><p>{formats}</p></li>')
+            f'<img src="/found/{crop_name(shown)}" alt="{{{{families.{family}.alt}}}}" width="{CROP[0]}" height="{CROP[1]}" loading="lazy">\n'
+            f'          <figcaption>{{{{script.formats.{symbology}}}}} <code>{text}</code></figcaption></figure>\n'
+            f'        <h3>{{{{families.{family}.name}}}}</h3><p>{{{{families.{family}.formats}}}}</p></li>')
     return "\n".join(rows)
 
 
@@ -170,7 +177,7 @@ def cut_crops(folder):
     for *_, shown in FAMILIES:
         target = SITE / "public/found" / crop_name(shown)
         target.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["magick", str(folder / f"{shown[0]}.jpg"), "-crop", shown[3], "+repage",
+        subprocess.run(["magick", str(folder / f"{shown[0]}.jpg"), "-crop", shown[2], "+repage",
                         "-resize", f"{CROP[0]}x{CROP[1]}!", "-strip", "-quality", "82", str(target)], check=True)
         print(f"cut   {target.relative_to(ROOT)}")
 
@@ -185,11 +192,13 @@ def between(text, name, content, where):
 
 def site_page(scenes):
     text = (SITE / "index.html").read_text(encoding="utf-8")
-    first = scenes[0]
+    first = scenes[0]["name"]
+    every = [*scenes, without_code()[0]]
     text = between(text, "first-picture",
-                   f'        <img id="preview-image" src="/scenes/{CURRENT}/{first["name"]}.jpg" width="1500" height="1000" '
-                   f'fetchpriority="high" alt="{html.escape(first["alt"], quote=True)}">', "examples/web-vite/index.html")
-    text = between(text, "gallery", gallery([*scenes, without_code()[0]]), "examples/web-vite/index.html")
+                   f'        <img id="preview-image" src="/scenes/{CURRENT}/{first}.jpg" width="1500" height="1000" '
+                   f'fetchpriority="high" alt="{{{{pictures.{first}.alt}}}}">', "examples/web-vite/index.html")
+    text = between(text, "gallery", gallery(every), "examples/web-vite/index.html")
+    text = between(text, "samples", samples(every), "examples/web-vite/index.html")
     text = between(text, "families", families(scenes), "examples/web-vite/index.html")
     return dated(text, "examples/web-vite/index.html")
 
@@ -203,10 +212,40 @@ def style_sheet(scenes):
     return text
 
 
-def pen_page(site):
-    """The Pen's page: its own text around the shared header and scanner. A Pen has no folder for
-    pictures, so script.js gives each one its address, and the logo travels in the page."""
+def english(scenes):
+    """The English texts of the page. The description of each picture is the one of scenes.json."""
+    texts = json.loads((SITE / "texts/en.json").read_text(encoding="utf-8"))
+    for scene in scenes:
+        if texts["pictures"].get(scene["name"], {}).get("alt") != scene["alt"]:
+            raise SystemExit(f"examples/web-vite/texts/en.json must describe the {scene['name']} picture as its source does: {scene['alt']}")
+    return texts
+
+
+def in_english(text, texts):
+    """The part of the page that the Pen shares, with its English texts, as examples/web-vite/pages.js
+    fills it in: [label](key) is a link of the texts or of addresses.json."""
+    links = {**json.loads((SITE / "addresses.json").read_text(encoding="utf-8")), **texts["links"]}
+
+    def said(found):
+        value = texts
+        for key in found.group(1).split("."):
+            value = value[int(key)] if isinstance(value, list) else value[key]
+        return re.sub(r"\[([^\]]+)\]\((\w+)\)", lambda link: f'<a href="{links[link.group(2)]}" rel="noopener" target="_blank">{link.group(1)}</a>',
+                      html.escape(value, quote=False).replace('"', "&quot;"))
+
+    text = re.sub(r"\{\{([\w.]+)\}\}", said, text)
+    if "{{" in text:
+        raise SystemExit("the shared part of examples/web-vite/index.html holds a block that only pages.js can write")
+    return text
+
+
+def pen_page(site, texts):
+    """The Pen's page: its own text around the shared header and scanner, in English. A Pen has no
+    folder for pictures, so script.js gives each one its address, and the logo travels in the page."""
     shared = re.search(r"<!-- shared:.*?-->\n(.*?)<!-- /shared -->", site, re.S).group(1)
+    # The Pen has no page in another language to lead to.
+    shared = re.sub(r"[ \t]*<!-- languages -->.*?<!-- /languages -->\n", "", shared, flags=re.S)
+    shared = in_english(shared, texts)
     logo = base64.b64encode((SITE / "public/logo.png").read_bytes()).decode("ascii")
     shared = shared.replace('src="/logo.png"', f'src="data:image/png;base64,{logo}"')
     shared = re.sub(r'<img (id="preview-image" )?src="/scenes/[^"]+"', lambda found: f'<img {found.group(1) or ""}crossorigin="anonymous"', shared)
@@ -214,9 +253,9 @@ def pen_page(site):
     return between((PEN / "index.html").read_text(encoding="utf-8"), "shared", shared, "examples/codepen/index.html")
 
 
-def pen_script(engine):
+def pen_script(engine, texts):
     """One classic script: the loader, then the modules of the shared page without their import and
-    export words, each as it is in examples/web-vite/src."""
+    export words, each as it is in examples/web-vite/src, and the English texts they say."""
     parts = []
     for name in ("outlines.js", "colour.js", "page.js"):
         code = (SITE / "src" / name).read_text(encoding="utf-8")
@@ -230,11 +269,14 @@ def pen_script(engine):
     parts[1:] = [part.replace("const SVG = 'http://www.w3.org/2000/svg';\n\n", "") for part in parts[1:]]
     if engine.count("// shared page") != 1:
         raise SystemExit("examples/codepen/src/engine.js must hold the place of the shared page once")
+    said = json.dumps(texts["script"], ensure_ascii=False, indent=2)
+    parts.append(f"// What the page says: `script` in examples/web-vite/texts/en.json.\nconst WORDS = {said};")
     return engine.replace("// shared page", "\n\n".join(parts))
 
 
 def outputs():
     scenes = scenes_of(SCENES)
+    texts = english([*scenes, without_code()[0]])
     pictures = {name: (SCENES / name).read_bytes() for scene in scenes
                 for name in (f"{scene['name']}.jpg", f"{scene['name']}-thumb.webp")}
     pictures.update(without_code()[1])
@@ -248,14 +290,12 @@ def outputs():
     site = site_page(scenes)
     files[SITE / "index.html"] = site.encode("utf-8")
     files[SITE / "src/style.css"] = files[PEN / "style.css"] = style_sheet(scenes).encode("utf-8")
-    main = dated((SITE / "src/main.js").read_text(encoding="utf-8"), "examples/web-vite/src/main.js")
-    files[SITE / "src/main.js"] = main.encode("utf-8")
     engine = dated((PEN / "src/engine.js").read_text(encoding="utf-8"), "examples/codepen/src/engine.js")
     if f"'{PUBLISHED}{CURRENT}/'" not in engine:
         raise SystemExit(f"examples/codepen/src/engine.js must take its pictures from {PUBLISHED}")
     files[PEN / "src/engine.js"] = engine.encode("utf-8")
-    files[PEN / "script.js"] = pen_script(engine).encode("utf-8")
-    files[PEN / "index.html"] = pen_page(site).encode("utf-8")
+    files[PEN / "script.js"] = pen_script(engine, texts).encode("utf-8")
+    files[PEN / "index.html"] = pen_page(site, texts).encode("utf-8")
     return files
 
 

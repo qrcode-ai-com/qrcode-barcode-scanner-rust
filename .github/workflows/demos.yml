@@ -130,6 +130,27 @@ jobs:
           (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/page.mjs" \
             http://localhost:4173/ "$image" "$GITHUB_WORKSPACE/examples/web-vite/vite.config.js" \
             "$RUNNER_TEMP/reports" --channel chrome)
+          # Then the page in each of its languages: every one scans, says it in its own words, and
+          # names the others.
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/languages.mjs" \
+            http://localhost:4173/ "$RUNNER_TEMP/reports" --channel chrome)
+          python3 scripts/check-demo-page.py --languages "$RUNNER_TEMP/reports/languages.json" --example examples/web-vite
+      # A host that serves the page from a folder it does not name, as a hosted Space does, gets the
+      # same pages with relative addresses.
+      - name: The pages work from any folder
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          (cd examples/web-vite && npm run build -- --base ./ --outDir "$site/any/folder" --emptyOutDir)
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory "$site" >"$RUNNER_TEMP/folder.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:4174/any/folder/; then break; fi
+            if [ "$attempt" = 60 ]; then cat "$RUNNER_TEMP/folder.log"; exit 1; fi
+            sleep 0.5
+          done
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/languages.mjs" \
+            http://127.0.0.1:4174/any/folder/ "$RUNNER_TEMP/reports/folder" --channel chrome)
+          python3 scripts/check-demo-page.py --languages "$RUNNER_TEMP/reports/folder/languages.json" --example examples/web-vite
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

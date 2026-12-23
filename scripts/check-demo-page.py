@@ -3,6 +3,7 @@
 
   check-demo-page.py PAGE_JSON [--example DIR] [--version X.Y.Z] [--wasm-sha256 HEX]
       [--page-key KEY] [--in-frame] [--ten-links]
+  check-demo-page.py --languages LANGUAGES_JSON --example DIR
   check-demo-page.py --self-test
 
 distribution/acceptance/drivers/web-page.mjs opens a page, scans through it and writes page.json:
@@ -25,18 +26,37 @@ the module installed in its node_modules. --version, --wasm-sha256 and --page-ke
 directly, for a page whose source is not on this machine. --in-frame also requires that the page was found in a
 frame of the address that was opened, as a preview is on a hosted editor.
 
+--languages judges a page that exists in several languages, from the languages.json that
+examples/web-vite/test/languages.mjs wrote: one row per page, next to the texts of the example
+(texts/TAG.json) and the codes that docs/assets/scenes/scenes.json states for the parcel. Each page
+must be there, stay where it was opened, and be in its language: its head, what it says after a scan,
+when there is no code, when a file is refused and when a text is copied. It names its own canonical
+address and the same alternates as every other page, both ways, with English as x-default. Its links
+to qrcode-ai.com are those of its language and of no other. Nothing is cut at three widths.
+
 Stdlib only. Exit 0 when the page passes, 1 when it does not, 2 for usage or a missing input.
 """
 import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
 SITE = "https://qrcode-ai.com/en-US"
 SITE_PAGES = pathlib.Path(__file__).resolve().with_name("site-pages.json")
 GUIDE = f"{SITE}/qr-code-scanner/"
+DEMO = "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"
+SCENES = pathlib.Path(__file__).resolve().parent.parent / "docs/assets/scenes/scenes.json"
+# What a page in any language writes as the English one does: names, and the three words that the
+# scanner's own interface takes.
+SAME_IN_EVERY_LANGUAGE = {
+    "QR Code & Barcode Scanner", "QR Code AI", "Node.js", "Python", "Rust", "Go", "PHP", "JavaScript",
+    "ChatGPT", "Claude", "Gemini", "Grok", "Perplexity", "Copilot", "DeepSeek", "Meta AI", "Qwen",
+    "frame", "fast", "full",
+}
+ENGLISH = re.compile(r"\b(the|and|of|to|is|are|your|you|with|from|for|this|it|in|on|or|not|a|an)\b")
 
 
 def links_of(page_key):
@@ -90,6 +110,114 @@ def judge(page, version, wasm_sha256, page_key, in_frame=False, ten_links=False)
     return problems
 
 
+def parts_of(value):
+    """Every piece of text of a language file, cut where the page puts a link or code."""
+    if isinstance(value, dict):
+        return set().union(*map(parts_of, value.values()), set())
+    if isinstance(value, list):
+        return set().union(*map(parts_of, value), set())
+    pieces = re.split(r"\[|\]\([^)]*\)|`", str(value))
+    return {" ".join(piece.split()) for piece in pieces} - {""}
+
+
+def judge_languages(rows, texts, codes):
+    """The problems of the pages in several languages, as text; none when they all pass.
+
+    rows   the pages of languages.json
+    texts  the language files of the example, by tag
+    codes  what the parcel holds, as symbology:text, sorted
+    """
+    problems = []
+    pages = {row.get("tag"): row for row in rows}
+    address = {tag: DEMO + (f"{one['language']['folder']}/" if one["language"]["folder"] else "")
+               for tag, one in texts.items()}
+    for tag in sorted(set(texts) ^ set(pages)):
+        problems.append(f"{tag}: {'the page was not opened' if tag in texts else 'no text file is for this page'}")
+    english = set(pages.get("en", {}).get("lines", []))
+    for tag, row in pages.items():
+        if tag not in texts:
+            continue
+        said, script = texts[tag], texts[tag]["script"]
+
+        def expect(ok, what):
+            if not ok:
+                problems.append(f"{tag}: {what}")
+
+        expect(row["status"] == 200 and row["landed"] == row["opened"],
+               f"opened {row['opened']}, answered {row['status']} at {row['landed']}")
+        # The head, and the structured data.
+        expect(row["lang"] == tag, f"the page says its language is {row['lang']!r}")
+        expect(row["in_html"], "its title and its heading are not in the HTML before a script runs")
+        for name, shown, text in (("title", row["title"], said["meta"]["title"]), ("heading", row["h1"], [said["intro"]["title"]]),
+                                  ("description", row["description"], said["meta"]["description"]),
+                                  ("shared title", row["social"]["title"], said["intro"]["title"]),
+                                  ("shared description", row["social"]["description"], said["meta"]["share"]),
+                                  ("shared picture's text", row["social"]["alt"], said["meta"]["image"]),
+                                  ("shared language", row["social"]["locale"], said["language"]["og"])):
+            expect(shown == text, f"the {name} is {shown!r}, not the text of its language")
+        graph = [one for data in row["data"] for one in data.get("@graph", [data])]
+        expect(graph and all(one.get("inLanguage") == tag for one in graph), "its structured data names another language")
+        questions = [one["name"] for part in graph for one in part.get("mainEntity", [])]
+        expect(questions == [one["question"] for one in said["questions"]["list"]], "its structured questions are not those of its language")
+        # The addresses, both ways.
+        expect(row["canonical"] == [address[tag]] and row["social"]["url"] == address[tag],
+               f"the canonical address is {row['canonical']}, not {address[tag]}")
+        alternates = dict(map(tuple, row["alternates"]))
+        expect(len(alternates) == len(row["alternates"]), "an alternate is named twice")
+        expect(alternates.pop("x-default", None) == address.get("en"), "x-default is not the English page")
+        for other in sorted(set(texts) | set(alternates)):
+            back = dict(map(tuple, pages.get(other, {}).get("alternates", [])))
+            expect(other in texts and alternates.get(other) == address.get(other),
+                   f"its alternate for {other} is {alternates.get(other)}")
+            expect(back.get(tag) == address[tag], f"hreflang goes one way: the page in {other} does not name this one")
+        # The links to QR Code AI.
+        ours = [link["href"] for link in row["links"] if re.match(r"https://(www\.)?qrcode-ai\.com(/|$)", link["href"])]
+        home = f"https://qrcode-ai.com/{said['language']['site']}"
+        for href in sorted(set(ours)):
+            expect(href == home or href.startswith(f"{home}/"), f"a link leads to another language of QR Code AI: {href}")
+        for key, href in said["links"].items():
+            expect(href in ours, f"no link to {key}, {href}")
+        # The words: a text of the English page is there only when the language writes it the same.
+        if tag != "en":
+            own = parts_of(said) | SAME_IN_EVERY_LANGUAGE | {one["language"]["name"] for one in texts.values()}
+            for line in row["lines"]:
+                sentence = len(line.split()) > 3 and ENGLISH.search(line)
+                if line in english and (line not in own or sentence):
+                    expect(False, f"not translated: {line!r}")
+        # What it says while it runs.
+        category = "other" if "one" not in script["found"] or len(codes) > 1 else "one"
+        found = script["found"][category].replace("{count}", str(len(codes)))
+        expect(row["scan"]["state"] == "result" and row["scan"]["codes"] == codes, f"the parcel gave {row['scan']['codes']}, not {codes}")
+        expect(row["scan"]["summary"].startswith(found), f"after a scan it says {row['scan']['summary']!r}, not {found!r}")
+        expect(row["none"]["state"] == "empty" and row["none"]["summary"].startswith(script["none"]),
+               f"without a code it says {row['none']['summary']!r}, not {script['none']!r}")
+        refusal = script["refused"] + " " + script["refusals"]["QRS-001"].replace("{name}", "notes.png").replace("{code}", "QRS-001")
+        expect(row["refused"]["state"] == "error" and row["refused"]["summary"] == refusal,
+               f"it refuses a file with {row['refused']['summary']!r}, not {refusal!r}")
+        copied = script["saidCopied"]["code"].replace("{number}", "1")
+        expect(row["copied"] == copied, f"after a copy it says {row['copied']!r}, not {copied!r}")
+        # The menu of languages, and the room for the words.
+        listed = [(link["text"], link["lang"], link["current"] == "page") for link in row["menu"]["links"]]
+        expect(row["menu"]["reached"] and sorted(listed) == sorted((one["language"]["name"], other, other == tag) for other, one in texts.items()),
+               f"the menu of languages holds {listed}")
+        for width, cut in row["misfits"].items():
+            for what in cut:
+                expect(False, f"{width} px wide: {what}")
+    return problems
+
+
+def language_inputs(example):
+    """The texts of an example by tag, and the codes that the parcel holds."""
+    texts = {}
+    for path in sorted((pathlib.Path(example) / "texts").glob("*.json")):
+        texts[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+    if "en" not in texts or len(texts) < 2:
+        raise ValueError(f"{example}/texts holds no page in another language than English")
+    scenes = json.loads(SCENES.read_text(encoding="utf-8"))["scenes"]
+    parcel = next(one for one in scenes if one["name"] == "parcel")
+    return texts, sorted(f"{code['symbology']}:{code['text']}" for code in parcel["codes"])
+
+
 def expected(args):
     """(version, wasm sha256, page key) from the options; raises ValueError with what is missing."""
     version, digest, page_key = args.version, args.wasm_sha256, args.page_key
@@ -105,6 +233,72 @@ def expected(args):
     if not version or not digest or not page_key:
         raise ValueError("give --example DIR, or --version, --wasm-sha256 and --page-key")
     return version, digest, page_key
+
+
+def self_test_languages():
+    """The pages in three languages that pass, then each fault that must be refused."""
+    def text_file(tag, folder, name, site, word):
+        return {"language": {"tag": tag, "folder": folder, "name": name, "site": site, "og": tag, "label": word},
+                "links": {"home": f"https://qrcode-ai.com/{site}", "qr_scanner": f"https://qrcode-ai.com/{site}/{word}"},
+                "meta": {"title": f"{word} title", "description": f"{word} description", "share": f"{word} share", "image": f"{word} image"},
+                "intro": {"title": f"{word} heading"}, "questions": {"list": [{"question": f"{word} question", "answer": f"{word} answer"}]},
+                "script": {"found": {"one": f"{{count}} {word}", "other": f"{{count}} {word}s"}, "none": f"{word} none", "refused": f"{word} refused",
+                           "refusals": {"QRS-001": f"{word} {{name}} ({{code}})"}, "saidCopied": {"code": f"{word} copied {{number}}"}}}
+
+    texts = {"en": text_file("en", "", "English", "en-US", "scan"), "fr": text_file("fr", "fr", "Français", "fr-FR", "lecture"),
+             "pt-BR": text_file("pt-BR", "pt-br", "Português", "pt-BR", "leitura")}
+    codes = ["code128:A", "qr_code:B"]
+    address = {tag: DEMO + (f"{one['language']['folder']}/" if one["language"]["folder"] else "") for tag, one in texts.items()}
+
+    def rows():
+        made = []
+        for tag, one in texts.items():
+            word = one["language"]["label"]
+            made.append({
+                "tag": tag, "opened": address[tag], "landed": address[tag], "status": 200, "lang": tag, "in_html": True,
+                "title": f"{word} title", "h1": [f"{word} heading"], "description": f"{word} description",
+                "social": {"title": f"{word} heading", "description": f"{word} share", "locale": tag, "url": address[tag], "alt": f"{word} image"},
+                "data": [{"@graph": [{"inLanguage": tag, "mainEntity": [{"name": f"{word} question"}]}]}],
+                "canonical": [address[tag]], "alternates": [*map(list, address.items()), ["x-default", DEMO]],
+                "links": [{"href": href} for href in one["links"].values()], "lines": [f"{word} title", "Python", "English"],
+                "scan": {"state": "result", "summary": f"2 {word}s", "codes": codes}, "none": {"state": "empty", "summary": f"{word} none"},
+                "refused": {"state": "error", "summary": f"{word} refused {word} notes.png (QRS-001)"}, "copied": f"{word} copied 1",
+                "menu": {"reached": True, "links": [{"text": other["language"]["name"], "lang": name, "current": "page" if name == tag else None}
+                                                    for name, other in texts.items()]},
+                "misfits": {"390": []}})
+        return made
+
+    cases = (
+        ("good", lambda made: None, None),
+        ("missing-translation", lambda made: made.pop(1), "fr: the page was not opened"),
+        ("english-title", lambda made: made[1].update(title="scan title"), "fr: the title is 'scan title'"),
+        ("english-line", lambda made: made[1]["lines"].append("scan title"), "fr: not translated: 'scan title'"),
+        ("english-words", lambda made: [one["lines"].append("Scan the code of the box") for one in made], "fr: not translated: 'Scan the code"),
+        ("english-lang", lambda made: made[2].update(lang="en"), "pt-BR: the page says its language is 'en'"),
+        ("one-way-hreflang", lambda made: made[2]["alternates"].pop(1), "fr: hreflang goes one way: the page in pt-BR"),
+        ("other-alternate", lambda made: made[0]["alternates"][1].__setitem__(1, address["pt-BR"]), "en: its alternate for fr is"),
+        ("no-default", lambda made: made[1]["alternates"].pop(), "fr: x-default is not the English page"),
+        ("english-canonical", lambda made: made[1].update(canonical=[DEMO]), "fr: the canonical address is"),
+        ("link-to-english", lambda made: made[1]["links"].append({"href": f"{SITE}/qr-code-scanner"}), "fr: a link leads to another language of QR Code AI"),
+        ("link-without-language", lambda made: made[1]["links"].append({"href": "https://qrcode-ai.com/"}), "fr: a link leads to another language of QR Code AI"),
+        ("missing-link", lambda made: made[2]["links"].pop(), "pt-BR: no link to qr_scanner"),
+        ("sent-away", lambda made: made[0].update(landed=address["fr"]), "en: opened"),
+        ("wrong-code", lambda made: made[1]["scan"].update(codes=["qr_code:B"]), "fr: the parcel gave"),
+        ("english-result", lambda made: made[1]["scan"].update(summary="2 scans"), "fr: after a scan it says"),
+        ("english-none", lambda made: made[1]["none"].update(summary="scan none"), "fr: without a code it says"),
+        ("english-refusal", lambda made: made[1]["refused"].update(summary="scan refused"), "fr: it refuses a file with"),
+        ("english-copy", lambda made: made[1].update(copied="scan copied 1"), "fr: after a copy it says"),
+        ("menu", lambda made: made[1]["menu"]["links"].pop(), "fr: the menu of languages holds"),
+        ("cut", lambda made: made[2]["misfits"]["390"].append("p is too narrow"), "pt-BR: 390 px wide: p is too narrow"),
+    )
+    failures = []
+    for name, change, needle in cases:
+        made = json.loads(json.dumps(rows()))
+        change(made)
+        problems = judge_languages(made, texts, codes)
+        if (needle is None) != (not problems) or (needle and not any(needle in row for row in problems)):
+            failures.append(f"languages {name}: {problems}")
+    return failures, len(cases)
 
 
 def self_test():
@@ -153,9 +347,11 @@ def self_test():
         issues = judge(dict(joomla, links=links), "9.9.9", "ab" * 32, "integrations/joomla")
         if valid == bool(issues):
             failures.append(f"Joomla {label}: {issues}")
+    more, count = self_test_languages()
+    failures += more
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (21 pages)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (21 pages, {count} sets of languages)")
     return 1 if failures else 0
 
 
@@ -169,13 +365,27 @@ def main(argv=None):
     parser.add_argument("--in-frame", action="store_true", help="the page must sit in a frame of the opened address")
     parser.add_argument("--ten-links", action="store_true",
                         help="also require the two app pages, the QR code for a link and the Code 128 barcode")
+    parser.add_argument("--languages", action="store_true",
+                        help="the file is the languages.json of a page in several languages")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
-    if not args.page:
+    if not args.page or (args.languages and not args.example):
         parser.print_usage(sys.stderr)
         return 2
+    if args.languages:
+        try:
+            rows = json.loads(pathlib.Path(args.page).read_text(encoding="utf-8"))["pages"]
+            texts, codes = language_inputs(args.example)
+        except (OSError, ValueError, KeyError, StopIteration) as error:
+            print(f"check-demo-page: {error}", file=sys.stderr)
+            return 2
+        problems = judge_languages(rows, texts, codes)
+        for problem in problems:
+            print(f"FAILED · {problem}", file=sys.stderr)
+        print(f"{'FAILED' if problems else 'ok'}    {len(rows)} pages: {', '.join(row['tag'] for row in rows)}")
+        return 1 if problems else 0
     try:
         page = json.loads(pathlib.Path(args.page).read_text(encoding="utf-8"))
         version, digest, page_key = expected(args)

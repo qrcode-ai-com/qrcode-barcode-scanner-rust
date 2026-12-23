@@ -183,7 +183,7 @@
   function start() {
     const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
     showPackage();
-    startPage({ engine: loadEngine(), pictureUrl });
+    startPage({ engine: loadEngine(), pictureUrl, words: WORDS, language: 'en' });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

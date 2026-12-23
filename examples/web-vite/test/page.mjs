@@ -11,6 +11,7 @@
 //   4. Each picture has its size and its alternative text; those under the scanner load late.
 //   5. The formats section shows codes that the scanner reads in those pictures.
 //   6. What is long is folded on a phone and whole in a wide window.
+// This is the English page: languages.mjs opens the page in every language.
 // It writes preview.png, preview-dark.png and social-card.jpg to OUT_DIR: the pictures of the README and
 // the one a shared link shows. Run it from a project that installed Playwright.
 import { mkdir, readFile } from 'node:fs/promises';
@@ -18,6 +19,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lastScan, sharedChecks } from '../../test/page-checks.mjs';
+import { socialCard } from './social.mjs';
 
 const args = process.argv.slice(2);
 const option = (name) => {
@@ -39,20 +41,6 @@ const check = (ok, what) => {
   if (!ok) failures.push(what);
 };
 const browser = await chromium.launch({ channel });
-// The page as a shared link shows it, 1200 x 630: its name, its title, a picture and what was read in
-// it, large enough for a small preview. The menu, the gallery and the settings are left out.
-const SOCIAL = `
-  #menu, .menu-button, .choose, .gallery, .profile, .more-of-the-scan, .reading, footer, .quality, #summary { display: none !important; }
-  :root { --stage: 24.75rem; }
-  .lit-by-picture { min-height: 100vh; }
-  .site, main { max-width: none; padding-inline: 3rem; }
-  .site { padding-block: 1.75rem 0; }
-  .brand { font-size: 1.25rem; } .brand span span { font-size: 1.0625rem; } .brand img { width: 3.25rem; height: 3.25rem; }
-  .intro { padding-block: 0.75rem 1.125rem; } .intro p { display: none; }
-  h1 { font-size: 3.375rem !important; }
-  .scanner { grid-template: "stage result" auto / calc(var(--stage) * 1.5) minmax(0, 1fr); }
-  .cards { margin-top: 0; gap: 1rem; } .card { padding: 1.25rem; } .card h3 { font-size: 1.375rem; } .symbology { font-size: 1.0625rem; }
-  .value { font-size: 1.375rem; } .card .button { font-size: 1.125rem; }`;
 const squeeze = (value) => value.replace(/\s+/g, ' ').trim();
 
 try {
@@ -78,16 +66,7 @@ try {
     await context.close();
   }
 
-  {
-    const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce' });
-    const page = await context.newPage();
-    await page.goto(url);
-    await lastScan(page, 0);
-    await page.addStyleTag({ content: SOCIAL });
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: join(out, 'social-card.jpg'), type: 'jpeg', quality: 90 });
-    await context.close();
-  }
+  await socialCard(browser, url, join(out, 'social-card.jpg'));
 
   // 2 to 4. The HTML as a crawler that runs no script gets it.
   {

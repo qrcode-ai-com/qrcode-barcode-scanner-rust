@@ -106,6 +106,14 @@ class Language(unittest.TestCase):
             self.assertEqual(problems(path, good), [])
             self.assertEqual(len(problems(path, good.replace("fr-FR\": {", "de-DE\": {"))), 1)
 
+    def test_the_texts_of_the_browser_demo_name_their_language(self):
+        path = "examples/web-vite/texts/fr.json"
+        self.assertEqual(problems(path, json.dumps({"links": FR})), [])
+        self.assertEqual(problems(path, json.dumps({"links": FR, "answer": EN["qr_scanner"]})),
+                         [f"language: {EN['qr_scanner']} is in en-US, the text is for fr-CA or fr-FR"])
+        self.assertEqual(problems(path, json.dumps({"links": {**FR, "bc_app": ""}})),
+                         ["complete: no link to the barcode scanner app"])
+
     def test_the_language_of_an_html_page(self):
         self.assertEqual(problems("a.html", f'<html lang="fr"><p>{nine(FR)}</p></html>'), [])
         self.assertTrue(problems("a.html", f'<html lang="en"><p>{nine(FR)}</p></html>'))
