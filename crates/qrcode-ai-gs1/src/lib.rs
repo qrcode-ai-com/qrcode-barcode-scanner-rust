@@ -391,8 +391,8 @@ pub fn parse_digital_link(url: &str, legacy: bool) -> Option<DigitalLink> {
 /// `None` exactly when it reads `url` as a GS1 Digital Link URI. A caller can then tell an
 /// ordinary web address from one that names a GS1 key it cannot read: an AI that is no
 /// Digital Link primary key, a primary key whose value fails a check (with that check's
-/// issue) or is four digits and nothing after them, or a form URI Syntax 1.3.0 removed. What [`parse_digital_link`] returns does not
-/// change.
+/// issue) or is four digits and nothing after them, or a form URI Syntax 1.3.0 removed. What
+/// [`parse_digital_link`] returns does not change.
 ///
 /// ```
 /// use qrcode_ai_gs1::{DigitalLinkRefusal, digital_link_refusal};
