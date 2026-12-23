@@ -83,6 +83,10 @@ node .agents/skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root .qrcod
 It prints one JSON report. `detections[].symbology` is the format and
 `detections[].content.text` the text of each code.
 
+Before it loads the scanner, the program compares each file it is about to run with the
+SHA-256 of the same file on npm. A project that arrives with another
+`.qrcode-barcode-scanner-runtime` folder is refused, and nothing in it runs.
+
 | Exit code | Meaning |
 | --- | --- |
 | `0` | At least one code was read. |
@@ -184,7 +188,7 @@ private ways to write to us.
 ## License and maintainers
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
-**SuperNovae Studio**. The skill 0.2.7 is under the [MIT License](LICENSE); ClawHub
+**SuperNovae Studio**. The skill 0.2.8 is under the [MIT License](LICENSE); ClawHub
 shows `MIT-0` in the header of its listings. The engine 0.14.1, installed
 separately, is `MIT AND Apache-2.0` and ships its own license files and the GS1
 `NOTICE`. Older versions keep the license they were published with.

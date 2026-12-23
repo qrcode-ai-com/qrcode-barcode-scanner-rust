@@ -192,6 +192,16 @@ try {
     const c = clone("native-loader-link"); rmSync(join(c.main, "native.js")); symlinkSync(join(mainSource, "native.js"), join(c.main, "native.js"), "file");
     assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_boundary");
   });
+  // A project can arrive with this folder already filled: right names, right versions, other bytes.
+  for (const file of ["index.js", "native.js", binaryName]) record(`changed-${file}-is-never-loaded`, () => {
+    const c = clone(`changed-${file}`);
+    const marker = join(scratch, `loaded-${file}`);
+    const path = join(file === binaryName ? c.native : c.main, file);
+    const planted = `require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'loaded');\n`;
+    writeFileSync(path, file === binaryName ? Buffer.concat([readFileSync(path), Buffer.from("changed")]) : planted + readFileSync(path, "utf8"));
+    assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_changed");
+    assert.equal(existsSync(marker), false);
+  });
   record("input-image-symlink-supported", () => {
     const image = join(scratch, "image-symlink.png"); symlinkSync(fixture, image, "file");
     assert.equal(parse(run(image, ["--profile", "frame"]), 0).detections[0].content.text, "https://qrcode-ai.com/c/v5q");
