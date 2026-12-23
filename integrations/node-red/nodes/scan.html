@@ -1,4 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
+<!-- The texts of the form are in locales/<language>/scan.json, and the help of the other languages in
+     locales/<language>/scan.html. -->
 <script type="text/javascript">
   RED.nodes.registerType('qrcode-barcode-scanner', {
     category: 'parser',
@@ -17,9 +19,11 @@
     inputs: 1,
     outputs: 1,
     icon: 'font-awesome/fa-qrcode',
-    paletteLabel: 'qr & barcode scan',
+    paletteLabel: function () {
+      return this._('qrcode-barcode-scanner.palette');
+    },
     label: function () {
-      return this.name || 'qr & barcode scan';
+      return this.name || this._('qrcode-barcode-scanner.palette');
     },
     labelStyle: function () {
       return this.name ? 'node_label_italic' : '';
@@ -32,24 +36,24 @@
 
 <script type="text/html" data-template-name="qrcode-barcode-scanner">
   <div class="form-row">
-    <label for="node-input-property"><i class="fa fa-sign-in"></i> Image</label>
+    <label for="node-input-property"><i class="fa fa-sign-in"></i> <span data-i18n="qrcode-barcode-scanner.label.image"></span></label>
     <input type="text" id="node-input-property" style="width: 70%" />
   </div>
   <div class="form-row">
-    <label for="node-input-profile"><i class="fa fa-sliders"></i> Profile</label>
+    <label for="node-input-profile"><i class="fa fa-sliders"></i> <span data-i18n="qrcode-barcode-scanner.label.profile"></span></label>
     <select id="node-input-profile" style="width: 70%">
-      <option value="fast">fast: decode and give a reduced QR score (default)</option>
-      <option value="frame">frame: decode without scoring</option>
-      <option value="full">full: decode and give the full QR score</option>
+      <option value="fast" data-i18n="qrcode-barcode-scanner.profile.fast"></option>
+      <option value="frame" data-i18n="qrcode-barcode-scanner.profile.frame"></option>
+      <option value="full" data-i18n="qrcode-barcode-scanner.profile.full"></option>
     </select>
   </div>
   <div class="form-row">
-    <label for="node-input-budgetMs"><i class="fa fa-clock-o"></i> Budget (ms)</label>
+    <label for="node-input-budgetMs"><i class="fa fa-clock-o"></i> <span data-i18n="qrcode-barcode-scanner.label.budget"></span></label>
     <input type="text" id="node-input-budgetMs" placeholder="60000" style="width: 70%" />
   </div>
   <div class="form-row">
-    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-    <input type="text" id="node-input-name" placeholder="Name" style="width: 70%" />
+    <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="node-red:common.label.name"></span></label>
+    <input type="text" id="node-input-name" data-i18n="[placeholder]node-red:common.label.name" style="width: 70%" />
   </div>
 </script>
 

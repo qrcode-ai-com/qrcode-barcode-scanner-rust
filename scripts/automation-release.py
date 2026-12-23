@@ -34,6 +34,9 @@ CONSUMER = f"{CORE}/test/packed-consumers.mjs"
 # npm runs these on the machine of whoever installs a package.
 INSTALL_SCRIPTS = ("preinstall", "install", "postinstall", "prepare")
 NODE = "dist/nodes/QrcodeBarcodeScanner/"
+# The languages of the Node-RED editor. scan.html holds the English help, so en-US has labels only.
+EDITOR_LANGUAGES = ("de", "es-ES", "fr", "ja", "ko", "pt-BR", "ru", "zh-CN", "zh-TW")
+EDITOR_TEXTS = [f"nodes/locales/{name}" for name in ("en-US/scan.json", *(f"{language}/scan.{kind}" for language in EDITOR_LANGUAGES for kind in ("json", "html")))]
 # Every file of each archive. `source` files are the reviewed bytes at that path of the package's
 # folder; `data` files are JSON the build writes again, equal to it once read; the build writes
 # the others, and the receipt of the job that built them holds their sha256.
@@ -52,7 +55,7 @@ PACKAGES = {
     },
     "node-red": {
         "name": "@qrcode-ai-com/node-red-qrcode-barcode-scanner",
-        "source": {path: path for path in ("LICENSE", "README.md", "package.json", "nodes/scan.js", "nodes/scan.html", "nodes/scan-core.js", "examples/scan-image.json")},
+        "source": {path: path for path in ("LICENSE", "README.md", "package.json", "nodes/scan.js", "nodes/scan.html", "nodes/scan-core.js", "examples/scan-image.json", *EDITOR_TEXTS)},
         "data": {},
         "built": [],
     },

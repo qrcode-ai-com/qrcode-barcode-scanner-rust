@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "QR- & Barcode-Scan",
+    "label": {
+      "image": "Bild",
+      "profile": "Profil",
+      "budget": "Zeitlimit (ms)"
+    },
+    "profile": {
+      "fast": "fast: reduzierte QR-Bewertung (Standard)",
+      "frame": "frame: ohne Bewertung",
+      "full": "full: vollständige QR-Bewertung"
+    }
+  }
+}

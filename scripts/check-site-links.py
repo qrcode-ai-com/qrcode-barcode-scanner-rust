@@ -145,7 +145,7 @@ BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/bro
 # A folder where the name of each file is its language.
 BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json",)
 # A folder where each language has its own folder.
-BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini",)
+BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
 # Codes that name a language the site has under another code.
 SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
