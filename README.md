@@ -463,8 +463,13 @@ the architecture, mount the folder that holds your image read-only, then read th
 the host. The [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker)
 and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker) follow
 this route, and the
-[offline container example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/docker/v0.14.1/README.md#run-the-public-image)
-gives the pinned command.
+[Docker page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/docker/README.md)
+gives a first scan with its result, whole folders, exit codes and the common errors.
+
+```sh
+docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+```
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">
