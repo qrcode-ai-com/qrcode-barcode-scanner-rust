@@ -26,6 +26,14 @@
       "description": "Read QR codes and barcodes from a photo, a screenshot or a label. Try the open-source scanner in your browser, or add it to your app, editor or website."
     },
     {
+      "source": "pages/install.html",
+      "path": "install/index.html",
+      "url": "/install/",
+      "nav": "Installation",
+      "title": "Install the QR code and barcode scanner",
+      "description": "Install the open-source QR code and barcode scanner with one command: Homebrew, Scoop, Nix, Docker, pip, npm, Cargo and more, then check it with a photo."
+    },
+    {
       "source": "pages/canva-guide-en.html",
       "path": "canva-qr-barcode-scanner/index.html",
       "url": "/canva-qr-barcode-scanner/",
@@ -269,6 +277,14 @@
     "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code/lien": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner": "The install guide on GitBook. HTTP 200, indexable, read on 22 December 2026",
-    "https://qrcode-ai-com.github.io/templates/": "The free count sheet, served by the repository qrcode-ai-com/templates. HTTP 200, read on 23 December 2026"
+    "https://qrcode-ai-com.github.io/templates/": "The free count sheet, served by the repository qrcode-ai-com/templates. HTTP 200, read on 23 December 2026",
+    "https://github.com/qrcode-ai-com/nix-packages": "The Nix flake of the scanner. HTTP 200, read on 23 December 2026",
+    "https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner": "The recipe of the Termux package 0.14.1. HTTP 200, read on 23 December 2026",
+    "https://repology.org/project/qrcode-barcode-scanner/versions": "The versions that Repology reads in the package repositories, read on 22 December 2026",
+    "https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm": "The browser package 0.14.1 on jsDelivr. HTTP 200, read on 23 December 2026",
+    "https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1": "The browser package 0.14.1 on UNPKG. HTTP 200, read on 23 December 2026",
+    "https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html": "The page of the napari plugin. HTTP 200, read on 23 December 2026",
+    "https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite": "The web demo of the tag demos-v0.14.1-r2, opened without signing in on 23 December 2026",
+    "https://dev.to/qrcode-ai-com/how-to-test-a-qr-code-and-a-code-128-barcode-in-one-image-with-python-4pgn": "The Python guide of QR Code AI on DEV. HTTP 200, read on 23 December 2026"
   }
 }
