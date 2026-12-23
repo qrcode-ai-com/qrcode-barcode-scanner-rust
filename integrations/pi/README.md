@@ -140,6 +140,8 @@ To name several folders, separate them with `:` on macOS and Linux, and with `;`
 
 To set it up step by step, follow the guide for [QR codes in Pi](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/pi-agent) or the guide for [barcodes in Pi](https://qrcode-ai.com/en-US/barcode-scanner/integrations/pi-agent).
 
+Away from the computer, the free phone app reads the same codes with the camera: [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app), [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
 ## Codes it reads
 
 - QR: QR Code, Micro QR Code, rMQR Code
