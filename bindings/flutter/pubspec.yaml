@@ -2,7 +2,7 @@ name: qr_barcode_scanner
 description: >-
   QR code reader and barcode scanner for images and camera frames, offline:
   QR Code, Data Matrix, PDF417, EAN, UPC and Code 128, with typed results.
-version: 0.14.1
+version: 0.14.2
 repository: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 homepage: https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter
 documentation: https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter

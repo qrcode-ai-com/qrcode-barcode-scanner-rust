@@ -1,4 +1,4 @@
-## Unreleased
+## 0.14.2
 
 * The example app opens on the photo of a parcel, whose label holds a QR code
   and a barcode, and the README shows what it reads.
