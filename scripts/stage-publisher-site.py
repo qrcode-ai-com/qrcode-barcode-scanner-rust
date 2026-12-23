@@ -15,10 +15,10 @@ at REV, read from git and never from the working tree:
     robots.txt, and sitemap.xml with the site's pages, their translations and the demo,
     and the pages of site.json's `beside`, which other repositories serve under this origin;
   - the file that proves the site to Google Search Console, named by `search_console` in site.json,
-  - the public key of IndexNow, `index_now` in site.json: scripts/index-now.py names it when it tells
-    the search engines which pages changed,
     with the one line Google asks for. It is not a page: no page rule reads it, and the sitemap
     leaves it out;
+  - the public key of IndexNow, `index_now` in site.json, which scripts/index-now.py names when it
+    tells search engines which pages changed. It is not a page either;
   - REPOSITORY.md as README.md, mirror/ as .github/workflows/, the engine's LICENSE, `.nojekyll`;
   - the agent skill at `.well-known/agent-skills/` (Agent Skills discovery 0.2.0: index.json and
     the archive) and at `.well-known/skills/` (the older index, file by file). The archive is the

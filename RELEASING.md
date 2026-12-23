@@ -1528,6 +1528,8 @@ npm then serves.
 10. **Publisher site**, staged from `main` after that merge, as
     `distribution/publisher/REPOSITORY.md` says. Its index serves the skill to
     `npx skills add https://qrcode-ai-com.github.io`, and nothing else moves it.
+    Once the site is public, `python3 scripts/index-now.py --send` tells the search
+    engines that use IndexNow which pages to read again.
 
 ### Files attached to an agents release
 
