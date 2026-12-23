@@ -27,8 +27,8 @@ that reads `mcpServers`:
 ```
 
 Replace the folder with the one that holds your pictures: the server reads files
-there and nowhere else. In an editor such as Cursor or Cline you can leave the
-`env` line out: the server then reads the pictures of the project you have open.
+there and nowhere else. Cursor tells the server which project is open, so there
+you can leave the `env` line out. Claude Desktop and Cline do not, so keep it.
 It needs Node.js 22.19 or later on the 22 line, or 24
 and later. The first start downloads the server from npm, so it takes longer
 than the next ones.
