@@ -97,8 +97,8 @@ inspector with this path, and you get the five values:
 { "path": "/samples/market.jpg" }
 ```
 
-A second, plain image has a QR code and the Code 128 barcode `STOCK-4827`:
-`/samples/qr-code-and-code-128.png`. Any other path is refused with
+A second photo shows a parcel. Its label has a QR code and the Code 128 barcode
+`STOCK-4827`: `/samples/parcel.jpg`. Any other path is refused with
 `QRSMCP_PATH_DENIED`: the server reads the folder it was given and nothing else.
 
 <!-- qrcode-ai-readme-actions:v2 -->
