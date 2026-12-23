@@ -196,7 +196,7 @@ The scan code in `src/lib/scan-core.ts` is generated from `integrations/automati
 
 The piece's own source is under the MIT License. Its bundle holds the Activepieces framework, zod, nanoid and ipaddr.js (MIT) and deepmerge-ts (BSD-3-Clause), with their notices in `THIRD-PARTY-NOTICES.txt`. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute an Activepieces installation that includes it.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

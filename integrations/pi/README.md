@@ -172,7 +172,7 @@ pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner
 
 This package is under the MIT License. It installs the MCP server `@qrcode-ai-com/qrcode-barcode-scanner-mcp` 0.4.1 under MIT, and through it the engine `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.1 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 
