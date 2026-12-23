@@ -6,8 +6,8 @@
 // zip holds exactly the expected files, each equal to the unpacked build, and every one of them is
 // named by the module manifest; the WebAssembly module is the pinned one; every PHP file stops
 // unless Joomla runs it and states its GPL license; every language key the module uses is
-// defined; no script or PHP file calls another server, builds code from text or loads code from
-// the network; updates.xml names this version, this package and its SHA-256; the package is
+// defined; every language has every text, with its placeholders; no script or PHP file calls another server, builds code from text or loads code from
+// the network; the update file names this version, this package and its SHA-256; the package is
 // under the 2 MB upload limit of a default PHP configuration. Prints the package's size and
 // SHA-256 and exits 1 when it finds a problem.
 import { createHash } from 'node:crypto';
@@ -15,11 +15,16 @@ import { readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readZip } from './bytes.mjs';
-import { MODULE, PACKAGE_ELEMENT, packageName, tag } from './build.mjs';
+import { MODULE, PACKAGE_ELEMENT, packageName, tag, updatesPath } from './build.mjs';
+import { iniTexts, LANGUAGES, SOURCE, translationProblems } from './languages.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+// The pages of qrcode-ai.com in each of its languages, a file of the repository.
+const HOMES = Object.fromEntries(Object.entries(
+  JSON.parse(readFileSync(join(HERE, '../../scripts/site-pages.json'), 'utf8')).languages,
+).map(([language, pages]) => [language, pages.home]));
 const VENDOR = 'media/vendor/qrcode-barcode-scanner-wasm';
 // upload_max_filesize of a PHP installation without a php.ini, as in the official Joomla image.
 export const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
@@ -27,11 +32,12 @@ const UPDATE_SERVER = 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-ba
 
 export const PACKAGE_FILES = [
   'LICENSE-ENGINE.txt', 'LICENSE-MIT.txt', 'LICENSE.txt', `packages/${MODULE}.zip`, `${PACKAGE_ELEMENT}.xml`,
+  ...LANGUAGES.map((language) => `language/${language}/${PACKAGE_ELEMENT}.sys.ini`),
 ].sort();
 
 export const MODULE_FILES = [
   'LICENSE-ENGINE.txt',
-  `language/en-GB/${MODULE}.ini`, `language/en-GB/${MODULE}.sys.ini`,
+  ...LANGUAGES.flatMap((language) => [`${MODULE}.ini`, `${MODULE}.sys.ini`].map((name) => `language/${language}/${name}`)),
   'media/css/scanner.css', 'media/joomla.asset.json',
   'media/js/engine.js', 'media/js/picture.js', 'media/js/results.js', 'media/js/theme.js',
   'media/js/view.js', 'media/js/worker.js',
@@ -96,16 +102,21 @@ export function manifestFiles(manifest, present) {
   return [...new Set(named)].sort();
 }
 
-/** The keys an .ini language file defines; a malformed line is a problem. */
-export function iniKeys(text, problems, where) {
-  const keys = new Set();
-  for (const [index, line] of text.split(/\r?\n/).entries()) {
-    if (!line.trim() || line.startsWith(';')) continue;
-    const match = /^([A-Z0-9_]+)="((?:[^"\\]|\\.)*)"$/.exec(line);
-    if (!match) problems.push(`${where}:${index + 1} is not KEY="value"`);
-    else keys.add(match[1]);
+/** The problems of the language files NAMES, in each language next to the English ones. */
+function languageProblems(text, names) {
+  const problems = [];
+  const read = (language, name) => {
+    const path = `language/${language}/${name}`;
+    return iniTexts(text(path), problems, path);
+  };
+  for (const name of names) {
+    const english = read(SOURCE, name);
+    if (english.size === 0) problems.push(`language/${SOURCE}/${name} holds no text`);
+    for (const language of LANGUAGES) {
+      problems.push(...translationProblems(language, read(language, name), english, HOMES));
+    }
   }
-  return keys;
+  return [...new Set(problems)];
 }
 
 /** The problems of the module zip's files (a Map of path to bytes); `unpacked` is the build folder. */
@@ -152,10 +163,9 @@ export function inspectModule(files, unpacked = null) {
     if (!names.includes(file)) problem(`the asset ${asset.name} names ${asset.uri}, which is not in media/${folder}/`);
   }
 
-  const keys = new Set([
-    ...iniKeys(text(`language/en-GB/${MODULE}.ini`), problems, `${MODULE}.ini`),
-    ...iniKeys(text(`language/en-GB/${MODULE}.sys.ini`), problems, `${MODULE}.sys.ini`),
-  ]);
+  problems.push(...languageProblems(text, [`${MODULE}.ini`, `${MODULE}.sys.ini`]));
+  const keys = new Set([`${MODULE}.ini`, `${MODULE}.sys.ini`]
+    .flatMap((name) => [...iniTexts(text(`language/${SOURCE}/${name}`), [], name).keys()]));
   const used = new Set();
   for (const [name, bytes] of files) {
     if (!/\.(php|xml)$/.test(name)) continue;
@@ -205,9 +215,17 @@ export function inspectPackage(files, updates, archiveSha256) {
   const problems = [];
   const names = [...files.keys()].sort();
   if (JSON.stringify(names) !== JSON.stringify(PACKAGE_FILES)) {
-    problems.push(`package entries differ: ${names.join(', ')}`);
+    const extra = names.filter((name) => !PACKAGE_FILES.includes(name));
+    const missing = PACKAGE_FILES.filter((name) => !names.includes(name));
+    problems.push(`package entries differ: extra ${extra.join(', ') || 'none'}; missing ${missing.join(', ') || 'none'}`);
   }
   const manifest = (files.get(`${PACKAGE_ELEMENT}.xml`) ?? Buffer.alloc(0)).toString('utf8');
+  problems.push(...languageProblems((name) => (files.get(name) ?? Buffer.alloc(0)).toString('utf8'),
+    [`${PACKAGE_ELEMENT}.sys.ini`]));
+  const named = manifestFiles(manifest, names).filter((name) => name.startsWith('language/'));
+  const texts = PACKAGE_FILES.filter((name) => name.startsWith('language/'));
+  if (JSON.stringify(named) !== JSON.stringify(texts)) problems.push(`the package manifest names ${named.join(', ')}`);
+  if (tag(manifest, 'description') !== 'PKG_QRCODEBARCODESCANNER_XML_DESCRIPTION') problems.push('the package description is not translated');
   if (!/<extension type="package" method="upgrade">/.test(manifest)) problems.push('the package manifest is not a package installed with method="upgrade"');
   if (tag(manifest, 'version') !== own.version) problems.push(`the package manifest says ${tag(manifest, 'version')}`);
   if (tag(manifest, 'packagename') !== 'qrcodebarcodescanner') problems.push('the package name is not qrcodebarcodescanner');
@@ -218,11 +236,11 @@ export function inspectPackage(files, updates, archiveSha256) {
   if (!server || server[1] !== UPDATE_SERVER) problems.push(`the update server is ${server ? server[1] : 'missing'}`);
   for (const [field, value] of [['element', PACKAGE_ELEMENT], ['type', 'package'], ['version', own.version],
     ['client', 'site'], ['sha256', archiveSha256]]) {
-    if (tag(updates, field) !== value) problems.push(`updates.xml <${field}> is ${tag(updates, field)}, not ${value}`);
+    if (tag(updates, field) !== value) problems.push(`the update file's <${field}> is ${tag(updates, field)}, not ${value}`);
   }
   const download = tag(updates, 'downloadurl');
   if (!download || !download.endsWith(`/releases/download/joomla-v${own.version}/${packageName(own.version)}`)) {
-    problems.push(`updates.xml downloads ${download}`);
+    problems.push(`the update file downloads ${download}`);
   }
   return problems;
 }
@@ -232,7 +250,7 @@ function main() {
   const path = join(build, packageName(own.version));
   const archive = readFileSync(path);
   const files = readZip(archive);
-  const updates = readFileSync(join(HERE, 'updates.xml'), 'utf8');
+  const updates = readFileSync(updatesPath(own.version), 'utf8');
   const problems = [
     ...inspectPackage(files, updates, sha256(archive)),
     ...inspectModule(readZip(files.get(`packages/${MODULE}.zip`)), join(build, MODULE)),
