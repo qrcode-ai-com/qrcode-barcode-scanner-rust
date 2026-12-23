@@ -1,0 +1,50 @@
+{
+  "fr": {
+    "title": "QR codes. Codes-barres. Un seul moteur Rust.",
+    "lead": "Lisez une image ou une caméra. Vérifiez la qualité d’un QR code.",
+    "browser": "Navigateur",
+    "engine": "moteur",
+    "can": "Soda<br>orange<br>sanguine",
+    "pass": ["Carte d’embarquement", "Vol", "Embarquement", "Porte", "Siège", "Hublot"]
+  },
+  "de": {
+    "title": "QR-Codes. Barcodes. Eine Engine in Rust.",
+    "lead": "Bilder und Kamera lesen. Die Qualität eines QR-Codes prüfen.",
+    "browser": "Browser",
+    "engine": "Engine",
+    "can": "Blut-<br>orangen-<br>limo",
+    "pass": ["Bordkarte", "Flug", "Boarding", "Gate", "Sitz", "Fenster"]
+  },
+  "es": {
+    "title": "QR y códigos de barras. Un solo motor en Rust.",
+    "lead": "Lee imágenes y la cámara. Comprueba la calidad de un código QR.",
+    "browser": "Navegador",
+    "engine": "motor",
+    "can": "Refresco<br>de naranja<br>sanguina",
+    "pass": ["Tarjeta de embarque", "Vuelo", "Embarque", "Puerta", "Asiento", "Ventanilla"]
+  },
+  "pt-BR": {
+    "title": "QR Code e código de barras. Um só motor em Rust.",
+    "lead": "Leia imagens e a câmera. Confira a qualidade de um QR Code.",
+    "browser": "Navegador",
+    "engine": "motor",
+    "can": "Soda de<br>laranja-<br>sanguínea",
+    "pass": ["Cartão de embarque", "Voo", "Embarque", "Portão", "Assento", "Janela"]
+  },
+  "it": {
+    "title": "QR code. Codici a barre. Un solo motore in Rust.",
+    "lead": "Leggi immagini e fotocamera. Controlla la qualità di un QR code.",
+    "browser": "Browser",
+    "engine": "motore",
+    "can": "Aranciata<br>rossa",
+    "pass": ["Carta d’imbarco", "Volo", "Imbarco", "Uscita", "Posto", "Finestrino"]
+  },
+  "ja": {
+    "title": "QRコードもバーコードも、ひとつのRustエンジンで。",
+    "lead": "画像やカメラの映像から読み取り、QRコードの品質も確かめられます。",
+    "browser": "ブラウザ",
+    "engine": "エンジン",
+    "can": "ブラッド<br>オレンジ<br>ソーダ",
+    "pass": ["搭乗券", "便名", "搭乗時刻", "ゲート", "座席", "窓側"]
+  }
+}

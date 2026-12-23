@@ -46,8 +46,10 @@ OUTSIDE_ENGINE = (
     'scripts/build-readme-licensing.py',
     'scripts/maintained-readmes.txt',
     'scripts/readme_prose.py',
+    'scripts/site-pages.json',
     'scripts/test-licensing.py',
     'scripts/test-readme-actions.py',
+    'scripts/test-readme-languages.py',
     '.github/workflows/*',
 )
 
