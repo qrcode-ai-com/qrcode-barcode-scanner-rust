@@ -57,7 +57,7 @@ HOME = {"home"}
 ALL = set(NINE)
 
 # Another task works on these files: what they need is printed, and does not fail the check.
-REPORT_ONLY = ("integrations/browser-extension/**", "integrations/wordpress/**")
+REPORT_ONLY = ("integrations/browser-extension/**",)
 
 # ------------------------------------------------------------------------- what is a public page
 
@@ -84,6 +84,7 @@ NOT_A_PAGE = {
         ".github/**", "AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "RELEASING.md", "SECURITY.md",
         "**/PUBLISHING.md", "**/MAINTAINING.md", "integrations/vscode/distribution/lane.md",
         "integrations/browser-extension/SOURCE.md", "docs/ask-ai-providers.md", "docs/assets/brand/ABOUT.md",
+        "docs/assets/samples/ABOUT.md",
         "integrations/photoshop-uxp/media/icons/ARTWORK.md", "integrations/dify/template/TEMPLATE.md",
         "fixtures/**/*-FIXTURES.md"),
     "the specification, whose text is normative": ("spec/0*.md", "docs/ARCHITECTURE.md", "docs/SCORING.md"),
@@ -179,6 +180,8 @@ SHOW_SAMPLES = (
     "integrations/zapier/LISTING.md",
 )
 
+# The key of a table with one entry for each region: "fr-FR".
+REGION = re.compile(r"[a-z]{2,3}-[A-Z]{2}")
 LINK = re.compile(r"(?<![\w.@/-])(https?://)?qrcode-ai\.com(?![\w.@-]*\w)([/?#:][^\s\"'<>)\]\\|`,*。、，；：！？）」]*)?")
 FENCE = re.compile(r"^[ \t>]*(`{3,}|~{3,})[ \t]*([\w-]*).*?^[ \t>]*\1[ \t]*$", re.M | re.S)
 PASTED = {"", "text", "markdown", "md", "html"}
@@ -305,6 +308,10 @@ def parts(site, path, text, declared):
         if path.endswith("-translations.json"):
             for code, entry in value.items():
                 yield code, site.serve(entry.get("region") or code), INLINE.sub(" ", "\n".join(strings(entry)))
+            return
+        if isinstance(value, dict) and value and all(REGION.fullmatch(key) for key in value):
+            for region, entry in value.items():
+                yield region, site.serve(region), "\n".join(strings(entry))
             return
         if isinstance(value, list) and all(isinstance(entry, dict) and "region" in entry for entry in value):
             for entry in value:
