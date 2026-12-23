@@ -50,6 +50,12 @@ Code 128     48120612
 
 ![A green market table photographed from above, with five codes outlined and numbered: a QR code on a pesto tag, a Data Matrix on a red basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker. Their five values are listed beside the photo.](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0)
 
+Other questions that fit:
+
+- List the value and the format of every code on this delivery label.
+- Give me the barcode number of each photo in this folder, as a table.
+- Which address does the QR code of menu.png hold? Do not open it.
+
 For Claude Code, Codex, VS Code, Zed and other clients, follow the
 [MCP guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) or the
 [MCP guide for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/mcp). To
