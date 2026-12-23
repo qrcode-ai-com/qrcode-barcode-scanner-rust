@@ -5,12 +5,16 @@
     python3 scripts/test-readme-languages.py --self-test  # one defect at a time, each must be told
 
 What fails:
-  languages  a page, or README.md, whose first line does not link every other language, or links itself
-  site       a page without one of the nine QR Code AI pages of its language, or with any other page of the site
+  languages  a page, or README.md, whose first line does not link every other language, links itself, or can
+             break inside a name
+  site       a page without one of the eleven QR Code AI pages of its language (the nine of the table and
+             the SDK page of each scanner), or with any other page of the site
   commands   code that neither README.md nor the README of a package shows
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
   links      a relative link, an anchor or a picture that does not exist, or a picture with an old ?v=
   english    a sentence left in English
+  direction  a page of Arabic outside <div dir="rtl">, or a command on it that does not read from left to right
+  letters    a page of Chinese outside <div lang="...">: a browser would show it with the letters of another country
 """
 from __future__ import annotations
 
@@ -35,7 +39,11 @@ SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
 # code, name in the language, language of the site. The order is the order of the first line.
 LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
-             ('ja', '日本語', 'ja-JP'))
+             ('nl', 'Nederlands', 'nl-NL'), ('sv', 'Svenska', 'sv-SE'), ('pl', 'Polski', 'pl-PL'),
+             ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'),
+             ('th', 'ไทย', 'th-TH'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
+             ('zh-TW', '繁體中文', 'zh-TW'), ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'),
+             ('ar', 'العربية', 'ar-AE'))
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
                    'distribution/**/README.md')
@@ -52,6 +60,7 @@ VERSION = re.compile(r'(?<![\w.])\d+\.\d+\.\d+(?![\w.]*\d)')
 ENGLISH = frozenset('the and with your you this that from which when what how are its their every'.split())
 ENGLISH_PAIR = frozenset('is it of for not to each has have does can by or be only one all any read install '
                          'files library command license'.split())
+SHARED = {'nl': {'is', 'of'}}  # words of the second list that are also words of the language
 
 
 def path_of(code):
@@ -110,18 +119,26 @@ def check_languages(code, text):
     expected = [f'<b>{name}</b>' if other == code else
                 f'<a href="{posixpath.relpath(path_of(other), folder or ".")}">{name}</a>'
                 for other, name, _ in LANGUAGES]
-    found = [part.strip().replace('&nbsp;', ' ') for part in line[1].split(' · ')]
+    # A name stays on one line: &nbsp; for its spaces, &NoBreak; between the characters of Chinese, Japanese and Korean.
+    found = line[1].strip().replace('&nbsp;', ' ').replace('&NoBreak;', '').split(' · ')
+    loose = [name for _, name, _ in LANGUAGES if ' ' in name and f'>{name}<' in line[1] or
+             name[0] > '\u3000' and f">{'&NoBreak;'.join(name)}<" not in line[1]]
     return [f'the first line lacks {part}' for part in expected if part not in found] + \
-           [f'the first line has {part}, which is not expected' for part in found if part not in expected]
+           [f'the first line has {part}, which is not expected' for part in found if part not in expected] + \
+           [f'the first line can break inside {name}' for name in loose]
 
 
 def check_site(site, text, texts):
-    pages = json.loads(texts[SITE_PAGES])['languages'][site]
+    table = json.loads(texts[SITE_PAGES])
+    pages = table['languages'][site]
     linked = [address for address in addresses(text) if SITE.match(address)]
     if len(pages) != 9:
         return [f'{SITE_PAGES} gives {len(pages)} pages for {site}, not 9']
+    if 'sdk' not in table['under_each_scanner']['in_every_language']:
+        return [f'{SITE_PAGES} no longer gives an SDK page in every language']
+    pages = {**pages, 'qr_sdk': pages['qr_scanner'] + '/sdk', 'bc_sdk': pages['bc_scanner'] + '/sdk'}
     return [f'no link to the {name} page, {page}' for name, page in pages.items() if page not in linked] + \
-           [f'{address} is not one of the nine pages of {site}' for address in linked if address not in pages.values()]
+           [f'{address} is not one of the eleven pages of {site}' for address in linked if address not in pages.values()]
 
 
 @functools.lru_cache
@@ -187,28 +204,53 @@ def sentences(text):
     return [' '.join(part.split()) for part in re.split(r'\n|\|| · |(?<=[.!?:。])\s+', html.unescape(text)) if part.strip()]
 
 
-def check_english(text, texts):
+def check_english(code, text, texts):
     # A list of formats is the same in every language: a shared line needs a common word to count.
     english = {part for part in sentences(texts['README.md']) if re.search(r' [a-z]{3,}', part)}
     problems = []
     for part in sentences(text):
         words = set(re.findall(r'[a-z]+(?![\w’\'])', part.lower()))
-        if part in english or words & ENGLISH or len(words & ENGLISH_PAIR) > 1:
+        if part in english or words & ENGLISH or len(words & ENGLISH_PAIR - SHARED.get(code, set())) > 1:
             problems.append(f'still English: {part[:90]!r}')
     return problems
 
 
-def release_rules(texts):
+def check_block(attributes, text):
+    """Everything after the picture of the top is in one block, which gives the language to the browser."""
+    whole = re.search(rf'</p>\n\n<div {re.escape(attributes)}>\n\n# .*\n\n</div>\n\Z', text, re.S)
+    return [] if whole else [f'the text from the title to the end is not inside <div {attributes}>']
+
+
+def check_direction(text):
+    """GitHub reads each paragraph by its first letter. The block turns the page, tables and lists included; code
+    and names that begin or end with a sign, such as C#, are turned back, or the sign lands on the wrong side."""
+    told = check_block('dir="rtl" lang="ar"', text)
+    told += [f'the heading {heading!r} begins with a letter of another script' for heading in
+             re.findall(r'^#+ (.*)', FENCE.sub('', text), re.M) if unicodedata.bidirectional(heading[0]) != 'AL']
+    if len(FENCE.findall(text)) != len(re.findall(r'<div dir="ltr">\n\n```\w*\n(?:(?!```).)*\n```\n\n</div>', text, re.S)):
+        told.append('a block of code is not inside <div dir="ltr">')
+    prose = FENCE.sub('', text)
+    signs = [match for match in INLINE.finditer(prose) if not re.fullmatch(r'\w.*\w|\w', match[2] or match[3])]
+    signs += re.finditer(r'(?<!\w)(?:C#|\.NET\b)', INLINE.sub(lambda match: '-' * len(match[0]), prose))
+    return told + [f'{match[0]} is not inside <span dir="ltr">' for match in signs
+                   if not prose[:match.start()].endswith('<span dir="ltr">')]
+
+
+@functools.lru_cache
+def release_rules(pins):
     spec = importlib.util.spec_from_file_location('release_fanout', ROOT / 'scripts/release-fanout.py')
     module = importlib.util.module_from_spec(spec)
     sys.modules['release_fanout'] = module
     spec.loader.exec_module(module)
-    return module.Rules(texts[PINS])
+    return module.Rules(pins)
 
 
-def problems(texts):
-    rules, found = release_rules(texts), []
+def problems(texts, only=None):
+    """What is wrong with the pages, or with the one page named."""
+    rules, found = release_rules(texts[PINS]), []
     for code, _, site in LANGUAGES:
+        if only not in (None, code):
+            continue
         path = path_of(code)
         text = texts.get(path)
         if text is None:
@@ -217,7 +259,9 @@ def problems(texts):
         told = check_languages(code, text)
         if site:
             told += check_site(site, text, texts) + check_commands(text, texts) + check_links(path, text, texts)
-            told += check_version(path, text, texts, rules) + check_english(text, texts)
+            told += check_version(path, text, texts, rules) + check_english(code, text, texts)
+            told += check_direction(text) if code == 'ar' else []
+            told += check_block(f'lang="{code}"', text) if code.startswith('zh') else []
         found += [f'{path}: {problem}' for problem in told]
     return found
 
@@ -226,19 +270,22 @@ def self_test():
     """The pages as they are pass; each defect below is told, on its page and in these words."""
     good = load()
     failures = [f'before any defect: {problem}' for problem in problems(good)]
-    french, italian = path_of('fr'), path_of('it')
+    french, italian, arabic = path_of('fr'), path_of('it'), path_of('ar')
     sites = json.loads(good[SITE_PAGES])['languages']
     quick = 'qrscan parcel.jpg | jq'
     cases = (
-        ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.ja.md">日本語</a>', '日本語',
-         'README.md: the first line lacks <a href="docs/readme/README.ja.md">'),
-        ('a page forgets a language', french, '<a href="README.de.md">Deutsch</a> · ', '', 'the first line lacks'),
+        ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.pl.md">Polski</a>', 'Polski',
+         'README.md: the first line lacks <a href="docs/readme/README.pl.md">'),
+        ('a page forgets a language', french, '<a href="README.de.md">Deutsch</a>&nbsp;· ', '', 'the first line lacks'),
+        ('a name on two lines', french, '한&NoBreak;국&NoBreak;어', '한국어', 'can break inside 한국어'),
         ('a page links itself', italian, '<b>Italiano</b>', '<a href="README.it.md">Italiano</a>',
          'which is not expected'),
         ('a page of the site is missing', french, f'({sites["fr-FR"]["bc_app"]})', '(../SCORING.md)',
          'no link to the bc_app page'),
         ('a page of another language', french, f'({sites["fr-FR"]["qr_guides"]})', f'({sites["en-US"]["qr_guides"]})',
-         'is not one of the nine pages of fr-FR'),
+         'is not one of the eleven pages of fr-FR'),
+        ('the SDK page of another language', italian, f'({sites["it-IT"]["qr_scanner"]}/sdk)',
+         f'({sites["en-US"]["qr_scanner"]}/sdk)', 'is not one of the eleven pages of it-IT'),
         ('a command of its own', french, quick, 'qrscan --all parcel.jpg | jq', 'no README shows this code'),
         ('a command in a sentence', italian, '`qrscan parcel.jpg --pretty`', '`qrscan parcel.jpg --nice`',
          'no README shows `qrscan parcel.jpg --nice`'),
@@ -255,21 +302,41 @@ def self_test():
          '\nInstall one package and read every code in the image.\n\n## Installazione\n', 'still English'),
         ('a picture described in English', french, 'alt="Un colis jaune', 'alt="A yellow parcel with a label. Un colis',
          'still English'),
+        ('a page that reads from the left', arabic, '<div dir="rtl" lang="ar">\n\n# ', '# ', 'is not inside <div dir="rtl" lang="ar">'),
+        ('a heading that reads from the left', arabic, '### لغة Rust', '### Rust', "the heading 'Rust' begins"),
+        ('a block of code from the right', arabic, '<div dir="ltr">\n\n```sh', '<div>\n\n```sh', 'is not inside <div dir="ltr">'),
+        ('an option from the right', arabic, '<span dir="ltr">`--budget-ms 0`', '<span>`--budget-ms 0`',
+         '`--budget-ms 0` is not inside <span dir="ltr">'),
+        ('Chinese without its language', path_of('zh-TW'), '<div lang="zh-TW">', '<div>', 'is not inside <div lang="zh-TW">'),
+        ('a name with a sign', arabic, '<span dir="ltr">C#', '<span>C#', 'C# is not inside <span dir="ltr">'),
     )
+    count = len(cases) + 1
     for name, path, old, new, expected in cases:
         texts = dict(good)
         if texts.get(path, '').count(old) < 1:
             failures.append(f'{name}: {path} no longer holds {old!r}, so this defect tests nothing')
             continue
         texts[path] = texts[path].replace(old, new, 1)
-        told = [problem for problem in problems(texts) if expected in problem]
+        only = next((code for code, _, _ in LANGUAGES if path_of(code) == path), None)
+        told = [problem for problem in problems(texts, only) if expected in problem]
         if not told:
             failures.append(f'{name}: not told')
+    for code, _, site in LANGUAGES[1:]:
+        path = path_of(code)
+        text, page, sdk = good.get(path, ''), sites[site]['bc_guides'], sites[site]['bc_scanner'] + '/sdk'
+        for name, defect, expected in (
+                ('a sentence in English', text.replace('\n## ', '\nRead every code in the image.\n\n## ', 1), 'still English'),
+                ('a page of the site is missing', text.replace(f']({page})', '](../SCORING.md)'), f'bc_guides page, {page}'),
+                ('the SDK page is missing', text.replace(f']({sdk})', '](../SCORING.md)'), f'bc_sdk page, {sdk}'),
+                ('a command of its own', text.replace('pip install', 'pip download', 1), 'no README shows this code')):
+            count += 1
+            if not any(expected in problem for problem in problems({**good, path: defect}, code)):
+                failures.append(f'{path}, {name}: not told')
     texts = dict(good)
     texts.pop(french, None)
     if f'{french}: does not exist' not in problems(texts):
         failures.append('a missing page: not told')
-    return failures, len(cases) + 1
+    return failures, count
 
 
 def main():
