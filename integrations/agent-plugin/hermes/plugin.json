@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "qrcode-barcode-scanner",
+  "version": "0.3.7",
+  "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
+  "author": {
+    "name": "QR Code AI",
+    "url": "https://qrcode-ai.com/en-US"
+  },
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes",
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
+  "license": "MIT",
+  "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "data matrix", "code 128"]
+}

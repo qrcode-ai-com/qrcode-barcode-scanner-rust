@@ -40,9 +40,11 @@ LISTINGS = ('distribution/artifacthub/LISTING.md',)
 # READMEs a reviewed directory shows as the text of a listing. Anthropic's directory allows no
 # advertising in a plugin and holds a README whose pictures are HTML; Antigravity's marketplace
 # shows its README before an install, beside its own buttons. These pages get no badges, no
-# assistant links and no license block; each states its license in its last section.
+# assistant links and no license block; each states its license in its last section. Hermes's
+# marketplace shows the README of `hermes` in its page and drops the HTML.
 LISTING_READMES = ('integrations/agent-plugin/.antigravity-plugin/README.md',
-                   'integrations/agent-plugin/claude-directory/README.md')
+                   'integrations/agent-plugin/claude-directory/README.md',
+                   'integrations/agent-plugin/hermes/README.md')
 # Sources that another repository publishes as its README.md: scripts/stage-publisher-site.py
 # writes REPOSITORY.md as the README of qrcode-ai-com/qrcode-ai-com.github.io.
 STAGED_AS_README = ('distribution/publisher/REPOSITORY.md',)

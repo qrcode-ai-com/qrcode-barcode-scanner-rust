@@ -26,6 +26,7 @@ const HOMEPAGE = 'https://qrcode-ai.com/en-US/qr-code-scanner/mcp';
 const SCHEMAS = {
   'plugin.json': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
   'mcp.json': 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
+  'hermes/plugin.json': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
   '.claude-plugin/plugin.json': 'https://json.schemastore.org/claude-code-plugin-manifest.json',
   '.claude-plugin/marketplace.json': 'https://json.schemastore.org/claude-code-marketplace.json',
   'claude-directory/.claude-plugin/plugin.json': 'https://json.schemastore.org/claude-code-plugin-manifest.json',
@@ -264,6 +265,30 @@ await check('the Claude directory folder is the same listing, with instructions 
   const readme = await read(`${folder}/README.md`);
   expect(!/<[a-z!]/i.test(readme), `${folder}/README.md holds HTML`);
   expect(readme.includes(`version ${engine.slice(engine.lastIndexOf('@') + 1)},`), `${folder}/README.md names another engine`);
+  return `${files.length} files on ${engine}`;
+});
+
+// The folder Hermes's catalog reads: the same listing, and the skill without a server. Hermes starts a
+// server in the folder of the plugin and names no other folder to it, so scan_file could read no
+// picture there; the skill's helper reads any picture by its path.
+await check('the Hermes folder is the same listing, with the skill only', async () => {
+  const folder = 'hermes';
+  const { homepage, ...listing } = await json(`${folder}/plugin.json`);
+  const { homepage: other, extensions, ...full } = await json('plugin.json');
+  expect(same(listing, full), `${folder}/plugin.json and plugin.json differ beyond their homepage and extensions`);
+  expect(homepage === 'https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes', `${folder}/plugin.json opens ${homepage}`);
+  const list = async (at) => (await readdir(join(stage, at), { recursive: true }))
+    .filter((file) => statSync(join(stage, at, file)).isFile()).sort();
+  const skill = await list(`skills/${NAME}`);
+  const files = await list(folder);
+  expect(same(files, ['LICENSE', 'README.md', 'plugin.json', ...skill.map((file) => `skills/${NAME}/${file}`)].sort()), `${folder} holds ${files.join(', ')}`);
+  for (const file of skill) {
+    expect((await readFile(join(stage, 'skills', NAME, file))).equals(await readFile(join(stage, folder, 'skills', NAME, file))), `${folder}: ${file} differs`);
+  }
+  const readme = await read(`${folder}/README.md`);
+  expect(!/<[a-z!]/i.test(readme), `${folder}/README.md holds HTML, which Hermes's marketplace drops`);
+  const engine = /^ {2}engine: "\S+@([\d.]+)"$/m.exec(await read(`skills/${NAME}/SKILL.md`))?.[1];
+  expect(readme.includes(`version ${engine},`), `${folder}/README.md names another engine`);
   return `${files.length} files on ${engine}`;
 });
 

@@ -72,6 +72,7 @@ SKILL_FILES = (
     f"{SKILL}/scripts/scan.mjs",
     "integrations/agent-plugin/claude-directory/README.md",
     "integrations/agent-plugin/claude-directory/skills/qrcode-barcode-scanner/SKILL.md",
+    "integrations/agent-plugin/hermes/README.md",
 )
 # The plugin's page names both engines: the server's in its table, the skill's in this command.
 PLUGIN_PAGE = "integrations/agent-plugin/README.md"

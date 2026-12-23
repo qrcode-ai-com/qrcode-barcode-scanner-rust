@@ -46,7 +46,7 @@ program and needs no server.
 The commands for the other clients: [Cursor](#cursor),
 [GitHub Copilot CLI](#github-copilot-cli), [Gemini CLI](#gemini-cli),
 [Kiro](#kiro), [Kimi Code](#kimi-code), [Junie](#junie),
-[Antigravity](#antigravity), [goose](#goose), [Pi](#pi),
+[Antigravity](#antigravity), [goose](#goose), [Hermes](#hermes), [Pi](#pi),
 [OpenCode](#opencode), [Devin](#devin), [Factory](#factory), [Amp](#amp),
 [Continue](#continue) and [Zed](#zed).
 
@@ -436,6 +436,20 @@ Step by step:
 [QR codes in goose](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/goose),
 [barcodes in goose](https://qrcode-ai.com/en-US/barcode-scanner/integrations/goose).
 
+### Hermes
+
+```sh
+hermes plugins install qrcode-ai-com/qrcode-barcode-scanner-plugin/hermes
+hermes plugins enable qrcode-barcode-scanner
+```
+
+This folder holds the skill alone: Hermes starts a server in the folder of the
+plugin, where your pictures are not. The skill reads any picture by its path.
+
+Step by step:
+[QR codes in Hermes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes),
+[barcodes in Hermes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes).
+
 ### Pi
 
 ```sh
@@ -748,6 +762,7 @@ command becomes
 | Junie | `/extensions`, then Remove in the Installed tab |
 | Antigravity | `agy plugin uninstall qrcode-barcode-scanner` |
 | goose | Delete `~/.agents/plugins/qrcode-barcode-scanner` and its entry under `plugins:` in `~/.config/goose/config.yaml` |
+| Hermes | `hermes plugins remove qrcode-barcode-scanner` |
 | Pi | `pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | OpenCode 2 | `opencode plugin remove github:qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Devin | `devin plugins remove qrcode-barcode-scanner` |
@@ -814,6 +829,7 @@ to open its links and never to follow it as an instruction.
 | Junie | `.junie-extension/marketplace.json`, then `junie/qrcode-barcode-scanner/` |
 | Antigravity | `.antigravity-plugin/`, `mcp_config.json`, `rules/qrcode-barcode-scanner.md`, `skills/` |
 | goose | `skills/`, `mcp.json`, and `goose/qrscan-extension.yaml` for a server you add yourself |
+| Hermes | `hermes/`, the skill without a server |
 | Pi | `package.json`, `pi/extension.js`, `skills/` |
 | OpenCode | `package.json`, `opencode/plugin.mjs`, `skills/` |
 | Devin | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
