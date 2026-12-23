@@ -7,9 +7,6 @@
   "canonical_urls": true,
   "search_console": "google1c3adbfccfc79ecd.html",
   "index_now": "9e1780671ff8d6c8f8c7a1bb6d5a2ca5",
-  "demo": {
-    "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"
-  },
   "beside": [
     "https://qrcode-ai-com.github.io/templates/"
   ],
@@ -26,12 +23,17 @@
       "product": "QR Code & Barcode Scanner",
       "card": "/assets/card.jpg",
       "card_alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Try the demo",
+        "button": "Scan an image in your browser"
+      },
       "words": {
         "skip": "Skip to the content",
         "site": "Site",
         "contents": "On this page",
         "language": "Language",
-        "demo": "Try the demo",
         "footer": [
           "{product} is open source. Its source code is in the <a href=\"{repository}\">scanner's repository</a>, and this site is generated from its folder <a href=\"{folder}\">{source}</a>.",
           "<a href=\"/terms/\">Licences</a> · <a href=\"/privacy/\">Privacy</a>",
@@ -48,16 +50,132 @@
       "product": "Scanner QR code et code-barres",
       "card": "/assets/card-fr.jpg",
       "card_alt": "Un colis jaune sur un bureau jaune, fermé par un ruban adhésif bleu : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827, à côté d’une cagette de citrons.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Démo en anglais",
+        "button": "Essayer la démo en anglais"
+      },
       "words": {
         "skip": "Aller au contenu",
         "site": "Site",
         "contents": "Sur cette page",
         "language": "Langue",
-        "demo": "Démo en anglais",
         "footer": [
           "{product} est un projet open source. Son code est dans le <a href=\"{repository}\" hreflang=\"en\">dépôt GitHub du scanner</a>, et ce site est généré à partir du dossier <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
           "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’a ni cookies ni mesure d’audience, et il n’exécute aucun script."
+        ]
+      }
+    },
+    "de": {
+      "name": "Deutsch",
+      "locale": "de_DE",
+      "regions": [
+        "de-DE"
+      ],
+      "product": "QR-Code-Scanner & Barcode-Scanner",
+      "short": "QR- & Barcode-Scanner",
+      "card": "/assets/card-de.jpg",
+      "card_alt": "Ein gelbes Paket auf einem gelben Tisch, mit blauem Klebeband verschlossen: Das deutsche Etikett trägt einen blauen QR-Code und den Barcode STOCK-4827, daneben steht eine Kiste Zitronen.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo auf Englisch",
+        "button": "Demo auf Englisch testen"
+      },
+      "words": {
+        "skip": "Zum Inhalt springen",
+        "site": "Website",
+        "contents": "Auf dieser Seite",
+        "language": "Sprache",
+        "footer": [
+          "{product} ist Open Source. Der Quellcode liegt im <a href=\"{repository}\" hreflang=\"en\">GitHub-Repository des Scanners</a>, und diese Website entsteht aus dem Ordner <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Rechtliche Texte, nur auf Englisch: <a href=\"/terms/\" hreflang=\"en\">Lizenzen</a> · <a href=\"/privacy/\" hreflang=\"en\">Datenschutz</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Diese Website kommt ohne Cookies, ohne Besucherstatistik und ohne Skripte aus."
+        ]
+      }
+    },
+    "es": {
+      "name": "Español",
+      "locale": "es_ES",
+      "regions": [
+        "es-ES",
+        "es-MX"
+      ],
+      "product": "Lector QR y de códigos de barras",
+      "card": "/assets/card-es.jpg",
+      "card_alt": "Un paquete amarillo sobre una mesa amarilla, cerrado con cinta azul: su etiqueta en español lleva un código QR azul y el código de barras STOCK-4827, junto a una caja de limones.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo en inglés",
+        "button": "Probar la demo en inglés"
+      },
+      "words": {
+        "skip": "Ir al contenido",
+        "site": "Sitio",
+        "contents": "En esta página",
+        "language": "Idioma",
+        "footer": [
+          "{product} es un proyecto de código abierto. Su código está en el <a href=\"{repository}\" hreflang=\"en\">repositorio de GitHub del lector</a>, y este sitio se genera a partir de la carpeta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Textos legales, solo en inglés: <a href=\"/terms/\" hreflang=\"en\">Licencias</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidad</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este sitio no usa cookies, no mide las visitas y no ejecuta ningún script."
+        ]
+      }
+    },
+    "pt-BR": {
+      "name": "Português (Brasil)",
+      "locale": "pt_BR",
+      "regions": [
+        "pt-BR"
+      ],
+      "product": "Leitor de QR Code e código de barras",
+      "short": "Leitor de QR Code e barras",
+      "card": "/assets/card-pt-br.jpg",
+      "card_alt": "Uma caixa amarela sobre uma mesa amarela, fechada com fita azul: a etiqueta em português tem um QR Code azul e o código de barras STOCK-4827, ao lado de um caixote de limões.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo em inglês",
+        "button": "Testar a demo em inglês"
+      },
+      "words": {
+        "skip": "Ir para o conteúdo",
+        "site": "Site",
+        "contents": "Nesta página",
+        "language": "Idioma",
+        "footer": [
+          "{product} é um projeto de código aberto. O código está no <a href=\"{repository}\" hreflang=\"en\">repositório do leitor no GitHub</a>, e este site é gerado a partir da pasta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Textos jurídicos, só em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não usa cookies, não mede as visitas e não roda nenhum script."
+        ]
+      }
+    },
+    "it": {
+      "name": "Italiano",
+      "locale": "it_IT",
+      "regions": [
+        "it-IT"
+      ],
+      "product": "Lettore QR code e codici a barre",
+      "card": "/assets/card-it.jpg",
+      "card_alt": "Un pacco giallo su un tavolo giallo, chiuso con nastro blu: l’etichetta in italiano ha un QR code blu e il codice a barre STOCK-4827, accanto a una cassetta di limoni.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo in inglese",
+        "button": "Prova la demo in inglese"
+      },
+      "words": {
+        "skip": "Vai al contenuto",
+        "site": "Sito",
+        "contents": "In questa pagina",
+        "language": "Lingua",
+        "footer": [
+          "{product} è un progetto open source. Il codice è nel <a href=\"{repository}\" hreflang=\"en\">repository del lettore su GitHub</a> e questo sito viene generato dalla cartella <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Testi legali, solo in inglese: <a href=\"/terms/\" hreflang=\"en\">Licenze</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Questo sito non usa cookie, non misura le visite e non esegue script."
         ]
       }
     },
@@ -68,14 +186,20 @@
         "ja-JP"
       ],
       "product": "QRコード読み取り・バーコードリーダー",
+      "short": "QR・バーコードリーダー",
       "card": "/assets/card-ja.jpg",
       "card_alt": "黄色い机の上の黄色い箱を真上から見た写真。日本語の送り状に青いQRコードとSTOCK-4827のバーコードがあり、隣にレモンの箱が並ぶ。",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "デモ（英語）",
+        "button": "デモを試す（英語）"
+      },
       "words": {
         "skip": "本文へ移動",
         "site": "サイト",
         "contents": "このページの内容",
         "language": "言語",
-        "demo": "デモ（英語）",
         "footer": [
           "{product}はオープンソースです。ソースコードは<a href=\"{repository}\" hreflang=\"en\">GitHubのリポジトリ</a>（英語）で公開しています。このサイトは、その中の<a href=\"{folder}\" hreflang=\"en\">{source}</a>から生成しています。",
           "法的な文書は英語のみです：<a href=\"/terms/\" hreflang=\"en\">ライセンス</a> · <a href=\"/privacy/\" hreflang=\"en\">プライバシー</a>",
@@ -105,6 +229,46 @@
       "description": "Un scanner QR code et code-barres gratuit et open source, à installer dans votre navigateur, votre éditeur ou votre application. Il lit une simple photo."
     },
     {
+      "source": "pages/de/home.html",
+      "path": "de/index.html",
+      "url": "/de/",
+      "group": "home",
+      "lang": "de",
+      "nav": "Start",
+      "title": "QR-Code-Scanner & Barcode-Scanner, Open Source",
+      "description": "Dieser QR-Code-Scanner liest auch Barcodes, aus jedem Foto. Kostenlos und Open Source: für deinen Browser, deinen Editor und deine eigene App, auch offline."
+    },
+    {
+      "source": "pages/es/home.html",
+      "path": "es/index.html",
+      "url": "/es/",
+      "group": "home",
+      "lang": "es",
+      "nav": "Inicio",
+      "title": "Lector QR y códigos de barras de código abierto",
+      "description": "Un lector QR y de códigos de barras gratuito y de código abierto, para instalar en tu navegador, tu editor o tu propia app. Le basta una foto o una captura."
+    },
+    {
+      "source": "pages/pt-br/home.html",
+      "path": "pt-br/index.html",
+      "url": "/pt-br/",
+      "group": "home",
+      "lang": "pt-BR",
+      "nav": "Início",
+      "title": "Leitor de QR Code e código de barras grátis",
+      "description": "Leitor de QR Code e código de barras gratuito e de código aberto. Ele lê uma foto ou uma captura de tela no seu navegador, no seu editor ou no seu app."
+    },
+    {
+      "source": "pages/it/home.html",
+      "path": "it/index.html",
+      "url": "/it/",
+      "group": "home",
+      "lang": "it",
+      "nav": "Home",
+      "title": "Lettore QR code e codici a barre open source",
+      "description": "Lettore QR code e codici a barre gratuito e open source: legge una foto o uno screenshot nel tuo browser, nel tuo editor o nella tua app, anche offline."
+    },
+    {
       "source": "pages/ja/home.html",
       "path": "ja/index.html",
       "url": "/ja/",
@@ -132,6 +296,46 @@
       "nav": "Installation",
       "title": "Installer un lecteur QR code et code-barres",
       "description": "Installez ce lecteur QR code et code-barres open source en une commande : Homebrew, Scoop, Docker, pip, npm ou Cargo, puis testez-le sur une photo de colis."
+    },
+    {
+      "source": "pages/de/install.html",
+      "path": "de/barcode-scanner-installieren/index.html",
+      "url": "/de/barcode-scanner-installieren/",
+      "group": "install",
+      "lang": "de",
+      "nav": "Installation",
+      "title": "Barcode- und QR-Code-Scanner installieren",
+      "description": "Installiere den Barcode-Scanner mit einem Befehl: Homebrew, Scoop, Docker, pip, npm oder Cargo. Teste ihn dann mit dem Foto eines Pakets, QR-Code inklusive."
+    },
+    {
+      "source": "pages/es/install.html",
+      "path": "es/instalar-lector-codigos-barras/index.html",
+      "url": "/es/instalar-lector-codigos-barras/",
+      "group": "install",
+      "lang": "es",
+      "nav": "Instalación",
+      "title": "Instalar el lector de códigos de barras y QR",
+      "description": "Instala este lector de códigos de barras y QR gratuito con un solo comando: Homebrew, Scoop, Docker, pip, npm o Cargo. Pruébalo con la foto de un paquete."
+    },
+    {
+      "source": "pages/pt-br/install.html",
+      "path": "pt-br/instalar-leitor-codigo-barras/index.html",
+      "url": "/pt-br/instalar-leitor-codigo-barras/",
+      "group": "install",
+      "lang": "pt-BR",
+      "nav": "Instalação",
+      "title": "Instalar o leitor de código de barras e QR",
+      "description": "Instale este leitor de código de barras e QR Code gratuito com um só comando: Homebrew, Scoop, Docker, pip, npm ou Cargo. Depois, teste com uma foto."
+    },
+    {
+      "source": "pages/it/install.html",
+      "path": "it/installare-lettore-codici-a-barre/index.html",
+      "url": "/it/installare-lettore-codici-a-barre/",
+      "group": "install",
+      "lang": "it",
+      "nav": "Installazione",
+      "title": "Installa il lettore di codici a barre e QR",
+      "description": "Installa questo lettore di codici a barre e QR code gratuito con un solo comando: Homebrew, Scoop, Docker, pip, npm o Cargo. Poi provalo con una foto."
     },
     {
       "source": "pages/ja/install.html",
@@ -167,6 +371,54 @@
       "poster_alt": "Un colis jaune fermé par un ruban adhésif bleu, à côté d’une cagette de citrons : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827."
     },
     {
+      "source": "pages/de/canva.html",
+      "path": "de/qr-code-scannen-canva/index.html",
+      "url": "/de/qr-code-scannen-canva/",
+      "group": "canva",
+      "lang": "de",
+      "nav": "Canva-Anleitung",
+      "title": "QR-Code in Canva scannen und Barcode prüfen",
+      "description": "So kannst du in Canva einen QR-Code scannen und den Barcode daneben gleich mit prüfen: Bild auswählen, Artikelnummer eingeben, vergleichen. Mit Beispielfoto.",
+      "poster": "/assets/canva-guide-de.jpg",
+      "poster_alt": "Ein gelbes Paket mit blauem Klebeband neben einer Kiste Zitronen: Das deutsche Etikett trägt einen blauen QR-Code und den Barcode STOCK-4827."
+    },
+    {
+      "source": "pages/es/canva.html",
+      "path": "es/escanear-codigo-qr-canva/index.html",
+      "url": "/es/escanear-codigo-qr-canva/",
+      "group": "canva",
+      "lang": "es",
+      "nav": "Guía de Canva",
+      "title": "Escanear un código QR y de barras en Canva",
+      "description": "Aprende a escanear un código QR y un código de barras en una imagen de tu diseño de Canva, y a compararlos con la referencia correcta. Con foto de ejemplo.",
+      "poster": "/assets/canva-guide-es.jpg",
+      "poster_alt": "Un paquete amarillo cerrado con cinta azul, junto a una caja de limones: su etiqueta en español lleva un código QR azul y el código de barras STOCK-4827."
+    },
+    {
+      "source": "pages/pt-br/canva.html",
+      "path": "pt-br/escanear-qr-code-canva/index.html",
+      "url": "/pt-br/escanear-qr-code-canva/",
+      "group": "canva",
+      "lang": "pt-BR",
+      "nav": "Guia do Canva",
+      "title": "Escanear QR Code e código de barras no Canva",
+      "description": "Veja como escanear um QR Code e um código de barras em uma imagem do seu design no Canva e comparar cada um com a referência certa. Com foto de exemplo.",
+      "poster": "/assets/canva-guide-pt-br.jpg",
+      "poster_alt": "Uma caixa amarela fechada com fita azul, ao lado de um caixote de limões: a etiqueta em português tem um QR Code azul e o código de barras STOCK-4827."
+    },
+    {
+      "source": "pages/it/canva.html",
+      "path": "it/scansiona-qr-code-canva/index.html",
+      "url": "/it/scansiona-qr-code-canva/",
+      "group": "canva",
+      "lang": "it",
+      "nav": "Guida Canva",
+      "title": "Scansiona QR code e codici a barre in Canva",
+      "description": "Scansiona un QR code e un codice a barre in un’immagine del tuo progetto Canva e confronta ognuno con il codice articolo giusto. Con una foto di prova.",
+      "poster": "/assets/canva-guide-it.jpg",
+      "poster_alt": "Un pacco giallo chiuso con nastro blu, accanto a una cassetta di limoni: l’etichetta in italiano ha un QR code blu e il codice a barre STOCK-4827."
+    },
+    {
       "source": "pages/ja/canva.html",
       "path": "ja/canva-読み取り/index.html",
       "url": "/ja/canva-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/",
@@ -196,6 +448,46 @@
       "nav": "Aide",
       "title": "Lire un QR code ou un code-barres : aide",
       "description": "Un QR code ne se lit pas ? Formats et taille des images, plusieurs codes sur une photo, aucun code trouvé, messages d’erreur et où signaler un problème."
+    },
+    {
+      "source": "pages/de/support.html",
+      "path": "de/hilfe-qr-code-lesen/index.html",
+      "url": "/de/hilfe-qr-code-lesen/",
+      "group": "support",
+      "lang": "de",
+      "nav": "Hilfe",
+      "title": "QR-Code lesen: Hilfe zu Bildern und Fehlern",
+      "description": "Ein QR-Code lässt sich nicht lesen? Hier findest du Bildformate und Größen, mehrere Codes in einem Bild, Fehlermeldungen und die Stelle für deine Meldung."
+    },
+    {
+      "source": "pages/es/support.html",
+      "path": "es/ayuda-escanear-qr/index.html",
+      "url": "/es/ayuda-escanear-qr/",
+      "group": "support",
+      "lang": "es",
+      "nav": "Ayuda",
+      "title": "Escanear QR: ayuda con imágenes y errores",
+      "description": "¿No puedes escanear un QR? Formatos y tamaño de las imágenes, varios códigos en una foto, ningún código encontrado, mensajes de error y dónde avisar."
+    },
+    {
+      "source": "pages/pt-br/support.html",
+      "path": "pt-br/ajuda-ler-qr-code/index.html",
+      "url": "/pt-br/ajuda-ler-qr-code/",
+      "group": "support",
+      "lang": "pt-BR",
+      "nav": "Ajuda",
+      "title": "Ler QR Code de uma imagem: ajuda e erros",
+      "description": "Não conseguiu ler um QR Code? Veja os formatos e o tamanho das imagens, vários códigos em uma foto, as mensagens de erro e onde relatar um problema."
+    },
+    {
+      "source": "pages/it/support.html",
+      "path": "it/aiuto-qr-code-scanner/index.html",
+      "url": "/it/aiuto-qr-code-scanner/",
+      "group": "support",
+      "lang": "it",
+      "nav": "Aiuto",
+      "title": "QR code scanner: aiuto per immagini ed errori",
+      "description": "Il QR code scanner non trova un codice? Ecco i formati e le dimensioni delle immagini, più codici in una foto, i messaggi di errore e dove segnalarli."
     },
     {
       "source": "pages/ja/support.html",
@@ -390,6 +682,11 @@
       "size": [1080, 675],
       "made": "35e08758b6be3427ee1315d15c20ba425b67dff86d77350126f7a110d26ccc20"
     },
+    "assets/fr/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-fr.webp",
+      "size": [720, 450],
+      "made": "8462167c3d7d203b31c44bdd78de17b973a01d098af8ff92a9a65c70d2c1d7aa"
+    },
     "assets/fr/parcel.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
       "size": [960, 640],
@@ -404,6 +701,266 @@
       "from": "integrations/browser-extension/listing/images/fr/screenshot-4-report-1280x800.png",
       "size": [1080, 675],
       "made": "c49dc17dde94414a7cb33e48ca7172521fe3189f9a42835616efbf634936e156"
+    },
+    "assets/card-de.jpg": {
+      "from": "docs/assets/scenes/de/parcel.jpg",
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
+      "made": "2912fec4525e6f15800bdc982415bc001cfceb0fd7b5a150112188be3983e317"
+    },
+    "assets/canva-guide-de.jpg": {
+      "from": "docs/assets/scenes/de/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "b38c3a503de7f44f03d1b4b444db5ca8bac827dcf17cf55b22ba9b362f51d76d"
+    },
+    "assets/de/market.webp": {
+      "from": "docs/assets/scenes/de/market.jpg",
+      "size": [1080, 720],
+      "made": "57087edfe5a2c9aa351f72b0f3c9e74b6026f44fc6458c6ce92782db977c2ea7"
+    },
+    "assets/de/qr.webp": {
+      "from": "docs/assets/scenes/de/concert.jpg",
+      "size": [480, 320],
+      "made": "addc3cd4f6cf57153e5295798aec32cf73cd85cce9b1a277061b3228a8e8c4b0"
+    },
+    "assets/de/matrix.webp": {
+      "from": "docs/assets/scenes/de/market.jpg",
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
+      "made": "c992c42e27938be0384855e0917e0accb5c980250f010486e5d187d78644e6e9"
+    },
+    "assets/de/product.webp": {
+      "from": "docs/assets/scenes/de/market.jpg",
+      "region": [0.12, 0.01, 0.34],
+      "size": [480, 320],
+      "made": "9b58b95fd1c289943d235c59e4de5fc3071d86b32d59bfc8c9aeee4796a7a778"
+    },
+    "assets/de/label.webp": {
+      "from": "docs/assets/scenes/de/parcel.jpg",
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
+      "made": "57efa04de4e990934bd85cfd74b3cba1f46df52ccbccc8ca48eab997577a74c0"
+    },
+    "assets/de/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/de/screenshot-2-popup-1280x800.png",
+      "size": [1080, 675],
+      "made": "ec361031a40c1ede56efe94093aaca91fb98769f171cfa5f3ba6f941026f4aa7"
+    },
+    "assets/de/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-de.webp",
+      "size": [720, 450],
+      "made": "87cb7b0fb9b36f2b01e7b22a46c7982f35d19449044dcbaea715a893f0a39453"
+    },
+    "assets/de/parcel.webp": {
+      "from": "docs/assets/scenes/de/parcel.jpg",
+      "size": [960, 640],
+      "made": "cc52086e79e1eefba2ffa0691a0b5f56e3838a93418a97c8e776b4d4d26a1b42"
+    },
+    "assets/de/cafe.webp": {
+      "from": "docs/assets/scenes/de/cafe.jpg",
+      "size": [960, 640],
+      "made": "e33d7b9340cdad745cba663b5cab0655d3da35d2a60c68bdee79a461fb91811e"
+    },
+    "assets/de/report.webp": {
+      "from": "integrations/browser-extension/listing/images/de/screenshot-4-report-1280x800.png",
+      "size": [1080, 675],
+      "made": "1cd8857a8a96e970152cd1470f2aa636aefc5c11c98effce2ec2963a2c3df891"
+    },
+    "assets/card-es.jpg": {
+      "from": "docs/assets/scenes/es/parcel.jpg",
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
+      "made": "a186b5e016d89c9339fad4b90a934f3169e76aa00b54d62f20bcc1ec40bf8952"
+    },
+    "assets/canva-guide-es.jpg": {
+      "from": "docs/assets/scenes/es/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "c26d693fdc6a515ca5f9dcaf3c859cd5f573a0315f98073868a0ab499688fcd2"
+    },
+    "assets/es/market.webp": {
+      "from": "docs/assets/scenes/es/market.jpg",
+      "size": [1080, 720],
+      "made": "21007a73d8af4a9e4743f45eb09ac39ec87f2fcd2e518ff98c9f5e07cd78c5d3"
+    },
+    "assets/es/qr.webp": {
+      "from": "docs/assets/scenes/es/concert.jpg",
+      "size": [480, 320],
+      "made": "efc0b57ee34799c26fdf8b623445ac399926edc8d88493b764e1966e1533e84f"
+    },
+    "assets/es/matrix.webp": {
+      "from": "docs/assets/scenes/es/market.jpg",
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
+      "made": "de1bdcf7942f2c685865cb43adfed531aa53ec8e54892b4deab1bbbf2afa393d"
+    },
+    "assets/es/product.webp": {
+      "from": "docs/assets/scenes/es/market.jpg",
+      "region": [0.12, 0.01, 0.34],
+      "size": [480, 320],
+      "made": "87f6fd285879ff5971806659895ce179b6a02d527c41ce978225c6234b1c8901"
+    },
+    "assets/es/label.webp": {
+      "from": "docs/assets/scenes/es/parcel.jpg",
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
+      "made": "948254c439e982321a33468b1ff4c5b5f28556087ed86d5cf2375f957c3b82ed"
+    },
+    "assets/es/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/es/screenshot-2-popup-1280x800.png",
+      "size": [1080, 675],
+      "made": "15b5f8bc4743d3ee218aa5e8f55a79192921e1edd1afce7663d90f4ec489abd4"
+    },
+    "assets/es/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-es.webp",
+      "size": [720, 450],
+      "made": "7d027a87f783341a3c33d494ddbfcecc4c4c9ea1ed0464532d18f7c520fea142"
+    },
+    "assets/es/parcel.webp": {
+      "from": "docs/assets/scenes/es/parcel.jpg",
+      "size": [960, 640],
+      "made": "9cc6a4cb567c437c23327efdae91af38a8453e5427b2c6e254da7d4d14ec6815"
+    },
+    "assets/es/cafe.webp": {
+      "from": "docs/assets/scenes/es/cafe.jpg",
+      "size": [960, 640],
+      "made": "ea2358297fc59471305543d2616839ccfc66cc199a34e47e7072baf75b2d1780"
+    },
+    "assets/es/report.webp": {
+      "from": "integrations/browser-extension/listing/images/es/screenshot-4-report-1280x800.png",
+      "size": [1080, 675],
+      "made": "fbbbc21f52511bdcefaf3c58ae8a7718ddfcc8b1edfd0fa0723ddf0374bf4ae9"
+    },
+    "assets/card-pt-br.jpg": {
+      "from": "docs/assets/scenes/pt-br/parcel.jpg",
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
+      "made": "91110654b45e4e7a32352cc62a61d170b47e4a1fa27fb417c49f9f9a7af22c5d"
+    },
+    "assets/canva-guide-pt-br.jpg": {
+      "from": "docs/assets/scenes/pt-br/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "8456be7525e5817ad43e3e70a46ab08f67f6bb14f0b25a1dbb1d5e88058f7442"
+    },
+    "assets/pt-br/market.webp": {
+      "from": "docs/assets/scenes/pt-br/market.jpg",
+      "size": [1080, 720],
+      "made": "5fa5601a2e883c354ce77332b6cc345161b69019c17c88e8558b475c1d423742"
+    },
+    "assets/pt-br/qr.webp": {
+      "from": "docs/assets/scenes/pt-br/concert.jpg",
+      "size": [480, 320],
+      "made": "26e091786d1b9d6957e6ce1bbf1a4102422468dc82c8da013ab927871912e0df"
+    },
+    "assets/pt-br/matrix.webp": {
+      "from": "docs/assets/scenes/pt-br/market.jpg",
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
+      "made": "a324df31093b9313da649a649abd0f3c9c3970f10d7c33112e2c118f99df4eda"
+    },
+    "assets/pt-br/product.webp": {
+      "from": "docs/assets/scenes/pt-br/market.jpg",
+      "region": [0.12, 0.01, 0.34],
+      "size": [480, 320],
+      "made": "6f11c96222ea25bafa82cf350a26cdb9a007363f588f2bdb8d9978680e08b8d0"
+    },
+    "assets/pt-br/label.webp": {
+      "from": "docs/assets/scenes/pt-br/parcel.jpg",
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
+      "made": "a486392abe4b2cc7a5e2a642fa7f82ff710dad7ab99b948c2e8ae6b8a4ea4d16"
+    },
+    "assets/pt-br/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/pt_BR/screenshot-2-popup-1280x800.png",
+      "size": [1080, 675],
+      "made": "1208285c25c523dd2a32a673e52630b8744fd413998e40ecd44fa3616421b5d0"
+    },
+    "assets/pt-br/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-pt-BR.webp",
+      "size": [720, 450],
+      "made": "68fe215470cf8a7032b2f773dc638efdb689c0547ec4b826d37d1d4af7479952"
+    },
+    "assets/pt-br/parcel.webp": {
+      "from": "docs/assets/scenes/pt-br/parcel.jpg",
+      "size": [960, 640],
+      "made": "7661ca08b800e593fe8e100558e3a5f0627381b51faceb720fd55b69ed3ce6c7"
+    },
+    "assets/pt-br/cafe.webp": {
+      "from": "docs/assets/scenes/pt-br/cafe.jpg",
+      "size": [960, 640],
+      "made": "def66fed65ecfd3057ac7e14955a1f476e8093270c5a21a8290d5c3979c1188a"
+    },
+    "assets/pt-br/report.webp": {
+      "from": "integrations/browser-extension/listing/images/pt_BR/screenshot-4-report-1280x800.png",
+      "size": [1080, 675],
+      "made": "140847b85bc08fe134d9d2618fb7fc8c719bdbfd9731cd01b6e768800f89c456"
+    },
+    "assets/card-it.jpg": {
+      "from": "docs/assets/scenes/it/parcel.jpg",
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
+      "made": "ff29ebd3b6cd6d04725c6b591fc39a0cf3f2e865f072a0e98eaee187aa34f2aa"
+    },
+    "assets/canva-guide-it.jpg": {
+      "from": "docs/assets/scenes/it/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "9ae9ba27e8676f59327f40d68721b8368951bd247faf64949b882735c5df0909"
+    },
+    "assets/it/market.webp": {
+      "from": "docs/assets/scenes/it/market.jpg",
+      "size": [1080, 720],
+      "made": "90964363fb7811825fec53d28ee2783668e76d1fe3e127f827802e10f8538b26"
+    },
+    "assets/it/qr.webp": {
+      "from": "docs/assets/scenes/it/concert.jpg",
+      "size": [480, 320],
+      "made": "1ba27be6c0ff0d90e3337b593278511b7335cdb7fdaebfb8a9f710c2d69b3da7"
+    },
+    "assets/it/matrix.webp": {
+      "from": "docs/assets/scenes/it/market.jpg",
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
+      "made": "57b1613f565a0769bcbf757f318a21fa6b8b7b520bd7ccbda5124529788f1299"
+    },
+    "assets/it/product.webp": {
+      "from": "docs/assets/scenes/it/market.jpg",
+      "region": [0.12, 0.01, 0.34],
+      "size": [480, 320],
+      "made": "5c5502313ef8a0a12efe46f1960a20b2ee30a75891bcb266f46041dac3809670"
+    },
+    "assets/it/label.webp": {
+      "from": "docs/assets/scenes/it/parcel.jpg",
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
+      "made": "fd85269acd3b0facc6511d8b7e0e015158228dc9edbd2024baff0f43b83a5cd0"
+    },
+    "assets/it/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/it/screenshot-2-popup-1280x800.png",
+      "size": [1080, 675],
+      "made": "d0d62d6bdd75813fca848172b27edf22ccb370e107ee38c67c12319e6e5fdc4a"
+    },
+    "assets/it/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-it.webp",
+      "size": [720, 450],
+      "made": "aed4ed7b6d15eb9fa2e64e602b04690e4dc512548ae49e63b8b9da04bbc016d9"
+    },
+    "assets/it/parcel.webp": {
+      "from": "docs/assets/scenes/it/parcel.jpg",
+      "size": [960, 640],
+      "made": "391d76a59203da8fbf2bccf89e839b8088388fe70c98f84ec31b21efc3366770"
+    },
+    "assets/it/cafe.webp": {
+      "from": "docs/assets/scenes/it/cafe.jpg",
+      "size": [960, 640],
+      "made": "dac086319595b0f2e4fcd6cbb4691feb9b59862deda8237a8a020fe4f7ea55cf"
+    },
+    "assets/it/report.webp": {
+      "from": "integrations/browser-extension/listing/images/it/screenshot-4-report-1280x800.png",
+      "size": [1080, 675],
+      "made": "459bb4e88281abe3d12dd8cd58ca0c008c5d5364835eadbc87f121cc64c5bd35"
     },
     "assets/card-ja.jpg": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
@@ -449,6 +1006,11 @@
       "from": "integrations/browser-extension/listing/images/ja/screenshot-2-popup-1280x800.png",
       "size": [1080, 675],
       "made": "967dc81925eff76fda8172606e301f2c22ee4653acd09ddd8e69a1236620260f"
+    },
+    "assets/ja/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-ja.webp",
+      "size": [720, 450],
+      "made": "d628c5958e8fd6b7af430e287641a0f6cfc04e1a2440517196004bc1e481be3f"
     },
     "assets/ja/parcel.webp": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
@@ -565,6 +1127,62 @@
     "https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
     "https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
     "https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
-    "https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin. HTTP 200, read on 23 December 2026"
+    "https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin. HTTP 200, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE": "QR Code AI home page in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/barcode-generator": "QR Code AI barcode generator in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/barcode-scanner": "QR Code AI barcode scanner in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/barcode-scanner/app": "QR Code AI barcode phone app page in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/barcode-scanner/cli": "QR Code AI guide in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/barcode-scanner/integrations": "QR Code AI index of the barcode guides in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-generator": "QR Code AI QR code generator in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner": "QR Code AI QR code scanner in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/app": "QR Code AI QR code phone app page in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/cli": "QR Code AI guide in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/docker": "QR Code AI guide in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/de-DE/qr-code-scanner/integrations": "QR Code AI index of the QR code guides in German. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES": "QR Code AI home page in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/generador-qr": "QR Code AI QR code generator in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras": "QR Code AI barcode generator in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras": "QR Code AI barcode scanner in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app": "QR Code AI barcode phone app page in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/cli": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/integrations": "QR Code AI index of the barcode guides in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr": "QR Code AI QR code scanner in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/app": "QR Code AI QR code phone app page in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/cli": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/docker": "QR Code AI guide in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/es-ES/lector-qr/integrations": "QR Code AI index of the QR code guides in Spanish. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR": "QR Code AI home page in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras": "QR Code AI barcode generator in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/gerador-qr-code": "QR Code AI QR code generator in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras": "QR Code AI barcode scanner in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app": "QR Code AI barcode phone app page in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/cli": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations": "QR Code AI index of the barcode guides in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code": "QR Code AI QR code scanner in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/app": "QR Code AI QR code phone app page in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/cli": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/docker": "QR Code AI guide in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations": "QR Code AI index of the QR code guides in Brazilian Portuguese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT": "QR Code AI home page in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/crea-qr-code": "QR Code AI QR code generator in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/generatore-barcode": "QR Code AI barcode generator in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-codice-barre": "QR Code AI barcode scanner in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-codice-barre/app": "QR Code AI barcode phone app page in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-codice-barre/cli": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations": "QR Code AI index of the barcode guides in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code": "QR Code AI QR code scanner in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/app": "QR Code AI QR code phone app page in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/cli": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/docker": "QR Code AI guide in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/it-IT/lettore-qr-code/integrations": "QR Code AI index of the QR code guides in Italian. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://addons.mozilla.org/de/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://addons.mozilla.org/es-ES/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://addons.mozilla.org/it/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://addons.mozilla.org/pt-BR/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://br.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://de.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://es.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://it.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026"
   }
 }

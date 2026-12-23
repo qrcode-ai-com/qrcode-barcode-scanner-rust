@@ -2,7 +2,7 @@
 <div>
 <h1 id="title">オープンソースのQRコード読み取り・バーコードスキャナー</h1>
 <p class="lead">写真、スクリーンショット、ラベルの画像からQRコード読み取りができる、無料のスキャナーです。見つけたコードごとに、形式と正確な文字列を表示します。ブラウザーでも、自分のアプリの中でも動きます。</p>
-<p class="actions"><a class="action" href="/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/">インストールする</a><a class="action second" href="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/" hreflang="en">デモを試す（英語）</a></p>
+<p class="actions"><a class="action" href="/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/">インストールする</a><a class="action second" {{demo}}>{{demo.button}}</a></p>
 <p class="note">アカウントは不要です。エンジンはオフラインで動作し、デモでも画像は端末の外に出ません。</p>
 </div>
 <figure class="sample">
@@ -59,7 +59,7 @@
 <div class="split pair">
 <ul class="cards">
 <li class="card">
-<img src="/assets/ja/extension.webp" width="1080" height="675" loading="lazy" alt="ライブのページで開いた拡張機能。ポスターのQRコードが枠で囲まれ、https://qrcode-ai.com/ja-JP というアドレスとコピー用のボタンが表示されている。">
+<img src="/assets/ja/extension.webp" width="1080" height="675" loading="lazy" alt="ライブのページで開いた拡張機能。ポスターの横のウィンドウに、QRコードから読み取ったアドレス https://qrcode-ai.com/ja-JP とコピー用のボタンが表示されている。">
 <h4>ブラウザー拡張機能</h4>
 <p>画像を右クリックして「この画像をスキャン」を選ぶと、リンクを開く前に中身を確認できます。Firefox版を公開中です。Chrome版とEdge版は、まだストアに公開していません。</p>
 <p class="links"><a href="https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/">Firefoxに追加</a></p>
@@ -133,12 +133,16 @@
 </ul>
 
 <h3 id="agents">AIエージェント</h3>
-<ul class="rows">
-<li>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img src="/assets/ja/agents.webp" width="720" height="450" loading="lazy" alt="QRコードとバーコードが付いた黄色い荷物の写真、コードについての質問、scan_imageツールが返した2つの値。">
 <h4>MCPサーバー</h4>
 <p>アシスタントが、パソコンに保存した画像のコードを読み取ります。</p>
 <p class="links"><span>英語：</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a> <a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
 </li>
+</ul>
+<ul class="rows">
 <li>
 <h4>コーディングエージェント用スキル</h4>
 <p>コードを使う前に画像をスキャンする手順を、エージェントに教えます。</p>
@@ -160,6 +164,7 @@
 <p class="links"><span>英語：</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">npmのPi版</a> <a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Piのギャラリー</a></p>
 </li>
 </ul>
+</div>
 
 <h3 id="automation">自動化とワークフロー</h3>
 <ul class="rows">

@@ -4,7 +4,7 @@
 <p class="lead">Ce scanner QR code lit une photo, une capture d’écran ou une étiquette, puis donne le format et le
 texte exact de chaque code. Il est gratuit, dans votre navigateur comme dans votre application.</p>
 <p class="actions"><a class="action" href="/fr/installer-lecteur-qr-code/">Installer le scanner</a>
-<a class="action second" href="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/" hreflang="en">Essayer la démo en anglais</a></p>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
 <p class="note">Sans compte. Le moteur fonctionne hors connexion et, dans la démo, votre image reste sur votre appareil.</p>
 </div>
 <figure class="sample">
@@ -63,7 +63,7 @@ ou moins bien selon son format.</p>
 <div class="split pair">
 <ul class="cards">
 <li class="card">
-<img src="/assets/fr/extension.webp" width="1080" height="675" loading="lazy" alt="L’extension ouverte sur la page d’un concert : le QR code de l’affiche est entouré et son adresse, https://qrcode-ai.com/fr-FR, s’affiche avec un bouton pour la copier.">
+<img src="/assets/fr/extension.webp" width="1080" height="675" loading="lazy" alt="L’extension ouverte sur la page d’un concert : à côté de l’affiche, sa fenêtre montre l’adresse du QR code, https://qrcode-ai.com/fr-FR, avec un bouton pour la copier.">
 <h4>Extension de navigateur</h4>
 <p>Clic droit sur une image, puis « Scanner cette image » : vous voyez le texte de chaque code avant d’ouvrir
 un lien. L’extension est publiée pour Firefox. Les versions Chrome et Edge ne sont pas encore dans leurs
@@ -140,12 +140,16 @@ une photo.</p>
 </ul>
 
 <h3 id="agents">Avec un agent IA</h3>
-<ul class="rows">
-<li>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img src="/assets/fr/agents.webp" width="720" height="450" loading="lazy" alt="Un colis jaune avec un QR code et un code-barres, une question sur ses codes, et les deux valeurs que renvoie l’outil scan_image.">
 <h4>Serveur MCP</h4>
 <p>Votre assistant lit les codes d’une image enregistrée sur votre ordinateur.</p>
 <p class="links"><span>En anglais :</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a> <a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
 </li>
+</ul>
+<ul class="rows">
 <li>
 <h4>Skill pour agents de code</h4>
 <p>Apprend à un agent à scanner une image avant d’utiliser un code.</p>
@@ -167,6 +171,7 @@ une photo.</p>
 <p class="links"><span>En anglais :</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi sur npm</a> <a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Galerie Pi</a></p>
 </li>
 </ul>
+</div>
 
 <h3 id="automation">Dans une automatisation</h3>
 <ul class="rows">

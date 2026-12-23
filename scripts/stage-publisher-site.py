@@ -399,7 +399,7 @@ def language_menu(config, page):
     record = config["languages"][lang]
     lines = [f'<nav class="languages" aria-label="{html.escape(record["words"]["language"])}">', "<details>",
              f'<summary><span class="sign" aria-hidden="true">文A</span> '
-             f'<span class="said">{html.escape(record["words"]["language"])}: </span>{html.escape(record["name"])}</summary>',
+             f'<span class="said">{html.escape(record["words"]["language"])}: </span>{html.escape(record["name"].partition(" (")[0])}</summary>',
              "<ul>"]
     for language, url, name in language_links(config, page):
         current = ' aria-current="true"' if language == lang else ""
@@ -408,8 +408,21 @@ def language_menu(config, page):
     return [*lines, "</ul>", "</details>", "</nav>"]
 
 
+def demos(config):
+    """The addresses of the online demo, one for each language that has its own."""
+    return list(dict.fromkeys(language["demo"]["url"] for language in config["languages"].values()))
+
+
+def demo_link(config, lang):
+    """The attributes of a link to the demo, from the one entry of site.json that LANG has for it."""
+    demo = config["languages"][lang]["demo"]
+    spoken = f' hreflang="{demo["lang"]}"' if demo["lang"] != lang else ""
+    return f'href="{html.escape(demo["url"])}"{spoken}'
+
+
 def layout(config, page, body):
-    """One page of the site: the shared head, header and footer around the body fragment."""
+    """One page of the site: the shared head, header and footer around the body fragment, where
+    {{demo}} stands for the link to the demo and {{demo.button}} for the words of its button."""
     def nav(other):
         current = ' aria-current="page"' if other["url"] == page.get("url") else ""
         return f'<li><a href="{html.escape(other["url"])}"{current}>{html.escape(other["nav"])}</a></li>'
@@ -431,7 +444,10 @@ def layout(config, page, body):
     places = {"product": html.escape(language["product"]), "brand": html.escape(config["brand"]),
               "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
               "website": f"{PRODUCT_SITE}/{language['regions'][0]}"}
-    body = body.strip()
+    demo = language["demo"]
+    body = body.strip().replace("{{demo}}", demo_link(config, lang)).replace("{{demo.button}}", html.escape(demo["button"]))
+    if "{{" in body:
+        raise Refused(f"{page['source']} holds a name in braces that the stage program does not know")
     if kind == "reference":
         body = "\n".join([f'<nav class="contents" aria-label="{html.escape(words["contents"])}">', "<ul>",
                           on_this_page(body).rstrip(), "</ul>", "</nav>", '<div class="text">', body, "</div>"])
@@ -451,11 +467,11 @@ def layout(config, page, body):
         f'<a class="skip" href="#main">{html.escape(words["skip"])}</a>',
         "<header>",
         f'<p class="brand"><a href="{html.escape(home_of(config, lang))}"><img src="{ICON}" alt="" width="96" height="96"> '
-        f'<span>{html.escape(language["product"])}</span></a></p>',
+        f'<span>{html.escape(language.get("short", language["product"]))}</span></a></p>',  # one line at 1100 px
         f'<nav class="site" aria-label="{html.escape(words["site"])}">',
         "<ul>",
         *[nav(other) for other in config["pages"] if other.get("nav") and language_of(other) == lang],
-        f'<li><a class="demo" href="{html.escape(config["demo"]["url"])}">{html.escape(words["demo"])}</a></li>',
+        f'<li><a class="demo" {demo_link(config, lang)}>{html.escape(demo["menu"])}</a></li>',
         "</ul>",
         "</nav>",
         *language_menu(config, page),
@@ -482,7 +498,7 @@ def sitemap(config):
         lines += [f'<xhtml:link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + url)}"/>'
                   for language, url in translations(config, page).items()]
         lines.append("</url>")
-    for url in [config["demo"]["url"], *config.get("beside", [])]:
+    for url in [*demos(config), *config.get("beside", [])]:
         if not url.startswith(f"{ORIGIN}/"):
             raise Refused(f"{url} is not an address of {ORIGIN}: a sitemap names its own site only")
         lines += ["<url>", f"<loc>{html.escape(url)}</loc>", "</url>"]
@@ -1048,7 +1064,7 @@ def self_test(archive):
             if '<meta name="robots" content="noindex">' not in lost or 'rel="canonical"' in lost:
                 failures.append("the page for an unknown address could be indexed")
             listed = re.findall(r"<loc>([^<]+)</loc>", (good / "sitemap.xml").read_text())
-            if listed != [ORIGIN + page["url"] for page in config["pages"]] + [config["demo"]["url"]] + config.get("beside", []):
+            if listed != [ORIGIN + page["url"] for page in config["pages"]] + demos(config) + config.get("beside", []):
                 failures.append("the sitemap does not list the site's pages, the demo and the pages beside it")
             if f"Sitemap: {ORIGIN}/sitemap.xml" not in (good / "robots.txt").read_text():
                 failures.append("robots.txt does not name the sitemap")

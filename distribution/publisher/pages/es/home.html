@@ -1,0 +1,286 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Lector QR y de códigos de barras de código abierto</h1>
+<p class="lead">Este lector QR lee una foto, una captura de pantalla o una etiqueta y te da el formato y el texto exacto de cada
+código. Es gratuito y funciona en tu navegador y en tu propia aplicación.</p>
+<p class="actions"><a class="action" href="/es/instalar-lector-codigos-barras/">Instalar el lector</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Sin cuenta. El lector funciona sin conexión y, en la demo, tu imagen no sale de tu dispositivo.</p>
+</div>
+<figure class="sample">
+<img src="/assets/es/market.webp" width="1080" height="720" fetchpriority="high" alt="Una mesa de mercado verde claro vista desde arriba, con limas, albahaca, espárragos, una lechuga y un rábano alrededor de cinco códigos: un código de barras en la etiqueta de las limas, un código QR en la etiqueta del pesto, un Data Matrix en la tarjeta roja de la albahaca, y otro código de barras y un código Aztec en el recibo.">
+<figcaption>
+<p>La versión 0.14.1 lee cinco códigos en esta foto:</p>
+<dl>
+<dt>Código QR</dt><dd><code>https://qrcode-ai.com/es-ES</code></dd>
+<dt>EAN-13</dt><dd><code>2400612002405</code></dd>
+<dt>Data Matrix</dt><dd><code>CAJA-07</code></dd>
+<dt>Code 128</dt><dd><code>48120612</code></dd>
+<dt>Aztec</dt><dd><code>PAGADO 14,50</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Los códigos QR y de barras que lee</h2>
+<p>Un solo escaneo puede darte varios códigos de distintos formatos. Un código dañado o inclinado se lee mejor o peor según
+su formato.</p>
+<ul class="formats">
+<li>
+<img src="/assets/es/qr.webp" width="480" height="320" loading="lazy" alt="Un cartel de concierto enmarcado en una pared violeta de azulejos mojados, de noche, con un gran código QR para reservar.">
+<h3>Códigos QR</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">En esta foto: código QR, <code>https://qrcode-ai.com/es-ES/lector-qr</code></p>
+</li>
+<li>
+<img src="/assets/es/matrix.webp" width="480" height="320" loading="lazy" alt="Una tarjeta roja con el precio de la albahaca sobre una mesa verde, con un código Data Matrix.">
+<h3>Códigos matriciales y apilados</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">En esta foto: Data Matrix, <code>CAJA-07</code></p>
+</li>
+<li>
+<img src="/assets/es/product.webp" width="480" height="320" loading="lazy" alt="Una cesta de limas junto a su etiqueta amarilla con un código de barras.">
+<h3>Códigos de barras de productos</h3>
+<p>EAN-13, EAN-8, UPC-A, UPC-E</p>
+<p class="read">En esta foto: EAN-13, <code>2400612002405</code></p>
+</li>
+<li>
+<img src="/assets/es/label.webp" width="720" height="480" loading="lazy" alt="Un paquete amarillo y su etiqueta de envío, con un código QR azul y un código de barras ancho.">
+<h3>Otros códigos de barras</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">En esta foto: Code 128, <code>STOCK-4827</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Añade el lector a tus herramientas</h2>
+<p>Todas estas versiones usan el mismo lector. La página de <a href="/privacy/" hreflang="en">privacidad</a> (en inglés)
+explica qué lee, qué guarda y qué envía cada una.</p>
+
+<h3 id="browser">En el navegador y en tu sitio web</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img src="/assets/es/extension.webp" width="1080" height="675" loading="lazy" alt="La extensión abierta en la página de un concierto: junto al cartel, su ventana muestra la dirección del código QR, https://qrcode-ai.com/es-ES/lector-qr, con un botón para copiarla.">
+<h4>Extensión del navegador</h4>
+<p>Haz clic derecho en una imagen y elige «Escanear esta imagen»: ves el texto de cada código antes de abrir un enlace. La
+extensión está publicada para Firefox. Las versiones de Chrome y Edge aún no están en sus tiendas.</p>
+<p class="links"><a href="https://addons.mozilla.org/es-ES/firefox/addon/qr-code-barcode-scanner/">Añadir a Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Plugin de WordPress</h4>
+<p>Un bloque y un shortcode añaden el lector a una página. Quien la visita elige una imagen o hace una foto.</p>
+<p class="links"><a href="https://es.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a> <span>descripción en inglés</span></p>
+</li>
+<li>
+<h4>Módulo de Joomla</h4>
+<p>El mismo lector en una posición de tu plantilla de Joomla.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/" hreflang="en">Joomla Extensions Directory</a> <span>en inglés</span></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">En una herramienta de diseño, antes de imprimir</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img src="/assets/es/parcel.webp" width="960" height="640" loading="lazy" alt="Un paquete amarillo visto desde arriba: la etiqueta lleva un código QR azul y el código de barras STOCK-4827, junto a una caja de limones abierta.">
+<h4>QR Barcode Scanner para Canva</h4>
+<p>Selecciona la imagen de una etiqueta en tu diseño y compara sus códigos con el texto que esperas.</p>
+<p class="links"><span class="soon">En revisión en Canva</span> <a href="/es/escanear-codigo-qr-canva/">Guía paso a paso</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Complemento para Adobe Express</h4>
+<p>Lee los códigos de una página de tu diseño o de sus primeras 20 páginas.</p>
+<p class="links"><span class="soon">En revisión en Adobe</span> <a href="/es/ayuda-escanear-qr/#adobe-express">Cómo se usa</a></p>
+</li>
+<li>
+<h4>Plugin de Photoshop</h4>
+<p>Comprueba los códigos de un documento, o solo los de una selección.</p>
+<p class="links"><span class="soon">En desarrollo</span> <a href="/es/ayuda-escanear-qr/#photoshop">Cómo se usa</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">En un editor o un notebook</h3>
+<ul class="rows">
+<li>
+<h4>Extensión de VS Code</h4>
+<p>Clic derecho en una imagen del proyecto para leer sus códigos y copiar un texto.</p>
+<p class="links"><span>En inglés:</span> <a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual Studio Marketplace</a> <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Plugin de Obsidian</h4>
+<p>Lee los códigos de una imagen de tu bóveda e inserta su texto en la nota.</p>
+<p class="links"><span>En inglés:</span> <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Plugins de Obsidian</a></p>
+</li>
+<li>
+<h4>Extensión de JupyterLab</h4>
+<p>Clic derecho en una imagen del explorador de archivos. Todo ocurre en la pestaña.</p>
+<p class="links"><span>En inglés:</span> <a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Plugin de napari</h4>
+<p>Enmarca cada código de una capa de imagen y muestra su texto.</p>
+<p class="links"><span>En inglés:</span> <a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Nodos de ComfyUI</h4>
+<p>Comprueban que una imagen generada conserva el enlace o el número correcto.</p>
+<p class="links"><span>En inglés:</span> <a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Con un agente de IA</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img src="/assets/es/agents.webp" width="720" height="450" loading="lazy" alt="Un paquete amarillo con un código QR y un código de barras, una pregunta sobre sus códigos y los dos valores que devuelve la herramienta scan_image.">
+<h4>Servidor MCP</h4>
+<p>Tu asistente lee los códigos de una imagen guardada en tu equipo.</p>
+<p class="links"><span>En inglés:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a> <a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Skill para agentes de programación</h4>
+<p>Enseña a un agente a escanear una imagen antes de usar un código.</p>
+<p class="links"><span>En inglés:</span> <a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Plugin para Claude Code y Codex</a></p>
+</li>
+<li>
+<h4>Plugin de OpenClaw</h4>
+<p>Lee los códigos de una foto, una captura o una entrada que llega por chat.</p>
+<p class="links"><span>En inglés:</span> <a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw en ClawHub</a></p>
+</li>
+<li>
+<h4>Plugin de Dify</h4>
+<p>Una herramienta para tus flujos y agentes de Dify: entra una imagen y sale el texto de los códigos.</p>
+<p class="links"><span>En inglés:</span> <a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify Marketplace</a></p>
+</li>
+<li>
+<h4>Paquete para Pi</h4>
+<p>Lee los códigos de una imagen desde Pi, el agente de programación.</p>
+<p class="links"><span>En inglés:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi en npm</a> <a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Galería de Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">En una automatización</h3>
+<ul class="rows">
+<li>
+<h4>Servicio HTTP en tu servidor</h4>
+<p>Un servidor pequeño: le envías una imagen y te responde con un informe JSON.</p>
+<p class="links"><span>En inglés:</span> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Imagen de contenedor</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Lee las imágenes de un repositorio y falla si no aparece el texto esperado.</p>
+<p class="links"><span>En inglés:</span> <a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Marketplace</a></p>
+</li>
+<li>
+<h4>Nodo de n8n</h4>
+<p>Lee los códigos de las imágenes de un flujo, en tu propio servidor de n8n.</p>
+<p class="links"><span>En inglés:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n en npm</a></p>
+</li>
+<li>
+<h4>Nodo de Node-RED</h4>
+<p>Lee un archivo de imagen o sus bytes en la máquina donde funciona Node-RED.</p>
+<p class="links"><span>En inglés:</span> <a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED Library</a></p>
+</li>
+<li>
+<h4>Pieza de Activepieces</h4>
+<p>Añade a tus flujos una acción que escanea imágenes.</p>
+<p class="links"><span>En inglés:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces en npm</a></p>
+</li>
+<li>
+<h4>Actor de Apify</h4>
+<p>Escanea una lista de direcciones o archivos de imagen y da un resultado por imagen.</p>
+<p class="links"><span>En inglés:</span> <a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Las versiones para Raycast, Zapier, Make y Replicate aún no están en sus tiendas. Su
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">código fuente</a> es público, con instrucciones en inglés.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Un lector de códigos de barras en tu propio código</h2>
+<div class="code">
+<div>
+<p>Los paquetes llevan el lector dentro: tu aplicación lee las imágenes sin conectarse a la red.</p>
+<p>El ejemplo está en Python. Guarda junto al script esta <a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg">foto de un paquete</a>, con la etiqueta
+en inglés: lleva un código QR y un código de barras Code 128, y el ejemplo muestra una línea por cada uno.</p>
+<p>La documentación está en inglés: <a href="https://qrcode-barcode-scanner.readthedocs.io/en/latest/" hreflang="en">Python en Read the Docs</a>,
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust en docs.rs</a> y
+<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">un primer programa en cada lenguaje</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Ejemplo en Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code https://qrc-ai.com/76xMa
+# code128 STOCK-4827</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript en el navegador</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Línea de comandos en macOS y Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Línea de comandos en Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker y los paquetes de Linux están en la
+<a href="/es/instalar-lector-codigos-barras/">página de instalación</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Preguntas frecuentes</h2>
+<dl class="questions">
+<div><dt>¿Cómo escaneo un código QR de una imagen?</dt>
+<dd>En Firefox, haz clic derecho en la imagen y elige «Escanear esta imagen». En una terminal, escribe
+<code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>¿Mi imagen se envía a algún sitio?</dt>
+<dd>El lector no envía nada. Algunas versiones funcionan en un servidor que eliges tú, como Apify o tu servicio HTTP: las
+<a href="/privacy/#integrations" hreflang="en">notas de privacidad</a> (en inglés) dicen cuáles.</dd></div>
+<div><dt>¿El lector abre el enlace de un código QR?</dt>
+<dd>No. Ves la dirección como texto, y el enlace solo se abre si tú quieres.</dd></div>
+<div><dt>¿Qué imágenes puede leer?</dt>
+<dd>PNG, JPEG, WebP y GIF. Si no encuentra un código, sigue los
+<a href="/es/ayuda-escanear-qr/#scan-tips">consejos de lectura</a>.</dd></div>
+<div><dt>¿Hace falta conexión a internet?</dt>
+<dd>Para leer un código, no. El lector va dentro del paquete instalado y funciona sin conexión.</dd></div>
+<div><dt>¿Puedo usarlo en un producto comercial?</dt>
+<dd>Sí, si conservas los avisos de licencia. El código tiene licencia MIT, con algunas partes bajo Apache-2.0. El detalle está
+en la <a href="/terms/" hreflang="en">página de licencias</a>, en inglés.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">¿Solo una imagen? Hazlo en línea</h2>
+<p>El sitio de QR Code AI lee un código con la cámara o desde una imagen, sin instalar nada. También crea los códigos que
+necesites para tus pruebas.</p>
+<ul>
+<li>Leer un código: <a href="https://qrcode-ai.com/es-ES/lector-qr">lector QR en línea</a> o
+<a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras">lector de códigos de barras en línea</a></li>
+<li>En el teléfono: la <a href="https://qrcode-ai.com/es-ES/lector-qr/app">app para códigos QR</a> y la
+<a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app">app para códigos de barras</a></li>
+<li>Crear un código: <a href="https://qrcode-ai.com/es-ES/generador-qr">un código QR</a> o <a href="https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras">un código de barras</a></li>
+<li>Guías con imágenes: <a href="https://qrcode-ai.com/es-ES/lector-qr/integrations">códigos QR en tus herramientas</a> y
+<a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/integrations">códigos de barras en tus herramientas</a></li>
+</ul>
+</div>
+<img src="/assets/es/cafe.webp" width="960" height="640" loading="lazy" alt="Un cartel de mesa naranja con un gran código QR marrón en una cafetería soleada, junto a un café con leche, un cruasán y un ranúnculo naranja en un florero ámbar.">
+</section>

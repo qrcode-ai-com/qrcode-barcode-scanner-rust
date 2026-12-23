@@ -20,7 +20,7 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/privacy/` | What the scanner and each integration read, store and send |
 | `/terms/` | The licences of the source and of each published release |
 | `/support/` | Where to ask a question or report a problem or a vulnerability |
-| [`/fr/`](https://qrcode-ai-com.github.io/fr/), [`/ja/`](https://qrcode-ai-com.github.io/ja/) | The home, install, Canva and help pages in French and in Japanese, written for their readers |
+| [`/fr/`](https://qrcode-ai-com.github.io/fr/), [`/de/`](https://qrcode-ai-com.github.io/de/), [`/es/`](https://qrcode-ai-com.github.io/es/), [`/pt-br/`](https://qrcode-ai-com.github.io/pt-br/), [`/it/`](https://qrcode-ai-com.github.io/it/), [`/ja/`](https://qrcode-ai-com.github.io/ja/) | The home, install, Canva and help pages in French, German, Spanish, Brazilian Portuguese, Italian and Japanese, written for their readers |
 | `/404.html` | The page shown for an unknown address; search engines are asked not to index it |
 | `/robots.txt`, `/sitemap.xml` | The site's pages, their translations and the browser demo, for search engines |
 | `/google1c3adbfccfc79ecd.html` | The proof of ownership Google Search Console reads. It is public by design and is not a page |
@@ -35,8 +35,10 @@ of the engine repository: `distribution/publisher/site.json` names the original 
 
 The privacy notes and the licences are in English only: they are legal texts, and each translated page
 says so beside their links. `site.json` holds the languages of the site and groups each page with its
-translations. The stage program refuses a page without one of its translations, a translation that is
-not named back, a link to a page of qrcode-ai.com in another language and a sentence left in English.
+translations. The address and the words of the link to the online demo are in one entry per language,
+`languages.<code>.demo`: change that entry when the demo exists in the language. The stage program
+refuses a page without one of its translations, a translation that is not named back, a link to a page
+of qrcode-ai.com in another language and a sentence left in English.
 
 The store listings prepared for the scanner's [browser extension](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/browser-extension/README.md) point to the pages of this site. The engine of that extension also runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner browser extension guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and the [barcode scanner browser extension guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension) explain the extension for each use. If a page is unavailable, the extension's README remains the reference.
 

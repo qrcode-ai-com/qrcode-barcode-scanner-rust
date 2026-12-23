@@ -1,0 +1,116 @@
+<h1><span class="whole">QR-Code</span> lesen: Hilfe zu Bildern und Fehlern</h1>
+<p class="lead">Damit der Scanner einen QR-Code lesen kann, muss der Code scharf und vollständig sein und einen hellen Rand haben.
+Hier steht, was du tun kannst, wenn ein Code fehlt oder eine Meldung erscheint, und wo du
+<a href="#issues">eine Frage stellst</a>.</p>
+
+<h2 id="image-files">Bildformate und Größen</h2>
+<p>Der Scanner liest PNG, JPEG, WebP und GIF. Jedes Programm hat seine Grenze:</p>
+<ul>
+<li><strong>Browser-Erweiterung:</strong> 32 MB pro Bild.</li>
+<li><strong>Adobe Express:</strong> 32 MB pro Datei, 10.000 Pixel je Seite und 64 Megapixel.</li>
+<li><strong>Photoshop:</strong> 32 MiB pro Datei. Ab 16.777.216 Pixeln liest das Plug-in eine verkleinerte Vorschau des
+Dokuments oder der Auswahl.</li>
+<li><strong>Canva:</strong> Die App liest die Originaldatei, vor Zuschnitt und Filtern.</li>
+</ul>
+<p>Ist eine Datei zu groß, exportiere jedes Etikett einzeln.</p>
+
+<h2 id="several-codes">Mehrere Codes in einem Bild</h2>
+<p>Der Scanner nennt alle Codes, die er findet, jeden mit Format und Text. Einstellen musst du dafür nichts.</p>
+<figure class="sample">
+<img src="/assets/de/report.webp" width="1080" height="675" loading="lazy" alt="Die Erweiterung auf Deutsch: links das Foto eines Marktstands, rechts die fünf erkannten Codes mit Format und Text.">
+<figcaption>
+<p>Die Browser-Erweiterung hat fünf Codes aus dem Foto eines Marktstands gelesen: einen QR-Code, einen EAN-13, einen
+Data Matrix, einen Code 128 und einen Aztec-Code.</p>
+</figcaption>
+</figure>
+<p>Brauchst du nur einen Code, schneide das Bild vor dem Scan auf ihn zu. In Photoshop genügt eine Auswahl.</p>
+
+<h2 id="scan-tips">Kein Code gefunden</h2>
+<ol>
+<li><strong>Nimm ein schärferes Bild.</strong> Ein winziger, unscharfer oder stark komprimierter Code verliert Details.
+Die Originaldatei ist besser als ein Screenshot.</li>
+<li><strong>Lass einen Rand.</strong> Rund um den Code gehört eine helle Fläche ohne Text und Rahmen.</li>
+<li><strong>Wähle den gründlichsten Modus:</strong> „Gründlich“ in der Erweiterung, <strong lang="en">Full</strong> in
+Canva, Adobe Express und Photoshop. „Schnell“ (<strong lang="en">Fast</strong>) passt zu scharfen Bildern, „Am
+schnellsten“ (<strong lang="en">Frame</strong>) zu großen, gut sichtbaren Codes.</li>
+<li><strong>Teste die exportierte Datei.</strong> Eine Spiegelung, ein Schatten oder ein Element über dem Code kann ihn
+unlesbar machen.</li>
+<li><strong>Vergleiche mit einem Bild, das funktioniert:</strong> Das <a href="/de/barcode-scanner-installieren/#first-scan">Foto des
+Pakets</a> enthält zwei bekannte Codes.</li>
+</ol>
+
+<h2 id="text">Der gelesene Text ist nicht der erwartete</h2>
+<p>Beim Vergleich zählen Groß- und Kleinschreibung, Leerzeichen und unsichtbare Zeichen: <code>STOCK-4827</code> ist nicht
+dasselbe wie <code>stock-4827</code>. Eine Webadresse erscheint als Text. Lies sie, bevor du sie öffnest. Von allein wird
+kein Link geöffnet.</p>
+
+<h2 id="errors">Fehlermeldungen</h2>
+<dl>
+<dt>„Kein Code gefunden.“</dt>
+<dd>Das Bild wurde gelesen, enthält aber keinen erkennbaren Code. Probiere die <a href="#scan-tips">Tipps oben</a>.</dd>
+<dt>„Scan unvollständig. Wähle den gründlichen Modus.“</dt>
+<dd>Die Zeit für diesen Modus ist abgelaufen. Wähle „Gründlich“ oder schneide das Bild auf den Code zu.</dd>
+<dt>„Das Bild ist größer als 32 MB.“</dt>
+<dd>Exportiere ein kleineres Bild oder nur den Teil mit dem Code.</dd>
+<dt>„Erlaube den Zugriff auf Bilder dieser Website oder speichere das Bild und ziehe es hierher.“</dt>
+<dd>Die Website gibt ihr Bild nicht an die Erweiterung weiter. Speichere es und ziehe es in das Fenster der
+Erweiterung.</dd>
+<dt><code>qrscan</code> endet mit dem Code 1 oder 2</dt>
+<dd>0: mindestens ein Code gefunden. 1: kein Code im Bild. 2: Die Datei fehlt, ist beschädigt oder kein unterstütztes Bild.
+Den Grund nennt die Meldung im Terminal, auf Englisch.</dd>
+</dl>
+
+<h2 id="canva">In Canva</h2>
+<p>Fehlt die Schaltfläche zum Scannen, wähle ein einzelnes PNG- oder JPEG-Bild aus. Die App wird gerade von Canva geprüft,
+ihre Schaltflächen sind im Moment auf Englisch. Die <a href="/de/qr-code-scannen-canva/">Canva-Anleitung auf Deutsch</a> zeigt jeden
+Schritt.</p>
+
+<h2 id="adobe-express">In Adobe Express</h2>
+<p>Das Add-on wird gerade von Adobe geprüft. Hast du schon Zugang, öffne ein Design, dann die Add-ons und wähle
+<strong lang="en">QR Code Barcode Scanner</strong>. Das Bedienfeld folgt der Sprache von Adobe Express, sofern sie
+verfügbar ist.</p>
+<ol>
+<li>Um ein Etikett oder einen Link zu prüfen, gib den genauen Wert bei „Erwarteter Text“ ein.</li>
+<li>Wähle „Diese Seite scannen“ oder „Erste 20 Seiten scannen“. Ab Seite 21 öffnest du jede Seite und scannst sie
+einzeln.</li>
+<li>Lies Format und Text unter jeder Seite. Fehlt nach dem gemeinsamen Scan ein Code, öffne die Seite und scanne sie noch
+einmal: Von einer Seite, die noch nie geöffnet war, liefert Adobe Express manchmal ein unschärferes Bild.</li>
+</ol>
+<p>Der Scanner sieht das Design so, wie es angezeigt wird. Ist ein Code winzig oder verdeckt, nimm „Bilddatei scannen“ mit
+der Originaldatei.</p>
+
+<h2 id="photoshop">In Photoshop</h2>
+<p>Das Plug-in ist noch in Entwicklung und braucht Photoshop 25.0 oder neuer.</p>
+<ol>
+<li>„Dokument scannen“ liest alle sichtbaren Ebenen zusammen und ändert nichts am Dokument.</li>
+<li>„Auswahl scannen“ liest nur den ausgewählten Bereich. Bei einer freien Form ist es das Rechteck darum herum.</li>
+<li>Vergleiche jedes Ergebnis mit „Erwarteter Text“. Bei einem Buchumschlag gibst du die ISBN ohne Bindestriche ein: Der
+Barcode enthält nur die 13 Ziffern.</li>
+</ol>
+
+<h2 id="online">Codes online lesen und erstellen</h2>
+<p>Diese Seiten von QR Code AI sind auf Deutsch, installieren musst du nichts.</p>
+<ul>
+<li>Mit der Kamera oder aus einem Bild lesen: <a href="https://qrcode-ai.com/de-DE/qr-code-scanner">QR-Code-Scanner</a> und
+<a href="https://qrcode-ai.com/de-DE/barcode-scanner">Barcode-Scanner</a></li>
+<li>Mit dem Handy lesen: <a href="https://qrcode-ai.com/de-DE/qr-code-scanner/app">App zum Scannen von QR-Codes</a> und
+<a href="https://qrcode-ai.com/de-DE/barcode-scanner/app">App zum Scannen von Barcodes</a></li>
+<li>Einen Testcode erstellen: <a href="https://qrcode-ai.com/de-DE/qr-code-generator">QR-Code-Generator</a> und
+<a href="https://qrcode-ai.com/de-DE/barcode-generator">Barcode-Generator</a></li>
+<li>Anleitungen mit Bildern: <a href="https://qrcode-ai.com/de-DE/qr-code-scanner/integrations">Integrationen für QR-Codes</a> und
+<a href="https://qrcode-ai.com/de-DE/barcode-scanner/integrations">Integrationen für Barcodes</a></li>
+</ul>
+
+<h2 id="issues">Frage stellen oder Problem melden</h2>
+<p>Schau zuerst, ob es das Thema schon gibt, und schreibe dann auf der
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">Seite für Fragen zum Scanner</a> auf GitHub (auf Englisch). Nenne das Programm oder
+Paket mit seiner Version, dein System, was du erwartet hast und was passiert ist.</p>
+<p>Alle Beiträge sind öffentlich. Hänge ein Testbild mit erfundenen Daten an und entferne Privates aus Screenshots,
+Dateinamen und Berichten.</p>
+
+<h2 id="security">Sicherheitslücke melden</h2>
+<p>Bitte nicht in einem öffentlichen Beitrag. Wie du sie vertraulich meldest, steht in der
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">Sicherheitsrichtlinie</a> (auf Englisch).</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
