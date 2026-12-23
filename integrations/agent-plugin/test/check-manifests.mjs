@@ -285,7 +285,7 @@ await check('every launch is the same pinned launch', async () => {
 
 // No text file of the plugin itself names the adapter without that exact version.
 await check('no other adapter reference', async () => {
-  const own = ['README.md', 'plugin.json', 'mcp.json', '.mcp.json', 'mcp_config.json', 'gemini-extension.json', 'kimi.plugin.json',
+  const own = ['README.md', '.antigravity-plugin/README.md', 'plugin.json', 'mcp.json', '.mcp.json', 'mcp_config.json', 'gemini-extension.json', 'kimi.plugin.json',
     `junie/${NAME}/mcp/.mcp.json`, 'goose/qrscan-extension.yaml', 'opencode/plugin.mjs', 'pi/extension.js', 'package.json'];
   for (const path of own) {
     // The block between these marks is generated from distribution/readme-actions.json, which names
@@ -299,10 +299,28 @@ await check('no other adapter reference', async () => {
   return `${own.length} files`;
 });
 
-// The Cursor rule is a valid, opt-in rule with a description.
-await check('the Cursor rule has its frontmatter', async () => {
-  const front = /^---\n([\s\S]*?)\n---\n/.exec(await read(`rules/${NAME}.mdc`))?.[1] ?? '';
-  expect(/^description: \S.+$/m.test(front) && /^alwaysApply: false$/m.test(front), 'description or alwaysApply: false is missing');
+// One rule, in the two forms its clients read: Cursor takes the .mdc file its manifest names, and
+// Antigravity takes .md files that state a trigger. The description and the text are the same.
+await check('the Cursor rule and the Antigravity rule are one opt-in rule', async () => {
+  const parts = async (path) => /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(await read(path)) ?? [];
+  const [, cursor = '', text] = await parts(`rules/${NAME}.mdc`);
+  const [, antigravity = '', copy] = await parts(`rules/${NAME}.md`);
+  const description = /^description: (\S.+)$/m;
+  expect(description.test(cursor) && /^alwaysApply: false$/m.test(cursor), 'the .mdc file has no description or no alwaysApply: false');
+  expect(/^trigger: model_decision$/m.test(antigravity) && description.exec(antigravity)?.[1] === description.exec(cursor)[1],
+    'the .md file has no trigger: model_decision or another description');
+  expect(text?.trim() && copy === text, 'the two files give other instructions');
+  expect((await json('.cursor-plugin/plugin.json')).rules === `./rules/${NAME}.mdc`, 'the Cursor manifest does not name its own rule, so Cursor would load both files');
+});
+
+// The page Antigravity shows before an install: plain Markdown, since a page with HTML may not render there.
+await check('the Antigravity page is plain Markdown with absolute links', async () => {
+  const page = await read('.antigravity-plugin/README.md');
+  expect(!/<[a-z!]/i.test(page), 'it holds HTML');
+  const relative = [...page.matchAll(/\]\((?!https:\/\/|#)([^)]+)\)/g)].map((match) => match[1]);
+  expect(relative.length === 0, `it links ${relative.join(', ')}`);
+  const { suggestedPrompts } = await json('.antigravity-plugin/plugin.json');
+  expect(suggestedPrompts.length === 3, `the manifest suggests ${suggestedPrompts.length} prompts, Antigravity shows three`);
 });
 
 // package.json: Pi runs npm install on it, so it carries no dependency and no script.

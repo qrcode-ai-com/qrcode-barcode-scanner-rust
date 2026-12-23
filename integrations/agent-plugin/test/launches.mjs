@@ -166,6 +166,12 @@ export async function launches(stage) {
   const codex = [...readme.matchAll(/^codex mcp add (\S+) -- (.+)$/gm)];
   if (codex.length !== 1 || codex[0][1] !== SERVER) throw new Error(`README.md holds ${codex.length} codex mcp add lines, expected one for ${SERVER}`);
   found['README.md · codex mcp add'] = codex[0][2].split(' ');
+  // Antigravity's own command, on the plugin's page and on the page its marketplace shows.
+  for (const path of ['README.md', '.antigravity-plugin/README.md']) {
+    const agy = [...(await readFile(join(stage, path), 'utf8')).matchAll(/^agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=\/\S+ (\S+) -- (.+)$/gm)];
+    if (agy.length !== 1 || agy[0][1] !== SERVER) throw new Error(`${path} holds ${agy.length} agy mcp add lines that name a folder, expected one for ${SERVER}`);
+    found[`${path} · agy mcp add`] = agy[0][2].split(' ');
+  }
   const flag = readme.match(/--with-extension "([^"]+)"/);
   if (!flag) throw new Error('README.md has no goose --with-extension command');
   found['README.md · goose --with-extension'] = flag[1].split(' ');

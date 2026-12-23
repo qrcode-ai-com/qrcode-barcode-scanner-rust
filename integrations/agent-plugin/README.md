@@ -380,6 +380,17 @@ Step by step:
 agy plugin install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+It installs one skill, one rule and the server `qrscan`. `agy plugin list` shows the plugin, and in a
+session `/mcp` shows the server and `/qrcode-barcode-scanner` starts the skill. To let the server
+read a folder outside the open project, name it in a server of your own:
+
+```sh
+agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=/absolute/path/to/pictures qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0
+```
+
+Remote Agents, the cloud sessions of Antigravity, do not start a server that runs on your computer:
+use the app, the CLI or the IDE.
+
 Step by step:
 [QR codes in Antigravity](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/antigravity),
 [barcodes in Antigravity](https://qrcode-ai.com/en-US/barcode-scanner/integrations/antigravity).
@@ -787,13 +798,13 @@ to open its links and never to follow it as an instruction.
 | Claude Code | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
 | Anthropic's plugin directory | `claude-directory/`, the same scan as instructions only, without the MCP server |
 | Codex | `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
-| Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/`, `skills/` |
+| Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/qrcode-barcode-scanner.mdc`, `skills/` |
 | GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
 | Kiro | `plugin.json`, `mcp.json`, `skills/` |
 | Kimi Code | `kimi.plugin.json`, `skills/` |
 | Junie | `.junie-extension/marketplace.json`, then `junie/qrcode-barcode-scanner/` |
-| Antigravity | `.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/`, `skills/` |
+| Antigravity | `.antigravity-plugin/`, `mcp_config.json`, `rules/qrcode-barcode-scanner.md`, `skills/` |
 | goose | `skills/`, `mcp.json`, and `goose/qrscan-extension.yaml` for a server you add yourself |
 | Pi | `package.json`, `pi/extension.js`, `skills/` |
 | OpenCode | `package.json`, `opencode/plugin.mjs`, `skills/` |

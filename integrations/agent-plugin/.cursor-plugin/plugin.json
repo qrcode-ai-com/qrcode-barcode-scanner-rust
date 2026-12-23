@@ -11,5 +11,6 @@
   "license": "MIT",
   "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "mcp", "agent skill"],
   "category": "developer-tools",
-  "logo": "assets/logo.svg"
+  "logo": "assets/logo.svg",
+  "rules": "./rules/qrcode-barcode-scanner.mdc"
 }
