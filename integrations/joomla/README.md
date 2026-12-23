@@ -80,7 +80,13 @@ The module reads PNG, JPEG, WebP and GIF images. After a scan, the picture stays
 
 The buttons take the colour and corners of your template's main button. When its text would be hard to read, under 4.5 to 1, the module uses its own colours. It follows a light or a dark page.
 
-The texts are in British English. Change or translate them with a Joomla language override.
+## Languages
+
+From version 0.1.8, the module speaks the language of the page, and its settings the language of the administrator:
+
+Afrikaans, Arabic, Bulgarian, Catalan, Chinese (simplified and traditional), Czech, Danish, Dutch, English, Finnish, French (France and Canada), German, Greek, Hebrew, Hungarian, Italian, Japanese, Korean, Lithuanian, Malay, Norwegian (Bokmål), Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian (Cyrillic and Latin), Slovak, Slovenian, Spanish, Swedish, Thai, Turkish and Ukrainian.
+
+There is nothing to set: the files are in the module, and Joomla reads the one of the language in use. In any other language the texts are in English. The JSON report, the names of the formats and the text of a code are the same in every language. Change any text with a Joomla language override.
 
 ## Privacy
 
@@ -124,6 +130,7 @@ Open **System › Manage › Extensions**, search for **QR Code & Barcode Scanne
 
 ## What changed
 
+- **0.1.8**: the module, its settings and its description follow the language of the site, in 33 languages and their regional varieties. The credit line, still off by default, opens the QR Code AI website in that language. Your settings are kept, and the engine is still 0.14.0.
 - **0.1.7**: a new look. The picture that was read stays in view with each code marked on it, each code has its own card, and the site of a link is in bold. The buttons take the colour and corners of your template when its text is readable on them. The reading mode moves under the results, with plain names, and each message says what to do next. A link in look-alike letters names the site it really opens, and an address with an invisible character, a user name or a password is no longer a link. Your settings are kept, and the engine is still 0.14.0.
 - **0.1.6**: the page shows `GS1 DataBar Limited` for that format, which had its technical name.
 - **0.1.5**: engine 0.14.0.
@@ -145,7 +152,9 @@ node node_modules/playwright/cli.js install chromium
 npm run test:page
 ```
 
-`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.7.zip` and the update file [updates.xml](updates.xml), which holds its SHA-256. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, then uninstalls it.
+`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.8.zip` and its update file, which holds its SHA-256. Every site reads [updates.xml](updates.xml), so that file keeps the published version: until the next one is published, its update file is [updates-next.xml](updates-next.xml). The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, in English, French and Japanese, then uninstalls it.
+
+To add a language, see [scripts/languages.mjs](scripts/languages.mjs). A test fails when a text has no translation, loses a placeholder or stays in English.
 
 ## Licensing
 

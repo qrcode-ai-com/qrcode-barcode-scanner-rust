@@ -118,6 +118,10 @@ The status under the node says what happened: **2 codes**, **no code**, or an er
 
 The node never opens a decoded link. Check a value before a later node acts on it.
 
+## Languages
+
+The form and the help of the node follow the language of the editor: English, Brazilian Portuguese, French, German, Japanese, Korean, Russian, Simplified and Traditional Chinese, and Spanish, the languages Node-RED itself speaks. The profile names, the message properties and the status under the node are the same in every language, so a flow works the same way whoever opens it.
+
 ## Questions
 
 **The status says "no code" on a photo with a code. What can I do?** The code is often too small, blurred or cut by the edge. Move the camera closer and keep the whole code in the picture, with some empty space around it. When the status is yellow, give the scan more time.
@@ -160,6 +164,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.6**: the form and the help of the node follow the language of the editor, in the ten languages of Node-RED. The settings, the message and the status keep their values. Engine 0.14.0, as in 0.1.5.
 - **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The status and `msg.scanWarning` say when the time budget ended a scan early. The example flow downloads a photo with five codes. The node now also installs on Node-RED 4.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.

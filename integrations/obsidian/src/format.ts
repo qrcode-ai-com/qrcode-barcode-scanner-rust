@@ -3,6 +3,8 @@
 // inside code spans or fenced blocks: it is shown as text in the note, never rendered as a link,
 // an embed or HTML.
 
+import { t } from './language';
+
 export type InsertFormat = 'list' | 'callout';
 
 export interface Code {
@@ -71,16 +73,16 @@ export function escapeTitle(text: string): string {
 }
 
 function entry(code: Code, prefix: string): string[] {
-  const label = `${formatLabel(code.symbology)}${code.complete ? '' : ' (incomplete text)'}`;
+  const label = `${formatLabel(code.symbology)}${code.complete ? '' : ` (${t('incomplete')})`}`;
   if (/[\r\n]/.test(code.text)) return [`${prefix}- ${label}:`, ...fencedBlock(code.text, `${prefix}  `)];
-  if (code.text === '') return [`${prefix}- ${label}: (empty)`];
+  if (code.text === '') return [`${prefix}- ${label}: (${t('empty')})`];
   return [`${prefix}- ${label}: ${inlineCode(code.text)}`];
 }
 
 /** The Markdown inserted into a note for CODES read from the image named SOURCE. */
 export function codesMarkdown(codes: Code[], source: string, format: InsertFormat): string {
   if (format === 'callout') {
-    const title = `> [!info] Codes in ${escapeTitle(source)}`;
+    const title = `> [!info] ${t('codesIn', escapeTitle(source))}`;
     return [title, ...codes.flatMap((code) => entry(code, '> '))].join('\n');
   }
   return codes.flatMap((code) => entry(code, '')).join('\n');

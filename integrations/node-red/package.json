@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/node-red-qrcode-barcode-scanner",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "QR code scanner and barcode reader for Node-RED: a flow reads EAN, UPC, Code 128, Data Matrix and more in an image. Works offline, with no API key.",
   "license": "MIT",
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/node-red",

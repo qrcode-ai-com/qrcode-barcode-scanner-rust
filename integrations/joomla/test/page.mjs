@@ -22,13 +22,15 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { encodePng } from '../scripts/bytes.mjs';
-import { markup, page as pageOf, scriptTexts, serve } from './layout.mjs';
+import { LANGUAGES, SAME_TEXTS, SOURCE } from '../scripts/languages.mjs';
+import { language, markup, page as pageOf, scriptTexts, serve } from './layout.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES = resolve(HERE, '..', '..', 'fixtures');
 const args = process.argv.slice(2);
 const out = resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : join(HERE, 'build', 'page'));
 const TEXTS = scriptTexts();
+const TRANSLATED = LANGUAGES.filter((tag) => tag !== SOURCE && !SAME_TEXTS[tag]);
 
 // The two codes of fixtures/symbology/mixed-code128-qr.png, case qr-and-code128 of
 // fixtures/consumer-truth.json, sorted by symbology.
@@ -96,6 +98,8 @@ const PAGES = new Map(Object.entries({
   '/rtl': pageOf(markup({ showCredit: true }), { head: template(NAVY), attributes: 'lang="ar" dir="rtl"' }),
   '/large': pageOf(markup({ showCredit: true, showReport: true }), { head: template(`${NAVY}html{font-size:200%}body{font-size:1rem}`) }),
   '/older': pageOf(older, { head: template(NAVY) }),
+  ...Object.fromEntries(TRANSLATED.map((tag) => [`/${tag}`, pageOf(markup({ showCredit: true, tag }), { head: template(NAVY),
+    attributes: `lang="${tag}" dir="${/^(ar|he)-/.test(tag) ? 'rtl' : 'ltr'}"` })])),
 }));
 
 // ------------------------------------------------------------------ in the page
@@ -489,6 +493,19 @@ try {
     await page.evaluate((text) => { document.querySelector('.qrbs__text').textContent = text; }, long);
     check(same(await overflow(page), [0]), `room: ${label}: the results fit, with a very long link`, await overflow(page));
     await close(page, `room ${label}`);
+  }
+  for (const tag of TRANSLATED) {
+    const texts = scriptTexts(language(tag));
+    page = await open(`/${tag}`, { viewport: { width: 320, height: 700 } });
+    const start = await overflow(page);
+    const chosen = await choose(page, MIXED);
+    await pictureDrawn(page);
+    const copy = await scanner(page).locator('.qrbs__copy').first().innerText();
+    check(same([start, await overflow(page)], [[0], [0]]), `${tag}: the start and the results fit at 320 px`, [start, await overflow(page)]);
+    check(same(chosen.shown, EXPECTED) && chosen.summary === texts.counts[1] && copy === texts.copy,
+      `${tag}: both codes are read, and the page says so in this language`, chosen.summary);
+    if (['fr-FR', 'ja-JP', 'ar-AA'].includes(tag)) await scanner(page).screenshot({ path: join(out, `language-${tag}.png`) });
+    await close(page, tag);
   }
   page = await open('/rtl');
   await choose(page, MIXED);

@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "QR・バーコード読み取り",
+    "label": {
+      "image": "画像",
+      "profile": "プロファイル",
+      "budget": "制限 (ms)"
+    },
+    "profile": {
+      "fast": "fast: 読み取りと簡易QR品質スコア（既定）",
+      "frame": "frame: 読み取りのみ（スコアなし）",
+      "full": "full: 読み取りと完全なQR品質スコア"
+    }
+  }
+}

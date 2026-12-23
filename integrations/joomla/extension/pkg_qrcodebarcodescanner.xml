@@ -3,18 +3,62 @@
 	<name>QR Code &amp; Barcode Scanner</name>
 	<packagename>qrcodebarcodescanner</packagename>
 	<author>QR Code AI</author>
-	<authorUrl>https://qrcode-ai.com/</authorUrl>
+	<authorUrl>https://qrcode-ai.com/en-US</authorUrl>
 	<packager>QR Code AI</packager>
-	<packagerurl>https://qrcode-ai.com/</packagerurl>
+	<packagerurl>https://qrcode-ai.com/en-US</packagerurl>
 	<creationDate>2026-11</creationDate>
 	<copyright>(C) 2026 SuperNovae Studio, QR Code AI</copyright>
 	<license>GNU General Public License version 3 or later; the bundled scanner engine files in media/mod_qrcodebarcodescanner/vendor are MIT AND Apache-2.0, see LICENSE-ENGINE.txt</license>
-	<version>0.1.7</version>
-	<description>A site module that reads the QR codes and barcodes in an image or a photo, in the visitor's browser. The image is never uploaded and no other server is called. Open source.</description>
+	<version>0.1.8</version>
+	<description>PKG_QRCODEBARCODESCANNER_XML_DESCRIPTION</description>
 	<blockChildUninstall>true</blockChildUninstall>
 	<files folder="packages">
 		<file type="module" id="mod_qrcodebarcodescanner" client="site">mod_qrcodebarcodescanner.zip</file>
 	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="af-ZA">af-ZA/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ar-AA">ar-AA/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="bg-BG">bg-BG/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ca-ES">ca-ES/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="cs-CZ">cs-CZ/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="da-DK">da-DK/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="de-AT">de-AT/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="de-CH">de-CH/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="de-DE">de-DE/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="de-LI">de-LI/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="de-LU">de-LU/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="el-GR">el-GR/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="es-ES">es-ES/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="fi-FI">fi-FI/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="fr-CA">fr-CA/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="fr-FR">fr-FR/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="he-IL">he-IL/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="hu-HU">hu-HU/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="it-IT">it-IT/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ja-JP">ja-JP/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ko-KR">ko-KR/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="lt-LT">lt-LT/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ms-MY">ms-MY/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="nb-NO">nb-NO/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="nl-BE">nl-BE/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="nl-NL">nl-NL/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="pl-PL">pl-PL/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="pt-BR">pt-BR/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="pt-PT">pt-PT/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ro-RO">ro-RO/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="ru-RU">ru-RU/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="sk-SK">sk-SK/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="sl-SI">sl-SI/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="sr-RS">sr-RS/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="sr-YU">sr-YU/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="sv-SE">sv-SE/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="th-TH">th-TH/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="tr-TR">tr-TR/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="uk-UA">uk-UA/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="zh-CN">zh-CN/pkg_qrcodebarcodescanner.sys.ini</language>
+		<language tag="zh-TW">zh-TW/pkg_qrcodebarcodescanner.sys.ini</language>
+	</languages>
 	<updateservers>
 		<server type="extension" name="QR Code &amp; Barcode Scanner">https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/joomla/updates.xml</server>
 	</updateservers>

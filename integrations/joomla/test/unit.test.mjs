@@ -5,18 +5,20 @@
 // The build and inspection tests read build/, so `npm run build` runs first.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { pageCheckArgs } from './page-check.mjs';
 import { readZip, writeZip } from '../scripts/bytes.mjs';
 import {
-  MODULE, PACKAGE_ELEMENT, checkVersions, packageName, scannerPackage, tag, updatesXml,
+  MODULE, PACKAGE_ELEMENT, checkVersions, packageName, scannerPackage, tag, updatesPath, updatesXml,
 } from '../scripts/build.mjs';
 import {
   MODULE_FILES, PACKAGE_FILES, inspectModule, inspectPackage, manifestFiles,
 } from '../scripts/inspect.mjs';
+import { LANGUAGES, SAME_TEXTS, SOURCE, iniTexts, translationProblems } from '../scripts/languages.mjs';
 import { ASSETS, SCREENSHOTS, checkIcon } from '../scripts/listing-assets.mjs';
 import { format, openableUrl, sniffType, symbologyName } from '../extension/mod_qrcodebarcodescanner/media/js/results.js';
 
@@ -84,11 +86,77 @@ test('the credit line is off unless turned on', () => {
 
 test('the optional Joomla credit contains one visible publisher link', () => {
   const layout = source(`${MODULE}/tmpl/default.php`);
-  assert.deepEqual(layout.match(/<a href="[^"]+"/g), ['<a href="https://qrcode-ai.com/"']);
-  const ini = source(`${MODULE}/language/en-GB/${MODULE}.ini`);
-  const credit = ini.match(/^MOD_QRCODEBARCODESCANNER_CREDIT="(.*)"$/m)[1];
-  assert.deepEqual(credit.match(/%s/g), ['%s']);
-  assert.doesNotMatch(credit, /<a\b/);
+  assert.deepEqual(layout.match(/<a href="[^"]*"/g), [`<a href="' . $e(Text::_('MOD_QRCODEBARCODESCANNER_CREDIT_URL')) . '"`]);
+  for (const language of LANGUAGES) {
+    const texts = iniTexts(source(`${MODULE}/language/${language}/${MODULE}.ini`), [], language);
+    const credit = texts.get('MOD_QRCODEBARCODESCANNER_CREDIT');
+    assert.deepEqual(credit.match(/%s/g), ['%s'], language);
+    assert.doesNotMatch(credit, /[<>]/, language);
+    assert.match(texts.get('MOD_QRCODEBARCODESCANNER_CREDIT_URL'), /^https:\/\/qrcode-ai\.com\/[a-z]{2}-[A-Z]{2}$/, language);
+  }
+});
+
+const LANGUAGE_FILES = [`${MODULE}/language/*/${MODULE}.ini`, `${MODULE}/language/*/${MODULE}.sys.ini`,
+  `language/*/${PACKAGE_ELEMENT}.sys.ini`];
+const HOMES = Object.fromEntries(Object.entries(
+  JSON.parse(readFileSync(join(HERE, '../../scripts/site-pages.json'), 'utf8')).languages,
+).map(([language, pages]) => [language, pages.home]));
+const languageTexts = (file, language) => {
+  const problems = [];
+  const path = file.replace('*', language);
+  const texts = iniTexts(source(path), problems, path);
+  assert.deepEqual(problems, []);
+  return texts;
+};
+
+test('every language has every text, with its placeholders, and none is left in English', () => {
+  for (const file of LANGUAGE_FILES) {
+    const english = languageTexts(file, SOURCE);
+    for (const language of LANGUAGES) {
+      assert.deepEqual(translationProblems(language, languageTexts(file, language), english, HOMES), [], file);
+    }
+    for (const [language, other] of Object.entries(SAME_TEXTS)) {
+      const swiss = ['de-CH', 'de-LI'].includes(language);
+      const expected = [...languageTexts(file, other)].map(([key, text]) => [key, swiss ? text.replaceAll('ß', 'ss') : text]);
+      assert.deepEqual([...languageTexts(file, language)], expected, `${language} has the texts of ${other}`);
+    }
+  }
+});
+
+test('the check of a translation sees what is missing, lost or left in English', () => {
+  const english = languageTexts(LANGUAGE_FILES[0], SOURCE);
+  const french = languageTexts(LANGUAGE_FILES[0], 'fr-FR');
+  const changed = (key, text) => {
+    const copy = new Map(french);
+    if (text === null) copy.delete(`MOD_QRCODEBARCODESCANNER_${key}`);
+    else copy.set(`MOD_QRCODEBARCODESCANNER_${key}`, text);
+    return translationProblems('fr-FR', copy, english, HOMES).join(' ');
+  };
+  assert.match(changed('CHOOSE', null), /CHOOSE has no text/);
+  assert.match(changed('CHOOSE', ''), /CHOOSE has no text/);
+  assert.match(changed('CHOOSE', english.get('MOD_QRCODEBARCODESCANNER_CHOOSE')), /CHOOSE is still in English/);
+  assert.match(changed('JS_SCANNING', 'Lecture…'), /JS_SCANNING has the placeholders "", not "%s"/);
+  assert.match(changed('JS_COUNT', '%s codes'), /JS_COUNT has the placeholders "%s", not "%d"/);
+  assert.match(changed('JS_COUNT_2', '%s codes'), /JS_COUNT_2 is not a text of the module/);
+  assert.match(changed('CREDIT_URL', 'https://qrcode-ai.com/en-US'), /the site has https:\/\/qrcode-ai\.com\/fr-FR/);
+  assert.match(changed('NEW', 'Nouveau'), /NEW is not a text of the module/);
+});
+
+test('the list of languages, the folders and the two manifests agree', () => {
+  const named = (manifest) => [...manifest.matchAll(/<language tag="([^"]+)">([^<]+)<\/language>/g)].map((match) => match.slice(1));
+  assert.deepEqual(readdirSync(join(HERE, 'extension', MODULE, 'language')).sort(), [...LANGUAGES].sort());
+  assert.deepEqual(readdirSync(join(HERE, 'extension', 'language')).sort(), [...LANGUAGES].sort());
+  assert.deepEqual(named(source(`${PACKAGE_ELEMENT}.xml`)),
+    LANGUAGES.map((language) => [language, `${language}/${PACKAGE_ELEMENT}.sys.ini`]));
+  assert.match(source(`${MODULE}/${MODULE}.xml`), /<files>[\s\S]*<folder>language<\/folder>[\s\S]*<\/files>/);
+});
+
+test('the update file of the published version stays until the next one is published', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'qrbs-joomla-updates-'));
+  assert.equal(updatesPath('1.2.4', folder), join(folder, 'updates.xml'));
+  writeFileSync(join(folder, 'updates.xml'), updatesXml('1.2.3', 'ab'.repeat(32)));
+  assert.equal(updatesPath('1.2.3', folder), join(folder, 'updates.xml'));
+  assert.equal(updatesPath('1.2.4', folder), join(folder, 'updates-next.xml'));
 });
 
 test('the versions agree and the engine is the pinned npm package', () => {
@@ -119,7 +187,7 @@ test('the built package passes the inspection, and the inspection catches change
   const archive = readFileSync(PACKAGE);
   const files = readZip(archive);
   assert.deepEqual([...files.keys()].sort(), PACKAGE_FILES);
-  const updates = readFileSync(join(HERE, 'updates.xml'), 'utf8');
+  const updates = readFileSync(updatesPath(own.version), 'utf8');
   assert.deepEqual(inspectPackage(files, updates, sha256(archive)), []);
   assert.ok(inspectPackage(files, updates, 'cd'.repeat(32)).some((text) => text.includes('<sha256>')));
   const module = readZip(files.get(`packages/${MODULE}.zip`));
@@ -134,6 +202,12 @@ test('the built package passes the inspection, and the inspection catches change
   assert.ok(has(changed((copy) => copy.set('media/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm',
     Buffer.from('not the module'))), 'not the pinned one'));
   assert.ok(has(changed((copy) => copy.set('tmpl/extra.php', Buffer.from('<?php'))), 'module entries differ'));
+  const french = `language/fr-FR/${MODULE}.ini`;
+  assert.ok(has(changed((copy) => copy.delete(french)), `missing ${french}`));
+  assert.ok(has(changed((copy) => copy.set(french, Buffer.from(String(module.get(french)).replace(/^.*_CHOOSE=.*$/m, '')))),
+    'fr-FR: MOD_QRCODEBARCODESCANNER_CHOOSE has no text'));
+  const described = `language/ja-JP/${PACKAGE_ELEMENT}.sys.ini`;
+  assert.ok(has(inspectPackage(new Map([...files].filter(([name]) => name !== described)), updates, sha256(archive)), described));
   const layout = 'tmpl/default.php';
   assert.ok(has(changed((copy) => copy.set(layout, Buffer.from(String(module.get(layout)).replace("\\defined('_JEXEC') or die;", '')))),
     'does not stop unless Joomla runs it'));

@@ -1,6 +1,6 @@
 {
 	"name": "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner",
-	"version": "0.1.5",
+	"version": "0.1.6",
 	"description": "QR code scanner and barcode reader for n8n: a workflow reads EAN, UPC, Code 128, Data Matrix and more in its images. Runs on your own n8n server, with no API key.",
 	"license": "MIT",
 	"homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/n8n",

@@ -4,17 +4,19 @@ The module is public in the [Joomla Extensions Directory](https://extensions.joo
 
 ## Order of a release
 
-Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so the package is released first and merged second.
+Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so it keeps the published version while the next one is prepared. The build writes the update file of the next version in [updates-next.xml](updates-next.xml), which no site reads.
 
-1. In the pull request of the new version, wait for a green [integration-joomla](../../.github/workflows/integration-joomla.yml) run and download its package artifact. Its SHA-256 must be the one in the pull request's `updates.xml`.
-2. Create the GitHub release `joomla-v0.1.7` on the pull request's head commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
-3. Check the public file. This must print the SHA-256 of `updates.xml`:
+Version 0.1.8 is prepared and not published yet. The values of this page are those of 0.1.7, the published one, until step 4.
+
+1. Wait for a green [integration-joomla](../../.github/workflows/integration-joomla.yml) run on the commit to release and download its package artifact. Its SHA-256 must be the one in `updates-next.xml`.
+2. Create the GitHub release `joomla-v0.1.8` on that commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
+3. Check the public file. This must print the SHA-256 of `updates-next.xml`:
 
    ```sh
-   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip | shasum -a 256
+   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.8/pkg_qrcodebarcodescanner-0.1.8.zip | shasum -a 256
    ```
 
-4. Merge the pull request. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
+4. In a pull request, rename `updates-next.xml` to `updates.xml`, over the old one, and put the new version, size and SHA-256 on this page and in the download link of the README. Merge it. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
 5. Edit the directory entry with the values below. The listing owner signs in at `https://extensions.joomla.org`, opens the entry and chooses to edit it.
 
 ## The package
@@ -59,7 +61,7 @@ edit the entry when one changes.
 
 ### Description
 
-The public entry has this text in eleven languages, each with links to the pages of its own language. Change only the English tab with the text below, and keep the ten others: pasting over the whole field would delete them. The Joomla guides exist in English only, so only the English text links them.
+The public entry has this text in eleven languages, each with links to the pages of its own language. Change only the English tab with the text below, and keep the ten others: pasting over the whole field would delete them. The sentence on the language of the interface is true from version 0.1.8: until then, the entry says that the interface is in English. The Joomla guides exist in English only, so only the English text links them.
 
 > Add a QR code and barcode scanner to any page of your Joomla site. A visitor chooses an image or takes a photo with a phone, and the module shows the picture with each code marked on it, then one card per code: its format, its exact text and a button to copy it.
 >
@@ -67,7 +69,7 @@ The public entry has this text in eleven languages, each with links to the pages
 >
 > It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
 >
-> Place the module in any position from Content > Site Modules. Its buttons take the colour and corners of your template. Its settings choose the first reading mode, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with its site in bold and a button, and is never opened by itself. The interface is in English, and each text can be changed with a Joomla language override.
+> Place the module in any position from Content > Site Modules. Its buttons take the colour and corners of your template. Its settings choose the first reading mode, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with its site in bold and a button, and is never opened by itself. The interface follows the language of the site, in 33 languages, and each text can be changed with a Joomla language override.
 >
 > To make a test label, use the online [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Put the product page in a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and the stock number 004827 in a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). Scan the label in Joomla, then compare with the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).
 >

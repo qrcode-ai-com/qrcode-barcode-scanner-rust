@@ -1,0 +1,10 @@
+{
+  "displayName": "Čtečka QR kódů a čárových kódů",
+  "description": "Čtečka QR kódů a čárových kódů pro obrázky ve vašem pracovním prostoru: klikněte na obrázek pravým tlačítkem, přečtěte si přesný text a zkopírujte ho. Funguje offline a bez účtu.",
+  "command.scan.title": "Naskenovat QR kódy a čárové kódy",
+  "setting.profile.description": "Profil modulu použitý při každém skenování.",
+  "setting.profile.full": "Všechny kroky dekódování a úplné hodnocení kvality čtení. Výchozí nastavení modulu.",
+  "setting.profile.fast": "Méně kroků dekódování a zkrácené hodnocení kvality čtení.",
+  "setting.profile.frame": "Pouze dekódování, s kroky určenými pro snímky z kamery. Bez hodnocení kvality.",
+  "setting.budgetMs.description": "Časový limit jednoho skenování v milisekundách. Když pole necháte prázdné, použije se limit profilu (4000 pro `full`, 800 pro `fast`, 80 pro `frame`). Hodnota `0` znamená skenování bez limitu."
+}

@@ -54,6 +54,8 @@ const result = await build({
   define: { 'import.meta.url': 'undefined' },
   banner: { js: banner },
   footer: { js: footer },
+  // The texts of each language stay readable too.
+  charset: 'utf8',
   legalComments: 'inline',
   minify: false,
   sourcemap: false,

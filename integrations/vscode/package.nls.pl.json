@@ -1,0 +1,10 @@
+{
+  "displayName": "Czytnik kodów QR i kodów kreskowych",
+  "description": "Czytnik kodów QR i kodów kreskowych dla obrazów w Twoim obszarze roboczym: kliknij obraz prawym przyciskiem myszy, odczytaj dokładny tekst i skopiuj go. Działa offline i bez konta.",
+  "command.scan.title": "Skanuj kody QR i kody kreskowe",
+  "setting.profile.description": "Profil silnika używany podczas każdego skanowania.",
+  "setting.profile.full": "Wszystkie etapy dekodowania i pełna ocena jakości odczytu. Ustawienie domyślne silnika.",
+  "setting.profile.fast": "Mniej etapów dekodowania i skrócona ocena jakości odczytu.",
+  "setting.profile.frame": "Tylko dekodowanie, z etapami przeznaczonymi dla klatek z kamery. Bez oceny jakości.",
+  "setting.budgetMs.description": "Limit czasu jednego skanowania w milisekundach. Pozostaw puste, aby użyć limitu profilu (4000 dla `full`, 800 dla `fast`, 80 dla `frame`). Wartość `0` oznacza skanowanie bez limitu."
+}

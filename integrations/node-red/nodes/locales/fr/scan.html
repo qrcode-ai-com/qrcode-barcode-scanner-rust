@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>Lit les QR codes et les codes-barres d’une image, sur cette machine, avec le moteur QR Code &amp; Barcode
+    Scanner.</p>
+
+  <h3>Entrées</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">tampon | chaîne de caractères</span></dt>
+    <dd>Les octets de l’image encodée (PNG, JPEG, WebP ou GIF), ou le chemin d’un fichier image. Un chemin relatif
+      part du dossier de travail de Node-RED. 8 Mio et 4096 pixels par côté au maximum.</dd>
+    <dt class="optional">profile <span class="property-type">chaîne de caractères</span></dt>
+    <dd>Remplace le profil configuré : <code>fast</code>, <code>frame</code> ou <code>full</code>.</dd>
+    <dt class="optional">budgetMs <span class="property-type">nombre</span></dt>
+    <dd>Le temps accordé à cette image, de 0 à 60000 millisecondes. 60000 par défaut. 0 supprime la limite : réservez
+      cette valeur aux images de confiance.</dd>
+  </dl>
+
+  <h3>Sorties</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">objet</span></dt>
+    <dd>Le rapport complet du scanner, sans modification : détections, scores, conseils, trace et versions.</dd>
+    <dt>texts <span class="property-type">tableau</span></dt>
+    <dd>Les textes décodés, un par code, dans l’ordre du rapport. Une image sans code donne un tableau vide.</dd>
+    <dt>codes <span class="property-type">tableau</span></dt>
+    <dd>Un objet par code : <code>symbology</code>, <code>text</code>, les octets exacts en base64 dans
+      <code>raw</code>, <code>charset</code> et le <code>payload</code> analysé.</dd>
+    <dt class="optional">scanWarning <span class="property-type">chaîne de caractères</span></dt>
+    <dd>Présent seulement quand la limite de temps a arrêté la lecture avant la fin : un code peut manquer. Scannez
+      une image plus petite ou accordez plus de temps. L’état du noeud est alors jaune.</dd>
+  </dl>
+
+  <h3>Détails</h3>
+  <p>Le moteur tourne dans un thread séparé : une lecture longue ne bloque pas les autres flux. Le contenu décodé
+    n’est pas une donnée sûre : le noeud n’ouvre jamais un lien décodé. Une image corrompue, un fichier absent ou une
+    entrée hors limites déclenche une erreur que reçoit un noeud Catch, avec un code comme <code>QRS-001</code> ou
+    <code>QRSCAN_INPUT_LIMIT</code>. Une image qui occupe le scanner plus de 10 secondes après sa limite est arrêtée
+    avec <code>QRSCAN_TIMEOUT</code>, et l’image suivante est lue normalement.</p>
+  <p>Le profil <code>fast</code>, utilisé par défaut, lit les codes et donne un score QR réduit. Le profil
+    <code>frame</code> lit les codes sans calculer de score et laisse <code>payload.score</code> à null. Utilisez
+    <code>full</code> pour mesurer la lisibilité d’un QR code. Un noeud enregistré avant la version 0.1.2 garde le
+    profil indiqué dans son flux.</p>
+
+  <h3>Références</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README et flux d’exemple (en anglais)</a></li>
+    <li><a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations">Guides du scanner de QR codes</a></li>
+    <li><a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations">Guides du scanner de codes-barres</a></li>
+  </ul>
+  <p>Pour tester un flux avec une valeur connue, créez une image avec le
+    <a href="https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code">générateur de QR codes</a> ou le
+    <a href="https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres">générateur de codes-barres</a>. Si le
+    noeud ne trouve aucun code, ouvrez la même image dans le
+    <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code">scanner de QR codes</a> ou le
+    <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres">scanner de codes-barres</a> en ligne, ou lisez
+    l’impression avec <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/app">l’application de scan de QR codes</a>
+    ou <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/app">l’application de scan de codes-barres</a>. Le
+    noeud et ces outils sont réalisés par <a href="https://qrcode-ai.com/fr-FR">QR Code AI</a>.</p>
+</script>

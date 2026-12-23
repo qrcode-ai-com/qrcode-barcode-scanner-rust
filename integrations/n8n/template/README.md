@@ -17,7 +17,7 @@ The workflow fits a print or packaging check: make the codes with the [QR code g
 
 ## Requirements
 
-You need a self-hosted n8n with the community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.5 installed, as its [README](../README.md#install) explains. n8n Cloud cannot install that node, so the template runs on self-hosted n8n only. The other nodes are n8n core nodes: Manual Trigger, Edit Fields (Set) 3.4, Read/Write Files from Disk 1.1 and Switch 3.2. The workflow was tested on n8n 2.48.7.
+You need a self-hosted n8n with the community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.6 installed, as its [README](../README.md#install) explains. n8n Cloud cannot install that node, so the template runs on self-hosted n8n only. The other nodes are n8n core nodes: Manual Trigger, Edit Fields (Set) 3.4, Read/Write Files from Disk 1.1 and Switch 3.2. The workflow was tested on n8n 2.48.7.
 
 ## Set up and run
 
@@ -72,7 +72,7 @@ Connect a spreadsheet, a chat message or a ticket after the branches you care ab
 
 The node's test suite, `npm test` in [integrations/n8n](../README.md#build-from-source), checks this file: every scan parameter is a real node parameter, every connection points to an existing node, the file holds no credential, pinned data, webhook id or local path, and n8n's own filter sends a scan to the branch its result calls for.
 
-The [n8n template job](../../../.github/workflows/integration-n8n-template.yml) then runs the file in the n8n server itself, with [template-in-n8n.mjs](../test/template-in-n8n.mjs). It starts the official `n8nio/n8n` 2.48.7 image, pinned by digest, and installs the node packed from this checkout with the steps n8n's own installer takes under **Settings**, **Community nodes**; only the download differs, because the package comes from the packed file instead of npm. It imports the file unchanged with `n8n import:workflow` and runs it with `n8n execute` on a folder that holds the mixed fixture (a QR code and a Code 128), an image without a code and a file that is not an image:
+The [n8n template job](../../../.github/workflows/integration-n8n-template.yml) then runs the file in the n8n server itself, with [template-in-n8n.mjs](../test/template-in-n8n.mjs). It starts the official `n8nio/n8n` 2.48.7 image, pinned by digest, and installs the node packed from this checkout with the steps n8n's own installer takes under **Settings**, **Community nodes**; only the download differs, because the package comes from the packed file instead of npm. It imports the file unchanged with `n8n import:workflow` and runs it with `n8n execute` on a folder that holds a mixed image (a QR code and a Code 128), an image without a code and a file that is not an image:
 
 - the mixed image takes **Expected value found** with `https://qrc-ai.com/76xMa` and `STOCK-4827`;
 - the image without a code takes **No code found**;
@@ -137,7 +137,7 @@ The same engine runs in a [Node-RED node](../../node-red/README.md), an [Activep
 
 ## Licensing
 
-The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.5 of the community node installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
+The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.6 of the community node installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

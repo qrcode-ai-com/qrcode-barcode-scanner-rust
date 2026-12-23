@@ -123,6 +123,10 @@ How do I read the QR codes and barcodes of an uploaded image in an Activepieces 
 - A broken file fails the step with a code such as `[QRS-001]`. Turn on **Continue on Failure** to let the flow go on.
 - The action never opens a decoded link. Check a value before a later step acts on it.
 
+## Languages
+
+The action and its settings follow the language of Activepieces: Arabic, Chinese (Simplified and Traditional), Dutch, French, German, Japanese, Portuguese and Spanish, besides English. Activepieces does not translate the name of a piece, the names of its output fields or its errors, so these stay in English. The output is the same in every language: `profile` is always `fast`, `frame` or `full`.
+
 ## Guides, and scanning without Activepieces
 
 The step by step guides cover [QR codes in Activepieces](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/activepieces) and [barcodes in Activepieces](https://qrcode-ai.com/en-US/barcode-scanner/integrations/activepieces).
@@ -167,6 +171,7 @@ Delete the flows that use the piece first. On a plan that manages pieces, the **
 
 ## What changed
 
+- **0.1.6**: the action and its settings are in the languages of Activepieces. The values, the output and the engine 0.14.0 do not change.
 - **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` output says whether the scan had the time to finish. The piece names its real lowest release, Activepieces 0.82.0.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
