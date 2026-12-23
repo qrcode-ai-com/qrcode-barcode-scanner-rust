@@ -87,11 +87,7 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 <details>
 <summary>Copy the plain-text prompt</summary>
 
-Use the code block's copy control, or select its complete text, then paste it into your assistant.
-
-```text
-How do I read a QR code and a barcode from an image in Python? This is about the Python package of QR Code & Barcode Scanner, open source and published by QR Code AI. Provided README context (verify against the sources): One call reads every QR code and barcode of an image and returns a dict with the text, the format and the position of each code. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://qrcode-barcode-scanner.readthedocs.io/ https://pypi.org/project/qrcode-barcode-scanner/ https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/crates/qrcode-ai-scanner-py https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python
-```
+> How do I read a QR code and a barcode from an image in Python? This is about the Python package of QR Code & Barcode Scanner, open source and published by QR Code AI. Provided README context (verify against the sources): One call reads every QR code and barcode of an image and returns a dict with the text, the format and the position of each code. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://qrcode-barcode-scanner.readthedocs.io/ https://pypi.org/project/qrcode-barcode-scanner/ https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/crates/qrcode-ai-scanner-py https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python
 
 </details>
 
