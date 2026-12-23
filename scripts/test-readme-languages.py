@@ -5,7 +5,8 @@
     python3 scripts/test-readme-languages.py --self-test  # one defect at a time, each must be told
 
 What fails:
-  languages  a page, or README.md, whose first line does not link every other language, or links itself
+  languages  a page, or README.md, whose first line does not link every other language, links itself, or can
+             break inside a name
   site       a page without one of the nine QR Code AI pages of its language, or with any other page of the site
   commands   code that neither README.md nor the README of a package shows
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
@@ -35,8 +36,8 @@ SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
 # code, name in the language, language of the site. The order is the order of the first line.
 LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
-             ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'),
-             ('ja', '日本語', 'ja-JP'))
+             ('pl', 'Polski', 'pl-PL'), ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'),
+             ('vi', 'Tiếng Việt', 'vi-VN'), ('th', 'ไทย', 'th-TH'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'))
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
                    'distribution/**/README.md')
@@ -111,9 +112,13 @@ def check_languages(code, text):
     expected = [f'<b>{name}</b>' if other == code else
                 f'<a href="{posixpath.relpath(path_of(other), folder or ".")}">{name}</a>'
                 for other, name, _ in LANGUAGES]
-    found = [part.strip().replace('&nbsp;', ' ') for part in line[1].split(' · ')]
+    # A name stays on one line: &nbsp; for its spaces, &NoBreak; between the characters of Chinese, Japanese and Korean.
+    found = [part.strip().replace('&nbsp;', ' ').replace('&NoBreak;', '') for part in line[1].split(' · ')]
+    loose = [name for _, name, _ in LANGUAGES if ' ' in name and f'>{name}<' in line[1] or
+             name[0] > '\u3000' and f">{'&NoBreak;'.join(name)}<" not in line[1]]
     return [f'the first line lacks {part}' for part in expected if part not in found] + \
-           [f'the first line has {part}, which is not expected' for part in found if part not in expected]
+           [f'the first line has {part}, which is not expected' for part in found if part not in expected] + \
+           [f'the first line can break inside {name}' for name in loose]
 
 
 def check_site(site, text, texts):
@@ -199,17 +204,21 @@ def check_english(text, texts):
     return problems
 
 
-def release_rules(texts):
+@functools.lru_cache
+def release_rules(pins):
     spec = importlib.util.spec_from_file_location('release_fanout', ROOT / 'scripts/release-fanout.py')
     module = importlib.util.module_from_spec(spec)
     sys.modules['release_fanout'] = module
     spec.loader.exec_module(module)
-    return module.Rules(texts[PINS])
+    return module.Rules(pins)
 
 
-def problems(texts):
-    rules, found = release_rules(texts), []
+def problems(texts, only=None):
+    """What is wrong with the pages, or with the one page named."""
+    rules, found = release_rules(texts[PINS]), []
     for code, _, site in LANGUAGES:
+        if only not in (None, code):
+            continue
         path = path_of(code)
         text = texts.get(path)
         if text is None:
@@ -231,9 +240,10 @@ def self_test():
     sites = json.loads(good[SITE_PAGES])['languages']
     quick = 'qrscan parcel.jpg | jq'
     cases = (
-        ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.ja.md">日本語</a>', '日本語',
-         'README.md: the first line lacks <a href="docs/readme/README.ja.md">'),
+        ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.pl.md">Polski</a>', 'Polski',
+         'README.md: the first line lacks <a href="docs/readme/README.pl.md">'),
         ('a page forgets a language', french, '<a href="README.de.md">Deutsch</a> · ', '', 'the first line lacks'),
+        ('a name on two lines', french, '한&NoBreak;국&NoBreak;어', '한국어', 'can break inside 한국어'),
         ('a page links itself', italian, '<b>Italiano</b>', '<a href="README.it.md">Italiano</a>',
          'which is not expected'),
         ('a page of the site is missing', french, f'({sites["fr-FR"]["bc_app"]})', '(../SCORING.md)',
@@ -257,20 +267,32 @@ def self_test():
         ('a picture described in English', french, 'alt="Un colis jaune', 'alt="A yellow parcel with a label. Un colis',
          'still English'),
     )
+    count = len(cases) + 1
     for name, path, old, new, expected in cases:
         texts = dict(good)
         if texts.get(path, '').count(old) < 1:
             failures.append(f'{name}: {path} no longer holds {old!r}, so this defect tests nothing')
             continue
         texts[path] = texts[path].replace(old, new, 1)
-        told = [problem for problem in problems(texts) if expected in problem]
+        only = next((code for code, _, _ in LANGUAGES if path_of(code) == path), None)
+        told = [problem for problem in problems(texts, only) if expected in problem]
         if not told:
             failures.append(f'{name}: not told')
+    for code, _, site in LANGUAGES[1:]:
+        path = path_of(code)
+        text, page = good.get(path, ''), sites[site]['bc_guides']
+        for name, defect, expected in (
+                ('a sentence in English', text.replace('\n## ', '\nRead every code in the image.\n\n## ', 1), 'still English'),
+                ('a page of the site is missing', text.replace(f']({page})', '](../SCORING.md)'), f'bc_guides page, {page}'),
+                ('a command of its own', text.replace('pip install', 'pip download', 1), 'no README shows this code')):
+            count += 1
+            if not any(expected in problem for problem in problems({**good, path: defect}, code)):
+                failures.append(f'{path}, {name}: not told')
     texts = dict(good)
     texts.pop(french, None)
     if f'{french}: does not exist' not in problems(texts):
         failures.append('a missing page: not told')
-    return failures, len(cases) + 1
+    return failures, count
 
 
 def main():

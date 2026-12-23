@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.it.md">Italiano</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a> · <b>Tiếng&nbsp;Việt</b> · <a href="README.ja.md">日本語</a>
+  <a href="../../README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa&nbsp;Indonesia</a> · <b>Tiếng&nbsp;Việt</b> · <a href="README.th.md">ไทย</a> · <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a> · <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>
 </p>
 
 <p align="center">
