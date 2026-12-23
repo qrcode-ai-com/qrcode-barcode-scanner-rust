@@ -2,6 +2,8 @@
 myst:
   html_meta:
     description: Read QR codes and barcodes from an image in Python. Install one wheel, call scan(), and get the text, format and position of each code. No system library.
+    # Read by Google Search Console to prove who owns the site. Public by design.
+    google-site-verification: PLy4GVxylS-7HdahQ8Pd1M2RR6CGSSBtNgb-30pD7vk
 ---
 
 # Python QR Code Scanner and Barcode Reader
