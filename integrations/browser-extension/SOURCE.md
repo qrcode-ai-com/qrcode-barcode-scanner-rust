@@ -1,6 +1,6 @@
 # Rebuilding the QR Code & Barcode Scanner add-on from source
 
-This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.8.
+This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.9.
 It builds the Firefox add-on and the Chrome, Edge and Safari packages. These notes are written for a
 Firefox Add-ons reviewer who wants to rebuild the uploaded add-on and compare it.
 
@@ -28,9 +28,9 @@ npm run build-for-amo
 `--omit=dev` leaves out the test tools (Playwright and web-ext), and `--ignore-scripts` runs no
 install script. `npm run build-for-amo` runs `node scripts/build.mjs`. It writes:
 
-- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.8.zip`;
+- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.9.zip`;
 - the same for `chrome`, `edge` and `safari`;
-- `build/qrcode-barcode-scanner-source-0.1.8.zip`, this source package;
+- `build/qrcode-barcode-scanner-source-0.1.9.zip`, this source package;
 - `build/build-receipt.json`, with the size and SHA-256 of every archive.
 
 Compare `build/firefox/` with the files of the uploaded add-on: they are the same files, and the

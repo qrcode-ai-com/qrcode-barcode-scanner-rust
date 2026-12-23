@@ -1,4 +1,4 @@
-# Store listings · QR Code & Barcode Scanner 0.1.8
+# Store listings · QR Code & Barcode Scanner 0.1.9
 
 The English texts every store shows. This file is the one copy of them: the build writes
 `build/amo-metadata.json` for Firefox Add-ons from it, `npm run store-forms` writes the folder to
@@ -47,7 +47,7 @@ HOW TO SCAN A QR CODE ON YOUR COMPUTER
 3. Read the format and the exact text of each code. Copy it, or open the link.
 
 AN EXAMPLE
-The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The extension gives two results: the address https://qrc-ai.com/76xMa and the number STOCK-4827.
+The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The extension gives two results: the address https://qrcode-ai.com/en-US and the number STOCK-4827.
 
 WHAT IT IS FOR
 - See where the QR code of an e-mail, a poster or a website leads before you open it.
@@ -162,7 +162,7 @@ Scan a QR code straight from your screen, without a phone. This add-on is a QR c
 
 **An example**
 
-The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The add-on gives two results: the address https://qrc-ai.com/76xMa and the number STOCK-4827.
+The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The add-on gives two results: the address https://qrcode-ai.com/en-US and the number STOCK-4827.
 
 **What it is for**
 

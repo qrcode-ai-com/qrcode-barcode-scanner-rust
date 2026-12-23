@@ -1,4 +1,4 @@
-# Chrome Web Store · QR Code & Barcode Scanner 0.1.8
+# Chrome Web Store · QR Code & Barcode Scanner 0.1.9
 
 How to put this version on the Chrome Web Store. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the submit button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the submit button are the publ
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-chrome-0.1.8.zip` |
+| File | `build/qrcode-barcode-scanner-chrome-0.1.9.zip` |
 | SHA-256 | `9487ce55d3ef8f6f6e4aabbfd690d5c71578e630e26a352f12f29417418baa3d` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
-| Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
+| Manifest | Manifest V3, version 0.1.9, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`.
@@ -40,12 +40,14 @@ and [chromium-translations.json](chromium-translations.json).
   45 and 132 characters at most, which `npm test` checks.
 - **Languages without a page.** Thirteen languages have no page on qrcode-ai.com. Their
   description gives the English page, and says in their language that it is in English.
-- **Links: the scanner and its guides.** The store's
+- **Links: nine pages, each one as an answer.** The store's
   [spam FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) says "Don't
   provide information that is not directly relevant to the extension", and its
   [listing rules](https://developer.chrome.com/docs/webstore/program-policies/listing-requirements)
-  refuse lists of keywords "without substantial added value". Each description therefore links the
-  same scanner online, and the English one its two guides. It names no generator.
+  refuse lists of keywords "without substantial added value". Each description therefore gives an
+  address only where it answers a question a user of the extension asks: scan without installing,
+  scan with a phone, follow the guide, make a code to test. The nine pages are in the language of
+  the text. The store shows them as plain text, so they are written in full and readable.
 - **Data usage: Website content.** The store asks for local handling too: "Extensions are
   required to disclose how they handle user data, even when data is processed or stored locally
   on a user's device and is not transmitted to external servers or third parties." The extension

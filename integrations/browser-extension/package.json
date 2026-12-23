@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-browser-extension",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "description": "Browser extension that reads QR codes and barcodes with the published WASM",
   "type": "module",
