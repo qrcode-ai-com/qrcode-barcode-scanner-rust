@@ -41,7 +41,9 @@ npm run dev        # → http://localhost:5173
 ```
 
 Drop / browse / **paste** (⌘V) a QR or barcode image, pick a profile, read the
-report. Sample images live in `public/samples/`. "Live camera" runs `scan_frame`.
+report. The sample buttons load checked photographs of [`docs/assets`](../docs/assets/samples/ABOUT.md): the
+playground holds no copy of them. The rescue sample runs with no time limit, because that step comes last.
+"Live camera" runs `scan_frame`.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
