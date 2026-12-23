@@ -1,6 +1,6 @@
 # Make listing
 
-State on 22 December 2026: source and tests in this folder, **not deployed to Make**. No Make
+State on 23 December 2026: source and tests in this folder, **not deployed to Make**. No Make
 account, app or origin exists for it yet, and `makecomapp.json` holds no origin. **Blocked on a
 hosted endpoint, owner decision 11**: the app calls a scan service. The HTTP service of this
 repository is released since 24 November 2026, as a public image,
@@ -23,6 +23,18 @@ and a review request are not done by automation.
   <https://developers.make.com/custom-apps-documentation/app-review/request-app-review>. A public
   app must call one web service API with its own domain. This app calls whatever base URL the
   user enters, so it has no such API until the owner decides to host a scan service.
+
+- **Without the app and without a service: possible on Make's Enterprise plan.** Make Code installs npm
+  packages there, so the scanner runs inside the scenario; the [README](README.md#without-a-server-on-the-enterprise-plan)
+  has the steps. On every paid plan below, Make Code offers its standard libraries only. A scenario built
+  this way can be shown on a public scenario page, by link, and sent to Make as a public template
+  (<https://help.make.com/scenario-sharing>, <https://help.make.com/create-and-manage-scenario-templates>).
+  Both need a run in a real Enterprise organization first, which nobody has done.
+
+Make's directory does hold apps for software that people run on their own server, such as
+[Nextcloud](https://apps.make.com/nextcloud), so an address typed by the user is not refused as such.
+The rule about an own domain is still written, and our service has no authentication: do not ask for a
+review on that basis without asking Make first.
 
 | Rule | What it asks | This app |
 | --- | --- | --- |
@@ -52,7 +64,7 @@ and a review request are not done by automation.
 | Connection | `scanService`, label "QR Code AI scan service", one field: **Base URL**. |
 | Modules | `scanImage` (Scan an Image, action), `makeApiCall` (Make an API call, universal). |
 | Category | Productivity, or the category Make proposes for image tools in its review form. |
-| Service URL | `https://qrcode-ai.com/` |
+| Service URL | `https://qrcode-ai.com/en-US` |
 | API documentation link | The scan service's guide in this repository, `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/http/README.md`. |
 | Support contact | The owner's support address at `qrcode-ai.com`. |
 | Privacy policy | `https://qrcode-ai-com.github.io/privacy/` |
