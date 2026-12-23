@@ -153,7 +153,7 @@ The module's own source in this folder is under the MIT License, in [LICENSE](LI
 
 Joomla is a trademark of Open Source Matters, Inc. This module is not affiliated with or endorsed by the Joomla! Project or Open Source Matters.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

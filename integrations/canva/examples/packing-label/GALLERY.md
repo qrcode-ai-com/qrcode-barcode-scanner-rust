@@ -35,6 +35,12 @@ Le scanner a lu les deux codes. **Differs** indique que le lien du QR diffère d
 
 [![Canva shows two result cards, a QR link marked Differs and a Code 128 reference marked Matches. Canva affiche deux cartes de résultat, un lien QR indiqué Differs et une référence Code 128 indiquée Matches.](read-results.jpg)](read-results.jpg)
 
+## Check the printed label · Contrôler l’étiquette imprimée
+
+On paper, read the label again with a phone. The [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) shows where the link leads, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) shows the reference. A colleague without Canva can open the PNG in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). To make your own label, start from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). The guides for [QR codes in Canva](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/canva) and [barcodes in Canva](https://qrcode-ai.com/en-US/barcode-scanner/integrations/canva) show more examples from [QR Code AI](https://qrcode-ai.com/en-US).
+
+Une fois l’étiquette imprimée, relisez-la avec un téléphone. L’[application scanner QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app) montre où mène le lien, et l’[application scanner code-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/app) affiche la référence. Sans Canva, ouvrez le PNG dans le [scanner QR code en ligne](https://qrcode-ai.com/fr-FR/scanner-qr-code) ou le [scanner code-barres en ligne](https://qrcode-ai.com/fr-FR/scanner-code-barres). Pour votre propre étiquette, partez du [générateur de QR code](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code) ou du [générateur de code-barres](https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres) de [QR Code AI](https://qrcode-ai.com/fr-FR).
+
 The Canva interface and Canva trademarks shown in these images belong to Canva. Third-party artwork and marks remain the property of their respective owners. [Licensing notes](../../LICENSE-NOTES.md)
 
 L’interface et les marques Canva visibles dans ces images appartiennent à Canva. Les illustrations et marques de tiers appartiennent à leurs titulaires respectifs. [Informations sur les licences](../../LICENSE-NOTES.md)

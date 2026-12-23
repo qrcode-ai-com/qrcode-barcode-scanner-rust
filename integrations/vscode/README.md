@@ -201,7 +201,7 @@ The extension's own code is MIT. The engine it bundles is the npm package [`@qrc
 
 Older versions keep the license they shipped with: versions 0.1.1 to 0.1.3 are MIT, and version 0.1.0 bundled engine 0.11.0 under AGPL-3.0-or-later. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/vscode/CHANGELOG.md) names the engine of each version.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

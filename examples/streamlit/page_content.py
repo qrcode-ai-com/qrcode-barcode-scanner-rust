@@ -46,7 +46,7 @@ RUNTIMES = Picture(
     "Go, PHP, and the qrscan command line", REPOSITORY + "#get-started")
 
 SITE = "https://qrcode-ai.com/en-US/"
-# The ten QR Code AI pages, in sentences: scanners, apps, generators and Python guides.
+# The QR Code AI pages, in sentences: scanners, apps, generators, Python guides and the home page.
 LINKS = (
     f"To scan with a camera, open the online [QR code scanner]({SITE}qr-code-scanner) or "
     f"[barcode scanner]({SITE}barcode-scanner). On a phone, take the "
@@ -57,7 +57,8 @@ LINKS = (
     f"[barcode generator]({SITE}barcode-generator) makes EAN and UPC.",
     f"To add this scan to your own Python program, follow the "
     f"[QR code scanner Python guide]({SITE}qr-code-scanner/sdk/python) or the "
-    f"[barcode scanner Python guide]({SITE}barcode-scanner/sdk/python).",
+    f"[barcode scanner Python guide]({SITE}barcode-scanner/sdk/python). The scanner and these tools are made by "
+    "[QR Code AI](https://qrcode-ai.com/en-US).",
 )
 
 # Under a scan that found nothing.

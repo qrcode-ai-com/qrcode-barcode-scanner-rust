@@ -60,7 +60,9 @@ Canva's editor uninstall webhook concerns the editor app's user/team identity. T
 
 ## Make and verify test artwork
 
-Create a code for a URL with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or encode a product identifier with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). To check the artwork before placing it on the Canva page, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the decoded text with your original.
+Create a code for a URL with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or encode a product identifier with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), both by [QR Code AI](https://qrcode-ai.com/en-US). To check the artwork before placing it on the Canva page, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the decoded text with your original.
+
+After printing, repeat the check on paper with the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 To embed the same scanning capabilities in another product, see the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
 

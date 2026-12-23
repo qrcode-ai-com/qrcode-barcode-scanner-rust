@@ -125,7 +125,7 @@ test('the README holds no SVG image, only absolute links, and the ten QR Code AI
     'qr-code-generator', 'barcode-generator', 'qr-code-generator/link', 'barcode-generator/code-128', 'qr-code-scanner/app', 'barcode-scanner/app'];
   const prose = readme.split('\n\n').filter((paragraph) => /^[A-Z]/.test(paragraph) && paragraph.split(/\s+/).length >= 8);
   for (const path of pages) assert.ok(prose.some((paragraph) => paragraph.includes(`](${root}${path})`)), path);
-  assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \*\*QR Code AI\*\*, a product of \*\*SuperNovae Studio\*\*\./);
+  assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \[QR Code AI\]\(https:\/\/qrcode-ai\.com\/en-US\), a product of \*\*SuperNovae Studio\*\*\./);
   assert.ok(readme.includes('[Ask ChatGPT](https://chatgpt.com/?q='), 'the Ask AI badges become text links');
   assert.ok(readme.includes('<!-- qrcode-ai-readme-actions:v2 -->'));
   const ask = [...readme.matchAll(/\[Ask ([^\]]+)\]\(https:\/\/[^)\s]+\)/g)].map((match) => match[1]);

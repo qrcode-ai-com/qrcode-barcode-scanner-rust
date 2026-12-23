@@ -8,6 +8,8 @@ For exported images, try the [QR code scanner](https://qrcode-ai.com/en-US/qr-co
 
 To make a test page with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place the code on a page, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
 
+Once the page is printed, read it the way your public will, with a phone. The free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) shows the address behind a poster, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) the number under a product barcode.
+
 ![Alta Mar concert poster and matching QR code in the scanner panel](listing/01-Alta-Mar.jpg)
 
 ![Melo beverage label and matching Code 128 value in the scanner panel](listing/02-Melo.jpg)
@@ -235,7 +237,7 @@ The add-on source uses the MIT License. The package incorporates the engine unde
 
 Adobe and Adobe Express are either registered trademarks or trademarks of Adobe in the United States and/or other countries.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

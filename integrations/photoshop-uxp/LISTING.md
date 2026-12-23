@@ -79,7 +79,7 @@ listing and its materials name no competing product: keep the support page, and 
 to for this plugin, free of other design tools' names. Adobe's Developer Terms of Use ask for an
 end-user license agreement, which the terms page is.
 
-**Description** (1,189 characters)
+**Description** (1,667 characters)
 
 > Before sending a label to print, check where its QR code leads and whether the barcode matches the stock number. Scan the visible artwork or select one label to isolate it. The panel reads the rectangle around your selection and shows each format and its exact text.
 >
@@ -106,6 +106,23 @@ end-user license agreement, which the terms page is.
 >
 > Code 128
 > https://qrcode-ai.com/en-US/barcode-generator/code-128
+>
+> Read the printed proof with a phone too. The free app works offline on iPhone and Android.
+>
+> QR Code Scanner App
+> https://qrcode-ai.com/en-US/qr-code-scanner/app
+>
+> Barcode Scanner App
+> https://qrcode-ai.com/en-US/barcode-scanner/app
+>
+> QR codes in Photoshop, step by step
+> https://qrcode-ai.com/en-US/qr-code-scanner/integrations/photoshop
+>
+> Barcodes in Photoshop, step by step
+> https://qrcode-ai.com/en-US/barcode-scanner/integrations/photoshop
+>
+> QR Code AI
+> https://qrcode-ai.com/en-US
 
 **Version details** (version 0.1.6)
 

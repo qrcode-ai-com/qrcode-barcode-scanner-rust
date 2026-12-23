@@ -210,9 +210,9 @@ def test_the_acceptance_reports_are_written_through_the_actor(run_actor, web, mi
         (pathlib.Path(out_dir) / f"{profile}.json").write_text(json.dumps(item["report"]), encoding="utf-8")
 
 
-# Six canonical destinations, four mobile and creation pages, and four public assets.
+# The home page, six canonical destinations, four mobile and creation pages, and four public assets.
 MEDIA = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/"
-WEBSITE_LINKS = {
+WEBSITE_LINKS = {"https://qrcode-ai.com/en-US"} | {
     "https://qrcode-ai.com/en-US/" + path
     for path in (
         "qr-code-scanner", "barcode-scanner", "qr-code-generator", "barcode-generator",
@@ -227,7 +227,7 @@ LINKS = WEBSITE_LINKS | ASSETS | {"https://github.com/qrcode-ai-com/qrcode-barco
 
 
 def test_the_store_page_follows_apify_readme_guidance():
-    """STORE.md is the README Apify shows: H2 and H3 only, the documented sections, the six guide, scanner and generator links."""
+    """STORE.md is the README Apify shows: H2 and H3 only, the documented sections, the guide, scanner, app and generator links."""
     definition = json.loads((ACTOR_ROOT / ".actor" / "actor.json").read_text())
     assert definition["readme"] == "../STORE.md" and definition["changelog"] == "../CHANGELOG.md"
     assert 0 < len(definition["description"]) <= 300 and definition["title"] == "QR Code & Barcode Scanner"

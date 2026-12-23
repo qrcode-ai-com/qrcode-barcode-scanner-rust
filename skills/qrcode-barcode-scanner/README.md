@@ -201,7 +201,7 @@ private ways to write to us.
 
 ## License and maintainers
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**. The skill 0.2.9 is under the [MIT License](LICENSE); ClawHub
 shows `MIT-0` in the header of its listings. The engine 0.14.1, installed
 separately, is `MIT AND Apache-2.0` and ships its own license files and the GS1

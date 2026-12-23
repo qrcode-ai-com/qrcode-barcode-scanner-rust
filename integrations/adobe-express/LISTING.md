@@ -17,25 +17,28 @@ QR Code AI is the publisher. Adobe does not accept an ampersand in the title. Us
 | Privacy | | https://qrcode-ai-com.github.io/privacy/#adobe-express |
 | Terms | | https://qrcode-ai-com.github.io/terms/#adobe |
 
-**Full description** (968 characters)
+**Full description** (979 characters)
 
 ```text
 Check what a QR code or barcode says before you print a poster, menu or label.
 
 Scan the current page, the first 20 pages of your design, or an image file (PNG, JPG, JPEG, WebP or GIF, up to 32 MB). Each code appears with its format and decoded text.
 
-- Paste the link or product number you expect. Each code then shows Matches or Differs, compared character by character.
-- Copy a decoded value, or click a web address to open it in a new tab.
-- Choose Full to find the most codes, Fast for clear codes, or Frame for one quick pass over large, sharp codes.
-- Follow the progress of a scan and cancel it.
+- Paste the link or product number you expect: each code shows Matches or Differs.
+- Copy a decoded value, or open a web address in a new tab.
+- Choose Full to find the most codes, Fast for clear codes, or Frame for one quick pass.
 
-The add-on reads 20 formats, including QR Code, Data Matrix, PDF417, Code 128, EAN-13 and UPC-A.
+It reads 20 formats, including QR Code, PDF417, Code 128 and EAN-13. Your pages and files stay in your browser, and no separate account is needed.
 
-Scanning runs in your browser. The add-on does not upload your pages or files, and needs no separate account.
-
-Need to replace a code?
-QR code generator: https://qrcode-ai.com/en-US/qr-code-generator
-Barcode generator: https://qrcode-ai.com/en-US/barcode-generator
+Scan the printed copy with a phone:
+https://qrcode-ai.com/en-US/qr-code-scanner/app
+https://qrcode-ai.com/en-US/barcode-scanner/app
+Or with a webcam:
+https://qrcode-ai.com/en-US/qr-code-scanner
+https://qrcode-ai.com/en-US/barcode-scanner
+Make a new code:
+https://qrcode-ai.com/en-US/qr-code-generator
+https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 **Release notes** (473 characters)

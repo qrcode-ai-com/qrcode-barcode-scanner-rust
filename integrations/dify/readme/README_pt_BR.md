@@ -54,6 +54,6 @@ O arquivo pode ter até 16 MiB, 4096 pixels por lado e 16 milhões de pixels no 
 
 ## Saiba mais
 
-Guias em português: [QR Codes no Dify](https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations/dify) e [códigos de barras no Dify](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations/dify). Para conferir uma única imagem, abra o [leitor de QR Code online](https://qrcode-ai.com/pt-BR/leitor-qr-code) ou o [leitor de código de barras online](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras).
+Guias em português: [QR Codes no Dify](https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations/dify) e [códigos de barras no Dify](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations/dify). Para conferir uma única imagem, abra o [leitor de QR Code online](https://qrcode-ai.com/pt-BR/leitor-qr-code) ou o [leitor de código de barras online](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras). Para um código impresso, use o celular: o [app leitor de QR Code](https://qrcode-ai.com/pt-BR/leitor-qr-code/app) e o [app leitor de código de barras](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app) são gratuitos e funcionam offline.
 
-O plugin e o leitor são de código aberto; o código do plugin usa a licença MIT. O [código-fonte](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) e os [relatos de problemas](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) estão no GitHub.
+O plugin e o leitor são de código aberto, feitos pela [QR Code AI](https://qrcode-ai.com/pt-BR); o código do plugin usa a licença MIT. O [código-fonte](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) e os [relatos de problemas](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) estão no GitHub.
