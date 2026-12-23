@@ -23,23 +23,36 @@ import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 const scanner = await loadScanner();
 
 // file comes from <input type="file"> or from a drop
-const report = scanner.scan(await file.arrayBuffer());
+const report = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
 
 for (const { symbology, content } of report.detections) {
   console.log(symbology, content.text);
 }
 ```
 
-With the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png), which holds a QR code and a Code 128 barcode, the console shows:
+Choose [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), and the
+console shows five codes in five formats, from one scan:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
 ```
 
-It accepts PNG, JPEG, WebP and GIF files. An image without a code gives an empty `detections` array.
-A scan blocks the thread it runs on, so in a real page call it from a
-[module worker](#keep-the-page-responsive).
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+It accepts PNG, JPEG, WebP and GIF files. `budgetMs: 0` removes the time limit, so a slow phone
+finds the same codes as a fast computer. A scan blocks the thread it runs on, so in a real page
+call it from a [module worker](#keep-the-page-responsive).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -72,7 +85,8 @@ How do I scan QR codes and barcodes in a web page, from an uploaded image and fr
 
 ## Use it from a CDN, without a build step
 
-Save this as an HTML file, serve it from any web server, and choose an image:
+This is a whole page. Save it as `index.html`, serve the folder with any web server, for example
+`npx serve` or `python3 -m http.server`, and choose an image:
 
 ```html
 <input type="file" id="image" accept="image/*">
@@ -83,7 +97,7 @@ Save this as an HTML file, serve it from any web server, and choose an image:
 
   const scanner = await loadScanner();
   document.querySelector('#image').addEventListener('change', async ({ target }) => {
-    const report = scanner.scan(await target.files[0].arrayBuffer());
+    const report = scanner.scan(await target.files[0].arrayBuffer(), { budgetMs: 0 });
     document.querySelector('#codes').textContent = report.detections
       .map(({ symbology, content }) => `${symbology} ${content.text}`)
       .join('\n') || 'No code found';
@@ -96,6 +110,29 @@ and on [esm.sh](https://esm.sh/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1
 the full version in the address: without it, a CDN can answer with the script of one release and
 the `.wasm` file of another, which may not load together. Keep `type="module"` too: the package
 holds ES modules only, so a classic `<script src="…">` tag stops with a syntax error.
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` throws no error: `detections` is empty, and `isFinal` says
+whether the search was finished.
+
+```js
+import { loadScanner, isFinal } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
+
+function message(report) {
+  if (report.detections.length > 0) return report.detections[0].content.text;
+  if (!isFinal(report)) return 'The time limit stopped the search. Try budgetMs: 0.';
+  return 'No code in this picture.';
+}
+```
+
+If you can see a code in the picture, the guide shows
+[why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning),
+cause by cause.
 
 ## Scan with the camera
 
@@ -153,7 +190,8 @@ input.onchange = async () => worker.postMessage(await input.files[0].arrayBuffer
 ```
 
 A bundler that builds `new Worker(new URL(…))` as a worker, as Vite does, emits the `.wasm` file by
-itself. For Vite's development server, keep the package out of pre-bundling:
+itself. With Vite 7 or older, also keep the package out of pre-bundling, or its development server
+stops with `binary_invalid`:
 
 ```js
 // vite.config.js
@@ -231,17 +269,22 @@ worker's messages, a strict Content Security Policy and server rendering. There 
 
 ## What it returns
 
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
+One entry of `detections`, from the market photo and shortened:
 
-This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
-format and the place where the engine measured it.
+```json
+{
+  "symbology": "ean13",
+  "content": { "text": "2400612002405", "raw": "MjQwMDYxMjAwMjQwNQ==" },
+  "payload": { "kind": "gs1", "gtin": "02400612002405" },
+  "occurrences": [
+    { "geometry": { "kind": "segment", "points": [{ "x": 326.5, "y": 221.5 }, { "x": 571, "y": 221.5 }] } }
+  ]
+}
+```
+
+`content.text` is what the code says, `content.raw` its exact bytes in base64, and `geometry` the place
+where the engine measured it, in pixels of the picture. `payload` holds the parsed content: the product
+number here, or the fields of a Wi-Fi code, a contact or a link.
 
 | Field | Meaning |
 |---|---|
@@ -289,6 +332,93 @@ Importing any of them during server rendering loads nothing and touches no brows
 server that scans many images, the native
 [Node.js package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) is the better
 choice.
+
+## Common errors
+
+| What you see | Why | What to do |
+|---|---|---|
+| `TypeError: scan(bytes): the bytes must be a Uint8Array or an ArrayBuffer, not File` | `scan` received the file itself | Pass its content: `scanner.scan(await file.arrayBuffer())` |
+| `unsupported or corrupt image … [QRS-001]` | The file is a PDF, a HEIC photo or an SVG | [Draw it on a canvas](#questions) and use `scanFrame` |
+| `TypeError: … unknown option "budget_ms" (did you mean budgetMs?)` | An option is misspelled | Use the names of the [options table](#scan-options) |
+| ``unknown symbology `qrcode` … [QRS-006]`` | `formats` takes the names a report uses | Write `qr_code`. The message lists every name |
+| `image … exceeds limit … [QRS-002]` | A side is longer than 10,000 pixels | Make the image smaller, or raise `maxDimension` |
+| `ScannerInitError`, code `binary_invalid`, on the development server of Vite 7 or older | Vite moved the script away from its `.wasm` file and answers an HTML page in its place | Add the package to [`optimizeDeps.exclude`](#keep-the-page-responsive) |
+| `LinkError` after an import from a CDN | The address has no version, so two releases were mixed | Write `@0.14.1` in the address |
+| The camera does not open on a phone | The page is on `http://` with an IP address | Serve it on HTTPS: browsers give the camera to HTTPS and `localhost` only |
+
+## Questions
+
+**How do I scan a QR code in React?** Load the scanner in the event handler. The import is safe
+during server rendering, so the same component works in Next.js, with `'use client'` on its first line:
+
+```jsx
+import { useState } from 'react';
+import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
+
+export function CodeReader() {
+  const [codes, setCodes] = useState([]);
+
+  async function read(event) {
+    const [file] = event.target.files;
+    if (!file) return;
+    const scanner = await loadScanner(); // downloads the module once
+    setCodes(scanner.scan(await file.arrayBuffer(), { budgetMs: 0 }).detections);
+  }
+
+  return (
+    <>
+      <input type="file" accept="image/*" onChange={read} />
+      <ul>
+        {codes.map(({ symbology, content }) => (
+          <li key={symbology + content.raw}>{symbology}: {content.text}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+```
+
+In Vue or Svelte, do the same: call `loadScanner()` in the handler, not at the top of the component.
+
+**How do I read a HEIC photo, an AVIF file or an SVG?** Let the browser decode it, then pass the
+pixels. This works for every format that the browser itself can show; HEIC is one of them in Safari:
+
+```js
+async function scanWithCanvas(scanner, file) {
+  const url = URL.createObjectURL(file);
+  const picture = new Image();
+  picture.src = url;
+  await picture.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = picture.naturalWidth;
+  canvas.height = picture.naturalHeight;
+  const context = canvas.getContext('2d');
+  context.drawImage(picture, 0, 0);
+  URL.revokeObjectURL(url);
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+  return scanner.scanFrame(pixels, { profile: 'full', budgetMs: 0 });
+}
+```
+
+**And a PDF?** [pdf.js](https://www.npmjs.com/package/pdfjs-dist) draws a page on a canvas. Pass the
+pixels of that canvas to `scanFrame` in the same way.
+
+**How big is the download?** About 1 MB, compressed by the CDN or by your server: the `.wasm` file
+holds the whole decoder, 2.5 MB once unpacked. `loadScanner()` fetches it once. After that, a scan
+makes no request and works without a connection.
+
+**Browsers have a `BarcodeDetector`. Why a package?** Firefox does not have it, Safari keeps it
+behind a setting, and Chrome offers it on Android, macOS and ChromeOS only
+([browser support](https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector)). This package runs the
+same decoder everywhere, and adds a score for QR codes and the fields of GS1 codes.
+
+**When is another package a better choice?** [`html5-qrcode`](https://www.npmjs.com/package/html5-qrcode)
+draws a ready-made scanner in the page, with its buttons. [`zxing-wasm`](https://www.npmjs.com/package/zxing-wasm)
+also writes barcodes. This package gives you the results and the camera logic, and leaves the look
+of the page to you.
+
+**Can it create a QR code?** No, it only reads. Create one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then check the picture with `scanner.scan`.
 
 ## See it work, then make codes for your page
 

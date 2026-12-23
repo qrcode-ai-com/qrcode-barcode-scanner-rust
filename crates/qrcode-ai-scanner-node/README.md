@@ -17,11 +17,10 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download a photo of a market table that shows five codes:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 ```
 
 Save this as `scan.mjs`:
@@ -30,22 +29,36 @@ Save this as `scan.mjs`:
 import { readFile } from 'node:fs/promises';
 import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
 
-const report = await scan(await readFile('label.png'));
+const report = await scan(await readFile('market.jpg'), { budgetMs: 0 });
 
 for (const { symbology, content } of report.detections) {
-  console.log(symbology, content.text);
+  // %o quotes the text: a stranger wrote it, and it can hold terminal control sequences
+  console.log('%s %o', symbology, content.text);
 }
 ```
 
-`node scan.mjs` prints both values:
+`node scan.mjs` prints the five values, each with its format:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code 'https://qrcode-ai.com'
+data_matrix 'CRATE-07'
+aztec 'PAID 14.50'
+ean13 '2400612002405'
+code128 '48120612'
 ```
 
-An image without a code resolves with an empty `detections` array. A file that is not an image
-rejects with a `QRS` error code. TypeScript types are included, and CommonJS `require` works too.
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+`budgetMs: 0` removes the time limit, so the same picture always gives the same codes. Keep the text
+as a string: a product number can start with a zero. TypeScript types are included, and CommonJS
+`require` works too.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -76,19 +89,59 @@ How do I read QR codes and barcodes from an uploaded image in Node.js without bl
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Scan an upload on a server
+## When the photo holds no code
 
-Lower the limits for files you do not control, and name the formats you expect:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` does not reject: `detections` is empty, and `trace` says
+whether the search was finished.
 
 ```js
-const report = await scan(upload, {
-  profile: 'fast',
-  formats: ['qr_code', 'ean13', 'code128'],
-  maxDimension: 4096,
-  maxPixels: 16_000_000,
-  budgetMs: 1500,
-});
+function message(report) {
+  if (report.detections.length > 0) return report.detections[0].content.text;
+  if (report.trace.budget_exhausted) return 'The time limit stopped the search. Try budgetMs: 0.';
+  return 'No code in this picture.';
+}
 ```
+
+If you can see a code in the picture, the guide shows
+[why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning),
+cause by cause.
+
+## Scan an upload on a server
+
+Lower the limits for files you do not control. This is a whole [Express](https://www.npmjs.com/package/express) server:
+
+```js
+import express from 'express';
+import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
+
+const app = express();
+
+app.post('/scan', express.raw({ type: 'image/*', limit: '10mb' }), async (request, response) => {
+  try {
+    const report = await scan(request.body, {
+      maxDimension: 4096,
+      maxPixels: 16_000_000,
+      budgetMs: 4000,
+    });
+    response.json(report.detections.map(({ symbology, content }) => [symbology, content.text]));
+  } catch (error) {
+    response.status(422).json({ error: error.message }); // not an image, or too large
+  }
+});
+
+app.listen(3000);
+```
+
+```sh
+curl --data-binary @market.jpg -H 'Content-Type: image/jpeg' http://localhost:3000/scan
+```
+
+The scan runs on a worker thread, so the server keeps answering meanwhile. When you know what to
+expect, add `formats: ['qr_code', 'ean13']`: the other readers then do not run.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -145,17 +198,22 @@ declarations, never display text alone.
 
 ## What it returns
 
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
+One entry of `detections`, from the market photo and shortened:
 
-This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
-format and the place where the engine measured it.
+```json
+{
+  "symbology": "ean13",
+  "content": { "text": "2400612002405", "raw": "MjQwMDYxMjAwMjQwNQ==" },
+  "payload": { "kind": "gs1", "gtin": "02400612002405" },
+  "occurrences": [
+    { "geometry": { "kind": "segment", "points": [{ "x": 326.5, "y": 221.5 }, { "x": 571, "y": 221.5 }] } }
+  ]
+}
+```
+
+`content.text` is what the code says, `content.raw` its exact bytes in base64, and `geometry` the place
+where the engine measured it, in pixels of the picture. `payload` holds the parsed content: the product
+number here, or the fields of a Wi-Fi code, a contact or a link.
 
 | Field | Meaning |
 |---|---|
@@ -191,7 +249,7 @@ Codes of different formats in one image come back in one report. The
 ## Platforms
 
 Node.js 18 or later is required. npm installs the one prebuilt addon that fits the machine, so no
-Rust compiler is needed:
+Rust compiler is needed. [Bun](https://bun.sh) loads it too:
 
 | Operating system | Processor | Addon |
 |---|---|---|
@@ -202,9 +260,78 @@ Rust compiler is needed:
 | Linux (musl, such as Alpine) | x64 | `linux-x64-musl` |
 | Windows | x64 | `win32-x64-msvc` |
 
-The addon is an optional dependency. If it is missing, for example after
-`npm install --omit=optional`, loading the package throws `Cannot find native binding` and its
-`cause` names the package that npm should have installed. There is no ARM64 build for musl.
+The addon is an optional dependency, so do not install with `--omit=optional`. There is no ARM64
+build for musl: on Alpine on ARM64, use the `/node` entry of the
+[browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), which holds
+the same decoder in WebAssembly.
+
+## Common errors
+
+A fault of the scanner ends its message with a code such as `[QRS-001]`. Read it from
+`error.message`: `error.code` holds the general word `GenericFailure`.
+
+| What you see | Why | What to do |
+|---|---|---|
+| `Failed to create reference from Buffer` | `scan` received a path | Pass the content: `scan(await readFile('photo.jpg'))` |
+| `Failed to get Buffer pointer and length` | `scan` received an `ArrayBuffer` | Wrap it: `scan(new Uint8Array(await request.arrayBuffer()))` |
+| `unsupported or corrupt image … [QRS-001]` | The file is a PDF, an AVIF or HEIC photo, or a web page saved as `.png` | [Convert it to PNG first](#questions) |
+| ``unknown symbology `qrcode` … [QRS-006]`` | `formats` takes the names a report uses | Write `qr_code`. The message lists every name |
+| `image … exceeds limit … [QRS-002]` | A side is longer than 10,000 pixels, or than your `maxDimension` | Make the image smaller, or raise the limit for files you trust |
+| `Cannot find native binding` | The addon of your platform is not installed | Install again without `--omit=optional`. `error.cause` names the missing package |
+| `non-ecmascript placeable asset` in a Next.js build | Next.js tried to bundle the addon | Add the package to [`serverExternalPackages`](#questions) |
+
+## Questions
+
+**How do I scan a QR code in a Next.js route?** Tell Next.js to leave the native package alone:
+
+```js
+// next.config.mjs
+export default { serverExternalPackages: ['@qrcode-ai-com/qrcode-barcode-scanner'] };
+```
+
+```js
+// app/api/scan/route.js
+import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
+
+export async function POST(request) {
+  const image = new Uint8Array(await request.arrayBuffer());
+  const report = await scan(image, { maxDimension: 4096, maxPixels: 16_000_000, budgetMs: 4000 });
+  return Response.json(report.detections.map(({ symbology, content }) => [symbology, content.text]));
+}
+```
+
+**How do I read a QR code from a PDF in Node.js?** Turn each page into an image, here with
+[`pdf-to-img`](https://www.npmjs.com/package/pdf-to-img):
+
+```js
+import { pdf } from 'pdf-to-img';
+
+for await (const page of await pdf('invoice.pdf', { scale: 3 })) {
+  const report = await scan(page);
+}
+```
+
+**And an AVIF or a TIFF file?** [`sharp`](https://www.npmjs.com/package/sharp) converts it in memory:
+`await scan(await sharp('photo.avif').png().toBuffer())`.
+
+**How do I scan a folder of pictures?** Start the scans together. Node.js runs four at a time, and
+the environment variable `UV_THREADPOOL_SIZE` changes that number:
+
+```js
+import { readdir, readFile } from 'node:fs/promises';
+
+const names = (await readdir('photos')).filter((name) => /\.(png|jpe?g|webp|gif)$/i.test(name));
+const reports = await Promise.all(
+  names.map(async (name) => scan(await readFile(`photos/${name}`))),
+);
+```
+
+**When is another package a better choice?** [`jsqr`](https://www.npmjs.com/package/jsqr) is plain JavaScript without
+an addon; it reads QR codes only, and takes pixels rather than a file.
+[`zxing-wasm`](https://www.npmjs.com/package/zxing-wasm) also writes barcodes.
+
+**Can it create a QR code?** No, it only reads. Create one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then check the picture with `scan`.
 
 ## Create codes to test with
 

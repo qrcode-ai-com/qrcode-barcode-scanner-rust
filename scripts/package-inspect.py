@@ -237,6 +237,16 @@ WASM_MANIFEST_KEYS = frozenset({
 # their values are the main manifest's.
 NAPI_CARRIED = ("description", "keywords", "author", "authors", "homepage", "license", "engines", "repository",
                 "bugs")
+# The system each platform package names in its own description, which
+# scripts/add-npm-platform-notices.mjs writes in place of the main package's.
+PLATFORM_SYSTEMS = {
+    "darwin-arm64": "macOS on Apple silicon",
+    "darwin-x64": "macOS on Intel",
+    "linux-arm64-gnu": "Linux on ARM64 (glibc)",
+    "linux-x64-gnu": "Linux on x64 (glibc)",
+    "linux-x64-musl": "Linux on x64 (musl, such as Alpine)",
+    "win32-x64-msvc": "Windows on x64",
+}
 
 # Never in a published archive, whatever its kind; matched case-insensitively
 # (Credentials.json leaks as surely as credentials.json). Defence in depth:
@@ -948,6 +958,12 @@ def loader_problems(native: str, suffixes) -> list:
     return problems
 
 
+def platform_description(suffix: str) -> str:
+    """The description scripts/add-npm-platform-notices.mjs writes for one platform package."""
+    return (f"Prebuilt addon for {PLATFORM_SYSTEMS.get(suffix)}. Install {NODE_NAME} instead: the QR code reader and "
+            "barcode scanner for Node.js adds this file by itself.")
+
+
 def check_platform_manifest(art: Artifact, pkg: dict) -> None:
     """A platform package.json holds only the keys `napi create-npm-dirs` writes,
     with the values it derives from the main manifest: anything else (a
@@ -971,14 +987,16 @@ def check_platform_manifest(art: Artifact, pkg: dict) -> None:
     # scripts/add-npm-platform-notices.mjs lists the two notices npm does not pack by itself.
     want = {"name": f"{NODE_NAME}-{suffix}", "version": main.get("version"), "main": binary,
             "files": [binary, *NOTICE_SOURCES],
-            "cpu": [cpu], "os": [os_name], **{key: main[key] for key in carried}}
+            "cpu": [cpu], "os": [os_name], **{key: main[key] for key in carried},
+            "description": platform_description(suffix)}
     if abi == "gnu":
         want["libc"] = ["glibc"]
     elif abi == "musl":
         want["libc"] = ["musl"]
     needed = [key for key in ("name", "version", "main", "files", "cpu", "os") if key not in pkg]
     off = sorted(key for key, value in want.items() if key in pkg and pkg[key] != value)
-    art.check("each generated field is napi create-npm-dirs' value from the main manifest", not needed and not off,
+    art.check("each generated field is napi create-npm-dirs' value from the main manifest, and the description names "
+              "the platform", not needed and not off,
               "; ".join(filter(None, [f"missing {', '.join(needed)}" if needed else "",
                                       "; ".join(f"{key}={pkg.get(key)!r} (want {want[key]!r})" for key in off)])))
     pc = pkg.get("publishConfig")
@@ -1203,7 +1221,7 @@ def emulated_platform_dir(host: Host) -> pathlib.Path:
         "cpu": [cpu],
         "main": binary,
         "files": [binary, *NOTICE_SOURCES],
-        "description": node_pkg.get("description"),
+        "description": platform_description(suffix),
         "license": node_pkg.get("license"),
         "engines": node_pkg.get("engines"),
         "repository": node_pkg.get("repository"),
