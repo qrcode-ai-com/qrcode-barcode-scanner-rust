@@ -775,16 +775,16 @@ The commands above take the current release. To stay on one, add its tag from th
 
 | Client | How |
 | --- | --- |
-| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.7` in the marketplace command, in quotes |
-| Codex | `--ref v0.3.7` after the marketplace name |
-| Gemini CLI | `--ref v0.3.7` after the address |
+| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.8` in the marketplace command, in quotes |
+| Codex | `--ref v0.3.8` after the marketplace name |
+| Gemini CLI | `--ref v0.3.8` after the address |
 | Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0` |
-| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.7` |
-| A Git clone | `git clone --branch v0.3.7 …` |
+| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.8` |
+| A Git clone | `git clone --branch v0.3.8 …` |
 
 With a tag, Factory adds it to the name of the marketplace, so the install
 command becomes
-`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.7 --scope user`.
+`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.8 --scope user`.
 
 ## Remove it
 

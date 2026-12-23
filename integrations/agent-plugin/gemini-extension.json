@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
   "mcpServers": {
     "qrscan": {
