@@ -18,8 +18,8 @@ To make test images with known values, use the [QR code generator](https://qrcod
 ## Status
 
 [Run QR Code & Barcode Scanner on Apify](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner).
-Build 0.1.2 uses engine 0.14.0. Fast, Frame and Full each returned three rows and
-five codes on Apify. The Orbit URL and its private upload each returned a QR link and
+The next build runs engine 0.14.1. Build 0.1.2, public since 21 December 2026, runs engine
+0.14.0: Fast, Frame and Full each returned three rows and five codes on Apify. The Orbit URL and its private upload each returned a QR link and
 a Code 128 value. The Miro URL returned the mobile app link. See [STORE.md](STORE.md)
 for examples and [LISTING.md](LISTING.md) for the release checklist.
 
@@ -62,7 +62,7 @@ cd integrations/apify
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 mkdir -p storage/key_value_stores/default
-echo '{"imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png"]}' > storage/key_value_stores/default/INPUT.json
+echo '{"imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png"]}' > storage/key_value_stores/default/INPUT.json
 .venv/bin/python -m qrscan_actor
 ```
 
@@ -124,7 +124,7 @@ good image, a missing one, a file that is not an image, a refused address, two o
 oversized image, a blank image and a second code: each gets its own item, in order. They also
 check that unusable input fails the run, that the input and dataset schemas match the code, that
 the Store page follows Apify's README guidance, and that the engine notices are the copies of
-v0.14.0. The workflow `integration-python-hosts` of the engine repository runs them.
+v0.14.1. The workflow `integration-python-hosts` of the engine repository runs them.
 
 The workflow `integration-apify` builds the image from the `Dockerfile` and runs it as the platform
 starts an Actor, with a local storage holding the run's input:
@@ -171,10 +171,10 @@ measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 Each dataset item holds `source`, `input` (the field it came from), `ok`, `count`, `texts`, `codes` (each code's format and text), `complete`, `error` and `report`, the engine's full report. `complete` is false when the time budget cut the scan or the image was not read. The dataset's overview table shows the image, the texts and the error.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -226,7 +226,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored Actor source is MIT; see [LICENSE](LICENSE). The Actor's image installs the engine wheel `qrcode-barcode-scanner` 0.14.0 from PyPI. Engine 0.14.0 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`; the image carries them again, with `THIRD-PARTY.md`, in `licenses/engine-0.14.0/`, and its label is `MIT AND Apache-2.0`. Earlier preparations of this Actor installed the MIT engine 0.12.3, then the MIT engine 0.12.0, and before it engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md); [LICENSE-NOTES.md](LICENSE-NOTES.md) lists each part of the image, its license and its source.
+Project-authored Actor source is MIT; see [LICENSE](LICENSE). The Actor's image installs the engine wheel `qrcode-barcode-scanner` 0.14.1 from PyPI. Engine 0.14.1 is published under `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the code generated or rewritten from it and its reader parts derived from rxing. Its wheel ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`; the image carries them again, with `THIRD-PARTY.md`, in `licenses/engine-0.14.1/`, and its label is `MIT AND Apache-2.0`. Earlier preparations of this Actor installed the MIT engine 0.12.3, then the MIT engine 0.12.0, and before it engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md); [LICENSE-NOTES.md](LICENSE-NOTES.md) lists each part of the image, its license and its source.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

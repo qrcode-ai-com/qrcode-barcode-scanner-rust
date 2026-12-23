@@ -14,7 +14,7 @@ The image of distribution/http is built by .github/workflows/http-service.yml fr
 scripts/stage-http-satellite.py writes, once per architecture, and saved as a tar archive:
 
   gate      REF is refs/tags/http-vX.Y.Z, X.Y.Z is the version of distribution/http/package.json
-            and of server.mjs, and the service pins the engine 0.14.0.
+            and of server.mjs, and the service pins the engine 0.14.1.
   save      `docker save` of TAG into DIR/qrscan-http-ARCH.tar, with DIR/ARCH.json: the tar's
             sha256, the image config digest read from the tar, the architecture and the commit.
   consume   loads the tar after checking its sha256, checks the image (non-root, labels,
@@ -35,13 +35,18 @@ scripts/stage-http-satellite.py writes, once per architecture, and saved as a ta
             the tag does, read the index back and pull it, then remove everything.
   publish   verify, then for each architecture `docker load`, push VERSION-ARCH, check that the
             pushed manifest holds the judged config digest, and push the index VERSION over the
-            two; then read the index back. The caller has logged in to ghcr.io.
+            two; then read the index back. The index carries the images' own OCI labels as its
+            annotations, because GitHub shows the description of a multi-platform image from its
+            index and never from its labels. The caller has logged in to ghcr.io, and GHCR_TOKEN
+            and GITHUB_ACTOR are set.
 
 Exit 0 when the step passes, 1 when it fails, 2 for usage. Stdlib only, Python >= 3.11.
 """
 import argparse
+import base64
 import datetime
 import hashlib
+import http.server
 import io
 import json
 import os
@@ -51,19 +56,23 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVICE = ROOT / "distribution/http"
 IMAGE = "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http"
-ENGINE = "0.14.0"
+ENGINE = "0.14.1"
 ARCHITECTURES = ("amd64", "arm64")
 TAG = re.compile(r"refs/tags/http-v(\d+\.\d+\.\d+)")
 HEX = re.compile(r"[0-9a-f]{64}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 FIXTURE_SHA256 = "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
 # The judge runs in this image, the one the service is built on, with node as its entrypoint.
-NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094"
+NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe"
 REGISTRY_IMAGE = "registry:3.0.0@sha256:6c5666b861f3505b116bb9aa9b25175e71210414bd010d92035ff64018f9457e"
 # Trivy 0.76.2, the scanner of distribution/docker, with the oldest database it may judge with.
 SCANNER_IMAGE = "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
@@ -83,6 +92,12 @@ LABELS = {
     "org.opencontainers.image.licenses": "MIT AND Apache-2.0",
     "org.opencontainers.image.source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
 }
+
+
+OCI_LABEL = "org.opencontainers.image."
+OCI_INDEX = "application/vnd.oci.image.index.v1+json"
+MANIFEST_TYPES = (OCI_INDEX, "application/vnd.oci.image.manifest.v1+json",
+                  "application/vnd.docker.distribution.manifest.v2+json")
 
 
 class Refused(Exception):
@@ -379,13 +394,74 @@ def pushed_manifest(reference, insecure):
     return json.loads(run("docker", "manifest", "inspect", *flags, reference).stdout)
 
 
+def index_annotations(labels):
+    """The images' own OCI labels, the same on both, as the annotations of their index."""
+    kept = {architecture: {key: value for key, value in (found or {}).items() if key.startswith(OCI_LABEL)}
+            for architecture, found in labels.items()}
+    if len({json.dumps(found, sort_keys=True) for found in kept.values()}) != 1:
+        raise Refused("the two images carry different labels")
+    annotations = kept[ARCHITECTURES[0]]
+    if not 1 <= len(annotations.get(f"{OCI_LABEL}description", "")) <= 512:
+        raise Refused("the images carry no description of 1 to 512 characters, the length GitHub shows")
+    return annotations
+
+
+class Registry:
+    """The manifests of one repository of a registry: ghcr.io, or a local one with no account."""
+
+    def __init__(self, image, local=False):
+        host, self.name = image.split("/", 1)
+        self.base = f"{'http' if local else 'https'}://{host}/v2/{self.name}/manifests/"
+        self.headers = {"Accept": ", ".join(MANIFEST_TYPES)}
+        if not local:
+            account = f"{os.environ['GITHUB_ACTOR']}:{os.environ['GHCR_TOKEN']}".encode()
+            query = urllib.parse.urlencode({"service": host, "scope": f"repository:{self.name}:pull,push"})
+            _, body = self.send(f"https://{host}/token?{query}",
+                                {"Authorization": "Basic " + base64.b64encode(account).decode()})
+            self.headers["Authorization"] = "Bearer " + json.loads(body)["token"]
+
+    @staticmethod
+    def send(url, headers, data=None):
+        request = urllib.request.Request(url, data=data, headers=headers, method="GET" if data is None else "PUT")
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return response.headers, response.read()
+        except urllib.error.HTTPError as error:
+            raise Refused(f"{request.method} {url.split('?')[0]} answered {error.code}") from None
+
+    def read(self, reference):
+        _, data = self.send(self.base + reference, self.headers)
+        return {"digest": "sha256:" + hashlib.sha256(data).hexdigest(), "size": len(data), "document": json.loads(data)}
+
+    def write_index(self, version, manifests, annotations):
+        """PUT the OCI index VERSION over {architecture: digest}, then read the same bytes back."""
+        descriptors = []
+        for architecture in ARCHITECTURES:
+            found = self.read(manifests[architecture])
+            if found["digest"] != manifests[architecture]:
+                raise Refused(f"the {architecture} manifest reads back as {found['digest']}")
+            descriptors.append({"mediaType": found["document"]["mediaType"], "size": found["size"],
+                                "digest": found["digest"], "platform": {"architecture": architecture, "os": "linux"}})
+        index = {"schemaVersion": 2, "mediaType": OCI_INDEX, "manifests": descriptors, "annotations": annotations}
+        data = json.dumps(index, sort_keys=True, separators=(",", ":")).encode()
+        self.send(self.base + version, {**self.headers, "Content-Type": OCI_INDEX}, data)
+        digest = "sha256:" + hashlib.sha256(data).hexdigest()
+        if self.read(version)["digest"] != digest:
+            raise Refused(f"the index {self.name}:{version} does not read back as {digest}")
+        return digest
+
+
 def publish(images, receipts, image, version, receipt, insecure=False):
     judged = verify(images, receipts)
     if any(record["version"] != version for record, _ in judged.values()):
         raise Refused(f"the judged images are version {judged['amd64'][0]['version']}, not {version}")
+    loaded = {architecture: load(tar_path) for architecture, (_, tar_path) in judged.items()}
+    annotations = index_annotations({
+        architecture: json.loads(run("docker", "image", "inspect", reference).stdout)[0]["Config"].get("Labels")
+        for architecture, reference in loaded.items()})
     pushed = {}
-    for architecture, (record, tar_path) in judged.items():
-        reference = load(tar_path)
+    for architecture, (record, _) in judged.items():
+        reference = loaded[architecture]
         target = f"{image}:{version}-{architecture}"
         run("docker", "tag", reference, target)
         output = run("docker", "push", target).stdout
@@ -400,21 +476,10 @@ def publish(images, receipts, image, version, receipt, insecure=False):
         if manifest.get("config", {}).get("digest") != record["config"]:
             raise Refused(f"{target} holds config {manifest.get('config', {}).get('digest')}, not the judged {record['config']}")
         pushed[architecture] = {"tag": target, "manifest": digest[0], "config": record["config"], "archive_sha256": record["sha256"]}
-    index = f"{image}:{version}"
-    flags = ["--insecure"] if insecure else []
-    run("docker", "manifest", "rm", index, check=False)
-    run("docker", "manifest", "create", *flags, index, *(f"{image}@{pushed[a]['manifest']}" for a in ARCHITECTURES))
-    for architecture in ARCHITECTURES:
-        run("docker", "manifest", "annotate", index, f"{image}@{pushed[architecture]['manifest']}",
-            "--os", "linux", "--arch", architecture)
-    output = run("docker", "manifest", "push", *flags, index).stdout.strip()
-    index_digest = re.findall(r"sha256:[0-9a-f]{64}", output)
-    readback = pushed_manifest(index, insecure)
-    platforms = {(entry.get("platform", {}).get("architecture"), entry.get("digest")) for entry in readback.get("manifests", [])}
-    if platforms != {(a, pushed[a]["manifest"]) for a in ARCHITECTURES}:
-        raise Refused(f"the index {index} reads back as {sorted(platforms)}")
+    index = Registry(image, local=insecure).write_index(
+        version, {architecture: pushed[architecture]["manifest"] for architecture in ARCHITECTURES}, annotations)
     result = {"schema": "qrscan-http-published/1", "image": image, "version": version,
-              "index": index_digest[-1] if index_digest else None, "architectures": pushed,
+              "index": index, "annotations": annotations, "architectures": pushed,
               "revision": judged["amd64"][0]["revision"], "engine": ENGINE}
     pathlib.Path(receipt).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(receipt).write_text(json.dumps(result, indent=2) + "\n")
@@ -446,6 +511,61 @@ def rehearse(images, receipts, receipt):
         run("docker", "rm", "--force", name, check=False)
 
 
+def registry_self_test(refused):
+    """The index and its annotations, on a registry served by this process on 127.0.0.1."""
+    failures, stored = [], {}
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            data = stored.get(self.path)
+            self.send_response(200 if data else 404)
+            self.end_headers()
+            self.wfile.write(data or b"")
+
+        def do_PUT(self):
+            stored[self.path] = self.rfile.read(int(self.headers["Content-Length"]))
+            stored["type"] = self.headers["Content-Type"]
+            self.send_response(201)
+            self.end_headers()
+
+        def log_message(self, *_):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        image = f"127.0.0.1:{server.server_port}/service"
+        manifests = {}
+        for architecture in ARCHITECTURES:
+            data = json.dumps({"mediaType": MANIFEST_TYPES[2], "architecture": architecture}).encode()
+            manifests[architecture] = "sha256:" + hashlib.sha256(data).hexdigest()
+            stored[f"/v2/service/manifests/{manifests[architecture]}"] = data
+        labels = {f"{OCI_LABEL}description": "Scan over HTTP", f"{OCI_LABEL}version": "1.2.3", "other": "kept out"}
+        annotations = index_annotations({architecture: labels for architecture in ARCHITECTURES})
+        digest = Registry(image, local=True).write_index("1.2.3", manifests, annotations)
+        written = json.loads(stored["/v2/service/manifests/1.2.3"])
+        if stored["type"] != OCI_INDEX or written["mediaType"] != OCI_INDEX or \
+                written["annotations"] != {key: labels[key] for key in labels if key != "other"} or \
+                [(entry["platform"]["architecture"], entry["digest"]) for entry in written["manifests"]] != \
+                list(manifests.items()) or Registry(image, local=True).read("1.2.3")["digest"] != digest:
+            failures.append(f"the index was written as {written}")
+        refused("images with different labels",
+                lambda: index_annotations({"amd64": labels, "arm64": {**labels, f"{OCI_LABEL}version": "1.2.4"}}),
+                "different labels")
+        refused("images with no description",
+                lambda: index_annotations({"amd64": {}, "arm64": {}}), "carry no description")
+        stored[f"/v2/service/manifests/{manifests['arm64']}"] += b" "
+        refused("a manifest with other bytes",
+                lambda: Registry(image, local=True).write_index("1.2.3", manifests, annotations),
+                "the arm64 manifest reads back as")
+        refused("a manifest the registry does not hold",
+                lambda: Registry(image, local=True).read("sha256:" + "0" * 64), "answered 404")
+    finally:
+        server.shutdown()
+        server.server_close()
+    return failures
+
+
 def self_test():
     failures = []
 
@@ -464,7 +584,7 @@ def self_test():
             failures.append("the tag of this version did not gate to it")
     except Refused as error:
         failures.append(f"the tag of this version was refused: {error}")
-    refused("an engine tag", lambda: gate("refs/tags/v0.14.0"), "is not a refs/tags/http-vX.Y.Z tag")
+    refused("an engine tag", lambda: gate("refs/tags/v0.14.1"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("a branch", lambda: gate("refs/heads/main"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("another version", lambda: gate("refs/tags/http-v9.9.9"), "must be one version")
     with tempfile.TemporaryDirectory() as temporary:
@@ -547,10 +667,11 @@ def self_test():
                           ("a profile with an option in its memory", dict(good, memory="512m --privileged"))):
             profile.write_text(json.dumps(bad))
             refused(name, lambda: host_profile(profile), "is not a host profile")
+    failures += registry_self_test(refused)
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
     print(f"self-test: {'FAILED' if failures else 'ok'} "
-          "(gate, two archive layouts, verify on 6 defects, the scan on 4 defects, host profiles, run variables)")
+          "(gate, two archive layouts, verify on 6 defects, the scan on 4 defects, host profiles, run variables, the index and its description)")
     return 1 if failures else 0
 
 

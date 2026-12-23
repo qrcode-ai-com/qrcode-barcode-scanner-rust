@@ -318,6 +318,10 @@ held = "the Alpine aport: its recipe is the file of the open merge request, and 
 paths = ["distribution/alpine/APKBUILD"]
 
 [[file]]
+held = "the page of the container image: it names the published image, and moves with the next one"
+paths = ["distribution/docker/README.md"]
+
+[[file]]
 held = "the listings of the container image and of the MCP server, checked by scripts/check-packaging-recipes.py and moved when that listing is published again"
 paths = [
   "distribution/artifacthub/**",
@@ -370,6 +374,11 @@ match = 'public GHCR image|\[GitHub Container Registry\]|GHCR distributes the CL
 [[line]]
 held = "the container image, under its own tag"
 match = 'docker/v\d+\.\d+\.\d+[/)]'
+
+[[line]]
+held = "the container image, under its own tag"
+paths = ["README.md"]
+match = 'ghcr\.io/qrcode-ai-com/qrcode-barcode-scanner:\d'
 
 [[line]]
 held = "the hosted examples, under their own tag"

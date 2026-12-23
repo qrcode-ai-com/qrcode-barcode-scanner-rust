@@ -2,6 +2,8 @@
 
 ## 0.1
 
+- The engine moves from 0.14.0 to 0.14.1. The readings and the shape of the rows do not change.
+
 - Added the Orbit example, a second scannable mobile card and two illustrated guides. The engine and permissions are unchanged.
 
 - First version: read every QR code and barcode in images given by URL or uploaded to a key-value store, with the engine 0.14.0, published under MIT AND Apache-2.0. One dataset item per image, with the decoded texts, each code's format and the engine's full report. Fast, frame and full profiles, and a time budget per image.

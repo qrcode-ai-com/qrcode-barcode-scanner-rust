@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/hero-dark.webp">
-    <img src="media/hero-light.webp" alt="A curl command sends the picture of a parcel to POST /scan. The QR code and the Code 128 barcode are outlined one after the other as the JSON answer gives their texts: https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
   </picture>
 </p>
 
@@ -20,25 +20,28 @@ The image is public on the [GitHub Container Registry](https://github.com/qrcode
 
 ## Scan your first image
 
-Download a test label that holds a QR code and a Code 128 barcode, and send it:
+Download the photograph above, a market table with five codes on its labels, and send it:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png
-curl --data-binary @label.png -H 'content-type: image/png' 'http://localhost:8080/scan?mode=full' \
-  | jq -r '.detections[] | "\(.symbology)  \(.content.text)"'
+curl -fsSL -o market.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl --data-binary @market.jpg -H 'content-type: image/jpeg' 'http://localhost:8080/scan?mode=full' \
+  | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 
-It prints both values:
+All five come back in one answer:
 
 ```text
-qr_code  https://qrc-ai.com/76xMa
-code128  STOCK-4827
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
 ```
 
 `jq` only shortens the answer here. The full report also gives the position of each code, a scannability score for the QR code, hints, and the time each step took. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/report.mdx) describes every field.
 
-A web form works too: `curl -F mode=full -F image=@label.png http://localhost:8080/scan`. Open `http://localhost:8080` in a browser to choose an image by hand.
+A web form works too: `curl -F mode=full -F image=@market.jpg http://localhost:8080/scan`. Open `http://localhost:8080` in a browser to choose an image by hand.
 
 <p align="center">
   <img src="media/upload-page.webp" alt="The upload page of the QR code and barcode scan service, laid over the picture it is about to scan: a gig poster with a QR code. The file is chosen, the full mode is selected, and a Scan button sends it" width="100%">
@@ -83,7 +86,7 @@ How do I host this scan service myself and send it an image over HTTP? This is a
 | `frame` | one camera frame among many, with no score | 80 ms |
 | `full` | a difficult image, or the full QR score | 4000 ms |
 
-When a budget stops a scan early, the report says so: `trace.budget_exhausted` is `true`. A scan of the test label takes 490 to 650 ms on a whole CPU of a CI runner, and about twice as long on half a CPU. On a small or busy server, set `QRSCAN_HTTP_BUDGET_SCALE` to give each mode more time.
+When a budget stops a scan early, the report says so: `trace.budget_exhausted` is `true`. A scan of the small test label in this repository takes 490 to 650 ms on a whole CPU of a CI runner, and about twice as long on half a CPU. A large photograph takes longer. On a small or busy server, set `QRSCAN_HTTP_BUDGET_SCALE` to give each mode more time.
 
 ## Routes and answers
 
@@ -138,9 +141,9 @@ This button starts your own copy on Railway in about a minute.
 | --- | --- | --- |
 | Render | `render.yaml`, a [Blueprint](https://render.com/docs/blueprint-spec) for one web service | `0.5c-512mb`, 7 USD a month prorated to the second. The free plan's 0.1 CPU is too slow: one scan takes 12 to 17 seconds |
 | DigitalOcean App Platform | `.do/deploy.template.yaml`, an [app spec](https://docs.digitalocean.com/products/app-platform/reference/app-spec/) | `apps-s-1vcpu-0.5gb`, 5 USD a month |
-| Railway | the [template](https://railway.com/deploy/iefzSa), which sets the port, the health check and the two variables | 1 vCPU and 0.5 GB; the 30-day trial runs it |
+| Railway | the [template](https://railway.com/deploy/iefzSa), which sets the port, the health check and the two variables | 1 vCPU and 0.5 GB, the size of the free plan: 5 USD of usage a month, no card |
 
-Prices were read on 21 November 2026; check the host's own page. After a deployment, judge your copy from outside with Node.js 22 or later. It sends the test label in every mode, then each kind of bad request, and must end with `all 18 checks passed`:
+Prices were read on 23 December 2026; check the host's own page. After a deployment, judge your copy from outside with Node.js 22 or later. It sends the test label in every mode, then each kind of bad request, and must end with `all 18 checks passed`:
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http
@@ -159,7 +162,7 @@ npm ci --omit=dev --ignore-scripts
 node server.mjs
 ```
 
-The one dependency is the scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.0, with a native package for each platform. The lockfile pins each package by its sha512. To build the image yourself, run `docker build --tag qrscan-http .` at the root of that repository.
+The one dependency is the scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.1, with a native package for each platform. The lockfile pins each package by its sha512. To build the image yourself, run `docker build --tag qrscan-http .` at the root of that repository.
 
 ## Test labels and phones
 
@@ -191,15 +194,15 @@ To scan inside your own program instead of over HTTP, use the engine's packages 
 
 ## Upgrade
 
-Service 0.1.7 moves from the engine 0.13.0 to 0.14.0, on Node.js 26.15.1. The routes, the modes, the refusals, the limits and the port do not change. `versions.scanner` reads `0.14.0`; `versions.pipeline` stays 5 and `versions.score_contract` 6. Reports of GS1 codes can differ: an in-store number (a Restricted Circulation Number, such as a price-embedded EAN-13) now carries `restricted_circulation` and no `digital_link`, such a number inside a GS1 element string is reported as an issue, and a GS1 Digital Link may separate its query with `;`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/CHANGELOG.md) lists every change.
+Service 0.1.8 moves from the engine 0.14.0 to 0.14.1. The routes, the modes, the refusals, the limits, the port and the reports do not change: `versions.scanner` reads `0.14.1`, and `versions.pipeline` stays 5 and `versions.score_contract` 6. Its base image is newer, with the same Node.js 26.15.1.
 
-Move to 0.1.7. On 21 December 2026, Trivy found three known vulnerabilities in the image 0.1.6: CVE-2026-143945 in Node.js 26.15.0 and CVE-2026-136270 in glibc, both high, and CVE-2026-146838 in glibc, medium. It found none in 0.1.7. From this version on, an image with any known vulnerability is not published.
+From 0.1.6 or earlier, move to 0.1.7 or later. On 21 December 2026, Trivy found three known vulnerabilities in the image 0.1.6 and none in 0.1.7: CVE-2026-143945 in Node.js 26.15.0 and CVE-2026-136270 in glibc, both high, and CVE-2026-146838 in glibc, medium. Since 0.1.7, an image with any known vulnerability is not published. The engine 0.14.0, which came with 0.1.7, changed the reports of some GS1 codes: an in-store number (a Restricted Circulation Number, such as a price-embedded EAN-13) carries `restricted_circulation` and no `digital_link`, such a number inside a GS1 element string is reported as an issue, and a GS1 Digital Link may separate its query with `;`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists every change.
 
 Reports are additive. Read unknown fields and unknown formats leniently, and an engine update does not break your client.
 
 ## Source and license
 
-The files of this folder are MIT. The image also holds the engine 0.14.0, under `MIT AND Apache-2.0`: its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keep their Apache-2.0 license, with their notices in `licenses/engine-0.14.0/`. Node.js and the base packages keep their own licenses. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part and where its text is in the image.
+The files of this folder are MIT. The image also holds the engine 0.14.1, under `MIT AND Apache-2.0`: its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keep their Apache-2.0 license, with their notices in `licenses/engine-0.14.1/`. Node.js and the base packages keep their own licenses. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part and where its text is in the image.
 
 Every answer names the source that served it, in the `X-Source-Code` header, at its exact commit. If you change the service and let others use it, point that link at your own source.
 
