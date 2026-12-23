@@ -447,6 +447,11 @@ mod sys {
     /// not yet stopped before the harness stops all the same.
     const STOP_LOOKS: u32 = 50;
     const STOP_LOOK_MS: i32 = 2;
+    /// A child counts as stopped after this many looks in a row. On macOS a stop that lands while
+    /// the child execs is reported, then lost: the child runs on. One look believed that report,
+    /// which stood for 0.1 to 0.3 ms on 23 December 2026, in 2 to 3 stops out of 100 sent at
+    /// that moment.
+    const STOP_HOLDS: u32 = 5;
     /// `nfds_t`: `unsigned int` on macOS, `unsigned long` on Linux.
     #[cfg(target_os = "macos")]
     type Nfds = u32;
@@ -683,9 +688,11 @@ mod sys {
     /// Look for children not yet stopped and send each one's group SIGSTOP
     /// again, at most [`STOP_LOOKS`] times [`STOP_LOOK_MS`] apart. A stop
     /// sent to a child's group was seen lost on a hosted macOS runner: the
-    /// child ran on for fifteen seconds while the harness stood stopped.
+    /// child ran on for fifteen seconds while the harness stood stopped. The
+    /// children hold once [`STOP_HOLDS`] looks in a row find them stopped.
     /// False when the stop epoch moved meanwhile. Async-signal-safe.
     pub(super) fn confirm_stopped(epoch: u64) -> bool {
+        let mut held = 0;
         for _ in 0..STOP_LOOKS {
             if super::STOPS.load(super::SeqCst) != epoch {
                 return false;
@@ -697,7 +704,8 @@ mod sys {
                     signal_group_raw(pid, SIGSTOP);
                 }
             });
-            if !running {
+            held = if running { 0 } else { held + 1 };
+            if held == STOP_HOLDS {
                 break;
             }
             // SAFETY: poll(2) with no descriptor only sleeps; a plain
@@ -2267,10 +2275,18 @@ pub(crate) mod tests {
     const PAUSES: [i32; 3] = [18, 21, 22];
     #[cfg(target_os = "macos")]
     const RESUME: i32 = 19;
+    #[cfg(target_os = "macos")]
+    const STOP: i32 = 17;
     #[cfg(not(target_os = "macos"))]
     const PAUSES: [i32; 3] = [20, 21, 22];
     #[cfg(not(target_os = "macos"))]
     const RESUME: i32 = 18;
+    #[cfg(not(target_os = "macos"))]
+    const STOP: i32 = 19;
+
+    /// How many children the exec test stops: with one look, this many on a Mac left at least one
+    /// child running in every run tried.
+    const EXEC_STOPS: u64 = 150;
 
     /// `ps -o stat= -o comm=` of a pid: its state (`T…` stopped, `S…` or `R…` running), then the
     /// command it runs. Empty when the pid is gone.
@@ -2424,6 +2440,54 @@ pub(crate) mod tests {
             "the confirmation stops the child and only the child"
         );
         assert_eq!((status.code(), went), (Some(143), true));
+    }
+
+    /// The helper side of the exec test: one child after the other, each
+    /// stopped at another moment of the exec its shell makes, then the pause's
+    /// confirmation step alone. Prints how many children ran on.
+    #[test]
+    #[ignore = "a helper process of a_stop_that_lands_during_an_exec_holds"]
+    fn exec_helper() {
+        if helper_role().as_deref() != Some("exec") {
+            return;
+        }
+        guard_signals().expect("handlers");
+        let mut ran_on = 0;
+        for step in 0..EXEC_STOPS {
+            let server = Server::spawn(sh("exec sleep 30"), "victim", 64 * MIB).expect("spawn");
+            // A sleep is too coarse for steps of 30 microseconds.
+            let (from, wait) = (Instant::now(), Duration::from_micros(30 * step));
+            while from.elapsed() < wait {
+                std::hint::spin_loop();
+            }
+            sys::signal_group_raw(i32::try_from(server.pid()).expect("pid"), STOP);
+            let confirmed = sys::confirm_stopped(stop_epoch());
+            if !confirmed || !state(server.pid()).starts_with('T') {
+                ran_on += 1;
+            }
+            drop(server);
+        }
+        println!("ran on {ran_on}");
+    }
+
+    /// A stop that lands while a child execs holds too: macOS reports such
+    /// a stop, then the child runs on. That is how the first pause of
+    /// `a_paused_harness_pauses_its_children` missed its child on hosted
+    /// macOS runners: the pid is printed while the shell still turns into
+    /// `sleep`.
+    #[test]
+    fn a_stop_that_lands_during_an_exec_holds() {
+        let done = helper("bench::proc::tests::exec_helper", "exec")
+            .stderr(Stdio::null())
+            .output()
+            .expect("helper");
+        let said = String::from_utf8_lossy(&done.stdout);
+        let ran_on = said.lines().find(|line| line.starts_with("ran on "));
+        assert_eq!(
+            (done.status.code(), ran_on),
+            (Some(0), Some("ran on 0")),
+            "{said}"
+        );
     }
 
     /// The helper side of the registration test: a child whose spawn
