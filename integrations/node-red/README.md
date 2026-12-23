@@ -28,17 +28,42 @@ In the Node-RED editor, open **Manage palette › Install**, search for `qrcode-
 npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner
 ```
 
-The node appears in the **parser** group of the palette as **qr & barcode scan**. It needs Node-RED 5.0 or later, on Node.js 22.9 or later.
+The node appears in the **parser** group of the palette as **qr & barcode scan**. It works with Node-RED 4 and 5, on Node.js 22.9 or later.
 
 ## Try it with a known result
 
-Open the menu, choose **Import › Examples**, and select **scan-image** under this package. Deploy, then press the button of **get the test image**. The flow downloads one test image that holds a QR code and a Code 128 barcode, reads it, and shows this in the debug sidebar:
+This photo of a market table holds five codes: a QR code, two barcodes, a Data Matrix and an Aztec code.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="640">
+</p>
+
+Open the menu, choose **Import › Examples**, and select **scan-image** under this package. Deploy, then press the button of **get the photo**. The flow downloads the photo, reads it, and shows the text of each code in the debug sidebar:
 
 ```json
-["https://qrc-ai.com/76xMa", "STOCK-4827"]
+["https://qrcode-ai.com", "CRATE-07", "PAID 14.50", "2400612002405", "48120612"]
 ```
 
-The first text is the QR code and the second is the Code 128 barcode. Press **use a file** instead, after you change its path, to read an image of your own.
+`msg.codes` gives the format of each one. This is the barcode of the lime sticker, an EAN-13:
+
+```json
+{
+  "symbology": "ean13",
+  "text": "2400612002405",
+  "raw": "MjQwMDYxMjAwMjQwNQ==",
+  "charset": "utf8",
+  "payload": {
+    "kind": "gs1",
+    "elements": [{ "ai": "01", "value": "02400612002405" }],
+    "gtin": "02400612002405",
+    "restricted_circulation": "region",
+    "conformant": true,
+    "issues": []
+  }
+}
+```
+
+Press **use a file** instead, after you change its path, to read an image of your own.
 
 To test with your own value, make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare it with `msg.texts`. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 
@@ -93,6 +118,18 @@ The status under the node says what happened: **2 codes**, **no code**, or an er
 
 The node never opens a decoded link. Check a value before a later node acts on it.
 
+## Questions
+
+**The status says "no code" on a photo with a code. What can I do?** The code is often too small, blurred or cut by the edge. Move the camera closer and keep the whole code in the picture, with some empty space around it. When the status is yellow, give the scan more time.
+
+**The error says that the message must hold a Buffer or a path. Why?** The step before gives text. In **http request**, set **Return** to **a binary buffer**. In **file in**, set **Output** to **a single Buffer object**.
+
+**Can it read a live camera?** It reads one image per message. Take a still picture from the camera, then send it to the node.
+
+**Can it read a PDF?** Not directly. Turn each page into a PNG or JPEG image first.
+
+**Something else?** Open an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) with the version of Node-RED and, if you can share it, the image.
+
 ## Guides, and scanning without Node-RED
 
 The step by step guides cover [QR codes in Node-RED](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/node-red) and [barcodes in Node-RED](https://qrcode-ai.com/en-US/barcode-scanner/integrations/node-red).
@@ -123,7 +160,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
-- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The status and `msg.scanWarning` say when the time budget ended a scan early. The example flow downloads its own test image.
+- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The status and `msg.scanWarning` say when the time budget ended a scan early. The example flow downloads a photo with five codes. The node now also installs on Node-RED 4.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
 - **0.1.2**: a new node starts on the `fast` profile. A node saved before keeps the profile in its flow.

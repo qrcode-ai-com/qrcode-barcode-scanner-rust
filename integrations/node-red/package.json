@@ -1,7 +1,7 @@
 {
   "name": "@qrcode-ai-com/node-red-qrcode-barcode-scanner",
   "version": "0.1.5",
-  "description": "Node-RED node that reads QR codes and barcodes in image buffers or files, locally, with the QR Code & Barcode Scanner engine",
+  "description": "Read QR codes and barcodes in an image from a Node-RED flow: EAN, UPC, Code 128, Data Matrix and more. Works offline, with no API key.",
   "license": "MIT",
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/node-red",
   "keywords": [
@@ -10,12 +10,16 @@
     "barcode",
     "barcode-scanner",
     "qr-code-scanner",
+    "qr-code-reader",
+    "barcode-reader",
+    "ean-13",
+    "data-matrix",
     "scanner"
   ],
   "author": {
     "name": "SuperNovae Studio",
     "email": "contact@supernovae.studio",
-    "url": "https://qrcode-ai.com/"
+    "url": "https://qrcode-ai.com/en-US"
   },
   "repository": {
     "type": "git",
@@ -29,7 +33,7 @@
     "node": ">=22.9"
   },
   "node-red": {
-    "version": ">=5.0.0",
+    "version": ">=4.0.0",
     "nodes": {
       "qrcode-barcode-scanner": "nodes/scan.js"
     }
