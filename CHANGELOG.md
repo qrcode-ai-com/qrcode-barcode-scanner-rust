@@ -31,6 +31,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   payload now has one issue that names the GTIN, `conformant` is `false`, and
   no `digital_link` is given. `(01)99520123456781(242)123` is conformant as
   before, and (242) alone still lists its missing GTIN in `requisites`.
+- **A UPC-E number kept for a company's own use is no GTIN.** `00100052` and
+  `00799997` were given a Digital Link and joined a retail pack. GS1 keeps
+  these numbers for use inside one company (GS1 General Specifications 26.0,
+  2.1.11.3 and the test of 7.10), so their payload now has
+  `restricted_circulation: "company"` and no `digital_link`, and a retail
+  mode sets them aside. They stay conformant. `01234565` is a GTIN as before,
+  and so are the same twelve digits in a UPC-A, `001000000052`. The new
+  `qrcode_ai_gs1::upce_prefix_range` reads the 8 digits of a UPC-E.
 
 ## 0.14.1 — 2026-12-22
 

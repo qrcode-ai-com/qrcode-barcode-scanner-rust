@@ -107,6 +107,7 @@ pub mod fuzzing {
         let _ = crate::payload::classify_symbol_text(text, crate::Symbology::Aztec, false);
         let _ = crate::payload::classify_fnc1(text);
         let _ = crate::payload::classify_fnc1_symbol(text, crate::Symbology::Aztec);
+        let _ = crate::payload::classify_retail_gtin(text, crate::Symbology::UpcE);
         let _ = crate::classify_aim_application(text, false);
         for symbology in [
             crate::Symbology::DataBar,

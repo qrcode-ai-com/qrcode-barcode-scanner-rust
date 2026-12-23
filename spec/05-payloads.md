@@ -69,11 +69,19 @@ Both GS1 kinds carry the same verdict shape:
   02 and 20 to 29: one geographic region, under rules its GS1 Member
   Organisation sets, such as variable-measure items) or `company` (GS1
   Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299: one
-  company, for its own use). These four symbols are the only ones that may
-  carry an RCN, so it is no issue there and the payload stays conformant,
-  with `elements` and `gtin` as for a GTIN; it has no `digital_link`, since
-  no AI may carry an RCN. The key is absent for any other number and any
-  other payload, so a report without an RCN keeps its bytes.
+  company, for its own use). A UPC-E also carries company numbers that its
+  digits alone do not show (GenSpecs 2.1.11.3: local assigned, retailer
+  zero-suppression and velocity codes): those that the test of 7.10
+  (Figure 7-16) calls restricted, such as `00100052` and `00799997`, are
+  `company`. The same twelve digits in a UPC-A (`001000000052`) are a GTIN:
+  2.1.11.3 gives these numbers to the UPC-E alone, and Tables 1-4 and 1-6
+  give their prefixes to companies, though the overview of Figure 7-6 marks
+  U.P.C. 001 to 007 as restricted in both symbols. These four symbols are the
+  only ones that may carry an RCN, so it is no issue there and the payload
+  stays conformant, with `elements` and `gtin` as for a GTIN; it has no
+  `digital_link`, since no AI may carry an RCN. The key is absent for any
+  other number and any other payload, so a report without an RCN keeps its
+  bytes.
 - `conformant`: `true` exactly when `issues` is empty: every element was
   read and validated against the GS1 Barcode Syntax Dictionary (below),
   the elements of the symbol satisfy the association rules that hold

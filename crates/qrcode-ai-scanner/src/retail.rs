@@ -972,18 +972,21 @@ mod tests {
 
     #[test]
     fn restricted_circulation_numbers_alone_give_no_pack_and_no_conflict() {
-        // an EAN-13 for a region, an EAN-8 and a UPC-A for a company: each
+        // an EAN-13 for a region, an EAN-8, a UPC-A and a UPC-E for a company: each
         // listed apart at the length of its symbol, in detection order
         let detections = [
             retail(Symbology::Ean13, RCN_REGION),
             plain(Symbology::QrCode, URL),
             retail(Symbology::Ean8, RCN_COMPANY),
             retail(Symbology::UpcA, "412345678903"),
+            // a UPC-E for a company's own use, at the length of its UPC-A expansion
+            retail(Symbology::UpcE, "00100052"),
         ];
         let set_aside = vec![
             rcn(0, RestrictedCirculation::Region, RCN_REGION),
             rcn(2, RestrictedCirculation::Company, RCN_COMPANY),
             rcn(3, RestrictedCirculation::Company, "412345678903"),
+            rcn(4, RestrictedCirculation::Company, "001000000052"),
         ];
         for mode in [RetailMode::Mode1, RetailMode::Mode2] {
             let sent = report(&detections, mode).unwrap();
@@ -1004,7 +1007,12 @@ mod tests {
             .collect();
         assert_eq!(
             labels,
-            [Some("00000001"), Some("00000002"), Some("00000003")]
+            [
+                Some("00000001"),
+                Some("00000002"),
+                Some("00000003"),
+                Some("00000004")
+            ]
         );
         assert_eq!(sent.packs, Vec::new());
         assert!(!sent.gtin_conflict);

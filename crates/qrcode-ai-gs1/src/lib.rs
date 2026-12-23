@@ -157,7 +157,7 @@ pub fn parse_gtin(gtin14: &str) -> Gs1Data {
 /// except for one rule: a Restricted Circulation Number is no issue here. These four symbols
 /// are the only ones that may carry one (GS1 General Specifications 1.2.2.2.1), and they carry
 /// no AI. The element `(01)` and `gtin` still hold the 14 digits, as for a GTIN;
-/// [`gs1_prefix_range`] tells an RCN apart.
+/// [`gs1_prefix_range`] tells an RCN apart, and [`upce_prefix_range`] in a UPC-E.
 ///
 /// ```
 /// use qrcode_ai_gs1::{gs1_prefix_range, parse_ean_upc, parse_gtin};
@@ -269,8 +269,8 @@ pub enum Gs1PrefixRange {
     /// 953 to 976.
     Gtin8,
     /// A Restricted Circulation Number that a company assigns for its own use: GS1 Prefixes
-    /// 0000000 and 04, GS1-8 Prefixes 000 to 099 and 200 to 299. No GTIN, and no AI may carry
-    /// it (§1.2.2.2.1).
+    /// 0000000 and 04, GS1-8 Prefixes 000 to 099 and 200 to 299, and the numbers of a UPC-E
+    /// that [`upce_prefix_range`] tells. No GTIN, and no AI may carry it (§1.2.2.2.1).
     RestrictedWithinCompany,
     /// A Restricted Circulation Number for one geographic area, its structure set by the GS1
     /// Member Organisation there (variable-measure items, for instance): GS1 Prefixes 02 and 20
@@ -312,8 +312,8 @@ impl Gs1PrefixRange {
 /// or 14 ASCII digits. The check digit is not checked here ([`check_digit_ok`] does that), and
 /// nothing else of the number is read.
 ///
-/// - 8 digits are a GTIN-8 (an EAN-8 symbol's digits; expand a UPC-E symbol's with
-///   [`expand_upce_to_upca`] first), read on Table 1-5 by its GS1-8 Prefix, its first three
+/// - 8 digits are a GTIN-8 (an EAN-8 symbol's digits; read a UPC-E symbol's with
+///   [`upce_prefix_range`]), read on Table 1-5 by its GS1-8 Prefix, its first three
 ///   digits.
 /// - 12, 13 and 14 digits are read on Table 1-4 in their 13-digit form: a GTIN-12 takes a
 ///   leading zero, a 14-digit value drops its indicator digit.
@@ -340,6 +340,42 @@ impl Gs1PrefixRange {
 #[must_use]
 pub fn gs1_prefix_range(gtin: &str) -> Option<Gs1PrefixRange> {
     prefix::range(gtin)
+}
+
+/// What the 8 digits of a UPC-E symbol say its number is for: the range of its UPC-A expansion
+/// ([`gs1_prefix_range`]), except for the numbers GS1 keeps, in a UPC-E, for a company's own use
+/// (local assigned codes, retailer zero-suppression codes, velocity codes): Restricted
+/// Circulation Numbers, told as the General Specifications 26.0 test them (§7.10, Figure 7-16;
+/// §2.1.11.3, Figure 2-1). `None` unless `upce` holds 8 ASCII digits; the check digit is not
+/// checked here.
+///
+/// The same twelve digits in a UPC-A are a GTIN: the UPC-E is the carrier §2.1.11.3 gives these
+/// numbers, and Tables 1-4 and 1-6 give their prefixes to companies.
+///
+/// ```
+/// use qrcode_ai_gs1::{Gs1PrefixRange, expand_upce_to_upca, gs1_prefix_range, upce_prefix_range};
+///
+/// // a local assigned code: a number for use inside one company
+/// assert_eq!(
+///     upce_prefix_range("00100052"),
+///     Some(Gs1PrefixRange::RestrictedWithinCompany)
+/// );
+/// // its twelve digits, printed as a UPC-A
+/// let upca = expand_upce_to_upca("00100052");
+/// assert_eq!(upca.as_deref(), Some("001000000052"));
+/// assert_eq!(
+///     gs1_prefix_range("001000000052"),
+///     Some(Gs1PrefixRange::UpcCompanyPrefix)
+/// );
+/// // an ordinary UPC-E
+/// assert_eq!(
+///     upce_prefix_range("01234565"),
+///     Some(Gs1PrefixRange::UpcCompanyPrefix)
+/// );
+/// ```
+#[must_use]
+pub fn upce_prefix_range(upce: &str) -> Option<Gs1PrefixRange> {
+    prefix::upce_range(upce)
 }
 
 /// Read `url` as a GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.7.0, any host, any

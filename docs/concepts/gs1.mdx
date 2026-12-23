@@ -78,7 +78,8 @@ only beside a GTIN that starts with 9. A Restricted Circulation Number
 (GS1 Prefixes 02, 04 and 20 to 29, and their GS1-8 counterparts) may only be
 printed in an EAN-13, EAN-8, UPC-A or UPC-E symbol, never under an AI: in one
 of those four symbols the payload names its scope in `restricted_circulation`
-(`region` or `company`) and stays conformant, without a Digital Link; in a GS1
+(`region` or `company`) and stays conformant, without a Digital Link (a UPC-E
+such as `00100052` too, which GS1 keeps for a company's own use); in a GS1
 DataBar, an ITF-14, an element string or a Digital Link URI it is an issue
 (GenSpecs 1.2.2.2.1). Digital Link (DL URI Syntax
 1.7.0) adds its own grammar: the 16 primary keys and the order of their

@@ -463,7 +463,8 @@ class PayloadGs1 implements Payload {
   /// Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1):
   /// the scope it is valid in. Only these four symbols may carry one, so it
   /// is no issue there; under an AI (any other GS1 carrier, a Digital Link
-  /// URI) it is. Null otherwise.
+  /// URI) it is. A UPC-E also carries numbers for one company's own use that
+  /// are a GTIN in a UPC-A (2.1.11.3, 7.10). Null otherwise.
   final RestrictedCirculation? restrictedCirculation;
   final bool conformant;
   final List<String> issues;
@@ -980,7 +981,7 @@ enum RetailMode {
 /// Specifications 1.2.2.2.1): one geographic region, under rules its GS1
 /// Member Organisation sets (GS1 Prefixes 02 and 20 to 29), or one company,
 /// for its own use (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099
-/// and 200 to 299). [unknown]: a value newer than this mirror.
+/// and 200 to 299, and the UPC-E numbers 2.1.11.3 keeps for it). [unknown]: a value newer than this mirror.
 enum RestrictedCirculation {
   region,
   company,

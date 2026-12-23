@@ -137,7 +137,7 @@
       }
     },
     "RestrictedCirculation": {
-      "description": "Where a Restricted Circulation Number is valid (GS1 General Specifications 1.2.2.2.1): region (one geographic region, under rules its GS1 Member Organisation sets: GS1 Prefixes 02 and 20 to 29), company (one company, for its own use: GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299).",
+      "description": "Where a Restricted Circulation Number is valid (GS1 General Specifications 1.2.2.2.1): region (one geographic region, under rules its GS1 Member Organisation sets: GS1 Prefixes 02 and 20 to 29), company (one company, for its own use: GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299, and the UPC-E numbers 2.1.11.3 keeps for it).",
       "enum": [
         "region",
         "company"
@@ -241,7 +241,7 @@
                 ]
               },
               "restricted_circulation": {
-                "description": "gs1 only: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a Restricted Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1, Tables 1-4 and 1-5): the scope it is valid in. These four symbols are the only ones that may carry one, so it is no issue there; under an AI (any other GS1 carrier, a Digital Link URI) it is an issue. gtin keeps the digits zero-filled to 14, and digital_link is absent. Key absent otherwise.",
+                "description": "gs1 only: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a Restricted Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1, Tables 1-4 and 1-5): the scope it is valid in. These four symbols are the only ones that may carry one, so it is no issue there; under an AI (any other GS1 carrier, a Digital Link URI) it is an issue. A UPC-E also carries numbers for one company's own use that are a GTIN in a UPC-A (2.1.11.3, 7.10). gtin keeps the digits zero-filled to 14, and digital_link is absent. Key absent otherwise.",
                 "$ref": "#/$defs/RestrictedCirculation"
               },
               "conformant": {
