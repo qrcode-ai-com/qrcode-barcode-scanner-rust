@@ -35,7 +35,7 @@ The tool answers:
 Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAID 14.50; ean13: 2400612002405; code128: 48120612
 ```
 
-To start from a finished workflow, use the [Uploaded Image QR and Barcode Reader](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07) template.
+To start from a finished workflow, use the [Read QR Codes and Barcodes from an Image](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07) template.
 
 To test with your own value, make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare the text the tool returns with the text you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 

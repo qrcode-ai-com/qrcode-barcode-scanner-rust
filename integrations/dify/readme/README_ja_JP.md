@@ -19,7 +19,7 @@ Dify で**プラグイン › Marketplace** を開き、**QR Code & Barcode Scan
 Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAID 14.50; ean13: 2400612002405; code128: 48120612
 ```
 
-完成済みのワークフローから始めるには、テンプレート [Uploaded Image QR and Barcode Reader](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07) を使えます。
+完成済みのワークフローから始めるには、テンプレート [Read QR Codes and Barcodes from an Image](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07) を使えます。
 
 自分の内容で試すには、[QR コード作成ツール](https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)か[バーコード作成ツール](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)でコードを作り、ツールが返すテキストと比べてください。
 

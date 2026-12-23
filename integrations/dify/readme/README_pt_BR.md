@@ -19,7 +19,7 @@ A ferramenta responde:
 Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAID 14.50; ean13: 2400612002405; code128: 48120612
 ```
 
-Para começar com um workflow pronto, use o modelo [Uploaded Image QR and Barcode Reader](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07).
+Para começar com um workflow pronto, use o modelo [Read QR Codes and Barcodes from an Image](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07).
 
 Para testar com o seu próprio conteúdo, crie um código com o [gerador de QR Code](https://qrcode-ai.com/pt-BR/gerador-qr-code) ou o [gerador de código de barras](https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras) e compare com o texto que a ferramenta devolve.
 

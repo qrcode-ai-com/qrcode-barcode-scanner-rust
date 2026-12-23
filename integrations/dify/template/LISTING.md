@@ -1,15 +1,29 @@
 # Dify Marketplace template · submission kit
 
-The template is public on the [Dify Marketplace](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07). This page
-holds its listing texts and the steps to submit a change. The rules are Dify's
+The English template is public on the [Dify Marketplace](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07)
+since 14 December 2026, as **Read QR Codes and Barcodes from an Image**. The Chinese and the
+Japanese ones are ready here and not submitted yet: Dify asks for one template per language, and
+its Marketplace filters templates by language. The rules are Dify's
 [Publish Apps to Marketplace](https://docs.dify.ai/en/cloud/use-dify/publish/publish-to-marketplace)
-page. The texts name no plugin or engine version, so a plugin update needs no change here.
+page. The texts below name no plugin or engine version, so a plugin update needs no change here.
+
+## What can change after publication
+
+- **The app itself**: never in place. The new app is a new template with its own address and its
+  own count of uses. The old one is then unpublished by hand.
+- **The texts only**: unpublish the template, edit them, submit it for review again. The page is
+  offline until Dify approves it.
+
+The public English template installs plugin 0.1.3, the version it was exported with, and its first
+setup step names that version. It works, so it stays as it is until a change is worth a new listing.
 
 ## The files
 
 | File | What it is | sha256 |
 |---|---|---|
 | [qr-and-barcode-reader.yml](qr-and-barcode-reader.yml) | The workflow to import, exactly as committed | `0746f5a4121ac0152ddb07bb81e090b23829c6918a597a5f1ddab274e59ba328` |
+| [qr-and-barcode-reader.zh-Hans.yml](qr-and-barcode-reader.zh-Hans.yml) | The same workflow with its texts in Chinese | `4b4b11a03e0b175b2be43f4263d8e085ec4128f385c8ca3161a2ed59e8be19cc` |
+| [qr-and-barcode-reader.ja.yml](qr-and-barcode-reader.ja.yml) | The same workflow with its texts in Japanese | `9014a7571e7e399f2bebc5535cbe2198795ef5d831c90469165b226025c0e8d8` |
 
 The Creator Center takes an `.ifpkg` app package of at most 10 MB, exported from Dify. The
 [Dify template job](../../../.github/workflows/integration-dify-template.yml) imports this file
@@ -20,29 +34,73 @@ Marketplace (step 5).
 
 ## Listing fields
 
-All in English, the language selected for the template.
+For the three languages:
 
-- **Name:** `Uploaded Image QR and Barcode Reader`
-- **Icon:** the app's 🔎 emoji on `#E0EAFF`, set in the workflow file.
+- **Icon:** the square picture of the public template, or the app's 🔎 emoji on `#E0EAFF`, which
+  is set in the workflow file.
+- **Categories:** Operations, Support, IT, as the public template.
+
+### English
+
+- **Name:** `Read QR Codes and Barcodes from an Image`
 - **Language:** English
-- **Categories:** one to three from the Creator Center's list. The list shows only after signing
-  in, so it is not copied here. Pick the ones closest to productivity tools and utilities, not
-  every category.
-- **Overview** (3 sentences):
+- **Overview:**
 
   ```text
-  Upload a photo or a screenshot and get back every QR code and barcode it holds, each with its format and decoded text. It helps support, operations and logistics teams read the codes in images people send them, and gives builders a decoding step to reuse in larger workflows. The open-source QR Code & Barcode Scanner plugin decodes the image inside your Dify plugin runtime, so no model key is needed.
+  Extract QR codes and barcodes from one photo, label or screenshot. Support teams can recover a link, warehouse teams can read a stock reference, and IT teams can copy an asset tag without retyping it. The scanner runs inside Dify's plugin environment, without a language model or an API key.
   ```
 
 - **Setup steps** (6):
 
   ```text
   1. In Dify, open Plugins, search the Marketplace for "QR Code & Barcode Scanner" and install it.
-  2. Open this template and create the app in your workspace.
-  3. Open the app and click Run.
-  4. Upload an image that holds a QR code or a barcode as Image, then start the run.
-  5. Read texts for the decoded values, or report for the engine's full report. An image without a code ends in No code found, and a file that is not an image ends in File not readable.
-  6. Optional: open the Scan QR codes and barcodes node and set Profile to full to also score how well each QR code scans.
+  2. Click Open in Dify to copy this template into your workspace, then open the app.
+  3. Click Test Run and upload one PNG, JPEG, WebP or GIF as Image. A photo of any product barcode or QR code works for the first try.
+  4. Read texts on the Codes node: one line per code, in the order the scanner found them. count gives their number, and report gives the format and position of each one.
+  5. An image without a code ends in No code found, and a file that is not an image ends in File not readable. Connect your own next steps to these three branches.
+  6. Optional: open the Scan QR codes and barcodes node and set Profile to full for artistic or damaged QR codes.
+  ```
+
+### Chinese
+
+- **Name:** `图片二维码和条形码识别`
+- **Language:** 简体中文
+- **Overview:**
+
+  ```text
+  从一张照片、标签或截图中识别所有二维码和条形码，并返回每个码的内容和格式。客服可以找回用户截图里的链接，仓库人员可以读取库存编号，IT 人员可以直接复制资产标签，无需手动输入。扫描在 Dify 插件运行环境中完成，不需要大模型，也不需要 API 密钥。
+  ```
+
+- **Setup steps** (6):
+
+  ```text
+  1. 在 Dify 中打开“插件”，在 Marketplace 搜索“QR Code & Barcode Scanner”并安装。
+  2. 点击“在 Dify 中打开”，把这个模板复制到你的工作空间，然后打开应用。
+  3. 点击“测试运行”，在“图片”中上传一张 PNG、JPEG、WebP 或 GIF。第一次可以拍一个商品条形码或任意二维码。
+  4. 在“识别结果”节点查看 texts，每个码对应一条文本。count 是码的数量，report 包含每个码的格式和位置。
+  5. 没有码的图片会进入“没有找到码”，不是图片的文件会进入“文件无法读取”。你可以在这三个分支后面接上自己的步骤。
+  6. 可选：打开“扫描二维码和条形码”节点，把“扫描模式”改为 full，用于艺术二维码或破损的二维码。
+  ```
+
+### Japanese
+
+- **Name:** `画像の QR コード・バーコード読み取り`
+- **Language:** 日本語
+- **Overview:**
+
+  ```text
+  1 枚の写真、ラベル、スクリーンショットから、QR コードとバーコードをすべて読み取り、内容と形式を返します。サポート担当はお客様の画像からリンクを取り出し、倉庫担当は在庫番号を読み取り、IT 担当は資産ラベルを手入力なしで記録できます。読み取りは Dify のプラグイン実行環境の中で行われ、言語モデルも API キーも不要です。
+  ```
+
+- **Setup steps** (6):
+
+  ```text
+  1. Dify の「プラグイン」を開き、Marketplace で「QR Code & Barcode Scanner」を検索してインストールします。
+  2. 「Dify で開く」をクリックしてテンプレートをワークスペースにコピーし、アプリを開きます。
+  3. 「テスト実行」をクリックし、「画像」に PNG、JPEG、WebP、GIF のいずれかを 1 枚アップロードします。最初は商品のバーコードや身近な QR コードの写真で十分です。
+  4. 「読み取り結果」ノードの texts に、コードごとのテキストが入ります。count はコードの数、report は各コードの形式と位置です。
+  5. コードのない画像は「コードが見つからない」に、画像ではないファイルは「ファイルを読み取れない」に進みます。3 つの分岐の先に自分の処理をつなげてください。
+  6. 任意：「QRコードとバーコードを読み取る」ノードを開き、「読み取りモード」を full にすると、デザイン QR コードや傷んだ QR コードに向いています。
   ```
 
 ## Owner steps
@@ -50,11 +108,12 @@ All in English, the language selected for the template.
 1. Open the plugin on the Dify Marketplace and check the version it serves.
 2. Sign in to Dify with the account that will publish. In **Plugins**, install the plugin from the
    Marketplace.
-3. In **Studio**, choose **Import DSL file** and select `qr-and-barcode-reader.yml`. Dify warns
+3. In **Studio**, choose **Import DSL file** and select the file of the language. Dify warns
    that the file's DSL version (0.3.1) is older than its own; confirm the import.
-4. Run the app once with the mixed fixture (`fixtures/symbology/mixed-code128-qr.png`): the run
-   must end in **Codes** with `https://qrc-ai.com/76xMa` and `STOCK-4827`. Dify asks for one run
-   before submitting.
+4. Run the app once with the market photo (`docs/assets/scenes/market.jpg`): the run must end in
+   **Codes** with `count` 5 and the texts `https://qrcode-ai.com`, `CRATE-07`, `PAID 14.50`,
+   `2400612002405` and `48120612`. Dify asks for one run before submitting. Keep a capture of this
+   run for the plugin's page.
 5. Either click **Publish**, **Publish Update**, then **Publish to Marketplace**, which opens the
    Creator Center with the app uploaded. Or export the app with **Export secret values** off and
    upload the `.ifpkg` in the [Creator Center](https://creators.dify.ai/).
