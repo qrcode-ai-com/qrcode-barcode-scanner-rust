@@ -349,7 +349,7 @@ def layout(config, page, body):
             f'<p>Le code source de {html.escape(config["product"])} est disponible dans le '
             f'<a href="{REPOSITORY}">dépôt du scanner</a>. Ce site est généré depuis son dossier '
             f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-            f'<p>{html.escape(config["brand"])} · <a href="{PRODUCT_SITE}/">qrcode-ai.com</a>. '
+            f'<p>{html.escape(config["brand"])} · <a href="{PRODUCT_SITE}/fr-FR">qrcode-ai.com</a>. '
             "Ce site ne contient ni cookies, ni outils de mesure d’audience, et n’exécute aucun script.</p>",
         ]
     else:
@@ -357,7 +357,7 @@ def layout(config, page, body):
             f'<p>{html.escape(config["product"])} is open source. Its source code is in the '
             f'<a href="{REPOSITORY}">scanner\'s repository</a>, and this site is generated from its folder '
             f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-            f'<p>{html.escape(config["brand"])}: <a href="{PRODUCT_SITE}/">qrcode-ai.com</a>. '
+            f'<p>{html.escape(config["brand"])}: <a href="{PRODUCT_SITE}/en-US">qrcode-ai.com</a>. '
             "This site has no cookies and no analytics, and it runs no scripts.</p>",
         ]
     body = body.strip()

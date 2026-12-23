@@ -167,7 +167,7 @@ reads, stores and sends.</p>
 <li>
 <h4>Dify plugin</h4>
 <p>A tool for a Dify workflow or agent: an image in, the text of each code out.</p>
-<p class="links"><a href="https://marketplace.dify.ai/plugins/qrcode-ai-com/qrcode-barcode-scanner">Dify Marketplace</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/dify">Plugin source</a></p>
+<p class="links"><a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner">Dify Marketplace</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/dify">Plugin source</a></p>
 </li>
 <li>
 <h4>Pi package</h4>
@@ -246,7 +246,7 @@ in the United States and/or other countries.</p>
 <div>
 <p>The packages hold the engine itself, so your application scans without a network call. The Go and
 PHP packages run the <code>qrscan</code> command that you install beside them.</p>
-<p>The example is in Python. It prints one line for each code of the image.</p>
+<p>The example is in Python. Save this <a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg">photo of a market table</a> beside it: it holds five codes, and the example prints one line for each.</p>
 <p>Read more in the <a href="https://qrcode-barcode-scanner.readthedocs.io/en/latest/">Python barcode reader documentation</a>,
 the <a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/">Rust API reference</a> and the
 <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner">install guide for each language</a>.</p>
@@ -257,14 +257,17 @@ or the <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scann
 </div>
 <pre tabindex="0" aria-label="Python example"><code>import qrcode_barcode_scanner as qr
 
-with open("label.png", "rb") as image:
+with open("market.jpg", "rb") as image:
     report = qr.scan(image.read())
 
 for code in report["detections"]:
     print(code["symbology"], code["content"]["text"])
 
-<span class="output"># qr_code https://qrc-ai.com/76xMa
-# code128 STOCK-4827</span></code></pre>
+<span class="output"># qr_code https://qrcode-ai.com
+# data_matrix CRATE-07
+# aztec PAID 14.50
+# ean13 2400612002405
+# code128 48120612</span></code></pre>
 </div>
 <ul class="packages">
 <li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>

@@ -19,7 +19,7 @@ release is [0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 
 **Please do not open a public issue for security problems.**
 
-- Preferred: GitHub **private vulnerability reporting** — the *Report a
+- Preferred: GitHub **private vulnerability reporting**, with the *Report a
   vulnerability* button under the repository's *Security* tab.
 - Or email **studio.supernovae@gmail.com** with `[security] qrcode-barcode-scanner`
   in the subject line (reports with the former `[security] qrcode-ai-scanner`
@@ -37,7 +37,7 @@ Decoding untrusted input is bounded by design:
 
 - dimension / pixel / engine-side caps and a whole-scan wall-clock budget;
 - a decompression-bomb guard and a cap on the number of returned detections;
-- per-engine panic isolation — a decoder crash never takes down the scan.
+- per-engine panic isolation: a decoder crash never takes down the scan.
 
 Reports that strengthen these bounds — or find a way around them — are exactly
 what we want to hear about.
