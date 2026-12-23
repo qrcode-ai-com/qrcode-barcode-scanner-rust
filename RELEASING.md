@@ -2134,14 +2134,25 @@ Linux CLI archives of an engine release without recompilation, under its own
 ### Publish an image, step by step
 
 1. Prepare the recipe folder `distribution/docker/vX.Y.Z` on a pull request.
-   `distribution-checks` builds and judges it on both architectures.
+   `distribution-checks` builds and judges it on both architectures. The labels of the
+   Dockerfile are the texts of the package page and of Artifact Hub, and the checks of
+   `verify.py` name them. The current image keeps the base's vendor and author, and a home
+   address that redirects; the folder of the next version starts from these four:
+
+   ```dockerfile
+   org.opencontainers.image.description="Read QR codes and barcodes in image files with Docker. Offline, JSON output, for Linux AMD64 and ARM64."
+   org.opencontainers.image.url="https://qrcode-ai.com/en-US/qr-code-scanner/docker"
+   org.opencontainers.image.vendor="QR Code AI"
+   org.opencontainers.image.authors="QR Code AI <contact@qrcode-ai.com>"
+   ```
 2. After the merge, dispatch `distribution-checks` on `main`. Its two artifacts are kept
    14 days, and an expired artifact is never replaced by a rebuild of another commit.
 3. Freeze that run:
    `python3 scripts/freeze-oci-release.py --version X.Y.Z --previous A.B.C --run RUN`.
    It writes the record (`release-X.Y.Z.json`), its publisher, and points
    `oci-publish.yml` and its guard at them. With `--compare` it rebuilds an existing
-   record from its run and must find the same file.
+   record from its run and must find the same file. The texts come from the labels of the
+   built images; the Artifact Hub category and keywords are `LISTING_VALUES` in the script.
 4. Merge that record, then tag the merge commit `oci-vX.Y.Z` before the next version bump:
    the publisher compares the workspace version and ten pinned files with the record. The
    tag run waits for the `container` environment, then pushes `X.Y.Z-amd64`,

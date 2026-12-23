@@ -29,6 +29,14 @@ GUARD = ROOT / "scripts/check-publish-guards.py"
 IMAGE = "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner"
 ARCHITECTURES = ("amd64", "arm64")
 LISTING = "distribution/artifacthub/LISTING.md"
+# What Artifact Hub reads on the index alone, for each new version. Without a category it guesses
+# one from the words of the page, and put a scanner under Security.
+LISTING_VALUES = {
+    "io.artifacthub.package.category": "data-processing",
+    "io.artifacthub.package.keywords":
+        "qr-code,barcode,qr-code-reader,barcode-reader,qr-code-scanner,barcode-scanner,"
+        "data-matrix,pdf417,aztec,ean-13,code-128,gs1,offline,cli,json",
+}
 VERSION = re.compile(r"\d+\.\d+\.\d+")
 
 
@@ -108,31 +116,36 @@ def read_artifact(run_id, name, architecture, commit, version):
         "truth_profiles": consumer["truth_profiles"],
     }
     inspected = json.loads(files["image-inspect.json"])
-    created = (inspected[0] if isinstance(inspected, list) else inspected)["Created"]
-    return record, candidate, created
+    image = inspected[0] if isinstance(inspected, list) else inspected
+    return record, candidate, image["Created"], image["Config"]["Labels"]
 
 
-def build_record(version, run_id, template):
+def build_record(version, run_id, template, listing_values):
     commit = qualified_run(run_id)["head_sha"]
     name = "qrscan-oci" + version.replace(".", "")
     read = {a: read_artifact(run_id, name, a, commit, version) for a in ARCHITECTURES}
-    engine = {candidate["engine_source"] for _, candidate, _ in read.values()}
-    sources = {json.dumps(c["source_file_sha256"], sort_keys=True) for _, c, _ in read.values()}
+    engine = {candidate["engine_source"] for _, candidate, _, _ in read.values()}
+    sources = {json.dumps(c["source_file_sha256"], sort_keys=True) for _, c, _, _ in read.values()}
     require(len(engine) == 1 and len(sources) == 1, "the two builds used different sources")
     engine = engine.pop()
     files = [entry.replace("v" + template["version"], "v" + version)
              for entry in template["source_file_sha256"]]
-    annotations = template["annotations"] | {
+    # The Dockerfile holds the texts: the index says what the labels of both images say.
+    texts = [{key: labels.get(key) for key in template["annotations"]}
+             for _, _, _, labels in read.values()]
+    require(texts[0] == texts[1] and all(texts[0].values()),
+            "the two images do not carry the same labels")
+    annotations = texts[0] | {
         "org.opencontainers.image.documentation":
             f"https://github.com/{REPOSITORY}/tree/main/distribution/docker/v{version}",
         "org.opencontainers.image.revision": engine,
         "org.opencontainers.image.version": version,
     }
-    listing = template["index_annotations"] | annotations | {
+    listing = template["index_annotations"] | listing_values | annotations | {
         "io.artifacthub.package.readme-url":
             f"https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{LISTING}",
         # The index is never dated before one of its members.
-        "org.opencontainers.image.created": max(created for _, _, created in read.values()),
+        "org.opencontainers.image.created": max(created for _, _, created, _ in read.values()),
     }
     return {
         "schema": 1,
@@ -181,7 +194,11 @@ def publisher(text, record, digest, template, previous_digest):
          (str(template["producer_run"]), str(record["producer_run"]))],
         "the previous publisher",
     )
-    return text
+    # The publisher accepts the listing keys it names, and no other.
+    keywords = '    "io.artifacthub.package.keywords",\n'
+    added = sorted(set(record["index_annotations"]) - set(template["index_annotations"]))
+    return replaced(text, [(keywords, keywords + "".join(f'    "{key}",\n' for key in added))],
+                    "the previous publisher")
 
 
 def retarget(path, record, template):
@@ -210,7 +227,8 @@ def main():
         require(version and VERSION.fullmatch(version), "a version is X.Y.Z")
     source = folder(base) / f"release-{base}.json"
     template = json.loads(source.read_text())
-    record = build_record(options.version, options.run, template)
+    record = build_record(options.version, options.run, template,
+                          {} if options.compare else LISTING_VALUES)
     if options.compare:
         require(record == template, "the rebuilt record differs from the frozen one")
         print(f"{source.relative_to(ROOT)} is what run {options.run} gives")
