@@ -1,0 +1,327 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR코드 스캔과 바코드 스캔, 무료 오픈소스</h1>
+<p class="lead">사진, 스크린샷, 라벨 이미지에서 QR코드 스캔과 바코드 스캔을 하고, 코드마다 형식과 정확한 텍스트를 확인하세요. 브라우저에서도, 직접 만든 앱에서도 무료로 쓸 수
+있습니다.</p>
+<p class="actions"><a class="action" href="/ko/install-qr-code-scanner/">스캐너 설치하기</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">계정이 필요 없습니다. 판독 엔진은 오프라인으로 작동하며, 데모에서 연 이미지도 기기 밖으로 나가지 않습니다.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>버전 0.14.1이 이 사진에서 읽은 코드 다섯 개:</p>
+<dl>
+<dt>QR코드</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">읽을 수 있는 QR코드와 바코드 종류</h2>
+<p>한 번의 스캔으로 형식이 다른 코드를 여러 개 읽을 수 있습니다. 손상되거나 기울어진 코드가 얼마나 잘 읽히는지는 형식에 따라 다릅니다.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR코드</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">이 사진의 코드: QR코드, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>매트릭스형·적층형 코드</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">이 사진의 코드: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>상품 바코드</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">이 사진의 코드: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>그 밖의 바코드</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">이 사진의 코드: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">쓰고 있는 도구에 스캐너를 추가하세요</h2>
+<p>아래 도구는 모두 같은 판독 엔진을 사용합니다. <a href="/privacy/" hreflang="en">개인정보 보호</a>(영어) 페이지에서 도구마다 무엇을 읽고, 저장하고, 전송하는지
+확인할 수 있습니다.</p>
+
+<h3 id="browser">브라우저와 웹사이트에서</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>브라우저 확장 프로그램</h4>
+<p>이미지를 마우스 오른쪽 버튼으로 클릭하고 “이 이미지 스캔”을 선택하세요. 링크를 열기 전에 코드마다 텍스트를 볼 수 있습니다. Firefox용으로 공개되어 있으며, Chrome과 Edge용은
+아직 스토어에 없습니다.</p>
+<p class="links"><a href="https://addons.mozilla.org/ko/firefox/addon/qr-code-barcode-scanner/">Firefox에
+설치</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress 플러그인</h4>
+<p>블록이나 쇼트코드로 페이지에 스캐너를 넣으세요. 방문자는 이미지를 고르거나 사진을 찍으면 됩니다.</p>
+<p class="links"><a href="https://ko.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>설명은 영어</span></p>
+</li>
+<li>
+<h4>Joomla 모듈</h4>
+<p>같은 스캐너를 Joomla 템플릿의 모듈 위치에 넣습니다.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">인쇄 전, 디자인 도구에서</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>Canva용 QR Barcode Scanner</h4>
+<p>디자인에서 라벨 이미지를 선택하고, 코드가 예정된 값과 같은지 비교하세요.</p>
+<p class="links"><span class="soon">Canva 심사 중</span> <a href="/canva-qr-barcode-scanner/" hreflang="en">단계별
+안내</a> <span>영어</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Adobe Express 애드온</h4>
+<p>디자인의 한 페이지 또는 처음 20페이지에 있는 코드를 읽습니다.</p>
+<p class="links"><span class="soon">Adobe 심사 중</span> <a href="/ko/scan-qr-code-help/#adobe-express">사용
+방법</a></p>
+</li>
+<li>
+<h4>Photoshop 플러그인</h4>
+<p>문서 전체의 코드를 확인하거나, 선택한 영역의 코드만 확인하세요.</p>
+<p class="links"><span class="soon">개발 중</span> <a href="/ko/scan-qr-code-help/#photoshop">사용 방법</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">코드 편집기와 노트북에서</h3>
+<ul class="rows">
+<li>
+<h4>VS Code 확장</h4>
+<p>프로젝트의 이미지를 마우스 오른쪽 버튼으로 클릭해 코드를 읽고 텍스트를 복사하세요.</p>
+<p class="links"><span>영어:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian 플러그인</h4>
+<p>보관함에 있는 이미지의 코드를 읽어 텍스트를 노트에 넣습니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab 확장</h4>
+<p>파일 목록에서 이미지를 마우스 오른쪽 버튼으로 클릭하세요. 모든 처리는 탭 안에서 이루어집니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari 플러그인</h4>
+<p>이미지 레이어의 코드마다 테두리를 그리고 텍스트를 표시합니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI 노드</h4>
+<p>생성한 이미지에 올바른 링크나 번호가 그대로 들어 있는지 확인합니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">AI 에이전트에서</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP 서버</h4>
+<p>내 컴퓨터에 저장된 이미지의 코드를 AI 어시스턴트가 읽습니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>코딩 에이전트용 스킬</h4>
+<p>코드를 사용하기 전에 이미지를 먼저 스캔하도록 에이전트에게 가르칩니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Claude Code·Codex용
+플러그인</a></p>
+</li>
+<li>
+<h4>OpenClaw 플러그인</h4>
+<p>대화로 받은 사진, 스크린샷, 영수증의 코드를 읽습니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">ClawHub의
+OpenClaw</a></p>
+</li>
+<li>
+<h4>Dify 플러그인</h4>
+<p>Dify 워크플로와 에이전트를 위한 도구입니다. 이미지를 넣으면 코드의 텍스트가 나옵니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi 패키지</h4>
+<p>코딩 에이전트 Pi에서 이미지의 코드를 읽습니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">npm의 Pi</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi 갤러리</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">자동화에서</h3>
+<ul class="rows">
+<li>
+<h4>직접 운영하는 HTTP 서비스</h4>
+<p>작은 서버입니다. 이미지를 보내면 JSON 보고서로 답합니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">컨테이너
+이미지</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>저장소의 이미지를 읽고, 있어야 할 텍스트가 없으면 실패로 처리합니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n 노드</h4>
+<p>직접 운영하는 n8n 서버에서 워크플로 이미지의 코드를 읽습니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">npm의
+n8n</a></p>
+</li>
+<li>
+<h4>Node-RED 노드</h4>
+<p>Node-RED가 실행되는 컴퓨터에서 이미지 파일이나 바이트 데이터를 읽습니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces 피스</h4>
+<p>플로에 이미지 읽기 단계를 추가합니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">npm의
+Activepieces</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>여러 이미지 주소나 파일을 한꺼번에 스캔하고, 이미지마다 결과를 하나씩 돌려줍니다.</p>
+<p class="links"><span>영어:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Raycast, Zapier, Make, Replicate 연동은 아직 각 스토어에 없습니다.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">소스
+코드</a>는 공개되어 있으며 설명은 영어입니다.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">내 코드 안의 바코드 리더기</h2>
+<div class="code">
+<div>
+<p>패키지에 판독 엔진이 들어 있어, 앱이 서버를 호출하지 않고 이미지를 읽습니다.</p>
+<p>예제는 Python으로 작성했습니다. <a href="{{parcel.original}}">이 택배 상자 사진</a>을 스크립트 옆에 저장하세요. 라벨에 QR코드와 Code 128 바코드가
+하나씩 있고, 예제는 코드마다 한 줄을 출력합니다.</p>
+<p>Python 문서는 <a {{python_docs}}>{{python_docs.name}}</a>에 있습니다{{python_docs.note}}. 영어로 된 페이지가 두 개 더 있습니다:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">docs.rs의 Rust
+문서</a>와 <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">언어별 첫 프로그램</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Python 예제"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">브라우저용 JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">macOS와 Linux 명령줄</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Windows 명령줄</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker와 Linux 패키지는 <a href="/ko/install-qr-code-scanner/">설치
+페이지</a>에 있습니다.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">자주 묻는 질문</h2>
+<dl class="questions">
+<div><dt>이미지 속 QR코드는 어떻게 스캔하나요?</dt>
+<dd>Firefox에서는 이미지를 마우스 오른쪽 버튼으로 클릭하고 “이 이미지 스캔”을 선택하세요. 터미널에서는 <code>qrscan photo.jpg</code>를
+입력하세요.</dd></div>
+<div><dt>제 이미지가 어딘가로 전송되나요?</dt>
+<dd>판독 엔진은 아무것도 전송하지 않습니다. Apify나 직접 운영하는 HTTP 서비스처럼 사용자가 고른 서버에서 실행되는 연동도 있습니다. 어떤 연동인지는
+<a href="/privacy/#integrations" hreflang="en">개인정보 안내</a>(영어)에 나와 있습니다.</dd></div>
+<div><dt>스캐너가 QR코드의 링크를 자동으로 여나요?</dt>
+<dd>아니요. 주소는 텍스트로 표시되고, 링크는 직접 열 때만 열립니다.</dd></div>
+<div><dt>어떤 이미지를 읽을 수 있나요?</dt>
+<dd>PNG, JPEG, WebP, GIF입니다. 코드를 찾지 못하면 <a href="/ko/scan-qr-code-help/#scan-tips">스캔 요령</a>을
+확인하세요.</dd></div>
+<div><dt>인터넷 연결이 필요한가요?</dt>
+<dd>코드를 읽을 때는 필요하지 않습니다. 엔진이 설치한 패키지 안에 있어 오프라인으로 작동합니다.</dd></div>
+<div><dt>상용 제품에 사용해도 되나요?</dt>
+<dd>네, 라이선스 고지를 유지하면 됩니다. 코드는 MIT 라이선스이며 일부는 Apache-2.0입니다. 자세한 내용은 영어로 된 <a href="/terms/" hreflang="en">라이선스
+페이지</a>에 있습니다.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">이미지가 한 장뿐인가요? 온라인에서 스캔하세요</h2>
+<p>QR Code AI 사이트에서는 설치 없이 카메라나 이미지로 코드를 읽을 수 있습니다. 시험에 필요한 코드도 만들 수 있습니다.</p>
+<ul>
+<li>코드 읽기: <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">온라인 QR코드
+스캐너</a> 또는 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">온라인
+바코드 스캐너</a></li>
+<li>휴대폰에서: <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">QR코드 스캐너
+앱</a>과 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">바코드
+스캐너 앱</a></li>
+<li>코드 만들기: <a href="https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0">QR코드
+만들기</a> 또는 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0">바코드
+만들기</a></li>
+<li>그림으로 보는 안내:
+<a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">쓰는 도구에서
+QR코드 읽기</a>와
+<a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">쓰는
+도구에서 바코드 읽기</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>
