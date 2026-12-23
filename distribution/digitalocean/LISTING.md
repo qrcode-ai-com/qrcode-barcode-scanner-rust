@@ -29,7 +29,7 @@ owner's. Pages read on 21 November 2026.
 | DigitalOcean scripts | `90-cleanup.sh` and `99-img-check.sh` from `digitalocean/marketplace-partners` at commit `fb9f872e7ade13b530da5ef2b7a3e7938c0f3774`, checked against their sha256 in the template |
 | License | the service's files MIT; the engine 0.14.1 `MIT AND Apache-2.0`, its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing Apache-2.0 (their notices in `licenses/engine-0.14.1/`); Node.js MIT; Ubuntu's packages their own licenses. Every answer names its source in `X-Source-Code`. Service 0.1.0 ran the engine 0.11.0, which keeps its AGPL-3.0-or-later license |
 
-## Cost, read on digitalocean.com on 21 November 2026
+## Cost, App Platform read on digitalocean.com on 23 December 2026, the rest on 21 November 2026
 
 - **App Platform**: `apps-s-1vcpu-0.5gb`, 1 shared vCPU and 512 MiB with 50 GiB of transfer, is
   5 USD a month; the next size, `apps-s-1vcpu-1gb-fixed`, is 10 USD. The free tier covers static
@@ -125,11 +125,12 @@ your own access control in front of it before you expose it.
 
 ```text
 curl http://<droplet address>/healthz
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-curl --data-binary @label.png -H 'content-type: image/png' 'http://<droplet address>/scan?mode=fast'
+curl -fsSL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl --data-binary @market.jpg -H 'content-type: image/jpeg' 'http://<droplet address>/scan?mode=full'
 ```
 
-The report of the test label holds `https://qrc-ai.com/76xMa` (`qr_code`) and `STOCK-4827` (`code128`).
+The photograph shows a market table. Its report holds five codes: `https://qrcode-ai.com` (`qr_code`),
+`CRATE-07` (`data_matrix`), `PAID 14.50` (`aztec`), `2400612002405` (`ean13`) and `48120612` (`code128`).
 `mode` is `fast` (the default), `frame` or `full`. Settings that lower the limits (input size,
 image size, scans at once) go in `/etc/qrscan-http.env`, then `systemctl restart qrscan-http`.
 `journalctl -u qrscan-http` shows one line per request, without the image or the decoded text.

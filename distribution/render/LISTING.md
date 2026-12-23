@@ -16,7 +16,7 @@ kit holds what the owner needs to deploy it once for acceptance and then add the
 | Checked in the engine | `http-service.yml`, job `hosts`: `render.yaml` against `https://render.com/schema/render.yaml.json`, then the judged image run with `PORT=10000`, the file's variables, half a CPU and 512 MB, judged by `test/consumer.mjs` (mixed QR code and Code 128 in fast, frame and full, exact payloads, every refusal) |
 | License | the image is `MIT AND Apache-2.0`: the service is MIT, and the engine 0.14.1 is `MIT AND Apache-2.0`, its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keeping their Apache-2.0 license and notices, in `licenses/engine-0.14.1/`; Node.js and the Wolfi packages of the base keep their own licenses. Every answer names its source in `X-Source-Code`. Service 0.1.0 ran the engine 0.11.0, which keeps its AGPL-3.0-or-later license |
 
-## Cost, read on render.com on 21 November 2026
+## Cost, plans read on render.com on 23 December 2026, bandwidth on 21 November 2026
 
 - The Blueprint selects `0.5c-512mb`, 0.5 CPU and 512 MB: 7 USD a month, billed prorated to the
   second, so a deployment deleted after an hour costs about one cent

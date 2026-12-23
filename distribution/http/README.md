@@ -141,9 +141,9 @@ This button starts your own copy on Railway in about a minute.
 | --- | --- | --- |
 | Render | `render.yaml`, a [Blueprint](https://render.com/docs/blueprint-spec) for one web service | `0.5c-512mb`, 7 USD a month prorated to the second. The free plan's 0.1 CPU is too slow: one scan takes 12 to 17 seconds |
 | DigitalOcean App Platform | `.do/deploy.template.yaml`, an [app spec](https://docs.digitalocean.com/products/app-platform/reference/app-spec/) | `apps-s-1vcpu-0.5gb`, 5 USD a month |
-| Railway | the [template](https://railway.com/deploy/iefzSa), which sets the port, the health check and the two variables | 1 vCPU and 0.5 GB; the 30-day trial runs it |
+| Railway | the [template](https://railway.com/deploy/iefzSa), which sets the port, the health check and the two variables | 1 vCPU and 0.5 GB, the size of the free plan: 5 USD of usage a month, no card |
 
-Prices were read on 21 November 2026; check the host's own page. After a deployment, judge your copy from outside with Node.js 22 or later. It sends the test label in every mode, then each kind of bad request, and must end with `all 18 checks passed`:
+Prices were read on 23 December 2026; check the host's own page. After a deployment, judge your copy from outside with Node.js 22 or later. It sends the test label in every mode, then each kind of bad request, and must end with `all 18 checks passed`:
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http
