@@ -361,9 +361,13 @@ try {
     return { name: element.closest('label')?.innerText.trim() ?? element.dataset.qrbs ?? element.innerText,
       ring: ring.outlineStyle === 'solid' && parseFloat(ring.outlineWidth) >= 2 };
   });
+  // Listen before the keys: the browser needs a moment before it hands its file window to the test.
+  const choosing = page.waitForEvent('filechooser');
+  choosing.catch(() => {});
   await page.keyboard.press('Tab');
   check(same(await focused(), { name: 'Choose an image', ring: true }), 'keyboard: Tab reaches Choose an image, with a ring', await focused());
-  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press('Enter')]);
+  await page.keyboard.press('Enter');
+  const chooser = await choosing;
   const before = await started(page);
   await chooser.setFiles(MIXED);
   await finished(page, before);
