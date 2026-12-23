@@ -12,6 +12,9 @@
     "nav": "Try the demo",
     "nav_fr": "Essayer la démo"
   },
+  "beside": [
+    "https://qrcode-ai-com.github.io/templates/"
+  ],
   "pages": [
     {
       "source": "pages/index.html",
@@ -264,6 +267,7 @@
     "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code/lien": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128": "QR Code AI tool. HTTP 200, canonical URL and fr-FR alternate checked on 8 December 2026.",
-    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner": "The install guide on GitBook. HTTP 200, indexable, read on 22 December 2026"
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner": "The install guide on GitBook. HTTP 200, indexable, read on 22 December 2026",
+    "https://qrcode-ai-com.github.io/templates/": "The free count sheet, served by the repository qrcode-ai-com/templates. HTTP 200, read on 23 December 2026"
   }
 }

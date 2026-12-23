@@ -12,7 +12,8 @@ at REV, read from git and never from the working tree:
   - each page of site.json, its body fragment from pages/ in the one layout below, as
     `<path>/index.html`, with site.css as `assets/site.css` and the pictures of assets/;
   - the page GitHub Pages shows for an unknown address (404.html, not indexed), the icons,
-    robots.txt, and sitemap.xml with the site's pages, their translations and the demo;
+    robots.txt, and sitemap.xml with the site's pages, their translations and the demo,
+    and the pages of site.json's `beside`, which other repositories serve under this origin;
   - the file that proves the site to Google Search Console, named by `search_console` in site.json,
     with the one line Google asks for. It is not a page: no page rule reads it, and the sitemap
     leaves it out;
@@ -401,7 +402,8 @@ def layout(config, page, body):
 
 
 def sitemap(config):
-    """The indexed pages with their translations, then the demo, which its own workflow deploys."""
+    """The indexed pages with their translations, then those that other repositories deploy under this
+    origin: the demo, and the pages of `beside`."""
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for page in config["pages"]:
@@ -409,7 +411,11 @@ def sitemap(config):
         lines += [f'<xhtml:link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + url)}"/>'
                   for language, url in page.get("alternates", {}).items()]
         lines.append("</url>")
-    lines += ["<url>", f"<loc>{html.escape(config['demo']['url'])}</loc>", "</url>", "</urlset>", ""]
+    for url in [config["demo"]["url"], *config.get("beside", [])]:
+        if not url.startswith(f"{ORIGIN}/"):
+            raise Refused(f"{url} is not an address of {ORIGIN}: a sitemap names its own site only")
+        lines += ["<url>", f"<loc>{html.escape(url)}</loc>", "</url>"]
+    lines += ["</urlset>", ""]
     return "\n".join(lines)
 
 
@@ -860,8 +866,8 @@ def self_test(archive):
             if '<meta name="robots" content="noindex">' not in lost or 'rel="canonical"' in lost:
                 failures.append("the page for an unknown address could be indexed")
             listed = re.findall(r"<loc>([^<]+)</loc>", (good / "sitemap.xml").read_text())
-            if listed != [ORIGIN + page["url"] for page in config["pages"]] + [config["demo"]["url"]]:
-                failures.append("the sitemap does not list the site's pages and the demo")
+            if listed != [ORIGIN + page["url"] for page in config["pages"]] + [config["demo"]["url"]] + config.get("beside", []):
+                failures.append("the sitemap does not list the site's pages, the demo and the pages beside it")
             if f"Sitemap: {ORIGIN}/sitemap.xml" not in (good / "robots.txt").read_text():
                 failures.append("robots.txt does not name the sitemap")
             refused("a second stage into the same directory", lambda: stage("HEAD", archive, good), "is not empty")
