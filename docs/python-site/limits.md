@@ -53,7 +53,17 @@ except ValueError as error:
 
 ## Set limits for uploads
 
-By default an image may have 10,000 pixels on a side and 64 million pixels in all. Lower both when strangers send you files. The size is checked before the pixels are read:
+By default an image may have 10,000 pixels on a side and 64 million pixels in all. Lower both when strangers send you files. The size is checked before the pixels are read.
+
+```{image} _static/parcel.webp
+:alt: A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons
+:class: photo
+:width: 1280
+:height: 854
+:loading: lazy
+```
+
+This photo has 1,500 pixels on its long side, more than the limit set below:
 
 ```sh
 curl -fsSL -o parcel.jpg \
