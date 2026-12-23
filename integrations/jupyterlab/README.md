@@ -161,7 +161,7 @@ python -m pip install jupyter-builder==1.3.0 build
 npm run build:prod
 python -m build
 deactivate
-python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.4-py3-none-any.whl
+python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.5-py3-none-any.whl
 ```
 
 `npm test` scans the test image with the bundled engine in the three profiles and checks the exact lines the panel shows. `npm run build:prod` refuses an engine whose WebAssembly module does not match its published SHA-256. The project's checks then install the wheel in a new JupyterLab, scan through the panel and from the file browser in Chrome, and uninstall it.

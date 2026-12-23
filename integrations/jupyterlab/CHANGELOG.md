@@ -3,7 +3,7 @@
 What each version of the JupyterLab extension `jupyterlab-qrcode-barcode-scanner` changed. The dates
 are those of the releases on PyPI; the newest entry carries the date it was prepared.
 
-## Next version
+## 0.1.5 (23 December 2026)
 
 - In Jupyter Notebook 7 the panel opens over the file list. Before, the menu entry opened nothing.
 - The PyPI page links the guide and this changelog.

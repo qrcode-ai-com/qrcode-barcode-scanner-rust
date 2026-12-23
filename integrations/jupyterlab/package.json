@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Scan QR codes and barcodes in JupyterLab: right-click an image in the file browser and read the exact text of each code, in your browser, with no upload.",
   "keywords": [
