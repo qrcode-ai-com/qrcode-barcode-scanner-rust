@@ -12,6 +12,8 @@ What fails:
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
   links      a relative link, an anchor or a picture that does not exist, or a picture with an old ?v=
   english    a sentence left in English
+  direction  a page of Arabic outside <div dir="rtl">, or a command on it that does not read from left to right
+  letters    a page of Chinese outside <div lang="...">: a browser would show it with the letters of another country
 """
 from __future__ import annotations
 
@@ -36,8 +38,10 @@ SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
 # code, name in the language, language of the site. The order is the order of the first line.
 LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
-             ('pl', 'Polski', 'pl-PL'), ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'),
-             ('vi', 'Tiếng Việt', 'vi-VN'), ('th', 'ไทย', 'th-TH'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'))
+             ('nl', 'Nederlands', 'nl-NL'), ('pl', 'Polski', 'pl-PL'), ('tr', 'Türkçe', 'tr-TR'),
+             ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'), ('th', 'ไทย', 'th-TH'),
+             ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'), ('zh-TW', '繁體中文', 'zh-TW'),
+             ('ar', 'العربية', 'ar-AE'))
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
                    'distribution/**/README.md')
@@ -54,6 +58,7 @@ VERSION = re.compile(r'(?<![\w.])\d+\.\d+\.\d+(?![\w.]*\d)')
 ENGLISH = frozenset('the and with your you this that from which when what how are its their every'.split())
 ENGLISH_PAIR = frozenset('is it of for not to each has have does can by or be only one all any read install '
                          'files library command license'.split())
+SHARED = {'nl': {'is', 'of'}}  # words of the second list that are also words of the language
 
 
 def path_of(code):
@@ -113,7 +118,7 @@ def check_languages(code, text):
                 f'<a href="{posixpath.relpath(path_of(other), folder or ".")}">{name}</a>'
                 for other, name, _ in LANGUAGES]
     # A name stays on one line: &nbsp; for its spaces, &NoBreak; between the characters of Chinese, Japanese and Korean.
-    found = [part.strip().replace('&nbsp;', ' ').replace('&NoBreak;', '') for part in line[1].split(' · ')]
+    found = line[1].strip().replace('&nbsp;', ' ').replace('&NoBreak;', '').split(' · ')
     loose = [name for _, name, _ in LANGUAGES if ' ' in name and f'>{name}<' in line[1] or
              name[0] > '\u3000' and f">{'&NoBreak;'.join(name)}<" not in line[1]]
     return [f'the first line lacks {part}' for part in expected if part not in found] + \
@@ -193,15 +198,36 @@ def sentences(text):
     return [' '.join(part.split()) for part in re.split(r'\n|\|| · |(?<=[.!?:。])\s+', html.unescape(text)) if part.strip()]
 
 
-def check_english(text, texts):
+def check_english(code, text, texts):
     # A list of formats is the same in every language: a shared line needs a common word to count.
     english = {part for part in sentences(texts['README.md']) if re.search(r' [a-z]{3,}', part)}
     problems = []
     for part in sentences(text):
         words = set(re.findall(r'[a-z]+(?![\w’\'])', part.lower()))
-        if part in english or words & ENGLISH or len(words & ENGLISH_PAIR) > 1:
+        if part in english or words & ENGLISH or len(words & ENGLISH_PAIR - SHARED.get(code, set())) > 1:
             problems.append(f'still English: {part[:90]!r}')
     return problems
+
+
+def check_block(attributes, text):
+    """Everything after the picture of the top is in one block, which gives the language to the browser."""
+    whole = re.search(rf'</p>\n\n<div {re.escape(attributes)}>\n\n# .*\n\n</div>\n\Z', text, re.S)
+    return [] if whole else [f'the text from the title to the end is not inside <div {attributes}>']
+
+
+def check_direction(text):
+    """GitHub reads each paragraph by its first letter. The block turns the page, tables and lists included; code
+    and names that begin or end with a sign, such as C#, are turned back, or the sign lands on the wrong side."""
+    told = check_block('dir="rtl" lang="ar"', text)
+    told += [f'the heading {heading!r} begins with a letter of another script' for heading in
+             re.findall(r'^#+ (.*)', FENCE.sub('', text), re.M) if unicodedata.bidirectional(heading[0]) != 'AL']
+    if len(FENCE.findall(text)) != len(re.findall(r'<div dir="ltr">\n\n```\w*\n(?:(?!```).)*\n```\n\n</div>', text, re.S)):
+        told.append('a block of code is not inside <div dir="ltr">')
+    prose = FENCE.sub('', text)
+    signs = [match for match in INLINE.finditer(prose) if not re.fullmatch(r'\w.*\w|\w', match[2] or match[3])]
+    signs += re.finditer(r'(?<!\w)(?:C#|\.NET\b)', INLINE.sub(lambda match: '-' * len(match[0]), prose))
+    return told + [f'{match[0]} is not inside <span dir="ltr">' for match in signs
+                   if not prose[:match.start()].endswith('<span dir="ltr">')]
 
 
 @functools.lru_cache
@@ -227,7 +253,9 @@ def problems(texts, only=None):
         told = check_languages(code, text)
         if site:
             told += check_site(site, text, texts) + check_commands(text, texts) + check_links(path, text, texts)
-            told += check_version(path, text, texts, rules) + check_english(text, texts)
+            told += check_version(path, text, texts, rules) + check_english(code, text, texts)
+            told += check_direction(text) if code == 'ar' else []
+            told += check_block(f'lang="{code}"', text) if code.startswith('zh') else []
         found += [f'{path}: {problem}' for problem in told]
     return found
 
@@ -236,13 +264,13 @@ def self_test():
     """The pages as they are pass; each defect below is told, on its page and in these words."""
     good = load()
     failures = [f'before any defect: {problem}' for problem in problems(good)]
-    french, italian = path_of('fr'), path_of('it')
+    french, italian, arabic = path_of('fr'), path_of('it'), path_of('ar')
     sites = json.loads(good[SITE_PAGES])['languages']
     quick = 'qrscan parcel.jpg | jq'
     cases = (
         ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.pl.md">Polski</a>', 'Polski',
          'README.md: the first line lacks <a href="docs/readme/README.pl.md">'),
-        ('a page forgets a language', french, '<a href="README.de.md">Deutsch</a> · ', '', 'the first line lacks'),
+        ('a page forgets a language', french, '<a href="README.de.md">Deutsch</a>&nbsp;· ', '', 'the first line lacks'),
         ('a name on two lines', french, '한&NoBreak;국&NoBreak;어', '한국어', 'can break inside 한국어'),
         ('a page links itself', italian, '<b>Italiano</b>', '<a href="README.it.md">Italiano</a>',
          'which is not expected'),
@@ -266,6 +294,13 @@ def self_test():
          '\nInstall one package and read every code in the image.\n\n## Installazione\n', 'still English'),
         ('a picture described in English', french, 'alt="Un colis jaune', 'alt="A yellow parcel with a label. Un colis',
          'still English'),
+        ('a page that reads from the left', arabic, '<div dir="rtl" lang="ar">\n\n# ', '# ', 'is not inside <div dir="rtl" lang="ar">'),
+        ('a heading that reads from the left', arabic, '### لغة Rust', '### Rust', "the heading 'Rust' begins"),
+        ('a block of code from the right', arabic, '<div dir="ltr">\n\n```sh', '<div>\n\n```sh', 'is not inside <div dir="ltr">'),
+        ('an option from the right', arabic, '<span dir="ltr">`--budget-ms 0`', '<span>`--budget-ms 0`',
+         '`--budget-ms 0` is not inside <span dir="ltr">'),
+        ('Chinese without its language', path_of('zh-TW'), '<div lang="zh-TW">', '<div>', 'is not inside <div lang="zh-TW">'),
+        ('a name with a sign', arabic, '<span dir="ltr">C#', '<span>C#', 'C# is not inside <span dir="ltr">'),
     )
     count = len(cases) + 1
     for name, path, old, new, expected in cases:
