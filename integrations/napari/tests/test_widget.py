@@ -214,6 +214,16 @@ def test_napari_discovers_the_installed_manifest():
     assert [str(category) for category in manifest.categories] == ["Measurement", "Utilities"]
 
 
+def test_the_samples_are_pictures_of_the_repository_at_a_fixed_commit():
+    """File, Open Sample: each address names a picture this repository holds, at a commit that stays."""
+    manifest = PluginManifest.from_file(PLUGIN_ROOT / "src/napari_qrcode_barcode_scanner/napari.yaml")
+    samples = {sample.key: sample.uri for sample in manifest.contributions.sample_data}
+    assert list(samples) == ["parcel", "market"]
+    for key, uri in samples.items():
+        assert re.fullmatch(r"https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
+                            rf"[0-9a-f]{{40}}/docs/assets/scenes/{key}\.jpg", uri), uri
+
+
 def test_the_generated_gui_has_a_layer_picker_a_profile_menu_and_a_bounded_budget():
     """The widget classes magicgui picks for each parameter, as napari's autogenerate does."""
     parameters = inspect.signature(plugin.scan_codes).parameters
