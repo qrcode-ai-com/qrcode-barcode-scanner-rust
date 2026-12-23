@@ -7,15 +7,20 @@
   "license": "MIT",
   "interface": {
     "displayName": "QR Code & Barcode Scanner",
-    "shortDescription": "Read QR codes and barcodes in images on your computer.",
+    "shortDescription": "QR code scanner and barcode scanner for the images on your computer.",
+    "longDescription": "Ask what the codes in a photo, a screenshot, a label or a ticket say. The scanner reads QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more, and gives the exact text of every code. It works offline and without an account: your pictures stay on your computer.",
     "developerName": "QR Code AI",
-    "websiteURL": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp"
+    "websiteURL": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
+    "defaultLocale": "en-US",
+    "locales": "./kimi/locales/"
   },
   "skills": "./skills/",
+  "skillInstructions": "Kimi Code starts the server of a plugin outside the project. When scan_file answers QRSMCP_NO_FOLDER, do not ask the user for a setting: run the two commands of this skill in the project folder.",
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"]
+      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"],
+      "startupTimeoutMs": 300000
     }
   }
 }

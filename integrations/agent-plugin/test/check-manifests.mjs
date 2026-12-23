@@ -192,7 +192,8 @@ await check('the paths the manifests name exist', async () => {
   const plugin = await json('plugin.json');
   const openai = plugin.extensions['com.openai'].interface;
   const paths = [openai.composerIcon, openai.logo, (await json('.claude-plugin/plugin.json')).icon, (await json('.antigravity-plugin/plugin.json')).logo,
-    (await json('.cursor-plugin/plugin.json')).logo, `${(await json('kimi.plugin.json')).skills}${NAME}/SKILL.md`];
+    (await json('.cursor-plugin/plugin.json')).logo, `${(await json('kimi.plugin.json')).skills}${NAME}/SKILL.md`,
+    `${(await json('kimi.plugin.json')).interface.locales}zh-CN.json`];
   const pkg = await json('package.json');
   paths.push(pkg.exports['./server'], ...pkg.pi.extensions, ...pkg.pi.skills.map((folder) => `${folder}/${NAME}/SKILL.md`));
   for (const path of paths) expect(existsSync(join(stage, path)), `${path} is missing`);

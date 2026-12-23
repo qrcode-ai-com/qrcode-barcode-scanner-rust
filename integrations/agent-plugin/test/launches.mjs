@@ -98,10 +98,10 @@ function fromLink(url, where) {
   return argv(config, where, ['command', 'args']);
 }
 
-// Junie and Gemini CLI wait only as long as the entry says, and the first start downloads the server.
-function slowStart(entry, where) {
-  if (!Number.isInteger(entry.timeout) || entry.timeout < 60000) throw new Error(`${where}: the first npx start needs a timeout of at least a minute`);
-  return argv(entry, where, ['command', 'args', 'timeout']);
+// Junie, Gemini CLI and Kimi Code wait only as long as the entry says, and the first start downloads the server.
+function slowStart(entry, where, key = 'timeout') {
+  if (!Number.isInteger(entry[key]) || entry[key] < 60000) throw new Error(`${where}: the first npx start needs a timeout of at least a minute`);
+  return argv(entry, where, ['command', 'args', key]);
 }
 
 // Every launch, keyed by where it is read. Values are argv arrays: [command, ...args].
@@ -114,7 +114,7 @@ export async function launches(stage) {
   found['.mcp.json'] = argv(only((await json(stage, '.mcp.json')).mcpServers, '.mcp.json'), '.mcp.json', ['command', 'args']);
   found['mcp_config.json'] = argv(only((await json(stage, 'mcp_config.json')).mcpServers, 'mcp_config.json'), 'mcp_config.json', ['command', 'args']);
   found['gemini-extension.json'] = slowStart(only((await json(stage, 'gemini-extension.json')).mcpServers, 'gemini-extension.json'), 'gemini-extension.json');
-  found['kimi.plugin.json'] = argv(only((await json(stage, 'kimi.plugin.json')).mcpServers, 'kimi.plugin.json'), 'kimi.plugin.json', ['command', 'args']);
+  found['kimi.plugin.json'] = slowStart(only((await json(stage, 'kimi.plugin.json')).mcpServers, 'kimi.plugin.json'), 'kimi.plugin.json', 'startupTimeoutMs');
   const junie = 'junie/qrcode-barcode-scanner/mcp/.mcp.json';
   const junieEntry = only((await json(stage, junie)).mcpServers, junie);
   found[junie] = slowStart(junieEntry, junie);

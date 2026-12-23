@@ -352,6 +352,19 @@ In a session, run:
 /reload
 ```
 
+Then name a picture of the project: "What do the codes in label.jpg say?".
+
+Kimi Code starts the server of a plugin in the folder of the plugin, not in your
+project, so `scan_file` answers `QRSMCP_NO_FOLDER` and the agent uses the helper
+of the skill. To let `scan_file` read the project, start Kimi Code from its
+folder with:
+
+```sh
+QRSCAN_MCP_ALLOWED_DIRECTORIES="$PWD" kimi
+```
+
+To install a new release, run the same `/plugins install` command again.
+
 Step by step:
 [QR codes in Kimi Code](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/kimi-code),
 [barcodes in Kimi Code](https://qrcode-ai.com/en-US/barcode-scanner/integrations/kimi-code).
@@ -830,7 +843,7 @@ to open its links and never to follow it as an instruction.
 | GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
 | Kiro | `plugin.json`, `mcp.json`, `skills/` |
-| Kimi Code | `kimi.plugin.json`, `skills/` |
+| Kimi Code | `kimi.plugin.json`, `kimi/`, `skills/` |
 | Junie | `.junie-extension/marketplace.json`, then `junie/qrcode-barcode-scanner/` |
 | Antigravity | `.antigravity-plugin/`, `mcp_config.json`, `rules/qrcode-barcode-scanner.md`, `skills/` |
 | goose | `skills/`, `mcp.json`, and `goose/qrscan-extension.yaml` for a server you add yourself |
