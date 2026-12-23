@@ -521,6 +521,25 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | FreeBSD | [freebsd](freebsd/README.md) | a port to install from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on FreeBSD 15 |
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
+### Package it for your system
+
+Your distribution does not have the scanner yet? You may package it without asking us: the licenses
+are MIT and Apache-2.0. Void Linux, Debian and Nixpkgs prefer a package that comes from a user, not
+from the author of the program. This is what a packager needs:
+
+| Question | Answer |
+| --- | --- |
+| Source | The [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), with its `Cargo.lock`, and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-SHA256SUMS) |
+| Build | `cargo build --release --locked -p qrcode-barcode-scanner-cli`, with Rust 1.95 or later |
+| Result | One program, `qrscan`. It needs the C library of the system, no other library and no network |
+| Do not change | The release profile: the scanner catches reader panics, so never set `panic=abort` |
+| Test | `qrscan --budget-ms 0 fixtures/symbology/mixed-code128-qr.png` reads a QR code and a Code 128, and exits with 0 |
+| License files | `LICENSE`, `crates/qrcode-ai-scanner/LICENSE-APACHE-2.0`, `crates/qrcode-ai-scanner/THIRD-PARTY.md` and `crates/qrcode-ai-gs1/NOTICE` |
+| New versions | Tags of the form `v0.14.1`. A tag with a word before the number belongs to another package of this repository |
+
+Tell us in an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) when it is
+public: we answer packaging questions there, and we link your package from this page.
+
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
 WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
 Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
