@@ -1500,7 +1500,7 @@
     },
     "RetailPack": {
       "type": "object",
-      "description": "One item of the image: the conformant GS1 symbols that carry one GTIN, and what is transmitted for them.",
+      "description": "One item of the image: the GS1 symbols without an issue of their data that carry one GTIN, and what is transmitted for them. A Digital Link whose issues are all of the URI's form is one of them.",
       "required": [
         "gtin",
         "members",
@@ -1625,7 +1625,7 @@
     },
     "RetailReport": {
       "type": "object",
-      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14, and its EAN/UPC symbols of a Restricted Circulation Number set aside. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
+      "description": "The GS1 retail transmission of a scan: its GS1 symbols without an issue of their data grouped into one pack per GTIN-14, and its EAN/UPC symbols of a Restricted Circulation Number set aside. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
       "required": [
         "mode",
         "gtin_conflict",

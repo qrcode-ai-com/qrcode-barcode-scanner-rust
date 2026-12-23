@@ -1009,8 +1009,9 @@ enum TransmitSyntax {
   };
 }
 
-/// One item of the image: the conformant GS1 symbols that carry one GTIN,
-/// and what a point-of-sale host receives for them (spec/01 § Retail).
+/// One item of the image: the GS1 symbols without a data issue that carry
+/// one GTIN, and what a point-of-sale host receives for them (spec/01
+/// § Retail).
 class RetailPack {
   /// The GTIN-14 every member carries.
   final String gtin;
@@ -1122,8 +1123,8 @@ class RetailRestricted {
 }
 
 /// What a point-of-sale scanner in a GS1 retail mode transmits for the image:
-/// its conformant GS1 symbols, one pack per GTIN-14, and its EAN/UPC symbols
-/// of a Restricted Circulation Number set aside. Null unless the scan's
+/// its GS1 symbols without a data issue, one pack per GTIN-14, and its EAN/UPC
+/// symbols of a Restricted Circulation Number set aside. Null unless the scan's
 /// retail mode is mode1, mode2 or mode3 (the wire omits the key).
 class RetailReport {
   final RetailMode mode;

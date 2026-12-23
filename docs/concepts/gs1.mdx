@@ -253,9 +253,12 @@ qrscan item.png --retail mode2
 }
 ```
 
-Only conformant GS1 data with a GTIN joins a pack: a URL, a text, GS1 syntax
-without FNC1 or GS1 data in a symbology that does not carry it is never sent,
-and every detection stays in `detections`. Two symbols of one item that state
+Only GS1 data without an issue and with a GTIN joins a pack: a URL, a text, GS1
+syntax without FNC1 or GS1 data in a symbology that does not carry it is never
+sent, and every detection stays in `detections`. A Digital Link whose only
+issues are about the form of the address, such as a trailing slash or the `+`
+of `/10/A+B`, joins too: its GTIN and its lot are checked, and a till should not
+lose the product for a sign in the address. It still says `conformant: false`. Two symbols of one item that state
 an attribute with different values (a lot, an expiry) are listed in the
 pack's `conflicts`; two GTINs in one image are two packs and set
 `gtin_conflict`, since a still image cannot tell two items from one item whose

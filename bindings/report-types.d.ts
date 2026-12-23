@@ -387,7 +387,7 @@ export type RetailMode = "off" | "mode1" | "mode2" | "mode3";
  */
 export type TransmitSyntax = "plain" | "element_string";
 
-/** One item of the image: the conformant GS1 symbols that carry one GTIN (spec/01 § Retail). */
+/** One item of the image: the GS1 symbols without a data issue that carry one GTIN (spec/01 § Retail). */
 export interface RetailPack {
   /** The GTIN-14 every member carries. */
   gtin: string;
@@ -438,8 +438,8 @@ export interface RetailRestricted {
 
 /**
  * What a point-of-sale scanner in a GS1 retail mode transmits for the image:
- * its conformant GS1 symbols, one pack per GTIN-14. Present ONLY when the
- * scan's retail mode is not "off".
+ * its GS1 symbols without an issue of their data, one pack per GTIN-14.
+ * Present ONLY when the scan's retail mode is not "off".
  */
 export interface RetailReport {
   mode: Exclude<RetailMode, "off">;

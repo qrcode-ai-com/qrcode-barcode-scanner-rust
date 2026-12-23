@@ -382,6 +382,45 @@ fn symbols_that_are_no_conformant_gs1_data_send_nothing() {
 }
 
 #[test]
+fn a_digital_link_with_a_sign_to_percent_encode_is_sent_and_one_with_a_wrong_date_is_not() {
+    // the lot `A+B` written as it is, where the URI must write `A%2BB`: an
+    // issue of the URI's form, and the item is sent
+    let link = "https://example.com/01/09506000134352/10/A+B?17=271231";
+    let report = scan_bytes(&drawn(&[], &[link]), RetailMode::Mode2);
+    assert_eq!(keys(&report), [format!("qr_code:{link}")]);
+    let payload = serde_json::to_value(&report.detections[0].payload).unwrap();
+    assert_eq!(payload["conformant"], false);
+    assert_eq!(
+        payload["issues"],
+        serde_json::json!([
+            "AI (10) value 'A+B': the URI must percent-encode '+' as '%2B' (DL URI Syntax 1.7.0 §4.2)"
+        ])
+    );
+    assert_eq!(
+        serde_json::to_value(&report.retail).unwrap(),
+        serde_json::json!({
+            "mode": "mode2",
+            "gtin_conflict": false,
+            "packs": [{
+                "gtin": "09506000134352",
+                "members": [0],
+                "source": 0,
+                "syntax": "element_string",
+                "data": "010950600013435210A+B\u{1d}17271231",
+            }],
+        })
+    );
+    // the same link with a month 13: an issue of the GS1 data, and nothing is sent
+    let link = "https://example.com/01/09506000134352/10/A+B?17=271331";
+    let report = scan_bytes(&drawn(&[], &[link]), RetailMode::Mode2);
+    assert_eq!(keys(&report), [format!("qr_code:{link}")]);
+    assert_eq!(
+        serde_json::to_value(&report.retail).unwrap(),
+        serde_json::json!({"mode": "mode2", "gtin_conflict": false, "packs": []})
+    );
+}
+
+#[test]
 fn off_is_every_profile_default_and_adds_no_key() {
     for profile in [ScanProfile::Full, ScanProfile::Fast, ScanProfile::Frame] {
         assert_eq!(profile.config().retail, RetailMode::Off);

@@ -15,7 +15,7 @@ use crate::engine::{content, reconcile::Reconciled};
 use crate::gs1::{self, Gs1Element};
 #[cfg(feature = "engine-rxing")]
 use crate::ladder::{self, ScanConfig};
-use crate::payload::Payload;
+use crate::payload::{Payload, not_a_digital_link_carrier};
 use crate::report::{
     Detection, RetailMode, RetailPack, RetailReport, RetailRestricted, RetailTransmission,
     Symbology, TransmitSyntax,
@@ -82,8 +82,8 @@ fn set_aside(index: u32, detection: &Detection) -> Option<RetailRestricted> {
     })
 }
 
-/// A detection that joins a pack: conformant GS1 data that carries a GTIN,
-/// not a Restricted Circulation Number.
+/// A detection that joins a pack: GS1 data without an issue that carries a
+/// GTIN, not a Restricted Circulation Number.
 struct Member<'a> {
     /// Its index in the report's detections.
     index: u32,
@@ -97,12 +97,21 @@ struct Member<'a> {
     link: Option<&'a str>,
 }
 
-/// The detection at `index` as a pack member. `None` for anything but
-/// conformant GS1 data with a GTIN: a URL, text, GS1 syntax without FNC1 in
-/// first position, FNC1 data or a Digital Link in a symbology that does not
-/// carry it, a compressed Digital Link URI, a `DataBar` known to continue in
-/// an unread 2D component, an EAN/UPC symbol of a Restricted Circulation
-/// Number ([`set_aside`]).
+/// The detection at `index` as a pack member. `None` for anything but GS1
+/// data without an issue and with a GTIN: a URL, text, GS1 syntax without
+/// FNC1 in first position, FNC1 data or a Digital Link in a symbology that
+/// does not carry it, a compressed Digital Link URI, a `DataBar` known to
+/// continue in an unread 2D component, an EAN/UPC symbol of a Restricted
+/// Circulation Number ([`set_aside`]).
+///
+/// A Digital Link whose issues are all of the URI's form joins: its payload
+/// states an `element_string` exactly then (spec/05), since its GTIN and
+/// its other values are read and checked as those of a conformant link. To
+/// leave it out would lose the product for a sign of the address. The one
+/// form that leaves the GTIN in doubt is the compressed one, which carries
+/// no check digit: it states neither a `gtin` nor an `element_string`. The
+/// carrier is asked for apart, because its issue leaves the
+/// `element_string` in place.
 fn member(index: u32, detection: &Detection) -> Option<Member<'_>> {
     let (gtin, elements, link) = match &detection.payload {
         Payload::Gs1 {
@@ -115,10 +124,11 @@ fn member(index: u32, detection: &Detection) -> Option<Member<'_>> {
         Payload::Gs1DigitalLink {
             elements,
             gtin: Some(gtin),
-            conformant: true,
             element_string: Some(link),
             ..
-        } => (gtin, elements, Some(link.as_str())),
+        } if not_a_digital_link_carrier(detection.symbology).is_none() => {
+            (gtin, elements, Some(link.as_str()))
+        }
         _ => return None,
     };
     Some(Member {
@@ -804,6 +814,142 @@ mod tests {
             report(&detections, RetailMode::Mode2),
             Some(retail_report(RetailMode::Mode2, vec![pack]))
         );
+    }
+
+    /// The payload of a Digital Link of `detection`: its issues and whether
+    /// it is conformant.
+    fn link_verdict(detection: &Detection) -> (usize, bool) {
+        let Payload::Gs1DigitalLink {
+            issues, conformant, ..
+        } = &detection.payload
+        else {
+            panic!("no Digital Link: {:?}", detection.payload);
+        };
+        (issues.len(), *conformant)
+    }
+
+    #[test]
+    fn a_digital_link_with_issues_of_its_form_alone_joins_its_pack() {
+        // the GTIN, the lot and the date of each are read and checked as those
+        // of LINK: a till that leaves the link out loses the product. The
+        // payload still says what is wrong with the URI
+        let written = |text: &str, legacy: bool| {
+            let payload = payload::classify_symbol_text(text, Symbology::QrCode, legacy);
+            detection(Symbology::QrCode, payload)
+        };
+        for (link, legacy, issues, data) in [
+            // a sign that the URI must percent-encode, in the lot
+            (
+                "https://example.com/01/09506000134352/10/A+B?17=271231",
+                false,
+                1,
+                "010950600013435210A+B\u{1d}17271231",
+            ),
+            // a trailing slash
+            (
+                "https://example.com/01/09506000134352/10/L4827/?17=271231",
+                false,
+                1,
+                LINK_DATA,
+            ),
+            // a `%` that two hexadecimal digits do not follow: kept as written
+            (
+                "https://example.com/01/09506000134352/10/A%4g",
+                false,
+                1,
+                "010950600013435210A%4g",
+            ),
+            // a character outside the URI character set
+            (
+                "https://example.com/01/09506000134352/10/A<B",
+                false,
+                1,
+                "010950600013435210A<B",
+            ),
+            // a host that no domain name writes
+            (
+                "https://my_shop.example/01/09506000134352/10/L4827?17=271231",
+                false,
+                1,
+                LINK_DATA,
+            ),
+            // the forms the legacy option reads: convenience alphas, and a
+            // GTIN of 13 digits whose check digit is right
+            (
+                "https://example.com/gtin/09506000134352/lot/L4827?17=271231",
+                true,
+                2,
+                LINK_DATA,
+            ),
+            (
+                "https://example.com/01/9506000134352/10/L4827?17=271231",
+                true,
+                1,
+                LINK_DATA,
+            ),
+        ] {
+            let detections = [written(link, legacy), retail(Symbology::Ean13, EAN)];
+            assert_eq!(link_verdict(&detections[0]), (issues, false), "{link}");
+            let mode1 = with_ean(expected(GTIN, &[0, 1], 1, TransmitSyntax::Plain, EAN));
+            assert_eq!(
+                report(&detections, RetailMode::Mode1),
+                Some(retail_report(RetailMode::Mode1, vec![mode1])),
+                "{link}"
+            );
+            let mode2 = expected(GTIN, &[0, 1], 0, TransmitSyntax::ElementString, data);
+            assert_eq!(
+                report(&detections, RetailMode::Mode2),
+                Some(retail_report(RetailMode::Mode2, vec![with_ean(mode2)])),
+                "{link}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_digital_link_with_another_issue_than_its_form_joins_no_pack() {
+        for (symbology, link, issues) in [
+            // the sign of the lot again, beside an issue of the GS1 data: a
+            // month 13, a made-to-order number and a GTIN that does not start
+            // with 9, qualifiers out of their order
+            (
+                Symbology::QrCode,
+                "https://example.com/01/09506000134352/10/A+B?17=271331",
+                2,
+            ),
+            (
+                Symbology::QrCode,
+                "https://example.com/01/09506000134352/10/A+B?242=123",
+                2,
+            ),
+            (
+                Symbology::QrCode,
+                "https://example.com/01/09506000134352/21/7/10/A+B",
+                2,
+            ),
+            // the same link in a symbology that carries no Digital Link
+            (
+                Symbology::Aztec,
+                "https://example.com/01/09506000134352/10/A+B",
+                2,
+            ),
+            // the one form that leaves the GTIN in doubt: a compressed URI
+            // carries no check digit
+            (
+                Symbology::QrCode,
+                "https://example.com/exMBZFlvQMDly-mRqD",
+                1,
+            ),
+        ] {
+            let detections = [plain(symbology, link), retail(Symbology::Ean13, EAN)];
+            assert_eq!(link_verdict(&detections[0]), (issues, false), "{link}");
+            assert!(member(0, &detections[0]).is_none(), "{link}");
+            let pack = with_ean(expected(GTIN, &[1], 1, TransmitSyntax::Plain, EAN));
+            assert_eq!(
+                report(&detections, RetailMode::Mode2),
+                Some(retail_report(RetailMode::Mode2, vec![pack])),
+                "{link}"
+            );
+        }
     }
 
     #[test]

@@ -44,9 +44,21 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `:`, `;`, `=` and `?` in the value of an AI are written as an escape (GS1
   Digital Link URI Syntax 1.7.0, 4.2). `/01/09520123456788/10/A+B` was
   conformant: it now has one issue that names the sign and its escape, `%2B`,
-  and `conformant` is `false`, so a retail mode does not take it into a pack.
-  The values, `element_string` and `canonical`, the address to print, do not
-  change.
+  and `conformant` is `false`. The values, `element_string` and `canonical`,
+  the address to print, do not change, and a retail mode sends the item as
+  before (see below).
+
+### Changed
+
+- **A retail mode sends an item whose Digital Link has a fault in its address
+  alone.** A trailing slash, a sign that the URI must percent-encode, an
+  invalid escape, an illegal character, a host that no domain name writes or a
+  legacy form read by the option left the whole link out of its pack, although its GTIN, its
+  lot and its dates were read and checked: a till lost the product for a sign
+  in the address. Such a link now joins its pack. Its payload still has
+  `conformant: false` and names each issue. A link whose GS1 data has an issue
+  stays out, and so does a link in a symbology that carries none, or a
+  compressed one, whose GTIN has no check digit.
 
 ## 0.14.1 — 2026-12-22
 

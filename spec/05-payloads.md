@@ -229,7 +229,8 @@ per GS1 Digital Link URI Syntax 1.7.0:
   invalid escape, a sign that a value writes as it is and that the URI must
   percent-encode, a host character no domain holds, the trailing slash and
   a compressed path are issues of the URI's form: they leave the GS1 data
-  readable.
+  readable. A retail mode takes a link that has no other issue into its
+  pack, the compressed one excepted (01-report.md § Retail).
 - **Signs to percent-encode** (DL URI Syntax 1.7.0 §4.2): `!`, `&`, `'`,
   `(`, `)`, `*`, `+`, `,`, `/`, `:`, `;`, `=` and `?` in the value of an AI,
   in the path or the query string. One issue for a value, with each sign once
