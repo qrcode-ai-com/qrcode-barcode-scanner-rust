@@ -5,6 +5,12 @@ extensions ship inside an app; this one is a macOS app, with no iOS target. This
 prepares everything up to signing: the Apple Developer Program, the signing identity, App
 Store Connect and the upload belong to the owner.
 
+**Not published, and no date is set.** Every route to Safari users, the Mac App Store or a signed
+app of our own, needs the Apple Developer Program, US$99 a year. The owner has not taken it, so
+nothing was sent to Apple. Until that changes, the only way in is the temporary extension of
+[Try it on a Mac, without Xcode](#try-it-on-a-mac-without-xcode), which costs nothing and lasts a day.
+The rest of this page is what is ready for the day the answer is yes.
+
 The Apple pages below were read on 21 November 2026 (see [Sources](#sources)).
 
 ## The package
@@ -69,7 +75,7 @@ Decided on evidence, in the engine repository and with no satellite repository:
   packager derives from the app name in a macOS-only project. Nothing else needs a hand edit
   to build unsigned.
 - **A committed copy would drift or leak paths.** With `--copy-resources` the project holds its
-  own copy of the extension files (87 files, 2.9 MB with the WebAssembly module), which would have to be
+  own copy of the extension files (88 files, 2.9 MB with the WebAssembly module), which would have to be
   kept equal to `build/safari` by hand. Without it, the project points at the build by a path
   relative to the machine: on the Mac where this was written, every resource was
   `../../../../../Users/<user>/.../build/safari/<file>`.
