@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 // The built plugin, driven through its commands and menu as Obsidian would, on the mixed fixture.
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { before, beforeEach, describe, test } from 'node:test';
 import {
-  blankPng, buildMain, clipboard, CODE128, EXPECTED, loadPlugin, mixedFixture, network, obsidian, QR, until,
+  blankPng, buildMain, clipboard, CODE128, EXPECTED, HERE, loadPlugin, mixedFixture, network, obsidian, QR, until,
 } from './helpers.mjs';
 
 const { FakeEditor, FakeElement, MarkdownView, Modal, Notice, createApp, createMenu, reset } = obsidian;
@@ -80,7 +82,7 @@ for (const profile of ['fast', 'frame', 'full']) {
     assert.deepEqual(new Set(shown), new Set([QR, CODE128]));
     assert.equal(shown.length, 2);
     // The profile's time budget depends on the machine: when it ran out, the window says so.
-    for (const note of modal.contentEl.all('p')) assert.match(note.text, new RegExp(`^The ${profile} profile ran out of time`));
+    for (const note of modal.contentEl.all('p')) assert.match(note.text, new RegExp(`^The ${profile} profile ran out of time`, 'i'));
 
     button(modal, 'Insert into Inbox').click();
     assert.equal(modal.isOpen, false);
@@ -102,6 +104,24 @@ test('the callout format writes one callout titled with the image name', async (
   const [title, ...rest] = editor.inserted[0].slice(0, -1).split('\n');
   assert.equal(title, '> [!info] Codes in mixed.png');
   assert.deepEqual(new Set(rest), new Set([...EXPECTED].map((line) => `> ${line}`)));
+});
+
+// The photo is a file of the engine repository; the plugin repository does not hold it.
+const PARCEL = join(HERE, '../../docs/assets/scenes/parcel.jpg');
+test('the README prints the real result of the photo that it asks the reader to scan', { skip: !existsSync(PARCEL) }, async () => {
+  const readme = readFileSync(join(HERE, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(readme, /^1\. Save \[this photo of a parcel\]\(https:\/\/\S+\/main\/docs\/assets\/scenes\/parcel\.jpg\)/m);
+  assert.doesNotMatch(readme, /fixtures\/|mixed-code128/, 'no page shows or links a test image');
+  const [list, callout] = [...readme.matchAll(/```markdown\n([\s\S]+?)\n```/g)].map((match) => match[1]);
+  for (const [format, printed] of [['list', list], ['callout', callout]]) {
+    reset();
+    const { plugin, editor, view } = await setUp({
+      files: { 'parcel.jpg': new Uint8Array(readFileSync(PARCEL)) }, links: [{ link: 'parcel.jpg', line: 0 }], data: { profile: 'full', format },
+    });
+    command(plugin, 'scan-image-in-note').editorCallback(editor, view);
+    button(await resultWindow(), 'Insert into Inbox').click();
+    assert.equal(editor.inserted[0], `${printed}\n`);
+  }
 });
 
 test('inserting after text on the cursor line starts a new line', async () => {

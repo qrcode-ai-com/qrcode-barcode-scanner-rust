@@ -62,6 +62,10 @@ function noNetwork(kind) {
   };
 }
 
+/** What Obsidian keeps in the local storage of the app: its language, under `language`. */
+export const storage = new Map();
+const localStorage = { getItem: (key) => storage.get(key) ?? null };
+
 export const clipboard = { written: [], writeText: async (text) => { clipboard.written.push(text); } };
 
 /**
@@ -76,7 +80,8 @@ export function loadPlugin(code) {
     if (name === 'obsidian') return obsidian;
     throw new Error(`the plugin asked for a module Obsidian does not provide: ${name}`);
   };
-  const scope = { window: globalThis, navigator: { clipboard }, fetch: noNetwork('fetch'), XMLHttpRequest: noNetwork('XMLHttpRequest') };
+  const window = Object.create(globalThis, { localStorage: { value: localStorage } });
+  const scope = { window, navigator: { clipboard }, fetch: noNetwork('fetch'), XMLHttpRequest: noNetwork('XMLHttpRequest') };
   // eslint-disable-next-line no-new-func
   const run = new Function('module', 'exports', 'require', ...Object.keys(scope), code);
   run(module, module.exports, host, ...Object.values(scope));
