@@ -1,7 +1,7 @@
 {
 	"name": "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner",
 	"version": "0.1.5",
-	"description": "n8n community node that reads QR codes and barcodes in binary images, locally, with the QR Code & Barcode Scanner engine",
+	"description": "Read QR codes and barcodes in the images of an n8n workflow: EAN, UPC, Code 128, Data Matrix and more. Runs on your own n8n server, with no API key.",
 	"license": "MIT",
 	"homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/n8n",
 	"keywords": [
@@ -11,12 +11,16 @@
 		"barcode",
 		"barcode-scanner",
 		"qr-code-scanner",
+		"qr-code-reader",
+		"barcode-reader",
+		"ean-13",
+		"data-matrix",
 		"scanner"
 	],
 	"author": {
 		"name": "SuperNovae Studio",
 		"email": "contact@supernovae.studio",
-		"url": "https://qrcode-ai.com/"
+		"url": "https://qrcode-ai.com/en-US"
 	},
 	"repository": {
 		"type": "git",

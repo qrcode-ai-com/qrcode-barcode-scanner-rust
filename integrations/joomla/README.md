@@ -27,11 +27,14 @@ To update later, open **System › Update › Extensions**. Your module settings
 
 ## Try it with a known result
 
-Open the page and choose [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png), saved on your device first. It holds a QR code and a Code 128 barcode. The module lists both:
+Save [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) on your device, open the page and choose it. It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode. The module shows one card for each:
 
 ```text
-https://qrc-ai.com/76xMa
-STOCK-4827
+https://qrcode-ai.com
+CRATE-07
+PAID 14.50
+2400612002405
+48120612
 ```
 
 To test with your own value, make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare the text the module shows with the text you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.

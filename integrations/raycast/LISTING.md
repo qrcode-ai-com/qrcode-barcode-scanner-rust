@@ -81,7 +81,20 @@ QR Code & Barcode Scanner reads every QR code and barcode in an image on the Mac
 
 It reads 20 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN-13, UPC-A, Code 128 and GS1 DataBar, and several codes of different formats in one image come back together, with the scan report and the score.
 
-The scan runs `qrscan`, the command line of the open-source QR Code & Barcode Scanner engine (https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), on the Mac. The image is sent nowhere and the extension makes no network request. The user installs `qrscan` once with Homebrew (`brew install qrcode-ai-com/tap/qrscan`, a formula pinned by sha256). The extension does not download or bundle a binary. The extension is MIT; `qrscan` is a separate program under MIT and Apache-2.0. When `qrscan` is missing, the command says where it looked and offers to copy the install command.
+**How it differs from existing extensions**
+
+- **QR Code Scanner** and **ScreenOCR** read codes that are on the screen. **Camera Barcode Scanner** reads labels through the camera. This extension reads image files: the one selected in Finder, or copied.
+- **Apfel** also reads a code from a copied image or a file, beside its Apple Intelligence tools, and shows the result as one text. This extension lists each code with its format, exact text and image score. It needs `qrscan`, not Apfel or auge.
+- It reads several codes in one image, of 20 formats, and keeps the exact text of each one.
+- It gives a report and a score that says how well a QR code scans, which helps to check artwork before printing.
+
+**Notes for review**
+
+- The scan runs `qrscan`, the command line of the open-source QR Code & Barcode Scanner engine (https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), on the Mac. The image is sent nowhere and the extension makes no network request.
+- The user installs `qrscan` once with Homebrew (`brew install qrcode-ai-com/tap/qrscan`, a formula pinned by sha256). The extension does not download or bundle a binary.
+- The extension is MIT; `qrscan` is a separate program under MIT and Apache-2.0.
+- When `qrscan` is missing, the command says where it looked and offers to copy the install command.
+- A decoded link is shown, copied or pasted, and never opened.
 
 ## Screencast
 
@@ -101,8 +114,10 @@ written, the Description is the place.
 
 ## The owner's steps
 
-1. **Raycast account.** Sign in to Raycast with the account that will own the listing and note
-   its username (the `raycast.com/<username>` part). The Store page shows it as the author.
+1. **Raycast account.** Raycast takes a public extension under a personal username. An
+   organisation (`owner`) makes it private to that organisation, unless Raycast allows it to be
+   public (OpenQR has this, with `"access": "public"`). The username is the `raycast.com/<username>` part, capitals included, and the Store page
+   shows it as the author.
 2. **Install `qrscan` and run the extension.** `brew install qrcode-ai-com/tap/qrscan`, then in
    `integrations/raycast`: `npm ci` and `npm run dev`.
 3. **Screenshots, 3 to 6.** They can only be taken inside Raycast, with its own **Window Capture**:
@@ -137,7 +152,7 @@ written, the Description is the place.
 6. **Open the pull request.** Push the branch to the fork and open the pull request into `main`
    with the text above. The other route Raycast documents is `npm run publish` in a folder staged
    with `--author`: it asks for a GitHub sign-in and opens the pull request itself.
-7. **Review.** Raycast replies within about a week. Answer each comment: a pull request is
+7. **Review.** Raycast announces up to 15 business days before the first answer. Answer each comment: a pull request is
    marked stale after 14 days without activity and closed after 21. A change asked by the
    reviewers goes first into this repository, then into the fork with `fork --update` on a new
    branch, or by hand.
