@@ -215,7 +215,7 @@ under Apache-2.0. The MCP SDK is under Apache-2.0 and zod under MIT, so the
 manifest declares `Apache-2.0 AND MIT`. Earlier bundles keep the license they
 were published with; bundle 0.3.1 is under AGPL-3.0-or-later.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->

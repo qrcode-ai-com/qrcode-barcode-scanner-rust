@@ -192,7 +192,7 @@ The MCP server is under the MIT License. The scanner engine is
 `MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
 Apache-2.0. npm installs both with their license files.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->

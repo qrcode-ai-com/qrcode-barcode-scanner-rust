@@ -121,7 +121,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 The 0.14.1 package is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. It keeps the license texts, the GS1 `NOTICE` and the third-party notices.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -51,3 +51,5 @@ The animations show the design controls. Use the PNGs above for scan tests. When
 Open the [Scan Lab guide on GitHub](https://github.com/qrcode-ai-com/.github/tree/f6cc94d2a3c06eb8e4627aec90a436369d8434de/profile/assets/ecr-public). Under **Try it on your device**, select **Download QR Code AI Scan Lab**. Extract the ZIP, open **index.html** and select **Scan this image**. Tap a numbered frame to inspect a code, try **Use my image** with a different label or save the JSON.
 
 Scan Lab runs version 0.14.0 in your browser. Its optional Docker examples use GitHub Container Registry. For Amazon ECR Public, use the commands in **Usage**. Both registries serve the same Docker image, digest for digest. Compare decoded text and formats across the browser and Docker runs. Timing and scores can vary.
+
+The scanner, the generators and the phone app are made by [QR Code AI](https://qrcode-ai.com/en-US).

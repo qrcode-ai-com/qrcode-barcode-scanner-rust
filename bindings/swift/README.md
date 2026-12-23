@@ -235,7 +235,7 @@ impossible: **Guard A** rejects a tag whose `Package.swift` is still in dev
 checksum ≠ the pin. So a tagged release either resolves cleanly for consumers or
 never ships.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 ## License
 
@@ -244,7 +244,7 @@ derived from rxing and the GS1 Barcode Syntax Dictionary, both under Apache-2.0,
 `MIT AND Apache-2.0`; it carries `LICENSE` and `LICENSING.md` inside its bundle. The
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

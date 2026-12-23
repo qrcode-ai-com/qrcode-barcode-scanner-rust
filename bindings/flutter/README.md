@@ -347,7 +347,7 @@ the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are und
 `LICENSE` file of the package holds both texts, with the GS1 `NOTICE` beside it, and the
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Developed by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

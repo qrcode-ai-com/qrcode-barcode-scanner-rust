@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare an exploratory label alongside the required immutable acceptance fixture, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+When an expected value is in doubt, take a second reading by phone: point the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) at the printed label and compare the text it shows.
+
 One contract for every place the scanner can be installed from: a package manager, a registry, a
 store, an archive. It says what an installed scanner must return before that destination is
 called delivered, and how the result is recorded.
@@ -513,7 +515,7 @@ virtual environment, through `python-host-consumer.py`. Other bindings, host
 integrations and agent clients keep their own consumers, listed in
 [`RELEASING.md`](../../RELEASING.md), until a program of this contract exists for each.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

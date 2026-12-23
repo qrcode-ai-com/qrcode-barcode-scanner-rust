@@ -120,7 +120,7 @@ The workflow [`wasmer.yml`](../../.github/workflows/wasmer.yml) builds the modul
 
 The module and the package are `MIT AND Apache-2.0`, like the 0.14.1 source: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary, the code made from it, and the reader code derived from rxing. `notices/` in the package holds the texts and notices of every part, and [LICENSE-NOTES.md](LICENSE-NOTES.md) names each one. The files of this folder are [MIT](LICENSE).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -221,7 +221,7 @@ reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under A
 ships `LICENSE`, `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`, and
 the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

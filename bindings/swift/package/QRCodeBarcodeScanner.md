@@ -26,7 +26,18 @@ let report = try JSONDecoder().decode(Report.self, from: Data(scan(image: image)
 
 Both functions return when the scan is done, so call them off the main thread. The
 [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md) describes every field, and the
-[iOS guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios) shows a scan in an app.
+[iOS guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios) shows a scan in an app. The
+[barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/ios) does the same for EAN, UPC and Code 128.
+
+## Check a result without writing code
+
+Open the same picture in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the text. For a finished camera screen on an iPhone, look at the
+[QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). The
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator) make a code from a text you choose, which gives your tests a known
+answer. The scanner and these tools are made by [QR Code AI](https://qrcode-ai.com/en-US).
 
 ## Topics
 

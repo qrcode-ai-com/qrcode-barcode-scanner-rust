@@ -102,6 +102,10 @@ its distributable archives.
 | **SDK guides** | [QR code scanner SDKs](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) | [Barcode scanner SDKs](https://qrcode-ai.com/en-US/barcode-scanner/sdk) |
 | **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
 
+The website of [QR Code AI](https://qrcode-ai.com/en-US) also presents the phone app, with one page for its
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner/app) and one for its
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner/app).
+
 ## Source license amendment · 14 November 2026
 
 The owner explicitly chose MIT for current project-authored scanner source and

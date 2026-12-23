@@ -9,7 +9,7 @@ The values and the steps for a home project that serves `qrscan` to openSUSE Tum
 | Account | `qrcode-ai-com`: the name can never change, and it is part of the project |
 | Project | `home:qrcode-ai-com`, made with the account |
 | Project title | `QR Code AI` |
-| Project description | `Command-line tools by QR Code AI. qrscan reads QR codes and barcodes from image files. https://qrcode-ai.com` |
+| Project description | `Command-line tools by QR Code AI. qrscan reads QR codes and barcodes from image files. https://qrcode-ai.com/en-US` |
 | Repository | openSUSE Tumbleweed, `x86_64` |
 | Package | `qrcode-barcode-scanner` |
 | Title | `Offline QR code and barcode scanner for the command line` |
@@ -26,8 +26,23 @@ It ends with 0 when it found a code, 1 when it found none and 2 when it could no
 
 Formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family.
 
-QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner/cli
-Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner/cli
+The command, step by step:
+https://qrcode-ai.com/en-US/qr-code-scanner/cli
+https://qrcode-ai.com/en-US/barcode-scanner/cli
+
+Read a picture in the browser, with nothing to install:
+https://qrcode-ai.com/en-US/qr-code-scanner
+https://qrcode-ai.com/en-US/barcode-scanner
+
+Scan a printed label with a phone, offline, with the free app for iPhone and Android:
+https://qrcode-ai.com/en-US/qr-code-scanner/app
+https://qrcode-ai.com/en-US/barcode-scanner/app
+
+Make a code to test with:
+https://qrcode-ai.com/en-US/qr-code-generator
+https://qrcode-ai.com/en-US/barcode-generator
+
+Made by QR Code AI: https://qrcode-ai.com/en-US
 Source and changelog: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 ```
 
