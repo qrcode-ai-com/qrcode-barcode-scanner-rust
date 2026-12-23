@@ -24,6 +24,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   as before. A `gs1` element string whose first key is four digits, such as
   `(8010)0200`, no longer gets a `digital_link` that would read back as a
   plain address.
+- **A made-to-order number beside an ordinary GTIN is an issue.** A variation
+  number (242) goes only with the GTIN of a made-to-order trade item, whose
+  first digit is 9 (GS1 General Specifications 26.0, 4.13.2, Table 4-5;
+  3.5.7). `(01)09520123456788(242)123` was conformant without a word: its
+  payload now has one issue that names the GTIN, `conformant` is `false`, and
+  no `digital_link` is given. `(01)99520123456781(242)123` is conformant as
+  before, and (242) alone still lists its missing GTIN in `requisites`.
 
 ## 0.14.1 — 2026-12-22
 

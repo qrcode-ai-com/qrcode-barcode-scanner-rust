@@ -49,6 +49,8 @@ pub(crate) enum IssueCode {
     /// A GTIN with indicator digit 9 without the variable measure (or, for AI 01, the
     /// made-to-order variation) that it requires.
     VariableMeasureWithoutMeasure,
+    /// A made-to-order variation number (242) beside a GTIN whose first digit is not 9.
+    MadeToOrderOfOtherIndicator,
     /// An AI that carries a GTIN holds a Restricted Circulation Number, which only an
     /// EAN/UPC symbol may carry and no AI.
     RestrictedCirculationNumber,
@@ -183,9 +185,9 @@ fn citation(code: IssueCode) -> &'static str {
         | IssueCode::Lint(_) => "GenSpecs 3.2, Table 3-1",
         IssueCode::DecimalPositionOutOfRange => "GenSpecs 7.8.7",
         IssueCode::InvalidAiPair => "GenSpecs 4.13.1, Table 4-4",
-        IssueCode::RequiredAiMissing | IssueCode::VariableMeasureWithoutMeasure => {
-            "GenSpecs 4.13.2, Table 4-5"
-        }
+        IssueCode::RequiredAiMissing
+        | IssueCode::VariableMeasureWithoutMeasure
+        | IssueCode::MadeToOrderOfOtherIndicator => "GenSpecs 4.13.2, Table 4-5",
         IssueCode::RepeatedAiDifferentValues => "GenSpecs 4.13",
         IssueCode::SerialNotPresent => "GenSpecs 2.6.16, 3.9.19",
         IssueCode::RestrictedCirculationNumber => "GenSpecs 1.2.2.2.1",

@@ -698,6 +698,81 @@ fn an_amount_payable_requires_the_gtin_it_is_the_price_of() {
     }
 }
 
+/// The issue of a made-to-order variation number beside a GTIN without indicator digit 9.
+fn not_made_to_order(ai: &str, gtin: &str) -> String {
+    format!(
+        "AI (242) goes only with the GTIN of a made-to-order trade item, whose first digit is 9: \
+         the GTIN of AI ({ai}) is '{gtin}' (GenSpecs 4.13.2, Table 4-5)"
+    )
+}
+
+#[test]
+fn a_made_to_order_variation_goes_only_with_indicator_digit_9() {
+    // Table 4-5, row (242): (01), (02), (8006) or (8026), each with N1 = 9; 2.6.8.1.5 and 3.5.7
+    // exclude a GTIN-8, a GTIN-12, a GTIN-13 and a GTIN-14 with indicator digit 1 to 8
+    for (data, ai, gtin) in [
+        // a GTIN-13, a GTIN-12, a GTIN-8 and a GTIN-14 with indicator digit 1
+        ("0109520123456788242123", "01", "09520123456788"),
+        ("0100614141123452242123", "01", "00614141123452"),
+        ("0100000095012346242123", "01", "00000095012346"),
+        ("0119520123456785242123", "01", "19520123456785"),
+    ] {
+        let parsed = parse_element_string(data);
+        assert_eq!(parsed.issues, [not_made_to_order(ai, gtin)], "{data}");
+        assert_eq!(parsed.requisites, Vec::<String>::new(), "{data}");
+        assert_eq!(parsed.elements.len(), 2, "{data}");
+        // whatever the order of the two
+        let turned = parse_element_string(&format!("242123{GS_S}01{gtin}"));
+        assert_eq!(turned.issues, parsed.issues, "{data}");
+    }
+    // the GTIN of contained trade items, and the GTIN part of an individual piece and of
+    // contained pieces: the value is named by its GTIN
+    let parsed = parse_element_string(&format!("0209520123456788242123{GS_S}3712"));
+    assert_eq!(parsed.issues, [not_made_to_order("02", "09520123456788")]);
+    assert_eq!(parsed.requisites, [requires("37", "(00)")]);
+    let parsed = parse_element_string("8006095201234567880102\u{1d}242123");
+    assert_eq!(parsed.issues, [not_made_to_order("8006", "09520123456788")]);
+    let parsed = parse_element_string(&format!("8026095201234567880102{GS_S}242123{GS_S}3712"));
+    assert_eq!(parsed.issues, [not_made_to_order("8026", "09520123456788")]);
+    // the GTIN of a made-to-order trade item takes its variation without a word
+    for data in [
+        "0199520123456781242123",
+        "2421\u{1d}0199520123456781",
+        "8006995201234567810102\u{1d}242123",
+    ] {
+        let parsed = parse_element_string(data);
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{data}");
+        assert_eq!(parsed.requisites, Vec::<String>::new(), "{data}");
+    }
+    // no GTIN in this symbol: another symbol may carry it, a requisite as before
+    let parsed = parse_element_string("242123");
+    assert_eq!(parsed.issues, Vec::<String>::new());
+    assert_eq!(
+        parsed.requisites,
+        [requires("242", "one of (01), (02), (8006), (8026)")]
+    );
+    // a GTIN that is no GTIN is left to the checks of its value, which say what is wrong
+    let parsed = parse_element_string("010952012345678X242123");
+    assert!(!parsed.issues.is_empty());
+    assert!(
+        !parsed.issues.iter().any(|issue| issue.contains("(242)")),
+        "{:?}",
+        parsed.issues
+    );
+    // the same rule over the elements of a Digital Link
+    let dl = parse_digital_link("https://example.com/01/09520123456788?242=123", false)
+        .expect("DL-shaped");
+    assert_eq!(dl.issues, [not_made_to_order("01", "09520123456788")]);
+    assert_eq!((dl.element_string, dl.canonical), (None, None));
+    let dl = parse_digital_link("https://example.com/01/99520123456781?242=123", false)
+        .expect("DL-shaped");
+    assert_eq!(dl.issues, Vec::<String>::new());
+    assert_eq!(
+        dl.canonical.as_deref(),
+        Some("https://id.gs1.org/01/99520123456781?242=123")
+    );
+}
+
 #[test]
 fn digital_link_lists_the_requisites_its_ais_leave_open() {
     // a lot attribute under an SSCC: (10) qualifies a trade item key the URI does not carry

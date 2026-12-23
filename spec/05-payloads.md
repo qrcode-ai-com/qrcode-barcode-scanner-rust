@@ -122,8 +122,16 @@ Syntax Engine checks them:
   positions may not exceed the digits of the field (GenSpecs 7.8.7).
 - **Associations within one symbol** (GenSpecs 4.13), issues: AIs that
   must not appear together (`ex=`, 4.13.1), repeated AIs with different
-  values, and a serial component required beside a digital signature
-  (8030, which signs the symbol's own data).
+  values, a serial component required beside a digital signature
+  (8030, which signs the symbol's own data), and a made-to-order variation
+  number (242) beside a GTIN, in (01), (02), (8006) or (8026), whose first
+  digit is not 9: `"AI (242) goes only with the GTIN of a made-to-order
+  trade item, whose first digit is 9: the GTIN of AI (01) is
+  '09520123456788' (GenSpecs 4.13.2, Table 4-5)"`. The dictionary asks (242)
+  for one of these AIs without looking at the digit, so this rule is read
+  from Table 4-5 (and 2.6.8.1.5, 3.5.7). It is an issue, not a requisite: the
+  GTIN of an item is the same in each of its symbols (4.13), so none of
+  them can meet it.
 - **Restricted Circulation Numbers** (GenSpecs 1.2.2.2.1), issues: only an
   EAN-13, EAN-8, UPC-A or UPC-E symbol may carry an RCN, never an AI. A
   GTIN-keyed AI, (01), (02), (03) and the GTIN part of (8006) and (8026),
