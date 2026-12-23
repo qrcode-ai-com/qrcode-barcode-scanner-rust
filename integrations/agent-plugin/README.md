@@ -403,9 +403,17 @@ goose plugin install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plu
 
 goose waits about ten seconds for the first answer of a server and leaves it out
 of the session after that. Run the `--version` command of
-[Before the first scan](#before-the-first-scan) once before you start goose.
+[Before the first scan](#before-the-first-scan) once, then start goose in the
+project that holds your pictures:
 
-To name the folders it can read, copy the `qrscan` entry of
+```sh
+cd /path/to/your/project
+goose session
+```
+
+`goose plugin update qrcode-barcode-scanner` brings a new release.
+
+To read pictures of other folders, copy the `qrscan` entry of
 [`goose/qrscan-extension.yaml`](goose/qrscan-extension.yaml) under `extensions:`
 in `~/.config/goose/config.yaml` and replace its `envs: {}` line:
 
@@ -418,7 +426,7 @@ To add the server without the plugin, open this link in a browser with goose
 Desktop installed:
 
 ```text
-goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.0&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=Read%20QR%20codes%20and%20barcodes%20in%20images%20on%20your%20computer
+goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.0&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=QR%20code%20scanner%20and%20barcode%20scanner%20for%20images%20on%20your%20computer
 ```
 
 For one session, use
@@ -434,11 +442,11 @@ Step by step:
 pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner
 ```
 
-This npm package holds the MCP server and the skill for Pi. The plugin repository installs too:
-
-```sh
-pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
-```
+This npm package holds the MCP server and the skill, so Pi downloads nothing when
+a session starts. Its [page in Pi's gallery](https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner)
+shows what to ask. To follow this repository instead of npm, use
+`pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`, and the
+same address with `pi remove`.
 
 Step by step:
 [QR codes in Pi](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/pi-agent),
@@ -718,7 +726,7 @@ The commands above take the current release. To stay on one, add its tag from th
 | Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.7` in the marketplace command, in quotes |
 | Codex | `--ref v0.3.7` after the marketplace name |
 | Gemini CLI | `--ref v0.3.7` after the address |
-| Pi | `…/qrcode-barcode-scanner-plugin@v0.3.7` |
+| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0` |
 | OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.7` |
 | A Git clone | `git clone --branch v0.3.7 …` |
 
@@ -740,7 +748,7 @@ command becomes
 | Junie | `/extensions`, then Remove in the Installed tab |
 | Antigravity | `agy plugin uninstall qrcode-barcode-scanner` |
 | goose | Delete `~/.agents/plugins/qrcode-barcode-scanner` and its entry under `plugins:` in `~/.config/goose/config.yaml` |
-| Pi | `pi remove git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin` |
+| Pi | `pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | OpenCode 2 | `opencode plugin remove github:qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Devin | `devin plugins remove qrcode-barcode-scanner` |
 | Factory | `droid plugin uninstall qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scope user` |
