@@ -1377,7 +1377,7 @@ mod tests {
         // GTIN, and an ordinary one. The last column is the scope of the same twelve digits in a
         // UPC-A: Tables 1-4 and 1-6 give U.P.C. Prefixes 001 to 007 to companies.
         let company = Some(RestrictedCirculation::Company);
-        for (upce, upca, scope, upca_scope) in [
+        for (symbol, number, scope, scope_in_upc_a) in [
             ("00100052", "001000000052", company, None),
             ("00799997", "007999000097", company, None),
             ("00110004", "001000001004", company, None),
@@ -1390,8 +1390,8 @@ mod tests {
             ("04252614", "042100005264", None, None),
         ] {
             for (digits, symbology, scope) in [
-                (upce, Symbology::UpcE, scope),
-                (upca, Symbology::UpcA, upca_scope),
+                (symbol, Symbology::UpcE, scope),
+                (number, Symbology::UpcA, scope_in_upc_a),
             ] {
                 let payload = classify_retail_gtin(digits, symbology);
                 let Payload::Gs1 {
@@ -1406,11 +1406,11 @@ mod tests {
                     panic!("{digits}: {payload:?}");
                 };
                 assert!(conformant, "{digits}: {issues:?}");
-                assert_eq!(gtin, Some(format!("00{upca}")), "{digits}");
+                assert_eq!(gtin, Some(format!("00{number}")), "{digits}");
                 assert_eq!(restricted_circulation, scope, "{digits} in {symbology:?}");
                 let expected_link = scope
                     .is_none()
-                    .then(|| format!("https://id.gs1.org/01/00{upca}"));
+                    .then(|| format!("https://id.gs1.org/01/00{number}"));
                 assert_eq!(digital_link, expected_link, "{digits} in {symbology:?}");
             }
         }

@@ -753,11 +753,12 @@ fn a_made_to_order_variation_goes_only_with_indicator_digit_9() {
     );
     // a GTIN that is no GTIN is left to the checks of its value, which say what is wrong
     let parsed = parse_element_string("010952012345678X242123");
-    assert!(!parsed.issues.is_empty());
-    assert!(
-        !parsed.issues.iter().any(|issue| issue.contains("(242)")),
-        "{:?}",
-        parsed.issues
+    assert_eq!(
+        parsed.issues,
+        [
+            "AI (01) value '0952012345678X': a non-digit character was found where a digit is \
+             expected (GS1 Barcode Syntax Tests: csetnumeric)"
+        ]
     );
     // the same rule over the elements of a Digital Link
     let dl = parse_digital_link("https://example.com/01/09520123456788?242=123", false)

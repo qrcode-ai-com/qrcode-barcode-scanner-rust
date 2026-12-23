@@ -350,25 +350,29 @@ mod tests {
         // velocity codes; and the 500 codes of Figure 7-16 below the second range
         let (mut lac, mut rzsc, mut below, mut velocity) = (0, 0, 0, 0);
         for data in 0..1_000_000_u32 {
-            let upce = format!("0{data:06}0");
-            let upca = crate::expand_upce_to_upca(&upce).unwrap();
-            if !is_company_upce(upce.as_bytes()) {
-                assert_eq!(upce_range(&upce), range(&upca), "{upce}");
+            let symbol = format!("0{data:06}0");
+            let number = crate::expand_upce_to_upca(&symbol).unwrap();
+            if !is_company_upce(symbol.as_bytes()) {
+                assert_eq!(upce_range(&symbol), range(&number), "{symbol}");
                 continue;
             }
-            assert_eq!(upce_range(&upce), Some(RestrictedWithinCompany), "{upce}");
+            assert_eq!(
+                upce_range(&symbol),
+                Some(RestrictedWithinCompany),
+                "{symbol}"
+            );
             // position 6, then the U.P.C. Company Prefix and the item reference of the
             // expansion. By position, because 25 numbers have two compressed forms:
             // 00100050 and 00100500 are both 00100000005
             let position_6 = data % 10;
-            let prefix: u32 = upca[..6].parse().unwrap();
-            let rest: u32 = upca[6..11].parse().unwrap();
+            let prefix: u32 = number[..6].parse().unwrap();
+            let rest: u32 = number[6..11].parse().unwrap();
             match (position_6, prefix, rest) {
                 (5..=9, 1000..=7999, 5..=9) => lac += 1,
                 (0, 1000 | 2000 | 3000 | 4000 | 5000, 100..=999) => rzsc += 1,
                 (0, 1000 | 2000 | 3000 | 4000 | 5000, 0..=99) => below += 1,
                 (0, 0, 0..=999) => velocity += 1,
-                _ => panic!("{upce} is {upca}: outside Figure 2-1"),
+                _ => panic!("{symbol} is {number}: outside Figure 2-1"),
             }
         }
         assert_eq!((lac, rzsc, below, velocity), (35_000, 4_500, 500, 1_000));

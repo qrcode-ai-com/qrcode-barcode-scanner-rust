@@ -729,7 +729,7 @@ fn unescaped_signs(entry: &AiEntry, raw: &str, place: Place) -> Option<Issue> {
             signs.push(sign);
         }
     }
-    let mut named: Vec<String> = signs
+    let named: Vec<String> = signs
         .iter()
         .map(|sign| {
             let mut escape = String::new();
@@ -737,16 +737,16 @@ fn unescaped_signs(entry: &AiEntry, raw: &str, place: Place) -> Option<Issue> {
             format!("'{sign}' as '{escape}'")
         })
         .collect();
-    let last = named.pop()?;
-    let list = if named.is_empty() {
-        last
+    let (last, others) = named.split_last()?;
+    let escapes = if others.is_empty() {
+        last.clone()
     } else {
-        format!("{} and {last}", named.join(", "))
+        format!("{} and {last}", others.join(", "))
     };
     Some(Issue::new(
         IssueCode::DlUnescapedSign,
         format!(
-            "AI ({}) value '{raw}': the URI must percent-encode {list}",
+            "AI ({}) value '{raw}': the URI must percent-encode {escapes}",
             entry.ai()
         ),
     ))

@@ -3,8 +3,8 @@
 
 use crate::assoc::UNSTATED_REQUIREMENTS;
 use crate::dict::{
-    AiEntry, Component, Cset, DICTIONARY_RELEASE, ai_length_for_prefix, entries, lookup,
-    lookup_prefix, predefined_total_length, token_matches,
+    AiEntry, Component, Cset, DICTIONARY_RELEASE, Requirement, ai_length_for_prefix, entries,
+    lookup, lookup_prefix, predefined_total_length, token_matches,
 };
 use crate::dict_generated::ENTRY_LINES;
 use crate::lint::Linter;
@@ -172,7 +172,7 @@ fn the_dictionary_still_leaves_out_what_the_parser_adds() {
         entry
             .requirements()
             .iter()
-            .flat_map(|requirement| requirement.alternatives())
+            .flat_map(Requirement::alternatives)
             .any(|group| group.contains(&"01"))
     };
     let of = |token: &str| -> Vec<&AiEntry> {
