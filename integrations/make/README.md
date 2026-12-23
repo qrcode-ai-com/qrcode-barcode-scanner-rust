@@ -1,15 +1,15 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-make-dark.gif?v=7b09e6e3dca5">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-make-light.gif?v=0a3a7aaf8881" alt="QR Code &amp; Barcode Scanner for Make: the Make logo, the Scan an Image module with its connection and output bundle, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-make-dark.gif?v=ab0e691d0628">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-make-light.gif?v=10b29a63903a" alt="QR Code &amp; Barcode Scanner for Make: the Make logo, the Scan an Image module with its connection and output bundle, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
 
 # QR Code & Barcode Scanner · Make app 0.1.0
 
-This Make custom app adds one module to your scenarios, Scan an Image, under the QR Code AI name. It sends an image file from an earlier module to a scan service that you run, and returns every QR code and barcode the open-source scanner engine reads in it: the number of codes, each code's format, its text and its exact bytes. The connection holds the base URL of your service. Version 0.1.0 is source in this folder, checked and tested on each change. It is not in Make's app directory, and no hosted scan service exists for it: a scenario can use it only in a Make organization where its owner has deployed it, with a scan service of their own.
+This Make custom app adds one module to your scenarios, Scan an Image, under the QR Code AI name. It sends an image file from an earlier module to a scan service that you run, and returns every QR code and barcode the open-source scanner engine reads in it: the number of codes, each code's format, its text and its exact bytes. The connection holds the base URL of your service. Version 0.1.0 is source in this folder, checked and tested on each change. It is not in Make's app directory, and no hosted scan service exists for it: a scenario can use it only in a Make organization where its owner has deployed it, with a scan service of their own. With Make's Enterprise plan you need neither: [run the scanner inside Make](#without-a-server-on-the-enterprise-plan).
 
 You can try the same engine in a browser first. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads a QR code image, and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) reads a barcode label. The [QR code scanner guide for Make](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/make) and the [barcode scanner guide for Make](https://qrcode-ai.com/en-US/barcode-scanner/integrations/make) explain this module for each kind of code. To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
@@ -28,6 +28,36 @@ An image can hold several codes of different kinds; each one comes back once, in
 ## The scan service
 
 The module does not read the image itself. It calls the scanner's HTTP service, which runs the same engine on a server: `POST /scan` reads the image in the request body and answers with the scanner's JSON report, and `GET /healthz` answers once the engine is loaded. The service has no authentication of its own, so put it on a network or behind a gateway you control before a Make scenario reaches it. Its image 0.1.7 is public: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, and [its README](../../distribution/http/README.md) shows how to run it. No hosted scan service exists for this app, so it calls the one you run.
+
+## Without a server, on the Enterprise plan
+
+Make's own [Make Code](https://apps.make.com/code) app runs JavaScript inside a scenario, and on the Enterprise plan it installs packages from npm. The scanner is one of them, so the picture is read inside Make and no service is needed.
+
+1. After the module that gives the file, add **Make Code › Run code** and choose **JavaScript**.
+2. Under **Input**, add a variable named `image` with the value `{{base64(1.data)}}`, where `1.data` is the **Data** of the file module.
+3. Under **Additional Dependencies**, add `@qrcode-ai-com/qrcode-barcode-scanner`.
+4. Paste this code:
+
+```js
+const { scan } = require('@qrcode-ai-com/qrcode-barcode-scanner');
+
+const report = await scan(Buffer.from(input.image, 'base64'), { profile: 'full' });
+return report.detections.map((code) => ({ format: code.symbology, text: code.content.text }));
+```
+
+For this [photo of a market table](../../docs/assets/scenes/market.jpg) the code returns:
+
+```json
+[
+  { "format": "qr_code", "text": "https://qrcode-ai.com" },
+  { "format": "data_matrix", "text": "CRATE-07" },
+  { "format": "aztec", "text": "PAID 14.50" },
+  { "format": "ean13", "text": "2400612002405" },
+  { "format": "code128", "text": "48120612" }
+]
+```
+
+A picture without a code returns an empty list, and a file that is not an image stops the module with an error. The code and its results were checked on 23 December 2026 with the scanner 0.14.1 and Node.js 20.19.4, the version Make Code names, on a computer and not in a Make scenario. Make bills Make Code by the second.
 
 ## Use
 
@@ -113,21 +143,21 @@ The [integration workflow](../../.github/workflows/integration-make.yml) runs th
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both codes come back in the same bundle, each with its format, its exact text and the place where the engine measured it.
+The picture is a recorded scan of a parcel that holds a QR code and a Code 128 barcode. Both codes come back in the same bundle, each with its format, its exact text and the place where the engine measured it.
 
 ## What it reads
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -145,7 +175,7 @@ The same engine also runs inside an [n8n community node](../n8n/README.md), a [N
 
 ## Licensing
 
-The app's own files are MIT, in [LICENSE](LICENSE). The app holds no engine code: the scan service runs the engine, under the license of the engine version it ships. The tests use the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, under its license `MIT AND Apache-2.0`, and download Make's JSON schemas from the Apps Editor repository, under its own license; neither is part of the app. [LISTING.md](LISTING.md) holds the values and the steps for deploying the app to Make.
+The app's own files are MIT, in [LICENSE](LICENSE). The app holds no engine code: the scan service runs the engine, under the license of the engine version it ships. The tests use the published `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, under its license `MIT AND Apache-2.0`, and download Make's JSON schemas from the Apps Editor repository, under its own license; neither is part of the app. [LISTING.md](LISTING.md) holds the values and the steps for deploying the app to Make.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

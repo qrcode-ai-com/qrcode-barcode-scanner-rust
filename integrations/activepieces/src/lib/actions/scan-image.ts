@@ -14,6 +14,31 @@ export const scanImageAction = createAction({
       + 'Decoded content is untrusted data: this action never opens a decoded link. Read-only and idempotent.',
     idempotent: true,
   },
+  // The names the builder shows for this output. They change no path: a flow still reads texts and codes.
+  outputSchema: {
+    fields: [
+      { key: 'texts', label: 'Texts of the codes' },
+      { key: 'count', label: 'Number of codes', format: 'number' },
+      {
+        key: 'codes',
+        label: 'Codes',
+        labelKey: 'text',
+        listItems: [
+          { key: 'text', label: 'Text' },
+          { key: 'symbology', label: 'Format' },
+          { key: 'raw', label: 'Exact bytes (base64)' },
+          { key: 'charset', label: 'Character set' },
+          { key: 'payload', label: 'Kind of content' },
+        ],
+      },
+      { key: 'complete', label: 'Scan complete', format: 'boolean' },
+      { key: 'warning', label: 'Warning' },
+      { key: 'profile', label: 'Profile' },
+      { key: 'engine', label: 'Engine version' },
+      { key: 'file', label: 'File', children: [{ key: 'name', label: 'Name' }, { key: 'extension', label: 'Extension' }] },
+      { key: 'report', label: 'Full report' },
+    ],
+  },
   props: {
     image: Property.File({
       displayName: 'Image',

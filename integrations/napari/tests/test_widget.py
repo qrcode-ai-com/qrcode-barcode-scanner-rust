@@ -205,13 +205,23 @@ def test_napari_discovers_the_installed_manifest():
     manifest = PluginManifest.from_distribution("napari-qrcode-barcode-scanner")
     source = PluginManifest.from_file(PLUGIN_ROOT / "src/napari_qrcode_barcode_scanner/napari.yaml")
     assert manifest.name == source.name == "napari-qrcode-barcode-scanner"
-    assert manifest.package_version == plugin.__version__ == "0.1.6"
+    assert manifest.package_version == plugin.__version__ == "0.1.7"
     [command] = manifest.contributions.commands
     assert command.python_name == "napari_qrcode_barcode_scanner._widget:scan_codes"
     assert import_python_name(command.python_name) is plugin.scan_codes
     [widget] = manifest.contributions.widgets
     assert widget.autogenerate and widget.command == command.id
     assert [str(category) for category in manifest.categories] == ["Measurement", "Utilities"]
+
+
+def test_the_samples_are_pictures_of_the_repository_at_a_fixed_commit():
+    """File, Open Sample: each address names a picture this repository holds, at a commit that stays."""
+    manifest = PluginManifest.from_file(PLUGIN_ROOT / "src/napari_qrcode_barcode_scanner/napari.yaml")
+    samples = {sample.key: sample.uri for sample in manifest.contributions.sample_data}
+    assert list(samples) == ["parcel", "market"]
+    for key, uri in samples.items():
+        assert re.fullmatch(r"https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
+                            rf"[0-9a-f]{{40}}/docs/assets/scenes/{key}\.jpg", uri), uri
 
 
 def test_the_generated_gui_has_a_layer_picker_a_profile_menu_and_a_bounded_budget():

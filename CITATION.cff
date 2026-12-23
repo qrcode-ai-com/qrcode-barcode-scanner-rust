@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this software in your research, please cite it as below.
+type: software
+title: QR Code & Barcode Scanner
+abstract: >-
+  An open-source engine that reads QR codes, barcodes and other 2D codes from images and camera
+  frames, on the device, for Rust, Node.js, the browser, Python, .NET, Go, PHP, Swift, Kotlin,
+  Flutter and the command line.
+authors:
+  - given-names: Thibaut
+    family-names: Mélen
+  - given-names: Nicolas
+    family-names: Cella
+repository-code: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
+url: https://qrcode-ai.com/en-US/qr-code-scanner
+license: MIT
+keywords:
+  - QR code
+  - barcode
+  - Data Matrix
+  - image processing
+  - Rust

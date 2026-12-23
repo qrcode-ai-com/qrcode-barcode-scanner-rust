@@ -3,6 +3,7 @@
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Utility"],
+	"alias": ["QR reader", "barcode reader", "scan image", "decode", "EAN", "UPC", "GS1", "Data Matrix", "Code 128", "Code 39", "PDF417", "Aztec"],
 	"resources": {
 		"primaryDocumentation": [
 			{

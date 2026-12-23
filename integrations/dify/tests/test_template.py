@@ -1,13 +1,58 @@
 """The template draft is consistent with the plugin it uses. Not a Dify import: that remains to do."""
+import hashlib
+
+import pytest
 import yaml
 
 from conftest import PLUGIN_ROOT
 
 TEMPLATE = PLUGIN_ROOT / "template" / "qr-and-barcode-reader.yml"
+# Dify asks for one template per language: the same workflow with its texts translated.
+TRANSLATED = {"zh_Hans": "qr-and-barcode-reader.zh-Hans.yml", "ja_JP": "qr-and-barcode-reader.ja.yml"}
+TEXTS = {"name", "description", "title", "desc", "label", "tool_label"}
 
 
-def load():
-    return yaml.safe_load(TEMPLATE.read_text())
+def load(path=TEMPLATE):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def without_texts(node):
+    """The workflow without what a person reads, and the texts removed from it."""
+    if isinstance(node, dict):
+        return {key: "" if key in TEXTS else without_texts(value) for key, value in node.items()}
+    if isinstance(node, list):
+        return [without_texts(value) for value in node]
+    return node
+
+
+def texts(node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in TEXTS:
+                yield value
+            else:
+                yield from texts(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from texts(value)
+
+
+@pytest.mark.parametrize("language, name", TRANSLATED.items())
+def test_a_translated_template_is_the_same_workflow(language, name):
+    english, translated = load(), load(TEMPLATE.with_name(name))
+    assert without_texts(translated) == without_texts(english)
+    assert set(filter(None, texts(translated))).isdisjoint(filter(None, texts(english)))
+    # The node carries the name the plugin gives its tool in that language.
+    tool = yaml.safe_load((PLUGIN_ROOT / "tools/scan_image.yaml").read_text(encoding="utf-8"))
+    [node] = [n["data"] for n in translated["workflow"]["graph"]["nodes"] if n["data"]["type"] == "tool"]
+    assert node["title"] == node["tool_label"] == tool["identity"]["label"][language]
+
+
+def test_the_listing_names_the_committed_files():
+    listing = TEMPLATE.with_name("LISTING.md").read_text(encoding="utf-8")
+    for name in (TEMPLATE.name, *TRANSLATED.values()):
+        digest = hashlib.sha256(TEMPLATE.with_name(name).read_bytes()).hexdigest()
+        assert f"[{name}]({name})" in listing and digest in listing, name
 
 
 def test_the_draft_is_a_workflow_app_with_no_model():

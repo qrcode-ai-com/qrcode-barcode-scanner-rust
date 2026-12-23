@@ -1,4 +1,5 @@
-// The catalogs of _locales/ and the region each one stands for (null: no page in that language),
+// The catalogs of _locales/ and the region whose pages each one links (null: no page in that
+// language). Australian English takes the British pages, Latin American Spanish the Mexican ones.
 // then the pages of qrcode-ai.com in each region. Every address answers 200, in its own language.
 export const regions = {
   "am": null,
@@ -13,7 +14,7 @@ export const regions = {
   "da": "da-DK",
   "nl": "nl-NL",
   "en": "en-US",
-  "en_AU": null,
+  "en_AU": "en-GB",
   "en_GB": "en-GB",
   "en_US": "en-US",
   "et": null,
@@ -48,7 +49,7 @@ export const regions = {
   "sk": "sk-SK",
   "sl": "sl-SI",
   "es": "es-ES",
-  "es_419": null,
+  "es_419": "es-MX",
   "sv": "sv-SE",
   "ta": "ta-IN",
   "te": null,

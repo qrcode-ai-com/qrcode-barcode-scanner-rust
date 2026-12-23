@@ -46,16 +46,30 @@ def start():
 
 
 def upload(app, name, data, mime="image/png", budget=0):
-    app.radio[0].set_value("Upload an image").run()
+    app.button(key="upload").click().run()
     app.number_input[0].set_value(budget)
     app.file_uploader[0].set_value((name, data, mime)).run()
     assert not app.exception, app.exception
     return app
 
 
-def table(app):
-    [frame] = app.dataframe
-    return frame.value.to_dict("records")
+def report_of(app):
+    return json.loads(app.json[0].value)
+
+
+def cards(app):
+    """What the page shows for each code: (number and format, exact text), read from its cards."""
+    found = [element.value for element in app.markdown if element.value.startswith(":violet-badge[")]
+    texts = [element.value for element in app.code]
+    return list(zip(found, texts, strict=False))
+
+
+def rows(app):
+    """The codes of the report, after a check that the page shows each one, numbered, with its exact text."""
+    listed = scan_view.rows(report_of(app))
+    assert cards(app) == [(f":violet-badge[{number}] **{scan_view.title(row)}**", row["Text"])
+                          for number, row in enumerate(listed, 1)]
+    return listed
 
 
 def images(app):
@@ -64,9 +78,9 @@ def images(app):
 
 
 def scan_images(app):
-    """The images the scan drew: every image that is not one of the README's pictures."""
+    """The images the scan drew: neither a thumbnail of a sample nor one of the README's pictures."""
     pictures = {item.light for item in PICTURES} | {item.dark for item in PICTURES}
-    return [url for url in images(app) if url not in pictures]
+    return [url for url in images(app)[len(scan_view.SAMPLES):] if url not in pictures]
 
 
 def assert_about_section(app):
@@ -96,18 +110,19 @@ def test_the_first_visit_scans_the_sample_with_the_fast_profile():
     app = start()
     assert app.title[0].value == "Scan a QR code or barcode"
     # The scan is the first thing on the page: a phone shows both codes without scrolling.
-    kinds = [element.type for element in app.main.children.values()]
-    assert kinds[:4] == ["title", "markdown", "radio", "flex_container"] and kinds.index("divider") > 4, kinds
+    order = [element.type for element in app.main if element.type in ("title", "button", "success", "tab", "divider")]
+    samples = len(scan_view.SAMPLES)
+    assert order[:samples + 3] == ["title", *["button"] * (samples + 1), "success"], order
     assert_about_section(app)
-    assert app.radio[0].options == [*scan_view.SAMPLES, "Upload an image"]
-    assert app.radio[0].value == "QR code and barcode" and app.selectbox[0].value == "fast"
+    assert [button.label for button in app.button] == [*scan_view.SAMPLES, "Upload an image"]
+    assert app.session_state.source == "Parcel" and app.selectbox[0].value == "fast"
     assert app.number_input[0].value == 0
-    assert app.success[0].value == "2 codes found in mixed-code128-qr.png."
-    assert table(app) == [{"Format": "qr_code", "Text": QR, "Kind": "url"},
-                          {"Format": "code128", "Text": CODE128, "Kind": "text"}]
+    assert app.success[0].value == "2 codes found in parcel.jpg."
+    assert rows(app) == [{"Format": "qr_code", "Text": QR, "Kind": "url"},
+                         {"Format": "code128", "Text": CODE128, "Kind": "text"}]
     assert len(scan_images(app)) == 1
     # The app must never call the right result of its own sample incomplete.
-    assert not app.warning and not json.loads(app.json[0].value)["trace"]["budget_exhausted"]
+    assert not app.warning and not report_of(app)["trace"]["budget_exhausted"]
     # Where the scan runs, said under the result: on Community Cloud, a Streamlit server.
     [note] = [caption.value for caption in app.caption if "Streamlit Community Cloud" in caption.value]
     assert ENGINE_VERSION in note and "a Streamlit server in the United States" in note
@@ -115,22 +130,84 @@ def test_the_first_visit_scans_the_sample_with_the_fast_profile():
     assert download.label == "Download the report (JSON)"
 
 
-@pytest.mark.parametrize("sample, row", [
-    ("Wi-Fi QR code", {"Format": "qr_code", "Text": "WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;", "Kind": "wifi"}),
-    ("Product barcode", {"Format": "ean13", "Text": "9506000134352", "Kind": "gs1"})])
-def test_the_other_samples_give_their_one_code(sample, row):
+@pytest.mark.parametrize("label", [label for label in scan_view.SAMPLES if label != "No code"])
+def test_each_sample_gives_the_codes_its_scene_declares(label):
+    """scenes.json beside the pictures states what each one holds."""
+    item = scan_view.SAMPLES[label]
+    [scene] = [scene for scene in json.loads(scan_view.sample("scenes.json"))["scenes"] if scene["name"] == item.name]
     app = start()
-    app.radio[0].set_value(sample).run()
-    assert not app.exception and table(app) == [row] and not app.warning
-    assert app.success[0].value.startswith("1 code found in ")
+    app.button(key=f"sample-{item.name}").click().run()
+    assert not app.exception and not app.warning
+    assert sorted((row["Format"], row["Text"]) for row in rows(app)) == sorted(
+        (code["symbology"], code["text"]) for code in scene["codes"])
+    count = len(scene["codes"])
+    assert app.success[0].value == f"{count} code{'' if count == 1 else 's'} found in {item.file}."
+    assert len(scan_images(app)) == 1
+
+
+def test_the_picture_without_a_code_says_so_and_links_the_guide():
+    app = start()
+    app.button(key="sample-coffee-without-code").click().run()
+    assert not app.exception and not app.success and not rows(app)
+    assert [warning.value for warning in app.warning] == [
+        "No QR code or barcode found in coffee-without-code.jpg."]
+    assert [element.value for element in app.markdown].count(page.NOTHING_FOUND) == 1
+    assert len(scan_images(app)) == 1
+
+
+def test_decoded_fields_are_shown_as_plain_text():
+    app = start()
+    assert not app.text
+    app.button(key="sample-skincare").click().run()
+    assert [element.value for element in app.text] == ["Product number (GTIN): 09506000134352\nBatch: AB12"]
+
+
+def test_a_wifi_code_gives_its_network_and_password():
+    """No sample holds a Wi-Fi network: the card of the README pictures does."""
+    card = scan_view.ASSETS / "readme" / "objects" / "wifi-card.jpg"
+    [detection] = scan_view.scan(card.read_bytes(), "full", 0)["detections"]
+    assert scan_view.fields(detection) == [
+        ("Network", "Cafe Guest"), ("Password", "flat-white-26"), ("Security", "WPA")]
+
+
+def test_text_from_a_code_reaches_the_page_through_st_code_and_st_text_only():
+    """A code that holds Markdown must put no link and no picture on the page."""
+    hostile = "![x](https://example.com/x.png)"
+    detection = {"symbology": "qr_code", "content": {"text": hostile},
+                 "payload": {"kind": "wifi", "ssid": hostile, "password": hostile, "security": "WPA"}}
+    [row] = scan_view.rows({"detections": [detection]})
+    assert hostile not in scan_view.title(row)
+    assert ("Network", hostile) in scan_view.fields(detection)
+    source = (APP / "streamlit_app.py").read_text()
+    body = source[source.index("def code_cards"):source.index("def python_code")]
+    assert re.findall(r"st\.(\w+)\([^)]*(?:Text|value)", body) == ["code", "text"]
+
+
+def test_the_marked_image_still_holds_its_codes():
+    """The marks lie on the picture, outside the codes: a scan of the marked image reads them again."""
+    for item in scan_view.SAMPLES.values():
+        data = scan_view.sample(item.file, item.folder)
+        report = scan_view.scan(data, "full", 0)
+        again = scan_view.scan(scan_view.marked(data, report), "full", 0)
+        texts = [sorted(row["Text"] for row in scan_view.rows(one)) for one in (report, again)]
+        assert texts[0] == texts[1], item.name
+
+
+def test_the_python_code_is_the_scan_the_page_made(tmp_path, monkeypatch, capsys):
+    app = start()
+    [code] = [element.value for element in app.code if element.value.startswith("import ")]
+    (tmp_path / "parcel.jpg").write_bytes(scan_view.sample("parcel.jpg"))
+    monkeypatch.chdir(tmp_path)
+    exec(compile(code, "shown", "exec"), {})  # noqa: S102 - the page's own text
+    assert capsys.readouterr().out == f"qr_code {QR}\ncode128 {CODE128}\n"
 
 
 def test_a_samples_only_page_takes_no_upload(monkeypatch):
     """The mode for a host whose terms exclude the images of visitors: one environment variable."""
     monkeypatch.setenv("QRSCAN_SAMPLE_ONLY", "1")
     app = start()
-    assert app.radio[0].options == list(scan_view.SAMPLES) and not app.file_uploader
-    assert [row["Text"] for row in table(app)] == [QR, CODE128]
+    assert [button.label for button in app.button] == list(scan_view.SAMPLES) and not app.file_uploader
+    assert [row["Text"] for row in rows(app)] == [QR, CODE128]
     [sentence] = [element.value for element in app.markdown if element.value.startswith("This page scans its samples")]
     assert "https://qrcode-ai.com/en-US/qr-code-scanner)" in sentence
     assert_about_section(app)
@@ -142,7 +219,7 @@ def test_an_uploaded_mixed_image_gives_both_codes_in_each_profile(mixed_bytes, p
     app.selectbox[0].set_value(profile)
     upload(app, "label.png", mixed_bytes)
     assert app.success[0].value == "2 codes found in label.png."
-    assert [row["Text"] for row in table(app)] == [QR, CODE128]
+    assert [row["Text"] for row in rows(app)] == [QR, CODE128]
     report = kit.assert_mixed(json.loads(app.json[0].value), profile, ENGINE_VERSION)
     direct = qrcode_barcode_scanner.scan(mixed_bytes, profile, budget_ms=0)
     assert report["detections"] == json.loads(json.dumps(direct["detections"]))
@@ -150,10 +227,10 @@ def test_an_uploaded_mixed_image_gives_both_codes_in_each_profile(mixed_bytes, p
 
 def test_the_upload_view_waits_for_a_file_and_names_the_limit():
     app = start()
-    app.radio[0].set_value("Upload an image").run()
+    app.button(key="upload").click().run()
     [uploader] = app.file_uploader
     assert uploader.allowed_type == [".png", ".jpg", ".jpeg", ".webp", ".gif"]
-    assert app.info[0].value == "Choose an image to scan." and not app.success and not app.dataframe
+    assert app.info[0].value == "Choose an image to scan." and not app.success and not cards(app)
     assert app.number_input[0].value == scan_view.UPLOAD_BUDGET_MS == 10_000
     # The section below the scanner is there before any file is chosen.
     assert_about_section(app)
@@ -161,7 +238,7 @@ def test_the_upload_view_waits_for_a_file_and_names_the_limit():
 
 def test_an_image_without_code_and_a_file_that_is_no_image(tmp_path):
     app = upload(start(), "blank.png", png(64, 48))
-    assert app.warning[0].value == "No QR code or barcode found in blank.png." and not app.dataframe
+    assert app.warning[0].value == "No QR code or barcode found in blank.png." and not app.success
     app = upload(start(), "notes.png", b"this is not an image")
     assert "[QRS-001]" in app.error[0].value and not scan_images(app)
     assert_about_section(app)
@@ -209,7 +286,9 @@ def test_the_requirements_pin_the_published_engine():
 def test_the_config_beside_the_app_matches_its_limits():
     """Community Cloud reads .streamlit/config.toml beside the entrypoint; it must hold the app's limit."""
     config = tomllib.loads((APP / ".streamlit" / "config.toml").read_text())
+    theme = config.pop("theme")
     assert config == {"server": {"maxUploadSize": 8}, "browser": {"gatherUsageStats": False}}
+    assert set(theme["light"]) == set(theme["dark"]), "a light and a dark theme with the same colours named"
     assert config["server"]["maxUploadSize"] * 1024 * 1024 == scan_view.MAX_BYTES
     assert not (APP.parents[1] / ".streamlit").exists(), "a root config would be read by every app"
 

@@ -1,51 +1,51 @@
 # Cursor · official plugin marketplace (round2-3)
 
-State on 2026-12-22: the application is ready, not sent. Sending it accepts Cursor's Publisher Terms, which the owner reads first.
+State on 2026-12-22: the application was sent at 23:32 UTC. The form answered "Thanks for applying,
+we have received your submission." Cursor answers from `marketplace-publishing@cursor.com`.
 
-The values below name plugin `v0.3.7`, commit
-`b0148de45360e0eb8f9841a3b36775c17bb6381a`: MCP server 0.4.0, skill 0.2.6, engine 0.14.0.
-For a later release, take its tag and commit from
+It names plugin `v0.3.7`, commit `b0148de45360e0eb8f9841a3b36775c17bb6381a`: MCP server 0.4.0, skill
+0.2.6, engine 0.14.0. For a later release, take its tag and commit from
 `git ls-remote https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`.
 
-## Live route
+## How the marketplace works
 
-| Read (UTC) | URL | HTTP | Finding |
-| --- | --- | --- | --- |
-| 2026-11-21 07:21:04 | https://cursor.com/marketplace | 200 | Official plugins only; the scanner is not listed |
-| 2026-11-21 08:19:36 | https://cursor.com/marketplace/publish | 200 | "Sign in to apply. You need to be signed in to submit a plugin publisher application." |
-| 2026-11-21 08:20:07 | https://cursor.com/docs/plugins.md | 200 | "Plugins are distributed as Git repositories and submitted through the Cursor team. Every plugin is manually reviewed before it's listed." |
+Read on 2026-12-22. Cursor's documentation now lives at docs.grok.com and calls the editor Grok Build;
+the marketplace is still at https://cursor.com/marketplace.
 
-Mechanism: a plugin publisher application, filled in after signing in to cursor.com. Cursor loads the Agent Plugins
-format and its own `.cursor-plugin/plugin.json`; it does not expand `${PLUGIN_ROOT}` in `mcp.json`.
+- [Every plugin is reviewed by hand](https://docs.grok.com/build/agents-window/help/security-and-privacy/marketplace-security),
+  and so is every update: a new release of ours changes nothing in the marketplace until Cursor
+  approves it. No review time is published.
+- The marketplace holds 801 plugins. Two are close to ours: Scandit helps developers integrate a paid
+  scanner SDK, and QRStuff makes QR codes. None reads the codes of a picture.
+- A card shows `displayName`, `description`, `logo` and the publisher. The manifest gives
+  `displayName` from plugin 0.3.8.
 
-## What exists
-
-- The plugin repository `qrcode-ai-com/qrcode-barcode-scanner-plugin` (public, MIT) has
-  `.cursor-plugin/plugin.json`, `mcp.json`, `rules/qrcode-barcode-scanner.mdc`, the skill and
-  `assets/logo.svg`.
-- The MCP server entry uses no `${PLUGIN_ROOT}` variable, so the Cursor limitation above does not
-  apply.
-- The engine CI checks the manifests against their schemas and starts the MCP server from each
-  client configuration on every change.
-
-## Submission
-
-Values to reuse in the application, all taken from the manifests:
+## Values
 
 | Field | Value |
 | --- | --- |
-| Publisher | QR Code AI |
-| Publisher website | https://qrcode-ai.com/ |
+| Publisher | QR Code AI, handle `qrcode-ai-com` |
+| Publisher website | https://qrcode-ai.com/en-US |
 | Plugin name | `qrcode-barcode-scanner` |
 | Display name | QR Code & Barcode Scanner |
 | Repository | https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin |
-| Description | Read QR codes and barcodes in local images with the QR Code & Barcode Scanner skill and its pinned local MCP server. |
+| Description | QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account. |
 | License | MIT for the plugin and its MCP server; the engine is `MIT AND Apache-2.0` |
 | Support | https://qrcode-ai-com.github.io/support/ |
 
-Fields that ask for a contact person or address are the owner's to fill in.
+## What the publisher terms ask of us
 
-## The owner's next action
+From the [Marketplace Publisher Terms](https://cursor.com/marketplace-publisher-terms) of 6 May 2026:
 
-Open https://cursor.com/marketplace/publish, check the prefilled application, read the Publisher
-Terms and submit. Cursor's team reviews it by hand.
+- The plugin stays free for its users (3.1) and holds no GPL, AGPL or LGPL component (3.3).
+- We keep it working and secure, and answer its users ourselves (4.1 and 4.4).
+- A security problem in the plugin is reported promptly to `legal@cursor.com` (4.3).
+- Our texts name the product "Cursor", with no variation such as "Cursor AI" (4.6).
+- We pay for claims that arise from the plugin (8.1). Cursor's own liability stops at 100 dollars (10.2).
+- Disputes go to arbitration. A publisher can refuse this by email, within the time the terms give (11.1).
+
+## Next
+
+1. Cursor answers by email. The owner reads it, and an agent prepares any correction.
+2. After approval, check the card signed out: name, description, logo, and the commit it installs.
+3. At each release, ask Cursor to review the update.

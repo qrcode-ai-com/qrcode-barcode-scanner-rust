@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-dark.gif?v=74f967bc6d23">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=1ab06a2a50e5" alt="QR Code &amp; Barcode Scanner for the browser: the JavaScript and TypeScript logo, the quick start in the page, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-dark.gif?v=839960ad32d4">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-light.gif?v=a189da0eb57d" alt="QR Code &amp; Barcode Scanner for the browser: the JavaScript and TypeScript logo, the quick start in the page, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -11,11 +11,14 @@
 
 A small web page that reads every QR code and barcode in an image, in the browser. The image stays on the device. Copy this folder to start your own scanner page: it runs the published npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1) 0.14.1 in a worker.
 
-**[Open the page](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)** and press **Scan the sample**, or open the code and the page side by side:
+**[Open the page](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)**: it scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. To see the code and the page side by side:
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner)
 
-![The page after a scan: a QR code and a Code 128 barcode in one image, each outlined, and the two values read, https://qrc-ai.com/76xMa and STOCK-4827](public/preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">
+  <img src="public/preview.png" alt="The page after a scan: a yellow parcel whose QR code and Code 128 barcode are outlined, a card for each value read, https://qrc-ai.com/76xMa and STOCK-4827, and a row of other pictures to scan" width="960">
+</picture>
 
 StackBlitz needs no account. The same page also runs as a [Hugging Face Space](https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner).
 
@@ -65,11 +68,11 @@ How do I add an image scanner to a Vite project and keep the page responsive? Th
 
 | Input | Outcome |
 | --- | --- |
-| The sample | Two codes: the QR code `https://qrc-ai.com/76xMa` and the Code 128 barcode `STOCK-4827`, each outlined on the image. |
-| An image without a code | "No code found". This is a valid result, not an error. |
+| The parcel picture | Two codes: the QR code `https://qrc-ai.com/76xMa` and the Code 128 barcode `STOCK-4827`, each outlined on the image. |
+| An image without a code | "No code found", with what to try next. This is a valid result, not an error. |
 | A file that is not an image | An input error, `QRS-001`. |
 
-Each code comes with its format and its exact text. A decoded link is shown as text and never opened. **Full report (JSON)** shows everything the scanner returned; the [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx) explains each field, and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) explain each `QRS-` number.
+Each code gets a card with its format, its exact text and **Copy**. The card says what the text is when that is certain, such as a web address or a Wi-Fi network. A web address opens only when you press its button, which names the site. The QR Code AI logo stands beside the button when the address is a page of `https://qrcode-ai.com`. **Search** scans the image again with less or more effort: Quick, Normal and Thorough are the `frame`, `fast` and `full` profiles of the package. **Full report (JSON)** shows everything the scanner returned; the [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx) explains each field, and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) explain each `QRS-` number.
 
 ## Scan without code, or make a code to test
 
@@ -82,8 +85,10 @@ To test the page with a value you know, make a [QR code for a link](https://qrco
 | File | Role |
 | --- | --- |
 | `src/scanner.worker.js` | A module worker. It loads the scanner once with `createScannerLoader()` and calls `scan_image`, so the page stays responsive during a scan. |
-| `src/main.js` | The page script. It sends the bytes of the image to the worker and writes the reply as text. |
-| `src/outlines.js` | Draws where each code was measured. It turns the points of a phone photo the way the browser turns the photo. |
+| `src/main.js` | Starts the worker, sends it the bytes of an image and starts the page. |
+| `src/page.js` | The page: the pictures, the cards, Copy, paste and drop. Every decoded text is written as text, never as HTML. |
+| `src/outlines.js` | Draws where each code was measured. For a barcode the report gives the line it was read along, and this file measures the height of the bars around it. |
+| `src/colour.js` | Takes the colour of the page from the picture. |
 | `vite.config.js` | Two settings the package needs, below. |
 
 The two Vite settings:
@@ -123,7 +128,9 @@ each one starts `qrscan` and hands you its report.
 
 ## Tests
 
-[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans the sample through the page with the `fast`, `frame` and `full` profiles. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main` and repeats the same scans at its public address. [LISTING.md](LISTING.md) has the steps for each public copy.
+[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans an image through the page with the `fast`, `frame` and `full` profiles. [`test/page.mjs`](test/page.mjs) then uses the page as a visitor does and reads it as a search engine does. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main`, repeats the three scans at its public address and reads there each picture that the CodePen demo takes from it. [LISTING.md](LISTING.md) has the steps for each public copy.
+
+The page shares its script, its styles and its pictures with the [CodePen demo](../codepen/README.md). After a change here, run `python3 examples/build-demos.py` from the repository root: it copies the pictures of `docs/assets/scenes/` and writes the shared parts of both pages. The public Pen loads its pictures from this site, in `public/scenes/` under the date they were published. A folder stays there and its files never change; [new pictures](../codepen/LISTING.md#change-the-pictures) go in a new one.
 
 ## Licence
 

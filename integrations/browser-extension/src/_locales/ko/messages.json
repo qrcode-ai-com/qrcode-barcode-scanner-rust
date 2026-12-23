@@ -23,6 +23,9 @@
   "choose": {
     "message": "이미지 선택"
   },
+  "another": {
+    "message": "다른 이미지 스캔"
+  },
   "mode": {
     "message": "스캔 모드"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "이 브라우저에서 이미지를 해독합니다. 어떤 데이터도 업로드하지 않습니다."
+  },
+  "about": {
+    "message": "정보"
   },
   "scanner": {
     "message": "스캐너"

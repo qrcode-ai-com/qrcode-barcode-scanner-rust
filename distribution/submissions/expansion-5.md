@@ -42,8 +42,12 @@ https://tessl.io/policies/terms" when it starts, so read them before you run it.
 
 ## The owner's steps
 
-1. Read the terms, create the account on https://tessl.io and a workspace named `qrcode-ai-com`.
-   If that name is refused, put the workspace's name in `name` of the manifest.
+1. Read the terms, last modified on 1 November 2026. Then open https://tessl.io/registry, **Log in**,
+   **Create account**, **Continue with GitHub** (Google and SSO are the other two). Tessl makes an
+   organization by itself; create in it a workspace named `qrcode-ai-com`. If that name is refused,
+   put the workspace's name in `name` of the manifest. In the account settings, turn off the use of
+   public content for training models if you do not want it: a Free plan allows it by default.
+   Do not use **Submit** in the registry: it indexes the GitHub repository beside this package.
 2. Sign the CLI in with `npx tessl@0.130.0 login`, then run every check without publishing:
 
    ```bash
@@ -60,6 +64,13 @@ https://tessl.io/policies/terms" when it starts, so read them before you run it.
 
 A public plugin cannot be made private again. After 500 downloads, only versions of the last
 48 hours can be removed.
+
+## Publish from a workflow
+
+Tessl documents one way: its `tesslio/setup-tessl` action with an API key of the workspace in a
+secret named `TESSL_TOKEN`. Its `id-token: write` permission links the version to the repository and
+does not replace the key. The workflows of this repository hold no secret, so the version is
+published by hand, once per skill version.
 
 ## Each new skill
 

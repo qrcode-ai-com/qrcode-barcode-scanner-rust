@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-kaggle-dark.gif?v=faa11cc60a1e">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-kaggle-light.gif?v=54ff7f24fb5b" alt="QR Code &amp; Barcode Scanner in a Kaggle notebook: the Kaggle logo, Run All and the three saved reports, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-kaggle-dark.gif?v=4640f616b130">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-kaggle-light.gif?v=8c8695d1b88c" alt="QR Code &amp; Barcode Scanner in a Kaggle notebook: the Kaggle logo, Run All and the three saved reports, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -12,12 +12,12 @@
 A Kaggle notebook that reads QR codes and barcodes with the open-source Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1. It installs the package from PyPI, scans a label that holds a QR code and a Code 128 barcode, saves the reports as JSON, and reads every image you add to your copy.
 
 <p align="center">
-  <img src="media/notebook-run.png" alt="The notebook after a run: the install cell, the sample label with its QR code and its Code 128 barcode, and the two lines the scan prints, qr_code https://qrc-ai.com/76xMa and code128 STOCK-4827" width="100%">
+  <img src="media/notebook-run.webp" alt="The notebook after a run in JupyterLab: a few lines of Python scan a yellow parcel with a QR code and a Code 128 barcode, and print qr_code https://qrc-ai.com/76xMa and code128 STOCK-4827" width="100%">
 </p>
 
 [`qrcode-barcode-scanner-demo.ipynb`](qrcode-barcode-scanner-demo.ipynb) stores the results of one run, so you can read them here before you run anything. On Kaggle, the images are read in the Kaggle session, not on your computer.
 
-The notebook is not on Kaggle yet. Until it is, run it on your machine as below, or open its shorter sibling in [`examples/notebooks/`](../notebooks/) on Google Colab.
+Open [the notebook on Kaggle](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo) and choose **Copy & Edit** to run it on images of your own. You can also run it on your machine as below, or open its shorter sibling in [`examples/notebooks/`](../notebooks/) on Google Colab.
 
 No code to write? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). For a Python project, follow the [QR code scanner Python guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) or the [barcode scanner Python guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
 
@@ -28,12 +28,13 @@ To test the notebook with a value you know, make a [QR code for a link](https://
 | Step | Result |
 | --- | --- |
 | Install | `%pip install qrcode-barcode-scanner==0.14.1`. The package has no dependency. |
-| Scan a QR code and a barcode | One sample image, downloaded from the release tag `v0.14.1` and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
+| Scan a QR code and a barcode | A picture of a parcel, downloaded from the source repository and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
 | Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
+| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes, each once, with the time budget off and its flag printed as `False`. |
 | Save the reports | `scan-reports/fast.json`, `frame.json` and `full.json` in the working folder: on Kaggle, `/kaggle/working`, shown under the notebook's **Output**. |
 | Scan your own images | Every image you added to your copy as an input, up to one hundred. |
-| Other outcomes | A white image gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
+| Other outcomes | A photo without a code gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
 | Check the wheel | The SHA-256 of the installed native module, which must be the module of a wheel published on PyPI. The output names that wheel. |
 | Remove it | A new interpreter of the session imports the package, then `pip uninstall` removes it, and the same new interpreter fails with `ModuleNotFoundError` and `PackageNotFoundError`. |
 
@@ -97,9 +98,9 @@ own images links the four others.
 
 ## Update it for a release
 
-Four places hold the version: the install cell, the sample's tag, the `VERSION` and module table of
-the cell that checks the wheel, and [`requirements.txt`](requirements.txt), which lists the SHA-256
-of each wheel. The first and last text cells also link the version's pages. Then store the outputs of one run with
+Three places hold the version: the install cell, the `VERSION` and module table of the cell that
+checks the wheel, and [`requirements.txt`](requirements.txt), which lists the SHA-256 of each wheel.
+When the parcel picture changes, its SHA-256 in the second code cell changes with it. The first and last text cells also link the version's pages. Then store the outputs of one run with
 `scripts/check-demo-notebook.py save`, as the README of `examples/notebooks/` shows. The owner pushes the
 notebook again from a shell that is signed in to Kaggle.
 
@@ -108,18 +109,19 @@ notebook again from a shell that is signed in to Kaggle.
 The workflow [`demos.yml`](../../.github/workflows/demos.yml) checks the committed folder with
 [`tools/check_folder.py`](tools/check_folder.py): the metadata fields and values, the slug
 against the title, a notebook that stores one complete run, the install pin equal to
-[`requirements.txt`](requirements.txt), the sample read from the matching release tag, and the first cell's
+[`requirements.txt`](requirements.txt), the sample with the SHA-256 of the repository's copy, and the first cell's
 links to PyPI and the source, its ten QR Code AI links in sentences and its one Ask AI block. It
 then runs the notebook from top to bottom on Python 3.13, the Python of Kaggle's
 image, in a new virtual environment with
 [`scripts/python-host-consumer.py`](../../scripts/python-host-consumer.py), which gives
 [`tools/run_notebook.py`](tools/run_notebook.py) as the scan command. The `tools/` folder is not
 pushed to Kaggle. What each cell prints must be what the committed notebook stores, except the lines
-that name the machine. The notebook installs the package itself, as on Kaggle; the three reports it
-saves are judged by the
-[destination acceptance](../../distribution/acceptance/README.md) contract, and after its last
-cell the package must no longer import in that environment. A run on Kaggle itself has not been
-made.
+that name the machine. The notebook installs the package itself, as on Kaggle, and must save its three
+reports of the parcel. For that run only, one more cell scans the label of the
+[destination acceptance](../../distribution/acceptance/README.md) contract with the same installed
+package, and the contract judges those three reports. After the last cell the package must no longer
+import in that environment. This workflow does not start a run on
+Kaggle: [`LISTING.md`](LISTING.md) says how the public copy is updated and checked.
 
 ## How it works
 
@@ -137,13 +139,13 @@ The notebook passes the image's bytes to the engine, which runs in the notebook'
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
+The picture is a recorded scan of the first sample, a parcel whose label holds a QR code and a Code 128 barcode.
 Both come back in one report, each with its format, its exact text and the place where the engine
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
@@ -160,8 +162,8 @@ is an error with a `QRS-` code instead, listed in the
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>

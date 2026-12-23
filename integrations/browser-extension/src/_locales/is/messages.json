@@ -23,6 +23,9 @@
   "choose": {
     "message": "Velja mynd"
   },
+  "another": {
+    "message": "Skanna aðra mynd"
+  },
   "mode": {
     "message": "Skönnunarstilling"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Vafrinn les myndirnar. Ekkert er sent á netið."
+  },
+  "about": {
+    "message": "Um viðbótina"
   },
   "scanner": {
     "message": "Lesari"

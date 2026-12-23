@@ -18,7 +18,7 @@ mkdirSync(join(stage, "assets"));
 copyFileSync(join(here, "assets/icon.png"), join(stage, "assets/icon.png"));
 mkdirSync(join(stage, "scripts"));
 for (const file of ["setup.mjs", "runtime-license.mjs"]) copyFileSync(join(here, "scripts", file), join(stage, "scripts", file));
-// The bundle pins the published engine 0.14.0, `MIT AND Apache-2.0`, whose LICENSE is this
+// The bundle pins the published engine 0.14.1, `MIT AND Apache-2.0`, whose LICENSE is this
 // repository's MIT license; setup compares that notice with the installed engine's LICENSE, and
 // requires its LICENSE-APACHE-2.0 and GS1 NOTICE, before loading native code.
 copyFileSync(join(source, "LICENSE"), join(stage, "ENGINE-LICENSE"));

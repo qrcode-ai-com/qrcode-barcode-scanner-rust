@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=210087168203">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-light.gif?v=9f3781e252d8" alt="QR Code &amp; Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=2a78e7c4f1a8">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-light.gif?v=6442b586412e" alt="QR Code &amp; Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -27,21 +27,30 @@ To scan one code without installing anything, open the online
    Claude's settings.
 3. Under **Folders the scanner may read**, choose the folder that holds your
    pictures, and turn the extension on.
-4. Ask, with the path of a picture:
+4. Save this [photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) in that folder and ask, with its path:
 
-> Read the codes in /Users/me/Pictures/labels/label.png.
+> Read the codes in /Users/me/Pictures/labels/market.jpg.
 
-For a picture with one QR code and one Code 128 barcode, the assistant gets
-`https://qrc-ai.com/76xMa` and `STOCK-4827` from one scan.
+The assistant gets five texts in five formats from one scan:
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
+
+| Format | Text |
+| --- | --- |
+| `qr_code` | `https://qrcode-ai.com` |
+| `data_matrix` | `CRATE-07` |
+| `aztec` | `PAID 14.50` |
+| `ean13` | `2400612002405` |
+| `code128` | `48120612` |
+
+A picture without a code gives an empty list, never a guess.
 
 Claude for macOS and Windows brings its own Node.js. Another MCPB host needs
 Node.js 22.19 or later on the 22 line, or 24 and later.
@@ -49,7 +58,7 @@ Node.js 22.19 or later on the 22 line, or 24 and later.
 To make a picture to test with, use the
 [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
 [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). For a pair
-like the one above, encode a web address with the
+of your own, encode a web address with the
 [QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
 and a stock number with the
 [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
@@ -116,6 +125,20 @@ If your client has no support for `.mcpb` files, follow the
 [MCP guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) or the
 [MCP guide for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/mcp).
 
+## When something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The assistant has no tool `scan_file` | No folder is chosen. Choose one in the extension's settings. |
+| `Path is not inside an allowed directory` | Move the picture into a chosen folder, or choose its folder. |
+| `No readable, nonempty regular file at that path` | Check the path. It must be complete, from the start of the disk. |
+| `complete` is `false` | The time limit stopped the scan. Ask for the `full` profile without a limit. |
+| The list of codes is empty | Take the picture closer, sharp and straight, with the plain margin around the code. |
+
+The [guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) shows what makes a
+code hard to read, with photos. For anything else, open an
+[issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
 ## What it reads
 
 One scan reads QR codes and barcodes of different formats in the same picture,
@@ -124,8 +147,8 @@ in PNG, JPEG, WebP and GIF files.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -181,7 +204,7 @@ the integrity in `package-lock.json`, and writes the same bytes for the same
 commit on any computer. On every change,
 [a workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/.github/workflows/mcpb.yml)
 installs the bundle on macOS, Windows and Linux with the official MCPB tool,
-reads the test picture above and checks that a file outside the chosen folders is
+reads the test picture of these commands and checks that a file outside the chosen folders is
 refused. [RELEASING.md](../../RELEASING.md#mcp-bundle) has the release steps.
 
 ## License

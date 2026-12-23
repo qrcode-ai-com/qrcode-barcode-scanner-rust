@@ -1,6 +1,6 @@
 # QR Code & Barcode Scanner
 
-Version 0.1.9 was submitted to Adobe on 17 December 2026 and is in review. It is not public. This folder holds its exact source: the build gives the submitted ZIP, byte for byte. Do not change that ZIP or submit another one before Adobe answers.
+Version 0.1.10 replaces 0.1.9, which Adobe reviewed on 22 December 2026 and returned with seven requests. It was submitted on 22 December 2026 and is in review; no version is public. Its exact source is commit `b4f0b7c5` of this repository: a build from it gives the submitted ZIP, byte for byte, SHA-256 `a3cbe7e1f25d02b44c0b743e045e4c8c62c9c7317b64fd97b13e1151dbd88a4e`. Do not change that ZIP or submit another one before Adobe answers. This folder holds 0.1.11, the next version, not submitted.
 
 QR Code AI is the publisher. Adobe does not accept an ampersand in the title. Use the accepted 23-character title in the listing and keep the full name in the panel. The [manifest reference](https://developer.adobe.com/express/add-ons/docs/references/manifest/) defines the optional name as a development label. This package omits it.
 
@@ -8,7 +8,7 @@ QR Code AI is the publisher. Adobe does not accept an ampersand in the title. Us
 | --- | --- | --- |
 | Add-on name | 25 | `QR Code Barcode Scanner` |
 | Summary | 50 | `Check QR codes and barcodes before you print` |
-| Keywords | 100 | `QR code reader,barcode scanner,Code 128,EAN-13,Data Matrix` |
+| Keywords | 100 | `QR code scanner, QR code reader, barcode scanner, barcode reader, Data Matrix, Code 128, EAN-13, UPC` |
 | Publisher | | QR Code AI |
 | Price | | Free |
 | Panel languages | | 43 bundled dictionaries covering 51 regional settings with automatic host detection |
@@ -17,44 +17,53 @@ QR Code AI is the publisher. Adobe does not accept an ampersand in the title. Us
 | Privacy | | https://qrcode-ai-com.github.io/privacy/#adobe-express |
 | Terms | | https://qrcode-ai-com.github.io/terms/#adobe |
 
-**Full description** (874 characters)
+**Full description** (968 characters)
 
 ```text
-Before you print a poster or ship a label, check what the code actually says. Scan the current page, the first 20 pages of your design, or a PNG, JPEG, WebP or GIF file up to 32 MiB.
+Check what a QR code or barcode says before you print a poster, menu or label.
 
-Paste the intended URL or product number into Expected text. The scanner compares every character, including leading zeros, and shows the format and decoded value. Scanning runs in your browser, never opens links automatically and requires no separate account.
+Scan the current page, the first 20 pages of your design, or an image file (PNG, JPG, JPEG, WebP or GIF, up to 32 MB). Each code appears with its format and decoded text.
 
-Check a code outside your design
-QR reader · https://qrcode-ai.com/en-US/qr-code-scanner
-Barcode reader · https://qrcode-ai.com/en-US/barcode-scanner
+- Paste the link or product number you expect. Each code then shows Matches or Differs, compared character by character.
+- Copy a decoded value, or click a web address to open it in a new tab.
+- Choose Full to find the most codes, Fast for clear codes, or Frame for one quick pass over large, sharp codes.
+- Follow the progress of a scan and cancel it.
 
-Create a replacement
-QR generator · https://qrcode-ai.com/en-US/qr-code-generator
-Barcode generator · https://qrcode-ai.com/en-US/barcode-generator
-Website QR · https://qrcode-ai.com/en-US/qr-code-generator/link
-Code 128 · https://qrcode-ai.com/en-US/barcode-generator/code-128
+The add-on reads 20 formats, including QR Code, Data Matrix, PDF417, Code 128, EAN-13 and UPC-A.
+
+Scanning runs in your browser. The add-on does not upload your pages or files, and needs no separate account.
+
+Need to replace a code?
+QR code generator: https://qrcode-ai.com/en-US/qr-code-generator
+Barcode generator: https://qrcode-ai.com/en-US/barcode-generator
 ```
 
-**Release notes**
+**Release notes** (473 characters)
 
-> Scan a page, check the first 20 pages or choose an image with scanner 0.14.0. Follow the Adobe Express language or select your region. Your results stay in the panel when you change languages. Six related QR and barcode tools are available in 48 regions.
+```text
+- Read counts in your own grammar: 1 code found, 2 codes found, in 43 languages.
+- Scroll the whole panel at once. Long results and the full report no longer scroll on their own.
+- See the site that a decoded link opens when its address is written in look-alike letters.
+- An address that hides a user name or an invisible character is shown as text, not as a link.
+- Find the QR Code AI tools in your language in more regions, such as Argentina, Switzerland and Australia.
+```
 
 ## Package
 
 | Field | Value |
 | --- | --- |
-| File | `build/qrcode-barcode-scanner-adobe-express-0.1.9.zip` |
-| Size | 3,512,337 bytes |
-| SHA-256 | `ce4265c78fb8ec09ed6cea24cb9752b9114e7dd65e93c56c8d8279d8530b40dd` |
+| File | `build/qrcode-barcode-scanner-adobe-express-0.1.11.zip` |
+| Size | 3,623,278 bytes |
+| SHA-256 | `e1dc9ceaeddcd415edd29ad826b2f30f92bef06d5762335629c4c6190b1a793f` |
 
-See [build instructions](README.md) and [licenses](LICENSE-NOTES.md). The open-source scanner uses engine 0.14.0, reads preview renditions and requires no separate account. It uses no generative AI.
-
-## Next change
-
-Version 0.1.10 names GS1 DataBar Limited in the results. Version 0.1.9 reads this format but shows the technical name `data_bar_limited`, because `src/results.js` has no label for it. Build 0.1.10 after Adobe's answer on 0.1.9, with a unit test that checks a label for every format of the engine.
+See [build instructions](README.md) and [licenses](LICENSE-NOTES.md). The open-source scanner uses engine 0.14.1, reads preview renditions and requires no separate account. It uses no generative AI.
 
 ## Artwork and review
 
-Run `npm run listing` to export both brand images and two 1360 × 800 captures from Express. The first shows the Alta Mar poster and its sample URL. The second shows the Melo citrus label and its Code 128 value. Both images are tested against the packaged worker in Full, Fast and Frame.
+Run `npm run listing` to export both brand images and two 1360 × 800 captures from Adobe Express. The first shows the Alta Mar poster and its sample URL. The second shows the Melo citrus label and its Code 128 value. Both images are tested against the packaged worker in Full, Fast and Frame.
 
-The public description is in US English. Adobe lists the supported panel languages separately. The panel withholds tool links for bn-IN, cy-GB and fil-PH until matching pages are verified.
+Both captures show version 0.1.10 in Adobe Express, taken on 22 December 2026. The results of 0.1.11 are worded otherwise, so take them again before it is submitted: Adobe asks for pictures of the interface as it is. Pictures from the test page do not go to the store.
+
+For the new pair, put one of [the sample scenes](../../docs/assets/scenes/README.md) on each page of a 1500 × 1000 design, edge to edge: `concert.jpg`, whose QR code opens `https://qrcode-ai.com/qr-code-scanner`, then `drink.jpg`, whose EAN-13 is `2400482700159`. Type that value in Expected text, choose Scan this page, and capture 1360 × 800 without the top bar of Adobe Express. Reduced to 700 pixels wide on such a picture, both codes are read by the three profiles. Then change the names and the values in `scripts/listing-assets.mjs` and `test/unit.test.mjs`.
+
+The public description is in US English. Adobe lists the supported panel languages separately. Add Welsh to that list: the panel has a Welsh dictionary. Every reader gets the six tool links, in the reader's language when the site has pages in it, else in English.

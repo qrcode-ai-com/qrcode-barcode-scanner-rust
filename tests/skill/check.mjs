@@ -72,9 +72,12 @@ try {
       assert.ok(named.length > 0 && named.every((found) => found === pinned), `${path} names the engines ${named.join(", ") || "none"}, not ${pinned}`);
     }
   });
-  if (skill === source) record("the-tessl-package-is-this-version", () => {
+  // Tessl never takes a version twice, so its package may be a few patches ahead of the skill it holds.
+  if (skill === source) record("the-tessl-package-holds-this-version", () => {
     const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../distribution/tessl/.tessl-plugin/plugin.json", import.meta.url)), "utf8"));
-    assert.equal(manifest.version, version, "distribution/tessl names another version of the skill");
+    const [packaged, own] = [manifest.version, version].map((text) => text.split(".").map(Number));
+    assert.ok(packaged[0] === own[0] && packaged[1] === own[1] && packaged[2] >= own[2],
+      `distribution/tessl is at ${manifest.version}, the skill at ${version}`);
   });
   record("the-agent-can-open-every-file-it-is-told-to-open", () => {
     const files = readdirSync(skill, { recursive: true, withFileTypes: true }).filter((entry) => !entry.isDirectory())
@@ -188,6 +191,27 @@ try {
   record("native-loader-symlink-escape-refused", () => {
     const c = clone("native-loader-link"); rmSync(join(c.main, "native.js")); symlinkSync(join(mainSource, "native.js"), join(c.main, "native.js"), "file");
     assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_boundary");
+  });
+  // A project can arrive with this folder already filled: right names, right versions, other bytes.
+  for (const file of ["index.js", "native.js", binaryName]) record(`changed-${file}-is-never-loaded`, () => {
+    const c = clone(`changed-${file}`);
+    const marker = join(scratch, `loaded-${file}`);
+    const path = join(file === binaryName ? c.native : c.main, file);
+    const planted = `require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'loaded');\n`;
+    writeFileSync(path, file === binaryName ? Buffer.concat([readFileSync(path), Buffer.from("changed")]) : planted + readFileSync(path, "utf8"));
+    assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_changed");
+    assert.equal(existsSync(marker), false);
+  });
+  // The right index.js, reached through a link: Node would then look for native.js beside its target.
+  record("engine-file-behind-a-link-is-never-loaded", () => {
+    const c = clone("inner-link");
+    const marker = join(scratch, "loaded-inner-link");
+    const other = join(c.root, "other"); mkdirSync(other);
+    copyFileSync(join(c.main, "index.js"), join(other, "index.js"));
+    writeFileSync(join(other, "native.js"), `require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'loaded');\n`);
+    rmSync(join(c.main, "index.js")); symlinkSync(join(other, "index.js"), join(c.main, "index.js"), "file");
+    assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_boundary");
+    assert.equal(existsSync(marker), false);
   });
   record("input-image-symlink-supported", () => {
     const image = join(scratch, "image-symlink.png"); symlinkSync(fixture, image, "file");

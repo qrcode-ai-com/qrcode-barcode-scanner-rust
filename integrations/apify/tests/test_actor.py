@@ -40,7 +40,7 @@ def test_the_mixed_sample_by_url_gives_both_codes(run_actor, web, mixed_image, p
     assert item["codes"] == [{"symbology": "qr_code", "text": QR}, {"symbology": "code128", "text": CODE128}]
     report = item["report"]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.14.0"
+    assert report["versions"]["scanner"] == "0.14.1"
     assert (report["score"] is None) == (profile == "frame")
     # The item's report is the engine's, unchanged.
     direct = qrcode_barcode_scanner.scan(mixed_image.read_bytes(), profile, budget_ms=0)
@@ -180,7 +180,7 @@ def test_the_actor_definition_is_consistent():
     assert 'org.opencontainers.image.licenses="MIT AND Apache-2.0"' in dockerfile
     assert 'CMD ["python", "-m", "qrscan_actor"]' in dockerfile
     assert (ACTOR_ROOT / "requirements.txt").read_text().split() == [
-        "apify==4.3.0", "httpx==0.28.1", "qrcode-barcode-scanner==0.14.0"]
+        "apify==4.3.0", "httpx==0.28.1", "qrcode-barcode-scanner==0.14.1"]
 
 
 def test_the_definition_files_match_apify_published_schemas():
@@ -263,7 +263,7 @@ def test_the_store_page_follows_apify_readme_guidance():
     assert text.count("![") == 3 and "example.com" not in text
 
 
-# The engine notices of tag v0.14.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
+# The engine notices of tag v0.14.1: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
 # and the GS1 notice crates/qrcode-ai-gs1/NOTICE, which the engine wheel ships as NOTICE.
 ENGINE_NOTICES = {
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
@@ -272,17 +272,17 @@ ENGINE_NOTICES = {
 }
 
 
-def test_the_engine_notices_are_the_v0_14_0_copies():
-    """The image carries the three engine notices of v0.14.0, which LICENSE-NOTES.md names by sha256."""
+def test_the_engine_notices_are_the_v0_14_1_copies():
+    """The image carries the three engine notices of v0.14.1, which LICENSE-NOTES.md names by sha256."""
     notes = (ACTOR_ROOT / "LICENSE-NOTES.md").read_text()
-    assert sorted(path.name for path in (ACTOR_ROOT / "licenses").iterdir()) == ["engine-0.14.0"]
-    folder = ACTOR_ROOT / "licenses" / "engine-0.14.0"
+    assert sorted(path.name for path in (ACTOR_ROOT / "licenses").iterdir()) == ["engine-0.14.1"]
+    folder = ACTOR_ROOT / "licenses" / "engine-0.14.1"
     assert sorted(path.name for path in folder.iterdir()) == sorted(ENGINE_NOTICES)
     for name, expected in ENGINE_NOTICES.items():
         digest = hashlib.sha256((folder / name).read_bytes()).hexdigest()
         assert digest == expected and digest in notes, name
     assert "GS1 Barcode Syntax Dictionary" in (folder / "NOTICE").read_text()
-    assert "| 0.14.0 | MIT AND Apache-2.0 |" in notes and "2cf442052d9c0da247a7e80f6f87db4a28c0314a" in notes
+    assert "| 0.14.1 | MIT AND Apache-2.0 |" in notes and "9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a" in notes
     dockerignore = (ACTOR_ROOT / ".dockerignore").read_text().split()
     assert "licenses" not in dockerignore and "LICENSE-NOTES.md" not in dockerignore
 
@@ -330,4 +330,4 @@ def test_http_batch_without_a_listening_socket(profile, mixed_image):
     assert empty["ok"] and empty["count"] == 0
     assert not bad["ok"] and bad["count"] == 0
     assert mixed["ok"] and mixed["complete"] and mixed["texts"] == [QR, CODE128]
-    assert mixed["report"]["versions"]["scanner"] == "0.14.0"
+    assert mixed["report"]["versions"]["scanner"] == "0.14.1"

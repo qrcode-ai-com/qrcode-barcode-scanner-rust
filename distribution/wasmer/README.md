@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-dark.gif?v=e84805b8f980">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-light.gif?v=1dc243096583" alt="QR Code &amp; Barcode Scanner CLI: qrscan commands in a terminal, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-dark.gif?v=42c69ec66215">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-light.gif?v=b05b1c90c0a4" alt="QR Code &amp; Barcode Scanner CLI: qrscan commands in a terminal, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -11,18 +11,25 @@
 
 Read every QR code and barcode in an image with Wasmer. This folder builds the Wasmer package of `qrscan` 0.14.1, the scanner's command line compiled to WebAssembly (`wasm32-wasip1`). It reads an image file and prints a JSON report, on any machine that runs Wasmer, without a network connection.
 
-**The package is not in the Wasmer registry yet.** Until it is, run it from a folder: take the artifact `qrscan-wasmer-package` of the latest [Wasmer workflow run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/wasmer.yml?query=branch%3Amain+is%3Asuccess), which needs a GitHub account, and unzip it into a folder `qrscan-wasmer-package` at the root of a checkout of this repository. Or [build it](#build-and-check-it). Then, from that root:
+The package is public in the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner). From the root of a checkout of this repository, run it on the [photo of a market table](../../docs/assets/scenes/market.jpg):
 
 ```sh
-wasmer run --offline --volume "$PWD/fixtures/symbology:/data" ./qrscan-wasmer-package -- /data/mixed-code128-qr.png
+wasmer run --volume "$PWD/docs/assets/scenes:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/market.jpg
 ```
 
-The sample holds a QR code and a Code 128 barcode. The report's `detections` list has both:
+Wasmer downloads the package the first time.
+
+The photo holds five codes. The report's `detections` list has them all:
 
 | `symbology` | `content.text` |
 |---|---|
-| `qr_code` | `https://qrc-ai.com/76xMa` |
-| `code128` | `STOCK-4827` |
+| `qr_code` | `https://qrcode-ai.com` |
+| `data_matrix` | `CRATE-07` |
+| `aztec` | `PAID 14.50` |
+| `ean13` | `2400612002405` |
+| `code128` | `48120612` |
+
+Add `--pretty` for a summary that people can read.
 
 No Wasmer? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) install the native command and explain its options and report.
 
@@ -35,9 +42,11 @@ The module sees only the folders you map. `--volume HOST:GUEST` maps a folder of
 `qrscan-in-wasmer.sh` maps the folder of the image for you:
 
 ```sh
-QRSCAN_WASMER_PACKAGE=./qrscan-wasmer-package \
+QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.1 \
   distribution/wasmer/qrscan-in-wasmer.sh fixtures/symbology/mixed-code128-qr.png --profile full
 ```
+
+To run a package you [built](#build-and-check-it), name its folder in `QRSCAN_WASMER_PACKAGE` and leave out `QRSCAN_WASMER_ONLINE`: Wasmer then runs offline.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -96,9 +105,9 @@ The module is a new build of the 0.14.1 source for a new target. It is not one o
 
 ## How it is tested
 
-The workflow [`wasmer.yml`](../../.github/workflows/wasmer.yml) builds the module twice, in two directories, and requires the same bytes. On a new machine it then runs the package under Wasmer 7.6.0 on every image of the shared test set, and requires the exit code and the codes that the native `qrscan` 0.14.1 gives. It scans the sample with the three profiles, checks that the package Wasmer builds holds every licence notice, and removes everything. Nothing is published from CI.
+The workflow [`wasmer.yml`](../../.github/workflows/wasmer.yml) builds the module twice, in two directories, and requires the same bytes. On a new machine it then runs the package under Wasmer 7.6.0 on every image of the shared test set, and requires the exit code and the codes that the native `qrscan` 0.14.1 gives. It scans the sample with the three profiles, checks that the package Wasmer builds holds every licence notice, and removes everything. CI publishes nothing: the owner uploads each version.
 
-[PAGE.md](PAGE.md) is the text of the registry page, and [LISTING.md](LISTING.md) has the steps to publish.
+[PAGE.md](PAGE.md) is the text of the registry page, and [LISTING.md](LISTING.md) has the steps to publish a version.
 
 ## Licence
 

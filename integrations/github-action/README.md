@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-action-dark.gif?v=8c859f96e637">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-action-light.gif?v=907eabc0c90d" alt="QR Code &amp; Barcode Scanner for GitHub Actions: the GitHub mark, the workflow steps that check the codes on label images, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-action-dark.gif?v=a8005d0e4bb8">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-action-light.gif?v=88e728abaa96" alt="QR Code &amp; Barcode Scanner for GitHub Actions: the GitHub mark, the workflow steps that check the codes on label images, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -11,9 +11,20 @@
 
 Read the QR codes and barcodes in the images of a repository, on every push. Name the texts you expect, and the step fails when one of them is missing, so a broken code on a label, a poster or a package page stops the build. The action needs no token, no secret and no account, and your images stay on the runner.
 
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-dark.png?v=6910ba784f99">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-light.png?v=192cf999da34" alt="Job summary of the QR code and barcode scanner GitHub Action, under the four photos it checked: a table gives each file, its format and its decoded text, from the QR code https://qrc-ai.com/76xMa to the Aztec code DEMO AIR QA042 SEAT 12A, and the four expected texts are found" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
+
+The action writes this summary on the page of each run. The photos above it are the files it checked; GitHub shows the text only.
+
 ## Use
 
-Save this [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png) in your repository as `labels/label.png`, and add this file as `.github/workflows/codes.yml`:
+Save this [photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), which holds five codes, in your repository as `labels/market.jpg`, and add this file as `.github/workflows/codes.yml`:
 
 ```yaml
 name: Codes
@@ -30,24 +41,28 @@ jobs:
         uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1
         with:
           files: |
+            labels/**/*.jpg
             labels/**/*.png
             !labels/drafts/**
           expected: |
-            https://qrc-ai.com/76xMa
-            STOCK-4827
+            https://qrcode-ai.com
+            2400612002405
       - run: echo "Result ${{ steps.codes.outputs.result }}"
 ```
 
 The step passes, and its log names each code:
 
 ```text
-labels/label.png: decoded
-  qr_code "https://qrc-ai.com/76xMa"
-  code128 "STOCK-4827"
+labels/market.jpg: decoded
+  qr_code "https://qrcode-ai.com"
+  data_matrix "CRATE-07"
+  aztec "PAID 14.50"
+  ean13 "2400612002405"
+  code128 "48120612"
 result: pass
 ```
 
-Then change the image pattern and the two expected texts to your own. The job summary lists every image with the format and the exact text of each code, then each expected text as found or missing.
+Then change the image patterns and the two expected texts to your own. The job summary lists every image with the format and the exact text of each code, then each expected text as found or missing.
 
 Pin the action to a full commit SHA rather than a tag, as GitHub advises for third-party actions. The tag `v1` names the newest 1.x release, and the [releases page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-action/releases) lists them all.
 
@@ -63,19 +78,51 @@ It runs on GitHub-hosted Linux (x64 and arm64, glibc 2.28 or later), macOS (Appl
 | `budget-ms` | `0` | The time budget of one scan in milliseconds. `0` means no budget, the reproducible choice for CI. |
 | `fail-on` | `missing` | `missing` fails when an expected payload is not found, `no-code` also fails when a file holds no code, `never` only reports. |
 | `max-files` | `100` | The most files one run may scan. |
-| `version` | `0.14.0` | The `qrscan` release to install. The action pins 0.14.0, 0.13.0, 0.12.3, 0.12.1, 0.12.0 and 0.11.0. |
+| `version` | `0.14.1` | The `qrscan` release to install. The action pins 0.14.1, 0.14.0, 0.13.0, 0.12.3, 0.12.1, 0.12.0 and 0.11.0. |
 | `sums-sha256` | empty | For a version the action does not pin, the sha256 of that release's SHA256SUMS file. |
 
 A fault, an image `qrscan` cannot read and a pattern that matches no file always fail the step, whatever `fail-on` says.
 
+### Three common jobs
+
+Keep the full report of each run as a file you can download, even when the step fails:
+
+```yaml
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.codes.outputs.report-path
+        with:
+          name: codes
+          path: ${{ steps.codes.outputs.report-path }}
+```
+
+Fail when any picture of a folder has lost its code, whatever the code says:
+
+```yaml
+        with:
+          files: print/**
+          fail-on: no-code
+```
+
+List the codes of a repository without ever failing the build because of them:
+
+```yaml
+        with:
+          files: |
+            **/*.png
+            **/*.jpg
+          fail-on: never
+          max-files: 1000
+```
+
 ### Choose the engine version
 
-With no `version` input, the action installs `qrscan` 0.14.0. `version: 0.13.0`, `0.12.3`, `0.12.1`, `0.12.0` or `0.11.0` installs that earlier release. The action holds the hashes of all six. Another release can be installed without a new action version when you give its `sums-sha256`: the action then holds the SHA256SUMS file to that hash, and the archive to its line in the file.
+With no `version` input, the action installs `qrscan` 0.14.1. `version: 0.14.0`, `0.13.0`, `0.12.3`, `0.12.1`, `0.12.0` or `0.11.0` installs that earlier release. The action holds the hashes of all seven. Another release can be installed without a new action version when you give its `sums-sha256`: the action then holds the SHA256SUMS file to that hash, and the archive to its line in the file.
 
 The inputs, the outputs and the report schema, `qrcode-barcode-scanner-action/1`, have not changed since 1.0.0. The complete `qrscan` report kept in the `report-path` file grows with the engine: since 0.13.0 it gives each code's ISO/IEC 15424 symbology identifier, such as `]Q1`, in `content.symbology_identifier`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists what each release changed.
 
 | Action | Default `qrscan` | License of the installed archive |
 | --- | --- | --- |
+| 1.3.1 | 0.14.1 | MIT AND Apache-2.0 |
 | 1.3.0 | 0.14.0 | MIT AND Apache-2.0 |
 | 1.2.0 | 0.13.0 | MIT AND Apache-2.0 |
 | 1.1.2, 1.1.1, 1.1.0 | 0.12.3, 0.12.1, 0.12.0 | MIT |
@@ -144,39 +191,42 @@ The action follows the three steps in the picture:
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. Both come back in the same report, each with its format, its exact text and the place where the engine measured it. For that image, scanned from this repository on an Apple silicon Mac with the expected payloads `https://qrc-ai.com/76xMa` and `STOCK-4827`, the `report` output is:
+The picture is the photo of the first example, with the five codes the engine found in it. One report holds them all, each with its format and its exact text. With the two expected texts of the example, the `report` output is:
 
 ```json
 {
   "schema": "qrcode-barcode-scanner-action/1",
-  "qrscan": { "version": "0.14.0", "target": "aarch64-apple-darwin" },
+  "qrscan": { "version": "0.14.1", "target": "aarch64-apple-darwin" },
   "profile": "full",
   "budget_ms": 0,
   "fail_on": "missing",
   "result": "pass",
   "files": [
     {
-      "path": "fixtures/symbology/mixed-code128-qr.png",
+      "path": "labels/market.jpg",
       "status": "decoded",
       "exit": 0,
       "budget_exhausted": false,
       "error": null,
       "detections": [
-        { "symbology": "qr_code", "text": "https://qrc-ai.com/76xMa", "charset": "utf8" },
-        { "symbology": "code128", "text": "STOCK-4827", "charset": "utf8" }
+        { "symbology": "qr_code", "text": "https://qrcode-ai.com", "charset": "utf8" },
+        { "symbology": "data_matrix", "text": "CRATE-07", "charset": "utf8" },
+        { "symbology": "aztec", "text": "PAID 14.50", "charset": "utf8" },
+        { "symbology": "ean13", "text": "2400612002405", "charset": "utf8" },
+        { "symbology": "code128", "text": "48120612", "charset": "utf8" }
       ]
     }
   ],
   "expected": [
-    { "text": "https://qrc-ai.com/76xMa", "found_in": ["fixtures/symbology/mixed-code128-qr.png"] },
-    { "text": "STOCK-4827", "found_in": ["fixtures/symbology/mixed-code128-qr.png"] }
+    { "text": "https://qrcode-ai.com", "found_in": ["labels/market.jpg"] },
+    { "text": "2400612002405", "found_in": ["labels/market.jpg"] }
   ],
   "missing": []
 }
@@ -184,14 +234,27 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 
 The file at `report-path` holds the same fields, with each file's complete `qrscan` report and the raw bytes of each code, in base64.
 
+## When the step fails
+
+| The log says | What happened | What to do |
+| --- | --- | --- |
+| `missing: an expected payload was not decoded from any file` | One of the texts of `expected` is in no image. The job summary marks which one. | Compare it with the text in the log, character for character. A web address with and without a final `/` are two texts. |
+| `no-files: the files patterns matched no file` | No image matches `files`. | Patterns start at the root of the repository, and upper and lower case count. Check that `actions/checkout` runs first. |
+| `unreadable: qrscan could not read a file as an image` | A file is not a PNG, JPEG, WebP or GIF, or it is damaged. | Leave it out with a line that starts with `!`. A picture kept in Git LFS needs `lfs: true` on `actions/checkout`. |
+| `version ... is not pinned in this action` | `version` names a release this action does not know. | Use a newer action, or give `sums-sha256`. |
+
+A picture with no code is not a failure by itself: its line reads `no-code`, and the step passes when nothing you expect is missing. With `fail-on: no-code`, it fails.
+
+A code reads on your phone but not here? The [guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) shows what makes a code hard to read. If the picture is sharp, [open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues/new/choose) and attach it.
+
 ## What it reads
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -235,7 +298,7 @@ The action runs the `qrscan` command line. The Rust, Node.js, browser and Python
 
 ## Licenses of what you install
 
-The action source is MIT, in [LICENSE](LICENSE). By default it downloads `qrscan` 0.14.0, whose published archives are `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the reader code derived from rxing, a Rust port of ZXing, both at once. Each archive holds the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0`, the GS1 `NOTICE`, the notices of the rxing-derived parts and the license texts of the crates and Rust standard library linked into the executable. The action runs `qrscan` as a separate program and changes none of these terms.
+The action source is MIT, in [LICENSE](LICENSE). By default it downloads `qrscan` 0.14.1, whose published archives are `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the reader code derived from rxing, a Rust port of ZXing, both at once. Each archive holds the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0`, the GS1 `NOTICE`, the notices of the rxing-derived parts and the license texts of the crates and Rust standard library linked into the executable. The action runs `qrscan` as a separate program and changes none of these terms.
 
 The 0.11.0 archives, which `version: 0.11.0` still installs, keep the license they shipped with, AGPL-3.0-or-later, in the `LICENSE` file inside each archive.
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-// Generated from the verified regional site matrix.
+// The three tables are generated from the verified regional site matrix. `pagesRegion`, at the end,
+// is written by hand and shared with the Photoshop panel.
 export const choices = [
   "af-ZA",
   "ar-AE",
@@ -1346,3 +1347,29 @@ export const regionalTools = {
     ]
   ]
 };
+
+// Readers whose region has no pages, and who are closer to another region than to the default one.
+const BRITISH = ['AU', 'IE', 'NZ', 'ZA'];
+
+/**
+ * The region whose pages a panel links to, for any locale tag. It is the reader's own region when
+ * the site has it, else a region of the same language: Swiss French opens the pages of France, and
+ * Argentine Spanish the ones of Mexico. A language without pages gets the English ones, and the
+ * panel names the language of the pages. No Intl here: UXP does not document it.
+ */
+export function pagesRegion(input) {
+  const [tag, ...parts] = String(input ?? '').trim().replace(/_/g, '-').split('-');
+  const spoken = tag.toLowerCase();
+  const language = { iw: 'he', nb: 'no', nn: 'no' }[spoken] ?? spoken;
+  const country = (parts.find((part) => /^[a-z]{2}$/i.test(part)) ?? '').toUpperCase();
+  if (language === 'zh') {
+    const script = (parts.find((part) => /^han[st]$/i.test(part)) ?? '').toLowerCase();
+    return script === 'hant' || (!script && ['HK', 'MO', 'TW'].includes(country)) ? 'zh-TW' : 'zh-CN';
+  }
+  const has = (region) => Object.prototype.hasOwnProperty.call(regionalTools, region);
+  if (has(`${language}-${country}`)) return `${language}-${country}`;
+  if (language === 'es' && (country || parts.includes('419'))) return 'es-MX';
+  if (language === 'en' && BRITISH.includes(country)) return 'en-GB';
+  const usual = Object.prototype.hasOwnProperty.call(defaults, language) ? defaults[language] : '';
+  return has(usual) ? usual : 'en-US';
+}

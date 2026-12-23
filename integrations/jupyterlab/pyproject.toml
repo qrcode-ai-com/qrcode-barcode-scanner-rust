@@ -37,6 +37,8 @@ dynamic = ["version", "description"]
 [project.urls]
 Homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/jupyterlab"
 Source = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/jupyterlab"
+Documentation = "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner"
+Changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
 
 [tool.hatch.version]

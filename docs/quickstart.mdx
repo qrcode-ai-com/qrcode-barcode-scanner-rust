@@ -1,6 +1,7 @@
 ---
-title: "Quickstart"
-description: "Decode and grade your first QR on every surface."
+title: "Scan your first QR code or barcode"
+sidebarTitle: "Quickstart"
+description: "Install the scanner and read a first QR code or barcode from an image with Rust, Node.js, a browser, Python or the qrscan command."
 ---
 
 <Note>
@@ -93,7 +94,7 @@ browser package uses one portable WASM. See the
 
     Vite/Nuxt: exclude the package from pre-bundling —
     `optimizeDeps: { exclude: ["@qrcode-ai-com/qrcode-barcode-scanner-wasm"] }`,
-    using the installed 0.12 package name.
+    using the installed package name.
   </Tab>
 
   <Tab title="CLI">
@@ -134,6 +135,23 @@ browser package uses one portable WASM. See the
   </Tab>
 </Tabs>
 
+## What you get back
+
+<Frame caption="A market table with five codes and a concert poster with one: each is outlined where the scanner measured it">
+  <img className="block dark:hidden" src="/assets/brand/examples-replay-light.webp" width="1280" height="660" alt="Two photos in turn, a market table with five codes and a concert poster with one. The scanner outlines each code and lists its format and its text" loading="lazy" />
+  <img className="hidden dark:block" src="/assets/brand/examples-replay-dark.webp" width="1280" height="660" alt="Two photos in turn, a market table with five codes and a concert poster with one. The scanner outlines each code and lists its format and its text" loading="lazy" />
+</Frame>
+
+One scan returns every code of the picture, whatever its format. `detections[0]` in the examples above is
+only the first one: loop over `detections` when a picture can hold several. No picture at hand? Make a
+[Wi-Fi QR code](https://qrcode-ai.com/en-US/qr-code-generator/wifi) for your network: its `payload` holds the name and the
+password as separate fields, which plain text does not show.
+
+An empty `detections` is a result, not an error. Look at `trace.budget_exhausted` before you conclude:
+when it is `true`, the time ran out, and a scan with a budget of `0` can still find a code.
+
+## On a phone
+
 Mobile bindings use the same report contract. The public
 [Flutter package](/api/flutter) installs from pub.dev; an app build links its
 signed precompiled native library or compiles its bundled Rust core. The Android
@@ -170,4 +188,4 @@ far the ladder walked before giving up) — log it when debugging recall.
 | --- | --- | --- |
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **SDK guides** | [QR code scanner SDKs](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) | [Barcode scanner SDKs](https://qrcode-ai.com/en-US/barcode-scanner/sdk) |
-| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Data Matrix generator](https://qrcode-ai.com/en-US/barcode-generator/data-matrix) |

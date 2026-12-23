@@ -1,6 +1,7 @@
 ---
-title: "ScanReport"
-description: "The one JSON contract every surface returns."
+title: "Scan report fields and JSON schema"
+sidebarTitle: "Scan report"
+description: "Every field of the JSON report that each package of the scanner returns: the codes, their text and position, the score, the hints and the versions."
 ---
 
 Every surface (Rust, CLI, Node, WASM) returns the **same JSON shape**.
@@ -130,7 +131,8 @@ Machine-readable mirrors — load these directly in tools and agents:
   Typed classification, `kind`-tagged: `url` · `gs1` ·
   `gs1_digital_link` · `wifi` · `email` · `sms` · `tel` · `geo` ·
   `me_card` · `crypto` · `v_card` · `v_event` · `text`. Treat unknown
-  kinds as `text`. See [GS1](/concepts/gs1) for the conformance verdict.
+  kinds as `text`. See [GS1](/concepts/gs1) for the conformance verdict, and
+  [the fields of each kind](#what-each-payload-kind-holds).
 </ResponseField>
 
 <ResponseField name="corners" type="[Point ×4] | null" required>
@@ -173,6 +175,31 @@ Machine-readable mirrors — load these directly in tools and agents:
   rqrr's grid frame. Rules:
   [`spec/01-report.md` § Occurrences](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
 </ResponseField>
+
+## What each payload kind holds
+
+<Frame caption="Five codes and the fields of their payload">
+  <img className="block dark:hidden" src="/assets/brand/examples-payloads-light.webp" width="1920" height="2262" alt="Five objects with their QR code or Data Matrix outlined, each with the fields the scanner returned: a link, a Wi-Fi network, a contact, an event and a GS1 product" loading="lazy" />
+  <img className="hidden dark:block" src="/assets/brand/examples-payloads-dark.webp" width="1920" height="2262" alt="Five objects with their QR code or Data Matrix outlined, each with the fields the scanner returned: a link, a Wi-Fi network, a contact, an event and a GS1 product" loading="lazy" />
+</Frame>
+
+| `kind` | Fields | Notes |
+|---|---|---|
+| `url` | `url` | the address as written; decoding does not open it |
+| `wifi` | `ssid`, `password`, `security`, `hidden` | a [Wi-Fi QR code](https://qrcode-ai.com/en-US/qr-code-generator/wifi) from a cafe or a router |
+| `v_card`, `v_event` | `raw` | the whole card or calendar entry; a [vCard QR code](https://qrcode-ai.com/en-US/qr-code-generator/vcard) holds one contact |
+| `me_card` | `name`, `tel`, `email`, `url` | the shorter contact format; a missing field is `null` |
+| `email` | `to`, `subject`, `body` | what an [email QR code](https://qrcode-ai.com/en-US/qr-code-generator/email) prepares; show it before you send |
+| `sms` | `number`, `body` | from an [SMS QR code](https://qrcode-ai.com/en-US/qr-code-generator/sms) |
+| `tel` | `number` | from a [phone number QR code](https://qrcode-ai.com/en-US/qr-code-generator/phone) |
+| `geo` | `lat`, `lon` | two numbers, from a [location QR code](https://qrcode-ai.com/en-US/qr-code-generator/location) that holds coordinates |
+| `crypto` | `scheme`, `address`, `amount` | a payment request; `amount` can be `null` |
+| `gs1`, `gs1_digital_link` | `gtin`, `elements`, `conformant`, `issues` | product data, see [GS1](/concepts/gs1) |
+| `text` | none | everything else, such as a [text QR code](https://qrcode-ai.com/en-US/qr-code-generator/text): use `content.text` |
+
+A code that goes through a short link holds a web address, whatever that address opens, so its kind is `url`. A
+restaurant [menu QR code](https://qrcode-ai.com/en-US/qr-code-generator/menu) or a [PDF QR code](https://qrcode-ai.com/en-US/qr-code-generator/pdf) is
+such a link: there is no `menu` or `pdf` kind.
 
 ## Example — a rescued, logo-occluded symbol
 

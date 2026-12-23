@@ -11,3 +11,11 @@ contributions:
     - command: napari-qrcode-barcode-scanner.scan_codes
       display_name: Scan QR codes and barcodes
       autogenerate: true
+  # File, Open Sample. napari downloads a picture only when somebody chooses it.
+  sample_data:
+    - key: parcel
+      display_name: A parcel with a QR code and a barcode
+      uri: https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/parcel.jpg
+    - key: market
+      display_name: A market stall with five codes
+      uri: https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/market.jpg

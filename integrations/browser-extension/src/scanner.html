@@ -10,9 +10,11 @@
 <body>
   <main>
     <header>
-      <img src="icons/icon-96.png" width="36" height="36" alt="">
+      <img src="icons/icon-96.png" width="32" height="32" alt="">
       <div class="identity"><strong dir="ltr">QR Code AI</strong><h1 data-msg="extensionName"></h1></div>
-      <button id="open-tab" type="button" class="quiet" data-msg="openTab" hidden></button>
+      <button id="open-tab" type="button" data-msg-label="openTab" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 8 8M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>
+      </button>
     </header>
     <section id="source" hidden aria-live="polite">
       <p id="source-title" data-msg="image"></p>
@@ -20,32 +22,40 @@
       <p id="source-message"></p>
       <button id="allow-site" type="button" hidden></button>
     </section>
-    <div id="drop" class="drop">
+    <div id="drop">
       <p data-msg="dropHint"></p>
       <button id="choose" type="button" data-msg="choose"></button>
-      <input id="file" type="file" class="sr-only" tabindex="-1" aria-labelledby="choose" accept="image/png,image/jpeg,image/webp,image/gif">
     </div>
-    <p class="controls">
-      <label for="profile" data-msg="mode"></label>
-      <select id="profile">
-        <option value="full" data-msg="full"></option>
-        <option value="fast" data-msg="fast"></option>
-        <option value="frame" data-msg="frame"></option>
-      </select>
-    </p>
-    <section id="result" data-state="loading" data-scan="0" aria-live="polite">
-      <p id="summary" data-msg="loading"></p>
-      <ol id="detections"></ol>
+    <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif">
+    <section id="result" data-state="loading" data-scan="0">
+      <div id="read">
+        <div id="frame" hidden><img id="preview" alt=""><svg id="outlines" aria-hidden="true"></svg></div>
+        <div>
+          <p id="summary" role="status" data-msg="loading"></p>
+          <p id="image-name" dir="auto" hidden></p>
+          <button id="another" type="button" data-msg="another" hidden></button>
+        </div>
+      </div>
+      <fieldset id="profile">
+        <legend class="sr-only" data-msg="mode"></legend>
+        <label><input type="radio" name="profile" value="full"><span data-msg="full"></span></label>
+        <label><input type="radio" name="profile" value="fast"><span data-msg="fast"></span></label>
+        <label><input type="radio" name="profile" value="frame"><span data-msg="frame"></span></label>
+      </fieldset>
+      <ol id="detections" aria-live="polite"></ol>
     </section>
     <details id="report">
       <summary><span data-msg="report"></span> (JSON)</summary>
-      <pre id="report-json" data-scan="0" data-profile="" dir="ltr"></pre>
+      <p id="report-facts"></p>
+      <pre id="report-json" data-scan="0" data-profile="" dir="ltr" tabindex="0"></pre>
     </details>
     <footer>
-      <p data-msg="privacy"></p>
-      <nav id="resources" hidden></nav>
-      <small id="publisher" dir="ltr">QR Code AI · SuperNovae</small>
-      <details><summary>WebAssembly · <span id="engine-version">…</span></summary>
+      <p id="privacy"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1M5.3 7V4.7a2.7 2.7 0 0 1 5.4 0V7"/></svg><span data-msg="privacy"></span></p>
+      <details id="about">
+        <summary><span data-msg="about"></span> · <span dir="ltr">QR Code AI</span></summary>
+        <nav id="resources" hidden></nav>
+        <p id="publisher" dir="ltr">QR Code AI · SuperNovae</p>
+        <p dir="ltr">WebAssembly · <span id="engine-version">…</span></p>
         <p dir="ltr"><span id="package-name">@qrcode-ai-com/qrcode-barcode-scanner-wasm</span> <span id="package-version"></span></p>
         <p dir="ltr">SHA-256 <code id="wasm-sha256"></code></p>
       </details>

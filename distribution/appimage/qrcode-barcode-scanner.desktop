@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=qrcode-barcode-scanner
-GenericName=QR Code and Barcode Scanner
+Name=QR Code & Barcode Scanner
+GenericName=QR code and barcode reader
 Comment=Read QR codes and barcodes from image files, on this computer
 Exec=qrscan
 Icon=qrcode-barcode-scanner
 Terminal=true
 Categories=Utility;
-Keywords=qr;qrcode;barcode;scanner;decode;
+Keywords=qr;qrcode;qrscan;barcode;scanner;reader;decode;datamatrix;pdf417;ean;
 X-AppImage-Version=0.14.1

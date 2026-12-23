@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage {
   '';
 
   meta = {
-    description = "Offline QR code and barcode scanner for the command line";
+    description = "Read QR codes, Data Matrix and barcodes from images on the command line";
     homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/cli";
     changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v${version}";
     license = [

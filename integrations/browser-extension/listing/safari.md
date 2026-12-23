@@ -1,9 +1,15 @@
-# Safari · QR Code & Barcode Scanner 0.1.7
+# Safari · QR Code & Barcode Scanner 0.1.8
 
 What is ready for Safari on macOS, what CI proves, and what only the owner can do. Safari
 extensions ship inside an app; this one is a macOS app, with no iOS target. This folder
 prepares everything up to signing: the Apple Developer Program, the signing identity, App
 Store Connect and the upload belong to the owner.
+
+**Not published, and no date is set.** Every route to Safari users, the Mac App Store or a signed
+app of our own, needs the Apple Developer Program, US$99 a year. The owner has not taken it, so
+nothing was sent to Apple. Until that changes, the only way in is the temporary extension of
+[Try it on a Mac, without Xcode](#try-it-on-a-mac-without-xcode), which costs nothing and lasts a day.
+The rest of this page is what is ready for the day the answer is yes.
 
 The Apple pages below were read on 21 November 2026 (see [Sources](#sources)).
 
@@ -11,10 +17,10 @@ The Apple pages below were read on 21 November 2026 (see [Sources](#sources)).
 
 | What | Value |
 |---|---|
-| Extension | `build/qrcode-barcode-scanner-safari-0.1.7.zip`, and the same files unpacked in `build/safari/` |
-| SHA-256 | `5e988ace673e36f193e47d5d832c4e048f7aa792f39e04773f5a0568edaa7579` |
+| Extension | `build/qrcode-barcode-scanner-safari-0.1.8.zip`, and the same files unpacked in `build/safari/` |
+| SHA-256 | `efa90b6ebc6d3c38c38c2dc34c4334f8e0ffe0511ea51835d42d053ce1365b6b` |
 | Made by | `npm ci && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
-| Manifest | Manifest V3, version 0.1.7, background service worker, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, `browser_specific_settings.safari.strict_min_version` 26.0 |
+| Manifest | Manifest V3, version 0.1.8, background service worker, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, `browser_specific_settings.safari.strict_min_version` 26.0 |
 | App, unsigned | `qrcode-barcode-scanner-safari-macos-unsigned.zip` in the `browser-extension-safari` artifact of each CI run (not pinned: Xcode writes it) |
 | System | macOS 14 Sonoma or later, the first with Safari 26 |
 
@@ -54,7 +60,7 @@ Safari 26 or later:
 1. Safari, Settings, Advanced: tick "Show features for web developers".
 2. Settings, Developer: tick "Allow unsigned extensions" (Safari turns it off again when it quits).
 3. Settings, Developer, **Add Temporary Extension…**, then choose
-   `build/qrcode-barcode-scanner-safari-0.1.7.zip` or the `build/safari` folder.
+   `build/qrcode-barcode-scanner-safari-0.1.8.zip` or the `build/safari` folder.
 4. Settings, Extensions: turn the extension on, and allow it on the sites where you use the menu.
 
 Safari removes a temporary extension after 24 hours or when it quits.
@@ -69,7 +75,7 @@ Decided on evidence, in the engine repository and with no satellite repository:
   packager derives from the app name in a macOS-only project. Nothing else needs a hand edit
   to build unsigned.
 - **A committed copy would drift or leak paths.** With `--copy-resources` the project holds its
-  own copy of the extension files (87 files, 2.9 MB with the WebAssembly module), which would have to be
+  own copy of the extension files (88 files, 2.9 MB with the WebAssembly module), which would have to be
   kept equal to `build/safari` by hand. Without it, the project points at the build by a path
   relative to the machine: on the Mac where this was written, every resource was
   `../../../../../Users/<user>/.../build/safari/<file>`.
@@ -94,7 +100,7 @@ Three routes, each needing the Apple Developer Program (US$99 per membership yea
 1. **App Store Connect's web packager.** Create the app record in App Store Connect, with macOS
    as its only platform in the New App dialog, then Users and Access, Xcode Cloud, Safari Web
    Extension Packager, Upload, and choose
-   `qrcode-barcode-scanner-safari-0.1.7.zip`. Apple builds the app with Xcode Cloud, from the 25
+   `qrcode-barcode-scanner-safari-0.1.8.zip`. Apple builds the app with Xcode Cloud, from the 25
    hours a month the membership includes, and offers it to TestFlight or App Review. No Mac is
    needed.
 2. **Xcode.** On a Mac with Xcode 26 or later: `npm ci && npm run build && npm run safari`, open
@@ -111,9 +117,10 @@ extension on, which is a help screen. Guideline 4.4.2 says Safari extensions "sh
 access to more websites than strictly necessary": the extension asks for no site at install, and
 for one site at a time when the user clicks Allow.
 
-**Open point for review.** The scanner page ends with links to the QR Code AI scanner, guides
-and generators. Chrome, Edge and Firefox accept that as information; an App Reviewer could read
-it as marketing under 4.4. If review objects, the Safari build can drop that paragraph.
+**Open point for review.** The scanner page ends with an "About" section that links to the QR Code
+AI scanner, guides and generators. Chrome, Edge and Firefox accept that as information; an App
+Reviewer could read it as marketing under 4.4. If review objects, the Safari build can drop those
+links.
 
 No workflow in this repository signs, notarizes or uploads anything for Safari, and none needs a
 secret or an environment.

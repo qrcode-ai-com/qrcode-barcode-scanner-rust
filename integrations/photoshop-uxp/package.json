@@ -1,11 +1,11 @@
 {
   "name": "qrcode-barcode-scanner-photoshop-uxp",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "description": "Photoshop UXP plugin that reads the QR codes and barcodes of a document, a selection or an image with the published WASM",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner",
   "repository": {
     "type": "git",
     "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git",

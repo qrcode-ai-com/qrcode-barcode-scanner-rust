@@ -46,6 +46,15 @@ test('the bundle exports one Piece with the scan action and no connection', () =
   assert.equal(scan.aiMetadata.idempotent, true);
 });
 
+test('every output field has a name in the builder', async () => {
+  const { fields } = piece.metadata().actions.scan_image.outputSchema;
+  const result = await run({ image: new ApFile('label.png', fixture, 'png'), profile: 'fast', budgetMs: 0, includeReport: true });
+  const keys = (list) => list.map((field) => field.key).sort();
+  assert.deepEqual(keys(fields), [...Object.keys(result), 'warning'].sort());
+  assert.deepEqual(keys(fields.find((field) => field.key === 'codes').listItems), Object.keys(result.codes[0]).sort());
+  assert.deepEqual(keys(fields.find((field) => field.key === 'file').children), Object.keys(result.file).sort());
+});
+
 test('the published manifest installs only the pinned engine', () => {
   assert.equal(published.main, './src/index.js');
   assert.deepEqual(published.dependencies, { '@qrcode-ai-com/qrcode-barcode-scanner-wasm': '0.14.0' });

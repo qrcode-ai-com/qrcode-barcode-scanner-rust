@@ -1,6 +1,6 @@
 # Replicate model page
 
-The field values, the text and the steps for `https://replicate.com/qrcode-ai-com/qrcode-barcode-scanner`. The model does not exist yet: the page answered 404 on 21 December 2026.
+The field values, the text and the steps for `https://replicate.com/qrcode-ai-com/qrcode-barcode-scanner`. The model does not exist yet: the page answered 404 on 23 December 2026.
 
 The text of the page is [PAGE.md](PAGE.md). The engine repository holds no Replicate token, and no workflow pushes the model.
 
@@ -15,7 +15,7 @@ The text of the page is [PAGE.md](PAGE.md). The engine repository holds no Repli
 | Description | `Read every QR code and barcode in an image: format, text, raw bytes and position, as JSON. Open source.` |
 | GitHub URL | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/replicate` |
 | License URL | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/replicate/LICENSE-NOTES.md` |
-| Cover image | `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png` |
+| Cover image | `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg` |
 | Paper URL, weights URL | empty |
 
 ## Steps for the owner in person
@@ -23,7 +23,7 @@ The text of the page is [PAGE.md](PAGE.md). The engine repository holds no Repli
 1. **Organization.** Sign in at `https://replicate.com`, open the account menu and create the organization `qrcode-ai-com`. The model address needs this exact name.
 2. **Billing.** Switch to the organization, open `https://replicate.com/account/billing` and add a card or prepaid credit.
 
-What it costs, read on the [pricing](https://replicate.com/pricing) page on 21 December 2026: CPU time is $0.000100 per second. On a public model each caller pays for their own predictions. The owner pays for the example below, about a hundredth of a cent.
+What it costs, read on the [pricing](https://replicate.com/pricing) page on 23 December 2026: CPU time is $0.000100 per second. On a public model each caller pays for their own predictions. The owner pays for the example below, about a hundredth of a cent.
 
 ## Steps in a signed-in session
 
@@ -68,13 +68,13 @@ What it costs, read on the [pricing](https://replicate.com/pricing) page on 21 D
 
    ```json
    {
-     "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png",
+     "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg",
      "profile": "full",
      "budget_ms": 0
    }
    ```
 
-   Its report must hold `qr_code` `https://qrc-ai.com/76xMa`, `code128` `STOCK-4827` and `versions.scanner` `0.14.1`.
+   Its report must hold the five codes of the table in `PAGE.md`, with the exact texts, and `versions.scanner` `0.14.1`.
 
 ## Check that it is public
 
@@ -84,7 +84,7 @@ Signed out:
 curl --silent --output /dev/null --write-out '%{http_code}\n' https://replicate.com/qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-It prints `200`. In a private window the page shows the text of `PAGE.md`, the ten links, and the example with both values.
+It prints `200`. In a private window the page shows the text of `PAGE.md`, its links, and the example with the five values.
 
 With the token, the version, its inputs and Cog's version:
 
@@ -101,7 +101,7 @@ print(version["id"], version["cog_version"], version["created_at"])'
 
 The version id must be the one in `replicate-push.json`, and Cog's version `0.23.1`.
 
-For the acceptance receipt, run the example with the profiles `fast`, `frame` and `full`, save each `output` as `fast.json`, `frame.json` and `full.json`, then:
+For the acceptance receipt, run the [mixed sample](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png), the picture every destination is tested with, with the profiles `fast`, `frame` and `full`, save each `output` as `fast.json`, `frame.json` and `full.json`, then:
 
 ```sh
 python3 scripts/destination-acceptance.py reports --kind server \

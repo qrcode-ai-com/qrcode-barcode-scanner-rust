@@ -2,7 +2,9 @@
 
 [QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
 is public. The version tested on 21 December 2026 was build 0.1.2 on engine 0.14.0.
-Store search visibility is a separate check in the Publishing tab.
+Apify marked it as listed on 22 December 2026 (`isListed` in its
+[public record](https://api.apify.com/v2/acts/qrcode-ai-com~qrcode-barcode-scanner)).
+On 23 December the Store's search still did not return it: search is a separate check.
 
 ## What is ready
 
@@ -15,7 +17,7 @@ Store search visibility is a separate check in the Publishing tab.
   the input-to-output workflow. Both test photos use the same pinned asset revision.
   The README links to ten QR Code AI pages, the scanner repository and the online demo.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
-  0.14.0, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
+  0.14.1, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
   `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0`.
 
 The workflow `integration-apify.yml` proves it on every pull request that touches the Actor:
@@ -54,7 +56,8 @@ The artifact `apify-image-acceptance` keeps the receipt and the run logs.
 
 ## Verify an update
 
-1. Use the existing Actor. Build a candidate without moving the production tag.
+1. Use the existing Actor. Build a candidate without moving the production tag:
+   from `integrations/apify`, `apify push --build-tag candidate`.
    Confirm the Python wheel version and license notices in the candidate.
 2. Run the prefilled example. Expect exactly one complete row with two values,
    `https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify` and `STOCK-4827`.

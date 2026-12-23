@@ -1,6 +1,7 @@
 ---
-title: "Python — qrcode-barcode-scanner"
-description: "Native PyO3 binding — one abi3 wheel for CPython 3.9 → 3.14, GIL released during the scan."
+title: "Python QR code and barcode scanner"
+sidebarTitle: "Python"
+description: "Read QR codes and barcodes in Python with one wheel for CPython 3.9 and later. Other threads can run during a scan."
 ---
 
 <Note>
@@ -21,6 +22,19 @@ Prebuilt wheels cover macOS (arm64/x64), Linux manylinux (x64/aarch64),
 Linux musllinux (x64), and Windows (x64). A wheel tag is not an executed test of every
 interpreter version; the public-package consumer was checked on Python 3.14.5
 on macOS ARM64. The scan releases the GIL while decoding.
+
+<Frame caption="sample-tube.jpg, read with this package">
+  <img className="block dark:hidden" src="/images/python-light.webp" width="1280" height="720" alt="A laboratory sample tube whose narrow rMQR code is outlined, beside the Python lines that print its format and its text, SAMPLE-0427-B" loading="lazy" />
+  <img className="hidden dark:block" src="/images/python-dark.webp" width="1280" height="720" alt="A laboratory sample tube whose narrow rMQR code is outlined, beside the Python lines that print its format and its text, SAMPLE-0427-B" loading="lazy" />
+</Frame>
+
+This code is small in the photo, so the call removes the time limit with `budget_ms=0`: on a busy computer, the
+default of 4 seconds can end first and give an empty list. The
+[Python documentation](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) has a page for each task, with
+examples you can run, and the
+[Kaggle notebook](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo) shows the package at work
+before you install it. A square label of this size can carry a
+[Data Matrix code](https://qrcode-ai.com/en-US/barcode-generator/data-matrix): the call is the same.
 
 ## API
 
@@ -122,4 +136,4 @@ report shape is the [one contract](/api/report).
 | --- | --- | --- |
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **Python guide** | [QR code scanner for Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) | [Barcode scanner for Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) |
-| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Code 39 generator](https://qrcode-ai.com/en-US/barcode-generator/code-39) |

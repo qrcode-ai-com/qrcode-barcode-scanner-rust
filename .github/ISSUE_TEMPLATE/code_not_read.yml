@@ -1,0 +1,58 @@
+name: A code is not read, or read wrong
+description: The scanner finds nothing, misses a code or returns the wrong text.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A picture is the best report. If a phone reads the code and the scanner does not, we want to see it.
+        Before you write, run the scan again without a time limit: `--budget-ms 0` on the command line,
+        `budgetMs: 0` in JavaScript, `budget_ms=0` in Python.
+  - type: textarea
+    id: picture
+    attributes:
+      label: The picture
+      description: Drop the original file here, not a screenshot of it. Remove personal data first, because this page is public.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the code holds
+      description: The text you expect and the format, if you know them. Say how you know, for example the name of the phone or the app that reads it.
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - qrscan (command line)
+        - Node.js
+        - Browser (WebAssembly)
+        - Python
+        - Rust
+        - .NET
+        - Go
+        - PHP
+        - Swift
+        - Android (Kotlin)
+        - Flutter
+        - Container image
+        - MCP server or agent skill
+        - An extension or an integration
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: the output of `qrscan --version`, or the version in your lockfile
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: The command or the lines of code, and the result
+      description: Paste the report if you have it. `versions` and `trace` say what the scan did.
+      render: text

@@ -25,8 +25,9 @@ function locale(tag) {
 }
 
 /**
- * The region whose pages match both the browser's language and the catalog on screen, or null.
- * Without an exact match the panel shows no link, rather than a page in another language.
+ * The region whose pages are in the browser's language, which is also the one on screen, or null.
+ * It is the browser's own region when the site has it, else the one the catalog stands for: Swiss
+ * French opens the pages of France. A page in another language is never offered: no link then.
  */
 export function exactRegion(catalog, requested) {
   const ui = locale(requested);
@@ -34,7 +35,11 @@ export function exactRegion(catalog, requested) {
   if (!ui || !text || ui.language !== text.language) return null;
   const key = text.baseName.replaceAll('-', '_');
   if (!Object.hasOwn(regions, key)) return null;
-  const region = ui.region ? `${ui.language}-${ui.region}` : regions[key];
+  const own = `${ui.language}-${ui.region}`;
+  // Firefox shows the Spanish catalog in Latin America too, where the Mexican pages are closer.
+  const catalogRegion = key === 'es' && ui.region && ui.region !== 'ES' ? regions.es_419
+    : regions[key];
+  const region = Object.hasOwn(routes, own) ? own : catalogRegion;
   if (!region || !Object.hasOwn(routes, region)) return null;
   const script = locale(region).maximize().script;
   if (ui.maximize().script !== script || text.maximize().script !== script) return null;

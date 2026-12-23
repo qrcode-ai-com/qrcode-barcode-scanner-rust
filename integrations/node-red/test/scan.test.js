@@ -26,6 +26,9 @@ const fixturePath = join(__dirname, '../../../fixtures/symbology/mixed-code128-q
 const fixture = readFileSync(fixturePath);
 const white = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAXklEQVR4nO3PMQ0AMAzAsPInvYLYYVWKESTzjhsd8KsBrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BrQGtAa0BbQHKU9LC7/CP1AAAAABJRU5ErkJggg==', 'base64');
 const EXPECTED = ['https://qrc-ai.com/76xMa', 'STOCK-4827'];
+// The photo of the example flow and of the README, with a QR code, a Data Matrix, an Aztec code and two barcodes.
+const photo = readFileSync(join(__dirname, '../../../docs/assets/scenes/market.jpg'));
+const IN_PHOTO = ['https://qrcode-ai.com', 'CRATE-07', 'PAID 14.50', '2400612002405', '48120612'];
 /** A report without its timings, which differ from one scan to the next. */
 const untimed = ({ trace, ...report }) => ({ ...report, trace: { ...trace, total_ms: 0, stages: trace.stages.map((stage) => ({ ...stage, ms: 0 })) } });
 const workingDirectory = mkdtempSync(join(tmpdir(), 'qrscan-node-red-'));
@@ -140,10 +143,14 @@ test('the packaged example flow loads and routes each result', TIMEOUT, async (c
   assert.deepEqual(Object.keys(manifest['node-red'].nodes), [example.find((node) => node.type !== 'comment' && node.type.startsWith('qrcode')).type]);
   // The three debug nodes become helper nodes with the same ids; every other node is the packaged one.
   const debugIds = example.filter((node) => node.type === 'debug').map((node) => node.id);
-  // The test image comes from this process instead of GitHub; its published address is the fixture's.
+  // The photo comes from this process instead of GitHub; its published address is that file's.
   const download = example.find((node) => node.type === 'http request');
-  assert.match(download.url, /^https:\/\/raw\.githubusercontent\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust\/v\d+\.\d+\.\d+\/fixtures\/symbology\/mixed-code128-qr\.png$/);
-  const server = createServer((request, response) => response.end(fixture));
+  // Pinned to a commit: a published package cannot be corrected when a file moves on main.
+  assert.match(download.url, /^https:\/\/raw\.githubusercontent\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust\/[0-9a-f]{40}\/docs\/assets\/scenes\/market\.jpg$/);
+  const shown = JSON.stringify(IN_PHOTO).replaceAll(',', ', ');
+  assert.ok(example.find((node) => node.type === 'comment').info.includes(shown), 'the comment of the flow shows this result');
+  assert.ok(readFileSync(join(__dirname, '../README.md'), 'utf8').includes(shown), 'the README shows this result');
+  const server = createServer((request, response) => response.end(photo));
   await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
   context.after(() => server.close());
   download.url = `http://127.0.0.1:${server.address().port}/`;
@@ -164,12 +171,12 @@ test('the packaged example flow loads and routes each result', TIMEOUT, async (c
     arrived = resolve;
     helper.getNode(scanId).receive({ payload });
   });
-  const button = example.find((node) => node.name === 'get the test image');
+  const button = example.find((node) => node.name === 'get the photo');
   const downloaded = await new Promise((resolve) => {
     arrived = resolve;
     helper.getNode(button.id).receive({});
   });
-  assert.deepEqual([downloaded.name, downloaded.msg.texts], ['codes', EXPECTED]);
+  assert.deepEqual([downloaded.name, downloaded.msg.texts], ['codes', IN_PHOTO]);
   const found = await route(fixturePath);
   assert.deepEqual([found.name, found.msg.texts], ['codes', EXPECTED]);
   assert.equal((await route(white)).name, 'none');

@@ -2,15 +2,23 @@ name: Demo · CodePen
 
 # The CodePen demo of examples/codepen, checked the way a visitor uses it: its three files served
 # from one local origin, the engine loaded from the pinned jsDelivr files of the published WASM
-# package 0.14.1 and the sample from the v0.14.1 tag, scanned in Chrome. The prefill form the
-# owner uses to create the Pen is submitted too, but every request to codepen.io is answered on
-# the runner: nothing is sent to CodePen, and nothing is published.
+# package 0.14.1, scanned in Chrome. The site of examples/web-vite serves the pictures to the public
+# Pen and may not have the new ones yet: pen.mjs takes them from the checkout, the driver needs none
+# of them, and pages.yml checks them at their public address. The prefill form the owner uses to
+# create the Pen is submitted too, but every request to codepen.io is answered on the runner:
+# nothing is sent to CodePen, and nothing is published.
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - .github/workflows/demo-codepen.yml
       - examples/codepen/**
+      - examples/build-demos.py
+      - examples/test/**
+      - examples/web-vite/src/**
+      - examples/web-vite/index.html
+      - docs/assets/scenes/**
+      - docs/assets/readme/objects/coffee-without-code*
       - distribution/acceptance/**
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
@@ -43,8 +51,12 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: The Pen holds the script, the styles and the pictures it shares with the Vite example
+        run: python3 examples/build-demos.py --check
       - name: The prefill form holds the three files of the Pen
         run: python3 examples/codepen/build-prefill.py --check
+      - name: The update program writes the files, the texts and nothing else
+        run: python3 examples/codepen/test/test_update_pen.py
       # The checks take Playwright from this project. They drive the Chrome of the runner image,
       # so no browser is downloaded.
       - name: Install Playwright for the page checks
@@ -79,12 +91,11 @@ jobs:
           # A Pen installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
-          # The sample in the three profiles, a dropped file, an image without a code, a file that
-          # is not an image, a file chosen while the scanner loads, a browser that refuses the
-          # worker, and a module whose bytes are not the pinned ones.
+          # What a visitor sees and presses: the cards, Copy, Open, the outlines, the searches, the
+          # order on a phone, then the refusals and the hostile texts. The file's head lists them.
           (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/codepen/test/pen.mjs" \
             http://127.0.0.1:4174/ "$image" "$GITHUB_WORKSPACE/examples/codepen/style.css" \
-            "$RUNNER_TEMP/reports" --channel chrome)
+            "$RUNNER_TEMP/reports" --channel chrome --scenes "$GITHUB_WORKSPACE/docs/assets/scenes")
           (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/codepen/test/prefill.mjs" \
             http://127.0.0.1:4174/prefill.html "$GITHUB_WORKSPACE/examples/codepen" --channel chrome)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

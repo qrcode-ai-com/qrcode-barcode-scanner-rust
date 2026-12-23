@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-node-dark.gif?v=5a34775f0683">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-node-light.gif?v=485d52a0dbd3" alt="QR Code &amp; Barcode Scanner for Node.js: the Node.js logo, the quick start in JavaScript, and a QR code and a barcode being read" width="100%">
+    </picture>
+  </a>
+</p>
+
 # QR Code & Barcode Scanner: prebuilt addon for Node.js
 
 This package holds one prebuilt file: the native part of the QR code and barcode scanner for Node.js, for one operating system and processor. npm installs it for you. Install the main package and import that one:
@@ -12,19 +21,33 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 import { readFile } from 'node:fs/promises';
 import { scan } from '@qrcode-ai-com/qrcode-barcode-scanner';
 
-const report = await scan(await readFile('label.png'));
+const report = await scan(await readFile('market.jpg'), { budgetMs: 0 });
 
 for (const { symbology, content } of report.detections) {
-  console.log(symbology, content.text);
+  // %o quotes the text: a stranger wrote it, and it can hold terminal control sequences
+  console.log('%s %o', symbology, content.text);
 }
 ```
 
-With the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png), which holds a QR code and a Code 128 barcode, it prints:
+With [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg),
+it prints five codes in five formats:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code 'https://qrcode-ai.com'
+data_matrix 'CRATE-07'
+aztec 'PAID 14.50'
+ean13 '2400612002405'
+code128 '48120612'
 ```
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -67,25 +90,22 @@ Which npm package do I install to scan QR codes and barcodes in Node.js, and wha
 | Windows | x64 | `win32-x64-msvc` |
 
 Keep npm's optional dependencies on: with `--omit=optional` this file is not installed, and the main
-package then fails to load with `Cannot find native binding`. Installing the addon of another
-platform by hand does not add support for it.
+package then fails to load with `Cannot find native binding`. The same message appears when a
+`node_modules` folder is copied from another system, for example from a Mac into a Linux container:
+run `npm ci` there instead. Installing the addon of another platform by hand does not add support
+for it.
 
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-dark.gif?v=50f76ea0d290">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/journey-packages-light.gif?v=4ec5c6f31076" alt="Scan inside your application, in Rust, Node.js, browser WASM or Python, in three steps: install and initialize, pass an image or a camera frame, read the result." width="100%">
-    </picture>
-  </a>
-</p>
+For a system that is not in this table, such as Alpine on ARM64, the `/node` entry of the
+[browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) holds the same decoder in
+WebAssembly.
 
 ## What it reads
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -97,16 +117,7 @@ platform by hand does not add support for it.
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-All codes of one image come back in one report, each with its text, its format and its position:
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
+All codes of one image come back in one report, each with its text, its format and its position.
 
 ## Where to go next
 

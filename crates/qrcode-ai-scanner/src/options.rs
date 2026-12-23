@@ -4,6 +4,14 @@
 //! (spec/02-profiles.md § Option domains). Integer surfaces (Rust, Python,
 //! Kotlin/Swift, the CLI) need none of this: [`crate::Scanner`] validates
 //! the typed options themselves before reading the input.
+//!
+//! ```
+//! use qrcode_barcode_scanner::options;
+//!
+//! assert_eq!(options::budget_ms_from_number(1_500.0)?, Some(1_500));
+//! assert_eq!(options::max_dimension_from_number(4_096.0)?, 4_096);
+//! # Ok::<(), qrcode_barcode_scanner::ScanError>(())
+//! ```
 
 use crate::{Result, ScanConfig, ScanError};
 
@@ -22,6 +30,16 @@ const MAX_BUDGET: f64 = 4_294_967_295.0;
 ///
 /// # Errors
 /// `QRS-006` for a finite budget above the maximum.
+///
+/// # Examples
+/// ```
+/// use qrcode_barcode_scanner::options::budget_ms_from_number;
+///
+/// assert_eq!(budget_ms_from_number(0.0)?, None); // no time limit
+/// assert_eq!(budget_ms_from_number(250.9)?, Some(250));
+/// assert!(budget_ms_from_number(1e12).is_err());
+/// # Ok::<(), qrcode_barcode_scanner::ScanError>(())
+/// ```
 pub fn budget_ms_from_number(ms: f64) -> Result<Option<u64>> {
     if ms.is_nan() || ms <= 0.0 || ms.is_infinite() {
         return Ok(None);
@@ -50,6 +68,15 @@ pub fn budget_ms_from_number(ms: f64) -> Result<Option<u64>> {
 /// # Errors
 /// `QRS-006` for `NaN`, an infinity, a fraction, a value below 1 or above
 /// `u32::MAX` — never a wrapped, truncated or disabled cap.
+///
+/// # Examples
+/// ```
+/// use qrcode_barcode_scanner::options::max_dimension_from_number;
+///
+/// assert_eq!(max_dimension_from_number(8_192.0)?, 8_192);
+/// assert!(max_dimension_from_number(0.5).is_err());
+/// # Ok::<(), qrcode_barcode_scanner::ScanError>(())
+/// ```
 pub fn max_dimension_from_number(value: f64) -> Result<u32> {
     let whole = whole_number("max_dimension", value, u64::from(u32::MAX))?;
     u32::try_from(whole).map_err(|_| out_of_domain("max_dimension", value, u64::from(u32::MAX)))
@@ -61,6 +88,15 @@ pub fn max_dimension_from_number(value: f64) -> Result<u32> {
 /// # Errors
 /// `QRS-006` for `NaN`, an infinity, a fraction, a value below 1 or above
 /// [`MAX_SAFE_INTEGER`].
+///
+/// # Examples
+/// ```
+/// use qrcode_barcode_scanner::options::max_pixels_from_number;
+///
+/// assert_eq!(max_pixels_from_number(16_000_000.0)?, 16_000_000);
+/// assert!(max_pixels_from_number(f64::NAN).is_err());
+/// # Ok::<(), qrcode_barcode_scanner::ScanError>(())
+/// ```
 pub fn max_pixels_from_number(value: f64) -> Result<u64> {
     whole_number("max_pixels", value, MAX_SAFE_INTEGER)
 }

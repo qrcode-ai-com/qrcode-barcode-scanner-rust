@@ -1,6 +1,7 @@
 ---
-title: "The decode pipeline"
-description: "Five deterministic stages — from the cheap pyramid to the erasure rescue."
+title: "How the scanner decodes a QR code"
+sidebarTitle: "The decode pipeline"
+description: "The five stages of the scanner, always in the same order: from a quick look at the image to the repair of a damaged QR code."
 ---
 
 The ladder replaces brute-force retry loops with a **fixed, declared
@@ -172,8 +173,12 @@ Rescued detections carry `engines: ["rescue"]` and a `"rescue"` entry in
 `trace.stages`. **Measured: center occlusion tolerance grows from 20% to
 30% radius (2.2× the area) on v5-H.**
 
+If you draw the code yourself, do not count on this stage: a phone may have no such rescue. Keep the logo of a
+[custom QR code](https://qrcode-ai.com/en-US/custom-qr-code) small, scan the result, and treat `rescue` in `engines` as a
+reason to draw it again.
+
 <Frame caption="A logo disk over the center: both engines die here — the rescue stage recovers the exact URL, then honestly scores it 0 with a low_correction_margin hint. See it scored in the gallery.">
-  <img src="/images/gallery-rescue.png" alt="QR code with a logo occluding the center, recovered by the rescue stage" width="200" />
+  <img src="/images/gallery-rescue.png" width="200" height="200" alt="QR code with a logo occluding the center, recovered by the rescue stage" />
 </Frame>
 
 <Note>

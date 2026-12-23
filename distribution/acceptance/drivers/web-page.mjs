@@ -59,7 +59,7 @@ async function scannerFrame(page) {
 const state = (frame) => frame.evaluate(() => {
   const result = document.getElementById('result');
   const report = document.getElementById('report-json');
-  return { state: result.dataset.state, scan: Number(result.dataset.scan),
+  return { state: result.dataset.state, error: result.dataset.error, scan: Number(result.dataset.scan),
     reportScan: Number(report.dataset.scan), profile: report.dataset.profile,
     summary: document.getElementById('summary')?.textContent ?? '', json: report.textContent };
 });
@@ -90,10 +90,11 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: flags.wait * 1000 });
   const frame = await until(() => scannerFrame(page), (found) => found !== null, deadline,
     'a frame with #file, #profile, #result and #report-json');
-  // The scanner has loaded once the page leaves its loading state.
+  // The scanner has loaded once the page leaves its loading state. A page that could not read the
+  // image it opens with says `input`: its scanner has loaded, and it is given the image below.
   let seen = await until(() => state(frame), (now) => now.state !== 'loading', deadline,
     'the scanner to load');
-  if (seen.state === 'error') throw new Error(`the page did not load its scanner: ${seen.summary}`);
+  if (seen.state === 'error' && seen.error !== 'input') throw new Error(`the page did not load its scanner: ${seen.summary}`);
 
   await mkdir(out, { recursive: true });
   for (const [index, profile] of PROFILES.entries()) {

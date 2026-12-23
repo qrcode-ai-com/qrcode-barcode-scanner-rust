@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-streamlit-dark.gif?v=37c9eb844366">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-streamlit-light.gif?v=d093d40c3693" alt="QR Code &amp; Barcode Scanner in a Streamlit app: the Streamlit logo, the app's controls, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-streamlit-dark.gif?v=4fe13a27d06a">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-streamlit-light.gif?v=6206958e7980" alt="QR Code &amp; Barcode Scanner in a Streamlit app: the Streamlit logo, the app's controls, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -14,10 +14,13 @@
 A small Streamlit app that reads every QR code and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it where the engine measured it, and shows the full report. The image is read on the server that runs the app, in memory, and the app stores nothing.
 
 <p align="center">
-  <img src="media/app-sample-scan.png" alt="The Streamlit app on its first screen: the sample image with its QR code and its barcode outlined, and a table with the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="600">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/app-sample-scan-dark.webp">
+    <img src="media/app-sample-scan-light.webp" alt="The Streamlit QR code and barcode scanner: nine sample pictures in a row, a yellow parcel with its QR code and its Code 128 barcode marked 1 and 2, and the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
+  </picture>
 </p>
 
-The [online app](https://qrcode-barcode-scanner.streamlit.app) scans three samples. Run it on your machine to scan your own images.
+The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label, a market table and a coffee without any code. Run it on your machine to scan your own images.
 
 ## Run it on your machine
 
@@ -29,7 +32,7 @@ python3 -m venv .venv
 .venv/bin/streamlit run examples/streamlit/streamlit_app.py
 ```
 
-Streamlit opens the app in your browser with the first sample already read: `qr_code` `https://qrc-ai.com/76xMa` and `code128` `STOCK-4827`. Pick another sample, or **Upload an image** for your own.
+Streamlit opens the app in your browser with the first picture already read: the QR code holds `https://qrc-ai.com/76xMa` and the Code 128 barcode holds `STOCK-4827`. Pick another picture, or **Upload an image** for your own.
 
 The app uses the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1 and Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
 
@@ -85,9 +88,9 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | File | What it holds |
 | --- | --- |
 | [`streamlit_app.py`](streamlit_app.py) | The page |
-| [`scan_view.py`](scan_view.py) | The scan with its limits, the samples, the table and the outlined image. It does not import Streamlit, so you can reuse it. |
+| [`scan_view.py`](scan_view.py) | The scan with its limits, the samples, the decoded fields and the marked image. It does not import Streamlit, so you can reuse it. |
 | [`page_content.py`](page_content.py) | The links and pictures under the scanner |
-| [`.streamlit/config.toml`](.streamlit/config.toml) | The 8 MB upload limit, and no usage statistics on your own machine |
+| [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 
 The tests drive the page as a visitor would:
 
@@ -111,24 +114,30 @@ There, images are read on Streamlit's servers in the United States, and Streamli
   </picture>
 </p>
 
-The app passes the image's bytes to the engine, which runs in the app's Python process on the server, and draws the outlines from the report.
+The app passes the image's bytes to the engine, which runs in the app's Python process on the server, and draws the marks from the report.
 
 ## What it returns
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
-The picture is a recorded scan of the sample image, which holds a QR code and a Code 128 barcode.
+The picture is a recorded scan of the first sample, a parcel whose label holds a QR code and a Code 128 barcode.
 Both come back in one report, each with its format, its exact text and the place where the engine
 measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
-The app shows a table of the codes with their format, text and payload kind, the image with each code outlined, and the engine's full report, which you can download as JSON.
+The app shows:
+
+- one card for each code, with its number, its format, the kind of its content and its exact text. A Wi-Fi code and a GS1 code also show their decoded fields. Above eight codes, a table takes the place of the cards;
+- the image with each code marked where the engine measured it, under the same number;
+- the Python code of the same scan, ready to copy;
+- the engine's full report, which you can download as JSON.
+
 
 The report itself is described field by field in the
 [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx).
@@ -141,8 +150,8 @@ is an error with a `QRS-` code instead, listed in the
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>

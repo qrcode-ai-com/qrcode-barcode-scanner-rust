@@ -11,6 +11,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+// The parser react-intl and the FormatJS command use, installed with them by the lockfile.
+import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
+import { createIntl } from 'react-intl';
 import { writeInline } from '../../wasm-inline/inline.mjs';
 import { BUDGET_MS, MAX_IMAGES, createScanner } from '../src/controller.js';
 import { ImageReadError, MAX_BYTES, SUPPORTED, imageFormat, readImage } from '../src/image.js';
@@ -23,6 +26,7 @@ const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
 const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const scratch = (name) => mkdtempSync(join(tmpdir(), `qrscan-canva-${name}-`));
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
@@ -153,11 +157,11 @@ test('result rows show hidden characters and compare an expected text exactly', 
 });
 
 test('file sizes and the progress of a scan are numbers a person can read', () => {
-  assert.deepEqual(fileSize(1), { unit: 'KB', value: 1 });
-  assert.deepEqual(fileSize(31_000), { unit: 'KB', value: 31 });
-  assert.deepEqual(fileSize(1024 * 1024), { unit: 'MB', value: 1 });
-  assert.deepEqual(fileSize(2_500_000), { unit: 'MB', value: 2.4 });
-  assert.deepEqual(fileSize(MAX_BYTES), { unit: 'MB', value: 32 }, 'the limit the panel states');
+  assert.deepEqual(fileSize(1), { unit: 'kilobyte', value: 1 });
+  assert.deepEqual(fileSize(31_000), { unit: 'kilobyte', value: 31 });
+  assert.deepEqual(fileSize(1024 * 1024), { unit: 'megabyte', value: 1 });
+  assert.deepEqual(fileSize(2_500_000), { unit: 'megabyte', value: 2.4 });
+  assert.deepEqual(fileSize(MAX_BYTES), { unit: 'megabyte', value: 32 }, 'the limit the panel states');
   const steps = [];
   for (const image of [1, 2, 3]) for (const step of ['start', 'download', 'read']) steps.push(progressValue({ image, total: 3, step }));
   assert.deepEqual(steps, [3, 7, 17, 37, 40, 50, 70, 73, 83]);
@@ -504,6 +508,78 @@ test('dist/messages_en.json holds every string with a description, under Canva\'
     // Canva's writing guidelines: no jargon, no exclamation mark; a straight apostrophe is an ICU escape.
     assert.doesNotMatch(defaultMessage, /['!]|status|error|failed/i, id);
   }
+});
+
+// What each placeholder of the strings stands for. A new placeholder has to be added here, so a
+// number cannot reach the panel without a decision about its plural.
+//   count     a number of things: the message has a form for one and a form for the others
+//   position  a rank or a part, such as image 2 of 5: the word beside it does not change with it
+//   text      a word, a name, a version, or a size already written with its unit
+const PLACEHOLDERS = {
+  count: 'count', max: 'count', seconds: 'count', total: 'count',
+  number: 'position', scanned: 'position',
+  size: 'text', format: 'text', kind: 'text', version: 'text',
+};
+// Plural messages that do not show their number: a button, and the only image of a scan.
+const WITHOUT_NUMBER = { 'scanner.scan': ['one', 'other'], 'scanner.scanning': ['one'] };
+
+/** The placeholders of a message, from FormatJS's own parser, with the forms they are nested in. */
+function placeholders(parts, inside = null) {
+  return parts.flatMap((part) => {
+    if (part.type === TYPE.literal || part.type === TYPE.pound) return [];
+    const own = [{ ...part, inside }];
+    if (!part.options) return own;
+    return [...own, ...Object.values(part.options).flatMap((option) => placeholders(option.value, part.value))];
+  });
+}
+
+test('every count of the strings has a singular and a plural form for the translators', () => {
+  const strings = JSON.parse(readFileSync(join(HERE, 'dist', 'messages_en.json'), 'utf8'));
+  const wrong = [];
+  for (const [id, { defaultMessage, description }] of Object.entries(strings)) {
+    const found = placeholders(parse(defaultMessage));
+    for (const { type, value, inside, options, offset } of found) {
+      const kind = PLACEHOLDERS[value];
+      if (!kind) wrong.push(`${id}: say in PLACEHOLDERS what {${value}} is`);
+      if (kind === 'count' && type !== TYPE.plural) wrong.push(`${id}: {${value}} is a count without plural forms`);
+      if (type === TYPE.plural) {
+        if (kind !== 'count') wrong.push(`${id}: {${value}} is not a count`);
+        // https://www.canva.dev/docs/apps/localization/icu-syntax/ lists what Canva's upload refuses.
+        if (inside || offset) wrong.push(`${id}: Canva refuses a nested plural and an offset`);
+        const forms = Object.entries(options);
+        if (!same(forms.map(([name]) => name), ['one', 'other'])) wrong.push(`${id}: one and other, in this order`);
+        for (const [name, form] of forms) {
+          const shown = form.value.some((part) => part.type === TYPE.pound);
+          if (shown === (WITHOUT_NUMBER[id] ?? []).includes(name)) wrong.push(`${id}: # in the form "${name}"`);
+        }
+      } else if (!description.includes(`{${value}}`)) {
+        wrong.push(`${id}: the note for translators does not explain {${value}}`);
+      }
+    }
+    if (found.filter(({ type }) => type === TYPE.plural).length > 1) wrong.push(`${id}: Canva takes one plural in a message`);
+    // A number written in the text itself has no plural either. GS1 is a name.
+    if (/\d/.test(defaultMessage.replaceAll('GS1', ''))) wrong.push(`${id}: a number is written in the text`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test('the counts read well for one and for several', () => {
+  const strings = JSON.parse(readFileSync(join(HERE, 'dist', 'messages_en.json'), 'utf8'));
+  const intl = createIntl({ locale: 'en', messages: {} });
+  const text = (id, values) => intl.formatMessage({ id, defaultMessage: strings[id].defaultMessage }, values);
+  assert.deepEqual([1, 5].map((n) => [
+    text('scanner.selected.some', { count: n }), text('scanner.selected.many', { max: n }),
+    text('scanner.scan', { count: n }), text('scanner.scanning', { number: 1, total: n }),
+    text('scanner.scanning.help', { seconds: n }), text('scanner.found', { count: n }),
+    text('scanner.images.scanned', { scanned: 1, total: n }), text('scanner.hidden', { count: n }),
+  ]), [
+    ['1 image selected', 'Only the first 1 image is scanned.', 'Scan selected image', 'Scanning the image…',
+      'A large image can take up to 1 second.', '1 code found', '1 of 1 image scanned',
+      '1 hidden character is shown between ⟨ and ⟩.'],
+    ['5 images selected', 'Only the first 5 images are scanned.', 'Scan selected images', 'Scanning image 1 of 5…',
+      'A large image can take up to 5 seconds.', '5 codes found', '1 of 5 images scanned',
+      '5 hidden characters are shown between ⟨ and ⟩.'],
+  ]);
 });
 
 test('the panel label and the original design return both values in every profile', async () => {

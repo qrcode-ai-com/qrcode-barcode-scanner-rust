@@ -3,6 +3,12 @@
 What each version of the napari plugin `napari-qrcode-barcode-scanner` changed. The dates are those
 of the releases on PyPI; the newest entry carries the date it was prepared.
 
+## 0.1.7 (23 December 2026)
+
+- **File**, **Open Sample** holds two pictures to scan: a parcel with two codes and a market stall with
+  five. napari downloads one when you choose it.
+- The PyPI page links the guide and this changelog.
+
 ## 0.1.6 (22 December 2026)
 
 - Pressing **Run** with no image, on a stack or on another layer the plugin cannot scan now shows one

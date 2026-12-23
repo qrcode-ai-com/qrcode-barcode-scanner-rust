@@ -11,7 +11,7 @@
 //	scanner := qrscan.New("") // qrscan on PATH
 //	report, err := scanner.Scan(ctx, "label.png", qrscan.Fast, qrscan.ProfileBudget)
 //	for _, detection := range report.Detections {
-//		fmt.Println(detection.Symbology, detection.Text)
+//		fmt.Printf("%s %q\n", detection.Symbology, detection.Text)
 //	}
 package qrscan
 

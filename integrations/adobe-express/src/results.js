@@ -25,6 +25,7 @@ const SYMBOLOGY_NAMES = {
   itf: 'ITF',
   data_bar: 'GS1 DataBar',
   data_bar_expanded: 'GS1 DataBar Expanded',
+  data_bar_limited: 'GS1 DataBar Limited',
   telepen: 'Telepen',
 };
 
@@ -43,19 +44,50 @@ export function payloadKind(payload) {
 }
 
 // Characters that change how text looks without being visible themselves: C0 and C1 controls
-// (tab and line breaks stay), direction overrides and isolates, and zero-width characters.
-const HIDDEN = new RegExp(['[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F',
-  '\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2069\\uFEFF]'].join(''), 'gu');
+// (tab and line breaks stay), the blank braille pattern, and every character that Unicode lets a
+// font ignore: direction marks, zero-width characters, soft hyphens, fillers, variation selectors
+// and tags. An emoji keeps the selector that gives it its colours, U+FE0F: the first group.
+const HIDDEN = new RegExp(['(\\p{Extended_Pictographic}\\uFE0F)|[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F',
+  '\\u007F-\\u009F\\u2800\\p{Default_Ignorable_Code_Point}]'].join(''), 'gu');
 
 /** The decoded text with each hidden character shown as a visible <U+XXXX> marker. */
 export function visibleText(text) {
   const value = String(text);
   let hidden = 0;
-  const shown = value.replace(HIDDEN, (character) => {
+  const shown = value.replace(HIDDEN, (character, emoji) => {
+    if (emoji) return emoji;
     hidden += 1;
     return `⟨U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}⟩`;
   });
   return { shown, hidden };
+}
+
+/**
+ * The address a decoded text opens, or null when it is not one whole http or https address. No
+ * other scheme becomes a link, and neither does an address with hidden characters in it, or with
+ * a user name or a password, since those can make it look like another one:
+ * https://bank.example@other.example/ opens other.example.
+ */
+export function webAddress(text) {
+  const value = String(text).trim();
+  if (!/^https?:\/\/\S+$/i.test(value) || visibleText(value).hidden > 0) return null;
+  try {
+    const url = new URL(value);
+    if (url.username || url.password) return null;
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The host that `link` opens, when the decoded text writes it otherwise: letters of another
+ * alphabet that look like Latin ones, a number, an escape. Null when the text shows it already.
+ */
+function openedHost(text, link) {
+  const [, written] = /^https?:\/\/([^/?#\\]*)/i.exec(text.trim());
+  const { hostname } = new URL(link);
+  return written.replace(/:\d*$/, '').toLowerCase() === hostname ? null : hostname;
 }
 
 /**
@@ -69,6 +101,7 @@ export function describeDetections(report, expected = '') {
     const content = detection.content ?? {};
     const text = typeof content.text === 'string' ? content.text : '';
     const { shown, hidden } = visibleText(text);
+    const link = content.charset === 'unknown' ? null : webAddress(text);
     return {
       index,
       symbology: detection.symbology,
@@ -78,10 +111,15 @@ export function describeDetections(report, expected = '') {
       shown,
       hidden,
       lossy: content.charset === 'unknown',
+      link,
+      host: link && openedHost(text, link),
       matches: wanted === '' ? null : text === wanted,
     };
   });
 }
+
+/** Whether an image holds more codes than one report lists. */
+export const hasMoreCodes = (report) => report?.trace?.saturation?.detections === true;
 
 /** The state a finished scan of one image ends in: result, empty or inconclusive. */
 export function finalState(report) {

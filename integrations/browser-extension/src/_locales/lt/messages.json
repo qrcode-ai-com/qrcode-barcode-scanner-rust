@@ -23,6 +23,9 @@
   "choose": {
     "message": "Pasirinkti vaizdą"
   },
+  "another": {
+    "message": "Nuskaityti kitą vaizdą"
+  },
   "mode": {
     "message": "Nuskaitymo režimas"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Vaizduose esantys kodai nuskaitomi šioje naršyklėje. Į serverį niekas nesiunčiama."
+  },
+  "about": {
+    "message": "Apie"
   },
   "scanner": {
     "message": "Skaitytuvas"

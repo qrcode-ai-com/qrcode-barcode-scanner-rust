@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-napari-dark.gif?v=e2dd29dfa583">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-napari-light.gif?v=628f7e806945" alt="QR Code &amp; Barcode Scanner for napari: the napari logo, the Plugins menu command and its form, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-napari-dark.gif?v=a21e2c058983">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-napari-light.gif?v=65e166a42670" alt="QR Code &amp; Barcode Scanner for napari: the napari logo, the Plugins menu command and its form, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -12,7 +12,10 @@
 Scan QR codes and barcodes in a napari image layer. The plugin outlines each code in a new shapes layer and labels it with its format and exact text. The scan runs inside napari's own Python: the image stays on your machine, and the pixels of your layer are not changed.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A napari window after a scan: the QR code labelled QR Code: https://qrc-ai.com/76xMa and the barcode labelled Code 128: STOCK-4827, both outlined in a new shapes layer, with the plugin's form on the right" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window-light.png">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A barcode scanner in napari: the photo of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form" width="100%">
+  </picture>
 </p>
 
 ## Install
@@ -29,13 +32,15 @@ The plugin needs Python 3.11 or later. It uses the napari and Qt you already hav
 
 ## Scan your first image
 
-1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) and open it in napari. It holds one QR code and one Code 128 barcode.
+1. Choose **File**, **Open Sample**, **QR Code & Barcode Scanner**, **A parcel with a QR code and a barcode**. In version 0.1.6 and earlier, save [the same photo](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) and open it in napari.
 2. Choose **Plugins**, **Scan QR codes and barcodes (QR Code & Barcode Scanner)**.
-3. Press **Run**. A layer named `mixed-code128-qr codes` appears, and a notification gives the exact texts:
+3. Press **Run**. A layer named `parcel codes` appears, and a notification gives the exact texts:
 
 ```text
-mixed-code128-qr: 2 codes found. QR Code: https://qrc-ai.com/76xMa; Code 128: STOCK-4827
+parcel: 2 codes found. QR Code: https://qrc-ai.com/76xMa; Code 128: STOCK-4827
 ```
+
+The second sample, **A market stall with five codes**, holds a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128. napari downloads a sample from GitHub when you choose it; the plugin makes no request of its own.
 
 The [QR code guide for napari](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari) and the [barcode guide for napari](https://qrcode-ai.com/en-US/barcode-scanner/integrations/napari) show the same steps for each kind of code.
 
@@ -85,7 +90,7 @@ A QR code or another matrix code is outlined by its corners. A barcode is drawn 
 ```python
 from napari_qrcode_barcode_scanner import scan_layer
 
-data, meta, kind = scan_layer(viewer.layers["mixed-code128-qr"], profile="full")
+data, meta, kind = scan_layer(viewer.layers["parcel"], profile="full")
 print(meta["features"]["text"])
 ```
 
@@ -98,8 +103,8 @@ print(meta["features"]["text"])
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
@@ -113,8 +118,8 @@ The full report is in the layer's metadata, under `qrcode_barcode_scanner`: exac
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -132,6 +137,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 
 - It reads 2D images: grey, RGB or RGBA. For a stack or a volume, a warning says what to do: right-click the layer in the layer list, choose **Split Stack**, then scan one of its planes. A projection of the stack works too. A multiscale image is read at its full resolution.
 - The pixels are read through the contrast limits of the layer, as napari shows them.
+- When a scan finds nothing and you can see a code, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 - Some barcodes, such as Codabar, can be read without a measured place. They are named in the notification and get no outline.
 - An image may measure up to 10,000 pixels on a side and 64 million pixels.
 - napari waits while the scan runs. A `full` scan of a large image can take seconds: set a time limit for those.

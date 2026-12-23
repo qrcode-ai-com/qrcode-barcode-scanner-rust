@@ -1,5 +1,7 @@
 # QR code and barcode scanner
 
+![QR Code & Barcode Scanner on GitLab: the commands that install and run qrscan, beside a yellow parcel whose QR code and Code 128 barcode are read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-gitlab-light.gif)
+
 Read every QR code and barcode in an image, on your own machine: one open-source engine for the command line, Rust, Node.js, browsers and Python.
 
 - [Source code](https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner), a copy of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases are.
@@ -20,6 +22,25 @@ The sample holds a QR code and a Code 128 barcode. The command prints a JSON rep
 |---|---|
 | `qr_code` | `https://qrc-ai.com/76xMa` |
 | `code128` | `STOCK-4827` |
+
+## Check labels in a GitLab pipeline
+
+The program ends with 0 when it read a code, 1 when the image holds none and 2 when it could not read the image, so a job fails by itself when a label does not scan:
+
+```yaml
+check-label:
+  image: alpine:3.22
+  variables:
+    ARCHIVE: qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-musl
+  before_script:
+    - wget -q "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/$ARCHIVE.tar.gz"
+    - echo "80bdc8f0c713c3f77ab3516289cd4a06d5563cef2a72f0855cae8e95e627a686  $ARCHIVE.tar.gz" | sha256sum -c
+    - tar -xzf "$ARCHIVE.tar.gz"
+  script:
+    - '"$ARCHIVE/qrscan" label.png'
+```
+
+## Formats
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family, from PNG, JPEG, WebP and GIF files. The [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker) explain each step.
 

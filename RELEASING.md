@@ -332,6 +332,11 @@ git push origin vX.Y.Z
 git ls-remote origin 'refs/tags/vX.Y.Z' 'refs/tags/vX.Y.Z^{}'   # the ^{} line is $SHA
 ```
 
+Before the draft is published, put the text a user needs above the generated notes and give the release a
+title in plain words: [`distribution/releases/notes-template.md`](distribution/releases/notes-template.md).
+`gh release edit vX.Y.Z --title "X.Y.Z: ..." --notes-file notes.md` changes both, before or after the
+publication; no program reads them.
+
 `--target "$SHA"` is required: without it GitHub records the default branch as
 the release's target, and both lanes refuse a release that does not target the
 tagged commit. `cli-release.py notes` prints the version's dated CHANGELOG
@@ -1279,7 +1284,9 @@ request builds each one with its own package manager
 (`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
 `chocolatey-consumer.yml`). After the merge, start each workflow on `main`, and
 publish only what its green run built. Each step below is the owner's, with the
-owner's account.
+owner's account. The first publication on COPR, FreeBSD, JSR, Launchpad, the
+openSUSE Build Service and the Snap Store follows the `LISTING.md` of its folder
+in `distribution/`: the account, the values to type and the check.
 
 | Destination | Publication of version X.Y.Z |
 | --- | --- |
@@ -1287,6 +1294,8 @@ owner's account.
 | AppImage | See below. |
 | Chocolatey | `choco push qrcode-barcode-scanner.X.Y.Z.nupkg --source https://push.chocolatey.org/`, then wait for moderation. |
 | Homebrew, Scoop | A pull request in `homebrew-tap` and in `scoop-bucket` with the version and the hashes of the manifest. |
+| Fedora COPR | In the project, **New Build**, **From URLs**, with the raw address of `distribution/rpm/qrcode-barcode-scanner.spec` at a commit of `main`. |
+| FreeBSD | A report in FreeBSD Bugzilla with the patch of the port, in the owner's own words. |
 | JSR | `stage-jsr-package.py stage --out DIR`, then `npx deno publish` in DIR and the authorization in the browser. |
 | Snap Store | `snapcraft login`, once `snapcraft register qrcode-barcode-scanner`, then `snapcraft upload --release=stable FILE.snap` for each architecture of the run's artifacts. |
 | openSUSE Build Service | In a home project: `osc mkpac qrcode-barcode-scanner`, copy the three files of `distribution/obs`, `osc service manualrun`, `osc addremove`, `osc commit`. |
@@ -1319,7 +1328,10 @@ adapter 0.3.4 and skill 0.2.2 use the published scanner `0.12.1`;
 adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
-adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`.
+adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
+skill 0.2.7, released alone, uses the published scanner `0.14.1`;
+adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`. There is no
+skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
 [A skill between two adapters](#a-skill-between-two-adapters) says. Publishing an
@@ -1733,9 +1745,9 @@ which names an adapter that is already on npm:
    ```
 
    Run Build & Release and give the release the version of the npm adapter. Then
-   call `scan_file` in the inspector with `/samples/qr-code-and-code-128.png`: it
-   returns `https://qrc-ai.com/76xMa` and `STOCK-4827`. With `/etc/passwd` it
-   returns the error `QRSMCP_PATH_DENIED`.
+   call `scan_file` in the inspector with `/samples/market.jpg`: it returns
+   `https://qrcode-ai.com`, `CRATE-07`, `PAID 14.50`, `2400612002405` and
+   `48120612`. With `/etc/passwd` it returns the error `QRSMCP_PATH_DENIED`.
 
 Glama removes HTML and the link around an image, so that README holds plain
 Markdown only; `scripts/test-readme-actions.py` checks it.
@@ -2133,14 +2145,25 @@ Linux CLI archives of an engine release without recompilation, under its own
 ### Publish an image, step by step
 
 1. Prepare the recipe folder `distribution/docker/vX.Y.Z` on a pull request.
-   `distribution-checks` builds and judges it on both architectures.
+   `distribution-checks` builds and judges it on both architectures. The labels of the
+   Dockerfile are the texts of the package page and of Artifact Hub, and the checks of
+   `verify.py` name them. The current image keeps the base's vendor and author, and a home
+   address that redirects; the folder of the next version starts from these four:
+
+   ```dockerfile
+   org.opencontainers.image.description="Read QR codes and barcodes in image files with Docker. Offline, JSON output, for Linux AMD64 and ARM64."
+   org.opencontainers.image.url="https://qrcode-ai.com/en-US/qr-code-scanner/docker"
+   org.opencontainers.image.vendor="QR Code AI"
+   org.opencontainers.image.authors="QR Code AI <contact@qrcode-ai.com>"
+   ```
 2. After the merge, dispatch `distribution-checks` on `main`. Its two artifacts are kept
    14 days, and an expired artifact is never replaced by a rebuild of another commit.
 3. Freeze that run:
    `python3 scripts/freeze-oci-release.py --version X.Y.Z --previous A.B.C --run RUN`.
    It writes the record (`release-X.Y.Z.json`), its publisher, and points
    `oci-publish.yml` and its guard at them. With `--compare` it rebuilds an existing
-   record from its run and must find the same file.
+   record from its run and must find the same file. The texts come from the labels of the
+   built images; the Artifact Hub category and keywords are `LISTING_VALUES` in the script.
 4. Merge that record, then tag the merge commit `oci-vX.Y.Z` before the next version bump:
    the publisher compares the workspace version and ten pinned files with the record. The
    tag run waits for the `container` environment, then pushes `X.Y.Z-amd64`,
@@ -2537,16 +2560,18 @@ exact artifacts are available; expiry is not authority to substitute a rebuild.
 ## HTTP service image
 
 `distribution/http` is a small HTTP service around the published npm package
-`@qrcode-ai-com/qrcode-barcode-scanner@0.14.0`: `POST /scan` answers with the
+`@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`: `POST /scan` answers with the
 engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 `cgr.dev/chainguard/node` (Wolfi, glibc), whose multi-platform index is pinned
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.0`
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.1`
 and its packages stay as published.
-Service 0.1.7 runs the engine 0.14.0, under
+Service 0.1.8 runs the engine 0.14.1, under
 `MIT AND Apache-2.0`, which is also its image's license label.
+Service 0.1.7 runs the engine 0.14.0, under
+the same license.
 Service 0.1.6 runs the engine 0.13.0, under
 the same license.
 Service 0.1.5 runs the MIT engine 0.12.3.
@@ -2564,7 +2589,9 @@ Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Service 0.1.7 is built on the index
+`scripts/http-service-release.py` together. Service 0.1.8 is built on the index
+`sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe`,
+`latest` on 23 December 2026, with Node.js 26.15.1; the image 0.1.7 was built on
 `sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094`,
 `latest` on 21 December 2026, with Node.js 26.15.1; the image 0.1.6 was built on
 `sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,
@@ -2599,11 +2626,15 @@ to a local registry and pulls them back, as the release does.
 On a pull request or a dispatch, nothing more runs. On a tag `http-v*`,
 `publish` runs in the protected environment `container-http`. It runs the gate
 first (`http-service-release.py gate`: the tag must be `http-v` and the service
-version, and the engine pin 0.14.0), downloads the images the consumers judged,
+version, and the engine pin 0.14.1), downloads the images the consumers judged,
 requires their sha256 and config digest to be the ones the consumers recorded,
-then pushes them as `0.1.7-amd64` and `0.1.7-arm64` and their index as `0.1.7`
+then pushes them as `0.1.8-amd64` and `0.1.8-arm64` and their index as `0.1.8`
 to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http` with the job's own
-`github.token`, and reads each back. It never rebuilds, never moves `latest`
+`github.token`, and reads each back. The index carries the images' own OCI labels
+as its annotations: GitHub shows the description of a multi-platform image from
+its index, never from its labels, so the package page of 0.1.7 and earlier has no
+description. `publish` refuses two images with different labels, or with no
+description of 1 to 512 characters. It never rebuilds, never moves `latest`
 and holds `contents: read` and `packages: write` only.
 `scripts/check-publish-guards.py` holds that job to this contract.
 
@@ -2618,16 +2649,21 @@ Both are in place: the environment `container-http` holds these rules, and
 1. Merge the change to `main`, with `http-service.yml` green on its pull
    request.
 2. Tag the merged commit and push the tag:
-   `git tag -a http-v0.1.7 <commit> -m 'HTTP service 0.1.7'`, then
-   `git push origin http-v0.1.7`.
+   `git tag -a http-v0.1.8 <commit> -m 'HTTP service 0.1.8'`, then
+   `git push origin http-v0.1.8`.
 3. Approve `publish` in the environment once the consumers are green. Its
    artifact `http-published` records the digests it pushed.
 4. A new GitHub package starts private: in the package settings of
    `qrcode-barcode-scanner-http`, link it to this repository and make it
    public.
-5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`
-   and compare its index digest with the receipt. Only then may a README name
-   the image as published.
+5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8`
+   and compare its index digest with the receipt, and read the description on the
+   package page. Only then may a README name the image as published.
+6. Merge the change that names it: the version and the index digest in
+   `distribution/http/README.md` and `distribution/README.md`, the version in the
+   Make app's `LISTING.md` and `README.md`, and the publication record below. Then
+   stage the satellite again from that commit of `main`
+   (`python3 scripts/stage-http-satellite.py stage`): the deploy hosts build it.
 
 **Published: 0.1.1, 24 November 2026.** The annotated tag `http-v0.1.1` is on
 `383aa3d6448678af30e78440b86df7ee623f76de`, the merge of pull request #232. Its

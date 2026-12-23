@@ -10,7 +10,7 @@ license = "MIT AND Apache-2.0"
 license-file = "LICENSE"
 readme = "README.md"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
-homepage = "https://qrcode-ai.com/"
+homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/cli"
 entrypoint = "qrscan"
 
 [fs]

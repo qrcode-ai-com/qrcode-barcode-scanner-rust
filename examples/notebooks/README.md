@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://pypi.org/project/qrcode-barcode-scanner/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-python-dark.gif?v=05df706be1b2">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-python-light.gif?v=c050b0a71771" alt="QR Code &amp; Barcode Scanner for Python: the Python logo, the quick start in Python, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-python-dark.gif?v=c6e25508f223">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-python-light.gif?v=73f8531be9eb" alt="QR Code &amp; Barcode Scanner for Python: the Python logo, the quick start in Python, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -16,12 +16,14 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1?urlpath=lab/tree/examples/notebooks/scan-images.ipynb)
+The next cells draw a line around five codes of one picture, scan your own image, and show what a picture without a code gives.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1-r2/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb)
 
 - **[Google Colab](https://colab.research.google.com/)** shows the notebook to everyone and runs it for a signed-in Google account: choose **Runtime › Run all**. Colab warns that Google did not write the notebook. It installs the package, downloads the sample and scans it, and reads no Drive file.
 - **[Binder](https://mybinder.org/)** runs it without an account, on a free public service. The first launch prepares the session and can take a few minutes. A session ends after about ten minutes without activity.
 
-The buttons open the fixed tag `demos-v0.14.1`, whose notebook installs 0.14.1.
+The buttons open the fixed tag `demos-v0.14.1-r2`, whose notebook installs 0.14.1.
 
 The images are read on the machine that runs the notebook: Google's or Binder's when you use a button, yours when you run it at home. The notebook stores the results of one run, so you can read them before you run anything.
 
@@ -92,8 +94,9 @@ inside the session's Python process, and the one after reads the report it retur
 | Step | Result |
 | --- | --- |
 | Install | `qrcode-barcode-scanner==0.14.1`. The package has no dependency. |
-| Scan a QR code and a barcode | One sample image, downloaded from the release tag and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
+| Scan a QR code and a barcode | A picture of a parcel, downloaded from the source repository and checked against its SHA-256. The scan returns the QR code `https://qrc-ai.com/76xMa` and the Code 128 `STOCK-4827`. |
 | Read the report | The format, text, payload kind and measured position of each code, and the score of the QR code. |
+| Pick another picture | One of eight sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label or a market table with five codes. Change its name and run the cell again. |
 | Scan your own image | Set a file name and run the cell. |
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes. |
 | Other outcomes | A white image gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
@@ -107,8 +110,8 @@ Every scan runs with `budget_ms=0`, which removes the time budget.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
@@ -131,8 +134,8 @@ is an error with a `QRS-` code instead, listed in the
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -189,8 +192,8 @@ notebook alone, the install cell installs it.
 
 ## Update it for a release
 
-Three places hold the version: the notebook's install cell and its `VERSION`,
-`binder/requirements.txt`, and the sample's address. The notebook also lists the SHA-256 of the
+Three places hold the version: the notebook's install cell, its `VERSION`, and
+`binder/requirements.txt`. The notebook also lists the SHA-256 of the
 native module inside each published wheel: unpack each wheel of the new version and hash its
 `.so` or `.pyd` file. `binder/requirements.txt` lists the SHA-256 of each wheel, as PyPI shows it.
 

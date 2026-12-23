@@ -23,6 +23,9 @@
   "choose": {
     "message": "Wybierz obraz"
   },
+  "another": {
+    "message": "Zeskanuj inny obraz"
+  },
   "mode": {
     "message": "Tryb skanowania"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kody z obrazów są odczytywane w tej przeglądarce. Nic nie jest przesyłane na serwer."
+  },
+  "about": {
+    "message": "Informacje"
   },
   "scanner": {
     "message": "Skaner"

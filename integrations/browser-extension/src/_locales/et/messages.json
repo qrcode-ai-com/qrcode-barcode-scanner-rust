@@ -23,6 +23,9 @@
   "choose": {
     "message": "Vali pilt"
   },
+  "another": {
+    "message": "Skanni teine pilt"
+  },
   "mode": {
     "message": "Skannimisrežiim"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Piltidel olevad koodid loetakse selles brauseris. Midagi ei laadita üles."
+  },
+  "about": {
+    "message": "Teave"
   },
   "scanner": {
     "message": "Skanner"

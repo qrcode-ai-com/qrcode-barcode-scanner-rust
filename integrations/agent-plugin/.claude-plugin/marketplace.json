@@ -3,24 +3,24 @@
   "name": "qrcode-ai-com",
   "owner": {
     "name": "QR Code AI",
-    "url": "https://qrcode-ai.com/"
+    "url": "https://qrcode-ai.com/en-US"
   },
   "metadata": {
     "description": "The QR Code & Barcode Scanner plugin from QR Code AI.",
-    "version": "0.3.7"
+    "version": "0.3.8"
   },
   "plugins": [
     {
       "name": "qrcode-barcode-scanner",
       "displayName": "QR Code & Barcode Scanner",
       "source": "./",
-      "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
-      "version": "0.3.7",
+      "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
+      "version": "0.3.8",
       "author": {
         "name": "QR Code AI",
-        "url": "https://qrcode-ai.com/"
+        "url": "https://qrcode-ai.com/en-US"
       },
-      "homepage": "https://qrcode-ai.com/",
+      "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
       "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
       "license": "MIT",
       "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "mcp", "agent skill"],

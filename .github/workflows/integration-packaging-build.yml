@@ -4,7 +4,7 @@ name: integration-packaging-build
 # from the files of the public release: the recipe builds, its own tests run, the package is
 # installed, and the installed command must read the QR code and the Code 128 of the mixed fixture.
 # The Debian and Fedora recipes wrap the published program, and their packages are kept as workflow
-# artifacts, ready for the owner's release. The JSR package compiles nothing either: it is staged,
+# artifacts, ready for the owner's release; so are the sources that openSUSE and Launchpad build. The JSR package compiles nothing either: it is staged,
 # dry-run and scanned with Deno. Nothing is published and no secret is read.
 # integration-packaging-lint.yml holds the fast checks, integration-snap.yml the snap.
 on:
@@ -17,6 +17,7 @@ on:
       - "distribution/freebsd/graphics/**"
       - "distribution/jsr/*.py"
       - "distribution/jsr/*.mjs"
+      - "distribution/jsr/PAGE.md"
       - "distribution/macports/graphics/**"
       - "distribution/msys2/mingw-w64-qrcode-barcode-scanner/**"
       - "distribution/nix/flake.*"
@@ -167,6 +168,41 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # COPR downloads the archives the spec names, then builds in each system without network.
+  copr:
+    name: COPR · ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["fedora:43", "fedora:45", "fedora:rawhide", "almalinux:9", "almalinux:10"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build the package from the spec without network, install it and scan
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          set -euo pipefail
+          mkdir sources
+          for name in source.tar.gz x86_64-unknown-linux-gnu.tar.gz aarch64-unknown-linux-gnu.tar.gz; do
+            curl --fail --silent --show-error --location --proto '=https' --remote-name --output-dir sources \
+              "$RELEASE/qrcode-barcode-scanner-cli-$VERSION-$name"
+          done
+          printf 'FROM %s\nRUN dnf install -y rpm-build jq\n' "$IMAGE" | docker build --quiet --tag build-host -
+          docker run --rm -i --network none -e VERSION -e CODES -e READ_CODES -e FIXTURE \
+            -v "$PWD:/repo:ro" build-host bash -euo pipefail <<'BUILD'
+          mkdir -p /tmp/rpm/SOURCES
+          cp /repo/sources/* /tmp/rpm/SOURCES/
+          rpmbuild -ba --define "_topdir /tmp/rpm" /repo/distribution/rpm/qrcode-barcode-scanner.spec </dev/null
+          # COPR signs what it serves; this file has no signature, which RPM 6 refuses by default.
+          rpm --install --nosignature /tmp/rpm/RPMS/x86_64/*.rpm
+          test "$(qrscan --version)" = "qrscan $VERSION"
+          test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
+
   alpine:
     name: Alpine edge · ${{ matrix.architecture }}
     strategy:
@@ -229,8 +265,9 @@ jobs:
       - name: build the RPM from the spec, install it and scan
         run: |
           set -euo pipefail
+          mkdir out
           docker run --rm -i -e SOURCE_URL -e SOURCE_SHA256 -e VERSION -e CODES -e READ_CODES \
-            -v "$PWD:/repo:ro" opensuse/tumbleweed bash -euo pipefail <<'BUILD'
+            -v "$PWD:/repo:ro" -v "$PWD/out:/out" opensuse/tumbleweed bash -euo pipefail <<'BUILD'
           # A rolling distribution: move the whole image to one snapshot before installing.
           # Only the download of the repository index is tried again, for a mirror that times out.
           for attempt in 1 2 3; do
@@ -260,34 +297,72 @@ jobs:
           test "$(qrscan --version)" = "qrscan $VERSION"
           rpm --query --licensefiles qrcode-barcode-scanner | grep NOTICE
           test "$(qrscan --budget-ms 0 /repo/fixtures/symbology/mixed-code128-qr.png | jq -c "$READ_CODES")" = "$CODES"
+          # What the package of the Build Service holds, once it built and scanned.
+          cp "$sources/$archive" "$sources/vendor.tar.zst" /repo/distribution/obs/qrcode-barcode-scanner.spec \
+            /repo/distribution/obs/qrcode-barcode-scanner.changes /repo/distribution/obs/_service /out/
           BUILD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: opensuse-sources
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
 
   ppa:
-    name: Ubuntu 24.04 source package
+    name: Ubuntu ${{ matrix.release }} source package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - release: "24.04"
+            series: noble
+          - release: "26.04"
+            series: resolute
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      UBUNTU: ${{ matrix.release }}
+      SERIES: ${{ matrix.series }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: build the source package without network, as Launchpad does
+      # Both series are prepared on 24.04, where the owner prepares and signs the uploads.
+      - name: prepare the source package
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential cargo-1.97 rustc-1.97 \
             debhelper devscripts dpkg-dev xz-utils
-          PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$RUNNER_TEMP/ppa"
-          cd "$RUNNER_TEMP/ppa/qrcode-barcode-scanner-$VERSION"
-          sudo unshare --net sudo --user "$USER" dpkg-buildpackage --build=binary --unsigned-changes
-      - name: install the package, run its own test and scan
+          PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh "$SERIES" "$RUNNER_TEMP/ppa"
+      - name: build it from its .dsc without network, as Launchpad does, then install it and scan
         run: |
           set -euo pipefail
-          sudo apt-get install -y "$RUNNER_TEMP/ppa/qrcode-barcode-scanner_$VERSION"-*_amd64.deb
+          docker build --quiet --tag build-host - <<HOST
+          FROM ubuntu:$UBUNTU
+          RUN apt-get update && apt-get install -y --no-install-recommends build-essential cargo-1.97 \
+            rustc-1.97 debhelper dpkg-dev jq xz-utils && useradd --create-home builder
+          HOST
+          docker run --rm -i --network none -e VERSION -e CODES -e READ_CODES -e FIXTURE \
+            -v "$PWD:/repo:ro" -v "$RUNNER_TEMP/ppa:/ppa:ro" build-host bash -euo pipefail <<'BUILD'
+          su builder -c 'mkdir ~/build && cd ~/build && dpkg-source --extract /ppa/*.dsc source \
+            && cd source && dpkg-buildpackage --build=binary --unsigned-changes' </dev/null
+          dpkg --install /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb
           test "$(qrscan --version)" = "qrscan $VERSION"
-          ls /usr/share/doc/qrcode-barcode-scanner
-          test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE || test -s /usr/share/doc/qrcode-barcode-scanner/NOTICE.gz
-          AUTOPKGTEST_TMP=$(mktemp -d) sh distribution/ppa/debian/tests/scan-mixed-fixture
-          test "$(qrscan --budget-ms 0 "$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+          # The Ubuntu image drops documentation files at installation, so the package itself is read.
+          dpkg-deb --contents /home/builder/build/qrcode-barcode-scanner_"$VERSION"-*_amd64.deb > contents.txt
+          grep -E 'share/doc/qrcode-barcode-scanner/NOTICE(\.gz)?$' contents.txt
+          # autopkgtest starts a test from the root of the source tree, which holds the picture.
+          (cd /home/builder/build/source && AUTOPKGTEST_TMP=$(mktemp -d) sh debian/tests/scan-mixed-fixture)
+          test "$(qrscan --budget-ms 0 "/repo/$FIXTURE" | jq -c "$READ_CODES")" = "$CODES"
+          BUILD
+      # Not signed: the owner signs these files with his own key, then sends them (distribution/ppa).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ubuntu-source-${{ matrix.series }}
+          path: ${{ runner.temp }}/ppa/qrcode-barcode-scanner_*
+          if-no-files-found: error
+          retention-days: 14
 
   msys2:
     name: MSYS2 UCRT64
@@ -491,3 +566,10 @@ jobs:
           for profile in fast frame full; do
             grep -qxF "$profile qr_code:https://qrc-ai.com/76xMa code128:STOCK-4827" "$RUNNER_TEMP/jsr.txt"
           done
+          # The first example of the page JSR shows, with the staged files behind its jsr: import.
+          awk '/^```js$/ { n++; on = n == 1; next } /^```$/ { on = 0 } on' README.md >"$RUNNER_TEMP/scan.js"
+          printf '{"imports":{"jsr:@qrcode-ai-com/qrcode-barcode-scanner@%s/auto":"file://%s/auto.js"}}' \
+            "$VERSION" "$stage" >"$RUNNER_TEMP/import-map.json"
+          npx --yes deno@2.9.9 run --import-map="$RUNNER_TEMP/import-map.json" --allow-read \
+            "$RUNNER_TEMP/scan.js" "$fixture" | tee "$RUNNER_TEMP/page.txt"
+          printf 'qr_code https://qrc-ai.com/76xMa\ncode128 STOCK-4827\n' | cmp - "$RUNNER_TEMP/page.txt"

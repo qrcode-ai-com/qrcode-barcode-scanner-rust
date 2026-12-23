@@ -11,3 +11,30 @@ maxUploadSize = 8
 # No usage statistics from a copy run on your machine. Community Cloud overrides this setting and
 # sends them for every app it hosts, so the hosted app's page says so.
 gatherUsageStats = false
+
+# The colours of the marks drawn on the images, in a light and a dark theme. The browser chooses.
+[theme]
+baseRadius = "0.75rem"
+buttonRadius = "full"
+paddingTop = "3.5rem"
+headingFontSizes = ["2.5rem", "1.75rem", "1.4rem"]
+
+[theme.light]
+primaryColor = "#5b2bff"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f1ff"
+textColor = "#14123a"
+violetColor = "#5b2bff"
+greenColor = "#0b7a6f"
+linkColor = "#4a1fe0"
+borderColor = "#dcd8f5"
+
+[theme.dark]
+primaryColor = "#7a5cff"
+backgroundColor = "#0b0f2a"
+secondaryBackgroundColor = "#171c45"
+textColor = "#f0f1ff"
+violetColor = "#a894ff"
+greenColor = "#3fd6c4"
+linkColor = "#a894ff"
+borderColor = "#2a3166"

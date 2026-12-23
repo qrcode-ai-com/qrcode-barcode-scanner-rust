@@ -1,0 +1,5 @@
+# Read by the Swift Package Index: it builds the documentation of this target and hosts it.
+version: 1
+builder:
+  configs:
+    - documentation_targets: [QRCodeBarcodeScanner]

@@ -5,8 +5,8 @@
   },
   "metadata": {
     "description": "The QR Code & Barcode Scanner extension from QR Code AI.",
-    "version": "0.3.7",
-    "homepage": "https://qrcode-ai.com/"
+    "version": "0.3.8",
+    "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp"
   },
   "extensions": [
     {
@@ -16,12 +16,12 @@
         "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin.git",
         "path": "junie/qrcode-barcode-scanner"
       },
-      "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
-      "version": "0.3.7",
+      "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
+      "version": "0.3.8",
       "author": {
         "name": "QR Code AI"
       },
-      "homepage": "https://qrcode-ai.com/",
+      "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
       "keywords": [
         "qr code",
         "barcode",

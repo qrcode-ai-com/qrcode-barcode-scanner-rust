@@ -23,6 +23,9 @@
   "choose": {
     "message": "Vybrať obrázok"
   },
+  "another": {
+    "message": "Naskenovať iný obrázok"
+  },
   "mode": {
     "message": "Režim skenovania"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kódy na obrázkoch sa čítajú v tomto prehliadači. Na server sa nič neodosiela."
+  },
+  "about": {
+    "message": "O rozšírení"
   },
   "scanner": {
     "message": "Čítačka"

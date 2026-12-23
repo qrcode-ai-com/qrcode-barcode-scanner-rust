@@ -1,15 +1,29 @@
 # Zapier listing
 
-State on 21 December 2026: built and tested from this folder, **not pushed to Zapier**. No Zapier
+State on 23 December 2026: built and tested from this folder, **not pushed to Zapier**. No Zapier
 account, integration or version exists for it yet. Every step below is the owner's: an account,
 a sign-in, a push to Zapier and a form sent to Zapier are not done by automation.
 
 ## Verdict
 
+**Neither route is worth the owner's time today.** The useful one is a public **QR Code AI** integration
+with an account, that creates QR codes and also reads images. It needs a documented QR Code AI API,
+which the site does not have yet: its **API** menu opens the application.
+
+| | Private, by invitation | Public, in the directory |
+| --- | --- | --- |
+| Who can use it | Up to 100 people invited by email, or anyone who gets the link | Every Zapier user |
+| What a visitor finds | Nothing: it is in no directory and in no search | A **QR Code AI** page at zapier.com, and Zap templates |
+| What Google gets | Nothing | A page that can be indexed under the brand's name. No followed link to the site: on 23 December 2026, the pages of Uniqode, Orca Scan, Barcode Lookup and CodeREADr had no link to their site, and Trello's link was `nofollow` |
+| Cost | None. Zapier limits the calls to 100 a minute on a Free or Professional plan | None, but it takes the brand's only place |
+| Good for | A first real Zap before a public request, or a customer who asks for it | The brand, once it also creates QR codes |
+
+The details of both routes:
+
 - **Private, invite-only integration: possible now.** Zapier lets anyone who accepts its terms
   push a private integration and invite users to it. Nothing in this folder blocks that.
 - **Public listing in the app directory: an owner decision, blocked as the integration stands.**
-  The review rules below were read on 21 November 2026 from
+  The review rules below were read on 21 November and again on 23 December 2026 from
   <https://docs.zapier.com/integrations/publish/integration-publishing-requirements>. A code-only
   action with no authentication and no API of its own meets most of them, but not 7.1, and it
   takes the QR Code AI brand's one directory slot (2.1, 2.2).
@@ -26,7 +40,7 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | 5.7, 5.8 | English, platform naming conventions. | Action **Scan Image**, noun Image, description in the present tense. `zapier-platform validate --fail-for-publishing` reports 28 checks passed, no publishing task and no warning. Met. |
 | 6.1 | Name exactly as the brand; no "app" or "integration". | **QR Code AI**. No app answered at `zapier.com/apps/qr-code-ai` on 21 November 2026 (HTTP 404). Met. |
 | 6.2 | Description starts "QR Code AI is a…", no link, no mention of Zapier. | Value below. Met. |
-| 6.3 | Homepage is the marketing site. | `https://qrcode-ai.com/`. Met. |
+| 6.3 | Homepage is the marketing site. | `https://qrcode-ai.com/en-US`. Met. |
 | 7.1 | A non-expiring test account **in the app** for integration-testing@zapier.com. | The integration has no sign-in, so there is no account of it to give. A QR Code AI account could be created for that address, but the integration never uses it. **Blocked unless the reviewer accepts it.** |
 | 7.2 | An admin team member with an email at the app's domain. | The owner, with a `@qrcode-ai.com` address. |
 
@@ -36,8 +50,8 @@ a sign-in, a push to Zapier and a form sent to Zapier are not done by automation
 | --- | --- |
 | Name (title) | `QR Code AI` |
 | Description (140 characters at most) | `QR Code AI is a QR code and barcode platform: create codes, and read the QR codes and barcodes in your image files.` |
-| Homepage URL | `https://qrcode-ai.com/` |
-| Logo | The QR Code AI logo, 256 × 256 PNG, from the owner's brand files. |
+| Homepage URL | `https://qrcode-ai.com/en-US` |
+| Logo | [`integrations/vscode/images/icon.png`](../vscode/images/icon.png), reduced from 512 to 256 pixels: `sips -z 256 256 icon.png --out logo-256.png` on a Mac. |
 | Category | `images` |
 | Audience | `private` first; `global` only after the decision above |
 | Role | `employee` (the integration's owner works for QR Code AI) |
@@ -68,7 +82,7 @@ export DISABLE_ZAPIER_ANALYTICS=1
 npx zapier-platform login
 npx zapier-platform register "QR Code AI" \
   --desc "QR Code AI is a QR code and barcode platform: create codes, and read the QR codes and barcodes in your image files." \
-  --url https://qrcode-ai.com/ --audience private --role employee --category images --no-subscribe
+  --url https://qrcode-ai.com/en-US --audience private --role employee --category images --no-subscribe
 npx zapier-platform push
 ```
 
@@ -87,10 +101,10 @@ name, description, homepage and category against the table above.
 1. In <https://zapier.com/> with the same account, select **Create**, then **Zaps**.
 2. Trigger: any step that outputs an image file, for instance a new email attachment or a new file
    in a cloud storage folder. Test it with an image that holds a QR code and a barcode, such as
-   `fixtures/symbology/mixed-code128-qr.png` of this repository.
+   `docs/assets/scenes/market.jpg` of this repository.
 3. Action: search **QR Code AI**, choose **Scan Image**, map **Image** to the trigger's file, leave
-   **Profile** on **Fast**, its default, and select **Test step**. Expect **Number of codes** 2 and the texts
-   `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+   **Profile** on **Fast**, its default, and select **Test step**. Expect **Number of codes** 5 and the texts
+   `https://qrcode-ai.com`, `CRATE-07`, `PAID 14.50`, `2400612002405` and `48120612`.
 4. Publish the Zap (turn it on) and let one real run succeed. Keep the Zap and its run: rule 5.3,
    and the reviewer may ask for them.
 5. Optional: a second Zap with **Profile** on **Full**, and a run on an image without a code, which

@@ -7,21 +7,29 @@
 JSR publishes the files of a folder that holds a jsr.json. This script writes that folder from the
 npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1, the published browser build. It
 compiles nothing: the WebAssembly module and the JavaScript are the npm bytes, checked against the
-npm integrity and the module's SHA-256 before anything is written. JSR needs two small changes
-to the type information, and only these are made:
+npm integrity and the module's SHA-256 before anything is written. JSR needs small changes to the
+type information, and only these are made:
 
   - each exported JavaScript file starts with a `@ts-self-types` comment naming its own .d.ts, so
     JSR finds the types (qrcode-barcode-scanner.js already has it, the others gain one line);
   - relative imports inside the .d.ts files name their file exactly (`./report-types` becomes
     `./report-types.d.ts`), because JSR resolves no extensionless or `.js`-for-`.d.ts` path. An
-    import of a staged .js module stays as it is: its `@ts-self-types` line names its types.
+    import of a staged .js module stays as it is: its `@ts-self-types` line names its types;
+  - the .d.ts of each entry point but the root starts with a short module description (MODULE_DOCS),
+    which JSR shows on the page of that entry point. The root shows the package README.
+
+JSR takes one license identifier and refuses an expression such as `MIT AND Apache-2.0`, only after
+the upload: the dry run accepts it (https://github.com/jsr-io/jsr/issues/1563). jsr.json therefore
+names JSR_LICENSE, the one of the two that also asks to keep the GS1 NOTICE. The package holds both
+texts, and PAGE.md states both.
 
 The camera modules name browser types (HTMLVideoElement, MediaDevices). JSR refuses a
 `/// <reference lib="dom" />` line in a package, so jsr.json sets the DOM library in its
 compilerOptions for the check that `jsr publish` runs.
 
-Without --tarball the tarball is downloaded from the npm registry. The package README is
-distribution/jsr/README.md. DIR also receives SOURCE.json: the tarball, its integrity, and for every
+Without --tarball the tarball is downloaded from the npm registry. The page JSR shows is
+distribution/jsr/PAGE.md, staged as README.md: it imports the package from JSR, where the README of
+this folder tells how to use the npm package until then. DIR also receives SOURCE.json: the tarball, its integrity, and for every
 staged file its npm path, both SHA-256 and the change made, if any. Stdlib only. Exit 0 when the
 step passes, 1 when it fails, 2 for usage.
 """
@@ -46,11 +54,55 @@ INTEGRITY = "sha512-+PrKbXDvWlXQMF5ZUn0IL/CjdjGoGcYzsNM2m61aklF/JQMeIQEOQ/nUFKPV
 WASM = "qrcode-barcode-scanner_bg.wasm"
 WASM_SHA256 = "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3"
 LICENSE = "MIT AND Apache-2.0"
+JSR_LICENSE = "Apache-2.0"
 EXPORTS = {".": "qrcode-barcode-scanner", "./auto": "auto", "./scan": "scan", "./camera": "camera",
            "./camera-overlay": "camera-overlay", "./destination": "destination"}
 KEPT = (WASM, "report-types.d.ts", "build-info.json", "LICENSE", "LICENSE-APACHE-2.0", "NOTICE",
         "THIRD-PARTY.md")
 SPECIFIER = re.compile(r"""(from\s+|import\()(['"])\./([A-Za-z0-9_-]+?)(\.js)?\2""")
+# One module description per entry point. JSR renders the text as Markdown.
+MODULE_DOCS = {
+    "auto": f"""Load the scanner once, then read QR codes and barcodes from image bytes.
+
+```ts
+import {{ loadScanner }} from "jsr:{NAME}@{VERSION}/auto";
+
+const scanner = await loadScanner();
+const report = scanner.scan(await Deno.readFile("label.png"));
+for (const code of report.detections) console.log(code.symbology, code.content.text);
+```""",
+    "scan": f"""Scan with named options over a scanner module that you load yourself. This module imports
+nothing at run time.
+
+```ts
+import * as module from "jsr:{NAME}@{VERSION}";
+import {{ bindScanner }} from "jsr:{NAME}@{VERSION}/scan";
+
+await module.default();
+const scanner = bindScanner(module);
+const report = scanner.scan(await Deno.readFile("label.png"), {{ formats: ["qr_code", "ean13"] }});
+```""",
+    "camera": f"""Scan QR codes and barcodes live with the camera of a web page: camera permission, one frame at
+a time, and the same code followed from frame to frame.
+
+```ts
+import {{ loadScanner }} from "{NAME}/auto";
+import {{ createCameraScanner }} from "{NAME}/camera";
+
+const scanner = await loadScanner();
+const camera = createCameraScanner({{
+  video: document.querySelector("video")!,
+  scanFrame: (data, width, height) => scanner.scanFrame({{ data, width, height }}),
+  onResult: (report) => console.log(report.detections),
+  onError: (error) => console.error(error.code),
+}});
+await camera.start();
+```""",
+    "camera-overlay": """Outline each scanned code over the camera picture, let the visitor choose one and show its exact
+text, with Copy and Open buttons. Works on the results of the `camera` module.""",
+    "destination": """Find where the web address in a scanned code leads. Nothing is requested until your code asks,
+through a transport that you supply. A result never says that a link is safe.""",
+}
 # The camera modules name browser types; Deno checks them only with the DOM library.
 LIBRARIES = ["dom", "dom.iterable", "esnext", "deno.ns"]
 SCHEMA = "qrscan-jsr-stage/1"
@@ -93,6 +145,13 @@ def explicit_types(text, available):
     return SPECIFIER.sub(replace, text)
 
 
+def module_doc(text):
+    """The JSDoc comment JSR reads as the description of a module."""
+    if "*/" in text:
+        raise Refused("a module description closes its own comment")
+    return "/**\n" + "".join(f" * {line}".rstrip() + "\n" for line in text.splitlines()) + " *\n * @module\n */\n"
+
+
 def staged(tarball, readme, expected_integrity=INTEGRITY, expected_wasm=WASM_SHA256):
     """The tree of the JSR package, as {path: bytes}, and the record of every change."""
     if integrity(tarball) != expected_integrity:
@@ -113,9 +172,13 @@ def staged(tarball, readme, expected_integrity=INTEGRITY, expected_wasm=WASM_SHA
         data = npm[path]
         change = None
         if path.endswith(".d.ts"):
-            text = explicit_types(data.decode(), wanted)
+            stem, text = path[:-5], explicit_types(data.decode(), wanted)
             if text.encode() != data:
-                data, change = text.encode(), "relative type imports name their .d.ts file"
+                change = "relative type imports name their .d.ts file"
+            if stem in MODULE_DOCS:
+                text = module_doc(MODULE_DOCS[stem]) + text
+                change = f"{change}, and a module description" if change else "a module description"
+            data = text.encode()
         elif path.endswith(".js"):
             header = f'/* @ts-self-types="./{path[:-3]}.d.ts" */'
             if not data.decode().startswith(header):
@@ -123,7 +186,7 @@ def staged(tarball, readme, expected_integrity=INTEGRITY, expected_wasm=WASM_SHA
         files[path] = data
         changes[path] = {"npm": sha256(npm[path]), "staged": sha256(data), "change": change}
     files["README.md"] = readme
-    config = {"name": NAME, "version": VERSION, "license": LICENSE,
+    config = {"name": NAME, "version": VERSION, "license": JSR_LICENSE,
               "exports": {key: f"./{stem}.js" for key, stem in EXPORTS.items()},
               "publish": {"include": sorted([*wanted, "README.md", "jsr.json"])},
               "compilerOptions": {"lib": LIBRARIES}}
@@ -139,7 +202,7 @@ def stage(out, tarball):
     out = pathlib.Path(out)
     if out.exists() and any(out.iterdir()):
         raise Refused(f"{out} is not empty")
-    files = staged(tarball, (HERE / "README.md").read_bytes())
+    files = staged(tarball, (HERE / "PAGE.md").read_bytes())
     for path, data in files.items():
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -191,8 +254,14 @@ def self_test():
     good = integrity(tarball)
     files = staged(tarball, b"# readme\n", good, sha256(wasm))
     config = json.loads(files["jsr.json"])
-    if config["name"] != NAME or config["license"] != LICENSE or set(config["exports"]) != set(EXPORTS):
+    if config["name"] != NAME or config["license"] != JSR_LICENSE or set(config["exports"]) != set(EXPORTS):
         failures.append("jsr.json does not name the package, its license and its exports")
+    if " " in JSR_LICENSE or JSR_LICENSE not in LICENSE.split(" AND "):
+        failures.append("JSR takes one license identifier of the package, not an expression")
+    undescribed = [stem for stem in EXPORTS.values() if stem != EXPORTS["."]
+                   and not files[f"{stem}.d.ts"].startswith(b"/**\n * ")]
+    if undescribed or b"@module" in files["qrcode-barcode-scanner.d.ts"]:
+        failures.append("an entry point has no module description, or the root has one")
     if files[WASM] != wasm:
         failures.append("the WebAssembly module was changed")
     if files.get("NOTICE") != b"GS1":
@@ -207,6 +276,9 @@ def self_test():
         failures.append("the DOM library is not set in jsr.json, or a banned reference line was added")
     if b"'./report-types.d.ts'" not in files["camera.d.ts"] or b'"./report-types.d.ts"' not in files["camera.d.ts"]:
         failures.append("the relative type imports were not made explicit")
+    page = (HERE / "PAGE.md").read_text()
+    if f"jsr:{NAME}@{VERSION}" not in page or "npm:" in page or "not serve" in page:
+        failures.append("PAGE.md does not show the package as JSR serves it")
     record = json.loads(files["SOURCE.json"])
     if record["files"][WASM]["change"] is not None or record["files"]["camera.js"]["change"] is None:
         failures.append("SOURCE.json does not record which files changed")

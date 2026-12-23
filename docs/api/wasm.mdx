@@ -1,6 +1,7 @@
 ---
-title: "Browser — @qrcode-ai-com/qrcode-barcode-scanner-wasm"
-description: "One portable WASM for verify flows and live camera, with checked loading."
+title: "JavaScript QR code and barcode scanner"
+sidebarTitle: "Browser"
+description: "Read QR codes and barcodes in a web page with WebAssembly, from an image or a live camera. The image stays on the device of the visitor."
 ---
 
 <Note>
@@ -16,6 +17,11 @@ canvas or a camera, and sends no image anywhere. The guides for a
 [QR code scanner in JavaScript](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript)
 and for a [barcode scanner in JavaScript](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript)
 compare it with the other browser libraries.
+
+<Frame caption="concert.jpg, read with this package: the file goes from the input to the scanner, and nowhere else">
+  <img className="block dark:hidden" src="/images/browser-light.webp" width="1280" height="720" alt="A concert poster with its QR code outlined, beside the JavaScript lines that read a chosen file and return the text of the code" />
+  <img className="hidden dark:block" src="/images/browser-dark.webp" width="1280" height="720" alt="A concert poster with its QR code outlined, beside the JavaScript lines that read a chosen file and return the text of the code" />
+</Frame>
 
 ```bash
 npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1
@@ -1150,6 +1156,10 @@ authentication, rate limits, NAT64 prefixes and denied ranges.
 
 ## Examples
 
+To see the result before you install anything, open the
+[QR code scanner examples](https://qrcode-ai.com/en-US/qr-code-scanner/examples) or the
+[barcode scanner examples](https://qrcode-ai.com/en-US/barcode-scanner/examples): they run this engine in your browser.
+
 The package ships runnable examples in `examples/`. The pages load the
 package's own files by relative path (`../auto.js`), with no bundler, framework
 or download.
@@ -1286,4 +1296,4 @@ Failures throw `JsError` with `[QRS-xxx]`-tagged messages
 | --- | --- | --- |
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **JavaScript guide** | [QR code scanner for JavaScript](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) | [Barcode scanner for JavaScript](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) |
-| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+| **Create a code** | [QR code generator for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) | [EAN-13 barcode generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13) |

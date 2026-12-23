@@ -12,6 +12,12 @@ import { createRoot } from 'react-dom/client';
 import { App } from './app.jsx';
 import { createScanner } from './controller.js';
 import { load, scan } from './engine.js';
+import pageStyles from './page.css';
+
+// After the kit's own style element, so the panel has one scroll container.
+const style = document.createElement('style');
+style.textContent = pageStyles;
+document.head.appendChild(style);
 
 let root = null;
 let scanner = null;

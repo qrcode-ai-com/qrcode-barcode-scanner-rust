@@ -385,11 +385,14 @@ function hintsModule(hints: Hint[]): HTMLElement {
   return mod;
 }
 
+// The rescue sample is a test image and its address is no page, so it is shown without a link.
+const NO_PAGE = 'https://qrcode-ai.com/rescue-pin';
+
 function payloadModule(p: Payload, content: DecodedContent): HTMLElement {
   const dl = h('dl', { class: 'kv' });
   const row = (k: string, v: Kid) => { dl.append(h('dt', {}, k), v instanceof Node ? h('dd', {}, v) : h('dd', {}, String(v))); };
   const link = (url: string): Kid =>
-    /^https?:\/\//i.test(url)
+    /^https?:\/\//i.test(url) && url !== NO_PAGE
       ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, url)
       : document.createTextNode(url);
   const ok = (b: boolean) => h('span', { class: b ? 'pill-ok' : 'pill-no' }, b ? '✓ conformant' : '✕ not conformant');

@@ -43,18 +43,31 @@ to a finding is a new image. See [Scan again later](#scan-again-later).
 
 The [GHCR image 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
 supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0`. The digest below
-names the verified multi-platform index. Put an input image named `label.png`
-in the current directory before running the command.
+names the verified multi-platform index. The first command downloads a
+photograph of a market table with five codes on it.
 
 ```sh
+curl -fsSL -o market.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3
 docker pull "$image"
 docker run --rm --network none --read-only --cap-drop ALL \
-  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/label.png
+  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg |
+  jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 
-The command prints a JSON report that lists every code it found. The option
-`--pretty` prints a summary of each code instead.
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
+
+The command prints a JSON report that lists every code it found; `jq`, on your
+machine, picks two fields of each. The option `--pretty` prints a summary of
+each code instead. Folders, exit codes, your own Dockerfile and the common
+errors are in the [Docker page](../README.md).
 
 The index names the AMD64 manifest `sha256:4d73e78187523a7d576ebb0fc39350085d1974b2dd6733ad9b8e71db75b0669f`
 and the ARM64 manifest `sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`.
@@ -181,7 +194,7 @@ immutable index digest pass on both native architectures; `published.json`
 then records that digest. Do not alter `v0.14.1`, its public CLI assets, or the
 published 0.14.0, 0.13.0, 0.12.3, 0.12.2, 0.12.1, 0.12.0 and 0.11.0 images and their tags.
 
-[QR Code AI](https://qrcode-ai.com/) ·
+[QR Code AI](https://qrcode-ai.com/en-US) ·
 [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) ·
 [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) ·
 [Source and release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1)

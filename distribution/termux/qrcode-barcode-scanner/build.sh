@@ -1,5 +1,5 @@
-TERMUX_PKG_HOMEPAGE=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
-TERMUX_PKG_DESCRIPTION="Offline QR code and barcode scanner for the command line (qrscan)"
+TERMUX_PKG_HOMEPAGE=https://qrcode-ai.com/en-US/qr-code-scanner/cli
+TERMUX_PKG_DESCRIPTION="Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)"
 TERMUX_PKG_LICENSE="MIT, Apache-2.0"
 TERMUX_PKG_LICENSE_FILE="LICENSE, LICENSING.md, crates/qrcode-ai-scanner/LICENSE-APACHE-2.0, crates/qrcode-ai-scanner/THIRD-PARTY.md, crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE"
 TERMUX_PKG_MAINTAINER="@ThibautMelen"

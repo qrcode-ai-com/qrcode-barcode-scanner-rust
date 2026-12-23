@@ -101,6 +101,8 @@ FIELDS = {
     "licenses": ["MIT", "Apache-2.0"],
     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
     "metadata": {"bug_tracker_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
+                 "changelog_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md",
+                 "documentation_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/ruby/README.md",
                  "homepage_uri": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
                  "rubygems_mfa_required": "true",
                  "source_code_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"},

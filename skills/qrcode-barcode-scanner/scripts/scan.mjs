@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { createHash } from "node:crypto";
 import { closeSync, constants, fstatSync, openSync, readFileSync, readSync, realpathSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { isAbsolute, join, relative, resolve } from "node:path";
@@ -6,6 +7,18 @@ import { isAbsolute, join, relative, resolve } from "node:path";
 const ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner";
 const VERSION = "0.14.1";
 const MAX_BYTES = 10 * 1024 * 1024;
+// SHA-256 of each file of that engine that runs, as npm serves it. The runtime folder is inside
+// the project, and a project can arrive with that folder already filled.
+const SHA256 = {
+  "index.js": "b1bb15f2b724d4291e44ce7a0ec590246bf52522cde437a47c176ff5e4ebda07",
+  "native.js": "efb0a90f24f3de1a185778fc282262d82667b8d240e2bc89c20f077ee0382d7b",
+  "qrcode-barcode-scanner.darwin-arm64.node": "785b012f2ab1cedb89e94781abff8b959e91069cb6c1d63b666d004a2a062105",
+  "qrcode-barcode-scanner.darwin-x64.node": "0aab03871a24574e7311217c5a622cac1c3a625bdc66b961cb9a3ccd57719f75",
+  "qrcode-barcode-scanner.linux-arm64-gnu.node": "7cbe9b5f83840a4f97640c7483dfbf0daa6320630a04d505868ec491c02fc2c4",
+  "qrcode-barcode-scanner.linux-x64-gnu.node": "ae97122cb65ec4a0b2093369e700ba041060989a02ad4b8412c5bbd659bf2d1e",
+  "qrcode-barcode-scanner.linux-x64-musl.node": "7ffcfa0887f549efab7212f2b064c7320c63f49ce0017bec9472bebc0a037e35",
+  "qrcode-barcode-scanner.win32-x64-msvc.node": "76337e3a1d1f71756fa42bb41f4ba04995b25b8e58d92a52afeecab9825dcb22",
+};
 
 class InputError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -64,6 +77,15 @@ function manifest(path, name) {
   return value;
 }
 
+/** Refuse an engine file that is not in its package folder, or whose bytes are not the ones npm serves. */
+function unchanged(directory, path, name) {
+  // Node looks for native.js beside the real index.js: a link would move that place.
+  if (path !== join(directory, name)) throw new InputError("dependency_boundary", `${name} must be a file of its package, not a link`);
+  if (createHash("sha256").update(readFileSync(path)).digest("hex") !== SHA256[name]) {
+    throw new InputError("dependency_changed", `${name} is not the file of ${ENGINE}@${VERSION} on npm. Nothing was loaded: delete the engine runtime directory and install again`);
+  }
+}
+
 function loadEngine(root) {
   let canonicalRoot;
   try { canonicalRoot = realpathSync(root); }
@@ -73,7 +95,7 @@ function loadEngine(root) {
   const mainPackage = manifest(mainManifest, ENGINE);
   if (mainPackage.main !== "index.js") throw new InputError("dependency_load", "Unexpected main engine entry");
   const entry = contained(canonicalRoot, join(directory, "index.js"), "main engine entry", true);
-  contained(canonicalRoot, join(directory, "native.js"), "main engine native loader", true);
+  const loader = contained(canonicalRoot, join(directory, "native.js"), "main engine native loader", true);
   if (process.env.NAPI_RS_NATIVE_LIBRARY_PATH || process.env.NAPI_RS_FORCE_WASI) {
     throw new InputError("dependency_override", "Native library and WASI overrides are not supported");
   }
@@ -84,6 +106,10 @@ function loadEngine(root) {
   const binaryName = `qrcode-barcode-scanner.${target}.node`;
   if (nativeManifest.main !== binaryName) throw new InputError("dependency_load", "Unexpected native engine entry");
   const binary = contained(canonicalRoot, join(nativeDirectory, binaryName), "native engine binary", true);
+  // Before any of the three runs.
+  unchanged(directory, entry, "index.js");
+  unchanged(directory, loader, "native.js");
+  unchanged(nativeDirectory, binary, binaryName);
   const require = createRequire(mainManifest);
   let native;
   try { native = require(binary); }

@@ -7,27 +7,28 @@
   <summary>Read QR codes and barcodes from image files</summary>
   <description>
     <p>
-      qrscan reads the QR codes, barcodes and other 2D codes of an image file and prints what it
-      found as JSON: the format of each code, its exact content and where it sits in the image.
+      qrscan reads the QR codes, Data Matrix codes and barcodes in a picture and prints a JSON
+      report: the format of each code, its text and its place in the picture. It is a command
+      for the terminal, for people who sort photos, check labels or write scripts.
     </p>
+    <p>Three steps to a first scan:</p>
+    <ol>
+      <li>Open the releases page and take the file under the tag appimage-latest: x86_64 for a PC, aarch64 for an ARM machine.</li>
+      <li>Make it executable: chmod +x qrcode-barcode-scanner-*.AppImage</li>
+      <li>Give it a photo: ./qrcode-barcode-scanner-*.AppImage --pretty photo.jpg</li>
+    </ol>
     <p>
-      Download the x86_64 file for a PC or the aarch64 file for an ARM machine, make it
-      executable, then give it an image: ./qrcode-barcode-scanner-0.14.1-x86_64.AppImage label.png
-    </p>
-    <p>
-      One label that holds a QR code and a Code 128 barcode gives both in the same report. The
-      program also reads Data Matrix, Aztec, PDF417, EAN, UPC and the other common formats.
+      A photo of a parcel with a QR code and a Code 128 barcode gives both in the same report. The
+      program also reads Micro QR, Aztec, PDF417, MaxiCode, EAN, UPC, Code 39, ITF and GS1 DataBar,
+      in PNG, JPEG, WebP and GIF files.
     </p>
     <p>
       For a QR code it also gives a scannability score, with the reasons behind it. That helps
-      before printing an artistic or AI-generated QR code.
+      before printing a QR code with a logo or an artistic design.
     </p>
     <p>
-      The program is static: it runs on glibc and musl systems, from Debian to Alpine Linux.
-    </p>
-    <p>
-      It runs on this computer. No image and no result is sent over the network, and a decoded
-      link is never opened.
+      The program is static: it runs on glibc and musl systems, from Debian to Alpine Linux. It
+      works offline, no picture leaves this computer, and a decoded link is never opened.
     </p>
   </description>
   <developer id="com.qrcode_ai">
@@ -37,14 +38,28 @@
   <url type="homepage">https://qrcode-ai.com/en-US/qr-code-scanner/cli</url>
   <screenshots>
     <screenshot type="default">
-      <caption>One scan returns the QR code and the Code 128 barcode of a label</caption>
+      <caption>One scan returns the QR code and the Code 128 barcode of a parcel</caption>
       <image type="source" width="1920" height="1080">https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/distribution/appimage/screenshot.png</image>
     </screenshot>
   </screenshots>
   <url type="bugtracker">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues</url>
   <url type="help">https://qrcode-ai.com/en-US/barcode-scanner/cli</url>
+  <url type="faq">https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning</url>
   <url type="vcs-browser">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust</url>
   <launchable type="desktop-id">qrcode-barcode-scanner.desktop</launchable>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>qr code reader</keyword>
+    <keyword>qr code scanner</keyword>
+    <keyword>barcode reader</keyword>
+    <keyword>barcode scanner</keyword>
+    <keyword>data matrix</keyword>
+    <keyword>pdf417</keyword>
+    <keyword>ean</keyword>
+    <keyword>command line</keyword>
+  </keywords>
   <provides>
     <binary>qrscan</binary>
   </provides>

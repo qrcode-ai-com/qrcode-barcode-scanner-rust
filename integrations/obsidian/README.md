@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-obsidian-dark.gif?v=ce3fa87b48a7">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-obsidian-light.gif?v=27c935970766" alt="QR Code &amp; Barcode Scanner for Obsidian: the Obsidian logo, the commands that scan an image of a note, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-obsidian-dark.gif?v=a7e802bc9629">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-obsidian-light.gif?v=3df012aa5d89" alt="QR Code &amp; Barcode Scanner for Obsidian: the Obsidian logo, the commands that scan an image of a note, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -13,7 +13,10 @@ Scan the QR codes and barcodes in an image of your vault, then insert their exac
 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=80c11a30b70d" alt="Obsidian in three steps: the command Scan an image in this note, the window that lists the QR code https://qrc-ai.com/76xMa and the Code 128 barcode STOCK-4827, and the two texts inserted into the note" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note-light.gif?v=334f61aa3028">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=7ee5955ba04d" alt="A QR code scanner in Obsidian, in four steps: a note about a concert with the photo of its poster, the command Scan an image in this note, the window that shows the text of the poster's QR code, https://qrcode-ai.com/qr-code-scanner, and the same text inserted into the note under From the poster" width="100%">
+  </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
@@ -98,8 +101,8 @@ How do I turn the QR codes and barcodes of a photo into text in an Obsidian note
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -145,11 +148,13 @@ npm run build
 
 `npm test` builds `main.js`, loads it the way Obsidian does and drives its commands against a stand-in for the Obsidian API, with every network call refused. With Playwright's browsers installed (`npx playwright-core install chromium webkit`), it also runs `main.js` in Chromium and WebKit, the engines of Obsidian on desktop, Android, iPhone and iPad.
 
+`test/pictures.mjs` takes the pictures at the top of this page in a real Obsidian, with a new vault and a new profile in a temporary folder.
+
 To install your build, copy `main.js`, `manifest.json` and `styles.css` into `.obsidian/plugins/qrcode-barcode-scanner/` of your vault, restart Obsidian and turn the plugin on. To check a file you downloaded from a release: `gh attestation verify main.js --repo qrcode-ai-com/qrcode-barcode-scanner-obsidian`.
 
 ## Licenses of what you install
 
-The plugin source is MIT, in [LICENSE](LICENSE). `main.js` also embeds the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. The texts the engine package ships close `main.js` and sit beside it as [ENGINE-LICENSE](../../LICENSE), [ENGINE-LICENSE-APACHE-2.0](../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), [ENGINE-NOTICE](../../crates/qrcode-ai-gs1/NOTICE) and [ENGINE-THIRD-PARTY.md](ENGINE-THIRD-PARTY.md). The source of that engine version is the tag [`v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the engine repository. Releases up to 1.0.2 embed engine 0.11.0, which keeps its AGPL-3.0-or-later license in those releases.
+The plugin source is MIT, in [LICENSE](LICENSE). `main.js` also embeds the published engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. The texts the engine package ships close `main.js` and sit beside it as [ENGINE-LICENSE](../../LICENSE), [ENGINE-LICENSE-APACHE-2.0](../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), [ENGINE-NOTICE](../../crates/qrcode-ai-gs1/NOTICE) and [ENGINE-THIRD-PARTY.md](ENGINE-THIRD-PARTY.md). The source of that engine version is the tag [`v0.14.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) of the engine repository. Releases up to 1.0.2 embed engine 0.11.0, which keeps its AGPL-3.0-or-later license in those releases.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

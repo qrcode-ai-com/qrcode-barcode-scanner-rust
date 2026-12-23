@@ -98,6 +98,12 @@ function fromLink(url, where) {
   return argv(config, where, ['command', 'args']);
 }
 
+// Junie, Gemini CLI and Kimi Code wait only as long as the entry says, and the first start downloads the server.
+function slowStart(entry, where, key = 'timeout') {
+  if (!Number.isInteger(entry[key]) || entry[key] < 60000) throw new Error(`${where}: the first npx start needs a timeout of at least a minute`);
+  return argv(entry, where, ['command', 'args', key]);
+}
+
 // Every launch, keyed by where it is read. Values are argv arrays: [command, ...args].
 export async function launches(stage) {
   const found = {};
@@ -107,12 +113,11 @@ export async function launches(stage) {
   found['mcp.json'] = argv(typed, 'mcp.json', ['type', 'command', 'args']);
   found['.mcp.json'] = argv(only((await json(stage, '.mcp.json')).mcpServers, '.mcp.json'), '.mcp.json', ['command', 'args']);
   found['mcp_config.json'] = argv(only((await json(stage, 'mcp_config.json')).mcpServers, 'mcp_config.json'), 'mcp_config.json', ['command', 'args']);
-  found['gemini-extension.json'] = argv(only((await json(stage, 'gemini-extension.json')).mcpServers, 'gemini-extension.json'), 'gemini-extension.json', ['command', 'args']);
-  found['kimi.plugin.json'] = argv(only((await json(stage, 'kimi.plugin.json')).mcpServers, 'kimi.plugin.json'), 'kimi.plugin.json', ['command', 'args']);
+  found['gemini-extension.json'] = slowStart(only((await json(stage, 'gemini-extension.json')).mcpServers, 'gemini-extension.json'), 'gemini-extension.json');
+  found['kimi.plugin.json'] = slowStart(only((await json(stage, 'kimi.plugin.json')).mcpServers, 'kimi.plugin.json'), 'kimi.plugin.json', 'startupTimeoutMs');
   const junie = 'junie/qrcode-barcode-scanner/mcp/.mcp.json';
   const junieEntry = only((await json(stage, junie)).mcpServers, junie);
-  if (!Number.isInteger(junieEntry.timeout) || junieEntry.timeout < 60000) throw new Error(`${junie}: the first npx start needs a timeout of at least a minute`);
-  found[junie] = argv(junieEntry, junie, ['command', 'args', 'timeout']);
+  found[junie] = slowStart(junieEntry, junie);
   const goose = gooseEntry(await readFile(join(stage, 'goose/qrscan-extension.yaml'), 'utf8'));
   if (goose.type !== 'stdio' || goose.name !== SERVER || goose.enabled !== true) throw new Error('goose: the entry is not an enabled stdio extension named qrscan');
   found['goose/qrscan-extension.yaml'] = [goose.cmd, ...goose.args];
@@ -161,6 +166,12 @@ export async function launches(stage) {
   const codex = [...readme.matchAll(/^codex mcp add (\S+) -- (.+)$/gm)];
   if (codex.length !== 1 || codex[0][1] !== SERVER) throw new Error(`README.md holds ${codex.length} codex mcp add lines, expected one for ${SERVER}`);
   found['README.md · codex mcp add'] = codex[0][2].split(' ');
+  // Antigravity's own command, on the plugin's page and on the page its marketplace shows.
+  for (const path of ['README.md', '.antigravity-plugin/README.md']) {
+    const agy = [...(await readFile(join(stage, path), 'utf8')).matchAll(/^agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=\/\S+ (\S+) -- (.+)$/gm)];
+    if (agy.length !== 1 || agy[0][1] !== SERVER) throw new Error(`${path} holds ${agy.length} agy mcp add lines that name a folder, expected one for ${SERVER}`);
+    found[`${path} · agy mcp add`] = agy[0][2].split(' ');
+  }
   const flag = readme.match(/--with-extension "([^"]+)"/);
   if (!flag) throw new Error('README.md has no goose --with-extension command');
   found['README.md · goose --with-extension'] = flag[1].split(' ');

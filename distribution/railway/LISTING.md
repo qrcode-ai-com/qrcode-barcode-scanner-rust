@@ -11,15 +11,15 @@ Railway workspace, so they are the owner's. This kit holds every value to type.
 
 | Item | Value |
 | --- | --- |
-| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. It is staged again after each release of the service: `SOURCE.json` and `GET /healthz` name the version it holds. These values are for service 0.1.7 with the engine 0.14.0 |
-| Template | `https://railway.com/deploy/iefzSa`, created on 22 December 2026 in the workspace `QR Code AI`. Anyone with the link can deploy it, signed-out visitors see its page, and the overview below is saved in it. It is not in the marketplace yet: **Publish to marketplace** asks the owner to confirm that they will maintain it and support the people who deploy it |
+| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. It is staged again after each release of the service: `SOURCE.json` and `GET /healthz` name the version it holds. These values are for service 0.1.8 with the engine 0.14.1 |
+| Template | `https://railway.com/deploy/iefzSa`, created on 22 December 2026 in the workspace `QR Code AI`. Anyone with the link can deploy it, signed-out visitors see its page, and the overview below is saved in it. It is not in the marketplace, by the owner's choice: **Publish to marketplace** asks for a commitment to maintain it and to support the people who deploy it. A template that is public by its link only carries `noindex`: search engines do not show it |
 | First deployment | 22 December 2026, from that link into a new project: online in 27 seconds, then `consumer: all 18 checks passed` with revision `31cfa201275e104edf97aea0eb7379bdbbe7794b`. The deployment was removed after the test and its address answers 404 |
-| Build | the `Dockerfile` at the root ("Railway will always build with a Dockerfile if it finds one"): Node.js 26 on Chainguard's `cgr.dev/chainguard/node` (Wolfi, glibc), its multi-platform index pinned by digest, the engine `@qrcode-ai-com/qrcode-barcode-scanner@0.14.0` from the lockfile's sha512, user `1000:1000` |
+| Build | the `Dockerfile` at the root ("Railway will always build with a Dockerfile if it finds one"): Node.js 26 on Chainguard's `cgr.dev/chainguard/node` (Wolfi, glibc), its multi-platform index pinned by digest, the engine `@qrcode-ai-com/qrcode-barcode-scanner@0.14.1` from the lockfile's sha512, user `1000:1000` |
 | Port | Railway injects `PORT`; the service listens on it, on every address |
-| Health check | `GET /healthz`, `200 {"status":"ok","service":"0.1.7","engine":"0.14.0"}` |
+| Health check | `GET /healthz`, `200 {"status":"ok","service":"0.1.8","engine":"0.14.1"}` |
 | Checked in the engine | `http-service.yml`, job `hosts`, entry `railway`: the judged image run with a `PORT` that is not the default one, `QRSCAN_HTTP_MAX_CONCURRENT=1`, `QRSCAN_HTTP_BUDGET_SCALE=2`, 1 vCPU and 512 MB, judged by `test/consumer.mjs` (mixed QR code and Code 128 in fast, frame and full, exact payloads, every refusal); and no `railway.json` or `railway.toml` in the staged tree |
 | Icon | `integrations/vscode/images/icon.png` in the engine repository: 512 by 512 pixels, transparent corners, sha256 `97469c90140c94dc621d3cbfc0df4d0841b35648b2fe77044fecd214a7465af1`. Railway asks for a 1:1 icon with a transparent background |
-| License | the image is `MIT AND Apache-2.0`: the service is MIT, and the engine 0.14.0 is `MIT AND Apache-2.0`, its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keeping their Apache-2.0 license and notices, in `licenses/engine-0.14.0/`; Node.js and the Wolfi packages of the base keep their own licenses. Every answer names its source in `X-Source-Code`. Service 0.1.0 ran the engine 0.11.0, which keeps its AGPL-3.0-or-later license |
+| License | the image is `MIT AND Apache-2.0`: the service is MIT, and the engine 0.14.1 is `MIT AND Apache-2.0`, its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keeping their Apache-2.0 license and notices, in `licenses/engine-0.14.1/`; Node.js and the Wolfi packages of the base keep their own licenses. Every answer names its source in `X-Source-Code`. Service 0.1.0 ran the engine 0.11.0, which keeps its AGPL-3.0-or-later license |
 
 ## Composer values
 
@@ -46,7 +46,7 @@ out of the template: a value above the limit stops the service at start.
 **Publish form.** Category: `Automation`. Description: `Read QR codes and barcodes in images over HTTP, on your own server`. Overview: the Markdown below, in the structure Railway's
 [template best practices](https://docs.railway.com/templates/best-practices) ask for.
 
-```markdown
+````markdown
 # Deploy and Host QR Code & Barcode Scanner on Railway
 
 QR Code & Barcode Scanner is an open-source engine that reads QR codes and barcodes in images. This
@@ -56,12 +56,14 @@ and get back a JSON report of every code it holds, with its format and exact tex
 ## About Hosting QR Code & Barcode Scanner
 
 The service is one container built from the Dockerfile of its repository: Node.js 26 and the
-published scanner engine 0.14.0, with no database, no disk and no secret. Railway builds it, gives it a
-public address and checks `GET /healthz` before it takes traffic. Images are read in memory and
-never stored, and the service makes no outbound request. It has no account or key of its own:
-anyone who has its address can use it, so keep the address private or put your own access control
-in front of it. The service is MIT and the engine is
-MIT AND Apache-2.0. Every answer names the source code it runs.
+published scanner engine, with no database, no disk and no secret. Railway builds it, gives it a
+public address and checks `GET /healthz`, which names both versions, before it takes traffic. Images
+are read in memory and never stored, and the service makes no outbound request.
+
+The service has no account or key of its own. Anyone who has its address can use it, so keep the
+address private or put your own access control in front of it.
+
+The service is MIT and the engine is MIT AND Apache-2.0. Every answer names the source code it runs.
 
 ## Common Use Cases
 
@@ -75,18 +77,37 @@ MIT AND Apache-2.0. Every answer names the source code it runs.
 
 ### Deployment Dependencies
 
-- Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http
-- Engine: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
-- Report format: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/report.mdx
+- [Source of the service](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http)
+- [Source of the engine](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
+- [Format of the report](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/report.mdx)
 
 ### Implementation Details
 
-`POST /scan` takes the image as the request body or as the field `image` of a multipart form.
-`mode` chooses `fast` (the default), `frame` or `full`. For example:
-`curl --data-binary @label.png -H 'content-type: image/png' 'https://example.com/scan?mode=fast'`,
-with your service's address in place of example.com. Images up to 8 MiB and 16 megapixels are
-accepted. `QRSCAN_HTTP_MAX_CONCURRENT` sets how many scans run at once, and
-`QRSCAN_HTTP_BUDGET_SCALE` multiplies each mode's time budget.
+Download a photograph of a market table with five codes on its labels and send it, with your
+service's address in place of example.com:
+
+```sh
+curl -fsSL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl --data-binary @market.jpg -H 'content-type: image/jpeg' 'https://example.com/scan?mode=full' \
+  | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+```
+
+All five come back in one answer:
+
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
+
+![A market table photographed from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
+
+`POST /scan` also takes the image as the field `image` of a multipart form. `mode` chooses `fast`
+(the default), `frame` or `full`. Images up to 8 MiB and 16 megapixels are accepted.
+`QRSCAN_HTTP_MAX_CONCURRENT` sets how many scans run at once, and `QRSCAN_HTTP_BUDGET_SCALE`
+multiplies each mode's time budget.
 
 ### Test Your Deployment
 
@@ -107,12 +128,13 @@ or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on
 
 Railway builds the service from its repository, gives it an HTTPS address and runs its health
 check, so a private scan endpoint takes one deployment and no server to manage.
-```
+````
 
-## Cost, read on railway.com on 21 November 2026
+## Cost, plans read on railway.com on 23 December 2026, rates on 21 November 2026
 
-- **Free**: 0 USD a month with 1 USD of usage credit; a service gets up to 1 vCPU and 0.5 GB. **Trial**:
-  30 days with a one-time 5 USD credit and no card; an account that GitHub verification does not
+- **Free**: 0 USD a month with 5 USD of usage credit and no card; a service gets up to 1 vCPU and
+  0.5 GB, the size this template is judged at, and wakes on request. **Trial**: higher limits and a
+  5 USD credit for the first 30 days; an account that GitHub verification does not
   pass gets a limited trial with restricted outbound network access.
 - **Hobby**: 5 USD a month, 5 USD of usage included. **Pro**: 20 USD a month, 20 USD included.
 - Usage rates: 0.00000772 USD per vCPU-second (about 20 USD per vCPU-month), 0.00000386 USD per
@@ -126,23 +148,21 @@ check, so a private scan endpoint takes one deployment and no server to manage.
 
 ## Owner steps
 
-The template is created, deployed once and judged. Two steps are left, both in the workspace
-`QR Code AI`:
+The template is created, deployed once and judged. The marketplace is not the plan: Railway asks
+for three confirmations there, and the owner does not make the third one, to maintain the template
+and support the people who deploy it ([publishing terms](https://docs.railway.com/templates/publish-and-share)).
+The template stays public by its link. Two steps remain after a change of the overview above:
 
-1. **Templates, QR Code & Barcode Scanner, Marketplace, Publish to marketplace**. Railway asks three
-   confirmations: the template is your own work, you have deployed and tested it, and you will
-   maintain it and support the people who deploy it. The first two are true today; the third is a
-   commitment, so it is the owner's to give, like the
-   [publishing terms](https://docs.railway.com/templates/publish-and-share).
-2. From a clean project, deploy the published template from its marketplace page. From a clone of
-   the service's repository, with Node.js 22, run
+1. In the workspace `QR Code AI`, **Templates, QR Code & Barcode Scanner**, paste the overview and
+   save it. Signed out, read it at `https://railway.com/deploy/iefzSa`.
+2. After a release of the service that changes more than its engine, deploy the template from its
+   link into a clean project. From a clone of the service's repository, with Node.js 22, run
    `node test/consumer.mjs https://<domain> test/fixtures/mixed-code128-qr.png --revision <commit>`,
    where `<commit>` is `engine.revision` in `SOURCE.json`. It must end with
    `consumer: all 18 checks passed`. Then remove the deployment and check that its address no
    longer answers.
 
-The README of `distribution/http` holds the button. It opens the template by its link, which works
-before the marketplace page exists.
+The README of `distribution/http` holds the button. It opens the template by its link.
 
 Railway's kickback program pays template authors a share of their users' spend. Enrolling changes
 nothing technical; it is a separate decision.

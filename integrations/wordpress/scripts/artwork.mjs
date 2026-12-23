@@ -1,15 +1,16 @@
 // The drawn pictures of the plugin's directory page, rendered with Playwright's Chromium:
 //
-//   node scripts/artwork.mjs
+//   node scripts/artwork.mjs [--scenes ../../docs/assets/scenes] [--only banner|label]
 //
 //   directory-assets/banner-772x250.png and banner-1544x500.png, the page's header;
 //   test/shelf-label.png, the label the Playground test reads for the screenshots.
 //
-// The QR code and the Code 128 barcode in them are cut from fixtures/symbology/
-// mixed-code128-qr.png, so every picture still reads: the unit tests scan the large banner and
-// the label with the pinned engine and require the two exact values. The palm is the icon of
-// directory-assets/. The text is set in Geist when it is installed, and in the system font
-// otherwise: compare the pictures by eye after rendering them on another machine.
+// The banner shows the parcel of docs/assets/scenes. The QR code and the Code 128 barcode of the
+// label are cut from fixtures/symbology/mixed-code128-qr.png. Both hold the same two codes, and
+// the unit tests scan the large banner and the label with the pinned engine and require the two
+// exact values. The palm is the icon of directory-assets/. The text is set in Geist when it is
+// installed, and in the system font otherwise: compare the pictures by eye after rendering them
+// on another machine.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +20,13 @@ const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const picture = (path) => `data:image/png;base64,${readFileSync(join(HERE, path)).toString('base64')}`;
 const FIXTURE = picture('../../fixtures/symbology/mixed-code128-qr.png');
 const PALM = picture('directory-assets/icon-256x256.png');
-const QR_TEXT = 'https://qrc-ai.com/76xMa';
+const option = (name, fallback) => {
+  const index = process.argv.indexOf(name);
+  return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : fallback;
+};
+const PARCEL = `data:image/jpeg;base64,${readFileSync(join(resolve(option('--scenes',
+  join(HERE, '../../docs/assets/scenes'))), 'parcel.jpg')).toString('base64')}`;
+const only = option('--only', '');
 const BARCODE_TEXT = 'STOCK-4827';
 
 // One code of the 1666 x 1120 fixture, with its quiet zone, `width` CSS pixels wide.
@@ -37,30 +44,14 @@ const STYLE = `
 `;
 
 const banner = `<style>${STYLE}
-  body { width: 772px; height: 250px; display: flex; align-items: center; justify-content: space-between;
-    padding: 0 34px; background: linear-gradient(120deg, #f5f3ff 0%, #eef3ff 48%, #e6f8f6 100%); }
-  .words { width: 324px; }
-  .words img { width: 58px; height: 58px; display: block; }
-  h1 { margin-top: 15px; font-size: 29px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; }
-  .words p { margin-top: 10px; font-size: 14.5px; line-height: 1.4; color: #47506a; }
-  .card { background: #fff; border: 1px solid #dfe4f1; border-radius: 14px; box-shadow: 0 10px 28px rgb(40 50 110 / 12%); }
-  .label { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
-  .reads { display: grid; gap: 10px; }
-  .read { padding: 11px 14px; width: 206px; }
-  .read p { font-size: 11.5px; color: #5d6681; }
-  .read code { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-  .right { display: flex; align-items: center; gap: 12px; }
+  body { width: 772px; height: 250px; display: flex; overflow: hidden; background: #fff4d2; color: #0a1a5c; }
+  .words { width: 300px; flex: none; padding: 0 0 0 30px; display: flex; flex-direction: column; justify-content: center; }
+  .words img { width: 50px; height: 50px; display: block; }
+  h1 { margin-top: 16px; font-size: 32px; line-height: 1; letter-spacing: -0.045em; font-weight: 800; }
+  .photo { flex: 1; background: url(${PARCEL}) no-repeat -30px -18px / 502px; }
 </style>
-<div class="words"><img src="${PALM}" alt="">
-  <h1>Read QR codes and barcodes on your site</h1>
-  <p>A block and a shortcode. The image stays in the visitor’s browser.</p></div>
-<div class="right">
-  <div class="card label">${code('qr', 122)}${code('barcode', 122)}</div>
-  <div class="reads">
-    <div class="card read"><p>QR Code · Link</p><code>${QR_TEXT}</code></div>
-    <div class="card read"><p>Code 128 · Text</p><code>${BARCODE_TEXT}</code></div>
-  </div>
-</div>`;
+<div class="words"><img src="${PALM}" alt=""><h1>QR code and barcode scanner for your site</h1></div>
+<div class="photo"></div>`;
 
 const label = `<style>${STYLE}
   body { width: 900px; height: 1100px; display: grid; place-items: center; background: #e9e4da; }
@@ -73,13 +64,14 @@ const label = `<style>${STYLE}
 <div class="tag"><h1>Canvas tote bag</h1><p>Scan the QR code for the product page.</p>
   <div class="codes">${code('qr', 440)}${code('barcode', 440)}<code>${BARCODE_TEXT}</code></div></div>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chromium' });
 try {
   for (const [html, width, height, scale, path] of [
     [banner, 772, 250, 1, 'directory-assets/banner-772x250.png'],
     [banner, 772, 250, 2, 'directory-assets/banner-1544x500.png'],
     [label, 900, 1100, 1, 'test/shelf-label.png'],
   ]) {
+    if (only && !path.includes(only)) continue;
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
     await page.setContent(html);
     await page.evaluate(() => document.fonts.ready);

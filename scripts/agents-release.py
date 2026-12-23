@@ -15,9 +15,9 @@ copies the report schema of that tag with its digest, and locks the integrity np
 package. It changes no version of the server, the skill or a bundle, commits nothing and publishes
 nothing.
 
-`skill` moves the skill alone, for a skill that is released between two servers: its files, the job
-that runs its helper and the engine named in its row of the agent plugin's page. The server keeps
-its engine. Such a skill cannot enter the OpenClaw bundle, whose setup installs one engine for both;
+`skill` moves the skill alone, for a skill that is released between two servers: its files with
+the digests its helper checks, the job that runs that helper and the engine named in its row of the
+agent plugin's page. The server keeps its engine. Such a skill cannot enter the OpenClaw bundle, whose setup installs one engine for both;
 integrations/openclaw/scripts/build.mjs refuses it.
 
 `launch` comes after the MCP server X.Y.Z is on npm, and before anything that starts it is published:
@@ -31,13 +31,16 @@ for the person who publishes.
 and that the packaged schema is the one of its digest. Stdlib only. Exit 0 when the step passes, 1 when it fails, 2 for usage.
 """
 import argparse
+import base64
 import datetime
 import hashlib
+import io
 import json
 import pathlib
 import re
 import subprocess
 import sys
+import tarfile
 import urllib.error
 import urllib.request
 
@@ -70,10 +73,17 @@ SKILL_FILES = (
     f"{SKILL}/SKILL.md",
     f"{SKILL}/references/report.md",
     f"{SKILL}/scripts/scan.mjs",
+    "integrations/agent-plugin/claude-directory/README.md",
+    "integrations/agent-plugin/claude-directory/skills/qrcode-barcode-scanner/SKILL.md",
+    "integrations/agent-plugin/hermes/README.md",
 )
 # The plugin's page names both engines: the server's in its table, the skill's in this command.
 PLUGIN_PAGE = "integrations/agent-plugin/README.md"
 SKILL_INSTALL = f"--save-exact {ENGINE}@%s\n"
+# The helper loads these files of the engine, and only with the digests it holds.
+HELPER = f"{SKILL}/scripts/scan.mjs"
+HELPER_FILES = {"index.js": ENGINE, "native.js": ENGINE,
+                **{f"qrcode-barcode-scanner.{target}.node": f"{ENGINE}-{target}" for target in TARGETS}}
 # The two files that also hold the digest of the packaged schema; the first names the tag's commit.
 DIGESTS = (f"{SERVER}/test/packed-consumer.mjs", "scripts/mcp-release.py")
 VERSION = re.compile(r"\d+\.\d+\.\d+")
@@ -169,12 +179,35 @@ def of_tag(version, *arguments):
     return done.stdout
 
 
-def skill_files(version):
-    """Write the engine VERSION in every place that names the skill's."""
+def helper_digests(text):
+    """The digests that the helper's TEXT holds, by file name."""
+    return dict(re.findall(r'^  "([\w.-]+)": "([0-9a-f]{64})",$', text, re.M))
+
+
+def published_digests(manifests):
+    """The digest of each file the helper loads, read from the archives npm serves for MANIFESTS."""
+    archives = {}
+    for name in set(HELPER_FILES.values()):
+        dist = manifests[name]["dist"]
+        data = fetched(dist["tarball"])
+        if "sha512-" + base64.b64encode(hashlib.sha512(data).digest()).decode() != dist["integrity"]:
+            raise Refused(f"the archive of {name} is not the one npm describes")
+        archives[name] = tarfile.open(fileobj=io.BytesIO(data), mode="r:gz")
+    return {file: sha256(archives[name].extractfile(f"package/{file}").read()) for file, name in HELPER_FILES.items()}
+
+
+def skill_files(version, manifests):
+    """Write the engine VERSION in every place that names the skill's, and the digests of its files in the helper."""
     old = skill_pinned()
     for path in SKILL_FILES:
         file = ROOT / path
         file.write_text(moved(file.read_text(encoding="utf-8"), old, version), encoding="utf-8")
+    helper = ROOT / HELPER
+    text = helper.read_text(encoding="utf-8")
+    before, after = helper_digests(text), published_digests(manifests)
+    for name, digest in after.items():
+        text = text.replace(f'"{name}": "{before[name]}"', f'"{name}": "{digest}"')
+    helper.write_text(text, encoding="utf-8")
     page = ROOT / PLUGIN_PAGE
     page.write_text(page.read_text(encoding="utf-8").replace(SKILL_INSTALL % old, SKILL_INSTALL % version), encoding="utf-8")
 
@@ -182,9 +215,9 @@ def skill_files(version):
 def move_skill(version):
     old = skill_pinned()
     check()
-    public(version)
+    manifests = public(version)
     of_tag(version, "rev-parse", f"v{version}^{{commit}}")
-    skill_files(version)
+    skill_files(version, manifests)
     check()
     return old
 
@@ -193,7 +226,8 @@ def move(version):
     old = pinned()
     check()
     behind = skill_pinned() != version
-    lock = locked((ROOT / LOCK).read_text(encoding="utf-8"), version, public(version))
+    manifests = public(version)
+    lock = locked((ROOT / LOCK).read_text(encoding="utf-8"), version, manifests)
     schema = of_tag(version, "show", f"v{version}:spec/scan-report.schema.json")
     commit = of_tag(version, "rev-parse", f"v{version}^{{commit}}").decode()[:7]
     before = sha256((ROOT / SCHEMA).read_bytes())
@@ -207,7 +241,7 @@ def move(version):
     (ROOT / SCHEMA).write_bytes(schema)
     (ROOT / LOCK).write_text(lock, encoding="utf-8")
     if behind:
-        skill_files(version)
+        skill_files(version, manifests)
     check()
     return old
 
@@ -322,6 +356,9 @@ def check(root=ROOT):
             raise Refused(f"no mention of engine {engine} in {', '.join(silent)}")
     if SKILL_INSTALL % skill not in (root / PLUGIN_PAGE).read_text(encoding="utf-8"):
         raise Refused(f"{PLUGIN_PAGE} does not install the skill's engine {skill}")
+    held = helper_digests((root / HELPER).read_text(encoding="utf-8"))
+    if set(held) != set(HELPER_FILES):
+        raise Refused(f"{HELPER} holds the digests of {sorted(held)}, not of {sorted(HELPER_FILES)}")
     packages = json.loads((root / LOCK).read_text(encoding="utf-8"))["packages"]
     engines = {name: entry["version"] for name, entry in packages.items() if name.startswith(f"node_modules/{ENGINE}")}
     if len(engines) != 1 + len(TARGETS) or set(engines.values()) != {version}:

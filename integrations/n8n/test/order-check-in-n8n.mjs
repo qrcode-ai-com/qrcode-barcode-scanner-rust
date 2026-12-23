@@ -339,9 +339,10 @@ try {
 			: title === 'The codes of order 1042 are right. Count the labels by hand.' && line === 'In photo 1 (large.jpg), the scanner read every code, but is not sure how many labels carry it.' });
 	assert.equal(ran['Read the QR codes and barcodes'].length, 1);
 
-	// 8. A scan cut by its time budget, which a tenth of a processor cannot keep, then the scanner
-	// stopped, then the mail server. None may pass for a good parcel.
-	docker('update', '--cpus', '0.1', names.scanner);
+	// 8. A scan cut by its time budget, then the scanner stopped, then the mail server. None may pass
+	// for a good parcel. The scan of this photo takes about 0.4 s of processor time and its budget is
+	// 4 s: a 25th of a processor makes it last about 10 s, past the budget and before n8n's 30 s.
+	docker('update', '--cpus', '0.04', names.scanner);
 	await check('a scan that takes too long', '1042', ['mixed'], {
 		page: ['Order 1042 is not checked. Check it by hand.', 'The scan took too long and was stopped.'], branches: ['Scanner problem'], messages: 1, log: ['not checked', 0, 0, 0, 1] });
 	assert.deepEqual((await nextMessage()).lines, ['The scan took too long and was stopped.']);

@@ -6,9 +6,13 @@
 //   screenshot-2.png  screenshot, then its dark one
 //
 //   node scripts/listing-assets.mjs [--shots build/screenshots] [--out build/listing]
+//                                   [--scene ../../docs/assets/scenes/skincare.jpg]
 //
 // The screenshots use the ones test/uxp-panel.mjs takes of the built plugin, so run that test
-// first. Adobe's sizes for these images:
+// first. With --scene, given to both scripts, the document is that picture, and the two files are
+// the README's: compress them with `pngquant --quality 85-98 --speed 1` and save them as
+// media/screenshot-light.png and media/screenshot-dark.png.
+// Adobe's sizes for these images:
 // https://developer.adobe.com/uxp/guides/how-to/distribution/listing/ (read 21 November 2026).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -27,6 +31,7 @@ const option = (name, fallback) => {
 };
 const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const out = resolve(option('--out', join(HERE, 'build', 'listing')));
+const scene = option('--scene', '');
 
 const SCREENSHOT = { width: 1360, height: 800 };
 
@@ -50,6 +55,19 @@ function featuredHtml({ fixture, panel, dark }) {
   </body></html>`;
 }
 
+/** The document at the left, and the panel beside it for the whole height. */
+function sceneHtml({ picture, panel, dark }) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: ${SCREENSHOT.width}px; height: ${SCREENSHOT.height}px; overflow: hidden; }
+  body { background: url(${picture}) no-repeat left center / auto 100%; position: relative; }
+  .panel { position: absolute; top: 0; right: 0; bottom: 0; width: 372px; overflow: hidden;
+    background: ${dark ? '#323232' : '#f0f0f0'}; box-shadow: 0 0 36px rgba(0, 0, 0, 0.35); }
+  .panel img { width: 100%; display: block; }
+  </style></head><body>
+  <div class="panel"><img src="${dataUrl(panel)}" alt=""></div>
+  </body></html>`;
+}
+
 async function main() {
   mkdirSync(out, { recursive: true });
   const files = listingIcons();
@@ -64,8 +82,11 @@ async function main() {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: SCREENSHOT, deviceScaleFactor: 1 });
   for (const [name, dark] of [['screenshot-1.png', false], ['screenshot-2.png', true]]) {
-    const panel = readFileSync(join(shots, dark ? 'panel-dark.png' : 'panel-light.png'));
-    await page.setContent(featuredHtml({ fixture, panel, dark }), { waitUntil: 'load' });
+    const panel = readFileSync(join(shots, `${scene ? 'scene' : 'panel'}-${dark ? 'dark' : 'light'}.png`));
+    const html = scene
+      ? sceneHtml({ picture: `data:image/jpeg;base64,${readFileSync(scene).toString('base64')}`, panel, dark })
+      : featuredHtml({ fixture, panel, dark });
+    await page.setContent(html, { waitUntil: 'load' });
     files[name] = await page.screenshot({ type: 'png' });
   }
   await browser.close();

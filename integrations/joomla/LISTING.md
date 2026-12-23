@@ -7,11 +7,11 @@ The module is public in the [Joomla Extensions Directory](https://extensions.joo
 Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so the package is released first and merged second.
 
 1. In the pull request of the new version, wait for a green [integration-joomla](../../.github/workflows/integration-joomla.yml) run and download its package artifact. Its SHA-256 must be the one in the pull request's `updates.xml`.
-2. Create the GitHub release `joomla-v0.1.6` on the pull request's head commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
+2. Create the GitHub release `joomla-v0.1.7` on the pull request's head commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
 3. Check the public file. This must print the SHA-256 of `updates.xml`:
 
    ```sh
-   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.6/pkg_qrcodebarcodescanner-0.1.6.zip | shasum -a 256
+   curl -sSL https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip | shasum -a 256
    ```
 
 4. Merge the pull request. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
@@ -21,8 +21,8 @@ Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file m
 
 | | Value |
 | --- | --- |
-| File | `pkg_qrcodebarcodescanner-0.1.6.zip`, 1,134,448 bytes |
-| SHA-256 | `2de1669c061c1fae6de52d546d6e5c2e998bbb3a0327bf3ec30120b7b6a2f464` |
+| File | `pkg_qrcodebarcodescanner-0.1.7.zip`, 1,145,575 bytes |
+| SHA-256 | `f79f3529181e39d092abddd999680117e1cc22643750d6c2e9dae43f79b756d1` |
 | Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 (`MIT AND Apache-2.0`), module SHA-256 `f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb` |
 | Joomla | 5.4 with PHP 8.1 or later, and 6 with PHP 8.3 or later |
 
@@ -35,14 +35,14 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Extension name | `QR Code & Barcode Scanner` |
 | Category | Mobile › QR Code |
 | Includes | Module (site), in a package |
-| Version | `0.1.6` |
+| Version | `0.1.7` |
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
-| Licence | GPLv3 or later, as the package's manifests and PHP files say |
+| Licence | GPLv3 or later, as the package's manifests and PHP files say. The public card shows `GPLv2 or later`: choose `GPLv3 or later` if the form offers it |
 | Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
 | Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
-| Developer and project link | `QR Code AI`, `https://qrcode-ai.com/` |
-| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.6/pkg_qrcodebarcodescanner-0.1.6.zip` |
+| Developer and project link | `QR Code AI`, `https://qrcode-ai.com/en-US` |
+| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip` |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Demo link | none |
@@ -59,20 +59,24 @@ edit the entry when one changes.
 
 ### Description
 
-> Add a QR code and barcode scanner to any page of your Joomla site. A visitor chooses an image or takes a photo with a phone, and the module lists each code it holds, with its format, its exact text and a button to copy it.
+The public entry has this text in eleven languages, each with links to the pages of its own language. Change only the English tab with the text below, and keep the ten others: pasting over the whole field would delete them. The Joomla guides exist in English only, so only the English text links them.
+
+> Add a QR code and barcode scanner to any page of your Joomla site. A visitor chooses an image or takes a photo with a phone, and the module shows the picture with each code marked on it, then one card per code: its format, its exact text and a button to copy it.
 >
 > The image never leaves the visitor's device. The scanner is a file of the module, served by your own site and run in the visitor's browser. The module calls no other server, sets no cookie, stores nothing in your database and collects no data.
 >
 > It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
 >
-> Place the module in any position from Content > Site Modules. Its settings choose the first profile, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with a button, and is never opened by itself.
+> Place the module in any position from Content > Site Modules. Its buttons take the colour and corners of your template. Its settings choose the first reading mode, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with its site in bold and a button, and is never opened by itself. The interface is in English, and each text can be changed with a Joomla language override.
 >
-> The step by step guides are at https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla for QR codes and at https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla for barcodes. The source of the module and of its engine is public on GitHub.
+> To make a test label, use the online [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Put the product page in a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and the stock number 004827 in a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). Scan the label in Joomla, then compare with the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).
+>
+> Step by step guides: [QR codes in Joomla](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla) and [barcodes in Joomla](https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla). To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app). The source of the module and of its engine is public on GitHub, under GPLv3 or later for the module and MIT AND Apache-2.0 for the engine.
 
 ### Image captions
 
-1. `module-visitor.png`: The module on a Joomla 6.2 page, after reading an image with a QR code and a Code 128 barcode.
-2. `module-settings.png`: The module's settings: the first profile, the full report and the credit line.
+1. `module-visitor.png`: The module on a gallery's Joomla 6.2 site, after reading the photo of a placard: the picture with its QR code outlined, then the link with a button to copy it.
+2. `module-settings.png`: The module's settings: the reading mode chosen first, the full report and the credit line.
 
 The logo is the QR Code AI palm. `npm run assets -- --check` verifies it. The screenshots come from `node test/joomla.mjs --screenshots build/screenshots/joomla-6.2`, and `npm run assets -- --screenshots build/screenshots/joomla-6.2` copies them here.
 

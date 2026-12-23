@@ -23,6 +23,9 @@
   "choose": {
     "message": "選擇圖片"
   },
+  "another": {
+    "message": "掃描其他圖片"
+  },
   "mode": {
     "message": "掃描模式"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "圖片會在這個瀏覽器中解碼，不會上傳任何資料。"
+  },
+  "about": {
+    "message": "關於"
   },
   "scanner": {
     "message": "掃描器"
