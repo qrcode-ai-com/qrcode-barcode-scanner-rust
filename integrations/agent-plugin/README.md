@@ -366,7 +366,12 @@ In a Junie CLI session, run:
 ```
 
 Choose the user level to have it in all your projects, or the project level to
-keep it in this one. Add the marketplace by this address and not by the name of
+keep it in this one. The project level writes `.junie/extensions.json`: commit
+this file, and your team gets the extension with the project.
+`/extensions update qrcode-barcode-scanner` brings a new release. In JetBrains
+Air, the same commands work in a Junie chat.
+
+Add the marketplace by this address and not by the name of
 the repository: Junie CLI 26.11.3 then reads its own file, which gives the first
 start five minutes to download the server.
 
