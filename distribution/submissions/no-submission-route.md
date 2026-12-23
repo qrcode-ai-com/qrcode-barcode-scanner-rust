@@ -27,6 +27,7 @@ submission route, or it indexes on its own, or its route is closed.
 | Id | Host | Read (UTC) | Evidence |
 | --- | --- | --- | --- |
 | expansion-12 | Docker MCP Catalog | 2026-12-23 | The repository that took submissions, [`docker/mcp-registry`](https://github.com/docker/mcp-registry), is archived and read-only since 16 December 2026, and the tool behind the catalog, [`docker/mcp-gateway`](https://github.com/docker/mcp-gateway), since 17 December. Our request got no answer: it was frozen with all the others. Docker's [guide](https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/) still sends authors to the archived repository, and says the catalog is only in Docker Desktop's classic interface. There is nothing to submit. The server runs in Docker without the catalog: its [repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-mcp#run-it-in-a-container) holds the `Dockerfile` and the two commands. |
+| expansion-22 | Docker Extensions Marketplace | 2026-12-23 | Docker's [publishing page](https://docs.docker.com/extensions/extensions-sdk/extensions/publish/): "New submissions to the Docker Extensions Marketplace are paused while Docker reviews Marketplace security." No request was opened in [`docker/extensions-submissions`](https://github.com/docker/extensions-submissions) after 22 September 2026, and extensions are only in Docker Desktop's classic interface. We have no extension and prepare none while this lasts. |
 
 ## Install guide receipts: Amp, Continue and Zed
 
