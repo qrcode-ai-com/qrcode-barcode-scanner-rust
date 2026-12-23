@@ -16,7 +16,7 @@
 Flakes must be enabled in your Nix configuration.
 
 ```sh
-nix run 'github:qrcode-ai-com/qrcode-barcode-scanner-rust?dir=distribution/nix' -- label.png
+nix run 'github:qrcode-ai-com/qrcode-barcode-scanner-rust?dir=distribution/nix' -- --pretty photo.jpg
 ```
 
 To keep the command in your profile:
@@ -54,34 +54,48 @@ How do I build the qrscan command with Nix and test it? This is about QR Code & 
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Scan an image
-
-```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
-```
-
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
-
-```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
-```
-
-Without `jq`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
+## Read five codes in one photo
 
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
+```sh
+curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+```
+
+```text
+["qr_code","https://qrcode-ai.com"]
+["data_matrix","CRATE-07"]
+["aztec","PAID 14.50"]
+["ean13","2400612002405"]
+["code128","48120612"]
+```
+
+Without `jq`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The photo stays on your computer.
+
+`nix profile upgrade` moves an installed command to the newest release, and `nix profile remove` removes it.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `experimental Nix feature 'nix-command' is disabled` | Add `experimental-features = nix-command flakes` to `nix.conf`. |
+| A long build at the first run | Nix compiles the program from its source once, then keeps it. |
+| `jq: command not found` | Run it from Nix too: `nix shell nixpkgs#jq`. |
+| `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+
+Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+
 ## What the flake builds
 
-[package.nix](package.nix) uses the Rust platform of the Nixpkgs revision that [flake.lock](flake.lock) pins. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. Nix then runs the tests of the crate, and scans the mixed label in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds the flake on Linux for both architectures and scans the label. The Mac build is not part of that workflow.
+[package.nix](package.nix) uses the Rust platform of the Nixpkgs revision that [flake.lock](flake.lock) pins. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. Nix then runs the tests of the crate, and scans an image with a QR code and a Code 128 in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds the flake on Linux for both architectures and scans the same image. The Mac build is not part of that workflow.
 
 ## What it reads
 
