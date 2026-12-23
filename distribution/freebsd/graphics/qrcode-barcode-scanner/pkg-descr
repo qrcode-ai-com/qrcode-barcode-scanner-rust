@@ -1,9 +1,9 @@
 qrscan reads every QR code and barcode in an image file and prints a JSON
 report. It works offline: no account, no upload and no network access.
 
-To print the text of each code, one per line:
+To print the format and the text of each code, one per line:
 
-    qrscan label.png | jq -r '.detections[].content.text'
+    qrscan photo.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 It exits with 0 when it found a code, 1 when it found none and 2 when it
 could not read the image. It reads PNG, JPEG, WebP and GIF files.
