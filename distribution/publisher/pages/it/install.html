@@ -21,27 +21,24 @@ di ogni codice. Le pagine collegate sono in inglese.</p>
 <li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, come modulo WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
 </ul>
 <p>Gli archivi per ogni sistema e i loro checksum sono nella
-<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">pagina delle versioni</a> (in inglese).
-<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (in inglese) mostra la versione offerta oggi da alcuni di questi
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">pagina delle versioni</a> (in inglese).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (in inglese) mostra la versione offerta oggi da alcuni di questi
 repository. Due guide in italiano spiegano le opzioni: <a href="https://qrcode-ai.com/it-IT/lettore-qr-code/cli">QR code dalla riga di comando</a> e
 <a href="https://qrcode-ai.com/it-IT/lettore-codice-barre/cli">codici a barre dalla riga di comando</a>.</p>
 
 <h3 id="first-scan">Prova l’installazione con una foto</h3>
-<p>La foto da scaricare mostra un pacco con l’etichetta in inglese e due codici. La fine del comando usa <code>jq</code> per tenere
+<p>La foto da scaricare mostra un pacco con due codici sull’etichetta.
+La fine del comando usa <code>jq</code> per tenere
 solo il formato e il testo di ognuno.</p>
-<pre tabindex="0" aria-label="Comandi che scansionano la foto del pacco e il loro risultato"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+<pre tabindex="0" aria-label="Comandi che scansionano la foto del pacco e il loro risultato"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/it/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
-<span class="output">["qr_code","https://qrc-ai.com/76xMa"]
+<span class="output">["qr_code","https://qrcode-ai.com/it-IT"]
 ["code128","STOCK-4827"]</span></code></pre>
 <figure class="sample">
 <img src="/assets/it/parcel.webp" width="960" height="640" loading="lazy" alt="Un pacco giallo visto dall’alto su un tavolo giallo, chiuso con nastro blu cobalto; l’etichetta in italiano ha un QR code blu e un largo codice a barre, accanto a una cassetta di limoni aperta.">
 <figcaption>
-<p>Lo stesso pacco con l’etichetta in italiano. Il lettore trova:</p>
-<dl>
-<dt>QR code</dt><dd><code>https://qrcode-ai.com/it-IT</code></dd>
-<dt>Code 128</dt><dd><code>STOCK-4827</code></dd>
-</dl>
+<p>La foto scaricata dal primo comando.</p>
 </figcaption>
 </figure>
 
@@ -53,7 +50,7 @@ usa quello che i tuoi server usano già. Le loro pagine sono in inglese.</p>
 <li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
 <li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
 </ul>
-<p>Per un servizio che riceve immagini via HTTP, usa l’<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">immagine HTTP</a> (pagina in inglese). La
+<p>Per un servizio che riceve immagini via HTTP, usa l’<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">immagine HTTP</a> (pagina in inglese). La
 <a href="https://qrcode-ai.com/it-IT/lettore-qr-code/docker">guida a Docker in italiano</a> spiega come montare una cartella e leggere il report.</p>
 
 <h2 id="libraries">Librerie per il tuo codice</h2>
@@ -74,7 +71,7 @@ pagine dei registri sono in inglese.</p>
 </ul>
 <p>I pacchetti per Go e PHP richiamano il comando <code>qrscan</code>, quindi installalo prima. Una pagina web può caricare il
 pacchetto per il browser senza nessuna compilazione, da <a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a> o da
-<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a> (in inglese).</p>
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a> (in inglese).</p>
 
 <h2 id="agents">Agenti IA</h2>
 <p>Con il server MCP o la skill, un assistente legge i codici di un’immagine salvata sul tuo computer. Le pagine collegate sono in
@@ -92,7 +89,7 @@ inglese.</p>
 <ul>
 <li>Browser: <a href="https://addons.mozilla.org/it/firefox/addon/qr-code-barcode-scanner/">estensione per Firefox</a></li>
 <li>Sito web: <a href="https://it.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">plugin per WordPress</a>
-(descrizione in inglese) e <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/" hreflang="en">modulo per Joomla</a> (in inglese)</li>
+(descrizione in inglese) e <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">modulo per Joomla</a></li>
 <li>Editor o notebook, in inglese: <a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS Code</a>,
 <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
 <a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> e <a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
@@ -105,11 +102,11 @@ inglese.</p>
 <h2 id="try">Provalo prima di installarlo</h2>
 <ul>
 <li>Nel tuo browser: la <a {{demo}}>demo del lettore</a> e il suo codice aperto in
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a> (in inglese)</li>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a> (in inglese)</li>
 <li>In un notebook: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>,
-<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> o <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a> (in inglese)</li>
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> o <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a> (in inglese)</li>
 <li>Su una pagina ospitata: <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> o
-<a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (in inglese)</li>
+<a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (in inglese)</li>
 </ul>
 <p>Per avere un codice di prova, <a href="https://qrcode-ai.com/it-IT/crea-qr-code">crea un QR code</a> o
 <a href="https://qrcode-ai.com/it-IT/generatore-barcode">genera un codice a barre</a>, conserva il testo che hai scritto e confrontalo con il risultato. Per un

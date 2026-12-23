@@ -13,7 +13,7 @@ codice. È gratuito e funziona nel tuo browser e nella tua app.</p>
 <p>La versione 0.14.1 legge cinque codici in questa foto:</p>
 <dl>
 <dt>QR code</dt><dd><code>https://qrcode-ai.com/it-IT</code></dd>
-<dt>EAN-13</dt><dd><code>2400612002405</code></dd>
+<dt><span class="whole">EAN-13</span></dt><dd><code>2400612002405</code></dd>
 <dt>Data Matrix</dt><dd><code>CASSETTA-07</code></dd>
 <dt>Code 128</dt><dd><code>48120612</code></dd>
 <dt>Aztec</dt><dd><code>PAGATO 14,50</code></dd>
@@ -42,8 +42,8 @@ seconda del formato.</p>
 <li>
 <img src="/assets/it/product.webp" width="480" height="320" loading="lazy" alt="Un cestino di lime accanto alla sua etichetta gialla con un codice a barre.">
 <h3>Codici a barre dei prodotti</h3>
-<p>EAN-13, EAN-8, UPC-A, UPC-E</p>
-<p class="read">In questa foto: EAN-13, <code>2400612002405</code></p>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">In questa foto: <span class="whole">EAN-13</span>, <code>2400612002405</code></p>
 </li>
 <li>
 <img src="/assets/it/label.webp" width="720" height="480" loading="lazy" alt="Un pacco giallo e la sua etichetta di spedizione, con un QR code blu e un largo codice a barre.">
@@ -56,7 +56,7 @@ seconda del formato.</p>
 
 <section class="tint" aria-labelledby="integrations">
 <h2 id="integrations">Il lettore nei tuoi strumenti</h2>
-<p>Tutte queste versioni usano lo stesso lettore. La pagina sulla <a href="/privacy/" hreflang="en">privacy</a> (in inglese)
+<p>Tutte queste versioni usano lo stesso lettore. La pagina sulla <a href="/privacy/" hreflang="en">privacy</a> (in inglese)
 spiega che cosa legge, conserva e invia ognuna.</p>
 
 <h3 id="browser">Nel browser e sul tuo sito</h3>
@@ -79,7 +79,7 @@ L’estensione è pubblicata per Firefox. Le versioni per Chrome ed Edge non son
 <li>
 <h4>Modulo per Joomla</h4>
 <p>Lo stesso lettore in una posizione del tuo template Joomla.</p>
-<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/" hreflang="en">Joomla Extensions Directory</a> <span>in inglese</span></p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
 </li>
 </ul>
 </div>
@@ -216,11 +216,10 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>I pacchetti contengono il lettore: la tua app legge le immagini senza usare la rete.</p>
-<p>L’esempio è in Python. Salva accanto allo script questa <a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg">foto di un pacco</a>, con l’etichetta in
-inglese: ci sono un QR code e un codice a barre Code 128, e l’esempio stampa una riga per ognuno.</p>
-<p>La documentazione è in inglese: <a href="https://qrcode-barcode-scanner.readthedocs.io/en/latest/" hreflang="en">Python su Read the Docs</a>,
-<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust su docs.rs</a> e
-<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">un primo programma per ogni linguaggio</a>.</p>
+<p>L’esempio è in Python. Salva accanto allo script questa <a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/it/parcel.jpg">foto di un pacco</a>: ci sono un QR code e un
+codice a barre Code 128, e l’esempio stampa una riga per ognuno.</p>
+<p>La documentazione per Python è su <a {{python_docs}}>{{python_docs.name}}</a>. Altre due pagine sono in inglese:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust su docs.rs</a> e <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">un primo programma per ogni linguaggio</a>.</p>
 </div>
 <pre tabindex="0" aria-label="Esempio in Python"><code>import qrcode_barcode_scanner as qr
 
@@ -230,7 +229,7 @@ with open("parcel.jpg", "rb") as image:
 for code in report["detections"]:
     print(code["symbology"], code["content"]["text"])
 
-<span class="output"># qr_code https://qrc-ai.com/76xMa
+<span class="output"># qr_code https://qrcode-ai.com/it-IT
 # code128 STOCK-4827</span></code></pre>
 </div>
 <ul class="packages">
@@ -253,7 +252,7 @@ for code in report["detections"]:
 <code>qrscan photo.jpg</code>.</dd></div>
 <div><dt>La mia immagine viene inviata da qualche parte?</dt>
 <dd>Il lettore non invia nulla. Alcune versioni girano su un server che scegli tu, come Apify o il tuo servizio HTTP: le
-<a href="/privacy/#integrations" hreflang="en">note sulla privacy</a> (in inglese) dicono quali.</dd></div>
+<a href="/privacy/#integrations" hreflang="en">note sulla privacy</a> (in inglese) dicono quali.</dd></div>
 <div><dt>Il lettore apre il link di un QR code?</dt>
 <dd>No. Vedi l’indirizzo come testo e il link si apre solo se lo decidi tu.</dd></div>
 <div><dt>Quali immagini può leggere?</dt>

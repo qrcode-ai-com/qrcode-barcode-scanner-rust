@@ -11,7 +11,7 @@
 <p>バージョン0.14.1が、この写真から読み取った5つのコード：</p>
 <dl>
 <dt>QRコード</dt><dd><code>https://qrcode-ai.com/ja-JP</code></dd>
-<dt>EAN-13（JAN）</dt><dd><code>2400612002405</code></dd>
+<dt><span class="whole">EAN-13</span>（JAN）</dt><dd><code>2400612002405</code></dd>
 <dt>Data Matrix</dt><dd><code>HAKO-07</code></dd>
 <dt>Code 128</dt><dd><code>48120612</code></dd>
 <dt>Aztec</dt><dd><code>JPY 1930</code></dd>
@@ -39,13 +39,13 @@
 <li>
 <img src="/assets/ja/product.webp" width="480" height="320" loading="lazy" alt="かごに入ったライムと、バーコード付きの黄色い値札。">
 <h3>商品のバーコード</h3>
-<p>EAN-13（JAN）、EAN-8、UPC-A、UPC-E</p>
-<p class="read">この写真：EAN-13、<code>2400612002405</code></p>
+<p><span class="whole">EAN-13</span>（JAN）、<span class="whole">EAN-8</span>、<span class="whole">UPC-A</span>、<span class="whole">UPC-E</span></p>
+<p class="read">この写真：<span class="whole">EAN-13</span>、<code>2400612002405</code></p>
 </li>
 <li>
 <img src="/assets/ja/label.webp" width="720" height="480" loading="lazy" alt="黄色い箱の送り状に印刷された、青いQRコードと横長のバーコード。">
 <h3>その他のバーコード</h3>
-<p>Code 128、Code 39、Code 93、Codabar（NW-7）、ITF、Telepen、GS1 DataBar、DataBar Limited、DataBar Expanded</p>
+<p>Code 128、Code 39、Code 93、Codabar（<span class="whole">NW-7</span>）、ITF、Telepen、GS1 DataBar、DataBar Limited、DataBar Expanded</p>
 <p class="read">この写真：Code 128、<code>STOCK-4827</code></p>
 </li>
 </ul>
@@ -210,8 +210,8 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>パッケージにはエンジン本体が入っています。アプリは、ネットワークに接続せずに画像を読み取れます。</p>
-<p>例はPythonです。スクリプトと同じ場所に<a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg">荷物の写真</a>を保存してください。ラベルは英語で、QRコードとCode 128のバーコードが付いています。実行すると、コードごとに1行ずつ表示します。</p>
-<p>ドキュメントは英語です：<a href="https://qrcode-barcode-scanner.readthedocs.io/en/latest/" hreflang="en">Python（Read the Docs）</a>、<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust（docs.rs）</a>、<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">言語ごとの最初のプログラム</a>。</p>
+<p>例はPythonです。スクリプトと同じ場所に<a href="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/parcel.jpg">荷物の写真</a>を保存してください。写真にはQRコードとCode 128のバーコードが写っています。実行すると、コードごとに1行ずつ表示します。</p>
+<p>Pythonのドキュメントは<a {{python_docs}}>{{python_docs.name}}</a>にあります。ほかに英語のページが2つあります：<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust（docs.rs）</a>、<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">言語ごとの最初のプログラム</a>。</p>
 </div>
 <pre tabindex="0" aria-label="Pythonの例"><code>import qrcode_barcode_scanner as qr
 
@@ -221,7 +221,7 @@ with open("parcel.jpg", "rb") as image:
 for code in report["detections"]:
     print(code["symbology"], code["content"]["text"])
 
-<span class="output"># qr_code https://qrc-ai.com/76xMa
+<span class="output"># qr_code https://qrcode-ai.com/ja-JP
 # code128 STOCK-4827</span></code></pre>
 </div>
 <ul class="packages">

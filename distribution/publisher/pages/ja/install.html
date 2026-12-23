@@ -19,20 +19,16 @@
 <p>OSごとのアーカイブとチェックサムは<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">リリースページ</a>（英語）にあります。各リポジトリが配布中のバージョンの一部は、<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英語）で確認できます。オプションの説明は、日本語の<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/cli">QRコード用コマンドラインガイド</a>と<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/cli">バーコード用コマンドラインガイド</a>をご覧ください。</p>
 
 <h3 id="first-scan">写真1枚で動作を確認する</h3>
-<p>ダウンロードするのは、2つのコードが付いた荷物の写真です（ラベルは英語）。コマンドの後半では<code>jq</code>を使い、形式と文字列だけを取り出しています。</p>
-<pre tabindex="0" aria-label="荷物の写真をスキャンするコマンドとその結果"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+<p>ダウンロードするのは、送り状に2つのコードが付いた荷物の写真です。コマンドの後半では<code>jq</code>を使い、形式と文字列だけを取り出しています。</p>
+<pre tabindex="0" aria-label="荷物の写真をスキャンするコマンドとその結果"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
-<span class="output">["qr_code","https://qrc-ai.com/76xMa"]
+<span class="output">["qr_code","https://qrcode-ai.com/ja-JP"]
 ["code128","STOCK-4827"]</span></code></pre>
 <figure class="sample">
 <img src="/assets/ja/parcel.webp" width="960" height="640" loading="lazy" alt="黄色い机の上の黄色い箱を真上から見た写真。コバルトブルーのテープで封をし、日本語の送り状には黄色地に青のQRコードと横長のバーコード。隣にはふたの開いたレモンの箱。">
 <figcaption>
-<p>同じ荷物に日本語の送り状を付けたもの。スキャナーは次のように読み取ります。</p>
-<dl>
-<dt>QRコード</dt><dd><code>https://qrcode-ai.com/ja-JP</code></dd>
-<dt>Code 128</dt><dd><code>STOCK-4827</code></dd>
-</dl>
+<p>最初のコマンドでダウンロードする写真です。</p>
 </figcaption>
 </figure>
 

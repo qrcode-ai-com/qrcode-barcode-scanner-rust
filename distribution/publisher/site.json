@@ -51,10 +51,15 @@
       "card": "/assets/card-fr.jpg",
       "card_alt": "Un colis jaune sur un bureau jaune, fermé par un ruban adhésif bleu : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827, à côté d’une cagette de citrons.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fr/",
+        "lang": "fr",
+        "menu": "Démo",
+        "button": "Essayer la démo"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
         "lang": "en",
-        "menu": "Démo en anglais",
-        "button": "Essayer la démo en anglais"
+        "name": "Read the Docs (en anglais)"
       },
       "words": {
         "skip": "Aller au contenu",
@@ -63,7 +68,7 @@
         "language": "Langue",
         "footer": [
           "{product} est un projet open source. Son code est dans le <a href=\"{repository}\" hreflang=\"en\">dépôt GitHub du scanner</a>, et ce site est généré à partir du dossier <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
-          "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
+          "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
           "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’a ni cookies ni mesure d’audience, et il n’exécute aucun script."
         ]
       }
@@ -79,10 +84,15 @@
       "card": "/assets/card-de.jpg",
       "card_alt": "Ein gelbes Paket auf einem gelben Tisch, mit blauem Klebeband verschlossen: Das deutsche Etikett trägt einen blauen QR-Code und den Barcode STOCK-4827, daneben steht eine Kiste Zitronen.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/de/",
+        "lang": "de",
+        "menu": "Demo",
+        "button": "Demo testen"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
         "lang": "en",
-        "menu": "Demo auf Englisch",
-        "button": "Demo auf Englisch testen"
+        "name": "Read the Docs (auf Englisch)"
       },
       "words": {
         "skip": "Zum Inhalt springen",
@@ -91,7 +101,7 @@
         "language": "Sprache",
         "footer": [
           "{product} ist Open Source. Der Quellcode liegt im <a href=\"{repository}\" hreflang=\"en\">GitHub-Repository des Scanners</a>, und diese Website entsteht aus dem Ordner <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
-          "Rechtliche Texte, nur auf Englisch: <a href=\"/terms/\" hreflang=\"en\">Lizenzen</a> · <a href=\"/privacy/\" hreflang=\"en\">Datenschutz</a>",
+          "Rechtliche Texte, nur auf Englisch: <a href=\"/terms/\" hreflang=\"en\">Lizenzen</a> · <a href=\"/privacy/\" hreflang=\"en\">Datenschutz</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Diese Website kommt ohne Cookies, ohne Besucherstatistik und ohne Skripte aus."
         ]
       }
@@ -107,10 +117,15 @@
       "card": "/assets/card-es.jpg",
       "card_alt": "Un paquete amarillo sobre una mesa amarilla, cerrado con cinta azul: su etiqueta en español lleva un código QR azul y el código de barras STOCK-4827, junto a una caja de limones.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/es/",
+        "lang": "es",
+        "menu": "Demo",
+        "button": "Probar la demo"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
         "lang": "en",
-        "menu": "Demo en inglés",
-        "button": "Probar la demo en inglés"
+        "name": "Read the Docs (en inglés)"
       },
       "words": {
         "skip": "Ir al contenido",
@@ -119,7 +134,7 @@
         "language": "Idioma",
         "footer": [
           "{product} es un proyecto de código abierto. Su código está en el <a href=\"{repository}\" hreflang=\"en\">repositorio de GitHub del lector</a>, y este sitio se genera a partir de la carpeta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
-          "Textos legales, solo en inglés: <a href=\"/terms/\" hreflang=\"en\">Licencias</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidad</a>",
+          "Textos legales, solo en inglés: <a href=\"/terms/\" hreflang=\"en\">Licencias</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidad</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este sitio no usa cookies, no mide las visitas y no ejecuta ningún script."
         ]
       }
@@ -135,10 +150,15 @@
       "card": "/assets/card-pt-br.jpg",
       "card_alt": "Uma caixa amarela sobre uma mesa amarela, fechada com fita azul: a etiqueta em português tem um QR Code azul e o código de barras STOCK-4827, ao lado de um caixote de limões.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pt-br/",
+        "lang": "pt-BR",
+        "menu": "Demo",
+        "button": "Testar a demo"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
         "lang": "en",
-        "menu": "Demo em inglês",
-        "button": "Testar a demo em inglês"
+        "name": "Read the Docs (em inglês)"
       },
       "words": {
         "skip": "Ir para o conteúdo",
@@ -147,7 +167,7 @@
         "language": "Idioma",
         "footer": [
           "{product} é um projeto de código aberto. O código está no <a href=\"{repository}\" hreflang=\"en\">repositório do leitor no GitHub</a>, e este site é gerado a partir da pasta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
-          "Textos jurídicos, só em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
+          "Textos jurídicos, só em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não usa cookies, não mede as visitas e não roda nenhum script."
         ]
       }
@@ -162,10 +182,15 @@
       "card": "/assets/card-it.jpg",
       "card_alt": "Un pacco giallo su un tavolo giallo, chiuso con nastro blu: l’etichetta in italiano ha un QR code blu e il codice a barre STOCK-4827, accanto a una cassetta di limoni.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/it/",
+        "lang": "it",
+        "menu": "Demo",
+        "button": "Prova la demo"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
         "lang": "en",
-        "menu": "Demo in inglese",
-        "button": "Prova la demo in inglese"
+        "name": "Read the Docs (in inglese)"
       },
       "words": {
         "skip": "Vai al contenuto",
@@ -174,7 +199,7 @@
         "language": "Lingua",
         "footer": [
           "{product} è un progetto open source. Il codice è nel <a href=\"{repository}\" hreflang=\"en\">repository del lettore su GitHub</a> e questo sito viene generato dalla cartella <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
-          "Testi legali, solo in inglese: <a href=\"/terms/\" hreflang=\"en\">Licenze</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
+          "Testi legali, solo in inglese: <a href=\"/terms/\" hreflang=\"en\">Licenze</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Questo sito non usa cookie, non misura le visite e non esegue script."
         ]
       }
@@ -190,10 +215,15 @@
       "card": "/assets/card-ja.jpg",
       "card_alt": "黄色い机の上の黄色い箱を真上から見た写真。日本語の送り状に青いQRコードとSTOCK-4827のバーコードがあり、隣にレモンの箱が並ぶ。",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ja/",
+        "lang": "ja",
+        "menu": "デモ",
+        "button": "デモを試す"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
         "lang": "en",
-        "menu": "デモ（英語）",
-        "button": "デモを試す（英語）"
+        "name": "Read the Docs（英語）"
       },
       "words": {
         "skip": "本文へ移動",
@@ -202,7 +232,7 @@
         "language": "言語",
         "footer": [
           "{product}はオープンソースです。ソースコードは<a href=\"{repository}\" hreflang=\"en\">GitHubのリポジトリ</a>（英語）で公開しています。このサイトは、その中の<a href=\"{folder}\" hreflang=\"en\">{source}</a>から生成しています。",
-          "法的な文書は英語のみです：<a href=\"/terms/\" hreflang=\"en\">ライセンス</a> · <a href=\"/privacy/\" hreflang=\"en\">プライバシー</a>",
+          "法的な文書は英語のみです：<a href=\"/terms/\" hreflang=\"en\">ライセンス</a> · <a href=\"/privacy/\" hreflang=\"en\">プライバシー</a>",
           "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。このサイトは、Cookieもアクセス解析も使わず、スクリプトも実行しません。"
         ]
       }
@@ -667,9 +697,9 @@
     },
     "assets/fr/product.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [0.12, 0.01, 0.34],
+      "region": [0.125, 0.0, 0.3],
       "size": [480, 320],
-      "made": "3ff2650f45ce0aebbff57315f20cb7c1a2636ca19f6dca90dee5060c19697716"
+      "made": "03a81ab3c2e81a61f6d888caf7d7621996c49bc37f0d4d121b781236ccec7be0"
     },
     "assets/fr/label.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
@@ -732,9 +762,9 @@
     },
     "assets/de/product.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "region": [0.12, 0.01, 0.34],
+      "region": [0.125, 0.0, 0.3],
       "size": [480, 320],
-      "made": "9b58b95fd1c289943d235c59e4de5fc3071d86b32d59bfc8c9aeee4796a7a778"
+      "made": "cccf0968e6f42239081a2284cf247342ad11fc61fbf78eea779bc38a146aba0d"
     },
     "assets/de/label.webp": {
       "from": "docs/assets/scenes/de/parcel.jpg",
@@ -797,9 +827,9 @@
     },
     "assets/es/product.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "region": [0.12, 0.01, 0.34],
+      "region": [0.125, 0.0, 0.3],
       "size": [480, 320],
-      "made": "87f6fd285879ff5971806659895ce179b6a02d527c41ce978225c6234b1c8901"
+      "made": "26ad2229fc9d3a8cc1e689da68a72cdc8c01645a2a63ed3c3e93aebf237f324d"
     },
     "assets/es/label.webp": {
       "from": "docs/assets/scenes/es/parcel.jpg",
@@ -862,9 +892,9 @@
     },
     "assets/pt-br/product.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "region": [0.12, 0.01, 0.34],
+      "region": [0.125, 0.0, 0.3],
       "size": [480, 320],
-      "made": "6f11c96222ea25bafa82cf350a26cdb9a007363f588f2bdb8d9978680e08b8d0"
+      "made": "6b43a93b94e8c31eb52ca8e021bb592b63c450973836bb782b8f454bd06c5c25"
     },
     "assets/pt-br/label.webp": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
@@ -927,9 +957,9 @@
     },
     "assets/it/product.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "region": [0.12, 0.01, 0.34],
+      "region": [0.125, 0.0, 0.3],
       "size": [480, 320],
-      "made": "5c5502313ef8a0a12efe46f1960a20b2ee30a75891bcb266f46041dac3809670"
+      "made": "1ba2422e3142cad649b8566f1b863e0cb94dd1c94f8790b7b2f01f74faf14bdb"
     },
     "assets/it/label.webp": {
       "from": "docs/assets/scenes/it/parcel.jpg",
@@ -992,9 +1022,9 @@
     },
     "assets/ja/product.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "region": [0.12, 0.01, 0.34],
+      "region": [0.125, 0.0, 0.3],
       "size": [480, 320],
-      "made": "86de8ff69311b42bec0a001746f73d5538b1c605a85314bf57a0ca9f31727641"
+      "made": "8d7f1fb71d86cacc4bf5621a350029fa978a1b67035331b4fb3704d3d80446a3"
     },
     "assets/ja/label.webp": {
       "from": "docs/assets/scenes/ja/parcel.jpg",

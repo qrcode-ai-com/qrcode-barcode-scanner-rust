@@ -926,7 +926,8 @@ pre code {
   }
 }
 
-/* German titles hold long compounds: each one keeps to its line, and the largest title is a little smaller. */
+/* The name of a format and a compound of a German title each keep to their line. The largest title in
+   German is a little smaller, for the same compounds. */
 .whole {
   white-space: nowrap;
 }

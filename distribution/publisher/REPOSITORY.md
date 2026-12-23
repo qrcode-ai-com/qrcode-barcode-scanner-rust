@@ -35,10 +35,11 @@ of the engine repository: `distribution/publisher/site.json` names the original 
 
 The privacy notes and the licences are in English only: they are legal texts, and each translated page
 says so beside their links. `site.json` holds the languages of the site and groups each page with its
-translations. The address and the words of the link to the online demo are in one entry per language,
-`languages.<code>.demo`: change that entry when the demo exists in the language. The stage program
-refuses a page without one of its translations, a translation that is not named back, a link to a page
-of qrcode-ai.com in another language and a sentence left in English.
+translations. The address and the words of two links are in one entry per language: the online demo in
+`languages.<code>.demo` and the Python documentation in `languages.<code>.python_docs`. Change that
+entry when the page exists in the language. The stage program refuses a page without one of its
+translations, a translation that is not named back, a link to a page of qrcode-ai.com in another
+language and a sentence left in English.
 
 The store listings prepared for the scanner's [browser extension](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/browser-extension/README.md) point to the pages of this site. The engine of that extension also runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner browser extension guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and the [barcode scanner browser extension guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension) explain the extension for each use. If a page is unavailable, the extension's README remains the reference.
 

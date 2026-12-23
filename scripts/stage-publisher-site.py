@@ -90,6 +90,10 @@ SERVED_TYPES = {".html": ("text/html",), ".css": ("text/css",), ".json": ("appli
 NOT_SERVED = ("README.md", "LICENSE", "SOURCE.json", ".nojekyll")
 DATA = "application/ld+json"
 PRODUCT_SITE = "https://qrcode-ai.com"
+RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.com/")
+# The links whose address and words site.json holds once per language: they change when a page of
+# ours outside this site is translated.
+NAMED_LINKS = ("demo", "python_docs")
 MOST_PRODUCT_LINKS = 12
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
@@ -413,16 +417,25 @@ def demos(config):
     return list(dict.fromkeys(language["demo"]["url"] for language in config["languages"].values()))
 
 
-def demo_link(config, lang):
-    """The attributes of a link to the demo, from the one entry of site.json that LANG has for it."""
-    demo = config["languages"][lang]["demo"]
-    spoken = f' hreflang="{demo["lang"]}"' if demo["lang"] != lang else ""
-    return f'href="{html.escape(demo["url"])}"{spoken}'
+def attributes_of(entry, lang):
+    """The attributes of a link to ENTRY of site.json, {url, lang, words…}, in a page in LANG."""
+    spoken = f' hreflang="{entry["lang"]}"' if entry["lang"] != lang else ""
+    return f'href="{html.escape(entry["url"])}"{spoken}'
+
+
+def named_links(body, language, lang):
+    """BODY with the links that site.json holds once per language: {{demo}} stands for the attributes
+    of the link to the demo and {{demo.button}} for its words, and so on for {{python_docs}}."""
+    for name in NAMED_LINKS:
+        for key, value in language.get(name, {}).items():
+            body = body.replace(f"{{{{{name}.{key}}}}}", html.escape(value))
+        if name in language:
+            body = body.replace(f"{{{{{name}}}}}", attributes_of(language[name], lang))
+    return body
 
 
 def layout(config, page, body):
-    """One page of the site: the shared head, header and footer around the body fragment, where
-    {{demo}} stands for the link to the demo and {{demo.button}} for the words of its button."""
+    """One page of the site: the shared head, header and footer around the body fragment."""
     def nav(other):
         current = ' aria-current="page"' if other["url"] == page.get("url") else ""
         return f'<li><a href="{html.escape(other["url"])}"{current}>{html.escape(other["nav"])}</a></li>'
@@ -445,7 +458,7 @@ def layout(config, page, body):
               "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
               "website": f"{PRODUCT_SITE}/{language['regions'][0]}"}
     demo = language["demo"]
-    body = body.strip().replace("{{demo}}", demo_link(config, lang)).replace("{{demo.button}}", html.escape(demo["button"]))
+    body = named_links(body.strip(), language, lang)
     if "{{" in body:
         raise Refused(f"{page['source']} holds a name in braces that the stage program does not know")
     if kind == "reference":
@@ -471,7 +484,7 @@ def layout(config, page, body):
         f'<nav class="site" aria-label="{html.escape(words["site"])}">',
         "<ul>",
         *[nav(other) for other in config["pages"] if other.get("nav") and language_of(other) == lang],
-        f'<li><a class="demo" {demo_link(config, lang)}>{html.escape(demo["menu"])}</a></li>',
+        f'<li><a class="demo" {attributes_of(demo, lang)}>{html.escape(demo["menu"])}</a></li>',
         "</ul>",
         "</nav>",
         *language_menu(config, page),
@@ -865,7 +878,7 @@ def check_pages(files, config, commit, root):
     unread = external - set(allowed) - {config["skill"]["release"]}
     found = engine_urls(unread, commit, root)
     for url in sorted(unread):
-        own = re.match(re.escape(prefix) + r"(?:blob|tree)/main/([^#?]+)$", url)
+        own = re.match(f"(?:{re.escape(prefix)}(?:blob|tree)|{re.escape(RAW)})/main/([^#?]+)$", url)
         if own:
             if not exists(commit, own[1], root):
                 raise Refused(f"the link {url} names a path that is not in this repository at {commit}")
@@ -1185,6 +1198,9 @@ def self_test(archive):
             refused("a repository file that does not exist",
                     with_index(index.replace("</main>", f'<a href="{REPOSITORY}/blob/main/no/such/file.md">x</a></main>')),
                     "names a path that is not in this repository")
+            refused("a photo to download that does not exist",
+                    with_index(index.replace("</main>", f'<a href="{RAW}/main/no/such/photo.jpg">x</a></main>')),
+                    "names a path that is not in this repository")
             refused("a link to no page", with_index(index.replace("</main>", '<a href="/nowhere/">x</a></main>')),
                     "names no file of the site")
             refused("an anchor to no id", with_index(index.replace("</main>", '<a href="/privacy/#nowhere">x</a></main>')),
@@ -1229,6 +1245,13 @@ def self_test(archive):
             def with_help(more):
                 return with_page(help_page, "</main>", f"{more}</main>")
 
+            docs = {"url": "https://docs.example/fr/", "lang": "fr", "name": "Read the Docs"}
+            moved = named_links("<a {{python_docs}}>{{python_docs.name}}</a>", {"python_docs": docs}, "fr")
+            if moved != '<a href="https://docs.example/fr/">Read the Docs</a>':
+                failures.append(f"a link that site.json moves to the page's language became {moved}")
+            refused("a link that site.json does not hold for the language",
+                    lambda: layout(config, translated, "<main id=\"main\"><a {{python_docs.words}}>x</a></main>"),
+                    "that the stage program does not know")
             alone = [page for page in config["pages"] if (page.get("group"), language_of(page)) != ("support", last)]
             refused("a page that is not translated into one language", lambda: check_routes(dict(config, pages=alone)),
                     f"has no page in {last}")
