@@ -2,17 +2,18 @@
 <extension type="module" client="site" method="upgrade">
 	<name>mod_qrcodebarcodescanner</name>
 	<author>QR Code AI</author>
-	<authorUrl>https://qrcode-ai.com/</authorUrl>
+	<authorUrl>https://qrcode-ai.com/en-US</authorUrl>
 	<creationDate>2026-11</creationDate>
 	<copyright>(C) 2026 SuperNovae Studio, QR Code AI</copyright>
 	<license>GNU General Public License version 3 or later; the bundled scanner engine files in media/mod_qrcodebarcodescanner/vendor are MIT AND Apache-2.0, see LICENSE-ENGINE.txt</license>
-	<version>0.1.7</version>
+	<version>0.1.8</version>
 	<description>MOD_QRCODEBARCODESCANNER_XML_DESCRIPTION</description>
 	<namespace path="src">QRCodeAI\Module\QrcodeBarcodeScanner</namespace>
 	<files>
 		<folder module="mod_qrcodebarcodescanner">services</folder>
 		<folder>src</folder>
 		<folder>tmpl</folder>
+		<folder>language</folder>
 		<filename>LICENSE-ENGINE.txt</filename>
 	</files>
 	<media folder="media" destination="mod_qrcodebarcodescanner">
@@ -21,6 +22,8 @@
 		<folder>js</folder>
 		<folder>vendor</folder>
 	</media>
+	<!-- Joomla reads every language from the module's own language folder, also a language added to the
+	     site later. English is listed here too: versions before 0.1.8 left theirs in this place. -->
 	<languages folder="language">
 		<language tag="en-GB">en-GB/mod_qrcodebarcodescanner.ini</language>
 		<language tag="en-GB">en-GB/mod_qrcodebarcodescanner.sys.ini</language>

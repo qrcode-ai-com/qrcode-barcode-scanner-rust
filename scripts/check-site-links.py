@@ -5,8 +5,8 @@ Three rules, on the files git tracks:
 
   language  A link leads to a page in the language of the text. An English text links /en-US/, a
             French one /fr-FR/, and so on. A page that exists in English only may be linked from any
-            text. The language comes from the file: README_ja_JP.md, the keys of a translations
-            JSON, the `lang` of an HTML page, the region of regions-data.js.
+            text. The language comes from the file: README_ja_JP.md, the folder of a language file, the
+            keys of a translations JSON, the `lang` of an HTML page, the region of regions-data.js.
   address   A link is a page of scripts/site-pages.json, with its language: https://qrcode-ai.com
             alone, or without /en-US, redirects. Code samples and the text of a QR code are not
             links: in Markdown and HTML, neither what is written as code nor the description of a
@@ -144,6 +144,8 @@ SEVERAL = {
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
 BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json",)
+# A folder where each language has its own folder.
+BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini",)
 # Codes that name a language the site has under another code.
 SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
@@ -151,7 +153,7 @@ SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO",
 
 LINKING = PAGE_NAMES + ("*.txt", "*.xml", "*.json", "*.yaml", "*.yml", "*.toml", "*.cff", "*.spec", "*.gemspec",
                         "*.csproj", "*.SRCINFO", "*PKGBUILD", "*APKBUILD", "*Portfile", "*/control", "*.nix",
-                        "*Dockerfile")
+                        "*Dockerfile", "*.ini")
 # No visitor reads these files: tests, samples of images with their expected texts, and tools.
 NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml", "**/evidence/**", ".github/**",
            "scripts/**", "docs/assets/readme/**", "docs/assets/scenes/*.json", "distribution/releases/*.json",
@@ -161,9 +163,9 @@ NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml"
            "examples/codepen/prefill.html",
            # The recipe of the first image, kept as its record.
            "distribution/docker/Dockerfile",
-           # The files of the published Joomla package: updates.xml records the SHA-256 of that archive.
-           # Their address of the publisher takes its language with the next version.
-           "integrations/joomla/extension/**", "integrations/joomla/updates.xml")
+           # The record of the published Joomla package. Its address of the publisher takes its language
+           # with the next version, whose file is updates-next.xml.
+           "integrations/joomla/updates.xml")
 # Addresses of the site that are not pages.
 NOT_PAGES = {
     f"{SITE}/apple-touch-icon.png": "the picture of the server in the MCP registry",
@@ -319,6 +321,8 @@ def parts(site, path, text, declared):
         code = f"{name[1]}-{name[2]}"
     elif matches(path, BY_NAME):
         code = pathlib.PurePosixPath(path).stem
+    elif matches(path, BY_FOLDER):
+        code = pathlib.PurePosixPath(path).parent.name
     else:
         code = declared.get(path) or (lang and lang[1]) or "en"
     languages = {ENGLISH} if code == "en" else site.serve(code)
@@ -338,7 +342,7 @@ def frozen_files():
 def unused(files):
     """The entries of the lists above that name none of FILES: a file that moved leaves its rule behind."""
     named = [*(pattern for patterns in NOT_A_PAGE.values() for pattern in patterns), *SHORTER, *SHOW_SAMPLES,
-             *OTHER_PAGES, *SEVERAL, *BY_REGION, *BY_NAME, *SHEETS, *AROUND, *REPORT_ONLY]
+             *OTHER_PAGES, *SEVERAL, *BY_REGION, *BY_NAME, *BY_FOLDER, *SHEETS, *AROUND, *REPORT_ONLY]
     return [("scripts/check-site-links.py", f"{pattern} names no file any more")
             for pattern in named if not any(matches(path, [pattern]) for path in files)]
 
