@@ -35,20 +35,6 @@ Colab runs the notebook for a signed-in Google account. The GitHub Pages page is
 [`pages.yml`](../.github/workflows/pages.yml) publishes it from `main`, judged at its public
 address after each deployment.
 
-## Try your own codes
-
-- **Read one now.** Open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the
-  [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in your browser, or keep the
-  [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the
-  [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on your phone, and compare
-  their answer with the one of your program.
-- **Make one to test with.** The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
-  and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) export an image. Note
-  the text you put in it: it is what your program must print.
-- **Go further.** The guides to the [QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk)
-  and the [barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk) help you choose a
-  package, and [QR Code AI](https://qrcode-ai.com/en-US) holds the rest.
-
 Other examples live with the package they belong to:
 
 - [Browser pages without a bundler](../crates/qrcode-ai-scanner-wasm/examples/README.md): scan an
