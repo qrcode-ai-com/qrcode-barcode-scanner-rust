@@ -8,12 +8,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
-- **Every package page scans a photograph** (23 December 2026). The README of each
+- **Every package page scans a photograph** (23 December 2026). The page of each
   package on crates.io, npm, PyPI, NuGet, pub.dev, Packagist, pkg.go.dev, JitPack,
-  RubyGems, JSR, Wasmer and the Swift Package Index downloads and shows the photo of
-  a parcel, `docs/assets/scenes/parcel.jpg`, whose label holds a QR code and the
-  barcode `STOCK-4827`. The black test code they linked before stays in `fixtures/`,
-  for the tests alone.
+  RubyGems, JSR, Wasmer and the Swift Package Index scans one of two pictures of
+  `docs/assets/scenes/`: a parcel, whose label holds a QR code and the barcode
+  `STOCK-4827`, or a market table with five codes. The black test code they
+  linked before stays in `fixtures/`, for the tests alone.
 - **Each page leads to the tool a reader needs next**: the online QR code and
   barcode scanners, the generators, the phone apps, the guides for that package and
   the home page of QR Code AI. A check compares every address with the pages the
