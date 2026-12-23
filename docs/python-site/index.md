@@ -14,11 +14,11 @@ python -m pip install qrcode-barcode-scanner
 
 ## Your first scan
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download a photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/parcel.jpg
 ```
 
 Then scan it:
@@ -26,7 +26,7 @@ Then scan it:
 ```python
 import qrcode_barcode_scanner as qr
 
-with open("label.png", "rb") as image:
+with open("parcel.jpg", "rb") as image:
     report = qr.scan(image.read())
 
 for code in report["detections"]:
@@ -46,7 +46,7 @@ code128 STOCK-4827
 The same call reads every code of a picture: here, five formats on one market table. This picture is
 one of eight [sample scenes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes) that you can download and scan.
 
-An image without a code is not an error: `report["detections"]` is an empty list.
+An image without a code is not an error: `report["detections"]` is an empty list. If you can see a code in it, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
 ## Where to go next
 

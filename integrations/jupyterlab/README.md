@@ -32,7 +32,7 @@ There is nothing to build and no Node.js to install. `jupyter labextension list`
 
 ## Scan your first image
 
-1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in the folder that JupyterLab shows. It holds one QR code and one Code 128 barcode.
+1. Save [this photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in the folder that JupyterLab shows. Its label holds one QR code and one Code 128 barcode.
 2. Right-click it in the file browser and choose **Scan for QR codes and barcodes**.
 3. The panel opens and lists both codes, character for character:
 
@@ -101,7 +101,7 @@ The panel never opens a decoded link. Under the list, it shows the full report a
 
 For each code, the report keeps its format, its exact text and bytes, and the place where it was measured. The scan quality score goes from 0 to 100 and says how much shrinking, blur, tilt, low contrast and poor light the first code still survives. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx) describes every field.
 
-An image without a code gives an empty list, and the panel says that the scan finished. For a file the engine cannot read, the panel says why and gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) that starts with `QRS-`.
+An image without a code gives an empty list, and the panel says that the scan finished. If you can see a code in it, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). For a file the engine cannot read, the panel says why and gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) that starts with `QRS-`.
 
 ## What it reads
 
@@ -126,7 +126,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 ## Privacy and limits
 
 - An image from your computer never leaves the browser tab. A file of the file browser is read through your own Jupyter server, which already serves it to the tab. The extension sends no telemetry and makes no other request.
-- It needs JupyterLab 4 and is tested on JupyterLab 4.7.0. Jupyter Notebook 7 loads JupyterLab 4 extensions too, but this one has not been tried there.
+- It needs JupyterLab 4 and is tested on JupyterLab 4.7.0. In Jupyter Notebook 7, tested on 7.7.0, the panel opens over the file list. Versions up to 0.1.4 work in JupyterLab only: in Notebook, their menu entry opens nothing.
 - An image may measure up to 10,000 pixels on a side and 64 million pixels.
 - A `full` scan of a large image can keep the tab busy for a few seconds.
 - A content security policy that forbids WebAssembly stops the engine from loading. The panel then shows a loading error.
@@ -148,16 +148,19 @@ To scan many images from a notebook cell, use the Python package of the same eng
 
 ## Build it from source
 
-You need Node.js 22, Python 3.9 or later and Git.
+You need Node.js 22, Python 3.9 or later and Git. Build in a virtual environment of its own: JupyterLab 4.7 needs a newer `jupyter-builder` than this build does. On Windows, activate it with `..\..\..\scanner-build\Scripts\activate`.
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
 cd qrcode-barcode-scanner-rust/integrations/jupyterlab
 npm ci
 npm test
+python -m venv ../../../scanner-build
+. ../../../scanner-build/bin/activate
 python -m pip install jupyter-builder==1.3.0 build
 npm run build:prod
 python -m build
+deactivate
 python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.4-py3-none-any.whl
 ```
 

@@ -157,7 +157,7 @@ jobs:
           set -euo pipefail
           pictures=$(sed -n "s|^ *'\($SITE.*/\)';$|\1|p" examples/codepen/src/engine.js)
           [ -n "$pictures" ]
-          for file in docs/assets/scenes/*.jpg docs/assets/scenes/*-thumb.webp; do
+          for file in "examples/web-vite/public/scenes/$(basename "$pictures")"/*; do
             curl --silent --show-error --fail --retry 6 --retry-delay 20 --retry-all-errors \
               --dump-header "$RUNNER_TEMP/headers" "$pictures$(basename "$file")" | cmp - "$file"
             grep -qi '^access-control-allow-origin: \*' "$RUNNER_TEMP/headers"

@@ -6,26 +6,28 @@ to create: both open the notebook from a tag of this repository.
 
 ## Publish it
 
-1. Merge the change that moves the hosted examples to the new engine version.
-2. Cut the tag on that commit. Only the owner creates a `demos-v*` tag.
+1. Merge the change of the hosted examples. The buttons of the READMEs name the new tag in the
+   same change.
+2. Cut the tag on that commit at once: until it exists, the buttons open nothing. Only the owner creates a `demos-v*` tag.
 
    ```sh
-   git fetch origin && git tag -a demos-v0.14.1 origin/main -m 'Hosted examples on engine 0.14.1'
-   git push origin demos-v0.14.1
+   git fetch origin && git tag -a demos-v0.14.1-r2 origin/main -m 'Colourful examples on engine 0.14.1'
+   git push origin demos-v0.14.1-r2
    ```
 
-3. Open both addresses once, then point the buttons of the READMEs at the new tag.
+3. Open both addresses once, before a visitor does.
 
 | Host | Address |
 | --- | --- |
-| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1/examples/notebooks/scan-images.ipynb` |
-| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
+| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1-r2/examples/notebooks/scan-images.ipynb` |
+| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
 
 ## Check that Colab is public
 
 Open the Colab address in a private window. Without an account the page must show the title
 `Scan QR codes and barcodes in Python`, the parcel under step 2, and below it the two stored
-lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`.
+lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`. Under step 4, a market stall shows a
+line around each of its five codes.
 
 Then sign in to a Google account once and choose **Runtime › Run all**, then **Run anyway**. Every
 cell must finish without an error, and step 8 must print `qrcode-barcode-scanner 0.14.1` and the
@@ -34,7 +36,7 @@ name of a `manylinux` wheel.
 ## Check that Binder is public
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1'
+curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2'
 ```
 
 `200` means that the launch page opens. Then open the address in a private window, wait for

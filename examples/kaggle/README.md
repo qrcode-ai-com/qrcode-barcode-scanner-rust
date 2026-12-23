@@ -34,7 +34,7 @@ To test the notebook with a value you know, make a [QR code for a link](https://
 | Choose a profile | `fast`, `frame` and `full` each return the same two codes, each once, with the time budget off and its flag printed as `False`. |
 | Save the reports | `scan-reports/fast.json`, `frame.json` and `full.json` in the working folder: on Kaggle, `/kaggle/working`, shown under the notebook's **Output**. |
 | Scan your own images | Every image you added to your copy as an input, up to one hundred. |
-| Other outcomes | A white image gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
+| Other outcomes | A photo without a code gives an empty list. Bytes that are not an image raise `ValueError` with `QRS-001`. |
 | Check the wheel | The SHA-256 of the installed native module, which must be the module of a wheel published on PyPI. The output names that wheel. |
 | Remove it | A new interpreter of the session imports the package, then `pip uninstall` removes it, and the same new interpreter fails with `ModuleNotFoundError` and `PackageNotFoundError`. |
 

@@ -11,8 +11,8 @@
 //   4. A file chosen while the scanner still loads waits for it, then is scanned: no error between,
 //      and the first picture does not take its place.
 // It writes screenshot.png, the picture of the README, and screenshot-dark.png to OUT_DIR. With
-// --scenes, the pictures come from that folder in place of the site: they are checked before the
-// site serves them. Run it from a project that installed Playwright.
+// --scenes, the pictures come from this checkout in place of the site: they are checked before the
+// site serves them. That folder holds scenes.json, which says what each one gives. Run it from a project that installed Playwright.
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -32,6 +32,8 @@ if (!url || !fixture || !notImage || !out) {
   process.exit(2);
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
+// The folder the site publishes: the pictures of --scenes, and the one without a code.
+const SITE_PICTURES = resolve(dirname(fileURLToPath(import.meta.url)), '../../web-vite/public/scenes');
 const scenes = local ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../docs/assets/scenes');
 
 const PACKAGE = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
@@ -46,8 +48,8 @@ const check = (ok, what) => {
 const prepare = async (context) => {
   if (!local) return;
   await context.route(PICTURE, async (route) => {
-    const name = route.request().url().split('/').pop();
-    await route.fulfill({ body: await readFile(join(local, name)), contentType: name.endsWith('.jpg') ? 'image/jpeg' : 'image/webp',
+    const [folder, name] = route.request().url().split('/').slice(-2);
+    await route.fulfill({ body: await readFile(join(SITE_PICTURES, folder, name)), contentType: name.endsWith('.jpg') ? 'image/jpeg' : 'image/webp',
       headers: { 'access-control-allow-origin': '*' } });
   });
 };

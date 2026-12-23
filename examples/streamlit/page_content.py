@@ -60,6 +60,11 @@ LINKS = (
     f"[barcode scanner Python guide]({SITE}barcode-scanner/sdk/python).",
 )
 
+# Under a scan that found nothing.
+NOTHING_FOUND = (
+    "If you can see a code in the picture, read [why a QR code or a barcode does not scan]"
+    "(https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).")
+
 PROMPT = (
     "How do I run this Streamlit scanner app on my machine and change it for my own images? This is about "
     "Scan images in a Streamlit app, part of the open-source QR Code & Barcode Scanner by QR Code AI. "

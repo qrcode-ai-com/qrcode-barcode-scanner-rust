@@ -3,14 +3,15 @@
 The values and steps that publish `qrcode-barcode-scanner-demo.ipynb` as a public Kaggle notebook
 (destination `round2-15`). [The notebook](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo)
 is public since 22 December 2026. Its version 1 scans the earlier test label, which holds the same
-two codes as the parcel of this folder; the next push brings the parcel and the eight sample pictures.
+two codes as the parcel of this folder; the next push brings the parcel, the eight sample pictures, a
+line around each code and a photo without a code.
 The account, the terms, the sign-in and each push are the owner's. The engine repository's workflow
 `demos.yml` runs the same notebook from top to bottom on every change, with the same package and
 the same sample, and judges its three reports.
 
 ## What a push publishes
 
-1. **What the notebook does.** It installs the open-source package from PyPI, reads two sample images
+1. **What the notebook does.** It installs the open-source package from PyPI, reads three sample images
    and every image a reader adds, and removes the package. It links the source repository, the PyPI
    page, ten QR Code AI pages and the Ask AI links; `tools/check_folder.py` refuses a notebook
    without them. Read [Kaggle's terms](https://www.kaggle.com/terms) and
@@ -36,7 +37,7 @@ the same sample, and judges its three reports.
 | Type | Notebook |
 | Visibility | Public (`is_private: false`) |
 | Accelerator | None (`enable_gpu: false`) |
-| Internet | On (`enable_internet: true`): the first code cell installs the package from PyPI, and two others each download a sample |
+| Internet | On (`enable_internet: true`): the first code cell installs the package from PyPI, and three others each download a sample |
 | Environment | Pin to original environment (`docker_image_pinning_type: original`), so a later Kaggle image does not change the recorded run |
 | Data sources | None: the samples come from the source repository by URL, and the SHA-256 of the first is checked |
 | Tags | `computer vision`, `image`, `python`, `beginner` (`keywords` in `kernel-metadata.json`; check them on the Settings pane after the first push and keep the ones Kaggle offers) |
@@ -55,7 +56,7 @@ Read QR codes and barcodes in Python with the open-source package qrcode-barcode
 
 ### Privacy answers
 
-The package sends no image anywhere. The notebook downloads the package from PyPI and two sample images
+The package sends no image anywhere. The notebook downloads the package from PyPI and three sample images
 from the scanner's GitHub repository, and decodes them inside the Kaggle session. It reads
 no Kaggle dataset, no secret and no file of the reader. A reader who forks it and adds an image
 runs the scan in their own Kaggle session, and Kaggle stores that image as an input of the copy.

@@ -5,7 +5,8 @@
 //   node file-browser.mjs URL FILE_NAME OUT_JSON [--screenshot PNG] [--channel NAME]
 //   node file-browser.mjs URL FILE_NAME OUT_JSON --state STATE --summary TEXT [--channel NAME]
 //
-// URL opens JupyterLab (http://127.0.0.1:PORT/lab), whose root folder holds FILE_NAME, the mixed
+// URL opens JupyterLab (http://127.0.0.1:PORT/lab) or the file list of Jupyter Notebook 7
+// (http://127.0.0.1:PORT/tree), whose root folder holds FILE_NAME, the mixed
 // fixture. Run it from a project that installed Playwright, as distribution/acceptance/drivers/
 // web-page.mjs is. It writes what the panel showed to OUT_JSON and exits 1 unless both profiles
 // listed exactly the QR code and the Code 128 barcode of the fixture. With --state and --summary,

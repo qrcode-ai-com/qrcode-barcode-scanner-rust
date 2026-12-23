@@ -10,7 +10,9 @@ To use a camera, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-
 
 To test with a value you know, make a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and drop its image on the Pen. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
 
-To add the scanner to your own site, follow the [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) or the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript).
+To add the scanner to your own site, follow the [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) or the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript). The [browser tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/browser) builds a page step by step.
+
+No code found? Press **No code**, the last picture, to see that answer, then read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
 ## What it reads
 
@@ -47,4 +49,4 @@ How do I scan a QR code or a barcode in a web page without a build step? This is
 
 The [source of this Pen](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/codepen) is MIT. The engine it loads, version 0.14.1, is licensed MIT AND Apache-2.0, with a [GS1 notice](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE). Its source is the tag [v0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1). The same engine is also on [npm for Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), [PyPI](https://pypi.org/project/qrcode-barcode-scanner/) and [crates.io](https://crates.io/crates/qrcode-barcode-scanner).
 
-Made by [QR Code AI](https://qrcode-ai.com/).
+Made by [QR Code AI](https://qrcode-ai.com/en-US).

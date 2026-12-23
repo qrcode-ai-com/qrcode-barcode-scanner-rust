@@ -45,5 +45,16 @@ def head(app, pagename, templatename, context, doctree):
     context["preview"] = html_baseurl + "_static/scan-light.jpg"
 
 
+def sitemap(app, error):
+    """List every page: Read the Docs serves this file as the site's, and its own lists the home page only."""
+    if error or app.builder.name != "dirhtml" or not html_baseurl.startswith("https://"):
+        return
+    pages = sorted(html_baseurl + app.builder.get_target_uri(name) for name in app.env.found_docs)
+    (app.outdir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{page}</loc></url>\n" for page in pages) + "</urlset>\n", encoding="utf-8")
+
+
 def setup(app):
     app.connect("html-page-context", head)
+    app.connect("build-finished", sitemap)

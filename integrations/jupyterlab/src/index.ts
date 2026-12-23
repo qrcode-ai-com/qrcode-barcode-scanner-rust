@@ -7,7 +7,7 @@ import {
   JupyterFrontEnd,
   JupyterFrontEndPlugin
 } from '@jupyterlab/application';
-import { ICommandPalette, MainAreaWidget, WidgetTracker } from '@jupyterlab/apputils';
+import { Dialog, ICommandPalette, MainAreaWidget, showDialog, WidgetTracker } from '@jupyterlab/apputils';
 import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { ILauncher } from '@jupyterlab/launcher';
 import { LabIcon } from '@jupyterlab/ui-components';
@@ -53,7 +53,13 @@ const plugin: JupyterFrontEndPlugin<void> = {
         void tracker.add(widget);
       }
       if (!widget.isAttached) app.shell.add(widget, 'main');
-      app.shell.activateById(widget.id);
+      if (widget.isAttached) {
+        app.shell.activateById(widget.id);
+      } else {
+        // A page of Jupyter Notebook 7 holds one panel and leaves any other out: show it over the page.
+        widget.addClass('jp-qrscan-in-dialog');
+        void showDialog({ body: widget, buttons: [Dialog.cancelButton({ label: 'Close' })] });
+      }
       return widget;
     };
 

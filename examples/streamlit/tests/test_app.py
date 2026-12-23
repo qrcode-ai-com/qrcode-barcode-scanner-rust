@@ -130,7 +130,7 @@ def test_the_first_visit_scans_the_sample_with_the_fast_profile():
     assert download.label == "Download the report (JSON)"
 
 
-@pytest.mark.parametrize("label", list(scan_view.SAMPLES))
+@pytest.mark.parametrize("label", [label for label in scan_view.SAMPLES if label != "No code"])
 def test_each_sample_gives_the_codes_its_scene_declares(label):
     """scenes.json beside the pictures states what each one holds."""
     item = scan_view.SAMPLES[label]
@@ -145,6 +145,16 @@ def test_each_sample_gives_the_codes_its_scene_declares(label):
     assert len(scan_images(app)) == 1
 
 
+def test_the_picture_without_a_code_says_so_and_links_the_guide():
+    app = start()
+    app.button(key="sample-coffee-without-code").click().run()
+    assert not app.exception and not app.success and not rows(app)
+    assert [warning.value for warning in app.warning] == [
+        "No QR code or barcode found in coffee-without-code.jpg."]
+    assert [element.value for element in app.markdown].count(page.NOTHING_FOUND) == 1
+    assert len(scan_images(app)) == 1
+
+
 def test_decoded_fields_are_shown_as_plain_text():
     app = start()
     assert not app.text
@@ -154,7 +164,7 @@ def test_decoded_fields_are_shown_as_plain_text():
 
 def test_a_wifi_code_gives_its_network_and_password():
     """No sample holds a Wi-Fi network: the card of the README pictures does."""
-    card = scan_view.SCENES.parent / "readme" / "objects" / "wifi-card.jpg"
+    card = scan_view.ASSETS / "readme" / "objects" / "wifi-card.jpg"
     [detection] = scan_view.scan(card.read_bytes(), "full", 0)["detections"]
     assert scan_view.fields(detection) == [
         ("Network", "Cafe Guest"), ("Password", "flat-white-26"), ("Security", "WPA")]
@@ -176,7 +186,7 @@ def test_text_from_a_code_reaches_the_page_through_st_code_and_st_text_only():
 def test_the_marked_image_still_holds_its_codes():
     """The marks lie on the picture, outside the codes: a scan of the marked image reads them again."""
     for item in scan_view.SAMPLES.values():
-        data = scan_view.sample(item.file)
+        data = scan_view.sample(item.file, item.folder)
         report = scan_view.scan(data, "full", 0)
         again = scan_view.scan(scan_view.marked(data, report), "full", 0)
         texts = [sorted(row["Text"] for row in scan_view.rows(one)) for one in (report, again)]

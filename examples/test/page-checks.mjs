@@ -4,7 +4,8 @@
 // With the published engine:
 //   1. The first picture of the gallery is scanned by itself; its cards, its outlines and the frame
 //      around its bars are right, and nothing is asked of a decoded address before Open is pressed.
-//   2. Every picture of the gallery gives the codes that scenes.json states, at one press.
+//   2. Every picture of the gallery gives the codes that scenes.json states, at one press. Its last
+//      picture holds none, and the page says so.
 //   3. The three searches, by their buttons and by the #profile list, and their comparison.
 //   4. A dropped file, a pasted image, an image without a code, a file that is no image, a photo
 //      that its EXIF tag turns.
@@ -187,7 +188,7 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
 
     // 2. The gallery.
     const shown = await page.evaluate(() => [...document.querySelectorAll('[data-picture]')].map((button) => ({ ...button.dataset })));
-    check(same(shown.map(({ picture: name }) => name).sort(), listed.map(({ name }) => name).sort()) && shown[0].picture === 'parcel', `the gallery: ${shown.map(({ picture: name }) => name).join(' ')}`);
+    check(same(shown.map(({ picture: name }) => name).sort(), [...listed.map(({ name }) => name), 'coffee'].sort()) && shown[0].picture === 'parcel' && shown.at(-1).picture === 'coffee', `the gallery: ${shown.map(({ picture: name }) => name).join(' ')}`);
     for (const { name, codes, alt } of listed) {
       const before = await scanCount(page);
       await page.click(`[data-picture="${name}"]`);
@@ -208,8 +209,17 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
       }
     }
 
-    // 3. The three searches. The cards and the open report stay until the new ones are there.
+    // The last picture holds no code: the page says so in plain words, and offers one that does.
     let before = await scanCount(page);
+    await page.click('[data-picture="coffee"]');
+    const without = await lastScan(page, before);
+    const offered = await page.evaluate(() => [...document.querySelectorAll('#next button')].map((button) => button.textContent));
+    check(without.state === 'empty' && without.report?.detections.length === 0 && without.summary.startsWith('No code found') && without.summary.includes('the coffee picture') &&
+      same(offered, ['Scan the parcel picture']) && (await outlines(page)).shapes.length === 0 && await page.locator('#preview-image').isVisible(),
+      `the picture without a code: ${without.summary} Next: ${offered.join(', ')}`);
+
+    // 3. The three searches. The cards and the open report stay until the new ones are there.
+    before = await scanCount(page);
     await page.click('[data-picture="parcel"]');
     await lastScan(page, before);
     await page.click('#report-details > summary');
@@ -503,7 +513,7 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
     await lastScan(page, 0);
     await page.waitForFunction(() => [...document.querySelectorAll('.picture img')].every((image) => image.complete && image.naturalWidth === 480), null, { timeout: 10000 }).catch(() => {});
     const tiles = await page.evaluate(() => [...document.querySelectorAll('.picture img')].map((image) => [image.naturalWidth, Math.round((image.clientWidth / image.clientHeight) * 10)]));
-    check(tiles.length === 8 && tiles.every(([width, ratio]) => width === 480 && ratio === 15), `without its small pictures the gallery shows ${tiles.length} plain tiles`);
+    check(tiles.length === 9 && tiles.every(([width, ratio]) => width === 480 && ratio === 15), `without its small pictures the gallery shows ${tiles.length} plain tiles`);
     await context.close();
   }
 

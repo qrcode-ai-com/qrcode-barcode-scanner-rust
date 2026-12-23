@@ -102,14 +102,15 @@ The run of the tag `napari-v0.1.6` prints the two digests of 0.1.6 the same way.
 | Description | this folder's README, with every image and link by absolute URL | `pyproject.toml` `readme` |
 | Visibility | public | `napari.yaml` `visibility` |
 | Categories | Measurement, Utilities | `napari.yaml` `categories` |
-| Contributions | the widget "Scan QR codes and barcodes" and its command | `napari.yaml` `contributions` |
+| Contributions | the widget "Scan QR codes and barcodes" and its command; from the version after 0.1.6, two samples under **File**, **Open Sample** | `napari.yaml` `contributions` |
 | Authors | Thibaut Mélen, Nicolas Cella | `pyproject.toml` `authors` |
 | Licence | MIT | `pyproject.toml` `license` |
 | Python | >= 3.11 (napari 0.10 needs 3.11) | `pyproject.toml` `requires-python` |
 | Operating systems | macOS, Windows, Linux | the classifier `Operating System :: OS Independent` |
 | Requirements | numpy >= 1.24, magicgui >= 0.8, qrcode-barcode-scanner == 0.14.1; napari and Qt are the user's | `pyproject.toml` `dependencies` |
 | Homepage | <https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari> | `[project.urls]` |
-| Documentation | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/napari> | `[project.urls]` |
+| Documentation, from the version after 0.1.6 | <https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner> | `[project.urls]` |
+| Changelog, from the version after 0.1.6 | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/CHANGELOG.md> | `[project.urls]` |
 | Source Code (the hub's GitHub link) | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust> | `[project.urls]` |
 | Bug Tracker | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues> | `[project.urls]` |
 

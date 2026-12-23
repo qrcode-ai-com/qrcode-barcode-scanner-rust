@@ -110,6 +110,8 @@ The run of the tag `jupyterlab-v0.1.4` prints the two digests of 0.1.4 the same 
 | Homepage | <https://qrcode-ai.com/en-US/qr-code-scanner/integrations/jupyterlab> | `[project.urls]` |
 | Source | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/jupyterlab> | `[project.urls]` |
 | Bug Tracker | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues> | `[project.urls]` |
+| Documentation, from the version after 0.1.4 | <https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner> | `[project.urls]` |
+| Changelog, from the version after 0.1.4 | <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/jupyterlab/CHANGELOG.md> | `[project.urls]` |
 | Package to manage | `jupyterlab-qrcode-barcode-scanner`, with pip | `install.json` |
 
 The privacy, terms and support pages are live after the owner's review:
