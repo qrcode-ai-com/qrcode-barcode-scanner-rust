@@ -134,18 +134,19 @@ FNC1 header, so the payload is conformant and comes with its Digital Link:
   "digital_link": "https://id.gs1.org/01/09506000134352/10/B27A14?17=280630" }
 ```
 
-A retail **EAN-13** is routed to `gs1` automatically — the symbology itself
+A retail **EAN-13** or **UPC-A** is routed to `gs1` automatically: the symbology itself
 guarantees a GTIN, so the mod-10 check digit alone decides conformance. An
 [EAN-13 generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13) computes that last digit from the first twelve; a number typed with
-a wrong one is not a valid product code:
+a wrong one is not a valid product code. The 12 digits of this UPC-A become a GTIN of 14 digits:
 
-<Frame caption="qrscan fixtures/symbology/ean13.png → gs1, GTIN valid, conformant: true">
-  <img src="/images/gallery-ean13.png" width="240" height="105" loading="lazy" alt="EAN-13 retail barcode" />
+<Frame caption="qrscan docs/assets/samples/gift-card.jpg → gs1, GTIN valid, conformant: true">
+  <img src="/assets/samples/gift-card.jpg" width="1500" height="1000" loading="lazy" alt="Gift card for ten coffees with a UPC-A barcode, beside a cup of coffee on a dark blue table" />
 </Frame>
 
 ```json
-{ "kind": "gs1", "elements": [{ "ai": "01", "value": "09506000134352" }],
-  "gtin": "09506000134352", "conformant": true, "issues": [] }
+{ "kind": "gs1", "elements": [{ "ai": "01", "value": "00012345678905" }],
+  "gtin": "00012345678905", "conformant": true, "issues": [],
+  "digital_link": "https://id.gs1.org/01/00012345678905" }
 ```
 
 The other GS1 linear carriers are routed the same way: a **GS1 DataBar**
@@ -160,12 +161,12 @@ decoder does not report the linkage flag that announces it, so the payload
 cannot say that the rest of the message is there.
 
 This **DataMatrix** carries valid GS1 element syntax (AI `01` + AI `10`) but is
-missing the FNC1-in-first-position header — the validator refuses to call it
+missing the FNC1-in-first-position header: the validator refuses to call it
 conformant and cites the GS1 DataMatrix section of the GS1 General
 Specifications:
 
-<Frame caption="qrscan fixtures/symbology/datamatrix-gs1.png → gs1 syntax without FNC1 → conformant: false">
-  <img src="/images/gs1-datamatrix.png" width="170" height="170" loading="lazy" alt="DataMatrix carrying GS1 syntax without an FNC1 header" />
+<Frame caption="qrscan docs/assets/samples/notebook.jpg → gs1 syntax without FNC1 → conformant: false">
+  <img src="/assets/samples/notebook.jpg" width="1500" height="1000" loading="lazy" alt="Orange notebook whose square label holds a Data Matrix code, beside a blue pencil case" />
 </Frame>
 
 ```json

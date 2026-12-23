@@ -3,8 +3,9 @@
 
 Each page is one session: its blocks run in order, in a new folder, and share their variables.
   sh      `python -m pip install` of the scanner, with or without its version, and of Pillow, or
-          `curl` of a sample of this repository; the sample is copied from this checkout, or really
-          downloaded with --network
+          `curl` of a picture of docs/assets on main; it is copied from this checkout, or really
+          downloaded with --network. A CI run asks for its own commit ($GITHUB_SHA) instead of main,
+          so a pull request can show a picture that main does not hold yet
   python  executed; the text block that follows is its exact output
   text    the output of the python block before it
 Any other block is refused, so no example can stay outside this check. So is an <img> tag outside
@@ -40,9 +41,10 @@ TARGETS = [SITE.rstrip("/")] + [SITE + path for path in (
     "barcode-scanner/app", "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python")]
 PIP = ["python", "-m", "pip", "install"]
 VERSIONS = HERE / "requirements-examples.txt"
-# A fixture of the release that the page installs, or a sample scene at one commit.
-SAMPLE = re.compile(r"https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
-                    r"(?:v(\d+\.\d+\.\d+)/(fixtures/[\w./-]+)|[0-9a-f]{40}/(docs/assets/scenes/[\w-]+\.jpg))$")
+# A photographed scene or object of main, never a bare code of fixtures/. A published picture keeps its
+# bytes: another picture takes a new name.
+SAMPLE = re.compile(r"(https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/)main/"
+                    r"(docs/assets/(?:scenes|samples|readme/objects)/[\w-]+\.jpg)$")
 FENCE = re.compile(r"^(`{3,})([^\n`]*)\n(.*?)^\1[ \t]*$", re.M | re.S)
 
 
@@ -76,12 +78,10 @@ def shell(name, body, folder, version, network):
             if not words[4:] or not set(words[4:]) <= allowed:
                 raise Refused(f"{name}: {line!r} installs something else than qrcode-barcode-scanner {version}")
         elif words[:3] == ["curl", "-fsSL", "-o"] and len(words) == 5 and SAMPLE.match(words[4]):
-            tag, fixture, scene = SAMPLE.match(words[4]).groups()
-            path = fixture or scene
-            if fixture and tag != version:
-                raise Refused(f"{name}: a sample comes from v{tag}, the package is {version}")
+            base, path = SAMPLE.match(words[4]).groups()
             data = (ROOT / path).read_bytes()
-            if network and hashlib.sha256(fetch(words[4])).digest() != hashlib.sha256(data).digest():
+            address = f"{base}{os.environ.get('GITHUB_SHA', 'main')}/{path}"
+            if network and hashlib.sha256(fetch(address)).digest() != hashlib.sha256(data).digest():
                 raise Refused(f"{name}: {words[4]} is not the file of this repository")
             (folder / pathlib.PurePath(words[3]).name).write_bytes(data)
         else:
@@ -165,8 +165,10 @@ def self_test():
         "an unknown block": "```json\n{}\n```\n",
         "an unchecked command": "```sh\nrm -r x\n```\n",
         "another version": "```sh\npython -m pip install qrcode-barcode-scanner==0.0.1\n```\n",
-        "a picture of a moving branch": "```sh\ncurl -fsSL -o a.jpg https://raw.githubusercontent.com/qrcode-ai-com/"
-                                        "qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg\n```\n",
+        "a picture of another branch": "```sh\ncurl -fsSL -o a.jpg https://raw.githubusercontent.com/qrcode-ai-com/"
+                                       "qrcode-barcode-scanner-rust/draft/docs/assets/scenes/parcel.jpg\n```\n",
+        "a bare test code": "```sh\ncurl -fsSL -o a.png https://raw.githubusercontent.com/qrcode-ai-com/"
+                            "qrcode-barcode-scanner-rust/main/fixtures/symbology/ean13.png\n```\n",
         "another package": "```sh\npython -m pip install qrcode-barcode-scanner other\n```\n",
     }
     for label, text in bad.items():
