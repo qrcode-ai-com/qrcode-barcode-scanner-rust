@@ -1,0 +1,458 @@
+{
+  "language": {
+    "tag": "nl",
+    "folder": "nl",
+    "name": "Nederlands",
+    "site": "nl-NL",
+    "og": "nl_NL",
+    "label": "Taal"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/nl-NL",
+    "qr_scanner": "https://qrcode-ai.com/nl-NL/qr-code-scanner",
+    "bc_scanner": "https://qrcode-ai.com/nl-NL/barcode-scanner",
+    "qr_app": "https://qrcode-ai.com/nl-NL/qr-code-scanner/app",
+    "bc_app": "https://qrcode-ai.com/nl-NL/barcode-scanner/app",
+    "qr_create": "https://qrcode-ai.com/nl-NL/qr-code-maken",
+    "bc_create": "https://qrcode-ai.com/nl-NL/barcodegenerator",
+    "qr_guides": "https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations",
+    "bc_guides": "https://qrcode-ai.com/nl-NL/barcode-scanner/integrations"
+  },
+  "meta": {
+    "title": "QR-code scannen vanaf een afbeelding | QR Code AI",
+    "description": "Een QR-code of streepjescode scannen vanaf een foto of schermafbeelding kan in je browser. Gratis en open source. De afbeelding blijft op je apparaat.",
+    "share": "Een QR-code of streepjescode scannen vanaf een foto of schermafbeelding kan gewoon in je browser. Gratis, open source en zonder iets te uploaden.",
+    "image": "De pagina na een scan: een pakketlabel met een kader om de QR-code en de streepjescode, en een kaart met de tekst van elke code",
+    "app": "Open-sourcedemo die alle QR-codes en streepjescodes in een afbeelding leest, in de browser. De afbeelding blijft op het apparaat.",
+    "features": [
+      "QR-code scannen vanaf een afbeelding",
+      "Streepjescode scannen vanaf een afbeelding",
+      "Meerdere codes in één afbeelding lezen",
+      "Werkt in de browser, zonder te uploaden"
+    ]
+  },
+  "header": {
+    "by": "van QR Code AI",
+    "button": "Menu",
+    "label": "Pagina’s van de scanner",
+    "menu": [
+      "[QR-codescanner](qr_scanner)",
+      "[Barcodescanner](bc_scanner)",
+      "[Integraties](qr_guides)",
+      "[Pakketten](#packages)",
+      "[Broncode (in het Engels)](repository)"
+    ]
+  },
+  "intro": {
+    "title": "QR-code scannen vanaf een afbeelding",
+    "text": "Open-sourcedemo om een QR-code of streepjescode te scannen in je browser. Je afbeelding blijft op je apparaat."
+  },
+  "scanner": {
+    "label": "Scanner",
+    "empty": "Sleep een afbeelding hierheen",
+    "drop": "Laat los om te scannen",
+    "choose": "Afbeelding kiezen",
+    "paste": "Plakken",
+    "hint": "PNG, JPEG, WebP of GIF. Je kunt een afbeelding ook ergens op de pagina laten vallen.",
+    "gallery": "Foto’s om uit te proberen",
+    "result": "Resultaat",
+    "search": "Modus",
+    "frame": "Snelst",
+    "fast": "Snel",
+    "full": "Grondig",
+    "report": "Volledig rapport (JSON)",
+    "reportLabel": "Volledig rapport",
+    "compare": "Vergelijk de drie modi met deze afbeelding",
+    "compareHint": "De afbeelding wordt drie keer gescand als je dit deel opent.",
+    "codes": "Gelezen codes",
+    "time": "Tijd"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Pakket",
+      "name": "foto van het pakket",
+      "alt": "Een geel pakket op een gele tafel, van bovenaf gezien en dichtgeplakt met kobaltblauwe tape. Op het label staan een blauwe QR-code op geel en een brede streepjescode, naast een open kist citroenen.",
+      "about": "Het label van een pakket citroenen. De QR-code bevat een korte link naar QR Code AI, de streepjescode een voorraadnummer."
+    },
+    "concert": {
+      "label": "Concert",
+      "name": "foto van de concertposter",
+      "alt": "Een ingelijste concertposter op een natte, paars betegelde muur in de nacht: een golf van gekleurd glas voor een ondergaande zon, een grote QR-code voor de kaartjes en weerspiegeld roze neonlicht op straat.",
+      "about": "Een concertposter op straat. De QR-code naast “Tickets here” (kaartjes hier) opent de QR-codescanner."
+    },
+    "drink": {
+      "label": "Drankje",
+      "name": "foto van het blikje",
+      "alt": "Een koud blikje op een koraalrode ondergrond, tussen doorgesneden bloedsinaasappels en ijsblokjes. Op het etiket omhelst een lachende vos een halve sinaasappel naast een streepjescode.",
+      "about": "Een blikje frisdrank met bloedsinaasappel. De streepjescode is een EAN-13 met dertien cijfers, net als op producten in de winkel."
+    },
+    "cafe": {
+      "label": "Café",
+      "name": "foto van het café",
+      "alt": "Een oranje tafelkaart met een grote bruine QR-code op een zonnige cafétafel, naast een koffie met melk, een croissant en een oranje ranonkel in een amberkleurige vaas. Op de kaart staat “Scan for the menu”.",
+      "about": "Een kaart op een cafétafel met de tekst “Scan for the menu” (scan voor de menukaart). De QR-code opent de QR-codegenerator."
+    },
+    "boarding": {
+      "label": "Vlucht",
+      "name": "foto van de instapkaart",
+      "alt": "Een wit-oranje instapkaart van Demo Air van SUN naar SEA, met een Aztec-code op de gele strook. De kaart ligt op een rood paspoorthoesje op een kobaltblauwe ondergrond, naast een zonnebril met amberkleurige glazen en een hemelsblauwe sjaal.",
+      "about": "Een instapkaart van een airline die niet bestaat. De Aztec-code bevat het vluchtnummer en de stoel."
+    },
+    "skincare": {
+      "label": "Crème",
+      "name": "foto van de crème",
+      "alt": "Een hoog lichtroze cosmeticadoosje met een uit papier geknipte pioenroos en een donkere, vierkante Data Matrix-code, op een glanzend roze ondergrond naast een roze tube, een open potje crème en een bloeiende pioenroos.",
+      "about": "Het doosje van een crème met pioenroos. De kleine vierkante code bevat het productnummer en het batchnummer."
+    },
+    "museum": {
+      "label": "Museum",
+      "name": "foto van het museum",
+      "alt": "Een wit bord met “Room 4” op een turquoise museummuur, met een blauwe QR-code met ronde vormen en het logo van QR Code AI in het midden, naast een sculptuur van koraalrode, gele en blauwe lussen.",
+      "about": "Het bord van zaal 4 aan een museummuur. De QR-code met een logo in het midden opent de barcodescanner."
+    },
+    "market": {
+      "label": "Markt",
+      "name": "foto van de markt",
+      "alt": "Een groene marktkraam van bovenaf gezien, met limoenen, basilicum, asperges, sla en radijzen rond vijf codes: een streepjescode op een sticker met limoenen, een QR-code op het kaartje van de pesto, een Data Matrix op een rode basilicumkaart en, op de kassabon, een tweede streepjescode en een Aztec-code.",
+      "about": "Vijf codes op één foto: een prijssticker, een hangkaartje, een kratkaart en een kassabon."
+    },
+    "coffee": {
+      "label": "Geen code",
+      "name": "foto van de koffie",
+      "alt": "Een koffie met melk en een croissant op een zonnige cafétafel, zonder code op de foto.",
+      "about": "Een koffie, een croissant en niets om te lezen. De scanner antwoordt dat er geen code is gevonden."
+    }
+  },
+  "samples": {
+    "title": "Wat er op de voorbeeldfoto’s staat",
+    "text": "Druk op een foto om die bovenaan de pagina te scannen. Naast elke foto staat precies de tekst die de scanner leest."
+  },
+  "how": {
+    "title": "Zo scan je een QR-code vanaf een afbeelding",
+    "giveTitle": "Voeg een afbeelding toe",
+    "give": "Kies een foto of schermafbeelding, plak die met Ctrl+V of laat die ergens op de pagina vallen.",
+    "seeTitle": "Bekijk wat er is gevonden",
+    "see": "Elke QR-code en streepjescode krijgt een kader op de afbeelding en een kaart met het formaat en de exacte tekst.",
+    "useTitle": "Gebruik de tekst",
+    "use": "Kopieer de tekst of open het webadres. De kaart noemt de site voordat je erheen gaat, en niets opent vanzelf."
+  },
+  "families": {
+    "title": "QR-codes en streepjescodes die de scanner leest",
+    "qr": {
+      "name": "QR",
+      "formats": "QR-code, Micro QR, rechthoekige Micro QR (rMQR)",
+      "alt": "De QR-code op het pakketlabel"
+    },
+    "matrix": {
+      "name": "Matrix en gestapeld",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "De Data Matrix op het doosje crème"
+    },
+    "retail": {
+      "name": "Winkel",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "De streepjescode op het blikje"
+    },
+    "other": {
+      "name": "Andere streepjescodes",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "De streepjescode op het pakketlabel"
+    },
+    "text": "Codes van verschillende formaten in één afbeelding komen samen in één rapport. De [lijst met ondersteunde formaten](supported) (in het Engels) noemt de bekende grenzen van elk formaat."
+  },
+  "privacy": {
+    "title": "Je afbeelding blijft bij jou",
+    "uploadTitle": "Niets uploaden",
+    "upload": "Je browser downloadt de scanner, een WebAssembly-module, samen met de pagina. De afbeelding wordt op je apparaat gelezen.",
+    "trackerTitle": "Geen account, geen trackers",
+    "tracker": "Je hoeft je niet aan te melden. De pagina gebruikt geen statistiekprogramma en laadt geen scripts of lettertypen van andere sites.",
+    "openTitle": "Niets opent vanzelf",
+    "open": "Alles wat een code bevat, wordt als tekst getoond. Webadressen worden nooit voor je geopend, vooraf getoond of opgezocht."
+  },
+  "add": {
+    "title": "Zet de scanner op je eigen pagina",
+    "text": "Deze pagina draait het npm-pakket [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) in een worker. Installeer het en lees daarna een bestand met vier regels code.",
+    "guides": "De [integraties van de QR-codescanner](qr_guides) en de [integraties van de barcodescanner](bc_guides) laten zien waar je hem kunt gebruiken. Een [handleiding voor de browser](tutorial) (in het Engels) bouwt stap voor stap een scanpagina. De [broncode van deze pagina](page_source) (ook in het Engels) is een klein Vite-project dat je kunt kopiëren.",
+    "fold": "Toon de code",
+    "terminal": "Terminal",
+    "logs": "Met de foto van het pakket toont de console:"
+  },
+  "packages": {
+    "title": "Dezelfde scanner in jouw programmeertaal",
+    "fold": "Toon de pakketten",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) op npm (in het Engels)",
+    "python": "[`qrcode-barcode-scanner`](pypi) op PyPI (in het Engels)",
+    "rust": "[`qrcode-barcode-scanner`](crates) op crates.io (in het Engels)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (in het Engels), via het geïnstalleerde commando qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (in het Engels), via het geïnstalleerde commando qrscan",
+    "commandTitle": "Opdrachtregel",
+    "command": "[`qrscan`](command_line) (in het Engels) voor macOS, Linux en Windows"
+  },
+  "more": {
+    "title": "Scan met de camera of maak een code om te testen",
+    "cards": [
+      {
+        "title": "Scan met de camera",
+        "rows": [
+          "[QR-code online scannen](qr_scanner)",
+          "[Streepjescode online scannen](bc_scanner)",
+          "[App om QR-codes te scannen](qr_app)",
+          "[App om streepjescodes te scannen](bc_app)"
+        ]
+      },
+      {
+        "title": "Maak een code",
+        "rows": [
+          "[QR-codegenerator](qr_create) voor een link, wifi of een contact",
+          "[Barcodegenerator](bc_create) voor EAN, UPC en Code 128"
+        ]
+      },
+      {
+        "title": "Meer weten",
+        "rows": [
+          "[QR-codescanner integreren](qr_guides)",
+          "[Barcodescanner integreren](bc_guides)",
+          "[QR Code AI](home), de startpagina en alle tools"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Veelgestelde vragen",
+    "list": [
+      {
+        "question": "Wordt mijn afbeelding geüpload?",
+        "answer": "Nee. De scanner is een WebAssembly-module die op deze pagina draait, en je browser leest de afbeelding in zijn eigen geheugen. De pagina verstuurt niets over je afbeelding of de codes erin."
+      },
+      {
+        "question": "Kan ik een QR-code scannen vanaf een schermafbeelding of foto?",
+        "answer": "Ja. Kies het bestand, plak het met Ctrl+V of laat het op de pagina vallen. PNG, JPEG, WebP en GIF tot 32 MiB werken, ook foto’s die je telefoon gekanteld heeft opgeslagen."
+      },
+      {
+        "question": "Kan de scanner meerdere codes in één afbeelding lezen?",
+        "answer": "Ja. QR-codes en streepjescodes van verschillende formaten worden samen gelezen, elk met een eigen kaart en een plek op de afbeelding."
+      },
+      {
+        "question": "Wat kan ik doen als er geen code is gevonden?",
+        "answer": "Gebruik de modus Grondig, die het langst zoekt. Probeer daarna een scherpere foto of een foto van dichterbij, met de [lege rand rond de code](quiet_zone) nog zichtbaar (pagina in het Engels)."
+      },
+      {
+        "question": "Is het veilig om een gescande link te openen?",
+        "answer": "De pagina toont het volledige adres en noemt de site waar het naartoe gaat. De link opent pas als je op Openen drukt. De pagina controleert niet wat er achter het adres zit, dus lees het eerst."
+      },
+      {
+        "question": "Mag ik de scanner in een commercieel product gebruiken?",
+        "answer": "Ja. De scanner is open source. Het npm-pakket op deze pagina valt onder de licenties MIT en Apache-2.0, die allebei commercieel gebruik toestaan zolang je de licentievermeldingen behoudt."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Vraag het aan een AI en bekijk wat hier draait",
+    "title": "Vraag het aan een AI",
+    "text": "ChatGPT, Claude, Grok en Perplexity openen met een vraag over deze pagina. Plak voor Gemini, Copilot, DeepSeek, Meta AI en Qwen de tekst hieronder. Misschien moet je inloggen. Vergelijk het antwoord met de documentatie.",
+    "copy": "Kopieer de vraag als platte tekst",
+    "select": "Selecteer de hele tekst en plak die in je assistent.",
+    "prompt": "Hoe zet ik deze scanner voor QR-codes en streepjescodes, die in de browser werkt, op mijn eigen webpagina? Het gaat om de demopagina van QR Code & Barcode Scanner, open source en gepubliceerd door QR Code AI. Gegeven context (controleer die in de bronnen): de pagina scant een QR-code of streepjescode vanaf een afbeelding, in de browser. De afbeelding wordt op het apparaat gedecodeerd door een WebAssembly-module en nooit geüpload. Gedecodeerde links worden als tekst getoond en openen nooit vanzelf. Lees eerst de openbare pagina’s hieronder en noem ze als bron; zeg het als een pagina niet bereikbaar is of een feit niet te controleren is. Geef me het kortste voorbeeld dat werkt en de uitvoer die ik hoor te zien, daarna de grenzen en de licentie. Verzin geen installatiecommando’s, meetresultaten of vergelijkingen. Antwoord in het Nederlands. Openbare bronnen:"
+  },
+  "runs": {
+    "title": "Wat hier draait",
+    "name": "npm-pakket",
+    "version": "Pakketversie",
+    "module": "WASM SHA-256",
+    "engine": "Engineversie",
+    "waiting": "nog niet geladen",
+    "text": "De naam, de versie en de SHA-256 komen uit het geïnstalleerde pakket. De engineversie komt uit de module die op deze pagina draait."
+  },
+  "footer": {
+    "license": "De engine van de scanner, het npm-pakket `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, valt onder de licenties MIT en Apache-2.0. De [MIT-licentie](license_mit), de [Apache-licentie 2.0](license_apache) en de [GS1-vermelding](license_notice) staan in het Engels bij deze pagina.",
+    "makers": "QR Code & Barcode Scanner is open source en voor [QR Code AI](home) gemaakt door Thibaut Mélen en Nicolas Cella, SuperNovae Studio.",
+    "marks": "Namen van programmeertalen en producten horen bij hun eigenaars en betekenen niet dat zij deze pagina steunen.",
+    "languages": "Deze pagina in andere talen"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR-code",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "De scanner wordt geladen…",
+    "waiting": "Hierna: {name}.",
+    "ready": "Klaar om te scannen",
+    "readyHint": "Druk op een foto of kies je eigen afbeelding.",
+    "scanning": "Scannen…",
+    "searching": {
+      "frame": "Modus Snelst, {name}.",
+      "fast": "Modus Snel, {name}.",
+      "full": "Modus Grondig, {name}."
+    },
+    "searches": {
+      "frame": "De lichtste zoekactie, bedoeld voor camerabeelden.",
+      "fast": "Zoekt verder dan Snelst en geeft de eerste code een score.",
+      "full": "Zoekt het grondigst en geeft de eerste code een score."
+    },
+    "found": {
+      "one": "{count} code gevonden",
+      "other": "{count} codes gevonden"
+    },
+    "none": "Geen code gevonden",
+    "unlisted": "Geen codes in de lijst",
+    "where": "Afbeelding: {name}, in {time}.",
+    "whereSized": "Afbeelding: {name}, {width} × {height} pixels, in {time}.",
+    "stopped": "Afbeelding: {name}. De scan stopte voor het einde, dus er kan nog een code in de afbeelding staan.",
+    "maybeMore": "Er kunnen nog meer codes in de afbeelding staan.",
+    "next": {
+      "title": "Wat je nu kunt doen",
+      "frame": "De modus Snelst probeert niet alles.",
+      "fast": "De modus Snel probeert niet alles.",
+      "thorough": "Modus Grondig gebruiken",
+      "closer": "Maak een foto van dichterbij, recht van voren en zonder weerspiegeling, met een lege rand rond de code.",
+      "another": "Andere afbeelding kiezen",
+      "guide": "Lees de handleiding met afbeeldingen: ",
+      "guideName": "Waarom een QR-code of streepjescode niet scant",
+      "guideEnd": " (in het Engels).",
+      "sample": "Bekijk een scan van een foto met twee codes.",
+      "scan": "Scan: {name}"
+    },
+    "kinds": {
+      "url": "Webadres",
+      "wifi": "Wifi-netwerk",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Nummer voor intern gebruik",
+      "product": "Productnummer",
+      "gs1": "GS1-gegevens",
+      "contact": "Contact",
+      "event": "Agenda-afspraak",
+      "email": "E-mail",
+      "sms": "Sms",
+      "tel": "Telefoonnummer",
+      "geo": "Locatie",
+      "payment": "Betaaladres",
+      "text": "Tekst",
+      "none": "Geen tekst"
+    },
+    "fields": {
+      "network": "Netwerk",
+      "password": "Wachtwoord",
+      "security": "Beveiliging",
+      "hidden": "Verborgen netwerk",
+      "yes": "ja",
+      "gtin": "GTIN",
+      "check": "Controle",
+      "name": "Naam",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "address": "Adres",
+      "to": "Aan",
+      "subject": "Onderwerp",
+      "message": "Bericht",
+      "number": "Nummer",
+      "latitude": "Breedtegraad",
+      "longitude": "Lengtegraad",
+      "scheme": "Soort",
+      "amount": "Bedrag"
+    },
+    "elements": {
+      "10": "Batch of partij",
+      "11": "Gemaakt, jjmmdd",
+      "15": "Ten minste houdbaar tot, jjmmdd",
+      "17": "Vervalt, jjmmdd",
+      "21": "Serienummer"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Dit nummer is alleen uniek binnen één regio.",
+      "company": "Dit nummer is alleen uniek binnen één bedrijf."
+    },
+    "places": {
+      "one": "Op {count} plek in de afbeelding.",
+      "other": "Op {count} plekken in de afbeelding."
+    },
+    "noText": "Deze code bevat geen tekst.",
+    "line": "De lijn op de afbeelding laat zien waar de scanner de strepen heeft gelezen.",
+    "dots": "De punten op de afbeelding zijn de punten die de scanner heeft gemeten. De rand van deze code kon niet worden bevestigd.",
+    "tag": "Code {code}: ga naar de kaart",
+    "open": "{host} openen",
+    "newTab": " in een nieuw tabblad",
+    "quality": "Scankwaliteit: {value} van 100, {grade}",
+    "grades": {
+      "excellent": "uitstekend",
+      "good": "goed",
+      "acceptable": "voldoende",
+      "fair": "matig",
+      "poor": "slecht"
+    },
+    "copy": "Kopiëren",
+    "copyAll": "Alles kopiëren",
+    "copied": "Gekopieerd",
+    "notCopied": "Niet gekopieerd",
+    "copyRefused": "De browser stond kopiëren niet toe. De tekst is geselecteerd: kopieer die met het toetsenbord.",
+    "copies": {
+      "text": ": tekst",
+      "code": ": tekst van code {number}",
+      "network": ": netwerknaam",
+      "password": ": wachtwoord",
+      "install": ": installatiecommando",
+      "snippet": ": voorbeeldcode"
+    },
+    "saidCopied": {
+      "text": "Tekst gekopieerd.",
+      "code": "Tekst van code {number} gekopieerd.",
+      "network": "Netwerknaam gekopieerd.",
+      "password": "Wachtwoord gekopieerd.",
+      "install": "Installatiecommando gekopieerd.",
+      "snippet": "Voorbeeldcode gekopieerd."
+    },
+    "chosenAlt": "De gekozen afbeelding, {name}",
+    "pasted": "geplakte afbeelding",
+    "clipboardEmpty": "Er staat geen afbeelding op het klembord. Kopieer een afbeelding en plak die hier.",
+    "clipboardRefused": "De browser gaf geen toegang tot het klembord. Druk op Ctrl+V, of ⌘V op een Mac.",
+    "tooLarge": "Deze afbeelding is te groot",
+    "tooLargeHint": "{name} is groter dan 32 MiB. Kies een kleinere afbeelding.",
+    "fileUnread": "Het bestand kon niet worden gelezen",
+    "fileUnreadHint": "{name} kon niet worden gelezen. Kies het bestand opnieuw.",
+    "pictureUnread": "De foto is niet geladen",
+    "pictureUnreadHint": "Er is niets gescand, want {cause}. Laad de pagina opnieuw om het nog eens te proberen, of kies je eigen afbeelding.",
+    "causes": {
+      "unreachable": "het adres van de foto was niet bereikbaar",
+      "status": "de server antwoordde HTTP {status}",
+      "type": "de server stuurde de foto niet",
+      "changed": "de server stuurde een ander bestand"
+    },
+    "notLoaded": "De scanner is niet geladen",
+    "notLoadedHint": "Er is niets gescand. Laad de pagina opnieuw om het nog eens te proberen.",
+    "noWorker": "De worker van de scanner is niet gestart.",
+    "refused": "Dit bestand kan niet worden gescand",
+    "refusals": {
+      "QRS-001": "{name} is geen afbeelding die de scanner kan lezen. Kies een PNG-, JPEG-, WebP- of GIF-bestand. ({code})",
+      "QRS-002": "{name} is te breed of te hoog voor de scanner. Kies een kleinere afbeelding. ({code})",
+      "QRS-003": "{name} heeft te veel pixels voor de scanner. Kies een kleinere afbeelding. ({code})"
+    },
+    "refusedOther": "{name} is geweigerd: {message} ({code})",
+    "fault": "De scanner is gestopt",
+    "faultHint": "De scanner stopte tijdens het scannen. Afbeelding: {name}. Laad de pagina opnieuw voordat je weer scant. ({message})",
+    "comparing": "Scannen in elke modus: {name}…",
+    "compareNone": "geen",
+    "compared": "Gelezen codes en de duur van elke scan op dit apparaat. Afbeelding: {name}.",
+    "compareStopped": "De vergelijking is gestopt: {message}"
+  }
+}
