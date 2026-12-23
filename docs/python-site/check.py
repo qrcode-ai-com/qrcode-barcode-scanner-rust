@@ -5,7 +5,7 @@ Each page is one session: its blocks run in order, in a new folder, and share th
   sh      `python -m pip install` of the scanner, with or without its version, and of Pillow, or
           `curl` of a picture of docs/assets on main; it is copied from this checkout, or really
           downloaded with --network. A CI run asks for its own commit ($GITHUB_SHA) instead of main,
-          so a pull request can show a picture that main does not hold yet
+          so a pull request can show a picture that main does not hold yet, and link its folder
   python  executed; the text block that follows is its exact output
   text    the output of the python block before it
 Any other block is refused, so no example can stay outside this check. So is an <img> tag outside
@@ -330,7 +330,10 @@ def assistants():
 
 
 def requested(links, bases):
-    return sorted({url for url in links if url.split("?")[0] not in bases})
+    """The links to request. One to a file or a folder of main is asked at the commit under test."""
+    commit = os.environ.get("GITHUB_SHA", "main")
+    return sorted({re.sub(r"(/qrcode-barcode-scanner-rust/(?:tree|blob))/main/", rf"\1/{commit}/", url)
+                   for url in links if url.split("?")[0] not in bases})
 
 
 def self_test():

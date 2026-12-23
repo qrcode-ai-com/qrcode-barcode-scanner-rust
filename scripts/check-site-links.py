@@ -141,6 +141,7 @@ AROUND = {"distribution/publisher/pages/*": HOME}
 SEVERAL = {
     "integrations/canva/examples/packing-label/GALLERY.md": ("en-US", "fr-FR"),
     "integrations/dify/template/LISTING.md": ("en-US", "ja-JP", "zh-CN"),
+    "docs/python-site/LISTING.md": ("en-US", "fr-FR", "de-DE", "es-ES", "pt-BR", "it-IT", "ja-JP"),
 }
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
