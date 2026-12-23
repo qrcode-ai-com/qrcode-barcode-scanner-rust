@@ -157,7 +157,7 @@
     "assets/photoshop.webp": {
       "from": "integrations/photoshop-uxp/media/screenshot-light.png",
       "size": [720, 450],
-      "made": "c4b9d5cb1873a1ba2b324c1fd60aaaf2e562769cf3e4f4af7e97f06d4881d432"
+      "made": "da15d9842d5dcb9ab973a9fdaadbebd5ed8bf759083ca04f4ec9d0167a181d8c"
     },
     "assets/vscode.webp": {
       "from": "integrations/vscode/images/scan-result-light.png",

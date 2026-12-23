@@ -16,7 +16,8 @@ Read the QR codes and barcodes in any image you see in your browser. Right-click
 ## Install
 
 - **Firefox.** Install [QR Code & Barcode Scanner from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/). It needs Firefox 142 or later, on a computer.
-- **Chrome, Edge and Safari.** The stores do not list it yet. Build it and load the folder, as below.
+- **Chrome and Edge.** The stores do not list it yet. Build it and load the folder, as below.
+- **Safari.** It is not on the App Store, and no date is set: Apple asks for a paid developer membership, which this project does not have. You can build it and load it for a day at most, as below.
 
 You need Node.js 22.19 or later on the 22 line, or Node.js 24 or later:
 

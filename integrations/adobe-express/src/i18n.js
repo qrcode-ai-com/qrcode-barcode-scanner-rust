@@ -24,9 +24,19 @@ export function formatAmount(locale, value, unit, { digits = 0, display = 'short
   return formatNumber(locale, value, { style: 'unit', unit, unitDisplay: display, maximumFractionDigits: digits });
 }
 
+/** The form of a counted sentence for `count`: two in English, five in Arabic, one in Japanese. */
+function pluralForm(language, forms, count) {
+  // An engine with other language data can name a form that the dictionary does not have.
+  return forms[new Intl.PluralRules(language).select(count)] ?? forms.other ?? forms.many;
+}
+
 export function translate(locale, key, values = {}) {
-  const pattern = messages[resolveLocale(locale)][key] ?? messages.en[key];
+  const language = resolveLocale(locale);
+  const entry = messages[language][key] ?? messages.en[key];
+  const counted = typeof entry === 'object';
+  const pattern = counted ? pluralForm(language, entry, values.count) : entry;
   if (typeof pattern !== 'string') throw new Error('Missing translation ' + key);
+  const shown = counted ? { ...values, count: formatNumber(language, values.count) } : values;
   // One pass. Never interpret placeholders, markup or replacement syntax in runtime values.
-  return pattern.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+  return pattern.replace(/\{(\w+)\}/g, (_, name) => String(shown[name] ?? ''));
 }

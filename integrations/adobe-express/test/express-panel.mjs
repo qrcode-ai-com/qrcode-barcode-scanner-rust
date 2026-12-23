@@ -35,6 +35,8 @@
 //   states    no code, several codes, failures of the rendition and of the worker
 //   themes    light, dark, forced colors and reduced motion (screenshots written to --shots)
 //   languages every language fits at the panel's width and in a narrower one
+//   scrolling the page of the panel is its only scroll area: short, tall, with 16 codes, a very long
+//             text and the report open, in both themes and from right to left; never sideways
 //   network   every request is a file of the package or the SDK address; no error in the page
 //   remove    the panel leaves no cookie or storage behind
 // The three reports are written to OUT/fast.json, OUT/frame.json and OUT/full.json for
@@ -47,7 +49,7 @@ import { fileURLToPath } from 'node:url';
 import * as playwright from 'playwright';
 import { encodeBitPng, encodePng, noisePng } from '../scripts/png.mjs';
 import { readZip } from '../scripts/zip.mjs';
-import { languages } from '../src/i18n.js';
+import { languages, translate } from '../src/i18n.js';
 import { MAX_BYTES } from '../src/image.js';
 import { messages } from '../src/messages.js';
 import { reducedPng } from './reduced.mjs';
@@ -85,6 +87,7 @@ function check(name, ok, detail = '') {
   if (!ok) failures += 1;
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const found = (count) => translate('en', 'result', { count });
 
 // ------------------------------------------------------------------ inputs
 // Code 39: nine bars and spaces per character, w for a wide one, and a narrow space after it.
@@ -198,7 +201,7 @@ if (scenePath) {
   pages['scene.png'] = Buffer.from(png.split(',')[1], 'base64');
 }
 
-async function open({ locale = 'en-US', theme = 'light', blockWorker = false, timedOut = false, ...options } = {}) {
+async function open({ locale = 'en-US', theme = 'light', blockWorker = false, timedOut = false, longText = '', ...options } = {}) {
   const context = await browser.newContext({ viewport: { width: 760, height: PANEL.height }, deviceScaleFactor: 2, ...options });
   const network = { blockWorker };
   // Each report says that its time ran out before a code was found, as on a very complex image.
@@ -212,6 +215,17 @@ async function open({ locale = 'en-US', theme = 'light', blockWorker = false, ti
       }
     };
   });
+  // The first code of each report holds this text, as a code full of text does.
+  if (longText) await context.addInitScript((text) => {
+    window.Worker = class extends window.Worker {
+      set onmessage(handler) {
+        super.onmessage = ({ data }) => {
+          if (data.report?.detections.length) data.report.detections[0].content.text = text;
+          handler({ data });
+        };
+      }
+    };
+  }, longText);
   await context.route(/.*/, async (route) => {
     const url = route.request().url();
     if (url === SDK_URL) {
@@ -351,7 +365,7 @@ for (const profile of ['fast', 'frame', 'full']) {
   const result = await click('#scan-page');
   const [item] = result.items;
   check(`page: ${profile} finds the two codes`, result.state === 'result' && result.items.length === 1
-    && same(item.rows, EXPECTED) && result.summary === 'Codes found (2)', JSON.stringify(result.items));
+    && same(item.rows, EXPECTED) && result.summary === '2 codes found', JSON.stringify(result.items));
   const name = `${profile[0].toUpperCase()}${profile.slice(1)}`;
   check(`profiles: a result names ${name} and the time it took`,
     new RegExp(`^Page · PNG · 65 kB · ${name} · \\d+(\\.\\d+)? sec$`).test(item.heading), item.heading);
@@ -617,7 +631,7 @@ await main.picture('panel-pages-light.png', PANEL.height);
 await frame.click('#cancel');
 result = await main.finished(beforePages);
 check('cancel: the pages already read are kept', result.state === 'canceled' && result.items.length === 1 && same(result.items[0].rows, EXPECTED)
-  && result.summary === `Codes found (2) Scan canceled. ${ADVICE}` && result.help === ADVICE, JSON.stringify(result.summary));
+  && result.summary === `2 codes found Scan canceled. ${ADVICE}` && result.help === ADVICE, JSON.stringify(result.summary));
 await set({ pages: Array(23).fill('blank.png'), renditions: [] });
 result = await click('#scan-document');
 check('document: 20 pages at most, and no other is rendered', result.state === 'empty' && (await host()).renditions.length === 20, String((await host()).renditions.length));
@@ -669,7 +683,8 @@ check('file: a chosen image is read', result.state === 'result' && result.items[
 for (const [name, bytes] of [['photo.jpg', fixture('symbology', 'exif6-rotated-ean.jpg')], ['photo.jpeg', fixture('degraded', 'exif6-rotated-qr.jpg')],
   ['style.webp', fixture('artistic', 'blob-style-monkey-logo.webp')]]) {
   result = await chooseFile(name, bytes);
-  check(`file: ${name} is read`, result.state === 'result' && result.items[0].rows.length === 1, JSON.stringify(result.items));
+  check(`file: ${name} is read, and one code is counted as one`, result.state === 'result' && result.items[0].rows.length === 1
+    && result.title === '1 code found' && result.summary === '1 code found', JSON.stringify([result.summary, result.items]));
 }
 const atLimit = Buffer.concat([pages['mixed.png'], Buffer.alloc(MAX_BYTES - pages['mixed.png'].length)]);
 result = await chooseFile('at-the-limit.png', atLimit);
@@ -705,9 +720,9 @@ check('file: a chosen file asks Adobe Express for no rendition', seen.renditions
 const numbers = Array.from({ length: 18 }, (_, index) => String(48270001 + index * 1117));
 result = await chooseFile('sheet.png', barcodeSheet(numbers));
 const more = await frame.evaluate(() => [...document.querySelectorAll('.item > .notice')].map((notice) => [notice.textContent.trim(), notice.querySelector('.notice-close') !== null]));
-check('file: a sheet with more codes than one report lists says so', result.summary === 'Codes found (16)' && result.items[0].rows.length === 16
+check('file: a sheet with more codes than one report lists says so', result.summary === '16 codes found' && result.items[0].rows.length === 16
   && result.items[0].rows.every(([format, text]) => format === 'code39' && numbers.includes(text))
-  && more.length === 1 && more[0][0] === messages.en.moreCodes.replace('{count}', '16') && more[0][1], JSON.stringify([result.summary, more]));
+  && more.length === 1 && more[0][0] === 'Only the first 16 codes are listed.' && more[0][1], JSON.stringify([result.summary, more]));
 await frame.click('.item > .notice .notice-close');
 check('file: that message closes too, and the codes stay', (await frame.locator('.item > .notice').count()) === 0 && (await state()).items[0].rows.length === 16);
 
@@ -728,7 +743,7 @@ check('states: a rendition Adobe Express fails to make', result.state === 'error
 check('states: the panel is usable again', !(await frame.isDisabled('#scan-page')));
 result = await chooseFile('three.png', fixture('symbology', 'qr-twins-code128.png'));
 check('states: several codes are listed and counted', result.state === 'result' && result.items[0].rows.length >= 2
-  && result.title === `Codes found (${result.items[0].rows.length})`, JSON.stringify(result.items));
+  && result.title === found(result.items[0].rows.length), JSON.stringify(result.items));
 
 // ------------------------------------------------------------------ keyboard
 await frame.locator('#language').focus();
@@ -810,6 +825,65 @@ if (engineName === 'chromium') {
   check('themes: with reduced motion the bar does not travel', await contrast.frame.evaluate(() => getComputedStyle(document.querySelector('#progress-bar span')).animationName) === 'breathe');
   await contrast.context.close();
 }
+
+// ------------------------------------------------------------------ scrolling
+/**
+ * How the panel scrolls. `boxes` are the elements a person could scroll by their style, besides the
+ * page itself; `moving` the ones, page included, that do move; `ends` says that scrolling the page
+ * shows the panel from its first pixel to its last one.
+ */
+const scrolling = (view) => view.evaluate(() => {
+  const root = document.documentElement;
+  const name = (node) => node.localName + (node.id ? `#${node.id}` : node.className ? `.${node.className}` : '');
+  const scrolls = (node) => /auto|scroll/.test(`${getComputedStyle(node).overflowX} ${getComputedStyle(node).overflowY}`);
+  const moves = (node, side) => {
+    const before = node[side];
+    node[side] = before + 1;
+    if (node[side] === before) node[side] = before - 1;
+    const moved = node[side] !== before;
+    node[side] = before;
+    return moved;
+  };
+  // A list of options scrolls in the browser's own window, not in the panel.
+  const all = [...document.querySelectorAll('*')].filter((node) => node === root || !node.closest('select'));
+  const candidates = all.filter((node) => node === root || scrolls(node));
+  const main = document.querySelector('main');
+  const at = window.scrollY;
+  window.scrollTo(0, 0);
+  const { top } = main.getBoundingClientRect();
+  window.scrollTo(0, 1e6);
+  const { bottom } = main.getBoundingClientRect();
+  window.scrollTo(0, at);
+  return {
+    boxes: [...new Set(all.filter((node) => node !== root && scrolls(node)).map(name))],
+    moving: [...new Set(candidates.filter((node) => moves(node, 'scrollTop')).map(name))],
+    sideways: candidates.filter((node) => moves(node, 'scrollLeft')).map(name),
+    ends: top === 0 && bottom < window.innerHeight + 1,
+  };
+});
+const longText = `https://qrcode-ai.com/qr-code-scanner?${'section=7&'.repeat(200)}end`;
+const long = await open({ longText });
+await ready(long);
+const measureScrolling = async (what, height, moving) => {
+  for (const [theme, locale] of [['light', 'en-US'], ['dark', 'en-US'], ['light', 'ar-AE']]) {
+    await long.frame.evaluate((given) => { window.__host.setTheme(given.theme); window.__host.setLocale(given.locale); }, { theme, locale });
+    for (const width of [280, PANEL.width]) {
+      await long.page.evaluate((size) => Object.assign(document.querySelector('#panel').style, { width: `${size.width}px`, height: `${size.height}px` }), { width, height });
+      const measured = await scrolling(long.frame);
+      check(`scrolling: ${what}, ${width} x ${height}, ${theme}, ${locale}`, same(measured, { boxes: [], moving, sideways: [], ends: true }), JSON.stringify(measured));
+    }
+  }
+};
+await measureScrolling('a short panel', 320, ['html']);
+await measureScrolling('a tall panel', 1200, []);
+await long.chooseFile('sheet.png', barcodeSheet(numbers));
+await long.frame.fill('#expected', longText);
+await long.frame.click('#report summary');
+await long.frame.click('#compare-profiles summary');
+check('scrolling: 16 codes, a very long text and the report are longer than ten panels', await long.frame.evaluate((text) => document.querySelector('main').offsetHeight > 10 * window.innerHeight
+  && document.querySelector('#items .text').textContent === text && document.querySelector('#report-json').offsetHeight > window.innerHeight, longText));
+await measureScrolling('very long results', PANEL.height, ['html']);
+await long.context.close();
 
 // ------------------------------------------------------------------ a scan that times out
 const slow = await open({ timedOut: true });

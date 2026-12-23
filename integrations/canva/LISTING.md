@@ -8,7 +8,7 @@ Canva Developer Portal. Uploading a file and submitting it are the owner's steps
 | Version 3 | 0.1.5 | 21 December 2026: round the numbers of the full report |
 | Version 4 | 0.1.7 | 22 December 2026: separate the results with more space than within them |
 | Version 5 | 0.1.8 | 22 December 2026: one scroll area, plural forms for every count, light listing pictures |
-| Version 6 | 0.1.9 | Prepared, not submitted. [What changed](CHANGELOG.md) |
+| Version 6 | 0.1.9 | Sent on 22 December 2026, in review. [What changed](CHANGELOG.md) |
 
 A version that Canva has answered cannot be changed: create a new one in the portal.
 
@@ -93,7 +93,7 @@ their folder with `--shots`. Do not add headlines or a publisher logo. The scrip
 | Terms and conditions URL | `https://qrcode-ai-com.github.io/terms/` |
 | Privacy policy URL | `https://qrcode-ai-com.github.io/privacy/` |
 | Support URL | `https://qrcode-ai-com.github.io/support/` |
-| Company website URL | `https://qrcode-ai.com/` |
+| Company website URL | `https://qrcode-ai.com/en-US`. Version 6 holds the bare address, which redirects to it: change it in the next version |
 
 Verify all four pages without signing in. The three publisher pages must identify QR Barcode Scanner by name.
 
@@ -114,6 +114,16 @@ Test Fast, Frame and Full, open and close Full report, select a photo with no co
 Select several images, start a scan and choose Cancel scan.
 Vector graphics (SVG) are not selectable images for the app: the panel stays on the sample and says so.
 Repeat in a Canva Doc and check both themes.
+
+## After the approval
+
+- Canva translates the app, its name and its description for free, from `messages_en.json` and the
+  listing: [localization](https://www.canva.dev/docs/apps/localization/). Our own translations are
+  not accepted. When the portal shows the translated version, try it in two languages and release it.
+- The walkthrough video of version 6 shows an earlier panel. Record the 0.1.9 panel before the next
+  version: the sample with `STOCK-4827`, then one photograph, no sound needed.
+- Replace the sentences of the README and of the publisher pages that say the app waits for Canva by
+  the address of its page.
 
 ## The owner's steps, in order
 

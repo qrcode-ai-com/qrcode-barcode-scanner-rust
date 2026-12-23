@@ -11,7 +11,7 @@
 
 A Canva app that reads the QR codes and barcodes in an image of your design. Select an image, choose a profile and click Scan selected image: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.1 runs inside the app's panel, in your browser: the image is not sent to any other service, and a decoded link is never opened for you.
 
-Version 0.1.9 is the version prepared for the review at Canva, and [CHANGELOG.md](CHANGELOG.md) says what changed. Until Canva lists the app, you can run it from a build of this folder in your own Canva developer app, as shown below.
+Version 0.1.9 has been in review at Canva since 22 December 2026, and [CHANGELOG.md](CHANGELOG.md) says what changed. Until Canva lists the app, you can run it from a build of this folder in your own Canva developer app, as shown below.
 
 Follow the [English tutorial](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) or the [tutoriel en français](https://qrcode-ai-com.github.io/fr/scanner-qr-code-canva/) to scan the sample label and compare the product code.
 
@@ -119,7 +119,7 @@ Canva's policy for apps allows WebAssembly (`'wasm-unsafe-eval'`) but no worker 
 - It reads PNG, JPEG, WebP and GIF images. HEIC, AVIF and TIFF images are refused with a message. A vector graphic (SVG) does not count as an image in Canva's selection, so the panel cannot scan it: export it as a PNG first.
 - Images larger than 32 MB are refused. The first five selected images are read.
 - It reads the original image file, not the image as cropped or edited on the page, and not a video or a whole page.
-- Version 0.1.9 is tested in Playwright's Chromium under Canva's policy. Trying it in the Canva editor is the owner's step before submission.
+- Version 0.1.9 is tested in Playwright's Chromium under Canva's policy, and was tried in the Canva editor in both themes on 22 December 2026.
 
 ## How it works
 
