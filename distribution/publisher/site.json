@@ -1203,28 +1203,47 @@
   "pictures": {
     "assets/icon-96.png": {
       "from": "integrations/openclaw/assets/icon.png",
-      "size": [96, 96],
+      "size": [
+        96,
+        96
+      ],
       "made": "d2cb829ef1ddd015be385af7abc30f9ad91728ca65cb58025d749bf0a84b1df6"
     },
     "assets/apple-touch-icon.png": {
       "from": "integrations/openclaw/assets/icon.png",
-      "size": [180, 180],
+      "size": [
+        180,
+        180
+      ],
       "made": "617b56cf5ed12f8693add3961eec407eeb48e0cdd8eb53b4c84bdbb1ab3bb460"
     },
     "assets/card.jpg": {
       "from": "docs/assets/scenes/market.jpg",
-      "region": [0, 0.06, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.06,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "44120d5cae4ce4e928ff1f220ef338506b60bba5e3ffb523d17b3a1866ee1e75"
     },
     "assets/market.webp": {
       "from": "docs/assets/scenes/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "31188904c1eb4bd5466d9896ef95d7c9693d75b7a52623e219a1c6545a257224"
     },
     "assets/museum.webp": {
       "from": "docs/assets/scenes/museum.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "01eb2d39bd19532cbf0c3589d81af5787fe9d8043e10c4b54e015a169fdb683f"
     },
     "assets/scene-concert.webp": {
@@ -1235,486 +1254,909 @@
     },
     "assets/scene-drink.webp": {
       "from": "docs/assets/scenes/drink.jpg",
-      "size": [720, 480],
+      "size": [
+        720,
+        480
+      ],
       "made": "5cfc51b5b57b202b19663f7676e2ba0e16eed4ea9c7ee38707d6d1994fdc16f7"
     },
     "assets/scene-market.webp": {
       "from": "docs/assets/scenes/market.jpg",
-      "region": [0.36, 0.05, 0.64],
-      "size": [480, 320],
+      "region": [
+        0.36,
+        0.05,
+        0.64
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "88122b38dffc54229103ea6c55fd47742c79a9a3f72b38ddd3e88f1954c17136"
     },
     "assets/firefox.webp": {
       "from": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "433068bc3fb8205fa2fa893d27af7e8cc82c4e25b9c10244928fadfc0588c960"
     },
     "assets/joomla.webp": {
       "from": "integrations/joomla/listing-assets/module-visitor.png",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "b23d5df25ab237310fe480a60507f54d9fec7d7b917e0ed597ca6ad13cab4c2f"
     },
     "assets/wordpress.webp": {
       "from": "integrations/wordpress/directory-assets/screenshot-1.png",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "39118e821d2737e2ddb523d080d6f05f7207cfe6d29623677a587a0187269fc8"
     },
     "assets/canva-panel.webp": {
       "from": "docs/assets/canva/Canva-Orbit-Solar.webp",
-      "region": [0.0, 0.0, 0.98],
-      "size": [720, 450],
+      "region": [
+        0.0,
+        0.0,
+        0.98
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "fdc0c44f1599dd826ed792da63e2dd1015282867238ccc1146061c7f31503bfb"
     },
     "assets/adobe-express.webp": {
       "from": "integrations/adobe-express/listing/02-Melo.jpg",
-      "region": [0.06, 0, 0.94],
-      "size": [720, 450],
+      "region": [
+        0.06,
+        0,
+        0.94
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "a14db4dd9c9d05522ad1cc00237fd101e0233d4abfb783b4f885d671943037e9"
     },
     "assets/photoshop.webp": {
       "from": "integrations/photoshop-uxp/media/screenshot-light.png",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "da15d9842d5dcb9ab973a9fdaadbebd5ed8bf759083ca04f4ec9d0167a181d8c"
     },
     "assets/vscode.webp": {
       "from": "integrations/vscode/images/scan-result-light.png",
-      "region": [0.0, 0.0, 1.0],
-      "size": [720, 450],
+      "region": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "598dda3a0e4edad0c581bbacea605392f0511345f79c59eb9600d3ac75739c32"
     },
     "assets/obsidian.webp": {
       "from": "integrations/obsidian/media/scan-in-a-note.gif",
-      "region": [0.0, 0.0, 1.0],
-      "size": [720, 450],
+      "region": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "c497f08d97c56800fefd5f0ddfee4792216edc4a53790bcd6387d9c96a5becba"
     },
     "assets/jupyterlab.webp": {
       "from": "integrations/jupyterlab/media/scanner-panel.png",
-      "region": [0.0, 0.0, 1.0],
-      "size": [720, 450],
+      "region": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "d14edb20067b7359a69f080aefe8a98d0163da431a5ae2d7ed6c687a88a73e17"
     },
     "assets/napari.webp": {
       "from": "integrations/napari/media/napari-window.png",
-      "region": [0.111, 0.0, 0.888],
-      "size": [720, 450],
+      "region": [
+        0.111,
+        0.0,
+        0.888
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "d71877ea4b900b5321828b4e76d6b634d8ad8d1c32c72eb30ca1b96e32dcef5c"
     },
     "assets/comfyui.webp": {
       "from": "integrations/comfyui/media/check-a-qr-code.png",
-      "region": [0.301, 0.0, 0.696],
-      "size": [720, 450],
+      "region": [
+        0.301,
+        0.0,
+        0.696
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "08c7fc778cf34951cf1a665a31fa8b171a01a820a7c042a485480189dea7706d"
     },
     "assets/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "7288e6cac01176cc9ca988702ece001ac8ee301a8bc88a5c04d6cf4dea8944e6"
     },
     "assets/http.webp": {
       "from": "distribution/http/media/upload-page.webp",
-      "region": [0.0, 0.05, 1.0],
-      "size": [720, 450],
+      "region": [
+        0.0,
+        0.05,
+        1.0
+      ],
+      "size": [
+        720,
+        450
+      ],
       "made": "2596529f4880ec84cfadb9f7ecc867b2f37ffa7edaeaa64205ecde31de3a92a8"
     },
     "assets/card-fr.jpg": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [0, 0.16, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.16,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "3e336498e27bf72272e97182469477837b0dac04a5d32098b86b017dad30f4a7"
     },
     "assets/canva-guide-fr.jpg": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
+      "region": [
+        0,
+        0.12,
+        1
+      ],
+      "size": [
+        1200,
+        675
+      ],
       "made": "7814da011945ffaa4bed88a43acaa3634173cdfcc41813325f27e199eb924906"
     },
     "assets/fr/market.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "0fb0c3bf7a2bb3aee618e6bf073bc2686c323ead60bf0661db7bf5a77f794395"
     },
     "assets/fr/qr.webp": {
       "from": "docs/assets/scenes/fr/concert.jpg",
-      "size": [480, 320],
+      "size": [
+        480,
+        320
+      ],
       "made": "59e64923a262c17f8d9a26843fa43bd4f9814b34d2d47bff8a8fd30f36455f99"
     },
     "assets/fr/matrix.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [0.02, 0.645, 0.34],
-      "size": [480, 320],
+      "region": [
+        0.02,
+        0.645,
+        0.34
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "3309b4efd83eeb939edc91ba4a02a7e8ddc02970bec4856ff5986b5aa091c097"
     },
     "assets/fr/product.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [0.125, 0.0, 0.3],
-      "size": [480, 320],
+      "region": [
+        0.125,
+        0.0,
+        0.3
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "03a81ab3c2e81a61f6d888caf7d7621996c49bc37f0d4d121b781236ccec7be0"
     },
     "assets/fr/label.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
-      "size": [720, 480],
+      "region": [
+        0.05,
+        0.15,
+        0.74
+      ],
+      "size": [
+        720,
+        480
+      ],
       "made": "72c8a3d2d151faa0789b6c2302beb90243cd0f029dcf443cd26b73c66409a3e6"
     },
     "assets/fr/extension.webp": {
       "from": "integrations/browser-extension/listing/images/fr/screenshot-2-popup-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "35e08758b6be3427ee1315d15c20ba425b67dff86d77350126f7a110d26ccc20"
     },
     "assets/fr/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-fr.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "8462167c3d7d203b31c44bdd78de17b973a01d098af8ff92a9a65c70d2c1d7aa"
     },
     "assets/fr/parcel.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "ccb67ea78bd8853f7d7660cef232462228838e6af4d27db48bb41dc1ef95f67e"
     },
     "assets/fr/cafe.webp": {
       "from": "docs/assets/scenes/fr/cafe.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "7ee8a8d553560ede9063e7abc51444b313bc56fe4ac79830b29afdb1785d1f2e"
     },
     "assets/fr/report.webp": {
       "from": "integrations/browser-extension/listing/images/fr/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "c49dc17dde94414a7cb33e48ca7172521fe3189f9a42835616efbf634936e156"
     },
     "assets/card-de.jpg": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "region": [0, 0.16, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.16,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "2912fec4525e6f15800bdc982415bc001cfceb0fd7b5a150112188be3983e317"
     },
     "assets/canva-guide-de.jpg": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
+      "region": [
+        0,
+        0.12,
+        1
+      ],
+      "size": [
+        1200,
+        675
+      ],
       "made": "b38c3a503de7f44f03d1b4b444db5ca8bac827dcf17cf55b22ba9b362f51d76d"
     },
     "assets/de/market.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "57087edfe5a2c9aa351f72b0f3c9e74b6026f44fc6458c6ce92782db977c2ea7"
     },
     "assets/de/qr.webp": {
       "from": "docs/assets/scenes/de/concert.jpg",
-      "size": [480, 320],
+      "size": [
+        480,
+        320
+      ],
       "made": "addc3cd4f6cf57153e5295798aec32cf73cd85cce9b1a277061b3228a8e8c4b0"
     },
     "assets/de/matrix.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "region": [0.02, 0.645, 0.34],
-      "size": [480, 320],
+      "region": [
+        0.02,
+        0.645,
+        0.34
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "c992c42e27938be0384855e0917e0accb5c980250f010486e5d187d78644e6e9"
     },
     "assets/de/product.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "region": [0.125, 0.0, 0.3],
-      "size": [480, 320],
+      "region": [
+        0.125,
+        0.0,
+        0.3
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "cccf0968e6f42239081a2284cf247342ad11fc61fbf78eea779bc38a146aba0d"
     },
     "assets/de/label.webp": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
-      "size": [720, 480],
+      "region": [
+        0.05,
+        0.15,
+        0.74
+      ],
+      "size": [
+        720,
+        480
+      ],
       "made": "57efa04de4e990934bd85cfd74b3cba1f46df52ccbccc8ca48eab997577a74c0"
     },
     "assets/de/extension.webp": {
       "from": "integrations/browser-extension/listing/images/de/screenshot-2-popup-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "ec361031a40c1ede56efe94093aaca91fb98769f171cfa5f3ba6f941026f4aa7"
     },
     "assets/de/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-de.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "87cb7b0fb9b36f2b01e7b22a46c7982f35d19449044dcbaea715a893f0a39453"
     },
     "assets/de/parcel.webp": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "cc52086e79e1eefba2ffa0691a0b5f56e3838a93418a97c8e776b4d4d26a1b42"
     },
     "assets/de/cafe.webp": {
       "from": "docs/assets/scenes/de/cafe.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "e33d7b9340cdad745cba663b5cab0655d3da35d2a60c68bdee79a461fb91811e"
     },
     "assets/de/report.webp": {
       "from": "integrations/browser-extension/listing/images/de/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "1cd8857a8a96e970152cd1470f2aa636aefc5c11c98effce2ec2963a2c3df891"
     },
     "assets/card-es.jpg": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "region": [0, 0.16, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.16,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "a186b5e016d89c9339fad4b90a934f3169e76aa00b54d62f20bcc1ec40bf8952"
     },
     "assets/canva-guide-es.jpg": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
+      "region": [
+        0,
+        0.12,
+        1
+      ],
+      "size": [
+        1200,
+        675
+      ],
       "made": "c26d693fdc6a515ca5f9dcaf3c859cd5f573a0315f98073868a0ab499688fcd2"
     },
     "assets/es/market.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "21007a73d8af4a9e4743f45eb09ac39ec87f2fcd2e518ff98c9f5e07cd78c5d3"
     },
     "assets/es/qr.webp": {
       "from": "docs/assets/scenes/es/concert.jpg",
-      "size": [480, 320],
+      "size": [
+        480,
+        320
+      ],
       "made": "efc0b57ee34799c26fdf8b623445ac399926edc8d88493b764e1966e1533e84f"
     },
     "assets/es/matrix.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "region": [0.02, 0.645, 0.34],
-      "size": [480, 320],
+      "region": [
+        0.02,
+        0.645,
+        0.34
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "de1bdcf7942f2c685865cb43adfed531aa53ec8e54892b4deab1bbbf2afa393d"
     },
     "assets/es/product.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "region": [0.125, 0.0, 0.3],
-      "size": [480, 320],
+      "region": [
+        0.125,
+        0.0,
+        0.3
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "26ad2229fc9d3a8cc1e689da68a72cdc8c01645a2a63ed3c3e93aebf237f324d"
     },
     "assets/es/label.webp": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
-      "size": [720, 480],
+      "region": [
+        0.05,
+        0.15,
+        0.74
+      ],
+      "size": [
+        720,
+        480
+      ],
       "made": "948254c439e982321a33468b1ff4c5b5f28556087ed86d5cf2375f957c3b82ed"
     },
     "assets/es/extension.webp": {
       "from": "integrations/browser-extension/listing/images/es/screenshot-2-popup-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "15b5f8bc4743d3ee218aa5e8f55a79192921e1edd1afce7663d90f4ec489abd4"
     },
     "assets/es/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-es.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "7d027a87f783341a3c33d494ddbfcecc4c4c9ea1ed0464532d18f7c520fea142"
     },
     "assets/es/parcel.webp": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "9cc6a4cb567c437c23327efdae91af38a8453e5427b2c6e254da7d4d14ec6815"
     },
     "assets/es/cafe.webp": {
       "from": "docs/assets/scenes/es/cafe.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "ea2358297fc59471305543d2616839ccfc66cc199a34e47e7072baf75b2d1780"
     },
     "assets/es/report.webp": {
       "from": "integrations/browser-extension/listing/images/es/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "fbbbc21f52511bdcefaf3c58ae8a7718ddfcc8b1edfd0fa0723ddf0374bf4ae9"
     },
     "assets/card-pt-br.jpg": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "region": [0, 0.16, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.16,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "91110654b45e4e7a32352cc62a61d170b47e4a1fa27fb417c49f9f9a7af22c5d"
     },
     "assets/canva-guide-pt-br.jpg": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
+      "region": [
+        0,
+        0.12,
+        1
+      ],
+      "size": [
+        1200,
+        675
+      ],
       "made": "8456be7525e5817ad43e3e70a46ab08f67f6bb14f0b25a1dbb1d5e88058f7442"
     },
     "assets/pt-br/market.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "5fa5601a2e883c354ce77332b6cc345161b69019c17c88e8558b475c1d423742"
     },
     "assets/pt-br/qr.webp": {
       "from": "docs/assets/scenes/pt-br/concert.jpg",
-      "size": [480, 320],
+      "size": [
+        480,
+        320
+      ],
       "made": "26e091786d1b9d6957e6ce1bbf1a4102422468dc82c8da013ab927871912e0df"
     },
     "assets/pt-br/matrix.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "region": [0.02, 0.645, 0.34],
-      "size": [480, 320],
+      "region": [
+        0.02,
+        0.645,
+        0.34
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "a324df31093b9313da649a649abd0f3c9c3970f10d7c33112e2c118f99df4eda"
     },
     "assets/pt-br/product.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "region": [0.125, 0.0, 0.3],
-      "size": [480, 320],
+      "region": [
+        0.125,
+        0.0,
+        0.3
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "6b43a93b94e8c31eb52ca8e021bb592b63c450973836bb782b8f454bd06c5c25"
     },
     "assets/pt-br/label.webp": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
-      "size": [720, 480],
+      "region": [
+        0.05,
+        0.15,
+        0.74
+      ],
+      "size": [
+        720,
+        480
+      ],
       "made": "a486392abe4b2cc7a5e2a642fa7f82ff710dad7ab99b948c2e8ae6b8a4ea4d16"
     },
     "assets/pt-br/extension.webp": {
       "from": "integrations/browser-extension/listing/images/pt_BR/screenshot-2-popup-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "1208285c25c523dd2a32a673e52630b8744fd413998e40ecd44fa3616421b5d0"
     },
     "assets/pt-br/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-pt-BR.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "68fe215470cf8a7032b2f773dc638efdb689c0547ec4b826d37d1d4af7479952"
     },
     "assets/pt-br/parcel.webp": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "7661ca08b800e593fe8e100558e3a5f0627381b51faceb720fd55b69ed3ce6c7"
     },
     "assets/pt-br/cafe.webp": {
       "from": "docs/assets/scenes/pt-br/cafe.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "def66fed65ecfd3057ac7e14955a1f476e8093270c5a21a8290d5c3979c1188a"
     },
     "assets/pt-br/report.webp": {
       "from": "integrations/browser-extension/listing/images/pt_BR/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "140847b85bc08fe134d9d2618fb7fc8c719bdbfd9731cd01b6e768800f89c456"
     },
     "assets/card-it.jpg": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "region": [0, 0.16, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.16,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "ff29ebd3b6cd6d04725c6b591fc39a0cf3f2e865f072a0e98eaee187aa34f2aa"
     },
     "assets/canva-guide-it.jpg": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
+      "region": [
+        0,
+        0.12,
+        1
+      ],
+      "size": [
+        1200,
+        675
+      ],
       "made": "9ae9ba27e8676f59327f40d68721b8368951bd247faf64949b882735c5df0909"
     },
     "assets/it/market.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "90964363fb7811825fec53d28ee2783668e76d1fe3e127f827802e10f8538b26"
     },
     "assets/it/qr.webp": {
       "from": "docs/assets/scenes/it/concert.jpg",
-      "size": [480, 320],
+      "size": [
+        480,
+        320
+      ],
       "made": "1ba27be6c0ff0d90e3337b593278511b7335cdb7fdaebfb8a9f710c2d69b3da7"
     },
     "assets/it/matrix.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "region": [0.02, 0.645, 0.34],
-      "size": [480, 320],
+      "region": [
+        0.02,
+        0.645,
+        0.34
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "57b1613f565a0769bcbf757f318a21fa6b8b7b520bd7ccbda5124529788f1299"
     },
     "assets/it/product.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "region": [0.125, 0.0, 0.3],
-      "size": [480, 320],
+      "region": [
+        0.125,
+        0.0,
+        0.3
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "1ba2422e3142cad649b8566f1b863e0cb94dd1c94f8790b7b2f01f74faf14bdb"
     },
     "assets/it/label.webp": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
-      "size": [720, 480],
+      "region": [
+        0.05,
+        0.15,
+        0.74
+      ],
+      "size": [
+        720,
+        480
+      ],
       "made": "fd85269acd3b0facc6511d8b7e0e015158228dc9edbd2024baff0f43b83a5cd0"
     },
     "assets/it/extension.webp": {
       "from": "integrations/browser-extension/listing/images/it/screenshot-2-popup-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "d0d62d6bdd75813fca848172b27edf22ccb370e107ee38c67c12319e6e5fdc4a"
     },
     "assets/it/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-it.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "aed4ed7b6d15eb9fa2e64e602b04690e4dc512548ae49e63b8b9da04bbc016d9"
     },
     "assets/it/parcel.webp": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "391d76a59203da8fbf2bccf89e839b8088388fe70c98f84ec31b21efc3366770"
     },
     "assets/it/cafe.webp": {
       "from": "docs/assets/scenes/it/cafe.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "dac086319595b0f2e4fcd6cbb4691feb9b59862deda8237a8a020fe4f7ea55cf"
     },
     "assets/it/report.webp": {
       "from": "integrations/browser-extension/listing/images/it/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "459bb4e88281abe3d12dd8cd58ca0c008c5d5364835eadbc87f121cc64c5bd35"
     },
     "assets/card-ja.jpg": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "region": [0, 0.16, 1],
-      "size": [1200, 630],
+      "region": [
+        0,
+        0.16,
+        1
+      ],
+      "size": [
+        1200,
+        630
+      ],
       "made": "8c76ab153f3657ed1153a3258727c69dd62c67efa1b803854564c2437b5dc047"
     },
     "assets/canva-guide-ja.jpg": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
+      "region": [
+        0,
+        0.12,
+        1
+      ],
+      "size": [
+        1200,
+        675
+      ],
       "made": "4f22e796fdb0789837d9b3c88730c43bf089424593c9fbb7e0fa4b349586fd77"
     },
     "assets/ja/market.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "size": [1080, 720],
+      "size": [
+        1080,
+        720
+      ],
       "made": "92f7727e58ff01ec6c1e8d005e5c848d524ad973c97126a583740abefe72dc89"
     },
     "assets/ja/qr.webp": {
       "from": "docs/assets/scenes/ja/concert.jpg",
-      "size": [480, 320],
+      "size": [
+        480,
+        320
+      ],
       "made": "a0dddca84b25bd083bbc488d648280be5ffb1cafdfe291528d2afc4b0e52a753"
     },
     "assets/ja/matrix.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "region": [0.02, 0.645, 0.34],
-      "size": [480, 320],
+      "region": [
+        0.02,
+        0.645,
+        0.34
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "6f7ecc38083d7667d2e73a9a4cdb3b4b90403fcce36f9455f065d6befe3ed11b"
     },
     "assets/ja/product.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "region": [0.125, 0.0, 0.3],
-      "size": [480, 320],
+      "region": [
+        0.125,
+        0.0,
+        0.3
+      ],
+      "size": [
+        480,
+        320
+      ],
       "made": "8d7f1fb71d86cacc4bf5621a350029fa978a1b67035331b4fb3704d3d80446a3"
     },
     "assets/ja/label.webp": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
-      "size": [720, 480],
+      "region": [
+        0.05,
+        0.15,
+        0.74
+      ],
+      "size": [
+        720,
+        480
+      ],
       "made": "8149ed98506216db6a10b0001fd7eade4a9b69768ff7a074a2d7bb49f77de139"
     },
     "assets/ja/extension.webp": {
       "from": "integrations/browser-extension/listing/images/ja/screenshot-2-popup-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "967dc81925eff76fda8172606e301f2c22ee4653acd09ddd8e69a1236620260f"
     },
     "assets/ja/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-ja.webp",
-      "size": [720, 450],
+      "size": [
+        720,
+        450
+      ],
       "made": "d628c5958e8fd6b7af430e287641a0f6cfc04e1a2440517196004bc1e481be3f"
     },
     "assets/ja/parcel.webp": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "8c9c8a2cb63df48554190b76f760cef5d5c6280a6d1a282db979f7e4cb022f95"
     },
     "assets/ja/cafe.webp": {
       "from": "docs/assets/scenes/ja/cafe.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "1c455524012b8cee73708072d69fa228f308ff967dd2c62235c00c61dece67a0"
     },
     "assets/ja/report.webp": {
       "from": "integrations/browser-extension/listing/images/ja/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "9e31a5e51049dd4b877ee49d3cfb310500cc5ab0447f0350c8f77c1df5b0e485"
     },
     "assets/parcel.webp": {
       "from": "docs/assets/scenes/parcel.jpg",
-      "size": [960, 640],
+      "size": [
+        960,
+        640
+      ],
       "made": "1b6ddf8c6464b8ed1eb4e4ebe579d4676198f7677e2fd7b3e601ee98dfd8c09a"
     },
     "assets/report.webp": {
       "from": "integrations/browser-extension/listing/images/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
+      "size": [
+        1080,
+        675
+      ],
       "made": "d09568023ade665f26faa690ff8e8ed1fa15bc82052d951714c029a6c153a20a"
     }
   },
@@ -1916,7 +2358,6 @@
     "https://qrcode-ai.com/vi-VN/quet-ma-qr/docker": "QR Code AI guide in Vietnamese. HTTP 200 without a redirect, read on 23 December 2026",
     "https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
     "https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
-    "https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/": "The COPR project that serves the scanner to Fedora. HTTP 200, read on 23 December 2026",
     "https://qrcode-ai.com/th-TH": "QR Code AI home page in Thai. HTTP 200 without a redirect, read on 23 December 2026",
     "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94": "QR Code AI QR code scanner in Thai. HTTP 200 without a redirect, read on 23 December 2026",
     "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94": "QR Code AI barcode scanner in Thai. HTTP 200 without a redirect, read on 23 December 2026",
