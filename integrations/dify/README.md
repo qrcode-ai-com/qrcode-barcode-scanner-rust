@@ -11,21 +11,28 @@
 
 Read the QR codes and barcodes in an image from a Dify workflow or agent. The plugin adds one tool: give it the image a user uploads, and the next step gets the text of each code. It runs inside your Dify plugin runtime, with no model, no API key and no upload to another service.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+  </picture>
+</p>
+
 ## Install
 
 In Dify, open **Plugins › Marketplace**, search for **QR Code & Barcode Scanner** and select **Install**. It is on the [Dify Marketplace](https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner).
 
-Dify then installs the plugin's two dependencies from PyPI: dify_plugin 0.11.1 and the scanner engine, qrcode-barcode-scanner 0.14.0. The plugin asks for no credential.
+Dify then installs the plugin's two dependencies from PyPI: dify_plugin 0.11.1 and the scanner engine, qrcode-barcode-scanner 0.14.1. The plugin asks for no credential.
 
 ## Try it with a known result
 
 1. Create a workflow with an image file input, then add **Tools › QR Code & Barcode Scanner › Scan QR codes and barcodes**.
-2. Pass the file as **Image** and run the workflow with [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png), which holds a QR code and a Code 128 barcode.
+2. Pass the file as **Image** and run the workflow with [the photo above without its labels](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128.
 
 The tool answers:
 
 ```text
-Found 2 codes. qr_code: https://qrc-ai.com/76xMa; code128: STOCK-4827
+Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAID 14.50; ean13: 2400612002405; code128: 48120612
 ```
 
 To start from a finished workflow, use the [Uploaded Image QR and Barcode Reader](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07) template.
@@ -68,9 +75,36 @@ How do I read the QR codes and barcodes of an uploaded image in a Dify workflow?
 | `complete` | False when the time limit ended the scan early. A code may be missing, so raise the limit. |
 | `text` and `json` | The one-line summary, and the engine's full report with each format and position. |
 
-A broken file makes the tool fail with a code such as `[QRS-001]`, so a workflow can send it to its failure branch. The tool never opens a decoded link: treat the text as data, not as instructions.
+The tool never opens a decoded link: treat the text as data, not as instructions.
 
-The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) describe every field.
+The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx) and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) describe every field.
+
+## When nothing is found, and when the tool fails
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="100%">
+</p>
+
+This photo holds no code. The tool answers `No QR code or barcode found.`, `count` is 0, `complete` is true and the workflow goes on. Test `count` in an If/Else node to choose the next step.
+
+| What you see | What to do |
+| --- | --- |
+| `count` is 0, and you see a code in the picture | Set `profile` to `full`, or send a closer and sharper photo. The guide explains [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+| `complete` is false | The time limit ended the scan. Raise `budget_ms`, or set it to 0. |
+| `[QRS-001]` | The file is not an image, or it is broken. Send a PNG, JPEG, WebP or GIF file. |
+| `[QRS-002]` | The image has more than 4096 pixels on one side. Make it smaller. |
+
+An error stops the tool node, so a workflow can send it to its failure branch.
+
+## Questions
+
+**Do I need a model or an API key?** No. In a workflow the tool runs alone. In an agent, the agent's own model decides when to call it.
+
+**Can it read a PDF?** Not directly. Turn the page into an image first, then pass that image.
+
+**Can it make a QR code?** No, it only reads. Make one with the generators linked above.
+
+**Does it work on a self-hosted Dify?** Yes. Install it from the Marketplace, or [from a package you build](#install-without-the-marketplace).
 
 ## Guides, and scanning without Dify
 
@@ -115,6 +149,7 @@ Install the `.difypkg` file under **Plugins › Install plugin › Local package
 
 ## What changed
 
+- **0.1.6**: engine 0.14.1. The plugin speaks English, Chinese, Japanese and Portuguese. The tool, its inputs and its outputs are the same.
 - **0.1.5**: engine 0.14.0. The tool, its inputs and its outputs are the same.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
@@ -131,7 +166,7 @@ The tests load the plugin with the Dify SDK and call the tool with files served 
 
 ## Licensing
 
-The plugin's own source is under the MIT License, in [LICENSE](LICENSE). It installs the engine `qrcode-barcode-scanner` 0.14.0 from PyPI as a separate package under `MIT AND Apache-2.0`, whose wheel carries `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`.
+The plugin's own source is under the MIT License, in [LICENSE](LICENSE). It installs the engine `qrcode-barcode-scanner` 0.14.1 from PyPI as a separate package under `MIT AND Apache-2.0`, whose wheel carries `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
