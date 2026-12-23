@@ -6,7 +6,16 @@ myst:
 
 # Read a QR code from an image in Python
 
-Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan()`. This sample is the Wi-Fi card of a cafe:
+Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan()`. This sample is the Wi-Fi card of a cafe.
+
+```{image} images/photo-wifi-card.webp
+:alt: An orange card with a QR code for the Wi-Fi of a cafe, standing on a sunny table beside an orange flower, a cup of coffee and a croissant
+:class: photo
+:width: 1200
+:height: 800
+```
+
+Install the scanner and download the photo:
 
 ```sh
 python -m pip install qrcode-barcode-scanner
@@ -41,7 +50,15 @@ print(wifi["kind"], "|", wifi["ssid"], "|", wifi["password"], "|", wifi["securit
 wifi | Cafe Guest | flat-white-26 | WPA
 ```
 
-You can make a card like this for your own network with the [Wi-Fi QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/wifi). A contact card works the same way:
+You can make a card like this for your own network with the [Wi-Fi QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/wifi). A contact card works the same way.
+
+```{image} images/photo-contact-card.webp
+:alt: A name badge in a clear holder on a green wall, with the name Nina Fiore and a dark green QR code
+:class: photo
+:width: 1200
+:height: 800
+:loading: lazy
+```
 
 ```sh
 curl -fsSL -o contact-card.jpg \
@@ -81,7 +98,15 @@ The other kinds are `url`, `email`, `sms`, `tel`, `geo`, `me_card`, `v_card`, `v
 :loading: lazy
 ```
 
-Each printed copy of a code is one entry in `occurrences`, with points in the pixels of the original image. This sample shows a badge and a box with the same QR code, and a Code 128 barcode on the box:
+Each printed copy of a code is one entry in `occurrences`, with points in the pixels of the original image. This sample shows a badge and a box with the same QR code, and a Code 128 barcode on the box.
+
+```{image} images/photo-badge-and-box.webp
+:alt: A violet event badge and an orange welcome box on a lilac table. Both carry the same QR code, and the box also has a Code 128 barcode
+:class: photo
+:width: 1200
+:height: 800
+:loading: lazy
+```
 
 ```sh
 curl -fsSL -o badge-and-box.jpg \
