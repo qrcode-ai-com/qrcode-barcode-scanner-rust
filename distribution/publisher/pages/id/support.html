@@ -1,0 +1,126 @@
+<h1>Cara scan QR code dan barcode dari gambar</h1>
+<p class="lead">Cara scan QR code dari gambar sebenarnya sederhana: kodenya harus tajam, utuh, dan punya ruang
+kosong di sekelilingnya. Halaman ini menjelaskan apa yang bisa dilakukan saat kode tidak terbaca atau muncul
+pesan error, dan di mana Anda bisa <a href="#issues">bertanya</a>.</p>
+
+<h2 id="image-files">Format dan ukuran gambar</h2>
+<p>Pemindai membaca file PNG, JPEG, WebP, dan GIF. Setiap alat punya batasnya sendiri:</p>
+<ul>
+<li><strong>Ekstensi browser:</strong> 32 MB per gambar.</li>
+<li><strong>Adobe Express:</strong> 32 MB per file, 10.000 piksel per sisi, dan 64 megapiksel.</li>
+<li><strong>Photoshop:</strong> 32 MiB per file. Di atas 16.777.216 piksel, plugin membaca versi dokumen atau
+seleksi yang diperkecil.</li>
+<li><strong>Canva:</strong> aplikasinya membaca file asli, sebelum dipotong atau diberi filter.</li>
+</ul>
+<p>Jika file terlalu besar, ekspor satu label saja setiap kali.</p>
+
+<h2 id="several-codes">Beberapa kode dalam satu gambar</h2>
+<p>Pemindai menampilkan semua kode yang ditemukannya, masing-masing dengan format dan teksnya. Tidak ada yang
+perlu diatur.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Ekstensi browser membaca lima kode dari foto meja pasar: QR code, <span class="whole">EAN-13</span>, Data
+Matrix, Code 128, dan Aztec.</p>
+</figcaption>
+</figure>
+<p>Kalau hanya perlu satu kode, potong gambar di sekelilingnya sebelum scan. Di Photoshop, cukup buat
+seleksi.</p>
+
+<h2 id="scan-tips">Tidak ada kode yang ditemukan</h2>
+<ol>
+<li><strong>Pakai gambar yang lebih tajam.</strong> Kode yang terlalu kecil, buram, atau terlalu terkompresi
+kehilangan detailnya. Gunakan file asli, bukan tangkapan layar.</li>
+<li><strong>Sisakan ruang kosong.</strong> Area di sekeliling kode harus polos, tanpa teks atau garis
+tepi.</li>
+<li><strong>Pilih mode yang paling lengkap:</strong> “Teliti” di ekstensi, <strong lang="en">Full</strong> di
+panel Canva, Adobe Express, dan Photoshop. “Cepat” (<strong lang="en">Fast</strong>) cocok untuk gambar yang
+tajam, “Tercepat” (<strong lang="en">Frame</strong>) untuk kode besar yang terlihat jelas.</li>
+<li><strong>Coba file hasil ekspor.</strong> Pantulan cahaya, bayangan, atau elemen yang menutupi kode bisa
+membuatnya tidak terbaca.</li>
+<li><strong>Bandingkan dengan contoh yang pasti berhasil:</strong>
+<a href="/id/instal-scan-barcode-qr/#first-scan">foto paket</a> berisi dua kode yang sudah diketahui.</li>
+</ol>
+
+<h2 id="text">Teks yang terbaca berbeda dari yang seharusnya</h2>
+<p>Perbandingan memperhitungkan huruf besar, spasi, dan karakter yang tidak terlihat: <code>STOCK-4827</code>
+berbeda dari <code>stock-4827</code>. Alamat web ditampilkan sebagai teks, jadi baca dulu sebelum membukanya.
+Tidak ada panel yang membuka tautan sendiri.</p>
+
+<h2 id="errors">Pesan error</h2>
+<dl>
+<dt>“Tidak ada kode yang ditemukan.”</dt>
+<dd>Gambarnya sudah dibaca, tetapi tidak ada kode di dalamnya. Ikuti <a href="#scan-tips">tips di
+atas</a>.</dd>
+<dt>“Pemindaian belum selesai. Coba mode Teliti.”</dt>
+<dd>Waktu untuk mode ini sudah habis. Pilih “Teliti” atau potong gambar sampai tersisa area kodenya.</dd>
+<dt>“Ukuran gambar melebihi 32 MB.”</dt>
+<dd>Ekspor gambar yang lebih ringan, atau hanya bagian yang memuat kodenya.</dd>
+<dt>“Izinkan akses ke gambar di situs ini atau simpan gambar lalu letakkan di sini.”</dt>
+<dd>Situs itu tidak mengizinkan ekstensi mengambil gambarnya. Simpan gambarnya, lalu letakkan di jendela
+ekstensi.</dd>
+<dt><code>qrscan</code> berakhir dengan kode 1 atau 2</dt>
+<dd>0: setidaknya satu kode ditemukan. 1: tidak ada kode di gambar. 2: file tidak ditemukan, rusak, atau bukan
+gambar yang didukung. Pesan di terminal, dalam bahasa Inggris, menjelaskan sebabnya.</dd>
+</dl>
+
+<h2 id="canva">Di Canva</h2>
+<p>Jika tombol scan tidak muncul, pilih satu gambar PNG atau JPEG saja. Aplikasinya sedang ditinjau Canva dan
+tombolnya untuk sementara berbahasa Inggris. <a href="/canva-qr-barcode-scanner/" hreflang="en">Panduan
+Canva</a> (bahasa Inggris) menunjukkan setiap langkahnya.</p>
+
+<h2 id="adobe-express">Di Adobe Express</h2>
+<p>Add-on ini sedang ditinjau Adobe. Jika Anda sudah punya akses, buka sebuah desain, pilih menu add-on, lalu
+<strong lang="en">QR Code Barcode Scanner</strong>. Panel mengikuti bahasa Adobe Express bila bahasa itu
+tersedia.</p>
+<ol>
+<li>Untuk memeriksa label atau tautan, ketik nilai persisnya di “Teks yang diharapkan”.</li>
+<li>Pilih “Pindai halaman ini” atau “Pindai 20 halaman pertama”. Mulai halaman 21, buka dan scan setiap
+halaman satu per satu.</li>
+<li>Baca format dan teks di bawah setiap halaman. Jika ada kode yang terlewat setelah scan banyak halaman,
+buka halamannya dan scan sendiri: Adobe Express kadang memberikan gambar yang kurang tajam untuk halaman yang
+belum pernah dibuka.</li>
+</ol>
+<p>Pemindai melihat desain seperti yang tampil di layar. Untuk kode yang sangat kecil atau tertutup, gunakan
+“Pilih gambar” dengan file aslinya.</p>
+
+<h2 id="photoshop">Di Photoshop</h2>
+<p>Plugin ini masih dalam pengembangan, panelnya berbahasa Inggris, dan membutuhkan Photoshop 25.0 atau yang
+lebih baru.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> membaca semua layer yang terlihat sekaligus, tanpa mengubah
+dokumen.</li>
+<li><strong lang="en">Scan the selection</strong> hanya membaca area yang dipilih. Untuk bentuk bebas, plugin
+membaca persegi panjang yang mengelilinginya.</li>
+<li>Bandingkan setiap hasil dengan <strong lang="en">Expected text</strong>. Untuk sampul buku, ketik ISBN
+tanpa tanda hubung: barcode-nya hanya berisi 13 angka.</li>
+</ol>
+
+<h2 id="online">Membaca atau membuat kode online</h2>
+<p>Halaman-halaman situs QR Code AI ini berbahasa Indonesia dan tidak perlu instalasi.</p>
+<ul>
+<li>Membaca kode lewat kamera atau dari gambar: <a href="https://qrcode-ai.com/id-ID/scan-qr-code">scan QR
+code</a> dan <a href="https://qrcode-ai.com/id-ID/scan-barcode">scan barcode</a></li>
+<li>Membaca kode dengan ponsel: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/app">aplikasi untuk QR
+code</a> dan <a href="https://qrcode-ai.com/id-ID/scan-barcode/app">aplikasi untuk barcode</a></li>
+<li>Membuat kode uji: <a href="https://qrcode-ai.com/id-ID/buat-qr-code">pembuat QR code</a> dan
+<a href="https://qrcode-ai.com/id-ID/generator-barcode-batang">generator barcode batang</a></li>
+<li>Mengikuti panduan bergambar: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/integrations">integrasi QR
+code</a> dan <a href="https://qrcode-ai.com/id-ID/scan-barcode/integrations">integrasi barcode</a></li>
+</ul>
+
+<h2 id="issues">Mengajukan pertanyaan atau melaporkan masalah</h2>
+<p>Buka tiket di
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">halaman pertanyaan
+pemindai</a> di GitHub (bahasa Inggris), setelah memastikan topiknya belum pernah dibahas. Sebutkan alat atau
+paket beserta versinya, sistem Anda, hasil yang Anda harapkan, dan apa yang terjadi.</p>
+<p>Tiket bersifat publik. Lampirkan gambar uji dengan data rekaan, dan hapus informasi pribadi dari tangkapan
+layar, nama file, dan laporan scan.</p>
+
+<h2 id="security">Melaporkan celah keamanan</h2>
+<p>Jangan membahasnya di tiket publik. Ikuti
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">kebijakan
+keamanan</a> (bahasa Inggris), yang menjelaskan cara mengirimkannya secara pribadi.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

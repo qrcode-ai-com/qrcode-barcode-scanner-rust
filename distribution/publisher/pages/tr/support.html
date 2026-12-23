@@ -1,0 +1,123 @@
+<h1>QR kod okutma: görseldeki kodlar için yardım</h1>
+<p class="lead">Görselden QR kod okutma için kodun net, eksiksiz ve çevresinde boşluk olması gerekir. Bu
+sayfa, bir kod okunmadığında ya da bir mesaj göründüğünde ne yapacağınızı ve nereye <a href="#issues">soru
+sorabileceğinizi</a> anlatır.</p>
+
+<h2 id="image-files">Görsel biçimleri ve boyutları</h2>
+<p>Okuyucu PNG, JPEG, WebP ve GIF dosyalarını okur. Her aracın kendi sınırı vardır:</p>
+<ul>
+<li><strong>Tarayıcı eklentisi:</strong> görsel başına 32 MB.</li>
+<li><strong>Adobe Express:</strong> dosya başına 32 MB, kenar başına 10.000 piksel ve 64 megapiksel.</li>
+<li><strong>Photoshop:</strong> dosya başına 32 MiB. 16.777.216 pikselin üzerinde eklenti, belgenin ya da
+seçimin küçültülmüş bir önizlemesini okur.</li>
+<li><strong>Canva:</strong> uygulama, kırpma ve filtrelerden önceki özgün dosyayı okur.</li>
+</ul>
+<p>Dosya çok büyükse her seferinde tek bir etiketi dışa aktarın.</p>
+
+<h2 id="several-codes">Aynı görselde birden çok kod</h2>
+<p>Okuyucu bulduğu tüm kodları, her birinin biçimi ve metniyle birlikte gösterir. Ayar yapmanız gerekmez.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Tarayıcı eklentisi, pazar tezgâhı fotoğrafında beş kod okudu: bir QR kod, bir
+<span class="whole">EAN-13</span>, bir Data Matrix, bir Code 128 ve bir Aztec kodu.</p>
+</figcaption>
+</figure>
+<p>Yalnızca bir kodu okumak için görseli taramadan önce o kodun çevresinden kırpın. Photoshop’ta seçim yapmak
+yeterlidir.</p>
+
+<h2 id="scan-tips">Hiç kod bulunamadı</h2>
+<ol>
+<li><strong>Daha net bir görsel kullanın.</strong> Çok küçük, bulanık ya da fazla sıkıştırılmış bir kod
+ayrıntılarını kaybeder. Ekran görüntüsü yerine özgün dosyayı kullanın.</li>
+<li><strong>Kenar boşluğu bırakın.</strong> Kodun çevresinde, yazı ve çerçeve olmayan boş bir alan
+kalsın.</li>
+<li><strong>En kapsamlı okumayı seçin:</strong> eklentide “Ayrıntılı”; Canva, Adobe Express ve Photoshop
+panellerinde <strong lang="en">Full</strong>. “Hızlı” (<strong lang="en">Fast</strong>) net görsellere, “En
+hızlı” (<strong lang="en">Frame</strong>) büyük ve iyi görünen kodlara uygundur.</li>
+<li><strong>Dışa aktarılan dosyayı deneyin.</strong> Bir parlama, gölge ya da kodun üzerine gelen bir öge kodu
+okunmaz hâle getirebilir.</li>
+<li><strong>Çalışan bir örnekle karşılaştırın:</strong> <a href="/tr/barkod-okuyucu-kurulumu/#first-scan">koli
+fotoğrafında</a> içeriği bilinen iki kod var.</li>
+</ol>
+
+<h2 id="text">Okunan metin beklenenden farklı</h2>
+<p>Karşılaştırmada büyük harfler, boşluklar ve görünmeyen karakterler de sayılır: <code>STOCK-4827</code> ile
+<code>stock-4827</code> farklıdır. Web adresi metin olarak görünür; açmadan önce okuyun. Hiçbir panel bir
+bağlantıyı kendiliğinden açmaz.</p>
+
+<h2 id="errors">Hata mesajları</h2>
+<dl>
+<dt>“Kod bulunamadı.”</dt>
+<dd>Görsel okundu, ancak içinde kod bulunamadı. <a href="#scan-tips">Yukarıdaki ipuçlarını</a> izleyin.</dd>
+<dt>“Tarama tamamlanamadı. Ayrıntılı modu deneyin.”</dt>
+<dd>Bu mod için ayrılan süre doldu. “Ayrıntılı” modunu seçin ya da görseli kodun bulunduğu alana göre
+kırpın.</dd>
+<dt>“Görsel 32 MB’tan büyük.”</dt>
+<dd>Daha küçük bir görseli ya da yalnızca kodun bulunduğu bölümü dışa aktarın.</dd>
+<dt>“Bu sitedeki görsellere erişime izin verin veya görseli kaydedip buraya sürükleyin.”</dt>
+<dd>Site, eklentinin görseli almasına izin vermiyor. Görseli kaydedin, sonra eklenti penceresine
+sürükleyin.</dd>
+<dt><code>qrscan</code> 1 veya 2 koduyla sonlanıyor</dt>
+<dd>0: en az bir kod bulundu. 1: görselde kod yok. 2: dosya bulunamadı, bozuk ya da desteklenen bir görsel
+değil. Nedenini terminaldeki İngilizce mesaj açıklar.</dd>
+</dl>
+
+<h2 id="canva">Canva’da</h2>
+<p>Tarama düğmesi görünmüyorsa tek bir PNG ya da JPEG görseli seçin. Uygulama Canva’nın incelemesinde ve
+düğmeleri şimdilik İngilizce. <a href="/canva-qr-barcode-scanner/" hreflang="en">Canva kılavuzu</a>
+(İngilizce) her adımı gösterir.</p>
+
+<h2 id="adobe-express">Adobe Express’te</h2>
+<p>Eklenti Adobe’nin incelemesinde. Erişiminiz varsa bir tasarım açın, eklentiler bölümüne girin ve
+<strong lang="en">QR Code Barcode Scanner</strong> eklentisini seçin. Panel, desteklenen bir dilse Adobe
+Express’in dilinde açılır.</p>
+<ol>
+<li>Bir etiketi ya da bağlantıyı kontrol etmek için tam değerini “Beklenen metin” alanına yazın.</li>
+<li>“Bu sayfayı tara” ya da “İlk 20 sayfayı tara” seçeneğini seçin. 21. sayfadan itibaren her sayfayı açıp tek
+tek tarayın.</li>
+<li>Her sayfanın altındaki biçimi ve metni okuyun. Toplu taramadan sonra bir kod eksikse o sayfayı açıp ayrıca
+tarayın: Adobe Express, henüz açılmamış bir sayfanın daha az net bir görüntüsünü verebilir.</li>
+</ol>
+<p>Okuyucu tasarımı ekranda göründüğü gibi görür. Çok küçük ya da üstü kapalı bir kod için özgün dosyayla
+“Görüntü dosyasını tara” seçeneğini kullanın.</p>
+
+<h2 id="photoshop">Photoshop’ta</h2>
+<p>Eklenti geliştirme aşamasında ve Photoshop 25.0 ya da daha yeni bir sürüm gerektirir.</p>
+<ol>
+<li>“Belgeyi tara”, görünen katmanları birlikte okur ve belgeyi değiştirmez.</li>
+<li>“Seçimi tara” yalnızca seçili alanı okur. Serbest biçimli bir seçimde, onu çevreleyen dikdörtgeni
+okur.</li>
+<li>Her sonucu “Beklenen metin” ile karşılaştırın. Kitap kapağı için ISBN’yi tiresiz yazın: barkodda yalnızca
+13 rakam vardır.</li>
+</ol>
+
+<h2 id="online">Çevrimiçi kod okuma ve oluşturma</h2>
+<p>QR Code AI sitesinin bu sayfaları Türkçedir ve kurulum gerektirmez.</p>
+<ul>
+<li>Kamerayla ya da görselden okumak için: <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu">QR kod
+okuyucu</a> ve <a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu">barkod okuyucu</a></li>
+<li>Telefonla okumak için: <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app">QR kod uygulaması</a> ve
+<a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/app">barkod uygulaması</a></li>
+<li>Deneme kodu hazırlamak için: <a href="https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma">QR kod
+oluşturma</a> ve <a href="https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma">barkod oluşturma</a></li>
+<li>Resimli kılavuzlar: <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations">QR kod
+entegrasyonları</a> ve <a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations">barkod
+entegrasyonları</a></li>
+</ul>
+
+<h2 id="issues">Soru sorma ve sorun bildirme</h2>
+<p>Önce konunun daha önce açılıp açılmadığına bakın, sonra GitHub’daki
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">okuyucunun soru
+sayfasında</a> (İngilizce) bir kayıt açın. Aracı ya da paketi ve sürümünü, sisteminizi, ne beklediğinizi ve ne
+olduğunu yazın.</p>
+<p>Kayıtlar herkese açıktır. Uydurma verilerle hazırlanmış bir deneme görseli ekleyin; ekran görüntülerinden,
+dosya adlarından ve tarama raporlarından özel bilgileri çıkarın.</p>
+
+<h2 id="security">Güvenlik açığı bildirme</h2>
+<p>Bunu herkese açık bir kayıtta yazmayın. Özel olarak nasıl ileteceğinizi açıklayan
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">güvenlik
+politikasını</a> (İngilizce) izleyin.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

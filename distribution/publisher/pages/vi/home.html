@@ -1,0 +1,329 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Quét mã QR và mã vạch, miễn phí và mã nguồn mở</h1>
+<p class="lead">Quét mã QR và mã vạch từ ảnh, ảnh chụp màn hình hoặc nhãn, rồi xem định dạng và nội dung chính
+xác của từng mã. Trình quét này miễn phí, chạy được trong trình duyệt và cả trong ứng dụng của bạn.</p>
+<p class="actions"><a class="action" href="/vi/cai-dat-quet-ma-qr/">Cài đặt trình quét</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Không cần tài khoản. Bộ đọc mã hoạt động ngoại tuyến, và ảnh bạn mở trong bản thử vẫn nằm trên
+thiết bị của bạn.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Phiên bản 0.14.1 đọc được năm mã trong ảnh này:</p>
+<dl>
+<dt>Mã QR</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Các loại mã QR và mã vạch đọc được</h2>
+<p>Một lần quét có thể cho ra nhiều mã với định dạng khác nhau. Mã bị hỏng hoặc bị nghiêng dễ đọc hay khó đọc
+còn tùy vào định dạng.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>Mã QR</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Trong ảnh này: Mã QR, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Mã ma trận và mã xếp chồng</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Trong ảnh này: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Mã vạch sản phẩm</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Trong ảnh này: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Các mã vạch khác</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Trong ảnh này: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Thêm trình quét vào công cụ bạn đang dùng</h2>
+<p>Tất cả công cụ dưới đây dùng chung một bộ đọc mã. Trang <a href="/privacy/" hreflang="en">Quyền riêng
+tư</a> (tiếng Anh) cho biết mỗi công cụ đọc, lưu và gửi những gì.</p>
+
+<h3 id="browser">Trong trình duyệt và trên trang web của bạn</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Tiện ích trình duyệt</h4>
+<p>Nhấp chuột phải vào ảnh rồi chọn “Quét ảnh này”. Bạn thấy nội dung của từng mã trước khi mở bất kỳ liên kết
+nào. Tiện ích đã có cho Firefox. Phiên bản Chrome và Edge chưa có trên cửa hàng.</p>
+<p class="links"><a href="https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/">Thêm vào
+Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Plugin WordPress</h4>
+<p>Thêm trình quét vào một trang bằng khối hoặc shortcode. Khách truy cập chọn ảnh hoặc chụp ảnh mới.</p>
+<p class="links"><a href="https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>mô tả bằng tiếng Anh</span></p>
+</li>
+<li>
+<h4>Mô-đun Joomla</h4>
+<p>Vẫn trình quét đó, đặt ở một vị trí mô-đun trong giao diện Joomla của bạn.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">Trong công cụ thiết kế, trước khi in</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner cho Canva</h4>
+<p>Chọn ảnh nhãn trong thiết kế rồi so sánh các mã với giá trị đúng.</p>
+<p class="links"><span class="soon">Canva đang xét duyệt</span>
+<a href="/canva-qr-barcode-scanner/" hreflang="en">Hướng dẫn từng bước</a> <span>bằng tiếng Anh</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Tiện ích bổ sung cho Adobe Express</h4>
+<p>Đọc các mã trên một trang thiết kế, hoặc trên 20 trang đầu.</p>
+<p class="links"><span class="soon">Adobe đang xét duyệt</span>
+<a href="/vi/tro-giup-quet-ma-qr/#adobe-express">Cách sử dụng</a></p>
+</li>
+<li>
+<h4>Plugin Photoshop</h4>
+<p>Kiểm tra mọi mã trong tài liệu, hoặc chỉ các mã trong vùng bạn chọn.</p>
+<p class="links"><span class="soon">Đang phát triển</span> <a href="/vi/tro-giup-quet-ma-qr/#photoshop">Cách
+sử dụng</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Trong trình soạn thảo mã hoặc notebook</h3>
+<ul class="rows">
+<li>
+<h4>Tiện ích mở rộng VS Code</h4>
+<p>Nhấp chuột phải vào ảnh trong dự án để đọc mã và sao chép nội dung.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Plugin Obsidian</h4>
+<p>Đọc mã trong ảnh ở kho ghi chú và chèn nội dung vào ghi chú.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Tiện ích mở rộng JupyterLab</h4>
+<p>Nhấp chuột phải vào ảnh trong danh sách tệp. Mọi việc diễn ra ngay trong thẻ trình duyệt.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Plugin napari</h4>
+<p>Khoanh từng mã trên lớp ảnh và hiển thị nội dung của mã.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Node ComfyUI</h4>
+<p>Kiểm tra xem ảnh được tạo ra còn chứa đúng liên kết hoặc đúng số hay không.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Với tác nhân AI</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>Máy chủ MCP</h4>
+<p>Trợ lý AI của bạn đọc các mã trong ảnh lưu trên máy tính của bạn.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Skill cho tác nhân lập trình</h4>
+<p>Dạy tác nhân quét ảnh trước khi dùng nội dung của mã.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Plugin cho Claude Code
+và Codex</a></p>
+</li>
+<li>
+<h4>Plugin OpenClaw</h4>
+<p>Đọc mã trong ảnh, ảnh chụp màn hình hoặc hóa đơn được gửi vào cuộc trò chuyện.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw trên
+ClawHub</a></p>
+</li>
+<li>
+<h4>Plugin Dify</h4>
+<p>Công cụ cho quy trình và tác nhân Dify: đưa ảnh vào, nhận lại nội dung các mã.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Gói Pi</h4>
+<p>Đọc các mã trong ảnh ngay từ tác nhân lập trình Pi.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi trên npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Thư viện Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Trong quy trình tự động</h3>
+<ul class="rows">
+<li>
+<h4>Dịch vụ HTTP tự lưu trữ</h4>
+<p>Một máy chủ nhỏ: bạn gửi ảnh, máy chủ trả về báo cáo JSON.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Image
+container</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Đọc các ảnh trong kho mã và báo lỗi nếu thiếu nội dung cần có.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Node n8n</h4>
+<p>Đọc các mã trong ảnh của quy trình, trên máy chủ n8n của riêng bạn.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n trên
+npm</a></p>
+</li>
+<li>
+<h4>Node cho Node-RED</h4>
+<p>Đọc tệp ảnh hoặc dữ liệu byte của ảnh trên máy đang chạy Node-RED.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Piece Activepieces</h4>
+<p>Thêm bước đọc ảnh vào các luồng của bạn.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+trên npm</a></p>
+</li>
+<li>
+<h4>Actor Apify</h4>
+<p>Quét hàng loạt địa chỉ ảnh hoặc tệp ảnh, mỗi ảnh một kết quả.</p>
+<p class="links"><span>Tiếng Anh:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Các tích hợp cho Raycast, Zapier, Make và Replicate chưa có trên cửa hàng của họ.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">Mã
+nguồn</a> đã được công khai, kèm hướng dẫn bằng tiếng Anh.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Đọc mã vạch ngay trong mã của bạn</h2>
+<div class="code">
+<div>
+<p>Các gói chứa chính bộ đọc mã, nên ứng dụng của bạn đọc ảnh mà không cần gọi máy chủ.</p>
+<p>Ví dụ này viết bằng Python. Hãy lưu <a href="{{parcel.original}}">ảnh gói hàng này</a> cạnh tệp mã. Nhãn có
+một mã QR và một mã vạch Code 128, và ví dụ in ra một dòng cho mỗi mã.</p>
+<p>Tài liệu Python nằm trên <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Có thêm hai trang
+bằng tiếng Anh:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust trên
+docs.rs</a> và <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">chương trình
+đầu tiên cho từng ngôn ngữ</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Ví dụ bằng Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript trong trình duyệt</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Dòng lệnh trên macOS và Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Dòng lệnh trên Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker và các gói Linux có trên
+<a href="/vi/cai-dat-quet-ma-qr/">trang cài đặt</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Câu hỏi thường gặp</h2>
+<dl class="questions">
+<div><dt>Làm sao để quét mã QR trong một bức ảnh?</dt>
+<dd>Trong Firefox, nhấp chuột phải vào ảnh và chọn “Quét ảnh này”. Trong terminal, gõ <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>Ảnh của tôi có bị gửi đi đâu không?</dt>
+<dd>Bộ đọc mã không gửi gì cả. Một số tích hợp chạy trên máy chủ do bạn chọn, như Apify hoặc dịch vụ HTTP của
+riêng bạn. <a href="/privacy/#integrations" hreflang="en">Ghi chú về quyền riêng tư</a> (tiếng Anh) nêu rõ
+những tích hợp nào.</dd></div>
+<div><dt>Trình quét có tự mở liên kết trong mã QR không?</dt>
+<dd>Không. Bạn thấy địa chỉ dưới dạng văn bản, và liên kết chỉ mở khi bạn quyết định mở.</dd></div>
+<div><dt>Có thể đọc những loại ảnh nào?</dt>
+<dd>PNG, JPEG, WebP và GIF. Nếu có mã không tìm thấy, hãy xem <a href="/vi/tro-giup-quet-ma-qr/#scan-tips">mẹo
+quét mã</a>.</dd></div>
+<div><dt>Có cần kết nối internet không?</dt>
+<dd>Không cần để đọc mã. Bộ đọc nằm sẵn trong gói bạn đã cài và hoạt động ngoại tuyến.</dd></div>
+<div><dt>Tôi có thể dùng trong sản phẩm thương mại không?</dt>
+<dd>Có, miễn là bạn giữ lại thông báo giấy phép. Mã nguồn theo giấy phép MIT, một số phần theo Apache-2.0. Chi
+tiết có trên <a href="/terms/" hreflang="en">trang giấy phép</a>, bằng tiếng Anh.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Chỉ có một ảnh? Quét mã QR online</h2>
+<p>Trang QR Code AI đọc mã bằng camera hoặc từ ảnh, không cần cài đặt. Bạn cũng có thể tạo mã để thử nghiệm ở
+đó.</p>
+<ul>
+<li>Đọc mã: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr">quét mã QR online</a> hoặc
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach">quét mã vạch online</a></li>
+<li>Trên điện thoại: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/app">ứng dụng quét mã QR</a> và
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/app">ứng dụng quét mã vạch</a></li>
+<li>Tạo mã: <a href="https://qrcode-ai.com/vi-VN/tao-ma-qr">tạo mã QR</a> hoặc
+<a href="https://qrcode-ai.com/vi-VN/tao-ma-vach">tạo mã vạch</a></li>
+<li>Xem hướng dẫn có hình: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations">mã QR trong công cụ
+của bạn</a> và <a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations">mã vạch trong công cụ của
+bạn</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>
