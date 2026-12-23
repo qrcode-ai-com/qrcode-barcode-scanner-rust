@@ -1,0 +1,10 @@
+{
+ "en": ["QR code reader", "barcode reader", "scan QR code from image", "QR code screenshot", "decode QR code", "Data Matrix", "EAN UPC barcode"],
+ "fr": ["lecteur qr code", "scan qr code", "lire qr code", "lecteur code barre", "scan code barre", "qr code pc", "qr code image"],
+ "de": ["qr code scannen", "qr code lesen", "qr code auslesen", "qr scanner", "barcode lesen", "barcode scannen", "strichcode scannen"],
+ "es": ["escanear codigo qr", "leer qr", "escaner qr", "lector qr online", "escanear codigo de barras", "leer codigo de barras", "qr pantalla"],
+ "es_419": ["escanear codigo qr", "leer qr", "escaner qr", "lector qr en linea", "escanear codigo de barras", "leer codigo de barras", "qr pc"],
+ "pt_BR": ["ler qr code", "leitor qr code", "escanear qr code", "ler qr code pc", "ler codigo de barras", "leitor codigo de barras"],
+ "it": ["scansiona qr code", "leggere qr code", "scanner qr code", "leggere qr", "lettore barcode", "scanner barcode", "qr code pc"],
+ "ja": ["QRコード読み取り", "QRコードリーダー", "QRコード スキャン", "QRコード 画像", "QRコード PC", "バーコード読み取り", "バーコードスキャナー"]
+}
