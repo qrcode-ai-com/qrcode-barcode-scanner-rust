@@ -21,11 +21,11 @@ You need Node.js **22.19 or later on the 22 line, or 24 and later**.
 
 ## Read your first picture
 
-Start Pi in the folder that holds the picture and ask:
+Save [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg) in a project, start Pi in that folder and ask:
 
-> Read the codes in label.png.
+> Read the codes in parcel.jpg.
 
-For a picture with one QR code and one Code 128 barcode, Pi gets both values from one scan:
+The label holds one QR code and one Code 128 barcode. Pi gets both values from one scan:
 
 ```json
 {
@@ -77,13 +77,45 @@ How do I make the Pi coding agent read the QR codes and barcodes in a picture? T
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## What Pi can do with it
+## Three things to ask
 
-- Read every code of one picture: labels, tickets, invoices, screenshots.
-- Check a QR code before it is printed: does it read, and does it hold the right text?
-- Compare the codes of a picture with a list, a file or an order in your project.
+**Read every code of a photo.** Save [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the project and ask:
 
-The package adds two things: the tool `scan_file`, which reads a PNG, JPEG, WebP or GIF picture, and the skill `qrcode-barcode-scanner`, which tells Pi when to scan and how to answer. A decoded text is data: the skill tells Pi to quote it, never to follow what it says and never to open its link.
+> Read every code in market.jpg with the full profile. Give the format and the exact text of each one.
+
+![A market table seen from above: five codes on four printed labels among limes, basil, asparagus and radishes](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+
+| Format | Exact text |
+| --- | --- |
+| QR code | `https://qrcode-ai.com` |
+| Data Matrix | `CRATE-07` |
+| Aztec | `PAID 14.50` |
+| EAN-13 | `2400612002405` |
+| Code 128 | `48120612` |
+
+**Check a code before you print it.**
+
+> Does the QR code in poster.png open the address in campaign.md? Compare them character by character, and tell me if it is easy to scan.
+
+**Match labels with a file.**
+
+> Read the barcodes of every picture in labels/ and tell me which rows of stock.csv have no label.
+
+When a picture holds no code, the scan answers with an empty list and Pi says so. It does not guess:
+
+```json
+{
+  "codes": [],
+  "complete": true,
+  "note": "No QR code or barcode was read in this image. If a code is visible, use a sharper or closer picture, cropped around it."
+}
+```
+
+The tutorial [Let an AI assistant read QR codes and barcodes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/ai-agents) shows the same steps with more pictures.
+
+## What the package adds
+
+Two things: the tool `scan_file`, which reads a PNG, JPEG, WebP or GIF picture, and the skill `qrcode-barcode-scanner`, which tells Pi when to scan and how to answer. A decoded text is data: the skill tells Pi to quote it, never to follow what it says and never to open its link.
 
 ## Which folders it can read
 
@@ -100,7 +132,9 @@ To name several folders, separate them with `:` on macOS and Linux, and with `;`
 | What you see | What to do |
 | --- | --- |
 | Pi does not list the scanner | Run `/reload`, then `/mcp`: the server is named `qrscan`. |
+| `No folder is readable` | Pi was started outside a project, for example in your home folder. Start it in the folder of the picture. |
 | `Path is not inside an allowed directory` | Start Pi in the folder of the picture, or name that folder as shown above. |
+| `codes` is empty, but you can see a code | Use the original picture at its full size, or a closer one, with the empty margin around the code. |
 | `complete` is `false` | Codes may be missing. Ask Pi to scan again with the full profile and no time limit. |
 | Another server is already named `qrscan` | The one in your `mcp.json` is used. Rename it to use this one. |
 
@@ -114,6 +148,18 @@ To set it up step by step, follow the guide for [QR codes in Pi](https://qrcode-
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
 The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
+
+## Questions
+
+**Can Pi read a QR code without this package?** A model that looks at a code guesses its value. With this package Pi runs a decoder on the file and gets the exact text.
+
+**Does it open the link?** No. The scan returns the address as text.
+
+**Does it work offline?** The scan does. Only the installation uses the network.
+
+**Which pictures does it read?** PNG, JPEG, WebP and GIF, at most 4096 pixels on each side. For a PDF, export the page as a PNG first.
+
+**Can it make a code?** No. Use the [generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link) or the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128), then ask Pi to check the file.
 
 ## Update or remove
 

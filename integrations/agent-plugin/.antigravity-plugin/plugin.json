@@ -6,8 +6,9 @@
   "version": "0.3.7",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [
-    "Read the QR code and the barcode in this image",
-    "Check whether this QR code is easy to scan"
+    "Read every code in this photo and give the exact text of each one",
+    "Does this QR code open the right address, and is it easy to scan?",
+    "Read the barcodes of these labels and list them in a table"
   ],
   "author": {
     "name": "QR Code AI",

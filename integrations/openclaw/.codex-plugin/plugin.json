@@ -1,10 +1,10 @@
 {
   "name": "qrcode-barcode-scanner",
   "version": "0.2.8",
-  "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
+  "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
   "author": {
     "name": "QR Code AI",
-    "url": "https://qrcode-ai.com/"
+    "url": "https://qrcode-ai.com/en-US"
   },
   "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw",
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
@@ -22,14 +22,19 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "QR Code & Barcode Scanner",
-    "shortDescription": "Read QR codes and barcodes",
+    "shortDescription": "QR code scanner and barcode scanner for images on your computer, offline and without an account.",
+    "longDescription": "Send your agent a photo, a screenshot, a label or a ticket. It reads every QR code and barcode in the picture and gives the exact text of each one: QR Code, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more. The scan runs on your computer, without an account or an API key.",
     "developerName": "QR Code AI",
     "category": "Developer Tools",
-    "websiteURL": "https://qrcode-ai.com/",
+    "websiteURL": "https://qrcode-ai.com/en-US",
     "supportURL": "https://qrcode-ai-com.github.io/support/",
     "privacyPolicyURL": "https://qrcode-ai-com.github.io/privacy/",
     "termsOfServiceURL": "https://qrcode-ai-com.github.io/terms/",
-    "defaultPrompt": ["Which codes are in this picture?"],
+    "defaultPrompt": [
+      "Which codes are in this picture? Give the format and the exact text of each one.",
+      "Does this QR code open the right address? Compare it with the one I give you.",
+      "Read the barcodes on these labels and make a list I can copy."
+    ],
     "brandColor": "#005EFF",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"

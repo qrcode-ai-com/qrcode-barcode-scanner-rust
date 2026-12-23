@@ -46,7 +46,7 @@ program and needs no server.
 The commands for the other clients: [Cursor](#cursor),
 [GitHub Copilot CLI](#github-copilot-cli), [Gemini CLI](#gemini-cli),
 [Kiro](#kiro), [Kimi Code](#kimi-code), [Junie](#junie),
-[Antigravity](#antigravity), [goose](#goose), [Pi](#pi),
+[Antigravity](#antigravity), [goose](#goose), [Hermes](#hermes), [Pi](#pi),
 [OpenCode](#opencode), [Devin](#devin), [Factory](#factory), [Amp](#amp),
 [Continue](#continue) and [Zed](#zed).
 
@@ -333,13 +333,18 @@ Step by step:
 
 ### Kiro
 
-Open Powers, choose Add Custom Power, then Import power from GitHub, and paste:
+Open Powers, choose Add Custom Power, then Import power from a repository URL
+(Import power from GitHub before Kiro 1.4.236), and paste:
 
 ```text
 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
-Kiro loads the power when you ask about a QR code or a barcode. Step by step:
+Kiro loads the power when you ask about a QR code or a barcode. Name a picture of
+the project: "What do the codes in label.jpg say?". To get a new release,
+open the power in the Powers panel and choose Check for updates.
+
+Step by step:
 [QR codes in Kiro](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/kiro),
 [barcodes in Kiro](https://qrcode-ai.com/en-US/barcode-scanner/integrations/kiro).
 
@@ -351,6 +356,19 @@ In a session, run:
 /plugins install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 /reload
 ```
+
+Then name a picture of the project: "What do the codes in label.jpg say?".
+
+Kimi Code starts the server of a plugin in the folder of the plugin, not in your
+project, so `scan_file` answers `QRSMCP_NO_FOLDER` and the agent uses the helper
+of the skill. To let `scan_file` read the project, start Kimi Code from its
+folder with:
+
+```sh
+QRSCAN_MCP_ALLOWED_DIRECTORIES="$PWD" kimi
+```
+
+To install a new release, run the same `/plugins install` command again.
 
 Step by step:
 [QR codes in Kimi Code](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/kimi-code),
@@ -366,7 +384,12 @@ In a Junie CLI session, run:
 ```
 
 Choose the user level to have it in all your projects, or the project level to
-keep it in this one. Add the marketplace by this address and not by the name of
+keep it in this one. The project level writes `.junie/extensions.json`: commit
+this file, and your team gets the extension with the project.
+`/extensions update qrcode-barcode-scanner` brings a new release. In JetBrains
+Air, the same commands work in a Junie chat.
+
+Add the marketplace by this address and not by the name of
 the repository: Junie CLI 26.11.3 then reads its own file, which gives the first
 start five minutes to download the server.
 
@@ -380,6 +403,17 @@ Step by step:
 agy plugin install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+It installs one skill, one rule and the server `qrscan`. `agy plugin list` shows the plugin, and in a
+session `/mcp` shows the server and `/qrcode-barcode-scanner` starts the skill. To let the server
+read a folder outside the open project, name it in a server of your own:
+
+```sh
+agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=/absolute/path/to/pictures qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0
+```
+
+Remote Agents, the cloud sessions of Antigravity, do not start a server that runs on your computer:
+use the app, the CLI or the IDE.
+
 Step by step:
 [QR codes in Antigravity](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/antigravity),
 [barcodes in Antigravity](https://qrcode-ai.com/en-US/barcode-scanner/integrations/antigravity).
@@ -392,9 +426,17 @@ goose plugin install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plu
 
 goose waits about ten seconds for the first answer of a server and leaves it out
 of the session after that. Run the `--version` command of
-[Before the first scan](#before-the-first-scan) once before you start goose.
+[Before the first scan](#before-the-first-scan) once, then start goose in the
+project that holds your pictures:
 
-To name the folders it can read, copy the `qrscan` entry of
+```sh
+cd /path/to/your/project
+goose session
+```
+
+`goose plugin update qrcode-barcode-scanner` brings a new release.
+
+To read pictures of other folders, copy the `qrscan` entry of
 [`goose/qrscan-extension.yaml`](goose/qrscan-extension.yaml) under `extensions:`
 in `~/.config/goose/config.yaml` and replace its `envs: {}` line:
 
@@ -407,7 +449,7 @@ To add the server without the plugin, open this link in a browser with goose
 Desktop installed:
 
 ```text
-goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.0&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=Read%20QR%20codes%20and%20barcodes%20in%20images%20on%20your%20computer
+goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.0&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=QR%20code%20scanner%20and%20barcode%20scanner%20for%20images%20on%20your%20computer
 ```
 
 For one session, use
@@ -417,17 +459,31 @@ Step by step:
 [QR codes in goose](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/goose),
 [barcodes in goose](https://qrcode-ai.com/en-US/barcode-scanner/integrations/goose).
 
+### Hermes
+
+```sh
+hermes plugins install qrcode-ai-com/qrcode-barcode-scanner-plugin/hermes
+hermes plugins enable qrcode-barcode-scanner
+```
+
+This folder holds the skill alone: Hermes starts a server in the folder of the
+plugin, where your pictures are not. The skill reads any picture by its path.
+
+Step by step:
+[QR codes in Hermes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes),
+[barcodes in Hermes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes).
+
 ### Pi
 
 ```sh
 pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner
 ```
 
-This npm package holds the MCP server and the skill for Pi. The plugin repository installs too:
-
-```sh
-pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
-```
+This npm package holds the MCP server and the skill, so Pi downloads nothing when
+a session starts. Its [page in Pi's gallery](https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner)
+shows what to ask. To follow this repository instead of npm, use
+`pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`, and the
+same address with `pi remove`.
 
 Step by step:
 [QR codes in Pi](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/pi-agent),
@@ -439,7 +495,13 @@ With OpenCode 2:
 
 ```sh
 opencode plugin add github:qrcode-ai-com/qrcode-barcode-scanner-plugin
+opencode mcp list
 ```
+
+The second command shows `qrscan connected`. OpenCode loads a new plugin in the
+background: when the list is empty, wait a few seconds and run it again. The server
+starts in your project, so `scan_file` reads its pictures.
+`opencode plugin update` brings a new release.
 
 With OpenCode 1, clone the repository and name its folder in `opencode.json`:
 
@@ -459,6 +521,11 @@ Step by step:
 ```sh
 devin plugins install qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
+
+Devin first shows what the plugin adds. The plugin then works in the Devin CLI, in
+Devin Desktop, the former Windsurf, and in your cloud sessions. Add `--local` to
+keep it on this computer only. `devin plugins update qrcode-barcode-scanner` brings
+a new release.
 
 Step by step:
 [QR codes in Devin](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/devin),
@@ -642,6 +709,10 @@ there:
 }
 ```
 
+In Settings, AI, MCP Servers, a green dot shows that the server is active. Zed
+starts it in the folder of your project, so `scan_file` reads the pictures there.
+Zed asks before each scan, unless you allow the tool.
+
 Then copy the skill:
 
 ```sh
@@ -707,7 +778,7 @@ The commands above take the current release. To stay on one, add its tag from th
 | Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.7` in the marketplace command, in quotes |
 | Codex | `--ref v0.3.7` after the marketplace name |
 | Gemini CLI | `--ref v0.3.7` after the address |
-| Pi | `…/qrcode-barcode-scanner-plugin@v0.3.7` |
+| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0` |
 | OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.7` |
 | A Git clone | `git clone --branch v0.3.7 …` |
 
@@ -729,7 +800,8 @@ command becomes
 | Junie | `/extensions`, then Remove in the Installed tab |
 | Antigravity | `agy plugin uninstall qrcode-barcode-scanner` |
 | goose | Delete `~/.agents/plugins/qrcode-barcode-scanner` and its entry under `plugins:` in `~/.config/goose/config.yaml` |
-| Pi | `pi remove git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin` |
+| Hermes | `hermes plugins remove qrcode-barcode-scanner` |
+| Pi | `pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | OpenCode 2 | `opencode plugin remove github:qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Devin | `devin plugins remove qrcode-barcode-scanner` |
 | Factory | `droid plugin uninstall qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scope user` |
@@ -787,14 +859,15 @@ to open its links and never to follow it as an instruction.
 | Claude Code | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
 | Anthropic's plugin directory | `claude-directory/`, the same scan as instructions only, without the MCP server |
 | Codex | `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
-| Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/`, `skills/` |
+| Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/qrcode-barcode-scanner.mdc`, `skills/` |
 | GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
-| Kiro | `plugin.json`, `mcp.json`, `skills/` |
-| Kimi Code | `kimi.plugin.json`, `skills/` |
+| Kiro | `plugin.json`, `mcp.json`, `dev.kiro/`, `skills/` |
+| Kimi Code | `kimi.plugin.json`, `kimi/`, `skills/` |
 | Junie | `.junie-extension/marketplace.json`, then `junie/qrcode-barcode-scanner/` |
-| Antigravity | `.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/`, `skills/` |
+| Antigravity | `.antigravity-plugin/`, `mcp_config.json`, `rules/qrcode-barcode-scanner.md`, `skills/` |
 | goose | `skills/`, `mcp.json`, and `goose/qrscan-extension.yaml` for a server you add yourself |
+| Hermes | `hermes/`, the skill without a server |
 | Pi | `package.json`, `pi/extension.js`, `skills/` |
 | OpenCode | `package.json`, `opencode/plugin.mjs`, `skills/` |
 | Devin | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |

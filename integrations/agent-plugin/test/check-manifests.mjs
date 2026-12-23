@@ -26,6 +26,7 @@ const HOMEPAGE = 'https://qrcode-ai.com/en-US/qr-code-scanner/mcp';
 const SCHEMAS = {
   'plugin.json': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
   'mcp.json': 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
+  'hermes/plugin.json': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
   '.claude-plugin/plugin.json': 'https://json.schemastore.org/claude-code-plugin-manifest.json',
   '.claude-plugin/marketplace.json': 'https://json.schemastore.org/claude-code-marketplace.json',
   'claude-directory/.claude-plugin/plugin.json': 'https://json.schemastore.org/claude-code-plugin-manifest.json',
@@ -191,7 +192,8 @@ await check('the paths the manifests name exist', async () => {
   const plugin = await json('plugin.json');
   const openai = plugin.extensions['com.openai'].interface;
   const paths = [openai.composerIcon, openai.logo, (await json('.claude-plugin/plugin.json')).icon, (await json('.antigravity-plugin/plugin.json')).logo,
-    (await json('.cursor-plugin/plugin.json')).logo, `${(await json('kimi.plugin.json')).skills}${NAME}/SKILL.md`];
+    (await json('.cursor-plugin/plugin.json')).logo, `${(await json('kimi.plugin.json')).skills}${NAME}/SKILL.md`,
+    `${(await json('kimi.plugin.json')).interface.locales}zh-CN.json`];
   const pkg = await json('package.json');
   paths.push(pkg.exports['./server'], ...pkg.pi.extensions, ...pkg.pi.skills.map((folder) => `${folder}/${NAME}/SKILL.md`));
   for (const path of paths) expect(existsSync(join(stage, path)), `${path} is missing`);
@@ -267,6 +269,30 @@ await check('the Claude directory folder is the same listing, with instructions 
   return `${files.length} files on ${engine}`;
 });
 
+// The folder Hermes's catalog reads: the same listing, and the skill without a server. Hermes starts a
+// server in the folder of the plugin and names no other folder to it, so scan_file could read no
+// picture there; the skill's helper reads any picture by its path.
+await check('the Hermes folder is the same listing, with the skill only', async () => {
+  const folder = 'hermes';
+  const { homepage, ...listing } = await json(`${folder}/plugin.json`);
+  const { homepage: other, extensions, ...full } = await json('plugin.json');
+  expect(same(listing, full), `${folder}/plugin.json and plugin.json differ beyond their homepage and extensions`);
+  expect(homepage === 'https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes', `${folder}/plugin.json opens ${homepage}`);
+  const list = async (at) => (await readdir(join(stage, at), { recursive: true }))
+    .filter((file) => statSync(join(stage, at, file)).isFile()).sort();
+  const skill = await list(`skills/${NAME}`);
+  const files = await list(folder);
+  expect(same(files, ['LICENSE', 'README.md', 'plugin.json', ...skill.map((file) => `skills/${NAME}/${file}`)].sort()), `${folder} holds ${files.join(', ')}`);
+  for (const file of skill) {
+    expect((await readFile(join(stage, 'skills', NAME, file))).equals(await readFile(join(stage, folder, 'skills', NAME, file))), `${folder}: ${file} differs`);
+  }
+  const readme = await read(`${folder}/README.md`);
+  expect(!/<[a-z!]/i.test(readme), `${folder}/README.md holds HTML, which Hermes's marketplace drops`);
+  const engine = /^ {2}engine: "\S+@([\d.]+)"$/m.exec(await read(`skills/${NAME}/SKILL.md`))?.[1];
+  expect(readme.includes(`version ${engine},`), `${folder}/README.md names another engine`);
+  return `${files.length} files on ${engine}`;
+});
+
 // Every client configuration and install link starts the same launch and nothing else: one exact
 // version of the adapter, either the published one (distribution/readme-actions.json) or the source
 // of this commit, which check-launch.mjs rehearses until npm has it.
@@ -285,7 +311,7 @@ await check('every launch is the same pinned launch', async () => {
 
 // No text file of the plugin itself names the adapter without that exact version.
 await check('no other adapter reference', async () => {
-  const own = ['README.md', 'plugin.json', 'mcp.json', '.mcp.json', 'mcp_config.json', 'gemini-extension.json', 'kimi.plugin.json',
+  const own = ['README.md', '.antigravity-plugin/README.md', 'plugin.json', 'mcp.json', '.mcp.json', 'mcp_config.json', 'gemini-extension.json', 'kimi.plugin.json',
     `junie/${NAME}/mcp/.mcp.json`, 'goose/qrscan-extension.yaml', 'opencode/plugin.mjs', 'pi/extension.js', 'package.json'];
   for (const path of own) {
     // The block between these marks is generated from distribution/readme-actions.json, which names
@@ -299,10 +325,28 @@ await check('no other adapter reference', async () => {
   return `${own.length} files`;
 });
 
-// The Cursor rule is a valid, opt-in rule with a description.
-await check('the Cursor rule has its frontmatter', async () => {
-  const front = /^---\n([\s\S]*?)\n---\n/.exec(await read(`rules/${NAME}.mdc`))?.[1] ?? '';
-  expect(/^description: \S.+$/m.test(front) && /^alwaysApply: false$/m.test(front), 'description or alwaysApply: false is missing');
+// One rule, in the two forms its clients read: Cursor takes the .mdc file its manifest names, and
+// Antigravity takes .md files that state a trigger. The description and the text are the same.
+await check('the Cursor rule and the Antigravity rule are one opt-in rule', async () => {
+  const parts = async (path) => /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(await read(path)) ?? [];
+  const [, cursor = '', text] = await parts(`rules/${NAME}.mdc`);
+  const [, antigravity = '', copy] = await parts(`rules/${NAME}.md`);
+  const description = /^description: (\S.+)$/m;
+  expect(description.test(cursor) && /^alwaysApply: false$/m.test(cursor), 'the .mdc file has no description or no alwaysApply: false');
+  expect(/^trigger: model_decision$/m.test(antigravity) && description.exec(antigravity)?.[1] === description.exec(cursor)[1],
+    'the .md file has no trigger: model_decision or another description');
+  expect(text?.trim() && copy === text, 'the two files give other instructions');
+  expect((await json('.cursor-plugin/plugin.json')).rules === `./rules/${NAME}.mdc`, 'the Cursor manifest does not name its own rule, so Cursor would load both files');
+});
+
+// The page Antigravity shows before an install: plain Markdown, since a page with HTML may not render there.
+await check('the Antigravity page is plain Markdown with absolute links', async () => {
+  const page = await read('.antigravity-plugin/README.md');
+  expect(!/<[a-z!]/i.test(page), 'it holds HTML');
+  const relative = [...page.matchAll(/\]\((?!https:\/\/|#)([^)]+)\)/g)].map((match) => match[1]);
+  expect(relative.length === 0, `it links ${relative.join(', ')}`);
+  const { suggestedPrompts } = await json('.antigravity-plugin/plugin.json');
+  expect(suggestedPrompts.length === 3, `the manifest suggests ${suggestedPrompts.length} prompts, Antigravity shows three`);
 });
 
 // package.json: Pi runs npm install on it, so it carries no dependency and no script.
