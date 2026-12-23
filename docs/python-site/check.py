@@ -34,7 +34,7 @@ import venv
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SITE = "https://qrcode-ai.com/en-US/"
-TARGETS = [SITE + path for path in (
+TARGETS = [SITE.rstrip("/")] + [SITE + path for path in (
     "qr-code-scanner", "barcode-scanner", "qr-code-generator", "barcode-generator",
     "qr-code-generator/link", "barcode-generator/code-128", "qr-code-scanner/app",
     "barcode-scanner/app", "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python")]
@@ -184,7 +184,7 @@ def self_test():
     if requested([*bases, next(iter(bases)) + "?q=a", other, SITE], bases) != sorted([other, SITE]):
         raise SystemExit("self-test: a link that is not an assistant was not requested")
     try:
-        check_targets(index.replace(TARGETS[4] + ")", SITE + ")"))
+        check_targets(index.replace(SITE + "qr-code-generator/link)", SITE + ")"))
     except Refused:
         print(f"self-test: ok ({len(bad)} refused pages, 1 refused index)")
         return

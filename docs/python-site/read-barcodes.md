@@ -186,3 +186,7 @@ print(qr.scan(file.getvalue(), budget_ms=0)["detections"][0]["content"]["text"])
 The thinnest bar of the small copy is narrower than two pixels. Enlarging it to twice its size was enough here, because the copy is sharp. A blurred photo has lost its bars: take it again from closer.
 
 Not sure where the fault is? Open the file in the online [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or print a [Code 128](https://qrcode-ai.com/en-US/barcode-generator/code-128) with a value you know and scan that instead.
+
+In a stockroom, a phone settles the question faster than a file: the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) checks the check digit of an EAN or a UPC, and the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) reads the square codes of the same label, offline. For a format that is not on this page, the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) and the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) give you a sample to test with, and the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads it back.
+
+[QR Code AI](https://qrcode-ai.com/en-US), which publishes this package, also has a [barcode guide for Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) and a [QR code guide for Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python).

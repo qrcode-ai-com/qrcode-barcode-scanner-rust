@@ -84,6 +84,12 @@ The others are EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Te
 
 Not sure which one is on your label? This [comparison of barcode types](https://qrcode-ai.com/en-US/barcode-generator/types) shows what each one looks like and what it can hold. For an asset tag or a tool, the usual choice is a [Code 39 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-39); for a part too small for bars, it is a [Data Matrix code](https://qrcode-ai.com/en-US/barcode-generator/data-matrix).
 
+## Read a code without installing anything
+
+A colleague without Python can open the picture in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or read the label with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app), on iPhone and Android. To test your install with a value of your own, make a code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then scan the file.
+
+All of them are made by [QR Code AI](https://qrcode-ai.com/en-US), like this package. Its short guides show another first scan, [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
+
 ## License
 
 The package is free for commercial use under `MIT AND Apache-2.0`. The project's own code is MIT. The GS1 Barcode Syntax Dictionary and the reader code derived from rxing keep their Apache-2.0 license, and their notices are in the wheel.

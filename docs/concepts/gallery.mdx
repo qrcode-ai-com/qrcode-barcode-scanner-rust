@@ -45,7 +45,7 @@ four corners (`quad`). These two barcodes come with the two ends of the line tha
 | Field | Value |
 |---|---|
 | `symbology` | `qr_code` (v3 · 29×29 · level M) |
-| `payload.kind` | `url` → https://qrcode-ai.com/barcode-scanner |
+| `payload.kind` | `url` → `https://qrcode-ai.com/barcode-scanner` |
 | `score` | **80** (`excellent`) |
 | `uec` | margin **0.77** · grade A (worst block 3/26: three codewords corrected, and thirteen is the limit) |
 | `hints` | none |
@@ -137,7 +137,7 @@ a steep angle. Still `good`, with a clear story about where it bends. When you m
 | Field | Value |
 |---|---|
 | `symbology` | `qr_code` (v5 · 37×37) |
-| `payload.kind` | `url` → https://qrcode-ai.com/rescue-pin |
+| `payload.kind` | `url` → `https://qrcode-ai.com/rescue-pin` |
 | `score` | **0** (`poor`) |
 | `engines` | **`rescue`** (rxing + rqrr both gave up) |
 | `uec` | margin **0.00** · grade F · worst block 11/22 — the rescued stream's errors-only count, a distrust marker, not errors corrected |
@@ -202,3 +202,19 @@ report, whenever the scan is unbounded or says the budget cut nothing
 (`trace.budget_exhausted: false`). See
 [Scoring](/concepts/scoring) for what each axis and grade means, and
 [The report](/api/report) for the full JSON contract.
+
+## QR Code AI
+
+Try the same pictures without a terminal: drop one on the online [QR code
+scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner), or point the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) at your screen. To make a logo code like
+the one of the museum, start from the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator); for a price label, from the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator).
+
+[QR Code AI](https://qrcode-ai.com/en-US) publishes the scanner, the generators and the apps.
+Its guides start with the command used here, [for QR
+codes](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [for
+barcodes](https://qrcode-ai.com/en-US/barcode-scanner/cli).

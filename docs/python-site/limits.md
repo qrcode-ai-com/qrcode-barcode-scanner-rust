@@ -131,3 +131,9 @@ The margin is easy to lose on a small pack, where the two short formats are used
 - Dates, prices and product names are not in an EAN or UPC barcode. It holds a number that you look up.
 
 A bug or a code that should be read? [Open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) with the image, if you can share it. For a security problem, follow the [security policy](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md).
+
+## When your program says no
+
+Give the same picture to another reader before you change your code. The online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) take the file as it is, and the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) read the print itself, without a connection. If none of them reads it, the picture or the print is at fault: make the code again with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
+
+[QR Code AI](https://qrcode-ai.com/en-US) keeps two Python guides beside this one, [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
