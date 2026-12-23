@@ -13,9 +13,11 @@ These two conda recipes package the scanner that reads QR codes and barcodes fro
 
 ## Install it today
 
-The Python module is on PyPI and installs in a conda environment:
+The Python module is on PyPI and installs with pip in a conda environment:
 
 ```sh
+conda create -n scan -c conda-forge python=3.13
+conda activate scan
 python -m pip install qrcode-barcode-scanner
 ```
 
@@ -28,31 +30,6 @@ rattler-build build --channel conda-forge --variant-config variants.yaml \
 ```
 
 The package is in `output/linux-64` on an x86_64 Linux computer.
-
-## Scan an image
-
-```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
-```
-
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
-
-```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
-```
-
-Without `jq`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
-
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -83,6 +60,55 @@ How is the qrscan command packaged for conda-forge, and how do I build the recip
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+Download the photo, then read it from Python:
+
+```sh
+curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+```
+
+```python
+from pathlib import Path
+
+import qrcode_barcode_scanner as qr
+
+report = qr.scan(Path("market.jpg").read_bytes(), budget_ms=0)
+for code in report["detections"]:
+    print(code["symbology"], repr(code["content"]["text"]))
+```
+
+```text
+qr_code 'https://qrcode-ai.com'
+data_matrix 'CRATE-07'
+aztec 'PAID 14.50'
+ean13 '2400612002405'
+code128 '48120612'
+```
+
+With the command, `qrscan market.jpg --budget-ms 0` finds the same five codes and prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The photo stays on your computer.
+
+A picture without a code is not an error in Python: `report["detections"]` is an empty list.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `PackagesNotFoundError` for `qrcode-barcode-scanner` | conda-forge has not accepted the recipes yet. Install the Python module with pip, as above. |
+| `No module named 'qrcode_barcode_scanner'` | pip belongs to another environment. Run `conda activate scan`, then `python -m pip install qrcode-barcode-scanner`. |
+| An empty list for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+
+Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+
 ## What the recipes build
 
 [The command recipe](recipes/qrcode-barcode-scanner-cli/recipe.yaml) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, and collects the licenses of the crates it links. [The Python recipe](recipes/qrcode-barcode-scanner/recipe.yaml) builds the module from its PyPI source distribution. Each package is then tested on the mixed label in the `fast`, `frame` and `full` profiles, and must return both codes. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds and tests both on Linux.
@@ -109,7 +135,7 @@ The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 
 ## Learn more, or try it in a browser
 
-The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option and every field of the report.
+The [QR code scanner for Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and the [barcode scanner for Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) guides explain the module. The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and the [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) explain every option of `qrscan` and every field of the report.
 
 To read one code without installing anything, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) in a browser. On a phone, use the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 

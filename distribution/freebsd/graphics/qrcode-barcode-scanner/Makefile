@@ -6,7 +6,7 @@ DISTNAME=	qrcode-barcode-scanner-cli-${DISTVERSION}-source
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	contact@qrcode-ai.com
-COMMENT=	Offline QR code and barcode scanner for the command line
+COMMENT=	Read QR codes, Data Matrix and barcodes from images (qrscan)
 WWW=		https://qrcode-ai.com/en-US/qr-code-scanner/cli
 
 LICENSE=	APACHE20 MIT

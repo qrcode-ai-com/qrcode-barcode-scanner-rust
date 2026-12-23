@@ -4,7 +4,7 @@
 
 The report and the steps to propose `graphics/qrcode-barcode-scanner` to the FreeBSD ports tree. Not sent: on 22 December 2026 the tree had no port with this name. The [port page](README.md) tells how to build it from this repository until then.
 
-A new port is a report in FreeBSD Bugzilla with a patch. A committer reviews it, asks for changes there, and adds the port under the name of its maintainer, `contact@qrcode-ai.com`.
+A new port is a report in FreeBSD Bugzilla with a patch. A committer reviews it, asks for changes there, and adds the port under the name of its maintainer, `contact@qrcode-ai.com`. FreeBSD's [contribution guide](https://github.com/freebsd/freebsd-ports/blob/main/CONTRIBUTING.md) also accepts a pull request on its GitHub mirror, as an experiment and with more delay: it needs no Bugzilla account.
 
 ## Fields
 
@@ -12,7 +12,7 @@ A new port is a report in FreeBSD Bugzilla with a patch. A committer reviews it,
 |---|---|
 | Product | `Ports & Packages` |
 | Component | `Individual Port(s)` |
-| Summary | `[NEW PORT] graphics/qrcode-barcode-scanner: Offline QR code and barcode scanner for the command line` |
+| Summary | `[NEW PORT] graphics/qrcode-barcode-scanner: Read QR codes, Data Matrix and barcodes from images (qrscan)` |
 | URL | `https://qrcode-ai.com/en-US/qr-code-scanner/cli` |
 | Attachment | the patch made in step 2, marked as a patch |
 | Description | the text below |
@@ -40,7 +40,8 @@ Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
    # Add this line to graphics/Makefile, after qr-code-generator:
    #     SUBDIR += qrcode-barcode-scanner
    git add graphics/Makefile graphics/qrcode-barcode-scanner
-   git diff --cached >../qrcode-barcode-scanner.patch
+   git commit -m "graphics/qrcode-barcode-scanner: New port: Read QR codes, Data Matrix and barcodes from images"
+   git format-patch -1 --stdout >../qrcode-barcode-scanner.patch
    ```
 
 3. **Owner in person.** Open `https://bugs.freebsd.org/bugzilla/enter_bug.cgi?product=Ports%20%26%20Packages`, fill in the fields above, attach the patch and submit.
