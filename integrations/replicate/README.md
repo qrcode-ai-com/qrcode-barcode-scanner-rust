@@ -119,7 +119,7 @@ The source in this folder is [MIT](LICENSE). The container installs the engine p
 
 Replicate and Cog are names of Replicate, Inc. They identify the destination and imply no endorsement.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

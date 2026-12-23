@@ -104,3 +104,7 @@ To save time, name the formats you expect with `formats=["qr_code"]`, or pass on
 `budget_ms` replaces the time of the profile, and `budget_ms=0` removes the limit, as in the examples of this page. In a live loop, keep the 80 ms of the `frame` profile: a code missed in one frame can be read in the next.
 
 The package does not open a camera: your program supplies the frames. To see how a live scan behaves before you write one, run a camera demo in your browser from the [QR code scanner examples](https://qrcode-ai.com/en-US/qr-code-scanner/examples) or the [barcode scanner examples](https://qrcode-ai.com/en-US/barcode-scanner/examples).
+
+A finished camera scanner is a useful reference while you tune yours. On a phone, the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) put a tag on each code of the view, up to 16 at once. In a browser, the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) open the camera of the computer.
+
+To film a code whose text you know, make it with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). [QR Code AI](https://qrcode-ai.com/en-US) also explains the package in two short guides, [QR codes in Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [barcodes in Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).

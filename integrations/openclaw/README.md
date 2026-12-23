@@ -263,7 +263,7 @@ Apache-2.0, and ships that license and the GS1 `NOTICE`. The setup compares the
 license files of the installed engine with `ENGINE-LICENSE` and stops when they
 differ. Earlier versions keep the license they were published with.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->

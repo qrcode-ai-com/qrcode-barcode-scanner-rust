@@ -24,6 +24,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare an additional input while keeping the examples’ expected fixtures unchanged, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+To compare your result with a finished scanner, use the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) for a link, a menu or a Wi-Fi code, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) for a product or a parcel.
+
 Small projects you can run as they are. Each one installs a published package of the QR Code &
 Barcode Scanner, at an exact version, and scans a sample image.
 
@@ -135,7 +137,7 @@ Which of these examples fits my project, and how do I run it? This is about Exam
    for StackBlitz, the notebook session program for Binder. Colab has no program: read the
    three profiles and the links in the run you made by hand.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -159,3 +159,9 @@ False
 When `budget_exhausted` is `True`, time ran out. An empty list then means "not finished", not "no code".
 
 New versions add fields and never remove one. Ignore the keys and formats you do not know. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/report.mdx) and the [JSON Schema](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/scan-report.schema.json) hold every detail.
+
+## See the same code elsewhere
+
+The report is for your program. To show a colleague what a code holds, open the picture in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or read the print with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). A value typed in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) must come back unchanged in `content["text"]`: it is a good first test for your code.
+
+[QR Code AI](https://qrcode-ai.com/en-US) publishes this package. Its guides start from the install, [to read QR codes in Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [to read barcodes in Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).

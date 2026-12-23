@@ -252,7 +252,8 @@ test('the listing kit stays within Adobe\'s limits and names the zip that was bu
   assert.ok(field('Summary').length <= 50, field('Summary'));
   assert.ok(field('Keywords').length <= 100, field('Keywords'));
   const [description, notes] = listing.split('```text\n').slice(1).map((part) => part.split('\n```')[0]);
-  assert.deepEqual(description.match(/https:\/\/\S+/g), ['https://qrcode-ai.com/en-US/qr-code-generator', 'https://qrcode-ai.com/en-US/barcode-generator']);
+  assert.deepEqual(description.match(/https:\/\/\S+/g), ['qr-code-scanner/app', 'barcode-scanner/app', 'qr-code-scanner',
+    'barcode-scanner', 'qr-code-generator', 'barcode-generator'].map((page) => `https://qrcode-ai.com/en-US/${page}`));
   assert.ok(description.length <= 1000);
   assert.match(listing, new RegExp(`\\*\\*Full description\\*\\* \\(${description.length} characters\\)`));
   assert.ok(notes.length <= 1000);

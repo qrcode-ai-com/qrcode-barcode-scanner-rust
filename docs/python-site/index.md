@@ -68,7 +68,7 @@ Not sure that a photo can be read at all? Open it in the online [QR code scanner
 
 You can also make test images with a value you know. The [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link) turns a web address into a code, and the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) covers Wi-Fi, contacts and files. For stock numbers, use the [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128); for EAN and UPC, use the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
 
-QR Code AI also has a short guide to the [Python QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and one to the [Python barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
+[QR Code AI](https://qrcode-ai.com/en-US) also has a short guide to the [Python QR code scanner SDK](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and one to the [Python barcode scanner SDK](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
