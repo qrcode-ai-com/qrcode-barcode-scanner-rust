@@ -6,5 +6,5 @@
  "es_419": ["escanear codigo qr", "leer qr", "escaner qr", "lector qr en linea", "escanear codigo de barras", "leer codigo de barras", "qr pc"],
  "pt_BR": ["ler qr code", "leitor qr code", "escanear qr code", "ler qr code pc", "ler codigo de barras", "leitor codigo de barras"],
  "it": ["scansiona qr code", "leggere qr code", "scanner qr code", "leggere qr", "lettore barcode", "scanner barcode", "qr code pc"],
- "ja": ["QRコード読み取り", "QRコードリーダー", "QRコード スキャン", "QRコード 画像", "QRコード PC", "バーコード読み取り", "バーコードスキャナー"]
+ "ja": ["QRコードリーダー", "QRコード 読み込み", "QRコード スキャン", "QRコード 画像", "QRコード PC", "バーコード読み取り", "バーコードスキャナー"]
 }
