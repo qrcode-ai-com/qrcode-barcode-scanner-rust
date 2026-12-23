@@ -4,6 +4,18 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Fixed
+
+- **An amount payable asks for its GTIN, whatever its form.** (393n), with a
+  currency, and (395n), per unit of measure, now list `requires (01)` in
+  `requisites` when the symbol holds no (01), as (392n) did. GS1 General
+  Specifications 26.0 state the same companions for the three (4.13.2, Table
+  4-5); the GS1 Barcode Syntax Dictionary 2026-01-27 states the (01) of (392n)
+  alone. The symbol stays conformant: another symbol on the item may carry
+  the GTIN.
+
 ## 0.14.1 — 2026-12-22
 
 ### Changed

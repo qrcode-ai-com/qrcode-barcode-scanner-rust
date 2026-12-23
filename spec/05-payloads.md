@@ -142,7 +142,10 @@ Syntax Engine checks them:
   companion may be printed in another symbol on the same item, so these
   go to `requisites` and the symbol stays conformant. A Digital Link is
   checked by the same rules over all of its elements, path and query
-  string.
+  string. The dictionary leaves out one companion that Table 4-5 states,
+  so the scanner adds it: an amount payable with its currency (393n) and
+  an amount payable per unit of measure (395n) require the GTIN (01) they
+  are the price of, as (392n) does (3.6.9, 3.6.11).
 - **Separators** (GenSpecs 7.8.6.3): two separators in a row are an
   error; data that starts with a separator gets an issue (the elements are
   still read).

@@ -637,6 +637,68 @@ fn the_symbol_errors_and_the_item_requisites_are_split() {
 }
 
 #[test]
+fn an_amount_payable_requires_the_gtin_it_is_the_price_of() {
+    // Table 4-5 (4.13.2) gives (392n), (393n) and (395n) the same companions, (01) and a count
+    // or trade measure; the dictionary states the (01) of (392n) alone
+    let measure = "one of (30), (31nn), (32nn), (35nn), (36nn)";
+    for (ai, data) in [
+        ("3922", "3922599"),
+        ("3930", "3930978599"),
+        ("3932", "3932978599"),
+        ("3939", "39399781234567890"),
+        ("3950", "3950001299"),
+        ("3952", "3952001299"),
+        ("3955", "3955001299"),
+    ] {
+        let parsed = parse_element_string(data);
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{data}");
+        assert_eq!(
+            parsed.requisites,
+            [requires(ai, "(01)"), requires(ai, measure)],
+            "{data}"
+        );
+        // the measure alone leaves the GTIN open, once for a repeated AI
+        let parsed = parse_element_string(&format!("3103000750{data}{GS_S}{data}"));
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{data}");
+        assert!(
+            parsed.requisites.contains(&requires(ai, "(01)")),
+            "{data}: {:?}",
+            parsed.requisites
+        );
+        assert_eq!(
+            parsed
+                .requisites
+                .iter()
+                .filter(|requisite| requisite.starts_with(&format!("AI ({ai})")))
+                .count(),
+            1,
+            "{data}: {:?}",
+            parsed.requisites
+        );
+        // the GTIN of contained trade items is another AI: it is not the one the table asks for
+        let parsed = parse_element_string(&format!(
+            "0299506000134355310300075000106141411234567897371{GS_S}{data}"
+        ));
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{data}");
+        assert_eq!(parsed.requisites, [requires(ai, "(01)")], "{data}");
+        // the GTIN and its measure meet both
+        let parsed = parse_element_string(&format!("01995060001343553103000750{data}"));
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{data}");
+        assert_eq!(parsed.requisites, Vec::<String>::new(), "{data}");
+    }
+    // the amounts and the percentage of a payment slip or a coupon ask for no GTIN
+    for (data, wanted) in [
+        ("3902599", requires("3902", "one of (255), (8020)")),
+        ("3912978599", requires("3912", "(8020)")),
+        ("39421234", requires("3942", "(255)")),
+    ] {
+        let parsed = parse_element_string(data);
+        assert_eq!(parsed.issues, Vec::<String>::new(), "{data}");
+        assert_eq!(parsed.requisites, [wanted], "{data}");
+    }
+}
+
+#[test]
 fn digital_link_lists_the_requisites_its_ais_leave_open() {
     // a lot attribute under an SSCC: (10) qualifies a trade item key the URI does not carry
     let dl = parse_digital_link("https://id.gs1.org/00/106141411234567897?10=LOT1", false)

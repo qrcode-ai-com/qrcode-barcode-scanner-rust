@@ -10,6 +10,13 @@
 //! - a GTIN with indicator digit 9 needs a variable measure, or for AI (01) a made-to-order
 //!   variation, 4.13.2 Table 4-5.
 //!
+//! The dictionary of release 2026-01-27 leaves out some of what Table 4-5 (4.13.2) states. The
+//! General Specifications win, and these are the differences:
+//!
+//! - an amount payable (393n) and an amount payable per unit of measure (395n) occur with the
+//!   GTIN (01) they are the price of, as (392n) does (3.6.9, 3.6.11): the dictionary gives
+//!   them their count or measure and no `req=01` ([`UNSTATED_REQUIREMENTS`]).
+//!
 //! The first three rules and the digital signature rule follow the reference GS1 Syntax
 //! Engine (validateAImutex, validateAIrequisites, validateAIrepeats,
 //! validateDigSigRequiresSerialisedKey). Unlike the reference, every violation is reported,
@@ -23,7 +30,7 @@
 
 use std::collections::BTreeSet;
 
-use super::dict::token_matches;
+use super::dict::{Requirement, token_matches};
 use super::element::Element;
 use super::issue::{Issue, IssueCode};
 
@@ -37,6 +44,18 @@ const SERIALISED_KEYS: [&str; 3] = ["253", "255", "8003"];
 /// Specifications 4.13.2 Table 4-5, "30 OR 3nnn OR 8001", trade measures being 31nn, 32nn,
 /// 35nn and 36nn).
 const VARIABLE_MEASURE_TOKENS: [&str; 6] = ["30", "31nn", "32nn", "35nn", "36nn", "8001"];
+
+/// The companions Table 4-5 asks for and the dictionary leaves out, by the AIs that need them:
+/// checked as a `req=` of the dictionary is, ahead of the ones it states. A row goes once a
+/// dictionary release states it, or the same requirement would be said twice
+/// (`syntax_tests::dictionary` fails then).
+pub(crate) const UNSTATED_REQUIREMENTS: [(&str, Requirement); 2] =
+    [("393n", REQUIRES_GTIN), ("395n", REQUIRES_GTIN)];
+
+/// `req=01`.
+const REQUIRES_GTIN: Requirement = Requirement {
+    alternatives: &[&["01"]],
+};
 
 /// Checks the association rules over the elements of one symbol.
 pub(crate) fn check_associations(elements: &[Element<'_>]) -> Vec<Issue> {
@@ -87,7 +106,11 @@ fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
         if !checked.insert(element.ai()) {
             continue;
         }
-        for requirement in element.entry().requirements() {
+        let unstated = UNSTATED_REQUIREMENTS
+            .iter()
+            .filter(|(token, _)| token_matches(token, element.ai()))
+            .map(|(_, requirement)| requirement);
+        for requirement in unstated.chain(element.entry().requirements()) {
             let satisfied = requirement.alternatives().iter().any(|group| {
                 group
                     .iter()
