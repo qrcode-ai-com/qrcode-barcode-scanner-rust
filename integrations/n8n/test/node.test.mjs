@@ -40,12 +40,13 @@ function context(items, parameters, { continueOnFail = false } = {}) {
 		},
 		helpers: {
 			assertBinaryData: (index, field) => {
+				if (typeof field !== 'string') return field; // The image itself, from an expression.
 				const data = items[index].binary?.[field];
 				if (!data) throw new NodeOperationError(node, `This operation expects the node's input data to contain a binary file '${field}', but none was found [item ${index}]`);
 				return data;
 			},
 			// Default binary mode keeps base64 in the item; the filesystem mode keeps an id. The node only uses this helper.
-			getBinaryDataBuffer: async (index, field) => Buffer.from(items[index].binary[field].data, 'base64'),
+			getBinaryDataBuffer: async (index, field) => Buffer.from((typeof field === 'string' ? items[index].binary[field] : field).data, 'base64'),
 		},
 	};
 }
@@ -137,6 +138,27 @@ test('one item per code, with its exact bytes', async () => {
 	assert.deepEqual(output.map((item) => [item.json.index, item.json.symbology, item.json.text]), [[0, 'qr_code', EXPECTED[0]], [1, 'code128', EXPECTED[1]]]);
 	assert.equal(Buffer.from(output[1].json.raw, 'base64').toString('utf8'), 'STOCK-4827');
 	assert.deepEqual(output.map((item) => item.pairedItem), [{ item: 0 }, { item: 0 }]);
+});
+
+test('a workflow saved before the Operation field runs as it did, and n8n has an action to show', async () => {
+	const { properties } = new QrcodeBarcodeScanner().description;
+	const operation = properties.find(({ name }) => name === 'operation');
+	assert.equal(operation.default, 'scan');
+	assert.deepEqual(operation.options.map(({ value, action }) => [value, action]), [['scan', 'Read QR codes and barcodes in an image']]);
+	// No field depends on the new one, so n8n hides nothing and drops no value of a saved workflow.
+	assert.ok(properties.every((property) => property.displayOptions === undefined));
+	const saved = { binaryPropertyName: 'data', profile: 'frame', output: 'code', options: { budgetMs: 0 } };
+	const [before] = await run([{ json: {}, binary: binary(fixture) }], saved);
+	const [now] = await run([{ json: {}, binary: binary(fixture) }], { operation: 'scan', ...saved });
+	assert.deepEqual(before.map(({ json }) => json.text), EXPECTED);
+	assert.deepEqual(before, now);
+});
+
+test('an expression can give the image itself, as an AI Agent needs', async () => {
+	// The agent starts a tool with the arguments of the model and no image.
+	const [[item]] = await run([{ json: { query: 'what is on this label?' } }], { binaryPropertyName: binary(fixture).data, options: { budgetMs: 0 } });
+	assert.deepEqual(item.json.texts, EXPECTED);
+	assert.deepEqual(item.json.image, { fileName: 'label.png', mimeType: 'image/png', field: null }, 'the bytes of the image stay out of the result');
 });
 
 test('an image without a code is a normal result', async () => {
@@ -240,7 +262,11 @@ test('the workflow of the README is one the editor can paste, and its result is 
 		assert.ok(workflow.nodes.some((node) => node.name === from));
 		for (const link of outputs.main.flat()) assert.ok(workflow.nodes.some((node) => node.name === link.node));
 	}
-	const { options } = scan.parameters;
-	const [[item]] = await run([{ json: {}, binary: binary(fixture, 'mixed-code128-qr.png') }], { options: { ...options, budgetMs: 0 } });
+	const { url } = workflow.nodes[1].parameters;
+	assert.equal(url, 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg');
+	const photo = readFileSync(new URL('../../../docs/assets/scenes/market.jpg', import.meta.url));
+	const { options, ...parameters } = scan.parameters;
+	const image = { data: { data: photo.toString('base64'), mimeType: 'image/jpeg', fileName: 'market.jpg' } };
+	const [[item]] = await run([{ json: {}, binary: image }], { ...parameters, options: { ...options, budgetMs: 0 } });
 	assert.deepEqual(item.json, result);
 });
