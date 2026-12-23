@@ -20,7 +20,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // In the order of the menu: by name, the languages of the Latin alphabet first. English is the model.
-const LANGUAGES = ['en', 'id', 'de', 'es', 'fr', 'it', 'pt-BR', 'vi', 'tr', 'ja'];
+const LANGUAGES = ['en', 'id', 'de', 'es', 'fr', 'it', 'pl', 'pt-BR', 'vi', 'tr', 'th', 'ko', 'ja'];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.
 const NINE = ['home', 'qr_scanner', 'bc_scanner', 'qr_app', 'bc_app', 'qr_create', 'bc_create', 'qr_guides', 'bc_guides'];
