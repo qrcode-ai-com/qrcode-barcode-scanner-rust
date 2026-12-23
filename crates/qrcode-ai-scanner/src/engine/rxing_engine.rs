@@ -146,7 +146,15 @@ fn formats_for(only: Symbology) -> std::collections::HashSet<rxing::BarcodeForma
 }
 
 pub(super) fn decode(luma: &LumaImage, filter: super::FormatFilter) -> Vec<RawDetection> {
-    decode_until(luma, filter, true, &|_| false)
+    decode_until(luma, filter, true, &|_| false, &|read| keeps(luma, read))
+}
+
+/// Whether the rows of a pass over `luma` stop at `read`: one the walk will
+/// not collect (`scan_line::keeps`) gives way to a better one of another
+/// row. The walk asks again of what the pass returns, cancellation and
+/// panics counted there.
+fn keeps(luma: &LumaImage, read: &RawDetection) -> bool {
+    super::scan_line::keeps(luma, read, &|| false, &mut 0)
 }
 
 /// [`decode`] without the `DataBar` Expanded reader's own pass over the
@@ -158,7 +166,7 @@ pub(super) fn decode_without_expanded(
     luma: &LumaImage,
     filter: super::FormatFilter,
 ) -> Vec<RawDetection> {
-    decode_until(luma, filter, false, &|_| false)
+    decode_until(luma, filter, false, &|_| false, &|read| keeps(luma, read))
 }
 
 /// Whether a pass restricted to `symbology` makes a read `admits` accepts.
@@ -171,23 +179,32 @@ pub(super) fn probe(
     symbology: Symbology,
     admits: &dyn Fn(&RawDetection) -> bool,
 ) -> bool {
-    decode_until(luma, super::FormatFilter::Only(symbology), true, admits)
-        .iter()
-        .any(admits)
+    decode_until(
+        luma,
+        super::FormatFilter::Only(symbology),
+        true,
+        admits,
+        &|_| true,
+    )
+    .iter()
+    .any(admits)
 }
 
 /// One rxing pass under `filter`, ended at the first read whose observation
 /// `stop` accepts: that read is then the only one returned. `expanded_pass`:
 /// the `DataBar` Expanded reader's own pass runs where the filter reads that
-/// symbology ([`decode_without_expanded`]).
+/// symbology ([`decode_without_expanded`]). A linear reader goes on past a
+/// row whose read `keep` refuses (`linear_rows`).
 fn decode_until(
     luma: &LumaImage,
     filter: super::FormatFilter,
     expanded_pass: bool,
     stop: &dyn Fn(&RawDetection) -> bool,
+    keep: &dyn Fn(&RawDetection) -> bool,
 ) -> Vec<RawDetection> {
     use rxing::BarcodeFormat as F;
     let stop = |result: &rxing::RXingResult| observe(result).is_some_and(|read| stop(&read));
+    let keep = |result: &rxing::RXingResult| observe(result).is_none_or(|read| keep(&read));
     let possible = match filter {
         super::FormatFilter::All => None,
         super::FormatFilter::NonQr => Some(std::collections::HashSet::from([
@@ -261,7 +278,7 @@ fn decode_until(
     };
 
     let mut results = if general {
-        decode_all(luma, &mut hints, &stop).unwrap_or_default()
+        decode_all(luma, &mut hints, &stop, &keep).unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -311,10 +328,11 @@ fn decode_all(
     luma: &LumaImage,
     hints: &mut rxing::DecodeHints,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
+    keep: &dyn Fn(&rxing::RXingResult) -> bool,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut image = bitmap(luma)?;
-    let mut reader = super::multi_reader::FormatReader::default();
+    let mut reader = super::multi_reader::FormatReader::keeping(keep);
     super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop)
 }
 
@@ -438,6 +456,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         location: None,
         matrix_region: None,
         footprint: Footprint::unavailable(),
+        line: None,
         locate: None,
         needs_confirmation: false,
         linked_composite: false,
@@ -558,6 +577,12 @@ fn non_qr(
         }
     };
     detection.footprint = footprint(symbology, None, result.getPoints());
+    detection.line = match (symbology, result.getPoints()) {
+        (Symbology::Codabar | Symbology::Telepen, [a, b]) => {
+            Some([a, b].map(|p| Point { x: p.x, y: p.y }))
+        }
+        _ => None,
+    };
     detection.raw = non_qr_raw(&text);
     detection.identifier = Stated::of(symbology_identifier::of_read(
         symbology,
@@ -1164,6 +1189,9 @@ fn footprint(symbology: Symbology, reader: Option<Reader>, points: &[rxing::Poin
     let quad = |order: [usize; 4]| order.map(|i| measured[i]).to_vec();
     let (kind, published) = match symbology {
         _ if measured.is_empty() => return Footprint::unavailable(),
+        // measured by the scanner's own row loop, for its acceptance alone:
+        // the report states no place for these two (spec/01 § occurrences)
+        Symbology::Codabar | Symbology::Telepen => return Footprint::unavailable(),
         Symbology::QrCode | Symbology::MicroQrCode | Symbology::RectangularMicroQrCode => {
             match reader {
                 Some(Reader::Port)
@@ -3017,8 +3045,13 @@ mod tests {
         let mut read = 0;
         for name in &names {
             let luma = fixture(&format!("symbology/{name}"));
-            let ours = super::decode_all(&luma, &mut rxing::DecodeHints::default(), &|_| false)
-                .unwrap_or_default();
+            let ours = super::decode_all(
+                &luma,
+                &mut rxing::DecodeHints::default(),
+                &|_| false,
+                &|_| true,
+            )
+            .unwrap_or_default();
             let upstream = rxing::helpers::detect_multiple_in_luma_with_hints(
                 luma.data().to_vec(),
                 luma.width(),
@@ -3394,7 +3427,7 @@ mod tests {
             PossibleFormats: only.map(|format| std::collections::HashSet::from([format])),
             ..Default::default()
         };
-        super::decode_all(luma, &mut hints, &|_| false).unwrap_or_default()
+        super::decode_all(luma, &mut hints, &|_| false, &|_| true).unwrap_or_default()
     }
 
     /// `left` and `right` side by side on a white plane, top-aligned.

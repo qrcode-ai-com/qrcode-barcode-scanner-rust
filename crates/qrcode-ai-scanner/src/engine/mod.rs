@@ -10,6 +10,9 @@ pub(crate) mod content;
 #[cfg(feature = "engine-rxing")]
 mod databar_expanded;
 pub(crate) mod identifier;
+pub(crate) mod light;
+#[cfg(feature = "engine-rxing")]
+mod linear_rows;
 pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
@@ -19,6 +22,7 @@ pub(crate) mod reconcile;
 mod rqrr_engine;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
+pub(crate) mod scan_line;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
@@ -141,6 +145,10 @@ pub(crate) struct RawDetection {
     /// space, before validation (`occurrence` module doc) — the published
     /// occurrence geometry, independent of `corners` and `location`.
     pub footprint: occurrence::Footprint,
+    /// The scan line of a Codabar or a Telepen read, in attempt space: what
+    /// holds it to a second line (`scan_line`). The footprint of these two
+    /// says nothing of it (spec/01 § occurrences). `None` elsewhere.
+    pub line: Option<[Point; 2]>,
     /// What the re-read needs, when it may run for this read: a port read
     /// whose modifier leaves its declarations unverified, an rqrr read whose
     /// grid decided nothing. Attempt space.
@@ -273,6 +281,7 @@ impl RawDetection {
             location: None,
             matrix_region: None,
             footprint: occurrence::Footprint::unavailable(),
+            line: None,
             locate: None,
             needs_confirmation: false,
             linked_composite: false,

@@ -47,6 +47,10 @@
 //!    reads or panics there — pinned for each reader the dispatch can reach,
 //!    black and white, from one pixel to a pyramid's side
 //!    (`*_reads_nothing_of_one_value`). Upstream read it and found nothing.
+//! 8. **A linear read the caller refuses gives way to the next row.** The
+//!    rows of the linear readers are the scanner's own loop
+//!    (`linear_rows`), which goes on past a read the caller's `keep` refuses
+//!    and measures where a Codabar and a Telepen lie.
 
 /*
  * Copyright 2009 ZXing authors
@@ -71,7 +75,6 @@ use rxing::aztec::AztecReader;
 use rxing::common::Result;
 use rxing::datamatrix::DataMatrixReader;
 use rxing::maxicode::MaxiCodeReader;
-use rxing::oned::MultiFormatOneDReader;
 use rxing::pdf417::PDF417Reader;
 use rxing::qrcode::QRCodeReader;
 use rxing::qrcode::cpp_port::QrReader;
@@ -80,7 +83,7 @@ use rxing::{
     Reader, point,
 };
 
-use super::occurrence;
+use super::{linear_rows, occurrence};
 use crate::input::LumaImage;
 use crate::report::Point;
 
@@ -97,7 +100,7 @@ const MAX_PASSED: usize = 8;
 const MAX_FILTER_BRIDGES: u32 = 256;
 
 /// The formats rxing reads along scan lines.
-const LINEAR: [BarcodeFormat; 14] = [
+pub(super) const LINEAR: [BarcodeFormat; 14] = [
     F::UPC_A,
     F::UPC_E,
     F::EAN_13,
@@ -125,6 +128,10 @@ pub(super) trait NodeReader: Reader {
     fn pass_over(&mut self, _format: BarcodeFormat) -> bool {
         false
     }
+
+    /// Where the next reads' crop starts in the image: what a reader that
+    /// asks something of a read in the image's frame needs.
+    fn placed(&mut self, _offset: (u32, u32)) {}
 
     /// Read `format` again.
     fn readmit(&mut self, _format: BarcodeFormat) {}
@@ -162,8 +169,11 @@ impl NodeReader for super::databar_expanded::RSSExpandedReader {
 /// does: a QR-family set runs the QR readers, a set with any linear format
 /// runs the linear readers (restricted to the set by their own hints), and
 /// rMQR has no reader here (`decode_rmqr`).
-#[derive(Default)]
-pub(super) struct FormatReader {
+pub(super) struct FormatReader<'k> {
+    /// Asked of each linear read, in the image's frame (change 8).
+    keep: &'k dyn Fn(&RXingResult) -> bool,
+    /// Where the node being read starts in the image.
+    offset: (u32, u32),
     passed_over: Vec<BarcodeFormat>,
     qr_port: QrReader,
     qr_lineage: QRCodeReader,
@@ -173,7 +183,43 @@ pub(super) struct FormatReader {
     maxicode: MaxiCodeReader,
 }
 
-impl FormatReader {
+/// Upstream's reader: no read refused.
+#[cfg(test)]
+impl Default for FormatReader<'_> {
+    fn default() -> Self {
+        Self::keeping(&|_| true)
+    }
+}
+
+impl<'k> FormatReader<'k> {
+    /// A reader whose linear rows go on past a read `keep` refuses.
+    pub(super) fn keeping(keep: &'k dyn Fn(&RXingResult) -> bool) -> Self {
+        Self {
+            keep,
+            offset: (0, 0),
+            passed_over: Vec::new(),
+            qr_port: QrReader,
+            qr_lineage: QRCodeReader,
+            data_matrix: DataMatrixReader,
+            aztec: AztecReader,
+            pdf417: PDF417Reader,
+            maxicode: MaxiCodeReader::default(),
+        }
+    }
+
+    /// The linear readers' rows over the node (`linear_rows`).
+    fn rows<B: Binarizer>(
+        &self,
+        image: &mut BinaryBitmap<B>,
+        hints: &DecodeHints,
+    ) -> Result<RXingResult> {
+        let (width, height) = (image.get_width(), image.get_height());
+        linear_rows::read(image, hints, &|result| {
+            let (result, _) = normalized(result.clone(), width, height);
+            (self.keep)(&translated(result, self.offset.0, self.offset.1))
+        })
+    }
+
     fn decode_formats<B: Binarizer>(
         &mut self,
         image: &mut BinaryBitmap<B>,
@@ -197,7 +243,7 @@ impl FormatReader {
         let try_harder = matches!(hints.TryHarder, Some(true));
         if one_d
             && !try_harder
-            && let Ok(result) = MultiFormatOneDReader::new(hints).decode_with_hints(image, hints)
+            && let Ok(result) = self.rows(image, hints)
         {
             return Ok(result);
         }
@@ -222,13 +268,13 @@ impl FormatReader {
             return Ok(result);
         }
         if one_d && try_harder {
-            return MultiFormatOneDReader::new(hints).decode_with_hints(image, hints);
+            return self.rows(image, hints);
         }
         Err(Exceptions::NOT_FOUND)
     }
 }
 
-impl Reader for FormatReader {
+impl Reader for FormatReader<'_> {
     fn decode<B: Binarizer>(&mut self, image: &mut BinaryBitmap<B>) -> Result<RXingResult> {
         self.decode_with_hints(image, &DecodeHints::default())
     }
@@ -264,7 +310,11 @@ impl Reader for FormatReader {
     }
 }
 
-impl NodeReader for FormatReader {
+impl NodeReader for FormatReader<'_> {
+    fn placed(&mut self, offset: (u32, u32)) {
+        self.offset = offset;
+    }
+
     fn pass_over(&mut self, format: BarcodeFormat) -> bool {
         // a linear read always has points: only the matrix readers are
         // passed over
@@ -337,8 +387,10 @@ fn supersedes(
         linear(*other.getBarcodeFormat()),
     );
     let (mine, theirs) = (own.getPoints(), other.getPoints());
-    if mine.is_empty() || theirs.is_empty() {
-        // a read without points cannot be told apart: upstream
+    let unplaced = matches!(own.getBarcodeFormat(), F::CODABAR | F::TELEPEN);
+    if mine.is_empty() || theirs.is_empty() || unplaced {
+        // a read without points, or whose place the report does not state,
+        // is not told apart: upstream
         return later && same_content();
     }
     match (own_linear, other_linear) {
@@ -451,6 +503,7 @@ fn recurse<R: NodeReader, B: Binarizer>(
     let width = image.get_width();
     let height = image.get_height();
     let mut passed = Vec::new();
+    reader.placed((x_offset, y_offset));
     let extent = loop {
         reader.reset();
         let Ok(result) = reader.decode_with_hints(image, hints) else {
@@ -578,10 +631,6 @@ fn normalized(
     let format = *result.getBarcodeFormat();
     let points = match format {
         F::PDF_417 => pdf417_points(&raw, orientation, (w, h)),
-        // measured from the row's first light pixel, and past the stop
-        // character on the right (rxing 0.9.3 `coda_bar_reader.rs`,
-        // `telepen_reader.rs`): no point of the image
-        F::CODABAR | F::TELEPEN => Vec::new(),
         _ if linear(format) => linear_points(format, orientation, &raw, (w, h)),
         _ => return (result, raw),
     };
@@ -670,7 +719,7 @@ fn linear_points(
 }
 
 /// `result` with other points, everything else kept.
-fn with_points(result: &RXingResult, points: Vec<rxing::Point>) -> RXingResult {
+pub(super) fn with_points(result: &RXingResult, points: Vec<rxing::Point>) -> RXingResult {
     let mut rebuilt = RXingResult::new_complex(
         result.getText(),
         result.getRawBytes().to_vec(),
@@ -712,6 +761,7 @@ mod tests {
     use super::*;
     use rxing::Luma8LuminanceSource;
     use rxing::common::{BitArray, BitMatrix, HybridBinarizer, LineOrientation};
+    use rxing::oned::MultiFormatOneDReader;
     use std::borrow::Cow;
     use std::cell::Cell;
     use std::rc::Rc;
@@ -1621,13 +1671,21 @@ mod tests {
             normalized(pdf417, 200, 150),
             (expected.clone(), expected.getPoints().to_vec())
         );
-        // Codabar and Telepen measure no point of the image: none is
-        // published, and the walk crops around rxing's own
+        // Codabar and Telepen come with the edges the row loop measured
+        // (`linear_rows`), in the same convention, or with none: the walk
+        // then crops around nothing
         for format in [F::CODABAR, F::TELEPEN] {
-            let own = oriented(format, &[(5.0, 12.0), (180.0, 12.0)], 0);
-            let (published, extent) = normalized(own.clone(), 200, 150);
-            assert_eq!(published, oriented(format, &[], 0));
-            assert_eq!(extent, own.getPoints());
+            let own = oriented(format, &[(159.0, 12.0), (39.0, 12.0)], 180);
+            let expected = oriented(format, &[(160.0, 12.5), (40.0, 12.5)], 180);
+            assert_eq!(
+                normalized(own, 200, 150),
+                (expected.clone(), expected.getPoints().to_vec())
+            );
+            let unmeasured = oriented(format, &[], 0);
+            assert_eq!(
+                normalized(unmeasured.clone(), 200, 150),
+                (unmeasured, Vec::new())
+            );
         }
     }
 
