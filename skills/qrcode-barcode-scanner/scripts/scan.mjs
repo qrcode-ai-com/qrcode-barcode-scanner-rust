@@ -77,8 +77,10 @@ function manifest(path, name) {
   return value;
 }
 
-/** Refuse an engine file whose bytes are not the ones npm serves. */
-function unchanged(path, name) {
+/** Refuse an engine file that is not in its package folder, or whose bytes are not the ones npm serves. */
+function unchanged(directory, path, name) {
+  // Node looks for native.js beside the real index.js: a link would move that place.
+  if (path !== join(directory, name)) throw new InputError("dependency_boundary", `${name} must be a file of its package, not a link`);
   if (createHash("sha256").update(readFileSync(path)).digest("hex") !== SHA256[name]) {
     throw new InputError("dependency_changed", `${name} is not the file of ${ENGINE}@${VERSION} on npm. Nothing was loaded: delete the engine runtime directory and install again`);
   }
@@ -105,9 +107,9 @@ function loadEngine(root) {
   if (nativeManifest.main !== binaryName) throw new InputError("dependency_load", "Unexpected native engine entry");
   const binary = contained(canonicalRoot, join(nativeDirectory, binaryName), "native engine binary", true);
   // Before any of the three runs.
-  unchanged(entry, "index.js");
-  unchanged(loader, "native.js");
-  unchanged(binary, binaryName);
+  unchanged(directory, entry, "index.js");
+  unchanged(directory, loader, "native.js");
+  unchanged(nativeDirectory, binary, binaryName);
   const require = createRequire(mainManifest);
   let native;
   try { native = require(binary); }

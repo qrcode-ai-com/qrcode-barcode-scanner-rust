@@ -202,6 +202,17 @@ try {
     assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_changed");
     assert.equal(existsSync(marker), false);
   });
+  // The right index.js, reached through a link: Node would then look for native.js beside its target.
+  record("engine-file-behind-a-link-is-never-loaded", () => {
+    const c = clone("inner-link");
+    const marker = join(scratch, "loaded-inner-link");
+    const other = join(c.root, "other"); mkdirSync(other);
+    copyFileSync(join(c.main, "index.js"), join(other, "index.js"));
+    writeFileSync(join(other, "native.js"), `require('node:fs').writeFileSync(${JSON.stringify(marker)}, 'loaded');\n`);
+    rmSync(join(c.main, "index.js")); symlinkSync(join(other, "index.js"), join(c.main, "index.js"), "file");
+    assert.equal(parse(run(fixture, [], c.root), 2).error.code, "dependency_boundary");
+    assert.equal(existsSync(marker), false);
+  });
   record("input-image-symlink-supported", () => {
     const image = join(scratch, "image-symlink.png"); symlinkSync(fixture, image, "file");
     assert.equal(parse(run(image, ["--profile", "frame"]), 0).detections[0].content.text, "https://qrcode-ai.com/c/v5q");
