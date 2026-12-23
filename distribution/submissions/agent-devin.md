@@ -1,6 +1,6 @@
 # Devin · CognitionAI/devin-marketplace (agent-devin)
 
-State on 2026-12-22: ready, not sent. Opening the pull request accepts the Cognition App Developer
+State on 2026-12-23: ready, not sent. Opening the pull request accepts the Cognition App Developer
 Terms, which the owner reads first. This entry also covers Windsurf, which
 [became Devin Desktop on 2 June 2026](https://docs.devin.ai/desktop/devin-desktop-faq): plugins
 ["work across Devin cloud sessions, the Devin CLI, and Devin Desktop"](https://docs.devin.ai/cli/extensibility/plugins/overview).
@@ -11,7 +11,7 @@ The entry pins plugin `v0.3.7`, commit `b0148de45360e0eb8f9841a3b36775c17bb6381a
 
 ## The current format
 
-Read on 2026-12-22 at commit
+Read on 2026-12-22, and again on 2026-12-23 at `ff8f5799` without a change of rule, at commit
 [`d28de688`](https://github.com/CognitionAI/devin-marketplace/tree/d28de688f0c9e429f15b6ca63982eb0ce4f78956)
 of `CognitionAI/devin-marketplace`. Its
 [README](https://github.com/CognitionAI/devin-marketplace/blob/d28de688f0c9e429f15b6ca63982eb0ce4f78956/README.md#contributing)
@@ -33,11 +33,14 @@ adds the line in the index and the test before the pull request:
 The older format, one pinned object in `optionalPlugins`, is now only for plugins that Cognition
 maintains in its own repositories.
 
+`keywords` holds categories there, not search words: every wrapper uses names such as `Productivity`,
+`Development Tools` or `Databases`.
+
 What the README and `scripts/validate.py` ask of the text: a `description` of 60 to 130 characters,
 one sentence without a final period; a `shortDescription` of 40 characters at most; `setup` right
 after it for a requirement the install form does not cover. The guide says "no other files" beside
-the manifest, while the validator accepts a `logo` file and three merged wrappers have one (Neon,
-Sentry, Unleash). If the reviewer refuses it, remove `logo.svg` and the `logo` line.
+the manifest, while the validator accepts a `logo` file and four merged wrappers have one (Neon,
+Sentry, Unleash and, on 22 December, fal.ai). If the reviewer refuses it, remove `logo.svg` and the `logo` line.
 
 ## Submission
 
@@ -54,10 +57,10 @@ Three changes on a branch from `main` of the owner's fork.
      "setup": {
        "notice": "Needs Node.js 22.19 or later on the 22 line, or Node.js 24 or later, where Devin runs. The first scan downloads the scanner from npm; later scans work offline."
      },
-     "homepage": "https://qrcode-ai.com/",
+     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
      "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
      "logo": "logo.svg",
-     "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "data matrix", "code 128"],
+     "keywords": ["Productivity", "Development Tools"],
      "requiredPlugins": [
        {
          "source": "url",
@@ -100,8 +103,36 @@ image with `scan_file`.
 
 On 2026-12-22, in a scratch clone at `d28de688` with these three changes, `validate.py --fix` and
 `validate.py --fetch` ended with `ok: 245 entries (229 authored, 15 wrappers, 1 upstream)`; the
-second one fetches every pinned commit. Not done: an install in Devin, because the CLI and the cloud
+second one fetches every pinned commit. On 2026-12-23, `validate.py --fix` accepted the entry above,
+with its two corrected lines, at `ff8f5799`: `ok: 247 entries (229 authored, 17 wrappers, 1 upstream)`.
+Not done: an install in Devin, because the CLI and the cloud
 both need an account.
+
+## The terms
+
+[Cognition App Developer Terms](https://cognition.com/legal/app-terms), dated 13 November 2026, read
+in full on 2026-12-23. They start when the pull request is opened (5.1), before any review.
+
+| Article | What it asks |
+| --- | --- |
+| 7.1 | The publisher defends and compensates Cognition for four kinds of claims, among them "any claim by a User arising out of the User's use of your App" |
+| 7.5 and 7.6 | Each side's liability stops at 50,000 dollars, but the compensation of 7.1 is excluded from that limit |
+| 1.7 | An answer to security questions within ten business days |
+| 2.1 | A notice within 48 hours of a confirmed breach of the publisher's API; the scanner has none |
+| 3.2 | The publisher alone supports the users; no delay is set |
+| 8.2 and 9.5 | Arbitration in New York, in English, under the law of New York |
+| 5.2 and 5.4 | Removing the app, or 30 days of notice, ends the terms; article 7 continues for the past |
+
+Cognition gives a compensation in return for its own material (7.2). The person who opens the pull
+request accepts for himself, unless he says that he acts for a company.
+
+The marketplace is not needed for the install: `devin plugins install` takes the repository by its
+name, without these terms.
+
+## How likely an answer is
+
+On 2026-12-23 the repository had 272 open pull requests. Its last merges of a new plugin from a small
+outside publisher that we found are Perfloop (2 December) and Menta (12 November).
 
 ## The owner's next action
 

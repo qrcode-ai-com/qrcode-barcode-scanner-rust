@@ -522,6 +522,11 @@ Step by step:
 devin plugins install qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+Devin first shows what the plugin adds. The plugin then works in the Devin CLI, in
+Devin Desktop, the former Windsurf, and in your cloud sessions. Add `--local` to
+keep it on this computer only. `devin plugins update qrcode-barcode-scanner` brings
+a new release.
+
 Step by step:
 [QR codes in Devin](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/devin),
 [barcodes in Devin](https://qrcode-ai.com/en-US/barcode-scanner/integrations/devin).
