@@ -85,7 +85,9 @@ DataBar, an ITF-14, an element string or a Digital Link URI it is an issue
 1.7.0) adds its own grammar: the 16 primary keys and the order of their
 qualifiers (`01 → 22 → 10 → 21`, or `01 → 235`), a 14-digit GTIN, only data
 attributes in the query string, an AI only once. Its values are
-percent-decoded before they are checked. A URL whose path holds no primary
+percent-decoded before they are checked, and a sign that the URI must
+percent-encode, such as the `+` of `/10/A+B`, is an issue that gives its escape
+(`%2B`). A URL whose path holds no primary
 key with a valid value, such as `/2024/01/` and fourteen digits whose check
 digit fails, is a plain `url`. A compressed URI (`eh…`, `ex…`) holding an
 SGTIN-96 is decompressed offline, `compressed: true`, with an issue of its

@@ -39,6 +39,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   mode sets them aside. They stay conformant. `01234565` is a GTIN as before,
   and so are the same twelve digits in a UPC-A, `001000000052`. The new
   `qrcode_ai_gs1::upce_prefix_range` reads the 8 digits of a UPC-E.
+- **A Digital Link that writes a sign as it is where it must be
+  percent-encoded has an issue.** `!`, `&`, `'`, `(`, `)`, `*`, `+`, `,`, `/`,
+  `:`, `;`, `=` and `?` in the value of an AI are written as an escape (GS1
+  Digital Link URI Syntax 1.7.0, 4.2). `/01/09520123456788/10/A+B` was
+  conformant: it now has one issue that names the sign and its escape, `%2B`,
+  and `conformant` is `false`, so a retail mode does not take it into a pack.
+  The values, `element_string` and `canonical`, the address to print, do not
+  change.
 
 ## 0.14.1 — 2026-12-22
 

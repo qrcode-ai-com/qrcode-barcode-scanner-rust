@@ -880,9 +880,18 @@ fn values_are_percent_decoded_then_checked() {
         "011952312312333622ABC-123|99ABC|98XYZ/987",
         "https://id.gs1.org/01/19523123123336/22/ABC-123?98=XYZ%2F987&99=ABC",
     );
-    // `+` is a literal in the path
+    // `+` is a literal in the path, where the reference reads this vector without a word: the
+    // value is its own, with the issue of a sign that §4.2 has the URI write as `%2B`
+    let dl = link("https://a/01/19523123123336/10/A+B");
+    assert_eq!(pairs(&dl), [("01", "19523123123336"), ("10", "A+B")]);
+    assert_eq!(dl.issues, [unescaped_issue("10", "A+B", "'+' as '%2B'")]);
+    assert_eq!(dl.element_string.as_deref(), Some("011952312312333610A+B"));
+    assert_eq!(
+        dl.canonical.as_deref(),
+        Some("https://id.gs1.org/01/19523123123336/10/A%2BB")
+    );
     assert_conformant(
-        "https://a/01/19523123123336/10/A+B",
+        "https://a/01/19523123123336/10/A%2BB",
         &[("01", "19523123123336"), ("10", "A+B")],
         "011952312312333610A+B",
         "https://id.gs1.org/01/19523123123336/10/A%2BB",
@@ -897,6 +906,116 @@ fn values_are_percent_decoded_then_checked() {
         ]
     );
     assert_eq!(dl.element_string, None);
+}
+
+/// The issue of a value whose signs the URI writes as they are.
+fn unescaped_issue(ai: &str, raw: &str, signs: &str) -> String {
+    format!(
+        "AI ({ai}) value '{raw}': the URI must percent-encode {signs} (DL URI Syntax 1.7.0 §4.2)"
+    )
+}
+
+#[test]
+fn a_sign_the_uri_must_percent_encode_is_named_with_its_value() {
+    // the signs of §4.2 that a path segment can hold as they are, each beside its escape
+    for (sign, escape) in [
+        ('&', "%26"),
+        ('+', "%2B"),
+        (',', "%2C"),
+        ('!', "%21"),
+        ('(', "%28"),
+        (')', "%29"),
+        ('*', "%2A"),
+        ('\'', "%27"),
+        (':', "%3A"),
+        (';', "%3B"),
+        ('=', "%3D"),
+    ] {
+        let value = format!("LOT{sign}1");
+        let written = format!("https://example.com/01/09520123456788/10/{value}");
+        let escaped = format!("https://example.com/01/09520123456788/10/LOT{escape}1");
+        let canonical = format!("https://id.gs1.org/01/09520123456788/10/LOT{escape}1");
+        let dl = link(&written);
+        assert_eq!(
+            dl.issues,
+            [unescaped_issue(
+                "10",
+                &value,
+                &format!("'{sign}' as '{escape}'")
+            )],
+            "{written}"
+        );
+        // the value, the element string and the URI to print are those of the escaped form
+        let twin = link(&escaped);
+        assert_eq!(twin.issues, Vec::<String>::new(), "{escaped}");
+        assert_eq!(pairs(&dl), [("01", "09520123456788"), ("10", &*value)]);
+        assert_eq!(pairs(&dl), pairs(&twin));
+        assert_eq!(dl.gtin.as_deref(), Some("09520123456788"));
+        assert_eq!(
+            dl.element_string.as_deref(),
+            Some(&*format!("010952012345678810{value}"))
+        );
+        assert_eq!(dl.element_string, twin.element_string);
+        assert_eq!(dl.canonical.as_deref(), Some(&*canonical), "{written}");
+        assert_eq!(dl.canonical, twin.canonical);
+        assert_eq!(refusal(&written, false), None);
+    }
+    // the signs of one value are one issue, each sign once in the order it is met
+    let dl = link("https://example.com/01/09520123456788/10/L(1)(2),3/21/A:B");
+    assert_eq!(
+        dl.issues,
+        [
+            unescaped_issue(
+                "10",
+                "L(1)(2),3",
+                "'(' as '%28', ')' as '%29' and ',' as '%2C'"
+            ),
+            unescaped_issue("21", "A:B", "':' as '%3A'"),
+        ]
+    );
+    // a value of the query string: `/` and `?` too, and `=` after the first
+    for (raw, signs) in [
+        ("XYZ/987", "'/' as '%2F'"),
+        ("A?B", "'?' as '%3F'"),
+        ("A=B", "'=' as '%3D'"),
+        ("A(B", "'(' as '%28'"),
+    ] {
+        let dl = link(&format!("https://example.com/01/09520123456788?98={raw}"));
+        assert_eq!(dl.issues, [unescaped_issue("98", raw, signs)], "{raw}");
+        assert_eq!(pairs(&dl).get(1), Some(&("98", raw)));
+        assert!(dl.canonical.is_some() && dl.element_string.is_some());
+    }
+    // the key itself
+    let dl = link("https://example.com/8004/9520(24)");
+    assert_eq!(
+        dl.issues,
+        [unescaped_issue(
+            "8004",
+            "9520(24)",
+            "'(' as '%28' and ')' as '%29'"
+        )]
+    );
+}
+
+#[test]
+fn a_sign_outside_the_values_or_written_as_the_grammar_writes_it_is_no_issue() {
+    for uri in [
+        // the path stem, a parameter that is no AI, and the fragment are the site's own
+        "https://example.com/shop(eu)/a+b;c=1/01/09520123456788",
+        "https://example.com/01/09520123456788?linkType=gs1:pip&next=/a,b(c)",
+        "https://example.com/01/09520123456788#a(b)",
+        // the unreserved signs
+        "https://example.com/01/09520123456788/10/A-B.C_D",
+        // `birthSequenceParameter = "7258=" 1DIGIT "/" 1DIGIT` (4.10) holds its slash as it is
+        "https://example.com/8018/952012345678901233?7259=ANNA&7258=1/2",
+        "https://example.com/8018/952012345678901233?7259=ANNA&7258=1%2F2",
+    ] {
+        assert_eq!(link(uri).issues, Vec::<String>::new(), "{uri}");
+    }
+    // a space of a query value is written `+`
+    let dl = link("https://example.com/01/09520123456788?99=A+B");
+    assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
+    assert!(!dl.issues[0].contains("percent-encode"), "{:?}", dl.issues);
 }
 
 #[test]

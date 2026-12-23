@@ -24,6 +24,16 @@
 //! Values are percent-decoded (`+` is a literal in the path and a space in the query string,
 //! an invalid escape stays literal and is an issue of the URI's form), then checked like
 //! element string values. Parameters whose key is not all digits are ignored and reported.
+//!
+//! §4.2 says which signs a URI must percent-encode in a value. One that is written as it is gets
+//! an issue of the URI's form that names it ([`unescaped_signs`]); the value, the element string
+//! and the canonical URI are those of the encoded form. The reference engine reads these signs
+//! without a word, and §6.1.4 warns that the tools GS1 publishes may not detect a character the
+//! URI should not hold. The issue is there for whoever is about to print the URI. A browser
+//! keeps the signs in a path, but the software that finds an address in a text may cut it at a
+//! parenthesis, or leave out a comma or an exclamation mark at its end; in a query string `+`
+//! is a space, `&` ends the value, and a browser rewrites `'`.
+//!
 //! Nothing here touches the network: a compressed URI (an EPC binary string, `eh` or `ex`)
 //! is decompressed offline when it holds an SGTIN-96, and is a plain URL otherwise.
 
@@ -49,6 +59,12 @@ const REQUIRED_QUALIFIERS: [(&str, &str); 1] = [("415", "8020")];
 /// The digits every primary key starts with, and what RE1 (6.1.1, `\d{4}[^\/]+`) asks a key
 /// value to go beyond.
 const KEY_LEADING_DIGITS: usize = 4;
+
+/// The signs that a URI must percent-encode in a value (4.2) and that a value written as it is
+/// can hold: `#` would start the fragment, `%` is an escape of its own
+/// ([`IssueCode::DlInvalidEscape`]), and `<` and `>` are outside the URI character set
+/// ([`IssueCode::DlIllegalCharacter`]).
+const ENCODED_SIGNS: &str = "!&'()*+,/:;=?";
 
 /// The convenience alphas of GS1 Digital Link 1.1, removed in URI Syntax 1.3.0 (4.1), read
 /// only by the legacy option. Sorted by alpha.
@@ -684,6 +700,7 @@ fn element_value(
         issues.push(decoded_nul(entry, raw));
         return None;
     }
+    issues.extend(unescaped_signs(entry, raw, place));
     let (value, padded) = legacy_gtin(entry, decoded.clone(), legacy);
     if padded {
         issues.push(Issue::new(
@@ -697,6 +714,42 @@ fn element_value(
     }
     issues.extend(check_value(entry.ai(), &value));
     Some(value)
+}
+
+/// The issue of a value that holds, written as they are, signs the URI must percent-encode
+/// (4.2): one for the value, each sign once in the order it is met. Two signs are read as the
+/// grammar writes them: `+` in the query string, a space there, and the `/` of a birth sequence
+/// (7258), `1DIGIT "/" 1DIGIT` (4.10).
+fn unescaped_signs(entry: &AiEntry, raw: &str, place: Place) -> Option<Issue> {
+    let mut signs: Vec<char> = Vec::new();
+    for sign in raw.chars().filter(|&c| ENCODED_SIGNS.contains(c)) {
+        let as_the_grammar_writes_it =
+            (sign == '+' && place == Place::Query) || (sign == '/' && entry.ai() == "7258");
+        if !as_the_grammar_writes_it && !signs.contains(&sign) {
+            signs.push(sign);
+        }
+    }
+    let mut named: Vec<String> = signs
+        .iter()
+        .map(|sign| {
+            let mut escape = String::new();
+            escape_into(sign.encode_utf8(&mut [0; 4]), place, &mut escape);
+            format!("'{sign}' as '{escape}'")
+        })
+        .collect();
+    let last = named.pop()?;
+    let list = if named.is_empty() {
+        last
+    } else {
+        format!("{} and {last}", named.join(", "))
+    };
+    Some(Issue::new(
+        IssueCode::DlUnescapedSign,
+        format!(
+            "AI ({}) value '{raw}': the URI must percent-encode {list}",
+            entry.ai()
+        ),
+    ))
 }
 
 /// The rules of the URI's structure: the key-qualifier sequence of the path, repeated AIs,

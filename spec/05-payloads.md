@@ -226,9 +226,22 @@ per GS1 Digital Link URI Syntax 1.7.0:
   form), then checked as an element string value (above). A decoded NUL
   is an issue, and so is an AI stated twice.
 - **The URI's form.** A character outside the URI character set, an
-  invalid escape, a host character no domain holds, the trailing slash and
+  invalid escape, a sign that a value writes as it is and that the URI must
+  percent-encode, a host character no domain holds, the trailing slash and
   a compressed path are issues of the URI's form: they leave the GS1 data
   readable.
+- **Signs to percent-encode** (DL URI Syntax 1.7.0 §4.2): `!`, `&`, `'`,
+  `(`, `)`, `*`, `+`, `,`, `/`, `:`, `;`, `=` and `?` in the value of an AI,
+  in the path or the query string. One issue for a value, with each sign once
+  and its escape: `"AI (10) value 'A+B': the URI must percent-encode '+' as
+  '%2B' (DL URI Syntax 1.7.0 §4.2)"`. The value is read as its encoded form
+  would be, and `canonical` holds that form. The reference engine reads these
+  signs without a word; the issue is for whoever is about to print the URI,
+  since the software that finds an address in a text may cut it at one of
+  them. No issue for `+` in the query string (a space there), for the `/` of a
+  birth sequence (7258), which the grammar writes as it is (§4.10), nor
+  outside the AI values: the path before the key, a parameter in `ignored`,
+  the fragment.
 - **Conversion, offline.** When the GS1 data has no issue (an issue of
   the URI's form alone allows it) and the path is not compressed,
   `element_string` is what a reader
@@ -299,7 +312,7 @@ per GS1 Digital Link URI Syntax 1.7.0:
 | EAN/UPC symbol whose digits are a Restricted Circulation Number | `gs1` | `true` | `restricted_circulation` (`region` or `company`) | a number valid only in its region or company (variable-measure or in-store items), not a GTIN: no `digital_link`. The same number under an AI (a GS1 DataBar, an ITF-14, an element string, a Digital Link URI) is `false`, with the RCN issue: GS1 permits it in EAN/UPC symbols only. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
 | GS1 Digital Link URI in a symbology that is no Digital Link carrier (Aztec Code, PDF417, Code 128, rMQR …) | `gs1_digital_link` | `false` + the carrier issue first | `symbology` | the URI works as a link, but GS1 applications expect a Digital Link in a QR Code or a Data Matrix only: print `canonical` in one of them |
-| GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
+| GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a sign to percent-encode, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
 | compressed GS1 Digital Link URI (an SGTIN-96) | `gs1_digital_link` | `false` | `compressed` = `true`, `gtin` `null`, `requisites`, `element_string` and `canonical` absent | decompressed offline, keys unverified: the compressed form has no check digit, so an ordinary word can decode to a GTIN. Verify the keys before using them. |
 | GS1 SYNTAX in a plain QR Code (no FNC1) | `gs1` | `false` + the FNC1 issue | `symbology` `qr_code` and `content.fnc1` absent | the classic generator mistake: the issue advises "regenerate with GS1 mode enabled" (ISO 18004 §7.4.9) |
 | GS1 SYNTAX without FNC1 in another symbology | `gs1` | `false` + the FNC1 issue, citing the symbology's criterion | `symbology` and `content.fnc1` absent | the same sentence with no advice: other symbologies may leave `fnc1` absent because they do not report it, so never advise regenerating them from this row alone |
