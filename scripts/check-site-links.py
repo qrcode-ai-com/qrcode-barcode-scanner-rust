@@ -145,7 +145,7 @@ SEVERAL = {
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
-BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json",)
+BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "integrations/joomla/listing/*.md")
 # A folder where each language has its own folder.
 BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
 # Codes that name a language the site has under another code.

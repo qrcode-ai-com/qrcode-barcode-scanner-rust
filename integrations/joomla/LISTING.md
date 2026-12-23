@@ -61,7 +61,7 @@ edit the entry when one changes.
 
 ### Description
 
-The entry holds one text per language, in the language tabs of its form. The English one is below. The others are in [listing/](listing), one file per language, each with links to the pages of its own language: paste what stands inside `<body>` in the source view of the tab. The Joomla guides exist in English only, so the other texts link the list of guides of their language.
+The form holds one description per language, in Markdown: **+** adds a language. The English one is below. The others are in [listing/](listing), one file per language, each with links to the pages of its own language: paste the whole file. The Joomla guides exist in English only, so the other texts link the list of guides of their language.
 
 A text says what the published package does. When a version changes that, change every file of the folder with it.
 
