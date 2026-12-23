@@ -883,6 +883,11 @@ pre code {
   padding-inline-start: 0.25rem;
 }
 
+/* The value to type is read in one piece. */
+.guide-steps code {
+  white-space: nowrap;
+}
+
 .guide-steps li::marker {
   color: var(--action);
   font-weight: 700;

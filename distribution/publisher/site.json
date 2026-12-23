@@ -1011,6 +1011,7 @@
         "zh-CN"
       ],
       "product": "二维码与条形码扫描器",
+      "short": "二维码条形码扫描",
       "card": "/assets/card.jpg",
       "card_alt": "俯拍的鲜绿色集市摊位。青柠、罗勒、芦笋、生菜和樱桃萝卜之间有五个码：青柠贴纸上的条形码、青酱吊牌上的二维码、红色罗勒卡片上的 Data Matrix，以及小票上的另一个条形码和 Aztec 码。",
       "demo": {
@@ -1087,6 +1088,7 @@
         "zh-TW"
       ],
       "product": "QR Code 與條碼掃描器",
+      "short": "QR Code 條碼掃描",
       "card": "/assets/card.jpg",
       "card_alt": "從上方俯視的鮮綠色市集攤位。萊姆、羅勒、蘆筍、生菜和櫻桃蘿蔔之間有五個碼：萊姆貼紙上的條碼、青醬吊牌上的 QR Code、紅色羅勒卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。",
       "demo": {
