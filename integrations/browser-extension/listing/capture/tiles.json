@@ -23,7 +23,7 @@
     "hu": "Olvasson be képeket a böngészőben.",
     "id": "Pindai gambar langsung di peramban.",
     "it": "Scansiona immagini nel browser.",
-    "ja": "ブラウザーで画像を読み取れます。",
+    "ja": "ブラウザーで\n画像を読み取り",
     "kn": "ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಚಿತ್ರಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
     "ko": "브라우저에서 이미지를 스캔하세요.",
     "lt": "Nuskaitykite vaizdus naršyklėje.",
@@ -53,12 +53,16 @@
     "zh_TW": "直接在瀏覽器中掃描圖片。"
   },
   "breaks": {
+    "de": "QR-Code-Scanner &\nBarcode-Scanner",
+    "es": "Lector QR\ny de códigos\nde barras",
     "et": "QR- ja vöötkoodi|lugeja",
     "fi": "QR- ja viivakoodin|lukija",
     "fr": "Scanner QR_code et code-barres",
     "hu": "QR-kód- és vonalkód|olvasó",
+    "it": "Lettore\nQR code\ne codici\na barre",
     "ja": "QRコード|読み取り・|バーコード|リーダー",
     "nl": "Scanner voor QR-codes en streepjes|codes",
+    "pt_BR": "Leitor de\nQR Code\ne código\nde barras",
     "zh_CN": "QR 码与|条形码|扫描器",
     "zh_TW": "QR Code |與條碼|掃描器"
   }

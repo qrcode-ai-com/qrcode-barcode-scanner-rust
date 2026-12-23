@@ -47,6 +47,10 @@ body {
   color: var(--text);
 }
 
+/* Japanese has no spaces: Chrome ends a line between two phrases (auto-phrase). A browser without
+   that value keeps the one before it, and ends a line after a comma or a full stop. */
+:root:lang(ja) { line-break: strict; word-break: keep-all; word-break: auto-phrase; }
+
 p, h1, ol, fieldset { margin: 0; padding: 0; border: 0; }
 
 /* A long file name or address never widens a column: it is cut or wrapped inside it. */
