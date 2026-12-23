@@ -38,7 +38,7 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Version | `0.1.7` |
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
-| Licence | GPLv3 or later, as the package's manifests and PHP files say. The public card shows `GPLv2 or later`: choose `GPLv3 or later` if the form offers it |
+| Licence | GPLv3 or later, as the package's manifests and PHP files say. The form offers only `GPLv2 or later`, `AGPL` and `LGPL`, so the public card shows `GPLv2 or later` |
 | Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
 | Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/en-US` |
@@ -48,7 +48,7 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Demo link | none |
 | Developer backlink | One optional link to the developer, off by default, removable in the module settings |
 | Upload | the verified ZIP |
-| Logo and images | [icon-256x256.png](listing-assets/icon-256x256.png), [module-visitor.png](listing-assets/module-visitor.png), [module-settings.png](listing-assets/module-settings.png) |
+| Images, 16:7 | [module-visitor-16x7.png](listing-assets/module-visitor-16x7.png), [photo-16x7.jpg](listing-assets/photo-16x7.jpg), [module-settings-16x7.png](listing-assets/module-settings-16x7.png). The banner in the **Logo** field stays |
 
 The public entry links to the `Install` and `Licensing` headings of the README. Keep both headings, or
 edit the entry when one changes.
@@ -75,8 +75,11 @@ The public entry has this text in eleven languages, each with links to the pages
 
 ### Image captions
 
-1. `module-visitor.png`: The module on a gallery's Joomla 6.2 site, after reading the photo of a placard: the picture with its QR code outlined, then the link with a button to copy it.
-2. `module-settings.png`: The module's settings: the reading mode chosen first, the full report and the credit line.
+The directory asks for 16:7 pictures, so each one stands on a wider background. The form has no caption field; these are the descriptions:
+
+1. `module-visitor-16x7.png`: The module on a gallery's Joomla 6.2 site, after reading the photo of a placard: the picture with its QR code outlined, then the link with a button to copy it.
+2. `photo-16x7.jpg`: A market table with five codes on its labels. The scanner reads all five in this file.
+3. `module-settings-16x7.png`: The module's settings: the reading mode chosen first, the full report and the credit line.
 
 The logo is the QR Code AI palm. `npm run assets -- --check` verifies it. The screenshots come from `node test/joomla.mjs --screenshots build/screenshots/joomla-6.2`, and `npm run assets -- --screenshots build/screenshots/joomla-6.2` copies them here.
 
