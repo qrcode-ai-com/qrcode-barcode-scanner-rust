@@ -53,6 +53,12 @@ def upload(app, name, data, mime="image/png", budget=0):
     return app
 
 
+def test_a_helper_of_the_version_before_is_read_again(monkeypatch):
+    """What a hosted app keeps in memory after an update: the helper module without its new names."""
+    monkeypatch.delattr(scan_view, "Sample")
+    start()
+
+
 def report_of(app):
     return json.loads(app.json[0].value)
 

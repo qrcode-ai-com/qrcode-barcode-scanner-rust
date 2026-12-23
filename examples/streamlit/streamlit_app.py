@@ -4,6 +4,7 @@ Run it with `streamlit run examples/streamlit/streamlit_app.py`. The engine runs
 this app, on the machine that serves it. The image is read in memory and is not stored. With the
 environment variable QRSCAN_SAMPLE_ONLY=1 the page offers its samples and takes no upload.
 """
+import importlib
 import json
 import os
 
@@ -12,6 +13,11 @@ import streamlit as st
 
 import page_content as page
 import scan_view
+
+# After an update, a hosted app runs the new version of this file and can keep the two helpers of the
+# version before in memory. Read from the disk again, they always match it.
+for helper in (page, scan_view):
+    importlib.reload(helper)
 
 st.set_page_config(page_title="QR code and barcode scanner: read an image", page_icon="🔎", layout="wide")
 UPLOAD = "Upload an image"
