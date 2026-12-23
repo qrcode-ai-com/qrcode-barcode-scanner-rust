@@ -37,7 +37,7 @@ REQUIRED = ("glama.json", "Dockerfile", "package.json", "package-lock.json", "RE
 # The photo a visitor scans first, then the plain image of the acceptance contract.
 SAMPLES = {
     "samples/market.jpg": "docs/assets/scenes/market.jpg",
-    "samples/qr-code-and-code-128.png": "fixtures/symbology/mixed-code128-qr.png",
+    "samples/parcel.jpg": "docs/assets/scenes/parcel.jpg",
 }
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 ADAPTER_VERSION = "0.4.1"

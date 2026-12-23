@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare a reproducible input whose expected payload you record, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+A phone gives you a second reading of a printed sample. The free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) decode on the device, without a connection, so you can compare what they show with the payload you recorded.
+
 `xtask bench …` measures what the correctness oracle does not: outer-call
 latency, memory, allocations, throughput and WASM cost of the scanner,
 **base** (the published 0.10.1) versus **candidate** (this tree), by the
@@ -486,7 +488,7 @@ run directory stays local — `bench/out/` and `bench/work/` are ignored; the
 throughput image list lives in the system temporary directory and is
 deleted after the passes.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

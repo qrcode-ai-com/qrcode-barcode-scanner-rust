@@ -7,13 +7,13 @@ Read every QR code and barcode in an image file, on your own machine. The contai
 ## Scan a first image
 
 ```sh
-curl --fail --location --output label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl --fail --location --output label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/label.png
+  quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/label.jpg
 ```
 
-The sample holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
+The photo shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
 
 | `symbology` | `content.text` |
 |---|---|

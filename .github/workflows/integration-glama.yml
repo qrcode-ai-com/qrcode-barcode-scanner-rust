@@ -62,7 +62,7 @@ jobs:
             docker run -i --rm --network none --read-only --cap-drop ALL qrscan-mcp:glama
           # The driver sends the path it reads itself, so the sample stands at the same path here.
           sudo cp -R "$RUNNER_TEMP/listing/samples" /samples
-          node distribution/acceptance/drivers/mcp-server.mjs /samples/qr-code-and-code-128.png \
+          node distribution/acceptance/drivers/mcp-server.mjs /samples/parcel.jpg \
             "$RUNNER_TEMP/file-reports" --tool scan_file -- \
             docker run -i --rm --network none --read-only --cap-drop ALL qrscan-mcp:glama
           for profile in fast frame full; do

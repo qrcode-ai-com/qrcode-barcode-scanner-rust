@@ -97,8 +97,8 @@ inspector with this path, and you get the five values:
 { "path": "/samples/market.jpg" }
 ```
 
-A second, plain image has a QR code and the Code 128 barcode `STOCK-4827`:
-`/samples/qr-code-and-code-128.png`. Any other path is refused with
+A second photo shows a parcel. Its label has a QR code and the Code 128 barcode
+`STOCK-4827`: `/samples/parcel.jpg`. Any other path is refused with
 `QRSMCP_PATH_DENIED`: the server reads the folder it was given and nothing else.
 
 <!-- qrcode-ai-readme-actions:v2 -->
@@ -192,7 +192,7 @@ The MCP server is under the MIT License. The scanner engine is
 `MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
 Apache-2.0. npm installs both with their license files.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->

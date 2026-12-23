@@ -131,6 +131,8 @@ Try a picture first in the online [QR code scanner](https://qrcode-ai.com/en-US/
 
 To make a code to test with, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the text you encoded to compare it with the report.
 
+Colleagues who check labels by hand can do it without a container. The [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free and work offline on iPhone and Android.
+
 A question or a picture that does not read: [open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). What each version changed is in the [changelog](../../CHANGELOG.md).
 
 ## The first recipe, for 0.10.0
@@ -144,7 +146,7 @@ python3 distribution/docker/verify.py qrscan:0.10.0 fixtures/clean/gen_v5_q.png
 
 The corresponding source of that image is in [SOURCE.md](SOURCE.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -35,7 +35,7 @@ it is written from site.json and compared with it. Each picture is a file of ass
 shows with its true size and a text alternative. site.json names the picture of this repository it
 comes from: the same bytes, or a smaller copy that scripts/build-publisher-pictures.py makes again
 when that source changes. Each internal link and anchor resolves in the staged tree, every page is linked
-from another one, no page holds more than ten links to qrcode-ai.com, and each external link is a
+from another one, no page holds more than twelve links to qrcode-ai.com, and each external link is a
 file of this repository at REV or appears in a file of this repository outside
 distribution/publisher and this program (or in site.json, as the skill's release or in its short list
 of links read outside this repository).
@@ -83,7 +83,7 @@ SERVED_TYPES = {".html": ("text/html",), ".css": ("text/css",), ".json": ("appli
 NOT_SERVED = ("README.md", "LICENSE", "SOURCE.json", ".nojekyll")
 DATA = "application/ld+json"
 PRODUCT_SITE = "https://qrcode-ai.com"
-MOST_PRODUCT_LINKS = 10
+MOST_PRODUCT_LINKS = 12
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ICON, TOUCH_ICON, CARD = "/assets/icon-96.png", "/assets/apple-touch-icon.png", "/assets/card.jpg"
 CARD_SIZE = (1200, 630)

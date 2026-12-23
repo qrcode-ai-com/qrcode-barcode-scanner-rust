@@ -126,6 +126,9 @@ and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) pages. The
 step by step. To make a code to test with, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
 or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
 
+People who check labels by hand need no container: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app)
+and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) read them with a phone, offline.
+
 ## The same engine in other languages
 
 [![One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, Go, PHP, and the qrscan command line](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/runtimes-light.png?v=6dbd5a8cf5ba)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started)
@@ -150,5 +153,5 @@ The tags `0.14.0` and `0.13.0` hold the programs of those versions under the sam
 tags `0.12.3`, `0.12.2`, `0.12.1` and `0.12.0` hold the programs of those versions, licensed MIT. The earlier tags `0.11.0`, `0.11.0-r1` and `0.11.0-r2` hold the 0.11.0 program,
 which stays licensed AGPL-3.0-or-later.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.

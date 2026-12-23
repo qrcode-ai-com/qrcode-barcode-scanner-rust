@@ -36,10 +36,27 @@ description: |
   The 0.14.1 program is licensed MIT AND Apache-2.0. Its license texts, NOTICE, third-party
   notices and source reference are in $SNAP/usr/share/doc/qrcode-barcode-scanner.
 
-  Guides:
+  The command, step by step:
 
-  * QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner/cli
-  * Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner/cli
+  * QR codes: https://qrcode-ai.com/en-US/qr-code-scanner/cli
+  * Barcodes: https://qrcode-ai.com/en-US/barcode-scanner/cli
+
+  Read a picture in the browser, with nothing to install:
+
+  * QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner
+  * Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner
+
+  Read a printed label with a phone, offline:
+
+  * QR code scanner app: https://qrcode-ai.com/en-US/qr-code-scanner/app
+  * Barcode scanner app: https://qrcode-ai.com/en-US/barcode-scanner/app
+
+  Make a code to test with:
+
+  * QR code generator: https://qrcode-ai.com/en-US/qr-code-generator
+  * Barcode generator: https://qrcode-ai.com/en-US/barcode-generator
+
+  Made by QR Code AI: https://qrcode-ai.com/en-US
 icon: icon.png
 license: MIT AND Apache-2.0
 website: https://qrcode-ai.com/en-US/qr-code-scanner/cli

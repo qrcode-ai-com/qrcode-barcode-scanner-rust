@@ -194,7 +194,18 @@ immutable index digest pass on both native architectures; `published.json`
 then records that digest. Do not alter `v0.14.1`, its public CLI assets, or the
 published 0.14.0, 0.13.0, 0.12.3, 0.12.2, 0.12.1, 0.12.0 and 0.11.0 images and their tags.
 
-[QR Code AI](https://qrcode-ai.com/en-US) ·
-[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) ·
-[Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) ·
+## Without Docker
+
+[QR Code AI](https://qrcode-ai.com/en-US) also reads codes in the browser, with its
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and
+[barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), and on a phone, with the
+[QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+The guides explain the container step by step
+[for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and
+[for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/docker).
+To check the image against a text you chose, make a label with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
+
 [Source and release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1)

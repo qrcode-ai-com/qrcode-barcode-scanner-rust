@@ -208,7 +208,7 @@ Every answer names the source that served it, in the `X-Source-Code` header, at 
 
 The repository [qrcode-barcode-scanner-http](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http) is generated from the folder `distribution/http` of the [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and changes are welcome.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 
