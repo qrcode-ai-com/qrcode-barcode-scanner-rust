@@ -19,7 +19,7 @@ that reads `mcpServers`:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"],
+      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1"],
       "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/Users/me/Pictures/labels" }
     }
   }
