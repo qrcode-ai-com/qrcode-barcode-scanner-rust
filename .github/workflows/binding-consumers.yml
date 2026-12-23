@@ -52,8 +52,9 @@ jobs:
       - name: Read the JitPack build state
         run: |
           # Only the builds API is read here: a request for an artifact of a version that was
-          # never built would start a build.
-          curl -fsS --retry 5 --retry-delay 15 "https://jitpack.io/api/builds/com.github.qrcode-ai-com/qrcode-barcode-scanner" -o builds.json
+          # never built would start a build. JitPack limits how often one address may ask (429), and
+          # GitHub's runners share theirs, so the read waits longer between its attempts.
+          curl -fsS --retry 10 --retry-delay 45 "https://jitpack.io/api/builds/com.github.qrcode-ai-com/qrcode-barcode-scanner" -o builds.json
           python3 - <<'PY'
           import json, os, sys
           version = os.environ['JITPACK_VERSION']
