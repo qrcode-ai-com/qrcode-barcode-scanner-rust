@@ -165,11 +165,11 @@ its exact adapter dependency (MCP 0.4.0) through explicit setup. The adapter, sk
 bundle are versioned separately from the engine; adapter patch releases need
 not change the other integration versions.
 
-The [Official MCP Registry lists adapter 0.4.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.qrcode-ai-com%2Fqrcode-barcode-scanner/versions/0.4.0)
+The [Official MCP Registry lists adapter 0.4.1](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
 under `io.github.qrcode-ai-com/qrcode-barcode-scanner`, as its latest version. Its entry points to the
-npm package at 0.4.0. Its separate publication completed in
-[run 50963785305](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50963785305) on 22 December 2026, and on that day its exact-version and
-latest records both named npm 0.4.0 over stdio and matched the `server.json` of `agents-v0.4.0`. Each additional client or catalogue has its own acceptance checks.
+npm package at 0.4.1. Its separate publication completed in
+[run 51273827498](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51273827498) on 23 December 2026, and on that day its exact-version and
+latest records both named npm 0.4.1 over stdio and matched the `server.json` of `agents-v0.4.1`. Each additional client or catalogue has its own acceptance checks.
 
 <details>
 <summary><strong>Earlier versions and the checks each one passed</strong></summary>
@@ -356,9 +356,10 @@ The publisher site serves the current skill to any agent that the Skills CLI kno
 npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner
 ```
 
-On 22 December 2026, Skills CLI 1.12.1 installed skill 0.2.6 from it into an empty folder on macOS
-ARM64, for Claude Code. All five files equal the `agents-v0.4.0` release, and the helper read the QR
-payload and Code 128 `STOCK-4827` together in `fast` and `full` with engine 0.14.0.
+On 23 December 2026, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
+ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release, and the helper read the
+five codes of the [market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes)
+in `full` with engine 0.14.1.
 
 ### Install the portable skill in Hermes
 
