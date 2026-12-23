@@ -10,10 +10,10 @@ dotnet add package QRCodeAI.QRCodeBarcodeScanner
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Put this in `Program.cs`:
@@ -22,7 +22,7 @@ Put this in `Program.cs`:
 using System.Text.Json;
 using QRCodeAI.QRCodeBarcodeScanner;
 
-var report = Scanner.Scan(File.ReadAllBytes("label.png"));
+var report = Scanner.Scan(File.ReadAllBytes("label.jpg"));
 
 foreach (var detection in report.Detections)
 {
@@ -74,7 +74,7 @@ One call reads every code of a picture, whatever their formats. Download the pho
 run it again:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 dotnet run
 ```
 
@@ -85,8 +85,6 @@ aztec "PAID 14.50"
 ean13 "2400612002405"
 code128 "48120612"
 ```
-
-The file is a JPEG saved as `label.png`: the scanner looks at the bytes, not at the extension.
 
 ## When the photo holds no code
 
@@ -180,7 +178,7 @@ The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/bl
 **How do I scan a bitmap from SkiaSharp in C#?** Copy it to RGBA and pass its pixels, without saving a file:
 
 ```csharp
-using var photo = SKBitmap.Decode("label.png");
+using var photo = SKBitmap.Decode("label.jpg");
 using var pixels = photo.Copy(SKColorType.Rgba8888);
 var report = Scanner.ScanFrame(pixels.Bytes, (uint)pixels.Width, (uint)pixels.Height,
     new ScanOptions { Profile = ScanProfile.Full });

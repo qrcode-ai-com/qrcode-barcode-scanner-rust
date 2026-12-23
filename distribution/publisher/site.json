@@ -40,14 +40,14 @@
       "nav": "Canva guide",
       "lang": "en",
       "title": "How to scan QR codes and barcodes in Canva",
-      "description": "Watch a 21-second Canva tutorial, then scan a sample image to compare a Code 128 barcode and a QR code with the expected product number STOCK-4827.",
+      "description": "Watch a 24-second Canva film, then scan the photo of a parcel to compare a Code 128 barcode and a QR code with the expected product number STOCK-4827.",
       "alternates": {
         "en": "/canva-qr-barcode-scanner/",
         "fr": "/fr/scanner-qr-code-canva/",
         "x-default": "/canva-qr-barcode-scanner/"
       },
       "poster": "/assets/canva-guide-en.jpg",
-      "poster_alt": "Scan two codes in Canva, with a QR code and barcode under a scanner."
+      "poster_alt": "The Canva editor with a photo of a parcel on a blue desk: the panel reads the QR code of the label and the Code 128 barcode STOCK-4827."
     },
     {
       "source": "pages/canva-guide-fr.html",
@@ -55,14 +55,14 @@
       "url": "/fr/scanner-qr-code-canva/",
       "lang": "fr",
       "title": "Scanner un QR code et un code-barres dans Canva",
-      "description": "Découvrez en 21 secondes comment lire deux codes dans une image sur Canva et comparer le texte du QR code et du code-barres à la référence produit STOCK-4827.",
+      "description": "Découvrez en 24 secondes comment lire deux codes dans une image sur Canva et comparer le texte du QR code et du code-barres à la référence produit STOCK-4827.",
       "alternates": {
         "en": "/canva-qr-barcode-scanner/",
         "fr": "/fr/scanner-qr-code-canva/",
         "x-default": "/canva-qr-barcode-scanner/"
       },
       "poster": "/assets/canva-guide-fr.jpg",
-      "poster_alt": "Scanner deux codes dans Canva, avec un QR code et un code-barres sous un portique de lecture."
+      "poster_alt": "L’éditeur Canva avec la photo d’un colis sur un bureau bleu : le panneau lit le QR code de l’étiquette et le code-barres Code 128 STOCK-4827."
     },
     {
       "source": "pages/support.html",
@@ -155,10 +155,10 @@
       "made": "39118e821d2737e2ddb523d080d6f05f7207cfe6d29623677a587a0187269fc8"
     },
     "assets/canva-panel.webp": {
-      "from": "integrations/canva/examples/packing-label/read-results.jpg",
-      "region": [0.0, 0.0, 1.0],
+      "from": "docs/assets/canva/Canva-Orbit-Solar.webp",
+      "region": [0.0, 0.0, 0.98],
       "size": [720, 450],
-      "made": "db76c9cb19fbc9825521bd50a33160752bf5c2db5a0bf413dc65a1ab82ded588"
+      "made": "fdc0c44f1599dd826ed792da63e2dd1015282867238ccc1146061c7f31503bfb"
     },
     "assets/adobe-express.webp": {
       "from": "integrations/adobe-express/listing/02-Melo.jpg",
@@ -256,10 +256,9 @@
   },
   "links_read_outside_the_engine": {
     "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages": "GitHub's statement that a visit to a GitHub Pages site logs the visitor's IP address, read on 21 November 2026",
-    "https://canva.link/zswciazpfk0k7ly": "English tutorial, 21 seconds, played without signing in on 4 December 2026",
-    "https://canva.link/s6gtng61w8njz27": "French tutorial, 21 seconds, played without signing in on 4 December 2026",
-    "https://canva.link/h1cagfqpk2z8n8g": "Public Canva showcase viewed without signing in on 4 December 2026",
-    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/0fe9f1c52ace92fc9eee086ee62adbae98a4abd3/fixtures/symbology/mixed-code128-qr.png": "The exact revision of the sample PNG used in the public tutorials",
+    "https://canva.link/hrpkf9vctfhyusk": "English film, 24 seconds, opened without an account on 23 December 2026",
+    "https://canva.link/51wfy182aocbd8v": "French film, 24 seconds, opened without an account on 23 December 2026",
+    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg": "The photo of a parcel to scan, read on 23 December 2026: a QR code and a Code 128 barcode",
     "https://qrcode-ai.com/en-US/qr-code-scanner": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/barcode-scanner": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/qr-code-generator": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",

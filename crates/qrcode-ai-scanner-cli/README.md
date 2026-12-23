@@ -29,19 +29,19 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 ## Scan an image
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -ac '.detections[] | [.symbology, .content.text]'
+curl -fsSL -o label.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-The test label holds a QR code and a Code 128 barcode, and both come out:
+The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and both come out:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
 ["code128","STOCK-4827"]
 ```
 
-Without `jq`, `qrscan label.png` prints the whole report. It accepts PNG, JPEG, WebP and GIF files.
+Without `jq`, `qrscan label.jpg` prints the whole report. It accepts PNG, JPEG, WebP and GIF files.
 
 A stranger may have written the text of a code, and it can hold sequences that change your terminal. `jq -a` shows them
 escaped, and so does `qrscan --pretty`. Keep `jq -r`, which prints the text as it is, for a file or another program.
@@ -177,7 +177,7 @@ result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
 |---|---|---|
 | `command not found` | Cargo's `bin` folder is not on your `PATH` | Add `$HOME/.cargo/bin` to `PATH`, then open a new terminal |
 | `unsupported or corrupt image … [QRS-001]` | The file is a PDF, a HEIC photo, or a web page saved as `.png` | Convert it first. For a PDF: `pdftoppm -r 200 -png file.pdf page` |
-| `cannot read label.png: No such file or directory` | The path is wrong, or the download failed | Check the file with `ls -l label.png` |
+| `cannot read label.jpg: No such file or directory` | The path is wrong, or the download failed | Check the file with `ls -l label.jpg` |
 | ``unknown symbology `qrcode` … [QRS-006]`` | `--formats` takes the names a report uses | Write `qr_code`. The message lists every name |
 | Exit `1` on an image where you see a code | The time limit ended first, or the code is too small, blurred or cropped | Add `--budget-ms 0`, then try a larger or closer picture |
 

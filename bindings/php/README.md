@@ -40,11 +40,11 @@ Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Save this as `scan.php`:
@@ -58,7 +58,7 @@ use QrcodeAi\BarcodeScanner\Profile;
 use QrcodeAi\BarcodeScanner\Scanner;
 
 $scanner = new Scanner(); // finds qrscan on PATH
-$report = $scanner->scan('label.png', Profile::Fast, 0);
+$report = $scanner->scan('label.jpg', Profile::Fast, 0);
 
 foreach ($report->detections() as $code) {
     // json_encode: a stranger wrote this text, and it can hold terminal control sequences
@@ -122,7 +122,7 @@ One call reads every code of a picture, whatever their formats. Download the pho
 run it again:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 php scan.php
 ```
 
@@ -133,8 +133,6 @@ aztec "PAID 14.50"
 ean13 "2400612002405"
 code128 "48120612"
 ```
-
-The file is a JPEG saved as `label.png`: the engine looks at the bytes, not at the extension.
 
 ## When the photo holds no code
 

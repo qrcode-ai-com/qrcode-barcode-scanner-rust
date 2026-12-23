@@ -29,15 +29,15 @@ dependencies {
 
 ## Scan an image
 
-Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png),
-which holds a QR code and a Code 128 barcode, as `app/src/main/assets/label.png`. Then, off the main
+Save the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+whose label holds a QR code and a Code 128 barcode, as `app/src/main/assets/label.jpg`. Then, off the main
 thread:
 
 ```kotlin
 import org.json.JSONObject
 import uniffi.qrcode_ai_scanner_uniffi.scan
 
-val image = context.assets.open("label.png").use { it.readBytes() }
+val image = context.assets.open("label.jpg").use { it.readBytes() }
 val report = JSONObject(scan(image, "full"))
 
 val codes = report.getJSONArray("detections")

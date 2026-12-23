@@ -24,10 +24,10 @@ Deno can also import it by its full name, with nothing to add, as below. For a w
 
 ## Scan an image with Deno
 
-Download a label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Save this as `scan.js`:
@@ -44,7 +44,7 @@ for (const code of report.detections) console.log(code.symbology, code.content.t
 Run it:
 
 ```sh
-deno run --allow-read --allow-net=jsr.io scan.js label.png
+deno run --allow-read --allow-net=jsr.io scan.js label.jpg
 ```
 
 It prints both codes:

@@ -31,11 +31,11 @@ sudo zypper install --allow-unsigned-rpm "$(rpm --eval '%{_rpmdir}/%{_arch}')"/q
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
+The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]

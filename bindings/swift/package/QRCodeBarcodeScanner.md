@@ -20,7 +20,7 @@ struct Report: Decodable {
     let detections: [Detection]
 }
 
-let image = try Data(contentsOf: URL(fileURLWithPath: "label.png"))
+let image = try Data(contentsOf: URL(fileURLWithPath: "label.jpg"))
 let report = try JSONDecoder().decode(Report.self, from: Data(scan(image: image).utf8))
 ```
 

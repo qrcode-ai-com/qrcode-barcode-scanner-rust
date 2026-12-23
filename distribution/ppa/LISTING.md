@@ -22,8 +22,8 @@ sudo apt install qrcode-barcode-scanner
 
 Try it on a label that holds a QR code and a Code 128 barcode:
 sudo apt install curl jq
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -r '.detections[].content.text'
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -r '.detections[].content.text'
 
 It prints:
 https://qrc-ai.com/76xMa

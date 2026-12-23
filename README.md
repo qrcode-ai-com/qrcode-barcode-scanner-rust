@@ -375,13 +375,13 @@ You can also build with Cargo or download a
 cargo install qrcode-barcode-scanner-cli@0.14.1 --locked
 ```
 
-Try a [sample image with a QR code and a Code 128 barcode](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/fixtures/symbology/mixed-code128-qr.png).
+Try this [photo of a parcel with a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg).
 The JSON report includes the QR URL and Code 128 `STOCK-4827`.
 
 ```sh
-curl -fsSL -o mixed-codes.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan mixed-codes.png --profile fast
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan parcel.jpg --profile fast
 ```
 
 To test your own label, encode a stock number with the
@@ -399,7 +399,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
-const report = await scan(await readFile("label.png"), { profile: "fast" });
+const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
@@ -449,7 +449,7 @@ python -m pip install qrcode-barcode-scanner==0.14.1
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
-report = qr.scan(Path("label.png").read_bytes(), "fast")
+report = qr.scan(Path("parcel.jpg").read_bytes(), "fast")
 for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```

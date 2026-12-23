@@ -13,10 +13,10 @@ This package reads QR codes and barcodes from image bytes in Deno and in the bro
 
 ## Use it today in Deno
 
-Download a label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Save this as `scan.js`:
@@ -25,7 +25,7 @@ Save this as `scan.js`:
 import { loadScanner } from 'npm:@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/node';
 
 const scanner = await loadScanner();
-const report = scanner.scan(await Deno.readFile('label.png'));
+const report = scanner.scan(await Deno.readFile('label.jpg'));
 for (const code of report.detections) console.log(code.symbology, code.content.text);
 ```
 

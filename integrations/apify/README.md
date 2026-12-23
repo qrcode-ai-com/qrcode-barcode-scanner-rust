@@ -64,7 +64,7 @@ cd integrations/apify
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 mkdir -p storage/key_value_stores/default
-echo '{"imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png"]}' > storage/key_value_stores/default/INPUT.json
+echo '{"imageUrls": ["https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg"]}' > storage/key_value_stores/default/INPUT.json
 .venv/bin/python -m qrscan_actor
 ```
 

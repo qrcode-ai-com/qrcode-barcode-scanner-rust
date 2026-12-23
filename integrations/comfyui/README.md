@@ -51,7 +51,7 @@ The workflow **check-a-qr-code** does the same with the [event pass picture](htt
 
 ### Two codes in one image
 
-[This test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png) holds a QR code and a Code 128 barcode. With `STOCK-4827` as the expected text, the node shows:
+[This photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) holds a QR code and a Code 128 barcode on its label. With `STOCK-4827` as the expected text, the node shows:
 
 ```text
 image 1: 2 found: qr_code 'https://qrc-ai.com/76xMa', code128 'STOCK-4827'

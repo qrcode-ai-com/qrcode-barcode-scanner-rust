@@ -17,8 +17,8 @@ flutter pub add qr_barcode_scanner
 
 ## Scan an image
 
-Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png),
-which holds a QR code and a Code 128 barcode, as `assets/label.png`, and list it under
+Save the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+whose label holds a QR code and a Code 128 barcode, as `assets/label.jpg`, and list it under
 `flutter: assets:` in your `pubspec.yaml`. Then:
 
 ```dart
@@ -30,7 +30,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await QrcodeAiScanner.init(); // once, before any scan
 
-  final label = await rootBundle.load('assets/label.png');
+  final label = await rootBundle.load('assets/label.jpg');
   final report = await QrcodeAiScanner.scan(label.buffer.asUint8List());
 
   for (final code in report.detections) {

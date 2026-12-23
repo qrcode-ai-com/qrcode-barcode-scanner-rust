@@ -50,7 +50,7 @@ The module sees only the folders you map. `--volume HOST:GUEST` maps a folder of
 
 ```sh
 QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.1 \
-  distribution/wasmer/qrscan-in-wasmer.sh fixtures/symbology/mixed-code128-qr.png --profile full
+  distribution/wasmer/qrscan-in-wasmer.sh docs/assets/scenes/parcel.jpg --profile full
 ```
 
 To run a package you [built](#build-and-check-it), name its folder in `QRSCAN_WASMER_PACKAGE` and leave out `QRSCAN_WASMER_ONLINE`: Wasmer then runs offline.

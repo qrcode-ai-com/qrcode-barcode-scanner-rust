@@ -16,8 +16,8 @@ Adobe's pages behind these values, read on 21 November 2026:
 No test has run this plugin in Photoshop: Adobe does not officially support WebAssembly in UXP,
 and the plugin's route is the one of Adobe's own sample (see the README's
 [WebAssembly in Photoshop](README.md#webassembly-in-photoshop)). Before anything is packaged, load
-`dist/` with the UXP Developer Tool in the current Photoshop on macOS arm64, open the mixed test
-image (`fixtures/symbology/mixed-code128-qr.png` of this repository) as a document, and check that:
+`dist/` with the UXP Developer Tool in the current Photoshop on macOS arm64, open the photo of a
+parcel (`docs/assets/scenes/parcel.jpg` of this repository) as a document, and check that:
 
 - Scan the document finds `https://qrc-ai.com/76xMa` and `STOCK-4827` in Fast, Frame and Full,
   Scan the selection and Scan an image file work, and the panel stays usable afterwards;
@@ -150,12 +150,12 @@ come from.
 
 ## Notes to Adobe reviewers
 
-Paste into **Note to Adobe reviewers** (888 characters):
+Paste into **Note to Adobe reviewers** (858 characters):
 
-> No separate account or API key is required. Download this public PNG and open it in Photoshop.
-> https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/bc8ac20d186834b7bdb9db50013cab8a07986462/fixtures/symbology/mixed-code128-qr.png
+> No separate account or API key is required. Download this public JPEG and open it in Photoshop.
+> https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 >
-> Open QR Code Barcode Scanner from Plugins and select English. Choose Scan the document. Expect a QR code with https://qrc-ai.com/76xMa and a Code 128 with STOCK-4827. Select only the barcode on the left, with its white margin, and choose Scan the selection. Only STOCK-4827 should appear. Enter STOCK-4827, then STOCK-0001, in Expected text to see Matches and Differs. Scan an image file reads the same PNG. The document stays unchanged and no decoded link opens. The links at the end of the panel open qrcode-ai.com pages in the browser after Photoshop asks; that is the only use of launchProcess. The plugin makes no network request.
+> Open QR Code Barcode Scanner from Plugins and select English. Choose Scan the document. Expect a QR code with https://qrc-ai.com/76xMa and a Code 128 with STOCK-4827. Select only the barcode at the bottom of the label, with its white margin, and choose Scan the selection. Only STOCK-4827 should appear. Enter STOCK-4827, then STOCK-0001, in Expected text to see Matches and Differs. Scan an image file reads the same photo. The document stays unchanged and no decoded link opens. The links at the end of the panel open qrcode-ai.com pages in the browser after Photoshop asks; that is the only use of launchProcess. The plugin makes no network request.
 
 ## The owner's steps, in order
 

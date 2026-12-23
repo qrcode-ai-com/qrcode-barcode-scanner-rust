@@ -80,9 +80,9 @@ Each result names the profile and the time it took, so you can scan the same ima
 
 | Image | Full | Fast | Frame |
 | --- | --- | --- | --- |
-| [`mixed-code128-qr.png`](../../fixtures/symbology/mixed-code128-qr.png), a clear label | 2 codes, 0.7 s | 2 codes, 0.6 s | 2 codes, 0.6 s |
-| [`builder-template-hearts-web-1024.png`](../../fixtures/artistic/builder-template-hearts-web-1024.png), a styled QR code | 1 code, 0.6 s | 1 code, 0.6 s | no code, 0.1 s |
-| [`OK_1069ms_85_8b6a54b3.png`](../../fixtures/artistic/OK_1069ms_85_8b6a54b3.png), an artistic QR code | 1 code, 1.1 s | no code, 0.7 s | no code, 0.2 s |
+| A clear label with a QR code and a barcode | 2 codes, 0.7 s | 2 codes, 0.6 s | 2 codes, 0.6 s |
+| A styled QR code | 1 code, 0.6 s | 1 code, 0.6 s | no code, 0.1 s |
+| An artistic QR code | 1 code, 1.1 s | no code, 0.7 s | no code, 0.2 s |
 
 The times are processor time in Node.js 22 on an Apple M3 Pro, the lowest of nine runs, rounded. Yours depend on your computer and browser, and are longer for a large image or an image without a code.
 
