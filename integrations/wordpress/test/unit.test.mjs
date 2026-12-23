@@ -165,6 +165,11 @@ test('the built zip passes the inspection, and the inspection catches changes', 
     .some((text) => text.includes('a request to another server')));
   assert.ok(changed((copy) => copy.set(markup, Buffer.from(String(files.get(markup)).replace("defined( 'ABSPATH' ) || exit;", ''))))
     .some((text) => text.includes('does not stop when it is opened directly')));
+  const readme = 'qr-code-ai-qr-barcode-scanner/readme.txt';
+  assert.ok(changed((copy) => copy.set(readme, Buffer.from(`${files.get(readme)}\n\n\`x.wasm\` is [here](https://example.com).\n`)))
+    .some((text) => text.includes('starts with a code span')));
+  assert.ok(changed((copy) => copy.set(readme, Buffer.from(`${files.get(readme)}\n${'x'.repeat(5000)}\n`)))
+    .some((text) => text.includes('over 10 KB')));
   const view = 'qr-code-ai-qr-barcode-scanner/assets/scanner/view.js';
   assert.ok(changed((copy) => copy.set(view, Buffer.from(`${files.get(view)}\nimport('https://example.com/x.js');\n`)))
     .some((text) => text.includes('a remote import')));

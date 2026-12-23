@@ -5,7 +5,8 @@ name: integration-wordpress
 # WordPress.org Plugin Check, installed from the zip on a new WordPress Playground site (the
 # current WordPress, and the oldest one the plugin supports on its oldest PHP), used there in
 # Playwright's Chromium as a visitor (block, shortcode, credit line), deleted, and judged by the
-# repository's page and acceptance judges; then rebuilt to the committed SHA256SUMS on Linux and
+# repository's page and acceptance judges; installed again on a WordPress in Docker, in French and in
+# Japanese; then rebuilt to the committed SHA256SUMS on Linux and
 # macOS with Node.js 22 and 24. It uses the published WASM package: nothing is built from this
 # repository's Rust source, and nothing is uploaded to the plugin directory.
 on:
@@ -83,6 +84,8 @@ jobs:
           for receipt in integrations/wordpress/build/acceptance/*/receipts/*.json; do
             python3 scripts/destination-acceptance.py check "$receipt"
           done
+      - name: The zip on WordPress in Docker, in French and in Japanese
+        run: npm run test:wordpress
       # The folder scripts/publish-svn.sh uploads: trunk, the version's tag and the directory assets.
       - name: Lay out the WordPress.org SVN folder
         run: npm run svn
