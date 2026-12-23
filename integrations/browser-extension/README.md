@@ -91,7 +91,7 @@ A new image clears the previous result. An image without a code says so. A file 
 
 The extension speaks 59 languages in Firefox and Safari, and 55 in Chrome and Edge. It follows the language of the browser.
 
-No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of [QR Code AI](https://qrcode-ai.com/en-US) read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 ## Permissions, and why
 
