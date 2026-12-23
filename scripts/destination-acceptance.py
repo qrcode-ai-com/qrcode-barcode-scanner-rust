@@ -3,11 +3,12 @@
 
   destination-acceptance.py cli --qrscan COMMAND --destination NAME --version X.Y.Z --url URL
       [--kind cli|container] [--identifier ID] [--install "COMMAND LINE"] [--run-url URL]
-      [--fixtures DIR] --receipt FILE
-  destination-acceptance.py stage DIR [--fixtures DIR]
+      [--fixtures DIR] [--edges] --receipt FILE
+  destination-acceptance.py stage DIR [--fixtures DIR] [--edges]
   destination-acceptance.py reports --kind package|page|server --produced-by "COMMAND LINE" --fast FILE
       --frame FILE --full FILE --destination NAME --version X.Y.Z --url URL
-      [--identifier ID] [--install "COMMAND LINE"] [--run-url URL] [--fixtures DIR] --receipt FILE
+      [--identifier ID] [--install "COMMAND LINE"] [--run-url URL] [--fixtures DIR]
+      [--blank FILE --not-an-image FILE] --receipt FILE
   destination-acceptance.py removed (--qrscan COMMAND | --gone "COMMAND LINE") --receipt FILE
       [--uninstall "COMMAND LINE"] [--not-applicable]
   destination-acceptance.py check FILE
@@ -30,9 +31,16 @@ input by distribution/acceptance/drivers/web-page.mjs (--kind page). A server th
 protocol is started with the command a client would run and asked through that protocol by
 distribution/acceptance/drivers/mcp-server.mjs (--kind server).
 
+Two more inputs show how the destination answers when there is nothing to read: a blank image, which
+is a finished scan with no code, and a file that is not an image, which must be refused with QRS-001.
+`cli --edges` scans both. `stage --edges` writes blank.png and not-an-image.png beside the fixture,
+the program writes one file for each (the report, or {"refused": "the message"}), and `reports
+--blank FILE --not-an-image FILE` judges them.
+
 `removed` is run after the route's own uninstall and closes the verdict: with --qrscan the command
 must no longer resolve, with --gone the given command line must fail (an import of the removed
-package, for instance). `check` validates a receipt's shape and that its verdict follows from its
+package, for instance); one that does not answer in time proves nothing and leaves the receipt open.
+`check` validates a receipt's shape and that its verdict follows from its
 own content.
 
 The driver installs nothing and removes nothing: the caller does both the way a user of that
@@ -43,15 +51,18 @@ import argparse
 import datetime
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import pathlib
 import platform
 import shlex
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA = "qrscan-destination-acceptance/1"
@@ -61,6 +72,9 @@ PROFILES = ("fast", "frame", "full")
 KINDS = ("cli", "package", "container", "page", "server")
 REMOVAL = ("pending", "removed", "still_present", "not_applicable")
 TIMEOUT = 120
+EDGES = ("blank image", "not an image")
+EDGE_FILES = ("blank.png", "not-an-image.png")
+REFUSAL = "QRS-001"  # spec/03-errors.md: bytes that no image format explains
 
 
 def truth_module():
@@ -105,6 +119,19 @@ def scan(executable, image, profile, run=subprocess.run):
     return done.returncode, report, None
 
 
+def ask_edge(executable, image, run=subprocess.run):
+    """(exit code, answer) of one edge input: a report from stdout, else the refusal on stderr."""
+    try:
+        done = run([executable, str(image), "--profile", "full", "--budget-ms", "0"],
+                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=TIMEOUT)
+    except (OSError, subprocess.TimeoutExpired):
+        return None, None
+    try:
+        return done.returncode, json.loads(done.stdout)
+    except ValueError:
+        return done.returncode, {"refused": done.stderr}
+
+
 def judge_scan(truth, case, profile, code, report):
     """Every way one profile's report departs from the contract."""
     if report is None:
@@ -133,10 +160,55 @@ def judge_scan(truth, case, profile, code, report):
     return problems
 
 
+def white_png(width=320, height=240):
+    """A PNG of white pixels, 8-bit grayscale: an image that holds no code."""
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress((b"\0" + b"\xff" * width) * height, 9)) + chunk(b"IEND", b""))
+
+
+def write_edges(directory):
+    """Write the blank image and the file that is not an image; their paths, in the order of EDGES."""
+    paths = [pathlib.Path(directory) / name for name in EDGE_FILES]
+    for path, data in zip(paths, (white_png(), b"this is not an image\n")):
+        path.write_bytes(data)
+        os.chmod(path, 0o644)
+    return paths
+
+
+def judge_edge(name, code, answer):
+    """The receipt's row of one edge input. ANSWER is a report, {"refused": message} or None."""
+    problems = []
+    refused = answer.get("refused") if isinstance(answer, dict) else None
+    detections = answer.get("detections") if isinstance(answer, dict) else None
+    if isinstance(refused, str):
+        said = "refused: " + " ".join(refused.split())[:200]
+    elif isinstance(detections, list):
+        said = f"{len(detections)} detections"
+    else:
+        said = None
+        problems.append(f"{name}: neither a report nor a refusal")
+    if name == EDGES[0] and said is not None:
+        trace = answer.get("trace", {})
+        if refused is not None or detections:
+            problems.append(f"{name}: {said}, a finished scan with no code was due")
+        elif trace.get("budget_exhausted") is not False or trace.get("engine_panics") != 0:
+            problems.append(f"{name}: the scan did not finish cleanly")
+        if code not in (None, 1):
+            problems.append(f"{name}: exit {code}, no code exits 1")
+    if name == EDGES[1] and said is not None:
+        if refused is None or REFUSAL not in refused:
+            problems.append(f"{name}: {said}, a refusal with {REFUSAL} was due")
+        if code not in (None, 2):
+            problems.append(f"{name}: exit {code}, a refused file exits 2")
+    return {"input": name, "exit": code, "answer": said, "problems": problems}
+
+
 def verdict(receipt):
-    """PASS, FAIL or INCOMPLETE, from the receipt's own scans and removal."""
+    """PASS, FAIL or INCOMPLETE, from the receipt's own scans, edge inputs and removal."""
     scanned = [row["profile"] for row in receipt["scans"]] == list(PROFILES)
-    failed = receipt["problems"] or any(row["problems"] for row in receipt["scans"])
+    failed = receipt["problems"] or any(row["problems"] for row in receipt["scans"] + receipt.get("edges", []))
     state = receipt["removal"]["state"]
     if failed or not scanned or state == "still_present":
         return "FAIL"
@@ -160,10 +232,12 @@ def validate(receipt):
         return True
 
     text, maybe_text = str, (str, type(None))
+    # `edges` is the one optional field: a receipt has it when the two edge inputs were scanned.
+    edges = {"edges": list} if isinstance(receipt, dict) and "edges" in receipt else {}
     if not need(receipt, "receipt", {
             "schema": text, "verdict": text, "checked_at": text, "destination": dict, "route": dict,
             "artifact": dict, "engine": (dict, type(None)), "contract": dict, "host": dict, "scans": list,
-            "removal": dict, "run": dict, "problems": list}):
+            "removal": dict, "run": dict, "problems": list, **edges}):
         return problems
     if receipt.get("schema") != SCHEMA:
         problems.append(f"receipt.schema is {receipt.get('schema')!r}, not {SCHEMA}")
@@ -179,6 +253,12 @@ def validate(receipt):
         need(row, f"scans[{index}]", {"profile": text, "exit": (int, type(None)), "contents": list,
                                       "budget_exhausted": (bool, type(None)),
                                       "engine_panics": (int, type(None)), "problems": list})
+    rows = receipt["edges"] if edges and isinstance(receipt["edges"], list) else []
+    for index, row in enumerate(rows):
+        need(row, f"edges[{index}]", {"input": text, "exit": (int, type(None)), "answer": maybe_text,
+                                      "problems": list})
+    if edges and [row.get("input") if isinstance(row, dict) else None for row in rows] != list(EDGES):
+        problems.append(f"receipt.edges is not {' then '.join(EDGES)}")
     if problems:
         return problems
     if receipt["removal"]["state"] not in REMOVAL:
@@ -198,8 +278,11 @@ def write(receipt, path):
     receipt["verdict"] = verdict(receipt)
     problems = validate(receipt)
     assert not problems, problems
-    pathlib.Path(path).write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps(receipt, indent=2, ensure_ascii=False))
+    text = json.dumps(receipt, indent=2, ensure_ascii=False)
+    pathlib.Path(path).write_text(text + "\n", encoding="utf-8")
+    # A refusal of qrscan holds a sign that a Windows console (cp1252) cannot print.
+    console = sys.stdout.encoding or "utf-8"
+    print(text.encode(console, "backslashreplace").decode(console))
 
 
 def new_receipt(args, truth, case, kind, command, now=None):
@@ -272,6 +355,9 @@ def cli(args, run=subprocess.run, now=None):
             version = record_scan(receipt, truth, case, profile, code, report, problem)
             if version is not None:
                 versions.append(version)
+        if args.edges and executable:
+            receipt["edges"] = [judge_edge(name, *ask_edge(executable, path, run))
+                                for name, path in zip(EDGES, write_edges(box))]
     close_engine(receipt, versions, args.version, scanned=executable is not None)
     write(receipt, args.receipt)
     return 0 if receipt["verdict"] == "INCOMPLETE" else 1
@@ -288,6 +374,8 @@ def stage(args):
     target.mkdir(parents=True, exist_ok=True)
     staged = target / inputs[2].name
     shutil.copyfile(inputs[2], staged)
+    if args.edges:
+        write_edges(target)
     print(staged)
     return 0
 
@@ -295,6 +383,9 @@ def stage(args):
 def reports(args, now=None):
     inputs = usable_contract(args.fixtures)
     if inputs is None:
+        return 2
+    if (args.blank is None) != (args.not_an_image is None):
+        print("destination-acceptance: --blank and --not-an-image go together", file=sys.stderr)
         return 2
     truth, case, _ = inputs
     receipt = new_receipt(args, truth, case, args.kind, args.produced_by, now)
@@ -310,6 +401,14 @@ def reports(args, now=None):
         version = record_scan(receipt, truth, case, profile, None, report, problem)
         if version is not None:
             versions.append(version)
+    if args.blank is not None:
+        receipt["edges"] = []
+        for name, file in zip(EDGES, (args.blank, args.not_an_image)):
+            try:
+                answer = json.loads(pathlib.Path(file).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                answer = None
+            receipt["edges"].append(judge_edge(name, None, answer))
     close_engine(receipt, versions, args.version)
     write(receipt, args.receipt)
     return 0 if receipt["verdict"] == "INCOMPLETE" else 1
@@ -333,8 +432,12 @@ def removed(args):
         try:
             still = subprocess.run(shlex.split(args.gone, posix=os.name != "nt"), capture_output=True,
                                    timeout=TIMEOUT).returncode == 0
-        except (OSError, subprocess.TimeoutExpired):
+        except OSError:
             still = False
+        except subprocess.TimeoutExpired:
+            print(f"destination-acceptance: no answer in {TIMEOUT} s, so the removal is not proven: {args.gone}",
+                  file=sys.stderr)
+            return 1
         state = "still_present" if still else "removed"
     elif args.qrscan:
         state = "still_present" if resolve(args.qrscan) else "removed"
@@ -375,6 +478,14 @@ def self_test():
             profile = command[command.index("--profile") + 1]
             assert command[-2:] == ["--budget-ms", "0"] and pathlib.Path(command[1]).is_file(), command
             assert ROOT not in pathlib.Path(command[1]).resolve().parents, "the fixture is read inside the checkout"
+            if command[1].endswith(EDGE_FILES[0]):
+                empty = dict(good, detections=[], score=None)
+                return subprocess.CompletedProcess(
+                    command, 0 if defect == "blank-exit" else 1,
+                    json.dumps(good if defect == "blank-code" else empty), "")
+            if command[1].endswith(EDGE_FILES[1]):
+                return subprocess.CompletedProcess(
+                    command, 2, "", "error" if defect == "refusal-code" else "✖ unknown image format [QRS-001]\n")
             if profile != "full":
                 report["score"] = None  # only the full profile owes a score
             if defect == "missing-barcode" and profile == "frame":
@@ -400,12 +511,13 @@ def self_test():
         binary.write_text("#!/bin/sh\nexit 0\n")
         binary.chmod(0o755)
 
-        def attempt(name, defect, want_exit, want_verdict, needle, version="9.9.9", command=None, kind="cli"):
+        def attempt(name, defect, want_exit, want_verdict, needle, version="9.9.9", command=None, kind="cli",
+                    edges=False):
             receipt = box / f"{name}.json"
             args = argparse.Namespace(qrscan=command or str(binary), kind=kind, destination="Self-test",
                                       version=version,
                                       url="https://example.test/qrscan", identifier=None, install=None,
-                                      run_url=None, fixtures=ROOT / "fixtures", receipt=str(receipt))
+                                      run_url=None, fixtures=ROOT / "fixtures", receipt=str(receipt), edges=edges)
             with open(os.devnull, "w") as quiet:
                 stdout, sys.stdout = sys.stdout, quiet
                 try:
@@ -431,6 +543,10 @@ def self_test():
         attempt("other-version", None, 1, "FAIL", "the artifact is '9.9.8'", version="9.9.8")
         attempt("absent", None, 1, "FAIL", "is not an installed command", command=str(box / "nowhere"))
         attempt("container", None, 0, "INCOMPLETE", '"kind": "container"', kind="container")
+        edged = attempt("edges", None, 0, "INCOMPLETE", '"answer": "0 detections"', edges=True)
+        attempt("edges-blank-code", "blank-code", 1, "FAIL", "a finished scan with no code was due", edges=True)
+        attempt("edges-blank-exit", "blank-exit", 1, "FAIL", "blank image: exit 0, no code exits 1", edges=True)
+        attempt("edges-refusal", "refusal-code", 1, "FAIL", "a refusal with QRS-001 was due", edges=True)
 
         def close(name, source, remove, want_exit, want_verdict, **options):
             receipt = box / f"{name}.json"
@@ -455,6 +571,7 @@ def self_test():
 
         passed = close("removed", clean, True, 0, "PASS")
         close("still-present", clean, False, 1, "FAIL")
+        close("edges-removed", edged, True, 0, "PASS")
         close("not-applicable", clean, False, 0, "PASS", not_applicable=True)
         with open(os.devnull, "w") as quiet:
             stderr, sys.stderr = sys.stderr, quiet
@@ -467,7 +584,7 @@ def self_test():
             failures.append("a closed receipt accepted a second removal step")
         # A package or a page: three report files judged by the same rules. A package is then
         # removed, and a command must fail; a page installs nothing.
-        def from_files(name, defect, want_exit, want_verdict, needle, kind="package"):
+        def from_files(name, defect, want_exit, want_verdict, needle, kind="package", edges=None):
             files = {}
             for profile in PROFILES:
                 report = json.loads(json.dumps(good))
@@ -479,7 +596,11 @@ def self_test():
                 files[profile].write_text("not json" if defect == "unreadable" and profile == "frame"
                                           else json.dumps(report))
             receipt = box / f"{name}.json"
-            args = argparse.Namespace(kind=kind, produced_by="node scan.mjs", destination="Self-test",
+            asked = {"blank": None, "not_an_image": None}
+            for key, answer in zip(asked, edges or ()):
+                asked[key] = str(box / f"{name}-{key}.json")
+                pathlib.Path(asked[key]).write_text(json.dumps(answer))
+            args = argparse.Namespace(kind=kind, produced_by="node scan.mjs", destination="Self-test", **asked,
                                       version="9.9.9", url="https://example.test/package", identifier="pkg",
                                       install="npm install pkg", run_url=None, fixtures=ROOT / "fixtures",
                                       receipt=str(receipt), **{key: str(value) for key, value in files.items()})
@@ -499,10 +620,25 @@ def self_test():
         package = from_files("package", None, 0, "INCOMPLETE", '"exit": null')
         from_files("package-missing", "missing-barcode", 1, "FAIL", "fast: code128 'STOCK-4827' found 0 times")
         from_files("package-unreadable", "unreadable", 1, "FAIL", "frame: the report file is not readable JSON")
+        nothing = dict(good, detections=[], score=None)
+        refusal = {"refused": "unknown image format [QRS-001]"}
+        from_files("package-edges", None, 0, "INCOMPLETE", '"answer": "refused: unknown', edges=(nothing, refusal))
+        from_files("package-edges-read", None, 1, "FAIL", "not an image: 0 detections", edges=(nothing, nothing))
+        from_files("package-edges-silent", None, 1, "FAIL", "blank image: neither a report nor a refusal",
+                   edges=(None, refusal))
         fails = f'"{sys.executable}" -c "raise SystemExit(1)"'
         works = f'"{sys.executable}" -c "pass"'
         close("package-gone", package, False, 0, "PASS", qrscan=None, gone=fails)
         close("package-still-there", package, False, 1, "FAIL", qrscan=None, gone=works)
+        global TIMEOUT
+        waits, TIMEOUT = TIMEOUT, 1
+        with open(os.devnull, "w") as quiet:
+            stderr, sys.stderr = sys.stderr, quiet
+            try:
+                close("package-no-answer", package, False, 1, "INCOMPLETE", qrscan=None,
+                      gone=f'"{sys.executable}" -c "import time; time.sleep(30)"')
+            finally:
+                sys.stderr, TIMEOUT = stderr, waits
         page = from_files("page", None, 0, "INCOMPLETE", '"kind": "page"', kind="page")
         close("page-nothing-installed", page, False, 0, "PASS", not_applicable=True)
         # A server started by a command: the same three files, then a start that must fail.
@@ -514,17 +650,33 @@ def self_test():
         with open(os.devnull, "w") as quiet:
             stdout, stderr, sys.stdout, sys.stderr = sys.stdout, sys.stderr, quiet, quiet
             try:
-                staged_code = stage(argparse.Namespace(directory=str(staged_to), fixtures=ROOT / "fixtures"))
+                staged_code = stage(argparse.Namespace(directory=str(staged_to), fixtures=ROOT / "fixtures",
+                                                       edges=True))
                 inside_code = stage(argparse.Namespace(directory=str(ROOT / "target" / "staged"),
-                                                       fixtures=ROOT / "fixtures"))
+                                                       fixtures=ROOT / "fixtures", edges=False))
             finally:
                 sys.stdout, sys.stderr = stdout, stderr
         staged_file = staged_to / "mixed-code128-qr.png"
         if staged_code != 0 or not staged_file.is_file() \
                 or hashlib.sha256(staged_file.read_bytes()).hexdigest() != case["sha256"]:
             failures.append("stage did not copy the checked fixture")
+        if (staged_to / EDGE_FILES[0]).read_bytes() != white_png() or not (staged_to / EDGE_FILES[1]).is_file():
+            failures.append("stage --edges did not write the two edge inputs")
         if inside_code != 2:
             failures.append("stage accepted a directory inside the checkout")
+
+        # The refusal is printed on a console that has no sign for it, and kept whole in the file.
+        shown = json.loads(edged.read_text(encoding="utf-8"))
+        shown["edges"][1]["answer"] = "\u2716 unknown image format [QRS-001]"
+        stdout, sys.stdout = sys.stdout, io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+        try:
+            write(shown, box / "console.json")
+        except UnicodeEncodeError:
+            failures.append("a receipt could not be printed on a cp1252 console")
+        finally:
+            sys.stdout = stdout
+        if "\u2716" not in (box / "console.json").read_text(encoding="utf-8"):
+            failures.append("the receipt file lost a sign the console could not print")
 
         # A receipt whose verdict does not follow from its content, or with a stray field, is refused.
         tampered = json.loads(passed.read_text())
@@ -535,17 +687,24 @@ def self_test():
         stray["note"] = "x"
         if not any("not a field of the format" in problem for problem in validate(stray)):
             failures.append("a receipt with a stray field was accepted")
+        half = json.loads(edged.read_text())
+        del half["edges"][1]
+        if not any("receipt.edges is not" in problem for problem in validate(half)):
+            failures.append("a receipt with one edge input was accepted")
 
     # The JSON Schema file names the same fields as the validator.
     schema = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
     receipt = json.loads(json.dumps(tampered))
+    optional = {"receipt": ["edges"]}
+    row = half["edges"][0]
     for path, node in (("receipt", receipt), ("destination", receipt["destination"]), ("route", receipt["route"]),
                        ("artifact", receipt["artifact"]), ("contract", receipt["contract"]),
                        ("host", receipt["host"]), ("removal", receipt["removal"]), ("run", receipt["run"]),
-                       ("scans[]", receipt["scans"][0])):
+                       ("scans[]", receipt["scans"][0]), ("edges[]", row)):
         declared = schema if path == "receipt" else (
-            schema["properties"]["scans"]["items"] if path == "scans[]" else schema["properties"][path])
-        if sorted(declared.get("required", [])) != sorted(node) or sorted(declared["properties"]) != sorted(node) \
+            schema["properties"][path[:-2]]["items"] if path.endswith("[]") else schema["properties"][path])
+        if sorted(declared.get("required", [])) != sorted(node) \
+                or sorted(declared["properties"]) != sorted([*node, *optional.get(path, [])]) \
                 or declared.get("additionalProperties") is not False:
             failures.append(f"receipt.schema.json and the validator disagree on {path}")
     if schema["properties"]["schema"].get("const") != SCHEMA:
@@ -555,10 +714,12 @@ def self_test():
 
     if schema["properties"]["route"]["properties"]["kind"].get("enum") != list(KINDS):
         failures.append("receipt.schema.json and the validator disagree on route.kind")
+    if schema["properties"]["edges"]["items"]["properties"]["input"].get("enum") != list(EDGES):
+        failures.append("receipt.schema.json and the validator disagree on edges.input")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (12 command scenarios, 6 report-file scenarios, 8 removal "
-          "scenarios, the staging, 2 refused receipts, the schema file)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (16 command scenarios, 9 report-file scenarios, 10 removal "
+          "scenarios, the staging, 3 refused receipts, the schema file)")
     return 1 if failures else 0
 
 
@@ -579,10 +740,12 @@ def main(argv=None):
     one.add_argument("--install", help="the install command line, as it was run")
     one.add_argument("--run-url", help="the hosted run that produced this receipt")
     one.add_argument("--fixtures", type=pathlib.Path, default=ROOT / "fixtures")
+    one.add_argument("--edges", action="store_true", help="also scan a blank image and a file that is not an image")
     one.add_argument("--receipt", required=True)
     staging = commands.add_parser("stage", help="copy the checked fixture outside the checkout")
     staging.add_argument("directory")
     staging.add_argument("--fixtures", type=pathlib.Path, default=ROOT / "fixtures")
+    staging.add_argument("--edges", action="store_true", help=f"also write {' and '.join(EDGE_FILES)}")
     files = commands.add_parser("reports", help="judge three report files and write the receipt")
     files.add_argument("--kind", required=True, choices=["package", "page", "server"])
     files.add_argument("--produced-by", required=True, help="the command line that wrote the three reports")
@@ -595,6 +758,8 @@ def main(argv=None):
     files.add_argument("--install")
     files.add_argument("--run-url")
     files.add_argument("--fixtures", type=pathlib.Path, default=ROOT / "fixtures")
+    files.add_argument("--blank", help="what the program wrote for blank.png")
+    files.add_argument("--not-an-image", help="what the program wrote for not-an-image.png")
     files.add_argument("--receipt", required=True)
     two = commands.add_parser("removed", help="after the uninstall: record that the scanner is gone")
     gone = two.add_mutually_exclusive_group()

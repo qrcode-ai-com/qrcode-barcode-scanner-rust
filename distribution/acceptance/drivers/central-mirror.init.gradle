@@ -1,0 +1,23 @@
+// Destination acceptance, Android: read Maven Central from the mirror Google hosts.
+//
+// Maven Central answers 429 Too Many Requests to the shared addresses of hosted machines, and a
+// retry a minute later gets the same answer. The mirror holds the same files. Only that one
+// address changes: the package under test still comes from pub.dev or jitpack.io, and the app's own
+// files stay those of an outside project.
+def mirrored = { repositories ->
+    repositories.withType(MavenArtifactRepository).configureEach { repository ->
+        if (repository.url.toString().startsWith('https://repo.maven.apache.org/maven2')) {
+            repository.setUrl('https://maven-central.storage-download.googleapis.com/maven2/')
+        }
+    }
+}
+
+settingsEvaluated { settings ->
+    mirrored(settings.pluginManagement.repositories)
+    mirrored(settings.dependencyResolutionManagement.repositories)
+}
+
+allprojects { project ->
+    mirrored(project.buildscript.repositories)
+    mirrored(project.repositories)
+}

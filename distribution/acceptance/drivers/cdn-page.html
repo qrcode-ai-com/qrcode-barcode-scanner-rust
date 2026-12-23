@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  Destination acceptance, browser package from a CDN: the page a new user writes, a file input and
+  one import from the address of the CDN. It offers the four parts of the page contract
+  (distribution/acceptance/README.md), so web-page.mjs can drive it. Serve this folder from any web
+  server and give the address of the package's auto.js:
+
+    cdn-page.html?module=https://cdn.jsdelivr.net/npm/PACKAGE@X.Y.Z/auto.js
+
+  It judges nothing.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<title>Scan with the browser package from a CDN</title>
+<label>Image <input type="file" id="file"></label>
+<label>Profile
+  <select id="profile"><option>fast</option><option>frame</option><option selected>full</option></select>
+</label>
+<section id="result" data-state="loading" data-scan="0"><p id="summary">Loading the scanner</p></section>
+<pre id="report-json" data-scan="0" data-profile=""></pre>
+<script type="module">
+  const part = (id) => document.getElementById(id);
+  const show = (state, summary) => {
+    part('summary').textContent = summary;
+    part('result').dataset.state = state;
+  };
+  let scanner;
+  let scans = 0;
+
+  async function scanFile() {
+    const [file] = part('file').files;
+    if (!file) return;
+    const profile = part('profile').value;
+    scans += 1;
+    part('result').dataset.scan = scans;
+    show('scanning', 'Scanning');
+    let state = 'error';
+    let summary;
+    let json = '';
+    try {
+      const report = scanner.scan(await file.arrayBuffer(), { profile, budgetMs: 0 });
+      json = JSON.stringify(report);
+      summary = `${report.detections.length} codes`;
+      state = report.detections.length > 0 ? 'result' : report.trace.budget_exhausted ? 'inconclusive' : 'empty';
+    } catch (error) {
+      summary = String(error);
+    }
+    Object.assign(part('report-json').dataset, { scan: scans, profile });
+    part('report-json').textContent = json;
+    show(state, summary);
+  }
+
+  try {
+    const { loadScanner } = await import(new URLSearchParams(location.search).get('module'));
+    scanner = await loadScanner();
+    part('file').addEventListener('change', scanFile);
+    part('profile').addEventListener('change', scanFile);
+    show('idle', 'Choose an image');
+  } catch (error) {
+    show('error', `${error} ${error.cause ?? ''}`);
+  }
+</script>
+</html>

@@ -113,6 +113,29 @@
         }
       }
     },
+    "edges": {
+      "description": "Present when the two edge inputs were scanned: a blank image, then a file that is not an image.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["input", "exit", "answer", "problems"],
+        "properties": {
+          "input": { "enum": ["blank image", "not an image"] },
+          "exit": {
+            "description": "Exit code of the command. Null for an answer read from a file.",
+            "type": ["integer", "null"]
+          },
+          "answer": {
+            "description": "The number of detections, or the refusal in the scanner's own words.",
+            "type": ["string", "null"]
+          },
+          "problems": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
     "removal": {
       "type": "object",
       "additionalProperties": false,

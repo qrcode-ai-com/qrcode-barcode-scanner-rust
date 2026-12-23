@@ -10,18 +10,27 @@ name: Destination acceptance
 # at an exact version through the public proxy, from an empty module, and scans through the
 # public CLI. Two add the public Flutter package at an exact version from pub.dev to a new app:
 # one builds its APK and scans through the package on an Android emulator, the other builds it for
-# the iOS simulator and scans on an iPhone simulator. Nothing is built from this repository's
-# source and nothing is published.
+# the iOS simulator and scans on an iPhone simulator. One builds a small Android app on the library
+# JitPack serves and scans on an emulator. One requires the public PHP package from Packagist, one
+# adds the public .NET package from NuGet, one installs the formula of the public Homebrew tap, one
+# the package of the public Scoop bucket, and one opens a page that imports the browser package
+# from jsDelivr, then from UNPKG. Those six also hand their package a blank image and a file that
+# is not an image. Nothing is built from this repository's source and nothing is published.
 #
-# A dispatch runs every consumer, or only the one `job` names.
+# A dispatch runs every consumer, or only the one `job` names. Once a week the consumers run by
+# themselves on Linux and Windows: a machine with macOS is scarce, so those jobs run by hand. The
+# job Report says what each job proved, and which ones got no machine.
 on:
+  schedule:
+    - cron: "23 5 * * 2"
   workflow_dispatch:
     inputs:
       job:
-        description: The consumer to run (all runs every one)
+        description: The consumer to run (all runs every one, weekly the scheduled ones, without macOS)
         type: choice
         options:
           - all
+          - weekly
           - released-cli
           - npm-package
           - mcp-npx
@@ -31,6 +40,12 @@ on:
           - aur-package
           - pubdev-package
           - pubdev-package-ios
+          - jitpack-package
+          - packagist-package
+          - nuget-package
+          - homebrew-tap
+          - scoop-bucket
+          - cdn-package
         default: all
       pubdev_version:
         description: The exact qr_barcode_scanner version pubdev-package and pubdev-package-ios add from pub.dev
@@ -39,6 +54,7 @@ on:
     paths:
       - .github/workflows/destination-acceptance.yml
       - scripts/destination-acceptance.py
+      - scripts/acceptance-week.py
       - scripts/consumer_truth.py
       - scripts/flutter-precompiled.py
       - scripts/ios-simulator-drive.py
@@ -47,12 +63,15 @@ on:
       - scripts/packed-cli-consumer.py
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
+      - tests/consumers/jitpack-android/**
 
 permissions:
   contents: read
 
+# One run of the same request at a time: starting one consumer stops neither another one nor the
+# weekly run.
 concurrency:
-  group: destination-acceptance-${{ github.ref }}
+  group: destination-acceptance-${{ github.event_name }}-${{ inputs.job }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -73,25 +92,31 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/destination-acceptance.py --self-test
       - run: python3 scripts/ios-simulator-drive.py --self-test
+      - run: python3 scripts/acceptance-week.py --self-test
 
   released-cli:
     name: Released CLI · ${{ matrix.target }}
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'released-cli' }}
-    runs-on: ${{ matrix.runner }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'released-cli' }}
+    runs-on: >-
+      ${{ fromJSON('{
+      "x86_64-unknown-linux-gnu": "ubuntu-24.04",
+      "aarch64-unknown-linux-gnu": "ubuntu-24.04-arm",
+      "aarch64-apple-darwin": "macos-15",
+      "x86_64-pc-windows-msvc": "windows-2025"
+      }')[matrix.target] }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-24.04
-            target: x86_64-unknown-linux-gnu
-          - runner: ubuntu-24.04-arm
-            target: aarch64-unknown-linux-gnu
-          - runner: macos-15
-            target: aarch64-apple-darwin
-          - runner: windows-2025
-            target: x86_64-pc-windows-msvc
+        target:
+          - x86_64-unknown-linux-gnu
+          - aarch64-unknown-linux-gnu
+          - aarch64-apple-darwin
+          - x86_64-pc-windows-msvc
+        exclude:
+          # Not in the weekly run: a machine with macOS is scarce.
+          - target: ${{ (github.event_name == 'schedule' || inputs.job == 'weekly') && 'aarch64-apple-darwin' || 'none' }}
     defaults:
       run:
         shell: bash
@@ -158,7 +183,7 @@ jobs:
   npm-package:
     name: npm package · Node.js ${{ matrix.node }}
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'npm-package' }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'npm-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -220,19 +245,19 @@ jobs:
   mcp-npx:
     name: MCP adapter started with npx · Node.js ${{ matrix.node }} · ${{ matrix.runner }}
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'mcp-npx' }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'mcp-npx' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-24.04
-            node: "22"
-          - runner: ubuntu-24.04
-            node: "24"
+        runner: [ubuntu-24.04, macos-15]
+        node: ["22", "24"]
+        exclude:
           - runner: macos-15
-            node: "24"
+            node: "22"
+          # Not in the weekly run: a machine with macOS is scarce.
+          - runner: ${{ (github.event_name == 'schedule' || inputs.job == 'weekly') && 'macos-15' || 'none' }}
     env:
       # The public adapter and the launch entry of bundles and install links: npx, an exact
       # version, no install script.
@@ -297,7 +322,7 @@ jobs:
   pypi-package:
     name: PyPI package · Python ${{ matrix.python }}
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'pypi-package' }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'pypi-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -356,19 +381,24 @@ jobs:
   go-module:
     name: Go module · ${{ matrix.target }}
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'go-module' }}
-    runs-on: ${{ matrix.runner }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'go-module' }}
+    runs-on: >-
+      ${{ fromJSON('{
+      "x86_64-unknown-linux-gnu": "ubuntu-24.04",
+      "aarch64-apple-darwin": "macos-15",
+      "x86_64-pc-windows-msvc": "windows-2025"
+      }')[matrix.target] }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-24.04
-            target: x86_64-unknown-linux-gnu
-          - runner: macos-15
-            target: aarch64-apple-darwin
-          - runner: windows-2025
-            target: x86_64-pc-windows-msvc
+        target:
+          - x86_64-unknown-linux-gnu
+          - aarch64-apple-darwin
+          - x86_64-pc-windows-msvc
+        exclude:
+          # Not in the weekly run: a machine with macOS is scarce.
+          - target: ${{ (github.event_name == 'schedule' || inputs.job == 'weekly') && 'aarch64-apple-darwin' || 'none' }}
     defaults:
       run:
         shell: bash
@@ -467,7 +497,7 @@ jobs:
   container-image:
     name: Container image · ${{ matrix.platform }}
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'container-image' }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'container-image' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
@@ -530,7 +560,7 @@ jobs:
   aur-package:
     name: AUR package · Arch Linux x86_64
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'aur-package' }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'aur-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -569,7 +599,7 @@ jobs:
   pubdev-package:
     name: pub.dev package · Flutter 3.50.1 · Android emulator
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'pubdev-package' }}
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'pubdev-package' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -631,6 +661,11 @@ jobs:
         run: |
           python3 scripts/pubdev-resolution.py --app "$APP" --package "$PACKAGE" --version "$PUBDEV_VERSION" \
             --record receipt/pubdev-resolution.json
+      - name: Read Maven Central from its mirror
+        run: |
+          init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+          mkdir -p "$init"
+          cp distribution/acceptance/drivers/central-mirror.init.gradle "$init/"
       # Maven Central can answer a burst of hosted runners with 429 Too Many Requests. Only that
       # answer is retried, at most three attempts a minute apart; any other failure fails at once.
       - name: Build the APK of the new app
@@ -797,7 +832,7 @@ jobs:
   pubdev-package-ios:
     name: pub.dev package · Flutter 3.50.1 · iOS simulator
     needs: self-test
-    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'pubdev-package-ios' }}
+    if: ${{ github.event_name != 'schedule' && (!inputs.job || inputs.job == 'all' || inputs.job == 'pubdev-package-ios') }}
     runs-on: macos-15
     timeout-minutes: 60
     env:
@@ -1044,3 +1079,571 @@ jobs:
           path: ${{ runner.temp }}/pubdev/
           if-no-files-found: ignore
           retention-days: 14
+
+  # The Android library as JitPack serves it, in the small app of tests/consumers/jitpack-android,
+  # copied out of the checkout: Gradle then sees what an outside project sees, google(),
+  # mavenCentral() and jitpack.io, and the one dependency line of the library's page. JitPack
+  # builds a version the first time somebody asks for it, so its build list is read first: this job
+  # judges a published build and never starts one.
+  jitpack-package:
+    name: JitPack library · Android emulator
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'jitpack-package' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PACKAGE: com.github.qrcode-ai-com:qrcode-barcode-scanner
+      APP_ID: com.qrcodeai.consumer.jitpack
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: JitPack lists that version as built
+        run: |
+          mkdir receipt
+          curl -fsS --retry 3 "https://jitpack.io/api/builds/${PACKAGE/://}" -o receipt/jitpack-builds.json
+          jq -e --arg group "${PACKAGE%%:*}" --arg name "${PACKAGE##*:}" --arg version "$RELEASE_VERSION" \
+            '.[$group][$name][$version] == "ok"' receipt/jitpack-builds.json
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: "8.9"
+          # A cold cache: the library must come from jitpack.io in this run.
+          cache-disabled: true
+      - name: Read Maven Central from its mirror
+        run: |
+          init="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+          mkdir -p "$init"
+          cp distribution/acceptance/drivers/central-mirror.init.gradle "$init/"
+      - name: Copy the app outside the checkout, with the scan program and the three inputs
+        run: |
+          app="$RUNNER_TEMP/consumer"
+          cp -R tests/consumers/jitpack-android "$app"
+          tests="$app/app/src/androidTest/kotlin/com/qrcodeai/consumer/jitpack"
+          rm "$tests/MixedScanTest.kt"
+          cp distribution/acceptance/drivers/android-package.kt "$tests/AcceptanceTest.kt"
+          python3 scripts/destination-acceptance.py stage --edges "$RUNNER_TEMP/input"
+          mkdir -p "$app/app/src/main/assets"
+          cp "$RUNNER_TEMP/input/"*.png "$app/app/src/main/assets/"
+          echo "APP=$app" >> "$GITHUB_ENV"
+      # Only the answer 429 Too Many Requests of a Maven repository is retried, as in pubdev-package.
+      - name: Build the app with the library from JitPack
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if gradle -p "$APP" :app:assembleDebug :app:assembleDebugAndroidTest \
+              -PscannerVersion="$RELEASE_VERSION" > "$RUNNER_TEMP/build.log" 2>&1; then break; fi
+            tail -n 100 "$RUNNER_TEMP/build.log"
+            if [ "$attempt" = 3 ] || ! grep -q 'status code 429' "$RUNNER_TEMP/build.log"; then exit 1; fi
+            echo "::warning::a Maven repository answered 429 Too Many Requests: attempt $attempt is retried in 60 s"
+            sleep 60
+          done
+          gradle -p "$APP" :app:dependencies --configuration debugRuntimeClasspath \
+            -PscannerVersion="$RELEASE_VERSION" > "$RUNNER_TEMP/dependencies.txt"
+          grep -F "$PACKAGE:$RELEASE_VERSION" "$RUNNER_TEMP/dependencies.txt" | tee receipt/resolved.txt
+          cat > "$RUNNER_TEMP/drive.sh" <<'SH'
+          set -euo pipefail
+          echo "device: Android API $(adb shell getprop ro.build.version.sdk | tr -d '\r'), ABI $(adb shell getprop ro.product.cpu.abi | tr -d '\r')" \
+            | tee receipt/device.txt
+          adb install -r "$APP/app/build/outputs/apk/debug/app-debug.apk"
+          adb install -r "$APP/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+          # am instrument exits 0 even when a test fails: its last line says what happened.
+          adb shell am instrument -w -e class "$APP_ID.AcceptanceTest" \
+            "$APP_ID.test/androidx.test.runner.AndroidJUnitRunner" | tr -d '\r' | tee "$RUNNER_TEMP/instrument.txt"
+          grep -q '^OK (1 test)' "$RUNNER_TEMP/instrument.txt"
+          mkdir "$RUNNER_TEMP/reports"
+          for name in fast frame full blank not-an-image; do
+            adb exec-out run-as "$APP_ID" cat "files/acceptance/$name.json" > "$RUNNER_TEMP/reports/$name.json"
+          done
+          SH
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Scan on an Android emulator through the library
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          disable-animations: true
+          script: bash "$RUNNER_TEMP/drive.sh"
+      - name: Judge the reports
+        run: |
+          python3 scripts/destination-acceptance.py reports --kind package \
+            --produced-by "am instrument (android-package.kt) on an Android emulator" \
+            --fast "$RUNNER_TEMP/reports/fast.json" \
+            --frame "$RUNNER_TEMP/reports/frame.json" \
+            --full "$RUNNER_TEMP/reports/full.json" \
+            --blank "$RUNNER_TEMP/reports/blank.json" \
+            --not-an-image "$RUNNER_TEMP/reports/not-an-image.json" \
+            --destination "JitPack" \
+            --identifier "$PACKAGE" \
+            --version "$RELEASE_VERSION" \
+            --url "https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner/$RELEASE_VERSION" \
+            --install "implementation(\"$PACKAGE:$RELEASE_VERSION\")" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt receipt/acceptance-jitpack.json
+      # withScanner=false drops the dependency line. The app then builds without the library, and the
+      # scan program, which imports it, does not compile any more.
+      - name: Remove the library and close the receipt
+        run: |
+          gradle -p "$APP" :app:assembleDebug -PwithScanner=false
+          python3 scripts/destination-acceptance.py removed \
+            --gone "gradle -p $APP :app:compileDebugAndroidTestKotlin -PwithScanner=false" \
+            --uninstall "remove the implementation line of $PACKAGE" \
+            --receipt receipt/acceptance-jitpack.json
+          python3 scripts/destination-acceptance.py check receipt/acceptance-jitpack.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: destination-acceptance-jitpack
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+
+  # The PHP package holds no decoder either: its consumer installs the CLI archive of the release
+  # and the package Composer finds on packagist.org, in an empty project.
+  packagist-package:
+    name: Packagist package · Composer
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'packagist-package' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TARGET: x86_64-unknown-linux-gnu
+      PACKAGE: qrcode-ai-com/qrcode-barcode-scanner
+      # The package's own version: it moves with the mirror's tag, not with the engine release.
+      PACKAGIST_VERSION: 0.14.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the public CLI without a token, check it and unpack it
+        run: |
+          python3 scripts/packed-cli-consumer.py fetch --repository "$RELEASE_REPOSITORY" --tag "$RELEASE_TAG" \
+            --sums-sha256 "$SUMS_SHA256" --target "$TARGET" --out "$RUNNER_TEMP/download"
+          mkdir "$RUNNER_TEMP/install" receipt
+          asset="qrcode-barcode-scanner-cli-$RELEASE_VERSION-$TARGET"
+          tar -xzf "$RUNNER_TEMP/download/$asset.tar.gz" -C "$RUNNER_TEMP/install"
+          echo "QRSCAN=$RUNNER_TEMP/install/$asset/qrscan" >> "$GITHUB_ENV"
+      # The class that must be gone after the removal loads here first. An empty home: Composer
+      # finds no cache, no token and no other registry.
+      - name: Require the published version in an empty project
+        run: |
+          mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/composer-home"
+          echo "COMPOSER_HOME=$RUNNER_TEMP/composer-home" >> "$GITHUB_ENV"
+          export COMPOSER_HOME="$RUNNER_TEMP/composer-home"
+          cd "$RUNNER_TEMP/consumer"
+          php --version | head -n 1
+          composer require --no-interaction --no-progress "$PACKAGE:$PACKAGIST_VERSION"
+          jq '[.packages[] | {name, version, source, dist}]' composer.lock \
+            | tee "$GITHUB_WORKSPACE/receipt/packagist-resolution.json"
+          jq -e --arg name "$PACKAGE" --arg version "$PACKAGIST_VERSION" \
+            '[.[] | select(.name == $name and (.version | ltrimstr("v")) == $version)] | length == 1' \
+            "$GITHUB_WORKSPACE/receipt/packagist-resolution.json"
+          cat > installed.php <<'PHP'
+          <?php
+          require 'vendor/autoload.php';
+          exit(class_exists('QrcodeAi\BarcodeScanner\Scanner') ? 0 : 1);
+          PHP
+          php installed.php
+      - name: Scan the mixed fixture with the three profiles, a blank image and a text file
+        run: |
+          image=$(python3 scripts/destination-acceptance.py stage --edges "$RUNNER_TEMP/input")
+          (cd "$RUNNER_TEMP/consumer" &&
+            php "$GITHUB_WORKSPACE/distribution/acceptance/drivers/php-package.php" \
+              "$image" "$RUNNER_TEMP/reports" "$QRSCAN" "$RUNNER_TEMP/input")
+          python3 scripts/destination-acceptance.py reports --kind package \
+            --produced-by "php php-package.php" \
+            --fast "$RUNNER_TEMP/reports/fast.json" \
+            --frame "$RUNNER_TEMP/reports/frame.json" \
+            --full "$RUNNER_TEMP/reports/full.json" \
+            --blank "$RUNNER_TEMP/reports/blank.json" \
+            --not-an-image "$RUNNER_TEMP/reports/not-an-image.json" \
+            --destination "Packagist" \
+            --identifier "$PACKAGE:$PACKAGIST_VERSION" \
+            --version "$RELEASE_VERSION" \
+            --url "https://packagist.org/packages/$PACKAGE#v$PACKAGIST_VERSION" \
+            --install "composer require $PACKAGE:$PACKAGIST_VERSION" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt receipt/acceptance-packagist.json
+      - name: Remove it and close the receipt
+        run: |
+          cd "$RUNNER_TEMP/consumer"
+          composer remove --no-interaction --no-progress "$PACKAGE"
+          python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" removed \
+            --gone "php installed.php" \
+            --uninstall "composer remove $PACKAGE" \
+            --receipt "$GITHUB_WORKSPACE/receipt/acceptance-packagist.json"
+          python3 "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
+            "$GITHUB_WORKSPACE/receipt/acceptance-packagist.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: destination-acceptance-packagist
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+
+  # The .NET package from nuget.org in a new console project, with an empty package folder.
+  nuget-package:
+    name: NuGet package · ${{ matrix.rid }}
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'nuget-package' }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            rid: linux-x64
+          - runner: windows-2025
+            rid: win-x64
+    defaults:
+      run:
+        shell: bash
+    env:
+      PACKAGE: QRCodeAI.QRCodeBarcodeScanner
+      RID: ${{ matrix.rid }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # One Python on every host: the Windows image has no python3 command.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      # NuGet writes beside each package the address it came from.
+      - name: Add the published version to a new console project
+        run: |
+          mkdir "$RUNNER_TEMP/consumer" "$RUNNER_TEMP/packages" receipt
+          echo "NUGET_PACKAGES=$RUNNER_TEMP/packages" >> "$GITHUB_ENV"
+          export NUGET_PACKAGES="$RUNNER_TEMP/packages"
+          cd "$RUNNER_TEMP/consumer"
+          cat > nuget.config <<'XML'
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+          </configuration>
+          XML
+          dotnet new console --framework net10.0 --name Consumer --output .
+          dotnet add package "$PACKAGE" --version "$RELEASE_VERSION"
+          cp "$NUGET_PACKAGES/$(echo "$PACKAGE" | tr '[:upper:]' '[:lower:]')/$RELEASE_VERSION/.nupkg.metadata" \
+            "$GITHUB_WORKSPACE/receipt/nupkg-metadata.json"
+          grep -F '"https://api.nuget.org/v3/index.json"' "$GITHUB_WORKSPACE/receipt/nupkg-metadata.json"
+          cp "$GITHUB_WORKSPACE/distribution/acceptance/drivers/dotnet-package.cs" Program.cs
+          dotnet build --configuration Release
+      - name: Scan the mixed fixture with the three profiles, a blank image and a text file
+        run: |
+          image=$(python scripts/destination-acceptance.py stage --edges "$RUNNER_TEMP/input")
+          (cd "$RUNNER_TEMP/consumer" &&
+            dotnet run --configuration Release --no-build -- "$image" "$RUNNER_TEMP/reports" "$RUNNER_TEMP/input")
+          python scripts/destination-acceptance.py reports --kind package \
+            --produced-by "dotnet run (dotnet-package.cs)" \
+            --fast "$RUNNER_TEMP/reports/fast.json" \
+            --frame "$RUNNER_TEMP/reports/frame.json" \
+            --full "$RUNNER_TEMP/reports/full.json" \
+            --blank "$RUNNER_TEMP/reports/blank.json" \
+            --not-an-image "$RUNNER_TEMP/reports/not-an-image.json" \
+            --destination "NuGet" \
+            --identifier "$PACKAGE" \
+            --version "$RELEASE_VERSION" \
+            --url "https://www.nuget.org/packages/$PACKAGE/$RELEASE_VERSION" \
+            --install "dotnet add package $PACKAGE --version $RELEASE_VERSION" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt "receipt/acceptance-nuget-$RID.json"
+      - name: Remove it and close the receipt
+        run: |
+          cd "$RUNNER_TEMP/consumer"
+          dotnet remove package "$PACKAGE"
+          python "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" removed \
+            --gone "dotnet build --configuration Release" \
+            --uninstall "dotnet remove package $PACKAGE" \
+            --receipt "$GITHUB_WORKSPACE/receipt/acceptance-nuget-$RID.json"
+          python "$GITHUB_WORKSPACE/scripts/destination-acceptance.py" check \
+            "$GITHUB_WORKSPACE/receipt/acceptance-nuget-$RID.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: destination-acceptance-nuget-${{ matrix.rid }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+
+  # The public tap on Linux. A tap and a bucket serve one version, their newest: neither install
+  # line names it, and the judge refuses any other engine than the release above. The tap's own
+  # workflow covers its two macOS systems and Linux on ARM64.
+  homebrew-tap:
+    name: Homebrew tap · Linux x86_64
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'homebrew-tap' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      FORMULA: qrcode-ai-com/tap/qrscan
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The image holds Homebrew and leaves it out of PATH. The tap needs a recent one.
+      - name: Install the formula
+        run: |
+          mkdir receipt
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+          brew update
+          brew install "$FORMULA"
+          { brew --version; git -C "$(brew --repository qrcode-ai-com/tap)" log -1 --format='tap %H'; } \
+            | tee receipt/homebrew.txt
+      - name: Scan the mixed fixture with the three profiles, a blank image and a text file
+        run: |
+          test "$(command -v qrscan)" = /home/linuxbrew/.linuxbrew/bin/qrscan
+          python3 scripts/destination-acceptance.py cli --edges \
+            --qrscan qrscan \
+            --destination "Homebrew tap" \
+            --identifier "$FORMULA" \
+            --version "$RELEASE_VERSION" \
+            --url "https://github.com/qrcode-ai-com/homebrew-tap" \
+            --install "brew install $FORMULA" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt receipt/acceptance-homebrew.json
+      - name: Uninstall it and close the receipt
+        run: |
+          brew uninstall "$FORMULA"
+          python3 scripts/destination-acceptance.py removed \
+            --qrscan qrscan \
+            --uninstall "brew uninstall $FORMULA" \
+            --receipt receipt/acceptance-homebrew.json
+          python3 scripts/destination-acceptance.py check receipt/acceptance-homebrew.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: destination-acceptance-homebrew
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+
+  # The public Scoop bucket on Windows. Scoop is laid out as the bucket's own test lays it out,
+  # with the branch its installer downloads: a user gets that Scoop, so a change there shows here.
+  scoop-bucket:
+    name: Scoop bucket · Windows x64
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'scoop-bucket' }}
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      BUCKET: https://github.com/qrcode-ai-com/scoop-bucket
+      PACKAGE: qrcode-barcode-scanner
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # One Python on every host: the Windows image has no python3 command.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install Scoop in an empty folder
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $root = Join-Path $env:RUNNER_TEMP 'scoop'
+          $core = Join-Path $root 'apps/scoop/current'
+          New-Item -ItemType Directory -Force -Path receipt, $core, "$root/shims", "$root/buckets" | Out-Null
+          git clone --quiet --depth 1 --branch master https://github.com/ScoopInstaller/Scoop $core
+          "Scoop $(git -C $core rev-parse HEAD)" | Tee-Object -FilePath receipt/scoop.txt
+          @(
+            "SCOOP=$root"
+            "SCOOP_CACHE=$env:RUNNER_TEMP\scoop-cache"
+            "SCOOP_GLOBAL=$env:RUNNER_TEMP\scoop-global"
+            "XDG_CONFIG_HOME=$env:RUNNER_TEMP\scoop-config"
+            "SCOOP_COMMAND=$core\bin\scoop.ps1"
+          ) | Add-Content -LiteralPath $env:GITHUB_ENV
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value "$root\shims"
+      - name: Add the public bucket and install the package
+        run: |
+          & $env:SCOOP_COMMAND bucket add qrcode-ai $env:BUCKET
+          if ($LASTEXITCODE -ne 0) { throw 'Scoop could not add the bucket.' }
+          & $env:SCOOP_COMMAND install "qrcode-ai/$env:PACKAGE"
+          if ($LASTEXITCODE -ne 0) { throw 'Scoop could not install the package.' }
+          "bucket $(git -C "$env:SCOOP/buckets/qrcode-ai" rev-parse HEAD)" | Tee-Object -FilePath receipt/scoop.txt -Append
+          $found = (Get-Command qrscan -CommandType Application).Source
+          if ($found -ine "$env:SCOOP\shims\qrscan.exe") { throw "qrscan is $found, not Scoop's." }
+      - name: Scan the mixed fixture with the three profiles, a blank image and a text file
+        shell: bash
+        run: |
+          python scripts/destination-acceptance.py cli --edges \
+            --qrscan qrscan \
+            --destination "Scoop bucket" \
+            --identifier "qrcode-ai/$PACKAGE" \
+            --version "$RELEASE_VERSION" \
+            --url "$BUCKET" \
+            --install "scoop install qrcode-ai/$PACKAGE" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt receipt/acceptance-scoop.json
+      - name: Uninstall it
+        run: |
+          & $env:SCOOP_COMMAND uninstall $env:PACKAGE
+          if ($LASTEXITCODE -ne 0) { throw 'Scoop could not uninstall the package.' }
+      - name: Close the receipt
+        shell: bash
+        run: |
+          python scripts/destination-acceptance.py removed \
+            --qrscan qrscan \
+            --uninstall "scoop uninstall $PACKAGE" \
+            --receipt receipt/acceptance-scoop.json
+          python scripts/destination-acceptance.py check receipt/acceptance-scoop.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: destination-acceptance-scoop
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+
+  # The browser package as a page without a build step uses it: one import from the CDN's address,
+  # with the exact version, in headless Chromium. A page installs nothing, so nothing is removed.
+  cdn-package:
+    name: Browser package · ${{ matrix.cdn }} · headless Chromium
+    needs: self-test
+    if: ${{ !inputs.job || inputs.job == 'all' || inputs.job == 'weekly' || inputs.job == 'cdn-package' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cdn: jsDelivr
+            base: https://cdn.jsdelivr.net/npm
+          - cdn: UNPKG
+            base: https://unpkg.com
+    env:
+      CDN: ${{ matrix.cdn }}
+      BASE: ${{ matrix.base }}
+      PACKAGE: "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
+      PLAYWRIGHT_VERSION: 1.65.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Install Chromium outside the checkout
+        run: |
+          mkdir "$RUNNER_TEMP/playwright" receipt
+          cd "$RUNNER_TEMP/playwright"
+          npm init -y > /dev/null
+          npm install --ignore-scripts --no-audit --no-fund --save-exact "playwright@$PLAYWRIGHT_VERSION"
+          npx playwright install --with-deps chromium
+      - name: Scan in a page that imports the package from the CDN
+        run: |
+          module="$BASE/$PACKAGE@$RELEASE_VERSION/auto.js"
+          image=$(python3 scripts/destination-acceptance.py stage --edges "$RUNNER_TEMP/input")
+          python3 -m http.server 8931 --bind 127.0.0.1 --directory distribution/acceptance/drivers \
+            > "$RUNNER_TEMP/server.log" 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8931/cdn-page.html
+          (cd "$RUNNER_TEMP/playwright" &&
+            node "$GITHUB_WORKSPACE/distribution/acceptance/drivers/web-page.mjs" \
+              "http://127.0.0.1:8931/cdn-page.html?module=$module" "$image" "$RUNNER_TEMP/reports" \
+              --edges "$RUNNER_TEMP/input" --loaded --wait 120)
+          cp "$RUNNER_TEMP/reports/page.json" "receipt/page-$CDN.json"
+          python3 scripts/destination-acceptance.py reports --kind page \
+            --produced-by "node web-page.mjs cdn-page.html" \
+            --fast "$RUNNER_TEMP/reports/fast.json" \
+            --frame "$RUNNER_TEMP/reports/frame.json" \
+            --full "$RUNNER_TEMP/reports/full.json" \
+            --blank "$RUNNER_TEMP/reports/blank.json" \
+            --not-an-image "$RUNNER_TEMP/reports/not-an-image.json" \
+            --destination "$CDN" \
+            --identifier "$PACKAGE" \
+            --version "$RELEASE_VERSION" \
+            --url "$module" \
+            --install "import { loadScanner } from '$module'" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --receipt "receipt/acceptance-$CDN.json"
+      # A CDN keeps a copy of each file: every one the page took must be the file of that version.
+      - name: The files are those of the npm package
+        run: |
+          mkdir "$RUNNER_TEMP/archive"
+          cd "$RUNNER_TEMP/archive"
+          npm pack --silent "$PACKAGE@$RELEASE_VERSION"
+          tar -xzf ./*.tgz
+          python3 -I - "$GITHUB_WORKSPACE/receipt/page-$CDN.json" package "$BASE/$PACKAGE@$RELEASE_VERSION/" <<'PY'
+          import hashlib, json, pathlib, sys
+          page, package, base = sys.argv[1:]
+          loaded = json.load(open(page, encoding='utf-8'))['loaded']
+          wrong = []
+          for row in loaded:
+              name = row['url'].removeprefix(base)
+              file = pathlib.Path(package) / name
+              same = (row['status'] == 200 and name != row['url'] and file.is_file()
+                      and hashlib.sha256(file.read_bytes()).hexdigest() == row['sha256'])
+              print('ok   ' if same else 'WRONG', row['status'], row['url'])
+              wrong += [] if same else [row['url']]
+          if wrong or not any(row['url'].endswith('.wasm') for row in loaded):
+              raise SystemExit(f'the page did not run the published files: {wrong or loaded}')
+          PY
+      - name: Close the receipt
+        run: |
+          python3 scripts/destination-acceptance.py removed --not-applicable --receipt "receipt/acceptance-$CDN.json"
+          python3 scripts/destination-acceptance.py check "receipt/acceptance-$CDN.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: destination-acceptance-cdn-${{ matrix.cdn }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 90
+
+  # What the run proved, in its summary: a job that no hosted machine took says nothing about its
+  # package, and GitHub shows it like one that somebody stopped. While jobs still wait, the same
+  # program reads a run from any computer: python3 scripts/acceptance-week.py report --run ID
+  report:
+    name: Report
+    needs:
+      - self-test
+      - released-cli
+      - npm-package
+      - mcp-npx
+      - pypi-package
+      - go-module
+      - container-image
+      - aur-package
+      - pubdev-package
+      - pubdev-package-ios
+      - jitpack-package
+      - packagist-package
+      - nuget-package
+      - homebrew-tap
+      - scoop-bucket
+      - cdn-package
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/acceptance-week.py report --run "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"

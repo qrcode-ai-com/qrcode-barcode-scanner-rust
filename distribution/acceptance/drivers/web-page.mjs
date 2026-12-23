@@ -2,7 +2,7 @@
 // through its own file input with the three profiles, and write one JSON report per profile for
 // `scripts/destination-acceptance.py reports --kind page` to judge.
 //
-//   node web-page.mjs URL IMAGE OUT_DIR [--wait SECONDS] [--channel NAME] [--headed]
+//   node web-page.mjs URL IMAGE OUT_DIR [--wait SECONDS] [--channel NAME] [--headed] [--edges DIR] [--loaded]
 //
 // The page must follow the page contract of distribution/acceptance/README.md: a file input
 // `#file`, a profile list `#profile`, a result region `#result` with `data-state` and `data-scan`,
@@ -12,7 +12,12 @@
 // Run it from a project that installed Playwright: the module is resolved from the current
 // directory, not from this file's. --channel runs an installed browser (chrome, msedge) in place
 // of Playwright's Chromium. Besides fast.json, frame.json and full.json, it writes page.json:
-// what the page says about itself and every link it shows. It judges nothing.
+// what the page says about itself and every link it shows. With --edges, the folder
+// `destination-acceptance.py stage --edges` wrote, the page is also given blank.png and
+// not-an-image.png: blank.json and not-an-image.json hold the report it shows, or
+// {"refused": "the message"} when it shows an error. With --loaded, page.json lists every file the
+// page took from another origin, with its status and the SHA-256 of its bytes. It judges nothing.
+import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
@@ -21,17 +26,19 @@ const PROFILES = ['fast', 'frame', 'full'];
 const FINAL = ['result', 'empty', 'inconclusive', 'error'];
 
 const args = process.argv.slice(2);
-const flags = { wait: 300, channel: undefined, headed: false };
+const flags = { wait: 300, channel: undefined, headed: false, edges: undefined, loaded: false };
 const positional = [];
 for (let index = 0; index < args.length; index += 1) {
   if (args[index] === '--wait') flags.wait = Number(args[index += 1]);
   else if (args[index] === '--channel') flags.channel = args[index += 1];
   else if (args[index] === '--headed') flags.headed = true;
+  else if (args[index] === '--edges') flags.edges = args[index += 1];
+  else if (args[index] === '--loaded') flags.loaded = true;
   else positional.push(args[index]);
 }
 const [url, image, out] = positional;
 if (!url || !image || !out || !Number.isFinite(flags.wait) || flags.wait <= 0) {
-  console.error('usage: node web-page.mjs URL IMAGE OUT_DIR [--wait SECONDS] [--channel NAME] [--headed]');
+  console.error('usage: node web-page.mjs URL IMAGE OUT_DIR [--wait SECONDS] [--channel NAME] [--headed] [--edges DIR] [--loaded]');
   process.exit(2);
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
@@ -70,6 +77,15 @@ const browser = await chromium.launch({ headless: !flags.headed, channel: flags.
 let failed = false;
 try {
   const page = await browser.newPage();
+  const loaded = [];
+  if (flags.loaded) {
+    page.on('response', (response) => {
+      if (new URL(response.url()).origin === new URL(url).origin) return;
+      loaded.push(response.body().then((body) => ({ url: response.url(), status: response.status(),
+        sha256: createHash('sha256').update(body).digest('hex') }),
+      () => ({ url: response.url(), status: response.status(), sha256: null })));
+    });
+  }
   const deadline = Date.now() + flags.wait * 1000;
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: flags.wait * 1000 });
   const frame = await until(() => scannerFrame(page), (found) => found !== null, deadline,
@@ -99,6 +115,16 @@ try {
     console.log(profile, report.detections.map((row) => `${row.symbology}:${row.content.text}`).join(' '));
   }
 
+  for (const name of flags.edges ? ['blank', 'not-an-image'] : []) {
+    const before = seen.scan;
+    await frame.setInputFiles('#file', resolve(join(flags.edges, `${name}.png`)));
+    seen = await until(() => state(frame), (now) => now.scan > before && FINAL.includes(now.state),
+      Date.now() + 120000, `the answer to ${name}.png`);
+    const answer = seen.state === 'error' ? { refused: seen.summary } : JSON.parse(seen.json);
+    await writeFile(join(out, `${name}.json`), JSON.stringify(answer));
+    console.log(name, seen.state, seen.summary);
+  }
+
   const facts = await frame.evaluate(() => {
     const text = (id) => document.getElementById(id)?.textContent ?? null;
     return {
@@ -114,6 +140,7 @@ try {
     browser: { name: browser.browserType().name(), version: browser.version() },
     user_agent: await frame.evaluate(() => navigator.userAgent),
     read_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), ...facts,
+    ...(flags.loaded ? { loaded: await Promise.all(loaded) } : {}),
   }, null, 2)}\n`);
 } catch (error) {
   failed = true;
