@@ -15,8 +15,9 @@ model, so it runs without a model key:
    error strategy is the fail branch, so a file the engine refuses takes its own path.
 3. **Codes found?** checks that `count` is above 0.
 4. **Codes** returns `texts`, `count`, the one-line `summary` and the engine's `report`.
-5. **No code found** returns the summary and `complete`. **File not readable** returns the
-   engine's error message, which carries its `QRS-` code.
+5. **No code found** returns `no_code_summary` and `complete`. **File not readable** returns the
+   engine's error message, which carries its `QRS-` code. Dify Cloud refuses an app whose End
+   nodes share an output name, so each name is used once.
 
 ## How it was checked
 
@@ -36,9 +37,9 @@ then runs it in Dify itself, with [template_in_dify.py](../tests/template_in_dif
    dependency. Two copies set the scan profile to `frame` and `full`.
 4. It runs the draft workflow on the mixed fixture with each profile: the run ends in **Codes**
    with `texts` equal to `https://qrc-ai.com/76xMa` and `STOCK-4827`, `count` 2 and the report of
-   the engine version the plugin pins. A blank image ends in **No code found** with `complete` true. A file that is not
-   an image ends in **File not readable** with the engine's `[QRS-001]` message, and Dify reports
-   that run as `partial-succeeded`.
+   the engine version the plugin pins. A blank image ends in **No code found** with
+   `no_code_summary` and `complete` true. A file that is not an image ends in **File not readable**
+   with the engine's `[QRS-001]` message, and Dify reports that run as `partial-succeeded`.
 5. It exports the app as YAML and as an `.ifpkg` app package, deletes the apps, uninstalls the
    plugin, and judges the three reports with the
    [acceptance contract](../../../distribution/acceptance/README.md).

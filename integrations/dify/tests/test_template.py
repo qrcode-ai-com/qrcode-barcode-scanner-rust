@@ -99,3 +99,12 @@ def test_every_edge_and_selector_points_at_a_node_and_an_output_that_exist():
                 assert name in scan_outputs, (data["title"], name)
             if node_id == "start":
                 assert name in {v["variable"] for v in nodes["start"]["variables"]}
+
+
+@pytest.mark.parametrize("name", (TEMPLATE.name, *TRANSLATED.values()))
+def test_each_output_name_belongs_to_one_end_node(name):
+    # Dify Cloud refuses to publish an app whose End nodes share an output name (23 December 2026).
+    graph = load(TEMPLATE.with_name(name))["workflow"]["graph"]
+    outputs = [row["variable"] for node in graph["nodes"] if node["data"]["type"] == "end"
+               for row in node["data"]["outputs"]]
+    assert sorted(outputs) == sorted(set(outputs))

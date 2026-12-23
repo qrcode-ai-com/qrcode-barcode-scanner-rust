@@ -220,10 +220,10 @@ workflow:
       id: codes
       position:
         x: 942
-        y: 140
+        y: 40
       positionAbsolute:
         x: 942
-        y: 140
+        y: 40
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -236,7 +236,7 @@ workflow:
           - scan
           - text
           value_type: string
-          variable: summary
+          variable: no_code_summary
         - value_selector:
           - scan
           - complete
@@ -249,10 +249,10 @@ workflow:
       id: empty
       position:
         x: 942
-        y: 300
+        y: 310
       positionAbsolute:
         x: 942
-        y: 300
+        y: 310
       selected: false
       sourcePosition: right
       targetPosition: left

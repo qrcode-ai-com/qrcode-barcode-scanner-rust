@@ -259,7 +259,7 @@ def main(argv=None):
     nodes, finished = run(console, apps["fast"], ids["blank.png"])
     check(finished["status"] == "succeeded", f"blank.png: workflow status {finished['status']}")
     check(ends(nodes) == ["empty"], f"blank.png: End nodes reached {ends(nodes)}")
-    check(finished["outputs"] == {"summary": "No QR code or barcode found.", "complete": True},
+    check(finished["outputs"] == {"no_code_summary": "No QR code or barcode found.", "complete": True},
           f"blank.png: outputs {finished['outputs']}")
     print("fast, blank.png: No code found")
     nodes, finished = run(console, apps["fast"], ids["corrupt.png"])
