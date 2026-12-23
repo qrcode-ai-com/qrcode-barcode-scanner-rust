@@ -289,6 +289,8 @@ Dit project leest codes, het maakt ze niet. Daarvoor kun je een [QR-code maken](
 
 ## Documentatie, hulp en licentie
 
+Er is ook een korte handleiding in het Nederlands: [een QR-code of barcode scannen vanaf een foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/nl).
+
 De uitgebreide documentatie is in het Engels: de [handleiding met oefeningen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), het [commando `qrscan`](../api/cli.mdx), de pagina’s over [Node.js](../api/node.mdx), de [browser](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) en [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [alle velden van het rapport](../api/report.mdx) en de [vergelijking met andere lezers](../comparison.mdx).
 
 Wil een code maar niet scannen? Open een [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) met de foto en de versie die je gebruikt. Een beveiligingslek meld je volgens het [beveiligingsbeleid](../../SECURITY.md) (in het Engels).

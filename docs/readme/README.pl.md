@@ -289,6 +289,8 @@ Ten projekt tylko odczytuje kody, nie tworzy ich. Jeśli potrzebujesz nowego kod
 
 ## Dokumentacja, pomoc i licencja
 
+Jest też krótki przewodnik po polsku: [jak zeskanować kod QR lub kod kreskowy ze zdjęcia](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/pl).
+
 Szczegółowa dokumentacja jest po angielsku: [przewodnik i samouczki](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [polecenie `qrscan`](../api/cli.mdx), strony o [Node.js](../api/node.mdx), [przeglądarce](../api/wasm.mdx), [Pythonie](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) i [Ruście](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [wszystkie pola raportu](../api/report.mdx) oraz [porównanie z innymi czytnikami](../comparison.mdx).
 
 Jakiś kod się nie odczytuje? Otwórz [zgłoszenie](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues), dołącz zdjęcie i podaj używaną wersję. Luki w zabezpieczeniach zgłaszaj zgodnie z [polityką bezpieczeństwa](../../SECURITY.md) (po angielsku).

@@ -289,6 +289,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Документация, помощь и лицензия
 
+Есть краткое руководство на русском: [как сканировать QR-код или штрихкод по фото](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ru).
+
 Подробная документация на английском: [руководство и уроки](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [команда `qrscan`](../api/cli.mdx), страницы о [Node.js](../api/node.mdx), [браузере](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) и [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [все поля отчёта](../api/report.mdx) и [сравнение с другими сканерами](../comparison.mdx).
 
 Какой-то код не читается? Откройте [обращение](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues), приложите фото и укажите свою версию. Об уязвимостях сообщайте по правилам из [политики безопасности](../../SECURITY.md) (на английском).

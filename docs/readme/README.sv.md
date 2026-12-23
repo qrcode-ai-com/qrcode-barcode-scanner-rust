@@ -289,6 +289,8 @@ Det här projektet läser koder men skapar dem inte. För det kan du [skapa en Q
 
 ## Dokumentation, hjälp och licens
 
+Det finns en kort guide på svenska: [skanna en QR-kod eller streckkod från ett foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sv).
+
 Den utförliga dokumentationen är på engelska: [guiden med övningar](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [kommandot `qrscan`](../api/cli.mdx), sidorna om [Node.js](../api/node.mdx), [webbläsaren](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) och [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [alla fält i rapporten](../api/report.mdx) och [jämförelsen med andra läsare](../comparison.mdx).
 
 Har du en kod som inte går att läsa? Öppna ett [ärende](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) med fotot och den version du använder. Säkerhetshål rapporterar du enligt [säkerhetspolicyn](../../SECURITY.md) (på engelska).

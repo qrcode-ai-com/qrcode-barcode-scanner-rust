@@ -290,6 +290,8 @@ Este projeto lê códigos, não cria. Para isso, você pode [criar um QR Code](h
 
 ## Documentação, ajuda e licença
 
+Há um guia curto em português: [ler QR Code ou código de barras de uma foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/pt-br).
+
 A documentação detalhada está em inglês: o [guia e os tutoriais](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), o [comando `qrscan`](../api/cli.mdx), as páginas de [Node.js](../api/node.mdx), [navegador](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) e [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), o [relatório campo por campo](../api/report.mdx) e a [comparação com outros leitores](../comparison.mdx).
 
 Um código não quer ser lido? Abra uma [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) com a foto e a versão que você usa. Para avisar sobre uma falha de segurança, siga a [política de segurança](../../SECURITY.md) (em inglês).
