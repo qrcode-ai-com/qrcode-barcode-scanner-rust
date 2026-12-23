@@ -174,6 +174,57 @@
       ]
     },
     {
+      "name": "museum",
+      "title": "Un cartel en una galería turquesa",
+      "alt": "Un cartel blanco de la sala 4 en la pared turquesa de una galería, con un gran código QR azul de formas redondeadas y el logo de QR Code AI en el centro, junto a una escultura de lazos en coral, amarillo y azul.",
+      "dominant_color": "#11c5c1",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294968,
+        "sha256": "896a758051c8738846b93d3dbc307a44a3efa5848e38d70dabe831494a08ca42"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23500,
+        "sha256": "c7947df53cb2beffc7e710e819402fdbd8b0e1e51dd82ad271fa88746a6a0c5b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.3937,
+                "y": 265.9531
+              },
+              {
+                "x": 1208.4556,
+                "y": 266.42548
+              },
+              {
+                "x": 1206.0343,
+                "y": 711.69324
+              },
+              {
+                "x": 761.4962,
+                "y": 713.6668
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
       "name": "market",
       "title": "Cinco códigos en una mesa de mercado",
       "alt": "Una mesa de mercado verde hoja vista desde arriba, con limas, albahaca, espárragos, un cogollo y un rabanito alrededor de cinco códigos: un código de barras en una etiqueta de limas, un código QR en una etiqueta de pesto, un Data Matrix en una tarjeta roja de albahaca, y un segundo código de barras y un código Aztec en un tique.",

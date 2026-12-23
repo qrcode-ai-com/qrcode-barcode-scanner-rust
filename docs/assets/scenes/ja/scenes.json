@@ -174,6 +174,57 @@
       ]
     },
     {
+      "name": "museum",
+      "title": "ターコイズ色の展示室の案内板",
+      "alt": "ターコイズ色の展示室の壁にある、第4展示室の白い案内板。中央にQR Code AIのロゴが入った、丸みのある青いQRコードが大きく載っている。隣には珊瑚色、黄色、青の輪が続く彫刻。",
+      "dominant_color": "#11c5c1",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289837,
+        "sha256": "4fc357f0aac4612e7b106a0ab7270a35f6635def66511576773e013f012db644"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22666,
+        "sha256": "47905db6ab66a17b78f8c98e23eac68fffc10ee7594044b30c4e96386ab62f40"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 764.2455,
+                "y": 269.45575
+              },
+              {
+                "x": 1204.4849,
+                "y": 269.43564
+              },
+              {
+                "x": 1204.8014,
+                "y": 710.3593
+              },
+              {
+                "x": 764.30743,
+                "y": 710.06445
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
       "name": "market",
       "title": "市場の台に並ぶ5つのコード",
       "alt": "若葉色の市場の台を真上から見た写真。ライム、バジル、アスパラガス、レタス、ラディッシュの間に5つのコード。ライムの値札のバーコード、パスタの札のQRコード、赤いバジルの札のData Matrix、レシートのバーコードとAztecコード。",

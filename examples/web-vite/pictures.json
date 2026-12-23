@@ -148,6 +148,17 @@
    ],
    "host": "qrcode-ai.com"
   },
+  "museum": {
+   "large": "/scenes/de/museum.jpg",
+   "small": "/scenes/de/museum-thumb.webp",
+   "sha256": "053ca8ddeb0f8d60c47654555b3f3313e439fe150821bfc917e29d4d76a334c9",
+   "hue": 192,
+   "chroma": 0.126,
+   "codes": [
+    "https://qrcode-ai.com/de-DE/barcode-scanner"
+   ],
+   "host": "qrcode-ai.com"
+  },
   "market": {
    "large": "/scenes/de/market.jpg",
    "small": "/scenes/de/market-thumb.webp",
@@ -200,6 +211,17 @@
    "chroma": 0.169,
    "codes": [
     "https://qrcode-ai.com/es-ES"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "museum": {
+   "large": "/scenes/es/museum.jpg",
+   "small": "/scenes/es/museum-thumb.webp",
+   "sha256": "896a758051c8738846b93d3dbc307a44a3efa5848e38d70dabe831494a08ca42",
+   "hue": 192,
+   "chroma": 0.126,
+   "codes": [
+    "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras"
    ],
    "host": "qrcode-ai.com"
   },
@@ -258,6 +280,17 @@
    ],
    "host": "qrcode-ai.com"
   },
+  "museum": {
+   "large": "/scenes/fr/museum.jpg",
+   "small": "/scenes/fr/museum-thumb.webp",
+   "sha256": "b2bf0ed6eb29a9ae7f534a5b073858b6ea931aea3c36cd95a5d861d1c989fc51",
+   "hue": 192,
+   "chroma": 0.126,
+   "codes": [
+    "https://qrcode-ai.com/fr-FR/scanner-code-barres"
+   ],
+   "host": "qrcode-ai.com"
+  },
   "market": {
    "large": "/scenes/fr/market.jpg",
    "small": "/scenes/fr/market-thumb.webp",
@@ -310,6 +343,17 @@
    "chroma": 0.169,
    "codes": [
     "https://qrcode-ai.com/it-IT/crea-qr-code"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "museum": {
+   "large": "/scenes/it/museum.jpg",
+   "small": "/scenes/it/museum-thumb.webp",
+   "sha256": "449242a7e45d711eabbc0faef0ccf09c6fc6930e5e7993655f2fac8cdb011a00",
+   "hue": 192,
+   "chroma": 0.126,
+   "codes": [
+    "https://qrcode-ai.com/it-IT/lettore-codice-barre"
    ],
    "host": "qrcode-ai.com"
   },
@@ -368,6 +412,17 @@
    ],
    "host": "qrcode-ai.com"
   },
+  "museum": {
+   "large": "/scenes/ja/museum.jpg",
+   "small": "/scenes/ja/museum-thumb.webp",
+   "sha256": "4fc357f0aac4612e7b106a0ab7270a35f6635def66511576773e013f012db644",
+   "hue": 192,
+   "chroma": 0.126,
+   "codes": [
+    "https://qrcode-ai.com/ja-JP"
+   ],
+   "host": "qrcode-ai.com"
+  },
   "market": {
    "large": "/scenes/ja/market.jpg",
    "small": "/scenes/ja/market-thumb.webp",
@@ -420,6 +475,17 @@
    "chroma": 0.169,
    "codes": [
     "https://qrcode-ai.com/pt-BR"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "museum": {
+   "large": "/scenes/pt-br/museum.jpg",
+   "small": "/scenes/pt-br/museum-thumb.webp",
+   "sha256": "899747c43d7a8908a40e10a6cad07df6d9517264cfc3f7264f0f4bfa1e5aa2ae",
+   "hue": 192,
+   "chroma": 0.126,
+   "codes": [
+    "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras"
    ],
    "host": "qrcode-ai.com"
   },

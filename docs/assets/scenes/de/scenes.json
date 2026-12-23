@@ -174,6 +174,57 @@
       ]
     },
     {
+      "name": "museum",
+      "title": "Eine Tafel in einer türkisfarbenen Galerie",
+      "alt": "Eine weiße Tafel für Raum 4 an einer türkisfarbenen Museumswand, darauf ein großer, runder gestalteter blauer QR-Code mit dem Logo von QR Code AI in der Mitte, neben einer geschwungenen Skulptur in Koralle, Gelb und Blau.",
+      "dominant_color": "#12c5c1",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 286184,
+        "sha256": "053ca8ddeb0f8d60c47654555b3f3313e439fe150821bfc917e29d4d76a334c9"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23682,
+        "sha256": "239dff787e8efc6e84a0e2e9e8c4bd517878fde12c33e1b1c3c56896bc52f358"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/de-DE/barcode-scanner",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.4662,
+                "y": 266.02563
+              },
+              {
+                "x": 1208.2915,
+                "y": 265.91458
+              },
+              {
+                "x": 1206.1741,
+                "y": 711.8329
+              },
+              {
+                "x": 761.59375,
+                "y": 713.6819
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
       "name": "market",
       "title": "Fünf Codes auf einem Marktstand",
       "alt": "Ein blattgrüner Markttisch von oben mit Limetten, Basilikum, Spargel, einem Romanasalat und einem Radieschen, dazwischen fünf Codes: ein Barcode auf einem Limettenetikett, ein QR-Code auf einem Pesto-Anhänger, ein Data-Matrix-Code auf einer roten Basilikumkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon.",

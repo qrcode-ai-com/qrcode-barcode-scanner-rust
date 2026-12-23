@@ -56,6 +56,21 @@ Which of these sample photographs should I scan first, and what text should each
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## The same scenes in six languages
+
+The parcel, the poster, the cafe card, the museum panel and the market table also exist with their labels in French, German, Spanish, Brazilian Portuguese, Italian and Japanese. Their QR codes open QR Code AI in the language of the label.
+
+| Language | Folder | Parcel |
+| --- | --- | --- |
+| French | [`fr/`](fr/) | ![The yellow parcel with its label in French](fr/parcel-thumb.webp) |
+| German | [`de/`](de/) | ![The yellow parcel with its label in German](de/parcel-thumb.webp) |
+| Spanish | [`es/`](es/) | ![The yellow parcel with its label in Spanish](es/parcel-thumb.webp) |
+| Brazilian Portuguese | [`pt-br/`](pt-br/) | ![The yellow parcel with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
+| Italian | [`it/`](it/) | ![The yellow parcel with its label in Italian](it/parcel-thumb.webp) |
+| Japanese | [`ja/`](ja/) | ![The yellow parcel with its label in Japanese](ja/parcel-thumb.webp) |
+
+Each folder has its own `scenes.json`, with the title and the alternative text in that language. The [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) shows these photographs in each language.
+
 ## How they were made
 
 An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the glass wave on the poster. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
