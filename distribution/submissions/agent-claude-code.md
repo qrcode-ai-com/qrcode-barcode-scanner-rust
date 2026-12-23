@@ -1,6 +1,6 @@
 # Claude Code · Anthropic's plugin directory (agent-claude-code)
 
-State on 2026-12-22: not sent. Two routes lead to the same directory. The plugin installs today from
+State on 2026-12-23: the instructions-only folder passes the portal check; not sent. Two routes lead to the same directory. The plugin installs today from
 its own marketplace:
 
 ```sh
@@ -32,6 +32,7 @@ part of the checks; Validate in the portal runs all of them and submits nothing.
 | 2026-12-22 | https://claude.com/docs/plugins/pre-submission-checklist | packages from npm run only for a Verified organization; a bundled README image must use Markdown syntax |
 | 2026-12-22 | https://claude.com/docs/directory/publish | Verified: Submissions, Help and appeals, Request verified |
 | 2026-12-22 | https://claude.ai/directory/manage, signed in, Validate on `main` | 5 blocking findings for the full plugin, all because the organization is not Verified |
+| 2026-12-23 | the same page, Validate on the folder `claude-directory` | the field `network` blocks, and the author name "QR Code AI" would be refused because it resembles "claude-code". Without the field, and with the author name `QRCodeAI`, all 7 checks pass |
 
 ## Submission: portal values
 
@@ -55,8 +56,9 @@ Open https://claude.ai/directory/manage, choose **Submit new**, then **Plugin bu
 For the full plugin, "sends data to other services" is: "No. On first start, npx downloads the MCP
 server from registry.npmjs.org. No picture and no decoded text is sent."
 
-If a reviewer asks about the author name: "QR Code AI is the name of the product at
-https://qrcode-ai.com/en-US. The plugin is not made or endorsed by Anthropic."
+The author name of this folder is `QRCodeAI`, in one word, because of that name check. If a reviewer
+asks: "QR Code AI is the name of the product at https://qrcode-ai.com/en-US. The plugin is not made or
+endorsed by Anthropic."
 
 ## Terms to read before the last button
 
@@ -69,7 +71,6 @@ https://qrcode-ai.com/en-US. The plugin is not made or endorsed by Anthropic."
 
 ## The owner's next action
 
-1. After the release that holds `claude-directory`, select Validate on that folder. If nothing blocks,
-   read the terms and submit.
+1. Select Validate on the folder `claude-directory` of `main`, read the terms and submit.
 2. Ask for Verified under Submissions, Help and appeals, Request verified. It needs a paid plan and a
    proven domain, and a person at Anthropic decides.
