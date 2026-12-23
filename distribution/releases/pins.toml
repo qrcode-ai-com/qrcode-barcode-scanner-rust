@@ -322,6 +322,10 @@ held = "the page of the container image: it names the published image, and moves
 paths = ["distribution/docker/README.md"]
 
 [[file]]
+held = "the text of the archived Docker Hub page: it names the published image, and moves when that page is edited again"
+paths = ["distribution/docker/HUB-ARCHIVE.md"]
+
+[[file]]
 held = "the listings of the container image and of the MCP server, checked by scripts/check-packaging-recipes.py and moved when that listing is published again"
 paths = [
   "distribution/artifacthub/**",
