@@ -43,6 +43,9 @@ For each one: click in the panel, select everything, paste, then save. The addre
 [`prefill.html`](prefill.html) creates a new Pen from the same files, for a copy or if the Pen is
 lost: open the file in a browser and press **Create the Pen on CodePen**.
 
+The description holds no picture on purpose: CodePen shows only the pictures of its own servers, so a
+banner or an icon from GitHub appears broken there.
+
 A Free Pen holds three files and no picture, so its thumbnail is the one CodePen takes of the page. A
 paid plan would let a file named `screenshot.png` at the root replace it.
 
@@ -59,7 +62,7 @@ paid plan would let a file named `screenshot.png` at the root replace it.
   **WASM SHA-256** reads
   `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`.
 - A photo of a QR code dropped on the page shows its text in a card, with the code outlined.
-- The description shows its pictures and links.
+- The description shows its links, and no broken picture.
 - The same is true in a private window, signed out.
 
 ## Check the public Pen
