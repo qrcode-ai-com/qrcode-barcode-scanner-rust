@@ -250,12 +250,15 @@ await check('the skill copies are equal and the README names their version', asy
 
 // The folder Anthropic's directory reads: the same listing as the full plugin, one skill on the
 // skill's engine, and nothing that starts by itself. An unverified organization may submit only
-// instructions, and a README whose pictures are HTML waits for a reviewer.
+// instructions, and a README whose pictures are HTML waits for a reviewer. Its form refuses the
+// field `network` and an author name that resembles one of its own products, so this folder has
+// no such field and writes the author in one word.
 await check('the Claude directory folder is the same listing, with instructions only', async () => {
   const folder = 'claude-directory';
   const { keywords: a, ...listing } = await json(`${folder}/.claude-plugin/plugin.json`);
-  const { keywords: b, ...full } = await json('.claude-plugin/plugin.json');
-  expect(same(listing, full), `${folder}/.claude-plugin/plugin.json and .claude-plugin/plugin.json differ beyond their keywords`);
+  const { keywords: b, network, ...full } = await json('.claude-plugin/plugin.json');
+  expect(listing.author?.name === 'QRCodeAI', `${folder}/.claude-plugin/plugin.json names the author ${listing.author?.name}`);
+  expect(same(listing, { ...full, author: { ...full.author, name: 'QRCodeAI' } }), `${folder}/.claude-plugin/plugin.json and .claude-plugin/plugin.json differ beyond their keywords, the network field and the author name`);
   const files = (await readdir(join(stage, folder), { recursive: true }))
     .filter((file) => statSync(join(stage, folder, file)).isFile()).sort();
   const skill = `skills/${NAME}/SKILL.md`;
