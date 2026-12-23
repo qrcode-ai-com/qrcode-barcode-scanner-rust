@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { readZip, writeZip } from '../scripts/bytes.mjs';
 import { SLUG, checkVersions, headers, scannerPackage } from '../scripts/build.mjs';
-import { ASSETS, BLUEPRINT, SCREENSHOTS, assetProblems } from '../scripts/directory-assets.mjs';
+import { ASSETS, BLUEPRINT, SCREENSHOTS, TRANSLATED, assetProblems } from '../scripts/directory-assets.mjs';
 import { EXPECTED_FILES, inspectPlugin } from '../scripts/inspect.mjs';
 import { svnTree } from '../scripts/svn-tree.mjs';
 import {
@@ -190,6 +190,21 @@ test('the directory folder is complete, and each readme caption has its screensh
   cpSync(ASSETS, copy, { recursive: true });
   writeFileSync(join(copy, 'notes.txt'), 'x');
   assert.match(assetProblems(copy)[0], /notes\.txt/);
+});
+
+test('the pictures of another language come whole, under the names the directory looks for', () => {
+  assert.deepEqual([...TRANSLATED.keys()].sort(), ['de', 'es', 'es_ES', 'fr', 'it', 'ja', 'pt_BR']);
+  const copy = mkdtempSync(join(tmpdir(), 'qrbs-assets-'));
+  cpSync(ASSETS, copy, { recursive: true });
+  const own = (name) => join(ASSETS, name.replace('-pt_BR.png', '.png'));
+  const [last, ...others] = TRANSLATED.get('pt_BR').reverse();
+  assert.equal(last, 'screenshot-3-pt_BR.png');
+  for (const name of others) cpSync(own(name), join(copy, name));
+  assert.match(assetProblems(copy)[0], /expected exactly .*screenshot-3-pt_BR\.png/);
+  cpSync(own(last), join(copy, last));
+  assert.deepEqual(assetProblems(copy), []);
+  cpSync(own(last), join(copy, 'banner-772x250-pt_BR.png'));
+  assert.deepEqual(assetProblems(copy), ['banner-772x250-pt_BR.png is 780x1600']);
 });
 
 test('the live preview installs this plugin and opens a page with the block', () => {

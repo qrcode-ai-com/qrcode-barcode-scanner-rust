@@ -260,6 +260,23 @@ echo json_encode( $seen );`);
 
 // ------------------------------------------------------------------ the zip
 
+test('the sites of the screenshots have the same words in every language of the listing', () => {
+  const { en_US: english, ...others } = JSON.parse(readFileSync(join(HERE, 'scripts', 'sites.json'), 'utf8'));
+  assert.deepEqual(Object.keys(others).sort(), PROMISED);
+  for (const [locale, words] of Object.entries(others)) {
+    assert.deepEqual(Object.keys(words).sort(), Object.keys(english).sort(), locale);
+    assert.notEqual(words.banner, english.banner, locale);
+    for (const shot of ['desktop', 'editor', 'phone']) {
+      assert.deepEqual(Object.keys(words[shot]).sort(), Object.keys(english[shot]).sort(), `${locale} ${shot}`);
+      for (const [name, text] of Object.entries(words[shot])) {
+        assert.ok(text.trim(), `${locale} ${shot} ${name}`);
+        // The names of the sites may stay; the sentences may not.
+        if (!['scene', 'title'].includes(name)) assert.notEqual(text, english[shot][name], `${locale} ${shot} ${name}`);
+      }
+    }
+  }
+});
+
 test('the zip holds one translation for each language, and a missing one is refused', { skip: !existsSync(ZIP) }, () => {
   const files = readZip(readFileSync(ZIP));
   for (const locale of locales()) {
