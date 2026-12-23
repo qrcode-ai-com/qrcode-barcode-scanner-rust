@@ -140,7 +140,7 @@ with open("wifi.png", "rb") as image:
 WIFI:T:WPA;S:QRCodeAI Guest;P:sunrise2027;;
 ```
 
-When the picture does show a code, look at three things. The empty margin around it must be in the picture. The code must be sharp at the size you send. And the scan must have finished: when `report["trace"]["budget_exhausted"]` is `True`, scan again with `budget_ms=0`.
+When the picture does show a code, look at three things. The empty margin around it must be in the picture. The code must be sharp at the size you send. And the scan must have finished: when `report["trace"]["budget_exhausted"]` is `True`, scan again with `budget_ms=0`. The guide shows each cause on a picture, in [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
 ## Make a test code
 
