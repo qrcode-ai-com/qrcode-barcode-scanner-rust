@@ -2,7 +2,7 @@ name: qr_barcode_scanner
 description: >-
   QR code reader and barcode scanner for images and camera frames, offline:
   QR Code, Data Matrix, PDF417, EAN, UPC and Code 128, with typed results.
-version: 0.14.1
+version: 0.14.2
 repository: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 homepage: https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter
 documentation: https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter
@@ -18,7 +18,7 @@ topics:
 # scan; scripts/stage-flutter-package.py checks each entry against pub.dev's
 # screenshot rules.
 screenshots:
-  - description: The example app on an Android emulator after scanning an image with a QR code and a Code 128, listing each detection, the QR score and the scan trace.
+  - description: The example app on an Android emulator after scanning the photo of a market table, with each of its five codes outlined and listed with its format and text.
     path: doc/screenshots/example-android.png
 
 # flutter_rust_bridge 2.13.0 requires Dart 3.9.2, first bundled with

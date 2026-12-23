@@ -1,7 +1,10 @@
-{#- The title and the link preview of each page, from its own heading and description. -#}
+{#- The title, the languages and the link preview of each page, from its own heading and description. -#}
 {% extends "!page.html" %}
 {%- set heading = title|striptags|e %}
 {%- block site_meta %}{{ super() }}
+{%- for lang, address in alternates %}
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ address|e }}">
+{%- endfor %}
 {%- if description and pageurl %}
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="QR Code AI">
@@ -11,10 +14,23 @@
     <meta property="og:image" content="{{ preview|e }}">
     <meta property="og:image:width" content="1920">
     <meta property="og:image:height" content="840">
-    <meta property="og:image:alt" content="A yellow parcel with a QR code and a barcode, beside the Python call that reads both texts">
+    <meta property="og:image:alt" content="{{ words.preview|e }}">
     <meta name="twitter:card" content="summary_large_image">
 {%- endif %}
 {%- endblock %}
 {%- block htmltitle %}
     <title>{{ heading }} · QR Code AI</title>
+{%- endblock %}
+{%- block body %}{{ translated(super()) }}{% endblock %}
+{%- block content %}
+{%- if menu %}
+<nav class="languages" aria-label="{{ words.languages }}">
+  <ul>
+  {%- for lang, name, address, here in menu %}
+    <li lang="{{ lang }}">{% if here %}<b aria-current="true">{{ name }}</b>{% else %}<a href="{{ address|e }}" hreflang="{{ lang }}">{{ name }}</a>{% endif %}</li>
+  {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}
+{{ super() }}
 {%- endblock %}

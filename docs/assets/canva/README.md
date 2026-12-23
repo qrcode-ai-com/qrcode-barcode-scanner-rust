@@ -48,25 +48,18 @@ How do I use these sample images to check a QR code and a barcode in a Canva des
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Original scanner sample
-
-The built-in sample below uses an older short URL for comparison. Use the Orbit and Studio files above for direct QR Code AI links.
-
-
-[![Two result cards in Canva: a QR reference link marked Differs and a Code 128 marked Matches, beside the packing label](canva-result.webp)](canva-result.webp)
-
 ## Check a label before printing
 
-Download the [parcel photograph](dispatch-parcel.webp) or the [flat label](dispatch-label.webp). Add it to a design as a single image. In QR Barcode Scanner, select the image, enter `STOCK-4827` in **Expected text** and choose **Scan selected image**.
+Download the [parcel photograph](Studio-Parcel.webp) or the [flat label](Studio-Label.webp). Add it to a design as a single image. In QR Barcode Scanner, select the image, enter `STOCK-4827` in **Expected text** and choose **Scan selected image**.
 
 | Code | Decoded value | Comparison |
 | --- | --- | --- |
 | Code 128 | `STOCK-4827` | Matches |
-| QR Code | `https://qrc-ai.com/76xMa` | Differs |
+| QR Code | `https://qrcode-ai.com/` | Differs |
 
 The comparison checks each character, including case. Enter the URL in **Expected text** to check the QR code instead. To verify the printed layout, export the final page and scan the export. The editor reads the original image before cropping.
 
-[![Expected text filled with the stock reference, beside the label selected in the design](canva-selected.webp)](canva-selected.webp)
+[![The parcel selected in Canva, beside two result cards: a QR link marked Differs and a Code 128 marked Matches](Canva-Studio-Parcel.webp)](Canva-Studio-Parcel.webp)
 
 ### Check your own design
 
@@ -74,7 +67,7 @@ Use the [Canva QR guide](https://qrcode-ai.com/en-US/qr-code-scanner/integration
 
 ## Contrôler une étiquette avant impression
 
-Téléchargez [le colis](dispatch-parcel.webp) ou [l’étiquette seule](dispatch-label.webp) et importez l’image dans votre création. Sélectionnez l’image, saisissez `STOCK-4827` dans **Expected text** et cliquez sur **Scan selected image**. Le code-barres doit correspondre à la référence. Le QR code contient une adresse différente. Pour vérifier le recadrage et la mise en page, scannez ensuite le fichier exporté.
+Téléchargez [le colis](Studio-Parcel.webp) ou [l’étiquette seule](Studio-Label.webp) et importez l’image dans votre création. Sélectionnez l’image, saisissez `STOCK-4827` dans **Expected text** et cliquez sur **Scan selected image**. Le code-barres doit correspondre à la référence. Le QR code contient une adresse différente. Pour vérifier le recadrage et la mise en page, scannez ensuite le fichier exporté.
 
 [English walkthrough](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) · [Tutoriel en français](https://qrcode-ai-com.github.io/fr/scanner-qr-code-canva/)
 

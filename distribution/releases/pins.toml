@@ -77,8 +77,8 @@ why = "Written from the built command by scripts/prepare-release.py."
 paths = ["spec/examples/*.json"]
 
 [[frozen]]
-why = "Written by scripts/readme-media.py, with the record of that run."
-paths = ["docs/assets/readme/scan-results.json", "docs/assets/readme/README.md"]
+why = "Names the version that read each object and the tags whose README shows a picture."
+paths = ["docs/assets/readme/README.md"]
 
 [[frozen]]
 why = "The reports behind the README pictures, with the version that returned them."
@@ -159,6 +159,7 @@ paths = [
 train = "engine"
 paths = [
   "README.md",
+  "docs/readme/*.md",
   "AGENTS.md",
   "LICENSING.md",
   "RELEASING.md",
@@ -172,6 +173,7 @@ paths = [
   "docs/guides/choosing-a-surface.mdx",
   "docs/guides/nuxt-verify.mdx",
   "docs/python-site/*",
+  "docs/python-site/*/*.md",
   "distribution/README.md",
   "distribution/cli/README.md",
   "distribution/releases/README.md",
@@ -381,7 +383,7 @@ match = 'docker/v\d+\.\d+\.\d+[/)]'
 
 [[line]]
 held = "the container image, under its own tag"
-paths = ["README.md"]
+paths = ["README.md", "docs/readme/*.md"]
 match = 'ghcr\.io/qrcode-ai-com/qrcode-barcode-scanner:\d'
 
 [[line]]
@@ -510,7 +512,7 @@ match = '0\.11\.0'
 # release swift-vX.Y.Z: it moves when the package is published again, not with the engine.
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
-paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx"]
+paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx", "docs/readme/*.md"]
 match = '`QRCodeBarcodeScanner` 0\.14\.1|swift-v0\.14\.1|qrcode-barcode-scanner-swift\.git", from: "0\.14\.1"|tag `0\.14\.1`|Swift package 0\.14\.1|SwiftPM, 0\.14\.1'
 
 # ------------------------------------------------------------------ lines that follow another source than their file

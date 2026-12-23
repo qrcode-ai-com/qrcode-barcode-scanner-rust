@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")
+    implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")
 }
 ```
 
@@ -129,9 +129,9 @@ val answer = when {
 
 ## Install notes
 
-JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1
+JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2
 
-- Write the version without a `v`. JitPack treats `v0.14.1` as another build of the same tag.
+- Write the version without a `v`. JitPack treats `v0.14.2` as another build of the same tag.
 - A [clean Android project](../../tests/consumers/jitpack-android/) installs the AAR from jitpack.io
   with that one line and scans on an emulator, in a debug build and in an R8-minified build.
 - Android 5.0 (API 21) is the minimum. The AAR holds the library for `arm64-v8a`, `armeabi-v7a`,
@@ -183,7 +183,7 @@ analysis.setAnalyzer(executor) { frame ->
 | `retail` | `"mode1"`, `"mode2"` or `"mode3"` groups GS1 codes by product number, the way a checkout scanner sends them. |
 
 A refused image or option throws a `ScanBindingException`. For a fault of the scan itself, the message
-ends with a code such as `[QRS-001]`, explained in the [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx).
+ends with a code such as `[QRS-001]`, explained in the [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx).
 
 ## What it returns
 
@@ -208,7 +208,7 @@ the same one that every other package of this scanner returns:
 
 If you decode it with `kotlinx.serialization`, use `Json { ignoreUnknownKeys = true }`: new versions
 add keys. When `content.charset` is `"unknown"`, use the bytes in `content.raw` (base64) instead of
-the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field.
+the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field.
 
 ## What it reads
 
@@ -256,7 +256,7 @@ val json = scanFrame(pixels.array(), bitmap.width.toUInt(), bitmap.height.toUInt
 exists on Android and iOS. Choose this package when your server, your website and your phones must run the same open-source decoder, or
 when you need the quality score of a QR code or a format such as MaxiCode.
 
-**How much does it add to my app?** The native library of version 0.14.1 is 2.2 MB compressed for `arm64-v8a` and 1.9 MB for `armeabi-v7a`. An Android App
+**How much does it add to my app?** The native library of version 0.14.2 is 2.2 MB compressed for `arm64-v8a` and 1.9 MB for `armeabi-v7a`. An Android App
 Bundle sends a phone only the one it needs.
 
 **Is there a camera screen in the package?** No. It reads images and pixels, so you keep your own CameraX or Compose screen.

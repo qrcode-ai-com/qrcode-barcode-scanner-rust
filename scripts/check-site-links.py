@@ -85,6 +85,7 @@ NOT_A_PAGE = {
         ".github/**", "AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "RELEASING.md", "SECURITY.md",
         "**/PUBLISHING.md", "**/MAINTAINING.md", "integrations/vscode/distribution/lane.md",
         "integrations/browser-extension/SOURCE.md", "docs/ask-ai-providers.md", "docs/assets/brand/ABOUT.md",
+        "docs/assets/readme/heroes/ABOUT.md",
         "docs/assets/samples/ABOUT.md",
         "integrations/photoshop-uxp/media/icons/ARTWORK.md", "integrations/dify/template/TEMPLATE.md",
         "fixtures/**/*-FIXTURES.md"),
@@ -142,15 +143,17 @@ AROUND = {"distribution/publisher/pages/*": HOME}
 SEVERAL = {
     "integrations/canva/examples/packing-label/GALLERY.md": ("en-US", "fr-FR"),
     "integrations/dify/template/LISTING.md": ("en-US", "ja-JP", "zh-CN"),
+    "docs/python-site/LISTING.md": ("en-US", "fr-FR", "de-DE", "es-ES", "pt-BR", "it-IT", "ja-JP"),
 }
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
 BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json")
 # A folder where each language has its own folder.
-BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
+BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
+             "docs/python-site/*/*.md")
 # Codes that name a language the site has under another code.
-SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
+SAME = {"pt-br": "pt-BR", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
 # ------------------------------------------------------------------ which files hold public links
 
@@ -328,9 +331,12 @@ def parts(site, path, text, declared):
             yield language, {language}, prose(path, text)
         return
     name = re.search(r"_([a-z]{2})_([A-Z][a-zA-Z]+)\.md$", path)
+    readme = re.search(r"/README\.([a-z]{2}(?:-[A-Z]{2})?)\.md$", path)
     lang = re.search(r"<html[^>]*\blang=\"([\w-]+)\"", text) if path.endswith(".html") else None
     if name:
         code = f"{name[1]}-{name[2]}"
+    elif readme:
+        code = readme[1]
     elif matches(path, BY_NAME):
         code = pathlib.PurePosixPath(path).stem
     elif matches(path, BY_FOLDER):
