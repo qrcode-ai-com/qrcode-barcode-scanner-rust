@@ -6,18 +6,18 @@ myst:
 
 # QR code and barcode scan report in Python
 
-`scan()` and `scan_frame()` return a plain `dict` with five keys:
+`scan()` and `scan_frame()` return a plain `dict` with five keys. This page reads the one of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 python -m pip install qrcode-barcode-scanner
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 ```python
 import qrcode_barcode_scanner as qr
 
-with open("label.png", "rb") as image:
+with open("parcel.jpg", "rb") as image:
     report = qr.scan(image.read(), budget_ms=0)
 
 print(sorted(report))
@@ -139,7 +139,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 112.5, "y": 666.5}, {"x": 475.5, "y": 666.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
 ```
 
 The points are in pixels of the image you scanned. A barcode has two, the ends of the line that was read; a QR code or a Data Matrix has its four corners.
