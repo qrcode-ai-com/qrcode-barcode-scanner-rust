@@ -260,10 +260,6 @@ await popup.setInputFiles('#file', pictures.notImage.path);
 seen = await finished(popup, seen.scan);
 check(seen.state === 'error' && seen.shown.length === 0 && seen.json === '',
   'a file that is not an image: an error, nothing shown', seen.summary);
-// The page releases an address once the browser has decoded the picture or refused it, which can
-// come after the scanner's answer: wait for it, and an address that is never released still fails.
-await popup.waitForFunction(() => window.addresses.open === 0, undefined, { timeout: 10_000 })
-  .catch(() => {});
 const after = await popup.evaluate(() => ({
   picture: document.getElementById('frame').hidden
     && !document.getElementById('preview').hasAttribute('src'),
@@ -271,6 +267,21 @@ const after = await popup.evaluate(() => ({
 check(after.picture && after.drop, 'after an error the drop zone is back, and no picture', after);
 check(after.addresses.made === 5 && after.addresses.open === 0,
   'the address of each picture shown was released', after.addresses);
+// Chromium never answers a decode() whose picture was removed meanwhile. Here no answer comes at all.
+const stuck = await popup.evaluate(() => {
+  const { decode } = HTMLImageElement.prototype;
+  HTMLImageElement.prototype.decode = () => new Promise(() => {});
+  window.answerAgain = () => { HTMLImageElement.prototype.decode = decode; };
+  return window.addresses.made;
+});
+await popup.setInputFiles('#file', pictures.notImage.path);
+await finished(popup, seen.scan);
+const unanswered = await popup.evaluate(() => {
+  window.answerAgain();
+  return window.addresses;
+});
+check(unanswered.made === stuck + 1 && unanswered.open === 0,
+  'the address is released even when the browser never answers the decoding', unanswered);
 await pictureChecks(popup, pictures);
 await panelChecks(popup, { texts, pictures,
   codes: localesFor('chrome', Object.keys(regions)) });

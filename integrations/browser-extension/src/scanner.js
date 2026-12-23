@@ -120,12 +120,22 @@ function clearImage() {
   fold(false);
 }
 
+/** The address of the picture being decoded, or nothing. */
+let held = '';
+
+function release() {
+  if (held) URL.revokeObjectURL(held);
+  held = '';
+}
+
 /**
  * Show the image that is being read, from the bytes this page already holds: no request is made.
- * Its address lives until the browser has decoded it, and the image itself until the next one.
+ * Its address lives until the browser has decoded it, or until the next image takes its place:
+ * Chromium never answers a decode() whose picture was removed meanwhile.
  * Resolves to its size, or to null when the browser cannot show it.
  */
 async function showPicture(image) {
+  release();
   frame.hidden = true;
   outlines.replaceChildren();
   preview.removeAttribute('src');
@@ -134,13 +144,14 @@ async function showPicture(image) {
   $('image-name').textContent = image.name;
   $('image-name').title = image.address;
   const address = URL.createObjectURL(new Blob([image.bytes]));
+  held = address;
   try {
     preview.src = address;
     await preview.decode();
   } catch {
     return null;
   } finally {
-    URL.revokeObjectURL(address);
+    if (held === address) release();
   }
   if (image !== current) return null;
   const { naturalWidth: width, naturalHeight: height } = preview;
