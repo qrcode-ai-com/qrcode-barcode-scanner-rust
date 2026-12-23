@@ -248,6 +248,83 @@
         ]
       }
     },
+    "nl": {
+      "name": "Nederlands",
+      "locale": "nl_NL",
+      "regions": [
+        "nl-NL"
+      ],
+      "product": "Scanner voor QR-codes en barcodes",
+      "short": "QR- en barcodescanner",
+      "card": "/assets/card.jpg",
+      "card_alt": "Een felgroene markttafel van bovenaf gezien. Tussen limoenen, basilicum, asperges, sla en een radijs staan vijf codes: een barcode op de sticker van de limoenen, een QR-code op een label voor pesto, een Data Matrix op een rood kaartje voor basilicum, en een tweede barcode en een Aztec-code op een kassabon.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Probeer de demo (Engels)",
+        "note": " (Engels)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (Engels)"
+      },
+      "words": {
+        "skip": "Naar de inhoud",
+        "site": "Site",
+        "contents": "Op deze pagina",
+        "language": "Taal",
+        "footer": [
+          "De {product} is open source. De broncode staat in de <a href=\"{repository}\" hreflang=\"en\">repository op GitHub</a> (Engels) en deze site wordt gemaakt uit de map <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "De juridische teksten zijn er alleen in het Engels: <a href=\"/terms/\" hreflang=\"en\">Licenties</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Deze site gebruikt geen cookies, meet geen bezoek en voert geen scripts uit."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Een felgroene markttafel van bovenaf gezien. Tussen limoenen, basilicum, asperges, sla en een radijs staan vijf codes: een barcode op de sticker van de limoenen, een QR-code op een label voor pesto, een Data Matrix op een rood kaartje voor basilicum, en een tweede barcode en een Aztec-code op een kassabon."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Een ingelijste concertposter op een natte, paarse tegelmuur in de nacht, met een grote QR-code voor de kaartverkoop."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Een roze doosje crème met een donkere Data Matrix-code, naast een tube, een open pot crème en een pioenroos."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Een koud blikje frisdrank op een rode ondergrond, tussen halve bloedsinaasappels en ijs, met een barcode op het etiket."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Een label voor pesto met een QR-code en een kassabon met een barcode, op een groene markttafel."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Het venster van de extensie naast een concertposter: je ziet het webadres uit de QR-code op de poster en een knop om de tekst te kopiëren."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Een geel pakket van bovenaf gezien, dichtgeplakt met blauwe tape. Op het etiket staan een blauwe QR-code en de barcode STOCK-4827, ernaast staat een kist citroenen."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Een geel pakket met een QR-code en een barcode, een vraag over die codes en de twee waarden die het hulpmiddel scan_image teruggeeft."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Een wit bord met een grote blauwe QR-code op een turquoise muur in een galerie, naast een gekruld beeld in rood, geel en blauw."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "De extensie toont links een foto van een markttafel en rechts de vijf gevonden codes, elk met formaat en tekst."
+        }
+      }
+    },
     "pl": {
       "name": "Polski",
       "locale": "pl_PL",
@@ -510,6 +587,83 @@
         }
       }
     },
+    "ar": {
+      "name": "العربية",
+      "locale": "ar_AE",
+      "regions": [
+        "ar-AE"
+      ],
+      "dir": "rtl",
+      "product": "قارئ الباركود ورموز QR",
+      "card": "/assets/card.jpg",
+      "card_alt": "طاولة سوق خضراء زاهية من الأعلى. بين الليمون الأخضر والريحان والهليون والخس وحبة فجل توجد خمسة رموز: باركود على ملصق الليمون، ورمز QR على بطاقة صلصة البيستو، ورمز Data Matrix على بطاقة ريحان حمراء، وباركود ثانٍ مع رمز Aztec على إيصال.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "تجربة (EN)",
+        "button": "جرّب النسخة التجريبية (بالإنجليزية)",
+        "note": " (بالإنجليزية)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (بالإنجليزية)"
+      },
+      "words": {
+        "skip": "انتقل إلى المحتوى",
+        "site": "الموقع",
+        "contents": "في هذه الصفحة",
+        "language": "اللغة",
+        "footer": [
+          "{product} مشروع مفتوح المصدر. الشيفرة المصدرية متاحة في <a href=\"{repository}\" hreflang=\"en\">مستودع GitHub</a> (بالإنجليزية)، وهذا الموقع مبني من المجلد <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "النصوص القانونية متاحة بالإنجليزية فقط: <a href=\"/terms/\" hreflang=\"en\">التراخيص</a> · <a href=\"/privacy/\" hreflang=\"en\">الخصوصية</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. لا يستخدم هذا الموقع ملفات تعريف الارتباط، ولا يحصي الزوار، ولا يشغّل أي نص برمجي."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "طاولة سوق خضراء زاهية من الأعلى. بين الليمون الأخضر والريحان والهليون والخس وحبة فجل توجد خمسة رموز: باركود على ملصق الليمون، ورمز QR على بطاقة صلصة البيستو، ورمز Data Matrix على بطاقة ريحان حمراء، وباركود ثانٍ مع رمز Aztec على إيصال."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "ملصق حفل موسيقي داخل إطار على جدار من البلاط البنفسجي المبلل ليلًا، وعليه رمز QR كبير لشراء التذاكر."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "علبة كريم وردية عليها رمز Data Matrix داكن، وبجانبها أنبوب ومرطبان كريم مفتوح وزهرة فاوانيا."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "علبة مشروب باردة على سطح أحمر بين أنصاف من البرتقال الدموي وقطع ثلج، وعلى ملصقها باركود."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "بطاقة صلصة بيستو عليها رمز QR وإيصال عليه باركود، على طاولة سوق خضراء."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "نافذة الإضافة بجانب ملصق حفل موسيقي: يظهر العنوان المقروء من رمز QR على الملصق وزر لنسخ النص."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "طرد أصفر من الأعلى مغلق بشريط أزرق. على الملصق رمز QR أزرق والباركود STOCK-4827، وبجانبه صندوق ليمون."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "طرد أصفر عليه رمز QR وباركود، وسؤال عن هذين الرمزين، والقيمتان اللتان أعادتهما الأداة scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "لوحة بيضاء عليها رمز QR أزرق كبير على جدار معرض فيروزي، بجانب منحوتة ملتفة بالأحمر والأصفر والأزرق."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "تعرض الإضافة صورة طاولة السوق في جهة، وفي الجهة الأخرى الرموز الخمسة التي وجدتها، مع نوع كل رمز ونصه."
+        }
+      }
+    },
     "th": {
       "name": "ไทย",
       "locale": "th_TH",
@@ -696,6 +850,82 @@
           "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。このサイトは、Cookieもアクセス解析も使わず、スクリプトも実行しません。"
         ]
       }
+    },
+    "zh-TW": {
+      "name": "繁體中文",
+      "locale": "zh_TW",
+      "regions": [
+        "zh-TW"
+      ],
+      "product": "QR Code 與條碼掃描器",
+      "card": "/assets/card.jpg",
+      "card_alt": "從上方俯視的鮮綠色市集攤位。萊姆、羅勒、蘆筍、生菜和櫻桃蘿蔔之間有五個碼：萊姆貼紙上的條碼、青醬吊牌上的 QR Code、紅色羅勒卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "試用 (EN)",
+        "button": "線上試用（英文）",
+        "note": "（英文）"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": "（英文）"
+      },
+      "words": {
+        "skip": "跳至內容",
+        "site": "網站",
+        "contents": "本頁內容",
+        "language": "語言",
+        "footer": [
+          "{product}是開放原始碼軟體。原始碼放在 <a href=\"{repository}\" hreflang=\"en\">GitHub 儲存庫</a>（英文），本網站則由 <a href=\"{folder}\" hreflang=\"en\">{source}</a> 資料夾產生。",
+          "法律文件僅提供英文版：<a href=\"/terms/\" hreflang=\"en\">授權條款</a> · <a href=\"/privacy/\" hreflang=\"en\">隱私權</a>",
+          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。本網站不使用 Cookie，不統計訪客，也不執行任何指令碼。"
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "從上方俯視的鮮綠色市集攤位。萊姆、羅勒、蘆筍、生菜和櫻桃蘿蔔之間有五個碼：萊姆貼紙上的條碼、青醬吊牌上的 QR Code、紅色羅勒卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。"
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "夜雨打濕的紫色磁磚牆上掛著一張裱框的演唱會海報，上面有購票用的大型 QR Code。"
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "印有深色 Data Matrix 碼的粉紅色乳霜紙盒，旁邊有軟管、打開的乳霜罐和一朵牡丹。"
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "紅色桌面上的冰涼飲料罐，四周是切半的血橙和冰塊，標籤上印有條碼。"
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "綠色市集攤位上的青醬吊牌和收據，吊牌上有 QR Code，收據上有條碼。"
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "演唱會海報旁的擴充功能視窗，顯示從海報 QR Code 讀到的網址，以及複製文字的按鈕。"
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "從上方看的黃色包裹，以藍色膠帶封好。標籤上有藍色 QR Code 和條碼 STOCK-4827，旁邊放著一箱檸檬。"
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "貼有 QR Code 和條碼的黃色包裹、一個關於這些碼的問題，以及 scan_image 工具傳回的兩個值。"
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "藍綠色展覽牆上的白色告示牌，印有大型藍色 QR Code，旁邊是紅、黃、藍三色的捲曲雕塑。"
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "擴充功能左側顯示市集攤位的照片，右側列出找到的五個碼，並附上各自的格式和文字。"
+        }
+      }
     }
   },
   "pages": [
@@ -829,6 +1059,36 @@
       "description": "Darmowy skaner QR i kodów kreskowych, który odczytuje zdjęcia, zrzuty ekranu i etykiety. Działa w przeglądarce, w edytorze i w Twojej własnej aplikacji."
     },
     {
+      "source": "pages/nl/home.html",
+      "path": "nl/index.html",
+      "url": "/nl/",
+      "group": "home",
+      "lang": "nl",
+      "nav": "Home",
+      "title": "QR-code scannen en barcode scannen, gratis",
+      "description": "QR-code scannen vanaf een foto, schermafbeelding of etiket? Deze open source scanner leest ook barcodes, in je browser, je editor en je eigen app. Gratis."
+    },
+    {
+      "source": "pages/ar/home.html",
+      "path": "ar/index.html",
+      "url": "/ar/",
+      "group": "home",
+      "lang": "ar",
+      "nav": "الرئيسية",
+      "title": "قارئ الباركود ورمز QR، مجاني ومفتوح المصدر",
+      "description": "قارئ الباركود ورمز QR من صورة أو لقطة شاشة أو ملصق، مجاني ومفتوح المصدر. يعمل في المتصفح وفي محرر الشيفرة وداخل تطبيقك، وتبقى صورك على جهازك من دون رفعها."
+    },
+    {
+      "source": "pages/zh-tw/home.html",
+      "path": "zh-tw/index.html",
+      "url": "/zh-tw/",
+      "group": "home",
+      "lang": "zh-TW",
+      "nav": "首頁",
+      "title": "QR Code 掃描與條碼掃描器，免費又開放原始碼",
+      "description": "從照片、螢幕截圖或標籤進行 QR Code 掃描，也能當條碼掃描器使用。免費、開放原始碼，可用於瀏覽器、編輯器或您自己的應用程式，圖片不會離開您的裝置。"
+    },
+    {
       "source": "pages/install.html",
       "path": "install/index.html",
       "url": "/install/",
@@ -924,7 +1184,7 @@
       "group": "install",
       "lang": "vi",
       "nav": "Cài đặt",
-      "title": "Cài đặt trình quét mã QR và mã vạch, 1 lệnh",
+      "title": "Cài trình quét mã QR và mã vạch bằng một lệnh",
       "description": "Cài đặt trình quét mã QR và mã vạch mã nguồn mở bằng một lệnh: Homebrew, Scoop, Docker, pip, npm hoặc Cargo, rồi thử ngay với ảnh một gói hàng có hai mã."
     },
     {
@@ -956,6 +1216,36 @@
       "nav": "Instalacja",
       "title": "Instalacja skanera QR i kodów kreskowych",
       "description": "Zainstaluj skaner QR i kodów kreskowych jednym poleceniem: Homebrew, Scoop, Docker, pip, npm lub Cargo. Potem sprawdź go od razu na zdjęciu paczki."
+    },
+    {
+      "source": "pages/nl/install.html",
+      "path": "nl/qr-code-scanner-installeren/index.html",
+      "url": "/nl/qr-code-scanner-installeren/",
+      "group": "install",
+      "lang": "nl",
+      "nav": "Installeren",
+      "title": "QR-code scanner en barcode scanner installeren",
+      "description": "Installeer de open source QR-code scanner en barcode scanner met één opdracht: Homebrew, Scoop, Docker, pip, npm of Cargo. Test hem daarna op een foto."
+    },
+    {
+      "source": "pages/ar/install.html",
+      "path": "ar/install-barcode-scanner/index.html",
+      "url": "/ar/install-barcode-scanner/",
+      "group": "install",
+      "lang": "ar",
+      "nav": "التثبيت",
+      "title": "تثبيت قارئ الباركود ورمز QR بأمر واحد فقط",
+      "description": "ثبّت قارئ الباركود ورمز QR المفتوح المصدر بأمر واحد عبر Homebrew أو Scoop أو Docker أو pip أو npm أو Cargo، ثم اختبره فورًا على صورة طرد بريدي تحمل رمزين."
+    },
+    {
+      "source": "pages/zh-tw/install.html",
+      "path": "zh-tw/install-qr-code-scanner/index.html",
+      "url": "/zh-tw/install-qr-code-scanner/",
+      "group": "install",
+      "lang": "zh-TW",
+      "nav": "安裝",
+      "title": "安裝條碼掃描器與 QR Code 掃描工具，一行指令",
+      "description": "一行指令即可安裝開放原始碼的條碼掃描器與 QR Code 掃描工具，支援 Homebrew、Scoop、Docker、pip、npm 與 Cargo，安裝完成後可以用包裹照片馬上測試。"
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -1167,7 +1457,37 @@
       "lang": "pl",
       "nav": "Pomoc",
       "title": "Jak zeskanować kod QR ze zdjęcia: pomoc",
-      "description": "Jak zeskanować kod QR ze zdjęcia: formaty i rozmiary plików, kilka kodów na jednym obrazie, kod, którego nie widać, komunikaty o błędach i miejsce na pytania."
+      "description": "Jak zeskanować kod QR ze zdjęcia: formaty i rozmiary plików, kilka kodów na jednym obrazie, nieodczytany kod, komunikaty o błędach i miejsce na pytania."
+    },
+    {
+      "source": "pages/nl/support.html",
+      "path": "nl/hulp-bij-qr-code-scannen/index.html",
+      "url": "/nl/hulp-bij-qr-code-scannen/",
+      "group": "support",
+      "lang": "nl",
+      "nav": "Hulp",
+      "title": "Hulp bij QR-code scannen vanaf een afbeelding",
+      "description": "Hulp bij QR-code scannen vanaf een foto: formaten en grootte, meerdere codes in één afbeelding, codes die niet lezen, foutmeldingen en waar je vragen stelt."
+    },
+    {
+      "source": "pages/ar/support.html",
+      "path": "ar/scan-barcode-help/index.html",
+      "url": "/ar/scan-barcode-help/",
+      "group": "support",
+      "lang": "ar",
+      "nav": "المساعدة",
+      "title": "مسح الباركود ورمز QR من صورة: المساعدة والحلول",
+      "description": "مساعدة في مسح الباركود ورمز QR من صورة: صيغ الملفات وأحجامها، وعدة رموز في صورة واحدة، والرموز التي لا تُقرأ، ومعنى رسائل الخطأ، وأين تطرح سؤالك."
+    },
+    {
+      "source": "pages/zh-tw/support.html",
+      "path": "zh-tw/scan-qr-code-help/index.html",
+      "url": "/zh-tw/scan-qr-code-help/",
+      "group": "support",
+      "lang": "zh-TW",
+      "nav": "說明",
+      "title": "圖片 QR Code 掃描說明：讀不到碼時怎麼辦",
+      "description": "圖片 QR Code 掃描說明：支援的檔案格式與大小、一張圖片裡有多個條碼、掃描不到時的處理方式、各種錯誤訊息代表的意思，以及可以在哪裡提問或回報問題。"
     },
     {
       "source": "pages/terms.html",
@@ -1187,11 +1507,14 @@
   "not_translated": {
     "canva": [
       "id",
+      "nl",
       "pl",
       "vi",
       "tr",
+      "ar",
       "th",
-      "ko"
+      "ko",
+      "zh-TW"
     ]
   },
   "not_found": {
@@ -1203,47 +1526,28 @@
   "pictures": {
     "assets/icon-96.png": {
       "from": "integrations/openclaw/assets/icon.png",
-      "size": [
-        96,
-        96
-      ],
+      "size": [96, 96],
       "made": "d2cb829ef1ddd015be385af7abc30f9ad91728ca65cb58025d749bf0a84b1df6"
     },
     "assets/apple-touch-icon.png": {
       "from": "integrations/openclaw/assets/icon.png",
-      "size": [
-        180,
-        180
-      ],
+      "size": [180, 180],
       "made": "617b56cf5ed12f8693add3961eec407eeb48e0cdd8eb53b4c84bdbb1ab3bb460"
     },
     "assets/card.jpg": {
       "from": "docs/assets/scenes/market.jpg",
-      "region": [
-        0,
-        0.06,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.06, 1],
+      "size": [1200, 630],
       "made": "44120d5cae4ce4e928ff1f220ef338506b60bba5e3ffb523d17b3a1866ee1e75"
     },
     "assets/market.webp": {
       "from": "docs/assets/scenes/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "31188904c1eb4bd5466d9896ef95d7c9693d75b7a52623e219a1c6545a257224"
     },
     "assets/museum.webp": {
       "from": "docs/assets/scenes/museum.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "01eb2d39bd19532cbf0c3589d81af5787fe9d8043e10c4b54e015a169fdb683f"
     },
     "assets/scene-concert.webp": {
@@ -1254,909 +1558,486 @@
     },
     "assets/scene-drink.webp": {
       "from": "docs/assets/scenes/drink.jpg",
-      "size": [
-        720,
-        480
-      ],
+      "size": [720, 480],
       "made": "5cfc51b5b57b202b19663f7676e2ba0e16eed4ea9c7ee38707d6d1994fdc16f7"
     },
     "assets/scene-market.webp": {
       "from": "docs/assets/scenes/market.jpg",
-      "region": [
-        0.36,
-        0.05,
-        0.64
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.36, 0.05, 0.64],
+      "size": [480, 320],
       "made": "88122b38dffc54229103ea6c55fd47742c79a9a3f72b38ddd3e88f1954c17136"
     },
     "assets/firefox.webp": {
       "from": "integrations/browser-extension/listing/images/screenshot-2-popup-1280x800.png",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "433068bc3fb8205fa2fa893d27af7e8cc82c4e25b9c10244928fadfc0588c960"
     },
     "assets/joomla.webp": {
       "from": "integrations/joomla/listing-assets/module-visitor.png",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "b23d5df25ab237310fe480a60507f54d9fec7d7b917e0ed597ca6ad13cab4c2f"
     },
     "assets/wordpress.webp": {
       "from": "integrations/wordpress/directory-assets/screenshot-1.png",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "39118e821d2737e2ddb523d080d6f05f7207cfe6d29623677a587a0187269fc8"
     },
     "assets/canva-panel.webp": {
       "from": "docs/assets/canva/Canva-Orbit-Solar.webp",
-      "region": [
-        0.0,
-        0.0,
-        0.98
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.0, 0.0, 0.98],
+      "size": [720, 450],
       "made": "fdc0c44f1599dd826ed792da63e2dd1015282867238ccc1146061c7f31503bfb"
     },
     "assets/adobe-express.webp": {
       "from": "integrations/adobe-express/listing/02-Melo.jpg",
-      "region": [
-        0.06,
-        0,
-        0.94
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.06, 0, 0.94],
+      "size": [720, 450],
       "made": "a14db4dd9c9d05522ad1cc00237fd101e0233d4abfb783b4f885d671943037e9"
     },
     "assets/photoshop.webp": {
       "from": "integrations/photoshop-uxp/media/screenshot-light.png",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "da15d9842d5dcb9ab973a9fdaadbebd5ed8bf759083ca04f4ec9d0167a181d8c"
     },
     "assets/vscode.webp": {
       "from": "integrations/vscode/images/scan-result-light.png",
-      "region": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.0, 0.0, 1.0],
+      "size": [720, 450],
       "made": "598dda3a0e4edad0c581bbacea605392f0511345f79c59eb9600d3ac75739c32"
     },
     "assets/obsidian.webp": {
       "from": "integrations/obsidian/media/scan-in-a-note.gif",
-      "region": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.0, 0.0, 1.0],
+      "size": [720, 450],
       "made": "c497f08d97c56800fefd5f0ddfee4792216edc4a53790bcd6387d9c96a5becba"
     },
     "assets/jupyterlab.webp": {
       "from": "integrations/jupyterlab/media/scanner-panel.png",
-      "region": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.0, 0.0, 1.0],
+      "size": [720, 450],
       "made": "d14edb20067b7359a69f080aefe8a98d0163da431a5ae2d7ed6c687a88a73e17"
     },
     "assets/napari.webp": {
       "from": "integrations/napari/media/napari-window.png",
-      "region": [
-        0.111,
-        0.0,
-        0.888
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.111, 0.0, 0.888],
+      "size": [720, 450],
       "made": "d71877ea4b900b5321828b4e76d6b634d8ad8d1c32c72eb30ca1b96e32dcef5c"
     },
     "assets/comfyui.webp": {
       "from": "integrations/comfyui/media/check-a-qr-code.png",
-      "region": [
-        0.301,
-        0.0,
-        0.696
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.301, 0.0, 0.696],
+      "size": [720, 450],
       "made": "08c7fc778cf34951cf1a665a31fa8b171a01a820a7c042a485480189dea7706d"
     },
     "assets/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "7288e6cac01176cc9ca988702ece001ac8ee301a8bc88a5c04d6cf4dea8944e6"
     },
     "assets/http.webp": {
       "from": "distribution/http/media/upload-page.webp",
-      "region": [
-        0.0,
-        0.05,
-        1.0
-      ],
-      "size": [
-        720,
-        450
-      ],
+      "region": [0.0, 0.05, 1.0],
+      "size": [720, 450],
       "made": "2596529f4880ec84cfadb9f7ecc867b2f37ffa7edaeaa64205ecde31de3a92a8"
     },
     "assets/card-fr.jpg": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [
-        0,
-        0.16,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
       "made": "3e336498e27bf72272e97182469477837b0dac04a5d32098b86b017dad30f4a7"
     },
     "assets/canva-guide-fr.jpg": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [
-        0,
-        0.12,
-        1
-      ],
-      "size": [
-        1200,
-        675
-      ],
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
       "made": "7814da011945ffaa4bed88a43acaa3634173cdfcc41813325f27e199eb924906"
     },
     "assets/fr/market.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "0fb0c3bf7a2bb3aee618e6bf073bc2686c323ead60bf0661db7bf5a77f794395"
     },
     "assets/fr/qr.webp": {
       "from": "docs/assets/scenes/fr/concert.jpg",
-      "size": [
-        480,
-        320
-      ],
+      "size": [480, 320],
       "made": "59e64923a262c17f8d9a26843fa43bd4f9814b34d2d47bff8a8fd30f36455f99"
     },
     "assets/fr/matrix.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [
-        0.02,
-        0.645,
-        0.34
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
       "made": "3309b4efd83eeb939edc91ba4a02a7e8ddc02970bec4856ff5986b5aa091c097"
     },
     "assets/fr/product.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [
-        0.125,
-        0.0,
-        0.3
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.125, 0.0, 0.3],
+      "size": [480, 320],
       "made": "03a81ab3c2e81a61f6d888caf7d7621996c49bc37f0d4d121b781236ccec7be0"
     },
     "assets/fr/label.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [
-        0.05,
-        0.15,
-        0.74
-      ],
-      "size": [
-        720,
-        480
-      ],
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
       "made": "72c8a3d2d151faa0789b6c2302beb90243cd0f029dcf443cd26b73c66409a3e6"
     },
     "assets/fr/extension.webp": {
       "from": "integrations/browser-extension/listing/images/fr/screenshot-2-popup-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "35e08758b6be3427ee1315d15c20ba425b67dff86d77350126f7a110d26ccc20"
     },
     "assets/fr/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-fr.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "8462167c3d7d203b31c44bdd78de17b973a01d098af8ff92a9a65c70d2c1d7aa"
     },
     "assets/fr/parcel.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "ccb67ea78bd8853f7d7660cef232462228838e6af4d27db48bb41dc1ef95f67e"
     },
     "assets/fr/cafe.webp": {
       "from": "docs/assets/scenes/fr/cafe.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "7ee8a8d553560ede9063e7abc51444b313bc56fe4ac79830b29afdb1785d1f2e"
     },
     "assets/fr/report.webp": {
       "from": "integrations/browser-extension/listing/images/fr/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "c49dc17dde94414a7cb33e48ca7172521fe3189f9a42835616efbf634936e156"
     },
     "assets/card-de.jpg": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "region": [
-        0,
-        0.16,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
       "made": "2912fec4525e6f15800bdc982415bc001cfceb0fd7b5a150112188be3983e317"
     },
     "assets/canva-guide-de.jpg": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "region": [
-        0,
-        0.12,
-        1
-      ],
-      "size": [
-        1200,
-        675
-      ],
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
       "made": "b38c3a503de7f44f03d1b4b444db5ca8bac827dcf17cf55b22ba9b362f51d76d"
     },
     "assets/de/market.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "57087edfe5a2c9aa351f72b0f3c9e74b6026f44fc6458c6ce92782db977c2ea7"
     },
     "assets/de/qr.webp": {
       "from": "docs/assets/scenes/de/concert.jpg",
-      "size": [
-        480,
-        320
-      ],
+      "size": [480, 320],
       "made": "addc3cd4f6cf57153e5295798aec32cf73cd85cce9b1a277061b3228a8e8c4b0"
     },
     "assets/de/matrix.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "region": [
-        0.02,
-        0.645,
-        0.34
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
       "made": "c992c42e27938be0384855e0917e0accb5c980250f010486e5d187d78644e6e9"
     },
     "assets/de/product.webp": {
       "from": "docs/assets/scenes/de/market.jpg",
-      "region": [
-        0.125,
-        0.0,
-        0.3
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.125, 0.0, 0.3],
+      "size": [480, 320],
       "made": "cccf0968e6f42239081a2284cf247342ad11fc61fbf78eea779bc38a146aba0d"
     },
     "assets/de/label.webp": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "region": [
-        0.05,
-        0.15,
-        0.74
-      ],
-      "size": [
-        720,
-        480
-      ],
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
       "made": "57efa04de4e990934bd85cfd74b3cba1f46df52ccbccc8ca48eab997577a74c0"
     },
     "assets/de/extension.webp": {
       "from": "integrations/browser-extension/listing/images/de/screenshot-2-popup-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "ec361031a40c1ede56efe94093aaca91fb98769f171cfa5f3ba6f941026f4aa7"
     },
     "assets/de/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-de.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "87cb7b0fb9b36f2b01e7b22a46c7982f35d19449044dcbaea715a893f0a39453"
     },
     "assets/de/parcel.webp": {
       "from": "docs/assets/scenes/de/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "cc52086e79e1eefba2ffa0691a0b5f56e3838a93418a97c8e776b4d4d26a1b42"
     },
     "assets/de/cafe.webp": {
       "from": "docs/assets/scenes/de/cafe.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "e33d7b9340cdad745cba663b5cab0655d3da35d2a60c68bdee79a461fb91811e"
     },
     "assets/de/report.webp": {
       "from": "integrations/browser-extension/listing/images/de/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "1cd8857a8a96e970152cd1470f2aa636aefc5c11c98effce2ec2963a2c3df891"
     },
     "assets/card-es.jpg": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "region": [
-        0,
-        0.16,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
       "made": "a186b5e016d89c9339fad4b90a934f3169e76aa00b54d62f20bcc1ec40bf8952"
     },
     "assets/canva-guide-es.jpg": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "region": [
-        0,
-        0.12,
-        1
-      ],
-      "size": [
-        1200,
-        675
-      ],
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
       "made": "c26d693fdc6a515ca5f9dcaf3c859cd5f573a0315f98073868a0ab499688fcd2"
     },
     "assets/es/market.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "21007a73d8af4a9e4743f45eb09ac39ec87f2fcd2e518ff98c9f5e07cd78c5d3"
     },
     "assets/es/qr.webp": {
       "from": "docs/assets/scenes/es/concert.jpg",
-      "size": [
-        480,
-        320
-      ],
+      "size": [480, 320],
       "made": "efc0b57ee34799c26fdf8b623445ac399926edc8d88493b764e1966e1533e84f"
     },
     "assets/es/matrix.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "region": [
-        0.02,
-        0.645,
-        0.34
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
       "made": "de1bdcf7942f2c685865cb43adfed531aa53ec8e54892b4deab1bbbf2afa393d"
     },
     "assets/es/product.webp": {
       "from": "docs/assets/scenes/es/market.jpg",
-      "region": [
-        0.125,
-        0.0,
-        0.3
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.125, 0.0, 0.3],
+      "size": [480, 320],
       "made": "26ad2229fc9d3a8cc1e689da68a72cdc8c01645a2a63ed3c3e93aebf237f324d"
     },
     "assets/es/label.webp": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "region": [
-        0.05,
-        0.15,
-        0.74
-      ],
-      "size": [
-        720,
-        480
-      ],
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
       "made": "948254c439e982321a33468b1ff4c5b5f28556087ed86d5cf2375f957c3b82ed"
     },
     "assets/es/extension.webp": {
       "from": "integrations/browser-extension/listing/images/es/screenshot-2-popup-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "15b5f8bc4743d3ee218aa5e8f55a79192921e1edd1afce7663d90f4ec489abd4"
     },
     "assets/es/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-es.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "7d027a87f783341a3c33d494ddbfcecc4c4c9ea1ed0464532d18f7c520fea142"
     },
     "assets/es/parcel.webp": {
       "from": "docs/assets/scenes/es/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "9cc6a4cb567c437c23327efdae91af38a8453e5427b2c6e254da7d4d14ec6815"
     },
     "assets/es/cafe.webp": {
       "from": "docs/assets/scenes/es/cafe.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "ea2358297fc59471305543d2616839ccfc66cc199a34e47e7072baf75b2d1780"
     },
     "assets/es/report.webp": {
       "from": "integrations/browser-extension/listing/images/es/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "fbbbc21f52511bdcefaf3c58ae8a7718ddfcc8b1edfd0fa0723ddf0374bf4ae9"
     },
     "assets/card-pt-br.jpg": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "region": [
-        0,
-        0.16,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
       "made": "91110654b45e4e7a32352cc62a61d170b47e4a1fa27fb417c49f9f9a7af22c5d"
     },
     "assets/canva-guide-pt-br.jpg": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "region": [
-        0,
-        0.12,
-        1
-      ],
-      "size": [
-        1200,
-        675
-      ],
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
       "made": "8456be7525e5817ad43e3e70a46ab08f67f6bb14f0b25a1dbb1d5e88058f7442"
     },
     "assets/pt-br/market.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "5fa5601a2e883c354ce77332b6cc345161b69019c17c88e8558b475c1d423742"
     },
     "assets/pt-br/qr.webp": {
       "from": "docs/assets/scenes/pt-br/concert.jpg",
-      "size": [
-        480,
-        320
-      ],
+      "size": [480, 320],
       "made": "26e091786d1b9d6957e6ce1bbf1a4102422468dc82c8da013ab927871912e0df"
     },
     "assets/pt-br/matrix.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "region": [
-        0.02,
-        0.645,
-        0.34
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
       "made": "a324df31093b9313da649a649abd0f3c9c3970f10d7c33112e2c118f99df4eda"
     },
     "assets/pt-br/product.webp": {
       "from": "docs/assets/scenes/pt-br/market.jpg",
-      "region": [
-        0.125,
-        0.0,
-        0.3
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.125, 0.0, 0.3],
+      "size": [480, 320],
       "made": "6b43a93b94e8c31eb52ca8e021bb592b63c450973836bb782b8f454bd06c5c25"
     },
     "assets/pt-br/label.webp": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "region": [
-        0.05,
-        0.15,
-        0.74
-      ],
-      "size": [
-        720,
-        480
-      ],
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
       "made": "a486392abe4b2cc7a5e2a642fa7f82ff710dad7ab99b948c2e8ae6b8a4ea4d16"
     },
     "assets/pt-br/extension.webp": {
       "from": "integrations/browser-extension/listing/images/pt_BR/screenshot-2-popup-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "1208285c25c523dd2a32a673e52630b8744fd413998e40ecd44fa3616421b5d0"
     },
     "assets/pt-br/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-pt-BR.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "68fe215470cf8a7032b2f773dc638efdb689c0547ec4b826d37d1d4af7479952"
     },
     "assets/pt-br/parcel.webp": {
       "from": "docs/assets/scenes/pt-br/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "7661ca08b800e593fe8e100558e3a5f0627381b51faceb720fd55b69ed3ce6c7"
     },
     "assets/pt-br/cafe.webp": {
       "from": "docs/assets/scenes/pt-br/cafe.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "def66fed65ecfd3057ac7e14955a1f476e8093270c5a21a8290d5c3979c1188a"
     },
     "assets/pt-br/report.webp": {
       "from": "integrations/browser-extension/listing/images/pt_BR/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "140847b85bc08fe134d9d2618fb7fc8c719bdbfd9731cd01b6e768800f89c456"
     },
     "assets/card-it.jpg": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "region": [
-        0,
-        0.16,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
       "made": "ff29ebd3b6cd6d04725c6b591fc39a0cf3f2e865f072a0e98eaee187aa34f2aa"
     },
     "assets/canva-guide-it.jpg": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "region": [
-        0,
-        0.12,
-        1
-      ],
-      "size": [
-        1200,
-        675
-      ],
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
       "made": "9ae9ba27e8676f59327f40d68721b8368951bd247faf64949b882735c5df0909"
     },
     "assets/it/market.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "90964363fb7811825fec53d28ee2783668e76d1fe3e127f827802e10f8538b26"
     },
     "assets/it/qr.webp": {
       "from": "docs/assets/scenes/it/concert.jpg",
-      "size": [
-        480,
-        320
-      ],
+      "size": [480, 320],
       "made": "1ba27be6c0ff0d90e3337b593278511b7335cdb7fdaebfb8a9f710c2d69b3da7"
     },
     "assets/it/matrix.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "region": [
-        0.02,
-        0.645,
-        0.34
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
       "made": "57b1613f565a0769bcbf757f318a21fa6b8b7b520bd7ccbda5124529788f1299"
     },
     "assets/it/product.webp": {
       "from": "docs/assets/scenes/it/market.jpg",
-      "region": [
-        0.125,
-        0.0,
-        0.3
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.125, 0.0, 0.3],
+      "size": [480, 320],
       "made": "1ba2422e3142cad649b8566f1b863e0cb94dd1c94f8790b7b2f01f74faf14bdb"
     },
     "assets/it/label.webp": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "region": [
-        0.05,
-        0.15,
-        0.74
-      ],
-      "size": [
-        720,
-        480
-      ],
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
       "made": "fd85269acd3b0facc6511d8b7e0e015158228dc9edbd2024baff0f43b83a5cd0"
     },
     "assets/it/extension.webp": {
       "from": "integrations/browser-extension/listing/images/it/screenshot-2-popup-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "d0d62d6bdd75813fca848172b27edf22ccb370e107ee38c67c12319e6e5fdc4a"
     },
     "assets/it/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-it.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "aed4ed7b6d15eb9fa2e64e602b04690e4dc512548ae49e63b8b9da04bbc016d9"
     },
     "assets/it/parcel.webp": {
       "from": "docs/assets/scenes/it/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "391d76a59203da8fbf2bccf89e839b8088388fe70c98f84ec31b21efc3366770"
     },
     "assets/it/cafe.webp": {
       "from": "docs/assets/scenes/it/cafe.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "dac086319595b0f2e4fcd6cbb4691feb9b59862deda8237a8a020fe4f7ea55cf"
     },
     "assets/it/report.webp": {
       "from": "integrations/browser-extension/listing/images/it/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "459bb4e88281abe3d12dd8cd58ca0c008c5d5364835eadbc87f121cc64c5bd35"
     },
     "assets/card-ja.jpg": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "region": [
-        0,
-        0.16,
-        1
-      ],
-      "size": [
-        1200,
-        630
-      ],
+      "region": [0, 0.16, 1],
+      "size": [1200, 630],
       "made": "8c76ab153f3657ed1153a3258727c69dd62c67efa1b803854564c2437b5dc047"
     },
     "assets/canva-guide-ja.jpg": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "region": [
-        0,
-        0.12,
-        1
-      ],
-      "size": [
-        1200,
-        675
-      ],
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
       "made": "4f22e796fdb0789837d9b3c88730c43bf089424593c9fbb7e0fa4b349586fd77"
     },
     "assets/ja/market.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "size": [
-        1080,
-        720
-      ],
+      "size": [1080, 720],
       "made": "92f7727e58ff01ec6c1e8d005e5c848d524ad973c97126a583740abefe72dc89"
     },
     "assets/ja/qr.webp": {
       "from": "docs/assets/scenes/ja/concert.jpg",
-      "size": [
-        480,
-        320
-      ],
+      "size": [480, 320],
       "made": "a0dddca84b25bd083bbc488d648280be5ffb1cafdfe291528d2afc4b0e52a753"
     },
     "assets/ja/matrix.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "region": [
-        0.02,
-        0.645,
-        0.34
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.02, 0.645, 0.34],
+      "size": [480, 320],
       "made": "6f7ecc38083d7667d2e73a9a4cdb3b4b90403fcce36f9455f065d6befe3ed11b"
     },
     "assets/ja/product.webp": {
       "from": "docs/assets/scenes/ja/market.jpg",
-      "region": [
-        0.125,
-        0.0,
-        0.3
-      ],
-      "size": [
-        480,
-        320
-      ],
+      "region": [0.125, 0.0, 0.3],
+      "size": [480, 320],
       "made": "8d7f1fb71d86cacc4bf5621a350029fa978a1b67035331b4fb3704d3d80446a3"
     },
     "assets/ja/label.webp": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "region": [
-        0.05,
-        0.15,
-        0.74
-      ],
-      "size": [
-        720,
-        480
-      ],
+      "region": [0.05, 0.15, 0.74],
+      "size": [720, 480],
       "made": "8149ed98506216db6a10b0001fd7eade4a9b69768ff7a074a2d7bb49f77de139"
     },
     "assets/ja/extension.webp": {
       "from": "integrations/browser-extension/listing/images/ja/screenshot-2-popup-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "967dc81925eff76fda8172606e301f2c22ee4653acd09ddd8e69a1236620260f"
     },
     "assets/ja/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-ja.webp",
-      "size": [
-        720,
-        450
-      ],
+      "size": [720, 450],
       "made": "d628c5958e8fd6b7af430e287641a0f6cfc04e1a2440517196004bc1e481be3f"
     },
     "assets/ja/parcel.webp": {
       "from": "docs/assets/scenes/ja/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "8c9c8a2cb63df48554190b76f760cef5d5c6280a6d1a282db979f7e4cb022f95"
     },
     "assets/ja/cafe.webp": {
       "from": "docs/assets/scenes/ja/cafe.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "1c455524012b8cee73708072d69fa228f308ff967dd2c62235c00c61dece67a0"
     },
     "assets/ja/report.webp": {
       "from": "integrations/browser-extension/listing/images/ja/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "9e31a5e51049dd4b877ee49d3cfb310500cc5ab0447f0350c8f77c1df5b0e485"
     },
     "assets/parcel.webp": {
       "from": "docs/assets/scenes/parcel.jpg",
-      "size": [
-        960,
-        640
-      ],
+      "size": [960, 640],
       "made": "1b6ddf8c6464b8ed1eb4e4ebe579d4676198f7677e2fd7b3e601ee98dfd8c09a"
     },
     "assets/report.webp": {
       "from": "integrations/browser-extension/listing/images/screenshot-4-report-1280x800.png",
-      "size": [
-        1080,
-        675
-      ],
+      "size": [1080, 675],
       "made": "d09568023ade665f26faa690ff8e8ed1fa15bc82052d951714c029a6c153a20a"
     }
   },
@@ -2399,6 +2280,48 @@
     "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/cli": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 23 December 2026",
     "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/docker": "QR Code AI guide in Polish. HTTP 200 without a redirect, read on 23 December 2026",
     "https://addons.mozilla.org/pl/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
-    "https://pl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026"
+    "https://pl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL": "QR Code AI home page in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner": "QR Code AI QR code scanner in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/barcode-scanner": "QR Code AI barcode scanner in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/app": "QR Code AI QR code phone app page in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/barcode-scanner/app": "QR Code AI barcode phone app page in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-maken": "QR Code AI QR code generator in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/barcodegenerator": "QR Code AI barcode generator in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations": "QR Code AI index of the QR code guides in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/barcode-scanner/integrations": "QR Code AI index of the barcode guides in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/cli": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/barcode-scanner/cli": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/nl-NL/qr-code-scanner/docker": "QR Code AI guide in Dutch. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://addons.mozilla.org/nl/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://nl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE": "QR Code AI home page in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr": "QR Code AI QR code scanner in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF": "QR Code AI barcode scanner in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app": "QR Code AI QR code phone app page in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app": "QR Code AI barcode phone app page in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF": "QR Code AI QR code generator in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA": "QR Code AI barcode generator in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations": "QR Code AI index of the QR code guides in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations": "QR Code AI index of the barcode guides in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/cli": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/cli": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/docker": "QR Code AI guide in Arabic. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://addons.mozilla.org/ar/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension with its texts in English. HTTP 200, read on 23 December 2026",
+    "https://ar.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW": "QR Code AI home page in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8": "QR Code AI QR code scanner in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8": "QR Code AI barcode scanner in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app": "QR Code AI QR code phone app page in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app": "QR Code AI barcode phone app page in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8": "QR Code AI QR code generator in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8": "QR Code AI barcode generator in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations": "QR Code AI index of the QR code guides in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations": "QR Code AI index of the barcode guides in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/cli": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/docker": "QR Code AI guide in Traditional Chinese. HTTP 200 without a redirect, read on 23 December 2026",
+    "https://addons.mozilla.org/zh-TW/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://tw.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026"
   }
 }
