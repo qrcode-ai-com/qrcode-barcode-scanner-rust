@@ -1,7 +1,7 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner-mcp",
   "version": "0.4.1",
-  "description": "Local MCP server that reads QR codes and barcodes from image files, offline, for AI agents and MCP clients",
+  "description": "QR code scanner and barcode reader as a local MCP server: AI agents read the codes in image files, offline, without an account.",
   "type": "module",
   "license": "MIT",
   "bin": {
