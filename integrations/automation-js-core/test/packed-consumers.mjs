@@ -34,6 +34,9 @@ const untimed = ({ trace, ...report }) => ({ ...report, trace: { ...trace, total
 const EDITOR_LANGUAGES = ['de', 'es-ES', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN', 'zh-TW'];
 const EDITOR_TEXTS = ['en-US/scan.json', ...EDITOR_LANGUAGES.flatMap((language) => [`${language}/scan.json`, `${language}/scan.html`])];
 
+// The languages of Activepieces besides English.
+const BUILDER_TEXTS = ['ar', 'de', 'es', 'fr', 'ja', 'nl', 'pt', 'zh', 'zh-TW'].map((language) => `src/i18n/${language}.json`);
+
 const HOSTS = {
   n8n: {
     name: '@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner',
@@ -57,8 +60,8 @@ const HOSTS = {
   },
   activepieces: {
     name: '@qrcode-ai-com/piece-qrcode-barcode-scanner',
-    files: ['LICENSE', 'README.md', 'package.json', 'src/index.js', 'THIRD-PARTY-NOTICES.txt'],
-    allowed: /^(LICENSE|README\.md|package\.json|src\/index\.js|THIRD-PARTY-NOTICES\.txt)$/,
+    files: ['LICENSE', 'README.md', 'package.json', 'src/index.js', 'THIRD-PARTY-NOTICES.txt', ...BUILDER_TEXTS],
+    allowed: /^(LICENSE|README\.md|package\.json|src\/index\.js|src\/i18n\/[a-z]{2}(-[A-Z]{2})?\.json|THIRD-PARTY-NOTICES\.txt)$/,
     scan: scanWithActivepieces,
   },
 };
