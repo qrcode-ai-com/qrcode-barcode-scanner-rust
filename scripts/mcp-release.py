@@ -141,8 +141,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch(url: str, limit: int = LIMIT) -> bytes:
     request = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "qrscan-mcp-release"})
-    with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
-        result = response.read(limit + 1)
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
+            result = response.read(limit + 1)
+    except urllib.error.HTTPError as error:
+        # Hosted machines share their addresses, and GitHub counts anonymous reads by address.
+        require(error.headers.get("x-ratelimit-remaining") != "0", "the anonymous GitHub quota of this machine is spent: rerun the failed jobs to get another machine")
+        raise
     require(len(result) <= limit, "release response exceeds its size limit")
     return result
 

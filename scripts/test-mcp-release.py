@@ -23,6 +23,15 @@ SPEC.loader.exec_module(release)
 
 
 class ReleaseBoundaries(unittest.TestCase):
+    def test_spent_anonymous_quota_says_to_rerun(self):
+        def refused(remaining):
+            error = urllib.error.HTTPError("https://api.github.com/x", 403, "refused", {"x-ratelimit-remaining": remaining}, None)
+            return patch.object(release.urllib.request, "build_opener", lambda *_: SimpleNamespace(open=lambda *_, **__: (_ for _ in ()).throw(error)))
+        with refused("0"), self.assertRaisesRegex(ValueError, "rerun the failed jobs"):
+            release.fetch("https://api.github.com/x")
+        with refused("12"), self.assertRaises(urllib.error.HTTPError):
+            release.fetch("https://api.github.com/x")
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="qrscan-mcp-release-tests-")
         self.addCleanup(self.temporary.cleanup)
