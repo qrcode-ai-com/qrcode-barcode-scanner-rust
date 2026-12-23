@@ -86,6 +86,7 @@ TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ICON, TOUCH_ICON, CARD = "/assets/icon-96.png", "/assets/apple-touch-icon.png", "/assets/card.jpg"
 CARD_SIZE = (1200, 630)
 HEAVIEST_PICTURE = 100_000
+HEAVIEST_CARD = 130_000  # the social preview: apps fetch it, a reader of the site never does
 PROOF = re.compile(r"google[0-9a-f]{16}\.html")
 
 
@@ -123,8 +124,9 @@ def source_of(commit, root):
     for path in sorted(named | set(config["pictures"])):
         if path.endswith((".jpg", ".png", ".webp")):
             picture_size(path, files[path])
-            if len(files[path]) > HEAVIEST_PICTURE:
-                raise Refused(f"{path} weighs {len(files[path])} bytes, more than {HEAVIEST_PICTURE}")
+            heaviest = HEAVIEST_CARD if f"/{path}" == CARD else HEAVIEST_PICTURE
+            if len(files[path]) > heaviest:
+                raise Refused(f"{path} weighs {len(files[path])} bytes, more than {heaviest}")
     if not files["assets/favicon.ico"].startswith(b"\0\0\1\0"):
         raise Refused("assets/favicon.ico is not an icon file")
     return files, config

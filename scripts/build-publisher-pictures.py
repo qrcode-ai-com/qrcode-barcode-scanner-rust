@@ -28,6 +28,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "distribution/publisher"
 HEAVIEST_PICTURE = 100_000
+HEAVIEST_CARD = 130_000  # the social preview: apps fetch it, a reader of the site never does
 
 
 def digest(source, recipe):
@@ -76,13 +77,14 @@ def encoded(picture, name):
         ground = Image.new("RGB", picture.size, "white")
         ground.paste(picture, (0, 0), picture)
         picture = ground
+    heaviest = HEAVIEST_CARD if name.endswith("/card.jpg") else HEAVIEST_PICTURE
     for quality in range(82, 50, -4):
         out = io.BytesIO()
         picture.save(out, kind, **{"WEBP": {"quality": quality, "method": 6}, "PNG": {"optimize": True},
                                    "JPEG": {"quality": quality, "optimize": True, "progressive": True}}[kind])
-        if out.tell() <= HEAVIEST_PICTURE:
+        if out.tell() <= heaviest:
             return out.getvalue()
-    raise SystemExit(f"{name} stays above {HEAVIEST_PICTURE} bytes")
+    raise SystemExit(f"{name} stays above {heaviest} bytes")
 
 
 def main():

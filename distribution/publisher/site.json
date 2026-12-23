@@ -6,7 +6,7 @@
   "product": "QR Code & Barcode Scanner",
   "canonical_urls": true,
   "search_console": "google1c3adbfccfc79ecd.html",
-  "card_alt": "A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.",
+  "card_alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
   "demo": {
     "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
     "nav": "Try the demo",
@@ -98,15 +98,15 @@
       "made": "617b56cf5ed12f8693add3961eec407eeb48e0cdd8eb53b4c84bdbb1ab3bb460"
     },
     "assets/card.jpg": {
-      "from": "docs/assets/scenes/parcel.jpg",
-      "region": [0, 0.09, 1],
+      "from": "docs/assets/scenes/market.jpg",
+      "region": [0, 0.06, 1],
       "size": [1200, 630],
-      "made": "170ee20cd33a9881a83492009792f2c4f260848c5b889114d41b2a6c33976b56"
+      "made": "44120d5cae4ce4e928ff1f220ef338506b60bba5e3ffb523d17b3a1866ee1e75"
     },
-    "assets/parcel.webp": {
-      "from": "docs/assets/scenes/parcel.jpg",
-      "size": [1200, 800],
-      "made": "7471935e90c71ee67c03d89d1d39974bfcb19a322cc46afaaf1dced5cd661c71"
+    "assets/market.webp": {
+      "from": "docs/assets/scenes/market.jpg",
+      "size": [1080, 720],
+      "made": "31188904c1eb4bd5466d9896ef95d7c9693d75b7a52623e219a1c6545a257224"
     },
     "assets/museum.webp": {
       "from": "docs/assets/scenes/museum.jpg",

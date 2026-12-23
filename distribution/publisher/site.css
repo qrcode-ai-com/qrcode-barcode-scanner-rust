@@ -290,15 +290,15 @@ footer p {
   background: #f3f0ff;
 }
 
-/* The colours of the parcel: lemon and cobalt. */
-.lemon {
-  --text: #171a21;
-  --muted: #40371a;
-  --surface: #fff3c4;
-  --border: #d9a90f;
-  --action: #1a28b8;
+/* The colours of the market table: leaf green, lime and dark green. */
+.leaf {
+  --text: #10301f;
+  --muted: #21462f;
+  --surface: #effacb;
+  --border: #86a92f;
+  --action: #14432a;
   --on-action: #ffffff;
-  background: #f3c021;
+  background: #b9dc52;
   color: var(--text);
 }
 
@@ -327,14 +327,14 @@ footer p {
     background: #17142b;
   }
 
-  .lemon {
+  .leaf {
     --text: #ffffff;
-    --muted: #d5daff;
-    --surface: #1d288f;
-    --border: #3f4cc4;
-    --action: #f3c021;
-    --on-action: #171a21;
-    background: #141d73;
+    --muted: #d3e9c8;
+    --surface: #184a2f;
+    --border: #3b7a52;
+    --action: #d3ee78;
+    --on-action: #10301f;
+    background: #10381f;
   }
 
   .brand-ground {
