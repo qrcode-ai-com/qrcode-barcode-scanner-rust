@@ -1,0 +1,10 @@
+{
+  "displayName": "QR Code & Barcode Scanner",
+  "description": "QR code reader and barcode scanner for the image files of your workspace: right-click an image, read the exact text, copy it. Works offline, with no account.",
+  "command.scan.title": "Scan QR codes and barcodes",
+  "setting.profile.description": "The engine profile used for each scan.",
+  "setting.profile.full": "Every decode stage and the full scan quality score. The engine's default.",
+  "setting.profile.fast": "Fewer decode stages and a reduced scan quality score.",
+  "setting.profile.frame": "Decode only, the stages meant for camera frames. No quality score.",
+  "setting.budgetMs.description": "Time budget of one scan, in milliseconds. Leave it empty for the profile's own budget (4000 for `full`, 800 for `fast`, 80 for `frame`). `0` runs the scan without a budget."
+}

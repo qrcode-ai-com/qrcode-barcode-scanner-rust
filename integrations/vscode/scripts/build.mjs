@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { languageFiles } from './languages.mjs';
 import { marketplaceReadme } from './marketplace-readme.mjs';
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,6 +38,7 @@ assert.match(engineLicense, /^MIT License\n/, 'The engine package no longer ship
 rmSync(stage, { recursive: true, force: true });
 mkdirSync(join(stage, 'dist', 'engine'), { recursive: true });
 mkdirSync(join(stage, 'images'), { recursive: true });
+mkdirSync(join(stage, 'l10n'), { recursive: true });
 
 const common = {
   bundle: true,
@@ -62,6 +64,8 @@ const text = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 writeFileSync(join(stage, 'package.json'), text(join(here, 'package.json')));
 writeFileSync(join(stage, 'CHANGELOG.md'), text(join(here, 'CHANGELOG.md')));
 copyFileSync(join(here, 'images', 'icon.png'), join(stage, 'images', 'icon.png'));
+// The texts in each language: the manifest's beside package.json, the program's in l10n/.
+for (const file of languageFiles(here)) writeFileSync(join(stage, ...file.split('/')), text(join(here, ...file.split('/'))));
 writeFileSync(join(stage, 'README.md'), marketplaceReadme(text(join(here, 'README.md'))));
 
 const mit = text(join(here, 'LICENSE'));

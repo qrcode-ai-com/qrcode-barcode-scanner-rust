@@ -39,7 +39,7 @@ The extension needs VS Code 1.74 or later. It is on the [Visual Studio Marketpla
 
 ## Scan your first image
 
-1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in your workspace. It holds one QR code and one Code 128 barcode. The [photo of the parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in these pictures holds the same two codes.
+1. Save [this photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in your workspace. Its label holds one QR code and one Code 128 barcode.
 2. Right-click it in the Explorer and choose **Scan QR codes and barcodes**.
 3. A list opens with both codes. Select one to copy its text.
 
@@ -137,13 +137,13 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The output channel named **QR Code & Barcode Scanner** gives the answer for each image: how many codes it holds, their exact texts, the scan quality score and the settings of the scan. For the test image it shows:
+The output channel named **QR Code & Barcode Scanner** gives the answer for each image: how many codes it holds, their exact texts, the scan quality score and the settings of the scan. For the photo of the parcel it shows:
 
 ```text
-2 codes found in mixed-code128-qr.png
+2 codes found in parcel.jpg
   1. QR Code: https://qrc-ai.com/76xMa
   2. Code 128: STOCK-4827
-  Scan quality score: 100 (excellent)
+  Scan quality score: 76 (good)
   Profile full · budget profile default · scanner 0.14.1
 ```
 
@@ -155,6 +155,10 @@ To get the full report, choose **Copy the engine report as JSON** in the list, o
 - `qrcodeBarcodeScanner.budgetMs`: empty (the default), or a number of milliseconds from 0 to 60000.
 
 The `full` profile searches longest and gives the full score. The `fast` profile takes fewer steps and gives a reduced score. The `frame` profile only decodes and gives no score. An empty budget keeps the profile's own: 4000 ms for `full`, 800 ms for `fast` and 80 ms for `frame`. A budget of 0 removes the limit. When the budget stops a scan, the output says so, because the result may then be incomplete.
+
+## Languages
+
+The extension follows the display language of the editor: Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Simplified and Traditional Chinese, Spanish and Turkish, the languages of Microsoft's own language packs. In any other language it speaks English. The report, the names of the formats, the settings keys and the decoded texts are the same in every language.
 
 ## Limits
 
@@ -190,10 +194,10 @@ npm ci
 npm test
 npm run package
 npm run test:vsix
-code --install-extension out/qrcode-barcode-scanner-0.1.7.vsix
+code --install-extension out/qrcode-barcode-scanner-0.1.8.vsix
 ```
 
-`npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output.
+`npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output. `npm run test:languages -- --code <binary> --pack fr=<language pack VSIX>` does it in another display language.
 
 ## Licensing
 

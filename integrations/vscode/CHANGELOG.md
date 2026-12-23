@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.1.7 (not published yet)
+## 0.1.8 (not published yet)
+
+- The extension follows the display language of the editor, in the 13 languages of Microsoft's
+  language packs: the commands, the settings, the messages, the list and the output.
+- A BMP file that the scanner does not read gets advice in a sentence, then the words of the
+  decoder.
+- When several chosen files are not images, the message names them in the plural.
+- The first image to try is now the photo of the parcel, and the page prints its real result.
+- The report, the format names, the settings and engine 0.14.1 are unchanged.
+
+## 0.1.7 (23 December 2026)
 
 - The page shows the extension on a photo of a parcel: the right-click menu, then the two codes of
   the label and their exact texts.
