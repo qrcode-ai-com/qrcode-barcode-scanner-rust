@@ -19,12 +19,13 @@ const icon = (
 );
 
 // The scanner before a scan, with the markup of includes/markup.php. Its buttons are drawn and do
-// nothing: a click selects the block, as on any other block.
+// nothing: a click selects the block, as on any other block. Its words are in the language of the
+// administration, which the frame of the editor does not say.
 function Preview( { showCredit } ) {
 	const root = useRef( null );
 	useEffect( () => followLook( root.current ), [] );
 	return (
-		<div className="qrbs" ref={ root }>
+		<div className="qrbs" ref={ root } lang={ document.documentElement.lang || undefined }>
 			<div className="qrbs__drop">
 				<svg className="qrbs__art" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
 					<path className="qrbs__art-frame" d="M3 12V8a5 5 0 0 1 5-5h4M28 3h4a5 5 0 0 1 5 5v4M37 28v4a5 5 0 0 1-5 5h-4M12 37H8a5 5 0 0 1-5-5v-4" />
@@ -45,14 +46,17 @@ function Preview( { showCredit } ) {
 			{ showCredit && (
 				<p className="qrbs__credit">
 					{ sprintf(
-						/* translators: 1: QR code scanner link, 2: barcode scanner link, 3: QR code guide link, 4: barcode guide link, 5: QR code generator link, 6: barcode generator link. */
-						__( 'Read by the open-source QR Code & Barcode Scanner engine of QR Code AI, also on the web as a %1$s and a %2$s. The %3$s and %4$s explain this plugin, and the %5$s and %6$s make test images.', 'qr-code-ai-qr-barcode-scanner' ),
+						/* translators: 1: QR Code AI, 2: QR code scanner, 3: barcode scanner, 4: QR codes, 5: barcodes, 6: QR code generator, 7: barcode generator, 8: QR code guide, 9: barcode guide. Each one is a link. */
+						__( 'Open-source scanner by %1$s, also online as a %2$s and a %3$s, with a free app for %4$s and %5$s. Make codes with the %6$s and the %7$s, and learn more in the %8$s and the %9$s.', 'qr-code-ai-qr-barcode-scanner' ),
+						'QR Code AI',
 						__( 'QR code scanner', 'qr-code-ai-qr-barcode-scanner' ),
 						__( 'barcode scanner', 'qr-code-ai-qr-barcode-scanner' ),
-						__( 'QR code guide', 'qr-code-ai-qr-barcode-scanner' ),
-						__( 'barcode guide', 'qr-code-ai-qr-barcode-scanner' ),
+						__( 'QR codes', 'qr-code-ai-qr-barcode-scanner' ),
+						__( 'barcodes', 'qr-code-ai-qr-barcode-scanner' ),
 						__( 'QR code generator', 'qr-code-ai-qr-barcode-scanner' ),
-						__( 'barcode generator', 'qr-code-ai-qr-barcode-scanner' )
+						__( 'barcode generator', 'qr-code-ai-qr-barcode-scanner' ),
+						__( 'QR code guide', 'qr-code-ai-qr-barcode-scanner' ),
+						__( 'barcode guide', 'qr-code-ai-qr-barcode-scanner' )
 					) }
 				</p>
 			) }
