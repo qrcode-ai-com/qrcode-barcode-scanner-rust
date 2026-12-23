@@ -1058,8 +1058,8 @@ body:lang(ar) {
   unicode-bidi: isolate;
 }
 
-/* Latin names that follow each other in a list are read from right to left like the words around them. */
-[dir="rtl"] a {
+/* Latin names and numbers that follow each other are read from right to left like the words around them. */
+[dir="rtl"] :is(a, strong) {
   unicode-bidi: isolate;
 }
 

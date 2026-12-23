@@ -48,7 +48,7 @@
         "id-ID"
       ],
       "product": "Pemindai QR Code dan Barcode",
-      "short": "Pemindai QR & Barcode",
+      "short": "Scan QR & Barcode",
       "card": "/assets/card.jpg",
       "card_alt": "Meja pasar hijau muda dilihat dari atas, dengan jeruk nipis, basil, asparagus, selada, dan lobak di sekitar lima kode: barcode pada stiker jeruk nipis, QR code pada label pesto, Data Matrix pada kartu basil merah, serta satu barcode lagi dan kode Aztec pada struk.",
       "demo": {
@@ -687,7 +687,7 @@
         "note": " (на английском)"
       },
       "words": {
-        "skip": "Перейти к содержанию",
+        "skip": "Перейти к содержимому",
         "site": "Сайт",
         "contents": "На этой странице",
         "language": "Язык",
@@ -1278,6 +1278,16 @@
       "description": "사진, 스크린샷, 라벨 이미지에서 QR코드 스캔과 바코드 스캔을 한 번에. 무료 오픈소스로 브라우저, 편집기, 직접 만든 앱에서 쓸 수 있고, 이미지는 기기에 남습니다."
     },
     {
+      "source": "pages/pl/home.html",
+      "path": "pl/index.html",
+      "url": "/pl/",
+      "group": "home",
+      "lang": "pl",
+      "nav": "Start",
+      "title": "Skaner QR i kodów kreskowych, open source",
+      "description": "Darmowy skaner QR i kodów kreskowych, który odczytuje zdjęcia, zrzuty ekranu i etykiety. Działa w przeglądarce, w edytorze i w Twojej własnej aplikacji."
+    },
+    {
       "source": "pages/nl/home.html",
       "path": "nl/index.html",
       "url": "/nl/",
@@ -1308,16 +1318,6 @@
       "description": "從照片、螢幕截圖或標籤進行 QR Code 掃描，也能當條碼掃描器使用。免費、開放原始碼，可用於瀏覽器、編輯器或您自己的應用程式，圖片不會離開您的裝置。"
     },
     {
-      "source": "pages/zh-cn/home.html",
-      "path": "zh-cn/index.html",
-      "url": "/zh-cn/",
-      "group": "home",
-      "lang": "zh-CN",
-      "nav": "首页",
-      "title": "二维码扫描与条形码扫描工具，免费且开源",
-      "description": "从照片、截图或标签中扫描二维码和条形码。这款免费的开源扫描工具可用于浏览器、代码编辑器或你自己的应用，图片始终留在你的设备上，也不需要注册账号。"
-    },
-    {
       "source": "pages/sv/home.html",
       "path": "sv/index.html",
       "url": "/sv/",
@@ -1338,14 +1338,14 @@
       "description": "Бесплатный сканер QR-кода и штрихкода с открытым исходным кодом. Читает фото, снимки экрана и этикетки в браузере, в редакторе и в вашем приложении."
     },
     {
-      "source": "pages/pl/home.html",
-      "path": "pl/index.html",
-      "url": "/pl/",
+      "source": "pages/zh-cn/home.html",
+      "path": "zh-cn/index.html",
+      "url": "/zh-cn/",
       "group": "home",
-      "lang": "pl",
-      "nav": "Start",
-      "title": "Skaner QR i kodów kreskowych, open source",
-      "description": "Darmowy skaner QR i kodów kreskowych, który odczytuje zdjęcia, zrzuty ekranu i etykiety. Działa w przeglądarce, w edytorze i w Twojej własnej aplikacji."
+      "lang": "zh-CN",
+      "nav": "首页",
+      "title": "二维码扫描与条形码扫描工具，免费且开源",
+      "description": "从照片、截图或标签中扫描二维码和条形码。这款免费的开源扫描工具可用于浏览器、代码编辑器或你自己的应用，图片始终留在你的设备上，也不需要注册账号。"
     },
     {
       "source": "pages/install.html",
@@ -1467,6 +1467,16 @@
       "description": "오픈소스 QR코드 스캐너와 바코드 스캐너를 명령어 한 줄로 설치하세요. Homebrew, Scoop, Docker, pip, npm, Cargo를 지원하며, 상자 사진으로 바로 확인합니다."
     },
     {
+      "source": "pages/pl/install.html",
+      "path": "pl/instalacja-skanera-qr/index.html",
+      "url": "/pl/instalacja-skanera-qr/",
+      "group": "install",
+      "lang": "pl",
+      "nav": "Instalacja",
+      "title": "Instalacja skanera QR i kodów kreskowych",
+      "description": "Zainstaluj skaner QR i kodów kreskowych jednym poleceniem: Homebrew, Scoop, Docker, pip, npm lub Cargo. Potem sprawdź go od razu na zdjęciu paczki."
+    },
+    {
       "source": "pages/nl/install.html",
       "path": "nl/qr-code-scanner-installeren/index.html",
       "url": "/nl/qr-code-scanner-installeren/",
@@ -1497,16 +1507,6 @@
       "description": "一行指令即可安裝開放原始碼的條碼掃描器與 QR Code 掃描工具，支援 Homebrew、Scoop、Docker、pip、npm 與 Cargo，安裝完成後可以用包裹照片馬上測試。"
     },
     {
-      "source": "pages/zh-cn/install.html",
-      "path": "zh-cn/install-qr-code-scanner/index.html",
-      "url": "/zh-cn/install-qr-code-scanner/",
-      "group": "install",
-      "lang": "zh-CN",
-      "nav": "安装",
-      "title": "安装二维码扫描和条形码扫描工具，一条命令",
-      "description": "一条命令即可安装开源的二维码和条形码扫描器，支持 Homebrew、Scoop、Docker、pip、npm 和 Cargo。安装完成后，可以用一张快递包裹照片马上测试效果。"
-    },
-    {
       "source": "pages/sv/install.html",
       "path": "sv/installera-qr-kod-lasare/index.html",
       "url": "/sv/installera-qr-kod-lasare/",
@@ -1527,14 +1527,14 @@
       "description": "Установите сканер QR-кода и штрихкода одной командой: Homebrew, Scoop, Docker, pip, npm или Cargo. Потом сразу проверьте его на фотографии посылки."
     },
     {
-      "source": "pages/pl/install.html",
-      "path": "pl/instalacja-skanera-qr/index.html",
-      "url": "/pl/instalacja-skanera-qr/",
+      "source": "pages/zh-cn/install.html",
+      "path": "zh-cn/install-qr-code-scanner/index.html",
+      "url": "/zh-cn/install-qr-code-scanner/",
       "group": "install",
-      "lang": "pl",
-      "nav": "Instalacja",
-      "title": "Instalacja skanera QR i kodów kreskowych",
-      "description": "Zainstaluj skaner QR i kodów kreskowych jednym poleceniem: Homebrew, Scoop, Docker, pip, npm lub Cargo. Potem sprawdź go od razu na zdjęciu paczki."
+      "lang": "zh-CN",
+      "nav": "安装",
+      "title": "安装二维码扫描和条形码扫描工具，一条命令",
+      "description": "一条命令即可安装开源的二维码和条形码扫描器，支持 Homebrew、Scoop、Docker、pip、npm 和 Cargo。安装完成后，可以用一张快递包裹照片马上测试效果。"
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -1618,6 +1618,150 @@
       "description": "Canvaのデザイン内の画像からQRコードとバーコードを読み取り、入れたかった文字列と一致するかを確認する手順です。練習用の荷物の写真も用意しています。",
       "poster": "/assets/canva-guide-ja.jpg",
       "poster_alt": "青いテープで封をした黄色い箱と、レモンの箱。日本語の送り状に、青いQRコードとSTOCK-4827のバーコードが印刷されている。"
+    },
+    {
+      "source": "pages/id/canva.html",
+      "path": "id/scan-qr-code-canva/index.html",
+      "url": "/id/scan-qr-code-canva/",
+      "group": "canva",
+      "lang": "id",
+      "nav": "Panduan Canva",
+      "title": "Cara scan QR code dan barcode di Canva",
+      "description": "Cara scan QR code dan barcode pada gambar di desain Canva Anda, lalu mencocokkan isinya dengan nomor barang yang benar. Ada foto contoh untuk latihan.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Paket kuning dilihat dari atas, tertutup lakban biru. Labelnya memuat QR code biru dan barcode STOCK-4827, di samping peti berisi lemon."
+    },
+    {
+      "source": "pages/tr/canva.html",
+      "path": "tr/canva-qr-kod-okutma/index.html",
+      "url": "/tr/canva-qr-kod-okutma/",
+      "group": "canva",
+      "lang": "tr",
+      "nav": "Canva kılavuzu",
+      "title": "Canva’da QR kod okutma ve barkod kontrolü",
+      "description": "Canva’da QR kod okutma adım adım: tasarımınızdaki görseli seçin, QR kodu ve barkodu okuyun, metni doğru ürün numarasıyla karşılaştırın. Örnek fotoğraf hazır.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Mavi bantla kapatılmış sarı bir kolinin üstten görünümü. Etiketinde mavi bir QR kod ve STOCK-4827 barkodu, yanında bir kasa limon var."
+    },
+    {
+      "source": "pages/vi/canva.html",
+      "path": "vi/quet-ma-qr-canva/index.html",
+      "url": "/vi/quet-ma-qr-canva/",
+      "group": "canva",
+      "lang": "vi",
+      "nav": "Hướng dẫn Canva",
+      "title": "Cách quét mã QR và mã vạch trong Canva",
+      "description": "Cách quét mã QR và mã vạch từ hình ảnh trong thiết kế Canva, rồi so sánh nội dung đọc được với mã hàng đúng. Có sẵn ảnh gói hàng mẫu để bạn làm thử theo.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Gói hàng màu vàng nhìn từ trên xuống, dán băng keo xanh dương. Nhãn có mã QR màu xanh và mã vạch STOCK-4827, bên cạnh là thùng chanh vàng."
+    },
+    {
+      "source": "pages/th/canva.html",
+      "path": "th/canva-qr-code-scanner/index.html",
+      "url": "/th/canva-qr-code-scanner/",
+      "group": "canva",
+      "lang": "th",
+      "nav": "คู่มือ Canva",
+      "title": "วิธีสแกนคิวอาร์โค้ดและบาร์โค้ดในงานออกแบบ Canva",
+      "description": "วิธีสแกนคิวอาร์โค้ดและบาร์โค้ดจากรูปภาพในงานออกแบบ Canva แล้วเทียบข้อความที่อ่านได้กับรหัสสินค้าที่ถูกต้อง พร้อมรูปกล่องพัสดุตัวอย่างให้ดาวน์โหลดไปลองทำตามทีละขั้นตอนก่อนส่งงานพิมพ์",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "กล่องพัสดุสีเหลืองมองจากด้านบน ปิดด้วยเทปสีน้ำเงิน ฉลากมีคิวอาร์โค้ดสีน้ำเงินและบาร์โค้ด STOCK-4827 ข้างกล่องเป็นลังเลมอน"
+    },
+    {
+      "source": "pages/ko/canva.html",
+      "path": "ko/canva-qr-code-scanner/index.html",
+      "url": "/ko/canva-qr-code-scanner/",
+      "group": "canva",
+      "lang": "ko",
+      "nav": "Canva 안내",
+      "title": "Canva에서 QR코드와 바코드 스캔하는 방법",
+      "description": "Canva 디자인에 넣은 이미지에서 QR코드와 바코드를 스캔하고, 읽은 텍스트가 정확한 상품 번호와 같은지 비교하는 방법입니다. 연습용 택배 상자 사진도 있습니다.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "위에서 본 노란색 택배 상자. 파란 테이프로 봉해져 있고, 라벨에 파란 QR코드와 STOCK-4827 바코드가 있다. 옆에는 레몬 상자가 있다."
+    },
+    {
+      "source": "pages/pl/canva.html",
+      "path": "pl/skanowanie-kodu-qr-canva/index.html",
+      "url": "/pl/skanowanie-kodu-qr-canva/",
+      "group": "canva",
+      "lang": "pl",
+      "nav": "Poradnik Canva",
+      "title": "Jak zeskanować kod QR i kreskowy w Canvie",
+      "description": "Jak zeskanować kod QR i kod kreskowy z obrazu w projekcie Canvy, a potem porównać odczytany tekst z właściwym numerem produktu. Ze zdjęciem do ćwiczenia.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Żółta paczka widziana z góry, zaklejona niebieską taśmą. Na etykiecie jest niebieski kod QR i kod kreskowy STOCK-4827, obok stoi skrzynka cytryn."
+    },
+    {
+      "source": "pages/nl/canva.html",
+      "path": "nl/qr-code-scannen-canva/index.html",
+      "url": "/nl/qr-code-scannen-canva/",
+      "group": "canva",
+      "lang": "nl",
+      "nav": "Canva-handleiding",
+      "title": "Een QR-code en barcode scannen in Canva",
+      "description": "Zo kun je een QR-code en een barcode scannen in een afbeelding van je Canva-ontwerp en de tekst vergelijken met het juiste artikelnummer. Met voorbeeldfoto.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Een geel pakket van bovenaf gezien, dichtgeplakt met blauwe tape. Op het etiket staan een blauwe QR-code en de barcode STOCK-4827, ernaast staat een kist citroenen."
+    },
+    {
+      "source": "pages/ar/canva.html",
+      "path": "ar/canva-barcode-scanner/index.html",
+      "url": "/ar/canva-barcode-scanner/",
+      "group": "canva",
+      "lang": "ar",
+      "nav": "دليل Canva",
+      "title": "مسح رمز QR والباركود من صورة في Canva",
+      "description": "تعلّم مسح رمز QR والباركود من صورة في تصميمك على Canva، ومقارنة النص المقروء برقم المنتج الصحيح خطوة بخطوة، مع صورة طرد جاهزة تنزّلها وتجرّب عليها بنفسك.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "طرد أصفر من الأعلى مغلق بشريط أزرق. على الملصق رمز QR أزرق والباركود STOCK-4827، وبجانبه صندوق ليمون."
+    },
+    {
+      "source": "pages/zh-tw/canva.html",
+      "path": "zh-tw/canva-qr-code-scanner/index.html",
+      "url": "/zh-tw/canva-qr-code-scanner/",
+      "group": "canva",
+      "lang": "zh-TW",
+      "nav": "Canva 教學",
+      "title": "如何在 Canva 掃描圖片裡的 QR Code 與條碼",
+      "description": "示範如何在 Canva 掃描設計圖片裡的 QR Code 與條碼，再把讀到的文字與正確的商品編號逐字比對。附有可下載的包裹照片，讓您跟著每個步驟實際操作一次。",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "從上方看的黃色包裹，以藍色膠帶封好。標籤上有藍色 QR Code 和條碼 STOCK-4827，旁邊放著一箱檸檬。"
+    },
+    {
+      "source": "pages/sv/canva.html",
+      "path": "sv/skanna-qr-kod-canva/index.html",
+      "url": "/sv/skanna-qr-kod-canva/",
+      "group": "canva",
+      "lang": "sv",
+      "nav": "Canva-guide",
+      "title": "Så skannar du QR-kod och streckkod i Canva",
+      "description": "Så skannar du QR-kod och streckkod från en bild i din Canva-design och jämför texten med rätt artikelnummer. Med ett foto av ett paket att öva på själv.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Ett gult paket sett uppifrån, förseglat med blå tejp. På etiketten finns en blå QR-kod och streckkoden STOCK-4827, bredvid står en låda citroner."
+    },
+    {
+      "source": "pages/ru/canva.html",
+      "path": "ru/skanirovat-qr-kod-canva/index.html",
+      "url": "/ru/skanirovat-qr-kod-canva/",
+      "group": "canva",
+      "lang": "ru",
+      "nav": "Гид по Canva",
+      "title": "Как сканировать QR-код и штрихкод в Canva",
+      "description": "Как сканировать QR-код и штрихкод с изображения в макете Canva и сравнить прочитанный текст с нужным артикулом. Есть фотография посылки для тренировки.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Жёлтая посылка, вид сверху, заклеена синей лентой. На этикетке синий QR-код и штрихкод STOCK-4827, рядом ящик лимонов."
+    },
+    {
+      "source": "pages/zh-cn/canva.html",
+      "path": "zh-cn/canva-qr-code-scanner/index.html",
+      "url": "/zh-cn/canva-qr-code-scanner/",
+      "group": "canva",
+      "lang": "zh-CN",
+      "nav": "Canva 教程",
+      "title": "在 Canva 中扫描图片里的二维码和条形码",
+      "description": "介绍如何在 Canva 中扫描设计图片里的二维码和条形码，再把读出的文本与正确的商品编号逐字比较。附有可下载的包裹照片，方便你跟着每一个步骤实际操作。",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "俯拍的黄色包裹，用蓝色胶带封口。标签上有蓝色二维码和条形码 STOCK-4827，旁边放着一箱柠檬。"
     },
     {
       "source": "pages/support.html",
@@ -1739,6 +1883,16 @@
       "description": "이미지 속 QR코드 스캔이 안 되나요? 파일 형식과 크기, 사진 한 장에 코드가 여러 개일 때, 코드를 찾지 못할 때, 오류 메시지의 뜻, 문의하는 곳을 안내합니다."
     },
     {
+      "source": "pages/pl/support.html",
+      "path": "pl/jak-zeskanowac-kod-qr/index.html",
+      "url": "/pl/jak-zeskanowac-kod-qr/",
+      "group": "support",
+      "lang": "pl",
+      "nav": "Pomoc",
+      "title": "Jak zeskanować kod QR ze zdjęcia: pomoc",
+      "description": "Jak zeskanować kod QR ze zdjęcia: formaty i rozmiary plików, kilka kodów na jednym obrazie, nieodczytany kod, komunikaty o błędach i miejsce na pytania."
+    },
+    {
       "source": "pages/nl/support.html",
       "path": "nl/hulp-bij-qr-code-scannen/index.html",
       "url": "/nl/hulp-bij-qr-code-scannen/",
@@ -1769,16 +1923,6 @@
       "description": "圖片 QR Code 掃描說明：支援的檔案格式與大小、一張圖片裡有多個條碼、掃描不到時的處理方式、各種錯誤訊息代表的意思，以及可以在哪裡提問或回報問題。"
     },
     {
-      "source": "pages/zh-cn/support.html",
-      "path": "zh-cn/scan-qr-code-help/index.html",
-      "url": "/zh-cn/scan-qr-code-help/",
-      "group": "support",
-      "lang": "zh-CN",
-      "nav": "帮助",
-      "title": "识别图片中的二维码：使用帮助与常见问题",
-      "description": "识别图片中的二维码时遇到问题？这里介绍支持的文件格式和大小、一张图片中有多个码、扫描不到时的解决办法、各种错误提示的含义，以及可以在哪里提问。"
-    },
-    {
       "source": "pages/sv/support.html",
       "path": "sv/hjalp-skanna-qr-kod/index.html",
       "url": "/sv/hjalp-skanna-qr-kod/",
@@ -1799,14 +1943,14 @@
       "description": "Как сканировать QR-код с фото: форматы и размер файлов, несколько кодов на одном снимке, код не читается, сообщения об ошибках и где задать вопрос."
     },
     {
-      "source": "pages/pl/support.html",
-      "path": "pl/jak-zeskanowac-kod-qr/index.html",
-      "url": "/pl/jak-zeskanowac-kod-qr/",
+      "source": "pages/zh-cn/support.html",
+      "path": "zh-cn/scan-qr-code-help/index.html",
+      "url": "/zh-cn/scan-qr-code-help/",
       "group": "support",
-      "lang": "pl",
-      "nav": "Pomoc",
-      "title": "Jak zeskanować kod QR ze zdjęcia: pomoc",
-      "description": "Jak zeskanować kod QR ze zdjęcia: formaty i rozmiary plików, kilka kodów na jednym obrazie, nieodczytany kod, komunikaty o błędach i miejsce na pytania."
+      "lang": "zh-CN",
+      "nav": "帮助",
+      "title": "识别图片中的二维码：使用帮助与常见问题",
+      "description": "识别图片中的二维码时遇到问题？这里介绍支持的文件格式和大小、一张图片中有多个码、扫描不到时的解决办法、各种错误提示的含义，以及可以在哪里提问。"
     },
     {
       "source": "pages/terms.html",
@@ -1823,22 +1967,6 @@
       "description": "See what the QR Code AI scanner reads, stores and sends in each integration: browser extension, Canva, Adobe Express, Photoshop, VS Code and more."
     }
   ],
-  "not_translated": {
-    "canva": [
-      "id",
-      "nl",
-      "pl",
-      "sv",
-      "vi",
-      "tr",
-      "ru",
-      "ar",
-      "th",
-      "ko",
-      "zh-CN",
-      "zh-TW"
-    ]
-  },
   "not_found": {
     "source": "pages/404.html",
     "path": "404.html",
@@ -2361,6 +2489,12 @@
       "from": "integrations/browser-extension/listing/images/screenshot-4-report-1280x800.png",
       "size": [1080, 675],
       "made": "d09568023ade665f26faa690ff8e8ed1fa15bc82052d951714c029a6c153a20a"
+    },
+    "assets/canva-guide.jpg": {
+      "from": "docs/assets/scenes/parcel.jpg",
+      "region": [0, 0.12, 1],
+      "size": [1200, 675],
+      "made": "5a6e7e3156f2ad52ab06722177112099b09cab409d3197a487e81083c4c0aede"
     }
   },
   "skill": {

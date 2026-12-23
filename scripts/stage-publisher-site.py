@@ -105,6 +105,7 @@ RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.c
 NAMED_LINKS = ("demo", "python_docs")
 # A language of the site always has these pages. Another group may wait for a translation.
 IN_EVERY_LANGUAGE = ("home", "install", "support")
+GUIDE_POSTER = "/assets/canva-guide.jpg"  # shared; a language with a photograph of its own has canva-guide-<code>.jpg
 MOST_PRODUCT_LINKS = 12
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
@@ -273,8 +274,8 @@ def check_routes(config):
             raise Refused(f"{path} holds an accent, which two systems write in two ways")
         if lang not in languages:
             raise Refused(f"{url} has an unsupported language {lang}")
-        if "poster" in page and page["poster"] != f"/assets/canva-guide-{lang.lower()}.jpg":
-            raise Refused(f"{url} must use its own local guide poster")
+        if "poster" in page and page["poster"] not in (GUIDE_POSTER, GUIDE_POSTER.replace(".jpg", f"-{lang.lower()}.jpg")):
+            raise Refused(f"{url} must use its own local guide poster, or the one that languages share")
         if "group" in page:
             if lang in groups.setdefault(page["group"], {}):
                 raise Refused(f"the group {page['group']} has two pages in {lang}")
@@ -1360,6 +1361,10 @@ def self_test(archive):
                     ("canva", ["fr"], "has a page in fr, which site.json still waits for")):
                 refused(f"{waiting[0]} waiting for {group}",
                         lambda: check_routes(dict(config, not_translated={group: [*still.get(group, []), *waiting]})), needle)
+            borrowed = [dict(page, poster="/assets/canva-guide-de.jpg") if (page.get("group"), language_of(page)) == ("canva", others[-1])
+                        else page for page in config["pages"]]
+            refused(f"a guide in {others[-1]} with the photograph of another language",
+                    lambda: check_routes(dict(config, pages=borrowed)), "or the one that languages share")
             refused("a guide that is missing and that site.json does not wait for", lambda: check_routes(
                 dict(config, pages=[page for page in config["pages"] if (page.get("group"), language_of(page)) != ("canva", "fr")])),
                 "the group canva has no page in fr")
