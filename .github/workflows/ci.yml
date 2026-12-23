@@ -415,6 +415,10 @@ jobs:
       - run: python3 scripts/build-readme-licensing.py --check
       - run: python3 scripts/test-readme-actions.py
       - run: python3 scripts/build-readme-actions.py --check
+      # Every public page links the nine pages of QR Code AI, each in the language of the text
+      # (scripts/site-pages.json holds the addresses): the rules on texts with one defect, then the tree.
+      - run: python3 scripts/test-site-links.py
+      - run: python3 scripts/check-site-links.py
       - run: python3 scripts/release-fanout.py --self-test
       - run: python3 scripts/release-fanout.py check
       # The WASM build record build-wasm.sh writes and package-inspect checks
