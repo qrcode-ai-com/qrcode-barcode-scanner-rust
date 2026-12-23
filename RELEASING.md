@@ -1736,9 +1736,9 @@ which names an adapter that is already on npm:
    ```
 
    Run Build & Release and give the release the version of the npm adapter. Then
-   call `scan_file` in the inspector with `/samples/qr-code-and-code-128.png`: it
-   returns `https://qrc-ai.com/76xMa` and `STOCK-4827`. With `/etc/passwd` it
-   returns the error `QRSMCP_PATH_DENIED`.
+   call `scan_file` in the inspector with `/samples/market.jpg`: it returns
+   `https://qrcode-ai.com`, `CRATE-07`, `PAID 14.50`, `2400612002405` and
+   `48120612`. With `/etc/passwd` it returns the error `QRSMCP_PATH_DENIED`.
 
 Glama removes HTML and the link around an image, so that README holds plain
 Markdown only; `scripts/test-readme-actions.py` checks it.

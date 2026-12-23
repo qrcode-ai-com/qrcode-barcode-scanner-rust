@@ -13,8 +13,8 @@ whose content is never edited by hand: `stage` writes it from one commit of this
 `stage` reads distribution/glama at REV (HEAD by default) from git, never from the working tree,
 and writes into an empty DIR: every file of that folder byte for byte (glama.json, Dockerfile,
 package.json, package-lock.json, README.md), LICENSE (this repository's, which covers those
-files), the sample picture that scan_file reads in Glama's inspector, and SOURCE.json, the commit
-and the sha256 of every staged file. The Dockerfile installs
+files), the two sample pictures that scan_file reads in Glama's inspector, and SOURCE.json, the
+commit and the sha256 of every staged file. The Dockerfile installs
 the published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.0; nothing is built from
 this source.
 
@@ -34,8 +34,11 @@ REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 PACKAGE = "distribution/glama"
 SCHEMA = "qrscan-glama-stage/1"
 REQUIRED = ("glama.json", "Dockerfile", "package.json", "package-lock.json", "README.md")
-SAMPLE = "samples/qr-code-and-code-128.png"
-SAMPLE_SOURCE = "fixtures/symbology/mixed-code128-qr.png"
+# The photo a visitor scans first, then the plain image of the acceptance contract.
+SAMPLES = {
+    "samples/market.jpg": "docs/assets/scenes/market.jpg",
+    "samples/qr-code-and-code-128.png": "fixtures/symbology/mixed-code128-qr.png",
+}
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 ADAPTER_VERSION = "0.4.0"
 ADAPTER_INTEGRITY = "sha512-Lq4aOw2BoXTtrCli9AeL3Leiq9AaXgC5ct8xRWY3tcWNizlqwkO1W0c0Kj7o6fcuNOmkRns9K/NO3TYzlZarwA=="
@@ -104,10 +107,11 @@ def staged(revision, root=ROOT):
     check_contents(files)
     if "](../" in files["README.md"].decode() or "](./" in files["README.md"].decode():
         raise Refused("README.md links to a relative path, which the listing repository does not hold")
-    if f"/{SAMPLE}" not in files["README.md"].decode():
-        raise Refused(f"README.md does not name the sample picture /{SAMPLE}")
     files["LICENSE"] = git("show", f"{commit}:LICENSE", root=root)
-    files[SAMPLE] = git("show", f"{commit}:{SAMPLE_SOURCE}", root=root)
+    for sample, source in SAMPLES.items():
+        if f"/{sample}" not in files["README.md"].decode():
+            raise Refused(f"README.md does not name the sample picture /{sample}")
+        files[sample] = git("show", f"{commit}:{source}", root=root)
     record = {"schema": SCHEMA, "engine": {"repository": REPOSITORY, "revision": commit},
               "files": {path: hashlib.sha256(data).hexdigest() for path, data in sorted(files.items())}}
     files["SOURCE.json"] = (json.dumps(record, indent=2) + "\n").encode()
@@ -173,10 +177,11 @@ def self_test():
             if (good / "LICENSE").read_bytes() != git("show", f"{revision}:LICENSE"):
                 failures.append("the staged LICENSE is not this repository's")
             present = sorted(path.relative_to(good).as_posix() for path in good.rglob("*") if path.is_file())
-            if present != sorted([*REQUIRED, "LICENSE", "SOURCE.json", SAMPLE]):
+            if present != sorted([*REQUIRED, "LICENSE", "SOURCE.json", *SAMPLES]):
                 failures.append("the stage holds other files than the listing's")
-            if (good / SAMPLE).read_bytes() != git("show", f"{revision}:{SAMPLE_SOURCE}"):
-                failures.append("the staged sample is not the fixture both codes are known for")
+            for sample, source in SAMPLES.items():
+                if (good / sample).read_bytes() != git("show", f"{revision}:{source}"):
+                    failures.append(f"the staged {sample} is not {source}")
             refused("a second stage into the same directory", lambda: stage("HEAD", good), "is not empty")
 
             def copy(name):

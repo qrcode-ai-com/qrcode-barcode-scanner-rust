@@ -9,7 +9,7 @@
 
 # QR Code & Barcode Scanner · Make app 0.1.0
 
-This Make custom app adds one module to your scenarios, Scan an Image, under the QR Code AI name. It sends an image file from an earlier module to a scan service that you run, and returns every QR code and barcode the open-source scanner engine reads in it: the number of codes, each code's format, its text and its exact bytes. The connection holds the base URL of your service. Version 0.1.0 is source in this folder, checked and tested on each change. It is not in Make's app directory, and no hosted scan service exists for it: a scenario can use it only in a Make organization where its owner has deployed it, with a scan service of their own.
+This Make custom app adds one module to your scenarios, Scan an Image, under the QR Code AI name. It sends an image file from an earlier module to a scan service that you run, and returns every QR code and barcode the open-source scanner engine reads in it: the number of codes, each code's format, its text and its exact bytes. The connection holds the base URL of your service. Version 0.1.0 is source in this folder, checked and tested on each change. It is not in Make's app directory, and no hosted scan service exists for it: a scenario can use it only in a Make organization where its owner has deployed it, with a scan service of their own. With Make's Enterprise plan you need neither: [run the scanner inside Make](#without-a-server-on-the-enterprise-plan).
 
 You can try the same engine in a browser first. The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) reads a QR code image, and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) reads a barcode label. The [QR code scanner guide for Make](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/make) and the [barcode scanner guide for Make](https://qrcode-ai.com/en-US/barcode-scanner/integrations/make) explain this module for each kind of code. To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
@@ -28,6 +28,36 @@ An image can hold several codes of different kinds; each one comes back once, in
 ## The scan service
 
 The module does not read the image itself. It calls the scanner's HTTP service, which runs the same engine on a server: `POST /scan` reads the image in the request body and answers with the scanner's JSON report, and `GET /healthz` answers once the engine is loaded. The service has no authentication of its own, so put it on a network or behind a gateway you control before a Make scenario reaches it. Its image 0.1.7 is public: `docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`, and [its README](../../distribution/http/README.md) shows how to run it. No hosted scan service exists for this app, so it calls the one you run.
+
+## Without a server, on the Enterprise plan
+
+Make's own [Make Code](https://apps.make.com/code) app runs JavaScript inside a scenario, and on the Enterprise plan it installs packages from npm. The scanner is one of them, so the picture is read inside Make and no service is needed.
+
+1. After the module that gives the file, add **Make Code › Run code** and choose **JavaScript**.
+2. Under **Input**, add a variable named `image` with the value `{{base64(1.data)}}`, where `1.data` is the **Data** of the file module.
+3. Under **Additional Dependencies**, add `@qrcode-ai-com/qrcode-barcode-scanner`.
+4. Paste this code:
+
+```js
+const { scan } = require('@qrcode-ai-com/qrcode-barcode-scanner');
+
+const report = await scan(Buffer.from(input.image, 'base64'), { profile: 'full' });
+return report.detections.map((code) => ({ format: code.symbology, text: code.content.text }));
+```
+
+For this [photo of a market table](../../docs/assets/scenes/market.jpg) the code returns:
+
+```json
+[
+  { "format": "qr_code", "text": "https://qrcode-ai.com" },
+  { "format": "data_matrix", "text": "CRATE-07" },
+  { "format": "aztec", "text": "PAID 14.50" },
+  { "format": "ean13", "text": "2400612002405" },
+  { "format": "code128", "text": "48120612" }
+]
+```
+
+A picture without a code returns an empty list, and a file that is not an image stops the module with an error. The code and its results were checked on 23 December 2026 with the scanner 0.14.1 and Node.js 20.19.4, the version Make Code names, on a computer and not in a Make scenario. Make bills Make Code by the second.
 
 ## Use
 

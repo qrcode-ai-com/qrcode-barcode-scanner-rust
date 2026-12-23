@@ -21,6 +21,8 @@ DIFY = Satellite(
     package="integrations/dify",
     schema="qrscan-dify-stage/1",
     required=("manifest.yaml", "main.py", "requirements.txt", ".difyignore", "README.md", "PRIVACY.md",
+              # Dify shows one of these in place of README.md to a reader of its language.
+              "readme/README_zh_Hans.md", "readme/README_ja_JP.md", "readme/README_pt_BR.md",
               "_assets/icon.svg", "provider/qrcode_barcode_scanner.yaml", "provider/qrcode_barcode_scanner.py",
               "tools/scan_image.yaml", "tools/scan_image.py", ".github/workflows/tests.yml"),
     edited="tools/scan_image.py",

@@ -276,7 +276,7 @@ class ReadmeActions(unittest.TestCase):
                 self.assertEqual(text.count('### Ask AI'), 1)
                 self.assertEqual(text.count('[Ask ChatGPT](https://chatgpt.com/?q='), 1)
                 pictures = re.findall(r'!\[[^\]]+\]\(([^)\s]+)\)', text)
-                self.assertEqual(len(pictures), 5)
+                self.assertEqual(len(pictures), 6)
                 self.assertTrue(all(url.startswith('https://raw.githubusercontent.com/qrcode-ai-com/') for url in pictures))
 
     def test_a_page_that_makes_every_image_a_block_gets_badges_floated_into_a_row(self):

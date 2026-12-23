@@ -1,4 +1,4 @@
-# Dify Marketplace template: Uploaded Image QR and Barcode Reader
+# Dify Marketplace template: Read QR Codes and Barcodes from an Image
 
 The template is public on the [Dify Marketplace](https://marketplace.dify.ai/template/qrcode-ai-com/4b5e580b-1590-40a2-b492-7f851421ec07). It uses the
 [QR Code & Barcode Scanner plugin](https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner),
