@@ -65,7 +65,7 @@ code128 STOCK-4827
 :loading: lazy
 ```
 
-同じ呼び出しで、写真の中のコードがすべて読み取れます。上の例では、朝市の台にある5種類のコードを一度に読み取りました。この写真は、ダウンロードして試せる4枚の[日本語のテスト用写真](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/ja)のひとつです。
+同じ呼び出しで、写真の中のコードがすべて読み取れます。上の例では、朝市の台にある5種類のコードを一度に読み取りました。この写真は、ダウンロードして試せる5枚の[日本語のテスト用写真](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/ja)のひとつです。
 
 コードのない画像はエラーになりません。`report["detections"]`が空のリストになるだけです。画像にコードが見えているのに空になるときは、[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英語）をご覧ください。
 

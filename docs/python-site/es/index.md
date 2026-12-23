@@ -65,7 +65,7 @@ code128 STOCK-4827
 :loading: lazy
 ```
 
-La misma llamada lee todos los códigos de una foto: aquí, cinco formatos en una mesa de mercado. Es una de las cuatro [fotos de prueba en español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/es) que puedes descargar y leer.
+La misma llamada lee todos los códigos de una foto: aquí, cinco formatos en una mesa de mercado. Es una de las cinco [fotos de prueba en español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/es) que puedes descargar y leer.
 
 Una imagen sin códigos no es un error: `report["detections"]` es una lista vacía. Si aun así ves un código en la imagen, consulta [por qué no se lee un código QR o de barras](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (en inglés).
 
