@@ -119,6 +119,9 @@ class Language(unittest.TestCase):
         self.assertEqual(problems(path, nine(EN) + nine(FR)), [])
         self.assertEqual(problems(path, nine(EN) + nine(FR, ["qr_app"])),
                          ["complete [fr-FR]: no link to the QR code scanner app"])
+        guide = f"{EN['qr_scanner']}/integrations/canva"  # in English only, so of the English text
+        self.assertEqual(problems(path, f"{nine(EN)}\n{nine(FR, ['qr_guides'])}\n[x]({guide})"),
+                         ["complete [fr-FR]: no link to a QR code guide"])
         self.assertEqual(problems(path, f"{nine(EN)}\n{nine(FR)}\n[x]({JA['home']})"),
                          [f"language [en-US]: {JA['home']} is in ja-JP, the text is for en-US or fr-FR"])
 

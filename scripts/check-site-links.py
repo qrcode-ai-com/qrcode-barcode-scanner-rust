@@ -220,14 +220,15 @@ class Site:
         same = {language for language in self.languages if language.split("-")[0] == code.split("-")[0]}
         return same or {ENGLISH}
 
-    def held(self, languages, addresses):
-        """Which of the nine pages the ADDRESSES of a text in one of LANGUAGES reach."""
+    def held(self, languages, addresses, others=frozenset()):
+        """Which of the nine pages the ADDRESSES of a text in one of LANGUAGES reach. OTHERS are the
+        languages of the rest of the same file, whose links are not those of this text."""
         held = set()
         for address in addresses:
             english, language = self.pages.get(address, (None, None))
             if language not in languages:
                 # A guide that exists in English only is the guide of a text in any language.
-                if english not in self.english_only:
+                if english not in self.english_only or language in others:
                     continue
             for key, page in self.languages[ENGLISH].items():
                 if english == page:
@@ -385,7 +386,7 @@ def check(site, files, read, frozen=()):
             if not page:
                 continue
             around = set().union(*(keys for pattern, keys in AROUND.items() if matches(path, [pattern])))
-            missing = ALL - site.held(languages, map(page_address, links)) - around
+            missing = ALL - site.held(languages, map(page_address, links), spoken - languages) - around
             allowed, _ = SHORTER.get(path, (set(), ""))
             if missing - allowed:
                 names = ", ".join(name for key, name in NINE.items() if key in missing - allowed)
