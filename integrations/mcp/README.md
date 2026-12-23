@@ -101,10 +101,16 @@ Codex:
 codex mcp add qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1
 ```
 
-VS Code reads the same entry from a file named `.mcp.json` at the root of your
-project. An older setup keeps it in `.vscode/mcp.json`, where the top key is
-`servers`; VS Code will stop reading that file in February 2027. Cursor,
-Windsurf, Claude Desktop and most other clients read `mcpServers` as shown above.
+VS Code reads `mcpServers` from a file named `.mcp.json` at the root of your
+project. Add the two fields that its own examples carry, `"type": "stdio"` and
+`"tools": ["*"]`, next to `command`. An older setup keeps the server in
+`.vscode/mcp.json`, where the top key is `servers`: that file belongs to the Local
+agent mode, which VS Code removes in February 2027. Cursor, Windsurf, Claude
+Desktop and most other clients read `mcpServers` as shown above.
+
+Claude for macOS and Windows can also install the server from one file, without
+Node.js or a terminal: see the
+[MCP Bundle](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/mcpb/README.md).
 
 ### Choose the folders it can read
 
@@ -133,9 +139,10 @@ See [which files it can read](#which-files-it-can-read) for the exact rules.
 
 ### Make the first start fast
 
-The first start with `npx` downloads the server and its engine, about 17 MB
-once unpacked. Some clients stop waiting after ten seconds. Run this once before you open the
-client; it downloads everything, loads the engine and prints both versions:
+The first start with `npx` downloads the server and its engine, about 18 MB
+once unpacked. Some clients stop waiting after ten seconds. Run this once before
+you open the client; it downloads everything, loads the engine and prints both
+versions:
 
 ```sh
 npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1 --version
@@ -276,7 +283,7 @@ When a call fails, the answer has `isError: true` and one of these codes:
 | `QRS-001` | The file is not a PNG, JPEG, WebP or GIF picture. Convert a HEIC photo, a PDF or an SVG first. |
 | `QRS-002`, `QRS-003` | The picture is wider or higher than 4096 pixels, or holds more than 16 million pixels. Crop it around the code or save a smaller copy. |
 | `QRSMCP_BASE64` | Send plain base64, without line breaks or a `data:` prefix. |
-| `QRSMCP_INPUT_LIMIT` | The picture is larger than 8 MiB. Make it smaller. |
+| `QRSMCP_INPUT_LIMIT` | The picture is larger than 8 MiB. Make it smaller. Above 9 MiB, `scan_image` ends the connection instead. |
 | `QRSMCP_BUSY` | Two scans are running. Try again when one is finished. |
 
 ## What it reads
@@ -372,7 +379,7 @@ client for JavaScript. Install both packages in an empty folder:
 ```sh
 npm init --yes
 npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1 @modelcontextprotocol/client@2.3.1
-curl --fail --location --output mixed-code128-qr.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl --fail --location --remote-name https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 ```
 
 Save this as `scan.mjs`:
@@ -424,12 +431,12 @@ try {
 Run it with the picture you downloaded, or with your own:
 
 ```sh
-node scan.mjs mixed-code128-qr.png
+node scan.mjs market.jpg
 ```
 
-It prints the whole report, with `https://qrc-ai.com/76xMa` and `STOCK-4827` in
-`codes`. The order of the codes can change. These fields tell which engine
-answered; the `frame` profile gives no score:
+It prints the whole report, and its `codes` hold the five values of the market
+photo shown above. These fields tell which engine answered; the `frame` profile
+gives no score:
 
 ```json
 {
@@ -451,6 +458,7 @@ earlier versions that start with `initialize`. It has no HTTP address.
 | The assistant lists `scan_image` but not `scan_file`. | `QRSCAN_MCP_FILE_ACCESS` is `off`, `QRSCAN_MCP_ALLOWED_DIRECTORIES` is empty, or the entry still starts version 0.3.7 or older. |
 | `scan_file` answers that no folder is readable. | Open the folder of the picture as a project in your client, or name it in `QRSCAN_MCP_ALLOWED_DIRECTORIES`. |
 | The assistant cannot open a picture that you pasted in the chat. | Save the picture in the project folder and give its path. |
+| The connection closes when your program sends a picture. | `scan_image` takes one message of 12 MB at most, a picture of about 9 MiB. Make the picture smaller. |
 | The engine cannot load. | Install without `--omit=optional`: the engine for your system is an optional npm package. |
 | A visible code is not read. | Ask for `profile: "full"`, or use a sharper picture cropped around the code. |
 
