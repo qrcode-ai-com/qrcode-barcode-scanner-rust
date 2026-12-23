@@ -720,8 +720,10 @@ function startPage({ engine, pictureUrl, words, language }) {
   let previewUrl = null;
   let compared = null; // the picture the comparison table is about
 
-  const numbers = new Intl.NumberFormat(language, { useGrouping: false });
-  const tenths = new Intl.NumberFormat(language, { useGrouping: false, minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  // The digits 0 to 9 in every language, as the codes on the page write them.
+  const digits = { useGrouping: false, numberingSystem: 'latn' };
+  const numbers = new Intl.NumberFormat(language, digits);
+  const tenths = new Intl.NumberFormat(language, { ...digits, minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const rules = new Intl.PluralRules(language);
   const counted = (forms, count) => filled(forms[rules.select(count)] ?? forms.other, { count: numbers.format(count) });
   const duration = (ms) => (ms < 1000 ? filled(words.ms, { value: numbers.format(Math.round(ms)) }) : filled(words.seconds, { value: tenths.format(ms / 1000) }));

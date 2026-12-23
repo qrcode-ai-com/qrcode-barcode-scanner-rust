@@ -1,10 +1,10 @@
 // Opens the page in each of its languages, in a real browser, and writes down what it finds:
 //
-//   node languages.mjs URL OUT_DIR [--channel NAME] [--social]
+//   node languages.mjs URL OUT_DIR [--only TAG,TAG] [--channel NAME] [--social]
 //
-// The languages are the files of ../texts. Each page is opened by a browser that asks for another
-// language, scans the parcel by itself, then every picture of its gallery, is given a file that is no
-// image, and copies a text. OUT_DIR/languages.json then holds, for each page, its head, its links,
+// The languages are the files of ../texts, or those that --only names. Each page is opened by a
+// browser that asks for another language, scans the parcel by itself, then every picture of its
+// gallery, is given a file that is no image, and copies a text. OUT_DIR/languages.json then holds, for each page, its head, its links,
 // its texts, the codes of each picture next to those it announces, the pictures it fetched, what it
 // said at each step and what did not fit at 1280, 390 and 320 pixels. It judges
 // nothing: scripts/check-demo-page.py --languages does. --social also writes the picture that a
@@ -20,18 +20,20 @@ import { socialCard } from './social.mjs';
 const args = process.argv.slice(2);
 const social = args.includes('--social');
 if (social) args.splice(args.indexOf('--social'), 1);
-const at = args.indexOf('--channel');
-const channel = at >= 0 ? args.splice(at, 2)[1] : undefined;
+const option = (name) => (args.includes(name) ? args.splice(args.indexOf(name), 2)[1] : undefined);
+const channel = option('--channel');
+const only = option('--only')?.split(',');
 const [url, out] = args;
 if (!url || !out) {
-  console.error('usage: node languages.mjs URL OUT_DIR [--channel NAME] [--social]');
+  console.error('usage: node languages.mjs URL OUT_DIR [--only TAG,TAG] [--channel NAME] [--social]');
   process.exit(2);
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
 const texts = join(here, '../texts');
-const languages = await Promise.all((await readdir(texts)).filter((name) => name.endsWith('.json')).sort()
-  .map(async (name) => JSON.parse(await readFile(join(texts, name), 'utf8')).language));
+const languages = (await Promise.all((await readdir(texts)).filter((name) => name.endsWith('.json')).sort()
+  .map(async (name) => JSON.parse(await readFile(join(texts, name), 'utf8')).language)))
+  .filter(({ tag }) => only === undefined || only.includes(tag));
 
 // What the page says of itself: its head, its links and every text a visitor reads or hears.
 const facts = () => {
@@ -46,7 +48,7 @@ const facts = () => {
   }
   for (const name of ['alt', 'aria-label', 'title', 'placeholder']) lines.push(...all(`[${name}]`, (node) => node.getAttribute(name).trim()).filter((text) => text !== ''));
   return {
-    lang: document.documentElement.lang, title: document.title, h1: all('h1', (node) => node.textContent.trim()),
+    lang: document.documentElement.lang, direction: getComputedStyle(document.body).direction, title: document.title, h1: all('h1', (node) => node.textContent.trim()),
     description: meta('description'), social: { title: meta('og:title'), description: meta('og:description'), locale: meta('og:locale'), url: meta('og:url'), image: meta('og:image'), alt: meta('og:image:alt') },
     data: all('script[type="application/ld+json"]', (node) => JSON.parse(node.textContent)),
     canonical: all('link[rel="canonical"]', (node) => node.href),

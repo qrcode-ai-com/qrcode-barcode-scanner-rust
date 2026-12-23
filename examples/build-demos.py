@@ -19,7 +19,8 @@ place of a text, {{pictures.parcel.alt}}, and the CodePen demo gets the English 
        index.html names as {{photos.parcel.small}}
   docs/assets/scenes/fr         the pictures that exist in French, and so on for each language
     -> examples/web-vite/public/scenes/fr, a copy, and `fr` in pictures.json. The page in French
-       shows them in place of the English ones
+       shows them in place of the English ones. A language without a folder shows the English ones,
+       and nothing else changes on the day it gets one but the description of each picture
   docs/assets/readme/objects    the picture without a code, the last of the gallery
     -> the same folder and the same gallery, under the name coffee
   docs/assets/brand/mark-*.png  the logos of the languages
@@ -129,9 +130,11 @@ def folders_of_languages():
 
 
 def translated(folder, scenes):
-    """The pictures whose words are in the language of folder. Each holds the same formats as its
-    English one, in the same order, so that one page can show both."""
+    """The pictures whose words are in the language of folder, none for a language that shows the English
+    ones. Each holds the same formats as its English one, in the same order, so that one page can show both."""
     source = SCENES / folder
+    if not source.is_dir():
+        return []
     english = {scene["name"]: [code["symbology"] for code in scene["codes"]] for scene in scenes}
     found = scenes_of(source)
     for scene in found:
@@ -334,6 +337,8 @@ def outputs():
     shown = {"en": photos([*scenes, without_code()[0]], CURRENT, "")}
     for tag, folder in folders_of_languages().items():
         own = translated(folder, scenes)
+        if not own:
+            continue
         described(tag, own)
         shown[tag] = photos(own, folder, f"{folder}/")
         files.update({SITE / "public/scenes" / folder / scene[role]["file"]: (SCENES / folder / scene[role]["file"]).read_bytes()
@@ -363,6 +368,8 @@ def main():
     if args.crops:
         cut_crops(SCENES, SITE / "public/found", [shown[0] for _, shown in FAMILIES])
         for folder in folders_of_languages().values():
+            if not (SCENES / folder).is_dir():
+                continue
             cut_crops(SCENES / folder, SITE / "public/found" / folder, [scene["name"] for scene in scenes_of(SCENES / folder)])
     files = outputs()
     frozen = frozen_problems()

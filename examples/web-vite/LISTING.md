@@ -4,7 +4,7 @@ One folder, three public pages. They run the same files on engine 0.14.1.
 
 | Page | Follows | Address |
 |---|---|---|
-| GitHub Pages | `main` | <https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/>, and the same address with `fr/`, `de/`, `es/`, `pt-br/`, `it/` or `ja/` |
+| GitHub Pages | `main` | <https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/>, and the same address with the folder of a language, such as `fr/` or `pt-br/`: [texts/](texts/) holds one file for each |
 | StackBlitz | a fixed tag | the button of [README.md](README.md) |
 | Hugging Face | an upload | <https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner> |
 

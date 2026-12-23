@@ -29,8 +29,9 @@ frame of the address that was opened, as a preview is on a hosted editor.
 --languages judges a page that exists in several languages, from the languages.json that
 examples/web-vite/test/languages.mjs wrote: one row per page, next to the texts of the example
 (texts/TAG.json) and the codes that docs/assets/scenes states for its pictures: those of a folder such
-as fr, whose words are in French, and the English ones for the others. Each page must be there, stay
-where it was opened, and be in its language: its head, what it says after a scan, when there is no
+as fr, whose words are in French, and the English ones for the others and for a language without a
+folder. Each page must be there, stay where it was opened, and be in its language: the direction it is
+read in, its head, what it says after a scan, when there is no
 code, when a file is refused and when a text is copied. It reads the exact codes of each of its
 pictures and announces them, fetches no picture of another language, and a picture in its language
 opens QR Code AI in that language. It names its own canonical address and the same alternates as every
@@ -59,6 +60,7 @@ SAME_IN_EVERY_LANGUAGE = {
     "ChatGPT", "Claude", "Gemini", "Grok", "Perplexity", "Copilot", "DeepSeek", "Meta AI", "Qwen",
     "frame", "fast", "full",
 }
+RIGHT_TO_LEFT = {"ar", "fa", "he", "ur"}
 ENGLISH = re.compile(r"\b(the|and|of|to|is|are|your|you|with|from|for|this|it|in|on|or|not|a|an)\b")
 
 
@@ -123,6 +125,20 @@ def parts_of(value):
     return {" ".join(piece.split()) for piece in pieces} - {""}
 
 
+def plural(tag, count):
+    """The plural form of a count from 0 to 99 in a language of the page, as Intl.PluralRules names it."""
+    language = tag.split("-")[0]
+    if language in ("id", "ja", "ko", "th", "vi", "zh"):
+        return "other"
+    if language == "ar":
+        return ("zero", "one", "two")[count] if count < 3 else "few" if count < 11 else "many"
+    if language in ("pl", "ru"):
+        if count % 10 == 1 and (count == 1 or language == "ru" and count != 11):
+            return "one"
+        return "few" if count % 10 in (2, 3, 4) and count not in (12, 13, 14) else "many"
+    return "one" if count == 1 or count == 0 and language in ("fr", "pt") else "other"
+
+
 def judge_languages(rows, texts, held, translated):
     """The problems of the pages in several languages, as text; none when they all pass.
 
@@ -152,6 +168,8 @@ def judge_languages(rows, texts, held, translated):
                f"opened {row['opened']}, answered {row['status']} at {row['landed']}")
         # The head, and the structured data.
         expect(row["lang"] == tag, f"the page says its language is {row['lang']!r}")
+        direction = "rtl" if tag.split("-")[0] in RIGHT_TO_LEFT else "ltr"
+        expect(row["direction"] == direction, f"the page is read {row['direction']}, not {direction}")
         expect(row["in_html"], "its title and its heading are not in the HTML before a script runs")
         for name, shown, text in (("title", row["title"], said["meta"]["title"]), ("heading", row["h1"], [said["intro"]["title"]]),
                                   ("description", row["description"], said["meta"]["description"]),
@@ -190,8 +208,7 @@ def judge_languages(rows, texts, held, translated):
                 if line in english and (line not in own or sentence):
                     expect(False, f"not translated: {line!r}")
         # What it says while it runs.
-        category = "other" if "one" not in script["found"] or len(codes) > 1 else "one"
-        found = script["found"][category].replace("{count}", str(len(codes)))
+        found = script["found"][plural(tag, len(codes))].replace("{count}", str(len(codes)))
         expect(row["scan"]["state"] == "result" and row["scan"]["codes"] == codes, f"the parcel gave {row['scan']['codes']}, not {codes}")
         expect(row["scan"]["summary"].startswith(found), f"after a scan it says {row['scan']['summary']!r}, not {found!r}")
         # Its pictures: the codes of each one, as scanned and as announced, and no other language's.
@@ -237,6 +254,8 @@ def language_inputs(example):
         raise ValueError(f"{example}/texts holds no page in another language than English")
 
     def codes_in(folder):
+        if folder and not (SCENES / folder).is_dir():
+            return {}
         scenes = json.loads((SCENES / folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]
         return {one["name"]: [f"{code['symbology']}:{code['text']}" for code in one["codes"]] for one in scenes}
 
@@ -264,7 +283,7 @@ def expected(args):
 
 
 def self_test_languages():
-    """The pages in three languages that pass, then each fault that must be refused."""
+    """The pages in five languages that pass, then each fault that must be refused."""
     def text_file(tag, folder, name, site, word):
         return {"language": {"tag": tag, "folder": folder, "name": name, "site": site, "og": tag, "label": word},
                 "links": {"home": f"https://qrcode-ai.com/{site}", "qr_scanner": f"https://qrcode-ai.com/{site}/{word}"},
@@ -275,11 +294,16 @@ def self_test_languages():
                            "refusals": {"QRS-001": f"{word} {{name}} ({{code}})"}, "saidCopied": {"code": f"{word} copied {{number}}"}}}
 
     texts = {"en": text_file("en", "", "English", "en-US", "scan"), "fr": text_file("fr", "fr", "Français", "fr-FR", "lecture"),
-             "pt-BR": text_file("pt-BR", "pt-br", "Português", "pt-BR", "leitura")}
+             "pt-BR": text_file("pt-BR", "pt-br", "Português", "pt-BR", "leitura"),
+             "pl": text_file("pl", "pl", "Polski", "pl-PL", "skan"), "ar": text_file("ar", "ar", "العربية", "ar-AE", "مسح")}
+    # Two codes have a form of their own in Polish and in Arabic, which says it without the number.
+    texts["pl"]["script"]["found"].update(few="{count} skany", many="{count} skanów")
+    texts["ar"]["script"]["found"].update(two="مسحان")
+    after = {"en": "2 scans", "fr": "2 lectures", "pt-BR": "2 leituras", "pl": "2 skany", "ar": "مسحان"}
     codes = ["code128:A", "qr_code:B"]
     held = {tag: {"parcel": codes[::-1], "drink": ["ean13:C"], "coffee": []} for tag in texts}
     held["fr"]["parcel"] = ["qr_code:https://qrcode-ai.com/fr-FR", "code128:A"]
-    own = {"fr": {"parcel"}, "pt-BR": set()}
+    own = {"fr": {"parcel"}, "pt-BR": {}, "pl": {}, "ar": {}}
     address = {tag: DEMO + (f"{one['language']['folder']}/" if one["language"]["folder"] else "") for tag, one in texts.items()}
 
     def rows():
@@ -291,13 +315,13 @@ def self_test_languages():
                 "pictures": {name: {"codes": sorted(inside), "announced": [code[code.index(":") + 1:] for code in inside], "alt": f"{word} {name}"}
                              for name, inside in held[tag].items()},
                 "fetched": [f"{photos}.jpg", f"{photos}-thumb.webp", "scenes/2026-12-22/drink.jpg", "logo.png"], "undrawn": [],
-                "tag": tag, "opened": address[tag], "landed": address[tag], "status": 200, "lang": tag, "in_html": True,
+                "tag": tag, "opened": address[tag], "landed": address[tag], "status": 200, "lang": tag, "in_html": True, "direction": "rtl" if tag == "ar" else "ltr",
                 "title": f"{word} title", "h1": [f"{word} heading"], "description": f"{word} description",
                 "social": {"title": f"{word} heading", "description": f"{word} share", "locale": tag, "url": address[tag], "alt": f"{word} image"},
                 "data": [{"@graph": [{"inLanguage": tag, "mainEntity": [{"name": f"{word} question"}]}]}],
                 "canonical": [address[tag]], "alternates": [*map(list, address.items()), ["x-default", DEMO]],
                 "links": [{"href": href} for href in one["links"].values()], "lines": [f"{word} title", "Python", "English"],
-                "scan": {"state": "result", "summary": f"2 {word}s", "codes": sorted(held[tag]["parcel"])}, "none": {"state": "empty", "summary": f"{word} none"},
+                "scan": {"state": "result", "summary": after[tag], "codes": sorted(held[tag]["parcel"])}, "none": {"state": "empty", "summary": f"{word} none"},
                 "refused": {"state": "error", "summary": f"{word} refused {word} notes.png (QRS-001)"}, "copied": f"{word} copied 1",
                 "menu": {"reached": True, "links": [{"text": other["language"]["name"], "lang": name, "current": "page" if name == tag else None}
                                                     for name, other in texts.items()]},
@@ -311,6 +335,8 @@ def self_test_languages():
         ("english-line", lambda made: made[1]["lines"].append("scan title"), "fr: not translated: 'scan title'"),
         ("english-words", lambda made: [one["lines"].append("Scan the code of the box") for one in made], "fr: not translated: 'Scan the code"),
         ("english-lang", lambda made: made[2].update(lang="en"), "pt-BR: the page says its language is 'en'"),
+        ("mirrored", lambda made: made[1].update(direction="rtl"), "fr: the page is read rtl, not ltr"),
+        ("not-mirrored", lambda made: made[4].update(direction="ltr"), "ar: the page is read ltr, not rtl"),
         ("one-way-hreflang", lambda made: made[2]["alternates"].pop(1), "fr: hreflang goes one way: the page in pt-BR"),
         ("other-alternate", lambda made: made[0]["alternates"][1].__setitem__(1, address["pt-BR"]), "en: its alternate for fr is"),
         ("no-default", lambda made: made[1]["alternates"].pop(), "fr: x-default is not the English page"),
@@ -329,6 +355,7 @@ def self_test_languages():
         ("both-photos", lambda made: made[1]["fetched"].append("found/parcel-qr-code.webp"), "fr: it fetched"),
         ("no-photo", lambda made: made[2]["undrawn"].append(f"{DEMO}found/drink-ean13.webp"), "pt-BR: pictures did not load"),
         ("english-result", lambda made: made[1]["scan"].update(summary="2 scans"), "fr: after a scan it says"),
+        ("other-plural", lambda made: made[3]["scan"].update(summary="2 skans"), "pl: after a scan it says '2 skans', not '2 skany'"),
         ("english-none", lambda made: made[1]["none"].update(summary="scan none"), "fr: without a code it says"),
         ("english-refusal", lambda made: made[1]["refused"].update(summary="scan refused"), "fr: it refuses a file with"),
         ("english-copy", lambda made: made[1].update(copied="scan copied 1"), "fr: after a copy it says"),

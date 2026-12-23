@@ -13,16 +13,20 @@
 // `links` or addresses.json, `text` is code and {name} is filled in by the page.
 //
 // The build stops when a language lacks a text of texts/en.json or holds one that the page does not
-// use, when a text and its translation do not hold the same {names}, and when a link to QR Code AI
-// leads to another language. To add a language, add its file and its name to LANGUAGES.
+// use, when a text and its translation do not hold the same {names}, when a number lacks one of the
+// plural forms of its language, and when a link to QR Code AI leads to another language. To add a
+// language, add its file and its name to LANGUAGES.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const LANGUAGES = ['en', 'fr', 'de', 'es', 'pt-BR', 'it', 'ja'];
+// In the order of the menu: by name, the languages of the Latin alphabet first. English is the model.
+const LANGUAGES = ['en', 'id', 'de', 'es', 'fr', 'it', 'pt-BR', 'vi', 'tr', 'ja'];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.
 const NINE = ['home', 'qr_scanner', 'bc_scanner', 'qr_app', 'bc_app', 'qr_create', 'bc_create', 'qr_guides', 'bc_guides'];
 const PLURAL = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
+// The languages written from right to left. The style sheet mirrors their page.
+const RIGHT_TO_LEFT = new Set(['ar', 'fa', 'he', 'ur']);
 
 const isObject = (value) => value !== null && typeof value === 'object';
 const isPlural = (value) => isObject(value) && !Array.isArray(value) && 'other' in value
@@ -38,6 +42,16 @@ function leaves(value, path = '', found = new Map()) {
   return found;
 }
 
+// The plural forms that a language uses for the numbers of the page, each with how many of these
+// numbers take it. `many` is for millions in French, Spanish, Italian and Portuguese, which leave it
+// out, and for 5 codes in Polish and Russian. `other` is always there: the page falls back on it.
+function pluralForms(tag) {
+  const rules = new Intl.PluralRules(tag);
+  const forms = new Map([['other', 0]]);
+  for (let count = 0; count < 1000; count += 1) forms.set(rules.select(count), (forms.get(rules.select(count)) ?? 0) + 1);
+  return forms;
+}
+
 // What is wrong with the texts of one language, next to the English ones. The cards of links are
 // its own: the site does not have the same pages in every language.
 function problemsOf(texts, english) {
@@ -46,10 +60,12 @@ function problemsOf(texts, english) {
   const compare = (one, other, path) => {
     if (path === 'more.cards' || path === 'links') return;
     if (isPlural(other)) {
-      // `many` is for millions in French, Spanish, Italian and Portuguese: the page says `other`.
-      const forms = new Intl.PluralRules(tag).resolvedOptions().pluralCategories.filter((form) => form !== 'many');
-      if (!isPlural(one) || Object.keys(one).sort().join() !== [...forms].sort().join()) problems.push(`${path} must hold the plural forms ${forms.join(', ')}`);
-      else for (const form of forms) if (names(one[form]) !== names(other.other)) problems.push(`${path}.${form} must hold ${names(other.other)}`);
+      const forms = pluralForms(tag);
+      if (!isPlural(one) || Object.keys(one).sort().join() !== [...forms.keys()].sort().join()) { problems.push(`${path} must hold the plural forms ${[...forms.keys()].join(', ')}`); return; }
+      for (const [form, count] of forms) {
+        // A form for one number alone can say it in words, as Arabic does for one and two.
+        if (names(one[form]) !== names(other.other) && !(count === 1 && names(one[form]) === '')) problems.push(`${path}.${form} must hold ${names(other.other)}`);
+      }
       return;
     }
     if (isObject(other)) {
@@ -188,7 +204,8 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
     return `${text('ask.prompt')} ${[addressOf(language), addresses.page_source, ...pages].join(' ')}`;
   };
 
-  const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language) };
+  const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language),
+    'page.direction': RIGHT_TO_LEFT.has(language.tag.split('-')[0]) ? 'rtl' : 'ltr' };
   const filled = template
     .replace(/\{\{> ([\w-]+)\}\}/g, (_, name) => blocks[name]())
     // {{next.scan name=pictures.parcel.name}} puts another text in place of {name}.

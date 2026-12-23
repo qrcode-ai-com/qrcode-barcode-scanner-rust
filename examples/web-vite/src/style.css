@@ -36,7 +36,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
 body {
   margin: 0; background: var(--page); color: var(--ink);
-  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, var(--letters, sans-serif);
 }
 h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -46,6 +46,25 @@ h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
 /* Japanese has no spaces: a heading breaks between two phrases, never inside a word. */
 :lang(ja) :is(h1, h2, h3, summary) { word-break: auto-phrase; }
 :lang(ja) :is(h1, h2) { letter-spacing: -0.01em; }
+/* The letters that the fonts above may not hold, in the shapes of each language. */
+:root:lang(zh-TW) { --letters: "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif; }
+:root:lang(zh-CN) { --letters: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+:root:lang(ko) { --letters: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+:root:lang(th) { --letters: "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif; }
+:root:lang(ar) { --letters: "SF Arabic", "Noto Sans Arabic", sans-serif; }
+/* Korean breaks a line between two words. Letters that join, or that carry signs above and below,
+   keep their own space and a taller line. */
+:root:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
+:root:is(:lang(ko), :lang(zh)) :is(h1, h2, #headline) { letter-spacing: -0.01em; line-height: 1.2; }
+:root:is(:lang(ar), :lang(th)) :is(h1, h2, h3, summary, #headline, .drop-cue) { letter-spacing: 0; line-height: 1.4; }
+:root:lang(vi) :is(h1, h2, #headline) { letter-spacing: -0.015em; line-height: 1.22; }
+:root:is(:lang(ar), :lang(th), :lang(vi)) .picture { line-height: 1.6; }
+/* In a page read from right to left, code, addresses and decoded texts keep their own direction. */
+[dir="rtl"] :is(code, pre, .mono) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(.value, .fields dd) { unicode-bidi: plaintext; }
+[dir="rtl"] :is(.value, .fields dd, .facts dd, .ticket code, figcaption code) { text-align: right; }
+[dir="rtl"] .prompt { direction: rtl; }
+[dir="rtl"] .card.empty { scale: -1 1; }
 h3 { font-size: 1.0625rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.008em; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -86,13 +105,18 @@ html, body { overflow-x: clip; }
   flex: none; min-height: 2.75rem; padding: 0.25rem 1rem; border: 1px solid var(--control); border-radius: 0.875rem;
   background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
 }
-.menu-button { margin-left: auto; }
+.menu-button { margin-inline-start: auto; }
 .language-button { display: flex; align-items: center; gap: 0.5rem; }
 .menu-button:hover, .language-button:hover { border-color: var(--ink); }
 .language-button svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
 #menu:popover-open, #languages:popover-open {
-  position: fixed; inset: 4.25rem max(var(--gutter), 50vw - 45rem + var(--gutter)) auto auto; display: grid; min-width: 15rem; margin: 0; padding: 0.5rem;
+  position: fixed; inset-block: 4.25rem auto; inset-inline: auto max(var(--gutter), 50vw - 45rem + var(--gutter)); display: grid; min-width: 15rem; margin: 0; padding: 0.5rem;
   border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); box-shadow: var(--shade);
+}
+/* Many names: side by side, and a window too low for them scrolls the menu alone. */
+#languages:popover-open {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem; width: min(36rem, 100vw - 2 * var(--gutter));
+  max-height: calc(100dvh - 5.25rem); overflow-y: auto; overscroll-behavior: contain;
 }
 :is(#menu, #languages):popover-open a { padding: 0.6875rem 0.875rem; border-radius: 0.75rem; }
 :is(#menu, #languages):popover-open a:hover { background: var(--inset); }
@@ -243,7 +267,7 @@ html, body { overflow-x: clip; }
 .next ul { margin-top: 0.5rem; }
 .next li { padding: 0.625rem 0; border-top: 1px solid var(--line); }
 .next li:first-child { border-top: 0; }
-.next .button { margin: 0.5rem 0.5rem 0 0; }
+.next .button { margin-block-start: 0.5rem; margin-inline-end: 0.5rem; }
 .quality { display: grid; gap: 0.25rem; margin-top: 0.875rem; padding-top: 0.75rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9375rem; }
 meter { width: 100%; height: 0.5rem; border: 0; border-radius: 1rem; background: var(--inset); }
 meter::-webkit-meter-bar { height: 0.5rem; border: 0; border-radius: 1rem; background: var(--inset); }
@@ -252,7 +276,7 @@ meter::-moz-meter-bar { border-radius: 1rem; background: var(--turquoise); }
 
 .profile { display: grid; gap: 0.375rem; margin-top: 1.125rem; }
 fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
-legend { float: left; padding: 0; font-weight: 650; }
+legend { float: left; float: inline-start; padding: 0; font-weight: 650; }
 .segments { display: inline-flex; padding: 3px; border-radius: 0.875rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--control); }
 .segments label { position: relative; cursor: pointer; }
 .segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -274,7 +298,7 @@ summary::marker { color: var(--soft); }
   font-size: 0.8125rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
 }
 table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; font-size: 0.9375rem; }
-th, td { padding: 0.5625rem 0.75rem 0.5625rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, td { padding-block: 0.5625rem; padding-inline: 0 0.75rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 tbody tr:last-child > * { border-bottom: 0; }
 thead th { color: var(--soft); font-weight: 550; }
 td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -343,7 +367,7 @@ td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .code pre { padding: 0.375rem 1.25rem 1.125rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; }
 .code pre code { font-size: 1em; overflow-wrap: normal; }
 .code i { color: #b79bff; font-style: normal; } .code b { color: #6fe3da; font-weight: 400; }
-.code p { display: flex; align-items: center; justify-content: space-between; max-width: none; padding: 0.5rem 0.5rem 0 1.25rem; color: #aeb4dc; font-size: 0.875rem; }
+.code p { display: flex; align-items: center; justify-content: space-between; max-width: none; padding-block: 0.5rem 0; padding-inline: 1.25rem 0.5rem; color: #aeb4dc; font-size: 0.875rem; }
 .code .button { min-height: 2.5rem; padding: 0.25rem 0.875rem; border-color: #6b7092; border-radius: 0.75rem; background: #20233f; color: #ffffff; font-size: 0.9375rem; }
 .code .button:hover { border-color: #ffffff; }
 .runtimes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 1.5rem; }
@@ -396,6 +420,8 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .site { gap: 0.5rem; padding-block: 0.625rem; }
   /* A phone has room for the globe alone: its name stays for a screen reader. */
   .language-button { width: 2.75rem; justify-content: center; padding: 0; }
+  #languages:popover-open { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #languages a { padding-inline: 0.625rem; }
   .language-button span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* One row to swipe: the picture, the button and the first card share the window. */
   .gallery {
@@ -441,7 +467,7 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   :root { --gutter: 1.5rem; --stage: min(max(20rem, 100svh - 19.5rem), (min(100vw, 90rem) - 26.75rem) / 1.5); }
   .intro { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; padding-block: 1rem 1.25rem; }
   .intro h1 { flex: none; }
-  .intro p { margin: 0; text-align: right; text-wrap: balance; }
+  .intro p { margin: 0; text-align: end; text-wrap: balance; }
   .scanner {
     grid-template: "stage choose" auto "stage result" auto "gallery result" auto ". result" 1fr "more more" auto / calc(var(--stage) * 1.5) minmax(0, 1fr);
     gap: 0.875rem 1.75rem;
