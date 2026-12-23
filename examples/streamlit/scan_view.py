@@ -1,21 +1,19 @@
 """What the Streamlit app shows for one image: the engine's report, each code in words, the marked image.
 
-Kept apart from the page so it can be read and tested without Streamlit.
+Kept apart from the page so it can be read and tested without Streamlit. The words come from the
+file of the page's language in texts/; the names below are the ones those files must hold.
 """
 import io
 import math
 import pathlib
+import re
 import urllib.request
 from typing import NamedTuple
 
 import qrcode_barcode_scanner as scanner
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 
-PROFILES = {
-    "fast": "Fast: made for uploads, with a reduced quality score",
-    "frame": "Frame: made for camera frames, with no quality score",
-    "full": "Full: the deepest search and the full quality score",
-}
+PROFILES = ("fast", "frame", "full")
 MAX_BYTES = 8 * 1024 * 1024
 MAX_DIMENSION = 4096
 MAX_PIXELS = 16_000_000
@@ -30,9 +28,12 @@ ASSETS_URL = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-sca
 class Sample(NamedTuple):
     """One of the repository's pictures: NAME.jpg to scan, NAME-thumb.webp to choose it."""
     name: str
-    alt: str
-    holds: str
     folder: str = "scenes"
+    translated: bool = False  # its words exist in each language, in a folder of its own
+
+    def place(self, language: str) -> str:
+        """The folder that holds the picture for a page in LANGUAGE."""
+        return f"{self.folder}/{language}" if self.translated and language != "en" else self.folder
 
     @property
     def file(self) -> str:
@@ -43,46 +44,21 @@ class Sample(NamedTuple):
         return f"{self.name}-thumb.webp"
 
 
-# label: the scene. Together they show five formats: QR Code, Code 128, EAN-13, Aztec, Data Matrix.
-# The last one holds no code, so a visitor also sees that answer.
-SAMPLES = {
-    "Parcel": Sample("parcel", "A yellow parcel of lemons with a QR code and a Code 128 barcode on its label",
-                     "A shipping label with two codes: a QR code and a Code 128 barcode."),
-    "Concert": Sample("concert", "A concert poster at night with a QR code for the tickets",
-                      "A poster with a dotted QR code, photographed at night."),
-    "Drink can": Sample("drink", "A can of blood orange soda with an EAN-13 barcode, among ice and fruit",
-                        "An EAN-13, the barcode on a retail product, on a curved can."),
-    "Café menu": Sample("cafe", "An orange menu card with a QR code on a café table, beside a cup of coffee",
-                        "A menu card with a QR code that holds a link."),
-    "Boarding": Sample("boarding", "A boarding pass with an Aztec code on a red passport cover",
-                       "An Aztec code, the format that many boarding passes carry."),
-    "Skincare": Sample("skincare", "A pink skincare box with a small GS1 Data Matrix, beside a tube and a jar",
-                       "A GS1 Data Matrix with a product number and a batch."),
-    "Museum": Sample("museum", "A museum wall label with a QR code that carries a logo in its centre",
-                     "A QR code with a logo over its centre. Error correction gives the covered part back."),
-    "Market": Sample("market", "A market table with five codes on tags, a price label and a receipt",
-                     "Five codes in five formats, read in one scan."),
-    "No code": Sample("coffee-without-code",
-                      "A flat white and a croissant on a sunny café table, with no code in the picture",
-                      "No code in this one: the scan ends and finds nothing.", "readme/objects"),
-}
+# Together they show five formats: QR Code, Code 128, EAN-13, Aztec, Data Matrix. The last one holds no
+# code, so a visitor also sees that answer.
+SAMPLES = {item.name: item for item in (
+    Sample("parcel", translated=True), Sample("concert", translated=True), Sample("drink"),
+    Sample("cafe", translated=True), Sample("boarding"), Sample("skincare"), Sample("museum"),
+    Sample("market", translated=True), Sample("coffee-without-code", "readme/objects"))}
 
+# The names that every language writes the same way. The file of a language names the others.
 FORMATS = {
-    "qr_code": "QR Code", "micro_qr_code": "Micro QR", "rectangular_micro_qr_code": "rMQR",
     "data_matrix": "Data Matrix", "aztec": "Aztec", "pdf417": "PDF417", "maxi_code": "MaxiCode",
-    "ean13": "EAN-13", "ean8": "EAN-8", "upc_a": "UPC-A", "upc_e": "UPC-E",
-    "code128": "Code 128", "code39": "Code 39", "code93": "Code 93", "codabar": "Codabar", "itf": "ITF",
-    "data_bar": "GS1 DataBar", "data_bar_limited": "GS1 DataBar Limited",
+    "upc_a": "UPC-A", "upc_e": "UPC-E", "code128": "Code 128", "code39": "Code 39", "code93": "Code 93",
+    "itf": "ITF", "data_bar": "GS1 DataBar", "data_bar_limited": "GS1 DataBar Limited",
     "data_bar_expanded": "GS1 DataBar Expanded", "telepen": "Telepen",
 }
-KINDS = {
-    "url": "Link", "wifi": "Wi-Fi network", "gs1": "Product data", "gs1_digital_link": "GS1 Digital Link",
-    "email": "Email", "sms": "Text message", "tel": "Phone number", "geo": "Place", "me_card": "Contact",
-    "v_card": "Contact", "v_event": "Event", "crypto": "Payment address", "text": "Text",
-}
-# The GS1 application identifiers a product label carries most often.
-GS1_NAMES = {"01": "Product number (GTIN)", "10": "Batch", "11": "Production date", "15": "Best before",
-             "17": "Expiry date", "21": "Serial number"}
+WIFI_FIELDS = ("ssid", "password", "security")
 
 
 def sample(file: str, folder: str = "scenes") -> bytes:
@@ -108,26 +84,35 @@ def scan(data: bytes, profile: str = "fast", budget_ms: int | None = None) -> di
 
 
 def rows(report: dict) -> list[dict]:
-    """One table row per code: its format, its text and its payload kind."""
-    return [{"Format": row["symbology"], "Text": row["content"]["text"],
-             "Kind": (row.get("payload") or {}).get("kind", "text")} for row in report["detections"]]
+    """One row per code: its format, its text and its payload kind, under the engine's names."""
+    return [{"format": row["symbology"], "text": row["content"]["text"],
+             "kind": (row.get("payload") or {}).get("kind", "text")} for row in report["detections"]]
 
 
-def title(row: dict) -> str:
-    """The format and the kind of content of one table row, in words: `QR Code · Link`."""
-    return f"{FORMATS.get(row['Format'], row['Format'])} · {KINDS.get(row['Kind'], 'Text')}"
+def names(row: dict, words: dict) -> tuple[str, str]:
+    """The format and the kind of content of one row, in WORDS, the texts of a language."""
+    return (words["formats"].get(row["format"]) or FORMATS.get(row["format"], row["format"]),
+            words["kinds"].get(row["kind"], words["kinds"]["text"]))
 
 
-def fields(detection: dict) -> list[tuple[str, str]]:
+def fields(detection: dict, words: dict) -> list[tuple[str, str]]:
     """The fields the engine decoded from a Wi-Fi or a GS1 payload; [] for the others."""
     payload = detection.get("payload") or {}
     if payload.get("kind") == "wifi":
-        named = (("Network", "ssid"), ("Password", "password"), ("Security", "security"))
-        return [(label, str(payload[key])) for label, key in named if payload.get(key)]
+        return [(words["fields"][key], str(payload[key])) for key in WIFI_FIELDS if payload.get(key)]
     if payload.get("kind") == "gs1":
-        return [(GS1_NAMES.get(element["ai"], f"GS1 ({element['ai']})"), element["value"])
+        # The texts name the application identifiers a product label carries most often.
+        return [(words["fields"].get(element["ai"], f"GS1 ({element['ai']})"), element["value"])
                 for element in payload.get("elements") or []]
     return []
+
+
+def refusal(error: ValueError) -> tuple[str, str]:
+    """Why an image was refused, as the key of its text, and the engine's code, such as QRS-001."""
+    found = re.search(r"QRS-\d{3}", str(error))
+    code = found[0] if found else ""
+    return {"QRS-001": "error_no_image", "QRS-002": "error_dimensions", "QRS-003": "error_dimensions"}.get(
+        code, "error_other"), code
 
 
 # --- the marks -----------------------------------------------------------------------------------

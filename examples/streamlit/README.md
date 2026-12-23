@@ -22,6 +22,18 @@ A small Streamlit app that reads every QR code and barcode in an image. Take the
 
 The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label, a market table and a coffee without any code. Run it on your machine to scan your own images.
 
+## In your language
+
+| Language | Address |
+| --- | --- |
+| English | <https://qrcode-barcode-scanner.streamlit.app/?lang=en> |
+| Français | <https://qrcode-barcode-scanner.streamlit.app/?lang=fr> |
+| 日本語 | <https://qrcode-barcode-scanner.streamlit.app/?lang=ja> |
+
+Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.
+
+Each language has its own parcel, concert poster, menu card and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The five other pictures are the same everywhere, and the page says in its language what each one is.
+
 ## Run it on your machine
 
 You need Python 3.11 or later. From the root of a clone of the repository:
@@ -89,10 +101,13 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | --- | --- |
 | [`streamlit_app.py`](streamlit_app.py) | The page |
 | [`scan_view.py`](scan_view.py) | The scan with its limits, the samples, the decoded fields and the marked image. It does not import Streamlit, so you can reuse it. |
-| [`page_content.py`](page_content.py) | The links and pictures under the scanner |
+| [`texts/`](texts/) | Every word of the page and its links, one file for each language, with the same keys |
+| [`page_content.py`](page_content.py) | The list of languages, the pictures under the scanner and the assistants of Ask AI |
 | [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 
-The tests drive the page as a visitor would:
+To change a sentence, edit it in each file of `texts/`. To add a language, copy `texts/en.json` under the name of the language, such as `nl.json`, translate it, then add its name to `LANGUAGES` and its banner to `BANNERS` in `page_content.py`. Its four translated pictures go in `docs/assets/scenes/nl/`. The tests name each text that is missing, unused or still in English, and each link that leads to another language.
+
+The tests drive the page as a visitor would, in every language:
 
 ```sh
 .venv/bin/python -m pip install -r examples/streamlit/tests/requirements.txt

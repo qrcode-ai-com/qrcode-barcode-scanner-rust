@@ -1,0 +1,186 @@
+{
+  "tab_title": "QRコード読み取り・バーコードリーダー｜Pythonデモ",
+  "menu": "言語",
+  "title": "QRコード読み取り・バーコードリーダー",
+  "intro": "画像に写っているQRコードとバーコードをすべて読み取り、中の文字列をそのまま表示します。オープンソースのスキャナーのPythonデモです。{pick}",
+  "pick": "写真を選んで、コードの中身を確かめてください。",
+  "pick_or_upload": "写真を選んで、コードの中身を確かめてください。お手元の画像もアップロードできます。",
+  "samples": {
+    "parcel": {
+      "label": "荷物",
+      "alt": "送り状にQRコードとCode 128のバーコードが付いた、レモンの黄色い箱",
+      "holds": "QRコードとCode 128のバーコードが1つずつ付いた送り状です。"
+    },
+    "concert": {
+      "label": "ライブ",
+      "alt": "チケット用のQRコードが付いた、夜のライブポスター",
+      "holds": "夜に撮影したライブのポスターです。QRコードは丸みのあるデザインです。"
+    },
+    "drink": {
+      "label": "飲み物の缶",
+      "alt": "氷と果物に囲まれた、EAN-13のバーコード付きのブラッドオレンジソーダの缶",
+      "holds": "ブラッドオレンジソーダの缶です。店頭の商品に付いているバーコード、EAN-13（JAN）が曲面に印刷されています。"
+    },
+    "cafe": {
+      "label": "カフェ",
+      "alt": "カフェのテーブルに立つ、QRコード付きのオレンジ色のメニューカードと、カフェラテ",
+      "holds": "カフェのメニューカードです。QRコードにはリンクが入っています。"
+    },
+    "boarding": {
+      "label": "搭乗券",
+      "alt": "赤いパスポートケースの上に置かれた、Aztecコード付きの搭乗券",
+      "holds": "飛行機の搭乗券です。多くの搭乗券に使われているAztecコードが付いています。"
+    },
+    "skincare": {
+      "label": "コスメ",
+      "alt": "小さなGS1 DataMatrixが付いたピンク色のクリームの箱と、チューブとジャー",
+      "holds": "シャクヤクのクリームの箱です。GS1 DataMatrixに、商品番号とロット番号が入っています。"
+    },
+    "museum": {
+      "label": "美術館",
+      "alt": "中央にロゴを入れたQRコードが付いた、美術館の解説パネル",
+      "holds": "作品の解説パネルです。QRコードの中央はロゴで隠れていますが、誤り訂正の働きで読み取れます。"
+    },
+    "market": {
+      "label": "市場",
+      "alt": "札、値札、レシートに5つのコードが並ぶ市場の台",
+      "holds": "種類の違う5つのコードを、一度の読み取りで取り出します。"
+    },
+    "coffee-without-code": {
+      "label": "コードなし",
+      "alt": "日の当たるカフェのテーブルに置かれたコーヒーとクロワッサン。コードは写っていない",
+      "holds": "コードが写っていない写真です。何も見つからないまま、読み取りが終わります。"
+    }
+  },
+  "upload": "画像をアップロード",
+  "upload_label": "PNG、JPEG、WebP、GIFの画像",
+  "upload_browse": "ファイルを選ぶ",
+  "upload_limit": "{megabytes}MBまで",
+  "upload_refused": "このファイルは受け付けられませんでした。{megabytes}MBまでのPNG、JPEG、WebP、GIFの画像を選んでください。",
+  "upload_wait": "読み取る画像を選んでください。",
+  "reading": "コードを読み取っています…",
+  "sample_name": "「{label}」",
+  "found_one": "{name}から{count}個のコードを読み取りました。",
+  "found_many": "{name}から{count}個のコードを読み取りました。",
+  "nothing": "この画像からは、QRコードもバーコードも見つかりませんでした。",
+  "nothing_help": "コードが写っているのに見つからないときは、[よくある質問](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#よくある質問)で、読み取れない原因と写真の撮り直し方を確認できます。",
+  "cut": "制限時間になったため、読み取りを途中で止めました。見つかっていないコードがあるかもしれません。「{options}」で制限時間を延ばしてください。",
+  "error_no_image": "このファイルは、読み取れる画像ではありません。PNG、JPEG、WebP、GIFのファイルを選んでください。",
+  "error_dimensions": "この画像は大きすぎます。読み取れるのは、一辺{side}ピクセル、全体で{megapixels}メガピクセルまでです。",
+  "error_other": "この画像は読み取れませんでした。",
+  "marked_alt": "アップロードした画像。見つかったコードに枠と番号が付いている",
+  "marked_caption": "見つかったコードに、それぞれ印を付けています。",
+  "no_preview": "この画像はここに表示できませんが、下のレポートはすべてそろっています。",
+  "formats": {
+    "qr_code": "QRコード",
+    "micro_qr_code": "マイクロQRコード",
+    "rectangular_micro_qr_code": "rMQRコード",
+    "ean13": "EAN-13（JAN）",
+    "ean8": "EAN-8（JAN短縮）",
+    "codabar": "Codabar（NW-7）"
+  },
+  "kinds": {
+    "url": "リンク",
+    "wifi": "Wi-Fi",
+    "gs1": "商品データ",
+    "gs1_digital_link": "GS1デジタルリンク",
+    "email": "メール",
+    "sms": "ショートメッセージ",
+    "tel": "電話番号",
+    "geo": "場所",
+    "me_card": "連絡先",
+    "v_card": "連絡先",
+    "v_event": "予定",
+    "crypto": "支払い先アドレス",
+    "text": "テキスト"
+  },
+  "fields": {
+    "ssid": "ネットワーク名",
+    "password": "パスワード",
+    "security": "セキュリティ",
+    "01": "商品番号（GTIN）",
+    "10": "ロット番号",
+    "11": "製造日",
+    "15": "賞味期限",
+    "17": "有効期限",
+    "21": "シリアル番号"
+  },
+  "field": "{name}：{value}",
+  "column_format": "種類",
+  "column_text": "文字列",
+  "tab_code": "Pythonコード",
+  "tab_report": "レポート（JSON）",
+  "tab_options": "設定",
+  "code_intro": "`pip install qrcode-barcode-scanner`のあと、次のコードで同じ読み取りができます。",
+  "report_wait": "読み取りが終わると、ここにレポートが表示されます。",
+  "report_download": "レポートをダウンロード（JSON）",
+  "profile": "プロファイル",
+  "profiles": {
+    "fast": {
+      "label": "高速（fast）",
+      "help": "アップロードした画像向けです。品質の点数は、一部の項目だけで付けます。"
+    },
+    "frame": {
+      "label": "カメラ（frame）",
+      "help": "カメラの映像向けです。品質の点数は付けません。"
+    },
+    "full": {
+      "label": "詳細（full）",
+      "help": "時間をかけて探し、品質の点数もすべての項目で付けます。"
+    }
+  },
+  "budget": "制限時間（ミリ秒）",
+  "budget_help": "0にすると、最後まで読み取ります。",
+  "samples_only": "このページで読み取れるのは、用意した写真だけです。お手元の画像は、オンラインの[QRコード読み取り](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)か[バーコード読み取り](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)で読み取れます。[このアプリをお使いのパソコンで動かす](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)こともできます（英語）。",
+  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) {version}は、このページを配信しているサーバーで動いています。画像はメモリ上で読み取り、このアプリは何も保存しません。Streamlit Community Cloudでは、米国にあるStreamlitのサーバーで動き、Streamlitがページの利用統計を記録します。",
+  "banner_alt": "Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応",
+  "links_title": "カメラで読み取る、試すためのコードを作る",
+  "links_camera": "カメラで読み取るときは、ブラウザで[QRコードスキャナー](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)か[バーコードスキャナー](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)を開いてください。スマートフォンには、[QRコード読み取りアプリ](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)と[バーコード読み取りアプリ](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)があります。",
+  "links_make": "中身のわかっているコードで試したいときは、[QRコードを作成](https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)するか、[バーコードを作成](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)して、ここで読み取った文字列と比べてください。QRコードにはリンク、Wi-Fi、連絡先を、バーコードにはEAN-13（JAN）やCode 128を選べます。",
+  "links_more": "ご自分のサイトやプログラムに読み取り機能を組み込む方法は、[QRコード読み取りの導入ガイド](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)と[バーコード読み取りの導入ガイド](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)にまとめています。このスキャナーと各ツールは、[QR Code AI](https://qrcode-ai.com/ja-JP)が作っています。",
+  "ask_title": "AIに質問する",
+  "ask_note": "ChatGPT、Claude、Grok、Perplexityは、このアプリについての質問が入った状態で開きます。Gemini、Copilot、DeepSeek、Meta AI、Qwenでは、下の質問文を貼り付けてください。ログインが必要な場合があります。回答の内容は、ドキュメントで確かめてください。",
+  "ask_open": "質問文をコピーする",
+  "prompt": "このStreamlitアプリを自分のパソコンで動かし、自分の画像を読み取れるようにするには、どうすればよいですか。QR Code AIのオープンソースのスキャナー、QR Code & Barcode ScannerのPythonデモです。背景（出典で確認してください）：画像に写っているQRコードとバーコードをすべて読み取り、位置を印で示し、レポート全体を表示するアプリです。画像はサーバーのメモリ上で読み取り、保存しません。まず下の公開ページを読み、出典として示してください。開けないページや確認できない事実は、そう書いてください。動作する最短の例と表示される結果、続いて制限とライセンスを教えてください。インストールのコマンド、測定結果、比較を作り出さないでください。日本語で答えてください。公開ページ： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md https://qrcode-ai.com/ja-JP/qrコード読み取り https://qrcode-ai.com/ja-JP/バーコード読み取り",
+  "steps_title": "しくみ",
+  "steps": [
+    {
+      "title": "パッケージを入れる",
+      "text": "`pip install qrcode-barcode-scanner`で、Pythonのプログラムにエンジンを追加します。"
+    },
+    {
+      "title": "画像を渡す",
+      "text": "ファイルは`scan()`に、カメラの映像は`scan_frame()`に渡します。"
+    },
+    {
+      "title": "レポートを受け取る",
+      "text": "コードごとに、種類、正確な文字列、画像の中の位置がわかります。"
+    }
+  ],
+  "steps_text": "このアプリは、サーバーのPythonプロセスで動くエンジンに画像を渡し、返ってきたレポートをもとに印を描いています。",
+  "returns_title": "読み取りの結果",
+  "returns_text": "1枚の写真につき、レポートは1つです。コードごとに、種類、正確な文字列、エンジンが測った位置が入っています。",
+  "formats_title": "対応するコードの種類",
+  "families": {
+    "qr": {
+      "label": "QRコード",
+      "text": "QRコード、マイクロQRコード、rMQRコード"
+    },
+    "matrix": {
+      "label": "そのほかの\u200b二次元コード",
+      "text": "Data Matrix、Aztec、PDF417、MaxiCode"
+    },
+    "retail": {
+      "label": "商品のバーコード",
+      "text": "EAN-13（JAN）、EAN-8（JAN短縮）、UPC-A、UPC-E"
+    },
+    "linear": {
+      "label": "そのほかの\u200bバーコード",
+      "text": "Code 128、Code 39、Code 93、Codabar（NW-7）、ITF、GS1 DataBar、GS1 DataBar Limited、GS1 DataBar Expanded、Telepen"
+    }
+  },
+  "formats_text": "1枚の画像に種類の違うコードが混ざっていても、まとめて1つのレポートで返します。読み取りにくい条件は、[対応するコードの種類](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#対応するコードの種類)の説明をご覧ください。",
+  "runtimes_title": "ほかの言語でも同じエンジン",
+  "runtimes_text": "Rust、Node.js、ブラウザ、Pythonのパッケージには、エンジンが入っています。GoとPHPのパッケージはデコーダーを持たず、`qrscan`を起動して、そのレポートを返します。それぞれのインストール方法は、[スキャナーの日本語の説明](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md)にあります。",
+  "thousands": ","
+}
