@@ -1,0 +1,16 @@
+{
+  "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "اقرأ رموز QR والرموز الشريطية في الصور بمحرّك QR Code AI المفتوح المصدر، على الـ worker الخاص بك.",
+  "Scan Image": "مسح صورة",
+  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "يقرأ جميع رموز QR والرموز الشريطية في ملف صورة، على الـ worker، من دون أي اتصال بالشبكة.",
+  "Image": "الصورة",
+  "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "ملف PNG أو JPEG أو WebP أو GIF، بحد أقصى 8 ميبيبايت و4096 بكسل لكل ضلع.",
+  "Profile": "وضع المسح",
+  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "تقرأ كل الأوضاع جميع الرموز. الوضع «سريع»، وهو الافتراضي، يعطي أيضًا تقييم QR مختصرًا. الوضع «دقيق» يعطي تقييم QR الكامل ويستغرق وقتًا أطول. الوضع «الأسرع» لا يعطي تقييمًا.",
+  "Fast: decode and give a reduced QR score (default)": "سريع: قراءة مع تقييم QR مختصر (افتراضي)",
+  "Frame: decode without scoring": "الأسرع: قراءة من دون تقييم",
+  "Full: decode and give the full QR score": "دقيق: قراءة مع تقييم QR الكامل",
+  "Budget (ms)": "الحد الزمني (مللي ثانية)",
+  "How long the scan may take, from 0 to 60000. Empty means 60000. 0 removes the limit: use it only for images you trust.": "المدة المسموح بها للمسح، من 0 إلى 60000. الحقل الفارغ يعني 60000. القيمة 0 تلغي الحد: استخدمها فقط للصور التي تثق بها.",
+  "Include the full report": "تضمين التقرير الكامل",
+  "Adds the complete engine report: positions, scores, hints, trace and versions.": "يضيف تقرير المحرّك الكامل: المواضع والتقييمات والإرشادات وسجل المعالجة والإصدارات."
+}

@@ -132,6 +132,20 @@ export class PluginSettingTab {
   constructor(app, plugin) { this.app = app; this.plugin = plugin; this.containerEl = new FakeElement('div'); }
 }
 
+/** The app the plugin runs in: its language, and whether it has getLanguage() (Obsidian 1.8.7). */
+export const host = { language: 'en', version: '1.15.1' };
+
+export function requireApiVersion(version) {
+  const [wanted, has] = [version, host.version].map((text) => text.split('.').map(Number));
+  const differs = wanted.findIndex((part, index) => part !== has[index]);
+  return differs < 0 || has[differs] > wanted[differs];
+}
+
+export function getLanguage() {
+  if (!requireApiVersion('1.8.7')) throw new TypeError('getLanguage is not a function');
+  return host.language;
+}
+
 export const Platform = { isMobile: false, isDesktopApp: true };
 
 /** An editor over LINES with the cursor at the end of line CURSOR_LINE. */
@@ -209,4 +223,5 @@ export function createMenu() {
 export function reset() {
   Notice.shown = [];
   Modal.opened = [];
+  Object.assign(host, { language: 'en', version: '1.15.1' });
 }

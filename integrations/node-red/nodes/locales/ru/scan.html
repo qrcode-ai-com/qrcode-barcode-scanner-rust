@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>Читает QR-коды и штрихкоды на изображении, на этом компьютере, с помощью движка QR Code &amp; Barcode
+    Scanner.</p>
+
+  <h3>Вход</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">буфер | строка</span></dt>
+    <dd>Байты закодированного изображения (PNG, JPEG, WebP или GIF) либо путь к файлу изображения. Относительный путь
+      начинается от рабочего каталога Node-RED. Не более 8 МиБ и 4096 пикселей по каждой стороне.</dd>
+    <dt class="optional">profile <span class="property-type">строка</span></dt>
+    <dd>Заменяет настроенный профиль: <code>fast</code>, <code>frame</code> или <code>full</code>.</dd>
+    <dt class="optional">budgetMs <span class="property-type">число</span></dt>
+    <dd>Сколько времени можно потратить на это изображение, от 0 до 60000 миллисекунд. По умолчанию 60000. Значение 0
+      снимает ограничение: используйте его только для изображений, которым доверяете.</dd>
+  </dl>
+
+  <h3>Выход</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">объект</span></dt>
+    <dd>Полный отчёт сканера без изменений: найденные коды, оценки, подсказки, трассировка и версии.</dd>
+    <dt>texts <span class="property-type">массив</span></dt>
+    <dd>Прочитанные тексты, по одному на код, в порядке отчёта. Для изображения без кода массив пуст.</dd>
+    <dt>codes <span class="property-type">массив</span></dt>
+    <dd>По одному объекту на код: <code>symbology</code>, <code>text</code>, точные байты в base64 в поле
+      <code>raw</code>, <code>charset</code> и разобранный <code>payload</code>.</dd>
+    <dt class="optional">scanWarning <span class="property-type">строка</span></dt>
+    <dd>Есть только тогда, когда сканирование остановлено по времени: какой-то код может быть пропущен. Возьмите
+      изображение поменьше или дайте сканированию больше времени. Статус узла при этом жёлтый.</dd>
+  </dl>
+
+  <h3>Подробности</h3>
+  <p>Движок работает в отдельном потоке, поэтому долгое сканирование не блокирует другие потоки. Прочитанные данные не
+    являются доверенными: узел никогда не открывает прочитанную ссылку. Повреждённое изображение, отсутствующий файл
+    или слишком большие входные данные вызывают ошибку, которую получает узел Catch, с кодом вроде
+    <code>QRS-001</code> или <code>QRSCAN_INPUT_LIMIT</code>. Если изображение занимает сканер более чем на 10 секунд
+    сверх лимита, сканирование прерывается с кодом <code>QRSCAN_TIMEOUT</code>, а следующее изображение читается как
+    обычно.</p>
+  <p>Профиль <code>fast</code>, используемый по умолчанию, читает коды и даёт сокращённую оценку QR. Профиль
+    <code>frame</code> читает без оценки и оставляет <code>payload.score</code> равным null. Чтобы измерить, насколько
+    хорошо читается QR-код, используйте <code>full</code>. Узел, сохранённый до версии 0.1.2, сохраняет профиль,
+    указанный в его потоке.</p>
+
+  <h3>Ссылки</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README и пример потока (на английском)</a></li>
+    <li><a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations">Руководства по сканеру QR-кодов</a></li>
+    <li><a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/integrations">Руководства по сканеру штрихкодов</a></li>
+  </ul>
+  <p>Чтобы проверить поток на известном значении, создайте изображение в
+    <a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4">генераторе
+    QR-кодов</a> или
+    <a href="https://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2">генераторе
+    штрихкодов</a>. Если узел не нашёл кода, откройте то же изображение в
+    онлайн-<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0">сканере
+    QR-кодов</a> или
+    <a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2">сканере
+    штрихкодов</a> либо прочитайте напечатанный код с помощью
+    <a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/app">приложения-сканера
+    QR-кодов</a> или
+    <a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/app">приложения-сканера
+    штрихкодов</a>. Узел и эти инструменты создаёт <a href="https://qrcode-ai.com/ru-RU">QR Code AI</a>.</p>
+</script>

@@ -13,7 +13,7 @@
 //
 // Both modes first type check the piece with its monorepo compiler settings (tsconfig.json here).
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { builtinModules, createRequire } from 'node:module';
 import { dirname, isAbsolute, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -202,6 +202,8 @@ published.dependencies = Object.fromEntries(bundled.external.map((dep) => {
 for (const key of ['devDependencies', 'peerDependencies', 'scripts', 'types', 'bundleDeps', 'bundleForkedEntries']) delete published[key];
 published.files = [BUNDLE_FILENAME, 'package.json', 'src/i18n', 'THIRD-PARTY-NOTICES.txt'];
 writeFileSync(join(out, 'package.json'), `${JSON.stringify(published, null, 2)}\n`);
+// The texts in the languages of Activepieces, which reads src/i18n/<locale>.json when it installs a piece.
+cpSync(join(piece, 'src', 'i18n'), join(out, 'src', 'i18n'), { recursive: true });
 // npm always ships the README and the LICENSE found at a package root.
 copyFileSync(join(piece, 'README.md'), join(out, 'README.md'));
 copyFileSync(join(piece, 'LICENSE'), join(out, 'LICENSE'));

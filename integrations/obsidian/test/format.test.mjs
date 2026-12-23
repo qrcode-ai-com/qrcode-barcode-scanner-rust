@@ -96,7 +96,7 @@ test('the result window shows decoded text as text and warns when the budget ran
   modal.onOpen();
   assert.equal(modal.contentEl.all('code')[0].text, '<b>bold</b>');
   assert.equal(modal.contentEl.all('p')[0].text,
-    'The fast profile ran out of time before the scan ended. Choose the full profile in the settings to search longer.');
+    'The Fast profile ran out of time before the scan ended. Choose Full in the settings to search longer.');
   modal.onClose();
   assert.deepEqual(modal.contentEl.children, []);
 });

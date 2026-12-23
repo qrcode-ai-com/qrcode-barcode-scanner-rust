@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "qr·바코드 스캔",
+    "label": {
+      "image": "이미지",
+      "profile": "프로필",
+      "budget": "제한(ms)"
+    },
+    "profile": {
+      "fast": "fast: 코드를 읽고 간단한 QR 점수를 제공(기본값)",
+      "frame": "frame: 점수 없이 코드만 읽음",
+      "full": "full: 코드를 읽고 전체 QR 점수를 제공"
+    }
+  }
+}
