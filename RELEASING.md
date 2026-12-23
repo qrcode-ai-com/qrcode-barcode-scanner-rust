@@ -2549,16 +2549,18 @@ exact artifacts are available; expiry is not authority to substitute a rebuild.
 ## HTTP service image
 
 `distribution/http` is a small HTTP service around the published npm package
-`@qrcode-ai-com/qrcode-barcode-scanner@0.14.0`: `POST /scan` answers with the
+`@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`: `POST /scan` answers with the
 engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 `cgr.dev/chainguard/node` (Wolfi, glibc), whose multi-platform index is pinned
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.0`
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.1`
 and its packages stay as published.
-Service 0.1.7 runs the engine 0.14.0, under
+Service 0.1.8 runs the engine 0.14.1, under
 `MIT AND Apache-2.0`, which is also its image's license label.
+Service 0.1.7 runs the engine 0.14.0, under
+the same license.
 Service 0.1.6 runs the engine 0.13.0, under
 the same license.
 Service 0.1.5 runs the MIT engine 0.12.3.
@@ -2576,7 +2578,9 @@ Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Service 0.1.7 is built on the index
+`scripts/http-service-release.py` together. Service 0.1.8 is built on the index
+`sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe`,
+`latest` on 23 December 2026, with Node.js 26.15.1; the image 0.1.7 was built on
 `sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094`,
 `latest` on 21 December 2026, with Node.js 26.15.1; the image 0.1.6 was built on
 `sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,
@@ -2611,11 +2615,15 @@ to a local registry and pulls them back, as the release does.
 On a pull request or a dispatch, nothing more runs. On a tag `http-v*`,
 `publish` runs in the protected environment `container-http`. It runs the gate
 first (`http-service-release.py gate`: the tag must be `http-v` and the service
-version, and the engine pin 0.14.0), downloads the images the consumers judged,
+version, and the engine pin 0.14.1), downloads the images the consumers judged,
 requires their sha256 and config digest to be the ones the consumers recorded,
-then pushes them as `0.1.7-amd64` and `0.1.7-arm64` and their index as `0.1.7`
+then pushes them as `0.1.8-amd64` and `0.1.8-arm64` and their index as `0.1.8`
 to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http` with the job's own
-`github.token`, and reads each back. It never rebuilds, never moves `latest`
+`github.token`, and reads each back. The index carries the images' own OCI labels
+as its annotations: GitHub shows the description of a multi-platform image from
+its index, never from its labels, so the package page of 0.1.7 and earlier has no
+description. `publish` refuses two images with different labels, or with no
+description of 1 to 512 characters. It never rebuilds, never moves `latest`
 and holds `contents: read` and `packages: write` only.
 `scripts/check-publish-guards.py` holds that job to this contract.
 
@@ -2630,16 +2638,21 @@ Both are in place: the environment `container-http` holds these rules, and
 1. Merge the change to `main`, with `http-service.yml` green on its pull
    request.
 2. Tag the merged commit and push the tag:
-   `git tag -a http-v0.1.7 <commit> -m 'HTTP service 0.1.7'`, then
-   `git push origin http-v0.1.7`.
+   `git tag -a http-v0.1.8 <commit> -m 'HTTP service 0.1.8'`, then
+   `git push origin http-v0.1.8`.
 3. Approve `publish` in the environment once the consumers are green. Its
    artifact `http-published` records the digests it pushed.
 4. A new GitHub package starts private: in the package settings of
    `qrcode-barcode-scanner-http`, link it to this repository and make it
    public.
-5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.7`
-   and compare its index digest with the receipt. Only then may a README name
-   the image as published.
+5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8`
+   and compare its index digest with the receipt, and read the description on the
+   package page. Only then may a README name the image as published.
+6. Merge the change that names it: the version and the index digest in
+   `distribution/http/README.md` and `distribution/README.md`, the version in the
+   Make app's `LISTING.md` and `README.md`, and the publication record below. Then
+   stage the satellite again from that commit of `main`
+   (`python3 scripts/stage-http-satellite.py stage`): the deploy hosts build it.
 
 **Published: 0.1.1, 24 November 2026.** The annotated tag `http-v0.1.1` is on
 `383aa3d6448678af30e78440b86df7ee623f76de`, the merge of pull request #232. Its
