@@ -147,7 +147,8 @@ def _tag_places(points: list, edge: float, size: tuple[int, int]) -> list[tuple[
         places = [(x + math.copysign(edge * 0.9, x - cx), y + math.copysign(edge * 0.9, y - cy)) for x, y in points[:4]]
     else:
         (ax, ay), (bx, by) = sorted(points)[0], sorted(points)[-1]
-        places = [(ax - edge * 0.9, ay), (bx + edge * 0.9, by)]
+        # Away from the end of the line: a barcode is read with the empty margin beside its last bar.
+        places = [(ax - edge * 1.6, ay), (bx + edge * 1.6, by)]
     return [(min(max(x, edge), size[0] - edge), min(max(y, edge), size[1] - edge)) for x, y in places]
 
 
@@ -170,8 +171,8 @@ def marked(data: bytes, report: dict) -> bytes:
     if scale < 1:
         image = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
     unit = max(2.0, min(image.size) / 140)
-    # The numbers sit outside the codes: a small image gets a white border to hold them.
-    border = round(unit * 9) if min(image.size) < 700 else 0
+    # The numbers sit outside the codes: a small image that has one gets a white border to hold them.
+    border = round(unit * 9) if report["detections"] and min(image.size) < 700 else 0
     if border:
         image = ImageOps.expand(image, border, "white")
     zoom = 2  # drawn at twice the size, then reduced: smooth edges

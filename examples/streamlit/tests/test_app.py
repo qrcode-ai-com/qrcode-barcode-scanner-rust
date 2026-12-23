@@ -203,6 +203,15 @@ def test_the_marked_image_still_holds_its_codes():
         assert texts[0] == texts[1], item.name
 
 
+def test_a_small_image_gets_a_white_border_for_its_numbers_only():
+    item = scan_view.SAMPLES["coffee-without-code"]
+    data = scan_view.sample(item.file, item.folder)
+    report = scan_view.scan(data, "fast", 0)
+    assert not report["detections"]
+    sizes = [Image.open(io.BytesIO(one)).size for one in (data, scan_view.marked(data, report))]
+    assert sizes[0] == sizes[1]
+
+
 def test_the_python_code_is_the_scan_the_page_made(tmp_path, monkeypatch, capsys):
     app = start()
     [code] = [element.value for element in app.code if element.value.startswith("import ")]

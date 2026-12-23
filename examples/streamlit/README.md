@@ -28,6 +28,10 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | --- | --- |
 | English | <https://qrcode-barcode-scanner.streamlit.app/?lang=en> |
 | Français | <https://qrcode-barcode-scanner.streamlit.app/?lang=fr> |
+| Deutsch | <https://qrcode-barcode-scanner.streamlit.app/?lang=de> |
+| Español | <https://qrcode-barcode-scanner.streamlit.app/?lang=es> |
+| Português (Brasil) | <https://qrcode-barcode-scanner.streamlit.app/?lang=pt-br> |
+| Italiano | <https://qrcode-barcode-scanner.streamlit.app/?lang=it> |
 | 日本語 | <https://qrcode-barcode-scanner.streamlit.app/?lang=ja> |
 
 Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.

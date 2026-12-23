@@ -336,7 +336,8 @@ def about_section() -> None:
         st.markdown("\n".join(f"- {family['label']}: {family['text']}" for family in families.values()))
     else:
         with st.container(key="families"):
-            cards([(family["label"], family["text"], scan_view.SAMPLES[page.FAMILIES[name]])
+            # With a hyphen that does not break, UPC-A stays on one line.
+            cards([(family["label"], family["text"].replace("UPC-", "UPC\u2011"), scan_view.SAMPLES[page.FAMILIES[name]])
                    for name, family in families.items()])
     st.markdown(say("formats_text"))
 

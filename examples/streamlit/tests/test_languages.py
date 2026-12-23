@@ -19,8 +19,9 @@ ROOT = APP.parents[1]
 TRANSLATED = [code for code in page.LANGUAGES if code != "en"]
 TEXTS = {code: page.texts(code) for code in page.LANGUAGES}
 # How the website writes the same languages, and how a text says that a page of ours is in English.
-SITE = {"en": "en-US", "fr": "fr-FR", "ja": "ja-JP"}
-IN_ENGLISH = {"fr": "(en anglais)", "ja": "（英語）"}
+SITE = {"en": "en-US", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "pt-br": "pt-BR", "it": "it-IT", "ja": "ja-JP"}
+IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)", "pt-br": "(em inglês)",
+              "it": "(in inglese)", "ja": "（英語）"}
 NINE = json.loads((ROOT / "scripts" / "site-pages.json").read_text(encoding="utf-8"))["languages"]
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
@@ -53,7 +54,7 @@ def read(app):
 # --- the texts -----------------------------------------------------------------------------------
 
 def test_there_is_one_file_for_each_language_of_the_menu():
-    names = {"en": "en", "fr": "fr", "ja": "ja"}
+    names = {"en": "en", "fr": "fr", "de": "de", "es": "es", "pt-br": "pt-BR", "it": "it", "ja": "ja"}
     assert sorted(path.stem for path in page.TEXTS.iterdir()) == sorted(names.values())
     assert list(names) == list(page.LANGUAGES) == list(SITE) == list(page.BANNERS)
 
@@ -183,12 +184,12 @@ def test_the_page_in_a_language(code):
 
 
 @pytest.mark.parametrize("code", TRANSLATED)
-def test_the_photos_of_a_language_read_in_each_profile(code):
+def test_the_photos_of_a_language_read_in_the_other_profiles(code):
     folder = scan_view.ASSETS / "scenes" / code
     for scene in json.loads((folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]:
         data = (folder / scene["image"]["file"]).read_bytes()
         expected = sorted(one["text"] for one in scene["codes"])
-        for profile in scan_view.PROFILES:
+        for profile in ("frame", "full"):  # the page has read them in the first one
             report = scan_view.scan(data, profile, 0)
             assert sorted(row["text"] for row in scan_view.rows(report)) == expected, (scene["name"], profile)
         again = scan_view.scan(scan_view.marked(data, report), "full", 0)
@@ -225,7 +226,9 @@ def wide_png():
 def test_the_address_wins_over_the_browser_and_english_serves_the_others():
     for asked, browser, expected in (
             (None, None, "en"), (None, "en-GB", "en"), (None, "fr-CA", "fr"), (None, "ja", "ja"), (None, "fr_FR", "fr"),
-            (None, "tr-TR", "en"), ("ja", "fr-FR", "ja"), ("en", "fr-FR", "en"), ("FR", "ja-JP", "fr"),
+            (None, "tr-TR", "en"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
+            (None, "pt-BR", "pt-br"), (None, "pt-PT", "pt-br"), ("pt-BR", "de-DE", "pt-br"), (None, "zh-CN", "en"),
+            ("ja", "fr-FR", "ja"), ("en", "fr-FR", "en"), ("FR", "ja-JP", "fr"),
             ("tr", "ja-JP", "ja"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
         assert page.language(asked, browser) == expected, (asked, browser)
     assert start(locale="ja-JP").title[0].value == TEXTS["ja"]["title"]

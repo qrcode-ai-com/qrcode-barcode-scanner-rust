@@ -66,6 +66,10 @@ link to QR Code AI:
 | Address | Title of the page | End of the parcel's QR code | One code of the market table |
 | --- | --- | --- | --- |
 | `/?lang=fr` | Lecteur QR code et code-barres | `/fr-FR` | `PAYE 14,50` |
+| `/?lang=de` | QR-Code-Scanner und Barcode-Scanner | `/de-DE` | `BEZAHLT 14,50` |
+| `/?lang=es` | Lector QR y de códigos de barras | `/es-ES` | `PAGADO 14,50` |
+| `/?lang=pt-br` | Leitor de QR Code e código de barras | `/pt-BR` | `PAGO 43,50` |
+| `/?lang=it` | Lettore QR code e codici a barre | `/it-IT` | `PAGATO 14,50` |
 | `/?lang=ja` | QRコード読み取り・バーコードリーダー | `/ja-JP` | `JPY 1930` |
 
 - The banner under the scanner is in the language. It comes from the branch `main` of the scanner

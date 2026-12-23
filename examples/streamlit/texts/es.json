@@ -1,0 +1,186 @@
+{
+  "tab_title": "Lector QR y de códigos de barras: demo en Python",
+  "menu": "Idioma",
+  "title": "Lector QR y de códigos de barras",
+  "intro": "Este lector QR encuentra todos los códigos QR y códigos de barras de una imagen y te da su texto exacto. Es la demo en Python de nuestro escáner de código abierto. {pick}",
+  "pick": "Elige una foto y mira qué contienen sus códigos.",
+  "pick_or_upload": "Elige una foto y mira qué contienen sus códigos, o sube tu propia imagen.",
+  "samples": {
+    "parcel": {
+      "label": "Paquete",
+      "alt": "Un paquete amarillo de limones, con un código QR y un código de barras Code 128 en la etiqueta",
+      "holds": "Una etiqueta de envío con dos códigos: un código QR y un código de barras Code 128."
+    },
+    "concert": {
+      "label": "Concierto",
+      "alt": "El cartel de un concierto, de noche, con un código QR para las entradas",
+      "holds": "Un cartel fotografiado de noche, con un código QR de formas redondeadas."
+    },
+    "drink": {
+      "label": "Lata",
+      "alt": "Una lata de refresco de naranja sanguina con un código de barras EAN-13, entre hielo y fruta",
+      "holds": "Un refresco de naranja sanguina. Su EAN-13, el código de barras de los productos de tienda, sigue la curva de la lata."
+    },
+    "cafe": {
+      "label": "Cafetería",
+      "alt": "Un cartel de mesa naranja con un código QR en una cafetería, junto a una taza de café",
+      "holds": "La carta de una cafetería. Su código QR contiene un enlace."
+    },
+    "boarding": {
+      "label": "Embarque",
+      "alt": "Una tarjeta de embarque con un código Aztec sobre una funda de pasaporte roja",
+      "holds": "Una tarjeta de embarque con un código Aztec, el formato que llevan muchas de ellas."
+    },
+    "skincare": {
+      "label": "Cosmética",
+      "alt": "Una caja de crema rosa con un pequeño GS1 DataMatrix, junto a un tubo y un tarro",
+      "holds": "La caja de una crema de peonía. Su GS1 DataMatrix lleva el número de producto y el lote."
+    },
+    "museum": {
+      "label": "Museo",
+      "alt": "La placa de una sala de museo, con un código QR que lleva un logotipo en el centro",
+      "holds": "La placa junto a una obra. Un logotipo tapa el centro del código QR y la corrección de errores recupera esa parte."
+    },
+    "market": {
+      "label": "Mercado",
+      "alt": "Una mesa de mercado con cinco códigos en etiquetas, un precio y un tique",
+      "holds": "Cinco códigos de cinco formatos, leídos de una sola vez."
+    },
+    "coffee-without-code": {
+      "label": "Sin código",
+      "alt": "Un café y un cruasán en la mesa soleada de una cafetería, sin ningún código en la imagen",
+      "holds": "En esta foto no hay códigos: la lectura termina sin encontrar nada."
+    }
+  },
+  "upload": "Subir una imagen",
+  "upload_label": "Una imagen PNG, JPEG, WebP o GIF",
+  "upload_browse": "Elegir un archivo",
+  "upload_limit": "Hasta {megabytes} MB",
+  "upload_refused": "No se ha aceptado este archivo. Elige una imagen PNG, JPEG, WebP o GIF de {megabytes} MB como máximo.",
+  "upload_wait": "Elige una imagen para leer.",
+  "reading": "Leyendo los códigos…",
+  "sample_name": "«{label}»",
+  "found_one": "{count} código encontrado en {name}.",
+  "found_many": "{count} códigos encontrados en {name}.",
+  "nothing": "No hay ningún código QR ni código de barras en esta imagen.",
+  "nothing_help": "¿Tú sí ves un código? Las [preguntas frecuentes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#preguntas-frecuentes) explican por qué un código no se lee y cómo repetir la foto.",
+  "cut": "El límite de tiempo ha detenido la lectura y pueden faltar códigos. Auméntalo en «{options}».",
+  "error_no_image": "Este archivo no es una imagen que el escáner pueda leer. Elige un archivo PNG, JPEG, WebP o GIF.",
+  "error_dimensions": "Esta imagen es demasiado grande. La aplicación lee hasta {side} píxeles por lado y {megapixels} millones de píxeles en total.",
+  "error_other": "No se ha podido leer esta imagen.",
+  "marked_alt": "La imagen subida, con cada código marcado y numerado",
+  "marked_caption": "Cada código está marcado donde se ha encontrado.",
+  "no_preview": "Esta imagen no se puede mostrar aquí, pero el informe de abajo está completo.",
+  "formats": {
+    "qr_code": "Código QR",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Enlace",
+    "wifi": "Red wifi",
+    "gs1": "Datos del producto",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "Correo electrónico",
+    "sms": "SMS",
+    "tel": "Número de teléfono",
+    "geo": "Lugar",
+    "me_card": "Contacto",
+    "v_card": "Contacto",
+    "v_event": "Evento",
+    "crypto": "Dirección de pago",
+    "text": "Texto"
+  },
+  "fields": {
+    "ssid": "Red",
+    "password": "Contraseña",
+    "security": "Seguridad",
+    "01": "Número de producto (GTIN)",
+    "10": "Lote",
+    "11": "Fecha de producción",
+    "15": "Consumir preferentemente antes del",
+    "17": "Fecha de caducidad",
+    "21": "Número de serie"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Formato",
+  "column_text": "Texto",
+  "tab_code": "Código Python",
+  "tab_report": "Informe (JSON)",
+  "tab_options": "Opciones",
+  "code_intro": "La misma lectura en tu programa, después de `pip install qrcode-barcode-scanner`:",
+  "report_wait": "El informe aparece aquí después de una lectura.",
+  "report_download": "Descargar el informe (JSON)",
+  "profile": "Perfil de lectura",
+  "profiles": {
+    "fast": {
+      "label": "Rápido (fast)",
+      "help": "Para imágenes subidas, con una nota de calidad parcial."
+    },
+    "frame": {
+      "label": "Cámara (frame)",
+      "help": "Para las imágenes de una cámara, sin nota de calidad."
+    },
+    "full": {
+      "label": "Completo (full)",
+      "help": "La búsqueda más a fondo, con la nota de calidad completa."
+    }
+  },
+  "budget": "Límite de tiempo en milisegundos",
+  "budget_help": "Con 0, la lectura llega hasta el final.",
+  "samples_only": "Esta página solo lee sus fotos de ejemplo. Para leer tu propia imagen, abre el [lector QR en línea](https://qrcode-ai.com/es-ES/lector-qr) o el [lector de códigos de barras en línea](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras), o [ejecuta esta aplicación en tu ordenador](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (en inglés).",
+  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) {version} se ejecuta en la máquina que sirve esta página. La imagen se lee en memoria y la aplicación no guarda nada. En Streamlit Community Cloud, esa máquina es un servidor de Streamlit en Estados Unidos, y Streamlit registra estadísticas de uso de la página.",
+  "banner_alt": "Un solo motor escrito en Rust lee el código QR de un cartel de concierto, el código de barras EAN-13 de una lata y el código Aztec de una tarjeta de embarque, para Rust, Node.js, el navegador, Python, Go, PHP y la línea de comandos",
+  "links_title": "Leer con la cámara o crear un código de prueba",
+  "links_camera": "Para escanear un código QR con la cámara, abre en tu navegador el [escáner de códigos QR](https://qrcode-ai.com/es-ES/lector-qr) o el [escáner de códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras). En el móvil tienes la [aplicación para escanear códigos QR](https://qrcode-ai.com/es-ES/lector-qr/app) y la [aplicación para códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app).",
+  "links_make": "Para probar con un texto que conoces, [crea un código QR](https://qrcode-ai.com/es-ES/generador-qr) para un enlace, una red wifi o un contacto, o usa el [generador de códigos de barras](https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras) para un EAN-13 o un Code 128. Después compáralo con el texto que lee la aplicación.",
+  "links_more": "Para añadir la lectura a tu sitio web o a tu programa, sigue las [guías del lector QR](https://qrcode-ai.com/es-ES/lector-qr/integrations) y las de la [lectura de códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/integrations). El escáner y estas herramientas son de [QR Code AI](https://qrcode-ai.com/es-ES).",
+  "ask_title": "Preguntar a una IA",
+  "ask_note": "ChatGPT, Claude, Grok y Perplexity se abren con una pregunta sobre esta aplicación. En Gemini, Copilot, DeepSeek, Meta AI y Qwen, pega la pregunta de abajo. A veces hay que iniciar sesión. Comprueba la respuesta en la documentación.",
+  "ask_open": "Copiar la pregunta como texto",
+  "prompt": "¿Cómo ejecuto esta aplicación de Streamlit en mi ordenador y la adapto a mis propias imágenes? Es la demo en Python de QR Code & Barcode Scanner, el escáner de código abierto de QR Code AI. Contexto, que debes comprobar en las fuentes: la aplicación lee todos los códigos QR y códigos de barras de una imagen, muestra cada código junto a la imagen, lo marca donde el motor lo ha medido y enseña el informe completo. La imagen se lee en la memoria del servidor y la aplicación no guarda nada. Lee primero las páginas públicas de abajo y cítalas; si una página no está disponible o un dato no se puede comprobar, dilo. Dame el ejemplo más corto que funcione y el resultado que debo ver, y después los límites y la licencia. No inventes comandos de instalación, mediciones ni comparaciones. Responde en español. Fuentes públicas: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md https://qrcode-ai.com/es-ES/lector-qr https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras",
+  "steps_title": "Cómo funciona",
+  "steps": [
+    {
+      "title": "Instala el paquete",
+      "text": "`pip install qrcode-barcode-scanner` añade el motor a tu programa en Python."
+    },
+    {
+      "title": "Pásale una imagen",
+      "text": "Un archivo va a `scan()` y la imagen de una cámara a `scan_frame()`."
+    },
+    {
+      "title": "Lee el informe",
+      "text": "De cada código: su formato, su texto exacto y su lugar en la imagen."
+    }
+  ],
+  "steps_text": "Esta aplicación pasa la imagen al motor, que se ejecuta dentro de su proceso de Python en el servidor, y dibuja las marcas a partir del informe.",
+  "returns_title": "Lo que obtienes",
+  "returns_text": "Un solo informe para toda la foto. Cada código aparece con su formato, su texto exacto y el lugar donde el motor lo ha medido.",
+  "formats_title": "Formatos compatibles",
+  "families": {
+    "qr": {
+      "label": "Códigos QR",
+      "text": "Código QR, Micro QR, Micro QR rectangular (rMQR)"
+    },
+    "matrix": {
+      "label": "Otros códigos 2D",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Comercio",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Otros códigos de barras",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Una misma imagen puede mezclar estos formatos: todos sus códigos vuelven en un solo informe. Los límites conocidos están en la sección [formatos compatibles](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#formatos-compatibles) de la documentación.",
+  "runtimes_title": "El mismo motor en otros lenguajes",
+  "runtimes_text": "Los paquetes de Rust, Node.js, navegador y Python contienen el motor. Los de Go y PHP no tienen decodificador: ejecutan `qrscan` y te devuelven su informe. La [presentación del escáner en español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) explica todas las instalaciones.",
+  "thousands": ""
+}
