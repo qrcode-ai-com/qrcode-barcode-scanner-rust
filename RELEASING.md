@@ -2828,6 +2828,23 @@ satellite `qrcode-ai-com/qrcode-barcode-scanner-http` is staged again from
 `main` after the change that records this publication; its `SOURCE.json` names
 the commit of its latest stage.
 
+**Published: 0.1.8, 23 December 2026.** The annotated tag `http-v0.1.8` is on
+`512f6bd27aadf30a32eea1ec3e1f4d78ac7cc717`, the merge of pull request #533. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51252942265)
+passed, then `publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. Its receipt
+`http-published` records the index `0.1.8`,
+`sha256:b80f08d016109bb1e975034e85c441824d342752eface6d2f1e9d0f3c0764228`,
+with the AMD64 manifest
+`sha256:b2adab67746ff75daf161ae5c768cc67a6760371d6222697220768b798ef29f8`
+(config `sha256:192c186cb31d945196cc5f1830c7fe67193db5926563eb7e687c83c269a75344`)
+and the ARM64 manifest
+`sha256:dae46a70cab33e58522206a47b6b003cff5bc8d062d2efd532c085dbe2ed33a5`
+(config `sha256:1eb955fbb068447268e9619b9c13c579784853481a1231286be80befad8ec320`),
+version label 0.1.8, revision `512f6bd2`, license label `MIT AND Apache-2.0`,
+engine 0.14.1. A signed-out read of `0.1.8` returned that index digest. Its
+index carries the description, so the package page on GitHub shows one.
+
 ## UniFFI library — the generator stays with the bins
 
 `crates/qrcode-ai-scanner-uniffi` builds the library that the Swift, Kotlin,
