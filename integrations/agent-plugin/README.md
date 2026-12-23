@@ -709,6 +709,10 @@ there:
 }
 ```
 
+In Settings, AI, MCP Servers, a green dot shows that the server is active. Zed
+starts it in the folder of your project, so `scan_file` reads the pictures there.
+Zed asks before each scan, unless you allow the tool.
+
 Then copy the skill:
 
 ```sh
