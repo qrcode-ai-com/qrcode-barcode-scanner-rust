@@ -495,7 +495,13 @@ With OpenCode 2:
 
 ```sh
 opencode plugin add github:qrcode-ai-com/qrcode-barcode-scanner-plugin
+opencode mcp list
 ```
+
+The second command shows `qrscan connected`. OpenCode loads a new plugin in the
+background: when the list is empty, wait a few seconds and run it again. The server
+starts in your project, so `scan_file` reads its pictures.
+`opencode plugin update` brings a new release.
 
 With OpenCode 1, clone the repository and name its folder in `opencode.json`:
 
