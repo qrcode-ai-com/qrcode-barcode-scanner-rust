@@ -31,7 +31,7 @@ One scan of this picture returns `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
 - [QR code scanner on the command line](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [barcode scanner on the command line](https://qrcode-ai.com/en-US/barcode-scanner/cli)
 - [Source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md)
-- Made by [QR Code AI](https://qrcode-ai.com): [make a QR code](https://qrcode-ai.com/en-US/qr-code-generator) or [a barcode](https://qrcode-ai.com/en-US/barcode-generator)
+- Made by [QR Code AI](https://qrcode-ai.com/en-US): [make a QR code](https://qrcode-ai.com/en-US/qr-code-generator) or [a barcode](https://qrcode-ai.com/en-US/barcode-generator)
 ```
 
 ### Instructions
