@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <b>繁&NoBreak;體&NoBreak;中&NoBreak;文</b>&nbsp;· <a href="README.ar.md">العربية</a>
+  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <b>繁&NoBreak;體&NoBreak;中&NoBreak;文</b>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <a href="README.ar.md">العربية</a>
 </p>
 
 <p align="center">
@@ -190,6 +190,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 
 Go 與 PHP 套件會呼叫 `qrscan` 指令，請先安裝這個指令。使用 Android 時，請在 Gradle 加入儲存庫 `https://jitpack.io`。Flutter、Android 與 iOS 套件在哪些系統上測試過，請見[套件選擇指南](../guides/choosing-a-surface.mdx)（英文）。
+
+想從您使用的程式語言開始，請看繁體中文的 [QR Code 掃描器 SDK](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/sdk) 與[條碼掃描器 SDK](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/sdk) 頁面：裡面逐一介紹每個套件，並附上第一個程式碼範例。
 
 ### 編輯器、瀏覽器與自動化
 

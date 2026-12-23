@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <b>Italiano</b>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ar.md">العربية</a>
+  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <b>Italiano</b>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <a href="README.ar.md">العربية</a>
 </p>
 
 <p align="center">
@@ -188,6 +188,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 
 I pacchetti per Go e PHP richiamano il comando `qrscan`, che va installato prima. Per Android, aggiungi a Gradle il repository `https://jitpack.io`. Per Flutter, Android e iOS, la [guida alla scelta](../guides/choosing-a-surface.mdx) (in inglese) dice su quali sistemi è stato provato ogni pacchetto.
+
+Se preferisci partire dal tuo linguaggio di programmazione, le pagine in italiano sull’[SDK per leggere QR code](https://qrcode-ai.com/it-IT/lettore-qr-code/sdk) e sull’[SDK per leggere codici a barre](https://qrcode-ai.com/it-IT/lettore-codice-barre/sdk) presentano ogni pacchetto e un primo esempio di codice.
 
 ### Editor, browser e automazione
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <b>العربية</b>
+  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <b>العربية</b>
 </p>
 
 <p align="center">
@@ -241,6 +241,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`composer require qrcode-ai-com/qrcode-barcode-scanner`</span> |
 
 تستدعي حزمتا Go وPHP الأمر <span dir="ltr">`qrscan`</span>، لذلك ثبّته أولًا. في Android أضف المستودع <span dir="ltr">`https://jitpack.io`</span> إلى Gradle. أما حزم Flutter وAndroid وiOS فيبيّن [دليل اختيار الحزمة](../guides/choosing-a-surface.mdx) (بالإنجليزية) الأنظمة التي جُرّبت عليها كل واحدة.
+
+وإذا أردت البدء من لغة البرمجة التي تستخدمها، فستجد في الصفحتين العربيتين عن [حزمة SDK لمسح رمز QR](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/sdk) و[حزمة SDK لمسح الباركود](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/sdk) شرحًا لكل لغة ومثالًا أول من الكود.
 
 ### المحررات والمتصفح والأتمتة
 

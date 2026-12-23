@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <b>ไทย</b>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ar.md">العربية</a>
+  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <b>ไทย</b>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <a href="README.ar.md">العربية</a>
 </p>
 
 <p align="center">
@@ -188,6 +188,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 
 แพ็กเกจ Go และ PHP เรียกใช้คำสั่ง `qrscan` จึงต้องติดตั้งคำสั่งนี้ก่อน สำหรับ Android ให้เพิ่มรีโพซิทอรี `https://jitpack.io` ใน Gradle ส่วน Flutter, Android และ iOS ดูได้จาก [คู่มือเลือกแพ็กเกจ](../guides/choosing-a-surface.mdx) (ภาษาอังกฤษ) ว่าแต่ละตัวทดสอบบนระบบใดแล้วบ้าง
+
+ถ้าอยากเริ่มจากภาษาโปรแกรมที่คุณใช้ ดูหน้าภาษาไทยของ [SDK สแกนคิวอาร์โค้ด](https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/sdk) และ [SDK สแกนบาร์โค้ด](https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/sdk) ซึ่งแนะนำแพ็กเกจทีละตัวพร้อมตัวอย่างโค้ดแรก
 
 ### โปรแกรมแก้ไขโค้ด เบราว์เซอร์ และระบบอัตโนมัติ
 

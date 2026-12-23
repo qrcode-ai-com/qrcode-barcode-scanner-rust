@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <b>한&NoBreak;국&NoBreak;어</b>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ar.md">العربية</a>
+  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <b>한&NoBreak;국&NoBreak;어</b>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <a href="README.ar.md">العربية</a>
 </p>
 
 <p align="center">
@@ -188,6 +188,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 
 Go와 PHP 패키지는 `qrscan` 명령어를 실행하므로 명령어부터 설치하세요. Android에서는 Gradle에 `https://jitpack.io` 저장소를 추가합니다. Flutter, Android, iOS 패키지를 어떤 시스템에서 시험했는지는 [패키지 고르기 안내](../guides/choosing-a-surface.mdx)(영어)에 나와 있습니다.
+
+쓰는 프로그래밍 언어부터 고르고 싶다면 한국어로 된 [QR코드 스캐너 SDK](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/sdk)와 [바코드 스캐너 SDK](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/sdk) 페이지를 보세요. 언어별 패키지와 첫 코드 예제를 소개합니다.
 
 ### 편집기, 브라우저, 자동화
 

@@ -7,7 +7,8 @@
 What fails:
   languages  a page, or README.md, whose first line does not link every other language, links itself, or can
              break inside a name
-  site       a page without one of the nine QR Code AI pages of its language, or with any other page of the site
+  site       a page without one of the eleven QR Code AI pages of its language (the nine of the table and
+             the SDK page of each scanner), or with any other page of the site
   commands   code that neither README.md nor the README of a package shows
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
   links      a relative link, an anchor or a picture that does not exist, or a picture with an old ?v=
@@ -38,9 +39,10 @@ SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
 # code, name in the language, language of the site. The order is the order of the first line.
 LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
-             ('nl', 'Nederlands', 'nl-NL'), ('pl', 'Polski', 'pl-PL'), ('tr', 'Türkçe', 'tr-TR'),
-             ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'), ('th', 'ไทย', 'th-TH'),
-             ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'), ('zh-TW', '繁體中文', 'zh-TW'),
+             ('nl', 'Nederlands', 'nl-NL'), ('sv', 'Svenska', 'sv-SE'), ('pl', 'Polski', 'pl-PL'),
+             ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'),
+             ('th', 'ไทย', 'th-TH'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
+             ('zh-TW', '繁體中文', 'zh-TW'), ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'),
              ('ar', 'العربية', 'ar-AE'))
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
@@ -127,12 +129,16 @@ def check_languages(code, text):
 
 
 def check_site(site, text, texts):
-    pages = json.loads(texts[SITE_PAGES])['languages'][site]
+    table = json.loads(texts[SITE_PAGES])
+    pages = table['languages'][site]
     linked = [address for address in addresses(text) if SITE.match(address)]
     if len(pages) != 9:
         return [f'{SITE_PAGES} gives {len(pages)} pages for {site}, not 9']
+    if 'sdk' not in table['under_each_scanner']['in_every_language']:
+        return [f'{SITE_PAGES} no longer gives an SDK page in every language']
+    pages = {**pages, 'qr_sdk': pages['qr_scanner'] + '/sdk', 'bc_sdk': pages['bc_scanner'] + '/sdk'}
     return [f'no link to the {name} page, {page}' for name, page in pages.items() if page not in linked] + \
-           [f'{address} is not one of the nine pages of {site}' for address in linked if address not in pages.values()]
+           [f'{address} is not one of the eleven pages of {site}' for address in linked if address not in pages.values()]
 
 
 @functools.lru_cache
@@ -277,7 +283,9 @@ def self_test():
         ('a page of the site is missing', french, f'({sites["fr-FR"]["bc_app"]})', '(../SCORING.md)',
          'no link to the bc_app page'),
         ('a page of another language', french, f'({sites["fr-FR"]["qr_guides"]})', f'({sites["en-US"]["qr_guides"]})',
-         'is not one of the nine pages of fr-FR'),
+         'is not one of the eleven pages of fr-FR'),
+        ('the SDK page of another language', italian, f'({sites["it-IT"]["qr_scanner"]}/sdk)',
+         f'({sites["en-US"]["qr_scanner"]}/sdk)', 'is not one of the eleven pages of it-IT'),
         ('a command of its own', french, quick, 'qrscan --all parcel.jpg | jq', 'no README shows this code'),
         ('a command in a sentence', italian, '`qrscan parcel.jpg --pretty`', '`qrscan parcel.jpg --nice`',
          'no README shows `qrscan parcel.jpg --nice`'),
@@ -315,10 +323,11 @@ def self_test():
             failures.append(f'{name}: not told')
     for code, _, site in LANGUAGES[1:]:
         path = path_of(code)
-        text, page = good.get(path, ''), sites[site]['bc_guides']
+        text, page, sdk = good.get(path, ''), sites[site]['bc_guides'], sites[site]['bc_scanner'] + '/sdk'
         for name, defect, expected in (
                 ('a sentence in English', text.replace('\n## ', '\nRead every code in the image.\n\n## ', 1), 'still English'),
                 ('a page of the site is missing', text.replace(f']({page})', '](../SCORING.md)'), f'bc_guides page, {page}'),
+                ('the SDK page is missing', text.replace(f']({sdk})', '](../SCORING.md)'), f'bc_sdk page, {sdk}'),
                 ('a command of its own', text.replace('pip install', 'pip download', 1), 'no README shows this code')):
             count += 1
             if not any(expected in problem for problem in problems({**good, path: defect}, code)):
