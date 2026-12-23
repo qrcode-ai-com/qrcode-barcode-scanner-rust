@@ -2,9 +2,9 @@
 
 The values and steps that publish `qrcode-barcode-scanner-demo.ipynb` as a public Kaggle notebook
 (destination `round2-15`). [The notebook](https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo)
-is public since 22 December 2026. Its version 1 scans the earlier test label, which holds the same
-two codes as the parcel of this folder; the next push brings the parcel, the eight sample pictures, a
-line around each code and a photo without a code.
+is public since 22 December 2026. Its version 2, public since 23 December 2026, runs the notebook of
+this folder: the parcel, the eight sample pictures, a line around each code and a photo without a
+code.
 The account, the terms, the sign-in and each push are the owner's. The engine repository's workflow
 `demos.yml` runs the same notebook from top to bottom on every change, with the same package and
 the same sample, and judges its three reports.

@@ -125,15 +125,15 @@ published to npm or crates.io.
 
 These independently versioned integrations reuse a published native engine:
 the MCP adapter 0.4.1 runs `@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`, licensed
-`MIT AND Apache-2.0`. ClawHub serves the skill 0.2.7, on engine 0.14.1, and the bundle 0.2.8,
-which sets up MCP 0.4.0 on engine 0.14.0. Choose the interface your application or agent already
+`MIT AND Apache-2.0`. ClawHub serves the skill 0.2.9 and the bundle 0.2.9,
+which sets up MCP 0.4.1, both on engine 0.14.1. Choose the interface your application or agent already
 supports:
 
 | Integration | Public package | Install |
 | --- | --- | --- |
 | MCP stdio adapter | [`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1) | `npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1` |
-| Portable skill | [`qrcode-barcode-scanner@0.2.7`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.7` |
-| OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.8`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.8` |
+| Portable skill | [`qrcode-barcode-scanner@0.2.9`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.9` |
+| OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.9`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.9` |
 | Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
 MCP adapter 0.4.1 passed fresh public npm installations on **Linux x64 with
@@ -147,8 +147,12 @@ lists the codes first and says when codes may be missing.
 The adapters 0.3.2 to 0.4.1, the skills 0.2.1 to 0.2.9 and engines 0.12.0 to 0.12.3 are MIT; adapter 0.3.1 with engine 0.11.0
 keeps AGPL-3.0-or-later, and skill and bundle 0.2.0 keep MIT-0. Engine 0.14.1 is
 `MIT AND Apache-2.0`. ClawHub labels every skill
-MIT-0, so its page shows skills 0.2.1 to 0.2.7 as MIT-0; their files carry the MIT License.
+MIT-0, so its page shows skills 0.2.1 to 0.2.9 as MIT-0; their files carry the MIT License.
 The npx acceptance workflow also checks Linux and macOS from an empty home.
+
+Bundle 0.2.9 and skill 0.2.9 were published on ClawHub on 23 December 2026, from the commit of
+`agents-v0.4.1`. Read without an account on the same day, the 14 files of the bundle and the five
+files of the skill equal that commit. The bundle has not been run in OpenClaw here yet.
 
 Bundle 0.2.8, published on ClawHub on 22 December 2026, holds the skill 0.2.6 and
 sets up MCP 0.4.0 on engine 0.14.0. Its archive, downloaded without an account, equals the

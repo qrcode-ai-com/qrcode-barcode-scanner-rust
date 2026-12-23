@@ -1,7 +1,8 @@
 # Apify Store listing · QR Code & Barcode Scanner
 
 [QR Code & Barcode Scanner](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner)
-is public. The version tested on 21 December 2026 was build 0.1.2 on engine 0.14.0.
+is public. Build 0.1.3, on engine 0.14.1, is public since 23 December 2026: Apify builds it
+from this folder on `main`, under the tag `latest`.
 Apify marked it as listed on 22 December 2026 (`isListed` in its
 [public record](https://api.apify.com/v2/acts/qrcode-ai-com~qrcode-barcode-scanner)).
 On 23 December the Store's search still did not return it: search is a separate check.
