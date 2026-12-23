@@ -95,7 +95,8 @@ try {
     page.on('request', (request) => { if (/\.(jpg|webp|png|svg)$/.test(new URL(request.url()).pathname)) fetched.add(request.url().replace(new URL('./', url).href, '')); });
     const answer = await page.goto(opened);
     const row = { tag, opened, status: answer.status() };
-    const raw = await answer.text();
+    // A heading keeps a name such as QR-Code on one line with a span, which is no part of its text.
+    const raw = (await answer.text()).replace(/<\/?span[^>]*>/g, '');
     const scan = await lastScan(page, 0);
     row.scan = { state: scan.state, summary: scan.summary, codes: scan.report ? codesOf(scan.report) : [] };
     row.landed = page.url();

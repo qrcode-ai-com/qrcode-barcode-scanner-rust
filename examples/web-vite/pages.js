@@ -20,7 +20,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // In the order of the menu: by name, the languages of the Latin alphabet first. English is the model.
-const LANGUAGES = ['en', 'id', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'vi', 'tr', 'ar', 'th', 'ko', 'ja', 'zh-TW'];
+const LANGUAGES = ['en', 'id', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'sv', 'vi', 'tr', 'ru', 'ar', 'th', 'ko', 'ja', 'zh-CN', 'zh-TW'];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.
 const NINE = ['home', 'qr_scanner', 'bc_scanner', 'qr_app', 'bc_app', 'qr_create', 'bc_create', 'qr_guides', 'bc_guides'];
@@ -32,6 +32,10 @@ const isObject = (value) => value !== null && typeof value === 'object';
 const isPlural = (value) => isObject(value) && !Array.isArray(value) && 'other' in value
   && Object.keys(value).every((key) => PLURAL.has(key));
 const escaped = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+// A heading or a question breaks between words: never after the hyphen of QR-Code, nor inside 二维码.
+const KEPT_WHOLE = /(<[^>]*>)|QR-\p{L}+|QR Code|二维码|条形码|條碼/gu;
+const keptWhole = (page) => page.replace(/<(h1|h2|summary)\b[^>]*>.*?<\/\1>/gsu,
+  (heading) => heading.replace(KEPT_WHOLE, (found, tag) => tag ?? `<span class="whole">${found}</span>`));
 const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('`', '');
 const names = (text) => [...new Set(text.match(/\{\w+\}/g) ?? [])].sort().join(' ');
 
@@ -206,11 +210,11 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
 
   const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language),
     'page.direction': RIGHT_TO_LEFT.has(language.tag.split('-')[0]) ? 'rtl' : 'ltr' };
-  const filled = template
+  const filled = keptWhole(template
     .replace(/\{\{> ([\w-]+)\}\}/g, (_, name) => blocks[name]())
     // {{next.scan name=pictures.parcel.name}} puts another text in place of {name}.
     .replace(/\{\{([\w.-]+)(?: (\w+)=([\w.-]+))?\}\}/g, (_, path, name, other) => computed[path]
-      ?? (name ? html(path).replace(`{${name}}`, () => html(other)) : html(path)));
+      ?? (name ? html(path).replace(`{${name}}`, () => html(other)) : html(path))));
   if (filled.includes('{{')) throw new Error(`index.html holds a place that pages.js does not know: ${filled.slice(filled.indexOf('{{')).slice(0, 60)}`);
 
   const given = new Set(['language.tag', 'language.folder', 'language.site', 'language.og', 'language.name', 'language.label']);

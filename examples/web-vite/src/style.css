@@ -71,6 +71,7 @@ a:hover { text-decoration-thickness: 2px; }
 code, pre, .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
 code { font-size: 0.92em; overflow-wrap: anywhere; }
 .muted { color: var(--soft); font-size: 0.9375rem; }
+.whole { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 /* Out of sight, still there for the keyboard, screen readers and the checks. */
 .offstage {
@@ -480,6 +481,12 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .add { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
   .runtimes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .last { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+}
+
+/* Nine names under a narrow stage: smaller letters rather than a name cut short. */
+@media (min-width: 64rem) and (max-width: 74rem) {
+  .gallery { gap: 0.25rem; }
+  .picture { font-size: 0.6875rem; letter-spacing: -0.01em; }
 }
 
 /* A wide and low window, such as the preview of an editor: the picture and the texts side by side. */
