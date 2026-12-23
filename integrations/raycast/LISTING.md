@@ -84,6 +84,7 @@ It reads 20 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix,
 **How it differs from existing extensions**
 
 - **QR Code Scanner** and **ScreenOCR** read codes that are on the screen. **Camera Barcode Scanner** reads labels through the camera. This extension reads image files: the one selected in Finder, or copied.
+- **Apfel** also reads a code from a copied image or a file, beside its Apple Intelligence tools, and shows the result as one text. This extension lists each code with its format, exact text and image score. It needs `qrscan`, not Apfel or auge.
 - It reads several codes in one image, of 20 formats, and keeps the exact text of each one.
 - It gives a report and a score that says how well a QR code scans, which helps to check artwork before printing.
 
@@ -115,7 +116,7 @@ written, the Description is the place.
 
 1. **Raycast account.** Raycast takes a public extension under a personal username. An
    organisation (`owner`) makes it private to that organisation, unless Raycast allows it to be
-   public. The username is the `raycast.com/<username>` part, capitals included, and the Store page
+   public (OpenQR has this, with `"access": "public"`). The username is the `raycast.com/<username>` part, capitals included, and the Store page
    shows it as the author.
 2. **Install `qrscan` and run the extension.** `brew install qrcode-ai-com/tap/qrscan`, then in
    `integrations/raycast`: `npm ci` and `npm run dev`.
