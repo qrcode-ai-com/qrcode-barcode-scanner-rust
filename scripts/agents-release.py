@@ -42,6 +42,7 @@ import subprocess
 import sys
 import tarfile
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -107,6 +108,10 @@ LAUNCH_FILES = (
     "distribution/mcpb/manifest.json",
     "distribution/mcpb/package.json",
     "distribution/readme-actions.json",
+    *(f"integrations/agent-plugin/{name}" for name in (
+        ".antigravity-plugin/README.md", ".mcp.json", "README.md", "gemini-extension.json", "goose/qrscan-extension.yaml",
+        "junie/qrcode-barcode-scanner/mcp/.mcp.json", "kimi.plugin.json", "mcp.json", "mcp_config.json",
+        "opencode/plugin.mjs", "pi/extension.js")),
     BUNDLE_PINS,
     "scripts/check-packaging-recipes.py",
     REGISTRY_PINS,
@@ -134,6 +139,16 @@ def skill_pinned(root=ROOT):
 def moved(text, old, new):
     """TEXT with the exact version OLD replaced by NEW; 10.14.0 and 0.14.01 are other versions."""
     return re.sub(rf"(?<![\d.]){re.escape(old)}(?!\d|\.\d)", new, text)
+
+
+def moved_links(text, old, new):
+    """TEXT with the server OLD replaced by NEW inside the base64 configuration of its Cursor links."""
+    def link(found):
+        config = urllib.parse.unquote(found[0]).rstrip("=")
+        config = base64.b64decode(config + "=" * (-len(config) % 4)).decode("utf-8")
+        encoded = base64.b64encode(moved(config, old, new).encode()).decode()
+        return urllib.parse.quote(encoded, safe="+/") if found[0].endswith("%3D") else encoded if found[0].endswith("=") else encoded.rstrip("=")
+    return re.sub(r"(?<=config=)eyJ[A-Za-z0-9+/]+(?:%3D|=)*", link, text)
 
 
 def sha256(data):
@@ -326,7 +341,7 @@ def launch(version):
     for path in LAUNCH_FILES:
         lines = (ROOT / path).read_text(encoding="utf-8").split("\n")
         lines = [line if any(mark in line for mark in HISTORY) else moved(moved(line, old, version), old_engine, engine) for line in lines]
-        text = "\n".join(lines)
+        text = moved_links("\n".join(lines), old, version)
         for before, after in values.items():
             text = text.replace(before, after)
         written[path] = text
@@ -380,6 +395,9 @@ def self_test():
         check()
     except Refused as error:
         failures.append(str(error))
+    link = lambda server: "?config=" + urllib.parse.quote(base64.b64encode(f'{{"args":["mcp@{server}"]}}'.encode()).decode(), safe="+/") + ")"
+    if moved_links(link("0.4.0"), "0.4.0", "0.4.1") != link("0.4.1") or moved_links(link("0.4.0"), "0.3.9", "0.4.1") != link("0.4.0"):
+        failures.append("moved_links does not move the server of a Cursor link")
     # The lockfile of a package that installs the server: rebuilt from the tag's graph, or refused.
     server = f"node_modules/{ADAPTER}"
     lock = json.dumps({"version": "0.3.7", "packages": {
