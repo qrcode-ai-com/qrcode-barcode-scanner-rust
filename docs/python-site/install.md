@@ -24,6 +24,8 @@ print(qr.__version__)
 0.14.1
 ```
 
+If Python answers `ModuleNotFoundError`, the package went to another interpreter. Install it with the `python` that runs your program, as above, and not with a separate `pip` command. `python -c "import sys; print(sys.executable)"` prints the path of that interpreter; in a virtual environment, the path is inside the environment's folder.
+
 ## Pin the version in a project
 
 Pin the exact version, and refuse a build from source. A prebuilt wheel needs no Rust compiler:
@@ -41,7 +43,11 @@ python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.1
 | macOS | Apple silicon, Intel |
 | Windows | x86-64 |
 
-If pip answers that it finds no matching distribution, compare your Python version and system with the [files of this release](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/#files).
+When no wheel fits, pip answers with this error. Here, on Python 3.8:
+
+> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.1
+
+The line above it lists the versions that your Python can install. Compare your Python version and your system with the [files of this release](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/#files), then use a newer Python. On Alpine with an ARM64 processor there is no wheel: use an image based on Debian, or build from source with a Rust compiler.
 
 ## Which formats does it read?
 
@@ -59,6 +65,24 @@ qr_code, micro_qr_code, rectangular_micro_qr_code, data_matrix, aztec, pdf417, m
 ```
 
 The others are EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family.
+
+```{image} ../assets/brand/formats-light.webp
+:alt: The four families of codes the scanner reads, each on an object: QR codes, matrix and stacked codes, retail barcodes and other barcodes
+:class: scan only-light-scan
+:width: 1920
+:height: 930
+:loading: lazy
+```
+
+```{image} ../assets/brand/formats-dark.webp
+:alt: The four families of codes the scanner reads, each on an object: QR codes, matrix and stacked codes, retail barcodes and other barcodes
+:class: scan only-dark-scan
+:width: 1920
+:height: 930
+:loading: lazy
+```
+
+Not sure which one is on your label? This [comparison of barcode types](https://qrcode-ai.com/en-US/barcode-generator/types) shows what each one looks like and what it can hold. For an asset tag or a tool, the usual choice is a [Code 39 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-39); for a part too small for bars, it is a [Data Matrix code](https://qrcode-ai.com/en-US/barcode-generator/data-matrix).
 
 ## License
 

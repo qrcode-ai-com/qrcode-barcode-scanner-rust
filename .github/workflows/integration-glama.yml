@@ -2,7 +2,7 @@ name: integration-glama
 
 # Builds the Glama listing's container from the staged listing repository, the way Glama builds
 # it (root Dockerfile), and judges the MCP server inside it with the destination acceptance
-# contract, then reads its sample picture with scan_file as a visitor does in Glama's inspector. It
+# contract, then reads its two sample pictures with scan_file as a visitor does in Glama's inspector. It
 # installs the published npm adapter 0.4.0 and compiles no Rust. No upload, no secret; the image is
 # removed at the end.
 on:
@@ -11,6 +11,7 @@ on:
     paths:
       - "distribution/glama/**"
       - "fixtures/symbology/mixed-code128-qr.png"
+      - "docs/assets/scenes/market.jpg"
       - "scripts/stage-glama-package.py"
       - ".github/workflows/integration-glama.yml"
 
@@ -67,6 +68,13 @@ jobs:
           for profile in fast frame full; do
             jq -e '[.detections[].content.text] | sort == ["STOCK-4827", "https://qrc-ai.com/76xMa"]' \
               "$RUNNER_TEMP/file-reports/$profile.json"
+          done
+          node distribution/acceptance/drivers/mcp-server.mjs /samples/market.jpg \
+            "$RUNNER_TEMP/market-reports" --tool scan_file -- \
+            docker run -i --rm --network none --read-only --cap-drop ALL qrscan-mcp:glama
+          for profile in fast frame full; do
+            jq -e '[.detections[].content.text] | sort == ["2400612002405", "48120612", "CRATE-07", "PAID 14.50", "https://qrcode-ai.com"]' \
+              "$RUNNER_TEMP/market-reports/$profile.json"
           done
           mkdir -p receipt
           python3 scripts/destination-acceptance.py reports --kind server \

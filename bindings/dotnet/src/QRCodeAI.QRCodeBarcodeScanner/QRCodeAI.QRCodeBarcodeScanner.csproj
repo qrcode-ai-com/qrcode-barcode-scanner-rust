@@ -22,8 +22,9 @@
     <PackageId>QRCodeAI.QRCodeBarcodeScanner</PackageId>
     <Title>QR Code &amp; Barcode Scanner</Title>
     <Authors>QR Code AI</Authors>
-    <Description>Read QR codes and barcodes from an image in .NET, on Windows, Linux and macOS: QR Code, Data Matrix, Aztec, PDF417, Code 128, EAN, UPC and more. The engine is inside the package and runs offline: no native library to install, no key and no network call.</Description>
-    <PackageTags>qr-code;qrcode;barcode;scanner;reader;decoder;data-matrix;pdf417;code128;ean;upc;gs1</PackageTags>
+    <Description>QR code reader and barcode scanner library for C# and .NET, on Windows, Linux and macOS. Reads QR Code, Data Matrix, Aztec, PDF417, Code 128, EAN, UPC and more from an image, offline. The engine is inside the package: no native library to install, no key and no network call.</Description>
+    <PackageTags>qr-code;qrcode;barcode;scanner;reader;decoder;csharp;dotnet;qr-code-reader;barcode-reader;barcode-scanner;data-matrix;datamatrix;pdf417;aztec;code128;ean;upc;gs1</PackageTags>
+    <PackageReleaseNotes>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <!-- The native libraries hold the MIT engine and its Apache-2.0 parts: the GS1 Barcode Syntax
          Dictionary and the reader code derived from rxing. -->
     <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>

@@ -30,17 +30,24 @@ const build = resolve(option('--build', join(HERE, 'build')));
 const out = resolve(option('--out', join(HERE, 'build', 'store-forms')));
 
 const SCREENSHOTS = [
-  ['screenshot-1-scan-1280x800.png', 'The scanner tab after reading an image: a QR code and a Code '
-    + '128 barcode, each with its format and exact text'],
-  ['screenshot-2-popup-1280x800.png', 'The toolbar popup over a page that shows the image'],
-  ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens, naming the image\'s '
-    + 'site'],
-  ['screenshot-4-report-1280x800.png', 'The full report of a scan'],
+  ['screenshot-1-scan-1280x800.png', 'A parcel label read in the scanner tab: a QR code and a Code '
+    + '128 barcode, outlined on the picture, each with its format and exact text'],
+  ['screenshot-2-popup-1280x800.png', 'The toolbar popup over a concert page: the link in the QR '
+    + 'code of the poster, with its site in bold, shown before it is opened'],
+  ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens: the link in the QR code '
+    + 'of a cafe menu card, and the site the image comes from'],
+  ['screenshot-4-report-1280x800.png', 'Five formats in one photo of a market stall: QR Code, Data '
+    + 'Matrix, Aztec, EAN-13 and Code 128, each outlined and listed'],
 ];
 const SMALL_TILE = 'promo-small-440x280.png';
 const LARGE_TILE = 'promo-marquee-1400x560.png';
-export const EDGE_SEARCH_TERMS = ['QR code', 'barcode', 'scanner', 'QR reader', 'barcode reader',
-  'Data Matrix', 'EAN'];
+// The name already holds "QR Code", "Barcode" and "Scanner": the terms add the words it lacks. At
+// most seven terms of 30 characters and 21 words in all.
+export const EDGE_SEARCH_TERMS = ['QR code reader', 'barcode reader', 'scan QR code from image',
+  'QR code screenshot', 'decode QR code', 'Data Matrix', 'EAN UPC barcode'];
+/** The languages to fill first, when the texts are pasted by hand. */
+const FIRST = ['en', 'en_US', 'en_GB', 'es', 'es_419', 'pt_BR', 'de', 'fr', 'ja', 'ko', 'it', 'ru',
+  'pl', 'tr', 'nl', 'zh_TW', 'zh_CN', 'id', 'vi', 'hi', 'ar'];
 
 const texts = listingTexts();
 const block = (text) => `\`\`\`text\n${text}\n\`\`\``;
@@ -97,7 +104,7 @@ function descriptions(store) {
   const rows = [['code', 'language', 'tool links', 'name', 'summary', 'description file']];
   for (const [code, entry] of Object.entries(listings)) {
     write(`${entry.description}\n`, store, 'descriptions', `${code}.txt`);
-    rows.push([code, entry.language, entry.region ?? 'none', entry.name, entry.summary,
+    rows.push([code, entry.language, entry.region ?? 'en-US (English)', entry.name, entry.summary,
       `descriptions/${code}.txt`]);
   }
   write(csv(rows), store, 'languages.csv');
@@ -106,7 +113,9 @@ function descriptions(store) {
   return `The package holds ${rows.length - 1} languages. The store reads the name and the summary of each
 one from the package; only the description is typed. Choose a language in the form, then paste
 \`descriptions/<code>.txt\`. \`languages.csv\` names each code. ${without.length} languages have no pages on
-qrcode-ai.com, so their text holds no link: ${without.map((code) => `\`${code}\``).join(', ')}.`;
+qrcode-ai.com, so their text gives the English page and says it is in English: ${without.map((code) => `\`${code}\``).join(', ')}.
+
+If you paste by hand, start with these ${FIRST.length}: ${FIRST.map((code) => `\`${code}\``).join(', ')}.`;
 }
 
 function chrome() {
@@ -134,7 +143,9 @@ ${screenshotList}
 - **Small promo tile:** \`images/${SMALL_TILE}\` (440 × 280)
 - **Marquee promo tile:** \`images/${LARGE_TILE}\` (1400 × 560)
 - **Promo video:** empty
-- **Official URL:** qrcode-ai.com if the account has verified it in Google Search Console, else empty
+- **Official URL:** qrcode-ai.com if the list offers it. The list holds the sites this Google account
+  has verified in Search Console, and the store then shows the site under the name. Else leave it
+  empty: it can be added later without a new package
 - **Homepage URL:** \`${ADDRESSES.website}\`
 - **Support URL:** \`${ADDRESSES.support}\`
 - **Mature content:** off
@@ -234,6 +245,7 @@ function firefox() {
     ...pictures.slice(0, SCREENSHOTS.length)]);
   const metadata = JSON.parse(readFileSync(join(build, 'amo-metadata.json'), 'utf8'));
   const listings = firefoxListings(texts);
+  const captions = JSON.parse(readFileSync(join(HERE, 'listing', 'firefox-captions.json'), 'utf8'));
   for (const [language, entry] of Object.entries(listings)) {
     write(`# ${language}
 
@@ -260,6 +272,10 @@ ${block(entry.privacy_policy)}
 ## Release notes
 
 ${block(entry.release_notes)}
+
+## Captions of the four screenshots, in their order
+
+${block(captions[language].join('\n'))}
 `, 'firefox', 'texts', `${language}.md`);
   }
   write(`# Firefox Add-ons · ${texts.name} ${own.version}
@@ -307,8 +323,9 @@ ${block(metadata.version.custom_license.name['en-US'])}
 ${block(metadata.version.custom_license.text['en-US'].trimEnd())}
 
 - **Icon:** \`images/icon-128.png\` if the page does not show the palm logo
-- **Screenshots:** keep the four public pictures. \`images/\` holds four captures of this version
-  (1280 × 800) if they are to be replaced:
+- **Screenshots** (1280 × 800): replace the four public pictures with these, in this order. The
+  description names the parcel label of the first one. The caption of each picture is at the end of
+  \`texts/<language>.md\`:
 
 ${screenshotList}
 `, 'firefox', 'FIELDS.md');

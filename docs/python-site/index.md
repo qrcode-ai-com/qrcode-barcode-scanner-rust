@@ -14,11 +14,11 @@ python -m pip install qrcode-barcode-scanner
 
 ## Your first scan
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download a photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o parcel.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/parcel.jpg
 ```
 
 Then scan it:
@@ -26,7 +26,7 @@ Then scan it:
 ```python
 import qrcode_barcode_scanner as qr
 
-with open("label.png", "rb") as image:
+with open("parcel.jpg", "rb") as image:
     report = qr.scan(image.read())
 
 for code in report["detections"]:
@@ -40,10 +40,13 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-<img class="scan only-light-scan" src="_static/scan-light.png" alt="The test label: a QR code outlined by its four corners and a Code 128 barcode with its two end points, beside the Python call and the two texts it returns">
-<img class="scan only-dark-scan" src="_static/scan-dark.png" alt="The test label: a QR code outlined by its four corners and a Code 128 barcode with its two end points, beside the Python call and the two texts it returns">
+<img class="scan only-light-scan" src="_static/scan-light.webp" width="1920" height="840" alt="Five codes on a market table, a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where the scanner measured it, beside the Python call and the five texts it returns" loading="lazy">
+<img class="scan only-dark-scan" src="_static/scan-dark.webp" width="1920" height="840" alt="Five codes on a market table, a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where the scanner measured it, beside the Python call and the five texts it returns" loading="lazy">
 
-An image without a code is not an error: `report["detections"]` is an empty list.
+The same call reads every code of a picture: here, five formats on one market table. This picture is
+one of eight [sample scenes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes) that you can download and scan.
+
+An image without a code is not an error: `report["detections"]` is an empty list. If you can see a code in it, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
 ## Where to go next
 
@@ -66,11 +69,11 @@ QR Code AI also has a short guide to the [Python QR code scanner SDK](https://qr
 ```{toctree}
 :hidden:
 
-install
-read-qr-codes
-read-barcodes
-frames
-report
-scoring
-limits
+Install <install>
+Read a QR code <read-qr-codes>
+Read a barcode <read-barcodes>
+Pillow images and camera frames <frames>
+Report fields <report>
+Scannability score <scoring>
+Limits and errors <limits>
 ```

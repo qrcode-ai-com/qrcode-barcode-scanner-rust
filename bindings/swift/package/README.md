@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-ios-dark.gif?v=33ed879f1f39">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-ios-light.gif?v=ee3be2ad49a6" alt="QR Code &amp; Barcode Scanner for iOS: the Swift logo, the quick start in Swift, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-ios-dark.gif?v=8060548471eb">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-ios-light.gif?v=648182fad41f" alt="QR Code &amp; Barcode Scanner for iOS: the Swift logo, the quick start in Swift, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -49,7 +49,9 @@ let json = try scan(image: image, profile: "full")
 let report = try JSONDecoder().decode(Report.self, from: Data(json.utf8))
 
 for code in report.detections {
-    print(code.symbology, code.content.text)
+    // Escaped: a stranger wrote this text, and control characters can change a terminal.
+    let text = code.content.text.unicodeScalars.map { $0.escaped(asASCII: true) }.joined()
+    print(code.symbology, text)
 }
 ```
 
@@ -93,13 +95,90 @@ How do I scan QR codes and barcodes from an image in an iOS or macOS app written
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Scan camera frames
+## Read five codes in one photo
 
-Your app opens the camera with AVFoundation and asks for the permission. Pass each frame as RGBA
-pixels, four bytes each:
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of a picture, whatever their formats. The same program prints for this
+[market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg):
+
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` throws nothing, and `detections` is empty. Add `trace` to the `Report` above to know whether the
+search was finished:
 
 ```swift
-let json = try scanFrame(rgba: pixels, width: width, height: height, profile: "frame")
+struct Trace: Decodable { let budget_exhausted: Bool? }
+let trace: Trace
+```
+
+`true` means that the time limit stopped the search: scan again with `budgetMs: 0`, which removes the limit.
+
+## Scan camera frames
+
+Your app opens the camera with AVFoundation and asks for the permission. Ask the video output for bi-planar frames: their first
+plane is the brightness of the picture, which is all the scanner needs. Repeat it as red, green and blue:
+
+```swift
+import CoreVideo
+
+/// The brightness plane of a camera frame, as the gray RGBA pixels scanFrame takes.
+func grayRGBA(_ frame: CVPixelBuffer) -> Data? {
+    CVPixelBufferLockBaseAddress(frame, .readOnly)
+    defer { CVPixelBufferUnlockBaseAddress(frame, .readOnly) }
+    guard let plane = CVPixelBufferGetBaseAddressOfPlane(frame, 0) else { return nil }
+    let luma = plane.assumingMemoryBound(to: UInt8.self)
+    let width = CVPixelBufferGetWidth(frame), height = CVPixelBufferGetHeight(frame)
+    let bytesPerRow = CVPixelBufferGetBytesPerRowOfPlane(frame, 0) // a row can end with padding
+    var rgba = Data(count: width * height * 4)
+    rgba.withUnsafeMutableBytes { (out: UnsafeMutableRawBufferPointer) in
+        var at = 0
+        for row in 0..<height {
+            for column in 0..<width {
+                let value = luma[row * bytesPerRow + column]
+                out[at] = value
+                out[at + 1] = value
+                out[at + 2] = value
+                out[at + 3] = 255
+                at += 4
+            }
+        }
+    }
+    return rgba
+}
+```
+
+```swift
+// once, on your AVCaptureVideoDataOutput
+output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange]
+output.alwaysDiscardsLateVideoFrames = true
+
+// in captureOutput(_:didOutput:from:), on the queue of the output
+guard let frame = CMSampleBufferGetImageBuffer(sampleBuffer), let pixels = grayRGBA(frame) else { return }
+let json = try scanFrame(
+    rgba: pixels,
+    width: UInt32(CVPixelBufferGetWidth(frame)),
+    height: UInt32(CVPixelBufferGetHeight(frame))
+)
 ```
 
 | Profile | What it does |
@@ -116,14 +195,14 @@ what is wrong.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
-This is a recorded scan of the test label. The report is one JSON string, the same one that every
-other package of this scanner returns:
+This is a recorded scan of a parcel that holds the same two codes. The report is one JSON string,
+the same one that every other package of this scanner returns:
 
 | Key | Meaning |
 |---|---|
@@ -141,8 +220,8 @@ the text. The [report format](../../../spec/01-report.md) describes every field.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -167,6 +246,53 @@ Codes of different formats in one image come back in one report. The
 
 The library is static: there is no framework to embed or sign in your app. `Package.swift` pins the
 download by its checksum, and SwiftPM refuses any other file.
+
+## Common errors
+
+| What you see | Why | What to do |
+|---|---|---|
+| `ScanFailed` with `[QRS-001]` | The bytes are not a PNG, JPEG, WebP or GIF: a HEIC photo or a PDF, for example | Take the JPEG of the photo, or pass its pixels to `scanFrame` |
+| `ScanFailed` with `[QRS-004]` | The pixels are not `width * height * 4` bytes: a raw camera plane, or rows with padding | Convert the frame with `grayRGBA` above |
+| `ScanFailed` with `[QRS-006]` | A format or a limit that does not exist | Use the names of the report, such as `qr_code` and `ean13` |
+| `UnknownProfile` | A profile other than the three above | Use `"full"`, `"fast"` or `"frame"` |
+| The build fails for visionOS, tvOS or watchOS | The library is built for iOS and macOS only | Keep the scan in the iOS or macOS target |
+
+## Questions
+
+**How do I scan a `UIImage`, an `NSImage` or a `CGImage`?** Draw it into RGBA pixels and pass them to `scanFrame`, without making a file. A
+`UIImage` gives its `cgImage`:
+
+```swift
+import CoreGraphics
+
+func rgba(_ image: CGImage) -> Data? {
+    var pixels = Data(count: image.width * image.height * 4)
+    let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
+        guard let context = CGContext(
+            data: buffer.baseAddress, width: image.width, height: image.height,
+            bitsPerComponent: 8, bytesPerRow: image.width * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return false }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        return true
+    }
+    return drawn ? pixels : nil
+}
+```
+
+**Is there a SwiftUI camera view in the package?** No. It reads images and pixels, so you keep your own camera screen. For a ready SwiftUI
+view, use [`CodeScanner`](https://swiftpackageindex.com/twostraws/CodeScanner), which reads with the camera API of Apple.
+
+**Why not use Vision, which is already on the device?** Apple's
+[`VNDetectBarcodesRequest`](https://developer.apple.com/documentation/vision/vndetectbarcodesrequest) reads codes without any package, and it is enough for many
+apps. Choose this package when a Mac, an iPhone, an Android phone and a server must run the same decoder, or when you need the quality
+score of a QR code or a format Vision does not list, such as MaxiCode and rectangular Micro QR.
+
+**Does it work in the simulator?** Yes, on Apple silicon and Intel Macs. The simulator has no camera, so scan an image there.
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then point
+your app at it.
 
 ## Codes to scan while you build
 

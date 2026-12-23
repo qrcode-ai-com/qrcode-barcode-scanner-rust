@@ -23,6 +23,9 @@
   "choose": {
     "message": "Pumili ng larawan"
   },
+  "another": {
+    "message": "Mag-scan ng ibang larawan"
+  },
   "mode": {
     "message": "Paraan ng pag-scan"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Dito sa browser binabasa ang mga code sa larawan. Walang ina-upload."
+  },
+  "about": {
+    "message": "Tungkol dito"
   },
   "scanner": {
     "message": "Scanner"

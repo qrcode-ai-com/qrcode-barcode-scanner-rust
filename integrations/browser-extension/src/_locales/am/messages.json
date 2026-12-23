@@ -23,6 +23,9 @@
   "choose": {
     "message": "ምስል ይምረጡ"
   },
+  "another": {
+    "message": "ሌላ ምስል ይቃኙ"
+  },
   "mode": {
     "message": "የቅኝት ሁነታ"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "በምስሎቹ ውስጥ ያሉ ኮዶች በዚህ አሳሽ ውስጥ ይነበባሉ። ወደ አገልጋይ የሚላክ ውሂብ የለም።"
+  },
+  "about": {
+    "message": "መረጃ"
   },
   "scanner": {
     "message": "ስካነር"

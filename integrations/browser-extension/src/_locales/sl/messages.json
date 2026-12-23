@@ -23,6 +23,9 @@
   "choose": {
     "message": "Izberi sliko"
   },
+  "another": {
+    "message": "Preglej drugo sliko"
+  },
   "mode": {
     "message": "Način pregleda"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Branje kod s slik poteka v tem brskalniku. V strežnik se nič ne pošlje."
+  },
+  "about": {
+    "message": "O razširitvi"
   },
   "scanner": {
     "message": "Bralnik"

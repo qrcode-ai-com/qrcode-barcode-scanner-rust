@@ -58,26 +58,12 @@ export function sniffType(bytes) {
   return null;
 }
 
-/**
- * The address a visitor may choose to open, or null. Only http and https: a decoded
- * `javascript:`, `data:` or `file:` text is never turned into something clickable.
- */
-export function openableUrl(detection) {
-  const payload = detection && detection.payload;
-  const candidate = payload && (payload.kind === 'url' || payload.kind === 'gs1_digital_link')
-    ? payload.url : null;
-  if (typeof candidate !== 'string') return null;
-  let parsed;
-  try { parsed = new URL(candidate); } catch { return null; }
-  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
-  return parsed.href;
-}
-
 // Characters that change how text looks without being visible themselves: C0 and C1 controls
-// (tab and line breaks stay), direction overrides and isolates, and zero-width characters.
-// They can make a link look like another one.
-const HIDDEN = new RegExp(['[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F',
-  '\\u061C\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2069\\uFEFF]'].join(''), 'gu');
+// (tab and line breaks stay), the blank braille pattern, and every character that Unicode lets a
+// font ignore: direction marks, zero-width characters, soft hyphens, fillers, variation selectors
+// and tags. An emoji keeps the selector that gives it its colours, U+FE0F: the first group.
+const HIDDEN = new RegExp(['(\\p{Extended_Pictographic}\\uFE0F)|[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F',
+  '\\u007F-\\u009F\\u2800\\p{Default_Ignorable_Code_Point}]'].join(''), 'gu');
 
 /**
  * The decoded text as the scanner shows it: each hidden character becomes a visible
@@ -86,20 +72,54 @@ const HIDDEN = new RegExp(['[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F
 export function visibleText(text) {
   const value = String(text);
   let hidden = 0;
-  const shown = value.replace(HIDDEN, (character) => {
+  const shown = value.replace(HIDDEN, (character, emoji) => {
+    if (emoji) return emoji;
     hidden += 1;
     return `⟨U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}⟩`;
   });
   return { shown, hidden };
 }
 
-/** One row per detection, in report order, with what the scanner shows and copies. */
+/**
+ * The address a visitor may choose to open, or null. Only http and https: a decoded
+ * `javascript:`, `data:` or `file:` text is never turned into something clickable. Neither is an
+ * address that holds a hidden character, a user name or a password, since those can make it look
+ * like another one: https://bank.example@other.example/ opens other.example.
+ */
+export function openableUrl(detection) {
+  const payload = detection && detection.payload;
+  const candidate = payload && (payload.kind === 'url' || payload.kind === 'gs1_digital_link')
+    ? payload.url : null;
+  if (typeof candidate !== 'string' || visibleText(candidate).hidden > 0) return null;
+  let parsed;
+  try { parsed = new URL(candidate); } catch { return null; }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+  if (parsed.username || parsed.password) return null;
+  return parsed.href;
+}
+
+/**
+ * The decoded text of a link, cut around the site it leads to: [before, site, after]. Null when the
+ * text does not write that site as the browser does: letters of another alphabet that look like
+ * Latin ones, a number, an escape.
+ */
+function siteParts(text, url) {
+  const parts = /^(\s*https?:\/\/)(\[[^\]]*\]|[^/\\?#@:]+)(.*)$/isu.exec(text)?.slice(1);
+  return parts && parts[1].toLowerCase() === new URL(url).hostname ? parts : null;
+}
+
+/**
+ * One row per detection, in report order, with what the scanner shows and copies. The site of a
+ * link is a part of its text, `site`, or is named beside it, `opens`, as the browser reads it.
+ */
 export function describeDetections(report, kinds = {}) {
   const detections = report && Array.isArray(report.detections) ? report.detections : [];
   return detections.map((detection, index) => {
     const content = detection.content ?? {};
     const text = typeof content.text === 'string' ? content.text : '';
     const { shown, hidden } = visibleText(text);
+    const url = openableUrl(detection);
+    const site = url && siteParts(text, url);
     return {
       index,
       symbology: detection.symbology,
@@ -107,9 +127,11 @@ export function describeDetections(report, kinds = {}) {
       kind: payloadName(detection.payload, kinds),
       text,
       shown,
+      site: site || [],
+      opens: url && !site ? new URL(url).hostname : null,
       hidden,
       lossy: content.charset === 'unknown',
-      url: openableUrl(detection),
+      url,
     };
   });
 }

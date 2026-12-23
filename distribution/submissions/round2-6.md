@@ -1,6 +1,6 @@
 # OpenCode · ecosystem page (round2-6)
 
-State on 2026-12-22: submitted as
+State on 2026-12-23: submitted as
 [anomalyco/opencode#66432](https://github.com/anomalyco/opencode/pull/66432), not reviewed yet.
 
 ## Live route
@@ -28,5 +28,20 @@ opencode plugin add github:qrcode-ai-com/qrcode-barcode-scanner-plugin#v0.3.7
 
 ## Next
 
-The repository closes inactive pull requests by itself. Answer the review, or reopen the request
-with the current table if that happens.
+A robot closes a pull request older than one month with fewer than two positive reactions, each day at
+22:00 UTC. Ours reaches that age on 25 December. A comment does not stop it, and nobody is asked for
+a reaction. When it is closed, one comment asks to reopen it, once.
+
+The page belongs to the documentation of OpenCode 1 and answers `noindex` since at least 23 December,
+so the row brings readers of that page only. Pull request 74545, from another author, moves the list
+to the current documentation. When it is merged, send one row there.
+
+[awesome-opencode](https://github.com/awesome-opencode/awesome-opencode) asks for 25 stars on the
+repository. The plugin's repository had 2 on 23 December: do not send it yet.
+
+## Tested
+
+On 2026-12-23, OpenCode 2.4.4 with an empty home installed release v0.3.7 with the command above.
+`opencode plugin list` showed the plugin, and `opencode mcp list` showed `qrscan connected`, with two
+tools and the project as its folder. The first list was empty, because the plugin loads in the
+background. No session with a model was run.

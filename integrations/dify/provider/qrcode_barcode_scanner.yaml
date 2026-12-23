@@ -3,8 +3,14 @@ identity:
   name: qrcode_barcode_scanner
   label:
     en_US: QR Code & Barcode Scanner
+    zh_Hans: 二维码和条形码扫描器
+    ja_JP: QRコード・バーコードスキャナー
+    pt_BR: Leitor de QR Code e código de barras
   description:
-    en_US: Read QR codes and barcodes from images. The engine runs inside the plugin runtime; no image leaves it.
+    en_US: Read the QR codes and barcodes in an image. The scan runs inside the plugin, which sends the image nowhere.
+    zh_Hans: 识别图片中的二维码和条形码。扫描在插件内部完成，插件不会把图片发送到任何地方。
+    ja_JP: 画像の中の QR コードとバーコードを読み取ります。読み取りはプラグイン内で行われ、画像はどこにも送信されません。
+    pt_BR: Leia os QR Codes e códigos de barras de uma imagem. A leitura acontece dentro do plugin, que não envia a imagem para nenhum lugar.
   icon: icon.svg
   tags:
     - image

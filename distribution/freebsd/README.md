@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-dark.gif?v=e84805b8f980">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-light.gif?v=1dc243096583" alt="QR Code &amp; Barcode Scanner CLI: qrscan commands in a terminal, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-dark.gif?v=42c69ec66215">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-light.gif?v=b05b1c90c0a4" alt="QR Code &amp; Barcode Scanner CLI: qrscan commands in a terminal, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -20,30 +20,33 @@ cp -R distribution/freebsd/graphics/qrcode-barcode-scanner /usr/ports/graphics/
 make -C /usr/ports/graphics/qrcode-barcode-scanner install clean
 ```
 
-## Scan an image
+`pkg delete qrcode-barcode-scanner` removes it.
 
-```sh
-fetch -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
-```
-
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
-
-```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
-```
-
-Without `jq`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
+## Read five codes in one photo
 
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
+
+```sh
+fetch https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+```
+
+```text
+["qr_code","https://qrcode-ai.com"]
+["data_matrix","CRATE-07"]
+["aztec","PAID 14.50"]
+["ean13","2400612002405"]
+["code128","48120612"]
+```
+
+Without `jq`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The photo stays on your computer.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -74,17 +77,28 @@ How do I build the qrscan port on FreeBSD and test it? This is about QR Code & B
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `No packages available to install matching 'qrcode-barcode-scanner'` | The port is not in the FreeBSD tree yet. Build it from this folder, as above. |
+| `make: don't know how to make install` or a missing `/usr/ports/Mk` | The ports tree is missing. Get it with `git clone --depth 1 https://git.FreeBSD.org/ports.git /usr/ports`. |
+| `jq: not found` | `pkg install jq`, or use `qrscan --pretty market.jpg`. |
+| `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+
+Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+
 ## What the port builds
 
-[Makefile](graphics/qrcode-barcode-scanner/Makefile) uses the cargo support of the ports tree. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. `make test` then runs the tests of the crate, and scans the mixed label in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) runs `portlint`, builds, tests and packages the port on FreeBSD 15 for amd64, installs the package and scans the label.
+[Makefile](graphics/qrcode-barcode-scanner/Makefile) uses the cargo support of the ports tree. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. `make test` then runs the tests of the crate, and scans an image with a QR code and a Code 128 in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) runs `portlint`, builds, tests and packages the port on FreeBSD 15 for amd64, installs the package and scans the same image.
 
 ## What it reads
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>

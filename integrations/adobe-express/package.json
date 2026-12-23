@@ -1,11 +1,11 @@
 {
   "name": "qrcode-barcode-scanner-adobe-express",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "private": true,
   "description": "Add-on for Adobe Express that reads the QR codes and barcodes of a page or an image with the published WASM",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner",
   "repository": {
     "type": "git",
     "url": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git",
@@ -22,7 +22,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/unit.test.mjs",
+    "test": "node --test test/unit.test.mjs test/links.test.mjs test/counts.test.mjs",
     "test:express": "node test/express-panel.mjs",
     "listing": "node scripts/listing-assets.mjs"
   },

@@ -1,4 +1,4 @@
-[![QR Code & Barcode Scanner for .NET: the .NET logo, the quick start in C#, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-dotnet-light.gif?v=f3081b461ba8)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
+[![QR Code & Barcode Scanner for .NET: the .NET logo, the quick start in C#, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-dotnet-light.gif?v=4185cf50f8ec)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)
 
 # QR Code & Barcode Scanner for .NET
 
@@ -19,21 +19,23 @@ curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-b
 Put this in `Program.cs`:
 
 ```csharp
+using System.Text.Json;
 using QRCodeAI.QRCodeBarcodeScanner;
 
 var report = Scanner.Scan(File.ReadAllBytes("label.png"));
 
 foreach (var detection in report.Detections)
 {
-    Console.WriteLine($"{detection.Symbology} {detection.Text}");
+    // Serialize: a stranger wrote this text, and it can hold terminal control sequences.
+    Console.WriteLine($"{detection.Symbology} {JsonSerializer.Serialize(detection.Text)}");
 }
 ```
 
 `dotnet run` prints both values:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code "https://qrc-ai.com/76xMa"
+code128 "STOCK-4827"
 ```
 
 An image without a code is not an error: `report.Found` is `false` and nothing is thrown.
@@ -63,6 +65,43 @@ How do I read QR codes and barcodes from an image in C#, and which platforms doe
 ```
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## Read five codes in one photo
+
+[![A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md)
+
+One call reads every code of a picture, whatever their formats. Download the photo under the name the program reads, and
+run it again:
+
+```sh
+curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+dotnet run
+```
+
+```text
+qr_code "https://qrcode-ai.com"
+data_matrix "CRATE-07"
+aztec "PAID 14.50"
+ean13 "2400612002405"
+code128 "48120612"
+```
+
+The file is a JPEG saved as `label.png`: the scanner looks at the bytes, not at the extension.
+
+## When the photo holds no code
+
+![A flat white and a croissant on a sunny cafe table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293)
+
+This photo has nothing to read, and nothing is thrown. `Complete` tells a finished search from one that the time limit cut:
+
+```csharp
+var answer = report switch
+{
+    { Found: true } => "at least one code",
+    { Complete: true } => "no code in this image",
+    _ => "the time limit stopped the search: scan again with BudgetMs = 0",
+};
+```
 
 ## Frameworks and systems
 
@@ -106,10 +145,10 @@ The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-r
 
 ## Read the report
 
-[![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
+[![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
 
-This is a recorded scan of the test label: each code comes back with its format and the place where
-the engine measured it.
+This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
+format and the place where the engine measured it.
 
 | Member | Meaning |
 | --- | --- |
@@ -136,9 +175,37 @@ Every refusal is a `ScanException`, whose message says what is wrong.
 
 The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) explains each code.
 
+## Questions
+
+**How do I scan a bitmap from SkiaSharp in C#?** Copy it to RGBA and pass its pixels, without saving a file:
+
+```csharp
+using var photo = SKBitmap.Decode("label.png");
+using var pixels = photo.Copy(SKColorType.Rgba8888);
+var report = Scanner.ScanFrame(pixels.Bytes, (uint)pixels.Width, (uint)pixels.Height,
+    new ScanOptions { Profile = ScanProfile.Full });
+```
+
+**How do I scan an uploaded file in ASP.NET Core?** Copy the `IFormFile` to a `MemoryStream` and scan `stream.ToArray()`. Set `MaxDimension`
+and `BudgetMs`, because a stranger chose the picture.
+
+**Can it read a PDF?** Not directly. Turn each page into an image with the PDF library of your application, then scan the image.
+
+**Should I use ZXing.Net instead?** [`ZXing.Net`](https://www.nuget.org/packages/ZXing.Net) is managed code for old and new .NET versions, and it
+writes codes too. Choose it for .NET Framework or for a system that is not in the table above. This package needs .NET 8, brings its
+own native engine, and adds a score that says how well a QR code will scan.
+
+**Does it work in .NET MAUI, Blazor or .NET Framework?** It is built for .NET 8 or later on Windows, Linux and macOS. For a page in the
+browser, use the [browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm). For a phone, there are
+packages for [Flutter](https://pub.dev/packages/qr_barcode_scanner), [Android](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/kotlin) and
+[Swift](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then scan
+the file to check it.
+
 ## What it reads
 
-[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
+[![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)
 
 | Family | Formats |
 |---|---|

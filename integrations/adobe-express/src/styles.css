@@ -127,6 +127,8 @@ button.icon-button { inline-size: 26px; min-block-size: 26px; block-size: 26px; 
 
 /* ---------------------------------------------------------------- results */
 
+/* The page is the only scroll area: a long text and the report take the height they need. */
+
 #result { display: grid; gap: 12px; }
 #result > :empty { display: none; }
 #result:not(:has(> :not(:empty, [hidden]))) { display: none; }
@@ -137,7 +139,7 @@ button.icon-button { inline-size: 26px; min-block-size: 26px; block-size: 26px; 
 .detection { display: grid; gap: 4px; justify-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .detection > .detection-head, .detection > .notice { inline-size: 100%; }
 .detection .format { font-weight: 700; font-size: 12px; }
-.detection .text { inline-size: 100%; max-block-size: 220px; overflow-y: auto; white-space: pre-wrap; }
+.detection .text { inline-size: 100%; white-space: pre-wrap; }
 .badge { font-size: 12px; font-weight: 700; padding: 0 8px; border-radius: 10px; color: var(--badge-fg); }
 .badge.match { background: var(--match); }
 .badge.differ { background: var(--differ); }
@@ -150,7 +152,7 @@ button.icon-button { inline-size: 26px; min-block-size: 26px; block-size: 26px; 
 .notice-text { display: grid; gap: 4px; padding-block-start: 3px; font-size: 13px; }
 .notice-message { font-weight: 700; }
 
-#report pre { max-block-size: 300px; overflow: auto; font-size: 11px; white-space: pre-wrap; word-break: break-all; margin-block-start: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+#report pre { font-size: 11px; white-space: pre-wrap; word-break: break-all; margin-block-start: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 #report-image { margin-block-start: 6px; }
 #web-tools { border-block-start: 1px solid var(--line); padding-block-start: 12px; }
 #web-tools ul { list-style: none; padding: 0; margin-block-start: 4px; }

@@ -17,6 +17,9 @@ from PIL import Image
 from conftest import CODE128, PLUGIN_ROOT, QR
 
 PROFILES = ("fast", "frame", "full")
+# Dify's languages beside English, and the language folder of qrcode-ai.com each page links to.
+LANGUAGES = {"zh_Hans": "zh-CN", "ja_JP": "ja-JP", "pt_BR": "pt-BR"}
+ANSWER = re.compile(r"^Found \d+ codes?\. .+$", re.MULTILINE)
 # The plugin daemon's rules (pkg/entities/plugin_entities/plugin_declaration.go, manifest_entities/tags.go).
 DAEMON_NAME = re.compile(r"^[a-z0-9_-]{1,128}$")
 DAEMON_AUTHOR = re.compile(r"^[a-z0-9_-]{1,64}$")
@@ -68,7 +71,7 @@ def png(width, height, color="white"):
 
 def test_the_runtime_loads_the_declaration_and_the_classes(registration):
     manifest = registration.configuration
-    assert (manifest.author, manifest.name, manifest.version) == ("qrcode-ai-com", "qrcode-barcode-scanner", "0.1.5")
+    assert (manifest.author, manifest.name, manifest.version) == ("qrcode-ai-com", "qrcode-barcode-scanner", "0.1.6")
     assert [arch.value for arch in manifest.meta.arch] == ["amd64", "arm64"]
     assert (manifest.meta.runner.language.value, manifest.meta.runner.version,
             manifest.meta.runner.entrypoint) == ("python", "3.12", "main")
@@ -100,7 +103,7 @@ def test_the_manifest_meets_the_daemon_and_marketplace_rules():
     assert (PLUGIN_ROOT / "README.md").is_file()
     requirements = (PLUGIN_ROOT / "requirements.txt").read_text().split()
     assert requirements == ["dify_plugin==0.11.1", f"qrcode-barcode-scanner=={qrcode_barcode_scanner.__version__}"]
-    assert requirements[1] == "qrcode-barcode-scanner==0.14.0"
+    assert requirements[1] == "qrcode-barcode-scanner==0.14.1"
     assert not (PLUGIN_ROOT / "pyproject.toml").exists(), "the daemon would prefer it to requirements.txt"
     ignored = (PLUGIN_ROOT / ".difyignore").read_text().split()
     assert {"tests/", "template/", "mirror/", ".env"} <= set(ignored)
@@ -109,6 +112,52 @@ def test_the_manifest_meets_the_daemon_and_marketplace_rules():
                         if (parent / "docs/favicon.svg").is_file()), None)
     if engine_mark is not None:
         assert (PLUGIN_ROOT / "_assets/icon.svg").read_bytes() == engine_mark.read_bytes()
+
+
+def labels(node):
+    """Every translated text of a declaration: the mappings that hold an en_US entry."""
+    if isinstance(node, dict):
+        if "en_US" in node:
+            yield node
+        else:
+            for value in node.values():
+                yield from labels(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from labels(value)
+
+
+def test_every_text_a_dify_user_reads_is_translated():
+    for path in ("manifest.yaml", "provider/qrcode_barcode_scanner.yaml", "tools/scan_image.yaml"):
+        found = list(labels(yaml.safe_load((PLUGIN_ROOT / path).read_text(encoding="utf-8"))))
+        assert found, path
+        for text in found:
+            # The three profile names are values of the parameter, the same in every language.
+            if text["en_US"] not in PROFILES:
+                assert set(text) == {"en_US", *LANGUAGES}, (path, text["en_US"])
+
+
+@pytest.mark.parametrize("language, site", LANGUAGES.items())
+def test_a_translated_page_shows_the_same_example_and_links_to_its_own_language(language, site):
+    english = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
+    page = (PLUGIN_ROOT / "readme" / f"README_{language}.md").read_text(encoding="utf-8")
+    assert ANSWER.findall(page) == ANSWER.findall(english) != []
+    declaration = yaml.safe_load((PLUGIN_ROOT / "tools/scan_image.yaml").read_text(encoding="utf-8"))
+    names = [parameter["name"] for parameter in declaration["parameters"]]
+    for name in (*names, *declaration["output_schema"]["properties"], *PROFILES):
+        assert f"`{name}`" in page, name
+    assert declaration["identity"]["label"][language] in page
+    sites = re.findall(r"\]\(https://qrcode-ai\.com/([^/)]+)/", page)
+    assert sites and set(sites) == {site}
+
+
+def test_the_photo_of_the_page_gives_the_answer_the_page_shows(tool, files):
+    photo = next((parent / "docs/assets/scenes/market.jpg" for parent in PLUGIN_ROOT.parents
+                  if (parent / "docs/assets/scenes/market.jpg").is_file()), None)
+    if photo is None:
+        pytest.skip("the scenes live in the scanner repository")
+    out = invoke(tool, image=as_file(files("market.jpg", photo.read_bytes()), "market.jpg", "image/jpeg"))
+    assert out["text"] == ANSWER.findall((PLUGIN_ROOT / "README.md").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("profile", PROFILES)
@@ -120,7 +169,7 @@ def test_the_mixed_sample_returns_both_codes_through_invoke(tool, files, mixed_i
     assert sorted((row["symbology"], row["content"]["text"]) for row in report["detections"]) == [
         ("code128", CODE128), ("qr_code", QR)]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.14.0"
+    assert report["versions"]["scanner"] == "0.14.1"
     assert (report["score"] is None) == (profile == "frame")
     assert out["variables"] == {"texts": [QR, CODE128], "count": 2, "complete": True}
     # The JSON message is the engine's report, unchanged.

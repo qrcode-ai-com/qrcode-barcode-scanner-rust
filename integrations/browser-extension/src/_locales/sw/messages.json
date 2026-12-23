@@ -23,6 +23,9 @@
   "choose": {
     "message": "Chagua picha"
   },
+  "another": {
+    "message": "Changanua picha nyingine"
+  },
   "mode": {
     "message": "Hali ya uchanganuzi"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Misimbo katika picha husomwa ndani ya kivinjari hiki. Hakuna data inayopakiwa kwenye seva."
+  },
+  "about": {
+    "message": "Kuhusu"
   },
   "scanner": {
     "message": "Kichanganuzi"

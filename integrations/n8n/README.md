@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-n8n-dark.gif?v=fcfeba6b9f90">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-n8n-light.gif?v=d17439ebf571" alt="QR Code &amp; Barcode Scanner for n8n: the n8n logo, the node and its settings, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-n8n-dark.gif?v=0fdd8ae3e9cf">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-n8n-light.gif?v=4d07603e0311" alt="QR Code &amp; Barcode Scanner for n8n: the n8n logo, the node and its settings, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -10,6 +10,15 @@
 # QR Code & Barcode Scanner · n8n community node
 
 Read the QR codes and barcodes in the images of an n8n workflow. The node takes a photo, a scan or a label from any earlier step and returns the text of each code, its format and its exact bytes. It runs on your own n8n server, with no API key and no upload.
+
+<!-- qrcode-ai-readme-media:v1 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-dark.png?v=a896b7af7073">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-light.png?v=4b1299df074f" alt="QR code scanner node in an n8n workflow: the community node reads the photo of an orange menu card, its output panel shows the QR code text https://qrcode-ai.com/qr-code-generator, and the If node sends the card to print" width="100%">
+  </picture>
+</p>
+<!-- /qrcode-ai-readme-media:v1 -->
 
 ## Install
 
@@ -33,7 +42,13 @@ npm install @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner
 
 ## Try it with a known result
 
-Copy this workflow, paste it on an empty n8n canvas and select **Execute workflow**. It downloads one test image that holds a QR code and a Code 128 barcode, then reads it.
+This photo of a market table holds five codes: a QR code, two barcodes, a Data Matrix and an Aztec code.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="640">
+</p>
+
+Copy this workflow, paste it on an empty n8n canvas and select **Execute workflow**. It downloads the photo and reads the five codes.
 
 ```json
 {
@@ -48,12 +63,12 @@ Copy this workflow, paste it on an empty n8n canvas and select **Execute workflo
     },
     {
       "id": "8f1c5f0e-1a55-4b6b-9d37-0f6f3f0a1c02",
-      "name": "Get the test image",
+      "name": "Get the photo",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [220, 0],
       "parameters": {
-        "url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png",
+        "url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg",
         "options": { "response": { "response": { "responseFormat": "file" } } }
       }
     },
@@ -63,42 +78,36 @@ Copy this workflow, paste it on an empty n8n canvas and select **Execute workflo
       "type": "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner.qrcodeBarcodeScanner",
       "typeVersion": 1,
       "position": [440, 0],
-      "parameters": { "options": { "includeReport": false } }
+      "parameters": { "operation": "scan", "options": { "includeReport": false } }
     }
   ],
   "connections": {
-    "Start": { "main": [[{ "node": "Get the test image", "type": "main", "index": 0 }]] },
-    "Get the test image": { "main": [[{ "node": "Read the codes", "type": "main", "index": 0 }]] }
+    "Start": { "main": [[{ "node": "Get the photo", "type": "main", "index": 0 }]] },
+    "Get the photo": { "main": [[{ "node": "Read the codes", "type": "main", "index": 0 }]] }
   }
 }
 ```
 
-The last node returns `https://qrc-ai.com/76xMa` for the QR code and `STOCK-4827` for the Code 128 barcode:
+The last node returns the text of each code, its format and its bytes:
 
 ```json
 {
-  "texts": ["https://qrc-ai.com/76xMa", "STOCK-4827"],
+  "texts": ["https://qrcode-ai.com", "CRATE-07", "PAID 14.50", "2400612002405", "48120612"],
   "codes": [
+    { "symbology": "qr_code", "text": "https://qrcode-ai.com", "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29t", "charset": "utf8", "payload": { "kind": "url", "url": "https://qrcode-ai.com" } },
+    { "symbology": "data_matrix", "text": "CRATE-07", "raw": "Q1JBVEUtMDc=", "charset": "utf8", "payload": { "kind": "text" } },
+    { "symbology": "aztec", "text": "PAID 14.50", "raw": "UEFJRCAxNC41MA==", "charset": "utf8", "payload": { "kind": "text" } },
     {
-      "symbology": "qr_code",
-      "text": "https://qrc-ai.com/76xMa",
-      "raw": "aHR0cHM6Ly9xcmMtYWkuY29tLzc2eE1h",
-      "charset": "utf8",
-      "payload": { "kind": "url", "url": "https://qrc-ai.com/76xMa" }
+      "symbology": "ean13", "text": "2400612002405", "raw": "MjQwMDYxMjAwMjQwNQ==", "charset": "utf8",
+      "payload": { "kind": "gs1", "elements": [{ "ai": "01", "value": "02400612002405" }], "gtin": "02400612002405", "restricted_circulation": "region", "conformant": true, "issues": [] }
     },
-    {
-      "symbology": "code128",
-      "text": "STOCK-4827",
-      "raw": "U1RPQ0stNDgyNw==",
-      "charset": "utf8",
-      "payload": { "kind": "text" }
-    }
+    { "symbology": "code128", "text": "48120612", "raw": "NDgxMjA2MTI=", "charset": "utf8", "payload": { "kind": "text" } }
   ],
-  "count": 2,
+  "count": 5,
   "complete": true,
   "profile": "fast",
   "engine": "0.14.0",
-  "image": { "fileName": "mixed-code128-qr.png", "mimeType": "image/png", "field": "data" }
+  "image": { "fileName": "market.jpg", "mimeType": "image/jpeg", "field": "data" }
 }
 ```
 
@@ -139,13 +148,14 @@ Put the node after any step that gives an image: a form upload, an email attachm
 
 | Setting | What to choose |
 | --- | --- |
+| **Operation** | `Scan Image`, the only one. |
 | **Input Binary Field** | The field that holds the image, `data` by default. PNG, JPEG, WebP and GIF are read. |
 | **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
 | **Output** | `One Item per Image`, or `One Item per Code` to send each code to the next step on its own. |
 | **Options › Budget (Ms)** | How long one image may take, from 0 to 60000 milliseconds. Without this option it is 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Options › Include Report** | Keeps or drops the engine's full report: positions, scores and trace. |
 
-An AI Agent in n8n can also use the node as a tool.
+An AI Agent can use the node as a tool. The agent gives its tools no image, so set **Input Binary Field** to an expression that takes the image from an earlier node, such as `{{ $('HTTP Request').item.binary.data }}`.
 
 - An image without a code is a normal result: `count` is 0 and `texts` is empty.
 - `complete` is true when the scan ran to its end. It is false when the time budget ended the scan early: a code may be missing, and `warning` says so. With `One Item per Code`, an image cut before any code was read is an error, never an empty result.
@@ -166,8 +176,8 @@ To check one image by hand, open the [online QR code scanner](https://qrcode-ai.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -179,13 +189,25 @@ To check one image by hand, open the [online QR code scanner](https://qrcode-ai.
 
 The [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section states the known limits.
 
+## Questions
+
+**Does it work on n8n Cloud?** No. n8n Cloud installs verified nodes only. Use a self-hosted n8n.
+
+**Can it read a PDF?** Not directly. Turn each page into a PNG or JPEG image first, then give the images to the node.
+
+**Why is `count` 0 on a photo with a code?** The code is often too small, blurred or cut by the edge. Take the photo closer and keep the whole code in the picture, with some empty space around it. Read `complete` too: when it is false, give the scan more time.
+
+**Can it create a code?** No, it reads them. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) create one in the browser.
+
+**Something else?** Open an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) with the version of n8n and, if you can share it, the image.
+
 ## Limits
 
 An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in all. Images are read one after the other, in a separate thread, so the editor and the other workflows stay responsive.
 
 ## What changed
 
-- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` field says whether the scan had the time to finish. An AI Agent can use the node as a tool.
+- **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` field says whether the scan had the time to finish. An AI Agent can use the node as a tool, with an expression that gives the image. The nodes panel shows the action **Read QR codes and barcodes in an image**, and also finds the node when you search for a format such as EAN, UPC or Data Matrix.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
 - **0.1.2**: the default profile is `Fast`. Before, it was `Frame`.

@@ -37,6 +37,15 @@ export function externalLink(href, text, attributes = {}) {
 }
 
 /**
+ * A decoded text, as a link when it is a web address. The address stays whole, and the tooltip gives
+ * the one the browser opens. A host that the text writes otherwise is named under it, in ASCII.
+ */
+export function decodedText({ link, shown, host }, newTab) {
+  const text = element('p', { class: 'text', dir: 'auto' }, link ? externalLink(link, shown, { title: `${newTab}: ${link}` }) : shown);
+  return host ? [text, element('p', { class: 'help' }, `${newTab}: `, element('bdi', { dir: 'ltr' }, host))] : [text];
+}
+
+/**
  * A message with its close button. `lines` are its sentences, the first one being the message.
  * `onClose` gets the box, and whether a pointer closed it: a key press is a click of detail 0.
  */

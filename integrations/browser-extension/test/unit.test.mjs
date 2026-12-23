@@ -23,11 +23,12 @@ import {
   manifestFor,
 } from '../scripts/manifest.mjs';
 import { kindLabel } from '../src/i18n.js';
+import { asShown, jpegOrientation, outline, shapes } from '../src/picture.js';
 import { TOOLS, exactRegion } from '../src/region.js';
 import { regions, routes } from '../src/resources.js';
 import {
   chooseProfile, describeDetections, finalState, fromBase64, openableUrl, payloadName,
-  symbologyName, toBase64, visibleText,
+  siteParts, symbologyName, toBase64, visibleText,
 } from '../src/results.js';
 import { decodePng } from './pictures.mjs';
 
@@ -86,6 +87,93 @@ test('hidden and direction-changing characters are shown as marks, and counted',
   assert.deepEqual(zero, { shown: 'a⟨U+200B⟩b⟨U+0007⟩c', hidden: 2 });
 });
 
+const linkRow = (text, url = text) => describeDetections({ detections: [
+  detection('qr_code', text, { kind: 'url', url })] })[0];
+
+test('each character that cannot be seen is shown as a mark, and never sits in a link', () => {
+  // Soft hyphen, joiners, fillers, the blank braille pattern, variation selectors and tags, then
+  // those shown from the first version on: a control, direction marks and zero-width characters.
+  for (const point of [0x00AD, 0x034F, 0x115F, 0x1160, 0x17B4, 0x180B, 0x2065, 0x2800, 0x3164,
+    0xFE00, 0xFFA0, 0xE0001, 0xE0061, 0xE007F, 0xE0100, 0x0000, 0x007F, 0x061C, 0x200B, 0x200F,
+    0x202E, 0x2060, 0x2069, 0xFEFF]) {
+    const character = String.fromCodePoint(point);
+    const mark = `⟨U+${point.toString(16).toUpperCase().padStart(4, '0')}⟩`;
+    assert.deepEqual(visibleText(`a${character}b`), { shown: `a${mark}b`, hidden: 1 }, mark);
+    for (const text of [`https://bank${character}.example/`, `https://bank.example/${character}x`]) {
+      assert.equal(linkRow(text).url, null, `${mark} in a link`);
+      assert.equal(linkRow(text).text, text, 'the exact text is kept for copying');
+      // The scanner may give the address without the character: the text still holds it.
+      assert.equal(linkRow(text, 'https://bank.example/').url, null, `${mark} in the text only`);
+    }
+  }
+});
+
+test('ordinary text keeps its look: letters, line breaks and coloured emoji', () => {
+  for (const text of ['STOCK-4827', 'Café 東京 مرحبا 한글', 'a\tb\r\nc', 'I ❤\uFE0F QR ☀\uFE0F']) {
+    assert.deepEqual(visibleText(text), { shown: text, hidden: 0 }, text);
+  }
+  // The selector belongs after an emoji: anywhere else it is as invisible as the others.
+  assert.equal(visibleText('bank\uFE0F.example 1\uFE0F').hidden, 2);
+});
+
+test('an address with a user name or a password cannot be opened', () => {
+  for (const text of ['https://bank.example@other.example/pay',
+    'https://bank.example:443@other.example/', 'https://:secret@other.example/',
+    'https://bank.example%2Flogin@other.example/', 'https://bank.example:x@y@other.example']) {
+    const { shown, url, host } = linkRow(text);
+    assert.deepEqual([shown, url, host], [text, null, null], text);
+  }
+  // An @ after the site is part of the page's address.
+  const page = 'https://example.com/@name?to=a@example.com';
+  assert.equal(linkRow(page).url, page);
+});
+
+test('a link names the site it opens when the text writes it otherwise', () => {
+  for (const [text, host] of [
+    ['https://\u0440\u0430ypal.example/login', 'xn--ypal-43d9g.example'],
+    ['https://пример.example/', 'xn--e1afmkfd.example'],
+    ['https://\uFF42ank.example/', 'bank.example'],
+    ['https://b%61nk.example/', 'bank.example'],
+    ['https://2130706433/', '127.0.0.1'],
+    ['https:///other.example/bank.example', 'other.example'],
+    ['https://@other.example/', 'other.example'],
+  ]) {
+    const row = linkRow(text);
+    assert.equal(row.url, new URL(text).href, text);
+    assert.equal(row.host, host, text);
+  }
+  assert.equal(linkRow('shop.example', 'https://other.example/').host, 'other.example');
+  for (const text of ['https://qrc-ai.com/76xMa', 'HTTP://EXAMPLE.COM/A',
+    'https://example.com:8443/a', ' https://example.com?q=1\n', 'https://xn--ypal-43d9g.example/',
+    'http://[::1]:80/']) {
+    assert.notEqual(linkRow(text).url, null, text);
+    assert.equal(linkRow(text).host, null, text);
+  }
+  assert.equal(describeDetections(mixed)[1].host, null);
+});
+
+test('a link shows in bold the site it opens, or nothing in bold', () => {
+  const parts = (shown, url = shown) => {
+    const found = siteParts(shown, url);
+    if (found) assert.equal(found.join(''), shown);
+    return found && found[1];
+  };
+  assert.equal(parts('https://qrc-ai.com/76xMa'), 'qrc-ai.com');
+  assert.equal(parts('HTTPS://Example.COM:8443/a?b=c@d.example#e'), 'Example.COM');
+  assert.equal(parts('http://[::1]:8080/'), '[::1]');
+  assert.equal(parts(' https://example.com?q=1\n'), 'example.com');
+  // Letters that only look like those of the site are not in bold: the site is named beside.
+  assert.equal(parts('https://\u0440\u0430ypal.example/'), null);
+  assert.equal(parts('https://bank.example@other.example/pay'), null);
+  // The text of a code can leave the scheme out.
+  assert.equal(parts('example.com/menu', 'https://example.com/menu'), 'example.com');
+  // Anything the text does not show as it is gets no bold at all.
+  assert.equal(parts('https://exa⟨U+200B⟩mple.com/', 'https://exa\u200Bmple.com/'), null);
+  assert.equal(parts('https:/example.com/'), null);
+  assert.equal(parts('https://a.example/', 'https://b.example/'), null);
+  assert.equal(parts('tel:+33100000000', 'not a url'), null);
+});
+
 test('a report becomes rows with the exact text kept for copying', () => {
   const rows = describeDetections(mixed);
   assert.deepEqual(rows.map((row) => [row.format, row.kind, row.text, row.url]), [
@@ -127,6 +215,74 @@ test('every format the engine reads has its name, in the page and in the store t
   assert.deepEqual(listed.sort(), symbologies.map(symbologyName).sort());
 });
 
+// ------------------------------------------------------------------ picture.js
+
+/** The first bytes of a JPEG whose EXIF block, after an unrelated one, holds `value`. */
+function jpegWith(value, little) {
+  const word = (number) => (little ? [number, 0] : [0, number]);
+  const long = (number) => (little ? [number, 0, 0, 0] : [0, 0, 0, number]);
+  return new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 1, 1, 0xFF, 0xE1, 0, 46,
+    ...Buffer.from('Exif\0\0'), ...Buffer.from(little ? 'II' : 'MM'), ...word(42), ...long(8),
+    ...word(2), ...(little ? [0x0F, 1] : [1, 0x0F]), ...word(2), ...long(1), ...long(0),
+    ...(little ? [0x12, 1] : [1, 0x12]), ...word(3), ...long(1), ...word(value), 0, 0,
+    ...long(0), 0xFF, 0xDA]);
+}
+
+test('the orientation of a phone\'s photo is read, and a broken file has none', () => {
+  for (const little of [true, false]) {
+    for (let value = 1; value <= 8; value += 1) {
+      assert.equal(jpegOrientation(jpegWith(value, little)), value, `${value} ${little}`);
+    }
+    assert.equal(jpegOrientation(jpegWith(0, little)), 1);
+    assert.equal(jpegOrientation(jpegWith(9, little)), 1);
+    const whole = jpegWith(6, little);
+    for (let length = 0; length < 50; length += 1) {
+      assert.equal(jpegOrientation(whole.subarray(0, length)), 1, `${length} bytes`);
+    }
+    // Bytes that start inside a larger buffer.
+    const padded = new Uint8Array([9, 9, 9, ...whole]);
+    assert.equal(jpegOrientation(padded.subarray(3)), 6);
+  }
+  assert.equal(jpegOrientation(encodePng(2, 2, new Uint8Array(16))), 1);
+});
+
+test('a stored pixel is placed where its orientation shows it', () => {
+  // EXIF names the side of the picture the first row and the first column are on. The stored
+  // picture is 40 by 30: its first corner, and the end of its first row.
+  const places = { 1: ['top left', 'top right'], 2: ['top right', 'top left'],
+    3: ['bottom right', 'bottom left'], 4: ['bottom left', 'bottom right'],
+    5: ['top left', 'bottom left'], 6: ['top right', 'bottom right'],
+    7: ['bottom right', 'top right'], 8: ['bottom left', 'top left'] };
+  for (const [key, corners] of Object.entries(places)) {
+    const orientation = Number(key);
+    const [width, height] = orientation < 5 ? [40, 30] : [30, 40];
+    const named = [{ x: 0, y: 0 }, { x: 40, y: 0 }].map((point) => {
+      const { x, y } = asShown(point, orientation, width, height);
+      assert.ok([0, width].includes(x) && [0, height].includes(y), `${orientation}: ${x} ${y}`);
+      return `${y === 0 ? 'top' : 'bottom'} ${x === 0 ? 'left' : 'right'}`;
+    });
+    assert.deepEqual(named, corners, key);
+  }
+});
+
+test('a code has one outline per place it was seen, and a barcode a line', () => {
+  const square = [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }];
+  const line = [{ x: 5, y: 9 }, { x: 95, y: 9 }];
+  const seen = (...points) => points.map((list) => ({ geometry: { points: list } }));
+  const report = { detections: [
+    { occurrences: seen(square, square) },
+    { occurrences: [...seen([{ x: 1, y: NaN }, { x: 2, y: 2 }], [{ x: 1, y: 1 }], undefined), {},
+      null] },
+    { occurrences: seen(line) }, {},
+  ] };
+  assert.deepEqual(shapes(report).map(({ index, points }) => [index, points.length]),
+    [[0, 4], [0, 4], [2, 2]]);
+  assert.deepEqual(shapes({}), []);
+  assert.deepEqual(shapes(null), []);
+  assert.equal(outline(square), 'M-4.0 -4.0L104.0 -4.0L104.0 104.0L-4.0 104.0Z');
+  assert.equal(outline(line), 'M5.0 9.0L95.0 9.0');
+});
+
 // ------------------------------------------------------------------ languages
 
 test('every catalog holds the same messages, complete and without markup', () => {
@@ -149,7 +305,8 @@ test('the page and the code ask only for messages the catalogs hold', () => {
   const html = readFileSync(join(HERE, 'src', 'scanner.html'), 'utf8');
   const code = ['scanner.js', 'i18n.js', 'background.js']
     .map((name) => readFileSync(join(HERE, 'src', name), 'utf8')).join('\n');
-  const asked = new Set([...html.matchAll(/data-msg="(\w+)"/g), ...code.matchAll(/\bt\('(\w+)'\)/g),
+  const asked = new Set([...html.matchAll(/data-msg(?:-label)?="(\w+)"/g),
+    ...code.matchAll(/\bt\('(\w+)'\)/g),
     ...code.matchAll(/getMessage\('(\w+)'\)/g)].map((match) => match[1]));
   assert.ok(asked.size > 25, `${asked.size} messages`);
   for (const key of asked) assert.ok(Object.hasOwn(catalogs.en, key), key);
@@ -163,7 +320,22 @@ test('the page and the code ask only for messages the catalogs hold', () => {
 test('the tool links follow the browser\'s language and region, or are hidden', () => {
   assert.equal(exactRegion('fr', 'fr'), 'fr-FR');
   assert.equal(exactRegion('fr', 'fr-CA'), 'fr-CA');
-  assert.equal(exactRegion('fr', 'fr-CH'), null);
+  // A region without pages takes those of its language, never a page in another one.
+  assert.equal(exactRegion('fr', 'fr-CH'), 'fr-FR');
+  assert.equal(exactRegion('en_AU', 'en-AU'), 'en-GB');
+  assert.equal(exactRegion('en', 'en-CA'), 'en-US');
+  assert.equal(exactRegion('es_419', 'es-419'), 'es-MX');
+  assert.equal(exactRegion('es_419', 'es-CO'), 'es-MX');
+  assert.equal(exactRegion('es', 'es-AR'), 'es-MX');
+  assert.equal(exactRegion('es', 'es-ES'), 'es-ES');
+  assert.equal(exactRegion('es', 'es'), 'es-ES');
+  assert.equal(exactRegion('sr', 'sr-Latn-RS'), null);
+  assert.equal(exactRegion('hr', 'hr-HR'), null);
+  // The store texts and the extension give a language the same pages.
+  for (const [code, entry] of Object.entries(existsSync(join(HERE, 'listing',
+    'chromium-translations.json')) ? chromiumListings(listingTexts(), 'chrome') : {})) {
+    assert.equal(entry.region ?? null, regions[code], code);
+  }
   assert.equal(exactRegion('en', 'en-US'), 'en-US');
   assert.equal(exactRegion('en_GB', 'en-GB'), 'en-GB');
   assert.equal(exactRegion('zh_TW', 'zh-TW'), 'zh-TW');
@@ -550,7 +722,8 @@ test('each Chrome and Edge text names its own browser and links pages in its own
       const links = siteLinks(entry.description);
       if (code === 'en' || code === 'en_US') continue;
       if (!entry.region) {
-        assert.deepEqual(links, [], label);
+        // No page in this language: the English one, in a sentence that says it is in English.
+        assert.deepEqual(links, [routes['en-US'].QR_SCAN], label);
         continue;
       }
       // The same scanner online. The store refuses what does not concern the extension.
@@ -558,6 +731,17 @@ test('each Chrome and Edge text names its own browser and links pages in its own
     }
   }
   assert.throws(() => chromiumListings(texts, 'firefox'), /no Chromium store/);
+});
+
+test('each Firefox language has a caption for each screenshot', repositoryOnly, () => {
+  const captions = JSON.parse(readFileSync(join(HERE, 'listing', 'firefox-captions.json'), 'utf8'));
+  assert.deepEqual(Object.keys(captions), Object.keys(firefoxListings(listingTexts())));
+  for (const [language, lines] of Object.entries(captions)) {
+    assert.equal(lines.length, 4, language);
+    // The store takes 280 characters. The third caption names the menu item as the add-on shows it.
+    for (const line of lines) assert.ok(line.length > 0 && line.length <= 280, language);
+    assert.deepEqual(quoted(lines[2]), [catalogs[catalogOf(language)].scanMenu.message], language);
+  }
 });
 
 test('the Firefox metadata holds every language and both licenses', () => {
@@ -574,17 +758,29 @@ test('the Firefox metadata holds every language and both licenses', () => {
     assert.ok(entry.summary.length <= LIMITS.summary, `${language} summary`);
     for (const key of ['name', 'summary', 'description', 'developer_comments', 'privacy_policy']) {
       assert.ok(entry[key], `${language} ${key}`);
+      // The store turns an e-mail address in these fields into a link to its own home page.
+      assert.doesNotMatch(entry[key], /@/, `${language} ${key} has no e-mail address`);
       assert.equal(metadata[key][language], entry[key]);
       assert.doesNotMatch(entry[key], /\u2014|chrome/i, `${language} ${key}`);
     }
     assert.equal(metadata.version.release_notes[language], entry.release_notes);
     const links = siteLinks(entry.description);
     if (language === 'en-US') continue;
-    assert.ok([0, 6].includes(links.length), `${language}: ${links.length} links`);
-    // A page in another language is never offered: every link shares the text's language.
+    if (['dsb', 'hsb', 'kab'].includes(language)) {
+      assert.deepEqual(links, [], language);
+      continue;
+    }
+    // Without a page in its language, a text gives the English one and says it is in English.
+    if (['fa', 'fur', 'fy-NL', 'hr', 'ia', 'ka', 'sq'].includes(language)) {
+      assert.deepEqual(links, [routes['en-US'].QR_SCAN], language);
+      continue;
+    }
+    // The others have six links, each in the text's language.
+    assert.equal(links.length, 6, language);
     for (const link of links) {
       const region = link.split('/')[3];
-      assert.equal(region.split('-')[0], language.split('-')[0], link);
+      // The site publishes Norwegian as no-NO, in Bokmål; the Nynorsk text says so.
+      assert.equal(region.split('-')[0], language.split('-')[0].replace(/^n[bn]$/, 'no'), link);
       assert.ok(Object.values(routes[region]).includes(link), link);
     }
   }

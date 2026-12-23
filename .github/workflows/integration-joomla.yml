@@ -85,6 +85,8 @@ jobs:
         run: npm run inspect
       - name: Unit tests
         run: npm test
+      - name: The module on plain pages, by keyboard, narrow, zoomed, right to left, dark
+        run: npm run test:page
       - name: The package on a new Joomla site
         run: >-
           node test/joomla.mjs --image "$JOOMLA_IMAGE" --db-image "$DB_IMAGE"

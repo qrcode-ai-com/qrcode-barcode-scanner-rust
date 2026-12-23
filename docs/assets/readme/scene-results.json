@@ -1,0 +1,2727 @@
+{
+  "schema": "qrscan-readme-media/2",
+  "engine_version": "0.14.1",
+  "package": "qrcode-barcode-scanner 0.14.1 from PyPI",
+  "scan": {
+    "profile": "full",
+    "budget_ms": 0
+  },
+  "pictures": [
+    {
+      "path": "docs/assets/scenes/parcel.jpg",
+      "sha256": "a249b539957cd94385bb4e6d8ad1213590dc89d7964a4047801fe5ee90e59072",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "aHR0cHM6Ly9xcmMtYWkuY29tLzc2eE1h",
+              "symbology_identifier": "]Q1",
+              "text": "https://qrc-ai.com/76xMa"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 6,
+              "modules": 25,
+              "version": 2
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 684.7041,
+                      "y": 286.498
+                    },
+                    {
+                      "x": 961.6028,
+                      "y": 303.97293
+                    },
+                    {
+                      "x": 947.0067,
+                      "y": 577.1574
+                    },
+                    {
+                      "x": 668.2255,
+                      "y": 560.4625
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "url",
+              "url": "https://qrc-ai.com/76xMa"
+            },
+            "symbology": "qr_code"
+          },
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "U1RPQ0stNDgyNw==",
+              "symbology_identifier": "]C0",
+              "text": "STOCK-4827"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "segment",
+                  "points": [
+                    {
+                      "x": 301.0,
+                      "y": 673.5
+                    },
+                    {
+                      "x": 782.5,
+                      "y": 673.5
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "code128"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "217px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 1.75",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "a",
+            "margin": 1.0,
+            "worst_block_capacity": 16,
+            "worst_block_errors": 0
+          },
+          "value": 76,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 2,
+              "ms": 118.123041,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 1,
+              "ms": 892.5426659999999,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 1011.206166
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/concert.jpg",
+      "sha256": "4aa12d52e6df8b6187fe0c429b616bad75079c872679d5d04c9f303f8a724d08",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL3FyLWNvZGUtc2Nhbm5lcg==",
+              "symbology_identifier": "]Q1",
+              "text": "https://qrcode-ai.com/qr-code-scanner"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 2,
+              "modules": 29,
+              "version": 3
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 461.84854,
+                      "y": 581.2017
+                    },
+                    {
+                      "x": 782.57605,
+                      "y": 581.35114
+                    },
+                    {
+                      "x": 782.8534,
+                      "y": 901.73425
+                    },
+                    {
+                      "x": 463.7069,
+                      "y": 903.6257
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "url",
+              "url": "https://qrcode-ai.com/qr-code-scanner"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "217px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 2.0",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "a",
+            "margin": 0.6923077,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 4
+          },
+          "value": 72,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 80.902209,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 130.209291,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 211.17370899999997
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/drink.jpg",
+      "sha256": "53af48159ef2a58bbc13a5fe5f3dab94fead4d6a5b08ccc11ce3747095458a1a",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "MjQwMDQ4MjcwMDE1OQ==",
+              "symbology_identifier": "]E0",
+              "text": "2400482700159"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "segment",
+                  "points": [
+                    {
+                      "x": 821.77734,
+                      "y": 602.6393
+                    },
+                    {
+                      "x": 1198.2422,
+                      "y": 602.6393
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "conformant": true,
+              "elements": [
+                {
+                  "ai": "01",
+                  "value": "02400482700159"
+                }
+              ],
+              "gtin": "02400482700159",
+              "issues": [],
+              "kind": "gs1",
+              "restricted_circulation": "region"
+            },
+            "symbology": "ean13"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "438px",
+              "passed": 0,
+              "refined_failed_at": "532px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 1.5",
+              "passed": 2,
+              "refined_failed_at": "blur 1.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "26°",
+              "passed": 2,
+              "refined_failed_at": "22°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": "10°",
+              "passed": 0,
+              "refined_failed_at": "10°",
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 3,
+              "total": 5
+            }
+          ],
+          "grade": "poor",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 39,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 207.16625,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 207.31725
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/cafe.jpg",
+      "sha256": "df9be64309780ee0909bc14e95d9be23f17b6ba1e4b05fe9b95e1f3842db01b1",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL3FyLWNvZGUtZ2VuZXJhdG9y",
+              "symbology_identifier": "]Q1",
+              "text": "https://qrcode-ai.com/qr-code-generator"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 2,
+              "modules": 29,
+              "version": 3
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 282.5233,
+                      "y": 327.67114
+                    },
+                    {
+                      "x": 674.87085,
+                      "y": 323.6732
+                    },
+                    {
+                      "x": 690.2843,
+                      "y": 711.8214
+                    },
+                    {
+                      "x": 299.02255,
+                      "y": 725.5579
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "url",
+              "url": "https://qrcode-ai.com/qr-code-generator"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "128px",
+              "passed": 3,
+              "refined_failed_at": "153px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 1.75",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "a",
+            "margin": 0.7692308,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 3
+          },
+          "value": 77,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 67.890458,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 248.593333,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 316.608833
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/boarding.jpg",
+      "sha256": "4f9ae1843ed9e579f2dd93e89dec507698f0d75c97e91affa1d6d4e48f6cb8fb",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "REVNTyBBSVIgUUEwNDIgU0VBVCAxMkE=",
+              "symbology_identifier": "]z0",
+              "text": "DEMO AIR QA042 SEAT 12A"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 1278.6124,
+                      "y": 284.75565
+                    },
+                    {
+                      "x": 1296.4233,
+                      "y": 580.62256
+                    },
+                    {
+                      "x": 1002.3943,
+                      "y": 596.5844
+                    },
+                    {
+                      "x": 983.3374,
+                      "y": 299.07132
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "aztec"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "217px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.5",
+              "passed": 4,
+              "refined_failed_at": "blur 2.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "38°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 79,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 133.235084,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 133.40675
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/skincare.jpg",
+      "sha256": "b1eb22ef18740971a2a7af64301ac5060e143ce4d1a80d030b8868355cab2439",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "fnc1": "first",
+              "raw": "MDEwOTUwNjAwMDEzNDM1MjEwQUIxMg==",
+              "symbology_identifier": "]d2",
+              "text": "010950600013435210AB12"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 254.45473,
+                      "y": 659.9927
+                    },
+                    {
+                      "x": 448.88614,
+                      "y": 659.2129
+                    },
+                    {
+                      "x": 448.397,
+                      "y": 856.3589
+                    },
+                    {
+                      "x": 254.46307,
+                      "y": 852.83936
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "conformant": true,
+              "digital_link": "https://id.gs1.org/01/09506000134352/10/AB12",
+              "elements": [
+                {
+                  "ai": "01",
+                  "value": "09506000134352"
+                },
+                {
+                  "ai": "10",
+                  "value": "AB12"
+                }
+              ],
+              "gtin": "09506000134352",
+              "issues": [],
+              "kind": "gs1"
+            },
+            "symbology": "data_matrix"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "256px",
+              "passed": 1,
+              "refined_failed_at": "256px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 1.75",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 75,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 126.355042,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 126.526125
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/museum.jpg",
+      "sha256": "a999b5b74dc417f84f4aa2a6e4542810edae11c7561a8a058ad4d77ff5da92c7",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL2JhcmNvZGUtc2Nhbm5lcg==",
+              "symbology_identifier": "]Q1",
+              "text": "https://qrcode-ai.com/barcode-scanner"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 2,
+              "modules": 29,
+              "version": 3
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 764.24805,
+                      "y": 269.45837
+                    },
+                    {
+                      "x": 1204.5007,
+                      "y": 269.45142
+                    },
+                    {
+                      "x": 1204.8522,
+                      "y": 710.4102
+                    },
+                    {
+                      "x": 764.3053,
+                      "y": 710.0624
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "url",
+              "url": "https://qrcode-ai.com/barcode-scanner"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "128px",
+              "passed": 3,
+              "refined_failed_at": "128px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.5",
+              "passed": 4,
+              "refined_failed_at": "blur 2.5",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "38°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "excellent",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "a",
+            "margin": 0.7692308,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 3
+          },
+          "value": 80,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 171.698792,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 157.29891700000002,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 329.26462499999997
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/scenes/market.jpg",
+      "sha256": "25454e8bcda64ee018c14d00f3bc64f20448bcfd85d5044c3c6774666042c5b6",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29t",
+              "symbology_identifier": "]Q1",
+              "text": "https://qrcode-ai.com"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 1,
+              "modules": 25,
+              "version": 2
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 603.5246,
+                      "y": 386.99493
+                    },
+                    {
+                      "x": 886.22375,
+                      "y": 386.75455
+                    },
+                    {
+                      "x": 886.7965,
+                      "y": 666.7277
+                    },
+                    {
+                      "x": 603.4026,
+                      "y": 666.8471
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "url",
+              "url": "https://qrcode-ai.com"
+            },
+            "symbology": "qr_code"
+          },
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "Q1JBVEUtMDc=",
+              "symbology_identifier": "]d1",
+              "text": "CRATE-07"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 285.93515,
+                      "y": 729.298
+                    },
+                    {
+                      "x": 454.28833,
+                      "y": 728.4125
+                    },
+                    {
+                      "x": 454.14493,
+                      "y": 894.8311
+                    },
+                    {
+                      "x": 285.86676,
+                      "y": 896.295
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "data_matrix"
+          },
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "UEFJRCAxNC41MA==",
+              "symbology_identifier": "]z0",
+              "text": "PAID 14.50"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 1102.0,
+                      "y": 728.0
+                    },
+                    {
+                      "x": 1267.0,
+                      "y": 728.0
+                    },
+                    {
+                      "x": 1267.0,
+                      "y": 893.0
+                    },
+                    {
+                      "x": 1102.0,
+                      "y": 893.0
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "aztec"
+          },
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "MjQwMDYxMjAwMjQwNQ==",
+              "symbology_identifier": "]E0",
+              "text": "2400612002405"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "segment",
+                  "points": [
+                    {
+                      "x": 326.5,
+                      "y": 221.5
+                    },
+                    {
+                      "x": 571.0,
+                      "y": 221.5
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "conformant": true,
+              "elements": [
+                {
+                  "ai": "01",
+                  "value": "02400612002405"
+                }
+              ],
+              "gtin": "02400612002405",
+              "issues": [],
+              "kind": "gs1",
+              "restricted_circulation": "region"
+            },
+            "symbology": "ean13"
+          },
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "NDgxMjA2MTI=",
+              "symbology_identifier": "]C0",
+              "text": "48120612"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "segment",
+                  "points": [
+                    {
+                      "x": 1081.0,
+                      "y": 648.5
+                    },
+                    {
+                      "x": 1281.5,
+                      "y": 648.5
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "code128"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "179px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 1.75",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "b",
+            "margin": 0.5,
+            "worst_block_capacity": 16,
+            "worst_block_errors": 4
+          },
+          "value": 72,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 3,
+              "ms": 95.489666,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 4,
+              "ms": 4292.203542,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 4387.762167
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/circuit-board.jpg",
+      "sha256": "15f0bc62df3d91921b9efbda6a2f8579dfd1753836bcdce782b5972717a26ccd",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "UENCLTdRNDEtUjM=",
+              "symbology_identifier": "]Q1",
+              "text": "PCB-7Q41-R3"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 395.03543,
+                      "y": 308.8301
+                    },
+                    {
+                      "x": 643.45825,
+                      "y": 298.51675
+                    },
+                    {
+                      "x": 650.38074,
+                      "y": 544.26105
+                    },
+                    {
+                      "x": 405.86984,
+                      "y": 551.89886
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "micro_qr_code"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "217px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "excellent",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 83,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 969.810209,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 649.677292,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 1619.6216670000001
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/sample-tube.jpg",
+      "sha256": "4624ae6d3ae6c1b0a6522fb36eac7ed74ee1420248b7dc11f53dbdc79e5f72a4",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "U0FNUExFLTA0MjctQg==",
+              "symbology_identifier": "]Q1",
+              "text": "SAMPLE-0427-B"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "h",
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 495.89105,
+                      "y": 348.78812
+                    },
+                    {
+                      "x": 931.0381,
+                      "y": 348.8636
+                    },
+                    {
+                      "x": 923.9297,
+                      "y": 428.18997
+                    },
+                    {
+                      "x": 497.07922,
+                      "y": 428.34555
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "rectangular_micro_qr_code"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          },
+          {
+            "hint": "reduce_art_texture"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "256px",
+              "passed": 1,
+              "refined_failed_at": "256px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 0.5",
+              "passed": 0,
+              "refined_failed_at": "blur 0.5",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "10°",
+              "passed": 0,
+              "refined_failed_at": "10°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": "10°",
+              "passed": 0,
+              "refined_failed_at": "5°",
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "soft shadow",
+              "passed": 3,
+              "total": 5
+            }
+          ],
+          "grade": "poor",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 28,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 0,
+              "ms": 143.331166,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 650.477708,
+              "stage": "direct",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 2778.713917,
+              "stage": "enhance",
+              "transforms_tried": 6
+            },
+            {
+              "detections_found": 3,
+              "ms": 719.63725,
+              "stage": "deep",
+              "transforms_tried": 25
+            }
+          ],
+          "total_ms": 4292.308083
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/train-ticket.jpg",
+      "sha256": "f19a2cc4b868f4168e842c9392c90dc1550d174bb00b515dad54deb49440cdbd",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "UkwgMjIwNyBTRUFUIDE0QyBDT0FDSCA2IEZBUkUgRkxFWA==",
+              "symbology_identifier": "]L2",
+              "text": "RL 2207 SEAT 14C COACH 6 FARE FLEX"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 203.90625,
+                      "y": 408.21112
+                    },
+                    {
+                      "x": 768.75,
+                      "y": 438.70966
+                    },
+                    {
+                      "x": 759.375,
+                      "y": 563.0498
+                    },
+                    {
+                      "x": 194.53125,
+                      "y": 534.89734
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "pdf417"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "256px",
+              "passed": 1,
+              "refined_failed_at": "307px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 1.5",
+              "passed": 2,
+              "refined_failed_at": "blur 1.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "38°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": "10°",
+              "passed": 0,
+              "refined_failed_at": "5°",
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "fair",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 54,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 68.470167,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 68.510625
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/tool-case.jpg",
+      "sha256": "5aec622402818fe836425709734163670b75552a8f652079956adb1c5c87860f",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "S0lULTAwOTM=",
+              "symbology_identifier": "]A0",
+              "text": "KIT-0093"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "segment",
+                  "points": [
+                    {
+                      "x": 323.5,
+                      "y": 375.5
+                    },
+                    {
+                      "x": 898.0,
+                      "y": 375.5
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "text"
+            },
+            "symbology": "code39"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "313px",
+              "passed": 1,
+              "refined_failed_at": "375px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 1.5",
+              "passed": 2,
+              "refined_failed_at": "blur 1.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "18°",
+              "passed": 1,
+              "refined_failed_at": "18°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": "10°",
+              "passed": 0,
+              "refined_failed_at": "10°",
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "fair",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 42,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": true,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 0,
+              "ms": 108.527208,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 2,
+              "ms": 1141.661458,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 1250.380708
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/cereal-box.jpg",
+      "sha256": "efdf975e55dddb8a2803683667238444d2c3e1f7a62702950f9c06ba65e65111",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "NDEyMzQ1Njc4OTAz",
+              "symbology_identifier": "]E0",
+              "text": "412345678903"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "segment",
+                  "points": [
+                    {
+                      "x": 585.9375,
+                      "y": 552.4927
+                    },
+                    {
+                      "x": 878.90625,
+                      "y": 552.4927
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "conformant": true,
+              "elements": [
+                {
+                  "ai": "01",
+                  "value": "00412345678903"
+                }
+              ],
+              "gtin": "00412345678903",
+              "issues": [],
+              "kind": "gs1",
+              "restricted_circulation": "company"
+            },
+            "symbology": "upc_a"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "313px",
+              "passed": 1,
+              "refined_failed_at": "313px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 1.5",
+              "passed": 2,
+              "refined_failed_at": "blur 1.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": "30°",
+              "passed": 2,
+              "refined_failed_at": "30°",
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            }
+          ],
+          "grade": "acceptable",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 65,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 327.158292,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 327.2305
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/pastilles.jpg",
+      "sha256": "b71934c8b608b73141b709733c8bda8003bebb7e009efa165ca895643b0772aa",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "fnc1": "first",
+              "raw": "MDEwOTUwNjAwMDEzNDM1MjE3MjgwNjMwMTBCMjdBMTQ=",
+              "symbology_identifier": "]d2",
+              "text": "01095060001343521728063010B27A14"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": null,
+              "inverted": null,
+              "mask": null,
+              "modules": null,
+              "version": null
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 665.42194,
+                      "y": 377.8681
+                    },
+                    {
+                      "x": 827.3525,
+                      "y": 387.74704
+                    },
+                    {
+                      "x": 816.06934,
+                      "y": 550.46576
+                    },
+                    {
+                      "x": 653.70715,
+                      "y": 541.2169
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "conformant": true,
+              "digital_link": "https://id.gs1.org/01/09506000134352/10/B27A14?17=280630",
+              "elements": [
+                {
+                  "ai": "01",
+                  "value": "09506000134352"
+                },
+                {
+                  "ai": "17",
+                  "value": "280630"
+                },
+                {
+                  "ai": "10",
+                  "value": "B27A14"
+                }
+              ],
+              "gtin": "09506000134352",
+              "issues": [],
+              "kind": "gs1"
+            },
+            "symbology": "data_matrix"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "179px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 2.0",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": null,
+          "structural": null,
+          "uec": null,
+          "value": 76,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 104.03025000000001,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 104.06004200000001
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/business-card.jpg",
+      "sha256": "1c23118a4223d4fe839c44f7ec42cde9779c4bf6df43c0a3ae812411e93d19af",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "TUVDQVJEOk46RmlvcmUsTmluYTtURUw6KzMzNjM5OTgwMDQyO0VNQUlMOm5pbmFAZXhhbXBsZS5jb207VVJMOmh0dHBzOi8vcXJjb2RlLWFpLmNvbTs7",
+              "symbology_identifier": "]Q1",
+              "text": "MECARD:N:Fiore,Nina;TEL:+33639980042;EMAIL:nina@example.com;URL:https://qrcode-ai.com;;"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 2,
+              "modules": 41,
+              "version": 6
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 615.58044,
+                      "y": 259.86438
+                    },
+                    {
+                      "x": 884.56506,
+                      "y": 235.61844
+                    },
+                    {
+                      "x": 910.14624,
+                      "y": 505.50778
+                    },
+                    {
+                      "x": 639.97437,
+                      "y": 528.83264
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "email": "nina@example.com",
+              "kind": "me_card",
+              "name": "Fiore,Nina",
+              "tel": "+33639980042",
+              "url": "https://qrcode-ai.com"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          },
+          {
+            "current": "m",
+            "hint": "raise_error_correction"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "179px",
+              "passed": 2,
+              "refined_failed_at": "217px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 1.5",
+              "passed": 2,
+              "refined_failed_at": "blur 1.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "34°",
+              "passed": 3,
+              "refined_failed_at": "30°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "acceptable",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "a",
+            "margin": 1.0,
+            "worst_block_capacity": 16,
+            "worst_block_errors": 0
+          },
+          "value": 65,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 70.61066600000001,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 123.28945800000001,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 193.952083
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/cinema-ticket.jpg",
+      "sha256": "63119d50e5f8f1bec5789b04680336236602189565c25bc811fc33fb61e076a1",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "QkVHSU46VkVWRU5UClNVTU1BUlk6VGhlIFZlbHZldCBDb21ldApEVFNUQVJUOjIwMjcwODE0VDIxMDAwMApMT0NBVElPTjpTY3JlZW4gMiwgc2VhdCBGNwpFTkQ6VkVWRU5U",
+              "symbology_identifier": "]Q1",
+              "text": "BEGIN:VEVENT\nSUMMARY:The Velvet Comet\nDTSTART:20270814T210000\nLOCATION:Screen 2, seat F7\nEND:VEVENT"
+            },
+            "corners": null,
+            "engines": [
+              "rxing"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": null,
+              "mask": 1,
+              "modules": 41,
+              "version": 6
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 722.43976,
+                      "y": 291.68948
+                    },
+                    {
+                      "x": 954.2802,
+                      "y": 307.72174
+                    },
+                    {
+                      "x": 937.5714,
+                      "y": 540.24536
+                    },
+                    {
+                      "x": 705.27704,
+                      "y": 524.0654
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "kind": "v_event",
+              "raw": "BEGIN:VEVENT\nSUMMARY:The Velvet Comet\nDTSTART:20270814T210000\nLOCATION:Screen 2, seat F7\nEND:VEVENT"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [
+          {
+            "hint": "enlarge_modules"
+          },
+          {
+            "current": "m",
+            "hint": "raise_error_correction"
+          }
+        ],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "256px",
+              "passed": 1,
+              "refined_failed_at": "256px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 1.5",
+              "passed": 2,
+              "refined_failed_at": "blur 1.25",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            }
+          ],
+          "grade": "acceptable",
+          "iso15415": null,
+          "structural": null,
+          "uec": {
+            "grade": "a",
+            "margin": 1.0,
+            "worst_block_capacity": 16,
+            "worst_block_errors": 0
+          },
+          "value": 67,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 1,
+              "ms": 83.496333,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 105.721833,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 189.278083
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    },
+    {
+      "path": "docs/assets/readme/objects/wifi-card.jpg",
+      "sha256": "2a97af569b25d0e9e23c64fabc5f74df2cf28b6657dc2606462ad6d914ee146d",
+      "report": {
+        "detections": [
+          {
+            "content": {
+              "charset": "utf8",
+              "raw": "V0lGSTpUOldQQTtTOkNhZmUgR3Vlc3Q7UDpmbGF0LXdoaXRlLTI2Ozs=",
+              "symbology_identifier": "]Q1",
+              "text": "WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;"
+            },
+            "corners": [
+              {
+                "x": 227.34375,
+                "y": 262.7566
+              },
+              {
+                "x": 550.78125,
+                "y": 260.41055
+              },
+              {
+                "x": 555.46875,
+                "y": 574.78
+              },
+              {
+                "x": 239.0625,
+                "y": 584.1642
+              }
+            ],
+            "engines": [
+              "rxing",
+              "rqrr"
+            ],
+            "meta": {
+              "ec_level": "m",
+              "inverted": false,
+              "mask": 2,
+              "modules": 29,
+              "version": 3
+            },
+            "occurrences": [
+              {
+                "geometry": {
+                  "kind": "quad",
+                  "points": [
+                    {
+                      "x": 226.35371,
+                      "y": 262.1862
+                    },
+                    {
+                      "x": 540.4384,
+                      "y": 258.90594
+                    },
+                    {
+                      "x": 551.86206,
+                      "y": 568.5842
+                    },
+                    {
+                      "x": 239.20062,
+                      "y": 580.0769
+                    }
+                  ],
+                  "reader": "rxing"
+                }
+              }
+            ],
+            "payload": {
+              "hidden": false,
+              "kind": "wifi",
+              "password": "flat-white-26",
+              "security": "WPA",
+              "ssid": "Cafe Guest"
+            },
+            "symbology": "qr_code"
+          }
+        ],
+        "hints": [],
+        "score": {
+          "axes": [
+            {
+              "axis": "resolution",
+              "failed_at": "128px",
+              "passed": 3,
+              "refined_failed_at": "128px",
+              "total": 5
+            },
+            {
+              "axis": "blur",
+              "failed_at": "blur 2.0",
+              "passed": 3,
+              "refined_failed_at": "blur 2.0",
+              "total": 5
+            },
+            {
+              "axis": "contrast",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "perspective",
+              "failed_at": "42°",
+              "passed": 4,
+              "refined_failed_at": "42°",
+              "total": 5
+            },
+            {
+              "axis": "rotation",
+              "failed_at": null,
+              "passed": 5,
+              "total": 5
+            },
+            {
+              "axis": "lighting",
+              "failed_at": "glare",
+              "passed": 4,
+              "total": 5
+            }
+          ],
+          "grade": "good",
+          "iso15415": {
+            "axial_nonuniformity": {
+              "grade": "a",
+              "value": 0.0062159365
+            },
+            "fixed_pattern_damage": {
+              "grade": "b",
+              "value": 0.9183673
+            },
+            "modulation": {
+              "grade": "a",
+              "value": 0.7914692
+            },
+            "overall": "b",
+            "symbol_contrast": {
+              "grade": "a",
+              "value": 0.827451
+            },
+            "unused_error_correction": {
+              "grade": "a",
+              "value": 1.0
+            }
+          },
+          "structural": {
+            "finder_integrity": [
+              0.97959185,
+              0.9591837,
+              0.9183673
+            ],
+            "quiet_zone_ok": true
+          },
+          "uec": {
+            "grade": "a",
+            "margin": 1.0,
+            "worst_block_capacity": 26,
+            "worst_block_errors": 0
+          },
+          "value": 77,
+          "weights_run": 100
+        },
+        "trace": {
+          "budget_exhausted": false,
+          "engine_panics": 0,
+          "saturation": {
+            "detections": false,
+            "occurrences": false,
+            "reads": false
+          },
+          "stages": [
+            {
+              "detections_found": 2,
+              "ms": 52.25875,
+              "stage": "pyramid",
+              "transforms_tried": 1
+            },
+            {
+              "detections_found": 0,
+              "ms": 106.07145799999999,
+              "stage": "direct",
+              "transforms_tried": 1
+            }
+          ],
+          "total_ms": 158.417167
+        },
+        "versions": {
+          "pipeline": 5,
+          "scanner": "0.14.1",
+          "score_contract": 6
+        }
+      }
+    }
+  ]
+}

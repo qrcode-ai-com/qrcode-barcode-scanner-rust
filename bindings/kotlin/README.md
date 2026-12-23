@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-android-dark.gif?v=0c94904e3f8a">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-android-light.gif?v=aa34e190696b" alt="QR Code &amp; Barcode Scanner for Android: the Kotlin logo, the quick start in Kotlin, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-android-dark.gif?v=62de9752d54f">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-android-light.gif?v=9cf3910cb302" alt="QR Code &amp; Barcode Scanner for Android: the Kotlin logo, the quick start in Kotlin, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -43,7 +43,9 @@ val report = JSONObject(scan(image, "full"))
 val codes = report.getJSONArray("detections")
 for (i in 0 until codes.length()) {
     val code = codes.getJSONObject(i)
-    println("${code.getString("symbology")} ${code.getJSONObject("content").getString("text")}")
+    // A stranger wrote this text, and control characters can change a terminal.
+    val text = code.getJSONObject("content").getString("text").filterNot { it.isISOControl() }
+    println("${code.getString("symbology")} $text")
 }
 ```
 
@@ -87,6 +89,44 @@ How do I scan QR codes and barcodes from a Bitmap or a camera frame in an Androi
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of a picture, whatever their formats. The same lines print for this
+[market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg):
+
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read. `scan` throws nothing, and `detections` is empty. The report says whether the search was finished:
+
+```kotlin
+val answer = when {
+    codes.length() > 0 -> "at least one code"
+    report.getJSONObject("trace").optBoolean("budget_exhausted") -> "the time limit stopped the search: try budgetMs = 0uL"
+    else -> "no code in this picture"
+}
+```
+
 ## Install notes
 
 JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1
@@ -103,12 +143,36 @@ JitPack coordinate: com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1
 ## Scan camera frames and set options
 
 `scanFrame` takes raw RGBA pixels, four bytes each, with the width and the height. Your app opens the
-camera, for example with CameraX, and asks for the permission.
+camera and asks for the permission. With [CameraX](https://developer.android.com/media/camera/camerax/analyze), ask for RGBA frames, and leave out the
+padding that a row can end with:
 
 ```kotlin
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
 import uniffi.qrcode_ai_scanner_uniffi.scanFrame
 
-val json = scanFrame(rgba, width.toUInt(), height.toUInt())
+/** The RGBA pixels of a camera frame, without the padding of its rows. */
+fun rgba(frame: ImageProxy): ByteArray {
+    val plane = frame.planes[0]
+    val row = frame.width * 4
+    val pixels = ByteArray(row * frame.height)
+    for (y in 0 until frame.height) {
+        plane.buffer.position(y * plane.rowStride)
+        plane.buffer.get(pixels, y * row, row)
+    }
+    return pixels
+}
+
+val analysis = ImageAnalysis.Builder()
+    .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+    .build()
+
+// executor: a background thread, for example Executors.newSingleThreadExecutor()
+analysis.setAnalyzer(executor) { frame ->
+    val json = frame.use { scanFrame(rgba(it), it.width.toUInt(), it.height.toUInt()) }
+    // read json as above, then go back to the main thread to show it
+}
 ```
 
 | Argument | Meaning |
@@ -126,14 +190,14 @@ ends with a code such as `[QRS-001]`, explained in the [error list](https://gith
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
-This is a recorded scan of the test label. The report is one JSON string, the same one that every
-other package of this scanner returns:
+This is a recorded scan of a parcel that holds the same two codes. The report is one JSON string,
+the same one that every other package of this scanner returns:
 
 | Key | Meaning |
 |---|---|
@@ -151,8 +215,8 @@ the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-sc
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -166,6 +230,39 @@ the text. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-sc
 
 Codes of different formats in one image come back in one report. The
 [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) section of the repository states the known limits.
+
+## Common errors
+
+| What you see | Why | What to do |
+|---|---|---|
+| Gradle: `Could not find com.github.qrcode-ai-com:qrcode-barcode-scanner` | JitPack is not in the list of repositories | Add `maven { url = uri("https://jitpack.io") }` in `settings.gradle.kts`, where the first example shows it |
+| The manifest merger asks for a higher `minSdkVersion` | The app allows a version older than Android 5.0 | Use `minSdk = 21` or later |
+| A message that ends with `[QRS-001]` | The bytes are not a PNG, JPEG, WebP or GIF: a HEIC photo or a PDF, for example | Decode the photo to a `Bitmap` and scan its pixels, as below |
+| A message that ends with `[QRS-004]` | The pixels are not `width * height * 4` bytes: a YUV frame, or rows with padding | Use `rgba` above |
+| The screen freezes during a scan | The scan runs on the main thread | Call it from a worker, for example in `withContext(Dispatchers.Default)` |
+
+## Questions
+
+**How do I scan a `Bitmap`?** Its `ARGB_8888` pixels are stored as red, green, blue and alpha bytes, which is what `scanFrame` takes:
+
+```kotlin
+val bitmap = photo.copy(Bitmap.Config.ARGB_8888, false)
+val pixels = ByteBuffer.allocate(bitmap.byteCount)
+bitmap.copyPixelsToBuffer(pixels)
+val json = scanFrame(pixels.array(), bitmap.width.toUInt(), bitmap.height.toUInt(), profile = "full")
+```
+
+**Should I use ML Kit instead?** Google's [ML Kit](https://developers.google.com/ml-kit/vision/barcode-scanning/android) is made for the live camera and is a good choice for an app that only
+exists on Android and iOS. Choose this package when your server, your website and your phones must run the same open-source decoder, or
+when you need the quality score of a QR code or a format such as MaxiCode.
+
+**How much does it add to my app?** The native library of version 0.14.1 is 2.2 MB compressed for `arm64-v8a` and 1.9 MB for `armeabi-v7a`. An Android App
+Bundle sends a phone only the one it needs.
+
+**Is there a camera screen in the package?** No. It reads images and pixels, so you keep your own CameraX or Compose screen.
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), then point
+your app at it.
 
 ## Try your screen on real codes
 

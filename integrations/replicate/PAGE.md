@@ -2,14 +2,17 @@
 
 Send an image and get back every QR code and barcode in it: the format, the text, the raw bytes and the position of each code, as JSON.
 
-![A QR code and a Code 128 barcode read from the same image, each outlined where the scanner measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png)
+![A market table photographed from above, and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
 
-The example on this page holds a QR code and a Code 128 barcode. The report has two detections:
+The example on this page is [a photograph of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). The report has five detections:
 
 | `symbology` | `content.text` |
 |---|---|
-| `qr_code` | `https://qrc-ai.com/76xMa` |
-| `code128` | `STOCK-4827` |
+| `qr_code` | `https://qrcode-ai.com` |
+| `data_matrix` | `CRATE-07` |
+| `aztec` | `PAID 14.50` |
+| `ean13` | `2400612002405` |
+| `code128` | `48120612` |
 
 ## Inputs
 
@@ -37,7 +40,7 @@ To test the model with a value you know, make a [QR code for a link](https://qrc
 
 ## Source and licence
 
-The model runs QR Code & Barcode Scanner 0.14.1, open source from [QR Code AI](https://qrcode-ai.com/):
+The model runs QR Code & Barcode Scanner 0.14.1, open source from [QR Code AI](https://qrcode-ai.com/en-US):
 
 - [the scanner engine, version 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1), also on [PyPI](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/);
 - [this version of the model](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/<commit>/integrations/replicate).

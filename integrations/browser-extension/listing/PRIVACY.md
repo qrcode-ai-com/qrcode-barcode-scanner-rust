@@ -6,8 +6,9 @@ server of its own.
 
 ## What the extension reads
 
-- **An image you drop, paste or choose.** The extension reads it in the browser and keeps it in
-  the page's memory until you close the page. The image is not saved and not sent anywhere.
+- **An image you drop, paste or choose.** The extension reads it in the browser, shows it to
+  you with each code outlined, and keeps it in the page's memory until you read another image or
+  close the page. The image is not saved and not sent anywhere.
 - **An image you right-click and scan.** The extension fetches that one image again from the
   address the page already loaded it from, so that it can read its bytes. This is the only
   network request it makes. It goes to the image's own site, never to QR Code AI or anyone
@@ -46,8 +47,8 @@ no code from the network. Its source is public:
 
 ## Contact
 
-QR Code AI, a product of SuperNovae Studio: <https://qrcode-ai.com/>. Questions and reports:
+QR Code AI, a product of SuperNovae Studio: <https://qrcode-ai.com/en-US>. Questions and reports:
 <contact@qrcode-ai.com>, <https://qrcode-ai-com.github.io/support/>, or
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues>.
 
-Effective 21 December 2026, for version 0.1.7.
+Effective 21 December 2026, for version 0.1.8.

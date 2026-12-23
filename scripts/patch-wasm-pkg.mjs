@@ -19,7 +19,7 @@ const EXAMPLE_FILES = ["headless.html", "headless.js", "camera.html", "camera.js
 
 pkg.name = "@qrcode-ai-com/qrcode-barcode-scanner-wasm";
 pkg.description =
-  "Read QR codes and barcodes in the browser, from an image or the camera: QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more. WebAssembly, on the device, with TypeScript types.";
+  "QR code scanner and barcode reader for the browser, in JavaScript, from an image or the camera: QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more. WebAssembly, on the device, with TypeScript types.";
 // The module holds the engine: its MIT source and its Apache-2.0 parts, the GS1 Barcode Syntax
 // Dictionary and the reader code derived from rxing (LICENSING.md).
 pkg.license = "MIT AND Apache-2.0";
@@ -29,8 +29,9 @@ pkg.repository = {
   url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
 };
 pkg.keywords = [
-  "qrcode", "qr-code", "barcode", "qrcode-scanner", "barcode-scanner", "qrcode-reader", "barcode-reader",
-  "scanner", "camera", "webcam", "browser", "wasm", "webassembly", "datamatrix", "pdf417", "ean", "code128",
+  "qrcode", "qr-code", "barcode", "qr-scanner", "qrcode-scanner", "qr-code-scanner", "barcode-scanner", "qrcode-reader",
+  "qr-code-reader", "barcode-reader", "scanner", "decoder", "camera", "webcam", "browser", "javascript", "wasm",
+  "webassembly", "datamatrix", "aztec", "pdf417", "ean", "upc", "code128", "gs1",
 ];
 // wasm-pack regenerates package.json each build — re-add the shared types
 // file to the publish allowlist or the tarball ships broken TS types

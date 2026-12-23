@@ -1,4 +1,4 @@
-![QR Code & Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=210087168203)
+![QR Code & Barcode Scanner MCP: the MCP mark, the client configuration that starts the server, and a QR code and a barcode being read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-mcp-dark.gif?v=2a78e7c4f1a8)
 
 # QR Code & Barcode Scanner MCP server
 
@@ -27,20 +27,34 @@ that reads `mcpServers`:
 ```
 
 Replace the folder with the one that holds your pictures: the server reads files
-there and nowhere else. In an editor such as Cursor or Cline you can leave the
-`env` line out: the server then reads the pictures of the project you have open.
+there and nowhere else. Cursor tells the server which project is open, so there
+you can leave the `env` line out. Claude Desktop and Cline do not, so keep it.
 It needs Node.js 22.19 or later on the 22 line, or 24
 and later. The first start downloads the server from npm, so it takes longer
 than the next ones.
 
 Then ask, with the path of a picture:
 
-> Read the codes in /Users/me/Pictures/labels/label.png.
+> Read the codes in /Users/me/Pictures/labels/market.jpg.
 
-For a picture with one QR code and one Code 128 barcode, the assistant gets both
-values from one scan: `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+For this [photo of a market table](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg),
+the assistant gets five values from one scan:
 
-![A QR code and Code 128 decoded from the same image, each outlined where the engine measured it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d)
+```text
+QR Code      https://qrcode-ai.com
+Data Matrix  CRATE-07
+Aztec        PAID 14.50
+EAN-13       2400612002405
+Code 128     48120612
+```
+
+![A green market table photographed from above, with five codes outlined and numbered: a QR code on a pesto tag, a Data Matrix on a red basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker. Their five values are listed beside the photo.](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0)
+
+Other questions that fit:
+
+- List the value and the format of every code on this delivery label.
+- Give me the barcode number of each photo in this folder, as a table.
+- Which address does the QR code of menu.png hold? Do not open it.
 
 For Claude Code, Codex, VS Code, Zed and other clients, follow the
 [MCP guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) or the
@@ -69,19 +83,23 @@ and the kind of each code. `complete` is `false` when codes may be missing, and
 `note` then says what to do. The full report follows, with the bytes of each
 code, its place in the picture and, for QR codes, a quality score.
 `profile` chooses the depth: `fast` is the default, `full` searches longer, and
-`frame` is for camera pictures. An empty list is a normal answer: no code was
-read.
+`frame` is for camera pictures. An empty list is a normal answer, and it is the
+one you get for this photo: there is no code in it.
+
+![A flat white and a croissant on a sunny cafe table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293)
 
 ## Try it on Glama
 
-The container that Glama runs holds one sample picture, with a QR code and a
-Code 128 barcode. Call `scan_file` in Glama's inspector with this path:
+The container that Glama runs holds the photo above. Call `scan_file` in Glama's
+inspector with this path, and you get the five values:
 
 ```json
-{ "path": "/samples/qr-code-and-code-128.png" }
+{ "path": "/samples/market.jpg" }
 ```
 
-The answer holds `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+A second, plain image has a QR code and the Code 128 barcode `STOCK-4827`:
+`/samples/qr-code-and-code-128.png`. Any other path is refused with
+`QRSMCP_PATH_DENIED`: the server reads the folder it was given and nothing else.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -111,7 +129,7 @@ What can an AI client do with this MCP server, and how does Glama start it? This
 
 ## What it reads
 
-![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df)
+![The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52)
 
 - QR: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
@@ -125,8 +143,8 @@ page states the known limits.
 
 Make a picture with the
 [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
-[barcode generator](https://qrcode-ai.com/en-US/barcode-generator). For a pair
-like the one above, encode a web address with the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator). For a label
+with both, encode a web address with the
 [QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
 and a stock number with the
 [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
@@ -153,8 +171,8 @@ docker run -i --rm --network none --read-only --cap-drop ALL \
 ```
 
 The image runs the published npm package as a user without rights, needs no
-network and writes nothing. Without the `--mount` option it reads its own sample
-picture.
+network and writes nothing. Without the `--mount` option it reads its own two
+sample pictures.
 
 ## More
 

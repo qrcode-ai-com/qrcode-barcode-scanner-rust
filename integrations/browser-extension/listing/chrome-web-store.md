@@ -1,4 +1,4 @@
-# Chrome Web Store · QR Code & Barcode Scanner 0.1.7
+# Chrome Web Store · QR Code & Barcode Scanner 0.1.8
 
 How to put this version on the Chrome Web Store. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the submit button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the submit button are the publ
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-chrome-0.1.7.zip` |
-| SHA-256 | `3030c9b7a3b8773194c629daa3dab5e4477787e1a679bec605370c4cdf21180f` |
+| File | `build/qrcode-barcode-scanner-chrome-0.1.8.zip` |
+| SHA-256 | `9487ce55d3ef8f6f6e4aabbfd690d5c71578e630e26a352f12f29417418baa3d` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
-| Manifest | Manifest V3, version 0.1.7, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
+| Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`.
@@ -34,11 +34,12 @@ and [chromium-translations.json](chromium-translations.json).
 - **Store icon.** 128 × 128, with the artwork at 96 × 96 and 16 px of transparent margin, as the
   store asks.
 - **Screenshots.** One to five, at 1280 × 800 or 640 × 400. The four here are captured from the
-  real build by `npm run store-images`; every address in them is on example.com.
+  real build by `npm run store-images`, on the pages of invented sites whose names end in
+  `.example`.
 - **Name and summary.** The store reads them from the catalogs of the package, in 55 languages:
   45 and 132 characters at most, which `npm test` checks.
-- **Languages without links.** Fifteen languages have no page on qrcode-ai.com. Their
-  description holds no link, rather than a link to a page in another language.
+- **Languages without a page.** Thirteen languages have no page on qrcode-ai.com. Their
+  description gives the English page, and says in their language that it is in English.
 - **Links: the scanner and its guides.** The store's
   [spam FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) says "Don't
   provide information that is not directly relevant to the extension", and its

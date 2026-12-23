@@ -368,10 +368,13 @@ test('all packaged panel strings are complete and preserve runtime placeholders'
     assert.ok(dict.tryFull.includes('Full') && dict.convert.includes('PNG') && dict.convert.includes('JPEG'), code);
     assert.equal(new Set(['profileFull', 'profileFast', 'profileFrame'].map((key) => dict[key])).size, 3, code);
     if (code !== 'en') for (const key of ['cancelled', 'fileHelp', 'convert', 'retry', 'profileFull', 'tryLarger', 'unopened']) assert.notEqual(dict[key], messages.en[key], `${code}:${key} is not translated`);
-    for (const [key, value] of Object.entries(dict)) {
-      assert.ok(value.trim() && !value.includes('Photoshop'), code + ':' + key);
-      assert.ok(!/MiB|Mio|\uFFFD| {2}/.test(value) && !/(?<!Adobe )Express/.test(value), code + ':' + key);
-      assert.deepEqual(tokens(value), tokens(messages.en[key]), code + ':' + key);
+    for (const [key, entry] of Object.entries(dict)) {
+      // The forms of a counted sentence are checked in counts.test.mjs.
+      for (const value of typeof entry === 'string' ? [entry] : Object.values(entry)) {
+        assert.ok(value.trim() && !value.includes('Photoshop'), code + ':' + key);
+        assert.ok(!/MiB|Mio|\uFFFD| {2}/.test(value) && !/(?<!Adobe )Express/.test(value), code + ':' + key);
+        if (typeof entry === 'string') assert.deepEqual(tokens(value), tokens(messages.en[key]), code + ':' + key);
+      }
     }
   }
 });

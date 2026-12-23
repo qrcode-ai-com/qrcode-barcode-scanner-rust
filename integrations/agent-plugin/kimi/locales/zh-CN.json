@@ -1,0 +1,18 @@
+{
+  "displayName": "QR Code & Barcode Scanner 二维码和条形码扫描器",
+  "shortDescription": "读取电脑中图片里的二维码和条形码。",
+  "longDescription": "询问照片、截图、标签或票据中的码包含什么内容。扫描器可读取 QR Code、Data Matrix、Aztec、PDF417、EAN、UPC、Code 128 等码制，并给出每个码的准确文本。离线运行，无需账号，图片始终留在你的电脑上。",
+  "websiteURL": "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/mcp",
+  "mcpOverrides": {
+    "qrscan": {
+      "displayName": "二维码和条形码扫描",
+      "description": "按路径读取图片，返回其中每个二维码和条形码的文本。"
+    }
+  },
+  "skillOverrides": {
+    "qrcode-barcode-scanner": {
+      "displayName": "读取图片中的二维码和条形码",
+      "description": "读取照片、截图、标签、发票和票据中的二维码和条形码。"
+    }
+  }
+}

@@ -19,13 +19,16 @@ installed JupyterLab and the extension's wheel. In order, and stopping at the fi
      and barcodes", which reads it through the server's contents API: both codes, twice. With
      QRSCAN_SCREENSHOT set to a path, it then saves the picture of that page there;
   6. the same command on an image with no code, then on a broken PNG: the panel says that the scan
-     finished without a code, then that the engine refused the file, with its error code.
+     finished without a code, then that the engine refused the file, with its error code;
+  7. where Jupyter Notebook 7 is installed too, the command of step 5 in its file list, where the
+     panel opens over the page.
 
 The browser drivers take Playwright from tests/wasm-browser (npm ci there first) and drive the
 installed Chrome (QRSCAN_BROWSER_CHANNEL, default chrome). Stdlib only. Exit 0 when every step
 passes, 1 otherwise.
 """
 import contextlib
+import importlib.util
 import json
 import os
 import pathlib
@@ -75,19 +78,21 @@ def white_png(width, height):
 
 
 @contextlib.contextmanager
-def running_lab(root, temp):
-    """JupyterLab on the folder ROOT, with its own state in TEMP: gives its address, then stops it."""
+def running(module, root, temp):
+    """MODULE, jupyterlab or notebook, on the folder ROOT, with its own state in TEMP: gives its
+    address, then stops it."""
+    temp.mkdir()
+    quiet = [f"--LabApp.workspaces_dir={temp / 'workspaces'}", "--LabApp.news_url=None",
+             "--LabApp.check_for_updates_class=jupyterlab.NeverCheckForUpdate"] if module == "jupyterlab" else []
     env = dict(os.environ)
     for key in ("config", "data", "runtime"):
         (temp / key).mkdir()
         env[f"JUPYTER_{key.upper()}_DIR"] = str(temp / key)
     port = free_port()
-    log = open(temp / "lab.log", "w")
+    log = open(temp / "server.log", "w")
     server = subprocess.Popen([
-        sys.executable, "-m", "jupyterlab", "--no-browser", "--ip=127.0.0.1", f"--port={port}",
-        "--ServerApp.token=", "--ServerApp.password=", f"--ServerApp.root_dir={root}",
-        f"--LabApp.workspaces_dir={temp / 'workspaces'}", "--LabApp.news_url=None",
-        "--LabApp.check_for_updates_class=jupyterlab.NeverCheckForUpdate",
+        sys.executable, "-m", module, "--no-browser", "--ip=127.0.0.1", f"--port={port}",
+        "--ServerApp.token=", "--ServerApp.password=", f"--ServerApp.root_dir={root}", *quiet,
     ], env=env, stdout=log, stderr=subprocess.STDOUT)
     try:
         base = f"http://127.0.0.1:{port}"
@@ -100,10 +105,10 @@ def running_lab(root, temp):
                     break
                 time.sleep(0.5)
         else:
-            raise SystemExit("lab_acceptance: JupyterLab did not answer within 120 s")
+            raise SystemExit(f"lab_acceptance: {module} did not answer within 120 s")
         if server.poll() is not None:
-            raise SystemExit("lab_acceptance: JupyterLab stopped:\n" + (temp / "lab.log").read_text())
-        print(f"JupyterLab answers at {base}", flush=True)
+            raise SystemExit(f"lab_acceptance: {module} stopped:\n" + (temp / "server.log").read_text())
+        print(f"{module} answers at {base}", flush=True)
         yield base
     finally:
         server.terminate()
@@ -130,7 +135,7 @@ def main(image, out):
         root.mkdir()
         shutil.copyfile(image, root / image.name)
         try:
-            with running_lab(root, temp) as base:
+            with running("jupyterlab", root, temp / "jupyterlab") as base:
                 step("scan through the panel's file input, three profiles", [
                     "node", ROOT / "distribution" / "acceptance" / "drivers" / "web-page.mjs",
                     f"{base}/lab?qrcode-barcode-scanner", image, out, "--wait", "300", "--channel", CHANNEL,
@@ -158,8 +163,16 @@ def main(image, out):
                         "node", HERE / "file-browser.mjs", f"{base}/lab", name, out / f"file-browser-{state}.json",
                         "--state", state, "--summary", summary, "--channel", CHANNEL,
                     ], cwd=BROWSER)
+            if importlib.util.find_spec("notebook"):
+                with running("notebook", root, temp / "notebook") as base:
+                    step("scan a file of the file list of Jupyter Notebook 7", [
+                        "node", HERE / "file-browser.mjs", f"{base}/tree", image.name, out / "notebook.json",
+                        "--channel", CHANNEL,
+                    ], cwd=BROWSER)
         finally:
-            shutil.copyfile(temp / "lab.log", out / "jupyterlab.log")
+            for module in ("jupyterlab", "notebook"):
+                if (temp / module / "server.log").exists():
+                    shutil.copyfile(temp / module / "server.log", out / f"{module}.log")
     return 0
 
 

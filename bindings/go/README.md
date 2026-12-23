@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-go-dark.gif?v=387ba4179215">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-go-light.gif?v=01a3ad72d88e" alt="QR Code &amp; Barcode Scanner for Go: the Go logo, the quick start in Go, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-go-dark.gif?v=69e8487b309c">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-go-light.gif?v=38af587c43ae" alt="QR Code &amp; Barcode Scanner for Go: the Go logo, the quick start in Go, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -71,7 +71,8 @@ func main() {
 		log.Fatal(err)
 	}
 	for _, code := range report.Detections {
-		fmt.Println(code.Symbology, code.Text)
+		// %q: a stranger wrote this text, and it can hold terminal control sequences
+		fmt.Printf("%s %q\n", code.Symbology, code.Text)
 	}
 }
 ```
@@ -79,8 +80,8 @@ func main() {
 `go run .` prints both values:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code "https://qrc-ai.com/76xMa"
+code128 "STOCK-4827"
 ```
 
 An image without a code is not an error: `report.Found()` is `false` and `err` is `nil`. Keep the text
@@ -115,6 +116,54 @@ How do I read QR codes and barcodes from a Go program, and why does the package 
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## Read five codes in one photo
+
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    </picture>
+  </a>
+</p>
+
+One call reads every code of a picture, whatever their formats. Download the photo under the name the program reads, and
+run it again:
+
+```sh
+curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+go run .
+```
+
+```text
+qr_code "https://qrcode-ai.com"
+data_matrix "CRATE-07"
+aztec "PAID 14.50"
+ean13 "2400612002405"
+code128 "48120612"
+```
+
+The file is a JPEG saved as `label.png`: the engine looks at the bytes, not at the extension.
+
+## When the photo holds no code
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
+</p>
+
+This photo has nothing to read, and `err` is `nil`. `Complete` tells a finished search from one that the time limit cut:
+
+```go
+switch {
+case report.Found():
+	fmt.Println("at least one code")
+case report.Complete:
+	fmt.Println("no code in this image")
+default:
+	fmt.Println("the time limit stopped the search: scan again with qrscan.Unbounded")
+}
+```
+
 ## Choose the profile and the time limit
 
 `Scan` takes a context, the file, a profile and a time limit in milliseconds. Cancelling the context
@@ -137,14 +186,14 @@ the command yourself with `--retail mode1`, `mode2` or `mode3`: this package doe
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
-This is a recorded scan of the test label: each code comes back with its format and the place where
-the engine measured it.
+This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
+format and the place where the engine measured it.
 
 `report.JSON` is the exact text the engine printed. Nothing is renamed, rounded or recalculated,
 so decode it yourself for the payload, the measured places and the trace. The other fields read
@@ -172,8 +221,8 @@ Decoded text is untrusted data: a QR code can hold any text. Do not follow its l
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -221,6 +270,42 @@ states the known limits.
 - The command is started from a list of arguments, with no shell. A file name is never
   interpreted, whatever it holds: spaces, quotes, a leading dash or shell characters.
 - It writes nothing, fetches nothing and never opens what a code points to.
+
+## Questions
+
+**How do I scan an uploaded file or a `[]byte` in Go?** Write it to a temporary file, scan that file and remove it:
+
+```go
+func scanUpload(ctx context.Context, scanner *qrscan.Scanner, upload io.Reader) (*qrscan.Report, error) {
+	file, err := os.CreateTemp("", "scan-*")
+	if err != nil {
+		return nil, err
+	}
+	defer os.Remove(file.Name())
+	defer file.Close()
+
+	if _, err := io.Copy(file, upload); err != nil {
+		return nil, err
+	}
+	return scanner.Scan(ctx, file.Name(), qrscan.Fast, qrscan.ProfileBudget)
+}
+```
+
+Limit the size of the upload before you copy it, with `http.MaxBytesReader`.
+
+**Should I use gozxing instead?** [`gozxing`](https://pkg.go.dev/github.com/makiuchi-d/gozxing) is pure Go: nothing to install beside your
+program, and it writes codes too. Choose it when you cannot ship a second program. Its own table marks PDF417, MaxiCode and GS1
+DataBar Expanded as not read, and you pick a reader for each format. This package reads every format in one call and reports where each
+code is.
+
+**Can I scan several images at once?** Yes. One `Scanner` is safe for several goroutines. Each scan is one process, so allow about as many
+at once as the machine has processors.
+
+**Can it create a QR code?** No, it only reads. Create one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and
+keep the file as test data.
+
+More examples, with the place of each code and the handling of each error, are on
+[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go#pkg-examples).
 
 ## Labels for your tests, and the next step
 

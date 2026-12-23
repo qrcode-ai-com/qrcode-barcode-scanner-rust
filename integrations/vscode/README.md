@@ -2,8 +2,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-vscode-dark.gif?v=24258416096c">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-vscode-light.gif?v=2262d54dabc2" alt="QR Code &amp; Barcode Scanner for VS Code: the VS Code logo, the Explorer command that scans a right-clicked image, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-vscode-dark.gif?v=95cdcbdf949c">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-vscode-light.gif?v=4eddfae52b52" alt="QR Code &amp; Barcode Scanner for VS Code: the VS Code logo, the Explorer command that scans a right-clicked image, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -108,14 +108,14 @@ The extension never opens a decoded link and never runs what it reads. The list 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-It reads 20 formats. Codes of different formats in one image come back in one scan.
+The extension is a QR code reader and a barcode reader in one. It reads 20 formats. Codes of different formats in one image come back in one scan.
 
 - QR codes: QR Code, Micro QR, rectangular Micro QR (rMQR)
 - Matrix and stacked codes: Data Matrix, Aztec, PDF417, MaxiCode
@@ -130,8 +130,8 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
@@ -190,7 +190,7 @@ npm ci
 npm test
 npm run package
 npm run test:vsix
-code --install-extension out/qrcode-barcode-scanner-0.1.6.vsix
+code --install-extension out/qrcode-barcode-scanner-0.1.7.vsix
 ```
 
 `npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output.

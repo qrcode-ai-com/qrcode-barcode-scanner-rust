@@ -4,8 +4,8 @@ import { CLIENT_CAPABILITIES_META_KEY, inputRequired, inputResponse, McpServer, 
 import { z } from "zod/v4";
 import { directoriesFromRoots, fileAccessFromEnvironment, imageFromFile, MAX_PATH, notAnImage, Refusal, setting } from "./file-access.mjs";
 
-export const ENGINE_VERSION = "0.14.0";
-export const ADAPTER_VERSION = "0.4.0";
+export const ENGINE_VERSION = "0.14.1";
+export const ADAPTER_VERSION = "0.4.1";
 // A call that names no profile runs fast, whose 800 ms budget suits one uploaded image. frame's 80 ms
 // suits a camera frame: when the pyramid stage alone outlasts it, the direct stage never runs, and a
 // barcode only that stage reads is missing from a report flagged budget_exhausted.

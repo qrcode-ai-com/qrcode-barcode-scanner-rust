@@ -23,6 +23,9 @@
   "choose": {
     "message": "Vælg et billede"
   },
+  "another": {
+    "message": "Scan et andet billede"
+  },
   "mode": {
     "message": "Scanningstilstand"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Koderne i billederne aflæses i denne browser. Intet uploades."
+  },
+  "about": {
+    "message": "Om"
   },
   "scanner": {
     "message": "Scanner"

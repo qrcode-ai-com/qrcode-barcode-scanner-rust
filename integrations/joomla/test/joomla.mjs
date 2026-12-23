@@ -1,8 +1,9 @@
 // The package on a new Joomla site, installed and removed the way a site administrator does it.
 //
-//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.6.zip]
+//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.7.zip]
 //       [--image joomla:6.2.0-php8.4-apache] [--db-image mariadb:11.8] [--port 8090]
-//       [--out build/acceptance] [--screenshots DIR] [--headed] [--keep]
+//       [--out build/acceptance] [--screenshots DIR] [--scenes ../../docs/assets/scenes]
+//       [--headed] [--keep]
 //
 // It starts the official Joomla Docker image with a MariaDB container, both new, and lets the
 // image install Joomla by itself (its JOOMLA_* variables). Then, in Playwright's Chromium:
@@ -13,6 +14,9 @@
 //              request to another server, no link to another site, the worker running
 //   refusals   a BMP image is refused as an unsupported type, a text file as unreadable
 //   credit     the module's credit line turned on: one QR Code AI link
+//   picture    with --screenshots: module-settings.png, the module's settings, and
+//              module-visitor.png, the module on the site of an invented gallery whose placard, a
+//              picture of SCENES, a visitor has just read
 //   remove     System > Manage > Extensions: Uninstall the package; the module's files are no
 //              longer served and no row of the package, the module or its update site is left
 // The reports are written as fast.json, frame.json and full.json, with page.json, under
@@ -23,7 +27,7 @@
 // containers and their network are removed at the end, unless --keep. Exits 1 on the first
 // failed check.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -54,6 +58,7 @@ const dbImage = option('--db-image', 'mariadb:11.8');
 const port = Number(option('--port', '8090'));
 const out = resolve(option('--out', join(HERE, 'build', 'acceptance')));
 const screenshots = option('--screenshots', null);
+const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')));
 const headed = args.includes('--headed');
 const keep = args.includes('--keep');
 
@@ -180,13 +185,16 @@ async function threeScans(page, label) {
   const reports = {};
   let seen = await scannerState(page);
   check(seen.state === 'idle' && seen.scan === 0, `${label}: the scanner waits for an image`, seen);
-  for (const [index, profile] of PROFILES.entries()) {
+  // The image is read in the profile the page starts with; the choice then shows under the results.
+  const select = page.locator('[data-qrbs-root] [data-qrbs="profile"]').first();
+  check(await select.isHidden(), `${label}: no reading mode to choose before a scan`);
+  const first = await select.inputValue();
+  for (const profile of [first, ...PROFILES.filter((name) => name !== first)]) {
     const before = seen.scan;
-    const select = page.locator('[data-qrbs-root] [data-qrbs="profile"]').first();
-    // The first profile is chosen before any image, so it starts no scan: the image does.
-    await select.selectOption(profile);
-    if (index === 0) {
+    if (profile === first) {
       await page.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
+    } else {
+      await select.selectOption(profile);
     }
     seen = await waitFinished(page, before);
     check(FINAL.includes(seen.state) && seen.profile === profile,
@@ -222,6 +230,37 @@ async function pageFacts(page, opened) {
         text: link.textContent.trim(), href: link.href, rel: link.getAttribute('rel') })),
     };
   }, opened);
+}
+
+// The gallery of the listing's picture, set up as its owner would: a title, the template's own
+// colours in its user.css, one picture and the scanner.
+const GALLERY = {
+  scene: 'museum',
+  title: 'The Long Loop',
+  module: 'Scan a placard',
+  aside: 'Room 4',
+  text: 'Each placard has a code. Take a photo of it, or choose one, to see where it leads.',
+  css: ':root{--cassiopeia-color-primary:#0b45c4;--cassiopeia-color-link:#0b45c4;--cassiopeia-color-hover:#08318c}'
+    + 'body{background:#d8f5f1}.container-header{background:#0b45c4;padding-inline:.5em}'
+    + '.navbar-brand a{font-weight:700;text-decoration:none}.card{border-color:#b5e2dc}'
+    + '.card-header{background:#fff;border:0}.sidebar-right img{border-radius:12px}',
+};
+function openGallery(moduleId, picture) {
+  const text = (value) => `CONVERT(0x${Buffer.from(value).toString('hex')} USING utf8mb4)`;
+  const stylesheet = join(stageDir, 'user.css');
+  writeFileSync(stylesheet, GALLERY.css);
+  docker('cp', stylesheet, `${webName}:/var/www/html/media/templates/site/cassiopeia/css/user.css`);
+  docker('cp', picture, `${webName}:/var/www/html/images/placard.jpg`);
+  docker('exec', webName, 'chmod', 'a+r', '/var/www/html/images/placard.jpg',
+    '/var/www/html/media/templates/site/cassiopeia/css/user.css');
+  sql(`UPDATE ${PREFIX}template_styles SET params = JSON_SET(params, '$.brand', '1', '$.logoFile', '', '$.siteTitle', ${text(GALLERY.title)}) WHERE template = 'cassiopeia' AND client_id = 0`);
+  sql(`UPDATE ${PREFIX}menu SET params = JSON_SET(params, '$.show_page_heading', '0') WHERE home = 1 AND client_id = 0`);
+  sql(`UPDATE ${PREFIX}modules SET published = 0 WHERE client_id = 0 AND id <> ${moduleId}`);
+  sql(`UPDATE ${PREFIX}modules SET title = ${text(GALLERY.module)}, params = JSON_SET(params, '$.show_credit', '0') WHERE id = ${moduleId}`);
+  const content = `<p><img src="images/placard.jpg" alt=""></p><p>${GALLERY.text}</p>`;
+  sql(`INSERT INTO ${PREFIX}modules (title, content, position, published, module, access, showtitle, params, client_id, language) `
+    + `VALUES (${text(GALLERY.aside)}, ${text(content)}, 'sidebar-right', 1, 'mod_custom', 1, 1, '{"prepare_content":0}', 0, '*'); `
+    + `INSERT INTO ${PREFIX}modules_menu (moduleid, menuid) VALUES (LAST_INSERT_ID(), 0)`);
 }
 
 async function writeReports(directory, reports, facts, browser, page) {
@@ -386,10 +425,6 @@ try {
   check(await visit.locator('a[href*="qrcode-ai.com"]').count() === 0, 'visitor: no link to QR Code AI on the page');
   check(workers.some((url) => url.includes(`/media/${MODULE}/js/worker.js`)),
     'visitor: the scan runs in the module\'s worker', workers);
-  if (screenshots) {
-    await visit.locator('[data-qrbs-root]').first().scrollIntoViewIfNeeded();
-    await shot(visit, join(screenshots, 'module-visitor.png'));
-  }
   await writeReports(join(out, 'module'), moduleReports, moduleFacts, browser, visit);
 
   // -------------------------------------------------------------- refusals
@@ -423,6 +458,25 @@ try {
   const elsewhere = [...new Set(requests.filter((url) => new URL(url).origin !== origin))];
   check(elsewhere.length === 0, 'network: every request of the visitor goes to the site itself', elsewhere);
   await visitor.close();
+
+  // -------------------------------------------------------------- the listing's picture
+  if (screenshots && !existsSync(join(scenes, 'scenes.json'))) console.log(`no module-visitor.png: ${scenes} has no scenes`);
+  else if (screenshots) {
+    const scene = JSON.parse(readFileSync(join(scenes, 'scenes.json'), 'utf8')).scenes
+      .find(({ name }) => name === GALLERY.scene);
+    const picture = join(scenes, scene.image.file);
+    openGallery(moduleId, picture);
+    const guest = await browser.newContext({ viewport: { width: 1024, height: 616 }, deviceScaleFactor: 1.25 });
+    const gallery = await guest.newPage();
+    await gallery.goto(`${base}/`);
+    await gallery.locator('[data-qrbs-root] [data-qrbs="file"]').setInputFiles(picture);
+    const seen = await waitFinished(gallery, 0);
+    check(same(seen.shown, scene.codes.map(({ symbology, text }) => [symbology, text]).sort()),
+      `picture: the code of the scene ${GALLERY.scene} is read`, seen.shown);
+    await gallery.waitForFunction((count) => document.querySelectorAll('.qrbs__mark').length === count, scene.codes.length);
+    await shot(gallery, join(screenshots, 'module-visitor.png'));
+    await guest.close();
+  }
 
   // -------------------------------------------------------------- remove
   const wasmUrl = `${base}/media/${MODULE}/vendor/qrcode-barcode-scanner-wasm/qrcode-barcode-scanner_bg.wasm`;

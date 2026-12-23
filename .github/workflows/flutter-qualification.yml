@@ -15,9 +15,10 @@ name: Flutter candidate qualification
 # a device: these timings are CI observations, not device performance.
 #
 # After the tests, each device job takes a screenshot of the example once it
-# has scanned that fixture (scripts/flutter-example-screenshot.dart), the
-# source of the pubspec's pub.dev screenshots. A failed capture fails only its
-# own step, never the job, and runs after the tests and their summary.
+# has scanned the market photo with five codes
+# (scripts/flutter-example-screenshot.dart), the source of the pubspec's
+# pub.dev screenshots. A failed capture fails only its own step, never the
+# job, and runs after the tests and their summary.
 on:
   push:
     branches: [codex/flutter-public-identity, "claude/flutter-*"]

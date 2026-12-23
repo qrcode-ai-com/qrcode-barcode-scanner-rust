@@ -1,72 +1,57 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-container-dark.gif?v=5edc12041125">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-container-light.gif?v=ae09c23a53de" alt="QR Code &amp; Barcode Scanner CLI in a container: the Docker logo, the commands that pull and run the image, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-container-dark.gif?v=990dcedb74b6">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-container-light.gif?v=983c3afa8c45" alt="QR Code &amp; Barcode Scanner CLI in a container: the Docker logo, the commands that pull and run the image, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
 
-# Scanner CLI container
+# Read QR codes and barcodes with Docker
 
-This directory retains the container recipe for the CLI version stated below. It runs a command against mounted files and returns JSON; it does not host a web scanner or HTTP endpoint. Treat its pinned release and image digest as part of the recipe, and use the distribution index when choosing a different published container version.
+This image reads the QR codes, barcodes, Data Matrix, Aztec and PDF417 codes of a picture and prints them as JSON. It holds the `qrscan` command line and nothing else: no server, no shell, no account. It runs with the network off, so your pictures stay on your machine.
 
-The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) are QR Code AI’s browser scanning entry points. For the corresponding development route, the [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [barcode scanner command line guide](https://qrcode-ai.com/en-US/barcode-scanner/cli) connect this documentation to the two product journeys. If a product page is unavailable, the instructions and references in this README remain the starting point for this source directory.
+It works on Linux AMD64 and ARM64, and in Docker Desktop on macOS and Windows. The [public package page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) lists every version.
 
-To prepare an input file to mount read-only into the container, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
-
-The image runs the published `qrscan` 0.10.0 CLI locally. It accepts mounted
-PNG/JPEG/WebP/GIF files and prints the existing JSON report. It is a command-line
-tool, not an HTTP service. QR payloads are data: no decoded link is followed.
-
-Build and qualify each native architecture:
+## Scan your first picture
 
 ```sh
-docker build -f distribution/docker/Dockerfile -t qrscan:0.10.0 .
-python3 distribution/docker/verify.py qrscan:0.10.0 fixtures/clean/gen_v5_q.png
-```
-
-For a registry image, use its immutable published digest. Mount only the input
-directory, read-only; no network is required:
-
-```sh
+curl -fsSL -o market.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1
 docker run --rm --network none --read-only --cap-drop ALL \
-  --security-opt no-new-privileges --memory 512m --cpus 2 --pids-limit 128 \
-  -v "$PWD/images:/data:ro" IMAGE@sha256:DIGEST \
-  /data/example.png --profile full --budget-ms 0 > report.json
+  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg |
+  jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 
-JSON-mode exits: **0** detection, **1** a valid empty report, **2** invalid
-input/usage/error. `--score-only` additionally uses **3** for a detected symbol
-whose score was not completed within its budget. Never discard exit 1's JSON
-or turn a missing score into zero. `--budget-ms 0` is unbounded, not a hard
-timeout. Use an outer process deadline if your application needs cancellation.
+The photograph shows a market table with five codes on its labels. All five come back:
 
-The default image user is UID/GID 65532; mounted inputs must be readable by it.
-To run as the current Linux user, add `--user "$(id -u):$(id -g)"`. Reports are
-written on the host via stdout redirection, without granting container write
-access. The image contains no compiler, registry credential or source checkout.
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
 
-Linux amd64 and arm64 are qualified independently on native runners. A build
-alone is not runtime qualification. The workflow exports tested image archives;
-publication pulls and tests the same registry digests without rebuilding them.
-Registry availability and supported architectures are recorded after publication.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+  </picture>
+</p>
 
-See [corresponding source](SOURCE.md), [license](../../LICENSE) and
-[licensing options](../../LICENSING.md). Source and product homepage links serve
-different purposes; the later online scanner page belongs to its product owner.
-
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+`jq` runs on your machine and picks two fields of each code. Without it you get the whole JSON report: the format, the text, the raw bytes and the position of each code, and for a QR code a score of how well it scans. Add `--pretty` for a summary to read in the terminal.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Scanner%20CLI%20container%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20directory%20retains%20the%20container%20recipe%20for%20the%20CLI%20version%20stated%20below.%20It%20runs%20a%20command%20against%20mounted%20files%20and%20returns%20JSON%3B%20it%20does%20not%20host%20a%20web%20scanner%20or%20HTTP%20endpoint.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Scanner%20CLI%20container%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20directory%20retains%20the%20container%20recipe%20for%20the%20CLI%20version%20stated%20below.%20It%20runs%20a%20command%20against%20mounted%20files%20and%20returns%20JSON%3B%20it%20does%20not%20host%20a%20web%20scanner%20or%20HTTP%20endpoint.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Read%20QR%20codes%20and%20barcodes%20with%20Docker%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20image%20reads%20the%20QR%20codes%2C%20barcodes%2C%20Data%20Matrix%2C%20Aztec%20and%20PDF417%20codes%20of%20a%20picture%20and%20prints%20them%20as%20JSON.%20It%20holds%20the%20qrscan%20command%20line%20and%20nothing%20else%3A%20no%20server%2C%20no%20shell%2C%20no%20account.%20It%20runs%20with%20the%20network%20off%2C%20so%20your%20pictures%20stay%20on%20your%20machine.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Read%20QR%20codes%20and%20barcodes%20with%20Docker%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20image%20reads%20the%20QR%20codes%2C%20barcodes%2C%20Data%20Matrix%2C%20Aztec%20and%20PDF417%20codes%20of%20a%20picture%20and%20prints%20them%20as%20JSON.%20It%20holds%20the%20qrscan%20command%20line%20and%20nothing%20else%3A%20no%20server%2C%20no%20shell%2C%20no%20account.%20It%20runs%20with%20the%20network%20off%2C%20so%20your%20pictures%20stay%20on%20your%20machine.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Scanner%20CLI%20container%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20directory%20retains%20the%20container%20recipe%20for%20the%20CLI%20version%20stated%20below.%20It%20runs%20a%20command%20against%20mounted%20files%20and%20returns%20JSON%3B%20it%20does%20not%20host%20a%20web%20scanner%20or%20HTTP%20endpoint.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Scanner%20CLI%20container%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20directory%20retains%20the%20container%20recipe%20for%20the%20CLI%20version%20stated%20below.%20It%20runs%20a%20command%20against%20mounted%20files%20and%20returns%20JSON%3B%20it%20does%20not%20host%20a%20web%20scanner%20or%20HTTP%20endpoint.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Read%20QR%20codes%20and%20barcodes%20with%20Docker%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20image%20reads%20the%20QR%20codes%2C%20barcodes%2C%20Data%20Matrix%2C%20Aztec%20and%20PDF417%20codes%20of%20a%20picture%20and%20prints%20them%20as%20JSON.%20It%20holds%20the%20qrscan%20command%20line%20and%20nothing%20else%3A%20no%20server%2C%20no%20shell%2C%20no%20account.%20It%20runs%20with%20the%20network%20off%2C%20so%20your%20pictures%20stay%20on%20your%20machine.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20scan%20an%20image%20with%20the%20qrscan%20container%20and%20keep%20the%20file%20on%20my%20machine%3F%20This%20is%20about%20Read%20QR%20codes%20and%20barcodes%20with%20Docker%2C%20part%20of%20the%20open-source%20QR%20Code%20%26%20Barcode%20Scanner%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20This%20image%20reads%20the%20QR%20codes%2C%20barcodes%2C%20Data%20Matrix%2C%20Aztec%20and%20PDF417%20codes%20of%20a%20picture%20and%20prints%20them%20as%20JSON.%20It%20holds%20the%20qrscan%20command%20line%20and%20nothing%20else%3A%20no%20server%2C%20no%20shell%2C%20no%20account.%20It%20runs%20with%20the%20network%20off%2C%20so%20your%20pictures%20stay%20on%20your%20machine.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Fdocker%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fdocker%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -80,12 +65,86 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I scan an image with the qrscan container and keep the file on my machine? This is about Scanner CLI container, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): This directory retains the container recipe for the CLI version stated below. It runs a command against mounted files and returns JSON; it does not host a web scanner or HTTP endpoint. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/docker/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/cli https://qrcode-ai.com/en-US/barcode-scanner/cli https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I scan an image with the qrscan container and keep the file on my machine? This is about Read QR codes and barcodes with Docker, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): This image reads the QR codes, barcodes, Data Matrix, Aztec and PDF417 codes of a picture and prints them as JSON. It holds the qrscan command line and nothing else: no server, no shell, no account. It runs with the network off, so your pictures stay on your machine. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/docker/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/docker https://qrcode-ai.com/en-US/barcode-scanner/docker https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## Read your own pictures
+
+Keep your folder mounted read-only and change the file name. The path is the one inside the container, so it starts with `/input/`.
+
+- **Look for one kind of code**: `--formats ean13,upc_a`. Fewer formats, faster scan.
+- **Go faster on many pictures**: `--profile fast`, or `--profile frame` to read without a score.
+- **Save the report**: end the command with `> report.json`. The container never writes in your folder.
+- **Read every picture of a folder**: call the image once for each file.
+
+```sh
+for file in *.jpg; do
+  docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
+    "$image" "/input/$file" --profile fast > "${file%.jpg}.json"
+done
+```
+
+PNG, JPEG, WebP and GIF files are accepted. For a service that answers over HTTP, use the [HTTP service](../http/README.md) image instead.
+
+## Know when nothing was found
+
+The exit status tells a script what happened, and the report is printed in the first two cases.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | At least one code was read |
+| 1 | The picture was read and holds no code: `detections` is an empty list |
+| 2 | The file or an option is wrong: the message is on the error output |
+
+[This cup of coffee](../../docs/assets/readme/objects/coffee-without-code.jpg) holds no code. Scan it to see exit 1.
+
+## Put the scanner in your own image
+
+The program needs only a C library, glibc 2.28 or later, which Debian 12 and Ubuntu 24.04 have. Copy it from the public image:
+
+```dockerfile
+FROM debian:12-slim
+COPY --from=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /usr/local/bin/qrscan /usr/local/bin/qrscan
+```
+
+On Alpine, which has another C library, use the `musl` archive of the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1).
+
+## Fix a common error
+
+- **`manifest unknown`**: there is no `latest` tag. Name a version, as in `:0.14.1`.
+- **`cannot read /input/photo.jpg: No such file or directory`**: the folder you mounted does not hold that file, or the path is the one of your machine. Inside the container it starts with `/input/`.
+- **`Permission denied`**: the image runs as user 65532, not as you. Make the picture readable with `chmod a+r photo.jpg`, or add `--user "$(id -u):$(id -g)"`.
+- **`exec: "sh": executable file not found`**: the image has no shell, on purpose. Loops and pipes run on your machine.
+- **A code is in the picture but not in the report**: scan the original file rather than a screenshot, and keep the empty margin around the code.
+
+## Check what you run
+
+To get the same bytes on every pull, use the digest of the [0.14.1 guide](v0.14.1/README.md#run-the-public-image). That page also says how the image is built, tested on both architectures and scanned for known vulnerabilities. The licenses, the notices and the source archive are inside the image, in `/usr/share/doc/qrscan/`.
+
+## Learn more
+
+Try a picture first in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). The [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker) go through the container step by step.
+
+To make a code to test with, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the text you encoded to compare it with the report.
+
+A question or a picture that does not read: [open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). What each version changed is in the [changelog](../../CHANGELOG.md).
+
+## The first recipe, for 0.10.0
+
+The `Dockerfile`, `verify.py` and `publish.py` of this folder made the 0.10.0 image and are kept as its record. Each later version has a folder of its own, from [v0.11](v0.11/README.md) to [v0.14.1](v0.14.1/README.md).
+
+```sh
+docker build -f distribution/docker/Dockerfile -t qrscan:0.10.0 .
+python3 distribution/docker/verify.py qrscan:0.10.0 fixtures/clean/gen_v5_q.png
+```
+
+The corresponding source of that image is in [SOURCE.md](SOURCE.md).
+
+Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

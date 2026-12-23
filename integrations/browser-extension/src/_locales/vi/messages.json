@@ -23,6 +23,9 @@
   "choose": {
     "message": "Chọn ảnh"
   },
+  "another": {
+    "message": "Quét ảnh khác"
+  },
   "mode": {
     "message": "Chế độ quét"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Mã trong ảnh được giải mã ngay trong trình duyệt này. Không có dữ liệu nào được tải lên."
+  },
+  "about": {
+    "message": "Giới thiệu"
   },
   "scanner": {
     "message": "Trình quét"

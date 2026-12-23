@@ -14,16 +14,15 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import * as express from '../../adobe-express/src/regions.js';
-import { choices, regionalTools } from '../../adobe-express/src/regions-data.js';
+import { regionalTools } from '../../adobe-express/src/regions-data.js';
 import { BuildError, HOST_MODULES, bundle, checkFiles, pluginFiles } from '../scripts/build.mjs';
 import { listingIcons } from '../scripts/icons.mjs';
 import { decodePng } from '../scripts/png.mjs';
 import { readZip, writeZip } from '../scripts/zip.mjs';
-import { direction, locales, pixelSize, resolveLocale, textDirection, translate } from '../src/i18n.js';
+import { direction, locales, pixelSize, pluralForm, resolveLocale, textDirection, translate } from '../src/i18n.js';
 import { imageFormat } from '../src/image.js';
 import { MAX_PIXELS, ReadError, SRGB, readPixels, selectionBounds, targetSize, toRgba } from '../src/photoshop.js';
-import { matchRegion, webTools } from '../src/regions.js';
+import { webTools } from '../src/regions.js';
 import { Utf8Decoder, Utf8Encoder, installPolyfills } from '../src/polyfills.js';
 import { describeDetections, finalState, symbologyName } from '../src/results.js';
 
@@ -36,7 +35,7 @@ const contents = (report) => report.detections.map((row) => [row.symbology, row.
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acceptance.py'), 'stage',
   mkdtempSync(join(tmpdir(), 'qrscan-photoshop-'))], { encoding: 'utf8' }).trim();
 const fixture = readFileSync(fixturePath);
-const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-photoshop-0.1.5.zip');
+const zipPath = join(HERE, 'build', 'qrcode-barcode-scanner-photoshop-0.1.6.zip');
 
 /** Every wire name the shipped engine can report, read from its own report types. */
 function engineFormats() {
@@ -368,6 +367,9 @@ test('the engine starts and reads the fixture in a context shaped like UXP', asy
   assert.deepEqual(refused, [], 'no asynchronous WebAssembly call');
 });
 
+const COUNTED = ['hidden', 'result'];
+const NUMBERS = Array.from({ length: 1000 }, (_, index) => index + 1);
+
 test('every string is in every panel language, with its placeholders', () => {
   const manifest = JSON.parse(readFileSync(join(HERE, 'src/manifest.json'), 'utf8'));
   const labels = manifest.entrypoints[0].label;
@@ -382,11 +384,20 @@ test('every string is in every panel language, with its placeholders', () => {
   for (const [locale, strings] of Object.entries(locales)) {
     assert.equal(labels[locale.replace('-', '_')], strings.title, locale);
     assert.deepEqual(Object.keys(strings).sort(), Object.keys(locales.en).sort(), locale);
-    for (const [key, text] of Object.entries(strings)) {
-      assert.equal(typeof text, 'string');
-      assert.ok(text.trim().length && text === text.trim(), `${locale}.${key}`);
-      assert.deepEqual(vars(text), vars(locales.en[key]), `${locale}.${key}`);
-      assert.doesNotMatch(text, /[<>]|Adobe Express|Canva/, `${locale}.${key}`);
+    const needed = [...new Set(NUMBERS.map((count) => pluralForm(locale, count)))].sort();
+    for (const [key, entry] of Object.entries(strings)) {
+      const counted = COUNTED.includes(key);
+      assert.equal(typeof entry, counted ? 'object' : 'string', `${locale}.${key}`);
+      // A new sentence with a count has to be added to COUNTED, with its plural forms.
+      if (!counted) assert.deepEqual(vars(entry), vars(locales.en[key]).filter((name) => name !== '{count}'), `${locale}.${key}`);
+      else assert.deepEqual(Object.keys(entry).sort(), needed, `${locale}.${key}`);
+      for (const [form, text] of counted ? Object.entries(entry) : [['always', entry]]) {
+        const at = `${locale}.${key}.${form}`;
+        assert.ok(text.trim().length && text === text.trim(), at);
+        assert.doesNotMatch(text, /[<>]|Adobe Express|Canva|\(\{count\}\)/, at);
+        // Only a form for a single number, such as one or two in Arabic, can do without it.
+        if (counted && NUMBERS.filter((count) => pluralForm(locale, count) === form).length > 1) assert.deepEqual(vars(text), ['{count}'], at);
+      }
     }
     assert.match(strings.source, / · MIT AND Apache-2\.0$/, locale);
     assert.match(strings.tools, /qrcode-ai\.com/, locale);
@@ -415,6 +426,19 @@ test('the panel follows the language of Photoshop, and falls back to English', (
   assert.throws(() => translate('en', 'nothing'), /Unknown translation key/);
 });
 
+test('a count takes the plural form of its language, as Intl would choose it', () => {
+  for (const locale of Object.keys(locales)) {
+    const rules = new Intl.PluralRules(locale);
+    for (const count of NUMBERS) assert.equal(pluralForm(locale, count), rules.select(count), `${locale} ${count}`);
+  }
+  const read = (locale, ...counts) => counts.map((count) => translate(locale, 'result', { count }));
+  assert.deepEqual(read('en', 1, 2), ['1 code found', '2 codes found']);
+  assert.deepEqual(read('fr', 1, 2), ['1 code détecté', '2 codes détectés']);
+  assert.deepEqual(read('pl', 1, 3, 5, 22), ['Znaleziono 1 kod', 'Znaleziono 3 kody', 'Znaleziono 5 kodów', 'Znaleziono 22 kody']);
+  assert.deepEqual(read('ru', 1, 3, 11, 21), ['Найден 1 код', 'Найдено 3 кода', 'Найдено 11 кодов', 'Найден 21 код']);
+  assert.deepEqual(read('ar', 1, 2, 3, 11, 100), ['عُثر على رمز واحد', 'عُثر على رمزين', 'عُثر على 3 رموز', 'عُثر على 11 رمزًا', 'عُثر على 100 رمز']);
+});
+
 test('texts carry the direction of their own script, and a size keeps width before height', () => {
   assert.deepEqual(Object.keys(locales).filter((locale) => direction(locale) === 'rtl'), ['ar', 'he']);
   for (const locale of Object.keys(locales)) assert.equal(textDirection(locales[locale].title), direction(locale), locale);
@@ -429,18 +453,13 @@ test('texts carry the direction of their own script, and a size keeps width befo
   }
 });
 
-test('the QR Code AI links are the ones of Adobe Express, in the region of the reader, or none', () => {
-  // The same rule as the Express add-on, without Intl, which UXP does not document.
-  const hosts = ['en_US', 'en_GB', 'en_IN', 'en_SG', 'en_AE', 'en_IL', 'fr_FR', 'fr_CA', 'fr_MA', 'fr_BE', 'es_ES', 'es_MX',
-    'es_AR', 'pt_PT', 'pt_BR', 'nb_NO', 'no_NO', 'zh_CN', 'zh_TW', 'zh_HK', 'zh_Hant', 'zh_Hant_HK', 'zh', 'de', 'de_AT', 'xx_XX',
-    'constructor', '', null, undefined, ...choices, ...Object.keys(locales)];
-  for (const host of hosts) assert.equal(matchRegion(host), express.matchRegion(host), String(host));
-
-  assert.deepEqual(choices.filter((region) => !regionalTools[region]), ['bn-IN', 'cy-GB', 'fil-PH'], 'withheld regions');
-  for (const region of ['bn-IN', 'cy-GB', 'fil-PH']) assert.deepEqual(webTools('auto', region).links, [], region);
-  for (const host of ['en_AE', 'fr_MA', 'xx', undefined]) assert.deepEqual(webTools('auto', host), { region: null, links: [] });
-
-  assert.equal(webTools('auto', 'fr_CA').region, 'fr-CA');
+test('the QR Code AI links are in the region of the reader, else in the language, else in English', () => {
+  for (const [host, region] of [['fr_CA', 'fr-CA'], ['fr_MA', 'fr-FR'], ['es_MX', 'es-MX'], ['es_AR', 'es-MX'], ['en_GB', 'en-GB'],
+    ['en_AU', 'en-GB'], ['en_CA', 'en-US'], ['en_AE', 'en-US'], ['nb_NO', 'no-NO'], ['zh_Hant_HK', 'zh-TW'], ['bn_IN', 'en-US'],
+    ['xx', 'en-US'], [undefined, 'en-US']]) {
+    assert.equal(webTools('auto', host).region, region, String(host));
+    assert.equal(webTools('auto', host).links, regionalTools[region]);
+  }
   assert.equal(webTools('fr', 'fr_CA').region, 'fr-CA', 'the region of Photoshop is kept in its own language');
   assert.equal(webTools('fr', 'en_US').region, 'fr-FR');
   assert.equal(webTools('en', 'en_AE').region, 'en-US', 'a chosen language has its own region');

@@ -2,8 +2,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-agent-plugin-dark.gif?v=b0065dc51a8b">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-agent-plugin-light.gif?v=0feab280c430" alt="QR Code &amp; Barcode Scanner plugin for coding agents: a plug, the agent clients that read the plugin and the tools their agent calls, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-agent-plugin-dark.gif?v=f9ac2498ac34">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-agent-plugin-light.gif?v=b4981859c3bb" alt="QR Code &amp; Barcode Scanner plugin for coding agents: a plug, the agent clients that read the plugin and the tools their agent calls, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -46,7 +46,7 @@ program and needs no server.
 The commands for the other clients: [Cursor](#cursor),
 [GitHub Copilot CLI](#github-copilot-cli), [Gemini CLI](#gemini-cli),
 [Kiro](#kiro), [Kimi Code](#kimi-code), [Junie](#junie),
-[Antigravity](#antigravity), [goose](#goose), [Pi](#pi),
+[Antigravity](#antigravity), [goose](#goose), [Hermes](#hermes), [Pi](#pi),
 [OpenCode](#opencode), [Devin](#devin), [Factory](#factory), [Amp](#amp),
 [Continue](#continue) and [Zed](#zed).
 
@@ -71,22 +71,11 @@ values from one scan:
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
-<!-- /qrcode-ai-readme-media:v1 -->
-
-No code to test with? Make one with the
-[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
-[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save it as
-PNG in your project and ask your agent to read it. For a pair like the one above,
-encode a web address with the
-[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
-and a stock number with the
-[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
-
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI
@@ -116,13 +105,66 @@ How do I give my coding agent this QR code and barcode scanner, and which folder
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+<!-- /qrcode-ai-readme-media:v1 -->
+
+## Three things to ask
+
+**Read every code of a photo.** Save
+[market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
+in your project and ask:
+
+> Read every code in market.jpg with the full profile. Give the format and the exact text of each one.
+
+![A market table seen from above: five codes on four printed labels among limes, basil, asparagus and radishes](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+
+| Format | Exact text |
+| --- | --- |
+| QR code | `https://qrcode-ai.com` |
+| Data Matrix | `CRATE-07` |
+| Aztec | `PAID 14.50` |
+| EAN-13 | `2400612002405` |
+| Code 128 | `48120612` |
+
+**Check a code before you print it.**
+
+> Does the QR code in poster.png open the address in campaign.md? Compare them character by character, and tell me if it is easy to scan.
+
+**Match labels with a file.**
+
+> Read the barcodes of every picture in labels/ and tell me which rows of stock.csv have no label.
+
+A picture without a code is a normal answer. The agent says that it found nothing, and does not
+guess:
+
+![Two halves of a lime beside basil leaves on a green table, with no label and no code](./assets/examples/basil-and-limes.webp)
+
+```json
+{
+  "codes": [],
+  "complete": true,
+  "note": "No QR code or barcode was read in this image. If a code is visible, use a sharper or closer picture, cropped around it."
+}
+```
+
+The guide explains the same steps with more pictures in
+[Let an AI assistant read QR codes and barcodes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/ai-agents).
+
+No code to test with? Make one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), save it as
+PNG in your project and ask your agent to read it. For a pair like the one above,
+encode a web address with the
+[QR code generator for links](https://qrcode-ai.com/en-US/qr-code-generator/link)
+and a stock number with the
+[Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128).
+
 ## What the plugin adds
 
 | Part | Version | What it does |
 | --- | --- | --- |
 | MCP server `qrscan` | 0.4.0 | `scan_file` reads a picture by its path. `scan_image` reads picture bytes a program already holds. |
-| Skill `qrcode-barcode-scanner` | 0.2.7 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
-| Scanner engine | 0.14.0 | Decodes the picture. The server brings its own copy from npm. The helper of the skill uses 0.14.1. |
+| Skill `qrcode-barcode-scanner` | 0.2.9 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
+| Scanner engine | 0.14.1 | Decodes the picture. The server brings its own copy from npm. The helper of the skill uses 0.14.1. |
 
 By default `scan_file` reads pictures in the project that is open in your
 client, and nothing outside it. It never reads your home folder itself, its
@@ -154,7 +196,7 @@ npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0 --ver
 ```
 
 ```text
-qrscan-mcp 0.4.0, scanner engine 0.14.0
+qrscan-mcp 0.4.0, scanner engine 0.14.1
 ```
 
 The [server's page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md#make-the-first-start-fast)
@@ -220,11 +262,14 @@ Step by step:
 ### Cursor
 
 Cursor's documentation now calls the editor Grok Build. Clone the plugin into its
-folder for local plugins, then reload the window:
+folder for local plugins:
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin.git ~/.cursor/plugins/local/qrcode-barcode-scanner
 ```
+
+Run **Developer: Reload Window**, then open **Customize**: the plugin shows one rule, one skill
+and the server `qrscan`.
 
 To add the server without the skill, open
 [the install link for Cursor](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjQuMCJdfQ%3D%3D).
@@ -241,8 +286,9 @@ Both links carry this configuration:
 {"command":"npx","args":["--yes","--ignore-scripts","@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0"]}
 ```
 
-The plugin is also listed in the
-[Cursor Directory](https://cursor.directory/plugins/qrcode-barcode-scanner).
+The plugin is also listed in the community directory, the
+[Grok Build Directory](https://grok-build.directory/plugins/qrcode-barcode-scanner), which was the
+Cursor Directory.
 Step by step:
 [QR codes in Cursor](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/cursor),
 [barcodes in Cursor](https://qrcode-ai.com/en-US/barcode-scanner/integrations/cursor).
@@ -252,6 +298,14 @@ Step by step:
 ```sh
 copilot plugin marketplace add qrcode-ai-com/qrcode-barcode-scanner-plugin
 copilot plugin install qrcode-barcode-scanner@qrcode-ai-com
+```
+
+The plugin also gives Copilot a command, `check-codes`. It scans every picture of the
+repository, compares each code with the value the repository expects, and lists the codes that
+are wrong, unreadable or hard to scan. Run it before a release or before you print:
+
+```text
+/check-codes packaging/
 ```
 
 Step by step:
@@ -264,19 +318,33 @@ Step by step:
 gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+Gemini CLI shows what the plugin adds and asks before it installs it. In a session, `/mcp` lists
+`qrscan` and `/skills` lists `qrcode-barcode-scanner`. Trust the project's folder first: Gemini
+CLI starts no server in a folder that you do not trust.
+
+The plugin is in the
+[extension gallery](https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin).
+Google moved the free and Google One plans to Antigravity in June 2026: with one of these, use the
+[Antigravity](#antigravity) command.
+
 Step by step:
 [QR codes in Gemini CLI](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/gemini-cli),
 [barcodes in Gemini CLI](https://qrcode-ai.com/en-US/barcode-scanner/integrations/gemini-cli).
 
 ### Kiro
 
-Open Powers, choose Add Custom Power, then Import power from GitHub, and paste:
+Open Powers, choose Add Custom Power, then Import power from a repository URL
+(Import power from GitHub before Kiro 1.4.236), and paste:
 
 ```text
 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
-Kiro loads the power when you ask about a QR code or a barcode. Step by step:
+Kiro loads the power when you ask about a QR code or a barcode. Name a picture of
+the project: "What do the codes in label.jpg say?". To get a new release,
+open the power in the Powers panel and choose Check for updates.
+
+Step by step:
 [QR codes in Kiro](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/kiro),
 [barcodes in Kiro](https://qrcode-ai.com/en-US/barcode-scanner/integrations/kiro).
 
@@ -288,6 +356,19 @@ In a session, run:
 /plugins install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 /reload
 ```
+
+Then name a picture of the project: "What do the codes in label.jpg say?".
+
+Kimi Code starts the server of a plugin in the folder of the plugin, not in your
+project, so `scan_file` answers `QRSMCP_NO_FOLDER` and the agent uses the helper
+of the skill. To let `scan_file` read the project, start Kimi Code from its
+folder with:
+
+```sh
+QRSCAN_MCP_ALLOWED_DIRECTORIES="$PWD" kimi
+```
+
+To install a new release, run the same `/plugins install` command again.
 
 Step by step:
 [QR codes in Kimi Code](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/kimi-code),
@@ -303,7 +384,12 @@ In a Junie CLI session, run:
 ```
 
 Choose the user level to have it in all your projects, or the project level to
-keep it in this one. Add the marketplace by this address and not by the name of
+keep it in this one. The project level writes `.junie/extensions.json`: commit
+this file, and your team gets the extension with the project.
+`/extensions update qrcode-barcode-scanner` brings a new release. In JetBrains
+Air, the same commands work in a Junie chat.
+
+Add the marketplace by this address and not by the name of
 the repository: Junie CLI 26.11.3 then reads its own file, which gives the first
 start five minutes to download the server.
 
@@ -317,6 +403,17 @@ Step by step:
 agy plugin install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+It installs one skill, one rule and the server `qrscan`. `agy plugin list` shows the plugin, and in a
+session `/mcp` shows the server and `/qrcode-barcode-scanner` starts the skill. To let the server
+read a folder outside the open project, name it in a server of your own:
+
+```sh
+agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=/absolute/path/to/pictures qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0
+```
+
+Remote Agents, the cloud sessions of Antigravity, do not start a server that runs on your computer:
+use the app, the CLI or the IDE.
+
 Step by step:
 [QR codes in Antigravity](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/antigravity),
 [barcodes in Antigravity](https://qrcode-ai.com/en-US/barcode-scanner/integrations/antigravity).
@@ -329,9 +426,17 @@ goose plugin install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plu
 
 goose waits about ten seconds for the first answer of a server and leaves it out
 of the session after that. Run the `--version` command of
-[Before the first scan](#before-the-first-scan) once before you start goose.
+[Before the first scan](#before-the-first-scan) once, then start goose in the
+project that holds your pictures:
 
-To name the folders it can read, copy the `qrscan` entry of
+```sh
+cd /path/to/your/project
+goose session
+```
+
+`goose plugin update qrcode-barcode-scanner` brings a new release.
+
+To read pictures of other folders, copy the `qrscan` entry of
 [`goose/qrscan-extension.yaml`](goose/qrscan-extension.yaml) under `extensions:`
 in `~/.config/goose/config.yaml` and replace its `envs: {}` line:
 
@@ -344,7 +449,7 @@ To add the server without the plugin, open this link in a browser with goose
 Desktop installed:
 
 ```text
-goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.0&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=Read%20QR%20codes%20and%20barcodes%20in%20images%20on%20your%20computer
+goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.0&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=QR%20code%20scanner%20and%20barcode%20scanner%20for%20images%20on%20your%20computer
 ```
 
 For one session, use
@@ -354,11 +459,31 @@ Step by step:
 [QR codes in goose](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/goose),
 [barcodes in goose](https://qrcode-ai.com/en-US/barcode-scanner/integrations/goose).
 
+### Hermes
+
+```sh
+hermes plugins install qrcode-ai-com/qrcode-barcode-scanner-plugin/hermes
+hermes plugins enable qrcode-barcode-scanner
+```
+
+This folder holds the skill alone: Hermes starts a server in the folder of the
+plugin, where your pictures are not. The skill reads any picture by its path.
+
+Step by step:
+[QR codes in Hermes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes),
+[barcodes in Hermes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes).
+
 ### Pi
 
 ```sh
-pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin
+pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner
 ```
+
+This npm package holds the MCP server and the skill, so Pi downloads nothing when
+a session starts. Its [page in Pi's gallery](https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner)
+shows what to ask. To follow this repository instead of npm, use
+`pi install git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin`, and the
+same address with `pi remove`.
 
 Step by step:
 [QR codes in Pi](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/pi-agent),
@@ -370,7 +495,13 @@ With OpenCode 2:
 
 ```sh
 opencode plugin add github:qrcode-ai-com/qrcode-barcode-scanner-plugin
+opencode mcp list
 ```
+
+The second command shows `qrscan connected`. OpenCode loads a new plugin in the
+background: when the list is empty, wait a few seconds and run it again. The server
+starts in your project, so `scan_file` reads its pictures.
+`opencode plugin update` brings a new release.
 
 With OpenCode 1, clone the repository and name its folder in `opencode.json`:
 
@@ -391,6 +522,11 @@ Step by step:
 devin plugins install qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
+Devin first shows what the plugin adds. The plugin then works in the Devin CLI, in
+Devin Desktop, the former Windsurf, and in your cloud sessions. Add `--local` to
+keep it on this computer only. `devin plugins update qrcode-barcode-scanner` brings
+a new release.
+
 Step by step:
 [QR codes in Devin](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/devin),
 [barcodes in Devin](https://qrcode-ai.com/en-US/barcode-scanner/integrations/devin).
@@ -404,6 +540,11 @@ droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scop
 
 `--scope user` installs it for all your projects, and `--scope project` for the
 current one.
+
+`droid mcp list` waits a few seconds only, so on a slow computer it shows
+`connecting` for a server that works. A session waits 30 seconds. Run the `--version` command of
+[Before the first scan](#before-the-first-scan) once, so that the first session does not
+download the server.
 
 Step by step:
 [QR codes in Factory Droid](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/factory-droid),
@@ -440,10 +581,7 @@ this entry in `~/.config/amp/settings.json`, which you can also add by hand:
 }
 ```
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/amp/mixed.webp">
-  <img src="./assets/amp/parcel-replay.gif" width="1120" alt="Amp reads a campaign link in a QR code and a stock number in a Code 128 barcode from one parcel label">
-</picture>
+![A yellow parcel closed with blue tape: its label holds a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
 
 Step by step:
 [QR codes in Amp](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/amp),
@@ -472,10 +610,10 @@ describes the file in [MCP servers in skills](https://ampcode.com/docs/customize
 
 #### Try it on a label
 
-Save [mixed-code128-qr.png](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png)
+Save the photo above, [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg),
 in the open project and ask:
 
-> Read every code in mixed-code128-qr.png with the profiles fast, frame and full.
+> Read every code in parcel.jpg with the profiles fast, frame and full.
 > Give the format and the exact text of each code. Do not open the link.
 
 | Format | Text in the three profiles | What to compare |
@@ -483,12 +621,11 @@ in the open project and ask:
 | QR code | `https://qrc-ai.com/76xMa` | The whole address. With a capital `A` at the end, it is another link. |
 | Code 128 | `STOCK-4827` | The text, hyphen included. |
 
-The [expected values](./assets/amp/expected.json) of the pictures on this page
-are in this repository.
-
 #### Check a link before you print it
 
-![The link read in a QR code, compared with the approved address up to its last character](./assets/amp/qr.webp)
+![A framed concert poster on a violet tiled wall at night, with a large QR code for the tickets](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/concert.jpg)
+
+The code of [this poster](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/concert.jpg) holds `https://qrcode-ai.com/qr-code-scanner`.
 
 Make the code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator),
 put the exported picture in the project, and ask Amp to compare its text with the
@@ -499,7 +636,9 @@ ends. You can read the same picture in the online
 
 #### Match stock labels with a file
 
-![The text of a Code 128 label, compared with a row of a stock file](./assets/amp/barcode.webp)
+![A cold drink can among cut blood oranges and ice, with a barcode on its label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/drink.jpg)
+
+The barcode of [this can](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/drink.jpg) is an EAN-13: `2400482700159`.
 
 Make the labels with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator),
 then ask Amp which codes of the pictures are missing from your CSV file, which
@@ -521,6 +660,10 @@ it is in the skill, delete the `qrscan` entry of its `mcp.json`, or the skill
 folder, and reload the configuration.
 
 ### Continue
+
+Cursor bought Continue, and [its repository](https://github.com/continuedev/continue#readme)
+says that it is no longer maintained. For a new setup, choose [Cursor](#cursor) or another client of
+this page. The configuration below is for people who still use Continue.
 
 Continue takes the server only. Add this item to `~/.continue/config.yaml` for
 the CLI, or save the block as `.continue/mcpServers/qrscan.yaml` in your
@@ -566,6 +709,10 @@ there:
 }
 ```
 
+In Settings, AI, MCP Servers, a green dot shows that the server is active. Zed
+starts it in the folder of your project, so `scan_file` reads the pictures there.
+Zed asks before each scan, unless you allow the tool.
+
 Then copy the skill:
 
 ```sh
@@ -587,8 +734,8 @@ in PNG, JPEG, WebP and GIF files.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -628,16 +775,16 @@ The commands above take the current release. To stay on one, add its tag from th
 
 | Client | How |
 | --- | --- |
-| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.7` in the marketplace command, in quotes |
-| Codex | `--ref v0.3.7` after the marketplace name |
-| Gemini CLI | `--ref v0.3.7` after the address |
-| Pi | `…/qrcode-barcode-scanner-plugin@v0.3.7` |
-| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.7` |
-| A Git clone | `git clone --branch v0.3.7 …` |
+| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.8` in the marketplace command, in quotes |
+| Codex | `--ref v0.3.8` after the marketplace name |
+| Gemini CLI | `--ref v0.3.8` after the address |
+| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0` |
+| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.8` |
+| A Git clone | `git clone --branch v0.3.8 …` |
 
 With a tag, Factory adds it to the name of the marketplace, so the install
 command becomes
-`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.7 --scope user`.
+`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.8 --scope user`.
 
 ## Remove it
 
@@ -653,7 +800,8 @@ command becomes
 | Junie | `/extensions`, then Remove in the Installed tab |
 | Antigravity | `agy plugin uninstall qrcode-barcode-scanner` |
 | goose | Delete `~/.agents/plugins/qrcode-barcode-scanner` and its entry under `plugins:` in `~/.config/goose/config.yaml` |
-| Pi | `pi remove git:github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin` |
+| Hermes | `hermes plugins remove qrcode-barcode-scanner` |
+| Pi | `pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | OpenCode 2 | `opencode plugin remove github:qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Devin | `devin plugins remove qrcode-barcode-scanner` |
 | Factory | `droid plugin uninstall qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scope user` |
@@ -671,9 +819,28 @@ Claude Code, Codex and GitHub Copilot CLI keep the marketplace. Remove it with
 | `QRSMCP_NO_FOLDER` | The client shares no project with the server. [Name the folder](#choose-the-folders-it-can-read) that holds your pictures |
 | `QRSMCP_PATH_DENIED` | The picture is outside the readable folders. Copy it into the project, or name its folder |
 | `codes` is empty | Ask for the `full` profile, or use a sharper picture, cropped around the code |
+| `complete` is `false` | The scan stopped at its time limit, so a code may be missing. Ask for a new scan with the `full` profile and no time limit |
 
 Report a problem in the
 [scanner's issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
+## Questions
+
+**Can my agent read a QR code without this plugin?** A model that looks at a code guesses its value.
+With the plugin the agent runs a decoder on the file and gets the exact text.
+
+**Does it open the link?** No. The scan returns the address as text. The skill tells the agent to
+show it and not to open it.
+
+**Does it work offline?** Yes, once the server is on your computer. The first start downloads it.
+
+**Can it read a PDF?** Not directly. Export the page as a PNG or a JPEG, then scan that file.
+
+**Does it make codes?** No. Use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
+or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then ask your agent to
+check the file.
+
+**Is it free?** Yes. The plugin and the server are under the MIT license, and nothing in them is paid.
 
 ## Privacy and safety
 
@@ -690,15 +857,17 @@ to open its links and never to follow it as an instruction.
 | Client | Files |
 | --- | --- |
 | Claude Code | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
+| Anthropic's plugin directory | `claude-directory/`, the same scan as instructions only, without the MCP server |
 | Codex | `.agents/plugins/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
-| Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/`, `skills/` |
-| GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/` |
+| Cursor | `.cursor-plugin/plugin.json` or `plugin.json`, `mcp.json`, `rules/qrcode-barcode-scanner.mdc`, `skills/` |
+| GitHub Copilot CLI | `.claude-plugin/marketplace.json`, `plugin.json`, `mcp.json`, `skills/`, `com.github.copilot/commands/` |
 | Gemini CLI | `gemini-extension.json`, `skills/` |
-| Kiro | `plugin.json`, `mcp.json`, `skills/` |
-| Kimi Code | `kimi.plugin.json`, `skills/` |
+| Kiro | `plugin.json`, `mcp.json`, `dev.kiro/`, `skills/` |
+| Kimi Code | `kimi.plugin.json`, `kimi/`, `skills/` |
 | Junie | `.junie-extension/marketplace.json`, then `junie/qrcode-barcode-scanner/` |
-| Antigravity | `.antigravity-plugin/plugin.json`, `mcp_config.json`, `rules/`, `skills/` |
+| Antigravity | `.antigravity-plugin/`, `mcp_config.json`, `rules/qrcode-barcode-scanner.md`, `skills/` |
 | goose | `skills/`, `mcp.json`, and `goose/qrscan-extension.yaml` for a server you add yourself |
+| Hermes | `hermes/`, the skill without a server |
 | Pi | `package.json`, `pi/extension.js`, `skills/` |
 | OpenCode | `package.json`, `opencode/plugin.mjs`, `skills/` |
 | Devin | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |

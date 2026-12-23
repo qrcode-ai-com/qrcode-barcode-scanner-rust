@@ -2,7 +2,7 @@
 
 One public project serves both: `https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner` for the source and `registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner` for the image. The canonical source stays on GitHub.
 
-Read signed out on 22 December 2026 (UTC 21 December): the group and the project are public, with all 97 tags of GitHub. The registry is on and holds no image.
+Read signed out on 22 December 2026 (UTC 21 December): the group and the project are public, with every tag of GitHub. The registry is on and holds no image. CI/CD is off.
 
 ## Fields
 
@@ -19,15 +19,15 @@ The project page shows the README of the repository. The group page `https://git
 
 ## Copy the image
 
-With a token that has the scopes `read_registry` and `write_registry`, from a checkout of `main`:
+By hand, today, on the free plan and before any identity verification of a pipeline: **Settings › Repository › Deploy tokens › Add token**, name `image-copy`, the expiry date of tomorrow, scopes `read_registry` and `write_registry` only. GitLab shows a user name and a token once. From a checkout of `main`:
 
 ```sh
-oras login registry.gitlab.com --username <gitlab user>
+oras login registry.gitlab.com --username <user name of the deploy token>
 python3 scripts/mirror-release.py image --to registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner
 oras logout registry.gitlab.com
 ```
 
-The script copies the index of GHCR by digest and refuses a tag that already names another image.
+The script copies the index of GHCR by digest and refuses a tag that already names another image. Then revoke the deploy token on the same page.
 
 ## Update the source
 
@@ -38,6 +38,19 @@ python3 scripts/mirror-release.py repository --to https://gitlab.com/qrcode-ai-c
 ```
 
 It pushes `main` and the tags without force. GitLab's own pull mirroring needs a paid plan.
+
+## Let GitLab do both, without a stored token
+
+[mirror.gitlab-ci.yml](mirror.gitlab-ci.yml) runs the two copies in a pipeline of the mirror itself, signed in with the token GitLab makes for each job. Once, after the file is on `main`:
+
+1. **Verify my account**, in the banner GitLab shows above the project: a phone number or a card, as its risk score decides. GitLab asks it before any job on its shared runners.
+2. **Settings › General › Visibility, project features, permissions**: **CI/CD** on, **Everyone with access**. Save.
+3. **Settings › CI/CD › General pipelines › CI/CD configuration file**: `distribution/gitlab/mirror.gitlab-ci.yml`. Save.
+4. **Settings › Repository › Mirroring repositories**: delete the pull mirror. GitLab warns against step 5 on a project that keeps one.
+5. **Settings › CI/CD › Job token permissions › Additional permissions**: **Allow Git push requests to the repository**. Save.
+6. **Build › Pipeline schedules › New schedule**: description `Follow GitHub`, interval pattern `17 4 * * *`, target branch `main`, activated. Then its **Run** button.
+
+A pipeline pushed by a job token starts no other pipeline, and the file runs on a schedule or by hand only.
 
 ## Check that it is public
 

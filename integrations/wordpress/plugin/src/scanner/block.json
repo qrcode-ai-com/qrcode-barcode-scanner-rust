@@ -13,6 +13,7 @@
     "showReport": { "type": "boolean", "default": false },
     "showCredit": { "type": "boolean", "default": false }
   },
+  "example": { "viewportWidth": 480 },
   "supports": {
     "html": false,
     "align": ["wide", "full"],

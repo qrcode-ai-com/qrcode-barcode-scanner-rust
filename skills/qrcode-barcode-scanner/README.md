@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-skill-dark.gif?v=f2c7b5523465">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-skill-light.gif?v=e9cbdde963d4" alt="QR Code &amp; Barcode Scanner skill: the commands that install the skill and scan a local image, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-skill-dark.gif?v=01559737c9cc">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-skill-light.gif?v=b6caaccc2d75" alt="QR Code &amp; Barcode Scanner skill: the commands that install the skill and scan a local image, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -36,6 +36,10 @@ one. Each release gives the SHA-256 of its files.
 You need Node.js 22 or later. The first scan installs the scanner engine from npm
 in your project; later scans work offline.
 
+In OpenClaw, the [QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw)
+and the [barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw)
+show a first scan step by step.
+
 In Hermes Agent, the [QR code walkthrough](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes)
 inspects a link in a screenshot, and the
 [barcode walkthrough](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes)
@@ -49,21 +53,19 @@ checks a printed product code.
 
 > Check this QR code before I print it. Will phones read it well?
 
-<p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
-</p>
+Try it on this [photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), which holds five codes:
 
-For this picture, the skill reports two values:
+<p align="center">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128" width="100%"></picture></a>
+</p>
 
 | Format | Text |
 | --- | --- |
-| `qr_code` | `https://qrc-ai.com/76xMa` |
-| `code128` | `STOCK-4827` |
+| `qr_code` | `https://qrcode-ai.com` |
+| `data_matrix` | `CRATE-07` |
+| `aztec` | `PAID 14.50` |
+| `ean13` | `2400612002405` |
+| `code128` | `48120612` |
 
 It reads PNG, JPEG, WebP and GIF files. It never opens a link that it decoded.
 
@@ -76,12 +78,16 @@ project, with the folder where the skill was installed:
 
 ```sh
 npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-node .agents/skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root .qrcode-barcode-scanner-runtime --profile full --budget-ms 10000 -- label.png
+curl -fsSLO --no-clobber https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+node .agents/skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root .qrcode-barcode-scanner-runtime --profile full --budget-ms 10000 -- market.jpg
 ```
 
 It prints one JSON report. `detections[].symbology` is the format and
 `detections[].content.text` the text of each code.
+
+Before it loads the scanner, the program compares each file it is about to run with the
+SHA-256 of the same file on npm. A project that arrives with another
+`.qrcode-barcode-scanner-runtime` folder is refused, and nothing in it runs.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -125,6 +131,18 @@ How do I give my AI agent this skill, and how does it read the codes of an image
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## When something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| The agent answers without scanning | Name the skill in your request: "Use the qrcode-barcode-scanner skill on market.jpg." |
+| Exit code `1`, no code | Take the picture closer, sharp and straight, with the plain margin around the code. |
+| `Cannot read local image (ENOENT)` | The path is wrong. It starts from the folder where the agent works. |
+| The first scan cannot install the engine | The agent needs Node.js 22 or later, and the npm registry once. |
+
+The [guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) shows what makes a
+code hard to read, with photos.
+
 ## What it reads
 
 One scan reads QR codes and barcodes of different formats in the same picture.
@@ -132,8 +150,8 @@ One scan reads QR codes and barcodes of different formats in the same picture.
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -184,7 +202,7 @@ private ways to write to us.
 ## License and maintainers
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
-**SuperNovae Studio**. The skill 0.2.7 is under the [MIT License](LICENSE); ClawHub
+**SuperNovae Studio**. The skill 0.2.9 is under the [MIT License](LICENSE); ClawHub
 shows `MIT-0` in the header of its listings. The engine 0.14.1, installed
 separately, is `MIT AND Apache-2.0` and ships its own license files and the GS1
 `NOTICE`. Older versions keep the license they were published with.

@@ -52,8 +52,9 @@ jobs:
       - name: Read the JitPack build state
         run: |
           # Only the builds API is read here: a request for an artifact of a version that was
-          # never built would start a build.
-          curl -fsS "https://jitpack.io/api/builds/com.github.qrcode-ai-com/qrcode-barcode-scanner" -o builds.json
+          # never built would start a build. JitPack limits how often one address may ask (429), and
+          # GitHub's runners share theirs, so the read waits longer between its attempts.
+          curl -fsS --retry 10 --retry-delay 45 "https://jitpack.io/api/builds/com.github.qrcode-ai-com/qrcode-barcode-scanner" -o builds.json
           python3 - <<'PY'
           import json, os, sys
           version = os.environ['JITPACK_VERSION']
@@ -66,14 +67,14 @@ jobs:
         run: |
           mkdir receipt
           base="https://jitpack.io/$JITPACK_PATH/$JITPACK_VERSION/qrcode-barcode-scanner-$JITPACK_VERSION"
-          curl -fsSL "$base.aar" -o receipt/scanner.aar
-          curl -fsSL "$base.pom" -o receipt/scanner.pom
+          curl -fsSL --retry 5 --retry-delay 15 "$base.aar" -o receipt/scanner.aar
+          curl -fsSL --retry 5 --retry-delay 15 "$base.pom" -o receipt/scanner.pom
           (cd receipt && sha256sum scanner.aar scanner.pom | tee artifact.sha256)
           test "$(unzip -l receipt/scanner.aar | grep -c 'jni/.*/libqrcode_ai_scanner_uniffi\.so$')" -eq 4
           python3 scripts/elf-load-alignment.py receipt/scanner.aar --json receipt/scanner-alignment.json
           jna=$(sed -n '/<artifactId>jna<\/artifactId>/{n;s/.*<version>\(.*\)<\/version>.*/\1/p;}' receipt/scanner.pom)
           echo "JNA version in the POM: $jna"
-          curl -fsSL "https://repo1.maven.org/maven2/net/java/dev/jna/jna/$jna/jna-$jna.aar" -o receipt/jna.aar
+          curl -fsSL --retry 5 --retry-delay 15 "https://repo1.maven.org/maven2/net/java/dev/jna/jna/$jna/jna-$jna.aar" -o receipt/jna.aar
           python3 scripts/elf-load-alignment.py receipt/jna.aar --json receipt/jna-alignment.json
       # The consumer project is copied out of the checkout first, so Gradle can only see what an
       # outside Android project sees: its own settings, google(), mavenCentral() and jitpack.io.
@@ -83,7 +84,7 @@ jobs:
           consumer="$RUNNER_TEMP/jitpack-android"
           cp -R tests/consumers/jitpack-android "$consumer"
           mkdir -p "$consumer/app/src/main/assets"
-          cp "$FIXTURE" "$consumer/app/src/main/assets/"
+          cp "$FIXTURE" docs/assets/scenes/market.jpg docs/assets/readme/objects/coffee-without-code.jpg "$consumer/app/src/main/assets/"
           echo "CONSUMER=$consumer" >> "$GITHUB_ENV"
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:

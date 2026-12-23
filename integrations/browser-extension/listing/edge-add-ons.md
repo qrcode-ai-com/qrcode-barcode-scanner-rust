@@ -1,4 +1,4 @@
-# Microsoft Edge Add-ons · QR Code & Barcode Scanner 0.1.7
+# Microsoft Edge Add-ons · QR Code & Barcode Scanner 0.1.8
 
 How to put this version on Microsoft Edge Add-ons. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the publish button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the publish button are the pub
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-edge-0.1.7.zip` |
-| SHA-256 | `65d3ffcaee69c2e0c7bfc633a16d5f50d2208270760b3db8616b4c2f822464a8` |
+| File | `build/qrcode-barcode-scanner-edge-0.1.8.zip` |
+| SHA-256 | `5e70052b057b3ac3953aa2463be5426b03d2f6629ed36ef689fb3fb0b209f6f2` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
-| Manifest | Manifest V3, version 0.1.7, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
+| Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`. Upload the Edge zip here, not the Chrome one.
@@ -30,8 +30,8 @@ and [chromium-translations.json](chromium-translations.json).
 
 - **A description and a logo in every language.** The form requires both for each language of the
   package before **Publish** turns active. The logo, the tiles and the screenshots can be copied
-  to every language with **Duplicate**. Fifteen languages have no page on qrcode-ai.com: their
-  description holds no link.
+  to every language with **Duplicate**. Thirteen languages have no page on qrcode-ai.com: their
+  description gives the English page, and says in their language that it is in English.
 - **Description length.** 250 to 10,000 characters; `npm test` checks each one, and that none
   names another browser.
 - **Pictures.** Logo 300 × 300; tiles 440 × 280 and 1400 × 560; at most six screenshots, at

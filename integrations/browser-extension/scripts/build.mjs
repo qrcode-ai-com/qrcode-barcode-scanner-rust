@@ -45,8 +45,8 @@ const VENDOR_FILES = [
   'THIRD-PARTY.md',
 ];
 const SOURCE_FILES = [
-  'background.js', 'i18n.js', 'region.js', 'resources.js', 'results.js', 'scanner-worker.js',
-  'scanner.css', 'scanner.html', 'scanner.js',
+  'background.js', 'i18n.js', 'picture.js', 'region.js', 'resources.js', 'results.js',
+  'scanner-worker.js', 'scanner.css', 'scanner.html', 'scanner.js',
 ];
 // The source package holds what a reviewer needs to rebuild and test the store packages. It
 // leaves out SHA256SUMS and the store kits, which quote the hashes of the archives, so that it

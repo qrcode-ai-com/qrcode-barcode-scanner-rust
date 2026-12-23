@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-canva-dark.gif?v=a10da3b348d4">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-canva-light.gif?v=3bb749ff0e85" alt="QR Barcode Scanner for Canva: the Canva logo, the Apps panel and the Scan selected image button of the app, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-canva-dark.gif?v=12d5bef9165d">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-canva-light.gif?v=7d6f43ff92ee" alt="QR Barcode Scanner for Canva: the Canva logo, the Apps panel and the Scan selected image button of the app, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -11,7 +11,7 @@
 
 A Canva app that reads the QR codes and barcodes in an image of your design. Select an image, choose a profile and click Scan selected image: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.1 runs inside the app's panel, in your browser: the image is not sent to any other service, and a decoded link is never opened for you.
 
-Version 0.1.9 is the version prepared for the review at Canva, and [CHANGELOG.md](CHANGELOG.md) says what changed. Until Canva lists the app, you can run it from a build of this folder in your own Canva developer app, as shown below.
+Version 0.1.9 has been in review at Canva since 22 December 2026, and [CHANGELOG.md](CHANGELOG.md) says what changed. Until Canva lists the app, you can run it from a build of this folder in your own Canva developer app, as shown below.
 
 Follow the [English tutorial](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) or the [tutoriel en français](https://qrcode-ai-com.github.io/fr/scanner-qr-code-canva/) to scan the sample label and compare the product code.
 
@@ -119,7 +119,7 @@ Canva's policy for apps allows WebAssembly (`'wasm-unsafe-eval'`) but no worker 
 - It reads PNG, JPEG, WebP and GIF images. HEIC, AVIF and TIFF images are refused with a message. A vector graphic (SVG) does not count as an image in Canva's selection, so the panel cannot scan it: export it as a PNG first.
 - Images larger than 32 MB are refused. The first five selected images are read.
 - It reads the original image file, not the image as cropped or edited on the page, and not a video or a whole page.
-- Version 0.1.9 is tested in Playwright's Chromium under Canva's policy. Trying it in the Canva editor is the owner's step before submission.
+- Version 0.1.9 is tested in Playwright's Chromium under Canva's policy, and was tried in the Canva editor in both themes on 22 December 2026.
 
 ## How it works
 
@@ -140,14 +140,14 @@ The picture shows the three steps of the browser package, and the app follows th
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture is a recorded scan of one image that holds a QR code and a Code 128 barcode. The app reads the same test image in its tests: the QR code gives `https://qrc-ai.com/76xMa` and the barcode gives `STOCK-4827`, in one report. The panel lists each code with its format and exact text; the full report also holds where the engine measured it.
+The picture is a recorded scan of a parcel that holds a QR code and a Code 128 barcode. The app reads a plain image with the same two codes in its tests: the QR code gives `https://qrc-ai.com/76xMa` and the barcode gives `STOCK-4827`, in one report. The panel lists each code with its format and exact text; the full report also holds where the engine measured it.
 
 ## What it reads
 
@@ -155,8 +155,8 @@ The picture is a recorded scan of one image that holds a QR code and a Code 128 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>

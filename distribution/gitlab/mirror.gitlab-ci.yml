@@ -1,0 +1,52 @@
+# The pipeline of the GitLab mirror: it copies the source, then the container image, from GitHub.
+#
+# GitLab reads this file from the mirror itself: Settings › CI/CD › General pipelines › CI/CD
+# configuration file, `distribution/gitlab/mirror.gitlab-ci.yml`. It runs on a schedule or by hand,
+# never on a push. No token is stored: each job signs in with its own CI_JOB_TOKEN, which GitLab
+# creates for the job and revokes at its end. LISTING.md, beside this file, names the settings.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"
+
+stages: [source, image]
+
+default:
+  # alpine:3.22, its multi-platform index.
+  image: docker.io/library/alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+  interruptible: false
+  timeout: 20 minutes
+  before_script:
+    - apk add --no-cache --quiet git python3
+    # The script and the records come from GitHub, so a release needs no second run.
+    - git clone --quiet --depth 1 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git "$CI_BUILDS_DIR/source"
+    - cd "$CI_BUILDS_DIR/source"
+
+variables:
+  GIT_STRATEGY: none
+
+# Two pipelines at once would push the same references.
+.one-at-a-time:
+  resource_group: mirror
+
+source:
+  extends: .one-at-a-time
+  stage: source
+  script:
+    # The helper answers with the token of the job; the comparison that follows reads signed out.
+    - git config --global credential.helper '!f() { echo username=gitlab-ci-token; echo "password=$CI_JOB_TOKEN"; }; f'
+    - python3 scripts/mirror-release.py repository --to "$CI_PROJECT_URL.git"
+
+# `image` alone is a keyword of GitLab, so the job has a longer name.
+container-image:
+  extends: .one-at-a-time
+  stage: image
+  variables:
+    ORAS_VERSION: "1.4.0"
+    ORAS_SHA256: d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
+  script:
+    - wget -q -O oras.tar.gz "https://github.com/oras-project/oras/releases/download/v$ORAS_VERSION/oras_${ORAS_VERSION}_linux_amd64.tar.gz"
+    - echo "$ORAS_SHA256  oras.tar.gz" | sha256sum -c
+    - tar -xzf oras.tar.gz -C /usr/local/bin oras
+    - printf '%s' "$CI_JOB_TOKEN" | oras login "$CI_REGISTRY" --username gitlab-ci-token --password-stdin
+    - python3 scripts/mirror-release.py image --to "$CI_REGISTRY_IMAGE"

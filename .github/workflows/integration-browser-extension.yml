@@ -11,7 +11,7 @@ name: integration-browser-extension
 # upload for each store is written. The reports are judged by the repository's page and acceptance
 # judges, and the packages are rebuilt from the source zip. Three more jobs: safari builds the
 # Safari app on macOS, wasm-rebuild builds the WebAssembly module again from its Rust source at tag
-# v0.14.0 and requires the same bytes, and reproduce rebuilds the packages on Linux, macOS and
+# v0.14.1 and requires the same bytes, and reproduce rebuilds the packages on Linux, macOS and
 # Windows with Node.js 22 and 24 in two time zones, each time to the pinned bytes.
 # Nothing is uploaded to a store.
 on:
@@ -20,6 +20,7 @@ on:
     paths:
       - .github/workflows/integration-browser-extension.yml
       - integrations/browser-extension/**
+      - docs/assets/scenes/**
       - fixtures/symbology/code128-stock-4827.png
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
@@ -29,6 +30,7 @@ on:
     paths:
       - .github/workflows/integration-browser-extension.yml
       - integrations/browser-extension/**
+      - docs/assets/scenes/**
       - fixtures/symbology/code128-stock-4827.png
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
@@ -109,7 +111,7 @@ jobs:
             --package "build/qrcode-barcode-scanner-edge-$version.zip" \
             --out build/acceptance/edge-stable
       - name: The store images, captured from the Chrome build
-        run: node scripts/store-images.mjs --extension build/chrome --out build/store-images
+        run: npm run store-images -- --out build/store-images
       - name: The folder to upload for each store, with every field of its form
         run: npm run store-forms
       - name: The Firefox zip installed in the runner's Firefox
@@ -220,26 +222,26 @@ jobs:
             integrations/browser-extension/build/acceptance/webkit-page-run.json
           if-no-files-found: error
 
-  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.14.0 with
+  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.14.1 with
   # the release job's own pinned tools (npm-publish.yml, build-wasm, at that tag) and held to the
   # SHA-256 that package.json pins (config.wasmSha256; a unit test keeps the two equal). SOURCE.md
   # gives a Firefox Add-ons reviewer the same steps. Nothing is published.
   wasm-rebuild:
-    name: Rebuild the WebAssembly module from tag v0.14.0
+    name: Rebuild the WebAssembly module from tag v0.14.1
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      # The Rust of the v0.14.0 release (npm-publish.yml at that tag). It equals the repository's
+      # The Rust of the v0.14.1 release (npm-publish.yml at that tag). It equals the repository's
       # RUST_TOOLCHAIN today, and check-publish-guards.py wants one value: when the repository
-      # moves on, the next engine release's tag replaces v0.14.0 here.
+      # moves on, the next engine release's tag replaces v0.14.1 here.
       RUST_TOOLCHAIN: "1.99.1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v0.14.0
+          ref: v0.14.1
           persist-credentials: false
       - name: The tag is the revision the package records
-        run: test "$(git rev-parse HEAD)" = 2cf442052d9c0da247a7e80f6f87db4a28c0314a
+        run: test "$(git rev-parse HEAD)" = 9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -248,7 +250,7 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      # wasm-pack and binaryen are those of the v0.14.0 release too (npm-publish.yml at that tag),
+      # wasm-pack and binaryen are those of the v0.14.1 release too (npm-publish.yml at that tag),
       # not the repository's current pins: other tools build other bytes. They move with the tag.
       - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
         with:
@@ -273,7 +275,7 @@ jobs:
           set -euo pipefail
           module=crates/qrcode-ai-scanner-wasm/pkg/qrcode-barcode-scanner_bg.wasm
           sha256sum "$module"
-          echo "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb  $module" \
+          echo "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3  $module" \
             | sha256sum -c -
 
   # The same bytes everywhere: three systems, the two supported Node.js lines and two time zones,

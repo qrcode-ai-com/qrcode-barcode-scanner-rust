@@ -23,6 +23,9 @@
   "choose": {
     "message": "Kép kiválasztása"
   },
+  "another": {
+    "message": "Másik kép beolvasása"
+  },
   "mode": {
     "message": "Beolvasási mód"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "A képeken lévő kódokat ez a böngésző olvassa be. Semmi sem kerül feltöltésre."
+  },
+  "about": {
+    "message": "Névjegy"
   },
   "scanner": {
     "message": "Olvasó"

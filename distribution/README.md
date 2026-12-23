@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-dark.gif?v=e84805b8f980">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-light.gif?v=1dc243096583" alt="QR Code &amp; Barcode Scanner CLI: qrscan commands in a terminal, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-dark.gif?v=42c69ec66215">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-cli-light.gif?v=b05b1c90c0a4" alt="QR Code &amp; Barcode Scanner CLI: qrscan commands in a terminal, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -134,6 +134,7 @@ supports:
 | MCP stdio adapter | [`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.0) | `npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.0` |
 | Portable skill | [`qrcode-barcode-scanner@0.2.7`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.7` |
 | OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.8`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.8` |
+| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
 MCP adapter 0.4.0 passed fresh public npm installations on **Linux x64 with
 Node.js 22 and 24** in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50945103400) on 22 December 2026,
@@ -416,6 +417,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.1-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1) | 0.14.1-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1) | 0.14.1 | Linux x86_64 and aarch64, with any C library or none |
+| [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.14.1 | Any machine that runs Wasmer, as a WebAssembly module |
 | [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.14.1 | Linux AMD64 and ARM64 |
 
 Install `qrscan` through Homebrew.
@@ -456,6 +458,13 @@ On any other Linux system, the
 is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
 gives the commands, for hosts without FUSE too. The
 [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
+
+With Wasmer, run `qrscan` from the registry on an image of the current folder. The module sees only
+the folder you map. The [Wasmer page](wasmer/README.md) gives its limits.
+
+```sh
+wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/image.png
+```
 
 For containers, use the [public GHCR image 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
 on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.14.1/README.md#run-the-public-image)
@@ -512,11 +521,30 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | FreeBSD | [freebsd](freebsd/README.md) | a port to install from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on FreeBSD 15 |
 | MSYS2 | [msys2](msys2/README.md) | a package to build from this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned in UCRT64 |
 
+### Package it for your system
+
+Your distribution does not have the scanner yet? You may package it without asking us: the licenses
+are MIT and Apache-2.0. Void Linux and Nixpkgs prefer a package that comes from a user, not from the
+author of the program. This is what a packager needs:
+
+| Question | Answer |
+| --- | --- |
+| Source | The [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), with its `Cargo.lock`, and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-SHA256SUMS) |
+| Build | `cargo build --release --locked -p qrcode-barcode-scanner-cli`, with Rust 1.95 or later |
+| Result | One program, `qrscan`. It needs no image or barcode library of the system, and no network |
+| Do not change | The release profile: the scanner catches reader panics, so never set `panic=abort` |
+| Test | `qrscan --budget-ms 0 fixtures/symbology/mixed-code128-qr.png` reads a QR code and a Code 128, and exits with 0 |
+| License files | `LICENSE`, `crates/qrcode-ai-scanner/LICENSE-APACHE-2.0`, `crates/qrcode-ai-scanner/THIRD-PARTY.md` and `crates/qrcode-ai-gs1/NOTICE` |
+| New versions | Tags of the form `v0.14.1`. A tag with a word before the number belongs to another package of this repository |
+
+Tell us in an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) when it is
+public: we answer packaging questions there, and we link your package from this page.
+
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
 WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
 Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
-on every image. Like that source, it is licensed `MIT AND Apache-2.0`. It is prepared, not
-published; publishing it on the Wasmer registry is the owner's step
+on every image. Like that source, it is licensed `MIT AND Apache-2.0`. Version 0.14.1 is on the
+[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 22 December 2026
 ([LISTING.md](wasmer/LISTING.md)).
 
 <details>

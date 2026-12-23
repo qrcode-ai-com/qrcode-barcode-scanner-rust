@@ -16,7 +16,7 @@ for argument in "$@"; do
   fi
   case "$argument" in
     --profile | --budget-ms | --score-skip-axes | --score-preset | --score-skip-checks | \
-      --alpha-background | --alpha-palette)
+      --alpha-background | --alpha-palette | --formats | --retail)
       expect_value=1
       ;;
     -*) ;;

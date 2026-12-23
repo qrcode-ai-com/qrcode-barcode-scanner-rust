@@ -59,7 +59,7 @@ tests:
 
 about:
   homepage: https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python
-  summary: Offline QR code and barcode scanner for Python, with QR scannability scores
+  summary: Read QR codes, Data Matrix and barcodes from images in Python, offline
   description: |
     qrcode_barcode_scanner reads every QR code and barcode in image bytes and returns the
     report as a dictionary: the format, text and raw bytes of each code, its position, and a

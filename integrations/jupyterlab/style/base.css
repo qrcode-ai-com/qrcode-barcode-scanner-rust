@@ -81,3 +81,14 @@
 .jp-qrscan-about dd {
   margin: 0;
 }
+
+/* Over a page of Jupyter Notebook 7. The panel lays its parts out itself, so it needs a size. */
+.jp-qrscan-in-dialog {
+  width: min(800px, 80vw);
+  height: 70vh;
+}
+
+.jp-Dialog-content:has(.jp-qrscan-in-dialog) {
+  max-width: none;
+  max-height: none;
+}

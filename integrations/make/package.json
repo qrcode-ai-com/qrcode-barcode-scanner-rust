@@ -8,7 +8,7 @@
   "author": {
     "name": "SuperNovae Studio",
     "email": "contact@supernovae.studio",
-    "url": "https://qrcode-ai.com/"
+    "url": "https://qrcode-ai.com/en-US"
   },
   "repository": {
     "type": "git",
@@ -26,7 +26,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.1",
     "ajv": "8.20.0"
   }
 }

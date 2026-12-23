@@ -3,17 +3,19 @@
 
 Each page is one session: its blocks run in order, in a new folder, and share their variables.
   sh      `python -m pip install` of the scanner, with or without its version, and of Pillow, or
-          `curl` of a sample of this repository; the sample is copied from fixtures/, or really
+          `curl` of a sample of this repository; the sample is copied from this checkout, or really
           downloaded with --network
   python  executed; the text block that follows is its exact output
   text    the output of the python block before it
-Any other block is refused, so no example can stay outside this check.
+Any other block is refused, so no example can stay outside this check. So is an <img> tag outside
+index.md: each page is a folder of the site, where its address would lead nowhere. Use {image}.
 
     check.py --clean        give each page a new environment that holds only what the page installs,
                             at the versions of requirements-examples.txt
     check.py                run the pages with the packages of this environment
     check.py --network      also download each sample and request every link
-    check.py --self-test    a wrong output, an unknown block and a missing link are refused
+    check.py --self-test    a wrong output, an unknown block, a lost picture and a missing link
+                            are refused
 """
 import argparse
 import contextlib
@@ -37,8 +39,9 @@ TARGETS = [SITE + path for path in (
     "barcode-scanner/app", "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python")]
 PIP = ["python", "-m", "pip", "install"]
 VERSIONS = HERE / "requirements-examples.txt"
+# A fixture of the release that the page installs, or a sample scene at one commit.
 SAMPLE = re.compile(r"https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
-                    r"v(\d+\.\d+\.\d+)/(fixtures/[\w./-]+)$")
+                    r"(?:v(\d+\.\d+\.\d+)/(fixtures/[\w./-]+)|[0-9a-f]{40}/(docs/assets/scenes/[\w-]+\.jpg))$")
 FENCE = re.compile(r"^(`{3,})([^\n`]*)\n(.*?)^\1[ \t]*$", re.M | re.S)
 
 
@@ -72,8 +75,9 @@ def shell(name, body, folder, version, network):
             if not words[4:] or not set(words[4:]) <= allowed:
                 raise Refused(f"{name}: {line!r} installs something else than qrcode-barcode-scanner {version}")
         elif words[:3] == ["curl", "-fsSL", "-o"] and len(words) == 5 and SAMPLE.match(words[4]):
-            tag, path = SAMPLE.match(words[4]).groups()
-            if tag != version:
+            tag, fixture, scene = SAMPLE.match(words[4]).groups()
+            path = fixture or scene
+            if fixture and tag != version:
                 raise Refused(f"{name}: a sample comes from v{tag}, the package is {version}")
             data = (ROOT / path).read_bytes()
             if network and hashlib.sha256(fetch(words[4])).digest() != hashlib.sha256(data).digest():
@@ -85,6 +89,8 @@ def shell(name, body, folder, version, network):
 
 def run_page(name, text, version, network=False):
     """Run the blocks of one page. Returns how many python blocks ran."""
+    if name != "index.md" and "<img" in FENCE.sub("", text):
+        raise Refused(f"{name}: an <img> tag, whose picture is lost on this page: use {{image}}")
     blocks = blocks_of(text)
     count, scope, before = 0, {"__name__": "__main__"}, os.getcwd()
     with tempfile.TemporaryDirectory() as temporary:
@@ -142,9 +148,12 @@ def self_test():
     bad = {
         "a wrong output": good.replace("text\n1", "text\n2"),
         "an output that is not shown": "```python\nprint(1)\n```\n",
+        "a lost picture": '<img src="_static/a.webp">\n',
         "an unknown block": "```json\n{}\n```\n",
         "an unchecked command": "```sh\nrm -r x\n```\n",
         "another version": "```sh\npython -m pip install qrcode-barcode-scanner==0.0.1\n```\n",
+        "a picture of a moving branch": "```sh\ncurl -fsSL -o a.jpg https://raw.githubusercontent.com/qrcode-ai-com/"
+                                        "qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg\n```\n",
         "another package": "```sh\npython -m pip install qrcode-barcode-scanner other\n```\n",
     }
     for label, text in bad.items():

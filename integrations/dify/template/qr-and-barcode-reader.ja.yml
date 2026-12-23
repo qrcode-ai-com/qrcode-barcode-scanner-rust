@@ -1,0 +1,288 @@
+# The Japanese version of qr-and-barcode-reader.yml: the same workflow with its texts in Japanese. Dify asks
+# for one template per language. LISTING.md holds the texts of the listing.
+app:
+  description: '画像をアップロードすると、QR Code & Barcode Scanner プラグインが QR コードとバーコードを読み取ります。コードあり、コードなし、読み取れないファイルの 3 つの分岐があります。モデルのキーは不要です。'
+  icon: 🔎
+  icon_background: '#E0EAFF'
+  mode: workflow
+  name: 画像の QR コード・バーコード読み取り
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: start-source-scan-target
+      source: start
+      sourceHandle: source
+      target: scan
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: if-else
+      id: scan-source-found-target
+      source: scan
+      sourceHandle: source
+      target: found
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: scan-fail-branch-unreadable-target
+      source: scan
+      sourceHandle: fail-branch
+      target: unreadable
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: found-true-codes-target
+      source: found
+      sourceHandle: 'true'
+      target: codes
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: found-false-empty-target
+      source: found
+      sourceHandle: 'false'
+      target: empty
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 読み取る画像。
+        selected: false
+        title: 開始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 画像
+          options: []
+          required: true
+          type: file
+          variable: image
+      height: 90
+      id: start
+      position:
+        x: 30
+        y: 260
+      positionAbsolute:
+        x: 30
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 画像の中のすべての QR コードとバーコードをプラグイン内で読み取ります。
+        error_strategy: fail-branch
+        provider_id: qrcode-ai-com/qrcode-barcode-scanner/qrcode_barcode_scanner
+        provider_name: qrcode-ai-com/qrcode-barcode-scanner/qrcode_barcode_scanner
+        provider_type: builtin
+        selected: false
+        title: QRコードとバーコードを読み取る
+        tool_configurations:
+          budget_ms:
+            type: constant
+            value: 0
+          profile:
+            type: constant
+            value: fast
+        tool_label: QRコードとバーコードを読み取る
+        tool_name: scan_image
+        tool_node_version: '2'
+        tool_parameters:
+          image:
+            type: variable
+            value:
+            - start
+            - image
+        type: tool
+      height: 116
+      id: scan
+      position:
+        x: 334
+        y: 260
+      positionAbsolute:
+        x: 334
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: found-at-least-one
+            value: '0'
+            varType: number
+            variable_selector:
+            - scan
+            - count
+          id: 'true'
+          logical_operator: and
+        desc: 1 つ以上のコードを読み取りました。
+        selected: false
+        title: コードはあるか
+        type: if-else
+      height: 126
+      id: found
+      position:
+        x: 638
+        y: 200
+      positionAbsolute:
+        x: 638
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 各コードのテキスト、個数、読み取りレポート。
+        outputs:
+        - value_selector:
+          - scan
+          - texts
+          value_type: array[string]
+          variable: texts
+        - value_selector:
+          - scan
+          - count
+          value_type: number
+          variable: count
+        - value_selector:
+          - scan
+          - text
+          value_type: string
+          variable: summary
+        - value_selector:
+          - scan
+          - json
+          value_type: array[object]
+          variable: report
+        selected: false
+        title: 読み取り結果
+        type: end
+      height: 90
+      id: codes
+      position:
+        x: 942
+        y: 140
+      positionAbsolute:
+        x: 942
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 画像にコードがありません。complete が false のときは、制限時間で読み取りが途中で終わっています。
+        outputs:
+        - value_selector:
+          - scan
+          - text
+          value_type: string
+          variable: summary
+        - value_selector:
+          - scan
+          - complete
+          value_type: boolean
+          variable: complete
+        selected: false
+        title: コードが見つからない
+        type: end
+      height: 90
+      id: empty
+      position:
+        x: 942
+        y: 300
+      positionAbsolute:
+        x: 942
+        y: 300
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: スキャナーがファイルを読めませんでした。画像ではない、または大きすぎる場合などです。
+        outputs:
+        - value_selector:
+          - scan
+          - error_message
+          value_type: string
+          variable: error
+        selected: false
+        title: ファイルを読み取れない
+        type: end
+      height: 90
+      id: unreadable
+      position:
+        x: 638
+        y: 420
+      positionAbsolute:
+        x: 638
+        y: 420
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

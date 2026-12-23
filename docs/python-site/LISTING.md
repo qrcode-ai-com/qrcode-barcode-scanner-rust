@@ -46,12 +46,23 @@ In a signed-out window or a terminal:
 curl -sSIL https://qrcode-barcode-scanner.readthedocs.io/ | grep -i '^HTTP\|^location'
 curl -sS https://qrcode-barcode-scanner.readthedocs.io/en/latest/ | grep -c 'STOCK-4827'
 curl -sS https://qrcode-barcode-scanner.readthedocs.io/en/latest/ | grep -o 'https://qrcode-ai.com/en-US/[a-z0-9/-]*' | sort -u | wc -l
+curl -sS https://qrcode-barcode-scanner.readthedocs.io/sitemap.xml | grep -c '<loc>'
 ```
 
-The last answer is `200`, the page holds `STOCK-4827`, and the third command counts 10 links.
+The last answer is `200`, the page holds `STOCK-4827`, the third command counts 10 links, and the
+sitemap lists the 8 pages.
 
 ## After a release of the package
 
 The pages name the version of the package. `.github/workflows/python-site.yml` installs that version
-from PyPI and runs every example, so a page that no longer tells the truth fails there. Read the Docs
-builds the site again when `main` changes.
+from PyPI and runs every example, so a page that no longer tells the truth fails there.
+
+The project was configured by hand, so Read the Docs does not see a change of `main` by itself. Open
+<https://app.readthedocs.org/projects/qrcode-barcode-scanner/>, sign in and press **Build version** for
+`latest`. To have each change of `main` built without a click, the owner adds a webhook once:
+
+1. Read the Docs, **Settings**, **Integrations**, **Add integration**, **GitHub incoming webhook**. The page
+   shows an address and a secret.
+2. GitHub, **Settings** of the repository, **Webhooks**, **Add webhook**. Paste the address in
+   **Payload URL** and the secret in **Secret**. Choose **Let me select individual events** and mark
+   **Branch or tag creation**, **Branch or tag deletion** and **Pushes**. Then **Add webhook**.

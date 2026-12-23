@@ -207,14 +207,20 @@ class ReadmeActions(unittest.TestCase):
             self.assertLess(len((ROOT / path).read_text()), 60_000, path)
 
     def test_a_scan_with_its_output_stands_before_ask_ai(self):
-        """What a store shows first: the command and the exact lines it prints, then Ask AI."""
+        """What a store shows first: the command and the exact lines it prints, then Ask AI.
+
+        The lines are the two values of the sample label, or the five of the market photo.
+        """
+        samples = (('https://qrc-ai.com/76xMa', 'STOCK-4827'),
+                   ('https://qrcode-ai.com', 'CRATE-07', 'PAID 14.50', '2400612002405', '48120612'))
         shown = [path for path in PACKAGE_PAGES if 'gs1' not in path]
         for path in (*shown, 'distribution/artifacthub/LISTING.md', 'integrations/github-action/README.md'):
             with self.subTest(path=path):
                 first = (ROOT / path).read_text().split(START)[0]
                 self.assertIn('```', first)
-                self.assertIn('https://qrc-ai.com/76xMa', first)
-                self.assertIn('STOCK-4827', first)
+                printed = '\n'.join(re.findall(r'```text\n(.+?)```', first, re.S)) or first
+                self.assertTrue(any(all(value in printed for value in values) for values in samples),
+                                'no output of a known sample before Ask AI')
 
     def test_a_cdn_address_names_an_exact_version(self):
         """A CDN caches each file on its own: an address without a version can mix two releases."""
@@ -270,7 +276,7 @@ class ReadmeActions(unittest.TestCase):
                 self.assertEqual(text.count('### Ask AI'), 1)
                 self.assertEqual(text.count('[Ask ChatGPT](https://chatgpt.com/?q='), 1)
                 pictures = re.findall(r'!\[[^\]]+\]\(([^)\s]+)\)', text)
-                self.assertEqual(len(pictures), 5)
+                self.assertEqual(len(pictures), 6)
                 self.assertTrue(all(url.startswith('https://raw.githubusercontent.com/qrcode-ai-com/') for url in pictures))
 
     def test_a_page_that_makes_every_image_a_block_gets_badges_floated_into_a_row(self):
@@ -357,7 +363,7 @@ class ReadmeActions(unittest.TestCase):
         pictures = [url for url in pictures if '/docs/assets/actions/' not in url]
         readme = (ROOT / 'distribution/artifacthub/README.md').read_text()
         self.assertEqual([url.split('/')[-1].split('?')[0] for url in pictures],
-                         ['banner-container-light.gif', 'journey-containers-light.gif', 'examples-mixed-light.png',
+                         ['banner-container-light.gif', 'five-codes-light.jpg', 'journey-containers-light.gif',
                           'formats-light.gif', 'runtimes-light.png'])
         for url in pictures:
             # The same address and hash as the light variant of the folder README.

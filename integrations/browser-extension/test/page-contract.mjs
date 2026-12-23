@@ -13,7 +13,7 @@ export const ROOT = resolve(HERE, '..', '..');
 // fixtures/consumer-truth.json), each exactly once, sorted by symbology.
 export const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
 export const PROFILES = ['fast', 'frame', 'full'];
-export const ENGINE = '0.14.0';
+export const ENGINE = '0.14.1';
 
 let checks = 0;
 export function check(condition, what, detail) {
@@ -91,6 +91,10 @@ export function judge(seen, label, profile) {
   return report;
 }
 
+// #profile is a group of three radio buttons on this page.
+export const chosenProfile = (page) => page.inputValue('#profile input:checked');
+export const chooseProfile = (page, profile) => page.check(`#profile input[value="${profile}"]`);
+
 /**
  * Read the page's image in fast, frame and full, writing PROFILE.json under `directory`.
  * `first` gives the image, after the first profile is selected; without it the page already
@@ -98,15 +102,15 @@ export function judge(seen, label, profile) {
  */
 export async function threeProfiles(page, label, directory, first) {
   mkdirSync(directory, { recursive: true });
-  if (!first && (await page.inputValue('#profile')) === PROFILES[0]) {
+  if (!first && (await chosenProfile(page)) === PROFILES[0]) {
     const before = (await readState(page)).scan;
-    await page.selectOption('#profile', 'full');
+    await chooseProfile(page, 'full');
     await finished(page, before);
   }
   let seen = await readState(page);
   for (const [index, profile] of PROFILES.entries()) {
     const before = seen.scan;
-    await page.selectOption('#profile', profile);
+    await chooseProfile(page, profile);
     if (index === 0 && first) await first();
     seen = await finished(page, before);
     writeFileSync(join(directory, `${profile}.json`), JSON.stringify(judge(seen, label, profile)));

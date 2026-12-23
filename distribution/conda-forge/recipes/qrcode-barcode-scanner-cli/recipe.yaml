@@ -52,7 +52,7 @@ tests:
 
 about:
   homepage: https://qrcode-ai.com/en-US/qr-code-scanner/cli
-  summary: Offline QR code and barcode scanner for the command line (qrscan)
+  summary: Read QR codes, Data Matrix and barcodes from images on the command line (qrscan)
   description: |
     qrscan reads every QR code and barcode in an image file and prints a JSON report. It works
     offline: no account, no upload and no network access. It reads QR Code, Micro QR, rMQR,

@@ -1,6 +1,7 @@
 ---
-title: "Rust — qrcode-barcode-scanner"
-description: "The core crate: Scanner, profiles, cancellation, batching."
+title: "Rust QR code and barcode scanner"
+sidebarTitle: "Rust"
+description: "Read QR codes and barcodes in Rust with the qrcode-barcode-scanner crate: scan profiles, time budgets, cancellation and batches of images."
 ---
 
 <Note>
@@ -17,6 +18,11 @@ cargo add qrcode-barcode-scanner@=0.14.1
 Features: `engine-rxing` + `engine-rqrr` (default — at least one
 required) · `parallel` (rayon batching, native only — OFF for wasm) ·
 `serde` (the JSON contract).
+
+<Frame caption="The crate reads the QR code and the Code 128 of one parcel in a single scan">
+  <img className="block dark:hidden" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-rust-light.gif?v=abefda481dbc" width="1280" height="480" alt="A Rust program that scans the photo of a parcel and lists its QR code and its Code 128 barcode, STOCK-4827" loading="lazy" />
+  <img className="hidden dark:block" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-rust-dark.gif?v=a8e6affc1437" width="1280" height="480" alt="A Rust program that scans the photo of a parcel and lists its QR code and its Code 128 barcode, STOCK-4827" loading="lazy" />
+</Frame>
 
 ## Scanner
 
@@ -140,4 +146,4 @@ feature OFF and the crate is wasm32-clean (`web_time` clocks, no threads).
 | --- | --- | --- |
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **Rust guide** | [QR code scanner for Rust](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/rust) | [Barcode scanner for Rust](https://qrcode-ai.com/en-US/barcode-scanner/sdk/rust) |
-| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+| **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128) |

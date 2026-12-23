@@ -1,8 +1,14 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Documentation
+  - name: My code does not scan
+    url: https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning
+    about: Size, margin, contrast, blur. The usual causes, each with a tested picture.
+  - name: Guide and tutorials
+    url: https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner
+    about: Tutorials by language, each barcode format and real jobs.
+  - name: Reference documentation
     url: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs
-    about: Quickstart, concepts, and per-surface API reference.
+    about: Quickstart, concepts and the API of each package.
   - name: Security report
     url: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy
     about: Please report vulnerabilities privately, not as a public issue.

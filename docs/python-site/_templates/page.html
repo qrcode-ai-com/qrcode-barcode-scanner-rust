@@ -1,0 +1,20 @@
+{#- The title and the link preview of each page, from its own heading and description. -#}
+{% extends "!page.html" %}
+{%- set heading = title|striptags|e %}
+{%- block site_meta %}{{ super() }}
+{%- if description and pageurl %}
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="QR Code AI">
+    <meta property="og:title" content="{{ heading }}">
+    <meta property="og:description" content="{{ description|e }}">
+    <meta property="og:url" content="{{ pageurl|e }}">
+    <meta property="og:image" content="{{ preview|e }}">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="840">
+    <meta property="og:image:alt" content="A yellow parcel with a QR code and a barcode, beside the Python call that reads both texts">
+    <meta name="twitter:card" content="summary_large_image">
+{%- endif %}
+{%- endblock %}
+{%- block htmltitle %}
+    <title>{{ heading }} · QR Code AI</title>
+{%- endblock %}

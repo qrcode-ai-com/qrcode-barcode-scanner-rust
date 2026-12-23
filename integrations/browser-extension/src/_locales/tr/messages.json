@@ -23,6 +23,9 @@
   "choose": {
     "message": "Görsel seç"
   },
+  "another": {
+    "message": "Başka bir görseli tara"
+  },
   "mode": {
     "message": "Tarama modu"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Görsellerdeki kodlar bu tarayıcıda okunur. Sunucuya hiçbir şey yüklenmez."
+  },
+  "about": {
+    "message": "Hakkında"
   },
   "scanner": {
     "message": "Tarayıcı"

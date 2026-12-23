@@ -1,5 +1,5 @@
 // A small WebDriver BiDi client for Firefox, and a page object with the few methods that
-// test/page-contract.mjs calls (evaluate, waitForFunction, selectOption, inputValue,
+// test/page-contract.mjs calls (evaluate, waitForFunction, check, inputValue,
 // setInputFiles, url), so the same contract drives an installed add-on.
 //
 // Written here rather than taken from a package: Playwright cannot install a Firefox add-on, and
@@ -171,14 +171,9 @@ export class BidiPage {
     return this.evaluate((query) => document.querySelector(query).value, selector);
   }
 
-  /** Select `value` and send the input and change events a user's choice sends. */
-  selectOption(selector, value) {
-    return this.evaluate(({ query, choice }) => {
-      const element = document.querySelector(query);
-      element.value = choice;
-      element.dispatchEvent(new Event('input', { bubbles: true }));
-      element.dispatchEvent(new Event('change', { bubbles: true }));
-    }, { query: selector, choice: value });
+  /** Click a radio button, which sends the input and change events of a user's choice. */
+  check(selector) {
+    return this.evaluate((query) => { document.querySelector(query).click(); }, selector);
   }
 
   /**

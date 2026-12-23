@@ -16,9 +16,12 @@ empty DIR:
 
   - every file of `integrations/agent-plugin`, byte for byte, except its engine-side `test/`;
   - the skill `skills/qrcode-barcode-scanner`, byte for byte, at `skills/qrcode-barcode-scanner`
-    (read by every client) and inside the Junie extension folder, which carries its own copy;
+    (read by every client) and inside the folders of Junie and Hermes, which carry their own copy;
   - `assets/logo.svg`, the square mark of `docs/favicon.svg` with an explicit size and a
     transparent margin, which Antigravity and the OpenAI listing ask for;
+  - the same logo and the LICENSE inside `claude-directory`, the small plugin that Anthropic's
+    directory reads on its own: its folder is the whole bundle there, so it holds both files;
+  - the LICENSE inside `hermes`, the folder that Hermes's plugin catalog reads on its own;
   - `SOURCE.json`: the commit and the sha256 of every staged file.
 
 `verify` stages the commit that DIR's `SOURCE.json` names and compares: same files, same bytes,
@@ -38,7 +41,10 @@ REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 SATELLITE = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin"
 BUNDLE = "integrations/agent-plugin"
 SKILL = "skills/qrcode-barcode-scanner"
-SKILL_TARGETS = ("skills/qrcode-barcode-scanner", "junie/qrcode-barcode-scanner/skills/qrcode-barcode-scanner")
+SKILL_TARGETS = ("skills/qrcode-barcode-scanner", "junie/qrcode-barcode-scanner/skills/qrcode-barcode-scanner",
+                 "hermes/skills/qrcode-barcode-scanner")
+CLAUDE_LISTING = "claude-directory"
+HERMES_LISTING = "hermes"
 MARK = "docs/favicon.svg"
 SCHEMA = "qrscan-agent-plugin-stage/1"
 # The tests judge the staged tree from the engine; a client that installs the plugin never runs them.
@@ -49,12 +55,17 @@ LOGO_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" vi
 # One file per client format the bundle carries; a stage without one of them is not the bundle.
 REQUIRED = ("plugin.json", "mcp.json", ".mcp.json", "mcp_config.json", ".claude-plugin/plugin.json",
             ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
-            ".antigravity-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json",
-            "kimi.plugin.json", ".junie-extension/marketplace.json",
+            ".antigravity-plugin/plugin.json", ".antigravity-plugin/README.md",
+            ".cursor-plugin/plugin.json", "gemini-extension.json",
+            "kimi.plugin.json", "kimi/locales/zh-CN.json", "dev.kiro/INSTRUCTIONS.md", ".junie-extension/marketplace.json",
             "junie/qrcode-barcode-scanner/extension.json", "junie/qrcode-barcode-scanner/mcp/.mcp.json",
-            "goose/qrscan-extension.yaml", "rules/qrcode-barcode-scanner.mdc", "package.json",
+            "goose/qrscan-extension.yaml", "rules/qrcode-barcode-scanner.mdc",
+            "rules/qrcode-barcode-scanner.md", "package.json",
             "opencode/plugin.mjs", "pi/extension.js", "README.md", "LICENSE",
-            "skills/qrcode-barcode-scanner/SKILL.md", "assets/logo.svg")
+            "skills/qrcode-barcode-scanner/SKILL.md", "assets/logo.svg",
+            f"{CLAUDE_LISTING}/.claude-plugin/plugin.json", f"{CLAUDE_LISTING}/README.md",
+            f"{CLAUDE_LISTING}/skills/qrcode-barcode-scanner/SKILL.md",
+            f"{HERMES_LISTING}/plugin.json", f"{HERMES_LISTING}/README.md")
 
 
 class Refused(Exception):
@@ -108,6 +119,13 @@ def staged(revision, root=ROOT):
         raise Refused("README.md links outside the bundle: in its own repository that link is broken")
     if files.get("LICENSE") != git("show", f"{commit}:LICENSE", root=root):
         raise Refused(f"{BUNDLE}/LICENSE is not the engine's LICENSE")
+    for path in ("assets/logo.svg", "LICENSE"):
+        if f"{CLAUDE_LISTING}/{path}" in files:
+            raise Refused(f"{BUNDLE}/{CLAUDE_LISTING}/{path} would hide the copied file")
+        files[f"{CLAUDE_LISTING}/{path}"] = files[path]
+    if f"{HERMES_LISTING}/LICENSE" in files:
+        raise Refused(f"{BUNDLE}/{HERMES_LISTING}/LICENSE would hide the copied file")
+    files[f"{HERMES_LISTING}/LICENSE"] = files["LICENSE"]
     for required in REQUIRED:
         if required not in files:
             raise Refused(f"{required} is missing at {commit}")

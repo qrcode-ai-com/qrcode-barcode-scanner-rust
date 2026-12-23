@@ -143,6 +143,11 @@ npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.11.0
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 ```
 
+<Frame caption="The Node.js package under its new name: change the install and the import lines">
+  <img className="block dark:hidden" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-node-light.gif?v=485d52a0dbd3" width="1280" height="480" alt="A Node.js program that imports scan from the renamed package and reads the QR code of a poster and the EAN-13 of a can" loading="lazy" />
+  <img className="hidden dark:block" src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-node-dark.gif?v=5a34775f0683" width="1280" height="480" alt="A Node.js program that imports scan from the renamed package and reads the QR code of a poster and the EAN-13 of a can" loading="lazy" />
+</Frame>
+
 The
 package has no WebAssembly or WASI fallback: on a host without its addon,
 loading throws `Cannot find native binding`. Remove the previous package, so
@@ -247,18 +252,19 @@ These keep their earlier spelling in 0.11. None of them is an install name:
 
 ## Publication status
 
-Public readbacks and consumer checks recorded on **5 November 2026**:
+Public readbacks and consumer checks of 0.11.0 recorded on **5 November 2026**. The last four rows were
+read again on **22 December 2026**:
 
-| Destination | Public 0.11.0 | Scope and upload provenance |
+| Destination | Public version | Scope and upload provenance |
 |---|---|---|
 | crates.io | [Rust core](https://crates.io/crates/qrcode-barcode-scanner/0.11.0), [CLI](https://crates.io/crates/qrcode-barcode-scanner-cli/0.11.0) | Exact public archives and actual macOS registry consumers verified. Trusted Publishers configured and OIDC exchange exercised; a new OIDC upload remains for a future qualified version. |
 | npm | [Node](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.11.0), six automatic native dependencies, [WASM](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.11.0) | All eight archives match the qualified tag. Actual macOS Node consumers and pinned Chromium checks retained. Initial uploads were manual, without npm provenance or OIDC publication. |
 | PyPI | [qrcode-barcode-scanner](https://pypi.org/project/qrcode-barcode-scanner/0.11.0/) | Seven exact public files and seven verified attestations. Actual GitHub OIDC upload and macOS ARM64/Python 3.14.5 registry consumer verified. |
 | GitHub release | [CLI archives and SHA256SUMS](https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/tag/v0.11.0) | Exact assets and anonymous download consumers: five native hosts and four containers, 315 truth executions and 591 command cases. No code-signing claim. |
-| pub.dev | Flutter package | Not yet published. |
-| JitPack | com.github.qrcode-ai-com:qrcode-barcode-scanner | Not yet qualified. |
-| Swift | Local source package | No hosted binary package qualified by these runtime publications. |
-| JSR | Separate publication route | Not published or qualified by the npm release. |
+| pub.dev | [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner), from 0.11.0 to 0.14.1 | Published since 12 November 2026, under the publisher `qrcode-ai.com`. |
+| JitPack | [`com.github.qrcode-ai-com:qrcode-barcode-scanner`](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner), 0.14.1 | The prebuilt Android library. A clean project scanned with it on Android 14 and 15 emulators. |
+| Swift | [`qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift), 0.14.1 | A public package that pins a prebuilt xcframework, listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). |
+| JSR | None | The package name is reserved and holds no version: install from npm. |
 
 These are five runtime installation choices, not one SDK for every platform
 package, archive, document or index. The browser package contains one WASM;

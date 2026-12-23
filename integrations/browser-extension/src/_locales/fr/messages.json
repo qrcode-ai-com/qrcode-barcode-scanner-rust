@@ -23,6 +23,9 @@
   "choose": {
     "message": "Choisir une image"
   },
+  "another": {
+    "message": "Lire une autre image"
+  },
   "mode": {
     "message": "Mode de lecture"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Le décodage se fait dans ce navigateur. Aucune image n’est envoyée."
+  },
+  "about": {
+    "message": "À propos"
   },
   "scanner": {
     "message": "Lecteur"

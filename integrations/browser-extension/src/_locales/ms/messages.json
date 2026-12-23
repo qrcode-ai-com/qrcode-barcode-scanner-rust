@@ -23,6 +23,9 @@
   "choose": {
     "message": "Pilih imej"
   },
+  "another": {
+    "message": "Imbas imej lain"
+  },
   "mode": {
     "message": "Mod imbasan"
   },
@@ -43,6 +46,9 @@
   },
   "privacy": {
     "message": "Kod dalam imej dibaca dalam penyemak imbas ini. Tiada data dimuat naik."
+  },
+  "about": {
+    "message": "Perihal"
   },
   "scanner": {
     "message": "Pengimbas"

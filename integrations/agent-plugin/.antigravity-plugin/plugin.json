@@ -2,18 +2,19 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "qrcode-barcode-scanner",
   "displayName": "QR Code & Barcode Scanner",
-  "description": "Read QR codes and barcodes in images on your computer: QR Code, Data Matrix, EAN, UPC, Code 128 and more. Works offline, without an account.",
-  "version": "0.3.7",
+  "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
+  "version": "0.3.8",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [
-    "Read the QR code and the barcode in this image",
-    "Check whether this QR code is easy to scan"
+    "Read every code in this photo and give the exact text of each one",
+    "Does this QR code open the right address, and is it easy to scan?",
+    "Read the barcodes of these labels and list them in a table"
   ],
   "author": {
     "name": "QR Code AI",
-    "url": "https://qrcode-ai.com/"
+    "url": "https://qrcode-ai.com/en-US"
   },
-  "homepage": "https://qrcode-ai.com/",
+  "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
   "license": "MIT",
   "keywords": ["qr code", "barcode", "qr scanner", "barcode scanner", "scan image", "mcp", "agent skill"]

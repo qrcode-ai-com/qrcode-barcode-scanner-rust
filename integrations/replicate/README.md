@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-dark.gif?v=d380ca0db156">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-light.gif?v=2c3e01b9d6b0" alt="QR Code &amp; Barcode Scanner on Replicate: the Replicate logo, Cog commands and the report fields, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-dark.gif?v=e3376f32b779">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-replicate-light.gif?v=e77986772bd7" alt="QR Code &amp; Barcode Scanner on Replicate: the Replicate logo, Cog commands and the report fields, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -16,23 +16,26 @@ A Replicate model that reads every QR code and barcode in an image and returns a
 ```sh
 git clone --depth 1 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 cd qrcode-barcode-scanner-rust/integrations/replicate
-cog run -i image=@../../fixtures/symbology/mixed-code128-qr.png -o report.json
+cog run -i image=@../../docs/assets/scenes/market.jpg -o report.json
 ```
 
-The sample image holds a QR code and a Code 128 barcode. These two fields of the report's `detections` say what was read:
+The picture is a photograph of a market table with five codes. These two fields of the report's `detections` say what was read:
 
 ```json
 [
-  {"symbology": "qr_code", "content": {"text": "https://qrc-ai.com/76xMa"}},
-  {"symbology": "code128", "content": {"text": "STOCK-4827"}}
+  {"symbology": "qr_code", "content": {"text": "https://qrcode-ai.com"}},
+  {"symbology": "data_matrix", "content": {"text": "CRATE-07"}},
+  {"symbology": "aztec", "content": {"text": "PAID 14.50"}},
+  {"symbology": "ean13", "content": {"text": "2400612002405"}},
+  {"symbology": "code128", "content": {"text": "48120612"}}
 ]
 ```
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and a Code 128 barcode read from the same image, each outlined where the scanner measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>

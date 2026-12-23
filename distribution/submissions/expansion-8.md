@@ -23,5 +23,12 @@ request names the ClawHub listing, public since October 2026, and its download c
 
 ## Next
 
-A maintainer reads the pull request. officialskills.sh shows the same list, so it needs no second
-submission.
+A maintainer reads the pull request. The maintainers decide in batches and without a comment: of the
+38 additions closed from 20 to 21 December 2026, 13 were merged. If it is refused, wait for more users
+before another request.
+
+officialskills.sh is not this list. On 2026-12-23 its sitemap held 662 of the 860 entries of the
+development teams, and one of the 561 community entries, by a company. A place there needs a section
+of our own in the README, which the maintainers offer to sponsors.
+
+The repository is now named `VoltAgent/claude-code-skills`. The former address redirects.

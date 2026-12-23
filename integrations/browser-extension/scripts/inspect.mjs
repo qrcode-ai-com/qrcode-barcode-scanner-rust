@@ -26,8 +26,8 @@ export const expectedFiles = (target) => [
   ...localesFor(target, Object.keys(regions)).map((code) => `_locales/${code}/messages.json`),
   'background.js', 'i18n.js',
   ...ICON_SIZES.map((size) => `icons/icon-${size}.png`),
-  'manifest.json', 'region.js', 'resources.js', 'results.js', 'scanner-worker.js', 'scanner.css',
-  'scanner.html', 'scanner.js',
+  'manifest.json', 'picture.js', 'region.js', 'resources.js', 'results.js', 'scanner-worker.js',
+  'scanner.css', 'scanner.html', 'scanner.js',
   ...['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md', 'auto.js', 'build-info.json',
     'package.json', 'qrcode-barcode-scanner.js', 'qrcode-barcode-scanner_bg.wasm', 'scan.js']
     .map((name) => `vendor/qrcode-barcode-scanner-wasm/${name}`),

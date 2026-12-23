@@ -1,12 +1,18 @@
-version: 0.1.5
+version: 0.1.6
 type: plugin
 author: qrcode-ai-com
 contact: contact@qrcode-ai.com
 name: qrcode-barcode-scanner
 label:
   en_US: QR Code & Barcode Scanner
+  zh_Hans: 二维码和条形码扫描器
+  ja_JP: QRコード・バーコードスキャナー
+  pt_BR: Leitor de QR Code e código de barras
 description:
-  en_US: Read the QR codes and barcodes of an image inside the plugin runtime, with the open-source QR Code & Barcode Scanner engine. Returns the decoded texts and the engine's JSON report.
+  en_US: Read the QR codes and barcodes in an image, in a Dify workflow or agent. You get the text of each code and a JSON report. The open-source scanner runs inside the plugin.
+  zh_Hans: 在 Dify 工作流或智能体中识别图片里的二维码和条形码，返回每个码的文本和 JSON 报告。开源扫描引擎在插件内部运行。
+  ja_JP: Dify のワークフローやエージェントで、画像の中の QR コードとバーコードを読み取ります。各コードのテキストと JSON レポートを返します。オープンソースのスキャナーがプラグイン内で動きます。
+  pt_BR: Leia os QR Codes e códigos de barras de uma imagem em um workflow ou agente do Dify. Você recebe o texto de cada código e um relatório JSON. O leitor de código aberto roda dentro do plugin.
 icon: icon.svg
 resource:
   memory: 536870912

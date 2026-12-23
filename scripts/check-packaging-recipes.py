@@ -330,10 +330,16 @@ def check_yaml(root, report, conda_schema):
                  "snap: the qrscan app runs the launcher with home and removable-media",
                  "snap: the qrscan app command or plugs differ")
     allowed_snap = {"name", "title", "version", "summary", "description", "license", "website", "source-code",
-                    "issues", "contact", "base", "grade", "confinement", "platforms", "apps", "parts"}
+                    "issues", "contact", "base", "grade", "confinement", "platforms", "apps", "parts", "icon"}
     report.check(set(snap) <= allowed_snap, "snap: only known top-level keys",
                  f"snap: unknown top-level keys {sorted(set(snap) - allowed_snap)}")
     report.check(len(snap.get("summary", "")) <= 78, "snap: summary within 78 characters", "snap: summary too long")
+    # The store takes a square PNG of at most 512 pixels; the size is in the first chunk of the file.
+    icon = root / "distribution/snap" / str(snap.get("icon"))
+    head = icon.read_bytes()[:24] if icon.is_file() else b""
+    report.check(head[:8] == b"\x89PNG\r\n\x1a\n" and head[16:20] == head[20:24]
+                 and int.from_bytes(head[16:20], "big") <= 512,
+                 "snap: a square PNG icon within 512 pixels", "snap: the icon is not a square PNG within 512 pixels")
     recipes = {}
     for name in ("qrcode-barcode-scanner-cli", "qrcode-barcode-scanner"):
         recipes[name] = yaml.safe_load(read(root, f"distribution/conda-forge/recipes/{name}/recipe.yaml"))

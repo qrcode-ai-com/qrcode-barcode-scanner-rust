@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-raycast-dark.gif?v=5d9c6cec0691">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-raycast-light.gif?v=ed24b2c5c67e" alt="QR Code &amp; Barcode Scanner for Raycast: the Raycast logo, the Scan Image for Codes command and its actions, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-raycast-dark.gif?v=eff0ed4500ae">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-raycast-light.gif?v=b4c565d0ffcc" alt="QR Code &amp; Barcode Scanner for Raycast: the Raycast logo, the Scan Image for Codes command and its actions, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -11,18 +11,11 @@
 
 Scan the QR codes and barcodes in an image on your Mac, from Raycast. Select the image in Finder, or copy the image file, and run **Scan Image for Codes**. Each code is one item of a list, and Enter copies its exact text. The scan runs on your Mac with `qrscan`, the scanner's command line, and the image is not sent anywhere.
 
-<!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
-    </picture>
-  </a>
+  <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="640">
 </p>
-<!-- /qrcode-ai-readme-media:v1 -->
 
-The picture shows the test image used below. It holds two codes, and the list gives both.
+This photo is the test image used below. It holds five codes of five formats, and one scan lists them all.
 
 ## Install
 
@@ -45,13 +38,16 @@ npm run dev
 
 ## Scan your first image
 
-1. Save [this test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/raw/v0.14.1/fixtures/symbology/mixed-code128-qr.png). It holds one QR code and one Code 128 barcode.
+1. Save [the photo above](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg).
 2. Select it in Finder, open Raycast and run **Scan Image for Codes**.
-3. The list shows both codes, character for character:
+3. The list shows these five texts, character for character:
 
 ```text
-https://qrc-ai.com/76xMa    QR Code
-STOCK-4827                  Code 128
+https://qrcode-ai.com    QR Code
+CRATE-07                 Data Matrix
+PAID 14.50               Aztec
+2400612002405            EAN-13
+48120612                 Code 128
 ```
 
 The [QR code guide for Raycast](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and the [barcode guide for Raycast](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast) show the same steps for each kind of code.
@@ -114,8 +110,8 @@ An image with no code gives **No QR code or barcode found**. A file that is not 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>

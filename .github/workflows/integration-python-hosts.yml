@@ -35,6 +35,7 @@ on:
       - scripts/consumer_truth.py
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
+      - docs/assets/scenes/**
       - fixtures/clean/gen_v5_q.png
 
 permissions:
@@ -116,7 +117,7 @@ jobs:
             install: >-
               python -m pip install -r integrations/dify/requirements.txt
               -r integrations/dify/tests/requirements.txt
-            identifier: qrcode-ai-com/qrcode-barcode-scanner@0.1.5
+            identifier: qrcode-ai-com/qrcode-barcode-scanner@0.1.6
             uninstall: python -m pip uninstall -y qrcode-barcode-scanner
             gone: python -c "import qrcode_barcode_scanner"
           # The actor's image is apify/actor-python:3.12; its main runs here without Docker.
@@ -237,7 +238,7 @@ jobs:
           mkdir -p receipt
           python scripts/python-host-consumer.py run \
             --destination "napari plugin from this checkout (not published)" \
-            --identifier napari-qrcode-barcode-scanner@0.1.6 --version "$ENGINE_VERSION" \
+            --identifier napari-qrcode-barcode-scanner@0.1.7 --version "$ENGINE_VERSION" \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/integrations/napari" \
             --install "$(ls dist/napari_qrcode_barcode_scanner-*-py3-none-any.whl)" \
             --install "-r integrations/napari/tests/requirements.txt" \

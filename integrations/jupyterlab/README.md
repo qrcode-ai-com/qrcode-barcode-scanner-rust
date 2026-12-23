@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-jupyterlab-dark.gif?v=514a82b65f5b">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-jupyterlab-light.gif?v=a2dd21fbf90f" alt="QR Code &amp; Barcode Scanner for JupyterLab: the Jupyter logo, the launcher card and the file browser command, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-jupyterlab-dark.gif?v=f0f84c299910">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-jupyterlab-light.gif?v=14d4c7515732" alt="QR Code &amp; Barcode Scanner for JupyterLab: the Jupyter logo, the launcher card and the file browser command, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -32,7 +32,7 @@ There is nothing to build and no Node.js to install. `jupyter labextension list`
 
 ## Scan your first image
 
-1. Save [this test image](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/fixtures/symbology/mixed-code128-qr.png) in the folder that JupyterLab shows. It holds one QR code and one Code 128 barcode.
+1. Save [this photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in the folder that JupyterLab shows. Its label holds one QR code and one Code 128 barcode.
 2. Right-click it in the file browser and choose **Scan for QR codes and barcodes**.
 3. The panel opens and lists both codes, character for character:
 
@@ -93,23 +93,23 @@ The panel never opens a decoded link. Under the list, it shows the full report a
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 
 For each code, the report keeps its format, its exact text and bytes, and the place where it was measured. The scan quality score goes from 0 to 100 and says how much shrinking, blur, tilt, low contrast and poor light the first code still survives. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx) describes every field.
 
-An image without a code gives an empty list, and the panel says that the scan finished. For a file the engine cannot read, the panel says why and gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) that starts with `QRS-`.
+An image without a code gives an empty list, and the panel says that the scan finished. If you can see a code in it, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). For a file the engine cannot read, the panel says why and gives an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) that starts with `QRS-`.
 
 ## What it reads
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
@@ -126,7 +126,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 ## Privacy and limits
 
 - An image from your computer never leaves the browser tab. A file of the file browser is read through your own Jupyter server, which already serves it to the tab. The extension sends no telemetry and makes no other request.
-- It needs JupyterLab 4 and is tested on JupyterLab 4.7.0. Jupyter Notebook 7 loads JupyterLab 4 extensions too, but this one has not been tried there.
+- It needs JupyterLab 4 and is tested on JupyterLab 4.7.0. In Jupyter Notebook 7, tested on 7.7.0, the panel opens over the file list. Versions up to 0.1.4 work in JupyterLab only: in Notebook, their menu entry opens nothing.
 - An image may measure up to 10,000 pixels on a side and 64 million pixels.
 - A `full` scan of a large image can keep the tab busy for a few seconds.
 - A content security policy that forbids WebAssembly stops the engine from loading. The panel then shows a loading error.
@@ -148,17 +148,20 @@ To scan many images from a notebook cell, use the Python package of the same eng
 
 ## Build it from source
 
-You need Node.js 22, Python 3.9 or later and Git.
+You need Node.js 22, Python 3.9 or later and Git. Build in a virtual environment of its own: JupyterLab 4.7 needs a newer `jupyter-builder` than this build does. On Windows, activate it with `..\..\..\scanner-build\Scripts\activate`.
 
 ```sh
 git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust.git
 cd qrcode-barcode-scanner-rust/integrations/jupyterlab
 npm ci
 npm test
+python -m venv ../../../scanner-build
+. ../../../scanner-build/bin/activate
 python -m pip install jupyter-builder==1.3.0 build
 npm run build:prod
 python -m build
-python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.4-py3-none-any.whl
+deactivate
+python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.5-py3-none-any.whl
 ```
 
 `npm test` scans the test image with the bundled engine in the three profiles and checks the exact lines the panel shows. `npm run build:prod` refuses an engine whose WebAssembly module does not match its published SHA-256. The project's checks then install the wheel in a new JupyterLab, scan through the panel and from the file browser in Chrome, and uninstall it.

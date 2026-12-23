@@ -4,7 +4,7 @@ myst:
     description: Every field of the scan report in Python. Detections, exact text and raw bytes, payload, position, score, hints, trace and versions, with real values.
 ---
 
-# Report fields
+# QR code and barcode scan report in Python
 
 `scan()` and `scan_frame()` return a plain `dict` with five keys:
 
@@ -36,6 +36,22 @@ print(sorted(report))
 | `versions` | the version of the scanner and of its report format |
 
 ## One detection
+
+```{image} images/report-light.webp
+:alt: A yellow parcel with its QR code numbered 1 and its barcode numbered 2, beside the report entry of each one: format, text, kind and geometry
+:class: scan only-light-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
+
+```{image} images/report-dark.webp
+:alt: A yellow parcel with its QR code numbered 1 and its barcode numbered 2, beside the report entry of each one: format, text, kind and geometry
+:class: scan only-dark-scan
+:width: 1280
+:height: 720
+:loading: lazy
+```
 
 ```python
 code = report["detections"][1]
@@ -70,6 +86,63 @@ print(base64.b64decode(code["content"]["raw"]))
 ```text
 b'STOCK-4827'
 ```
+
+## What the text means
+
+`payload["kind"]` tells you which fields to expect:
+
+| Kind | Fields |
+| --- | --- |
+| `url` | `url` |
+| `wifi` | `ssid`, `password`, `security`, `hidden` |
+| `me_card` | `name`, `tel`, `email`, `url` |
+| `v_card`, `v_event` | `raw`, the whole card or calendar entry |
+| `email` | `to`, `subject`, `body` |
+| `sms` | `number`, `body` |
+| `tel` | `number` |
+| `geo` | `lat`, `lon` |
+| `crypto` | `scheme`, `address`, `amount` |
+| `gs1`, `gs1_digital_link` | `gtin`, `elements`, `conformant`, `issues` |
+| `text` | none: use `content["text"]` |
+
+A field belongs to one kind. Asking a stock label for its product number fails, because that label is plain text:
+
+```python
+try:
+    print(code["payload"]["gtin"])
+except KeyError as error:
+    print("no field", error)
+
+print(code["payload"].get("gtin"))
+```
+
+```text
+no field 'gtin'
+None
+```
+
+Use `.get()`, or test the kind first. Treat a kind you do not know as text: a new version can add one.
+
+To try a branch of your program, make a code of that kind. A [text message](https://qrcode-ai.com/en-US/qr-code-generator/sms) gives `sms`, a [phone number](https://qrcode-ai.com/en-US/qr-code-generator/phone) gives `tel`, a [prepared email](https://qrcode-ai.com/en-US/qr-code-generator/email) gives `email` and a [place on a map](https://qrcode-ai.com/en-US/qr-code-generator/location) gives `geo`. This holds when the code contains the data itself. A code that goes through a short link, so that its target can change after printing, gives `url`.
+
+## Save the report
+
+The report is made of plain dictionaries, lists, strings and numbers, so `json` writes it as it is:
+
+```python
+import json
+
+saved = json.dumps(report)
+print(json.loads(saved) == report)
+print(json.dumps(code["occurrences"][0]["geometry"]))
+```
+
+```text
+True
+{"kind": "segment", "points": [{"x": 112.5, "y": 666.5}, {"x": 475.5, "y": 666.5}], "reader": "rxing"}
+```
+
+The points are in pixels of the image you scanned. A barcode has two, the ends of the line that was read; a QR code or a Data Matrix has its four corners.
 
 ## Did the scan finish?
 

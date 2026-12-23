@@ -2,8 +2,8 @@
   {
     "id": "f0c1a7e2b3d40001",
     "type": "comment",
-    "name": "Read the QR code and the barcode of a test image",
-    "info": "Deploy, then press the button of \"get the test image\". The debug sidebar shows\n[\"https://qrc-ai.com/76xMa\", \"STOCK-4827\"].\n\nTo read your own image, put its path in \"use a file\", or wire any node that puts image bytes in\nmsg.payload (file in, http request, MQTT). Decoded links are never opened.",
+    "name": "Read the five codes of a photo",
+    "info": "Deploy, then press the button of \"get the photo\". The debug sidebar shows\n[\"https://qrcode-ai.com\", \"CRATE-07\", \"PAID 14.50\", \"2400612002405\", \"48120612\"].\n\nTo read your own image, put its path in \"use a file\", or wire any node that puts image bytes in\nmsg.payload (file in, http request, MQTT). Decoded links are never opened.",
     "x": 250,
     "y": 60,
     "wires": []
@@ -11,7 +11,7 @@
   {
     "id": "f0c1a7e2b3d40009",
     "type": "inject",
-    "name": "get the test image",
+    "name": "get the photo",
     "props": [],
     "repeat": "",
     "once": false,
@@ -31,7 +31,7 @@
     "method": "GET",
     "ret": "bin",
     "paytoqs": "ignore",
-    "url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png",
+    "url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/market.jpg",
     "tls": "",
     "persist": false,
     "proxy": "",

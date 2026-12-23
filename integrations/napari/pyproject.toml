@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "napari-qrcode-barcode-scanner"
-version = "0.1.6"
+version = "0.1.7"
 description = "Scan QR codes and barcodes in napari: outline each code of an image layer and read its exact text, on your own machine."
 readme = "README.md"
 license = "MIT"
@@ -17,7 +17,7 @@ dependencies = [
     "magicgui>=0.8",
     "qrcode-barcode-scanner==0.14.1",
 ]
-keywords = ["napari", "qr-code", "barcode", "scanner", "decoder"]
+keywords = ["napari", "qr-code", "barcode", "qr-code-scanner", "barcode-scanner", "scanner", "decoder"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Framework :: napari",
@@ -34,7 +34,8 @@ all = ["napari[all]"]
 # The napari hub draws its GitHub link from "Source Code" (a repository root) and shows the others.
 [project.urls]
 Homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/integrations/napari"
-Documentation = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/napari"
+Documentation = "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner"
+Changelog = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/napari/CHANGELOG.md"
 "Source Code" = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 "Bug Tracker" = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues"
 

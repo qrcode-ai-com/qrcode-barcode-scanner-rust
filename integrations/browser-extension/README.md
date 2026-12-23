@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-extension-dark.gif?v=87980012797e">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-extension-light.gif?v=607c17ae687b" alt="QR Code &amp; Barcode Scanner for Chrome, Edge, Firefox and Safari: the Chrome, Edge, Firefox and Safari logos, the Scan this image menu item and the toolbar popup, and a QR code and a barcode being read" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-extension-dark.gif?v=f1b499ff79a1">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-browser-extension-light.gif?v=92f6cbd05b45" alt="QR Code &amp; Barcode Scanner for Chrome, Edge, Firefox and Safari: the Chrome, Edge, Firefox and Safari logos, the Scan this image menu item and the toolbar popup, and a QR code and a barcode being read" width="100%">
     </picture>
   </a>
 </p>
@@ -11,12 +11,13 @@
 
 Read the QR codes and barcodes in any image you see in your browser. Right-click the image and choose **Scan this image**, or drop, paste or choose a file in the toolbar popup. You get the format and the exact text of each code, with a button to copy it. The image stays in your browser, and a link is never opened for you.
 
-![QR Code & Barcode Scanner in the toolbar popup: a QR code read as https://qrc-ai.com/76xMa and a Code 128 barcode read as STOCK-4827, from an image on a shop page](listing/images/screenshot-2-popup-1280x800.png)
+![The QR Code & Barcode Scanner popup in dark mode over a web page: the violet Ondaluna concert poster with its QR code outlined, and the link it holds, https://qrcode-ai.com/qr-code-scanner, with Copy text and Open in a new tab](listing/images/screenshot-2-popup-1280x800.png)
 
 ## Install
 
 - **Firefox.** Install [QR Code & Barcode Scanner from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/). It needs Firefox 142 or later, on a computer.
-- **Chrome, Edge and Safari.** The stores do not list it yet. Build it and load the folder, as below.
+- **Chrome and Edge.** The stores do not list it yet. Build it and load the folder, as below.
+- **Safari.** It is not on the App Store, and no date is set: Apple asks for a paid developer membership, which this project does not have. You can build it and load it for a day at most, as below.
 
 You need Node.js 22.19 or later on the 22 line, or Node.js 24 or later:
 
@@ -79,10 +80,12 @@ How do I scan a QR code or a barcode I see on a web page, and what does the exte
 ## Use
 
 - **On a page.** Right-click an image and choose **Scan this image**. The scanner tab names the site the image came from.
-- **From the toolbar.** Open the popup, then drop an image, paste a screenshot, or choose a PNG, JPEG, WebP or GIF file. In Firefox, **Choose an image** opens the scanner in a tab, because Firefox closes a popup when its file chooser opens.
+- **From the toolbar.** Open the popup, then drop an image, paste a screenshot, or choose a PNG, JPEG, WebP or GIF file. After a result, drop or paste the next one anywhere, or press **Read another image**. In Firefox, **Choose an image** opens the scanner in a tab, because Firefox closes a popup when its file chooser opens.
 - **Scan mode.** Thorough reads the most, Fast suits clear images, Quickest is the shortest. A change reads the same image again, and the choice is remembered.
 
-Each result shows its format, its kind (link, text, Wi-Fi network and others) and its exact text. **Copy text** copies that text. Characters that are invisible or that reverse the reading order are shown by their code point, so a disguised address stands out; the copy keeps the original. When some bytes are not text, a second button copies the raw bytes in base64. A link has its own button, **Open in a new tab**. **Full report (JSON)** shows everything the engine found, positions included.
+The page shows the image with each code outlined on it, and marks a barcode with the line along which it was read. Point at a result to see which code it is.
+
+Each result shows its format, its kind (link, text, Wi-Fi network and others) and its exact text. **Copy text** copies that text. Characters that are invisible or that reverse the reading order are shown by their code point, so a disguised address stands out; the copy keeps the original. When some bytes are not text, a second button copies the raw bytes in base64. A link shows the site it leads to in bold and has its own button, **Open in a new tab**. When the text writes that site in another way, in look-alike letters for example, nothing in it is bold and the site that opens is named under it. An address that holds an invisible character, a user name or a password has no such button. **Full report (JSON)** shows everything the engine found, positions included, and how long the scan took.
 
 A new image clears the previous result. An image without a code says so. A file that is not an image is an error and shows nothing.
 
@@ -110,14 +113,14 @@ Your images and results stay in the browser. The only request the extension make
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=92fa0e8084df">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=bdfe5fc5f9b3" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-dark.gif?v=5ff78a54fe52">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/formats-light.gif?v=e1461b6e7066" alt="The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail barcodes such as EAN-13, and other linear barcodes such as Code 128" width="100%">
     </picture>
   </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The engine 0.14.0 inside the extension reads 20 formats. Codes of different formats in one image come back together.
+The engine 0.14.1 inside the extension reads 20 formats. Codes of different formats in one image come back together.
 
 - QR: QR Code, Micro QR Code, rMQR Code
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
@@ -153,14 +156,14 @@ When the scanner page opens, a worker loads the WebAssembly module packaged in t
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=385593c1c18d">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=7f958679adcc" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png?v=f17e7cda09dd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-light.png?v=8f49f18f6114" alt="A QR code and Code 128 decoded from the same image, each outlined where the engine measured it" width="100%">
     </picture>
   </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture is a recorded scan of the image of the first example. The extension lists each code with its format and exact text; the full report also holds where the engine measured it.
+The picture is a recorded scan of a parcel with the two codes of the first example. The extension lists each code with its format and exact text; the full report also holds where the engine measured it.
 
 ## The same engine in other runtimes
 
@@ -179,7 +182,7 @@ The extension uses the browser package. The Rust, Node.js, browser and Python pa
 
 ## Build, test and publish
 
-This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.7.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.0 with the pinned WebAssembly module.
+This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.8.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
 
 ```sh
 npm ci --ignore-scripts
@@ -189,7 +192,7 @@ npm test                    # unit tests, no browser
 npm run inspect             # opens each package as a store reviewer would
 npm run lint:firefox        # Mozilla's add-on linter
 node node_modules/playwright/cli.js install chromium firefox webkit
-npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.7.zip
+npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.8.zip
 npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIREFOX=/path/to/firefox)
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit
@@ -200,7 +203,7 @@ npm run safari              # macOS with Xcode 26 or later: the unsigned Safari 
 ```
 
 - **Browsers.** The tests read a QR code and a barcode together, each one alone, an image without a code and a file that is not an image, as a chosen file and as the image of a page. CI runs the Chrome package in Chromium and Google Chrome, the Edge package in Chromium and Microsoft Edge, both in English and the Chrome one in French too, and the Firefox package in release Firefox. The right-click itself is not simulated: the tests call the code that the menu item runs. The Safari page runs in Playwright's WebKit, and the unsigned app is built on macOS; CI cannot run it inside Safari.
-- **Same bytes everywhere.** [SHA256SUMS](SHA256SUMS) pins the archives. CI rebuilds them on Linux, macOS and Windows, with Node.js 22 and 24, and rebuilds the WebAssembly module from the Rust source at tag `v0.14.0`. After an intended change, `npm run pin` rewrites the pins. [SOURCE.md](SOURCE.md) gives the same steps to a Firefox Add-ons reviewer.
+- **Same bytes everywhere.** [SHA256SUMS](SHA256SUMS) pins the archives. CI rebuilds them on Linux, macOS and Windows, with Node.js 22 and 24, and rebuilds the WebAssembly module from the Rust source at tag `v0.14.1`. After an intended change, `npm run pin` rewrites the pins. [SOURCE.md](SOURCE.md) gives the same steps to a Firefox Add-ons reviewer.
 - **Packages.** The packages differ in the manifest and in the languages each store accepts. The policy is `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`: the packaged module can compile, and no other code can run.
 - **Stores.** The English texts are in [listing/texts.md](listing/texts.md), and the forms in [chrome-web-store.md](listing/chrome-web-store.md), [edge-add-ons.md](listing/edge-add-ons.md), [firefox-add-ons.md](listing/firefox-add-ons.md) and [safari.md](listing/safari.md).
 
@@ -208,7 +211,7 @@ The browser tests write their reports under `build/acceptance/`, where `scripts/
 
 ## License of the packages
 
-The extension's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The palm logo identifies QR Code AI and remains the publisher's brand asset. Each store package also holds the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0, copied unchanged into `vendor/qrcode-barcode-scanner-wasm/`. That published engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` sit beside it. Its source is the [`v0.14.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) of the scanner repository. `NOTICE.md` in each package states the license of both parts and names the engine's source revision. Version 0.1.2 bundled the MIT engine 0.12.3.
+The extension's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The palm logo identifies QR Code AI and remains the publisher's brand asset. Each store package also holds the files of the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, copied unchanged into `vendor/qrcode-barcode-scanner-wasm/`. That published engine is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of its reader derived from rxing. Its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` sit beside it. Its source is the [`v0.14.1` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) of the scanner repository. `NOTICE.md` in each package states the license of both parts and names the engine's source revision. Version 0.1.2 bundled the MIT engine 0.12.3.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 
