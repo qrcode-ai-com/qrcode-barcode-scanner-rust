@@ -15,8 +15,10 @@ Scan QR codes and barcodes in ComfyUI. Connect any image to the node **Scan QR C
 In ComfyUI Manager, search for **QR Code & Barcode Scanner** and install it. Or use the Comfy command line, then restart ComfyUI:
 
 ```sh
-comfy node install qrcode-barcode-scanner-nodes
+comfy node registry-install qrcode-barcode-scanner-nodes
 ```
+
+This command reads the Comfy Registry directly. On a new ComfyUI, `comfy node install` answers `not found in [default, cache]` until the registry list is on your machine: run `comfy node update-cache` first, which takes a few minutes.
 
 By hand, clone the node into `ComfyUI/custom_nodes` and install its one dependency with the Python that runs ComfyUI:
 
