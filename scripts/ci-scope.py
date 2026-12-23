@@ -4,13 +4,13 @@
 ci.yml builds and tests the Rust workspace, the native Node package and the
 WASM package on three systems. A pull request that only changes an
 integration, an example, the documentation, a prepared submission, the MCP
-bundle (built by mcpb.yml from the published server), the README counts,
-README list and release pins that come with a new integration, or a workflow
-other than ci.yml and the reusable workflows it calls, does not change any of that:
-those trees consume the published artifacts and have their own workflows. For
-such a pull request the heavy jobs are skipped; lint (publish guards, every
-workflow file) and packaging (README, licence, recipe and pin checks) still
-run.
+bundle (built by mcpb.yml from the published server), the publisher site
+(staged by publisher-site.yml), the README counts, README list and release
+pins that come with a new integration, or a workflow other than ci.yml and the
+reusable workflows it calls, does not change any of that: those trees consume
+the published artifacts and have their own workflows. For such a pull request
+the heavy jobs are skipped; lint (publish guards, every workflow file) and
+packaging (README, licence, recipe and pin checks) still run.
 
 Usage:
     ci-scope.py --files FILE      read changed paths, one per line, from FILE
@@ -40,16 +40,23 @@ OUTSIDE_ENGINE = (
     'docs/*',
     'distribution/submissions/*',
     'distribution/mcpb/*',
+    'distribution/publisher/*',
     'scripts/build-mcpb-bundle.py',
+    'scripts/build-publisher-pictures.py',
+    'scripts/check-public-samples.py',
+    'scripts/check-site-links.py',
     'distribution/releases/pins.toml',
     'scripts/build-readme-actions.py',
     'scripts/build-readme-licensing.py',
     'scripts/maintained-readmes.txt',
     'scripts/readme_prose.py',
     'scripts/site-pages.json',
+    'scripts/stage-publisher-site.py',
     'scripts/test-licensing.py',
+    'scripts/test-public-samples.py',
     'scripts/test-readme-actions.py',
     'scripts/test-readme-languages.py',
+    'scripts/test-site-links.py',
     '.github/workflows/*',
 )
 
