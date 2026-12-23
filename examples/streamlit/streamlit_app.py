@@ -3,6 +3,9 @@
 Run it with `streamlit run examples/streamlit/streamlit_app.py`. The engine runs in the process of
 this app, on the machine that serves it. The image is read in memory and is not stored. With the
 environment variable QRSCAN_SAMPLE_ONLY=1 the page offers its samples and takes no upload.
+
+The page speaks the languages of page_content.LANGUAGES. The address says which one (?lang=fr), else
+the visitor's browser does. Its words are in texts/, one file per language.
 """
 import importlib
 import json
@@ -19,19 +22,47 @@ import scan_view
 for helper in (page, scan_view):
     importlib.reload(helper)
 
-st.set_page_config(page_title="QR code and barcode scanner: read an image", page_icon="🔎", layout="wide")
-UPLOAD = "Upload an image"
+LANGUAGE = page.language(st.query_params.get("lang"), st.context.locale)
+WORDS = page.texts(LANGUAGE)
+
+
+def say(key: str, **values: object) -> str:
+    """A text of the page in its language, with its values."""
+    return WORDS[key].format(**values)
+
+
+def number(value: int) -> str:
+    """A number as the language of the page groups its digits: 4,096 or 4.096."""
+    return f"{value:,}".replace(",", say("thousands"))
+
+
+st.set_page_config(page_title=say("tab_title"), page_icon="🔎", layout="wide")
+UPLOAD = "upload"
 SAMPLE_ONLY = os.environ.get("QRSCAN_SAMPLE_ONLY") == "1"
+MEGABYTES = scan_view.MAX_BYTES // (1024 * 1024)
 # Above this number of codes, a table says it better than one card for each code.
 MAX_CARDS = 8
 # None until the browser has reported its theme: the light pictures, as on a light page.
 DARK = st.context.theme.type == "dark"
 
 
-def picture(item: page.Picture) -> None:
+def picture(item: page.Picture, alt: str = "") -> None:
     """One of the README's pictures, loaded by the browser from its absolute address."""
-    st.image(item.url(DARK), alt=item.alt, link=item.link, width="stretch")
+    st.image(item.url(DARK), alt=alt or item.alt, link=item.link, width="stretch")
 
+
+# Smaller titles and two families in a row on a phone. A Japanese title breaks between two words only.
+PAGE_STYLE = """<style>
+[data-testid="stMainBlockContainer"] { padding-top: 4rem; }
+[data-testid="stMainBlockContainer"] :is(h1, h3) { text-wrap-style: balance; }
+[data-testid="stMainBlockContainer"] p { text-wrap-style: pretty; }
+:lang(ja) :is(h1, h3, .st-key-families strong) { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] h1 { font-size: 2rem; }
+  [data-testid="stMainBlockContainer"] h3 { font-size: 1.4rem; }
+  .st-key-families [data-testid="stColumn"] { min-width: calc(50% - 1rem); flex: 1 1 calc(50% - 1rem); }
+}
+</style>"""
 
 # A thumbnail and its button are one target: the button lies over the picture, its label under it.
 # Without this style the button stands below the picture and works the same.
@@ -46,8 +77,42 @@ STRIP_STYLE = """<style>
 [class*="st-key-samples"] { padding: 6px; margin: -6px; }
 </style>"""
 
+# Streamlit writes the words of its upload field in English and has no setting for them. This style puts
+# the words of the page in their place, and says under the field why it refused a file.
+UPLOAD_STYLE = """<style>
+.st-key-file [data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] p,
+.st-key-file [data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 0; }
+.st-key-file [data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-secondary"] p::after {
+  content: BROWSE; font-size: 1rem; }
+.st-key-file [data-testid="stFileUploaderDropzoneInstructions"] span::after { content: LIMIT; font-size: 0.875rem; }
+.st-key-file:has([aria-invalid="true"])::after { content: REFUSED; color: RED; font-size: 0.95rem; }
+body:has(.st-key-file [aria-invalid="true"]) [data-testid="stTooltipErrorContent"] { display: none; }
+</style>"""
 
-@st.cache_data(show_spinner="Reading the codes…", max_entries=32)
+
+def css(text: str) -> str:
+    """A text as a string of a style sheet."""
+    return json.dumps(text, ensure_ascii=False).replace("<", "\\3c ")
+
+
+def choose_language() -> None:
+    """The address follows the menu: it can be shared, and it wins over the language of the browser."""
+    st.query_params["lang"] = st.session_state.language
+
+
+def language_menu() -> None:
+    """The languages, each under its own name, at the top right of the page."""
+    # The browser, screen readers and translators read the language of the page from its root element.
+    st.html(f"{PAGE_STYLE}<script>document.documentElement.lang = {json.dumps(LANGUAGE)}</script>",
+            unsafe_allow_javascript=True)
+    st.session_state.language = LANGUAGE
+    with st.container(horizontal=True, horizontal_alignment="right"):
+        st.selectbox(say("menu"), list(page.LANGUAGES), format_func=page.LANGUAGES.get, key="language",
+                     on_change=choose_language, icon=":material/language:", filter_mode=None,
+                     label_visibility="collapsed", width=215)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
 def scanned_sample(file: str, folder: str, profile: str) -> tuple[bytes, dict, bytes]:
     """A sample, its report and its marked image. Samples only: an uploaded image is never kept."""
     data = scan_view.sample(file, folder)
@@ -63,11 +128,19 @@ def sample_strip(source: str) -> None:
     """The samples as thumbnails in one row, which scrolls on a small screen."""
     st.html(STRIP_STYLE)
     with st.container(horizontal=True, wrap=False, gap="small", key="samples"):
-        for label, item in scan_view.SAMPLES.items():
-            with st.container(width=100, gap="xxsmall", key=f"card-{item.name}"):
-                st.image(scan_view.sample(item.thumbnail, item.folder), alt=item.alt, width="stretch")
-                st.button(label, key=f"sample-{item.name}", type="primary" if label == source else "tertiary",
-                          width="stretch", on_click=choose, args=(label,))
+        for name, item in scan_view.SAMPLES.items():
+            words = WORDS["samples"][name]
+            with st.container(width=100, gap="xxsmall", key=f"card-{name}"):
+                st.image(scan_view.sample(item.thumbnail, item.place(LANGUAGE)), alt=words["alt"], width="stretch")
+                st.button(words["label"], key=f"sample-{name}", type="primary" if name == source else "tertiary",
+                          width="stretch", on_click=choose, args=(name,))
+
+
+def code_table(report: dict) -> None:
+    """Each code on one line: its number on the image, its format and its exact text."""
+    st.dataframe([{"#": position, say("column_format"): scan_view.names(row, WORDS)[0], say("column_text"): row["text"]}
+                  for position, row in enumerate(scan_view.rows(report), 1)],
+                 hide_index=True, column_config={"#": st.column_config.NumberColumn(width=40)})
 
 
 def code_cards(report: dict) -> None:
@@ -78,15 +151,15 @@ def code_cards(report: dict) -> None:
     """
     found = scan_view.rows(report)
     if len(found) > MAX_CARDS:
-        st.dataframe(found, hide_index=True)
+        code_table(report)
         return
-    for number, (row, detection) in enumerate(zip(found, report["detections"], strict=True), 1):
+    for position, (row, detection) in enumerate(zip(found, report["detections"], strict=True), 1):
         with st.container(border=True, gap="xsmall"):
-            st.markdown(f":violet-badge[{number}] **{scan_view.title(row)}**")
-            st.code(row["Text"], language=None, wrap_lines=True)
-            decoded = scan_view.fields(detection)
+            st.markdown(f":violet-badge[{position}] **{' · '.join(scan_view.names(row, WORDS))}**")
+            st.code(row["text"], language=None, wrap_lines=True)
+            decoded = scan_view.fields(detection, WORDS)
             if decoded:
-                st.text("\n".join(f"{label}: {value}" for label, value in decoded))
+                st.text("\n".join(say("field", name=name, value=value) for name, value in decoded))
 
 
 def python_code(name: str, profile: str, budget: int) -> str:
@@ -98,48 +171,64 @@ def python_code(name: str, profile: str, budget: int) -> str:
             "    print(code[\"symbology\"], code[\"content\"][\"text\"])")
 
 
+def uploaded_image():
+    """The upload field, in the words of the page."""
+    style = UPLOAD_STYLE.replace("RED;", "#ff9b8f;" if DARK else "#b42318;")
+    for name, text in (("BROWSE", say("upload_browse")), ("LIMIT", say("upload_limit", megabytes=MEGABYTES)),
+                       ("REFUSED", say("upload_refused", megabytes=MEGABYTES))):
+        style = style.replace(name, css(text))
+    st.html(style)
+    return st.file_uploader(say("upload_label"), type=["png", "jpg", "jpeg", "webp", "gif"],
+                            max_upload_size=MEGABYTES, key="file")
+
+
 def scanner_section() -> None:
     """The scanner: the image, the codes found, then the code to copy, the report and the options."""
-    source = st.session_state.setdefault("source", next(iter(scan_view.SAMPLES)))
-    if SAMPLE_ONLY and source == UPLOAD:
-        source = st.session_state.source = next(iter(scan_view.SAMPLES))
+    first = next(iter(scan_view.SAMPLES))
+    source = st.session_state.setdefault("source", first)
+    # An update can leave a choice that this version does not offer.
+    if source not in scan_view.SAMPLES and (SAMPLE_ONLY or source != UPLOAD):
+        source = st.session_state.source = first
     sample_strip(source)
     if not SAMPLE_ONLY:
-        st.button(UPLOAD, key="upload", icon=":material/upload:", on_click=choose, args=(UPLOAD,),
+        st.button(say("upload"), key="upload", icon=":material/upload:", on_click=choose, args=(UPLOAD,),
                   type="primary" if source == UPLOAD else "secondary")
     result = st.container()
-    code_tab, report_tab, options_tab = st.tabs(["Python code", "Full report (JSON)", "Scan options"])
+    code_tab, report_tab, options_tab = st.tabs([say("tab_code"), say("tab_report"), say("tab_options")])
     with options_tab:
-        profile = st.selectbox("Scan profile", list(scan_view.PROFILES), format_func=scan_view.PROFILES.get)
+        profiles = WORDS["profiles"]
+        profile = st.selectbox(say("profile"), scan_view.PROFILES, key="profile", filter_mode=None,
+                               format_func=lambda name: profiles[name]["label"])
+        st.caption(profiles[profile]["help"])
         budget = int(st.number_input(
-            "Time limit in milliseconds", min_value=0, max_value=scan_view.MAX_BUDGET_MS,
-            value=scan_view.UPLOAD_BUDGET_MS if source == UPLOAD else 0, step=1000,
-            help="0 lets the scan run to its end.") or 0)
+            say("budget"), min_value=0, max_value=scan_view.MAX_BUDGET_MS, step=1000,
+            value=scan_view.UPLOAD_BUDGET_MS if source == UPLOAD else 0,
+            key="budget-upload" if source == UPLOAD else "budget-sample") or 0)
+        st.caption(say("budget_help"))
 
     name, report = "image.png", None
     with result:
         if source == UPLOAD:
-            upload = st.file_uploader("PNG, JPEG, WebP or GIF", type=["png", "jpg", "jpeg", "webp", "gif"],
-                                      max_upload_size=scan_view.MAX_BYTES // (1024 * 1024))
+            upload = uploaded_image()
             if upload is None:
-                st.info("Choose an image to scan.")
+                st.info(say("upload_wait"))
             else:
                 name = upload.name
                 report = show_scan(name, upload.getvalue(), profile, budget)
         else:
             item = scan_view.SAMPLES[source]
             name = item.file
-            report = show_scan(name, None, profile, budget, item)
+            report = show_scan(say("sample_name", label=WORDS["samples"][source]["label"]), None, profile, budget, item)
 
     with code_tab:
-        st.write("The same scan in your own program, after `pip install qrcode-barcode-scanner`:")
-        st.code(python_code(name, profile, budget), language="python")
+        st.write(say("code_intro"))
+        st.code(python_code(name, profile, budget), language="python", wrap_lines=True)
     with report_tab:
         if report is None:
-            st.caption("The report appears here after a scan.")
+            st.caption(say("report_wait"))
             return
         st.json(report, expanded=1)
-        st.download_button("Download the report (JSON)", json.dumps(report, ensure_ascii=False, indent=2),
+        st.download_button(say("report_download"), json.dumps(report, ensure_ascii=False, indent=2),
                            file_name="scan-report.json", mime="application/json", icon=":material/download:")
 
 
@@ -148,13 +237,16 @@ def show_scan(name: str, data: bytes | None, profile: str, budget: int,
     """Scan one image and show its codes beside it; None when the image cannot be read."""
     shown = None
     try:
-        if item and budget == 0:
-            data, report, shown = scanned_sample(item.file, item.folder, profile)
-        else:
-            data = scan_view.sample(item.file, item.folder) if item else data
-            report = scan_view.scan(data, profile, budget)
+        with st.spinner(say("reading")):
+            if item and budget == 0:
+                data, report, shown = scanned_sample(item.file, item.place(LANGUAGE), profile)
+            else:
+                data = scan_view.sample(item.file, item.place(LANGUAGE)) if item else data
+                report = scan_view.scan(data, profile, budget)
     except ValueError as error:
-        st.error(f"This image cannot be read: {error}")
+        reason, code = scan_view.refusal(error)
+        limits = {"side": number(scan_view.MAX_DIMENSION), "megapixels": scan_view.MAX_PIXELS // 1_000_000}
+        st.error(say(reason, **limits) + (f" [{code}]" if code else ""))
         return None
 
     # Side by side on a desktop; on a phone the codes come first, the image under them.
@@ -162,83 +254,109 @@ def show_scan(name: str, data: bytes | None, profile: str, budget: int,
     found = len(report["detections"])
     with codes:
         if found:
-            st.success(f"{found} code{'' if found == 1 else 's'} found in {name}.", icon=":material/check_circle:")
+            st.success(say("found_one" if found == 1 else "found_many", count=number(found), name=name),
+                       icon=":material/check_circle:")
             code_cards(report)
         else:
-            st.warning(f"No QR code or barcode found in {name}.")
-            st.markdown(page.NOTHING_FOUND)
+            st.warning(say("nothing"))
+            st.markdown(say("nothing_help"))
         if report["trace"]["budget_exhausted"]:
-            st.warning("The time limit stopped the scan, so codes may be missing. Raise it in Scan options.")
+            st.warning(say("cut", options=say("tab_options")))
     with image:
+        words = WORDS["samples"][item.name] if item else {"alt": say("marked_alt"), "holds": say("marked_caption")}
         try:
-            st.image(shown or scan_view.marked(data, report), width="stretch",
-                     alt=item.alt if item else "The uploaded image, with each code marked and numbered",
-                     caption=item.holds if item else "Each code is marked where it was found.")
+            st.image(shown or scan_view.marked(data, report), width="stretch", alt=words["alt"],
+                     caption=words["holds"])
         except (OSError, ValueError):
-            st.caption("This image has no preview here; the report below is complete.")
+            st.caption(say("no_preview"))
     return report
+
+
+def cards(items: list[tuple[str, str, scan_view.Sample | None]]) -> None:
+    """Cards of the same height, side by side on a desktop: a picture if there is one, a title, a text."""
+    for column, (title, text, item) in zip(st.columns(len(items)), items, strict=True):
+        with column, st.container(border=True, height="stretch", gap="small"):
+            if item:
+                st.image(scan_view.sample(item.thumbnail, item.place(LANGUAGE)), width="stretch",
+                         alt=WORDS["samples"][item.name]["alt"])
+            st.markdown(f"**{title}**")
+            st.markdown(text)
+
+
+def ask_ai() -> None:
+    """The nine assistants, then the prompt to copy."""
+    st.subheader(say("ask_title"))
+    prompt = say("prompt")
+    if LANGUAGE == "en":
+        st.markdown(page.ask_ai_badges(prompt))
+    else:
+        with st.container(horizontal=True, gap="small", key="assistants"):
+            for key, name, address in page.ask_ai_links(prompt):
+                st.link_button(f"![]({page.BADGES}{key}-logo-v1.svg) {name}", address)
+    st.caption(say("ask_note"))
+    with st.expander(say("ask_open")):
+        st.code(prompt, language=None, wrap_lines=True)
 
 
 def about_section() -> None:
     """Below the scanner: the QR Code AI pages, Ask AI, then how the engine works and what it reads."""
+    english = LANGUAGE == "en"
     st.divider()
-    picture(page.BANNER)
-    st.subheader("Scan with a camera, or make a code to test")
-    for paragraph in page.LINKS:
-        st.markdown(paragraph)
+    picture(page.BANNERS[LANGUAGE], say("banner_alt"))
+    st.subheader(say("links_title"))
+    for paragraph in ("links_camera", "links_make", "links_more"):
+        st.markdown(say(paragraph))
 
-    st.subheader("Ask AI")
-    st.markdown(page.ask_ai_markdown())
-    st.caption(page.ASK_AI_NOTE)
-    with st.expander("Copy the plain-text prompt"):
-        st.code(page.PROMPT, language=None, wrap_lines=True)
+    ask_ai()
 
-    st.subheader("How it works")
-    picture(page.STEPS)
-    st.write("The app passes the image's bytes to the engine, which runs in the app's Python process on the "
-             "server, and draws the marks from the report.")
+    st.subheader(say("steps_title"))
+    if english:
+        picture(page.STEPS)
+    cards([(f":violet-badge[{position}] {step['title']}", step["text"], None)
+           for position, step in enumerate(WORDS["steps"], 1)])
+    st.markdown(say("steps_text"))
 
-    st.subheader("What it returns")
-    picture(page.RETURNS)
-    st.write("The picture is a recorded scan of the first sample, a parcel with a QR code and a Code 128 barcode. "
-             "Both come back in one report, each with its format, its exact text and the place where the engine "
-             "measured it: `https://qrc-ai.com/76xMa` and `STOCK-4827`.")
+    st.subheader(say("returns_title"))
+    if english:
+        picture(page.RETURNS)
+    else:
+        item = scan_view.SAMPLES["market"]
+        _, report, shown = scanned_sample(item.file, item.place(LANGUAGE), "fast")
+        image, codes = st.columns([1, 1], gap="medium", vertical_alignment="center")
+        with image:
+            st.image(shown, width="stretch", alt=WORDS["samples"][item.name]["alt"])
+        with codes:
+            code_table(report)
+    st.markdown(say("returns_text"))
 
-    st.subheader("What it reads")
-    picture(page.FORMATS)
-    st.markdown(
-        "- QR: QR Code, Micro QR, rectangular Micro QR (rMQR)\n"
-        "- Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode\n"
-        "- Retail: EAN-13, EAN-8, UPC-A, UPC-E\n"
-        "- Other linear: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, "
-        "GS1 DataBar Expanded, Telepen")
-    st.write("Codes of different formats in one image come back in one report. The engine's "
-             f"[supported formats]({page.REPOSITORY}#supported-formats) section states the known limits.")
+    st.subheader(say("formats_title"))
+    families = WORDS["families"]
+    if english:
+        picture(page.FORMATS)
+        st.markdown("\n".join(f"- {family['label']}: {family['text']}" for family in families.values()))
+    else:
+        with st.container(key="families"):
+            # With a hyphen that does not break, UPC-A stays on one line.
+            cards([(family["label"], family["text"].replace("UPC-", "UPC\u2011"), scan_view.SAMPLES[page.FAMILIES[name]])
+                   for name, family in families.items()])
+    st.markdown(say("formats_text"))
 
-    st.subheader("The same engine in other runtimes")
-    picture(page.RUNTIMES)
-    st.write("The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages hold no "
-             "decoder: each one starts `qrscan` and hands you its report. The "
-             f"[scanner repository]({page.REPOSITORY}) lists every route.")
+    st.subheader(say("runtimes_title"))
+    if english:
+        picture(page.RUNTIMES)
+    st.markdown(say("runtimes_text"))
 
 
 # A wide page with a column of its own width in the middle: room for the samples and the image.
 with st.container(horizontal_alignment="center"), st.container(width=1060):
-    st.title("Scan a QR code or barcode")
-    st.write("Read every QR code and barcode in an image, free and open source. " + (
-        "Pick a picture and see what it holds." if SAMPLE_ONLY else
-        "Pick a picture and see what it holds, or upload your own."))
+    language_menu()
+    st.title(say("title"))
+    st.write(say("intro", pick=say("pick" if SAMPLE_ONLY else "pick_or_upload")))
 
     scanner_section()
 
     if SAMPLE_ONLY:
-        st.markdown(
-            f"This page scans its samples only. To scan your own image, open the online "
-            f"[QR code scanner]({page.SITE}qr-code-scanner) or [barcode scanner]({page.SITE}barcode-scanner), or "
-            f"[run this app on your machine]({page.REPOSITORY}/tree/main/examples/streamlit#run-it-on-your-machine).")
-    st.caption(
-        f"[QR Code & Barcode Scanner]({page.REPOSITORY}) {scanner.__version__} runs on the machine that serves this "
-        "page. The image is read in memory and this app stores nothing. On Streamlit Community Cloud, that machine is "
-        "a Streamlit server in the United States, and Streamlit records usage statistics of the page.")
+        st.markdown(say("samples_only"))
+    st.caption(say("note", version=scanner.__version__))
 
     about_section()

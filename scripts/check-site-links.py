@@ -5,8 +5,9 @@ Three rules, on the files git tracks:
 
   language  A link leads to a page in the language of the text. An English text links /en-US/, a
             French one /fr-FR/, and so on. A page that exists in English only may be linked from any
-            text. The language comes from the file: README_ja_JP.md, the folder of a language file, the
-            keys of a translations JSON, the `lang` of an HTML page, the region of regions-data.js.
+            text. The language comes from the file: README_ja_JP.md, texts/ja.json, the folder of a
+            language file, the keys of a translations JSON, the `lang` of an HTML page, the region of
+            regions-data.js.
   address   A link is a page of scripts/site-pages.json, with its language: https://qrcode-ai.com
             alone, or without /en-US, redirects. Code samples and the text of a QR code are not
             links: in Markdown and HTML, neither what is written as code nor the description of a
@@ -71,6 +72,7 @@ OTHER_PAGES = (
     "integrations/browser-extension/listing/firefox-translations.json",
     "integrations/wordpress/plugin/readme.txt",
     "examples/web-vite/texts/*.json",            # the browser demo, one file for each language
+    "examples/streamlit/texts/*.json",           # the page of the online demo, in each language
 )
 # distribution/releases/pins.toml freezes the folder of each container image. The newest one still
 # holds the page of the public image, and is checked.
@@ -148,7 +150,8 @@ SEVERAL = {
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
-BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json")
+BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json",
+           "examples/streamlit/texts/*.json")
 # A folder where each language has its own folder.
 BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
              "docs/python-site/*/*.md")

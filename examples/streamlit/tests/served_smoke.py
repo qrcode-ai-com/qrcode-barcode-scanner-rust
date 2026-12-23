@@ -10,19 +10,24 @@ Run it from the root of the repository with the interpreter of the environment t
      from the repository root, as Community Cloud does, on 127.0.0.1:PORT;
   3. waits until `/_stcore/health` answers `ok`, then fetches `/` and checks that it is the
      Streamlit page, with the app's own static bundle;
-  4. runs the app's tests with Streamlit's test runner. With QRSCAN_ACCEPTANCE_IMAGE and
+  4. visits the page once for each language of texts/, over the connection a browser opens: the
+     title in the language, the exact codes of the first picture, and the nine pages of QR Code AI
+     in that language. A last visit names no language and says that its browser speaks one;
+  5. runs the app's tests with Streamlit's test runner. With QRSCAN_ACCEPTANCE_IMAGE and
      QRSCAN_ACCEPTANCE_DIR set (scripts/python-host-consumer.py sets both), the acceptance test
      uploads the fixture through the app's own file input in the fast, frame and full profiles
      and writes the three reports;
-  5. lists the repository again: a scan must have left no file behind, and the server's log must
+  6. lists the repository again: a scan must have left no file behind, and the server's log must
      hold no traceback;
-  6. stops the server, whatever happened before.
+  7. stops the server, whatever happened before.
 
-Stdlib only. Exit 0 when every step passes, 1 when one fails, 2 for usage.
+It needs the standard library and what Streamlit installs. Exit 0 when every step passes, 1 when one fails, 2 for usage.
 """
 import argparse
+import json
 import os
 import pathlib
+import re
 import signal
 import subprocess
 import sys
@@ -34,6 +39,8 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 ENTRYPOINT = "examples/streamlit/streamlit_app.py"
 TESTS = "examples/streamlit/tests"
+TEXTS = ROOT / "examples/streamlit/texts"
+SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
 
 class Failed(Exception):
@@ -82,6 +89,71 @@ def check_page(base):
     return len(page)
 
 
+def visit(port, query="", locale="", wait=120.0):
+    """(browser tab, title, texts with links, codes) of the page, as the server sends them to a browser."""
+    from streamlit.proto.BackMsg_pb2 import BackMsg
+    from streamlit.proto.ForwardMsg_pb2 import ForwardMsg
+    from websockets.sync.client import connect
+
+    ask = BackMsg()
+    ask.rerun_script.query_string = query
+    ask.rerun_script.context_info.locale = locale
+    tab, title, texts, codes = "", "", [], []
+    deadline = time.monotonic() + wait
+    with connect(f"ws://127.0.0.1:{port}/_stcore/stream", subprotocols=["streamlit"], max_size=None) as page:
+        page.send(ask.SerializeToString())
+        while True:
+            try:
+                message = ForwardMsg.FromString(page.recv(timeout=max(0.1, deadline - time.monotonic())))
+            except TimeoutError:
+                raise Failed(f"the page ?{query} is not complete after {wait:.0f} s") from None
+            kind = message.WhichOneof("type")
+            if kind == "script_finished":
+                return tab, title, texts, codes
+            if kind == "page_config_changed":
+                tab = message.page_config_changed.title or tab
+            if kind != "delta" or message.delta.WhichOneof("type") != "new_element":
+                continue
+            element = message.delta.new_element
+            shown = element.WhichOneof("type")
+            if shown == "exception":
+                raise Failed(f"the page shows an error: {element.exception.type} {element.exception.message}")
+            if shown == "heading":
+                title = title or element.heading.body
+            elif shown == "markdown":
+                texts.append(element.markdown.body)
+            elif shown == "code":
+                codes.append(element.code.code_text)
+
+
+def check_languages(port):
+    """Each language once by its address, then one by the language of the browser."""
+    pages = json.loads((ROOT / "scripts/site-pages.json").read_text(encoding="utf-8"))["languages"]
+    for path in sorted(TEXTS.glob("*.json")):
+        name = path.stem
+        words = json.loads(path.read_text(encoding="utf-8"))
+        # The website adds a country: fr is fr-FR, pt-BR is itself, and English is en-US.
+        [site] = [one for one in pages if one == name or one in ("en-US", "fr-FR", "de-DE", "es-ES", "it-IT", "ja-JP")
+                  and one.split("-")[0] == name]
+        scenes = ROOT / "docs/assets/scenes" / ("" if name == "en" else name.lower()) / "scenes.json"
+        [parcel] = [scene for scene in json.loads(scenes.read_text(encoding="utf-8"))["scenes"]
+                    if scene["name"] == "parcel"]
+        for query, locale in ((f"lang={name.lower()}", "en-US"), ("", site)):
+            tab, title, texts, codes = visit(port, query, locale)
+            where = f"?{query}" if query else f"a browser in {locale}"
+            if (tab, title) != (words["tab_title"], words["title"]):
+                raise Failed(f"{where}: the page is titled {title!r}, its tab {tab!r}")
+            expected = [code["text"] for code in parcel["codes"]]
+            if sorted(codes[:len(expected)]) != sorted(expected):
+                raise Failed(f"{where}: the first picture gives {codes[:len(expected)]}, not {expected}")
+            linked = {link for text in texts for link in SITE_LINK.findall(text)}
+            missing = set(pages[site].values()) - linked
+            foreign = {link for link in linked if link.split("/")[3] != site}
+            if missing or foreign:
+                raise Failed(f"{where}: no link to {sorted(missing)}, links in another language {sorted(foreign)}")
+        print(f"ok    {name}: {title} · {' · '.join(expected)} · {len(linked)} pages in {site}", flush=True)
+
+
 def stop(server):
     if server.poll() is not None:
         return
@@ -116,6 +188,7 @@ def main(argv=None):
         print(f"ok    {base}/_stcore/health answers ok")
         size = check_page(base)
         print(f"ok    {base}/ is the Streamlit page ({size} bytes)")
+        check_languages(args.port)
         tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", TESTS],
                                cwd=ROOT, env=env)
         if tests.returncode != 0:

@@ -120,6 +120,20 @@ class Language(unittest.TestCase):
         self.assertEqual(problems(path, json.dumps({"links": {**FR, "bc_app": ""}})),
                          ["complete: no link to the barcode scanner app"])
 
+    def test_the_texts_of_the_streamlit_page(self):
+        def texts(addresses, **more):
+            return json.dumps({"links": nine(addresses), "samples": {"parcel": {"label": "x"}}, **more})
+        folder = "examples/streamlit/texts/"
+        PT = TABLE["languages"]["pt-BR"]
+        for name, addresses in {"en": EN, "fr": FR, "ja": JA, "pt-BR": PT}.items():
+            with self.subTest(name):
+                self.assertEqual(problems(f"{folder}{name}.json", texts(addresses)), [])
+                other = f"[x]({(JA if addresses is not JA else FR)['qr_app']})"
+                found = problems(f"{folder}{name}.json", texts(addresses, note=other))
+                self.assertEqual([message.split(":")[0] for message in found], ["language"])
+        self.assertEqual(problems(f"{folder}fr.json", json.dumps({"links": nine(FR, ["bc_guides"])})),
+                         ["complete: no link to a barcode guide"])
+
     def test_the_language_of_an_html_page(self):
         self.assertEqual(problems("a.html", f'<html lang="fr"><p>{nine(FR)}</p></html>'), [])
         self.assertTrue(problems("a.html", f'<html lang="en"><p>{nine(FR)}</p></html>'))

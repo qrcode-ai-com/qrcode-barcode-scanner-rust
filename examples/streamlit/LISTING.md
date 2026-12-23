@@ -1,8 +1,8 @@
 # Streamlit Community Cloud listing · QR Code & Barcode Scanner
 
 The app is online since 22 December 2026: <https://qrcode-barcode-scanner.streamlit.app>. It offers
-its sample pictures and takes no upload. It still shows the earlier black and white samples; the sync
-under "Later" brings the nine colourful ones.
+its sample pictures and takes no upload. It still shows the earlier black and white samples, in English
+only; the sync under "Later" brings the nine colourful ones and the languages.
 
 ## Two choices
 
@@ -59,6 +59,29 @@ Open <https://qrcode-barcode-scanner.streamlit.app> in a private window. If it s
 - The note under the result names version `0.14.1`.
 - With the secret set, there is no **Upload an image**.
 - The pictures and the nine assistant badges load.
+
+Then each language, once. Open its address, look at the first screen, press **Market** and follow one
+link to QR Code AI:
+
+| Address | Title of the page | End of the parcel's QR code | One code of the market table |
+| --- | --- | --- | --- |
+| `/?lang=fr` | Lecteur QR code et code-barres | `/fr-FR` | `PAYE 14,50` |
+| `/?lang=de` | QR-Code-Scanner und Barcode-Scanner | `/de-DE` | `BEZAHLT 14,50` |
+| `/?lang=es` | Lector QR y de códigos de barras | `/es-ES` | `PAGADO 14,50` |
+| `/?lang=pt-br` | Leitor de QR Code e código de barras | `/pt-BR` | `PAGO 43,50` |
+| `/?lang=it` | Lettore QR code e codici a barre | `/it-IT` | `PAGATO 14,50` |
+| `/?lang=ja` | QRコード読み取り・バーコードリーダー | `/ja-JP` | `JPY 1930` |
+
+- The banner under the scanner is in the language. It comes from the branch `main` of the scanner
+  repository, as the photos do when the fork lacks them.
+- The menu at the top right names every language. Choose another one: the page changes, the picture
+  stays the one you had, and the address ends with the new `?lang=`.
+- With no `?lang=`, a browser in French opens the page in French.
+- No page shows a red error. After an update, the host can keep the helper files of the version before
+  in memory: the app reads them again at each visit. If an error stays, use **Reboot app** in the **⋮**
+  menu.
+- Two things stay in English on every page: the menu, the tooltips and the bar of Streamlit itself, and
+  the instructions to run the app on a machine, whose link says so.
 
 ## Later
 
